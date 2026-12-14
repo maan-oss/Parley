@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.shape.CircleShape
 import app.parley.android.ui.components.press
 import app.parley.android.ui.components.metal
@@ -120,7 +121,17 @@ private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
     LightBars()
     val rise = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(Unit) { rise.animateTo(1f, tween(700, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
+    // Adding another account (accounts.tsx AddAccountLayer): a close at the top goes back to the account it was added from.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val adding = remember { app.parley.android.data.Accounts.addingFrom(context) != null }
     Column(Modifier.fillMaxSize().background(NIGHT).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-12).dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = "Close" }.press(scaleTo = 0.92f) { (context as? android.app.Activity)?.let { app.parley.android.data.Accounts.cancelAdd(it) } },
+                contentAlignment = Alignment.Center,
+            ) { app.parley.android.ui.icons.Icon(Lucide.x, IVORY, size = 22.dp, stroke = 2f) }
+            Txt(app.parley.android.data.t("settings.accounts.addTitle"), P.type.headline.copy(fontSize = 17.sp), color = IVORY, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
+        }
         Spacer(Modifier.weight(1.15f))
         Column(
             Modifier.graphicsLayer { alpha = rise.value; translationY = (1f - rise.value) * 24f * density },

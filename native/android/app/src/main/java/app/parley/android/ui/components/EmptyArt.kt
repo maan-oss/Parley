@@ -34,6 +34,8 @@ enum class Art(val res: Int) {
     Photos(R.drawable.empty_photos), Docs(R.drawable.empty_docs), Links(R.drawable.empty_links), Audio(R.drawable.empty_audio),
     Search(R.drawable.empty_search), Filter(R.drawable.empty_filter), Locked(R.drawable.empty_locked), Devices(R.drawable.empty_devices),
     Settings(R.drawable.empty_settings), Comments(R.drawable.empty_comments), Offline(R.drawable.empty_offline), Qr(R.drawable.empty_qr),
+    Business(R.drawable.empty_business), Family(R.drawable.empty_family), Broadcast(R.drawable.empty_broadcast), Storage(R.drawable.empty_storage),
+    Imports(R.drawable.empty_imports), Duplicates(R.drawable.empty_duplicates), Expired(R.drawable.empty_expired),
 }
 
 /** The picture coming into focus as it appears (a little small and faint, then settled), as on the website. */

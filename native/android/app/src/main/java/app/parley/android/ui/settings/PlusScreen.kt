@@ -28,7 +28,7 @@ import app.parley.android.ParleyApp
 import app.parley.android.data.t
 import app.parley.android.ui.components.Button
 import app.parley.android.ui.components.ButtonKind
-import app.parley.android.ui.components.SectionLabel
+import app.parley.android.ui.components.GroupTitle
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
@@ -95,7 +95,7 @@ fun PlusScreen(nav: Navigator) {
             Txt(if (plusNow) t("settings.plus.activeTitle") else t("settings.plus.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 33.sp, letterSpacing = (-0.67).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 24.dp))
             if (plusNow) Txt(if (pastDue) t("settings.plus.pastDue") else dates, P.type.body.copy(fontSize = if (pastDue) 13.5.sp else 14.sp, lineHeight = 19.sp), color = if (pastDue) c.danger else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
         }
-        SectionLabel(t("settings.plus.offerTitle"), Modifier.fillMaxWidth().padding(top = 16.dp))
+        GroupTitle(t("settings.plus.offerTitle"), Modifier.fillMaxWidth().padding(top = 24.dp))
         Group {
             PERKS.forEachIndexed { i, (_, icon, words) ->
                 SettingRow(icon, t(words.first), last = i == PERKS.lastIndex) {

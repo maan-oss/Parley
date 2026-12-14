@@ -626,8 +626,9 @@ impl Engine {
             // A chat's info (info.tsx): advanced chat privacy, join approval, a group's rules, a contact taken off or put back,
             // and a member's tag (sealed here first, member_tag_cipher).
             "chatPrivacy" | "joinApproval" | "groupPermissions" | "slowMode" | "removeContact" | "memberTag" | "chatTone" => {}
-            // Updates (updates.tsx): someone's updates muted or not.
-            "muteUpdates" => {}
+            // Updates (updates.tsx): someone's updates muted or not; a reaction to one (status-viewer.tsx react, the emoji in the
+            // clear as the website sends it, "" taking it back); one of your own deleted.
+            "muteUpdates" | "statusReact" | "removeStatus" => {}
             // Connect (meet-setup.tsx): the languages, interests, area and who can find you, as each is picked.
             "meet" => {}
             // A reminder taken off (reminders.tsx).
@@ -733,6 +734,78 @@ impl Engine {
     }
 
     /// Saves the person's folders or labels, each name sealed for their own devices before it goes (lib/e2e/own.ts sealName).
+    /// Saves a broadcast list (broadcast.tsx): its name sealed for this person's own devices (lib/e2e/own.ts sealBroadcast), the
+    /// people on it in the clear for the server to send to. `list_json` is {id, name, recipients}; the id is "bl_" and a random part.
+    pub async fn set_broadcast(&self, list_json: String) -> Result<(), EngineError> {
+        let list: Value = serde_json::from_str(&list_json).map_err(|_| fail("failed"))?;
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let vault = inner.account_key(true).await.ok_or_else(|| fail("own.locked"))?;
+                let name: String = s(&list, "name").split_whitespace().collect::<Vec<_>>().join(" ");
+                if name.is_empty() {
+                    return Err(fail("broadcast.nameMissing"));
+                }
+                let cipher = inner.own_seal(&vault, &json!(name.chars().take(60).collect::<String>())).ok_or_else(|| fail("failed"))?;
+                let now = inner.server_now();
+                let sealed = json!({
+                    "id": s(&list, "id"),
+                    "name": "",
+                    "nameCipher": cipher,
+                    "recipients": list.get("recipients").cloned().unwrap_or(json!([])),
+                    "createdAt": list.get("createdAt").and_then(|x| x.as_i64()).unwrap_or(now),
+                    "lastAt": list.get("lastAt").and_then(|x| x.as_i64()).unwrap_or(now),
+                });
+                let res = inner.api.commit(&json!({ "type": "broadcastList", "list": sealed }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::MeChanged);
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Deletes a broadcast list (its thread goes with it; what reached each person stays in their chat).
+    pub async fn remove_broadcast(&self, id: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.commit(&json!({ "type": "removeBroadcast", "id": id }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                let _ = inner.store.delete_chat_messages(&id);
+                inner.sync().await;
+                inner.notify(EngineEvent::MeChanged);
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Where a message sent to a broadcast list went (lib/groups.ts broadcastTicks, BroadcastInfoSheet): each person's own copy,
+    /// as JSON [{userId, chatId, messageId, ticks, readAt, deliveredAt}]; a copy not on this device has ticks "".
+    pub fn broadcast_copies(&self, message_id: String) -> String {
+        let Some((raw, opened)) = self.inner.store.message(&message_id) else { return "[]".into() };
+        let m = opened.unwrap_or(raw);
+        let copies = m.pointer("/meta/copies").and_then(|c| c.as_array()).cloned().unwrap_or_default();
+        let out: Vec<Value> = copies
+            .iter()
+            .map(|c| {
+                let copy = self.inner.store.message(s(c, "messageId")).map(|(r, _)| r);
+                let ticks = copy.as_ref().map(|x| s(x, "ticks").to_string()).unwrap_or_default();
+                let at = |k: &str| copy.as_ref().and_then(|x| x.pointer(&format!("/ticksAt/{k}"))).and_then(|x| x.as_i64()).unwrap_or(0);
+                json!({ "userId": s(c, "userId"), "chatId": s(c, "chatId"), "messageId": s(c, "messageId"), "ticks": ticks, "readAt": at("read"), "deliveredAt": at("delivered") })
+            })
+            .collect();
+        Value::Array(out).to_string()
+    }
+
     pub async fn set_own_list(&self, key: String, list: String) -> Result<(), EngineError> {
         if key != "folders" && key != "labels" {
             return Err(fail("sync.notAllowed"));
@@ -820,6 +893,43 @@ impl Engine {
 
     /// Shares an update: words on a colour (`bg`), or a photo or clip (`bytes`, with `mime`) and its caption in `meta_json`
     /// (caption, w, h, thumb, duration). Sealed here under a key of its own, which goes to everyone who may see it.
+    /// A poll sticker's own key pair (status-stickers.tsx newPollKeys): JSON {pub, priv}. The private half goes in the update's
+    /// meta as "pollKey", which post_status sends only to this person's own devices.
+    pub fn new_poll_keys(&self) -> String {
+        let (public, private) = crate::poll::new_keys();
+        json!({ "pub": public, "priv": private }).to_string()
+    }
+
+    /// A vote on someone's poll sticker (status-viewer.tsx vote): sealed to the poll for its poster, and under the update's key for
+    /// this person's other devices. The pick shows here at once.
+    pub async fn status_vote(&self, status_id: String, choice: u32) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let (st, me) = {
+                    let c = inner.copy.read().unwrap();
+                    (c.statuses.iter().find(|x| s(x, "id") == status_id).cloned(), c.me_id())
+                };
+                let st = st.ok_or_else(|| fail("status.gone"))?;
+                let payload = inner.e2e.open_envelope(&status_id, s(&st, "userId"), s(&st, "envelope"), false).await.ok_or_else(|| fail("thread.waiting"))?;
+                let key = payload.pointer("/meta/key").and_then(|k| k.as_str()).ok_or_else(|| fail("thread.waiting"))?.to_string();
+                let content = secret::open_with(&key, s(&st, "cipher")).ok_or_else(|| fail("thread.waiting"))?;
+                let public = content.pointer("/meta/sticker/pub").and_then(|p| p.as_str()).ok_or_else(|| fail("failed"))?.to_string();
+                let cipher = crate::poll::seal_vote(&public, &status_id, &me, choice).ok_or_else(|| fail("failed"))?;
+                let own = crate::poll::seal_own(&key, choice).ok_or_else(|| fail("failed"))?;
+                let _ = inner.store.set("kv", &format!("vote:{status_id}"), &json!(choice));
+                inner.notify(EngineEvent::ChatsChanged);
+                let res = inner.api.commit(&json!({ "type": "statusVote", "statusId": status_id, "userId": me, "at": inner.server_now(), "cipher": cipher, "self": own }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.want_sync();
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     pub async fn post_status(&self, kind: String, text: String, bg: String, bytes: Vec<u8>, mime: String, meta_json: String) -> Result<(), EngineError> {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json, None).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
@@ -1563,7 +1673,9 @@ impl Engine {
             return Err(fail("failed"));
         }
         let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
-        if matches!(kind.as_str(), "product" | "text") && !meta.get("product").map(|p| p.is_object()).unwrap_or(false) {
+        let has = |k: &str| meta.get(k).map(|p| p.is_object()).unwrap_or(false);
+        // A text with meta carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
+        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention")) {
             return Err(fail("failed"));
         }
         let id = self.inner.queue_message_with(&chat_id, &kind, body, meta, reply_to, vec![])?;
@@ -2986,7 +3098,16 @@ impl Inner {
             return Err(fail("session.signInAgain"));
         }
         if self.copy.read().unwrap().chat(chat_id).is_none() {
-            return Err(fail("chats.gone"));
+            if self.broadcast_list(chat_id).is_none() {
+                return Err(fail("chats.gone"));
+            }
+            // A broadcast list sends words, photos and voice messages (lib/groups.ts BROADCAST_KINDS), and nothing that opens once.
+            if !matches!(kind, "text" | "image" | "album" | "voice") {
+                return Err(fail("broadcast.kinds"));
+            }
+            if meta.get("viewOnce").map(sync::truthy).unwrap_or(false) {
+                return Err(fail("broadcast.viewOnce"));
+            }
         }
         let mut meta = meta;
         if kind != "system" {
@@ -3329,9 +3450,14 @@ impl Inner {
     /// The insert as the server takes it: text and details sealed, only the clear parts of meta beside them.
     async fn seal_insert(&self, message: &Value, refresh: bool) -> Result<Value, String> {
         let chat_id = s(message, "chatId");
+        let list = if chat_id.starts_with("bl_") { self.broadcast_list(chat_id) } else { None };
         let (chat, me, sender_keys) = {
             let c = self.copy.read().unwrap();
-            (c.chat(chat_id).cloned().ok_or("chats.gone")?, c.me_id(), c.singles.get("senderKeys").map(sync::truthy).unwrap_or(false))
+            let chat = match &list {
+                Some(_) => json!({}),
+                None => c.chat(chat_id).cloned().ok_or("chats.gone")?,
+            };
+            (chat, c.me_id(), c.singles.get("senderKeys").map(sync::truthy).unwrap_or(false))
         };
         let id = s(message, "id");
         let meta = message.get("meta").and_then(|m| m.as_object()).cloned().unwrap_or_default();
@@ -3366,6 +3492,35 @@ impl Inner {
             }
         }
         let payload = json!({ "v": ENVELOPE_VERSION, "body": message.get("body").cloned().unwrap_or(json!("")), "meta": Value::Object(kept), "media": Value::Object(media) });
+        // A message to a broadcast list (lib/e2e/flow.ts): one envelope for this person's devices and every recipient's, and an id
+        // for each person's copy that this device knows, so it can read the copies back.
+        if let Some(list) = list {
+            let recipients = strs(&list, "recipients");
+            let mut people = vec![me.clone()];
+            people.extend(recipients.iter().cloned());
+            let cipher = self.e2e.seal_for(&payload, &people, false).await.map_err(|e| e.code)?;
+            self.e2e.remember_plain(id, &payload);
+            let mut copy_ids = Map::new();
+            for r in &recipients {
+                let copy = uuid();
+                self.e2e.remember_plain(&copy, &payload);
+                copy_ids.insert(r.clone(), json!(copy));
+            }
+            let mut clear = Map::new();
+            for k in CLEAR_META {
+                if let Some(v) = meta.get(*k) {
+                    clear.insert(k.to_string(), v.clone());
+                }
+            }
+            let mut wire = message.clone();
+            if let Value::Object(m) = &mut wire {
+                m.remove("_upload");
+            }
+            wire["body"] = json!("");
+            wire["meta"] = Value::Object(clear);
+            wire["cipher"] = json!(cipher);
+            return Ok(json!({ "type": "broadcastMessage", "listId": chat_id, "message": wire, "copyIds": Value::Object(copy_ids) }));
+        }
         let members = strs(&chat, "memberIds");
         let alone = members.iter().all(|m| m == &me);
         let kind = s(&chat, "kind");
@@ -3459,6 +3614,8 @@ impl Inner {
             meta["poster"] = json!(format!("/media/{pid}"));
             wire_meta.insert("poster".into(), json!(format!("/media/{pid}")));
         }
+        // A poll sticker's private key (poll.rs) is not part of the content: only the poster's own devices get it, in their entries.
+        let poll_key = meta.as_object_mut().and_then(|m| m.remove("pollKey")).and_then(|v| v.as_str().map(str::to_string)).filter(|_| meta.pointer("/sticker/kind").and_then(|k| k.as_str()) == Some("poll"));
         let key = secret::new_key();
         let content = json!({ "body": body, "bg": bg, "meta": meta, "media": Value::Object(media) });
         let cipher = secret::seal_with(&key, &content).ok_or("e2e.badEnvelope")?;
@@ -3468,10 +3625,27 @@ impl Inner {
         }
         let devices: Vec<crate::e2e::Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
         let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } });
-        let envelope = self.e2e.seal_to_devices(&payload, devices).await.map_err(|e| e.code)?;
-        let id = crate::b64::random_id(16);
-        self.e2e.remember_plain(&id, &payload);
         let me = self.copy.read().unwrap().me_id();
+        let (envelope, kept) = match &poll_key {
+            // lib/e2e/client.ts sealForAudience with `own`: everyone else's entries hold the key, the poster's the key and the poll's.
+            Some(pk) => {
+                let own = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key, "pollKey": pk } });
+                let (mine, others): (Vec<_>, Vec<_>) = devices.into_iter().partition(|d| d.user_id == me);
+                let a: Value = serde_json::from_str(&self.e2e.seal_to_devices(&payload, others).await.map_err(|e| e.code)?).map_err(|_| "e2e.badEnvelope".to_string())?;
+                let b: Value = serde_json::from_str(&self.e2e.seal_to_devices(&own, mine).await.map_err(|e| e.code)?).map_err(|_| "e2e.badEnvelope".to_string())?;
+                let mut c = a.get("c").and_then(|x| x.as_object()).cloned().unwrap_or_default();
+                if let Some(Value::Object(more)) = b.get("c") {
+                    for (k, v) in more {
+                        c.insert(k.clone(), v.clone());
+                    }
+                }
+                let merged = json!({ "v": a.get("v").cloned().unwrap_or(json!(1)), "sd": a.get("sd").cloned().unwrap_or(json!("")), "c": Value::Object(c) });
+                (merged.to_string(), own)
+            }
+            None => (self.e2e.seal_to_devices(&payload, devices).await.map_err(|e| e.code)?, payload.clone()),
+        };
+        let id = crate::b64::random_id(16);
+        self.e2e.remember_plain(&id, &kept);
         let mut wire = json!({ "id": id, "userId": me, "kind": kind, "body": "", "bg": "", "createdAt": self.server_now(), "viewed": true, "cipher": cipher, "envelope": envelope });
         if !wire_meta.is_empty() {
             wire["meta"] = Value::Object(wire_meta);
@@ -3562,6 +3736,11 @@ impl Inner {
     }
 
     /// A list of the person's own with each sealed name opened (lib/e2e/own.ts openName).
+    /// One of this person's broadcast lists, as the account's copy has it.
+    fn broadcast_list(&self, id: &str) -> Option<Value> {
+        self.copy.read().unwrap().singles.get("broadcasts").and_then(|v| v.as_array()).and_then(|a| a.iter().find(|b| s(b, "id") == id).cloned())
+    }
+
     async fn own_list(&self, key: &str) -> Value {
         let list = self.copy.read().unwrap().singles.get(key).and_then(|v| v.as_array()).cloned().unwrap_or_default();
         let sealed = list.iter().any(|x| !s(x, "nameCipher").is_empty());
@@ -3932,6 +4111,13 @@ impl Inner {
                 if view.kind != "text" && view.src.is_empty() {
                     view.src = view.text.clone();
                 }
+                let mut meta = st.get("meta").cloned().filter(|m| m.is_object()).unwrap_or(json!({}));
+                for (k, as_) in [("viewers", "_viewers"), ("reactions", "_reactions"), ("myReaction", "_myReaction")] {
+                    if let Some(v) = st.get(k) {
+                        meta[as_] = v.clone();
+                    }
+                }
+                view.meta = meta.to_string();
                 out.push(view);
                 continue;
             }
@@ -3945,7 +4131,23 @@ impl Inner {
                             let _ = self.store.set("media", mid, rec);
                         }
                     }
-                    let meta = c.get("meta").cloned().unwrap_or(json!({}));
+                    let mut meta = c.get("meta").cloned().unwrap_or(json!({}));
+                    // A poll sticker (lib/e2e/flow.ts openStatus): on the poster's devices each vote opened with the poll's key;
+                    // on anyone else's, their own pick.
+                    if meta.pointer("/sticker/kind").and_then(|k| k.as_str()) == Some("poll") {
+                        let options = meta.pointer("/sticker/options").and_then(|o| o.as_array()).map(|a| a.len()).unwrap_or(0);
+                        if let Some(pk) = payload.as_ref().and_then(|p| p.pointer("/meta/pollKey")).and_then(|x| x.as_str()) {
+                            let tally: Vec<Value> = st.get("votes").and_then(|v| v.as_array()).cloned().unwrap_or_default().iter()
+                                .filter_map(|v| crate::poll::open_vote(pk, &id, s(v, "id"), s(v, "cipher"), options).map(|c| json!({ "id": s(v, "id"), "choice": c, "at": i(v, "at") })))
+                                .collect();
+                            meta["tally"] = Value::Array(tally);
+                        }
+                        let mine = st.get("myVote").and_then(|x| x.as_str()).and_then(|sv| key.as_deref().and_then(|k| crate::poll::open_own(k, sv, options)))
+                            .or_else(|| self.store.get("kv", &format!("vote:{id}")).and_then(|v| v.as_u64()).map(|c| c as usize));
+                        if let Some(c) = mine {
+                            meta["myChoice"] = json!(c);
+                        }
+                    }
                     if view.kind == "text" {
                         view.text = s(&c, "body").to_string();
                     } else if view.src.is_empty() {
@@ -3957,6 +4159,12 @@ impl Inner {
                         view.poster = s(&meta, "poster").to_string();
                     }
                     view.duration_ms = (meta.get("duration").and_then(|d| d.as_f64()).unwrap_or(0.0) * 1000.0) as i64;
+                    // Who has seen it and their reactions (on your own copy), your own reaction (on someone else's), beside its look.
+                    for (k, as_) in [("viewers", "_viewers"), ("reactions", "_reactions"), ("myReaction", "_myReaction")] {
+                        if let Some(v) = st.get(k) {
+                            meta[as_] = v.clone();
+                        }
+                    }
                     // The rest of its look (the face, the words' colour, what's placed on it), as the website's meta.
                     view.meta = meta.to_string();
                 }

@@ -141,7 +141,7 @@ private fun letterOf(name: String): String {
 }
 
 /** matchesQuery: a word of the name, or the handle, starting with what was typed. */
-private fun matches(q: String, name: String, handle: String): Boolean {
+internal fun matches(q: String, name: String, handle: String): Boolean {
     val w = q.trim().lowercase().removePrefix("@")
     if (w.isEmpty()) return true
     return name.lowercase().split(Regex("\\s+")).any { it.startsWith(w) } || name.lowercase().startsWith(w) || handle.lowercase().startsWith(w)
@@ -204,7 +204,7 @@ fun NewChatScreen(nav: Navigator) {
             if (!typing) item(key = "start") {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
                     Triple(Lucide.users, t("chats.menu.newGroup")) { nav.swap(Route.NewGroup) },
-                    Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { openOnWeb(nav, "/new/broadcast") },
+                    Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { nav.swap(Route.NewBroadcast) },
                     Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { openOnWeb(nav, "/chats?plan=1") },
                     Triple(Lucide.scanQrCode, t("chats.new.scanQr")) { QrCodeSheet.open(nav, "scan") },
                     Triple(Lucide.userPlus, t("settings.invite.someone")) { InviteSheet.open() },

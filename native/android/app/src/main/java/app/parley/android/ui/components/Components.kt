@@ -415,9 +415,11 @@ fun Button(
     icon: LineIcon? = null,
     enabled: Boolean = true,
     busy: Boolean = false,
+    iconAfter: Boolean = false,
     onClick: () -> Unit,
 ) {
     val c = P.colors
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed && enabled) 0.96f else 1f, androidx.compose.animation.core.tween(Motion.Base, easing = Motion.Ease), label = "btn")
@@ -449,8 +451,9 @@ fun Button(
     ) {
         if (busy) Spinner(ink, size = 16.dp)
         else {
-            icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = if (small) 15.dp else 17.dp, stroke = 1.9f) }
+            if (!iconAfter) icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = if (small) 15.dp else 17.dp, stroke = 1.9f) }
             Txt(text, P.type.body.copy(fontSize = if (small) 14.sp else 15.sp, lineHeight = 20.sp), color = ink, weight = if (kind == ButtonKind.Destructive) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
+            if (iconAfter) icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = 16.dp, stroke = 1.9f, modifier = Modifier.graphicsLayer { if (rtl) scaleX = -1f }) }
         }
     }
 }

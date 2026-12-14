@@ -59,7 +59,7 @@ import app.parley.android.ui.components.Card
 import app.parley.android.ui.components.Confirm
 import app.parley.android.ui.components.Divider
 import app.parley.android.ui.components.QrPlate
-import app.parley.android.ui.components.SectionLabel
+import app.parley.android.ui.components.GroupTitle
 import app.parley.android.ui.components.Segmented
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Spinner
@@ -154,7 +154,7 @@ internal object FamilyState {
 @Composable
 private fun Intro() {
     Hero(Lucide.shieldHouse, null, t("settings.family.intro.title"), t("settings.family.intro.text"))
-    SectionLabel(t("settings.family.start.group"), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.start.group"), Modifier.fillMaxWidth())
     Group {
         SettingRow(Lucide.shieldUser, t("settings.family.start.supervise")) { codeSheet() }
         SettingRow(Lucide.userRoundPlus, t("settings.family.start.join"), last = true) { joinSheet(null) }
@@ -166,7 +166,7 @@ private fun Intro() {
 @Composable
 private fun StartingRules() {
     val onOff = { v: Boolean -> if (v) t("settings.family.on") else t("settings.family.off") }
-    SectionLabel(t("settings.family.start.rules"), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.start.rules"), Modifier.fillMaxWidth())
     Group {
         SettingRow(Lucide.messageCircle, t("settings.family.teen.messages"), value = t("settings.family.teen.messagesContacts"), chevron = false) {}
         SettingRow(Lucide.users, t("settings.family.teen.groups"), value = t("settings.family.teen.groupsContacts"), chevron = false) {}
@@ -189,8 +189,8 @@ private fun Hero(icon: LineIcon?, person: JSONObject?, title: String, text: Stri
         if (person != null) Avatar(person.optString("name"), person.optInt("hue"), person.optString("photo"), 56.dp)
         else if (icon != null) Box(Modifier.size(48.dp).metal(c, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 24.dp, stroke = 1.7f) }
         Column(Modifier.weight(1f)) {
-            Txt(title, P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold)
-            if (text != null) Txt(text, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+            Txt(title, P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold)
+            if (text != null) Txt(text, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
         }
     }
 }
@@ -215,9 +215,9 @@ private fun SeesList(name: String, approving: Boolean = true) {
         add(t("settings.family.teen.sees.groups")); add(t("settings.family.teen.sees.size")); add(t("settings.family.teen.sees.requests"))
         if (approving) add(t("settings.family.teen.sees.approve"))
     }
-    SectionLabel(t("settings.family.teen.sees.title", "name" to name), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.teen.sees.title", "name" to name), Modifier.fillMaxWidth())
     Group { Lines(Lucide.eye, sees) }
-    SectionLabel(t("settings.family.teen.never.title", "name" to name), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.teen.never.title", "name" to name), Modifier.fillMaxWidth())
     Group { Lines(Lucide.eyeOff, listOf(t("settings.family.teen.never.messages"), t("settings.family.teen.never.who"), t("settings.family.teen.never.groups"))) }
 }
 
@@ -543,7 +543,7 @@ private fun TeenView(link: JSONObject) {
         Triple(Lucide.moonStar, t("settings.family.teen.quiet"), if (quiet != null) quietSpan(quiet) else onOff(false)),
         Triple(Lucide.imageOff, t("settings.family.teen.media"), t("settings.family.teen.mediaValue")),
     )
-    SectionLabel(t("settings.family.teen.setTitle", "name" to name), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.teen.setTitle", "name" to name), Modifier.fillMaxWidth())
     Group {
         set.forEachIndexed { i, (icon, title, value) ->
             SettingRow(icon, title, sub = value, last = i == set.lastIndex, trailing = { Icon(Lucide.lock, P.colors.mutedForeground, size = 16.dp, stroke = 1.9f) }) { held() }
@@ -629,23 +629,23 @@ private fun TeenControls(link: JSONObject) {
         }
     }
     Asks(link)
-    SectionLabel(t("settings.family.parent.reach", "name" to name), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.parent.reach", "name" to name), Modifier.fillMaxWidth())
     Group {
         SettingRow(Lucide.messageCircle, t("settings.family.parent.messages", "name" to name), sub = label(messages, rules.optString("messages"))) { choose(t("settings.family.parent.messages", "name" to name), "messages", messages) }
         SettingRow(Lucide.users, t("settings.family.parent.groups", "name" to name), sub = label(groups, rules.optString("groups")), last = true) { choose(t("settings.family.parent.groups", "name" to name), "groups", groups) }
     }
-    SectionLabel(t("settings.family.parent.use", "name" to name), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.parent.use", "name" to name), Modifier.fillMaxWidth())
     Group {
         ToggleRow(t("settings.family.parent.channels"), on = rules.optBoolean("channels"), icon = Lucide.megaphone) { save(JSONObject().put("channels", it)) }
         ToggleRow(t("settings.family.parent.meet"), on = rules.optBoolean("meet"), icon = Lucide.compass) { save(JSONObject().put("meet", it)) }
         ToggleRow(t("settings.family.parent.accounts"), on = rules.optBoolean("accounts"), icon = Lucide.usersRound, last = true) { save(JSONObject().put("accounts", it)) }
     }
-    SectionLabel(t("settings.family.parent.profileGroup"), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.parent.profileGroup"), Modifier.fillMaxWidth())
     Group {
         SettingRow(Lucide.circleUserRound, t("settings.family.parent.profile"), sub = label(profile, rules.optString("profile"))) { choose(t("settings.family.parent.profile"), "profile", profile) }
         SettingRow(Lucide.imageOff, t("settings.family.parent.media"), chevron = false, last = true, trailing = { Icon(Lucide.lock, P.colors.mutedForeground, size = 16.dp, stroke = 1.9f) }) {}
     }
-    SectionLabel(t("settings.family.parent.quiet"), Modifier.fillMaxWidth())
+    GroupTitle(t("settings.family.parent.quiet"), Modifier.fillMaxWidth())
     Group {
         ToggleRow(t("settings.family.parent.quiet"), sub = quiet?.let { quietSpan(it) }, on = quiet != null, icon = Lucide.moonStar, last = quiet == null) {
             save(JSONObject().put("quiet", if (it) JSONObject().put("from", 22 * 60).put("to", 7 * 60) else JSONObject.NULL))
@@ -718,7 +718,7 @@ private fun Asks(link: JSONObject) {
     }
     AnimatedVisibility(shown.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
         Column {
-            SectionLabel(t("settings.family.parent.waiting"), Modifier.fillMaxWidth())
+            GroupTitle(t("settings.family.parent.waiting"), Modifier.fillMaxWidth())
             Group {
                 shown.forEachIndexed { i, ask ->
                     if (i > 0) Divider()

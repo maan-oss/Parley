@@ -68,7 +68,7 @@ import app.parley.android.ui.components.ButtonKind
 import app.parley.android.ui.components.Card
 import app.parley.android.ui.components.Confirm
 import app.parley.android.ui.components.Divider
-import app.parley.android.ui.components.SectionLabel
+import app.parley.android.ui.components.GroupTitle
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Toasts
@@ -226,7 +226,7 @@ fun BusinessScreen(nav: Navigator) {
                 }
             } else {
                 Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(horizontal = 24.dp, vertical = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Box(Modifier.size(64.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.store, c.metalText, size = 28.dp, stroke = 1.7f) }
+                    app.parley.android.ui.components.EmptyArt(app.parley.android.ui.components.Art.Business, modifier = Modifier.padding(bottom = 4.dp))
                     Txt(t("settings.business.introTitle"), P.type.headline.copy(fontSize = 18.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
                     Txt(t("settings.business.introText"), P.type.body.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center)
                 }
@@ -239,7 +239,7 @@ fun BusinessScreen(nav: Navigator) {
             Column {
                 val notSet = t("settings.business.notSet")
                 val line = { s: String -> s.ifBlank { notSet } }
-                SectionLabel(t("settings.business.profileTitle"), Modifier.fillMaxWidth())
+                GroupTitle(t("settings.business.profileTitle"), Modifier.fillMaxWidth())
                 Card(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) { Column {
                     SettingRow(Lucide.layoutGrid, t("settings.business.category"), sub = categoryName(p.optString("category"))) { categorySheet(p.optString("category")) }
                     SettingRow(Lucide.alignLeft, t("settings.business.description"), sub = line(p.optString("description"))) {
@@ -259,7 +259,7 @@ fun BusinessScreen(nav: Navigator) {
                 } }
                 Txt(t("settings.business.profileNote"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp))
 
-                SectionLabel(t("settings.business.hoursTitle"), Modifier.fillMaxWidth())
+                GroupTitle(t("settings.business.hoursTitle"), Modifier.fillMaxWidth())
                 Group {
                     val h = if (p.isNull("hours")) null else p.optJSONObject("hours")
                     val hl = card?.let { hoursLine(it, System.currentTimeMillis()) }
@@ -267,7 +267,7 @@ fun BusinessScreen(nav: Navigator) {
                     SettingRow(Lucide.clock, t("settings.business.hoursRow"), sub = sub, last = true) { hoursSheet(h) }
                 }
 
-                SectionLabel(t("settings.business.notesTitle"), Modifier.fillMaxWidth())
+                GroupTitle(t("settings.business.notesTitle"), Modifier.fillMaxWidth())
                 Group {
                     val greetingOn = p.optBoolean("greetingOn") && p.optString("greeting").isNotEmpty()
                     val awayOn = p.optBoolean("awayOn") && p.optString("away").isNotEmpty()
@@ -288,7 +288,7 @@ fun BusinessScreen(nav: Navigator) {
                     }
                 }
 
-                SectionLabel(t("settings.business.toolsTitle"), Modifier.fillMaxWidth())
+                GroupTitle(t("settings.business.toolsTitle"), Modifier.fillMaxWidth())
                 Group {
                     val quick = settings.optJSONArray("quickReplies")?.length() ?: 0
                     SettingRow(Lucide.zap, t("settings.business.quickReplies"), value = if (quick > 0) Fmt.number(quick) else null) { quickRepliesSheet() }

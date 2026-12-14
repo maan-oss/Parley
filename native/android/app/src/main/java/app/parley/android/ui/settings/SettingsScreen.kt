@@ -3,7 +3,7 @@ package app.parley.android.ui.settings
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
-import app.parley.android.ui.components.SectionLabel
+import app.parley.android.ui.components.GroupTitle
 import app.parley.android.ui.components.glass
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
@@ -72,7 +72,7 @@ fun SettingsScreen(nav: Navigator) {
     TitledList(t("settings.title"), bottom = TabBarClearance) {
         // Who is signed in, at a glance (settings.tsx): p 20, the picture at 76, the name 18, the about line 14, the handle 13.
         item(key = "me") {
-            Card(Modifier.padding(horizontal = 16.dp)) {
+            Card(Modifier.padding(horizontal = 16.dp)) { Column {
                 Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Account) }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 76.dp)
                     Spacer(Modifier.width(16.dp))
@@ -91,7 +91,9 @@ fun SettingsScreen(nav: Navigator) {
                         contentAlignment = Alignment.Center,
                     ) { Icon(Lucide.qrCode, P.colors.foreground, size = 24.dp, stroke = 1.7f) }
                 }
-            }
+                // Your other accounts on this phone, or adding one, without signing out of this one (accounts.tsx).
+                AccountsCardRow()
+            } }
         }
         // The website's Settings, in its order and words (components/parley/settings.tsx, SettingsHome).
         item(key = "main") {
@@ -138,7 +140,13 @@ fun SettingsScreen(nav: Navigator) {
         item(key = "out") {
             Group {
                 SettingRow(Lucide.logOut, t("settings.home.signOut"), danger = true, last = true) {
-                    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) { scope.launch { repo.signOut() } }
+                    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) {
+                        scope.launch {
+                            repo.signOut()
+                            // With other accounts on this phone, the app goes on in the next one (accounts.tsx signOutHere).
+                            app.parley.android.MainActivity.current?.let { app.parley.android.data.Accounts.afterSignOut(it) }
+                        }
+                    }
                 }
             }
         }
@@ -225,13 +233,13 @@ fun PersonScreen(nav: Navigator, userId: String) {
                     SettingRow(Lucide.image, "Media, links and docs", value = if (shared > 0) shared.toString() else "None") { nav.push(Route.SharedMedia(chat.id)) }
                     SettingRow(Lucide.star, "Starred messages", value = if (starred > 0) starred.toString() else "None", last = true) { nav.push(Route.Starred(chat.id)) }
                 }
-                SectionLabel("Chat settings", Modifier.fillMaxWidth())
+                GroupTitle("Chat settings", Modifier.fillMaxWidth())
                 Group {
                     app.parley.android.ui.settings.ToggleRow("Favourite", null, chat.favorite, icon = Lucide.heart) { on -> repo.scope.launch { try { repo.engine.setFavorite(chat.id, on) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be changed.") } } }
                     app.parley.android.ui.settings.ToggleRow("Mute notifications", null, chat.muted, icon = Lucide.bell) { on -> repo.engine.setChat(chat.id, null, null, on) }
                     SettingRow(Lucide.clock, "Disappearing messages", if (chat.disappearing == "off") "Off" else "Messages go after ${timerLabel(chat.disappearing).lowercase()}", last = true) { nav.push(Route.Timer(chat.id)) }
                 }
-                SectionLabel("Privacy and security", Modifier.fillMaxWidth())
+                GroupTitle("Privacy and security", Modifier.fillMaxWidth())
                 Group {
                     SettingRow(Lucide.lock, "Encryption", "Messages and calls are end-to-end encrypted. Tap to check.") { nav.push(Route.SafetyNumber(userId)) }
                     SettingRow(Lucide.lockKeyhole, if (chat.locked) "Unlock chat" else "Chat lock", if (chat.locked) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }

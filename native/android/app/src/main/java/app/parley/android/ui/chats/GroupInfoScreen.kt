@@ -36,6 +36,7 @@ import app.parley.android.ui.components.Field
 import app.parley.android.ui.components.Overlays
 import app.parley.android.ui.components.PrimaryButton
 import app.parley.android.ui.components.SearchField
+import app.parley.android.ui.components.GroupTitle
 import app.parley.android.ui.components.SectionLabel
 import app.parley.android.ui.components.SheetAction
 import app.parley.android.ui.components.Toasts
@@ -88,7 +89,7 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
             SettingRow(Lucide.pencil, "Name and description") { nav.push(Route.EditGroup(chatId)) }
             SettingRow(Lucide.userPlus, "Add people", last = true) { nav.push(Route.AddMembers(chatId)) }
         }
-        SectionLabel("${info?.members?.size ?: 0} members")
+        GroupTitle("${info?.members?.size ?: 0} members")
         Group {
             info?.members?.forEachIndexed { k, m ->
                 Column {

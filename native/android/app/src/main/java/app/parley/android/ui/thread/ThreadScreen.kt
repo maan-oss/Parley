@@ -151,7 +151,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val preparingAll by repo.preparing.collectAsStateWithLifecycle()
     val preparingHere = preparingAll[chatId] ?: 0
     val context = androidx.compose.ui.platform.LocalContext.current
-    val group = chat?.kind != "direct"
+    // A broadcast list's own thread (broadcast.tsx): what was sent to the list, each person's copy in their own chat.
+    val listMode = app.parley.android.ui.chats.Broadcasts.isList(chatId)
+    val group = !listMode && chat?.kind != "direct"
     // Who can be named with @ here (everyone else in the group), and whether this person may name everyone (admins).
     val groupInfo = remember(chatId, group, chats) { if (group) repo.engine.groupInfo(chatId) else null }
     val groupPeople = remember(groupInfo) { groupInfo?.members?.map { it.person }?.filter { !it.isMe }.orEmpty() }
@@ -189,7 +191,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // A chat with a business: its public card (the greeting, the away note); and whether this account is one (quick replies).
     val meNow by repo.me.collectAsStateWithLifecycle()
     val partnerBusiness = remember(other, meNow, chat?.lastAt) { other?.takeIf { it != meNow?.id }?.let { businessOf(it) } }
-    val iAmBusiness = remember(meNow) { runCatching { org.json.JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
+    val iAmBusiness = remember(meNow) { !listMode && runCatching { org.json.JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
+    val blist by androidx.compose.runtime.produceState<org.json.JSONObject?>(null, meNow, chats) { if (listMode) value = app.parley.android.ui.chats.Broadcasts.of(chatId) }
     val alerts = repo.settings.collectAsStateWithLifecycle().value.optBoolean("securityAlerts", true)
     var keyChanges by remember(chatId) { mutableStateOf(emptyList<Long>()) }
     LaunchedEffect(other, alerts) {
@@ -198,7 +201,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         repo.engine.checkDevices(listOf(other))
         keyChanges = repo.engine.keyNotices(other)
     }
-    val items = remember(messages, keyChanges) { buildItems(messages, keyChanges) }
+    // A message sent to a list shows how far the slowest copy has got (lib/groups.ts broadcastTicks).
+    val shownMessages = remember(messages) { if (listMode) messages.map { if (it.mine) it.copy(ticks = app.parley.android.ui.chats.Broadcasts.ticksOf(it)) else it } else messages }
+    val items = remember(shownMessages, keyChanges) { buildItems(shownMessages, keyChanges) }
     // The messages pinned here now, newest pin first (worked out from the sealed pin messages, as every device does).
     val pins by androidx.compose.runtime.produceState(emptyList<MessageRow>(), messages) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.pinned(chatId) }
@@ -315,7 +320,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             val pinnedNow = pins.any { it.id == m.id }
             app.parley.android.ui.components.Menus.show(
                 app.parley.android.ui.components.MenuSpec(
-                    items = messageItems(m, chat, pinnedNow, group,
+                    items = if (listMode) listItems(m, blist) else messageItems(m, chat, pinnedNow, group,
                         reply = { replyTo = m },
                         edit = { editing = m; replyTo = null },
                         forward = { nav.push(Route.Forward(m.id)) },
@@ -330,7 +335,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         rect = rect,
                         atRight = m.mine,
                         below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
-                        reactions = if (chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
+                        reactions = if (listMode || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
                             val live = latest.value[m.id] ?: m
                             ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji, onMore = { app.parley.android.ui.components.Menus.close(); reactSheet(m.id) }) { e ->
                                 val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
@@ -385,7 +390,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
                             is Item.Waiting -> WaitingCard(item.count)
-                            Item.Lock -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Item.Lock -> if (listMode) Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+                                app.parley.android.ui.chats.BroadcastNote(blist)
+                                if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)
+                            } else Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                                 IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
                                 // A business's greeting, at the top of a new chat with it until the business has written in it.
                                 val pb = partnerBusiness
@@ -476,7 +484,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     editing = editing,
                     onCancelEdit = { editing = null },
                     onEdit = { id, text -> repo.engine.editMessage(id, text); editing = null },
-                    onAttach = {
+                    onAttach = if (listMode) ({ pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }) else ({
                         app.parley.android.ui.components.Overlays.show {
                             app.parley.android.ui.components.ActionSheet(
                                 null,
@@ -493,7 +501,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 ) + (if (iAmBusiness) listOf(app.parley.android.ui.components.SheetAction(t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null }) else emptyList()),
                             ) { app.parley.android.ui.components.Overlays.close() }
                         }
-                    },
+                    }),
                     members = groupPeople,
                     canEveryone = iAmAdmin,
                     partnerBusiness = partnerBusiness,
@@ -517,6 +525,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         }
         if (choosing != null) SelectHeader(choosing!!.size) { choosing = null }
         else if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
+        else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
         else ThreadHeader(nav, chat, typing, group)
         val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
         val callView by app.parley.android.calls.GroupCalls.view.collectAsStateWithLifecycle()
@@ -553,7 +562,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         picked?.let { uri ->
             val done = { picked = null; replyTo = null; scope.launch { list.animateScrollToItem(0) }; Unit }
             val isVideo = remember(uri) { context.contentResolver.getType(uri)?.startsWith("video/") == true }
-            if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
+            if (isVideo && listMode) { LaunchedEffect(uri) { app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds")); picked = null } }
+            else if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
         }
         if (pickedMany.isNotEmpty()) AlbumSend(pickedMany, chatId, replyTo?.id) {
             pickedMany = emptyList(); replyTo = null; scope.launch { list.animateScrollToItem(0) }
@@ -909,7 +919,7 @@ private fun TypingBubble(group: Boolean, name: String?, hue: Int, photo: String)
             Modifier
                 .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(shape).background(c.bubbleIn).padding(horizontal = 14.dp, vertical = 12.dp),
-        ) { app.parley.android.ui.chats.TypingDots(c.mutedForeground) }
+        ) { app.parley.android.ui.chats.TypingDots(c.foreground.copy(alpha = 0.55f)) }
     }
 }
 
@@ -1167,17 +1177,36 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                     else if (partnerBusiness != null) BusinessMark()
                 }
                 // "online" with its dot in the colour of someone being there; "typing…" the same colour; otherwise muted.
-                if (status.isNotEmpty()) Row(Modifier.padding(top = 1.dp).height(17.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val online = !live && !group && chat?.online == true
-                    if (online) {
-                        Box(Modifier.size(6.dp).clip(CircleShape).background(c.live))
-                        Spacer(Modifier.width(6.dp))
-                    }
-                    val style = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = if (live || online) FontWeight.Medium else FontWeight.Normal)
-                    Txt(status, style, color = if (live || online) c.liveInk else c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                    if (live) {
-                        Spacer(Modifier.width(6.dp))
-                        app.parley.android.ui.chats.TypingDots(c.liveInk)
+                // thread.tsx: "typing…" (a recording's mark before it) with the rising dots after; online in the colour of
+                // someone being there, a business's category quiet before it; else the line in grey. Each slides in over the last.
+                val online = !live && chat?.kind == "direct" && chat.online && !chat.blocked && chat.otherId != repo.me.value?.id
+                val key = when { live -> "a:" + activity!!.first; online -> "online"; else -> "status" }
+                if (status.isNotEmpty()) androidx.compose.animation.AnimatedContent(
+                    key to status, Modifier.padding(top = 1.dp).height(17.dp),
+                    transitionSpec = {
+                        if (initialState.first == targetState.first) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                        else (fadeIn(Motion.webSpring) + androidx.compose.animation.slideInVertically(Motion.springOf(0.28f)) { it / 2 }) togetherWith (fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.28f)) { -it / 2 })
+                    },
+                    label = "headLine",
+                ) { (k, words) ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val quiet = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp)
+                        val strong = quiet.copy(fontWeight = FontWeight.Medium)
+                        when {
+                            k.startsWith("a:") -> {
+                                val kind = k.removePrefix("a:")
+                                if (kind != "typing") app.parley.android.ui.chats.ActivityMark(kind)
+                                Txt(words, strong, color = c.liveInk, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                                app.parley.android.ui.chats.TypingDots(c.live)
+                            }
+                            k == "online" -> {
+                                val seen = app.parley.android.data.Fmt.lastSeenText(true, other?.lastSeen)
+                                if (partnerBusiness != null) Txt(app.parley.android.ui.settings.categoryName(partnerBusiness.optString("category")) + " ·", quiet, color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                                Box(Modifier.size(6.dp).clip(CircleShape).background(c.live))
+                                Txt(seen, strong, color = c.liveInk, maxLines = 1)
+                            }
+                            else -> Txt(words, quiet, color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                        }
                     }
                 }
             }
@@ -1569,6 +1598,15 @@ private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCanc
  * thread.tsx messageItems, laid out short as on a phone: Reply, Copy, Forward and Star as small tiles across the top; what this
  * message alone offers (message privately, edit) under them; the rest folded into More; Delete last.
  */
+/** A message in a broadcast list's thread (broadcast.tsx messageItems): copy its words, who it reached, or take it off this list. */
+private fun listItems(m: MessageRow, list: org.json.JSONObject?): List<app.parley.android.ui.components.MenuItem> = buildList {
+    val repo = ParleyApp.instance.repo
+    if (m.ticks == "failed") add(app.parley.android.ui.components.MenuItem("retry", t("thread.send.retry"), Lucide.rotateCw) { repo.retry(m.id) })
+    if (m.kind == "text" && !m.deleted) add(app.parley.android.ui.components.MenuItem("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) })
+    if (!m.deleted && list != null && m.ticks != "failed") add(app.parley.android.ui.components.MenuItem("info", t("thread.msg.info"), Lucide.info) { app.parley.android.ui.chats.Broadcasts.info(m, list) })
+    add(app.parley.android.ui.components.MenuItem("del", t("thread.msg.deleteForMe"), Lucide.trash2, danger = true, divider = isNotEmpty()) { repo.engine.deleteMessage(m.id, false) })
+}
+
 private fun messageItems(
     m: MessageRow,
     chat: uniffi.parley_core.ChatRow?,

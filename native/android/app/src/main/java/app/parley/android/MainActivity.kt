@@ -17,6 +17,17 @@ import app.parley.android.ui.theme.Light
 import app.parley.android.ui.theme.ParleyTheme
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        /** The app's window while it is open (switching accounts starts the app again from it). */
+        var current: MainActivity? = null
+            private set
+    }
+
+    override fun onDestroy() {
+        if (current === this) current = null
+        super.onDestroy()
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         handle(intent)
@@ -58,6 +69,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        current = this
         installSplashScreen()
         super.onCreate(savedInstanceState)
         app.parley.android.data.AppLock.load(this)

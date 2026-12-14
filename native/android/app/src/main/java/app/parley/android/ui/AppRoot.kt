@@ -134,6 +134,8 @@ private fun SignedIn() {
             is Route.Status -> app.parley.android.ui.updates.StatusViewer(nav, route.userId)
             Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)
             Route.NewGroup -> app.parley.android.ui.chats.NewGroupScreen(nav)
+            Route.NewBroadcast -> app.parley.android.ui.chats.NewBroadcastScreen(nav)
+            is Route.BroadcastInfo -> app.parley.android.ui.chats.BroadcastInfoScreen(nav, route.listId)
             is Route.NewPhotoStatus -> app.parley.android.ui.updates.PhotoStatusComposer(nav, android.net.Uri.parse(route.uri))
             is Route.NewVideoStatus -> app.parley.android.ui.updates.VideoStatusComposer(nav, android.net.Uri.parse(route.uri))
         }

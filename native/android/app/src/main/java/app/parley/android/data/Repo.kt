@@ -53,6 +53,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private val startLock = Mutex()
 
     init {
+        // Who is signed in here, kept in the list of accounts on this phone (data/Accounts.kt) as they now show.
+        scope.launch { _me.collect { m -> if (m != null && m.id.isNotEmpty()) runCatching { app.parley.android.data.Accounts.remember(app.parley.android.ParleyApp.instance, m.id, m.name, m.handle, m.hue, m.photo) } } }
         engine.setListener(this)
         scope.launch {
             for (u in chatsDirty) _chats.value = engine.chats()

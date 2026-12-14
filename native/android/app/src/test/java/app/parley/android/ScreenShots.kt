@@ -339,6 +339,66 @@ class ScreenShots {
     }
 
     @Test
+    fun broadcasts() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val friends = listOf(friend("Ana Silva"), friend("Ravi Kumar"), friend("Tom Becker"))
+        for (f in friends) {
+            val chat = runBlocking { repo.engine.openDirect(f.me()!!.id) }
+            repo.engine.sendText(chat, "Hi", null)
+        }
+        waitFor("three chats") {
+            runBlocking { repo.refresh() }
+            repo.engine.chats().count { it.kind == "direct" } >= 3
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithContentDescription("New chat").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("New broadcast list").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Ana Silva").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Hi", substring = true)).performClick()
+        compose.onAllNodesWithText("Ravi Kumar").filterToOne(!androidx.compose.ui.test.hasText("Hi", substring = true)).performClick()
+        compose.mainClock.advanceTimeBy(600)
+        shot("80-broadcast-pick")
+        compose.onNodeWithText("Next").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNode(androidx.compose.ui.test.isFocused()).performTextInput("Sunday dinner")
+        compose.mainClock.advanceTimeBy(300)
+        shot("81-broadcast-name")
+        compose.onNodeWithText("Create broadcast list").performClick()
+        waitFor("the list") { runBlocking { app.parley.android.ui.chats.Broadcasts.all().isNotEmpty() } }
+        val list = runBlocking { app.parley.android.ui.chats.Broadcasts.all().first() }
+        val id = list.optString("id")
+        repo.engine.sendText(id, "Dinner at ours on Sunday, 6pm. Bring a dish if you like!", null)
+        waitFor("the list's message sent") { runBlocking { repo.refresh() }; repo.engine.messages(id, null, 5).any { it.ticks != "sending" && it.ticks != "failed" } }
+        // Each person on the list has it in their own chat with Lena, opened on their phone.
+        val ana = friends[0]
+        waitFor("Ana's copy") {
+            runBlocking { ana.refresh() }
+            ana.chats().any { c -> ana.messages(c.id, null, 10).any { it.body.startsWith("Dinner at ours") } }
+        }
+        compose.mainClock.autoAdvance = false
+        val until = System.currentTimeMillis() + 8_000
+        while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Dinner at ours", substring = true).fetchSemanticsNodes().isEmpty()) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(25)
+        }
+        compose.mainClock.advanceTimeBy(1000)
+        compose.onRoot().captureRoboImage("$shots/82-broadcast-thread.png")
+        compose.mainClock.autoAdvance = true
+        compose.onAllNodesWithText("Sunday dinner").onLast().performClick()
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("Delete broadcast list").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(600)
+        shot("83-broadcast-info")
+        androidx.test.espresso.Espresso.pressBack()
+        androidx.test.espresso.Espresso.pressBack()
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(800)
+        shot("84-broadcast-row")
+    }
+
+    @Test
     fun newGroup() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

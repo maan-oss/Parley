@@ -2,6 +2,7 @@ package app.parley.android.ui.chats
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -78,6 +79,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -186,12 +188,14 @@ fun ChatsScreen(nav: Navigator) {
     var filter by rememberSaveable { mutableStateOf(settings.optString("listFilter", "all").ifEmpty { "all" }) }
     var selection by remember { mutableStateOf<Set<String>?>(null) }
     var swiped by remember { mutableStateOf<String?>(null) }
-    val folders by produceState(emptyList<Folder>(), all) { value = foldersOf(repo.engine.ownList("folders")) }
+    val folders by produceState(emptyList<Folder>(), all) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { foldersOf(repo.engine.ownList("folders")) } }
     // A business's labels (lib/labels.ts): a filter each, and their dots on the rows they are on.
     var labelsTick by remember { mutableStateOf(0) }
     val labels by produceState(emptyList<JSONObject>(), all, me, labelsTick) {
-        value = runCatching { org.json.JSONArray(repo.engine.ownList("labels")) }.getOrNull()?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList()
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { org.json.JSONArray(repo.engine.ownList("labels")) }.getOrNull()?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList() }
     }
+    // Broadcast lists (broadcast-list.tsx): their own section under the chats, names sealed for this person's devices.
+    val broadcastLists by produceState(emptyList<JSONObject>(), all, me) { value = Broadcasts.all() }
     val labelsOf = { chatId: String -> labels.filter { l -> l.optJSONArray("chatIds")?.let { ids -> (0 until ids.length()).any { ids.optString(it) == chatId } } == true } }
     val business = remember(me) { runCatching { JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
     val shortcutIds = remember(all) { stringsOf(repo.engine.single("shortcuts")) }
@@ -379,6 +383,9 @@ fun ChatsScreen(nav: Navigator) {
                     },
                     labels = labelsOf(chat.id),
                 )
+            }
+            if (view == "chats" && activeFilter == "all" && broadcastLists.isNotEmpty()) item(key = "broadcasts", contentType = "broadcasts") {
+                BroadcastSection(broadcastLists, if (searching) query else "", nav)
             }
             if (view == "chats" && activeFilter == "favorites" && !searching && chats.isNotEmpty()) item(key = "fav-edit", contentType = "button") {
                 Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp), contentAlignment = Alignment.Center) {
@@ -797,7 +804,16 @@ private fun ChatRowView(
                 }
                 Spacer(Modifier.height(2.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.weight(1f)) { RowLine(chat, meId, meName, now, typers, call, safety, selfChat) }
+                    // chat-list.tsx: "typing" and the last message slide over each other (up 6, fading), the old one leaving upward.
+                    val lineKey = if (safety) "safety" else activityLine(typers, chat.kind == "direct", list = true)?.first ?: "preview"
+                    androidx.compose.animation.AnimatedContent(
+                        lineKey, Modifier.weight(1f),
+                        transitionSpec = {
+                            (fadeIn(androidx.compose.animation.core.tween(100)) + androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(100)) { (6 * density.density).toInt() }) togetherWith
+                                (fadeOut(androidx.compose.animation.core.tween(100)) + androidx.compose.animation.slideOutVertically(androidx.compose.animation.core.tween(100)) { -(6 * density.density).toInt() })
+                        },
+                        contentAlignment = Alignment.CenterStart, label = "rowLine",
+                    ) { _ -> RowLine(chat, meId, meName, now, typers, call, safety, selfChat) }
                     if (chat.pinned) Icon(Lucide.pin, c.mutedForeground, size = 14.dp, stroke = 1.8f, filled = true, modifier = Modifier.graphicsLayer { rotationZ = 45f })
                     if (chat.mentioned && !safety) Box(Modifier.size(21.dp).clip(CircleShape).background(if (isMuted) c.mutedForeground else c.badge), contentAlignment = Alignment.Center) {
                         Txt("@", P.type.caption.copy(fontSize = 12.sp), color = if (isMuted) c.background else c.badgeText, weight = FontWeight.Bold)
@@ -842,7 +858,7 @@ private fun RowLine(chat: ChatRow, meId: String, meName: String, now: Long, type
     val activity = activityLine(typers, chat.kind == "direct", list = true)
     if (activity != null) {
         return Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TypingDots(c.live)
+            ActivityMark(activity.first)
             Txt(activity.second, style, color = c.freshInk, weight = FontWeight.Medium, maxLines = 1)
         }
     }
@@ -900,14 +916,43 @@ fun Ticks(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp,
 }
 
 /** activity.tsx TypingDots: three dots of 5 that rise in turn, 160 ms apart. */
+/**
+ * activity.tsx TypingDots: three dots that rise in turn (globals.css typing-dot): each lifts 3.5 and brightens from 35% to
+ * full over a 1.05 s beat, 160 ms after the one before, on cubic-bezier(0.45, 0, 0.55, 1). `color` is the dots' own ink
+ * (the green of someone being there, or the foreground at 55%).
+ */
 @Composable
 fun TypingDots(color: Color) {
-    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "dots")
-    Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+    val beat = androidx.compose.animation.core.rememberInfiniteTransition(label = "dots")
+    val time by beat.animateFloat(0f, 1050f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(1050, easing = androidx.compose.animation.core.LinearEasing)), label = "beat")
+    val ease = androidx.compose.animation.core.CubicBezierEasing(0.45f, 0f, 0.55f, 1f)
+    val reduce = app.parley.android.ui.theme.LocalReduceMotion.current
+    Row(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
         repeat(3) { d ->
-            val y by t.animateFloat(0f, 0f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.keyframes { durationMillis = 1200; 0f at 0; -3f at 240 + d * 160; 0f at 560 + d * 160 }), label = "d$d")
-            Box(Modifier.size(5.dp).graphicsLayer { translationY = y * density }.clip(CircleShape).background(color))
+            Box(
+                Modifier.size(5.dp).graphicsLayer {
+                    if (reduce) { alpha = 0.7f; return@graphicsLayer }
+                    // Where this dot is in its beat (0..1), its 160 ms delay taken off; 0..0.45 rising, 0.45..1 falling.
+                    val p = (((time - d * 160f) % 1050f) + 1050f) % 1050f / 1050f
+                    val k = if (p < 0.45f) ease.transform(p / 0.45f) else 1f - ease.transform((p - 0.45f) / 0.55f)
+                    translationY = -3.5f * k * density
+                    alpha = 0.35f + 0.65f * k
+                }.clip(CircleShape).background(color),
+            )
         }
+    }
+}
+
+/** activity.tsx ActivityMark: the rising dots for typing; a small microphone (or camera, for a video message) that breathes. */
+@Composable
+fun ActivityMark(kind: String) {
+    val c = P.colors
+    if (kind == "typing") return TypingDots(c.live)
+    val breathe = androidx.compose.animation.core.rememberInfiniteTransition(label = "rec")
+    val k by breathe.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600, easing = androidx.compose.animation.core.FastOutSlowInEasing), androidx.compose.animation.core.RepeatMode.Reverse), label = "k")
+    val reduce = app.parley.android.ui.theme.LocalReduceMotion.current
+    Box(Modifier.graphicsLayer { if (!reduce) { alpha = 0.45f + 0.55f * k; val sc = 0.92f + 0.13f * k; scaleX = sc; scaleY = sc } }, contentAlignment = Alignment.Center) {
+        if (kind == "recordingVideo") Icon(app.parley.android.ui.icons.Glyphs.video, c.fresh, size = 14.dp, stroke = 2.3f) else Icon(Lucide.mic, c.fresh, size = 13.dp, stroke = 2.4f)
     }
 }
 
@@ -1261,7 +1306,7 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
         val c = P.colors
         val scope = rememberCoroutineScope()
         val labels by produceState<List<JSONObject>?>(null) {
-            value = runCatching { org.json.JSONArray(repo.engine.ownList("labels")) }.getOrNull()?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList()
+            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { org.json.JSONArray(repo.engine.ownList("labels")) }.getOrNull()?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList() }
         }
         val has = { l: JSONObject -> l.optJSONArray("chatIds")?.let { ids -> (0 until ids.length()).any { ids.optString(it) == chatId } } == true }
         var picked by remember(labels) { mutableStateOf(labels.orEmpty().filter(has).map { it.optString("id") }.toSet()) }

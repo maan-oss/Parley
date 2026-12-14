@@ -7,6 +7,7 @@ pub mod e2e;
 pub mod engine;
 pub mod media;
 pub mod model;
+pub mod poll;
 pub mod pq;
 pub mod secret;
 pub mod sender_keys;

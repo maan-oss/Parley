@@ -65,6 +65,8 @@ sealed interface Route {
     data class Status(val userId: String) : Route { override val key = "status:$userId" }
     data object NewTextStatus : Route { override val key = "new-text-status" }
     data object NewGroup : Route { override val key = "new-group" }
+    data object NewBroadcast : Route { override val key = "new-broadcast" }
+    data class BroadcastInfo(val listId: String) : Route { override val key = "broadcast-info:$listId" }
     data class Starred(val chatId: String?) : Route { override val key = "starred:${chatId ?: "all"}" }
     data class MessageInfo(val chatId: String, val messageId: String) : Route { override val key = "info:$messageId" }
     data object LockedChats : Route { override val key = "locked-chats" }

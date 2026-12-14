@@ -23,7 +23,8 @@ class ParleyApp : Application() {
         // The website's words, in the language the account was last shown in (English until it says otherwise).
         app.parley.android.data.Words.init(this, getSharedPreferences("words", MODE_PRIVATE).getString("lang", "en") ?: "en")
         // The engine opens its database and keeps the account's copy; the screens read from it at once.
-        val engine = Engine(filesDir.absolutePath, System.getProperty("parley.server") ?: BuildConfig.SERVER)
+        // Each account on this phone keeps its own folder (data/Accounts.kt); the one in use opens.
+        val engine = Engine(app.parley.android.data.Accounts.dir(this), System.getProperty("parley.server") ?: BuildConfig.SERVER)
         repo = Repo(engine, CoroutineScope(SupervisorJob() + Dispatchers.Default))
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
