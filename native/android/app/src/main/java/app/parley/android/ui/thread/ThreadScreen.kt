@@ -278,7 +278,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
         }
         viewing?.let { src ->
-            if (src.startsWith("video:")) {
+            if (src.startsWith("once:")) {
+                val parts = src.split(":", limit = 3)
+                OnceViewer(parts[1], parts[2] == "video") { viewing = null }
+            } else if (src.startsWith("video:")) {
                 val parts = src.split(":", limit = 3)
                 VideoViewer(parts[1], parts[2]) { viewing = null }
             } else PhotoViewer(src) { viewing = null }
@@ -918,7 +921,7 @@ private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) 
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("message", m.body))
                     onDismiss()
                 }
-                if (!m.deleted && !m.waiting && m.kind !in setOf("system", "call", "poll", "event")) MenuRow("Forward", Lucide.forward, onClick = onForward)
+                if (!m.deleted && !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "poll", "event")) MenuRow("Forward", Lucide.forward, onClick = onForward)
                 if (m.mine && m.kind == "text" && !m.deleted && System.currentTimeMillis() - m.createdAt < 15 * 60_000) MenuRow("Edit", Lucide.pencil, onClick = onEdit)
                 MenuRow(if (m.starred) "Unstar" else "Star", Lucide.star, onClick = onStar)
                 MenuRow("Delete for me", Lucide.trash, danger = true) { onDelete(false) }

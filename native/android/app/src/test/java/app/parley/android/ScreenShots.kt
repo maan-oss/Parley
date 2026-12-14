@@ -462,6 +462,41 @@ class ScreenShots {
     }
 
     @Test
+    fun viewOnce() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val bmp = android.graphics.Bitmap.createBitmap(600, 800, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(240, 120, 60))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(40, 30, 90) }
+            drawCircle(300f, 400f, 180f, p)
+        }
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        ravi.sendText(chat, "Don't show anyone", null)
+        val once = ravi.sendMedia(chat, "image", out.toByteArray(), "image/jpeg", """{"w":600,"h":800,"viewOnce":true}""", "", null)
+        waitFor("the view once photo") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).any { it.id == once && it.viewOnce && !it.waiting }
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitForIdle()
+        shot("35-view-once")
+        compose.onAllNodesWithText("Photo").onLast().performClick()
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("View once photo").fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(800)
+        compose.waitForIdle()
+        shot("36-view-once-open")
+        compose.onNodeWithContentDescription("Close").performClick()
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("Opened").fetchSemanticsNodes().isNotEmpty() }
+        shot("37-view-once-opened")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

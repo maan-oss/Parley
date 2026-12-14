@@ -162,6 +162,15 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
         true
     }
 
+    /** Sends a photo that opens once: no thumbnail or caption travels with it, so nothing of it shows until it is opened. */
+    suspend fun sendPhotoOnce(context: android.content.Context, chatId: String, uri: android.net.Uri): Boolean = withContext(Dispatchers.Default) {
+        val p = Photos.prepare(context, uri) ?: return@withContext false
+        val meta = org.json.JSONObject().put("w", p.width).put("h", p.height).put("viewOnce", true)
+        try { engine.sendMedia(chatId, "image", p.bytes, p.mime, meta.toString(), "", null) } catch (e: EngineException) { return@withContext false }
+        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        true
+    }
+
     /** How far each sending message's files have gone up, 0 to 1, by message id. */
     val uploads = MutableStateFlow<Map<String, Float>>(emptyMap())
 
@@ -169,11 +178,11 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
     val preparing = MutableStateFlow<Map<String, Int>>(emptyMap())
 
     /** Starts a video on its way and returns at once; the work goes on if the chat is closed. */
-    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?) {
+    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false) {
         val appContext = context.applicationContext
         preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 0) + 1))
         scope.launch {
-            val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo) } finally {
+            val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo, once) } finally {
                 preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
             }
             if (!ok) app.parley.android.ui.components.Toasts.show("That video couldn't be sent. Try another one.")
@@ -182,13 +191,14 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
 
     /** Sends a video picked from the phone: made smaller on the phone when it is larger than a chat needs, then sealed and sent
      * in parts. */
-    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?): Boolean {
+    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false): Boolean {
         val v = Videos.prepare(context, uri) ?: return false
         return withContext(Dispatchers.IO) {
             val meta = org.json.JSONObject().put("duration", v.durationS).put("w", v.width).put("h", v.height)
-            if (v.thumb.isNotEmpty()) meta.put("thumb", v.thumb)
+            // A view once video goes without its still frame or thumbnail: nothing of it shows before it is opened.
+            if (once) meta.put("viewOnce", true) else if (v.thumb.isNotEmpty()) meta.put("thumb", v.thumb)
             try {
-                engine.sendFile(chatId, "video", v.file.absolutePath, "video/mp4", meta.toString(), caption, replyTo, v.poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg")
+                engine.sendFile(chatId, "video", v.file.absolutePath, "video/mp4", meta.toString(), if (once) "" else caption, if (once) null else replyTo, if (once) null else v.poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg")
                 v.file.delete()
                 versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
                 true

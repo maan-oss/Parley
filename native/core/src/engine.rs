@@ -369,6 +369,34 @@ impl Engine {
         self.rt.spawn(async move { inner.edit(&message_id, &body).await });
     }
 
+    /// Opens a view once photo or video, the one time: the server records the open (and tells the sender), serves the file
+    /// once, and it is opened here in memory only. The key is forgotten afterwards. Fails with "media.viewOnceOpened" when it
+    /// has been opened already (on any device).
+    pub async fn open_view_once(&self, message_id: String) -> Result<Vec<u8>, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.call("openViewOnceMessage", json!([message_id])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                let src = res.get("src").and_then(|x| x.as_str()).or_else(|| res.get("data").and_then(|d| d.get("src")).and_then(|x| x.as_str())).unwrap_or_default().to_string();
+                let Some(id) = src.strip_prefix("/media/").map(|x| x.to_string()) else { return Err(fail("media.viewOnceGone")) };
+                let _ = inner.store.set("onceOpened", &message_id, &json!(true));
+                let bytes = inner.api.get_bytes(&src).await.map_err(api_err)?;
+                let record = inner.store.get("media", &id).ok_or_else(|| fail("media.badKey"))?;
+                let plain = crate::media::open_file(&record, &bytes).ok_or_else(|| fail("media.badKey"))?;
+                let _ = inner.store.delete("media", &id);
+                if let Some((raw, _)) = inner.store.message(&message_id) {
+                    inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+                }
+                inner.want_sync();
+                Ok(plain)
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Sends a file of any kind (a voice message, a video, a document): sealed here with a key of its own, put on the server, then
     /// the message. `meta_json` is the message's details (duration, wave, w, h, name, size...); its `src` is filled in here.
     pub fn send_media(&self, chat_id: String, kind: String, bytes: Vec<u8>, mime: String, meta_json: String, caption: String, reply_to: Option<String>) -> Result<String, EngineError> {
@@ -2820,7 +2848,16 @@ impl Inner {
             }
         }
         let meta = m.get("meta").cloned().unwrap_or(json!({}));
-        let media = crate::media::refs_of(s(m, "kind"), &meta, self.e2e.plain_for(s(m, "id")).as_ref());
+        // A view once file is fetched only when it is opened (the server serves it that one time): never listed to draw.
+        let raw_meta = raw.get("meta").cloned().unwrap_or(json!({}));
+        let view_once = meta.get("viewOnce").map(sync::truthy).unwrap_or(false) || raw_meta.get("viewOnce").map(sync::truthy).unwrap_or(false);
+        let opened_by: Vec<String> = [&meta, &raw_meta]
+            .iter()
+            .flat_map(|x| x.get("openedBy").and_then(|v| v.as_array()).cloned().unwrap_or_default())
+            .filter_map(|v| v.as_str().map(|s| s.to_string()))
+            .collect();
+        let once_opened = view_once && if s(m, "senderId") == me { !opened_by.is_empty() } else { opened_by.iter().any(|u| u == me) || self.store.get("onceOpened", s(m, "id")).is_some() };
+        let media = if view_once { Vec::new() } else { crate::media::refs_of(s(m, "kind"), &meta, self.e2e.plain_for(s(m, "id")).as_ref()) };
         let reply = m.get("replyToId").and_then(|x| x.as_str()).filter(|x| !x.is_empty()).map(|rid| {
             let quoted = self.store.message(rid);
             let (text, kind, from) = match &quoted {
@@ -2852,6 +2889,8 @@ impl Inner {
             reactions,
             media,
             meta_json: meta.to_string(),
+            view_once,
+            once_opened,
         }
     }
 

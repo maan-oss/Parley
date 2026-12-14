@@ -107,6 +107,10 @@ pub struct MessageRow {
     pub media: Vec<MediaRef>,
     /// The rest of the message's details as JSON, for kinds the screens draw specially (poll, location, contact, event).
     pub meta_json: String,
+    /// A photo or video that opens once (its file is never listed in `media`, so nothing loads it by itself).
+    pub view_once: bool,
+    /// For a view once message: opened by this person (theirs to open), or by the other person (one this person sent).
+    pub once_opened: bool,
 }
 
 #[derive(uniffi::Record, Clone, Debug)]

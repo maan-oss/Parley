@@ -1,5 +1,12 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.border
+import app.parley.android.data.code
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.sp
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.animation.core.Animatable
@@ -135,6 +142,7 @@ fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
     var preview by remember(uri) { mutableStateOf<Bitmap?>(null) }
     var caption by remember { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
+    var once by remember { mutableStateOf(false) }
     LaunchedEffect(uri) { preview = withContext(Dispatchers.Default) { Photos.prepare(context, uri)?.bitmap } }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         preview?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) } ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
@@ -142,24 +150,13 @@ fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
             Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
         }
         Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(12.dp), verticalAlignment = Alignment.Bottom) {
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.14f)).padding(horizontal = 18.dp, vertical = 13.dp)) {
-                if (caption.isEmpty()) Txt("Add a caption", P.type.body, color = Color.White.copy(alpha = 0.6f))
-                BasicTextField(
-                    caption,
-                    { caption = it },
-                    textStyle = P.type.body.copy(color = Color.White),
-                    cursorBrush = SolidColor(Color.White),
-                    maxLines = 4,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            OnceCaption(caption, { caption = it }, once, { once = !once }, Modifier.weight(1f))
             Spacer(Modifier.width(10.dp))
             Box(
                 Modifier.size(48.dp).clip(CircleShape).background(Color.White).press(enabled = !sending && preview != null, haptic = true) {
                     sending = true
                     scope.launch {
-                        repo.sendPhoto(context, chatId, uri, caption.trim(), replyTo)
+                        if (once) repo.sendPhotoOnce(context, chatId, uri) else repo.sendPhoto(context, chatId, uri, caption.trim(), replyTo)
                         onDone()
                     }
                 },
@@ -169,4 +166,114 @@ fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
             }
         }
     }
+}
+
+/**
+ * The caption box of a photo or video about to go, with the view once switch at its end (a "1" in a circle, as WhatsApp has it).
+ * With view once on there is no caption: nothing of the file shows before it is opened.
+ */
+@Composable
+fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(start = 18.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f).padding(vertical = 6.dp)) {
+            if (once) Txt("Opens once. No caption.", P.type.body, color = Color.White.copy(alpha = 0.6f), maxLines = 1)
+            else {
+                if (caption.isEmpty()) Txt("Add a caption", P.type.body, color = Color.White.copy(alpha = 0.6f))
+                BasicTextField(
+                    caption,
+                    onCaption,
+                    textStyle = P.type.body.copy(color = Color.White),
+                    cursorBrush = SolidColor(Color.White),
+                    maxLines = 4,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        Box(
+            Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(if (once) Color.White else Color.Transparent)
+                .then(if (once) Modifier else Modifier.border(1.6.dp, Color.White.copy(alpha = 0.85f), CircleShape))
+                .semantics { contentDescription = if (once) "View once on" else "View once off"; role = androidx.compose.ui.semantics.Role.Switch }
+                .press(haptic = true, onClick = onToggle),
+            contentAlignment = Alignment.Center,
+        ) { OnceMark(if (once) Color.Black else Color.White, 15.sp) }
+    }
+}
+
+/** The "1" that marks view once. */
+@Composable
+fun OnceMark(color: Color, size: androidx.compose.ui.unit.TextUnit) {
+    Txt("1", P.type.headline.copy(fontSize = size, lineHeight = size), color = color, weight = androidx.compose.ui.text.font.FontWeight.Bold)
+}
+
+/**
+ * A view once photo or video, opened its one time: fetched and opened in memory (a video goes through a file that is deleted on
+ * close), with screenshots and screen recording blocked while it shows.
+ */
+@Composable
+fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val repo = ParleyApp.instance.repo
+    var bmp by remember { mutableStateOf<Bitmap?>(null) }
+    var file by remember { mutableStateOf<java.io.File?>(null) }
+    DisposableEffect(Unit) {
+        val window = (context as? android.app.Activity)?.window
+        window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        onDispose {
+            window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+            file?.delete()
+        }
+    }
+    LaunchedEffect(messageId) {
+        val bytes = try { repo.engine.openViewOnce(messageId) } catch (e: uniffi.parley_core.EngineException) {
+            app.parley.android.ui.components.Toasts.show(if (e.code() == "media.viewOnceOpened") "This has been opened already." else "This couldn't be opened. Check your connection.")
+            onClose()
+            return@LaunchedEffect
+        }
+        if (video) {
+            file = withContext(Dispatchers.IO) {
+                java.io.File(context.cacheDir, "once").apply { mkdirs() }.let { dir -> java.io.File(dir, "$messageId.mp4").apply { writeBytes(bytes) } }
+            }
+        } else {
+            bmp = withContext(Dispatchers.Default) {
+                val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
+                var sample = 1
+                while (maxOf(o.outWidth, o.outHeight) / sample > 4096) sample *= 2
+                android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+            }
+        }
+    }
+    Box(Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) { detectTapGestures { } }) {
+        val f = file
+        when {
+            bmp != null -> Image(bmp!!.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            f != null -> OncePlayer(f)
+            else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
+        }
+        Row(Modifier.statusBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose).semantics { contentDescription = "Close" }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
+            }
+            Spacer(Modifier.width(12.dp))
+            Txt(if (video) "View once video" else "View once photo", P.type.headline, color = Color.White)
+        }
+    }
+}
+
+@Composable
+private fun OncePlayer(f: java.io.File) {
+    val context = LocalContext.current
+    val player = remember { androidx.media3.exoplayer.ExoPlayer.Builder(context).build() }
+    DisposableEffect(Unit) { onDispose { player.release() } }
+    LaunchedEffect(f) {
+        player.setMediaItem(androidx.media3.common.MediaItem.fromUri(Uri.fromFile(f)))
+        player.prepare()
+        player.playWhenReady = true
+    }
+    androidx.media3.ui.compose.PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
 }

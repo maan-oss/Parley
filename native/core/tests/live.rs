@@ -309,3 +309,24 @@ fn disappearing_timer_natively() {
     rt.block_on(a.set_chat_timer(chat.clone(), "off".into())).expect("timer off");
     wait_for(&rt, "timer off", || a.chats().iter().any(|c| c.id == chat && c.disappearing == "off"));
 }
+
+#[test]
+fn view_once_between_native_devices() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let photo: Vec<u8> = (0..40_000u32).map(|n| (n % 251) as u8).collect();
+    let sent = a.send_media(chat.clone(), "image".into(), photo.clone(), "image/jpeg".into(), r#"{"w":400,"h":300,"viewOnce":true}"#.into(), String::new(), None).unwrap();
+    wait_for(&rt, "sent", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks != "sending" && m.ticks != "failed"));
+    wait_for(&rt, "Ben has it, closed", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.view_once && !m.waiting && m.media.is_empty() && !m.once_opened));
+    let opened = rt.block_on(b.open_view_once(sent.clone())).expect("opens once");
+    assert_eq!(opened, photo);
+    assert!(b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.once_opened));
+    let again = rt.block_on(b.open_view_once(sent.clone()));
+    assert!(again.is_err(), "a second open is refused");
+    wait_for(&rt, "Ana sees it opened", || {
+        rt.block_on(a.refresh());
+        a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.view_once && m.once_opened)
+    });
+}

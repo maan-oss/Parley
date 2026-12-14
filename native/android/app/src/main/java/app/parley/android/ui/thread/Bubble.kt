@@ -118,6 +118,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
         when {
             m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
+            m.viewOnce -> ViewOnceBlock(m, fg, meta, time, if (mine) m.ticks else null, onOpenMedia)
             isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isDoc -> DocumentBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isPoll -> PollBlock(m, fg, meta, time, if (mine) m.ticks else null)
@@ -567,5 +568,37 @@ private fun marks(body: String, find: String): androidx.compose.ui.text.Annotate
             addStyle(androidx.compose.ui.text.SpanStyle(background = Color(0x80FFD54F)), at, at + needle.length)
             at = body.indexOf(needle, at + needle.length, ignoreCase = true)
         }
+    }
+}
+
+/**
+ * A view once photo or video: never drawn in the chat. The one it was sent to taps it to open it, once; after that, and on the
+ * sender's side once it has been opened, it says Opened.
+ */
+@Composable
+private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?, onOpenMedia: (String) -> Unit) {
+    val video = m.kind == "video"
+    val what = if (video) "Video" else "Photo"
+    val canOpen = !m.mine && !m.onceOpened
+    Row(
+        Modifier
+            .then(if (canOpen) Modifier.press(scaleTo = 0.97f) { onOpenMedia("once:${m.id}:${if (video) "video" else "image"}") } else Modifier)
+            .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val ring = if (m.onceOpened) meta else fg
+        Box(
+            Modifier.size(26.dp).clip(CircleShape).then(if (m.onceOpened) Modifier.border(1.4.dp, ring.copy(alpha = 0.7f), CircleShape) else Modifier.background(ring)),
+            contentAlignment = Alignment.Center,
+        ) { OnceMark(if (m.onceOpened) ring else if (m.mine) P.colors.bubbleOut else P.colors.bubbleIn, 12.sp) }
+        Spacer(Modifier.width(8.dp))
+        Txt(
+            if (m.onceOpened) "Opened" else what,
+            P.type.callout,
+            color = if (m.onceOpened) meta else fg,
+            weight = if (m.onceOpened) null else FontWeight.SemiBold,
+        )
+        Spacer(Modifier.width(12.dp))
+        MetaRow(time, meta, ticks, false)
     }
 }

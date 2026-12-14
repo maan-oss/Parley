@@ -103,6 +103,7 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
     var info by remember(uri) { mutableStateOf<app.parley.android.data.Videos.Info?>(null) }
     var failed by remember { mutableStateOf(false) }
     var caption by remember { mutableStateOf("") }
+    var once by remember { mutableStateOf(false) }
     LaunchedEffect(uri) {
         info = withContext(Dispatchers.IO) { app.parley.android.data.Videos.info(context, uri) }
         if (info == null) failed = true
@@ -133,22 +134,11 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(12.dp),
             verticalAlignment = Alignment.Bottom,
         ) {
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp)) {
-                if (caption.isEmpty()) app.parley.android.ui.components.Txt("Add a caption", app.parley.android.ui.theme.P.type.body, color = Color.White.copy(alpha = 0.6f))
-                androidx.compose.foundation.text.BasicTextField(
-                    caption,
-                    { caption = it },
-                    textStyle = app.parley.android.ui.theme.P.type.body.copy(color = Color.White),
-                    cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
-                    maxLines = 4,
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            OnceCaption(caption, { caption = it }, once, { once = !once }, Modifier.weight(1f))
             androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
             Box(
                 Modifier.size(48.dp).clip(CircleShape).background(Color.White).press(enabled = info != null, haptic = true) {
-                    repo.startVideo(context, chatId, uri, caption.trim(), replyTo)
+                    repo.startVideo(context, chatId, uri, caption.trim(), replyTo, once)
                     onDone()
                 },
                 contentAlignment = Alignment.Center,
