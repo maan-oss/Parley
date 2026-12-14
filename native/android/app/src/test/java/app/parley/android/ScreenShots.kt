@@ -175,6 +175,18 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Emoji and stickers").performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("04c-emoji")
+        // The chat on a theme (a picture) with its sent bubbles in a colour of their own.
+        androidx.test.espresso.Espresso.pressBack()
+        repo.changeSettings(org.json.JSONObject().put("wallpaperDefault", "misty-pines").put("bubbleDefault", "plain@#0a84ff"))
+        waitFor("the theme saved") { repo.settings.value.optString("wallpaperDefault") == "misty-pines" }
+        compose.mainClock.advanceTimeBy(2500)
+        pumpUntil("the picture") { java.io.File(ParleyApp.instance.filesDir, "wallpapers/misty-pines.webp").exists() }
+        if (compose.onAllNodesWithText("Perfect. See you there").fetchSemanticsNodes().size < 2) compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
+        // Read and drawn off the main thread, in real time.
+        Thread.sleep(2500)
+        compose.mainClock.advanceTimeBy(1500)
+        shot("04d-theme")
+        repo.changeSettings(org.json.JSONObject().put("wallpaperDefault", "default").put("bubbleDefault", "plain"))
     }
 
     @Test
@@ -758,6 +770,13 @@ class ScreenShots {
             compose.onAllNodes(androidx.compose.ui.test.hasClickAction() and androidx.compose.ui.test.hasText(row)).onFirst().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             compose.mainClock.advanceTimeBy(1500)
             shot(name)
+            if (row == "Appearance") {
+                compose.onAllNodesWithText("Chat theme").onFirst().performClick()
+                compose.mainClock.advanceTimeBy(1500)
+                shot("11e2-themes")
+                app.parley.android.ui.components.Sheets.close()
+                compose.mainClock.advanceTimeBy(800)
+            }
             compose.onAllNodesWithContentDescription("Back").onLast().performClick()
             compose.mainClock.advanceTimeBy(1200)
         }

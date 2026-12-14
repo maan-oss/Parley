@@ -619,7 +619,7 @@ impl Engine {
             "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" | "schedule" | "reschedule" | "unschedule" => {}
             "chat" => {
                 // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
-                let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked"].contains(&k.as_str()))).unwrap_or(false);
+                let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked", "wallpaper", "bubble"].contains(&k.as_str()))).unwrap_or(false);
                 if !ok {
                     return Err(fail("sync.notAllowed"));
                 }
@@ -1051,6 +1051,37 @@ impl Engine {
     pub async fn set_photo(&self, bytes: Vec<u8>, mime: String) -> Result<(), EngineError> {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.set_picture("photo", bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
+    /// One of the website's chat-theme pictures (public/wallpapers): its WebP, as the server serves it to anyone.
+    pub async fn wallpaper_file(&self, name: String) -> Result<Vec<u8>, EngineError> {
+        if !name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') || name.is_empty() {
+            return Err(fail("failed"));
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { inner.api.get_bytes(&format!("/wallpapers/{name}.webp")).await.map_err(net_code) })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+            .map_err(|c: String| fail(&c))
+    }
+
+    /// A photo of the person's own for a chat's background (pickers.tsx saveAdjusted): uploaded as it is, as the website's
+    /// uploadBlob does, under a new id, which is returned. Its id goes into the settings' wallpaperPhotos.
+    pub async fn upload_wallpaper(&self, jpeg: Vec<u8>) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mid = crate::b64::random_id(16);
+                let res = inner.api.put_media_as(&mid, jpeg, "image/jpeg").await.map_err(net_code)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(code);
+                }
+                Ok(mid)
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+            .map_err(|c: String| fail(&c))
     }
 
     /// Everything the account holds, as the website's Download your data builds it (app/api/export/route.ts): a ZIP.

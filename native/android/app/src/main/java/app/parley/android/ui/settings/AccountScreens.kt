@@ -833,25 +833,23 @@ fun AppearanceScreen(nav: Navigator) {
             listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
             if (theme == "schedule") "auto" else theme, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         ) { set(JSONObject().put("theme", it)) }
+        // One card under the choice, always there: the chat theme stays put, pure black joins it for Dark and Automatic, and
+        // Automatic's schedule, then its hours, join at the card's foot.
         Group {
-            ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moon, last = theme == "light") { set(JSONObject().put("darkBlack", it)) }
-            if (theme != "light") ToggleRow(
+            val auto = theme == "auto" || theme == "schedule"
+            SettingRow(Lucide.wallpaper, t("settings.chats.theme"), app.parley.android.ui.thread.Wallpapers.name(s.optString("wallpaperDefault", "default")), last = theme == "light") {
+                app.parley.android.ui.thread.Wallpapers.open()
+            }
+            if (theme != "light") ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moonStar, last = !auto) { set(JSONObject().put("darkBlack", it)) }
+            if (auto) ToggleRow(
                 t("settings.appearance.schedule"),
                 if (theme == "schedule") t("settings.appearance.scheduleSub", "from" to clockOf(hours.optInt("from")), "to" to clockOf(hours.optInt("to"))) else t("settings.appearance.scheduleOff"),
-                theme == "schedule", icon = Lucide.clock, last = theme != "schedule",
+                theme == "schedule", icon = Lucide.clock3, last = theme != "schedule",
             ) { on -> set(if (on) JSONObject().put("theme", "schedule").put("darkHours", hours) else JSONObject().put("theme", "auto")) }
             if (theme == "schedule") {
                 for ((k, label) in listOf("from" to t("settings.appearance.darkFrom"), "to" to t("settings.appearance.darkTo"))) {
-                    val m = hours.optInt(k)
-                    SettingRow(Lucide.clock, label, value = clockOf(m), chevron = false, last = k == "to") {
-                        app.parley.android.ui.components.Sheets.show(label) { _ ->
-                            val day = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, m / 60); set(java.util.Calendar.MINUTE, m % 60) }.timeInMillis
-                            app.parley.android.ui.calls.TimeWheels(day) { at ->
-                                val c = java.util.Calendar.getInstance().apply { timeInMillis = at }
-                                val v = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE)
-                                if (v != hours.optInt(if (k == "from") "to" else "from")) set(JSONObject().put("darkHours", JSONObject(hours.toString()).put(k, v)))
-                            }
-                        }
+                    TimeRow(label, hours.optInt(k), last = k == "to") { v ->
+                        if (v != hours.optInt(if (k == "from") "to" else "from")) set(JSONObject().put("darkHours", JSONObject(hours.toString()).put(k, v)))
                     }
                 }
             }
@@ -860,9 +858,8 @@ fun AppearanceScreen(nav: Navigator) {
         val scale = s.optDouble("textScale", 1.0)
         app.parley.android.ui.components.Segmented(
             listOf("1" to t("settings.a11y.sizeDefault"), "1.12" to t("settings.a11y.sizeLarger"), "1.25" to t("settings.a11y.sizeLargest")),
-            if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(start = 16.dp, end = 16.dp),
+            if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         ) { set(JSONObject().put("textScale", it.toDouble())) }
-        Txt(t("settings.a11y.textNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 24.dp))
         app.parley.android.ui.components.GroupTitle(t("settings.a11y.motion"))
         Group {
             ToggleRow(t("settings.a11y.reduceMotion"), on = s.optBoolean("reduceMotion"), icon = Lucide.zap) { set(JSONObject().put("reduceMotion", it)) }
@@ -874,6 +871,33 @@ fun AppearanceScreen(nav: Navigator) {
             val info = app.parley.android.data.languageInfo(lang)
             SettingRow(Lucide.globe, t("common.language"), info.native, last = true) { pickLanguage() }
         }
+    }
+}
+
+/** settings.tsx TimeRow: a time of day in a row of its own, 56 high, its time in a small field that opens the wheels. */
+@Composable
+private fun TimeRow(label: String, minutes: Int, last: Boolean, onChange: (Int) -> Unit) {
+    val c = P.colors
+    val rule = c.foreground.copy(alpha = 0.07f)
+    val clock = app.parley.android.data.Fmt.clock(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, minutes / 60); set(java.util.Calendar.MINUTE, minutes % 60) }.timeInMillis)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 1.dp.toPx()) })
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Txt(label, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
+        Box(
+            Modifier.height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.1f), RoundedCornerShape(12.dp)).press(scaleTo = 0.96f) {
+                app.parley.android.ui.components.Sheets.show(label) { _ ->
+                    val day = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, minutes / 60); set(java.util.Calendar.MINUTE, minutes % 60) }.timeInMillis
+                    app.parley.android.ui.calls.TimeWheels(day) { at ->
+                        val k = java.util.Calendar.getInstance().apply { timeInMillis = at }
+                        onChange(k.get(java.util.Calendar.HOUR_OF_DAY) * 60 + k.get(java.util.Calendar.MINUTE))
+                    }
+                }
+            }.padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) { Txt(clock, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)) }
     }
 }
 

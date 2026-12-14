@@ -265,10 +265,15 @@ impl Api {
 
     /// Puts a sealed file on the server (app/media/[id], PUT): up to 12 MB in one request.
     pub async fn put_media(&self, id: &str, bytes: Vec<u8>) -> Result<Value, ApiError> {
+        self.put_media_as(id, bytes, "application/octet-stream").await
+    }
+
+    /// A file sent as it is, with its own type (a picture the server keeps unsealed, as the website's uploadBlob does).
+    pub async fn put_media_as(&self, id: &str, bytes: Vec<u8>, mime: &str) -> Result<Value, ApiError> {
         let res = self
             .stream_http
             .put(self.url(&format!("/media/{id}")))
-            .header("Content-Type", "application/octet-stream")
+            .header("Content-Type", mime)
             .body(bytes)
             .timeout(std::time::Duration::from_secs(120))
             .send()

@@ -283,7 +283,17 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     LaunchedEffect(away) { if (!away) below = 0 }
     LaunchedEffect(newest) { if (away && messages.lastOrNull()?.mine == false) below += 1 }
 
+    // The chat's theme (thread.tsx): its background over the paper, and its sent bubbles in their colour (bubbleColourStyle) or
+    // in the theme's tint ("Match theme", bubbleAccentStyle).
+    val themeSettings by repo.settings.collectAsStateWithLifecycle()
+    val wallId = Wallpapers.chatWallpaper(chat?.rawJson, themeSettings)
+    val bubbleChoice = Wallpapers.chatBubble(chat?.rawJson, themeSettings)
+    val photoHue by androidx.compose.runtime.produceState<Int?>(null, wallId, bubbleChoice) { value = if (bubbleChoice == "auto") Wallpapers.photoHue(wallId) else null }
+    val basePalette = P.colors
+    val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue) }
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides themed) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
+        Wallpapers.Layer(wallId)
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
         val bubbleMax = (maxWidth - 24.dp) * 0.84f
         val density = androidx.compose.ui.platform.LocalDensity.current
@@ -514,6 +524,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 VideoViewer(parts[1], parts[2]) { viewing = null }
             } else PhotoViewer(src) { viewing = null }
         }
+    }
     }
 }
 
