@@ -95,6 +95,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
     val isPoll = m.kind == "poll" && !m.deleted && !m.waiting
     val isLocation = m.kind == "location" && !m.deleted && !m.waiting
     val isContact = m.kind == "contact" && !m.deleted && !m.waiting
+    val isEvent = m.kind == "event" && !m.deleted && !m.waiting
     Column(
         modifier
             .widthIn(max = maxWidth)
@@ -126,6 +127,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             isPoll -> PollBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isLocation -> LocationBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isContact -> ContactBlock(m, fg, meta, time, if (mine) m.ticks else null)
+            isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
             else -> {
                 val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
                 if (body.isNotEmpty() || !hasMedia) {
@@ -617,5 +619,53 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
         )
         Spacer(Modifier.width(12.dp))
         MetaRow(time, meta, ticks, false)
+    }
+}
+
+/** An event: its name, when and where, how many are going, and Going / Maybe / Can't go (sealed answers, taken back by tapping again). */
+@Composable
+private fun EventBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+    val repo = ParleyApp.instance.repo
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val version by repo.version(m.chatId).collectAsState(0L)
+    var e by remember(m.id) { mutableStateOf(repo.engine.event(m.id)) }
+    LaunchedEffect(version, m.metaJson) { e = repo.engine.event(m.id) }
+    val ev = e ?: return Notice(Lucide.calendarClock, "Event", meta, time)
+    val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault())
+    Column(Modifier.widthIn(min = 250.dp).padding(6.dp)) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).padding(12.dp), verticalAlignment = Alignment.Top) {
+            Column(Modifier.size(44.dp).clip(RoundedCornerShape(11.dp)).background(fg.copy(alpha = 0.10f)), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Txt(java.text.SimpleDateFormat("MMM", java.util.Locale.getDefault()).format(java.util.Date(ev.startsAt)).uppercase(), P.type.caption, color = meta)
+                Txt(java.text.SimpleDateFormat("d", java.util.Locale.getDefault()).format(java.util.Date(ev.startsAt)), P.type.headline, color = fg)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Txt(ev.title, P.type.callout, color = fg, weight = FontWeight.SemiBold, maxLines = 3)
+                val whenText = day.format(java.util.Date(ev.startsAt)) + ", " + When.clock(ev.startsAt) + if (ev.endsAt > 0) " to " + When.clock(ev.endsAt) else ""
+                Txt(whenText, P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
+                if (ev.place.isNotBlank()) Txt(ev.place, P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta, maxLines = 2)
+                if (ev.details.isNotBlank()) Txt(ev.details, P.type.caption.copy(fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.85f), maxLines = 4, modifier = Modifier.padding(top = 4.dp))
+                val counts = listOfNotNull(
+                    if (ev.going.isNotEmpty()) "${ev.going.size} going" else null,
+                    if (ev.maybe.isNotEmpty()) "${ev.maybe.size} maybe" else null,
+                ).joinToString(", ")
+                if (counts.isNotEmpty()) Txt(counts, P.type.caption, color = fg, modifier = Modifier.padding(top = 4.dp))
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf("yes" to "Going", "maybe" to "Maybe", "no" to "Can't go").forEach { (value, label) ->
+                val on = ev.mine == value
+                Box(
+                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(if (on) fg else fg.copy(alpha = 0.07f)).press {
+                        scope.launch {
+                            try { repo.engine.rsvp(m.id, if (on) null else value) } catch (x: Exception) { app.parley.android.ui.components.Toasts.show("Your answer couldn't be sent.") }
+                            e = repo.engine.event(m.id)
+                        }
+                    }.padding(vertical = 9.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Txt(label, P.type.footnote, color = if (on) (if (m.mine) P.colors.bubbleOut else P.colors.bubbleIn) else fg, weight = FontWeight.Medium) }
+            }
+        }
+        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }
 }

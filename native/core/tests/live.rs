@@ -468,3 +468,27 @@ fn channels_natively() {
     let overview = rt.block_on(b.call_action("channelOverview".into(), "[]".into())).unwrap();
     assert!(overview.contains("Harbour Walks"), "{overview}");
 }
+
+#[test]
+fn events_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let start = 1_900_000_000_000i64;
+    let sent = a.send_event(chat.clone(), "Harbour picnic".into(), start, start + 3 * 3_600_000, "Lady Macquarie's Chair".into(), "Bring a rug".into()).unwrap();
+    wait_for(&rt, "Ben has it", || b.event(sent.clone()).map(|e| e.title == "Harbour picnic").unwrap_or(false));
+    let e = b.event(sent.clone()).unwrap();
+    assert_eq!((e.starts_at, e.ends_at, e.place.as_str(), e.details.as_str()), (start, start + 3 * 3_600_000, "Lady Macquarie's Chair", "Bring a rug"));
+    rt.block_on(b.rsvp(sent.clone(), Some("yes".into()))).expect("going");
+    rt.block_on(a.rsvp(sent.clone(), Some("maybe".into()))).expect("maybe");
+    wait_for(&rt, "Ana sees both answers", || {
+        rt.block_on(a.refresh());
+        a.event(sent.clone()).map(|e| e.going == vec![idb.clone()] && e.maybe == vec![ida.clone()] && e.mine == "maybe").unwrap_or(false)
+    });
+    rt.block_on(b.rsvp(sent.clone(), None)).expect("taken back");
+    wait_for(&rt, "the answer goes", || {
+        rt.block_on(a.refresh());
+        a.event(sent.clone()).map(|e| e.going.is_empty()).unwrap_or(false)
+    });
+}

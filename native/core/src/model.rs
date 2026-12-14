@@ -258,3 +258,19 @@ pub struct GroupInfo {
     pub i_am_admin: bool,
     pub encrypted: bool,
 }
+
+/// An event in a chat, opened: what and when, and who answered what (each answer sealed with the event's key).
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct EventView {
+    pub title: String,
+    pub starts_at: i64,
+    /// 0 when it has no end time.
+    pub ends_at: i64,
+    pub place: String,
+    pub details: String,
+    pub going: Vec<String>,
+    pub maybe: Vec<String>,
+    pub not_going: Vec<String>,
+    /// This person's answer: "yes", "maybe", "no" or "".
+    pub mine: String,
+}

@@ -65,6 +65,7 @@ private fun SignedIn() {
             is Route.Thread -> ThreadScreen(nav, route.chatId)
             is Route.Starred -> app.parley.android.ui.thread.StarredScreen(nav, route.chatId)
             Route.LockedChats -> app.parley.android.ui.chats.LockedChatsScreen(nav)
+            is Route.NewEvent -> app.parley.android.ui.thread.EventComposer(nav, route.chatId)
             is Route.Channel -> app.parley.android.ui.updates.ChannelScreen(nav, route.id)
             Route.ChannelsDirectory -> app.parley.android.ui.updates.ChannelsDirectoryScreen(nav)
             Route.NewChannel -> app.parley.android.ui.updates.NewChannelScreen(nav)

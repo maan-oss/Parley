@@ -270,6 +270,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
                                 },
                                 app.parley.android.ui.components.SheetAction("Poll", Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) },
+                                app.parley.android.ui.components.SheetAction("Event", Lucide.calendarClock) { nav.push(Route.NewEvent(chatId)) },
                             ),
                         ) { app.parley.android.ui.components.Overlays.close() }
                     }

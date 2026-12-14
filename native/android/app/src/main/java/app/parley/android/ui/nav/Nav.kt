@@ -50,6 +50,7 @@ sealed interface Route {
     data object Account : Route { override val key = "account" }
     data class Forward(val messageId: String) : Route { override val key = "forward:$messageId" }
     data class NewPoll(val chatId: String) : Route { override val key = "new-poll:$chatId" }
+    data class NewEvent(val chatId: String) : Route { override val key = "new-event:$chatId" }
     data class GroupInfo(val chatId: String) : Route { override val key = "group-info:$chatId" }
     data class EditGroup(val chatId: String) : Route { override val key = "edit-group:$chatId" }
     data class AddMembers(val chatId: String) : Route { override val key = "add-members:$chatId" }

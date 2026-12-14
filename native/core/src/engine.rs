@@ -769,6 +769,97 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    /// Makes an event in a chat (lib/e2e/event.ts): its name, start (and end), place and details sealed in the message under a key
+    /// of its own, which each answer is sealed with too.
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_event(&self, chat_id: String, title: String, starts_at: i64, ends_at: i64, place: String, details: String) -> Result<String, EngineError> {
+        let title = title.trim().chars().take(120).collect::<String>();
+        if title.is_empty() || starts_at <= 0 {
+            return Err(fail("thread.event.needTitle"));
+        }
+        let mut meta = json!({ "title": title, "startsAt": starts_at, "key": secret::new_key() });
+        if ends_at > starts_at {
+            meta["eventEnds"] = json!(ends_at);
+        }
+        if !place.trim().is_empty() {
+            meta["place"] = json!(place.trim().chars().take(200).collect::<String>());
+        }
+        if !details.trim().is_empty() {
+            meta["details"] = json!(details.trim().chars().take(1000).collect::<String>());
+        }
+        let id = self.inner.queue_message_with(&chat_id, "event", String::new(), meta, None, vec![])?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// An event opened: its details, and everyone's answers counted from the sealed ones (or plain ones from before sealing).
+    pub fn event(&self, message_id: String) -> Option<EventView> {
+        let (raw, opened) = self.inner.store.message(&message_id)?;
+        let m = opened.unwrap_or(raw.clone());
+        let meta = m.get("meta")?;
+        let key = s(meta, "key").to_string();
+        let me = self.inner.copy.read().unwrap().me_id();
+        let mut answers: HashMap<String, String> = HashMap::new();
+        if let Some(Value::Object(plain)) = raw.get("meta").and_then(|x| x.get("rsvps")).or_else(|| meta.get("rsvps")) {
+            for (who, c) in plain {
+                if let Some(c) = c.as_str() {
+                    answers.insert(who.clone(), c.to_string());
+                }
+            }
+        }
+        if let Some(Value::Object(sealed)) = raw.get("meta").and_then(|x| x.get("answers")).or_else(|| meta.get("answers")) {
+            for (who, cipher) in sealed {
+                let Some(open) = cipher.as_str().filter(|_| !key.is_empty()).and_then(|c| secret::open_with(&key, c)) else { continue };
+                match open.get("choice").and_then(|c| c.as_str()) {
+                    Some(c) if ["yes", "maybe", "no"].contains(&c) => {
+                        answers.insert(who.clone(), c.to_string());
+                    }
+                    _ => {
+                        answers.remove(who);
+                    }
+                }
+            }
+        }
+        let pick = |want: &str| answers.iter().filter(|(_, c)| c.as_str() == want).map(|(w, _)| w.clone()).collect::<Vec<_>>();
+        Some(EventView {
+            title: s(meta, "title").to_string(),
+            starts_at: i(meta, "startsAt"),
+            ends_at: i(meta, "eventEnds"),
+            place: s(meta, "place").to_string(),
+            details: s(meta, "details").to_string(),
+            going: pick("yes"),
+            maybe: pick("maybe"),
+            not_going: pick("no"),
+            mine: answers.get(&me).cloned().unwrap_or_default(),
+        })
+    }
+
+    /// Answers an event: "yes", "maybe" or "no", sealed with the event's key; None takes the answer back.
+    pub async fn rsvp(&self, message_id: String, choice: Option<String>) -> Result<(), EngineError> {
+        if let Some(c) = &choice {
+            if !["yes", "maybe", "no"].contains(&c.as_str()) {
+                return Err(fail("failed"));
+            }
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let (raw, opened) = inner.store.message(&message_id).ok_or_else(|| fail("chats.gone"))?;
+                let key = opened.unwrap_or(raw).get("meta").map(|m| s(m, "key").to_string()).filter(|k| !k.is_empty()).ok_or_else(|| fail("message.notEvent"))?;
+                let cipher = secret::seal_with(&key, &json!({ "choice": choice })).ok_or_else(|| fail("e2e.badKeys"))?;
+                let me = inner.copy.read().unwrap().me_id();
+                let res = inner.api.commit(&json!({ "type": "rsvp", "messageId": message_id, "userId": me, "cipher": cipher }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Sends a message with no file of its own: a place ("location", meta {place, lat, lng}), a person ("contact", meta
     /// {contactId}) or one of Parley's stickers ("sticker", meta {sticker}). Its details are sealed like any message's.
     pub fn send_kind(&self, chat_id: String, kind: String, body: String, meta_json: String, reply_to: Option<String>) -> Result<String, EngineError> {

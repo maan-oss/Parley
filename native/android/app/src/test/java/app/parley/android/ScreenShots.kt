@@ -621,6 +621,25 @@ class ScreenShots {
     }
 
     @Test
+    fun events() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val start = java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, 5); set(java.util.Calendar.HOUR_OF_DAY, 12); set(java.util.Calendar.MINUTE, 30) }.timeInMillis
+        val ev = ravi.sendEvent(chat, "Harbour picnic", start, start + 3 * 3_600_000L, "Lady Macquarie's Chair", "Bring a rug and something to share")
+        waitFor("the event") { runBlocking { repo.refresh() }; repo.engine.event(ev)?.title == "Harbour picnic" }
+        runBlocking { ravi.rsvp(ev, "yes") }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Going").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Going").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("2 going").fetchSemanticsNodes().isNotEmpty() }
+        shot("46-event")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
