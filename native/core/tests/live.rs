@@ -536,3 +536,25 @@ fn group_call_mesh_natively() {
     wait_for(&rt, "Ana hears Ben left", || seen_a.0.lock().unwrap().iter().any(|j| (j.contains("\"left\"") && j.contains(&idb)) || (j.contains("\"ended\"") && j.contains(&call))));
     rt.block_on(a.leave_group_call(call.clone())).unwrap();
 }
+
+#[test]
+fn block_clear_and_remove_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (_b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    a.send_text(chat.clone(), "one".into(), None).unwrap();
+    wait_for(&rt, "sent", || a.messages(chat.clone(), None, 20).iter().any(|m| m.body == "one" && m.ticks != "sending"));
+    rt.block_on(a.block(idb.clone(), true)).expect("block");
+    assert_eq!(a.blocked(), vec![idb.clone()]);
+    rt.block_on(a.block(idb.clone(), false)).expect("unblock");
+    assert!(a.blocked().is_empty());
+    rt.block_on(a.chat_op(chat.clone(), "clear".into())).expect("clear");
+    assert!(a.messages(chat.clone(), None, 20).is_empty());
+    rt.block_on(a.chat_op(chat.clone(), "report".into())).expect("report");
+    rt.block_on(a.chat_op(chat.clone(), "remove".into())).expect("remove");
+    wait_for(&rt, "chat gone", || {
+        rt.block_on(a.refresh());
+        !a.chats().iter().any(|c| c.id == chat)
+    });
+}

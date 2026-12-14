@@ -323,6 +323,58 @@ impl Engine {
         self.rt.spawn(async move { inner.load_older(&chat_id).await }).await.unwrap_or(false)
     }
 
+    /// Something done to a whole chat on this person's side: "clear" (its messages go), "remove" (the chat goes from the list) or
+    /// "report" (sent to Parley for review; a one-to-one chat's last messages go with it, as on the website).
+    pub async fn chat_op(&self, chat_id: String, kind: String) -> Result<(), EngineError> {
+        if !["clear", "remove", "report"].contains(&kind.as_str()) {
+            return Err(fail("failed"));
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut op = json!({ "type": kind, "chatId": chat_id });
+                if kind == "report" {
+                    op["at"] = json!(inner.server_now());
+                }
+                let res = inner.api.commit(&op, &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                if kind == "clear" || kind == "remove" {
+                    let _ = inner.store.delete_chat_messages(&chat_id);
+                    inner.notify(EngineEvent::MessagesChanged { chat_id: chat_id.clone() });
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Blocks someone (or unblocks them): they can't message or call this person, and each other's updates leave.
+    pub async fn block(&self, user_id: String, value: bool) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.commit(&json!({ "type": "block", "userId": user_id, "value": value }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// The people this person has blocked.
+    pub fn blocked(&self) -> Vec<String> {
+        let copy = self.inner.copy.read().unwrap();
+        copy.singles.get("blocked").and_then(|b| b.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect()).unwrap_or_default()
+    }
+
     /// This person's disappearing-messages timer for a chat: "off", "24h", "7d" or "90d". New messages and the ones already
     /// there go once they are older than it (starred ones stay), on this person's side, as on the website.
     pub async fn set_chat_timer(&self, chat_id: String, timer: String) -> Result<(), EngineError> {
@@ -1625,7 +1677,11 @@ impl Inner {
                         out.push(v);
                     }
                 }
-                out.extend(by_id.into_values());
+                // With ids, the list is exactly those: anything held that isn't among them has gone (a removed chat, an
+                // expired update). Without, nothing was left out of the order above.
+                if ids.is_none() {
+                    out.extend(by_id.into_values());
+                }
                 *list = out;
                 true
             }
