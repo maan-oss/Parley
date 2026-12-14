@@ -298,7 +298,7 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
 
 /** The step dots at the top of creating an account: the current one long, the rest small. */
 @Composable
-private fun StepDots(at: Int, count: Int) {
+internal fun StepDots(at: Int, count: Int) {
     val c = P.colors
     Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
         for (k in 0 until count) {

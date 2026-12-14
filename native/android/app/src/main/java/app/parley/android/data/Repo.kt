@@ -328,6 +328,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         try { org.json.JSONObject(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
     }
 
+    /** The same, for a function whose answer is a list rather than a result (meetPeople). Null when it couldn't be asked. */
+    suspend fun actionList(name: String, argsJson: String): org.json.JSONArray? = withContext(Dispatchers.IO) {
+        try { org.json.JSONArray(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
+    }
+
     /** Votes in a poll (all the choices at once; none takes the vote back). */
     fun vote(messageId: String, choices: List<Int>) {
         scope.launch {

@@ -622,6 +622,8 @@ impl Engine {
             "chatPrivacy" | "joinApproval" | "groupPermissions" | "slowMode" | "removeContact" | "memberTag" | "chatTone" => {}
             // Updates (updates.tsx): someone's updates muted or not.
             "muteUpdates" => {}
+            // Connect (meet-setup.tsx): the languages, interests, area and who can find you, as each is picked.
+            "meet" => {}
             "chat" => {
                 // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
                 let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked", "wallpaper", "bubble", "tone", "vibrate", "mediaDownload"].contains(&k.as_str()))).unwrap_or(false);
@@ -933,7 +935,16 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 52] = [
+        const ALLOWED: [&str; 60] = [
+            // Connect (people.tsx, meet-editors.tsx): suggestions, requests, and the place looked up by name or by the phone's spot.
+            "meetPeople",
+            "meetRequests",
+            "askToTalk",
+            "answerAsk",
+            "notNowPerson",
+            "takeBackAsk",
+            "findPlace",
+            "placeAtSpot",
             // Updates: the channels one may post an update to, and the updates booked for later (status-schedule.tsx).
             "postingChannels",
             "listScheduledStatuses",

@@ -764,6 +764,39 @@ class ScreenShots {
     }
 
     @Test
+    fun connect() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Connect").performClick()
+        compose.waitForIdle()
+        shot("09-connect")
+        compose.onNodeWithText("Set up Connect").performClick()
+        compose.waitForIdle()
+        shot("09b-connect-languages")
+        compose.onNodeWithText("Hindi").performClick()
+        compose.onNodeWithText("Next").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        shot("09c-connect-interests")
+        compose.onNodeWithText("Next").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        shot("09d-connect-area")
+        compose.onNodeWithText("Next").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        shot("09e-connect-who")
+        compose.onNodeWithText("Done").performClick()
+        waitFor("the suggestions") { compose.onAllNodesWithText("Nearby").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        shot("09f-connect-for-you")
+        compose.onNodeWithText("Requests").performClick()
+        compose.waitForIdle()
+        shot("09g-connect-requests")
+    }
+
+    @Test
     fun tabsAndDark() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Leo Park", "leo" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
