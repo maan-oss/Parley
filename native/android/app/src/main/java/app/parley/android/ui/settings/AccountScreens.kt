@@ -945,17 +945,88 @@ fun SafetyScreen(nav: Navigator) {
 fun AppearanceScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val s by repo.settings.collectAsStateWithLifecycle()
-    SettingsPage(nav, "Appearance") {
-        SectionLabel("Theme")
-        app.parley.android.ui.components.Segmented(listOf("light" to "Light", "dark" to "Dark", "auto" to "Automatic"), s.optString("theme", "light").let { if (it == "schedule") "auto" else it }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-            repo.changeSettings(JSONObject().put("theme", it))
+    val set = { patch: JSONObject -> repo.changeSettings(patch) }
+    val theme = s.optString("theme", "light")
+    val hours = s.optJSONObject("darkHours") ?: JSONObject().put("from", 21 * 60).put("to", 7 * 60)
+    val clockOf = { m: Int -> app.parley.android.data.Fmt.clock(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, m / 60); set(java.util.Calendar.MINUTE, m % 60) }.timeInMillis) }
+    // settings.tsx AppearanceSection: the theme, pure black and a dark schedule, text size, motion and contrast, haptics, language.
+    SettingsPage(nav, t("settings.section.appearance")) {
+        SectionLabel(t("settings.appearance.theme"))
+        app.parley.android.ui.components.Segmented(
+            listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
+            if (theme == "schedule") "auto" else theme, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        ) { set(JSONObject().put("theme", it)) }
+        Group {
+            ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moon, last = theme == "light") { set(JSONObject().put("darkBlack", it)) }
+            if (theme != "light") ToggleRow(
+                t("settings.appearance.schedule"),
+                if (theme == "schedule") t("settings.appearance.scheduleSub", "from" to clockOf(hours.optInt("from")), "to" to clockOf(hours.optInt("to"))) else t("settings.appearance.scheduleOff"),
+                theme == "schedule", icon = Lucide.clock, last = theme != "schedule",
+            ) { on -> set(if (on) JSONObject().put("theme", "schedule").put("darkHours", hours) else JSONObject().put("theme", "auto")) }
+            if (theme == "schedule") {
+                for ((k, label) in listOf("from" to t("settings.appearance.darkFrom"), "to" to t("settings.appearance.darkTo"))) {
+                    val m = hours.optInt(k)
+                    SettingRow(Lucide.clock, label, value = clockOf(m), chevron = false, last = k == "to") {
+                        app.parley.android.ui.components.Sheets.show(label) { _ ->
+                            val day = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, m / 60); set(java.util.Calendar.MINUTE, m % 60) }.timeInMillis
+                            app.parley.android.ui.calls.TimeWheels(day) { at ->
+                                val c = java.util.Calendar.getInstance().apply { timeInMillis = at }
+                                val v = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE)
+                                if (v != hours.optInt(if (k == "from") "to" else "from")) set(JSONObject().put("darkHours", JSONObject(hours.toString()).put(k, v)))
+                            }
+                        }
+                    }
+                }
+            }
         }
-        SectionLabel("Text size")
+        SectionLabel(t("settings.a11y.textSize"))
         val scale = s.optDouble("textScale", 1.0)
-        app.parley.android.ui.components.Segmented(listOf("1" to "Default", "1.12" to "Larger", "1.25" to "Largest"), if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-            repo.changeSettings(JSONObject().put("textScale", it.toDouble()))
+        app.parley.android.ui.components.Segmented(
+            listOf("1" to t("settings.a11y.sizeDefault"), "1.12" to t("settings.a11y.sizeLarger"), "1.25" to t("settings.a11y.sizeLargest")),
+            if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(start = 16.dp, end = 16.dp),
+        ) { set(JSONObject().put("textScale", it.toDouble())) }
+        Txt(t("settings.a11y.textNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 24.dp))
+        SectionLabel(t("settings.a11y.motion"))
+        Group {
+            ToggleRow(t("settings.a11y.reduceMotion"), on = s.optBoolean("reduceMotion"), icon = Lucide.zap) { set(JSONObject().put("reduceMotion", it)) }
+            ToggleRow(t("settings.a11y.highContrast"), on = s.optBoolean("highContrast"), icon = Lucide.contrast) { set(JSONObject().put("highContrast", it)) }
+            ToggleRow(t("settings.a11y.haptics"), on = s.optBoolean("haptics", true), icon = Lucide.vibrate, last = true) { set(JSONObject().put("haptics", it)) }
         }
-        Txt("Set on your account, so your other devices look the same.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
+        Group {
+            val lang by repo.language.collectAsStateWithLifecycle()
+            val info = app.parley.android.data.languageInfo(lang)
+            SettingRow(Lucide.globe, t("common.language"), info.native, last = true) { pickLanguage() }
+        }
+    }
+}
+
+/** language-picker.tsx: every language Parley speaks, by its own name, with a search; the menus change at once. */
+private fun pickLanguage() {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("common.language")) { close ->
+        var q by remember { mutableStateOf("") }
+        val current = repo.language.value
+        val shown = app.parley.android.data.LANGUAGES.filter { q.isBlank() || it.name.contains(q, true) || it.native.contains(q, true) }
+        app.parley.android.ui.components.SearchField(q, { q = it }, t("common.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
+        androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
+            items(shown.size, key = { shown[it].code }) { i ->
+                val l = shown[i]
+                Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) {
+                    app.parley.android.data.Words.use(l.code)
+                    app.parley.android.data.ParleyAppPrefs.saveLanguage(l.code)
+                    repo.language.value = l.code
+                    repo.changeSettings(JSONObject().put("language", l.code))
+                    close()
+                }.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Txt(l.native, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
+                        Txt(l.name, P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
+                    }
+                    app.parley.android.ui.components.PickMark(l.code == current)
+                }
+            }
+        }
+        Txt(t("settings.appearance.languageHint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(20.dp))
     }
 }
 

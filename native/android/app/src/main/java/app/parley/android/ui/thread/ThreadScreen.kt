@@ -614,7 +614,8 @@ private fun MessageLine(
     }
     // A message that arrives while the chat is open rises in from its tail's corner; one still going out sits a little faded.
     val fresh = remember(m.id) { System.currentTimeMillis() - m.createdAt < 4000 }
-    val rise = remember(m.id) { Animatable(if (fresh) 0f else 1f) }
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val rise = remember(m.id) { Animatable(if (fresh && !still) 0f else 1f) }
     LaunchedEffect(m.id) { if (rise.value < 1f) rise.animateTo(1f, Motion.webSpring) }
     val sending = mine && m.ticks == "sending"
     val faded by animateFloatAsState(if (sending) 0.72f else 1f, Motion.webSpring, label = "sending")

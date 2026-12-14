@@ -67,7 +67,16 @@ class MainActivity : ComponentActivity() {
             // The account's Appearance (as on the website): light by default, dark, or the phone's own; and the text size.
             val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
             val system = isSystemInDarkTheme()
-            val dark = when (settings.optString("theme", "light")) { "dark" -> true; "auto", "schedule" -> system; else -> false }
+            // On a schedule: dark between its two times (minutes into the day), on this phone's clock.
+            val minuteState = androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+            LaunchedEffect(Unit) { while (true) { val c = java.util.Calendar.getInstance(); minuteState.intValue = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE); kotlinx.coroutines.delay(30_000) } }
+            val dark = when (settings.optString("theme", "light")) {
+                "dark" -> true
+                "auto" -> system
+                "schedule" -> settings.optJSONObject("darkHours")?.let { h -> val minute = minuteState.intValue; val from = h.optInt("from", 21 * 60); val to = h.optInt("to", 7 * 60); if (from < to) minute in from until to else minute >= from || minute < to } ?: system
+                else -> false
+            }
+            val black = dark && settings.optBoolean("darkBlack")
             val scale = settings.optDouble("textScale", 1.0).toFloat().coerceIn(1f, 1.25f)
             val base = androidx.compose.ui.platform.LocalDensity.current
             LaunchedEffect(dark) {
@@ -77,7 +86,15 @@ class MainActivity : ComponentActivity() {
                 window.isNavigationBarContrastEnforced = false
             }
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density, base.fontScale * scale)) {
-                ParleyTheme(dark) { AppRoot() }
+                // Haptics (Appearance): off means no taps you can feel anywhere, so the whole app gets a quiet one.
+                val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+                val quiet = androidx.compose.runtime.remember { object : androidx.compose.ui.hapticfeedback.HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: androidx.compose.ui.hapticfeedback.HapticFeedbackType) {} } }
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalHapticFeedback provides if (settings.optBoolean("haptics", true)) feel else quiet,
+                    app.parley.android.ui.theme.LocalReduceMotion provides settings.optBoolean("reduceMotion"),
+                ) {
+                    ParleyTheme(dark, black, settings.optBoolean("highContrast")) { AppRoot() }
+                }
             }
         }
     }

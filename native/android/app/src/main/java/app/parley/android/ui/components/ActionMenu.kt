@@ -307,7 +307,10 @@ object Menus {
         val pop = remember { Animatable(0.55f) }
         val fade = remember { Animatable(0f) }
         val ease = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+        val still = app.parley.android.ui.theme.LocalReduceMotion.current
         LaunchedEffect(Unit) {
+            // Reduce motion: the menu is simply there, and simply gone.
+            if (still) { shade.snapTo(1f); fade.snapTo(1f); pop.snapTo(1f); up.snapTo(1f); return@LaunchedEffect }
             launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
             launch { fade.animateTo(1f, tween(120)) }
             launch { pop.animateTo(1f, Motion.springOf(0.36f, 0.14f)) }
@@ -315,6 +318,7 @@ object Menus {
         }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
+            if (still) { gone(at); return@LaunchedEffect }
             coroutineScope {
                 launch { shade.animateTo(0f, tween(260, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))) }
                 launch { fade.animateTo(0f, tween(150, easing = ease)) }

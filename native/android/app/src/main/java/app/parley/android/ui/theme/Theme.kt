@@ -226,7 +226,13 @@ object Motion {
     }
 }
 
+/** globals.css .dark.black: Pure black (Appearance), the page black and the surfaces a near-black. */
+val Black = Dark.copy(background = Color(0xFF000000), card = Color(0xFF121212), surface = Color(0xFF121212), bubbleIn = Color(0xFF1B1B1B))
+
 val LocalPalette = staticCompositionLocalOf { Light }
+
+/** Reduce motion (Appearance): html[data-reduce-motion] turns movement into a plain cut, so lifts, rises and springs read this. */
+val LocalReduceMotion = staticCompositionLocalOf { false }
 val LocalType = staticCompositionLocalOf { ParleyType }
 
 object P {
@@ -235,8 +241,14 @@ object P {
 }
 
 @Composable
-fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalPalette provides if (dark) Dark else Light, LocalType provides ParleyType, content = content)
+fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), black: Boolean = false, contrast: Boolean = false, content: @Composable () -> Unit) {
+    val base = if (black) Black else if (dark) Dark else Light
+    // globals.css html[data-contrast="high"]: glass edges at 45% ink (40% white in dark), and Apple's higher-contrast red.
+    val palette = if (!contrast) base else base.copy(
+        glassLine = if (dark) Color(0x66FFFFFF) else Color(0x731F1D1A),
+        danger = if (dark) Color(0xFFFF6961) else Color(0xFFC00012),
+    )
+    CompositionLocalProvider(LocalPalette provides palette, LocalType provides ParleyType, content = content)
 }
 
 /** The avatar gradient for a hue, as lib/hues.ts draws it: hsl(h 70% 62%) to hsl(h+40 65% 42%). */
