@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.draw.drawBehind
+import app.parley.android.data.t
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -62,61 +66,58 @@ fun SettingsScreen(nav: Navigator) {
     val me by repo.me.collectAsStateWithLifecycle()
     val online by repo.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    TitledList("Settings", bottom = TabBarClearance) {
+    TitledList(t("settings.title"), bottom = TabBarClearance) {
+        // Who is signed in, at a glance (settings.tsx): p 20, the picture at 76, the name 18, the about line 14, the handle 13.
         item(key = "me") {
-            Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Profile) }.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Card(Modifier.padding(horizontal = 16.dp)) {
+                Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Profile) }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 76.dp)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
-                        Txt(me?.name ?: "", P.type.headline.copy(fontSize = 18.sp, lineHeight = 22.5.sp, letterSpacing = 0.sp), maxLines = 1)
+                        Txt(me?.name ?: "", P.type.headline.copy(fontSize = 18.sp, lineHeight = 22.5.sp, letterSpacing = 0.sp), weight = FontWeight.SemiBold, maxLines = 1)
                         Spacer(Modifier.height(4.dp))
-                        Txt(me?.about?.ifEmpty { "Add an about line" } ?: "", P.type.subhead.copy(lineHeight = 21.sp), color = P.colors.mutedForeground, maxLines = 1)
-                        Txt("@" + (me?.handle ?: ""), P.type.footnote.copy(lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
+                        Txt(me?.about?.ifEmpty { null } ?: t("settings.home.aboutEmpty"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, maxLines = 1)
+                        Spacer(Modifier.height(2.dp))
+                        Txt("@" + (me?.handle ?: ""), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
                     }
-                    Icon(Lucide.qrCode, P.colors.foreground, size = 22.dp)
+                    Box(Modifier.size(40.dp).offset(x = 4.dp), contentAlignment = Alignment.Center) { Icon(Lucide.qrCode, P.colors.foreground, size = 20.dp, stroke = 1.8f) }
                 }
             }
         }
-        // The website's Settings, in its order (components/parley/settings.tsx).
+        // The website's Settings, in its order and words (components/parley/settings.tsx, SettingsHome).
         item(key = "main") {
+            Spacer(Modifier.height(24.dp))
             Group {
-                SettingRow(Lucide.user, "Account") { nav.push(Route.Account) }
-                SettingRow(Lucide.sparkles, "Parley Plus") { nav.push(Route.Info("Parley Plus", "Parley Plus works in this app too. Buying and managing it comes to the native app next; for now it's under Settings on parleymessenger.com.")) }
-                SettingRow(Lucide.lock, "Privacy") { nav.push(Route.Privacy) }
-                SettingRow(Lucide.shieldCheck, "Safety") { nav.push(Route.Safety) }
-                SettingRow(Lucide.hand, "Connect", last = true) { app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Connect }
+                SettingRow(Lucide.user, t("settings.section.account")) { nav.push(Route.Account) }
+                SettingRow(Lucide.sparkles, t("settings.section.plus")) { nav.push(Route.Info(t("settings.section.plus"), "Parley Plus works in this app too. Buying and managing it comes to the native app next; for now it's under Settings on parleymessenger.com.")) }
+                SettingRow(Lucide.lock, t("settings.section.privacy")) { nav.push(Route.Privacy) }
+                SettingRow(Lucide.shieldCheck, t("settings.section.safety")) { nav.push(Route.Safety) }
+                SettingRow(Lucide.compass, t("meet.section.title"), last = true) { app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Connect }
             }
         }
         item(key = "chats") {
             Group {
-                SettingRow(Lucide.messageCircle, "Chats") { nav.push(Route.ChatSettings) }
-                SettingRow(Lucide.bell, "Notifications") { nav.push(Route.Notifications) }
-                SettingRow(Lucide.database, "Your data", last = true) { nav.push(Route.YourData) }
+                SettingRow(Lucide.messageCircle, t("settings.section.chats")) { nav.push(Route.ChatSettings) }
+                SettingRow(Lucide.bell, t("settings.section.notifications")) { nav.push(Route.Notifications) }
+                SettingRow(Lucide.database, t("settings.section.storage"), last = true) { nav.push(Route.YourData) }
             }
         }
         item(key = "look") {
-            Group { SettingRow(Lucide.palette, "Appearance", last = true) { nav.push(Route.Appearance) } }
+            Group { SettingRow(Lucide.palette, t("settings.section.appearance"), last = true) { nav.push(Route.Appearance) } }
         }
         item(key = "help") {
-            val context = androidx.compose.ui.platform.LocalContext.current
             Group {
-                SettingRow(Lucide.circleQuestionMark, "Help and about") { nav.push(Route.Info("Help and about", "Parley ${BuildConfig.VERSION_NAME}, native.\n\nQuestions or something not working? Tell us from Settings, Help on parleymessenger.com.\n\n" + deviceText(repo.engine.deviceId()))) }
-                SettingRow(Lucide.laptop, "Linked devices", if (online) "This phone is connected" else "Connecting…") { nav.push(Route.Devices) }
-                SettingRow(Lucide.userPlus, "Invite a friend", last = true) {
-                    // The phone's own share sheet, with a link to this person on Parley.
-                    val text = "Let's talk on Parley. Find me as @${me?.handle ?: ""}: https://parleymessenger.com"
-                    context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), "Invite a friend").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-                }
+                SettingRow(Lucide.circleHelp, t("settings.section.help")) { nav.push(Route.Info(t("settings.section.help"), "Parley ${BuildConfig.VERSION_NAME}, native.\n\nQuestions or something not working? Tell us from Settings, Help on parleymessenger.com.\n\n" + deviceText(repo.engine.deviceId()))) }
+                SettingRow(Lucide.smartphone, t("settings.section.devices")) { nav.push(Route.Devices) }
+                SettingRow(Lucide.userPlus, t("settings.home.invite"), chevron = false, last = true) { app.parley.android.ui.chats.InviteSheet.open() }
             }
         }
         item(key = "out") {
             Group {
-                SettingRow(Lucide.logOut, "Sign out", danger = true, last = true) { scope.launch { repo.signOut() } }
+                SettingRow(Lucide.logOut, t("settings.home.signOut"), danger = true, last = true) {
+                    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) { scope.launch { repo.signOut() } }
+                }
             }
-        }
-        item(key = "version") {
-            Txt("Parley ${BuildConfig.VERSION_NAME}, native", P.type.footnote, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(20.dp))
         }
     }
 }
@@ -127,25 +128,31 @@ private fun deviceText(id: String?) = "This phone is a device of its own on your
 
 @Composable
 fun Group(content: @Composable () -> Unit) {
-    Card(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) { Column { content() } }
+    // ui.tsx Group: a card of rows, 24 under it (mb-6).
+    Card(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) { Column { content() } }
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, onClick: () -> Unit) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, onClick: () -> Unit) {
     val c = P.colors
     Column {
-        // The website's row: 60 high, the icon at 22 with 16 after it, the words at 15.5.
-        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).press(scaleTo = 0.985f, onClick = onClick).padding(horizontal = 17.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, if (danger) c.destructive else c.foreground, size = 22.dp, stroke = 1.8f)
-            Spacer(Modifier.width(16.dp))
+        // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
+        // The line between rows takes no room (globals.css inset-rows: a 1 px rule at foreground 7%, from the words' start).
+        val rule = c.foreground.copy(alpha = 0.07f)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 60.dp)
+                .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(54.dp.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
+                .press(scaleTo = 0.985f, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { Icon(icon, if (danger) c.danger else c.foreground, size = 22.dp, stroke = 1.8f) }
             Column(Modifier.weight(1f)) {
-                Txt(title, P.type.bodyMedium, color = if (danger) c.destructive else c.foreground)
-                if (sub != null) Txt(sub, P.type.footnote, color = c.mutedForeground)
+                Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), color = if (danger) c.danger else c.foreground)
+                if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
             }
-            if (value != null) { Txt(value, P.type.subhead.copy(lineHeight = 21.sp), color = c.mutedForeground); Spacer(Modifier.width(8.dp)) }
-            if (!danger) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 18.dp)
+            if (value != null) Txt(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)
+            if (chevron && !danger) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
         }
-        if (!last) Divider(start = 55.dp)
     }
 }
 

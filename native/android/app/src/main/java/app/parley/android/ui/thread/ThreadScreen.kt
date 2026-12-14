@@ -283,7 +283,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     LaunchedEffect(away) { if (!away) below = 0 }
     LaunchedEffect(newest) { if (away && messages.lastOrNull()?.mine == false) below += 1 }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
         val bubbleMax = (maxWidth - 24.dp) * 0.84f
         val density = androidx.compose.ui.platform.LocalDensity.current
@@ -1634,4 +1634,28 @@ private fun showLocationSheet(context: android.content.Context, chatId: String) 
             ),
         ) { sheets.close() }
     }
+}
+
+/**
+ * globals.css chat-paper: a chat's page is paper, not a flat fill: a fine grain under the messages, still while they scroll
+ * over it (fractal noise at 0.8, in ink at 5.5%; in the dark, in ivory at 3.5%), tiled every 200.
+ */
+@Composable
+private fun Modifier.chatPaper(): Modifier {
+    val dark = P.colors.dark
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val brush = remember(dark, density) {
+        val n = 200
+        val rnd = java.util.Random(7)
+        val (ink, strength) = if (dark) intArrayOf(255, 247, 235) to 0.035f else intArrayOf(31, 26, 20) to 0.055f
+        val px = IntArray(n * n) {
+            val v = (rnd.nextFloat() + rnd.nextFloat() + rnd.nextFloat()) / 3f
+            android.graphics.Color.argb((strength * v * 255f).roundToInt(), ink[0], ink[1], ink[2])
+        }
+        val bmp = android.graphics.Bitmap.createBitmap(px, n, n, android.graphics.Bitmap.Config.ARGB_8888)
+        val side = (n * density).roundToInt()
+        val scaled = android.graphics.Bitmap.createScaledBitmap(bmp, side, side, false)
+        androidx.compose.ui.graphics.ShaderBrush(androidx.compose.ui.graphics.ImageShader(scaled.asImageBitmap(), androidx.compose.ui.graphics.TileMode.Repeated, androidx.compose.ui.graphics.TileMode.Repeated))
+    }
+    return this.background(brush)
 }
