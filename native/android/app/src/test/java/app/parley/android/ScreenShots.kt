@@ -1637,6 +1637,91 @@ class ScreenShots {
     }
 
     @Test
+    fun chatImports() {
+        val repo = ParleyApp.instance.repo
+        val handle = "maya" + UUID.randomUUID().toString().take(6)
+        runBlocking { repo.signUp("Maya Fernandes", handle, "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val raviId = ravi.me()!!.id
+        // A WhatsApp export with a photo in it, as Export chat makes it.
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val zip = File(context.cacheDir, "WhatsApp Chat with Ravi Kumar.zip")
+        val photo = java.io.ByteArrayOutputStream().also { out ->
+            val bmp = android.graphics.Bitmap.createBitmap(320, 220, android.graphics.Bitmap.Config.ARGB_8888)
+            android.graphics.Canvas(bmp).apply {
+                drawColor(android.graphics.Color.rgb(36, 112, 148))
+                drawCircle(240f, 70f, 34f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(255, 214, 120) })
+                drawRect(0f, 150f, 320f, 220f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(20, 60, 82) })
+            }
+            bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out)
+        }.toByteArray()
+        java.util.zip.ZipOutputStream(zip.outputStream()).use { z ->
+            z.putNextEntry(java.util.zip.ZipEntry("_chat.txt"))
+            z.write(
+                listOf(
+                    "[12/03/2024, 09:14:02] Ravi Kumar: \u200eMessages and calls are end-to-end encrypted.",
+                    "[12/03/2024, 09:15:40] Ravi Kumar: Morning! Are we still on for the ferry?",
+                    "[12/03/2024, 09:16:05] Maya Fernandes: Yes, nine o'clock from pier 3",
+                    "[12/03/2024, 09:16:30] Maya Fernandes: I'll bring the tickets",
+                    "[12/03/2024, 18:42:11] Ravi Kumar: \u200e<attached: 00000012-PHOTO-2024-03-12-18-42-11.jpg>",
+                    "[12/03/2024, 18:42:30] Ravi Kumar: The view from the top deck",
+                    "[13/03/2024, 08:01:00] Maya Fernandes: That's beautiful",
+                    "Let's go again in summer",
+                ).joinToString("\n").toByteArray(),
+            )
+            z.putNextEntry(java.util.zip.ZipEntry("00000012-PHOTO-2024-03-12-18-42-11.jpg"))
+            z.write(photo)
+        }
+        val result = app.parley.android.data.ImportReader.plan(context, android.net.Uri.fromFile(zip), "Maya Fernandes").use { plan ->
+            check(plan.chats.size == 1 && plan.chats[0].me == "Maya Fernandes") { "read wrong: ${plan.chats.map { it.title to it.me }}" }
+            app.parley.android.data.ImportReader.save(plan, HashSet()) { _, _ -> }
+        }
+        check(result.messages == 7 && result.media == 1 && result.missing == 0) { "saved wrong: $result" }
+        runBlocking { repo.engine.importsSync() }
+        val list = org.json.JSONArray(repo.engine.importsList())
+        val id = list.getJSONObject(0).getString("id")
+        check(!list.getJSONObject(0).optBoolean("pending")) { "not sent to the vault: $list" }
+
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Imported chats").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Imported chats").onFirst().performClick()
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1200)
+        shot("73-imports")
+        compose.onAllNodesWithText("Telegram").onFirst().performScrollTo()
+        compose.mainClock.advanceTimeBy(1200)
+        shot("74-imports-sources")
+        compose.onAllNodesWithText("Ravi Kumar").onFirst().performScrollTo().performClick()
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("The view from the top deck", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1500)
+        shot("75-imported-chat")
+
+        // The account's other phone: the chat comes down from the vault, its photo when it is opened.
+        val dir = File.createTempFile("maya2", "").apply { delete(); mkdirs() }
+        val second = Engine(dir.absolutePath, server)
+        second.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
+        runBlocking { second.signIn(handle, "correct horse battery", null, null); second.start() }
+        waitFor("the chat on the other phone") {
+            runBlocking { second.importsSync(); repo.engine.importsSync() }
+            org.json.JSONArray(second.importsList()).length() == 1
+        }
+        check(runBlocking { second.importsFetch(id) } == 1u) { "the photo didn't come down" }
+        val there = org.json.JSONObject(second.importsChat(id)).getJSONArray("messages")
+        val key = (0 until there.length()).map { there.getJSONObject(it) }.first { it.optString("kind") == "media" }.getString("mediaKey")
+        check(File(second.importsMediaPath(key)).readBytes().contentEquals(photo)) { "the photo changed on the way" }
+
+        // Said to be with Ravi: his chat shows the history at the top.
+        repo.engine.importsLink(id, raviId)
+        val chat = runBlocking { repo.engine.openDirect(raviId) }
+        waitFor("linked") { org.json.JSONObject(repo.engine.importsChat(id)).getJSONObject("chat").optString("peer") == raviId }
+        runBlocking { app.parley.android.ui.settings.Imported.refresh() }
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Earlier messages from WhatsApp").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("76-thread-imported")
+    }
+
+    @Test
     fun motion() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }

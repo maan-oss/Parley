@@ -468,6 +468,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)
                             } else Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                                 IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
+                                // The history with this person brought in from another app (imported-earlier.tsx).
+                                other?.let { o -> app.parley.android.ui.settings.ImportedEarlier(o) { id -> nav.push(Route.ImportedChat(id)) } }
                                 // A business's greeting, at the top of a new chat with it until the business has written in it.
                                 val pb = partnerBusiness
                                 if (pb != null && chat?.blocked != true && !searching && messages.none { it.senderId == other && it.kind != "system" && it.kind != "call" }) {

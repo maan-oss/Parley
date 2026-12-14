@@ -306,7 +306,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
  * full width, as a block with a float that doesn't fit does.
  */
 @Composable
-private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null) {
+internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null) {
     val info = remember { arrayOf<TextLayoutResult?>(null) }
     val probeOf = LocalFlightProbe.current
     val style = messageText().let { if (italic) it.copy(fontStyle = FontStyle.Italic) else it }

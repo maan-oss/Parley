@@ -9,6 +9,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -49,6 +50,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     fun version(chatId: String): kotlinx.coroutines.flow.Flow<Long> = versions.map { it[chatId] ?: 0L }.distinctUntilChanged()
     /** A chat to open, from an alert that was tapped. */
     val openRequest = MutableStateFlow<String?>(null)
+    /** Bumped when the engine says the chats changed: imported chats (ui/settings/Imports.kt) read themselves again. */
+    val importsTick = MutableStateFlow(0)
     private val chatsDirty = Channel<Unit>(Channel.CONFLATED)
     private val startLock = Mutex()
 
@@ -64,7 +67,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     override fun onEvent(event: EngineEvent) {
         when (event) {
-            is EngineEvent.ChatsChanged -> chatsDirty.trySend(Unit)
+            is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); importsTick.update { it + 1 } }
             is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
             is EngineEvent.Typing -> {
                 val now = _typing.value[event.chatId].orEmpty()

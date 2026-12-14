@@ -76,6 +76,11 @@ private fun SignedIn() {
             repo.openRequest.value = null
         }
     }
+    // A chat export shared to Parley (WhatsApp's Export chat, say) opens the imported chats, which bring it in.
+    val sharedFile by app.parley.android.ui.settings.ImportFlow.shared.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(sharedFile != null) {
+        if (sharedFile != null && nav.stack.last() !is Route.Imports) nav.push(Route.Imports)
+    }
     // Alerts need the phone's permission (Android 13 and later): asked once, when there is a way to deliver them.
     val context = androidx.compose.ui.platform.LocalContext.current
     val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
@@ -136,6 +141,8 @@ private fun SignedIn() {
             Route.Notifications -> app.parley.android.ui.settings.NotificationsScreen(nav)
             Route.ChatSettings -> app.parley.android.ui.settings.ChatSettingsScreen(nav)
             Route.ChatBackup -> app.parley.android.ui.settings.ChatBackupScreen(nav)
+            Route.Imports -> app.parley.android.ui.settings.ImportsScreen(nav)
+            is Route.ImportedChat -> app.parley.android.ui.settings.ImportedChatScreen(nav, route.id)
             Route.Devices -> app.parley.android.ui.settings.DevicesScreen(nav)
             Route.DeleteAccount -> app.parley.android.ui.settings.AccountScreen(nav)
             Route.Help -> app.parley.android.ui.settings.HelpScreen(nav)

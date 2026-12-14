@@ -35,6 +35,15 @@ class MainActivity : ComponentActivity() {
 
     /** An alert that was tapped opens its chat. */
     private fun handle(intent: android.content.Intent?) {
+        // A chat export (or a contacts file) shared to Parley or opened with it: the imported chats take it.
+        if (intent?.action == android.content.Intent.ACTION_SEND || intent?.action == android.content.Intent.ACTION_VIEW) {
+            @Suppress("DEPRECATION")
+            val file = (if (intent.action == android.content.Intent.ACTION_SEND) intent.getParcelableExtra<android.net.Uri>(android.content.Intent.EXTRA_STREAM) else intent.data)
+            if (file != null && file.scheme in setOf("content", "file")) {
+                app.parley.android.ui.settings.ImportFlow.shared.value = file
+                return
+            }
+        }
         // A ring tapped from the call screen Android showed: the ring goes, and Parley answers the call once it rings here.
         intent?.getStringExtra("ringCall")?.let { callId ->
             androidx.core.app.NotificationManagerCompat.from(this).cancel("call-$callId", 1)

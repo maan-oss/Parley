@@ -69,6 +69,8 @@ sealed interface Route {
     data object Notifications : Route { override val key = "notifications" }
     data object ChatSettings : Route { override val key = "chat-settings" }
     data object ChatBackup : Route { override val key = "chat-backup" }
+    data object Imports : Route { override val key = "imports" }
+    data class ImportedChat(val id: String) : Route { override val key = "imported:$id" }
     data object Devices : Route { override val key = "devices" }
     data object DeleteAccount : Route { override val key = "delete-account" }
     data class Info(val title: String, val body: String) : Route { override val key = "info:$title" }

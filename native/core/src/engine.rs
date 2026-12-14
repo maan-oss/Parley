@@ -1086,6 +1086,83 @@ impl Engine {
         crate::cloud_backup::PROGRESS.lock().unwrap().as_ref().map(|v| v.to_string()).unwrap_or_default()
     }
 
+    // ----- Chats brought in from other apps (lib/import/*, imports.rs) -----
+
+    /// Every imported chat on this device, latest first, as the website keeps their details, each with its last line ("last").
+    pub fn imports_list(&self) -> String {
+        crate::imports::list(&self.inner.store).to_string()
+    }
+
+    /// One imported chat: {chat, messages}, or "" when this device has no such chat.
+    pub fn imports_chat(&self, id: String) -> String {
+        match crate::imports::details(&self.inner.store, &id) {
+            Some(chat) => json!({ "chat": chat, "messages": crate::imports::messages(&self.inner.store, &id) }).to_string(),
+            None => String::new(),
+        }
+    }
+
+    /// Where a file of an imported chat ("<chat id>/<its name in the export>") is kept on this device.
+    pub fn imports_media_path(&self, key: String) -> String {
+        crate::imports::media_path(&self.inner.dir, &key).to_string_lossy().to_string()
+    }
+
+    /// Stores one chat read from an export ({id, source, title, me, senders, messages}; its files already at
+    /// imports_media_path). It is sent to the account's other devices by the next imports_sync. Answers its details.
+    pub fn imports_save(&self, chat_json: String) -> Result<String, EngineError> {
+        let chat: Value = serde_json::from_str(&chat_json).map_err(|_| fail("failed"))?;
+        let out = crate::imports::save(&self.inner.store, &chat, now_ms()).map_err(|c| fail(&c))?;
+        self.inner.notify(EngineEvent::ChatsChanged);
+        Ok(out.to_string())
+    }
+
+    /// Removes an imported chat here and, once the vault can be reached, on the account's other devices.
+    pub fn imports_remove(&self, id: String) {
+        crate::imports::remove(&self.inner.store, &self.inner.dir, &id);
+        self.after_import_change();
+    }
+
+    /// Removes an imported chat's files here and on the account's other devices, and keeps its messages.
+    pub fn imports_clear_media(&self, id: String) {
+        crate::imports::clear_media(&self.inner.store, &self.inner.dir, &id);
+        self.after_import_change();
+    }
+
+    /// Says who on Parley an imported chat was with ("" for no one), here and on the account's other devices.
+    pub fn imports_link(&self, id: String, peer: String) {
+        crate::imports::link(&self.inner.store, &id, Some(peer.as_str()).filter(|p| !p.is_empty()));
+        self.after_import_change();
+    }
+
+    fn after_import_change(&self) {
+        self.inner.notify(EngineEvent::ChatsChanged);
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.imports_sync().await;
+        });
+    }
+
+    /// Brings the imported chats in line with the account's vault: sends what is waiting here, fetches what is new. Answers
+    /// whether anything here changed.
+    pub async fn imports_sync(&self) -> Result<bool, EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.imports_sync().await }).await.map_err(|_| fail("failed"))?.map_err(|c| fail(&c))
+    }
+
+    /// Fetches the files of an imported chat that came from another device. Answers how many came down.
+    pub async fn imports_fetch(&self, id: String) -> u32 {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let n = crate::imports::fetch_files(&inner.store, &inner.api, &inner.dir, &id).await;
+                if n > 0 {
+                    inner.notify(EngineEvent::ChatsChanged);
+                }
+                n as u32
+            })
+            .await
+            .unwrap_or(0)
+    }
+
     /// GIF search through Parley's GIPHY proxy (/api/gifs): `query_json` is {list: "trending"|"search"|"categories", q, offset}.
     /// Answers the page as JSON ({gifs, next}), or "" when this server has no GIF search.
     pub async fn gifs(&self, query_json: String) -> Result<String, EngineError> {
@@ -2592,6 +2669,7 @@ impl Inner {
 
     async fn forget_account(&self) {
         self.e2e.forget().await;
+        let _ = std::fs::remove_dir_all(format!("{}/imports", self.dir.trim_end_matches('/')));
         self.api.cookies.clear();
         *self.copy.write().unwrap() = Copy::default();
         self.started.store(false, Ordering::SeqCst);
@@ -3141,6 +3219,8 @@ impl Inner {
                 self.want_sync();
                 let _ = self.account_key(false).await;
                 self.open_profiles().await;
+                // An imported chat brought in, changed or removed on another device.
+                let _ = self.imports_sync().await;
             }
             "call" => {
                 if let Some(event) = ev.get("event").cloned() {
@@ -3945,6 +4025,18 @@ impl Inner {
                 })
                 .collect(),
         )
+    }
+
+    /// One run of the imported chats' sync at a time (vault.ts syncVault). The first device to import makes the vault.
+    async fn imports_sync(&self) -> Result<bool, String> {
+        let _one = crate::imports::RUN.lock().await;
+        let pending = crate::imports::has_pending(&self.store);
+        let Some(key) = self.account_key(pending).await else { return Ok(false) };
+        let changed = crate::imports::sync(&self.store, &self.api, &self.dir, &key).await?;
+        if changed {
+            self.notify(EngineEvent::ChatsChanged);
+        }
+        Ok(changed)
     }
 
     async fn account_key(&self, create: bool) -> Option<String> {

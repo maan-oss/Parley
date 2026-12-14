@@ -212,6 +212,8 @@ fun ChatsScreen(nav: Navigator) {
     BackHandler(view != "chats") { ChatsView.view = "chats" }
     BackHandler(searching || lifted) { query = ""; lifted = false }
     val requests = remember(all) { all.filter { it.screen == "request" }.sortedByDescending { it.lastAt } }
+    val importsTick by repo.importsTick.collectAsStateWithLifecycle()
+    LaunchedEffect(importsTick) { app.parley.android.ui.settings.Imported.refresh() }
     LaunchedEffect(requests.size) { if (ChatsView.view == "requests" && requests.isEmpty()) ChatsView.view = "chats" }
     val archived = all.filter { it.archived && !it.locked && it.screen != "request" }
     val folder = folders.firstOrNull { filter == "folder:${it.id}" }
@@ -266,6 +268,9 @@ fun ChatsScreen(nav: Navigator) {
         if (archived.isNotEmpty()) add(Tile("archived", Lucide.archive, 1.8f, t("chats.archived"), null, archived.count { it.unread > 0 }.let { u -> if (u > 0) u to true else archived.size to false }) { ChatsView.view = "archived" })
         add(Tile("communities", Glyphs.communities, 1.6f, t("groups.community.title"), null) { nav.push(Route.Communities) })
         add(Tile("channels", Glyphs.channels, 1.5f, t("channels.navLabel"), null) { nav.push(Route.ChannelsDirectory) })
+        // Chats brought in from other apps, once there are some (imports.tsx).
+        val imported = app.parley.android.ui.settings.Imported.list?.size ?: 0
+        if (imported > 0) add(Tile("imported", Lucide.fileUp, 1.8f, t("chats.imported"), null, imported to false) { nav.push(Route.Imports) })
     }
     val tabs = remember(all, folders, labels, now) {
         val listed = all.filter { !it.archived && !it.locked && it.screen.isEmpty() }

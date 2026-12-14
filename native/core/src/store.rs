@@ -23,6 +23,10 @@ impl Write {
     pub fn set(ns: &str, entries: Vec<(String, Value)>) -> Write {
         Write { ns: ns.to_string(), entries: entries.into_iter().map(|(k, v)| (k, Some(v))).collect() }
     }
+
+    pub fn delete(ns: &str, keys: Vec<String>) -> Write {
+        Write { ns: ns.to_string(), entries: keys.into_iter().map(|k| (k, None)).collect() }
+    }
 }
 
 pub struct Store {

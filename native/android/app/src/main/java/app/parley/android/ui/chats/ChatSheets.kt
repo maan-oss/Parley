@@ -339,10 +339,11 @@ object FeedbackSheet {
 
 /** Invite someone (invite.tsx InviteSheet): your own link, with Copy, and the apps to send it through. */
 object InviteSheet {
-    fun open() = Sheets.show(t("settings.invite.title")) { _ -> Body() }
+    /** `title` and `message` for an invite to someone in particular (an imported chat's person, imports.tsx ContinueBar). */
+    fun open(title: String = t("settings.invite.title"), message: ((String) -> String)? = null) = Sheets.show(title) { _ -> Body(message) }
 
     @Composable
-    private fun Body() {
+    private fun Body(custom: ((String) -> String)? = null) {
         val c = P.colors
         val context = androidx.compose.ui.platform.LocalContext.current
         val url by produceState<String?>(null) {
@@ -351,7 +352,7 @@ object InviteSheet {
                 res.optString("token").ifEmpty { res.optJSONObject("data")?.optString("token") }?.takeIf { it.isNotEmpty() }?.let { "${app.parley.android.BuildConfig.SERVER}/add/$it" }
             } catch (e: Exception) { null }
         }
-        val message = { u: String -> t("settings.invite.message", "url" to u) }
+        val message = custom ?: { u: String -> t("settings.invite.message", "url" to u) }
         fun copy(text: String, note: String) {
             val cb = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
             cb.setPrimaryClip(android.content.ClipData.newPlainText("Parley", text))

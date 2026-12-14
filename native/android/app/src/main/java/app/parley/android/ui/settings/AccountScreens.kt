@@ -1053,7 +1053,7 @@ fun YourDataScreen(nav: Navigator) {
             }
         }
         // Chats brought in from other apps are read on the website for now; the row opens it there.
-        Group { SettingRow(Lucide.fileUp, t("settings.import.row.title"), last = true) { app.parley.android.ui.chats.openOnWeb(nav, "/imports") } }
+        Group { SettingRow(Lucide.fileUp, t("settings.import.row.title"), last = true) { nav.push(Route.Imports) } }
         Group { DownloadDataRow(last = true) }
     }
 }
