@@ -133,7 +133,7 @@ fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, onClick: () -> Unit) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, onClick: () -> Unit) {
     val c = P.colors
     Column {
         // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
@@ -151,7 +151,8 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
                 if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
             }
             if (value != null) Txt(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)
-            if (chevron && !danger) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
+            if (trailingButton != null) app.parley.android.ui.components.Button(trailingButton.first, small = true, onClick = trailingButton.second)
+            if (chevron && !danger && trailingButton == null) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
         }
     }
 }

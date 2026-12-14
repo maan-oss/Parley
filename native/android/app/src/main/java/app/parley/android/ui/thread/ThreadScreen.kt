@@ -1294,7 +1294,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         ) {
                             when (face) {
                                 2 -> Icon(Lucide.check, c.metalText, size = 18.dp, stroke = 2.2f)
-                                1 -> Icon(Lucide.send, c.metalText, size = 18.dp, stroke = 2f)
+                                1 -> Icon(app.parley.android.ui.icons.Glyphs.send, c.metalText, size = 18.dp, stroke = 2f)
                                 else -> Icon(Lucide.mic, c.metalText, size = 20.dp, stroke = 1.9f)
                             }
                         }

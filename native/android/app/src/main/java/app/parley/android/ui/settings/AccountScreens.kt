@@ -1,5 +1,13 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.unit.sp
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawBehind
+import app.parley.android.data.t
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.foundation.layout.heightIn
 import android.graphics.Bitmap
@@ -109,30 +117,29 @@ fun Toggle(on: Boolean, modifier: Modifier = Modifier) {
     }
 }
 
-/** A setting that is on or off: the whole row flips it. */
+/** A setting that is on or off (ui.tsx Row with a Switch at its end): the whole row flips it. */
 @Composable
-fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = false, icon: app.parley.android.ui.icons.LineIcon? = null, onChange: (Boolean) -> Unit) {
+fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = false, icon: app.parley.android.ui.icons.LineIcon? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val c = P.colors
-    Column {
-        Row(
-            Modifier.fillMaxWidth().semantics {
-                role = Role.Switch
-                stateDescription = if (on) "On" else "Off"
-            }.heightIn(min = 60.dp).press(scaleTo = 0.99f) { onChange(!on) }.padding(horizontal = 17.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (icon != null) {
-                Icon(icon, c.foreground, size = 22.dp, stroke = 1.8f)
-                Spacer(Modifier.width(16.dp))
-            }
-            Column(Modifier.weight(1f)) {
-                Txt(title, P.type.bodyMedium)
-                if (sub != null) Txt(sub, P.type.footnote, color = c.mutedForeground)
-            }
-            Spacer(Modifier.width(12.dp))
-            Toggle(on)
+    val rule = c.foreground.copy(alpha = 0.07f)
+    val start = if (icon != null) 54.dp else 16.dp
+    Row(
+        Modifier.fillMaxWidth().semantics {
+            role = Role.Switch
+            stateDescription = if (on) "On" else "Off"
+        }.heightIn(min = 60.dp)
+            .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(start.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
+            .press(scaleTo = 0.99f, enabled = enabled) { onChange(!on) }.padding(horizontal = 16.dp, vertical = 12.dp)
+            .graphicsLayer { alpha = if (enabled) 1f else 0.5f },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        if (icon != null) Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 22.dp, stroke = 1.8f) }
+        Column(Modifier.weight(1f)) {
+            Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
+            if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
         }
-        if (!last) Divider(start = if (icon != null) 55.dp else 17.dp)
+        Toggle(on)
     }
 }
 
@@ -304,22 +311,186 @@ fun UsernameScreen(nav: Navigator) {
 fun PrivacyScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val s by repo.settings.collectAsStateWithLifecycle()
-    SettingsPage(nav, "Privacy") {
-        SectionLabel("Who can see my")
-        Group {
-            SettingRow(Lucide.clock, "Last seen and online", visibilityLabel(s.optString("lastSeen"))) { nav.push(Route.Visibility("lastSeen", "Last seen and online")) }
-            SettingRow(Lucide.user, "Profile photo", visibilityLabel(s.optString("photoVisibility"))) { nav.push(Route.Visibility("photoVisibility", "Profile photo")) }
-            SettingRow(Lucide.info, "About", visibilityLabel(s.optString("aboutVisibility")), last = true) { nav.push(Route.Visibility("aboutVisibility", "About")) }
+    val shown = mapOf("everyone" to t("settings.visibility.everyone"), "contacts" to t("settings.visibility.contacts"), "nobody" to t("settings.visibility.nobody"))
+    val strict = s.optBoolean("strictMode")
+    val held = { go: () -> Unit -> { if (strict) app.parley.android.ui.components.Toasts.show(t("settings.strict.held")) else go() } }
+    val set = { patch: JSONObject -> repo.changeSettings(patch) }
+    // settings.tsx PrivacySection: strict mode, then what others see, messages, groups, calls, and who is blocked.
+    SettingsPage(nav, t("settings.section.privacy")) {
+        Column(Modifier.padding(horizontal = 16.dp)) {
+            StrictCard(strict) { on -> if (on) askStrict(s) else { set(strictOff(s)); app.parley.android.ui.components.Toasts.show(t("settings.strict.turnedOff")) } }
         }
+        SectionLabel(t("settings.privacy.seen"))
         Group {
-            ToggleRow("Read receipts", "When off, you won't send or see blue ticks. Groups always send them.", s.optBoolean("readReceipts", true), icon = Lucide.checkCheck) { repo.changeSettings(JSONObject().put("readReceipts", it)) }
-            ToggleRow("Typing indicator", "Show others when you're typing, and see when they are.", s.optBoolean("typingIndicator", true), last = true, icon = Lucide.messageCircleMore) { repo.changeSettings(JSONObject().put("typingIndicator", it)) }
+            SettingRow(Lucide.clock, t("settings.privacy.lastSeen"), shown[s.optString("lastSeen", "contacts")]) { held { pickVisibility(t("settings.privacy.lastSeen"), "lastSeen", s) }() }
+            SettingRow(Lucide.circleUserRound, t("settings.privacy.photo"), shown[s.optString("photoVisibility", "contacts")]) { held { pickVisibility(t("settings.privacy.photo"), "photoVisibility", s) }() }
+            SettingRow(Lucide.info, t("settings.privacy.about"), shown[s.optString("aboutVisibility", "contacts")]) { held { pickVisibility(t("settings.privacy.about"), "aboutVisibility", s) }() }
+            SettingRow(Lucide.circleDashed, t("status.privacy.title"), statusAudienceLabel(s), last = true) { pickStatusAudience(s) }
         }
+        SectionLabel(t("settings.privacy.messages"))
         Group {
-            val blocked = remember(s) { repo.engine.blocked().size }
-            SettingRow(Lucide.ban, "Blocked", if (blocked == 0) "None" else if (blocked == 1) "1 person" else "$blocked people") { nav.push(Route.Blocked) }
+            SettingRow(Lucide.lock, t("settings.privacy.messagesQuestion"), shown[s.optString("messagesFrom", "everyone")]) { held { pickVisibility(t("settings.privacy.messagesQuestion"), "messagesFrom", s) }() }
+            ToggleRow(t("settings.privacy.readReceipts"), on = s.optBoolean("readReceipts", true), icon = Lucide.check) { set(JSONObject().put("readReceipts", it)) }
+            ToggleRow(t("settings.privacy.typing"), on = s.optBoolean("typingIndicator", true), icon = Lucide.messageCircle, last = true) { set(JSONObject().put("typingIndicator", it)) }
+        }
+        SectionLabel(t("settings.privacy.groups"))
+        Group {
+            SettingRow(Lucide.users, t("settings.privacy.groupsQuestion"), shown[s.optString("groupsAdd", "everyone")], last = true) { held { pickVisibility(t("settings.privacy.groupsQuestion"), "groupsAdd", s) }() }
+        }
+        SectionLabel(t("settings.privacy.calls"))
+        Group {
+            val filtering = s.optString("callScreening").takeIf { it in setOf("never", "ask", "silence") } ?: if (s.optBoolean("silenceUnknownCalls")) "silence" else "never"
+            val filterShown = mapOf("never" to t("settings.privacy.filterNever"), "ask" to t("settings.privacy.filterAsk"), "silence" to t("settings.privacy.silenceCalls"))
+            SettingRow(Lucide.phoneOff, t("settings.privacy.callFiltering"), filterShown[filtering]) {
+                held {
+                    app.parley.android.ui.components.Sheets.show(t("settings.privacy.callFiltering")) { close ->
+                        app.parley.android.ui.components.RadioCard(listOf("never", "ask", "silence").map { Triple(it, filterShown[it]!!, null) }, filtering) { v ->
+                            set(JSONObject().put("callScreening", v).put("silenceUnknownCalls", v == "silence")); close()
+                        }
+                    }
+                }()
+            }
+            ToggleRow(t("settings.privacy.protectIp"), on = s.optBoolean("protectCallIp"), icon = Lucide.shieldCheck, enabled = !strict) { set(JSONObject().put("protectCallIp", it)) }
+            ToggleRow(t("settings.privacy.cameraEffects"), on = s.optBoolean("allowCameraEffects", true), icon = Lucide.wandSparkles, last = true) { set(JSONObject().put("allowCameraEffects", it)) }
+        }
+        val blockedIds = remember(s) { repo.engine.blocked() }
+        SectionLabel(if (blockedIds.isNotEmpty()) t("settings.privacy.blocked", "count" to blockedIds.size) else t("settings.privacy.blockedTitle"))
+        Group {
+            if (blockedIds.isEmpty()) SettingRow(Lucide.ban, t("settings.privacy.noneBlocked"), chevron = false, last = true) {}
+            blockedIds.forEachIndexed { i, id ->
+                val p = repo.person(id)
+                val name = p?.name ?: t("settings.privacy.unknownPerson")
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    app.parley.android.ui.components.Avatar(name, p?.hue ?: 0, p?.photo ?: "", 36.dp)
+                    Spacer(Modifier.width(14.dp))
+                    Txt(name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                    app.parley.android.ui.components.Button(t("settings.privacy.unblock"), kind = app.parley.android.ui.components.ButtonKind.Glass, small = true) {
+                        repo.scope.launch { runCatching { repo.engine.block(id, false) }; app.parley.android.ui.components.Toasts.show(t("settings.privacy.unblocked")) }
+                    }
+                }
+                if (i < blockedIds.lastIndex) Divider(start = 66.dp)
+            }
+        }
+    }
+}
 
-            SettingRow(Lucide.shieldCheck, "Encryption", "End-to-end, post-quantum", last = true) { nav.push(Route.Info("Encryption", ENCRYPTION_TEXT)) }
+/** Everyone, my contacts or nobody, in a sheet (PickerSheet with Choices). */
+private fun pickVisibility(title: String, key: String, s: JSONObject) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(title) { close ->
+        app.parley.android.ui.components.RadioCard(listOf("everyone", "contacts", "nobody").map { Triple(it, t("settings.visibility.$it"), null) }, s.optString(key, "contacts")) { v ->
+            repo.changeSettings(JSONObject().put(key, v)); close()
+        }
+    }
+}
+
+/** status-privacy.tsx: who sees your updates, in a few words ("My contacts", "Hidden from Cy", "Shared with 3 people"). */
+private fun statusAudienceLabel(s: JSONObject): String {
+    val repo = ParleyApp.instance.repo
+    fun ids(k: String) = s.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+    fun who(list: List<String>): String {
+        val names = list.mapNotNull { repo.person(it)?.name?.substringBefore(' ') }
+        return if (list.size in 1..2 && names.size == list.size) app.parley.android.ui.chats.nameList(names) else t("status.privacy.people", "count" to list.size)
+    }
+    return when (s.optString("statusAudience")) {
+        "except" -> if (ids("statusExcept").isNotEmpty()) t("status.privacy.exceptSub", "who" to who(ids("statusExcept"))) else t("settings.visibility.contacts")
+        "only" -> if (ids("statusOnly").isNotEmpty()) t("status.privacy.onlySub", "who" to who(ids("statusOnly"))) else t("status.privacy.onlyNone")
+        else -> t("settings.visibility.contacts")
+    }
+}
+
+/** status-privacy.tsx: My contacts, My contacts except…, or Only share with…, the last two with the people picked. */
+private fun pickStatusAudience(s: JSONObject) {
+    val repo = ParleyApp.instance.repo
+    fun ids(k: String) = s.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+    app.parley.android.ui.components.Sheets.show(t("status.privacy.title")) { close ->
+        app.parley.android.ui.components.RadioCard(
+            listOf(Triple("contacts", t("settings.visibility.contacts"), null), Triple("except", t("status.privacy.except"), null), Triple("only", t("status.privacy.only"), null)),
+            s.optString("statusAudience", "contacts"),
+        ) { v ->
+            close()
+            when (v) {
+                "contacts" -> repo.changeSettings(JSONObject().put("statusAudience", "contacts"))
+                "except" -> app.parley.android.ui.components.PersonPicker.showMany(t("status.privacy.hideFrom"), ids("statusExcept")) { picked -> repo.changeSettings(JSONObject().put("statusAudience", "except").put("statusExcept", org.json.JSONArray(picked))) }
+                else -> app.parley.android.ui.components.PersonPicker.showMany(t("status.privacy.shareWith"), ids("statusOnly")) { picked -> repo.changeSettings(JSONObject().put("statusAudience", "only").put("statusOnly", org.json.JSONArray(picked))) }
+            }
+        }
+        Txt(t("status.privacy.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 36.dp, end = 36.dp, bottom = 20.dp).offset(y = (-14).dp))
+    }
+}
+
+private val STRICT_KEYS = listOf("lastSeen", "photoVisibility", "aboutVisibility", "groupsAdd", "messagesFrom", "callScreening", "silenceUnknownCalls", "protectCallIp", "linkPreviews", "securityAlerts", "mediaStrangersTap", "verifiedHold")
+
+/** lib/strict-mode.ts strictOn: every way in tightened to contacts, strangers' calls silent, the settings it changed kept to put back. */
+private fun strictOn(s: JSONObject, relay: Boolean): JSONObject {
+    val before = JSONObject()
+    for (k in STRICT_KEYS) if (s.has(k)) before.put(k, s.get(k))
+    before.put("verifiedHold", s.optBoolean("verifiedHold"))
+    val tight = { v: String -> if (v == "contacts" || v == "nobody") v else "contacts" }
+    return JSONObject().put("strictMode", true).put("strictBefore", before)
+        .put("lastSeen", tight(s.optString("lastSeen", "contacts"))).put("photoVisibility", tight(s.optString("photoVisibility", "contacts")))
+        .put("aboutVisibility", tight(s.optString("aboutVisibility", "contacts"))).put("groupsAdd", tight(s.optString("groupsAdd", "everyone")))
+        .put("messagesFrom", tight(s.optString("messagesFrom", "everyone"))).put("callScreening", "silence").put("silenceUnknownCalls", true)
+        .apply { if (relay) put("protectCallIp", true) }
+        .put("linkPreviews", false).put("securityAlerts", true).put("mediaStrangersTap", true).put("verifiedHold", true)
+}
+
+/** strictOff: each setting back to what it was before. */
+private fun strictOff(s: JSONObject): JSONObject {
+    val before = s.optJSONObject("strictBefore") ?: JSONObject()
+    val back = JSONObject()
+    for (k in STRICT_KEYS) if (before.has(k)) back.put(k, before.get(k))
+    return back.put("strictMode", false).put("strictBefore", JSONObject())
+}
+
+/** settings.tsx StrictCard: the shield in a tile (metal while on), "Strict mode", what it does while on, and its switch. */
+@Composable
+private fun StrictCard(on: Boolean, onChange: (Boolean) -> Unit) {
+    val c = P.colors
+    Row(
+        Modifier.padding(bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).heightIn(min = 64.dp).press(scaleTo = 0.99f) { onChange(!on) }.padding(start = 10.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).then(if (on) Modifier.metal(c, RoundedCornerShape(12.dp)) else Modifier.background(c.foreground.copy(alpha = 0.06f))), contentAlignment = Alignment.Center) {
+            Icon(app.parley.android.ui.icons.Glyphs.strict, if (on) c.metalText else c.foreground, size = 20.dp, stroke = 1.9f)
+        }
+        Column(Modifier.weight(1f)) {
+            Txt(t("settings.strict.title"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
+            if (on) Txt(t("settings.strict.onSub"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+        }
+        Toggle(on)
+    }
+}
+
+/** StrictSheet: what strict mode does, line by line, then Turn on. */
+private fun askStrict(s: JSONObject) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("settings.strict.askTitle")) { close ->
+        val c = P.colors
+        val lines = listOf(
+            Lucide.messageCircle to "settings.strict.lineMessages", Lucide.eyeOff to "settings.strict.lineProfile", Lucide.users to "settings.strict.lineGroups",
+            Lucide.phoneOff to "settings.strict.lineCalls", Lucide.link2Off to "settings.strict.lineLinks", Lucide.imageOff to "settings.strict.lineMedia",
+            Lucide.bellRing to "settings.strict.lineAlerts", Lucide.badgeCheck to "settings.strict.lineVerified",
+        )
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp)) {
+            Txt(t("settings.strict.offNote"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.75.sp), color = c.mutedForeground, modifier = Modifier.padding(bottom = 16.dp))
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
+                lines.forEachIndexed { i, (icon, key) ->
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        Spacer(Modifier.width(12.dp))
+                        Txt(t(key), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.9.sp))
+                    }
+                    if (i < lines.lastIndex) Divider(start = 0.dp)
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            app.parley.android.ui.components.Button(t("settings.strict.turnOn"), Modifier.fillMaxWidth()) {
+                repo.changeSettings(strictOn(s, false))
+                app.parley.android.ui.components.Toasts.show(t("settings.strict.turnedOn"))
+                close()
+            }
         }
     }
 }
@@ -339,23 +510,112 @@ fun VisibilityScreen(nav: Navigator, key: String, title: String) {
 @Composable
 fun NotificationsScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
+    val c = P.colors
+    val context = androidx.compose.ui.platform.LocalContext.current
     val s by repo.settings.collectAsStateWithLifecycle()
     val n = s.optJSONObject("notifications") ?: JSONObject()
     val set = { k: String, v: Boolean -> repo.changeSettings(JSONObject().put("notifications", JSONObject(n.toString()).put(k, v).apply { if (k == "previews") put("previewsChosen", true) })) }
-    SettingsPage(nav, "Notifications") {
-        SectionLabel("Alerts")
+    // The phone's own permission for alerts, read again whenever this page comes back to the front.
+    var allowed by remember { mutableStateOf(androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(Unit) {
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { allowed = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() }
+    }
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        allowed = ok
+        app.parley.android.ui.components.Toasts.show(if (ok) t("settings.notify.pushOn") else t("settings.notify.stayOff"))
+    }
+    val allow = {
+        if (android.os.Build.VERSION.SDK_INT >= 33) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        else context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+    // settings.tsx NotificationsSection: this phone's alerts, what they're for, how they look, the message tone, the ringtone.
+    SettingsPage(nav, t("settings.section.notifications")) {
         Group {
-            ToggleRow("Messages", on = n.optBoolean("messages", true), icon = Lucide.messageCircle) { set("messages", it) }
-            ToggleRow("Groups", on = n.optBoolean("groups", true), icon = Lucide.users) { set("groups", it) }
-            ToggleRow("Calls", on = n.optBoolean("calls", true), icon = Lucide.phone) { set("calls", it) }
-            ToggleRow("Reactions", on = n.optBoolean("reactions", true), icon = Lucide.heart) { set("reactions", it) }
-            ToggleRow("Mentions in updates", on = n.optBoolean("status", true), last = true, icon = Lucide.atSign) { set("status", it) }
+            SettingRow(Lucide.bell, t("settings.notify.phone"), if (allowed) null else t("settings.notify.blocked"), chevron = false, value = if (allowed) t("settings.notify.on") else null, trailingButton = if (allowed) null else (t("settings.notify.allow") to allow)) { if (!allowed) allow() }
+            ToggleRow(t("settings.notify.closed"), if (allowed) t("settings.notify.closedOn") else null, on = allowed, icon = Lucide.smartphone) { allow() }
+            SettingRow(Lucide.bellRing, t("settings.notify.testAlert"), if (allowed) null else t("settings.notify.testAlertOff"), chevron = false, last = true, trailingButton = t("settings.notify.testAlertSend") to {
+                if (allowed) {
+                    app.parley.android.push.Alerts.show(context, JSONObject().put("title", "Parley").put("body", t("settings.notify.testBody")).put("tag", "test"))
+                    app.parley.android.ui.components.Toasts.show(t("settings.notify.testSent"))
+                }
+            }) {}
+        }
+        SectionLabel(t("settings.notify.sendFor"))
+        Group {
+            ToggleRow(t("settings.notify.messages"), on = n.optBoolean("messages", true), icon = Lucide.messageCircle) { set("messages", it) }
+            ToggleRow(t("settings.notify.groups"), on = n.optBoolean("groups", true), icon = Lucide.users) { set("groups", it) }
+            ToggleRow(t("settings.notify.calls"), on = n.optBoolean("calls", true), icon = Lucide.phone) { set("calls", it) }
+            ToggleRow(t("settings.notify.reactions"), on = n.optBoolean("reactions", true), icon = Lucide.smilePlus) { set("reactions", it) }
+            ToggleRow(t("settings.notify.status"), on = n.optBoolean("status", true), last = true, icon = Lucide.circleDashed) { set("status", it) }
+        }
+        SectionLabel(t("settings.notify.style"))
+        Group {
+            ToggleRow(t("settings.notify.previews"), on = n.optBoolean("previews", true), icon = Lucide.eye) { set("previews", it) }
+            ToggleRow(t("settings.notify.sounds"), on = n.optBoolean("sounds", true), icon = Lucide.volume2) { set("sounds", it) }
+            ToggleRow(t("settings.notify.appSounds"), on = n.optBoolean("appSounds", true), icon = Lucide.audioLines) { set("appSounds", it) }
+            ToggleRow(t("settings.notify.outgoingSound"), on = n.optBoolean("outgoingSound", true), last = true, icon = app.parley.android.ui.icons.Glyphs.send) { set("outgoingSound", it) }
+        }
+        SectionLabel(t("settings.notify.tone"))
+        Group {
+            val tones = listOf("glass", "pop", "chime", "drop", "silent")
+            val current = s.optString("tone", "glass")
+            Column(Modifier.graphicsLayer { alpha = if (n.optBoolean("sounds", true)) 1f else 0.6f }) {
+                tones.forEachIndexed { i, tone ->
+                    val name = t("settings.tone.$tone")
+                    Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            Modifier.weight(1f).press(scaleTo = 0.99f) { repo.changeSettings(JSONObject().put("tone", tone)); Tones.play(tone) }.padding(start = 16.dp, top = 12.dp, bottom = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            app.parley.android.ui.components.PickMark(current == tone)
+                            Spacer(Modifier.width(14.dp))
+                            Column {
+                                Txt(name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
+                                Txt(t("settings.tone.${tone}Hint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+                            }
+                        }
+                        Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("settings.notify.play", "tone" to name) }.press(scaleTo = 0.92f) { Tones.play(tone) }, contentAlignment = Alignment.Center) {
+                            Icon(Lucide.play, c.foreground, size = 14.dp, stroke = 1.8f)
+                        }
+                    }
+                    if (i < tones.lastIndex) Divider(start = 0.dp)
+                }
+            }
         }
         Group {
-            ToggleRow("Show previews", "The message itself in the alert, opened on this phone.", n.optBoolean("previews", true), icon = Lucide.eye) { set("previews", it) }
-            ToggleRow("Sounds", on = n.optBoolean("sounds", true), last = true, icon = Lucide.volume2) { set("sounds", it) }
+            val rings = listOf("classic", "marimba", "harbour", "orbit", "pebbles", "lantern", "parade", "kite", "carnival", "murmur", "clockwork")
+            val ring = s.optString("ringtone", "classic").takeIf { it in rings } ?: "classic"
+            SettingRow(Lucide.phoneIncoming, t("settings.ringtone.title"), value = t("settings.ringtone.$ring"), last = true) {
+                app.parley.android.ui.components.Sheets.show(t("settings.ringtone.title")) { close ->
+                    // Plus's ringtones are Plus's: the others show, chosen only with it.
+                    val plus = runCatching { JSONObject(repo.engine.single("plus")).optBoolean("active") }.getOrDefault(false)
+                    app.parley.android.ui.components.RadioCard(rings.filter { it == "classic" || plus }.map { Triple(it, t("settings.ringtone.$it"), null) }, ring) { v ->
+                        repo.changeSettings(JSONObject().put("ringtone", v)); close()
+                    }
+                }
+            }
         }
-        Txt("Alerts are sealed end to end: Parley's server sends them without being able to read them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 6.dp))
+    }
+}
+
+/** tone-preview.ts: each message tone, drawn on this phone's tone generator (two bright taps, a blip, three notes, a drop). */
+object Tones {
+    fun play(tone: String) {
+        if (tone == "silent") return
+        Thread {
+            runCatching {
+                val g = android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 70)
+                val seq = when (tone) {
+                    "pop" -> listOf(android.media.ToneGenerator.TONE_PROP_BEEP to 90)
+                    "chime" -> listOf(android.media.ToneGenerator.TONE_DTMF_1 to 110, android.media.ToneGenerator.TONE_DTMF_5 to 110, android.media.ToneGenerator.TONE_DTMF_9 to 160)
+                    "drop" -> listOf(android.media.ToneGenerator.TONE_DTMF_9 to 70, android.media.ToneGenerator.TONE_DTMF_1 to 110)
+                    else -> listOf(android.media.ToneGenerator.TONE_DTMF_D to 70, android.media.ToneGenerator.TONE_DTMF_D to 90)
+                }
+                for ((k, ms) in seq) { g.startTone(k, ms); Thread.sleep(ms + 40L) }
+                g.release()
+            }
+        }.start()
     }
 }
 
