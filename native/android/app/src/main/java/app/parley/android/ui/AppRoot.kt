@@ -47,7 +47,7 @@ fun AppRoot() {
         app.parley.android.ui.components.Overlays.current?.invoke()
         app.parley.android.ui.components.Sheets.Host()
         app.parley.android.ui.components.Menus.Host()
-        if (signedIn && app.parley.android.data.AppLock.locked) LockCover()
+        if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()
         if (signedIn) app.parley.android.calls.CallOverlay()
         app.parley.android.calls.CallPermissions.Host()
         app.parley.android.ui.components.Toasts.Host()
@@ -59,6 +59,8 @@ private fun SignedIn() {
     val nav = rememberNavigator()
     val repo = ParleyApp.instance.repo
     val open by repo.openRequest.collectAsStateWithLifecycle()
+    // Bump to share sits under the profile card on the account page (bump.tsx BumpButton).
+    androidx.compose.runtime.LaunchedEffect(Unit) { app.parley.android.ui.settings.AccountExtras.bump = { app.parley.android.ui.settings.Bump.open() } }
     androidx.compose.runtime.LaunchedEffect(open) {
         open?.let {
             val focus = it.substringAfter('#', "").ifEmpty { null }
@@ -98,6 +100,9 @@ private fun SignedIn() {
             Route.Safety -> app.parley.android.ui.settings.SafetyScreen(nav)
             Route.Appearance -> app.parley.android.ui.settings.AppearanceScreen(nav)
             Route.YourData -> app.parley.android.ui.settings.YourDataScreen(nav)
+            Route.Family -> app.parley.android.ui.settings.FamilyScreen(nav)
+            Route.Business -> app.parley.android.ui.settings.BusinessScreen(nav)
+            Route.Plus -> app.parley.android.ui.settings.PlusScreen(nav)
             is Route.SafetyNumber -> app.parley.android.ui.settings.SafetyNumberScreen(nav, route.userId)
             is Route.MessageInfo -> app.parley.android.ui.thread.MessageInfoScreen(nav, route.chatId, route.messageId)
             is Route.Timer -> app.parley.android.ui.settings.TimerScreen(nav, route.chatId)
@@ -136,33 +141,4 @@ private fun SignedIn() {
     }
 }
 
-/** Parley covered while app lock waits: nothing of the chats shows until the phone's fingerprint, face or screen lock passes. */
-@Composable
-private fun LockCover() {
-    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
-    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    val resumed by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    // Asked as soon as Parley is in front.
-    androidx.compose.runtime.LaunchedEffect(resumed) {
-        if (resumed.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) activity?.let { app.parley.android.data.AppLock.ask(it) }
-    }
-    androidx.activity.compose.BackHandler { activity?.moveTaskToBack(true) }
-    androidx.compose.foundation.layout.Column(
-        Modifier.fillMaxSize().background(P.colors.background).pointerInputBlock(),
-        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-        verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-    ) {
-        Box(Modifier.size(76.dp).clip(androidx.compose.foundation.shape.CircleShape).background(P.colors.card), contentAlignment = androidx.compose.ui.Alignment.Center) {
-            app.parley.android.ui.icons.Icon(app.parley.android.ui.icons.Lucide.lockKeyhole, P.colors.foreground, size = 32.dp)
-        }
-        androidx.compose.foundation.layout.Spacer(Modifier.height(18.dp))
-        app.parley.android.ui.components.Txt("Parley is locked", P.type.title)
-        androidx.compose.foundation.layout.Spacer(Modifier.height(6.dp))
-        app.parley.android.ui.components.Txt("Unlock with your fingerprint, face or screen lock.", P.type.subhead, color = P.colors.mutedForeground)
-        androidx.compose.foundation.layout.Spacer(Modifier.height(28.dp))
-        app.parley.android.ui.components.PrimaryButton("Unlock", Modifier.padding(horizontal = 48.dp).fillMaxWidth()) { activity?.let { app.parley.android.data.AppLock.ask(it) } }
-    }
-}
 
-/** Takes every touch, so nothing under the cover can be reached. */
-private fun Modifier.pointerInputBlock(): Modifier = this.then(Modifier.clickable(interactionSource = null, indication = null) {})

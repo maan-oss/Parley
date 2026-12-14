@@ -27,6 +27,17 @@ object AppLock {
         private set
     var after by mutableStateOf(60_000L)
         private set
+    /** What opens it (lib/app-lock.ts): "face", the phone's own fingerprint, face or screen lock; or "pin", a PIN of its own. */
+    var method by mutableStateOf("face")
+        private set
+    /** With a PIN, the phone's fingerprint or face may open it too. The PIN always works. */
+    var biometric by mutableStateOf(false)
+        private set
+    val hasPin: Boolean get() = pinHash.isNotEmpty()
+    private var pinSalt = ""
+    private var pinHash = ""
+    private var fails = 0
+    private var retryAt = 0L
     /** Whether the app is covered now, waiting for the person to unlock it. */
     var locked by mutableStateOf(false)
         private set
@@ -45,17 +56,89 @@ object AppLock {
         val p = prefs(context)
         enabled = p.getBoolean("enabled", false)
         after = p.getLong("after", 60_000L)
+        method = p.getString("method", "face") ?: "face"
+        biometric = p.getBoolean("biometric", false)
+        pinSalt = p.getString("salt", "") ?: ""
+        pinHash = p.getString("hash", "") ?: ""
+        fails = p.getInt("fails", 0)
+        retryAt = p.getLong("retryAt", 0L)
         if (enabled) locked = true
     }
+
+    private fun save(context: Context) {
+        prefs(context).edit().putBoolean("enabled", enabled).putLong("after", after).putString("method", method).putBoolean("biometric", biometric)
+            .putString("salt", pinSalt).putString("hash", pinHash).putInt("fails", fails).putLong("retryAt", retryAt).apply()
+    }
+
+    // ----- The PIN (lib/app-lock.ts): PBKDF2 over SHA-256, five misses free, then each waits longer -----
+
+    private const val ITERATIONS = 210_000
+    private const val FREE_TRIES = 5
+    private const val FIRST_WAIT = 30_000L
+    private const val LONGEST_WAIT = 5 * 60_000L
+    private val PIN = Regex("^\\d{4,6}$")
+
+    private fun derive(pin: String, salt: ByteArray): String {
+        val spec = javax.crypto.spec.PBEKeySpec(pin.toCharArray(), salt, ITERATIONS, 256)
+        val bits = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded
+        return android.util.Base64.encodeToString(bits, android.util.Base64.NO_WRAP)
+    }
+
+    /** Turns the lock on with a new PIN, or replaces the PIN. Null when done, else the refusal's words. */
+    fun setPin(context: Context, pin: String): String? {
+        if (!PIN.matches(pin)) return t("errors.pin.digitsPin")
+        val salt = ByteArray(16).also { java.security.SecureRandom().nextBytes(it) }
+        pinSalt = android.util.Base64.encodeToString(salt, android.util.Base64.NO_WRAP)
+        pinHash = derive(pin, salt)
+        method = "pin"; enabled = true; fails = 0; retryAt = 0L
+        save(context)
+        return null
+    }
+
+    /** Checks the PIN, counting misses. Null when it is right, else the refusal's words. */
+    fun checkPin(context: Context, pin: String): String? {
+        if (pinHash.isEmpty()) return t("errors.pin.wrong", "count" to 0)
+        val now = System.currentTimeMillis()
+        if (retryAt > now) return t("errors.pin.wait", "count" to ((retryAt - now + 999) / 1000).toInt())
+        if (!PIN.matches(pin)) return t("errors.pin.digitsPin")
+        if (derive(pin, android.util.Base64.decode(pinSalt, android.util.Base64.NO_WRAP)) == pinHash) {
+            fails = 0; retryAt = 0L; save(context)
+            return null
+        }
+        fails += 1
+        val wait = if (fails > FREE_TRIES) minOf(LONGEST_WAIT, FIRST_WAIT * (1L shl (fails - FREE_TRIES - 1))) else 0L
+        retryAt = if (wait > 0) now + wait else 0L
+        save(context)
+        return if (wait > 0) t("errors.pin.wrongWait", "count" to (wait / 1000).toInt()) else t("errors.pin.wrong", "count" to (FREE_TRIES - fails))
+    }
+
+    /** The lock's way in is the phone's own lock (Face unlock). Any PIN is let go. */
+    fun setFace(context: Context) {
+        method = "face"; enabled = true; pinSalt = ""; pinHash = ""; fails = 0; retryAt = 0L
+        save(context)
+    }
+
+    fun setBiometric(context: Context, on: Boolean) { biometric = on; save(context) }
+
+    fun setAfter(context: Context, ms: Long) { after = ms; save(context) }
+
+    /** Turned off: the PIN goes with it. */
+    fun turnOff(context: Context) {
+        enabled = false; locked = false; method = "face"; biometric = false; pinSalt = ""; pinHash = ""; fails = 0; retryAt = 0L
+        save(context)
+    }
+
+    /** Opens the cover (a PIN that passed). */
+    fun unlock() { locked = false }
 
     /** Whether this phone has a fingerprint, face or screen lock that can be asked for. */
     fun possible(context: Context): Boolean = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
 
     fun set(context: Context, on: Boolean, afterMs: Long = after) {
-        enabled = on
+        if (!on) return turnOff(context)
+        enabled = true
         after = afterMs
-        prefs(context).edit().putBoolean("enabled", on).putLong("after", afterMs).apply()
-        if (!on) locked = false
+        save(context)
     }
 
     /** The app went to the background. */
@@ -75,13 +158,19 @@ object AppLock {
     /** Asks the phone for the person's fingerprint, face or screen lock; unlocks when they pass. */
     fun ask(activity: Activity) {
         if (!locked || asking) return
+        confirm(activity) { ok -> if (ok) locked = false }
+    }
+
+    /** Asks the phone for its fingerprint, face or screen lock, as a check (turning the lock on or off), and says whether it passed. */
+    fun confirm(activity: Activity, then: (Boolean) -> Unit) {
+        if (asking) return
         asking = true
         val done = { ok: Boolean ->
             asking = false
-            if (ok) locked = false
+            then(ok)
         }
         if (Build.VERSION.SDK_INT >= 28) {
-            val b = BiometricPrompt.Builder(activity).setTitle("Unlock Parley")
+            val b = BiometricPrompt.Builder(activity).setTitle(t("settings.appLock.biometricReason"))
             if (Build.VERSION.SDK_INT >= 30) b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
             else @Suppress("DEPRECATION") b.setDeviceCredentialAllowed(true)
             try {
@@ -94,7 +183,7 @@ object AppLock {
             }
         } else {
             val km = activity.getSystemService(KeyguardManager::class.java)
-            @Suppress("DEPRECATION") val intent = km?.createConfirmDeviceCredentialIntent("Unlock Parley", null)
+            @Suppress("DEPRECATION") val intent = km?.createConfirmDeviceCredentialIntent(t("settings.appLock.biometricReason"), null)
             if (intent == null) { done(true); return }
             pendingOld = done
             @Suppress("DEPRECATION") activity.startActivityForResult(intent, OLD_REQUEST)

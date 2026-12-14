@@ -96,12 +96,26 @@ fun SettingsScreen(nav: Navigator) {
         // The website's Settings, in its order and words (components/parley/settings.tsx, SettingsHome).
         item(key = "main") {
             Spacer(Modifier.height(24.dp))
+            // What sync keeps of the account: Plus (shown only to an account that has it: the phone apps never sell it), the
+            // family link and the shop's profile. Read again whenever sync says the account changed.
+            val singles = remember(me, app.parley.android.ui.settings.FamilyState.tick) {
+                val plusOn = runCatching { repo.engine.single("plusOn") == "true" }.getOrDefault(false)
+                val plus = runCatching { org.json.JSONObject(repo.engine.single("plus")) }.getOrNull()
+                val business = runCatching { org.json.JSONObject(repo.engine.single("me")).optJSONObject("business") }.getOrNull()
+                Triple(plusOn && plus?.optBoolean("plus") == true, familySubtitle(familyView()), business)
+            }
             Group {
                 SettingRow(Lucide.user, t("settings.section.account")) { nav.push(Route.Account) }
-                SettingRow(Lucide.sparkles, t("settings.section.plus")) { nav.push(Route.Info(t("settings.section.plus"), "Parley Plus works in this app too. Buying and managing it comes to the native app next; for now it's under Settings on parleymessenger.com.")) }
+                if (singles.first) SettingRow(Lucide.sparkles, t("settings.section.plus"), sub = t("settings.plus.rowActive")) { nav.push(Route.Plus) }
                 SettingRow(Lucide.lock, t("settings.section.privacy")) { nav.push(Route.Privacy) }
                 SettingRow(Lucide.shieldCheck, t("settings.section.safety")) { nav.push(Route.Safety) }
-                SettingRow(Lucide.compass, t("meet.section.title"), last = true) { app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Connect }
+                SettingRow(Lucide.compass, t("meet.section.title")) { app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Connect }
+                SettingRow(Lucide.shieldHouse, t("settings.section.family"), sub = singles.second, last = true) { nav.push(Route.Family) }
+            }
+            // Business tools: free for every shop, so it sits with the account rows rather than behind a separate app.
+            Group {
+                val b = singles.third
+                SettingRow(Lucide.store, t("settings.section.business"), sub = b?.let { t("settings.home.businessOn", "category" to t("settings.business.category.${it.optString("category")}")) }, last = true) { nav.push(Route.Business) }
             }
         }
         item(key = "chats") {
@@ -142,7 +156,7 @@ fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, onClick: () -> Unit) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, titleColor: androidx.compose.ui.graphics.Color? = null, onClick: () -> Unit) {
     val c = P.colors
     Column {
         // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
@@ -156,7 +170,7 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
         ) {
             Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { Icon(icon, if (danger) c.danger else c.foreground, size = 22.dp, stroke = 1.8f) }
             Column(Modifier.weight(1f)) {
-                Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), color = if (danger) c.danger else c.foreground)
+                Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), color = titleColor ?: if (danger) c.danger else c.foreground)
                 if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = subLines, modifier = Modifier.padding(top = 2.dp))
             }
             if (value != null) Txt(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)

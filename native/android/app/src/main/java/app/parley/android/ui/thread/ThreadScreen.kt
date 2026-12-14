@@ -183,6 +183,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // When the other person's safety number changed (their devices' keys), looked at again as the chat opens. Off with
     // Security notifications off, as on the website.
     val other = chat?.otherId?.takeIf { chat.kind == "direct" }
+    // A chat with a business: its public card (the greeting, the away note); and whether this account is one (quick replies).
+    val meNow by repo.me.collectAsStateWithLifecycle()
+    val partnerBusiness = remember(other, meNow, chat?.lastAt) { other?.takeIf { it != meNow?.id }?.let { businessOf(it) } }
+    val iAmBusiness = remember(meNow) { runCatching { org.json.JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
     val alerts = repo.settings.collectAsStateWithLifecycle().value.optBoolean("securityAlerts", true)
     var keyChanges by remember(chatId) { mutableStateOf(emptyList<Long>()) }
     LaunchedEffect(other, alerts) {
@@ -378,7 +382,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
                             is Item.Waiting -> WaitingCard(item.count)
-                            Item.Lock -> IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
+                            Item.Lock -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                                IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
+                                // A business's greeting, at the top of a new chat with it until the business has written in it.
+                                val pb = partnerBusiness
+                                if (pb != null && chat?.blocked != true && !searching && messages.none { it.senderId == other && it.kind != "system" && it.kind != "call" }) {
+                                    val p = other?.let { repo.person(it) }
+                                    Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { GreetingCard(p?.name ?: chat?.name ?: "", p?.hue ?: 0, p?.photo ?: "", pb) }
+                                }
+                            }
                             is Item.KeyChange -> KeyChangeLine((chat?.name ?: "").substringBefore(' ')) { other?.let { nav.push(Route.Person(it)) } }
                         }
                     }
@@ -469,15 +481,23 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     },
                                     app.parley.android.ui.components.SheetAction("Poll", Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) },
                                     app.parley.android.ui.components.SheetAction("Event", Lucide.calendarClock) { nav.push(Route.NewEvent(chatId)) },
-                                ),
+                                ) + (if (iAmBusiness) listOf(app.parley.android.ui.components.SheetAction(t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null }) else emptyList()),
                             ) { app.parley.android.ui.components.Overlays.close() }
                         }
                     },
                     members = groupPeople,
                     canEveryone = iAmAdmin,
+                    partnerBusiness = partnerBusiness,
+                    partnerName = other?.let { repo.person(it)?.name } ?: "",
+                    iAmBusiness = iAmBusiness,
                     onSend = { text ->
                         val (ids, all) = if (group) mentionsIn(text, groupPeople, iAmAdmin) else emptyList<String>() to false
-                        if (ids.isNotEmpty() || all) {
+                        val ask = BusinessAsk.asks[chatId]
+                        if (ask != null) {
+                            // The item asked about goes with these words (meta.product), sealed with them.
+                            BusinessAsk.asks.remove(chatId)
+                            try { repo.engine.sendKind(chatId, "text", text, org.json.JSONObject().put("product", ask).toString(), replyTo?.id) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That message couldn't be sent.") }
+                        } else if (ids.isNotEmpty() || all) {
                             try { repo.engine.sendTextMentioning(chatId, text, replyTo?.id, ids, all) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That message couldn't be sent.") }
                         } else repo.send(chatId, text, replyTo?.id)
                         replyTo = null
@@ -1089,9 +1109,16 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
     val typers = typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
     val activity = app.parley.android.ui.chats.activityLine(typers, !group, list = false)
     val live = activity != null
+    // A business's category leads its line, with its online or last seen after it.
+    val partnerBusiness = remember(other?.id) { other?.id?.takeIf { it != repo.me.value?.id }?.let { businessOf(it) } }
     val status = when {
         activity != null -> activity.second
         chat == null -> ""
+        chat.kind == "direct" && !chat.blocked && partnerBusiness != null -> {
+            val seen = app.parley.android.data.Fmt.lastSeenText(chat.online, other?.lastSeen)
+            val category = app.parley.android.ui.settings.categoryName(partnerBusiness.optString("category"))
+            if (seen.isNotEmpty()) t("thread.business.headerLine", "category" to category, "seen" to seen) else category
+        }
         chat.kind == "direct" -> if (chat.blocked) t("thread.blocked") else app.parley.android.data.Fmt.lastSeenText(chat.online, other?.lastSeen).ifEmpty { t("thread.tapForInfo") }
         chat.kind == "announcement" -> t("thread.channelSubtitle", "count" to chat.memberIds.size)
         else -> {
@@ -1125,7 +1152,11 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 38.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    if (chat?.kind == "announcement") Icon(Lucide.megaphone, c.mutedForeground, size = 14.dp, stroke = 1.8f)
+                    else if (partnerBusiness != null) BusinessMark()
+                }
                 // "online" with its dot in the colour of someone being there; "typing…" the same colour; otherwise muted.
                 if (status.isNotEmpty()) Row(Modifier.padding(top = 1.dp).height(17.dp), verticalAlignment = Alignment.CenterVertically) {
                     val online = !live && !group && chat?.online == true
@@ -1220,7 +1251,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */
 @Composable
-private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, onSend: (String) -> Unit) {
+private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     // The words and where the cursor is (a name picked for an @ goes in with the cursor after it).
@@ -1272,11 +1303,18 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     }
     Column(Modifier.fillMaxWidth()) {
     Column(Modifier.fillMaxWidth().then(if (panel) Modifier else Modifier.navigationBarsPadding()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp)) {
+        // A business's away note, and the item a customer is asking about, over the box (business-view.tsx).
+        if (partnerBusiness != null) AwayBar(chatId, partnerName, partnerBusiness)
+        if (editing == null) AskBar(chatId)
         // In a group, an @ being typed lists who can be named; picking one writes their full name.
         val asking = if (members.isEmpty() && !canEveryone) null else mentionQuery(text)
         if (asking != null && editing == null) MentionList(asking, members, canEveryone) { name ->
             setText(text.dropLast(asking.length + 1) + "@" + name + " ")
         }
+        // A business's quick replies: "/" at the start of the box lists them, and picking one puts its words in the box.
+        val quick = if (iAmBusiness && editing == null && asking == null) remember(text) { quickMatches(text) } else emptyList()
+        var quickClosed by remember { mutableStateOf<String?>(null) }
+        if (quick.isNotEmpty() && quickClosed != text) QuickList(quick, onPick = { r -> setText(r.optString("text")); quickClosed = r.optString("text") }, onManage = { nav?.push(Route.Business) })
         if (recording) {
             RecordingBar(
                 recorder,

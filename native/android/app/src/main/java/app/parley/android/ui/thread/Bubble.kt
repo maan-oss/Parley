@@ -176,7 +176,8 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
         val isLocation = m.kind == "location" && !m.deleted && !m.waiting
         val isContact = m.kind == "contact" && !m.deleted && !m.waiting
         val isEvent = m.kind == "event" && !m.deleted && !m.waiting
-        val plainText = m.deleted || m.waiting || (!hasMedia && !isVoice && !isDoc && !isPoll && !isLocation && !isContact && !isEvent && !m.viewOnce)
+        val isProduct = m.kind == "product" && !m.deleted && !m.waiting
+        val plainText = m.deleted || m.waiting || (!hasMedia && !isVoice && !isDoc && !isPoll && !isLocation && !isContact && !isEvent && !isProduct && !m.viewOnce)
         BubbleFace(mine, tail, modifier.widthIn(max = maxWidth).padding(0.dp)) {
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
@@ -195,6 +196,9 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                                 remember(m.metaJson, show) { if (show) linkCardOf(m.metaJson) else null }
                             } else null
                             if (card != null) LinkCard(card, fg, meta, Modifier.padding(bottom = 6.dp))
+                            // A customer's words about a catalogue item carry the item, shown over them as a reply's quote is.
+                            val asked = if (m.kind == "text" && m.metaJson.contains("\"product\"")) remember(m.metaJson) { readProductCard(m.metaJson) } else null
+                            if (asked != null) AskedQuote(asked, fg)
                             val mentions = if (group && m.kind == "text") remember(m.metaJson) { mentionLabels(m.metaJson) } else emptyList()
                             BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier, mentions, mine)
                         }
@@ -213,6 +217,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                     isLocation -> LocationBlock(m, fg, meta, time, if (mine) m.ticks else null)
                     isContact -> ContactBlock(m, fg, meta, time, if (mine) m.ticks else null)
                     isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    isProduct -> ProductBlock(m, fg, meta, time, if (mine) m.ticks else null) { card -> BusinessAsk.asks[m.chatId] = card }
                     m.body.isNotEmpty() -> BodyWithMeta(m.body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 5.dp, end = 5.dp, top = 3.dp, bottom = 1.dp), mine = mine)
                     else -> Box(Modifier.align(Alignment.End).padding(end = 5.dp, bottom = 3.dp, top = 5.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }

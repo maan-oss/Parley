@@ -159,6 +159,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val isGroup = chat.kind != "direct"
     val selfChat = chat.kind == "direct" && chat.memberIds.all { it == me }
     val partner: Person? = if (!isGroup) chat.otherId?.let { repo.person(it) } else null
+    val business = remember(partner?.id) { partner?.takeIf { !it.isMe }?.let { app.parley.android.ui.thread.businessOf(it.id) } }
     val shareUser: Person? = partner ?: if (selfChat) meP else null
     val blocked = chat.blocked
     val removed = remember(settings, partner, chats) { partner != null && runCatching { JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == partner.id } } == true }
@@ -318,6 +319,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 18.85.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp),
                 )
                 if (partner != null) Txt(app.parley.android.data.Fmt.lastSeenText(partner.online, partner.lastSeen), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.25.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 1.dp))
+                if (business != null) Box(Modifier.padding(top = 2.dp)) { app.parley.android.ui.settings.BusinessPill(business) }
             }
             // The keys under the name: calls, schedule, add, search, as many across as there are.
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -335,6 +337,10 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         Txt(t("settings.account.about"), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Medium)
                         Txt(partner.about, P.type.body.copy(fontSize = 15.sp, lineHeight = 24.4.sp), modifier = Modifier.padding(top = 2.dp))
                     }
+                }
+                // A business's public profile: its category and description, hours, address, website and email, and its catalogue.
+                if (business != null && partner != null) Column {
+                    app.parley.android.ui.settings.BusinessDetails(partner.id, business, preview = false, inset = false, onAsk = { item -> app.parley.android.ui.thread.askAbout(nav, partner.id, item) })
                 }
                 val description = info?.description ?: ""
                 if (isGroup && (description.isNotEmpty() || canEditText)) InfoCard {

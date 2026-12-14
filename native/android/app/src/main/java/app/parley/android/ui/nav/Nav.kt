@@ -85,6 +85,9 @@ sealed interface Route {
     data object Help : Route { override val key = "help" }
     data object Appearance : Route { override val key = "appearance" }
     data object YourData : Route { override val key = "your-data" }
+    data object Family : Route { override val key = "family" }
+    data object Business : Route { override val key = "business" }
+    data object Plus : Route { override val key = "plus" }
     data class SafetyNumber(val userId: String) : Route { override val key = "safety-number:$userId" }
     /** A chat's disappearing-messages timer; null for the one new chats start with. */
     data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }

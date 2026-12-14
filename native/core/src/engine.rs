@@ -351,6 +351,12 @@ impl Engine {
         copy.user(&id).map(|u| self.inner.person_of(u, &copy))
     }
 
+    /// A person's business profile as everyone sees it (lib/business.ts BusinessCard), or "null" for someone who isn't one.
+    pub fn business_of(&self, id: String) -> String {
+        let copy = self.inner.copy.read().unwrap();
+        copy.user(&id).and_then(|u| u.get("business").cloned()).filter(|b| b.is_object()).map(|b| b.to_string()).unwrap_or_else(|| "null".into())
+    }
+
     /// The chat list, newest first, pinned chats on top. Archived and locked chats are included (the screens filter).
     pub fn chats(&self) -> Vec<ChatRow> {
         self.inner.chat_rows()
@@ -691,6 +697,27 @@ impl Engine {
                 }
                 inner.sync().await;
                 Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// A few of the website's own JSON routes, used as they are: Plus's status and its renewal (plus.tsx). Whitelisted.
+    pub async fn route(&self, method: String, path: String, body_json: String) -> Result<String, EngineError> {
+        const ALLOWED: &[(&str, &str)] = &[("GET", "/api/billing/status"), ("POST", "/api/billing/renewal")];
+        if !ALLOWED.iter().any(|(m, p)| *m == method && *p == path) {
+            return Err(fail("sync.notAllowed"));
+        }
+        let body: Value = serde_json::from_str(&body_json).unwrap_or(json!({}));
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                if method == "GET" {
+                    let bytes = inner.api.get_bytes(&path).await.map_err(api_err)?;
+                    return Ok(String::from_utf8_lossy(&bytes).to_string());
+                }
+                let res = inner.api.send_json(reqwest::Method::POST, &path, &body).await.map_err(api_err)?;
+                Ok(res.to_string())
             })
             .await
             .map_err(|_| fail("engine.stopped"))?
@@ -1529,12 +1556,16 @@ impl Engine {
     }
 
     /// Sends a message with no file of its own: a place ("location", meta {place, lat, lng}), a person ("contact", meta
-    /// {contactId}) or one of Parley's stickers ("sticker", meta {sticker}). Its details are sealed like any message's.
+    /// {contactId}), one of Parley's stickers ("sticker", meta {sticker}), a business's catalogue item ("product", meta
+    /// {product}), or a customer's words about one ("text" with meta {product}). Its details are sealed like any message's.
     pub fn send_kind(&self, chat_id: String, kind: String, body: String, meta_json: String, reply_to: Option<String>) -> Result<String, EngineError> {
-        if !matches!(kind.as_str(), "location" | "contact" | "sticker") {
+        if !matches!(kind.as_str(), "location" | "contact" | "sticker" | "product" | "text") {
             return Err(fail("failed"));
         }
         let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
+        if matches!(kind.as_str(), "product" | "text") && !meta.get("product").map(|p| p.is_object()).unwrap_or(false) {
+            return Err(fail("failed"));
+        }
         let id = self.inner.queue_message_with(&chat_id, &kind, body, meta, reply_to, vec![])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
@@ -2831,6 +2862,12 @@ impl Inner {
             "call" => {
                 if let Some(event) = ev.get("event").cloned() {
                     self.call_event(event).await;
+                }
+            }
+            // Bump to share (lib/server/bump.ts): the server paired this phone with another that knocked at the same moment.
+            "bump" => {
+                if let Some(event) = ev.get("event") {
+                    self.notify(EngineEvent::Link { json: json!({ "bump": event }).to_string() });
                 }
             }
             // Linking a device (lib/server/device-link.ts): the code was used, the new session exists, or the request closed.

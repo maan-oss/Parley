@@ -428,7 +428,7 @@ object QrCodeSheet {
     }
 
     /** zxing: the text of the QR code in a picture, or null. */
-    private fun decodeQr(bmp: Bitmap): String? {
+    internal fun decodeQr(bmp: Bitmap): String? {
         val w = bmp.width; val h = bmp.height
         val px = IntArray(w * h)
         bmp.getPixels(px, 0, w, 0, 0, w, h)
