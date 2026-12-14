@@ -85,6 +85,11 @@ object Glyphs {
         "M2.8 14v4.2a2 2 0 0 0 2 2h14.4a2 2 0 0 0 2-2V14",
         "M9 3.2h6a2.2 2.2 0 0 1 2.2 2.2v2.7a2.2 2.2 0 0 1-2.2 2.2h-2.4l-2.4 1.9v-1.9H9a2.2 2.2 0 0 1-2.2-2.2V5.4A2.2 2.2 0 0 1 9 3.2z",
     )
+    /** glyphs.tsx PlanGlyph: a calendar page with a spark at its corner. */
+    val plan = LineIcon(
+        "parley-plan", "M8 2.75v3.5", "M16 2.75v3.5", "M20 11.25V7.5a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h4.5", "M4 9.5h16",
+        "M17.75 12.75c.35 2 1.6 3.25 3.6 3.6-2 .35-3.25 1.6-3.6 3.6-.35-2-1.6-3.25-3.6-3.6 2-.35 3.25-1.6 3.6-3.6z",
+    )
     /** glyphs.tsx Send: the composer's send key, an arrow up out of two arcs. */
     val send = LineIcon("parley-send", "M20 12a8 8 0 0 1-8-8", "M12 4a8 8 0 0 1-8 8", "M12 4v16")
     /** glyphs.tsx StrictShield: a shield with a keyhole. */

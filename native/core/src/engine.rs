@@ -935,7 +935,10 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 60] = [
+        const ALLOWED: [&str; 62] = [
+            // A Parley code scanned (qr-code.tsx): who it is, and the chat with them.
+            "contactCard",
+            "openContactLink",
             // Connect (people.tsx, meet-editors.tsx): suggestions, requests, and the place looked up by name or by the phone's spot.
             "meetPeople",
             "meetRequests",

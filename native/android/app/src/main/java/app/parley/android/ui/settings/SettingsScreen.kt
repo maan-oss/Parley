@@ -33,6 +33,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -80,7 +83,13 @@ fun SettingsScreen(nav: Navigator) {
                         Spacer(Modifier.height(2.dp))
                         Txt("@" + (me?.handle ?: ""), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
                     }
-                    Box(Modifier.size(40.dp).offset(x = 4.dp), contentAlignment = Alignment.Center) { Icon(Lucide.qrCode, P.colors.foreground, size = 20.dp, stroke = 1.8f) }
+                    // The QR code beside the name: your own code to share, and the camera to scan someone else's (qr-code.tsx).
+                    Box(
+                        Modifier.size(40.dp).offset(x = 4.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                            .semantics { contentDescription = t("settings.qr.open"); role = androidx.compose.ui.semantics.Role.Button }
+                            .press(scaleTo = 0.92f) { app.parley.android.ui.chats.QrCodeSheet.open(nav) },
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(Lucide.qrCode, P.colors.foreground, size = 24.dp, stroke = 1.7f) }
                 }
             }
         }

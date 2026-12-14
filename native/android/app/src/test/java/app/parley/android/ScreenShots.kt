@@ -352,6 +352,17 @@ class ScreenShots {
         }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithContentDescription("New chat").performClick()
+        compose.waitForIdle()
+        shot("20a-new-chat")
+        compose.onNodeWithText("Scan QR code").performClick()
+        compose.waitForIdle()
+        shot("20b-qr-scan")
+        compose.onNodeWithText("My code").performClick()
+        waitFor("the code") { compose.onAllNodesWithContentDescription("Lena Brooks", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        shot("20c-qr-mine")
+        androidx.test.espresso.Espresso.pressBack()
+        compose.waitForIdle()
         compose.onNodeWithText("New group").performClick()
         compose.mainClock.advanceTimeBy(800)
         compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Hi Lena", substring = true)).performClick()
