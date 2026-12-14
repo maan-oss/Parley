@@ -342,29 +342,4 @@ fun stickerSheet(draft: StickerDraft?, start: String?, onDone: (StickerDraft) ->
     }
 }
 
-/** The tray's signs (status-place.tsx QuestionSign, PollSign): a shape filled with a gradient of its own and a white mark on it. */
-@Composable
-internal fun QuestionSign() {
-    androidx.compose.foundation.Canvas(Modifier.size(34.dp)) {
-        val k = size.width / 24f
-        val bubble = androidx.compose.ui.graphics.vector.PathParser().parsePathString("M12 3.2c4.9 0 8.8 3.4 8.8 7.7s-3.9 7.7-8.8 7.7c-.9 0-1.8-.1-2.6-.3l-3.9 2.2c-.5.3-1.1-.2-.9-.7l1-2.9C3.9 15.5 3.2 13.3 3.2 10.9 3.2 6.6 7.1 3.2 12 3.2Z").toPath()
-        val mark = androidx.compose.ui.graphics.vector.PathParser().parsePathString("M9.8 9.1a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.3").toPath()
-        scale(k, k, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-            drawPath(bubble, androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFFF9F0A), Color(0xFFFF375F)), start = androidx.compose.ui.geometry.Offset(0f, 0f), end = androidx.compose.ui.geometry.Offset(24f, 24f)))
-            drawPath(mark, Color.White, style = androidx.compose.ui.graphics.drawscope.Stroke(1.9f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
-            drawCircle(Color.White, 1.1f, androidx.compose.ui.geometry.Offset(12f, 15.3f))
-        }
-    }
-}
 
-@Composable
-internal fun PollSign() {
-    androidx.compose.foundation.Canvas(Modifier.size(34.dp)) {
-        val k = size.width / 24f
-        scale(k, k, pivot = androidx.compose.ui.geometry.Offset.Zero) {
-            drawRoundRect(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF5E5CE6), Color(0xFF0A84FF)), start = androidx.compose.ui.geometry.Offset(2.5f, 2.5f), end = androidx.compose.ui.geometry.Offset(21.5f, 21.5f)), androidx.compose.ui.geometry.Offset(2.5f, 2.5f), androidx.compose.ui.geometry.Size(19f, 19f), androidx.compose.ui.geometry.CornerRadius(6f))
-            drawRoundRect(Color.White, androidx.compose.ui.geometry.Offset(6.5f, 7.2f), androidx.compose.ui.geometry.Size(11f, 3.2f), androidx.compose.ui.geometry.CornerRadius(1.6f))
-            drawRoundRect(Color.White.copy(alpha = 0.75f), androidx.compose.ui.geometry.Offset(6.5f, 13.6f), androidx.compose.ui.geometry.Size(6.5f, 3.2f), androidx.compose.ui.geometry.CornerRadius(1.6f))
-        }
-    }
-}

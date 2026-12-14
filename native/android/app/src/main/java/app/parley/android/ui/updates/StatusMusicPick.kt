@@ -264,42 +264,7 @@ private fun songTags(file: File): Triple<String?, String?, Double> {
     }
 }
 
-/** status-place.tsx MusicSign: a note in white on a pink-to-violet disc. */
-@Composable
-fun MusicSign(size: Dp = 34.dp) {
-    Canvas(Modifier.size(size)) {
-        val u = this.size.width / 24f
-        drawCircle(Brush.linearGradient(listOf(Color(0xFFFF4F8B), Color(0xFFA44CF2)), Offset(0f, 0f), Offset(this.size.width, this.size.height)), 9.8f * u, Offset(12f * u, 12f * u))
-        // The note, drawn at half size from (6.1, 6.2): its stems and beam, and its two heads.
-        val k = 0.5f * u
-        fun p(x: Float, y: Float) = Offset(6.1f * u + x * k, 6.2f * u + y * k)
-        val stroke = Path().apply { moveTo(p(9f, 18f).x, p(9f, 18f).y); lineTo(p(9f, 5f).x, p(9f, 5f).y); lineTo(p(21f, 3f).x, p(21f, 3f).y); lineTo(p(21f, 16f).x, p(21f, 16f).y) }
-        drawPath(stroke, Color.White, style = Stroke(3.6f * k, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
-        drawCircle(Color.White, 3.4f * k, p(6f, 18f))
-        drawCircle(Color.White, 3.4f * k, p(18f, 16f))
-    }
-}
 
-/** status-place.tsx VoiceSign: a microphone in white on a green-to-teal rounded square. */
-@Composable
-fun VoiceSign(size: Dp = 34.dp) {
-    Canvas(Modifier.size(size)) {
-        val u = this.size.width / 24f
-        drawRoundRect(Brush.linearGradient(listOf(Color(0xFF34C759), Color(0xFF00A8A8)), Offset(0f, 0f), Offset(this.size.width, this.size.height)), Offset(2.5f * u, 2.5f * u), Size(19f * u, 19f * u), CornerRadius(9.5f * u))
-        val k = 0.5f * u
-        fun p(x: Float, y: Float) = Offset(6f * u + x * k, 6.3f * u + y * k)
-        drawRoundRect(Color.White, p(8.6f, 2f), Size(6.8f * k, 12.6f * k), CornerRadius(3.4f * k))
-        val arc = Path().apply {
-            moveTo(p(18.6f, 10.4f).x, p(18.6f, 10.4f).y)
-            lineTo(p(18.6f, 11.8f).x, p(18.6f, 11.8f).y)
-            arcTo(androidx.compose.ui.geometry.Rect(p(5.4f, 5.2f), p(18.6f, 18.4f)), 0f, 180f, false)
-            lineTo(p(5.4f, 10.4f).x, p(5.4f, 10.4f).y)
-            moveTo(p(12f, 18.6f).x, p(12f, 18.6f).y)
-            lineTo(p(12f, 21.6f).x, p(12f, 21.6f).y)
-        }
-        drawPath(arc, Color.White, style = Stroke(2.8f * k, cap = StrokeCap.Round))
-    }
-}
 
 /** status-music.tsx MusicChip: the music on the update being made: its cover or a note, its name to change it, and a cross. */
 @Composable

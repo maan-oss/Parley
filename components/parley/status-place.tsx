@@ -9,7 +9,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { Pencil, Search, X } from "lucide-react";
+import { BarChart3, MessageCircleQuestionMark, Mic, Music, Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { isLightStatus, statusBackground } from "@/lib/look";
@@ -972,10 +972,10 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
   // The kinds of sticker side by side in one even row, each a white tile with its own drawn sign and its name under it, set on
   // a panel the colour of the update being made, so they read as things to put on it.
   const kinds: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; sign: ReactNode; off?: boolean }[] = [
-    { kind: "question", label: t("status.sticker.question"), sign: <QuestionSign /> },
-    { kind: "poll", label: t("status.sticker.poll"), sign: <PollSign /> },
-    { kind: "music", label: t("status.music.title"), sign: <MusicSign /> },
-    { kind: "voice", label: t("status.compose.mode.voice"), sign: <VoiceSign /> },
+    { kind: "question", label: t("status.sticker.question"), sign: <MessageCircleQuestionMark size={26} strokeWidth={1.8} className="text-[#1d1b18]" /> },
+    { kind: "poll", label: t("status.sticker.poll"), sign: <BarChart3 size={26} strokeWidth={1.8} className="text-[#1d1b18]" /> },
+    { kind: "music", label: t("status.music.title"), sign: <Music size={26} strokeWidth={1.8} className="text-[#1d1b18]" /> },
+    { kind: "voice", label: t("status.compose.mode.voice"), sign: <Mic size={26} strokeWidth={1.8} className="text-[#1d1b18]" /> },
     { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={34} /> },
   ];
   const onLight = isLightStatus(bg);
@@ -1029,73 +1029,6 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
   );
 }
 
-// The signs on the tray's tiles, drawn for them, all one family: a shape filled with a gradient of its own and a white mark on
-// it. A speech bubble asking, the bars of a poll, a disc with notes, a microphone.
-function QuestionSign() {
-  return (
-    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
-      <defs>
-        <linearGradient id="q-sign" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff9f0a" />
-          <stop offset="1" stopColor="#ff375f" />
-        </linearGradient>
-      </defs>
-      <path d="M12 3.2c4.9 0 8.8 3.4 8.8 7.7s-3.9 7.7-8.8 7.7c-.9 0-1.8-.1-2.6-.3l-3.9 2.2c-.5.3-1.1-.2-.9-.7l1-2.9C3.9 15.5 3.2 13.3 3.2 10.9 3.2 6.6 7.1 3.2 12 3.2Z" fill="url(#q-sign)" />
-      <path d="M9.8 9.1a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.3" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" />
-      <circle cx="12" cy="15.3" r="1.1" fill="#fff" />
-    </svg>
-  );
-}
-function MusicSign() {
-  return (
-    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
-      <defs>
-        <linearGradient id="m-sign" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff4f8b" />
-          <stop offset="1" stopColor="#a44cf2" />
-        </linearGradient>
-      </defs>
-      <circle cx="12" cy="12" r="9.8" fill="url(#m-sign)" />
-      <g transform="translate(6.1 6.2) scale(0.5)">
-        <path d="M9 18V5l12-2v13" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="6" cy="18" r="3.4" fill="#fff" />
-        <circle cx="18" cy="16" r="3.4" fill="#fff" />
-      </g>
-    </svg>
-  );
-}
-function VoiceSign() {
-  return (
-    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
-      <defs>
-        <linearGradient id="v-sign" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#34c759" />
-          <stop offset="1" stopColor="#00a8a8" />
-        </linearGradient>
-      </defs>
-      <rect x="2.5" y="2.5" width="19" height="19" rx="9.5" fill="url(#v-sign)" />
-      <g transform="translate(6 6.3) scale(0.5)">
-        <rect x="8.6" y="2" width="6.8" height="12.6" rx="3.4" fill="#fff" />
-        <path d="M18.6 10.4v1.4a6.6 6.6 0 0 1-13.2 0v-1.4M12 18.6v3" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
-      </g>
-    </svg>
-  );
-}
-function PollSign() {
-  return (
-    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
-      <defs>
-        <linearGradient id="p-sign" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#5e5ce6" />
-          <stop offset="1" stopColor="#0a84ff" />
-        </linearGradient>
-      </defs>
-      <rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="url(#p-sign)" />
-      <rect x="6.5" y="7.2" width="11" height="3.2" rx="1.6" fill="#fff" />
-      <rect x="6.5" y="13.6" width="6.5" height="3.2" rx="1.6" fill="#fff" opacity="0.75" />
-    </svg>
-  );
-}
 
 // Who to put a name tag on: the people who may see the update, found by name.
 export function MentionSheet({ open, onClose, people, taken, onPick }: { open: boolean; onClose: () => void; people: User[]; taken: ReadonlySet<Id>; onPick: (u: User) => void }) {

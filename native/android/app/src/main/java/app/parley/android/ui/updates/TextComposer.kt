@@ -826,7 +826,8 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Box(Modifier.size(56.dp).dropShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-                        when (kind) { "question" -> QuestionSign(); "poll" -> PollSign(); "music" -> MusicSign(); else -> VoiceSign() }
+                        // The app's own line icons in ink on the white tile (no coloured badges).
+                        Icon(when (kind) { "question" -> Lucide.messageCircleQuestionMark; "poll" -> Lucide.chartColumn; "music" -> Lucide.music; else -> Lucide.mic }, INK_DARK, size = 26.dp, stroke = 1.8f)
                     }
                     Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
                 }
