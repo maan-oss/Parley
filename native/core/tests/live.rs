@@ -371,3 +371,32 @@ fn chat_lock_natively() {
     assert!(unlocked.contains("\"ok\":true"), "{unlocked}");
     wait_for(&rt, "unlocked", || a.chats().iter().any(|c| c.id == chat && !c.locked));
 }
+
+#[test]
+fn video_status_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    // Updates go to contacts: Ben and Ana talk first.
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    a.send_text(chat.clone(), "Hi".into(), None).unwrap();
+    wait_for(&rt, "Ben has it", || b.messages(chat.clone(), None, 20).iter().any(|m| m.body == "Hi"));
+    b.send_text(chat.clone(), "Hey".into(), None).unwrap();
+    wait_for(&rt, "Ana has the reply", || a.messages(chat.clone(), None, 20).iter().any(|m| m.body == "Hey"));
+    let dir = std::env::temp_dir().join(format!("parley-vs-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let clip: Vec<u8> = (0..900_000u32).map(|n| (n % 241) as u8).collect();
+    let path = dir.join("clip.mp4");
+    std::fs::write(&path, &clip).unwrap();
+    let still = vec![9u8; 5000];
+    rt.block_on(a.post_video_status(path.to_string_lossy().into(), still.clone(), "image/jpeg".into(), r#"{"w":720,"h":1280,"duration":8.5,"caption":"Harbour"}"#.into())).expect("posts");
+    wait_for(&rt, "Ben sees it", || {
+        let _ = rt.block_on(b.refresh());
+        b.status_people().iter().any(|p| p.user_id == ida)
+    });
+    let seen = rt.block_on(b.statuses_of(ida.clone()));
+    let v = seen.iter().find(|s| s.kind == "video").expect("a video update");
+    assert!(!v.waiting && !v.poster.is_empty() && v.caption == "Harbour", "{v:?}");
+    assert_eq!(rt.block_on(b.media(v.src.clone())).expect("clip"), clip);
+    assert_eq!(rt.block_on(b.media(v.poster.clone())).expect("still"), still);
+}

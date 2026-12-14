@@ -54,13 +54,16 @@ object Videos {
     }
 
     /** The clip ready to send, in this app's cache: made smaller when it needs to be, else copied as it is. */
-    suspend fun prepare(context: Context, uri: Uri): Prepared? {
+    /** For a video update: at most a minute, kept under 16 MB (about 1.6 Mbit/s). */
+    const val STATUS_BITRATE = 1_600_000
+
+    suspend fun prepare(context: Context, uri: Uri, bitrate: Int = BITRATE): Prepared? {
         val info = withContext(Dispatchers.IO) { info(context, uri) } ?: return null
         val dir = File(context.cacheDir, "outgoing").apply { mkdirs() }
         val out = File(dir, "clip-${System.nanoTime()}.mp4")
         val short = minOf(info.width, info.height)
-        val needs = short > SHORT_SIDE || info.bitrate > BITRATE * 3 / 2
-        val made = needs && short > 0 && compress(context, uri, info, out)
+        val needs = short > SHORT_SIDE || info.bitrate > bitrate * 3 / 2
+        val made = needs && short > 0 && compress(context, uri, info, out, bitrate)
         if (!made) {
             val copied = withContext(Dispatchers.IO) {
                 try {
@@ -93,13 +96,13 @@ object Videos {
     }
 
     @OptIn(UnstableApi::class)
-    private suspend fun compress(context: Context, uri: Uri, info: Info, out: File): Boolean = withContext(Dispatchers.Main) {
+    private suspend fun compress(context: Context, uri: Uri, info: Info, out: File, bitrate: Int): Boolean = withContext(Dispatchers.Main) {
         val (w, h) = scaled(info)
         suspendCancellableCoroutine { cont ->
             val transformer = Transformer.Builder(context)
                 .setVideoMimeType(MimeTypes.VIDEO_H264)
                 .setAudioMimeType(MimeTypes.AUDIO_AAC)
-                .setEncoderFactory(DefaultEncoderFactory.Builder(context).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(BITRATE).build()).build())
+                .setEncoderFactory(DefaultEncoderFactory.Builder(context).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build()).build())
                 .addListener(object : Transformer.Listener {
                     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
                         if (cont.isActive) cont.resume(out.length() > 0)

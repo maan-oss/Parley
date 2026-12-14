@@ -71,6 +71,7 @@ sealed interface Route {
     /** A chat's disappearing-messages timer; null for the one new chats start with. */
     data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }
     data class NewPhotoStatus(val uri: String) : Route { override val key = "new-photo-status:$uri" }
+    data class NewVideoStatus(val uri: String) : Route { override val key = "new-video-status:$uri" }
 }
 
 /**

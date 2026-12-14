@@ -89,6 +89,7 @@ private fun SignedIn() {
             Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)
             Route.NewGroup -> app.parley.android.ui.chats.NewGroupScreen(nav)
             is Route.NewPhotoStatus -> app.parley.android.ui.updates.PhotoStatusComposer(nav, android.net.Uri.parse(route.uri))
+            is Route.NewVideoStatus -> app.parley.android.ui.updates.VideoStatusComposer(nav, android.net.Uri.parse(route.uri))
         }
     }
     }

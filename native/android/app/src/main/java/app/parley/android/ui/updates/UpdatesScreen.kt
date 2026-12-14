@@ -45,14 +45,20 @@ fun UpdatesScreen(nav: Navigator) {
     val people = remember(chats) { repo.engine.statusPeople() }
     val mine = people.firstOrNull { it.mine }
     val others = people.filter { !it.mine }
-    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) nav.push(Route.NewPhotoStatus(uri.toString())) }
-    val pickPhoto = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) {
+            val video = context.contentResolver.getType(uri)?.startsWith("video/") == true
+            nav.push(if (video) Route.NewVideoStatus(uri.toString()) else Route.NewPhotoStatus(uri.toString()))
+        }
+    }
+    val pickPhoto = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
     TitledList(
         "Updates",
         bottom = TabBarClearance,
         actions = {
             CircleButton(Lucide.pencil, "Write an update") { nav.push(Route.NewTextStatus) }
-            CircleButton(Lucide.camera, "Share a photo") { pickPhoto() }
+            CircleButton(Lucide.camera, "Share a photo or video") { pickPhoto() }
         },
     ) {
         item(key = "mine") {
@@ -71,7 +77,7 @@ fun UpdatesScreen(nav: Navigator) {
                                 null,
                                 listOf(
                                     app.parley.android.ui.components.SheetAction("Write an update", Lucide.pencil) { nav.push(Route.NewTextStatus) },
-                                    app.parley.android.ui.components.SheetAction("Share a photo", Lucide.image) { pickPhoto() },
+                                    app.parley.android.ui.components.SheetAction("Share a photo or video", Lucide.image) { pickPhoto() },
                                 ),
                             ) { app.parley.android.ui.components.Overlays.close() }
                         }

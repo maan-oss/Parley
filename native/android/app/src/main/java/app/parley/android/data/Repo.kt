@@ -296,6 +296,24 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
         }
     }
 
+    /** Shares a video update: made smaller on the phone to fit (a minute, 16 MB), then sealed with its still frame. */
+    suspend fun postVideoStatus(context: android.content.Context, uri: android.net.Uri, caption: String): String? {
+        val v = Videos.prepare(context, uri, Videos.STATUS_BITRATE) ?: return "This video couldn't be made ready."
+        return withContext(Dispatchers.IO) {
+            try {
+                if (v.file.length() > 16L * 1024 * 1024) return@withContext "This clip is too big for an update. Try a shorter one."
+                val meta = org.json.JSONObject().put("w", v.width).put("h", v.height).put("duration", Math.round(v.durationS * 10) / 10.0).put("thumb", v.thumb)
+                if (caption.isNotEmpty()) meta.put("caption", caption)
+                engine.postVideoStatus(v.file.absolutePath, v.poster ?: ByteArray(0), if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg", meta.toString())
+                null
+            } catch (e: EngineException) {
+                if (e.code() == "status.videoTooBig") "This clip is too big for an update. Try a shorter one." else "The update couldn't be shared. Check your connection."
+            } finally {
+                v.file.delete()
+            }
+        }
+    }
+
     fun sendVoice(chatId: String, done: VoiceRecorder.Done, replyTo: String?): Boolean = try {
         val meta = org.json.JSONObject().put("duration", done.durationS).put("wave", org.json.JSONArray(done.wave)).toString()
         engine.sendMedia(chatId, "voice", done.bytes, "audio/mp4", meta, "", replyTo)

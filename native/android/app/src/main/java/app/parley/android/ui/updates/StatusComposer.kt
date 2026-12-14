@@ -181,3 +181,66 @@ private fun RoundIcon(icon: LineIcon, label: String, ink: Color, onClick: () -> 
         Icon(icon, ink, size = 20.dp, stroke = 2f)
     }
 }
+
+/** A video update: its still frame and length, a caption, and Share. Made smaller to fit (a minute, 16 MB) before it goes. */
+@Composable
+fun VideoStatusComposer(nav: Navigator, uri: Uri) {
+    val context = LocalContext.current
+    val repo = ParleyApp.instance.repo
+    val scope = rememberCoroutineScope()
+    var info by remember(uri) { mutableStateOf<app.parley.android.data.Videos.Info?>(null) }
+    var failed by remember { mutableStateOf<String?>(null) }
+    var caption by remember { mutableStateOf("") }
+    var sending by remember { mutableStateOf(false) }
+    LaunchedEffect(uri) {
+        val i = withContext(Dispatchers.IO) { app.parley.android.data.Videos.info(context, uri) }
+        info = i
+        failed = when {
+            i == null -> "This video couldn't be opened."
+            i.durationS > 60.5 -> "Updates can be a minute long at most. Choose a shorter clip."
+            else -> null
+        }
+    }
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        val still = info?.poster
+        if (still != null) Image(still.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+        else if (failed == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
+        failed?.let { Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) { Txt(it, P.type.callout, color = Color.White, align = androidx.compose.ui.text.style.TextAlign.Center) } }
+        info?.let { v ->
+            val s = v.durationS.toInt()
+            Txt("%d:%02d".format(s / 60, s % 60), P.type.footnote, color = Color.White, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 22.dp, end = 18.dp))
+        }
+        Box(Modifier.statusBarsPadding().padding(12.dp)) { RoundIcon(Lucide.x, "Close", Color.White) { nav.pop() } }
+        Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(12.dp), verticalAlignment = Alignment.Bottom) {
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp)) {
+                if (sending) Txt("Making it ready and sharing…", P.type.body, color = Color.White.copy(alpha = 0.7f))
+                else {
+                    if (caption.isEmpty()) Txt("Add a caption", P.type.body, color = Color.White.copy(alpha = 0.6f))
+                    BasicTextField(
+                        caption,
+                        { if (it.length <= 700) caption = it },
+                        textStyle = P.type.body.copy(color = Color.White),
+                        cursorBrush = SolidColor(Color.White),
+                        maxLines = 4,
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+            Spacer(Modifier.width(10.dp))
+            Box(
+                Modifier.size(48.dp).clip(CircleShape).background(Color.White).press(enabled = !sending && info != null && failed == null, haptic = true) {
+                    sending = true
+                    scope.launch {
+                        val problem = repo.postVideoStatus(context, uri, caption.trim())
+                        if (problem == null) nav.pop() else {
+                            sending = false
+                            app.parley.android.ui.components.Toasts.show(problem)
+                        }
+                    }
+                },
+                contentAlignment = Alignment.Center,
+            ) { if (sending) Spinner(Color.Black, 20.dp) else Icon(Lucide.arrowUp, Color.Black, size = 22.dp, stroke = 2.2f) }
+        }
+    }
+}

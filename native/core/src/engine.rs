@@ -421,7 +421,23 @@ impl Engine {
     /// (caption, w, h, thumb, duration). Sealed here under a key of its own, which goes to everyone who may see it.
     pub async fn post_status(&self, kind: String, text: String, bg: String, bytes: Vec<u8>, mime: String, meta_json: String) -> Result<(), EngineError> {
         let inner = self.inner.clone();
-        self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
+        self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json, None).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
+    }
+
+    /// Shares a video update (at most a minute, 16 MB): the clip and its still frame, each sealed under a key of its own that
+    /// goes inside the update's sealed content, as the website's status composer sends them. `meta_json` holds w, h, duration,
+    /// thumb and caption.
+    pub async fn post_video_status(&self, path: String, poster: Vec<u8>, poster_mime: String, meta_json: String) -> Result<(), EngineError> {
+        let bytes = std::fs::read(&path).map_err(|_| fail("media.lost"))?;
+        if bytes.len() > 16 * 1024 * 1024 {
+            return Err(fail("status.videoTooBig"));
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { inner.post_status("video", "", "dusk", bytes, "video/mp4", &meta_json, Some((poster, poster_mime))).await })
+            .await
+            .map_err(|_| fail("failed"))?
+            .map_err(|code| fail(&code))
     }
 
     /// Sends a file from this phone's storage at `path` (a video, a document): sealed with a key of its own, in one piece up to
@@ -2179,7 +2195,8 @@ impl Inner {
 
     /// As the website seals one (lib/e2e/flow.ts sealStatus): the content under a new key, the key in an envelope to the devices
     /// the server lists for this person's audience, and only the file paths in the clear.
-    async fn post_status(&self, kind: &str, text: &str, bg: &str, bytes: Vec<u8>, mime: &str, meta_json: &str) -> Result<(), String> {
+    #[allow(clippy::too_many_arguments)]
+    async fn post_status(&self, kind: &str, text: &str, bg: &str, bytes: Vec<u8>, mime: &str, meta_json: &str, poster: Option<(Vec<u8>, String)>) -> Result<(), String> {
         let net = |e: ApiError| match e {
             ApiError::Network => "network".to_string(),
             ApiError::SignedOut => "session.signInAgain".to_string(),
@@ -2210,6 +2227,19 @@ impl Inner {
             media.insert(mid.clone(), record);
             body = format!("/media/{mid}");
             wire_meta.insert("src".into(), json!(body));
+        }
+        // A clip's still frame: a file of its own, its key beside the clip's, its path in the sealed meta and the wire meta.
+        if let Some((still, still_mime)) = poster.filter(|(p, _)| !p.is_empty()) {
+            let (sealed, record) = crate::media::seal_file(&still, &still_mime).ok_or("media.seal")?;
+            let pid = crate::b64::random_id(16);
+            let res = self.api.put_media(&pid, sealed).await.map_err(net)?;
+            if let Some(code) = failure_code(&res) {
+                return Err(code);
+            }
+            let _ = self.store.set("media", &pid, &record);
+            media.insert(pid.clone(), record);
+            meta["poster"] = json!(format!("/media/{pid}"));
+            wire_meta.insert("poster".into(), json!(format!("/media/{pid}")));
         }
         let key = secret::new_key();
         let content = json!({ "body": body, "bg": bg, "meta": meta, "media": Value::Object(media) });
