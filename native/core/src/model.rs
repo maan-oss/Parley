@@ -111,6 +111,9 @@ pub struct MessageRow {
     pub view_once: bool,
     /// For a view once message: opened by this person (theirs to open), or by the other person (one this person sent).
     pub once_opened: bool,
+    /// When one of this person's messages reached the other side and when it was read, if this device was told (0 if not).
+    pub delivered_at: i64,
+    pub read_at: i64,
 }
 
 #[derive(uniffi::Record, Clone, Debug)]

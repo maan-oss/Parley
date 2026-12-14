@@ -2891,6 +2891,8 @@ impl Inner {
             meta_json: meta.to_string(),
             view_once,
             once_opened,
+            delivered_at: raw.get("ticksAt").or_else(|| m.get("ticksAt")).map(|t| i(t, "delivered")).unwrap_or(0),
+            read_at: raw.get("ticksAt").or_else(|| m.get("ticksAt")).map(|t| i(t, "read")).unwrap_or(0),
         }
     }
 

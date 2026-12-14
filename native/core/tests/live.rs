@@ -330,3 +330,24 @@ fn view_once_between_native_devices() {
         a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.view_once && m.once_opened)
     });
 }
+
+#[test]
+fn message_info_times() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let sent = a.send_text(chat.clone(), "When did you see this?".into(), None).unwrap();
+    wait_for(&rt, "Ben has it", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent));
+    // A reply accepts the chat (until then a stranger isn't told it was read).
+    b.send_text(chat.clone(), "Just now".into(), None).unwrap();
+    wait_for(&rt, "Ana has the reply", || a.messages(chat.clone(), None, 20).iter().any(|m| m.body == "Just now"));
+    b.mark_read(chat.clone());
+    wait_for(&rt, "read time", || {
+        rt.block_on(a.refresh());
+        a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks == "read" && m.read_at > 0)
+    });
+    let m = a.messages(chat.clone(), None, 20).into_iter().find(|m| m.id == sent).unwrap();
+    println!("  delivered {} read {}", m.delivered_at, m.read_at);
+    assert!(m.read_at >= m.created_at);
+}

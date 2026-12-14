@@ -65,6 +65,7 @@ sealed interface Route {
     data object NewTextStatus : Route { override val key = "new-text-status" }
     data object NewGroup : Route { override val key = "new-group" }
     data class Starred(val chatId: String?) : Route { override val key = "starred:${chatId ?: "all"}" }
+    data class MessageInfo(val chatId: String, val messageId: String) : Route { override val key = "info:$messageId" }
     /** A chat's disappearing-messages timer; null for the one new chats start with. */
     data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }
     data class NewPhotoStatus(val uri: String) : Route { override val key = "new-photo-status:$uri" }

@@ -497,6 +497,31 @@ class ScreenShots {
     }
 
     @Test
+    fun messageInfo() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Did you get the tickets?", null)
+        waitFor("Ravi's message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        val mine = repo.send(chat, "Yes, two for Friday", null)!!
+        waitFor("Ravi has it") { ravi.messages(chat, null, 20).any { it.id == mine } }
+        waitFor("read") {
+            ravi.markRead(chat)
+            Thread.sleep(300)
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 20).any { it.id == mine && it.readAt > 0 }
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { longClick() }
+        compose.onNodeWithText("Info").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Message info").fetchSemanticsNodes().isNotEmpty() }
+        shot("38-message-info")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

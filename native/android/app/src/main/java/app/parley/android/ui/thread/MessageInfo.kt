@@ -1,0 +1,102 @@
+package app.parley.android.ui.thread
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.parley.android.ParleyApp
+import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.When
+import app.parley.android.ui.icons.Glyphs
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.LineIcon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.nav.Navigator
+import app.parley.android.ui.settings.Group
+import app.parley.android.ui.settings.SettingsPage
+import app.parley.android.ui.theme.P
+
+/**
+ * Message info for one of this person's messages: the message as it looks in the chat, then when it was sent, delivered and
+ * read, as a short timeline (as the website's message-info sheet has it).
+ */
+@Composable
+fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
+    val repo = ParleyApp.instance.repo
+    val version by remember(chatId) { repo.version(chatId) }.collectAsStateWithLifecycle(0L)
+    val m = remember(version, messageId) { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == messageId } }
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val chat = chats.firstOrNull { it.id == chatId }
+    val partner = if (chat?.kind == "direct") chat.name else null
+    SettingsPage(nav, "Message info") {
+        if (m == null) {
+            Txt("This message is no longer here.", P.type.callout, color = P.colors.mutedForeground, modifier = Modifier.padding(24.dp))
+            return@SettingsPage
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), contentAlignment = Alignment.CenterEnd) {
+            Bubble(m, Run(true, true), false, When.clock(m.createdAt), maxWidth * 0.86f)
+        }
+        val sending = m.ticks == "sending"
+        val read = m.ticks == "read" || m.readAt > 0
+        val delivered = read || m.ticks == "delivered" || m.deliveredAt > 0
+        val steps = listOf(
+            Step(if (sending) "Sending" else "Sent", if (sending) Lucide.clock else Glyphs.tick, !sending, if (sending) 0 else m.createdAt, "Sending", null),
+            Step("Delivered", Glyphs.ticks, delivered, if (m.deliveredAt > 0) m.deliveredAt else if (read) m.readAt else 0, "Not delivered yet", partner),
+            Step("Read", Glyphs.ticks, read, m.readAt, "Not read yet", partner, read = true),
+        )
+        Group {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                steps.forEachIndexed { k, s -> StepRow(s, next = steps.getOrNull(k + 1)) }
+            }
+        }
+        if (chat?.kind != "direct") {
+            Txt("In a group, Delivered and Read show once the message has reached and been read by everyone.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
+        }
+    }
+}
+
+private class Step(val label: String, val icon: LineIcon, val done: Boolean, val at: Long, val pending: String, val who: String?, val read: Boolean = false)
+
+@Composable
+private fun StepRow(s: Step, next: Step?) {
+    val c = P.colors
+    Box {
+        // The line down to the next step: solid once the message got that far.
+        if (next != null) Box(Modifier.padding(start = 17.dp, top = 48.dp).width(2.dp).height(22.dp).clip(CircleShape).background(if (next.done) c.foreground.copy(alpha = 0.45f) else c.foreground.copy(alpha = 0.12f)))
+        Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(
+                Modifier.size(36.dp).clip(CircleShape).background(if (s.done) c.foreground else c.foreground.copy(alpha = 0.06f)),
+                contentAlignment = Alignment.Center,
+            ) { Icon(s.icon, if (!s.done) c.mutedForeground else if (s.read) c.read else c.background, size = 17.dp, stroke = 2.2f) }
+            Column(Modifier.weight(1f)) {
+                Txt(if (s.done) s.label else s.pending, P.type.bodyMedium, color = if (s.done) c.foreground else c.mutedForeground)
+                if (s.who != null && s.done) Txt(s.who, P.type.footnote, color = c.mutedForeground, maxLines = 1)
+            }
+            if (s.done && s.at > 0) {
+                Column(horizontalAlignment = Alignment.End) {
+                    Txt(When.clock(s.at), P.type.subhead, weight = FontWeight.Medium)
+                    Txt(When.day(s.at), P.type.footnote, color = c.mutedForeground)
+                }
+            } else if (s.done) Txt("Earlier", P.type.footnote, color = c.mutedForeground)
+        }
+    }
+}
