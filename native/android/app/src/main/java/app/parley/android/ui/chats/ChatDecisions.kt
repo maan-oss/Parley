@@ -117,9 +117,9 @@ object Decisions {
         Toasts.show(t("info.decide.archived"))
     }
 
-    private fun reportChoice(chat: ChatRow, nav: Navigator, then: String, title: String, text: String) = Choice("report", Lucide.flag, t(title), t(text), t("info.decide.continue"), danger = true) { ReportSheet.open(chat, then, nav) }
+    private fun reportChoice(chat: ChatRow, nav: Navigator?, then: String, title: String, text: String) = Choice("report", Lucide.flag, t(title), t(text), t("info.decide.continue"), danger = true) { ReportSheet.open(chat, then, nav) }
 
-    fun clear(chat: ChatRow, nav: Navigator, hasMessages: Boolean, privacy: Boolean) {
+    fun clear(chat: ChatRow, nav: Navigator?, hasMessages: Boolean, privacy: Boolean) {
         val choices = mutableListOf(
             Choice("clear", Lucide.eraser, t("info.clear.all"), t("info.clear.allText"), t("info.clear.action"), danger = true) {
                 repo.scope.launch { runCatching { repo.engine.chatOp(chat.id, "clear") } }
@@ -132,7 +132,7 @@ object Decisions {
         choiceSheet(t("info.clear.title"), t("info.clear.intro"), choices)
     }
 
-    fun exit(chat: ChatRow, nav: Navigator, admins: List<String>, heirName: String?) {
+    fun exit(chat: ChatRow, nav: Navigator?, admins: List<String>, heirName: String?) {
         // The last admin leaving hands the group to whoever has been in it longest: said before they go.
         val me = meId()
         val heir = chat.kind == "group" && me in admins && admins.count { it in chat.memberIds } == 1 && chat.memberIds.any { it != me }

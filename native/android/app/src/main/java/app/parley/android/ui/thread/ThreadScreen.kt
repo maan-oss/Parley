@@ -1166,27 +1166,56 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 21.dp, stroke = 1.8f) }
         }
         Spacer(Modifier.width(8.dp))
-        CircleButton(Lucide.ellipsis, t("thread.moreOptions")) { chat?.let { threadMore(nav, it) } }
+        var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.onGloballyPositioned { moreAt = it.boundsInWindow() }) { chat?.let { threadMore(nav, it, moreAt) } }
         Spacer(Modifier.width(2.dp))
     }
     }
 }
 
-/** The header's more: the chat's page, search, its media, its timer, and clearing it. */
-private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow) {
+/**
+ * thread.tsx: the chat's … menu, kept short: Search, Mute and Favourite as small tiles across the top; the chat's info;
+ * disappearing messages and the theme; and the rest (export, clear, block, report, exit, delete) folded into More.
+ */
+private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor: androidx.compose.ui.geometry.Rect) {
+    val repo = ParleyApp.instance.repo
     val direct = chat.kind == "direct"
-    app.parley.android.ui.components.Overlays.show {
-        app.parley.android.ui.components.ActionSheet(
-            null,
-            listOfNotNull(
-                app.parley.android.ui.components.SheetAction(if (direct) "Contact info" else "Group info", if (direct) Lucide.user else Lucide.users) { if (direct) chat.otherId?.let { nav.push(Route.Person(it)) } else nav.push(Route.GroupInfo(chat.id)) },
-                app.parley.android.ui.components.SheetAction("Search", Lucide.search) { nav.toThread(chat.id, find = true) },
-                app.parley.android.ui.components.SheetAction("Media, links and docs", Lucide.image) { nav.push(Route.SharedMedia(chat.id)) },
-                app.parley.android.ui.components.SheetAction("Disappearing messages", Lucide.clock) { nav.push(Route.Timer(chat.id)) },
-                app.parley.android.ui.components.SheetAction("Clear chat", Lucide.eraser, danger = true) { app.parley.android.ui.chats.askClear(chat.id) },
-            ),
-        ) { app.parley.android.ui.components.Overlays.close() }
+    val group = !direct
+    val now = System.currentTimeMillis()
+    val muted = chat.mutedUntil == -1L || chat.mutedUntil > now
+    val me = repo.me.value?.id
+    val selfChat = direct && chat.otherId == me
+    val partner = chat.otherId?.let { repo.person(it) }
+    val privacy = chat.rawJson.contains("\"advancedPrivacy\":true")
+    fun patch(p: org.json.JSONObject) = repo.scope.launch { runCatching { repo.engine.act(org.json.JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", p).toString()) } }
+    val rest = buildList {
+        if (!privacy) add(app.parley.android.ui.components.MenuItem("export", t("info.export"), Lucide.download) { app.parley.android.ui.chats.ExportChat.open(chat) })
+        add(app.parley.android.ui.components.MenuItem("clear", t("info.clear.action"), Lucide.eraser, danger = true) { app.parley.android.ui.chats.Decisions.clear(chat, nav, hasMessages = true, privacy = privacy) })
+        if (direct && partner != null && !selfChat) {
+            val first = partner.name.split(" ").first()
+            add(app.parley.android.ui.components.MenuItem("block", if (chat.blocked) t("info.block.unblockName", "name" to first) else t("info.block.blockName", "name" to first), if (chat.blocked) Lucide.userCheck else Lucide.userX, danger = !chat.blocked) {
+                app.parley.android.ui.chats.Decisions.block(partner.id, partner.name, !chat.blocked)
+            })
+        }
+        add(app.parley.android.ui.components.MenuItem("report", if (group) t("info.report.group") else t("info.report.contact"), Lucide.flag, danger = true) { app.parley.android.ui.chats.ReportSheet.open(chat, null, nav) })
+        if (group && !chat.exited) add(app.parley.android.ui.components.MenuItem("exit", t("info.exit.action"), Lucide.logOut, danger = true) { app.parley.android.ui.chats.Decisions.exit(chat, nav, emptyList(), null) })
+        add(app.parley.android.ui.components.MenuItem("delete", t("chats.row.delete"), Lucide.trash2, danger = true) { app.parley.android.ui.chats.Decisions.remove(chat, nav) })
     }
+    val dis = if (chat.disappearing.isEmpty() || chat.disappearing == "off") null else disappearingLengthOf(chat.disappearing)
+    val items = buildList {
+        add(app.parley.android.ui.components.MenuItem("search", t("common.search"), Lucide.search, strip = true) { nav.toThread(chat.id, find = true) })
+        add(app.parley.android.ui.components.MenuItem("mute", if (muted) t("chats.select.unmute") else t("chats.select.mute"), if (muted) Lucide.bell else Lucide.bellOff, strip = true) {
+            if (muted) { patch(org.json.JSONObject().put("mutedUntil", 0)); app.parley.android.ui.components.Toasts.show(t("info.mute.unmuted")) } else app.parley.android.ui.chats.askMute(chat)
+        })
+        if (chat.screen.isEmpty() && !chat.exited && !selfChat) add(app.parley.android.ui.components.MenuItem("favorite", if (chat.favorite) t("chats.select.unfavourite") else t("chats.select.favourite"), if (chat.favorite) Lucide.heartOff else Lucide.heart, strip = true) {
+            repo.scope.launch { runCatching { repo.engine.setFavorite(chat.id, !chat.favorite) } }
+        })
+        add(app.parley.android.ui.components.MenuItem("info", if (group) t("info.groupInfo") else t("info.contactInfo"), Lucide.info) { if (direct) chat.otherId?.let { nav.push(Route.Person(it)) } else nav.push(Route.GroupInfo(chat.id)) })
+        add(app.parley.android.ui.components.MenuItem("dis", t("thread.disappearing.title"), Lucide.timer, detail = dis ?: t("thread.disappearing.off"), divider = true) { app.parley.android.ui.chats.DisappearingSheet.open(chat) })
+        add(app.parley.android.ui.components.MenuItem("wall", t("thread.wallpaper.title"), Lucide.wallpaper) { Wallpapers.open(chat.id, chat.rawJson) })
+        add(app.parley.android.ui.components.MenuItem("more", t("common.more"), Lucide.ellipsis, divider = true, children = rest) {})
+    }
+    app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(items, anchor = anchor))
 }
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */

@@ -52,6 +52,8 @@ class ScreenShots {
     @org.junit.Before
     fun onChats() {
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
+        app.parley.android.ui.Tabs.opened.clear()
+        app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats)
     }
     private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
 
@@ -918,7 +920,7 @@ class ScreenShots {
         check(raviId in repo.engine.blocked())
         // Back in the chat, the message box gives way to a line that unblocks.
         compose.onAllNodesWithContentDescription("Back").onLast().performClick()
-        pumpUntil("closed bar") { compose.onAllNodesWithText("You blocked Ravi. Tap to unblock.").fetchSemanticsNodes().isNotEmpty() }
+        pumpUntil("closed bar") { compose.onAllNodesWithText("You blocked Ravi", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("51-blocked-thread")
         // Report: why, then a note, then send.
         compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()

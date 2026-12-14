@@ -150,25 +150,23 @@ fun RequestBar(chat: ChatRow, nav: Navigator) {
     val decide = {
         scope.launch {
             val res = repo.action("decideChatScreen", JSONArray().put(chat.id).put(chat.screen).toString())
-            if (res == null || res.optBoolean("ok", true) == false) Toasts.show("That didn't go through. Check your connection.")
-            else if (request) Toasts.show("$first moved to Chats")
+            if (res == null || res.optBoolean("ok", true) == false) Toasts.show(app.parley.android.ui.settings.failText(res))
+            else if (request) Toasts.show(app.parley.android.data.t("chats.requests.accepted", "name" to first))
         }
         Unit
     }
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp).glass(c, RoundedCornerShape(22.dp)).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Txt(if (request) "$first isn’t in your contacts" else "${first} added you to this group", P.type.headline.copy(fontSize = 15.sp), align = TextAlign.Center)
-        Spacer(Modifier.height(2.dp))
-        Txt(if (request) "Accept to reply. They won’t know you’ve read it until you do." else "Stay to see the group as usual, or exit it.", P.type.subhead, color = c.mutedForeground, align = TextAlign.Center)
+        Txt(if (request) app.parley.android.data.t("chats.requests.notContact", "name" to first) else app.parley.android.data.t("chats.requests.reviewGroup"), P.type.headline.copy(fontSize = 15.sp), align = TextAlign.Center)
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (request) {
-                BarButton("Block", danger = true) { chat.otherId?.let { askBlock(it, chat.name, true) } }
+                BarButton(app.parley.android.data.t("chats.requests.block"), danger = true) { chat.otherId?.let { askBlock(it, chat.name, true) } }
                 BarButton(app.parley.android.data.t("info.report.action")) { ReportSheet.open(chat, null, nav) }
-                BarButton("Delete") { askDelete(chat, nav) }
-                BarButton("Accept", primary = true, onClick = decide)
+                BarButton(app.parley.android.data.t("chats.requests.delete")) { askDelete(chat, nav) }
+                BarButton(app.parley.android.data.t("chats.requests.accept"), primary = true, onClick = decide)
             } else {
-                BarButton("Exit group", danger = true) { askExit(chat.id) }
-                BarButton("Stay", primary = true, onClick = decide)
+                BarButton(app.parley.android.data.t("info.exit.action"), danger = true) { askExit(chat.id, nav) }
+                BarButton(app.parley.android.data.t("groups.safety.stay"), primary = true, onClick = decide)
             }
         }
     }

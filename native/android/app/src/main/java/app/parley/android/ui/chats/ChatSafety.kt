@@ -17,6 +17,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Arrangement
+import app.parley.android.ui.components.glass
+import app.parley.android.data.t
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -76,61 +80,40 @@ private fun confirm(title: String, message: String, action: String, icon: LineIc
     Overlays.show { ActionSheet(title, listOf(SheetAction(action, icon, danger = true, onClick = go)), message = message) { Overlays.close() } }
 }
 
-/** Clear chat: every message goes from this person's copy; the chat stays. */
-fun askClear(chatId: String) = confirm("Clear this chat?", "Messages are removed from your copy of this chat.", "Clear chat", Lucide.eraser) {
-    run("The chat couldn't be cleared. Check your connection.", "Chat cleared") { ParleyApp.instance.repo.engine.chatOp(chatId, "clear") }
+/** Clear chat (info.tsx): the website's sheet of choices (clear, export first, archive, report). */
+fun askClear(chatId: String, nav: Navigator? = null) {
+    val chat = ParleyApp.instance.repo.chats.value.firstOrNull { it.id == chatId } ?: return
+    Decisions.clear(chat, nav, hasMessages = true, privacy = chat.rawJson.contains("\"advancedPrivacy\":true"))
 }
 
-/** Delete chat: gone from the list (a group is left first). A one-to-one chat comes back if the other person writes again. */
-fun askDelete(chat: ChatRow, nav: Navigator) {
-    val engine = ParleyApp.instance.repo.engine
-    val group = chat.kind != "direct"
-    val (title, body, action) = when {
-        !group -> Triple("Delete this chat?", "The chat and its messages are removed from your copy. It comes back if ${first(chat.name)} writes again.", "Delete chat")
-        chat.exited -> Triple("Delete this group?", "Its messages are removed from your copy.", "Delete group")
-        else -> Triple("Leave and delete this group?", "You leave the group and its messages are removed from your copy.", "Leave and delete")
-    }
-    confirm(title, body, action, Lucide.trash) {
-        run("That couldn't be deleted. Check your connection.", null, then = { nav.reset(Route.Main) }) {
-            if (group && !chat.exited) engine.groupChange(chat.id, "exit", "", false)
-            engine.chatOp(chat.id, "remove")
-        }
-    }
+/** Delete chat (info.tsx): delete, block and delete, report, or archive instead; a group is left first. */
+fun askDelete(chat: ChatRow, nav: Navigator) = Decisions.remove(chat, nav)
+
+/** Exit group (info.tsx): exit, exit and delete, report, or mute instead. */
+fun askExit(chatId: String, nav: Navigator? = null) {
+    val chat = ParleyApp.instance.repo.chats.value.firstOrNull { it.id == chatId } ?: return
+    Decisions.exit(chat, nav, emptyList(), null)
 }
 
-/** Exit group: no more messages from it. It stays in the list, read-only, until deleted. */
-fun askExit(chatId: String) = confirm("Exit this group?", "You won't get messages from this group anymore.", "Exit group", Lucide.logOut) {
-    run("You couldn't leave the group. Check your connection.", "You left the group") { ParleyApp.instance.repo.engine.groupChange(chatId, "exit", "", false) }
-}
-
-/** Block someone (asked first), or unblock them (one tap in the sheet). */
-fun askBlock(userId: String, name: String, block: Boolean) {
-    val engine = ParleyApp.instance.repo.engine
-    if (block) {
-        confirm("Block ${first(name)}?", "They can't message or call you, and you won't see each other's updates.", "Block", Lucide.ban) {
-            run("${first(name)} couldn't be blocked. Check your connection.", "${first(name)} is blocked", then = { blockedVersion++ }) { engine.block(userId, true) }
-        }
-    } else {
-        Overlays.show {
-            ActionSheet(null, listOf(SheetAction("Unblock ${first(name)}", Lucide.ban) {
-                run("${first(name)} couldn't be unblocked. Check your connection.", "${first(name)} is unblocked", then = { blockedVersion++ }) { engine.block(userId, false) }
-            })) { Overlays.close() }
-        }
-    }
-}
+/** Block someone (asked first, as info.tsx asks), or unblock them at once. */
+fun askBlock(userId: String, name: String, block: Boolean) = Decisions.block(userId, name, block)
 
 /** Where the message box would be, in a chat this person can't write in: blocked, or a group they've left. */
 @Composable
 fun ClosedBar(chat: ChatRow) {
     val c = P.colors
-    val text = if (chat.blocked) "You blocked ${first(chat.name)}. Tap to unblock." else "You're no longer in this group, so you can't send messages to it."
-    Box(
-        Modifier.fillMaxWidth().navigationBarsPadding()
-            .then(if (chat.blocked) Modifier.press(scaleTo = 0.98f) { chat.otherId?.let { askBlock(it, chat.name, false) } } else Modifier)
-            .padding(horizontal = 28.dp, vertical = 18.dp),
+    // thread.tsx: blocked, "You blocked {name}." with Unblock beside it; a group left, that it can't be written to any more.
+    if (chat.blocked) Row(
+        Modifier.fillMaxWidth().glass(c, androidx.compose.ui.graphics.RectangleShape, floating = true).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Txt(t("thread.youBlocked", "name" to chat.name), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, modifier = Modifier.weight(1f))
+        app.parley.android.ui.components.Button(t("thread.unblock"), small = true) { chat.otherId?.let { askBlock(it, chat.name, false) } }
+    } else Box(
+        Modifier.fillMaxWidth().glass(c, androidx.compose.ui.graphics.RectangleShape, floating = true).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Txt(text, P.type.footnote, color = c.mutedForeground, align = TextAlign.Center)
+        Txt(t("thread.composer.exited"), P.type.body.copy(fontSize = 13.5.sp), color = c.mutedForeground, align = TextAlign.Center)
     }
 }
 
