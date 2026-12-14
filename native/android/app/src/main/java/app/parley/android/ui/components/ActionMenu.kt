@@ -164,11 +164,11 @@ object Menus {
 
     /** The shade: only a press that starts on it closes the menu (the finger that held something lifts over it). */
     @Composable
-    private fun Shade(color: Color, alpha: Float) {
+    private fun Shade(color: Color, alpha: () -> Float) {
         Box(
             Modifier
                 .fillMaxSize()
-                .graphicsLayer { this.alpha = alpha }
+                .graphicsLayer { this.alpha = alpha() }
                 .background(color)
                 .pointerInput(Unit) { detectTapGestures { close() } },
         )
@@ -199,7 +199,7 @@ object Menus {
             gone(at)
         }
         Box(Modifier.fillMaxSize()) {
-            Shade(Color.Transparent, shade.value)
+            Shade(Color.Transparent) { shade.value }
             with(density) {
                 val w = CARD_W.dp.toPx()
                 val x = (anchor.right - w).coerceIn(8.dp.toPx(), window.width - w - 8.dp.toPx())
@@ -255,7 +255,7 @@ object Menus {
         Box(Modifier.fillMaxSize()) {
             // held-veil: the screen frosted and light (the root blurs under it on Android 12 and later; before that the wash is
             // a little stronger, as there is no blur).
-            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f), shade.value)
+            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f)) { shade.value }
             Column(
                 Modifier
                     .fillMaxSize()
@@ -330,7 +330,7 @@ object Menus {
         val status = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toFloat()
         val nav = navBar()
         Box(Modifier.fillMaxSize()) {
-            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f), shade.value)
+            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f)) { shade.value }
             with(density) {
                 val r = lift.rect
                 val vh = window.height - nav
@@ -417,7 +417,7 @@ object Menus {
             gone(at)
         }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-            Shade(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f), shade.value)
+            Shade(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f)) { shade.value }
             Column(
                 Modifier
                     .fillMaxWidth()

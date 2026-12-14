@@ -19,6 +19,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -50,6 +51,8 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import app.parley.android.ui.components.liftsToasts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -134,6 +137,37 @@ private sealed interface Item {
 
 val REACTIONS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏")
 
+/** How a message's row comes into the chat the first time it draws (messages.tsx `initial`). */
+internal enum class Entrance { None, In, Out }
+
+/**
+ * Which rows enter, for one open chat: one that arrives while it's open rises in; one of yours still going out flies or
+ * rises; everything the chat showed as it opened, or has drawn before (scrolled back into view), simply is there.
+ */
+@Stable
+internal class Arrivals(val flights: Flights) {
+    /** Set a couple of frames after the chat first draws: rows drawn before then were there as it opened. */
+    var ready = false
+    private val seen = HashSet<String>()
+
+    fun entranceOf(m: MessageRow): Entrance {
+        if (!seen.add(m.id)) return Entrance.None
+        if (!ready) return Entrance.None
+        if (m.mine) return if (m.ticks == "sending") Entrance.Out else Entrance.None
+        return if (System.currentTimeMillis() - m.createdAt < 60_000) Entrance.In else Entrance.None
+    }
+}
+
+/**
+ * Brings the chat to its foot as the website's thread moves its bubbles (`layout="position"` on the spring): from close by,
+ * the rest of the way on the spring; from further, straight there.
+ */
+internal suspend fun settleToFoot(list: androidx.compose.foundation.lazy.LazyListState) {
+    val gap = gapOf(list)
+    if (gap == null || gap > list.layoutInfo.viewportSize.height * 1.5f) list.animateScrollToItem(0)
+    else if (gap > 0.5f) list.animateScrollBy(-gap, Motion.webSpring)
+}
+
 @Composable
 fun ThreadScreen(nav: Navigator, chatId: String) {
     val repo = ParleyApp.instance.repo
@@ -155,7 +189,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val listMode = app.parley.android.ui.chats.Broadcasts.isList(chatId)
     val group = !listMode && chat?.kind != "direct"
     // Who can be named with @ here (everyone else in the group), and whether this person may name everyone (admins).
-    val groupInfo = remember(chatId, group, chats) { if (group) repo.engine.groupInfo(chatId) else null }
+    val groupInfo = app.parley.android.ui.rememberRead(chatId, group, chats) { if (group) repo.engine.groupInfo(chatId) else null }
     val groupPeople = remember(groupInfo) { groupInfo?.members?.map { it.person }?.filter { !it.isMe }.orEmpty() }
     val iAmAdmin = groupInfo?.iAmAdmin == true
     var replyTo by remember { mutableStateOf<MessageRow?>(null) }
@@ -274,8 +308,23 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         ask.focus?.let { jumpTo(it) }
     }
     val newest = messages.lastOrNull()?.id
+    val flights = remember(chatId) { Flights() }
+    val arrivals = remember(chatId) { Arrivals(flights) }
+    LaunchedEffect(arrivals) { repeat(3) { androidx.compose.runtime.withFrameNanos { } }; arrivals.ready = true }
+    SendFlight.still = app.parley.android.ui.theme.LocalReduceMotion.current
     LaunchedEffect(newest) {
-        if (newest != null && (list.firstVisibleItemIndex <= 2 || messages.lastOrNull()?.mine == true)) list.animateScrollToItem(0)
+        if (newest == null) return@LaunchedEffect
+        val last = messages.lastOrNull()
+        // A message of yours in the air carries the chat itself; from far back, the chat first goes to its foot so its row draws.
+        if (last?.mine == true && last.ticks == "sending" && SendFlight.busy(chatId)) {
+            if (gapOf(list) == null) list.scrollToItem(0)
+            return@LaunchedEffect
+        }
+        if (list.firstVisibleItemIndex <= 2 || last?.mine == true) settleToFoot(list)
+    }
+    // The typing bubble (and a send being prepared) comes in at the foot: a chat sitting there moves up to show it.
+    LaunchedEffect(typing.isNotEmpty(), preparingHere > 0) {
+        if (list.firstVisibleItemIndex <= 1 && !flights.any) settleToFoot(list)
     }
 
     // The quoted messages' colour and picture, from the messages here (a reply carries only the name and words).
@@ -386,6 +435,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     onPerson = { nav.push(Route.Person(item.m.senderId)) },
                                     picking = choosing != null, isPicked = choosing?.contains(item.m.id) == true,
                                     onPick = { choosing = choosing?.let { p -> if (item.m.id in p) p - item.m.id else p + item.m.id } },
+                                    arrivals = arrivals,
                                 )
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
@@ -459,7 +509,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
 
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH = it.height }) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH = it.height }.liftsToasts()) {
                 val pickedNow = choosing
                 if (pickedNow != null) {
                     val msgs = pickedNow.mapNotNull { byId[it] }.filter { !it.deleted }
@@ -518,7 +568,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             try { repo.engine.sendTextMentioning(chatId, text, replyTo?.id, ids, all) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That message couldn't be sent.") }
                         } else repo.send(chatId, text, replyTo?.id)
                         replyTo = null
-                        scope.launch { list.animateScrollToItem(0) }
+                        if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
                     },
                 )
             }
@@ -559,14 +609,17 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 Txt((if (l.video) "Video call" else "Voice call") + ", ${l.count} in it. Tap to join", P.type.subhead, color = Color.White, weight = FontWeight.SemiBold)
             }
         }
+        // Messages you've just sent, flying from where they left into the chat, over everything in it.
+        val bubbleText = messageText()
+        FlightLayer(flights, list, bubbleMax, with(density) { bubbleText.fontSize.toPx() }, with(density) { bubbleText.lineHeight.toPx() })
         picked?.let { uri ->
-            val done = { picked = null; replyTo = null; scope.launch { list.animateScrollToItem(0) }; Unit }
+            val done = { picked = null; replyTo = null; if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }; Unit }
             val isVideo = remember(uri) { context.contentResolver.getType(uri)?.startsWith("video/") == true }
             if (isVideo && listMode) { LaunchedEffect(uri) { app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds")); picked = null } }
             else if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
         }
         if (pickedMany.isNotEmpty()) AlbumSend(pickedMany, chatId, replyTo?.id) {
-            pickedMany = emptyList(); replyTo = null; scope.launch { list.animateScrollToItem(0) }
+            pickedMany = emptyList(); replyTo = null; if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
         }
         viewing?.let { src ->
             if (src.startsWith("album:")) {
@@ -658,9 +711,11 @@ private fun MessageLine(
     picking: Boolean = false,
     isPicked: Boolean = false,
     onPick: () -> Unit = {},
+    arrivals: Arrivals? = null,
 ) {
     val m = item.m
-    var bounds by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    // Where the bubble is, read when it's held or flown to (kept out of state: it changes on every frame of a scroll).
+    val at = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     // While its lifted copy is up over the chat, the message itself is hidden, so there is only ever one of it.
     val lifted = app.parley.android.ui.components.Menus.liftedKey == m.id
     val c = P.colors
@@ -683,13 +738,34 @@ private fun MessageLine(
         delay(750)
         wash.animateTo(0f, androidx.compose.animation.core.tween(570))
     }
-    // A message that arrives while the chat is open rises in from its tail's corner; one still going out sits a little faded.
-    val fresh = remember(m.id) { System.currentTimeMillis() - m.createdAt < 4000 }
+    // messages.tsx: a message you've just sent flies in from where you sent it (SendFlight); one still going out that has no
+    // flight rises and fades in briefly ({opacity 0, y 12, scale 0.96} over 0.22 s), sits a little faded while it goes, and
+    // settles to full strength once it has gone. One that arrives while the chat is open rises in from its tail's corner
+    // ({opacity 0, y 10, scale 0.86} on the spring), where the typing bubble sat. A row the chat has drawn before never
+    // enters again (scrolled back into view).
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
-    val rise = remember(m.id) { Animatable(if (fresh && !still) 0f else 1f) }
-    LaunchedEffect(m.id) { if (rise.value < 1f) rise.animateTo(1f, Motion.webSpring) }
     val sending = mine && m.ticks == "sending"
-    val faded by animateFloatAsState(if (sending) 0.72f else 1f, Motion.webSpring, label = "sending")
+    val entrance = remember(m.id) { arrivals?.entranceOf(m) ?: Entrance.None }
+    // The flight's copy lands at the bubble's own strength, read on each of its frames.
+    val fadedLater = remember { arrayOf<() -> Float>({ 1f }) }
+    val flight = remember(m.id) {
+        if (entrance == Entrance.Out && arrivals != null && !still) SendFlight.take(m.chatId)?.let { o ->
+            Flight(m.id, m.chatId, o, at) { fadedLater[0]() }
+        } else null
+    }
+    val rise = remember(m.id) { Animatable(if (entrance == Entrance.None || flight != null || still) 1f else 0f) }
+    LaunchedEffect(m.id) {
+        if (rise.value < 1f) rise.animateTo(1f, if (entrance == Entrance.Out) androidx.compose.animation.core.tween(220, easing = Motion.Ease) else Motion.webSpring)
+    }
+    val fadedState = animateFloatAsState(if (sending) 0.72f else 1f, if (sending) androidx.compose.animation.core.tween(220, easing = Motion.Ease) else Motion.webSpring, label = "sending")
+    val faded by fadedState
+    fadedLater[0] = { fadedState.value }
+    if (flight != null && arrivals != null) {
+        // The copy is this message as the chat draws it, kept current (its ticks move on while it flies).
+        val pinnedNow = pinned
+        flight.look = { MessageColumn(m, item.run, group, bubbleMax, pinnedNow, quoteHue, quoteThumb, {}, {}, {}, {}, Modifier, item.time) }
+        LaunchedEffect(flight) { arrivals.flights.start(flight) }
+    }
     val jumbo = remember(m.body, m.kind) { jumboCount(m) > 0 }
     Box(
         Modifier
@@ -717,13 +793,14 @@ private fun MessageLine(
             Box(
                 Modifier
                     .widthIn(max = bubbleMax)
-                    .onGloballyPositioned { bounds = it.boundsInWindow() }
+                    .onGloballyPositioned { at[0] = it }
                     .graphicsLayer {
                         translationX = drag.value
                         val r = rise.value
-                        alpha = if (lifted) 0f else r.coerceIn(0f, 1f) * faded
-                        translationY = (1f - r) * 10f * density.density
-                        val sc = 0.86f + 0.14f * r
+                        alpha = if (lifted || (flight != null && !flight.done)) 0f else r.coerceIn(0f, 1f) * faded
+                        val out = entrance == Entrance.Out
+                        translationY = (1f - r) * (if (out) 12f else 10f) * density.density
+                        val sc = if (out) 0.96f + 0.04f * r else 0.86f + 0.14f * r
                         scaleX = sc
                         scaleY = sc
                         transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (mine) 1f else 0f, 1f)
@@ -756,7 +833,7 @@ private fun MessageLine(
                             onLongPress = {
                                 if (!inert) {
                                     feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    onHold(bounds)
+                                    at[0]?.takeIf { it.isAttached }?.let { onHold(it.boundsInWindow()) }
                                 }
                             },
                             onTap = { if (m.ticks == "failed") onRetry() },
@@ -1299,6 +1376,11 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     val focus = LocalFocusManager.current
     LaunchedEffect(editing?.id) { if (editing != null) setText(editing.body) }
     val context = LocalContext.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // Where a send leaves from (SendFlight): the words' field, the pill around it, the recording bar.
+    val fieldAt = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+    val pillAt = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+    val barAt = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     val recorder = remember { app.parley.android.data.VoiceRecorder(context) }
     var recording by remember { mutableStateOf(false) }
     val feel = LocalHapticFeedback.current
@@ -1356,6 +1438,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         if (recording) {
             RecordingBar(
                 recorder,
+                Modifier.onGloballyPositioned { barAt[0] = it },
                 onCancel = {
                     recorder.cancel()
                     recording = false
@@ -1365,7 +1448,11 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     val done = recorder.finish()
                     recording = false
                     repo.typing(chatId, false)
-                    if (done != null) repo.sendVoice(chatId, done, replyTo?.id)
+                    if (done != null) {
+                        // A voice note leaves the recording bar.
+                        SendFlight.armNext(chatId, barAt[0]?.takeIf { it.isAttached }?.let { SendFlight.Place(it.boundsInWindow(), false) })
+                        repo.sendVoice(chatId, done, replyTo?.id)
+                    }
                     onCancelReply()
                 },
             )
@@ -1380,7 +1467,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             ) { Icon(Lucide.plus, c.foreground, size = 24.dp, stroke = 1.9f) }
             Spacer(Modifier.width(8.dp))
             val pill = RoundedCornerShape(24.dp)
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).dockLift(pill).clip(pill).background(c.surface).padding(4.dp)) {
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.dockLift(pill).clip(pill).background(c.surface).padding(4.dp)) {
                 // Replying or editing: a slim quote inside the box, over the words.
                 val quoted = editing ?: replyTo
                 AnimatedVisibility(quoted != null, enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(Motion.webSpring), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut(Motion.webSpring)) {
@@ -1407,14 +1494,21 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None),
                     )
                     Box(Modifier.weight(1f).heightIn(min = 40.dp, max = 168.dp).padding(horizontal = 4.dp, vertical = 9.dp)) {
-                        if (text.isEmpty()) Txt(if (editing != null) t("thread.composer.editPlaceholder") else t("thread.composer.placeholder"), words, color = c.mutedForeground, maxLines = 1)
+                        // Words just sent stay where they were until their copy lifts them out (SendFlight), so they never blink
+                        // out; the placeholder keeps away until they're clear, then fades back in.
+                        val leaving = SendFlight.leaving[chatId]
+                        LaunchedEffect(leaving) { if (leaving != null) { delay(1500); SendFlight.drop(chatId) } }
+                        val quiet = SendFlight.quiet[chatId] == true || leaving != null
+                        val hint by animateFloatAsState(if (quiet) 0f else 1f, if (quiet) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "hint")
+                        if (text.isEmpty() && leaving != null) BasicText(leaving.text, style = words.copy(color = c.foreground))
+                        else if (text.isEmpty()) Txt(if (editing != null) t("thread.composer.editPlaceholder") else t("thread.composer.placeholder"), words, color = c.mutedForeground, maxLines = 1, modifier = Modifier.graphicsLayer { alpha = hint })
                         BasicTextField(
                             value = field,
                             onValueChange = { field = it },
                             textStyle = words.copy(color = c.foreground),
                             cursorBrush = SolidColor(c.foreground),
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("thread.composer.placeholder") }.onFocusChanged { if (it.isFocused) panel = false },
+                            modifier = Modifier.fillMaxWidth().onGloballyPositioned { fieldAt[0] = it }.semantics { contentDescription = t("thread.composer.placeholder") }.onFocusChanged { if (it.isFocused) panel = false },
                         )
                     }
                     val canSend = text.isNotBlank()
@@ -1432,7 +1526,15 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                                 .press(scaleTo = 0.92f, haptic = face != 0) {
                                     if (face != 0) {
                                         val e = editing
-                                        if (e != null) onEdit(e.id, text.trim()) else onSend(text.trim())
+                                        if (e != null) onEdit(e.id, text.trim()) else {
+                                            // The words leave from where their first line sits in the box.
+                                            val f = fieldAt[0]?.takeIf { it.isAttached }
+                                            if (f != null) {
+                                                val p = f.localToWindow(androidx.compose.ui.geometry.Offset.Zero)
+                                                SendFlight.armNext(chatId, SendFlight.Words(p.x, p.y + with(density) { words.lineHeight.toPx() } / 2f, with(density) { words.fontSize.toPx() }, text.trim()))
+                                            }
+                                            onSend(text.trim())
+                                        }
                                         setText("")
                                         focus.clearFocus()
                                     } else if (editing == null) {
@@ -1461,6 +1563,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                 EmojiPanel(
                     onPick = insert,
                     onSticker = { id ->
+                        // A sticker grows out of the tile that was tapped.
+                        SendFlight.armTile(chatId, pillAt[0]?.takeIf { it.isAttached }?.boundsInWindow())
                         try { repo.engine.sendKind(chatId, "sticker", "", org.json.JSONObject().put("sticker", id).toString(), replyTo?.id) } catch (e: Exception) {
                             app.parley.android.ui.components.Toasts.show("That sticker couldn't be sent.")
                         }
@@ -1545,14 +1649,14 @@ private fun StillSticker(id: String, onClick: () -> Unit) {
             } catch (e: Exception) { null }
         }
     }
-    Box(Modifier.aspectRatio(1f).padding(6.dp).press(scaleTo = 0.9f, haptic = true, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.aspectRatio(1f).padding(6.dp).flightTile().press(scaleTo = 0.9f, haptic = true, onClick = onClick), contentAlignment = Alignment.Center) {
         bmp?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize()) }
     }
 }
 
 /** Recording a voice message: how long so far, the voice as it is heard, and send or throw away. */
 @Composable
-private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCancel: () -> Unit, onSend: () -> Unit) {
+private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, modifier: Modifier = Modifier, onCancel: () -> Unit, onSend: () -> Unit) {
     val c = P.colors
     val elapsed by recorder.elapsedMs.collectAsStateWithLifecycle()
     val level by recorder.level.collectAsStateWithLifecycle()
@@ -1563,7 +1667,7 @@ private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCanc
     }
     val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "rec")
     val dot by pulse.animateFloat(0.35f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600), androidx.compose.animation.core.RepeatMode.Reverse), label = "dot")
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(46.dp).shadow(6.dp, CircleShape).clip(CircleShape).background(c.card).press(haptic = true, onClick = onCancel), contentAlignment = Alignment.Center) {
             Icon(Lucide.trash, c.destructive, size = 21.dp)
         }

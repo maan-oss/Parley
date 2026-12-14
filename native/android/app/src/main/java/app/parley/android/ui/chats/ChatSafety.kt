@@ -211,7 +211,7 @@ fun ReportScreen(nav: Navigator, chatId: String) {
 fun BlockedScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
-    val ids = remember(chats, blockedVersion) { repo.engine.blocked() }
+    val ids = app.parley.android.ui.rememberRead(chats, blockedVersion) { repo.engine.blocked() }
     SettingsPage(nav, "Blocked") {
         Txt("Blocked people can't message or call you, and you won't see each other's updates. They aren't told.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
         Group {

@@ -1,0 +1,6 @@
+# Parley's own code, compiled ahead of time at install (profileinstaller writes it for an APK put on by hand; Play uses it
+# directly), so the first chats, the first push and the first scroll don't run on the interpreter while the JIT warms up.
+HSPLapp/parley/android/**->**(**)**
+Lapp/parley/android/**;
+HSPLuniffi/parley_core/**->**(**)**
+Luniffi/parley_core/**;

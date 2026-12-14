@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -200,7 +201,7 @@ fun ChatsScreen(nav: Navigator) {
     val business = remember(me) { runCatching { JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
     val shortcutIds = remember(all) { stringsOf(repo.engine.single("shortcuts")) }
     val calls = remember(all) { lastCalls(repo.engine.calls()) }
-    val rings = remember(all) { repo.engine.statusPeople().filter { !it.mine }.associateBy { it.userId } }
+    val rings = app.parley.android.ui.rememberRead(all) { repo.engine.statusPeople().filter { !it.mine }.associateBy { it.userId } }
 
     val lockedChats = all.filter { it.locked }
     val view = if (ChatsView.view == "locked" && !ChatsView.lockedOpen) "chats" else ChatsView.view
@@ -217,6 +218,15 @@ fun ChatsScreen(nav: Navigator) {
     val label = labels.firstOrNull { filter == "label:${it.optString("id")}" }
     val liveFilter = if (folder != null || label != null || FILTERS.any { it.first == filter }) filter else "all"
     val activeFilter = if (view == "chats") liveFilter else "all"
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    // The list just swapped for another (a filter, a view, a search): its rows are there at once, not slid into place.
+    var swapping by remember { mutableStateOf(true) }
+    LaunchedEffect(activeFilter, view, searching) {
+        swapping = true
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        swapping = false
+    }
+    LaunchedEffect(Unit) { delay(1600); ChatsDrop.played = true }
     // Leaving the view, the filter or a search ends select mode.
     val selectKey = "$view|$liveFilter|$searching"
     var selectKeySeen by remember { mutableStateOf(selectKey) }
@@ -361,7 +371,15 @@ fun ChatsScreen(nav: Navigator) {
                 }
             }
             if (searching && chats.isNotEmpty() && view != "requests") item(key = "h-chats", contentType = "heading") { ResultsHeading(t("chats.title")) }
-            items(chats, key = { it.id }, contentType = { "chat" }) { chat ->
+            itemsIndexed(chats, key = { _, it -> it.id }, contentType = { _, _ -> "chat" }) { index, chat ->
+                // chat-list.tsx: the first time the list shows, its rows drop in one after another (rows-drop: from 14 above,
+                // 520 ms on the app's curve, 22 ms apart, the first screenful); after that a chat that moves slides to its
+                // place on the spring (FlipList). A filter chosen is simply the other list, there at once.
+                val drop = remember { if (!ChatsDrop.played && index < 13 && !still) Animatable(0f) else null }
+                if (drop != null) LaunchedEffect(Unit) {
+                    delay(22L * index)
+                    drop.animateTo(1f, tween(520, easing = Motion.Ease))
+                }
                 val other = chat.otherId?.takeIf { it != meId }
                 val ring = other?.let { rings[it] }
                 val typers = typing[chat.id].orEmpty().mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
@@ -382,6 +400,9 @@ fun ChatsScreen(nav: Navigator) {
                         else { repo.read(chat.id); nav.push(Route.Thread(chat.id)) }
                     },
                     labels = labelsOf(chat.id),
+                    modifier = Modifier
+                        .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = if (swapping) null else Motion.springOf(0.28f))
+                        .then(if (drop != null) Modifier.graphicsLayer { val k = drop.value; alpha = k; translationY = (1f - k) * -14.dp.toPx() } else Modifier),
                 )
             }
             if (view == "chats" && activeFilter == "all" && broadcastLists.isNotEmpty()) item(key = "broadcasts", contentType = "broadcasts") {
@@ -697,6 +718,7 @@ private fun ChatRowView(
     onOpen: () -> Unit,
     swipes: Boolean = true,
     labels: List<JSONObject> = emptyList(),
+    modifier: Modifier = Modifier,
 ) {
     val c = P.colors
     val density = LocalDensity.current
@@ -707,7 +729,8 @@ private fun ChatRowView(
     val x = remember { Animatable(0f) }
     LaunchedEffect(open) { if (!open && x.value != 0f) x.animateTo(0f, Motion.webSpring) }
     val sink = remember { Animatable(1f) }
-    var box by remember { mutableStateOf(Rect.Zero) }
+    // Where the row is, read when it's held (kept out of state: it changes on every frame of a scroll).
+    val at = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val isMuted = muted(chat, now)
@@ -715,7 +738,7 @@ private fun ChatRowView(
     val safety = chat.screen == "group"
     val close = { scope.launch { x.animateTo(0f, Motion.webSpring) }; onSwipe(false) }
     val run = { f: (ChatRow) -> Unit -> { close(); f(chat) } }
-    Box(Modifier.fillMaxWidth().onGloballyPositioned { box = it.boundsInWindow() }) {
+    Box(modifier.fillMaxWidth().onGloballyPositioned { at[0] = it }) {
         if (select == null && swipes) {
             if (x.value > 0f) Row(Modifier.matchParentSize()) {
                 SwipeButton(c.readFill, c.readText, if (chat.unread > 0) Lucide.eye else Lucide.eyeOff, if (chat.unread > 0) t("chats.swipe.read") else t("chats.swipe.unread"), run(actions.read))
@@ -759,7 +782,7 @@ private fun ChatRowView(
                         scope.launch { sink.animateTo(1f, tween(180)) }
                         if (!lifted && x.value == 0f) {
                             feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                            onHold(box)
+                            at[0]?.takeIf { it.isAttached }?.let { onHold(it.boundsInWindow()) }
                             consumeUntilUp()
                         }
                     }
@@ -1351,3 +1374,6 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
         }
     }
 }
+
+/** Whether the Chats list has dropped in once this session (it doesn't again, coming back to it). */
+internal object ChatsDrop { var played = false }

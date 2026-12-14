@@ -111,6 +111,9 @@ object Sheets {
         var footH by remember { mutableStateOf(0) }
         val scope = rememberCoroutineScope()
         LaunchedEffect(Unit) {
+            // What's in the sheet is composed and laid out (below the screen) before the clock starts, so its first frame
+            // costs the rise nothing.
+            androidx.compose.runtime.withFrameNanos { }
             launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
             rise.animateTo(0f, Motion.springOf(0.36f, 0f))
         }

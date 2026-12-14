@@ -1,5 +1,18 @@
 package app.parley.android.ui.components
 
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.layout
+import kotlin.math.roundToInt
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.draw.dropShadow
+
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateFloat
@@ -359,44 +372,171 @@ object Overlays {
 
 /** A short note at the foot of the screen that goes by itself (no band behind it: a pill of its own). */
 object Toasts {
-    var text by mutableStateOf<String?>(null)
-        private set
-    private var seq by mutableStateOf(0)
+    /** One notice: its words, and how long it stays (ui.tsx ToastPill). */
+    class Item(val id: Long, val text: String, val ms: Long) {
+        var leaving by mutableStateOf(false)
+    }
+
+    /** At most three at a time, the newest at the foot (provider.tsx pushToast). */
+    val list = androidx.compose.runtime.mutableStateListOf<Item>()
+    private var seq = 0L
+
+    /**
+     * How high the bars along the foot of the screen reach (the tab bar, the message box, the selection bar), in px from the
+     * bottom edge: a notice sits just above the highest. Kept by each bar while it's on the top screen.
+     */
+    val lifts = androidx.compose.runtime.mutableStateMapOf<Any, Float>()
+
+    /** Shows a notice for about four seconds (longer for a long one). The same words again start that one's time over. */
     fun show(message: String) {
-        text = message
-        seq++
+        val ms = minOf(8000L, 4000L + maxOf(0, message.length - 60) * 40L)
+        list.removeAll { it.text == message }
+        while (list.size > 2) list.removeAt(0)
+        list.add(Item(++seq, message, ms))
+    }
+
+    fun dismiss(id: Long) {
+        list.firstOrNull { it.id == id }?.leaving = true
     }
 
     @Composable
     fun Host() {
-        val c = P.colors
-        val current = text
-        val shown by animateFloatAsState(if (current != null) 1f else 0f, Motion.snappy, label = "toast")
-        LaunchedEffect(seq) {
-            if (text != null) {
-                kotlinx.coroutines.delay(2600)
-                text = null
-            }
-        }
-        var last by remember { mutableStateOf("") }
-        if (current != null) last = current
-        if (shown > 0.01f) {
-            Box(Modifier.fillMaxSize().navigationBarsPadding().padding(bottom = 104.dp), contentAlignment = Alignment.BottomCenter) {
-                Box(
-                    Modifier
-                        .graphicsLayer {
-                            alpha = shown
-                            translationY = (1f - shown) * 40f
-                        }
-                        .padding(horizontal = 24.dp)
-                        .shadow(12.dp, CircleShape)
-                        .clip(CircleShape)
-                        .background(c.primary)
-                        .padding(horizontal = 18.dp, vertical = 12.dp),
-                ) { Txt(last, P.type.subhead, color = c.onPrimary, align = TextAlign.Center) }
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val nav = WindowInsets.navigationBars.getBottom(density).toFloat()
+        val lift = maxOf(lifts.values.maxOrNull() ?: 0f, nav)
+        // Where it stands glides when it moves while one is showing (a bar coming or going), on iOS's curve.
+        val bottom by animateFloatAsState(lift, tween(280, easing = Motion.Push), label = "toast-lift")
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        // Where each notice stands above the foot of the stack: one already showing glides up as a new one comes in under it
+        // (and down as one goes), on the spring, as the website's do (layout="position").
+        val ys = remember { HashMap<Long, Animatable<Float, androidx.compose.animation.core.AnimationVector1D>>() }
+        if (list.isEmpty()) { ys.clear(); return }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            androidx.compose.ui.layout.Layout(
+                content = { for (item in list) androidx.compose.runtime.key(item.id) { Pill(item) } },
+                modifier = Modifier.padding(horizontal = 16.dp).layout { m, cons ->
+                    val p = m.measure(cons)
+                    layout(p.width, p.height) { p.place(0, -(bottom + 12.dp.toPx()).roundToInt()) }
+                },
+            ) { measurables, cons ->
+                val loose = cons.copy(minWidth = 0, minHeight = 0)
+                val ps = measurables.map { it.measure(loose) }
+                val gap = 8.dp.roundToPx()
+                val width = ps.maxOfOrNull { it.width } ?: 0
+                val height = ps.sumOf { it.height } + gap * (ps.size - 1).coerceAtLeast(0)
+                val ids = list.map { it.id }
+                ys.keys.retainAll(ids.toSet())
+                layout(width, height) {
+                    var under = 0
+                    for (i in ps.indices.reversed()) {
+                        val p = ps[i]
+                        val id = ids.getOrNull(i) ?: continue
+                        // Kept as its height above the foot of the stack, which is where the stack stands.
+                        val target = under.toFloat()
+                        val y = ys.getOrPut(id) { Animatable(target) }
+                        if (y.targetValue != target) scope.launch { y.animateTo(target, Motion.webSpring) }
+                        p.place((width - p.width) / 2, height - p.height - y.value.roundToInt())
+                        under += p.height + gap
+                    }
+                }
             }
         }
     }
+
+    @Composable
+    private fun Pill(item: Item) {
+        val c = P.colors
+        // It rises in on the spring from 14 below at 96%; it leaves the way it came, quickly.
+        val k = remember { Animatable(0f) }
+        LaunchedEffect(item.leaving) {
+            if (!item.leaving) {
+                k.animateTo(1f, Motion.webSpring)
+                kotlinx.coroutines.delay(item.ms)
+                item.leaving = true
+            } else {
+                k.animateTo(0f, tween(Motion.Fast, easing = Motion.Ease))
+                list.remove(item)
+            }
+        }
+        val done = item.text == app.parley.android.data.t("common.copied")
+        val shape = RoundedCornerShape(20.dp)
+        Row(
+            Modifier
+                .graphicsLayer {
+                    val v = k.value
+                    alpha = v.coerceIn(0f, 1f)
+                    translationY = (1f - v) * 14.dp.toPx()
+                    val s = 0.96f + 0.04f * v
+                    scaleX = s
+                    scaleY = s
+                }
+                .widthIn(max = 420.dp)
+                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 48.dp, spread = (-22).dp, color = Color.Black.copy(alpha = 0.45f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
+                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .clip(shape)
+                .background(c.surface)
+                .border(1.dp, c.glassLine, shape)
+                .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
+                .padding(start = if (done) 8.dp else 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (done) {
+                DoneTick()
+                Spacer(Modifier.width(6.dp))
+            }
+            Txt(item.text, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.25.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f, fill = false).padding(vertical = 4.dp))
+            Box(
+                Modifier.size(28.dp).clip(CircleShape).press(scaleTo = 0.92f) { dismiss(item.id) }
+                    .semantics { contentDescription = app.parley.android.data.t("common.close"); role = androidx.compose.ui.semantics.Role.Button },
+                contentAlignment = Alignment.Center,
+            ) { app.parley.android.ui.icons.Icon(app.parley.android.ui.icons.Lucide.x, c.mutedForeground, size = 15.dp, stroke = 2f) }
+        }
+    }
+
+    /** "Copied": a small ink disc that springs in, its tick drawn stroke by stroke a beat after (globals.css .toast-done). */
+    @Composable
+    private fun DoneTick() {
+        val c = P.colors
+        val disc = remember { Animatable(0f) }
+        val tick = remember { Animatable(0f) }
+        LaunchedEffect(Unit) {
+            launch { disc.animateTo(1f, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.3f, 1.4f, 0.5f, 1f))) }
+            kotlinx.coroutines.delay(140)
+            tick.animateTo(1f, tween(300, easing = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0f, 0.2f, 1f)))
+        }
+        androidx.compose.foundation.Canvas(
+            Modifier.size(22.dp).graphicsLayer { val s = 0.4f + 0.6f * disc.value; scaleX = s; scaleY = s; alpha = (disc.value / 0.3f).coerceIn(0f, 1f) },
+        ) {
+            drawCircle(c.foreground)
+            val u = size.width / 24f
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(5.5f * u, 12.6f * u); lineTo(9.8f * u, 16.8f * u); lineTo(18.5f * u, 7.6f * u)
+            }
+            val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(path, false) }
+            val part = androidx.compose.ui.graphics.Path()
+            measure.getSegment(0f, measure.length * tick.value, part, true)
+            // 13 of the disc's 22, as the website draws it.
+            scale(13f / 22f) { drawPath(part, c.background, style = androidx.compose.ui.graphics.drawscope.Stroke(3.2f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)) }
+        }
+    }
+}
+
+/** A bar along the foot of the top screen: notices rise above it rather than covering it. */
+@Composable
+fun Modifier.liftsToasts(): Modifier {
+    val onTop = app.parley.android.ui.nav.LocalOnTop.current
+    val key = remember { Any() }
+    androidx.compose.runtime.DisposableEffect(onTop) {
+        if (!onTop) Toasts.lifts.remove(key)
+        onDispose { Toasts.lifts.remove(key) }
+    }
+    return this.then(Modifier.onGloballyPositioned { at ->
+        if (!onTop) return@onGloballyPositioned
+        val root = at.findRootCoordinates()
+        val top = root.localPositionOf(at, androidx.compose.ui.geometry.Offset.Zero).y
+        val lift = root.size.height.toFloat() - top
+        if (Toasts.lifts[key] != lift) Toasts.lifts[key] = lift
+    })
 }
 
 /**

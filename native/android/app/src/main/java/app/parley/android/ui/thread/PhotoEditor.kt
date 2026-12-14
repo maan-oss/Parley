@@ -810,6 +810,8 @@ fun PhotoEditor(
                     // The picture, drawn with its marks in the photo's pixels.
                     Box(
                         Modifier.offset { IntOffset(left.roundToInt(), top.roundToInt()) }.size((bw / density).dp, (bh / density).dp)
+                            // The photo leaves from here into the chat once sent (SendFlight): it already looks like what lands.
+                            .onGloballyPositioned { SendFlight.source[0] = it }
                             .graphicsLayer { rotationZ = turn.value; scaleX = turnScale.value; scaleY = turnScale.value }
                             .then(if (st.cropping) Modifier else Modifier.clip(RoundedCornerShape(4.dp))),
                     ) {

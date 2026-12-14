@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -142,10 +143,11 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
         c.dark -> Color.Transparent
         else -> Color(0x0F1F1D1A)
     }
-    val ring = if (mine) Color.Transparent else if (c.dark) Color(0x0DFFF8EB) else Color(0x121F1D1A)
+    val field = LocalFlightField.current
+    val ring = if (mine || field) Color.Transparent else if (c.dark) Color(0x0DFFF8EB) else Color(0x121F1D1A)
     Column(
         modifier
-            .then(if (drop.alpha > 0f) Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = drop, offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp))) else Modifier)
+            .then(if (drop.alpha > 0f && !field) Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = drop, offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp))) else Modifier)
             .clip(shape)
             .background(if (mine) c.bubbleOut else c.bubbleIn)
             .then(if (ring.alpha > 0f) Modifier.border(1.dp, ring, shape) else Modifier),
@@ -306,6 +308,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
 @Composable
 private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null) {
     val info = remember { arrayOf<TextLayoutResult?>(null) }
+    val probeOf = LocalFlightProbe.current
     val style = messageText().let { if (italic) it.copy(fontStyle = FontStyle.Italic) else it }
     val density = androidx.compose.ui.platform.LocalDensity.current
     Layout(
@@ -329,12 +332,15 @@ private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String,
                     androidx.compose.ui.text.Placeholder(20.sp, 14.sp, androidx.compose.ui.text.PlaceholderVerticalAlign.TextCenter),
                 ) { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) { Icon(lead, fg, size = 14.dp, stroke = 2f) } },
             )
-            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it }, inlineContent = inline)
-            MetaRow(time, metaTint, ticks, edited)
+            val probe = LocalFlightProbe.current
+            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it }, inlineContent = inline, modifier = if (probe != null) Modifier.onPlaced { probe.words = it } else Modifier)
+            // The copy of the words in the box's colours, flying out of it, has no time or ticks (.flight-field).
+            if (LocalFlightField.current) Box(Modifier.graphicsLayer { alpha = 0f }) { MetaRow(time, metaTint, ticks, edited) } else MetaRow(time, metaTint, ticks, edited)
         },
     ) { measurables, constraints ->
         val text = measurables[0].measure(constraints.copy(minWidth = 0))
         val meta = measurables[1].measure(androidx.compose.ui.unit.Constraints())
+        probeOf?.stamp = meta.width
         val gap = 10.dp.roundToPx()
         val drop = 9.dp.roundToPx()
         val layout = info[0]
@@ -628,7 +634,7 @@ internal fun UploadRing(messageId: String) {
 private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
     val repo = app.parley.android.ParleyApp.instance.repo
     val version by repo.version(m.chatId).collectAsStateWithLifecycle(0L)
-    val poll = remember(m.id, version) { repo.engine.poll(m.id) } ?: return
+    val poll = app.parley.android.ui.rememberRead(m.id, version) { repo.engine.poll(m.id) } ?: return
     val total = poll.options.sumOf { it.count.toInt() }.coerceAtLeast(1)
     Column(Modifier.widthIn(min = 240.dp).padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 6.dp)) {
         Txt(poll.question, P.type.headline, color = fg)

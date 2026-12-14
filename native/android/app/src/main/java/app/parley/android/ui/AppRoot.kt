@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,9 +40,16 @@ fun AppRoot() {
     // Each account starts on Chats: the tab kept across pages is let go when the account is.
     androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)) } }
     // Under a held thing's card the screen is frosted (held-veil: blur(24px)), as an iPhone's is.
-    val frost by androidx.compose.animation.core.animateDpAsState(if (app.parley.android.ui.components.Menus.frosted) 24.dp else 0.dp, androidx.compose.animation.core.tween(200), label = "frost")
+    // Read as each frame draws, so the app under the card isn't composed again for every step of the blur.
+    val frost = androidx.compose.animation.core.animateFloatAsState(if (app.parley.android.ui.components.Menus.frosted) 24f else 0f, androidx.compose.animation.core.tween(200), label = "frost")
     Box(Modifier.fillMaxSize().background(P.colors.background)) {
-        AnimatedContent(signedIn, modifier = if (frost > 0.dp) Modifier.blur(frost) else Modifier, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
+        AnimatedContent(signedIn, modifier = Modifier.graphicsLayer {
+            val r = frost.value.dp.toPx()
+            if (r > 0.5f) {
+                renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
+                clip = true
+            } else renderEffect = null
+        }, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
         }
         app.parley.android.ui.components.Overlays.current?.invoke()

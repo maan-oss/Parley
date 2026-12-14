@@ -43,7 +43,7 @@ import app.parley.android.ui.theme.P
 fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
     val repo = ParleyApp.instance.repo
     val version by remember(chatId) { repo.version(chatId) }.collectAsStateWithLifecycle(0L)
-    val m = remember(version, messageId) { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == messageId } }
+    val m = app.parley.android.ui.rememberRead(version, messageId) { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == messageId } }
     val chats by repo.chats.collectAsStateWithLifecycle()
     val chat = chats.firstOrNull { it.id == chatId }
     val partner = if (chat?.kind == "direct") chat.name else null

@@ -2,17 +2,16 @@ package app.parley.android.ui.nav
 
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -23,11 +22,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalDensity
@@ -35,8 +39,12 @@ import androidx.compose.ui.unit.dp
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 
 /** A screen the app can show. `key` keeps each one's saved state (scroll position, typed text) apart. */
 sealed interface Route {
@@ -99,67 +107,120 @@ sealed interface Route {
 }
 
 /**
- * A stack of screens with iOS-style motion: a pushed screen slides in from the right over the one below, which drifts left
- * and dims; popping reverses it. The back button, the predictive back gesture, and a swipe from the left edge all pop, and the
- * gesture follows the finger. The screen below stays composed, so going back shows it at once, scrolled where it was.
+ * A stack of screens that moves as the website's push does (screen-push.tsx): a pushed screen slides in over the one below,
+ * which steps back 28% and dims under it, on iOS's curve (340 ms in, 290 ms out); going back reverses it. A move cut short by
+ * the next one (back tapped mid-slide) hands over from where it got to. The back button, the predictive back gesture and a
+ * pull from the left edge all go back, and a pull follows the finger, then goes or settles by how far and how fast it moved.
+ * The top two screens are composed in one place, keyed by route, so the screen below keeps its whole state when it comes
+ * back to the top: nothing is rebuilt at the end of a move.
  */
 data class ThreadAsk(val chatId: String, val focus: String?, val find: Boolean)
+
+private enum class Move { In, Out, Swap }
 
 @Stable
 class Navigator(private val scope: CoroutineScope) {
     val stack = mutableStateListOf<Route>(Route.Main)
-    /** 1: the top screen fully in. 0: fully out (the one below shows). */
+    /** 1: the top screen fully in. 0: fully off (the one below shows). */
     val shown = Animatable(1f)
-    var busy by mutableStateOf(false)
+    private var move by mutableStateOf<Move?>(null)
+    private var job: Job? = null
+    /** A finger (or the system's back gesture) has the top screen. */
+    var pulling by mutableStateOf(false)
         private set
+    val busy: Boolean get() = move != null || pulling
 
     val canPop get() = stack.size > 1
 
+    /** The screen the running move takes off the stack when it ends (the one going back, or the one a swap covers). */
+    private var gone: String? = null
+
+    private fun drop() {
+        val k = gone ?: return
+        gone = null
+        val at = stack.indexOfLast { it.key == k }
+        if (at >= 0) stack.removeAt(at)
+    }
+
+    /** Ends a move at once, as if it had finished: the next move starts from a settled stack. */
+    private fun settle() {
+        if (move == null) return
+        job?.cancel()
+        job = null
+        drop()
+        move = null
+        scope.launch { shown.snapTo(1f) }
+    }
+
+    private fun play(m: Move, block: suspend () -> Unit) {
+        move = m
+        val j = scope.launch { block() }
+        job = j
+        j.invokeOnCompletion { cause -> if (cause == null && job === j) { job = null; move = null } }
+    }
+
     fun push(route: Route) {
-        if (busy) return
-        if (stack.lastOrNull()?.key == route.key) return
-        busy = true
+        if (pulling || stack.lastOrNull()?.key == route.key) return
+        settle()
         stack.add(route)
-        scope.launch {
+        play(Move.In) {
             shown.snapTo(0f)
-            shown.animateTo(1f, Motion.push)
-            busy = false
+            // The new screen is composed and laid out (off screen) before the clock starts, so its first frame costs no motion.
+            withFrameNanos { }
+            shown.animateTo(1f, tween(Motion.PushMs, easing = Motion.Push))
         }
     }
 
     fun pop() {
-        if (!canPop || busy) return
-        busy = true
-        scope.launch { finishPop() }
-    }
-
-    internal suspend fun finishPop(velocity: Float = 0f) {
-        shown.animateTo(0f, tween((Motion.PushMs * shown.value).toInt().coerceAtLeast(160), easing = Motion.Push), initialVelocity = velocity)
-        stack.removeAt(stack.lastIndex)
-        shown.snapTo(1f)
-        busy = false
-    }
-
-    internal suspend fun settleBack() {
-        shown.animateTo(1f, tween(260, easing = Motion.Push))
-        busy = false
-    }
-
-    internal fun beginGesture() {
-        busy = true
+        if (!canPop || pulling || move == Move.Out) return
+        // A push or swap still moving turns round from where it is.
+        job?.cancel()
+        job = null
+        gone = stack.last().key
+        play(Move.Out) {
+            val from = shown.value
+            shown.animateTo(0f, tween((Motion.PopMs * max(0.4f, from)).toInt(), easing = Motion.Push))
+            drop()
+            shown.snapTo(1f)
+        }
     }
 
     /** Replaces the top screen with another, which slides in over the one below (New chat → the chat). */
     fun swap(route: Route) {
-        if (busy || stack.size < 2) return push(route)
-        busy = true
+        if (pulling || stack.size < 2) return push(route)
+        settle()
+        // The screen it slides over leaves the stack once it's covered, unseen: back goes to the one before.
+        gone = stack.last().key
         stack.add(route)
-        scope.launch {
+        play(Move.Swap) {
             shown.snapTo(0f)
-            shown.animateTo(1f, Motion.push)
-            // The screen it slid over leaves the stack, unseen: back goes to the one before.
-            stack.removeAt(stack.lastIndex - 1)
-            busy = false
+            withFrameNanos { }
+            shown.animateTo(1f, tween(Motion.PushMs, easing = Motion.Push))
+            drop()
+        }
+    }
+
+    // A pull: from the edge (the finger sets the place) or the system's back gesture (its progress does).
+    internal fun beginPull(): Boolean {
+        if (!canPop) return false
+        settle()
+        if (!canPop) return false
+        pulling = true
+        return true
+    }
+
+    internal suspend fun pullTo(off: Float) = shown.snapTo(1f - off.coerceIn(0f, 1f))
+
+    /** Lets go of a pull: [go] takes the screen off, else it settles back, over [ms] on the release curve. */
+    internal fun release(go: Boolean, ms: Int, easing: Easing = Motion.Release) {
+        pulling = false
+        if (go) gone = stack.last().key
+        play(if (go) Move.Out else Move.In) {
+            shown.animateTo(if (go) 0f else 1f, tween(ms, easing = easing))
+            if (go) {
+                drop()
+                shown.snapTo(1f)
+            }
         }
     }
 
@@ -171,7 +232,8 @@ class Navigator(private val scope: CoroutineScope) {
      * screens above it closed, so back from it leads where it did before; otherwise it is pushed.
      */
     fun toThread(chatId: String, focus: String? = null, find: Boolean = false) {
-        if (busy) return
+        if (pulling) return
+        settle()
         threadAsk = ThreadAsk(chatId, focus, find)
         val at = stack.indexOfLast { it is Route.Thread && it.chatId == chatId }
         if (at < 0) return push(Route.Thread(chatId))
@@ -182,6 +244,11 @@ class Navigator(private val scope: CoroutineScope) {
 
     /** Replaces the whole stack (signing in or out). */
     fun reset(route: Route) {
+        job?.cancel()
+        job = null
+        move = null
+        gone = null
+        pulling = false
         stack.clear()
         stack.add(route)
         scope.launch { shown.snapTo(1f) }
@@ -194,90 +261,114 @@ fun rememberNavigator(): Navigator {
     return remember { Navigator(scope) }
 }
 
+// The pushed screen's one soft shadow on its leading edge (screen-push.tsx PUSHED: -16px 0 36px -14px rgb(0 0 0/0.28)),
+// worked out along the edge: the shadow box ends 2 px past the edge and is blurred over 36 px.
+private val EdgeShade = arrayOf(0f to 0.005f, 0.25f to 0.017f, 0.5f to 0.044f, 0.75f to 0.092f, 1f to 0.152f)
+
 @Composable
 fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
     val holder = rememberSaveableStateHolder()
     val scope = rememberCoroutineScope()
     val c = P.colors
     PredictiveBackHandler(enabled = nav.canPop) { progress ->
-        nav.beginGesture()
+        if (!nav.beginPull()) {
+            progress.collect { }
+            nav.pop()
+            return@PredictiveBackHandler
+        }
         try {
-            progress.collect { e -> nav.shown.snapTo(1f - e.progress * 0.35f) }
-            nav.finishPop()
+            progress.collect { e -> nav.pullTo(e.progress) }
+            // Committed: the rest of the way off at the going-back pace.
+            nav.release(true, (Motion.PopMs * max(0.4f, nav.shown.value)).toInt(), Motion.Push)
         } catch (e: CancellationException) {
-            nav.settleBack()
+            nav.release(false, (Motion.PopMs * max(0.4f, 1f - nav.shown.value)).toInt())
             throw e
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
         val width = constraints.maxWidth.toFloat()
+        val topEdge = WindowInsets.statusBars.getTop(LocalDensity.current) + 64 * LocalDensity.current.density
         val stack = nav.stack
         val top = stack.last()
-        val below = stack.getOrNull(stack.size - 2)
-        if (below != null) {
-            key(below.key) {
+        // The top two screens, drawn from one place: a screen that moves from top to below (or back) keeps its composition.
+        for (r in stack.takeLast(2)) {
+            key(r.key) {
+                val isTop = r === top
                 Box(
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer { translationX = -0.28f * width * nav.shown.value }
-                        .drawWithContent {
-                            // Hidden under the top screen except while one is moving.
-                            if (nav.shown.value < 1f) {
-                                drawContent()
-                                drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value))
+                    if (isTop) {
+                        Modifier
+                            .fillMaxSize()
+                            .graphicsLayer { translationX = width * (1f - nav.shown.value) }
+                            .drawWithCache {
+                                val w = 40.dp.toPx()
+                                val shade = Brush.horizontalGradient(*EdgeShade.map { (at, a) -> at to Color.Black.copy(alpha = a) }.toTypedArray(), startX = -w, endX = 0f)
+                                onDrawBehind {
+                                    if (nav.shown.value < 1f && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
+                                }
                             }
-                        },
-                ) { holder.SaveableStateProvider(below.key) { content(below) } }
-            }
-        }
-        key(top.key) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .graphicsLayer { translationX = width * (1f - nav.shown.value) }
-                    .then(if (below != null) Modifier.edgeSwipe(nav, width, scope) else Modifier),
-            ) {
-                holder.SaveableStateProvider(top.key) { content(top) }
-                if (below != null && nav.shown.value < 1f) {
-                    // The soft shadow on the moving screen's left edge.
-                    Box(Modifier.fillMaxHeight().width(14.dp).offset(x = (-14).dp).background(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.08f)))))
-                }
+                            .then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
+                    } else {
+                        Modifier
+                            .fillMaxSize()
+                            .graphicsLayer { translationX = -0.28f * width * nav.shown.value }
+                            .drawWithContent {
+                                // Hidden under the top screen except while one is moving; the shade between them dims it.
+                                if (nav.shown.value < 1f) {
+                                    drawContent()
+                                    drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value))
+                                }
+                            }
+                    },
+                ) { androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop) { holder.SaveableStateProvider(r.key) { content(r) } } }
             }
         }
     }
 }
 
-/** A swipe from the left edge takes the screen back, following the finger. */
-private fun Modifier.edgeSwipe(nav: Navigator, width: Float, scope: CoroutineScope): Modifier = pointerInput(nav) {
-    val edge = 28.dp.toPx()
+/**
+ * The strip along the left edge, below the header, where a finger pulls the top screen back off (screen-push.tsx PullEdge).
+ * It watches before the screen does, so a bubble's swipe to reply or a list's scroll never takes a pull that began there.
+ */
+private fun Modifier.edgePull(nav: Navigator, width: Float, topEdge: Float, scope: CoroutineScope): Modifier = pointerInput(nav, width, topEdge) {
+    val edge = 20.dp.toPx()
+    // The website's 10 px, but never later than a bubble's own swipe would claim the finger.
+    val slop = min(10.dp.toPx(), viewConfiguration.touchSlop)
     awaitEachGesture {
-        val down = awaitFirstDown(requireUnconsumed = false)
-        if (down.position.x > edge || nav.busy) return@awaitEachGesture
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        if (down.position.x > edge || down.position.y < topEdge || !nav.canPop) return@awaitEachGesture
         val tracker = VelocityTracker()
-        var dragged = 0f
-        var started = false
-        horizontalDrag(down.id) { change ->
-            dragged += change.positionChange().x
-            if (!started && dragged > 8f) {
-                started = true
-                nav.beginGesture()
+        tracker.addPosition(down.uptimeMillis, down.position)
+        var on = false
+        var p = 0f
+        while (true) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            val ch = event.changes.firstOrNull { it.id == down.id } ?: break
+            if (!ch.pressed) break
+            val dx = ch.position.x - down.position.x
+            val dy = ch.position.y - down.position.y
+            if (!on) {
+                if (abs(dy) > slop && abs(dy) > abs(dx)) return@awaitEachGesture
+                if (dx < slop) continue
+                if (!nav.beginPull()) return@awaitEachGesture
+                on = true
             }
-            if (started) {
-                change.consume()
-                tracker.addPosition(change.uptimeMillis, change.position)
-                scope.launch { nav.shown.snapTo((1f - dragged / width).coerceIn(0f, 1f)) }
-            }
+            ch.consume()
+            tracker.addPosition(ch.uptimeMillis, ch.position)
+            p = (dx / width).coerceIn(0f, 1f)
+            scope.launch { nav.pullTo(p) }
         }
-        if (started) {
-            val v = tracker.calculateVelocity().x
-            scope.launch {
-                if (v > 900f || (dragged / width > 0.4f && v > -300f)) nav.finishPop(-v / width) else nav.settleBack()
-            }
-        }
+        if (!on) return@awaitEachGesture
+        // In the website's own terms: CSS px per second along the pull.
+        val v = tracker.calculateVelocity().x / density
+        val go = if (p > 0.42f) v > -250f else v > 450f
+        val left = if (go) 1f - p else p
+        val ms = ((left * width / density) / max(abs(v), 1100f) * 1000f).coerceIn(150f, 340f)
+        nav.release(go, ms.toInt())
     }
 }
 
-private fun androidx.compose.ui.input.pointer.PointerInputChange.positionChange() = position - previousPosition
+/** Whether the screen this is drawn in is the top one (not the one kept composed under it while a screen is pushed). */
+val LocalOnTop = androidx.compose.runtime.compositionLocalOf { true }
 
 /** The navigator, for things drawn deep inside a screen (a contact card in a bubble) that open another screen. */
 val LocalNav = androidx.compose.runtime.staticCompositionLocalOf<Navigator?> { null }

@@ -200,9 +200,12 @@ val ParleyType = Type(
 
 /** Motion, one place: the curves every screen uses. */
 object Motion {
-    /** iOS-like push and pop: fast out, long settle. */
+    /** screen-push.tsx: iOS's push curve (quick to leave, long and soft to land), 340 ms in and 290 ms out. */
     val Push = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
-    const val PushMs = 420
+    /** A released pull carries on at the finger's speed and eases to rest. */
+    val Release = CubicBezierEasing(0.2f, 0.8f, 0.3f, 1f)
+    const val PushMs = 340
+    const val PopMs = 290
     val push = tween<Float>(PushMs, easing = Push)
     val pushOffset = tween<IntOffset>(PushMs, easing = Push)
     val snappy = spring<Float>(dampingRatio = 0.86f, stiffness = 700f)
@@ -219,10 +222,16 @@ object Motion {
     const val Base = 160
     const val Slow = 220
 
-    /** The website's springs (motion's visualDuration and bounce, ui.tsx `spring`, springCss) in Compose's terms. */
-    fun <T> springOf(visualDuration: Float, bounce: Float = 0f): androidx.compose.animation.core.SpringSpec<T> {
+    /**
+     * The website's springs (motion's visualDuration and bounce, ui.tsx `spring`, springCss) in Compose's terms. A spring of a
+     * 0-to-1 amount runs all the way in (motion.ts REST): Compose's own stops within 1% and jumps the rest, and on a sheet or a
+     * screen moved by that amount the last jump, at the very end of the move, read as a judder.
+     */
+    @Suppress("UNCHECKED_CAST")
+    inline fun <reified T> springOf(visualDuration: Float, bounce: Float = 0f): androidx.compose.animation.core.SpringSpec<T> {
         val root = (2.0 * Math.PI / (visualDuration * 1.2)).toFloat()
-        return androidx.compose.animation.core.spring(dampingRatio = (1f - bounce).coerceIn(0.05f, 1f), stiffness = root * root)
+        val rest: T? = if (T::class == Float::class) (0.0005f as T) else null
+        return androidx.compose.animation.core.spring(dampingRatio = (1f - bounce).coerceIn(0.05f, 1f), stiffness = root * root, visibilityThreshold = rest)
     }
 }
 

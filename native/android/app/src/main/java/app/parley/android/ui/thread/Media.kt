@@ -147,6 +147,7 @@ fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
         initialHd = repo.settings.value.optString("mediaQuality", "standard") == "hd",
         onCancel = onDone,
     ) { e ->
+        SendFlight.armSource(chatId)
         repo.sendEditedPhoto(chatId, e.photo, e.caption, replyTo, e.viewOnce)
         onDone()
     }

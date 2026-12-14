@@ -1475,4 +1475,87 @@ class ScreenShots {
         shot("70-app-locked")
         lock.set(context, false)
     }
+
+    /** The motion, frame by frame: a chat pushed in, words flying out of the box into the chat, a reply rising in, and back. */
+    @Test
+    fun motion() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        // Maya wrote first, so Ravi is someone she knows (no request to accept).
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Hi Ravi", null)
+        waitFor("Ravi reads Maya") { ravi.messages(chat, null, 20).any { it.body == "Hi Ravi" } }
+        for (t in listOf("Hey Maya! Are we still on for Saturday?", "I booked the table at Harbour Kitchen for 7.", "Bring Leo if he's free")) ravi.sendText(chat, t, null)
+        waitFor("Ravi's messages") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).count { !it.waiting && !it.mine } >= 3
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        fun frames(prefix: String, at: List<Long>) {
+            var t = 0L
+            for (ms in at) {
+                compose.mainClock.advanceTimeBy(ms - t)
+                t = ms
+                compose.onRoot().captureRoboImage("$shots/$prefix-${ms.toString().padStart(4, '0')}.png")
+            }
+        }
+        // The tab bar's lens: held on Updates it lifts into glass and goes there; let go, it sinks back as Updates opens; pulled
+        // along to Calls, it stretches and follows the finger, and settles there.
+        compose.onNodeWithText("Updates").performTouchInput { down(center) }
+        frames("m0-lens-held", listOf(16, 60, 120, 240))
+        compose.onNodeWithText("Updates").performTouchInput { up() }
+        frames("m0-lens-let", listOf(16, 120, 260, 700))
+        compose.onNodeWithText("Calls").performTouchInput { down(center); repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(-18f, 0f), delayMillis = 16) } }
+        frames("m0-lens-drag", listOf(16, 200))
+        compose.onNodeWithText("Calls").performTouchInput { up() }
+        frames("m0-lens-drop", listOf(16, 150, 700))
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Chats", substring = true)).onFirst().performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        frames("m1-push", listOf(16, 85, 170, 255, 400))
+        compose.mainClock.advanceTimeBy(600)
+        val until0 = System.currentTimeMillis() + 25_000
+        while (System.currentTimeMillis() < until0 && compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Message")).fetchSemanticsNodes().isEmpty()) {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            compose.mainClock.advanceTimeByFrame()
+            Thread.sleep(20)
+        }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithContentDescription("Message").performClick()
+        compose.onNodeWithContentDescription("Message").performTextInput("Yes! Can't wait. I'll ask Leo tonight")
+        compose.mainClock.advanceTimeBy(600)
+        compose.onRoot().captureRoboImage("$shots/m2-typed.png")
+        compose.onNodeWithContentDescription("Send").performClick()
+        // The row draws once the engine's list comes back (off the main thread, in real time).
+        val until = System.currentTimeMillis() + 5_000
+        while (System.currentTimeMillis() < until && app.parley.android.ui.thread.SendFlight.flying.isEmpty()) {
+            compose.mainClock.advanceTimeByFrame()
+            Thread.sleep(10)
+        }
+        println("FLIGHT flying=${app.parley.android.ui.thread.SendFlight.flying.keys}")
+        frames("m3-fly", listOf(0, 33, 66, 100, 150, 220, 320, 500, 900))
+        ravi.sendText(chat, "Perfect. See you there", null)
+        val until2 = System.currentTimeMillis() + 15_000
+        // In the chat itself (its row in Chats, under it, says it first).
+        while (System.currentTimeMillis() < until2 && compose.onAllNodesWithText("Perfect. See you there").fetchSemanticsNodes().size < 2) {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            compose.mainClock.advanceTimeByFrame()
+            Thread.sleep(30)
+        }
+        frames("m4-arrive", listOf(0, 40, 80, 120, 180, 300))
+        // A notice: it rises above the message box; "Copied" draws its tick in.
+        app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("common.copied"))
+        frames("m6-toast", listOf(16, 80, 200, 500))
+        app.parley.android.ui.components.Toasts.show("Ravi moved to Chats")
+        frames("m6-toast2", listOf(16, 300))
+        androidx.test.espresso.Espresso.pressBack()
+        frames("m5-pop", listOf(16, 72, 145, 218, 320))
+        // On Chats the notices stand above the tab bar.
+        frames("m7-toast-tabs", listOf(400))
+        compose.mainClock.autoAdvance = true
+    }
 }

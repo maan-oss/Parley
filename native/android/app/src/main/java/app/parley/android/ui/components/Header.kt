@@ -75,10 +75,15 @@ fun TitledList(
     val density = androidx.compose.ui.platform.LocalDensity.current
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
     val small = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    val offset by remember { derivedStateOf { if (state.firstVisibleItemIndex > 0) Int.MAX_VALUE else state.firstVisibleItemScrollOffset } }
     val px24 = with(density) { 24.dp.toPx() }
     val px8 = with(density) { 8.dp.toPx() }
-    if (!small.value && offset > px24) small.value = true else if (small.value && offset < px8) small.value = false
+    // Watched as the list scrolls, not read while the screen is composed: otherwise the whole list was composed again on every
+    // frame of a scroll near its top.
+    androidx.compose.runtime.LaunchedEffect(state, px24, px8) {
+        androidx.compose.runtime.snapshotFlow { if (state.firstVisibleItemIndex > 0) Int.MAX_VALUE else state.firstVisibleItemScrollOffset }.collect { offset ->
+            if (!small.value && offset > px24) small.value = true else if (small.value && offset < px8) small.value = false
+        }
+    }
     val morph by animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "morph")
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Box(modifier.fillMaxSize()) {
@@ -94,7 +99,7 @@ fun TitledList(
                 !folded,
                 enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(stiffness = 520f, dampingRatio = 1f)) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(260)),
                 exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(stiffness = 520f, dampingRatio = 1f)) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(200)),
-            ) { PageTitleRow(title, morph, actions) }
+            ) { PageTitleRow(title, { morph }, actions) }
             if (folded) androidx.compose.foundation.layout.Spacer(Modifier.statusBarsPadding().height(8.dp))
             under?.invoke()
         }
@@ -116,7 +121,7 @@ fun Modifier.edgeTop(statusTop: Dp): Modifier = this
 
 /** PageTitle's row: px 16, the status bar plus 14 over it and 12 under; the name 34 bold at -0.022em; the buttons 40 high, 8 apart. */
 @Composable
-fun PageTitleRow(title: String, morph: Float, actions: @Composable RowScope.() -> Unit) {
+fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowScope.() -> Unit) {
     val c = P.colors
     var bigBox by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     var pillBox by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
@@ -140,6 +145,7 @@ fun PageTitleRow(title: String, morph: Float, actions: @Composable RowScope.() -
                             transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
                             val dx = pillBox.left + 16.dp.toPx() - bigBox.left
                             val dy = pillBox.center.y - bigBox.center.y
+                            val morph = morphOf()
                             translationX = dx * morph
                             translationY = dy * morph
                             val k = 1f + (s - 1f) * morph
@@ -158,7 +164,7 @@ fun PageTitleRow(title: String, morph: Float, actions: @Composable RowScope.() -
                 .statusBarsPadding()
                 .padding(top = 16.dp)
                 .androidx_bounds { pillBox = it }
-                .graphicsLayer { alpha = comeAlpha(morph) }
+                .graphicsLayer { alpha = comeAlpha(morphOf()) }
                 .glass(c, CircleShape)
                 .padding(horizontal = 16.dp, vertical = 6.dp),
         ) { Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }

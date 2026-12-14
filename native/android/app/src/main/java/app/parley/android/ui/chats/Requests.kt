@@ -108,7 +108,7 @@ fun RequestsScreen(nav: Navigator) {
 fun CommunitiesScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
-    val list = remember(chats) { repo.engine.communities() }
+    val list = app.parley.android.ui.rememberRead(chats) { repo.engine.communities() }
     SettingsPage(nav, "Communities") {
         if (list.isEmpty()) EmptyState(Art.Communities, "No communities yet", "A community brings related groups together, with announcements for everyone in it.")
         list.forEach { cm ->

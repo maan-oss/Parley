@@ -82,7 +82,7 @@ fun CallsScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val chats by repo.chats.collectAsStateWithLifecycle()
-    val calls = remember(chats) { repo.engine.calls() }
+    val calls = app.parley.android.ui.rememberRead(chats) { repo.engine.calls() }
     var tab by rememberSaveable { mutableStateOf("all") }
     var needle by rememberSaveable { mutableStateOf("") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }

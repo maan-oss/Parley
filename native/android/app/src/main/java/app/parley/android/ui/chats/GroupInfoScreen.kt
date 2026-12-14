@@ -60,7 +60,7 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
     val scope = rememberCoroutineScope()
     val chats by repo.chats.collectAsStateWithLifecycle()
     val chat = chats.firstOrNull { it.id == chatId }
-    val info = remember(chats, chatId) { repo.engine.groupInfo(chatId) }
+    val info = app.parley.android.ui.rememberRead(chats, chatId) { repo.engine.groupInfo(chatId) }
     val change = { kind: String, userId: String, value: Boolean, done: String ->
         scope.launch {
             val ok = try { repo.engine.groupChange(chatId, kind, userId, value); true } catch (e: Exception) { false }
