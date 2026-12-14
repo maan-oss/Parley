@@ -7,6 +7,8 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.centerRight
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -306,6 +308,35 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(600)
         shot("24-call-live")
         app.parley.android.calls.Calls.preview(null)
+    }
+
+    @Test
+    fun settingsScreens() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { check(repo.setProfile("Nina Park", "Coffee first, then code")) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Account").performClick()
+        compose.onNodeWithText("Profile").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("25-profile")
+    }
+
+    @Test
+    fun privacyScreens() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Privacy").performClick()
+        compose.onNodeWithText("Read receipts").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        shot("26-privacy")
+        compose.onNodeWithText("Profile photo").performClick()
+        compose.onNodeWithText("Nobody").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        shot("27-visibility")
     }
 
     @Test

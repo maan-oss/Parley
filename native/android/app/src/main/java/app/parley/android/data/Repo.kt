@@ -69,7 +69,10 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
                 val f = if (event.total > 0uL) (event.sent.toDouble() / event.total.toDouble()).toFloat() else 0f
                 uploads.value = if (f >= 1f) uploads.value - event.messageId else uploads.value + (event.messageId to f)
             }
-            is EngineEvent.MeChanged -> _me.value = engine.me()
+            is EngineEvent.MeChanged -> {
+                _me.value = engine.me()
+                settings.value = readSettings()
+            }
             is EngineEvent.SignedOut -> {
                 _signedIn.value = false
                 _chats.value = emptyList()
@@ -218,6 +221,33 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
             null
         }
     }
+
+    /** This person's settings as the server keeps them, updated at once when they change one here. */
+    val settings = MutableStateFlow(readSettings())
+
+    private fun readSettings(): org.json.JSONObject = try { org.json.JSONObject(engine.settings()) } catch (e: Exception) { org.json.JSONObject() }
+
+    /** Changes some settings: shown at once, sent, and put back if the server says no. */
+    fun changeSettings(patch: org.json.JSONObject) {
+        val before = settings.value
+        val after = org.json.JSONObject(before.toString())
+        patch.keys().forEach { after.put(it, patch.get(it)) }
+        settings.value = after
+        scope.launch {
+            val ok = try { engine.setSettings(patch.toString()); true } catch (e: EngineException) { false }
+            if (!ok) {
+                settings.value = before
+                app.parley.android.ui.components.Toasts.show("That setting couldn't be changed. Check your connection.")
+            }
+        }
+    }
+
+    suspend fun setProfile(name: String, about: String): Boolean = try { engine.setProfile(name, about); true } catch (e: EngineException) { false }
+
+    suspend fun setPhoto(jpeg: ByteArray): Boolean = try { engine.setPhoto(jpeg, "image/jpeg"); _me.value = engine.me(); true } catch (e: EngineException) { false }
+
+    /** One of the plain account calls (devices, username, deleting the account), its answer as JSON. */
+    suspend fun action(name: String, argsJson: String): org.json.JSONObject? = try { org.json.JSONObject(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
 
     /** Shares a text update. False when it couldn't go (no connection, or the server said no). */
     suspend fun postStatus(kind: String, text: String, bg: String): Boolean = try {

@@ -35,6 +35,8 @@ struct Copy {
     cursor: String,
     /// Opened names of encrypted groups, by chat id.
     names: HashMap<String, String>,
+    /// Sealed profiles as opened here, by user id: (what they were opened from, about line, photo path).
+    profiles: HashMap<String, (String, String, String)>,
 }
 
 impl Copy {
@@ -80,6 +82,8 @@ pub struct Inner {
     /// The other person in each one-to-one call this device is part of, by call id: whose devices a signal is sealed to,
     /// and whose a signal that comes is opened as.
     calls: std::sync::Mutex<HashMap<String, String>>,
+    /// One profile-key run at a time (two would both seal a profile for the first time).
+    profile_lock: tokio::sync::Mutex<()>,
 }
 
 #[uniffi::export(with_foreign)]
@@ -152,6 +156,7 @@ impl Engine {
             away: AtomicBool::new(false),
             typing_seq: AtomicU64::new(1),
             calls: std::sync::Mutex::new(HashMap::new()),
+            profile_lock: tokio::sync::Mutex::new(()),
         });
         inner.load_copy();
         Arc::new(Engine { rt, inner })
@@ -509,6 +514,68 @@ impl Engine {
         });
     }
 
+    /// One of the website's account functions by name, with its arguments as a JSON array; its answer as JSON. For the plain
+    /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
+    /// forgotten on this device too.
+    pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
+        const ALLOWED: [&str; 7] = ["getDevices", "removeDevice", "signOutOtherDevices", "usernameStatus", "changeUsername", "deleteAccount", "handleTaken"];
+        if !ALLOWED.contains(&name.as_str()) {
+            return Err(fail("failed"));
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let args: Value = serde_json::from_str(&args_json).map_err(|_| fail("failed"))?;
+                let res = inner.api.call(&name, args).await.map_err(api_err)?;
+                if name == "deleteAccount" && failure_code(&res).is_none() {
+                    inner.forget_account().await;
+                } else if name == "changeUsername" && failure_code(&res).is_none() {
+                    inner.sync().await;
+                    inner.notify(EngineEvent::MeChanged);
+                }
+                Ok(res.to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Changes some of this person's settings (lib/types.ts Settings): privacy, notifications, chats. `patch_json` holds only
+    /// what changes. Who may see the profile changes who holds its key, so the key is kept where it should be after.
+    pub async fn set_settings(&self, patch_json: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let patch: Value = serde_json::from_str(&patch_json).map_err(|_| fail("settings.privacyUnavailable"))?;
+                let res = inner.api.commit(&json!({ "type": "settings", "patch": patch }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.keep_profile_keys().await;
+                inner.notify(EngineEvent::MeChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// This person's settings as the server keeps them (JSON), for the settings screens.
+    pub fn settings(&self) -> String {
+        self.inner.copy.read().unwrap().singles.get("settings").map(|v| v.to_string()).unwrap_or_else(|| "{}".into())
+    }
+
+    /// Changes this person's name and about line.
+    pub async fn set_profile(&self, name: String, about: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.set_profile(&name, &about).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
+    /// Sets this person's profile photo (a small square JPEG), or removes it with empty bytes.
+    pub async fn set_photo(&self, bytes: Vec<u8>, mime: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.set_photo(bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
     /// Tries a message that failed to send again.
     pub fn retry(&self, message_id: String) {
         let inner = self.inner.clone();
@@ -816,6 +883,8 @@ impl Inner {
         self.reopen_waiting().await;
         self.open_group_names().await;
         let this = self.clone();
+        tokio::spawn(async move { this.keep_profile_keys().await });
+        let this = self.clone();
         tokio::spawn(async move { this.live_loop().await });
         let this = self.clone();
         tokio::spawn(async move { this.deliver_pending().await });
@@ -1055,7 +1124,11 @@ impl Inner {
             let _ = self.store.set_meta("cursor", cur);
         }
         if chats_changed {
-            self.open_group_names().await;
+            self.open_group_names_only().await;
+        }
+        // Someone's sealed profile may have changed, or its key come (users and me ride in the delta's singles).
+        if chats_changed || me_changed || delta.get("users").is_some() {
+            self.open_profiles().await;
         }
         if me_changed {
             self.notify(EngineEvent::MeChanged);
@@ -1198,6 +1271,11 @@ impl Inner {
 
     /// Encrypted groups' names, opened with each group's key (lib/e2e/group.ts).
     async fn open_group_names(&self) {
+        self.open_group_names_only().await;
+        self.open_profiles().await;
+    }
+
+    async fn open_group_names_only(&self) {
         let chats: Vec<Value> = self.copy.read().unwrap().chats.iter().filter(|c| c.get("nameCipher").is_some()).cloned().collect();
         let mut names = HashMap::new();
         for chat in chats {
@@ -1310,6 +1388,9 @@ impl Inner {
                 // New messages open and show at once; everything else (and the cursor) comes with the sync that follows.
                 let mut touched = HashSet::new();
                 if let Some(Value::Array(ops)) = ev.get("ops") {
+                    if ops.iter().any(|o| s(o, "type") == "profileKeys") {
+                        self.keep_profile_keys().await;
+                    }
                     let inserts: Vec<Value> = ops.iter().filter(|o| s(o, "type") == "insert").filter_map(|o| o.get("message").cloned()).collect();
                     if !inserts.is_empty() {
                         touched = self.open_and_store(inserts).await;
@@ -1345,7 +1426,12 @@ impl Inner {
                     }
                 }
             }
-            "groupShare" | "vault" => self.want_sync(),
+            "groupShare" => self.want_sync(),
+            "vault" => {
+                self.want_sync();
+                let _ = self.account_key(false).await;
+                self.open_profiles().await;
+            }
             "call" => {
                 if let Some(event) = ev.get("event").cloned() {
                     self.call_event(event).await;
@@ -1838,6 +1924,313 @@ impl Inner {
         Ok(chat_id)
     }
 
+    // ----- Sealed profiles (lib/e2e/profile.ts): about line and photo under the owner's profile key -----
+
+    /// The account's own key, which the account's devices share (lib/import/vault.ts accountKey): kept here, or opened from the
+    /// copy one of the other devices sealed to this one. With `create`, an account with no vault yet gets one, made here.
+    /// Whenever this device holds the key, the account's devices still waiting for it are sent it.
+    async fn account_key(&self, create: bool) -> Option<String> {
+        let kept = self.e2e.plain_for("vault:key").and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from));
+        let bytes = self.api.get_bytes("/api/vault").await.ok();
+        let state: Value = bytes.and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(Value::Null);
+        let mut key = kept;
+        if key.is_none() {
+            if let Some(cipher) = state.get("key").map(|k| s(k, "cipher").to_string()).filter(|c| !c.is_empty()) {
+                key = self
+                    .e2e
+                    .open_envelope("vault:key", s(&state, "user"), &cipher, false)
+                    .await
+                    .and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from));
+            }
+        }
+        if key.is_none() && create && state.is_object() && !b(&state, "root") {
+            let fresh = secret::new_key();
+            let res = self.api.send_json(reqwest::Method::POST, "/api/vault/root", &json!({})).await.ok()?;
+            if !b(&res, "claimed") {
+                return None;
+            }
+            self.e2e.remember_plain("vault:key", &json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": fresh } }));
+            key = Some(fresh);
+        }
+        let key = key?;
+        // The other devices of the account still waiting for it (lib/import/vault.ts sendKey).
+        let waiting = strs(&state, "grant");
+        if !waiting.is_empty() {
+            if let Ok(own) = self.api.call("ownDevices", json!([])).await {
+                let devices: Vec<crate::e2e::Device> = serde_json::from_value::<Vec<crate::e2e::Device>>(own.get("devices").cloned().unwrap_or(json!([])))
+                    .unwrap_or_default()
+                    .into_iter()
+                    .filter(|d| waiting.contains(&d.device_id))
+                    .collect();
+                if !devices.is_empty() {
+                    let to: Vec<String> = devices.iter().map(|d| d.device_id.clone()).collect();
+                    let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } });
+                    if let Ok(cipher) = self.e2e.seal_to_devices(&payload, devices).await {
+                        let _ = self.api.send_json(reqwest::Method::PUT, "/api/vault/keys", &json!({ "cipher": cipher, "to": to })).await;
+                    }
+                }
+            }
+        }
+        Some(key)
+    }
+
+    /// A person's profile key at the epoch their profile names: kept here, opened from the copy the server holds for this
+    /// device, or (this person's own) from the account's vault.
+    async fn profile_key(&self, user_id: &str, sealed: &Value) -> Option<String> {
+        let epoch = sealed.get("epoch").and_then(|e| e.as_i64())?;
+        let id = format!("profile:{user_id}:{epoch}");
+        let read = |v: &Value| -> Option<String> {
+            (v.get("v").and_then(|x| x.as_i64()) == Some(1) && s(v, "of") == format!("profile:{user_id}") && v.get("epoch").and_then(|e| e.as_i64()) == Some(epoch))
+                .then(|| s(v, "key").to_string())
+                .filter(|k| !k.is_empty())
+        };
+        if let Some(k) = self.e2e.plain_for(&id).and_then(|p| p.get("meta").cloned()).and_then(|m| read(&m)) {
+            return Some(k);
+        }
+        if user_id == self.copy.read().unwrap().me_id() {
+            let vault = s(sealed, "vault").to_string();
+            if vault.is_empty() {
+                return None;
+            }
+            let held: Value = secret::open_with(&self.account_key(false).await?, &vault)?;
+            let key = read(&held)?;
+            self.e2e.remember_plain(&id, &json!({ "v": ENVELOPE_VERSION, "body": "", "meta": held }));
+            return Some(key);
+        }
+        let cipher = s(sealed, "key");
+        if cipher.is_empty() {
+            return None;
+        }
+        let payload = self.e2e.open_envelope(&id, user_id, cipher, false).await?;
+        read(payload.get("meta")?)
+    }
+
+    /// Opens everyone's sealed about line and photo whose key is here, once per version of their profile.
+    async fn open_profiles(&self) {
+        let users: Vec<Value> = {
+            let copy = self.copy.read().unwrap();
+            copy.users.iter().chain(copy.me.iter()).filter(|u| u.get("sealed").is_some()).cloned().collect()
+        };
+        let mut changed = false;
+        for u in users {
+            let id = s(&u, "id").to_string();
+            let sealed = u.get("sealed").cloned().unwrap_or(Value::Null);
+            let sig = sealed.to_string();
+            if self.copy.read().unwrap().profiles.get(&id).is_some_and(|(was, _, _)| *was == sig) {
+                continue;
+            }
+            let Some(key) = self.profile_key(&id, &sealed).await else { continue };
+            let about = match s(&sealed, "about") {
+                "" => String::new(),
+                c => secret::open_with(&key, c)
+                    .filter(|v| s(v, "of") == format!("about:{id}"))
+                    .map(|v| s(&v, "text").chars().take(140).collect())
+                    .unwrap_or_default(),
+            };
+            let photo = match s(&sealed, "photo") {
+                "" => String::new(),
+                c => self.open_photo_ref(&key, &format!("photo:{id}"), c).unwrap_or_default(),
+            };
+            self.copy.write().unwrap().profiles.insert(id, (sig, about, photo));
+            changed = true;
+        }
+        if changed {
+            self.notify(EngineEvent::ChatsChanged);
+            self.notify(EngineEvent::MeChanged);
+        }
+    }
+
+    /// A sealed photo reference (lib/e2e/photo-ref.ts): its file's key is kept for the file, and its path returned.
+    fn open_photo_ref(&self, key: &str, of: &str, cipher: &str) -> Option<String> {
+        let r: Value = secret::open_with(key, cipher)?;
+        if r.get("v").and_then(|v| v.as_i64()) != Some(1) || s(&r, "of") != of {
+            return None;
+        }
+        let src = s(&r, "src");
+        let id = src.strip_prefix("/media/")?.split('?').next()?.to_string();
+        if id.len() < 8 || !s(&r, "t").starts_with("image/") {
+            return None;
+        }
+        let _ = self.store.set("media", &id, &json!({ "k": s(&r, "k"), "t": s(&r, "t") }));
+        Some(format!("/media/{id}"))
+    }
+
+    /// This person's own profile key, or None when this device doesn't hold it yet.
+    async fn my_profile_key(&self) -> Option<(String, i64)> {
+        let me = self.copy.read().unwrap().me.clone()?;
+        let sealed = me.get("sealed")?.clone();
+        let epoch = sealed.get("epoch").and_then(|e| e.as_i64())?;
+        Some((self.profile_key(s(&me, "id"), &sealed).await?, epoch))
+    }
+
+    /// A new name and about line. A sealed profile's about line goes sealed; the name stays plain (search needs it).
+    async fn set_profile(&self, name: &str, about: &str) -> Result<(), String> {
+        // After any sealing under way, and from the profile as the server has it now (sealed or not decides the change).
+        let _one = self.profile_lock.lock().await;
+        self.sync().await;
+        let me = self.copy.read().unwrap().me.clone().ok_or("session.signInAgain")?;
+        let id = s(&me, "id").to_string();
+        let about = about.trim().chars().take(140).collect::<String>();
+        let op = if me.get("sealed").is_some() {
+            let (key, _) = self.my_profile_key().await.ok_or("profile.locked")?;
+            let cipher = if about.is_empty() { String::new() } else { secret::seal_with(&key, &json!({ "v": 1, "of": format!("about:{id}"), "text": about })).ok_or("e2e.badKeys")? };
+            json!({ "type": "profile", "name": name.trim(), "aboutCipher": cipher })
+        } else {
+            json!({ "type": "profile", "name": name.trim(), "about": about })
+        };
+        let res = self.api.commit(&op, &self.client_id).await.map_err(net_code)?;
+        if let Some(code) = failure_code(&res) {
+            return Err(code);
+        }
+        self.sync().await;
+        self.open_profiles().await;
+        self.notify(EngineEvent::MeChanged);
+        Ok(())
+    }
+
+    /// A new profile photo (a JPEG made square and small on the phone), or none for empty bytes. Sent as an encrypted file
+    /// whose reference is sealed under the profile key, as the website sends one.
+    async fn set_photo(&self, bytes: Vec<u8>, mime: &str) -> Result<(), String> {
+        let _one = self.profile_lock.lock().await;
+        self.sync().await;
+        let me = self.copy.read().unwrap().me.clone().ok_or("session.signInAgain")?;
+        let id = s(&me, "id").to_string();
+        if me.get("sealed").is_none() {
+            self.keep_profile_keys_held().await;
+            self.sync().await;
+            self.open_profiles().await;
+        }
+        let Some((key, _)) = self.my_profile_key().await else { return Err("profile.locked".into()) };
+        let op = if bytes.is_empty() {
+            json!({ "type": "photo", "src": "", "cipher": "" })
+        } else {
+            let (sealed, record) = crate::media::seal_file(&bytes, mime).ok_or("media.seal")?;
+            let mid = crate::b64::random_id(16);
+            let res = self.api.put_media(&mid, sealed).await.map_err(net_code)?;
+            if let Some(code) = failure_code(&res) {
+                return Err(code);
+            }
+            let _ = self.store.set("media", &mid, &record);
+            let src = format!("/media/{mid}");
+            let cipher = secret::seal_with(&key, &json!({ "v": 1, "of": format!("photo:{id}"), "src": src, "k": s(&record, "k"), "t": mime })).ok_or("e2e.badKeys")?;
+            json!({ "type": "photo", "src": src, "cipher": cipher })
+        };
+        let res = self.api.commit(&op, &self.client_id).await.map_err(net_code)?;
+        if let Some(code) = failure_code(&res) {
+            return Err(code);
+        }
+        self.sync().await;
+        self.open_profiles().await;
+        self.notify(EngineEvent::MeChanged);
+        Ok(())
+    }
+
+    /// Keeps this person's profile key where it should be (lib/e2e/profile.ts keepOnce): seals a profile from before sealing,
+    /// makes a new key when someone holds it who no longer may, and sends it to everyone who should hold it and doesn't.
+    async fn keep_profile_keys(&self) {
+        let _one = self.profile_lock.lock().await;
+        self.keep_profile_keys_held().await;
+    }
+
+    async fn keep_profile_keys_held(&self) {
+        let Ok(mut state) = self.api.call("profileKeyState", json!([])).await else { return };
+        if failure_code(&state).is_some() {
+            return;
+        }
+        let me_id = self.copy.read().unwrap().me_id();
+        if state.get("epoch").is_none_or(|e| e.is_null()) {
+            if !self.seal_whole(1, &secret::new_key(), true).await {
+                return;
+            }
+            match self.api.call("profileKeyState", json!([])).await {
+                Ok(st) if st.get("epoch").is_some_and(|e| !e.is_null()) => state = st,
+                _ => return,
+            }
+        } else if b(&state, "stale") {
+            let epoch = state.get("epoch").and_then(|e| e.as_i64()).unwrap_or(0);
+            match self.my_profile_key().await {
+                Some((_, mine)) if mine == epoch => {}
+                _ => return,
+            }
+            if !self.seal_whole(epoch + 1, &secret::new_key(), false).await {
+                return;
+            }
+            match self.api.call("profileKeyState", json!([])).await {
+                Ok(st) if st.get("epoch").is_some_and(|e| !e.is_null()) => state = st,
+                _ => return,
+            }
+        }
+        let keyless = strs(&state, "keyless");
+        if keyless.is_empty() {
+            return;
+        }
+        let epoch = state.get("epoch").and_then(|e| e.as_i64()).unwrap_or(0);
+        let kept = self.e2e.plain_for(&format!("profile:{me_id}:{epoch}")).and_then(|p| p.get("meta").map(|m| s(m, "key").to_string())).filter(|k| !k.is_empty());
+        let key = match kept {
+            Some(k) => k,
+            None => match self.my_profile_key().await {
+                Some((k, e)) if e == epoch => k,
+                _ => return,
+            },
+        };
+        let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "v": 1, "of": format!("profile:{me_id}"), "epoch": epoch, "key": key } });
+        for batch in keyless.chunks(40) {
+            let Ok(targets) = self.api.call("profileGrantTargets", json!([batch])).await else { return };
+            let devices: Vec<crate::e2e::Device> = serde_json::from_value(targets.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
+            if devices.is_empty() {
+                continue;
+            }
+            let Ok(envelope) = self.e2e.seal_to_devices(&payload, devices).await else { continue };
+            match self.api.call("grantProfileKey", json!([epoch, envelope])).await {
+                Ok(r) if failure_code(&r).is_none() => {}
+                _ => return,
+            }
+        }
+    }
+
+    /// Seals the whole profile under `key` at `epoch` (lib/e2e/profile.ts sealWhole). `upload` makes encrypted copies of a
+    /// profile's plain photo first (its first sealing); otherwise its photo is already a sealed file and keeps it.
+    async fn seal_whole(&self, epoch: i64, key: &str, upload: bool) -> bool {
+        let Some(vault) = self.account_key(true).await else { return false };
+        let Some(me) = self.copy.read().unwrap().me.clone() else { return false };
+        let id = s(&me, "id").to_string();
+        let opened = self.copy.read().unwrap().profiles.get(&id).cloned();
+        let (about, photo_src) = match (&opened, me.get("sealed")) {
+            (Some((_, a, p)), Some(_)) => (a.clone(), p.clone()),
+            (_, Some(_)) => return false,
+            _ => (s(&me, "about").to_string(), s(&me, "photo").to_string()),
+        };
+        let mut photo = json!({ "media": null, "cipher": "" });
+        if !photo_src.is_empty() && !photo_src.contains("?motion") {
+            let path = if upload {
+                // The plain photo, encrypted and sent again as a file of its own.
+                let Ok(plain) = self.api.get_bytes(&photo_src).await else { return false };
+                let mime = if plain.starts_with(&[0x89, b'P', b'N', b'G']) { "image/png" } else if plain.starts_with(b"RIFF") { "image/webp" } else { "image/jpeg" };
+                let Some((sealed, record)) = crate::media::seal_file(&plain, mime) else { return false };
+                let mid = crate::b64::random_id(16);
+                match self.api.put_media(&mid, sealed).await {
+                    Ok(r) if failure_code(&r).is_none() => {}
+                    _ => return false,
+                }
+                let _ = self.store.set("media", &mid, &record);
+                format!("/media/{mid}")
+            } else {
+                photo_src.clone()
+            };
+            let mid = path.trim_start_matches("/media/").to_string();
+            let Some(record) = self.store.get("media", &mid) else { return false };
+            let Some(cipher) = secret::seal_with(key, &json!({ "v": 1, "of": format!("photo:{id}"), "src": path, "k": s(&record, "k"), "t": s(&record, "t") })) else { return false };
+            photo = json!({ "media": mid, "cipher": cipher });
+        }
+        let about = about.trim().chars().take(140).collect::<String>();
+        let about_cipher = if about.is_empty() { String::new() } else { secret::seal_with(key, &json!({ "v": 1, "of": format!("about:{id}"), "text": about })).unwrap_or_default() };
+        let held = json!({ "v": 1, "of": format!("profile:{id}"), "epoch": epoch, "key": key });
+        self.e2e.remember_plain(&format!("profile:{id}:{epoch}"), &json!({ "v": ENVELOPE_VERSION, "body": "", "meta": held }));
+        let Some(vault_cipher) = secret::seal_with(&vault, &held) else { return false };
+        let input = json!({ "epoch": epoch, "vault": vault_cipher, "about": about_cipher, "photo": photo, "banner": { "media": null, "cipher": "" } });
+        matches!(self.api.call("sealMyProfile", json!([input])).await, Ok(r) if failure_code(&r).is_none())
+    }
+
     async fn statuses_of(&self, user_id: &str) -> Vec<StatusView> {
         let (list, me) = {
             let c = self.copy.read().unwrap();
@@ -2007,12 +2400,18 @@ impl Inner {
     fn person_of(&self, u: &Value, copy: &Copy) -> Person {
         let id = s(u, "id").to_string();
         let (online, last) = copy.presence.get(&id).cloned().unwrap_or((b(u, "online"), u.get("lastSeen").cloned().unwrap_or(Value::Null)));
+        // A sealed profile shows its about line and photo as opened here, or none until its key comes.
+        let (photo, about) = match (u.get("sealed"), copy.profiles.get(&id)) {
+            (Some(_), Some((_, about, photo))) => (photo.clone(), about.clone()),
+            (Some(_), None) => (String::new(), String::new()),
+            _ => (s(u, "photo").to_string(), s(u, "about").to_string()),
+        };
         Person {
             name: s(u, "name").to_string(),
             handle: s(u, "handle").to_string(),
             hue: i(u, "hue") as i32,
-            photo: s(u, "photo").to_string(),
-            about: s(u, "about").to_string(),
+            photo,
+            about,
             online,
             last_seen: last.as_i64(),
             is_me: id == copy.me_id(),

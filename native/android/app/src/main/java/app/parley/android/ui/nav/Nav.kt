@@ -47,6 +47,14 @@ sealed interface Route {
     data object NewChat : Route { override val key = "newchat" }
     data class Person(val userId: String) : Route { override val key = "person:$userId" }
     data object Profile : Route { override val key = "profile" }
+    data object Account : Route { override val key = "account" }
+    data object Username : Route { override val key = "username" }
+    data object Privacy : Route { override val key = "privacy" }
+    data class Visibility(val setting: String, val title: String) : Route { override val key = "visibility:$setting" }
+    data object Notifications : Route { override val key = "notifications" }
+    data object ChatSettings : Route { override val key = "chat-settings" }
+    data object Devices : Route { override val key = "devices" }
+    data object DeleteAccount : Route { override val key = "delete-account" }
     data class Info(val title: String, val body: String) : Route { override val key = "info:$title" }
     data class Status(val userId: String) : Route { override val key = "status:$userId" }
     data object NewTextStatus : Route { override val key = "new-text-status" }

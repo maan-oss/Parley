@@ -153,3 +153,34 @@ fn group_made_natively() {
     wait_for(&rt, "Ana reads Cai", || a.messages(group.clone(), None, 20).iter().any(|m| m.body == "I can"));
     drop(rt);
 }
+
+/// A profile made on a native device is sealed there (about line and photo under its key), the key goes to the people it
+/// talks to, and their native device opens both.
+#[test]
+fn sealed_profile_between_native_devices() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    a.send_text(chat.clone(), "hi".into(), None).unwrap();
+    wait_for(&rt, "the hello", || b.messages(chat.clone(), None, 5).iter().any(|m| m.body == "hi"));
+    b.send_text(chat.clone(), "hey".into(), None).unwrap();
+    wait_for(&rt, "the answer", || a.messages(chat.clone(), None, 5).iter().any(|m| m.body == "hey"));
+    rt.block_on(a.set_settings(r#"{"photoVisibility":"everyone","aboutVisibility":"everyone"}"#.into())).expect("privacy");
+    rt.block_on(a.set_profile("Ana Native".into(), "Ferry to work most days".into())).expect("profile");
+    // A small JPEG-shaped photo (the server checks only that it is a sealed file of a photo's size).
+    let photo: Vec<u8> = std::iter::once(0xFFu8).chain(std::iter::once(0xD8)).chain((0..20_000).map(|i| (i % 251) as u8)).collect();
+    rt.block_on(a.set_photo(photo.clone(), "image/jpeg".into())).expect("photo");
+    let me = a.me().unwrap();
+    assert_eq!(me.about, "Ferry to work most days", "Ana's own device opens her about line");
+    assert!(me.photo.starts_with("/media/"), "and her photo: {:?}", me.photo);
+    wait_for(&rt, "Ben opens Ana's sealed profile", || {
+        let _ = rt.block_on(b.refresh());
+        b.person(ida.clone()).is_some_and(|p| p.about == "Ferry to work most days" && p.photo.starts_with("/media/"))
+    });
+    let p = b.person(ida.clone()).unwrap();
+    assert_eq!(p.name, "Ana Native");
+    let got = rt.block_on(b.media(p.photo.clone())).expect("photo opens");
+    assert_eq!(got, photo, "Ben's device opens the same photo");
+    drop(rt);
+}

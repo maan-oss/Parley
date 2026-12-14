@@ -73,12 +73,11 @@ fun SettingsScreen(nav: Navigator) {
         }
         item(key = "main") {
             Group {
-                SettingRow(Lucide.user, "Account") { nav.push(Route.Profile) }
+                SettingRow(Lucide.user, "Account") { nav.push(Route.Account) }
                 SettingRow(Lucide.sparkles, "Parley Plus", "Manage it on the web for now") { nav.push(Route.Info("Parley Plus", "Parley Plus works in this app too. Buying and managing it comes to the native app next; for now it's under Settings on parleymessenger.com.")) }
-                SettingRow(Lucide.lock, "Privacy") { nav.push(Route.Info("Privacy", "Who sees your last seen, photo and about line is set on your account and applies here too. Changing it in this app comes next.")) }
-                SettingRow(Lucide.shieldCheck, "Encryption", "End-to-end, post-quantum") { nav.push(Route.Info("Encryption", ENCRYPTION)) }
-                SettingRow(Lucide.bell, "Notifications") { nav.push(Route.Info("Notifications", "Alerts while this app is closed come with the next build (it needs its own push registration).")) }
-                SettingRow(Lucide.palette, "Appearance", "Follows your phone's light or dark mode", last = true) { }
+                SettingRow(Lucide.lock, "Privacy") { nav.push(Route.Privacy) }
+                SettingRow(Lucide.messageCircle, "Chats") { nav.push(Route.ChatSettings) }
+                SettingRow(Lucide.bell, "Notifications", last = true) { nav.push(Route.Notifications) }
             }
         }
         item(key = "device") {
@@ -121,29 +120,6 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
             if (!danger) Icon(Lucide.chevronRight, c.mutedForeground, size = 18.dp)
         }
         if (!last) Divider(start = 52.dp)
-    }
-}
-
-@Composable
-fun ProfileScreen(nav: Navigator) {
-    val repo = ParleyApp.instance.repo
-    val me by repo.me.collectAsStateWithLifecycle()
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader("Profile", onBack = { nav.pop() })
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.height(12.dp))
-            Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 120.dp)
-            Spacer(Modifier.height(14.dp))
-            Txt(me?.name ?: "", P.type.title)
-            Txt("@" + (me?.handle ?: ""), P.type.subhead, color = P.colors.mutedForeground)
-            Spacer(Modifier.height(16.dp))
-            Group {
-                SettingRow(Lucide.user, "Name", me?.name) { }
-                SettingRow(Lucide.info, "About", me?.about?.ifEmpty { "Not set" }) { }
-                SettingRow(Lucide.atSign, "Username", me?.handle, last = true) { }
-            }
-            Txt("Editing your profile here comes next. Changes made on the web show here at once.", P.type.footnote, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp))
-        }
     }
 }
 
