@@ -169,7 +169,7 @@ import kotlin.math.sin
  */
 
 /** The edited picture, ready to go, with what goes with it. */
-class EditedPhoto(val photo: Photos.Prepared, val caption: String, val viewOnce: Boolean)
+class EditedPhoto(val photo: Photos.Prepared, val caption: String, val viewOnce: Boolean, val mentions: List<uniffi.parley_core.Person> = emptyList())
 
 // ----- What the editor holds -----
 
@@ -556,6 +556,7 @@ fun PhotoEditor(
     keepOriginal: Boolean = false,
     initialHd: Boolean = false,
     footer: (@Composable () -> Unit)? = null,
+    mentionPeople: List<uniffi.parley_core.Person> = emptyList(),
     onCancel: () -> Unit,
     onSend: suspend (EditedPhoto) -> Unit,
 ) {
@@ -638,6 +639,8 @@ fun PhotoEditor(
         val rotation = st.rotation; val crop = st.frame.crop; val marks = st.marks; val hd = st.hd
         val caption = if (st.viewOnce) "" else st.caption.trim()
         val once = st.viewOnce
+        // The people the caption names with an @ (status-mentions.tsx): they are told, and see a mark on the update.
+        val named = if (mentionPeople.isEmpty()) emptyList() else mentionsIn(caption, mentionPeople, false).first.mapNotNull { id -> mentionPeople.firstOrNull { it.id == id } }.take(10)
         val original = st.original
         scope.launch {
             if (original) {
@@ -653,7 +656,7 @@ fun PhotoEditor(
                     val longSide = max(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
                     val k = longSide.toFloat() / max(bmp.width, bmp.height)
                     val p = Photos.Prepared(clean, mime, (bmp.width * k).roundToInt(), (bmp.height * k).roundToInt(), if (once) "" else Photos.thumbOf(bmp), bmp)
-                    withContext(Dispatchers.Main) { onSend(EditedPhoto(p, caption, once)) }
+                    withContext(Dispatchers.Main) { onSend(EditedPhoto(p, caption, once, named)) }
                     null
                 }
                 if (problem != null) app.parley.android.ui.components.Toasts.show(problem)
@@ -680,7 +683,7 @@ fun PhotoEditor(
                 app.parley.android.ui.components.Toasts.show(t("errors.media.photoUnreadable"))
                 return@launch
             }
-            onSend(EditedPhoto(photo, caption, once))
+            onSend(EditedPhoto(photo, caption, once, named))
             st.sending = false
         }
     }
@@ -874,6 +877,9 @@ fun PhotoEditor(
                         }
                         "draw" -> DrawDock(st)
                         else -> Column(Modifier.fillMaxWidth().widthIn(max = 600.dp)) {
+                            // An @ being typed in the caption: the people it can name, to pick one (status-mentions.tsx useMentionPicker).
+                            val asking = if (mentionPeople.isNotEmpty() && !st.viewOnce) mentionQuery(st.caption) else null
+                            if (asking != null) MentionList(asking, mentionPeople, false) { name -> st.caption = st.caption.dropLast(asking.length + 1) + "@" + name + " " }
                             if (st.original && st.edited) Txt(t("media.editor.originalNoEdits"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.65f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Row(

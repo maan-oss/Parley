@@ -77,6 +77,8 @@ fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
     val choice = remember { ShareChoice() }
     // Music on a photo update (status-composer.tsx PhotoComposer): it plays while the photo is up, its name in the top bar.
     var music by remember { androidx.compose.runtime.mutableStateOf<MusicPick?>(null) }
+    // The people a caption can name: those you have a chat with (status-composer.tsx mentionPeople).
+    val mentionable = remember { repo.chats.value.filter { it.kind == "direct" && !it.blocked }.mapNotNull { ch -> ch.otherId?.takeIf { it != repo.me.value?.id }?.let { repo.person(it) } }.distinctBy { it.id } }
     app.parley.android.ui.thread.PhotoEditor(
         uri,
         allowViewOnce = false,
@@ -97,10 +99,12 @@ fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
                 }
             }
         },
+        mentionPeople = mentionable,
         onCancel = { nav.pop() },
     ) { e ->
         val later = choice.at
         val share = choice.into(org.json.JSONObject())
+        if (e.mentions.isNotEmpty()) share.put("mentions", org.json.JSONArray(e.mentions.map { org.json.JSONObject().put("id", it.id).put("name", it.name) }))
         music?.let { song ->
             val extra = soundMeta(context, song, null) ?: run { Toasts.show(t("errors.media.uploadFailed")); return@PhotoEditor }
             extra.keys().forEach { share.put(it, extra.get(it)) }
