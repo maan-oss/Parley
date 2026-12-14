@@ -364,6 +364,30 @@ class ScreenShots {
     }
 
     @Test
+    fun groupInfo() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Iris Lane", "iris" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val friends = listOf(friend("Ana Silva"), friend("Ravi Kumar"))
+        val ids = friends.map { f ->
+            val chat = runBlocking { f.openDirect(me) }
+            f.sendText(chat, "Hi Iris", null)
+            f.me()!!.id
+        }
+        waitFor("two chats") {
+            runBlocking { repo.refresh() }
+            repo.engine.chats().count { it.preview?.waiting == false } >= 2
+        }
+        val g = runBlocking { repo.engine.newGroup("Trail runners", "Saturdays, 6 am at the river", ids) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onAllNodesWithText("Trail runners").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onAllNodesWithText("Trail runners").onLast().performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("29-group-info")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

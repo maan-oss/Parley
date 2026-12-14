@@ -655,6 +655,118 @@ impl Engine {
         Ok(id)
     }
 
+    // ----- Groups: who is in them, and changing that -----
+
+    /// A group's name, description and members.
+    pub fn group_info(&self, chat_id: String) -> Option<GroupInfo> {
+        let copy = self.inner.copy.read().unwrap();
+        let chat = copy.chat(&chat_id)?.clone();
+        let me = copy.me_id();
+        let admins = strs(&chat, "admins");
+        let maker = s(&chat, "createdBy").to_string();
+        let name = copy.names.get(&chat_id).cloned().unwrap_or_else(|| s(&chat, "name").to_string());
+        let key = self.inner.e2e.plain_for(&format!("group:{chat_id}")).and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from));
+        let description = match (s(&chat, "descriptionCipher"), &key) {
+            ("", _) => s(&chat, "description").to_string(),
+            (c, Some(k)) => secret::open_with(k, c).and_then(|v| v.as_str().map(String::from)).unwrap_or_default(),
+            _ => String::new(),
+        };
+        let mut members: Vec<Member> = strs(&chat, "memberIds")
+            .iter()
+            .map(|id| {
+                let person = if *id == me { copy.me.as_ref().map(|u| self.inner.person_of(u, &copy)) } else { copy.user(id).map(|u| self.inner.person_of(u, &copy)) };
+                Member {
+                    person: person.unwrap_or(Person { id: id.clone(), name: "Someone".into(), handle: String::new(), hue: 0, photo: String::new(), about: String::new(), online: false, last_seen: None, is_me: *id == me }),
+                    admin: admins.contains(id),
+                    maker: *id == maker,
+                }
+            })
+            .collect();
+        members.sort_by(|a, b| b.person.is_me.cmp(&a.person.is_me).then(b.admin.cmp(&a.admin)).then(a.person.name.to_lowercase().cmp(&b.person.name.to_lowercase())));
+        Some(GroupInfo { name, description, i_am_admin: admins.contains(&me), encrypted: chat.get("nameCipher").is_some(), members })
+    }
+
+    /// Adds people to a group, with its key sealed to their devices so they can read its name and messages.
+    pub async fn add_members(&self, chat_id: String, user_ids: Vec<String>) -> Result<Vec<String>, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let key = inner.e2e.plain_for(&format!("group:{chat_id}")).and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from));
+                let mut args = vec![json!(chat_id), json!(user_ids)];
+                if let Some(key) = key {
+                    let res = inner.api.call("groupDevices", json!([chat_id, user_ids])).await.map_err(api_err)?;
+                    if let Some(code) = failure_code(&res) {
+                        return Err(fail(&code));
+                    }
+                    let devices: Vec<crate::e2e::Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
+                    let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } });
+                    args.push(json!(inner.e2e.seal_group_key(&payload, devices, Some(chat_id.clone())).await.map_err(|e| fail(&e.code))?));
+                }
+                let res = inner.api.call("addGroupMembers", Value::Array(args)).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(strs(&res, "added"))
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Changes a group: "exit" (leave it), "removeMember" or "admin" (with `user_id`, and `value` for admin).
+    pub async fn group_change(&self, chat_id: String, kind: String, user_id: String, value: bool) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let me = inner.copy.read().unwrap().me_id();
+                let op = match kind.as_str() {
+                    "exit" => json!({ "type": "exit", "chatId": chat_id, "userId": me, "message": null }),
+                    "removeMember" => json!({ "type": "removeMember", "chatId": chat_id, "userId": user_id, "message": null }),
+                    "admin" => json!({ "type": "admin", "chatId": chat_id, "userId": user_id, "value": value, "message": null }),
+                    _ => return Err(fail("failed")),
+                };
+                let res = inner.api.commit(&op, &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Renames a group (and changes its description), sealed under its key for an encrypted group.
+    pub async fn edit_group(&self, chat_id: String, name: String, description: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let key = inner.e2e.plain_for(&format!("group:{chat_id}")).and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from));
+                let name = name.trim().chars().take(100).collect::<String>();
+                let description = description.trim().chars().take(500).collect::<String>();
+                if name.is_empty() {
+                    return Err(fail("chats.group.nameNeeded"));
+                }
+                let patch = match key {
+                    Some(k) => json!({
+                        "nameCipher": secret::seal_with(&k, &json!(name)).ok_or_else(|| fail("e2e.badKeys"))?,
+                        "descriptionCipher": if description.is_empty() { String::new() } else { secret::seal_with(&k, &json!(description)).ok_or_else(|| fail("e2e.badKeys"))? },
+                    }),
+                    None => json!({ "name": name, "description": description }),
+                };
+                let res = inner.api.commit(&json!({ "type": "groupInfo", "chatId": chat_id, "patch": patch, "message": null }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.open_group_names().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// A message's details as this device opened them (JSON), "{}" when it isn't here.
     pub fn message_meta(&self, message_id: String) -> String {
         self.inner.store.message(&message_id).map(|(raw, opened)| opened.unwrap_or(raw).get("meta").cloned().unwrap_or(json!({})).to_string()).unwrap_or_else(|| "{}".into())

@@ -228,3 +228,40 @@ fn poll_between_native_devices() {
     });
     drop(rt);
 }
+
+/// Running a group natively: renamed under its key, someone added (and given the key), someone removed, someone leaving.
+#[test]
+fn group_admin_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let (c, _hc, idc) = fresh(&rt, "cai");
+    let (d, _hd, idd) = fresh(&rt, "dev");
+    for (other, id) in [(&b, &idb), (&c, &idc), (&d, &idd)] {
+        let chat = rt.block_on(a.open_direct(id.clone())).unwrap();
+        a.send_text(chat.clone(), "hi".into(), None).unwrap();
+        wait_for(&rt, "the hello", || other.messages(chat.clone(), None, 5).iter().any(|m| m.body == "hi"));
+        other.send_text(chat.clone(), "hey".into(), None).unwrap();
+    }
+    let g = rt.block_on(a.new_group("Book club".into(), "".into(), vec![idb.clone(), idc.clone()])).unwrap();
+    rt.block_on(a.edit_group(g.clone(), "Book club 2027".into(), "Second Tuesday".into())).expect("rename");
+    wait_for(&rt, "Ben sees the new name", || {
+        let _ = rt.block_on(b.refresh());
+        b.group_info(g.clone()).is_some_and(|i| i.name == "Book club 2027" && i.description == "Second Tuesday")
+    });
+    let added = rt.block_on(a.add_members(g.clone(), vec![idd.clone()])).expect("add");
+    assert_eq!(added, vec![idd.clone()]);
+    wait_for(&rt, "Dev reads the group's name", || {
+        let _ = rt.block_on(d.refresh());
+        d.chats().iter().any(|ch| ch.id == g && ch.name == "Book club 2027")
+    });
+    rt.block_on(a.group_change(g.clone(), "removeMember".into(), idc.clone(), false)).expect("remove");
+    rt.block_on(b.group_change(g.clone(), "exit".into(), String::new(), false)).expect("leave");
+    wait_for(&rt, "two left in it", || {
+        let _ = rt.block_on(a.refresh());
+        a.group_info(g.clone()).is_some_and(|i| i.members.len() == 2 && i.i_am_admin)
+    });
+    let sent = a.send_text(g.clone(), "Just us now".into(), None).unwrap();
+    wait_for(&rt, "Dev reads it", || d.messages(g.clone(), None, 10).iter().any(|m| m.id == sent && m.body == "Just us now"));
+    drop(rt);
+}

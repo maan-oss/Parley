@@ -231,3 +231,21 @@ pub struct PollView {
     /// A quiz's right answer (an index into options), or -1.
     pub quiz_answer: i32,
 }
+
+/// Someone in a group, and whether they run it.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct Member {
+    pub person: Person,
+    pub admin: bool,
+    pub maker: bool,
+}
+
+/// A group as its info screen shows it: name and description opened with its key, and the people in it.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct GroupInfo {
+    pub name: String,
+    pub description: String,
+    pub members: Vec<Member>,
+    pub i_am_admin: bool,
+    pub encrypted: bool,
+}
