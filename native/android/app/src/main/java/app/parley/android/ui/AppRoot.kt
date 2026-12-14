@@ -58,6 +58,7 @@ private fun SignedIn() {
             androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
         ) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
     }
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.nav.LocalNav provides nav) {
     NavHost(nav) { route ->
         when (route) {
             Route.Main -> MainScreen(nav)
@@ -84,5 +85,6 @@ private fun SignedIn() {
             Route.NewGroup -> app.parley.android.ui.chats.NewGroupScreen(nav)
             is Route.NewPhotoStatus -> app.parley.android.ui.updates.PhotoStatusComposer(nav, android.net.Uri.parse(route.uri))
         }
+    }
     }
 }

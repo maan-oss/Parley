@@ -63,6 +63,7 @@ data class Run(val first: Boolean, val last: Boolean)
 
 @Composable
 fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier = Modifier, onOpenMedia: (String) -> Unit = {}) {
+    if (m.kind == "sticker" && !m.deleted && !m.waiting) return StickerBubble(m, time, modifier)
     val c = P.colors
     val mine = m.mine
     val big = 18.dp
@@ -79,6 +80,8 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
     val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     val isDoc = m.kind == "document" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     val isPoll = m.kind == "poll" && !m.deleted && !m.waiting
+    val isLocation = m.kind == "location" && !m.deleted && !m.waiting
+    val isContact = m.kind == "contact" && !m.deleted && !m.waiting
     Column(
         modifier
             .widthIn(max = maxWidth)
@@ -107,6 +110,8 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
             isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isDoc -> DocumentBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isPoll -> PollBlock(m, fg, meta, time, if (mine) m.ticks else null)
+            isLocation -> LocationBlock(m, fg, meta, time, if (mine) m.ticks else null)
+            isContact -> ContactBlock(m, fg, meta, time, if (mine) m.ticks else null)
             else -> {
                 val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
                 if (body.isNotEmpty() || !hasMedia) {
@@ -411,5 +416,128 @@ private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks
             Txt(if (poll.voters == 1u) "1 vote" else "${poll.voters} votes", P.type.footnote, color = meta, modifier = Modifier.weight(1f))
             MetaRow(time, meta, ticks, m.edited)
         }
+    }
+}
+
+/** A place: its name and where it is; a tap opens it in the phone's maps app. Live sharing shows where it was sent from. */
+@Composable
+private fun LocationBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
+    val lat = info.optDouble("lat", Double.NaN)
+    val lng = info.optDouble("lng", Double.NaN)
+    val live = info.has("live")
+    Column(Modifier.widthIn(min = 230.dp).padding(6.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = !lat.isNaN()) {
+                val label = android.net.Uri.encode(info.optString("place").ifBlank { "Shared location" })
+                val uri = android.net.Uri.parse("geo:$lat,$lng?q=$lat,$lng($label)")
+                try { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {
+                    app.parley.android.ui.components.Toasts.show("There's no maps app on this phone.")
+                }
+            }.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp).clip(CircleShape).background(fg.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) { Icon(Lucide.mapPin, fg, size = 20.dp, stroke = 1.9f) }
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Txt(if (live) "Live location" else info.optString("place").ifBlank { "Location" }, P.type.callout, color = fg, maxLines = 2, weight = FontWeight.Medium)
+                if (!lat.isNaN()) Txt("%.4f, %.4f".format(lat, lng), P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
+            }
+        }
+        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
+    }
+}
+
+/** A person shared into the chat: their name and photo; a tap opens their profile. */
+@Composable
+private fun ContactBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val id = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson).optString("contactId") } catch (e: Exception) { "" } }
+    val person = remember(id) { repo.person(id) }
+    val open = app.parley.android.ui.nav.LocalNav.current
+    Column(Modifier.widthIn(min = 220.dp).padding(6.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = id.isNotEmpty()) { open?.push(app.parley.android.ui.nav.Route.Person(id)) }.padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            app.parley.android.ui.components.Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 40.dp)
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Txt(person?.name ?: "A Parley contact", P.type.callout, color = fg, maxLines = 1, weight = FontWeight.Medium)
+                if (person != null) Txt("@" + person.handle, P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta, maxLines = 1)
+            }
+        }
+        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
+    }
+}
+
+/** A sticker stands on the chat itself, with no bubble: Parley's own (a looping animated WebP from the server) or a picture of
+ * the sender's own (an encrypted file), with the time on a small pill beside it. */
+@Composable
+private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
+    val c = P.colors
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
+    val src = info.optString("sticker").takeIf { it.isNotBlank() }?.let { "/stickers/$it.webp?r=16" } ?: m.media.firstOrNull()?.src ?: info.optString("src")
+    val sprite = info.optString("sticker").isNotBlank()
+    var drawable by remember(src) { mutableStateOf<android.graphics.drawable.Drawable?>(null) }
+    var sheet by remember(src) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    LaunchedEffect(src) {
+        if (src.isNullOrBlank()) return@LaunchedEffect
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                val bytes = repo.engine.media(src)
+                if (sprite) sheet = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+                else drawable = if (android.os.Build.VERSION.SDK_INT >= 28) android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)))
+                else android.graphics.drawable.BitmapDrawable(null, android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
+            } catch (e: Exception) {}
+        }
+    }
+    Column(modifier, horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start) {
+        Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
+            val d = drawable
+            val img = sheet
+            when {
+                img != null -> StickerSprite(img, Modifier.size(150.dp))
+                d != null -> androidx.compose.ui.viewinterop.AndroidView(
+                    factory = { ctx -> android.widget.ImageView(ctx).apply { scaleType = android.widget.ImageView.ScaleType.FIT_CENTER } },
+                    update = { v ->
+                        v.setImageDrawable(d)
+                        if (android.os.Build.VERSION.SDK_INT >= 28 && d is android.graphics.drawable.AnimatedImageDrawable) d.start()
+                    },
+                    modifier = Modifier.size(150.dp),
+                )
+                else -> app.parley.android.ui.components.Spinner(c.mutedForeground, 20.dp)
+            }
+        }
+        Box(Modifier.padding(top = 2.dp).clip(RoundedCornerShape(10.dp)).background(c.card.copy(alpha = 0.9f)).padding(horizontal = 7.dp, vertical = 2.dp)) {
+            MetaRow(time, c.mutedForeground, if (m.mine) m.ticks else null, false)
+        }
+    }
+}
+
+/** One of Parley's stickers: its frames side by side in one picture (square each), stepped through at 83 ms a frame, as the
+ * website plays them (components/parley/sticker-sprite.tsx). */
+@Composable
+fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Modifier) {
+    val frames = (sheet.width / sheet.height.coerceAtLeast(1)).coerceIn(1, 32)
+    var frame by remember(sheet) { androidx.compose.runtime.mutableIntStateOf(0) }
+    LaunchedEffect(sheet) {
+        if (frames <= 1) return@LaunchedEffect
+        while (true) {
+            kotlinx.coroutines.delay(83)
+            frame = (frame + 1) % frames
+        }
+    }
+    androidx.compose.foundation.Canvas(modifier) {
+        val side = sheet.height
+        drawImage(
+            sheet,
+            srcOffset = androidx.compose.ui.unit.IntOffset(frame * side, 0),
+            srcSize = androidx.compose.ui.unit.IntSize(side, side),
+            dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()),
+            filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
+        )
     }
 }

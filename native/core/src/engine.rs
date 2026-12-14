@@ -642,6 +642,19 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    /// Sends a message with no file of its own: a place ("location", meta {place, lat, lng}), a person ("contact", meta
+    /// {contactId}) or one of Parley's stickers ("sticker", meta {sticker}). Its details are sealed like any message's.
+    pub fn send_kind(&self, chat_id: String, kind: String, body: String, meta_json: String, reply_to: Option<String>) -> Result<String, EngineError> {
+        if !matches!(kind.as_str(), "location" | "contact" | "sticker") {
+            return Err(fail("failed"));
+        }
+        let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
+        let id = self.inner.queue_message_with(&chat_id, &kind, body, meta, reply_to, vec![])?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
     /// Sends a poll: its question and options sealed in the message, with a key of its own for the ballots.
     pub fn send_poll(&self, chat_id: String, question: String, options: Vec<String>, multi: bool) -> Result<String, EngineError> {
         let opts: Vec<Value> = options.iter().map(|o| o.trim()).filter(|o| !o.is_empty()).take(12).map(|o| json!({ "text": o.chars().take(100).collect::<String>(), "votes": [] })).collect();
@@ -2677,7 +2690,8 @@ impl Inner {
                         n.to_string()
                     }
                 });
-                let photo = if kind == "direct" { other_user.map(|u| s(u, "photo").to_string()).unwrap_or_default() } else { s(c, "photo").to_string() };
+                // A one-to-one chat wears the other person's photo as this device opened it (a sealed profile's, too).
+                let photo = if kind == "direct" { other_user.map(|u| self.person_of(u, &copy).photo).unwrap_or_default() } else { s(c, "photo").to_string() };
                 let online = other.as_ref().map(|o| copy.presence.get(o).map(|p| p.0).unwrap_or(false)).unwrap_or(false);
                 let preview = last.get(&id).map(|(raw, opened)| {
                     let m = opened.as_ref().unwrap_or(raw);
@@ -2686,7 +2700,12 @@ impl Inner {
                     Preview {
                         message_id: s(m, "id").to_string(),
                         kind: s(m, "kind").to_string(),
-                        text: if opened.is_some() { s(m, "body").to_string() } else { String::new() },
+                        text: match (&opened, s(m, "kind")) {
+                            (None, _) => String::new(),
+                            (Some(_), "poll") => m.get("meta").map(|x| s(x, "question").to_string()).unwrap_or_default(),
+                            (Some(_), "event") => m.get("meta").map(|x| s(x, "title").to_string()).unwrap_or_default(),
+                            _ => s(m, "body").to_string(),
+                        },
                         mine: sender == me,
                         sender_id: sender,
                         sender_name,

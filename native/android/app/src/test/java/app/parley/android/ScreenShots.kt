@@ -388,6 +388,27 @@ class ScreenShots {
     }
 
     @Test
+    fun richBubbles() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Mila Hart", "mila" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "Meet here?", null)
+        ana.sendKind(chat, "location", "", "{\"place\":\"Howard Smith Wharves\",\"lat\":-27.4625,\"lng\":153.0352}", null)
+        ana.sendKind(chat, "contact", "", "{\"contactId\":\"${ana.me()!!.id}\"}", null)
+        ana.sendKind(chat, "sticker", "", "{\"sticker\":\"capy-bigHug\"}", null)
+        waitFor("the three") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 20).count { it.kind in setOf("location", "contact", "sticker") && !it.waiting } == 3
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
+        shot("30-rich")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

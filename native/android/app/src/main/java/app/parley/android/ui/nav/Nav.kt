@@ -228,3 +228,6 @@ private fun Modifier.edgeSwipe(nav: Navigator, width: Float, scope: CoroutineSco
 }
 
 private fun androidx.compose.ui.input.pointer.PointerInputChange.positionChange() = position - previousPosition
+
+/** The navigator, for things drawn deep inside a screen (a contact card in a bubble) that open another screen. */
+val LocalNav = androidx.compose.runtime.staticCompositionLocalOf<Navigator?> { null }
