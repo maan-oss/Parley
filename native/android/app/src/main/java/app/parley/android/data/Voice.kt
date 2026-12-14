@@ -84,6 +84,7 @@ object VoicePlayer {
                 if (!f.exists()) {
                     f.parentFile?.mkdirs()
                     val bytes = try { ParleyApp.instance.repo.engine.media(src) } catch (e: Exception) { return@withContext null }
+                    app.parley.android.data.Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
                     f.writeBytes(bytes)
                 }
                 f

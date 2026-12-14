@@ -76,6 +76,9 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -399,9 +402,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             // The day's label floats at the top while the chat is scrolled, then fades once it stops (thread.tsx settleDays).
             val stuckAt = headH + bands + 8.dp
             val stuckPx = with(density) { stuckAt.toPx() }
+            // Only while the person scrolls (a fling's glide counts): not as the chat opens at its newest message, nor as it
+            // glides down under a message just sent. Moved by anything else, a label stuck at the top goes at once.
             var moving by remember { mutableStateOf(false) }
-            LaunchedEffect(list.isScrollInProgress) {
-                if (list.isScrollInProgress) moving = true else { delay(1200); moving = false }
+            val dragged by list.interactionSource.collectIsDraggedAsState()
+            var byHand by remember { mutableStateOf(false) }
+            LaunchedEffect(dragged) { if (dragged) byHand = true }
+            LaunchedEffect(list.isScrollInProgress, byHand) {
+                if (list.isScrollInProgress) { if (byHand) moving = true else moving = false }
+                else { if (moving) delay(1200); moving = false; byHand = false }
             }
             val topDay by remember(dayOf) {
                 derivedStateOf {
@@ -1733,18 +1742,45 @@ private fun askPin(chatId: String, messageId: String, pinned: () -> Unit) {
 @Composable
 private fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> Unit) {
     val c = P.colors
+    // A finger sliding along the reactions: the one under it grows and ticks as the finger reaches it, and lifting there picks
+    // it (thread.tsx scrub). A slide that moved doesn't also pick the one it started on.
+    var hovered by remember { mutableStateOf<String?>(null) }
+    val feel = LocalHapticFeedback.current
     Row(
-        Modifier.crisp(c, CircleShape).padding(6.dp),
+        Modifier.crisp(c, CircleShape).pointerInput(Unit) {
+            val step = 42.dp.toPx()
+            val pad = 6.dp.toPx()
+            fun at(x: Float): String? = ((x - pad) / step).toInt().takeIf { x >= pad && it in REACTIONS.indices }?.let { REACTIONS[it] }
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                var over = at(down.position.x)
+                var moved = false
+                while (true) {
+                    val ev = awaitPointerEvent()
+                    val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
+                    if (!ch.pressed) break
+                    val now = at(ch.position.x)
+                    if (now != over) {
+                        over = now; moved = true; hovered = now
+                        if (now != null) feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
+                    if (moved) ch.consume()
+                }
+                hovered = null
+                if (moved && over != null) onReact(over!!)
+            }
+        }.padding(6.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         REACTIONS.forEachIndexed { i, e ->
             val inn = remember { Animatable(0f) }
             LaunchedEffect(Unit) { delay(20L + i * 25L); inn.animateTo(1f, Motion.webSpring) }
+            val lift by animateFloatAsState(if (hovered == e) 1f else 0f, androidx.compose.animation.core.tween(150), label = "lift")
             Box(
                 Modifier.size(40.dp)
-                    .graphicsLayer { alpha = inn.value.coerceIn(0f, 1f); translationY = (1f - inn.value) * 8f * density; val s = 0.6f + 0.4f * inn.value; scaleX = s; scaleY = s }
-                    .clip(CircleShape).background(if (mine == e) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
+                    .graphicsLayer { alpha = inn.value.coerceIn(0f, 1f); translationY = (1f - inn.value) * 8f * density - lift * 6.dp.toPx(); val s = (0.6f + 0.4f * inn.value) * (1f + 0.25f * lift); scaleX = s; scaleY = s }
+                    .clip(CircleShape).background(if (mine == e) c.foreground.copy(alpha = 0.1f) else if (hovered == e) c.foreground.copy(alpha = 0.06f) else Color.Transparent)
                     .semantics { contentDescription = t("thread.react.with", "emoji" to e); role = androidx.compose.ui.semantics.Role.Button }
                     .press(scaleTo = 0.92f, haptic = true) { onReact(e) },
                 contentAlignment = Alignment.Center,

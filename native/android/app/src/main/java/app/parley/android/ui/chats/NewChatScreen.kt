@@ -239,7 +239,7 @@ fun NewChatScreen(nav: Navigator) {
 }
 
 /** What the app can't make on the phone yet (a broadcast list, a plan) opens on the website, signed in as it is here. */
-private fun openOnWeb(nav: Navigator, path: String) {
+internal fun openOnWeb(nav: Navigator, path: String) {
     val context = ParleyApp.instance
     runCatching {
         context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(app.parley.android.BuildConfig.SERVER + path)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))

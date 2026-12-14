@@ -184,6 +184,7 @@ private fun StatusVideo(s: StatusView, paused: Boolean) {
             if (!f.exists()) {
                 f.parentFile?.mkdirs()
                 val bytes = try { repo.engine.media(s.src) } catch (e: Exception) { null } ?: return@withContext null
+                app.parley.android.data.Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
                 f.writeBytes(bytes)
             }
             f

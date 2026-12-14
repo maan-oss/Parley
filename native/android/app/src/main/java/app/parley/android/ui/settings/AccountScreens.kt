@@ -998,11 +998,48 @@ fun YourDataScreen(nav: Navigator) {
         }
         app.parley.android.ui.components.GroupTitle(t("settings.storage.network"))
         Group { ToggleRow(t("settings.storage.lessData"), on = s.optBoolean("lessDataCalls"), icon = Lucide.phone, last = true) { set(JSONObject().put("lessDataCalls", it)) } }
+        // settings.tsx PowerSaving: off, on, or on by itself when the battery runs low.
+        app.parley.android.ui.components.GroupTitle(t("settings.storage.power"))
+        val power = s.optString("powerSaving", "off")
+        app.parley.android.ui.components.Segmented(
+            listOf("off" to t("settings.storage.powerOff"), "on" to t("settings.storage.powerOn"), "auto" to t("settings.storage.powerAuto")), power,
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (power == "auto") 8.dp else 24.dp),
+        ) { set(JSONObject().put("powerSaving", it)) }
+        if (power == "auto") {
+            val bm = context.getSystemService(android.os.BatteryManager::class.java)
+            val level = bm?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+            if (level in 0..20) Txt(t("settings.storage.powerAutoNow", "percent" to java.text.NumberFormat.getPercentInstance(app.parley.android.data.Fmt.javaLocale).format(level / 100.0)), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp))
+            else Spacer(Modifier.height(16.dp))
+        }
+        // What the network has carried for Parley on this phone (lib/usage.ts), from the day counting began or was reset.
+        app.parley.android.ui.components.GroupTitle(t("settings.storage.usage"))
+        Group {
+            val usage = app.parley.android.data.Usage
+            LaunchedEffect(Unit) { while (true) { usage.refresh(context); kotlinx.coroutines.delay(5000) } }
+            val rows = listOf(
+                t("settings.storage.sent") to usage.sent, t("settings.storage.received") to usage.received,
+                t("settings.storage.mediaSent") to usage.mediaSent, t("settings.storage.mediaReceived") to usage.mediaReceived,
+            )
+            rows.forEach { (label, value) ->
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Txt(label, P.type.body.copy(fontSize = 15.sp), weight = androidx.compose.ui.text.font.FontWeight.Medium, modifier = Modifier.weight(1f))
+                    Txt(app.parley.android.data.Fmt.bytes(value), P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = P.colors.mutedForeground)
+                }
+                Divider(start = 16.dp)
+            }
+            SettingRow(Lucide.rotateCcw, t("settings.storage.resetUsage"), chevron = false, last = true) { usage.reset(context) }
+        }
         app.parley.android.ui.components.GroupTitle(t("settings.storage.saved"))
         Group {
             val chats by repo.chats.collectAsStateWithLifecycle()
+            val counts = remember(chats.size) { runCatching { JSONObject(repo.engine.savedCounts()) }.getOrDefault(JSONObject()) }
+            val docs = counts.optLong("docs")
             val rows = listOf(
                 t("settings.storage.chats") to app.parley.android.data.Fmt.number(chats.size),
+                t("settings.storage.texts") to app.parley.android.data.Fmt.number(counts.optLong("texts")),
+                t("settings.storage.media") to app.parley.android.data.Fmt.number(counts.optLong("media")),
+                t("settings.storage.documents") to if (docs > 0) t("settings.storage.documentsValue", "count" to app.parley.android.data.Fmt.number(docs), "size" to app.parley.android.data.Fmt.bytes(counts.optLong("docBytes"))) else t("settings.storage.none"),
+                t("settings.storage.statuses") to t("settings.storage.statusesValue", "mine" to counts.optInt("statusesMine"), "others" to counts.optInt("statusesOthers")),
                 t("settings.storage.calls") to app.parley.android.data.Fmt.number(repo.engine.calls().size),
             )
             rows.forEachIndexed { i, (label, value) ->
@@ -1013,5 +1050,8 @@ fun YourDataScreen(nav: Navigator) {
                 if (i < rows.lastIndex) Divider(start = 16.dp)
             }
         }
+        // Chats brought in from other apps are read on the website for now; the row opens it there.
+        Group { SettingRow(Lucide.fileUp, t("settings.import.row.title"), last = true) { app.parley.android.ui.chats.openOnWeb(nav, "/imports") } }
+        Group { DownloadDataRow(last = true) }
     }
 }

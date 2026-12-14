@@ -2066,6 +2066,15 @@ impl Engine {
         live(self.inner.store.shared(&chat_id, &["image", "video", "album", "document"], false, 5000), false) + live(self.inner.store.shared(&chat_id, &[], true, 5000), true)
     }
 
+    /// What this device keeps (Settings → Storage and data, Saved here): {texts, media, docs, docBytes, statusesMine, statusesOthers}.
+    pub fn saved_counts(&self) -> String {
+        let (texts, media, docs, doc_bytes) = self.inner.store.saved_counts();
+        let me = self.inner.copy.read().unwrap().me.as_ref().map(|m| s(m, "id").to_string()).unwrap_or_default();
+        let statuses = self.inner.store.items("statuses");
+        let mine = statuses.iter().filter(|x| s(x, "userId") == me).count();
+        json!({ "texts": texts, "media": media, "docs": docs, "docBytes": doc_bytes, "statusesMine": mine, "statusesOthers": statuses.len() - mine }).to_string()
+    }
+
     /// How far back a message sits from its chat's newest (1 for the newest), for jumping to it; None if it isn't kept here.
     pub fn position(&self, chat_id: String, message_id: String) -> Option<i64> {
         self.inner.store.position(&chat_id, &message_id)

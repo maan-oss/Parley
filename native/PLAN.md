@@ -137,13 +137,22 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   Cancel), Select messages, the chat's … menu, and the website's clear/delete/exit/block sheets everywhere. Engine:
   post_status takes "$audience"/"$scope"/"$at"; StatusView carries meta and audience; meet op; 62 callable functions.
   0.9.0 built (native/Parley-0.9.0.apk).
+- 2026-12-14 21:00 — Remind me on a message (sealed with the account vault key in the engine; the push carries the sealed
+  alert, which the app opens and lands on the message). Settings lists Family and Business tools, and Plus only for an account
+  that has it. Family (intro, the parent's code with QR, joining, the teen's page, the parent's rules, asks, quiet hours,
+  ending). Business tools (switch, profile fields, hours on the shop's clock, greeting and away notes, quick replies, labels,
+  catalogue with photos, preview) and a business as customers see it: the pill and profile on contact info, its greeting at
+  the top of a new chat, the away note over the box, items sent from the catalogue and asked about, quick replies on "/".
+  Bump to share (the knock from the accelerometer, the match card). App lock with its PIN, face unlock and lock-after.
+  Reaction scrub, the alerts-off notice over the tab bar, the day label only for hand scrolls. Storage: power saving,
+  network usage, what this device keeps. Engine: reminders/set_reminder/open_own, route (Plus), business_of, saved_counts,
+  send_kind product/text, the bump event, any synced single tells the screens. 0.10.0 built.
 
 ## Not done yet (next sessions)
-- Website parts still to port natively: Remind me on a message (sealed with the account key; needs an engine call and a local
-  alarm), reaction scrub, tab-bar notices, the sticky day's settle; status stickers beyond emoji and name tags (question,
-  poll, music, voice note), the video editor, collages; Bump to share; chat backup; Plus, Family and Business pages; Add
-  account; network usage and imports rows; the app-lock PIN (only the device lock now). New broadcast list and New plan open
-  the website for now.
+- Website parts still to port natively: status stickers beyond emoji and name tags (question, poll, music, voice note), the
+  video editor, collages; chat backup (the website's sealed backup format); Add account (needs one store per account); chat
+  imports (the export parsers); Plus's perk drawers (stickers, colours, ringtones, looks); labels on the chat list. New
+  broadcast list, New plan and Import chats open the website for now.
 - Group calls through the media server (mediasoup + frame encryption) for calls bigger than mesh allows; Plus (Play Billing for
   the Play build), backup restore.
 - Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.

@@ -197,6 +197,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     suspend fun sendPhoto(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?): Boolean = withContext(Dispatchers.Default) {
         val p = Photos.prepare(context, uri) ?: return@withContext false
         val id = try { engine.sendPhoto(chatId, p.bytes, p.mime, p.width, p.height, p.thumb, caption, replyTo) } catch (e: EngineException) { return@withContext false }
+        Usage.mediaOut(app.parley.android.ParleyApp.instance, p.bytes.size.toLong())
         engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.firstOrNull()?.let { pictures.put(it.src, p.bitmap) }
         versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
         true
@@ -207,6 +208,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         val p = Photos.prepare(context, uri) ?: return@withContext false
         val meta = org.json.JSONObject().put("w", p.width).put("h", p.height).put("viewOnce", true)
         try { engine.sendMedia(chatId, "image", p.bytes, p.mime, meta.toString(), "", null) } catch (e: EngineException) { return@withContext false }
+        Usage.mediaOut(app.parley.android.ParleyApp.instance, p.bytes.size.toLong())
         versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
         true
     }
@@ -238,6 +240,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             // A view once video goes without its still frame or thumbnail: nothing of it shows before it is opened.
             if (once) meta.put("viewOnce", true) else if (v.thumb.isNotEmpty()) meta.put("thumb", v.thumb)
             try {
+                Usage.mediaOut(app.parley.android.ParleyApp.instance, v.file.length())
                 engine.sendFile(chatId, "video", v.file.absolutePath, "video/mp4", meta.toString(), if (once) "" else caption, if (once) null else replyTo, if (once) null else v.poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg")
                 v.file.delete()
                 versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
@@ -257,6 +260,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             val ok = d != null && withContext(Dispatchers.IO) {
                 val meta = org.json.JSONObject().put("name", d.name).put("size", d.size)
                 try {
+                    Usage.mediaOut(app.parley.android.ParleyApp.instance, d.file.length())
                     engine.sendFile(chatId, "document", d.file.absolutePath, d.mime, meta.toString(), "", replyTo, null, "")
                     true
                 } catch (e: EngineException) {
@@ -426,6 +430,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     fun sendVoice(chatId: String, done: VoiceRecorder.Done, replyTo: String?): Boolean = try {
         val meta = org.json.JSONObject().put("duration", done.durationS).put("wave", org.json.JSONArray(done.wave)).toString()
+        Usage.mediaOut(app.parley.android.ParleyApp.instance, done.bytes.size.toLong())
         engine.sendMedia(chatId, "voice", done.bytes, "audio/mp4", meta, "", replyTo)
         true
     } catch (e: EngineException) {
@@ -490,6 +495,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         val kind = if (gif.type.startsWith("video/")) "video" else "image"
         val meta = org.json.JSONObject().put("w", gif.w).put("h", gif.h).put("gif", true)
         try { engine.sendMedia(chatId, kind, bytes, gif.type, meta.toString(), "", replyTo) } catch (e: EngineException) { return@withContext false }
+        Usage.mediaOut(app.parley.android.ParleyApp.instance, bytes.size.toLong())
         versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
         true
     }
@@ -497,6 +503,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     suspend fun picture(src: String, maxSide: Int = 1600): Bitmap? = withContext(Dispatchers.IO) {
         pictures.get(src)?.let { return@withContext it }
         val bytes = try { engine.media(src) } catch (e: Exception) { return@withContext null }
+        Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         var sample = 1

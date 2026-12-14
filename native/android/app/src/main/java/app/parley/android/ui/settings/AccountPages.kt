@@ -582,7 +582,7 @@ private fun SecurityGroup() {
 
 /** settings.tsx DownloadDataRow: the account's data as a ZIP into Downloads; the button's words give way to a spinner, a tick. */
 @Composable
-private fun DownloadDataRow(last: Boolean) {
+internal fun DownloadDataRow(last: Boolean) {
     val repo = ParleyApp.instance.repo
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

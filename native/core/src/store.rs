@@ -321,6 +321,24 @@ impl Store {
         .unwrap_or_default()
     }
 
+    /// What this device keeps, by kind (Settings → Storage and data, Saved here): texts, photos and videos, documents and their
+    /// size. Not deleted ones.
+    pub fn saved_counts(&self) -> (i64, i64, i64, i64) {
+        self.with(|c| {
+            c.query_row(
+                "SELECT \
+                   SUM(CASE WHEN json_extract(opened, '$.kind') = 'text' THEN 1 ELSE 0 END), \
+                   SUM(CASE WHEN json_extract(opened, '$.kind') IN ('image','sticker','voice') THEN 1 ELSE 0 END), \
+                   SUM(CASE WHEN json_extract(opened, '$.kind') = 'document' THEN 1 ELSE 0 END), \
+                   SUM(CASE WHEN json_extract(opened, '$.kind') = 'document' THEN COALESCE(json_extract(opened, '$.meta.size'), 0) ELSE 0 END) \
+                 FROM messages WHERE opened IS NOT NULL AND COALESCE(json_extract(opened, '$.deleted'), 0) = 0",
+                [],
+                |r| Ok((r.get::<_, Option<i64>>(0)?.unwrap_or(0), r.get::<_, Option<i64>>(1)?.unwrap_or(0), r.get::<_, Option<i64>>(2)?.unwrap_or(0), r.get::<_, Option<i64>>(3)?.unwrap_or(0))),
+            )
+        })
+        .unwrap_or((0, 0, 0, 0))
+    }
+
     /// A chat's pin messages and the messages pinned the old way (pinnedAt), oldest first, to work out what is pinned now.
     pub fn pins(&self, chat_id: &str) -> Vec<(Value, Option<Value>)> {
         self.with(|c| {

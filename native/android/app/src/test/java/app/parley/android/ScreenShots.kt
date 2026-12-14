@@ -424,7 +424,6 @@ class ScreenShots {
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Settings").performClick()
         compose.onNodeWithText("Account").performClick()
-        compose.onNodeWithText("Profile").performClick()
         compose.mainClock.advanceTimeBy(800)
         shot("25-profile")
     }
@@ -912,7 +911,7 @@ class ScreenShots {
         shot("11-settings")
         // The settings pages ported from settings.tsx, each opened from Settings and closed again.
         for ((row, name) in listOf("Account" to "11a-account", "Safety" to "11b-safety", "Linked devices" to "11c-devices", "Help and about" to "11d-help", "Appearance" to "11e-appearance", "Privacy" to "11f-privacy", "Notifications" to "11g-notifications", "Your data" to "11h-data")) {
-            compose.onNode(androidx.compose.ui.test.hasScrollAction() and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Parley Plus"))).performScrollToNode(androidx.compose.ui.test.hasText(row))
+            compose.onNode(androidx.compose.ui.test.hasScrollAction() and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Business tools"))).performScrollToNode(androidx.compose.ui.test.hasText(row))
             // The row may sit under the floating tab bar once scrolled to: tapped by its action, not by a touch there.
             compose.onAllNodes(androidx.compose.ui.test.hasClickAction() and androidx.compose.ui.test.hasText(row)).onFirst().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             compose.mainClock.advanceTimeBy(1500)
@@ -962,6 +961,7 @@ class ScreenShots {
         compose.waitForIdle()
         shot("50-block-ask")
         compose.onAllNodesWithText("Block").onLast().performClick()
+        pumpUntil("blocked in the engine") { raviId in repo.engine.blocked() }
         pumpUntil("blocked") { compose.onAllNodesWithText("Unblock Ravi").fetchSemanticsNodes().isNotEmpty() }
         check(raviId in repo.engine.blocked())
         // Back in the chat, the message box gives way to a line that unblocks.
