@@ -61,15 +61,20 @@ import org.webrtc.RendererCommon
 import org.webrtc.SurfaceViewRenderer
 import org.webrtc.VideoTrack
 
-private val Ink = Color(0xFFF5F2EC)
-private val Dim = Color(0xFFF5F2EC).copy(alpha = 0.64f)
-private val Glass = Color.White.copy(alpha = 0.14f)
-private val EndRed = Color(0xFFE5483D)
-private val TakeGreen = Color(0xFF22A45A)
+internal val Ink = Color(0xFFF5F2EC)
+internal val Dim = Color(0xFFF5F2EC).copy(alpha = 0.64f)
+internal val Glass = Color.White.copy(alpha = 0.14f)
+internal val EndRed = Color(0xFFE5483D)
+internal val TakeGreen = Color(0xFF22A45A)
 
 /** The call, over everything while it lasts: who, how it's going, and the controls. Video calls show the other person large. */
 @Composable
 fun CallOverlay() {
+    val group by GroupCalls.view.collectAsStateWithLifecycle()
+    AnimatedVisibility(group != null, enter = fadeIn() + slideInVertically { it / 12 }, exit = fadeOut() + slideOutVertically { it / 12 }) {
+        val g = group ?: return@AnimatedVisibility
+        GroupCallScreen(g)
+    }
     val view by Calls.view.collectAsStateWithLifecycle()
     AnimatedVisibility(view != null, enter = fadeIn() + slideInVertically { it / 12 }, exit = fadeOut() + slideOutVertically { it / 12 }) {
         val v = view ?: return@AnimatedVisibility
@@ -163,7 +168,7 @@ private fun LiveControls(v: Calls.View) {
 }
 
 @Composable
-private fun Labelled(label: String, content: @Composable () -> Unit) {
+internal fun Labelled(label: String, content: @Composable () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         content()
         Spacer(Modifier.height(10.dp))
@@ -172,7 +177,7 @@ private fun Labelled(label: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun RoundButton(icon: LineIcon, label: String, fill: Color, ink: Color, size: Dp, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun RoundButton(icon: LineIcon, label: String, fill: Color, ink: Color, size: Dp, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
         Modifier.size(size).semantics {
             contentDescription = label
@@ -184,7 +189,7 @@ private fun RoundButton(icon: LineIcon, label: String, fill: Color, ink: Color, 
 
 /** A soft ring that breathes out from the avatar while it rings. */
 @Composable
-private fun Pulse(active: Boolean, content: @Composable () -> Unit) {
+internal fun Pulse(active: Boolean, content: @Composable () -> Unit) {
     val t = rememberInfiniteTransition(label = "pulse")
     val p by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1800), RepeatMode.Restart), label = "p")
     Box(contentAlignment = Alignment.Center) {
@@ -197,7 +202,7 @@ private fun Pulse(active: Boolean, content: @Composable () -> Unit) {
 
 /** A WebRTC video track drawn by its own SurfaceView renderer, which shares the call's GL context. A new track, a new view. */
 @Composable
-private fun VideoView(track: VideoTrack, modifier: Modifier, mirror: Boolean, cover: Boolean) {
+internal fun VideoView(track: VideoTrack, modifier: Modifier, mirror: Boolean, cover: Boolean) {
     key(track) {
         AndroidView(
             factory = { ctx ->

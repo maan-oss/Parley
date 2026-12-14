@@ -185,6 +185,9 @@ pub enum EngineEvent {
     /// Something happened in a one-to-one call (lib/protocol.ts CallEvent), as JSON. A "signal" comes opened: its `payload` is
     /// the offer, answer, candidate or note the other device sealed, and a "ring" carries `from` (the caller) and `media`.
     Call { json: String },
+    /// A group call event (lib/protocol.ts GroupEvent) as JSON; a mesh signal arrives opened ({kind: "signal", callId, from,
+    /// payload: {kind: "offer"|"answer", sdp}}).
+    Group { json: String },
     /// How far a message's files have gone up, 0 to 1 (`sent` of `total` bytes), while it sends.
     Upload { message_id: String, sent: u64, total: u64 },
 }

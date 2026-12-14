@@ -284,6 +284,22 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         }
         if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
         else ThreadHeader(nav, chat, typing, group)
+        val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
+        val callView by app.parley.android.calls.GroupCalls.view.collectAsStateWithLifecycle()
+        val liveHere = liveCalls[chatId]
+        AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            val l = liveHere ?: return@AnimatedVisibility
+            Row(
+                Modifier.padding(horizontal = 16.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f)).clip(CircleShape).background(P.colors.online)
+                    .press { app.parley.android.calls.CallPermissions.ask(l.video) { ok -> if (ok) app.parley.android.calls.GroupCalls.join(chatId) } }
+                    .padding(horizontal = 18.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(if (l.video) Lucide.video else Lucide.phone, Color.White, size = 17.dp, stroke = 2f)
+                Spacer(Modifier.width(8.dp))
+                Txt((if (l.video) "Video call" else "Voice call") + ", ${l.count} in it. Tap to join", P.type.subhead, color = Color.White, weight = FontWeight.SemiBold)
+            }
+        }
         val atBottom by remember { derivedStateOf { list.firstVisibleItemIndex <= 1 } }
         AnimatedVisibility(!atBottom, Modifier.align(Alignment.BottomEnd).imePadding().navigationBarsPadding().padding(end = 14.dp, bottom = 84.dp), enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
             CircleButton(Lucide.arrowDown, "Newest", size = 42.dp) { scope.launch { list.animateScrollToItem(0) } }
@@ -658,7 +674,13 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
         ) {
             val call = { video: Boolean ->
                 val other = chat?.otherId
-                if (chat?.kind != "direct" || other == null) app.parley.android.ui.components.Toasts.show("Group calls come to the native app next.")
+                if (chat?.kind != "direct" || other == null) {
+                    val id = chat?.id
+                    if (id != null) app.parley.android.calls.CallPermissions.ask(video) { ok ->
+                        if (!ok) return@ask app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+                        if (app.parley.android.calls.GroupCalls.live.value.containsKey(id)) app.parley.android.calls.GroupCalls.join(id) else app.parley.android.calls.GroupCalls.start(id, video)
+                    }
+                }
                 else app.parley.android.calls.CallPermissions.ask(video) { ok ->
                     if (ok) app.parley.android.calls.Calls.start(other, video)
                     else app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")

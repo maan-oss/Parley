@@ -118,6 +118,8 @@ object Ring {
             })
         }
         val tag = fields.optString("tag", "call")
+        // A group's call (tag "group-call-<chat>"): Join opens the app, which joins it once it hears it is live.
+        val groupChat = if (tag.startsWith("group-call-")) tag.removePrefix("group-call-") else null
         val callId = tag.removePrefix("call-")
         // The server's ring (lib/server/native-push.ts androidFields): name, video "1"/"0", accept/decline labels.
         val caller = fields.optString("name").ifBlank { fields.optString("caller") }.ifBlank { fields.optString("title", "Parley") }
@@ -127,8 +129,13 @@ object Ring {
                 context, code,
                 Intent(context, MainActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    putExtra("ringCall", callId)
-                    if (accept) putExtra("acceptCall", callId)
+                    if (groupChat != null) {
+                        putExtra("url", "/chats/$groupChat")
+                        if (accept) putExtra("joinGroup", groupChat)
+                    } else {
+                        putExtra("ringCall", callId)
+                        if (accept) putExtra("acceptCall", callId)
+                    }
                 },
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )

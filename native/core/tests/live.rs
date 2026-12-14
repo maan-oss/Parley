@@ -492,3 +492,47 @@ fn events_natively() {
         a.event(sent.clone()).map(|e| e.going.is_empty()).unwrap_or(false)
     });
 }
+
+struct Collect(std::sync::Mutex<Vec<String>>);
+impl EngineListener for Collect {
+    fn on_event(&self, e: EngineEvent) {
+        if let EngineEvent::Group { json } = e {
+            self.0.lock().unwrap().push(json);
+        }
+    }
+}
+
+#[test]
+fn group_call_mesh_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let (_c, _hc, idc) = fresh(&rt, "cy");
+    let seen_a = Arc::new(Collect(std::sync::Mutex::new(vec![])));
+    let seen_b = Arc::new(Collect(std::sync::Mutex::new(vec![])));
+    a.set_listener(seen_a.clone());
+    b.set_listener(seen_b.clone());
+    let chat = rt.block_on(a.new_group("Picnic crew".into(), String::new(), vec![idb.clone(), idc.clone()])).expect("group");
+    wait_for(&rt, "Ben has the group", || b.chats().iter().any(|x| x.id == chat));
+    // Writing in the group is choosing to stay in it (a group from a stranger rings nobody until then).
+    b.send_text(chat.clone(), "In!".into(), None).unwrap();
+    wait_for(&rt, "Ana has Ben's message", || a.messages(chat.clone(), None, 20).iter().any(|m| m.body == "In!"));
+    let started = rt.block_on(a.start_group_call(chat.clone(), "voice".into(), vec![], "nativetab0001".into())).unwrap();
+    let started: serde_json::Value = serde_json::from_str(&started).unwrap();
+    let call = started["callId"].as_str().unwrap_or_else(|| panic!("{started}")).to_string();
+    wait_for(&rt, "Ben is rung", || seen_b.0.lock().unwrap().iter().any(|j| j.contains("\"invite\"") && j.contains(&call)));
+    let joined = rt.block_on(b.join_group_call(call.clone(), "nativetab0002".into())).unwrap();
+    let joined: serde_json::Value = serde_json::from_str(&joined).unwrap();
+    assert_eq!(joined["mode"], "mesh", "{joined}");
+    assert!(joined["participants"].as_array().unwrap().iter().any(|p| p["userId"] == ida.as_str()), "{joined}");
+    wait_for(&rt, "Ana hears Ben joined", || seen_a.0.lock().unwrap().iter().any(|j| j.contains("\"joined\"") && j.contains(&idb)));
+    // Ben (the later one) offers to Ana; Ana answers.
+    rt.block_on(b.group_signal(call.clone(), ida.clone(), r#"{"kind":"offer","sdp":"v=0 test offer"}"#.into())).expect("offer");
+    wait_for(&rt, "Ana opens the offer", || seen_a.0.lock().unwrap().iter().any(|j| j.contains("\"signal\"") && j.contains("v=0 test offer")));
+    rt.block_on(a.group_signal(call.clone(), idb.clone(), r#"{"kind":"answer","sdp":"v=0 test answer"}"#.into())).expect("answer");
+    wait_for(&rt, "Ben opens the answer", || seen_b.0.lock().unwrap().iter().any(|j| j.contains("\"signal\"") && j.contains("v=0 test answer")));
+    rt.block_on(b.leave_group_call(call.clone())).unwrap();
+    // With one person left, the call ends for them.
+    wait_for(&rt, "Ana hears Ben left", || seen_a.0.lock().unwrap().iter().any(|j| (j.contains("\"left\"") && j.contains(&idb)) || (j.contains("\"ended\"") && j.contains(&call))));
+    rt.block_on(a.leave_group_call(call.clone())).unwrap();
+}

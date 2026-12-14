@@ -310,6 +310,19 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(600)
         shot("24-call-live")
         app.parley.android.calls.Calls.preview(null)
+        val G = app.parley.android.calls.GroupCalls
+        val ring = app.parley.android.calls.GroupCalls.View("g1", "chat1", "Weekend trip", 200, video = false, phase = app.parley.android.calls.GroupCalls.Phase.Incoming, from = "Ana Silva")
+        G.preview(ring)
+        compose.mainClock.advanceTimeBy(600)
+        shot("47-group-call-incoming")
+        G.preview(ring.copy(phase = app.parley.android.calls.GroupCalls.Phase.Live, since = System.currentTimeMillis() - 125_000, members = listOf(
+            app.parley.android.calls.GroupCalls.Member("u1", "Ana Silva", 280, "", muted = false, connected = true),
+            app.parley.android.calls.GroupCalls.Member("u2", "Ravi Kumar", 30, "", muted = true, connected = true),
+            app.parley.android.calls.GroupCalls.Member("u3", "Tom Becker", 140, "", connected = true),
+        )))
+        compose.mainClock.advanceTimeBy(600)
+        shot("48-group-call-live")
+        G.preview(null)
     }
 
     @Test

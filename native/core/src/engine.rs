@@ -769,6 +769,47 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    // ----- Group calls, mesh (components/parley/group-call-mesh.ts): this app joins as one that doesn't frame-encrypt, so the
+    // server runs the call as direct connections between everyone in it, each set up by a sealed offer and answer -----
+
+    /// Starts a group call in a chat ("voice" or "video"), ringing `ring` (everyone when empty). Answers the server's JSON
+    /// ({ok, callId, status} or a failure).
+    pub async fn start_group_call(&self, chat_id: String, media: String, ring: Vec<String>, tab: String) -> Result<String, EngineError> {
+        let ring = if ring.is_empty() { Value::Null } else { json!(ring) };
+        self.group_action("startGroupCall", json!([chat_id, media, true, ring, tab])).await
+    }
+
+    /// Joins a group call that is live (from its ring, or the chat's Join). Answers {ok, callId, mode, participants}.
+    pub async fn join_group_call(&self, call_id: String, tab: String) -> Result<String, EngineError> {
+        self.group_action("joinGroupCall", json!([call_id, true, tab])).await
+    }
+
+    pub async fn leave_group_call(&self, call_id: String) -> Result<String, EngineError> {
+        self.group_action("leaveGroupCall", json!([call_id])).await
+    }
+
+    /// Whether this person's camera, screen and microphone are on, for the others' tiles.
+    pub async fn group_state(&self, call_id: String, video: bool, screen: bool, muted: bool) -> Result<String, EngineError> {
+        self.group_action("groupState", json!([call_id, video, screen, muted])).await
+    }
+
+    /// Sends one offer or answer (`payload_json`: {kind, sdp}) to someone in a mesh call, sealed to their devices.
+    pub async fn group_signal(&self, call_id: String, to: String, payload_json: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let payload: Value = serde_json::from_str(&payload_json).map_err(|_| fail("calls.badSignal"))?;
+                let cipher = inner.e2e.seal_signal(&payload.to_string(), &to).await.map_err(|e| fail(&e.code))?;
+                let res = inner.api.call("groupSignal", json!([call_id, to, cipher])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Makes an event in a chat (lib/e2e/event.ts): its name, start (and end), place and details sealed in the message under a key
     /// of its own, which each answer is sealed with too.
     #[allow(clippy::too_many_arguments)]
@@ -1326,6 +1367,13 @@ impl Engine {
 
     pub fn device_id(&self) -> Option<String> {
         self.inner.store.get_str("kv", "deviceId")
+    }
+}
+
+impl Engine {
+    async fn group_action(&self, name: &'static str, args: Value) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.call(name, args).await.map(|v| v.to_string()).map_err(api_err) }).await.map_err(|_| fail("engine.stopped"))?
     }
 }
 
@@ -1980,6 +2028,22 @@ impl Inner {
             "call" => {
                 if let Some(event) = ev.get("event").cloned() {
                     self.call_event(event).await;
+                }
+            }
+            "group" => {
+                if let Some(mut event) = ev.get("event").cloned() {
+                    // A mesh call's offer or answer is sealed to this person's devices by the one who sent it: opened here.
+                    if s(&event, "kind") == "signal" {
+                        let from = s(&event, "from").to_string();
+                        let cipher = event.get("payload").map(|p| s(p, "cipher").to_string()).unwrap_or_default();
+                        let Some(text) = self.e2e.open_signal(&cipher, &from).await else { return };
+                        let Ok(payload) = serde_json::from_str::<Value>(&text) else { return };
+                        if !matches!(s(&payload, "kind"), "offer" | "answer") {
+                            return;
+                        }
+                        event["payload"] = payload;
+                    }
+                    self.notify(EngineEvent::Group { json: event.to_string() });
                 }
             }
             _ => {}

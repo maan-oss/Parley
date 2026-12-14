@@ -31,6 +31,10 @@ class MainActivity : ComponentActivity() {
             if (android.os.Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) }
             return
         }
+        intent?.getStringExtra("joinGroup")?.let { chatId ->
+            androidx.core.app.NotificationManagerCompat.from(this).cancel("group-call-$chatId", 1)
+            app.parley.android.calls.GroupCalls.joinWhenLive(chatId)
+        }
         val url = intent?.getStringExtra("url") ?: return
         val chat = url.removePrefix("/chats/").takeIf { url.startsWith("/chats/") && it.isNotEmpty() } ?: return
         ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat)

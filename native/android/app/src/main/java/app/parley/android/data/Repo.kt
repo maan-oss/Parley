@@ -71,6 +71,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             }
             is EngineEvent.Connection -> _online.value = event.online
             is EngineEvent.Call -> app.parley.android.calls.Calls.onEvent(event.json)
+            is EngineEvent.Group -> app.parley.android.calls.GroupCalls.onEvent(event.json)
             is EngineEvent.Upload -> {
                 val f = if (event.total > 0uL) (event.sent.toDouble() / event.total.toDouble()).toFloat() else 0f
                 uploads.value = if (f >= 1f) uploads.value - event.messageId else uploads.value + (event.messageId to f)

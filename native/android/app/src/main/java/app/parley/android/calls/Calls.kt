@@ -317,7 +317,7 @@ object Calls {
 
     // ----- WebRTC -----
 
-    private fun factory(): PeerConnectionFactory {
+    internal fun factory(): PeerConnectionFactory {
         factory?.let { return it }
         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(context).createInitializationOptions())
         val adm = JavaAudioDeviceModule.builder(context).setUseHardwareAcousticEchoCanceler(true).setUseHardwareNoiseSuppressor(true).createAudioDeviceModule()
@@ -427,7 +427,7 @@ object Calls {
         videoTrack?.setEnabled(false)
     }
 
-    private suspend fun iceServers(): List<PeerConnection.IceServer> {
+    internal suspend fun iceServers(): List<PeerConnection.IceServer> {
         val json = try { engine.iceServers() } catch (e: Exception) { "[]" }
         val out = ArrayList<PeerConnection.IceServer>()
         try {
@@ -550,7 +550,7 @@ object Calls {
 
     // ----- WebRTC's callbacks as suspending calls -----
 
-    private suspend fun PeerConnection.create(offer: Boolean, iceRestart: Boolean): SessionDescription? = suspendCancellableCoroutine { cont ->
+    internal suspend fun PeerConnection.create(offer: Boolean, iceRestart: Boolean): SessionDescription? = suspendCancellableCoroutine { cont ->
         val constraints = MediaConstraints().apply { if (iceRestart) mandatory.add(MediaConstraints.KeyValuePair("IceRestart", "true")) }
         val obs = object : SdpObserver {
             override fun onCreateSuccess(d: SessionDescription) { if (cont.isActive) cont.resume(d) }
@@ -561,7 +561,7 @@ object Calls {
         if (offer) createOffer(obs, constraints) else createAnswer(obs, constraints)
     }
 
-    private suspend fun PeerConnection.setLocal(d: SessionDescription): Boolean = suspendCancellableCoroutine { cont ->
+    internal suspend fun PeerConnection.setLocal(d: SessionDescription): Boolean = suspendCancellableCoroutine { cont ->
         setLocalDescription(object : SdpObserver {
             override fun onSetSuccess() { if (cont.isActive) cont.resume(true) }
             override fun onSetFailure(e: String?) { if (cont.isActive) cont.resume(false) }
@@ -570,7 +570,7 @@ object Calls {
         }, d)
     }
 
-    private suspend fun PeerConnection.setRemote(d: SessionDescription): Boolean = suspendCancellableCoroutine { cont ->
+    internal suspend fun PeerConnection.setRemote(d: SessionDescription): Boolean = suspendCancellableCoroutine { cont ->
         setRemoteDescription(object : SdpObserver {
             override fun onSetSuccess() { if (cont.isActive) cont.resume(true) }
             override fun onSetFailure(e: String?) { if (cont.isActive) cont.resume(false) }
