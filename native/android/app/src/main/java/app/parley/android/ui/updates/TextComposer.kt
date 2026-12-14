@@ -697,7 +697,7 @@ private fun QuickTimes(value: Long, now: Long, onPick: (Long) -> Unit) {
 
 /** schedule.tsx DateTimeCard: the day and the time, each a row with its pill. */
 @Composable
-private fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
+internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
     val c = P.colors
     val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().get(Calendar.YEAR)
     val day = android.icu.text.DateFormat.getInstanceForSkeleton(if (otherYear) "EEEdMMMy" else "EEEdMMM", Fmt.javaLocale).format(java.util.Date(value))

@@ -61,7 +61,8 @@ private fun SignedIn() {
     val open by repo.openRequest.collectAsStateWithLifecycle()
     androidx.compose.runtime.LaunchedEffect(open) {
         open?.let {
-            nav.push(Route.Thread(it))
+            val focus = it.substringAfter('#', "").ifEmpty { null }
+            nav.toThread(it.substringBefore('#'), focus)
             repo.openRequest.value = null
         }
     }

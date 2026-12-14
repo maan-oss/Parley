@@ -187,6 +187,23 @@ class ParleyMessaging : FirebaseMessagingService() {
             NotificationManagerCompat.from(this).cancel(fields.optString("tag"), 1)
             return
         }
+        // A reminder (scheduler.ts): its words and where it opens, sealed under the account's vault key by one of this
+        // person's devices. Opened here; the plain "Reminder" stays for one this phone can't open yet. It shows with the
+        // app open too, as nothing else in the app says it is due.
+        val sealed = fields.optString("sealed")
+        if (sealed.isNotEmpty()) {
+            val content = try {
+                kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(8_000) { ParleyApp.instance.repo.engine.openOwn(sealed) } }
+            } catch (e: Exception) { null }
+            val opened = try { content?.takeIf { it != "null" }?.let { JSONObject(it) } } catch (e: Exception) { null }
+            if (opened != null && opened.optInt("v") == 1) {
+                opened.optString("title").takeIf { it.isNotBlank() }?.let { fields.put("title", it) }
+                opened.optString("body").takeIf { it.isNotBlank() }?.let { fields.put("body", it) }
+                opened.optString("url").takeIf { it.startsWith("/") }?.let { fields.put("url", it) }
+            }
+            Alerts.show(this, fields)
+            return
+        }
         // With the app open, the chat itself shows the message (and rings for a call); an alert is only for when it's away.
         if (ParleyApp.instance.foreground) return
         val ring = fields.opt("ring")

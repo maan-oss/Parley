@@ -36,8 +36,9 @@ class MainActivity : ComponentActivity() {
             app.parley.android.calls.GroupCalls.joinWhenLive(chatId)
         }
         val url = intent?.getStringExtra("url") ?: return
+        // "/chats/<id>", or "/chats/<id>#m-<message>" (a reminder about a message): the chat, at that message.
         val chat = url.removePrefix("/chats/").takeIf { url.startsWith("/chats/") && it.isNotEmpty() } ?: return
-        ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat)
+        ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat.substringBefore('#')) + chat.substringAfter("#m-", "").let { if (it.isEmpty()) "" else "#$it" }
     }
 
     override fun onStart() {

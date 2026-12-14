@@ -81,6 +81,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             is EngineEvent.MeChanged -> {
                 _me.value = engine.me()
                 settings.value = readSettings()
+                loadReminders()
             }
             is EngineEvent.SignedOut -> {
                 _signedIn.value = false
@@ -99,6 +100,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             engine.start()
             _me.value = engine.me()
             _chats.value = engine.chats()
+            loadReminders()
             app.parley.android.push.Alerts.register(app.parley.android.ParleyApp.instance)
         } catch (e: EngineException) {
             if (e.code() == "session.signInAgain") _signedIn.value = false
@@ -295,6 +297,34 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                     language.value = Words.language
                 }
             }
+        }
+    }
+
+    /** reminder-store.ts: the person's reminders this device has opened ({id, at, content}), the newest of a message standing for it. */
+    val reminders = MutableStateFlow<List<org.json.JSONObject>>(emptyList())
+
+    fun loadReminders() {
+        scope.launch {
+            val raw = try { engine.reminders() } catch (e: Exception) { "[]" }
+            val arr = try { org.json.JSONArray(raw) } catch (e: Exception) { org.json.JSONArray() }
+            reminders.value = (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.filter { it.optJSONObject("content")?.optInt("v") == 1 }
+        }
+    }
+
+    /** The reminder set on one message, if any. */
+    fun reminderOf(messageId: String): org.json.JSONObject? = reminders.value.lastOrNull { it.optJSONObject("content")?.optString("messageId") == messageId }
+
+    /** reminders.tsx setReminder: null when set, or the failure's code ("chats.reminderLocked" when this device can't seal it yet). */
+    suspend fun setReminder(id: String, at: Long, content: org.json.JSONObject): String? = try {
+        engine.setReminder(id, at, content.toString())
+        loadReminders()
+        null
+    } catch (e: EngineException) { e.code() } catch (e: Exception) { "failed" }
+
+    fun unremind(id: String) {
+        scope.launch {
+            try { engine.act(org.json.JSONObject().put("type", "unremind").put("id", id).toString()) } catch (e: Exception) {}
+            loadReminders()
         }
     }
 

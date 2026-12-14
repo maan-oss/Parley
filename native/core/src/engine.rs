@@ -624,6 +624,8 @@ impl Engine {
             "muteUpdates" => {}
             // Connect (meet-setup.tsx): the languages, interests, area and who can find you, as each is picked.
             "meet" => {}
+            // A reminder taken off (reminders.tsx).
+            "unremind" => {}
             "chat" => {
                 // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
                 let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked", "wallpaper", "bubble", "tone", "vibrate", "mediaDownload"].contains(&k.as_str()))).unwrap_or(false);
@@ -653,6 +655,54 @@ impl Engine {
     pub async fn own_list(&self, key: String) -> String {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.own_list(&key).await.to_string() }).await.unwrap_or_else(|_| "[]".into())
+    }
+
+    /// The person's reminders (reminders.tsx), each opened with the account's vault key: [{id, at, content}], soonest first.
+    /// One this device can't open yet has a null content.
+    pub async fn reminders(&self) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let list = inner.copy.read().unwrap().singles.get("reminders").cloned().unwrap_or(json!([]));
+                let vault = inner.account_key(false).await;
+                let mut out = Vec::new();
+                for r in list.as_array().cloned().unwrap_or_default() {
+                    let content = vault.as_deref().and_then(|v| inner.own_open(v, s(&r, "cipher"))).unwrap_or(Value::Null);
+                    out.push(json!({ "id": s(&r, "id"), "at": i(&r, "at"), "content": content }));
+                }
+                Value::Array(out).to_string()
+            })
+            .await
+            .unwrap_or_else(|_| "[]".into())
+    }
+
+    /// Sets a reminder (reminders.tsx setReminder): its content sealed for this person's own devices, the time in the clear
+    /// for the server to send the alert at. Setting one with the same id moves it.
+    pub async fn set_reminder(&self, id: String, at: i64, content_json: String) -> Result<(), EngineError> {
+        let content: Value = serde_json::from_str(&content_json).map_err(|_| fail("failed"))?;
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let vault = inner.account_key(true).await.ok_or_else(|| fail("chats.reminderLocked"))?;
+                let cipher = secret::seal_with(&vault, &content).ok_or_else(|| fail("failed"))?;
+                let res = inner.api.commit(&json!({ "type": "remind", "reminder": { "id": id, "at": at, "cipher": cipher } }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Something sealed for this person's own devices (a reminder's alert), opened; "null" when it can't be.
+    pub async fn open_own(&self, cipher: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { inner.account_key(false).await.and_then(|v| inner.own_open(&v, &cipher)).unwrap_or(Value::Null).to_string() })
+            .await
+            .unwrap_or_else(|_| "null".into())
     }
 
     /// Saves the person's folders or labels, each name sealed for their own devices before it goes (lib/e2e/own.ts sealName).
@@ -935,7 +985,35 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 62] = [
+        const ALLOWED: [&str; 88] = [
+            // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
+            "bumpAccept",
+            "bumpKnock",
+            "bumpListen",
+            "bumpRechannel",
+            "bumpReport",
+            "bumpStop",
+            "familyCode",
+            "cancelFamilyCode",
+            "confirmFamily",
+            "setFamilyRules",
+            "endFamily",
+            "familyAsks",
+            "decideFamilyAsk",
+            "checkFamilyCode",
+            "joinFamily",
+            "withdrawFamilyJoin",
+            "askToEndFamily",
+            "keepFamily",
+            "familyClock",
+            "myBusiness",
+            "setBusinessAccount",
+            "saveBusinessProfile",
+            "businessCatalogue",
+            "saveCatalogueItem",
+            "removeCatalogueItem",
+            "broadcastContacts",
+
             // A Parley code scanned (qr-code.tsx): who it is, and the chat with them.
             "contactCard",
             "openContactLink",
@@ -2314,6 +2392,7 @@ impl Inner {
         }
         let mut chats_changed = false;
         let mut me_changed = false;
+        let mut singles_changed = false;
         {
             let mut c = self.copy.write().unwrap();
             fn apply_list(list: &mut Vec<Value>, d: &Value) -> bool {
@@ -2397,6 +2476,9 @@ impl Inner {
                     if k == "me" {
                         c.me = c.singles.get("me").cloned();
                         me_changed = true;
+                    } else {
+                        // Reminders, folders, the meet profile and the rest: the screens that read them read them again.
+                        singles_changed = true;
                     }
                 }
             }
@@ -2444,7 +2526,7 @@ impl Inner {
         if chats_changed || me_changed || delta.get("users").is_some() {
             self.open_profiles().await;
         }
-        if me_changed {
+        if me_changed || singles_changed {
             self.notify(EngineEvent::MeChanged);
         }
         if chats_changed || !touched.is_empty() {

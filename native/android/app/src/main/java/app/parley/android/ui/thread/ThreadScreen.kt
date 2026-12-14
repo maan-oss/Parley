@@ -1559,6 +1559,8 @@ private fun messageItems(
     val forwardable = !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "pin") && chat?.kind != "announcement" || (chat?.kind == "announcement" && !m.viewOnce)
     if (forwardable && !m.waiting) add("forward", t("thread.msg.forward"), Lucide.forward, run = forward)
     if (!m.viewOnce) add("star", if (m.starred) t("thread.msg.unstar") else t("thread.msg.star"), Lucide.star) { repo.star(m.id, !m.starred) }
+    // Remind me about this message, sealed for this person's devices (reminders.tsx). An event has its own on its card.
+    if (m.kind != "event" && chat != null && !m.metaJson.contains("\"undecryptable\":true")) add("remind", reminderMenuLabel(m.id), Lucide.alarmClock) { remindSheet(m, chat) }
     if (!exited) add("pin", if (pinned) t("thread.msg.unpin") else t("thread.msg.pin"), Lucide.pin, run = pin)
     add("select", t("thread.msg.select"), Lucide.listChecks, run = select)
     val editable = m.kind == "text" || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
