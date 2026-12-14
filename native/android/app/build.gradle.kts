@@ -12,6 +12,11 @@ repositories {
     mavenCentral()
 }
 
+// The Play build (-Pplay -PplayVersionCode=N): this app as Parley on Google Play (app.parley.messenger, after the web-view
+// app's last version code), signed with the upload key named by PARLEY_KEYSTORE, PARLEY_KEY_ALIAS, PARLEY_KEYSTORE_PASSWORD
+// and PARLEY_KEY_PASSWORD. Without it, the side-loaded beta beside it.
+val play = project.hasProperty("play")
+
 android {
     namespace = "app.parley.android"
     compileSdk {
@@ -19,14 +24,24 @@ android {
     }
 
     defaultConfig {
-        // Beside the Play Store app (app.parley.messenger), not over it.
-        applicationId = "app.parley.messenger.beta"
+        // The beta sits beside the Play Store app (app.parley.messenger), not over it; the Play build is that app.
+        applicationId = if (play) "app.parley.messenger" else "app.parley.messenger.beta"
         minSdk = 26
         targetSdk = 37
-        versionCode = 12
-        versionName = "0.12.0"
+        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 12
+        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.12.0"
+        resValue("string", "app_name", if (play) "Parley" else "Parley Native")
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SERVER", "\"" + (project.findProperty("parleyServer") ?: "https://parleymessenger.com") + "\"")
+    }
+
+    signingConfigs {
+        if (play) create("upload") {
+            storeFile = file(System.getenv("PARLEY_KEYSTORE") ?: error("PARLEY_KEYSTORE is not set"))
+            storePassword = System.getenv("PARLEY_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("PARLEY_KEY_ALIAS") ?: "parley-upload"
+            keyPassword = System.getenv("PARLEY_KEY_PASSWORD")
+        }
     }
 
     buildTypes {
@@ -34,8 +49,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signed with the debug key for side-loading; Play builds get the upload key.
-            signingConfig = signingConfigs.getByName("debug")
+            // Signed with the debug key for side-loading; the Play build with the upload key.
+            signingConfig = signingConfigs.getByName(if (play) "upload" else "debug")
         }
     }
     compileOptions {
@@ -45,6 +60,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true

@@ -11,6 +11,9 @@ TC=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 export CC_aarch64_linux_android=$TC/aarch64-linux-android26-clang AR_aarch64_linux_android=$TC/llvm-ar CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$TC/aarch64-linux-android26-clang
 export CC_armv7_linux_androideabi=$TC/armv7a-linux-androideabi26-clang AR_armv7_linux_androideabi=$TC/llvm-ar CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=$TC/armv7a-linux-androideabi26-clang
 export CC_x86_64_linux_android=$TC/x86_64-linux-android26-clang AR_x86_64_linux_android=$TC/llvm-ar CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$TC/x86_64-linux-android26-clang
+# 64-bit libraries are laid out for 16 KB memory pages, as Google Play requires of apps targeting Android 15 and later.
+export CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+export CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
 TARGETS=${TARGETS:-"aarch64-linux-android armv7-linux-androideabi"}
 cd ../core
 for t in $TARGETS; do
