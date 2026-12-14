@@ -54,7 +54,9 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
     val chats by repo.chats.collectAsStateWithLifecycle()
     var query by remember { mutableStateOf("") }
     val picked = remember { mutableStateListOf<String>() }
-    val many = remember(messageId) { try { org.json.JSONObject(repo.engine.messageMeta(messageId)).optInt("forwards") >= 4 } catch (e: Exception) { false } }
+    // One message, or several picked in the chat (their ids joined with commas, oldest first).
+    val ids = remember(messageId) { messageId.split(",").filter { it.isNotBlank() } }
+    val many = remember(messageId) { ids.any { id -> try { org.json.JSONObject(repo.engine.messageMeta(id)).optInt("forwards") >= 4 } catch (e: Exception) { false } } }
     val limit = if (many) 1 else 5
     val shown = chats.filter { !it.archived || query.isNotBlank() }.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
@@ -88,7 +90,7 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
                 Spacer(Modifier.width(10.dp))
                 Box(
                     Modifier.size(48.dp).clip(CircleShape).background(P.colors.foreground).press(haptic = true) {
-                        val ok = try { repo.engine.forward(messageId, picked.toList()) > 0u } catch (e: Exception) { false }
+                        val ok = ids.map { id -> try { repo.engine.forward(id, picked.toList()) > 0u } catch (e: Exception) { false } }.all { it }
                         if (ok) { Toasts.show(if (picked.size == 1) "Forwarded" else "Forwarded to ${picked.size} chats"); nav.pop() }
                         else Toasts.show("That message couldn't be forwarded.")
                     },

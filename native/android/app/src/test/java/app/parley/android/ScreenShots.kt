@@ -632,9 +632,23 @@ class ScreenShots {
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { longClick() }
-        compose.onNodeWithText("Info").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("Message info").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        if (compose.onAllNodesWithText("Message info").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
+        compose.onNodeWithText("Message info").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Read", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("38-message-info")
+        // Select (thread.tsx pick): from a message's menu, then a tap on another; the bar at the foot acts on both.
+        androidx.test.espresso.Espresso.pressBack()
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { longClick() }
+        compose.waitForIdle()
+        compose.onNodeWithText("More").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Select").performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Did you get the tickets?", substring = true).onLast().performClick()
+        compose.waitForIdle()
+        shot("38b-select")
     }
 
     @Test
