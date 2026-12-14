@@ -3,6 +3,7 @@ import * as profile from "@/app/profile-actions";
 import * as channel from "@/app/channel-actions";
 import * as family from "@/app/family-actions";
 import * as business from "@/app/business-actions";
+import * as feedback from "@/components/parley/feedback";
 import { fromOwnPage } from "@/lib/server/uploads";
 
 // The native apps' way in to the same functions the website calls as server actions (app/actions.ts and its siblings). A server
@@ -14,7 +15,7 @@ const MAX_BODY = 13 * 1024 * 1024;
 
 type Fn = (...args: unknown[]) => Promise<unknown>;
 const FUNCTIONS = new Map<string, Fn>();
-for (const mod of [account, profile, channel, family, business] as Record<string, unknown>[]) {
+for (const mod of [account, profile, channel, family, business, feedback] as Record<string, unknown>[]) {
   for (const [name, value] of Object.entries(mod)) {
     if (typeof value === "function" && !FUNCTIONS.has(name)) FUNCTIONS.set(name, value as Fn);
   }

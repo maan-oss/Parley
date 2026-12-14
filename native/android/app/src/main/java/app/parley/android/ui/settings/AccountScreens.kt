@@ -305,6 +305,8 @@ fun PrivacyScreen(nav: Navigator) {
             ToggleRow("Typing indicator", "Show others when you're typing, and see when they are.", s.optBoolean("typingIndicator", true), last = true) { repo.changeSettings(JSONObject().put("typingIndicator", it)) }
         }
         Group {
+            val blocked = remember(s) { repo.engine.blocked().size }
+            SettingRow(Lucide.ban, "Blocked", if (blocked == 0) "None" else if (blocked == 1) "1 person" else "$blocked people") { nav.push(Route.Blocked) }
             SettingRow(Lucide.shieldCheck, "Encryption", "End-to-end, post-quantum", last = true) { nav.push(Route.Info("Encryption", ENCRYPTION_TEXT)) }
         }
     }

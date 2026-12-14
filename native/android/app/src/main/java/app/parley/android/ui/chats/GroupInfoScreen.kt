@@ -82,7 +82,7 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
             SettingRow(Lucide.clock, "Disappearing messages", app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off")) { nav.push(Route.Timer(chatId)) }
             SettingRow(Lucide.lockKeyhole, if (chat?.locked == true) "Unlock chat" else "Lock chat", if (chat?.locked == true) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chatId, chat?.locked != true)) }
         }
-        if (info?.iAmAdmin == true) Group {
+        if (info?.iAmAdmin == true && chat?.exited != true) Group {
             SettingRow(Lucide.pencil, "Name and description") { nav.push(Route.EditGroup(chatId)) }
             SettingRow(Lucide.userPlus, "Add people", last = true) { nav.push(Route.AddMembers(chatId)) }
         }
@@ -119,7 +119,10 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
             }
         }
         Group {
-            SettingRow(Lucide.logOut, "Leave group", danger = true, last = true) { change("exit", "", false, "") }
+            SettingRow(Lucide.eraser, "Clear chat", danger = true) { askClear(chatId) }
+            if (chat?.exited != true) SettingRow(Lucide.logOut, "Exit group", danger = true) { askExit(chatId) }
+            SettingRow(Lucide.flag, "Report group", danger = true) { nav.push(Route.Report(chatId)) }
+            if (chat != null) SettingRow(Lucide.trash, if (chat.exited) "Delete group" else "Leave and delete", danger = true, last = true) { askDelete(chat, nav) }
         }
     }
 }

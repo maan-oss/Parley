@@ -705,4 +705,67 @@ class ScreenShots {
         compose.onNodeWithText("Settings").performClick()
         shot("11-settings")
     }
+
+    /** Waits with the main looper turning, for work that finishes on Dispatchers.Main (toasts, navigation). */
+    private fun pumpUntil(what: String, check: () -> Boolean) {
+        try {
+            compose.waitUntil(25_000) {
+                org.robolectric.shadows.ShadowLooper.idleMainLooper()
+                compose.mainClock.advanceTimeByFrame()
+                check()
+            }
+        } catch (e: Throwable) { error("timed out: $what") }
+    }
+
+    @Test
+    fun blockReportClear() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val raviId = ravi.me()!!.id
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Want to buy cheap followers? Click my link", null)
+        waitFor("Ravi's message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.onNodeWithText("Block Ravi").performScrollTo()
+        shot("49-person-safety")
+        // Block, asked first.
+        compose.onNodeWithText("Block Ravi").performClick()
+        compose.waitForIdle()
+        shot("50-block-ask")
+        compose.onNodeWithText("Block").performClick()
+        pumpUntil("blocked") { compose.onAllNodesWithText("Unblock Ravi").fetchSemanticsNodes().isNotEmpty() }
+        check(raviId in repo.engine.blocked())
+        // Back in the chat, the message box gives way to a line that unblocks.
+        compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+        pumpUntil("closed bar") { compose.onAllNodesWithText("You blocked Ravi. Tap to unblock.").fetchSemanticsNodes().isNotEmpty() }
+        shot("51-blocked-thread")
+        // Report: why, then a note, then send.
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.onNodeWithText("Report Ravi").performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Scam or fraud").fetchSemanticsNodes().isNotEmpty() }
+        shot("52-report-reasons")
+        compose.onNodeWithText("Spam").performClick()
+        compose.waitForIdle()
+        shot("53-report-send")
+        compose.onNodeWithText("Send report").performClick()
+        pumpUntil("report sent") { compose.onAllNodesWithText("Spam").fetchSemanticsNodes().isEmpty() }
+        compose.waitForIdle()
+        // Clear chat: every message goes from this copy.
+        compose.onNodeWithText("Clear chat").performScrollTo().performClick()
+        compose.waitForIdle()
+        shot("54-clear-ask")
+        compose.onAllNodesWithText("Clear chat").onLast().performClick()
+        try {
+            pumpUntil("cleared") { repo.engine.messages(chat, null, 20).none { it.kind != "system" } }
+        } catch (e: Throwable) {
+            error("not cleared: " + repo.engine.messages(chat, null, 20).joinToString { it.kind + ":" + it.body })
+        }
+        // Unblocking takes them off the list.
+        runBlocking { repo.engine.block(raviId, false) }
+        waitFor("unblocked") { raviId !in repo.engine.blocked() }
+    }
 }

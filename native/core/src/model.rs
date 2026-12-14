@@ -37,6 +37,10 @@ pub struct ChatRow {
     pub draft: String,
     /// This person's disappearing-messages timer for the chat: "off", "24h", "7d" or "90d".
     pub disappearing: String,
+    /// This person has left the group (or was removed): it stays in the list, read-only, until deleted.
+    pub exited: bool,
+    /// The other person in a one-to-one chat is blocked by this person.
+    pub blocked: bool,
 }
 
 /// The newest message of a chat, as the chat list shows it.

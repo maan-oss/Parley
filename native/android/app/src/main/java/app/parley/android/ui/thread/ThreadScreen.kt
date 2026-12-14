@@ -250,7 +250,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 if (foundAt < found.lastIndex) { foundAt += 1; jumpTo(found[foundAt].id) }
             }, onNewer = {
                 if (foundAt > 0) { foundAt -= 1; jumpTo(found[foundAt].id) }
-            }) else Composer(
+            }) else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Composer(
                 chatId = chatId,
                 replyTo = replyTo,
                 onCancelReply = { replyTo = null },

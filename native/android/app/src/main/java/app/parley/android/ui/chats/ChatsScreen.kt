@@ -125,6 +125,7 @@ fun ChatsScreen(nav: Navigator) {
                 app.parley.android.ui.components.SheetAction(if (chat.muted) "Unmute" else "Mute", Lucide.bellOff) { repo.engine.setChat(chat.id, null, null, !chat.muted) },
                 if (chat.unread > 0) app.parley.android.ui.components.SheetAction("Mark as read", Lucide.checkCheck) { repo.read(chat.id) } else null,
                 app.parley.android.ui.components.SheetAction(if (chat.archived) "Unarchive" else "Archive", Lucide.archive) { repo.engine.setChat(chat.id, null, !chat.archived, null) },
+                app.parley.android.ui.components.SheetAction(if (chat.kind == "direct" || chat.exited) "Delete chat" else "Leave and delete", Lucide.trash, danger = true) { askDelete(chat, nav) },
             ),
         ) {
             held = null

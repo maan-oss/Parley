@@ -180,6 +180,16 @@ fun PersonScreen(nav: Navigator, userId: String) {
                     Txt("Compare these numbers with ${person?.name?.substringBefore(' ') ?: "them"} in person. If they match, your chat is sealed between your devices and theirs.", P.type.footnote, color = P.colors.mutedForeground)
                 }
             }
+            if (person != null && !person.isMe) {
+                val first = person.name.substringBefore(' ').ifEmpty { person.name }
+                val blocked = chat?.blocked ?: (userId in remember(chats) { repo.engine.blocked() })
+                Group {
+                    if (chat != null) SettingRow(Lucide.eraser, "Clear chat", danger = true) { app.parley.android.ui.chats.askClear(chat.id) }
+                    SettingRow(Lucide.ban, if (blocked) "Unblock $first" else "Block $first", danger = !blocked) { app.parley.android.ui.chats.askBlock(userId, person.name, !blocked) }
+                    if (chat != null) SettingRow(Lucide.flag, "Report $first", danger = true) { nav.push(Route.Report(chat.id)) }
+                    if (chat != null) SettingRow(Lucide.trash, "Delete chat", danger = true, last = true) { app.parley.android.ui.chats.askDelete(chat, nav) }
+                }
+            }
         }
     }
 }

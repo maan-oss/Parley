@@ -285,7 +285,7 @@ fun RowSpaced(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 class SheetAction(val label: String, val icon: LineIcon, val danger: Boolean = false, val onClick: () -> Unit)
 
 @Composable
-fun ActionSheet(title: String?, actions: List<SheetAction>, onDismiss: () -> Unit) {
+fun ActionSheet(title: String?, actions: List<SheetAction>, message: String? = null, onDismiss: () -> Unit) {
     val c = P.colors
     val rise = remember { androidx.compose.animation.core.Animatable(0f) }
     var leaving by remember { mutableStateOf(false) }
@@ -317,7 +317,15 @@ fun ActionSheet(title: String?, actions: List<SheetAction>, onDismiss: () -> Uni
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
         ) {
             androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.card)) {
-                if (title != null) {
+                if (title != null && message != null) {
+                    // A question with what it means under it, as iOS asks before something that can't be taken back.
+                    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Txt(title, P.type.subhead, color = c.foreground, align = TextAlign.Center, weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                        Spacer(Modifier.height(4.dp))
+                        Txt(message, P.type.footnote, color = c.mutedForeground, align = TextAlign.Center)
+                    }
+                    Divider()
+                } else if (title != null) {
                     Txt(title, P.type.footnote, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(14.dp), maxLines = 1)
                     Divider()
                 }

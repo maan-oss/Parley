@@ -72,6 +72,8 @@ private fun SignedIn() {
             is Route.ChannelComments -> app.parley.android.ui.updates.ChannelCommentsScreen(nav, route.postId)
             is Route.Gifs -> app.parley.android.ui.thread.GifPickerScreen(nav, route.chatId, route.replyTo)
             is Route.LockChat -> app.parley.android.ui.chats.LockChatScreen(nav, route.chatId, route.lock)
+            is Route.Report -> app.parley.android.ui.chats.ReportScreen(nav, route.chatId)
+            Route.Blocked -> app.parley.android.ui.chats.BlockedScreen(nav)
             is Route.MessageInfo -> app.parley.android.ui.thread.MessageInfoScreen(nav, route.chatId, route.messageId)
             is Route.Timer -> app.parley.android.ui.settings.TimerScreen(nav, route.chatId)
             Route.NewChat -> NewChatScreen(nav)

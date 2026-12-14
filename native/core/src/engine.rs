@@ -663,7 +663,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 28] = [
+        const ALLOWED: [&str; 29] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -694,6 +694,8 @@ impl Engine {
             "deleteChannelPost",
             "editChannelPost",
             "reportChannelAction",
+            // Why a chat was reported (components/parley/feedback.tsx); the report itself is the "report" op (chat_op).
+            "sendReportReason",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));
@@ -3111,10 +3113,10 @@ impl Inner {
         let copy = self.copy.read().unwrap();
         let me = copy.me_id();
         let last = self.store.last_messages();
+        let blocked: Vec<&str> = copy.singles.get("blocked").and_then(|b| b.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
         let mut rows: Vec<ChatRow> = copy
             .chats
             .iter()
-            .filter(|c| !b(c, "exited") || true)
             .map(|c| {
                 let id = s(c, "id").to_string();
                 let kind = s(c, "kind").to_string();
@@ -3164,6 +3166,7 @@ impl Inner {
                     None => false,
                 };
                 let last_at = i(c, "lastAt").max(preview.as_ref().map(|p| p.at).unwrap_or(0));
+                let is_blocked = other.as_deref().map(|o| o != me && blocked.contains(&o)).unwrap_or(false);
                 ChatRow {
                     hue: i(c, "hue") as i32,
                     member_ids: members,
@@ -3178,6 +3181,8 @@ impl Inner {
                     preview,
                     draft: String::new(),
                     disappearing: { let t = s(c, "disappearing"); if t.is_empty() { "off".to_string() } else { t.to_string() } },
+                    exited: b(c, "exited"),
+                    blocked: is_blocked,
                     id,
                     kind,
                     name,
