@@ -64,7 +64,7 @@ private val COLOURS = mapOf(
 
 internal fun statusColour(bg: String): Color = Color(COLOURS[bg] ?: 0xFF1E2B47)
 
-private fun wash(bg: String): Brush {
+internal fun wash(bg: String): Brush {
     val base = statusColour(bg)
     val light = Color(base.red + (1 - base.red) * 0.04f, base.green + (1 - base.green) * 0.04f, base.blue + (1 - base.blue) * 0.04f)
     val deep = Color(base.red * 0.86f, base.green * 0.86f, base.blue * 0.86f)

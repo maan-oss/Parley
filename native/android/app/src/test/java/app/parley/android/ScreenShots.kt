@@ -280,6 +280,20 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(1500)
         compose.onRoot().captureRoboImage("$shots/16-status-photo.png")
         compose.mainClock.autoAdvance = true
+        // Back on the list: Ana's row held shows Mute updates and Message Ana; muted, her row goes under Muted updates.
+        compose.waitForIdle()
+        if (compose.onAllNodesWithText("Viewed updates").fetchSemanticsNodes().isEmpty()) androidx.test.espresso.Espresso.pressBack()
+        waitFor("the list again") { compose.onAllNodesWithText("Viewed updates").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Ana Silva").onFirst().performTouchInput { longClick() }
+        compose.waitForIdle()
+        shot("14b-updates-hold")
+        compose.onNodeWithText("Mute updates").performClick()
+        waitFor("Ana muted") { compose.onAllNodesWithText("Muted updates").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Muted updates").performClick()
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1500)
+        compose.waitForIdle()
+        shot("14c-updates-muted")
     }
 
     @Test

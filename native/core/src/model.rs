@@ -169,6 +169,10 @@ pub struct StatusPerson {
     pub unseen: i32,
     pub latest_at: i64,
     pub mine: bool,
+    /// One mark per update, oldest first: "1" seen, "0" not yet (the ring's pieces).
+    pub pieces: String,
+    /// The newest update went to close friends only (its ring is green).
+    pub close: bool,
 }
 
 /// One status update, opened for the viewer.

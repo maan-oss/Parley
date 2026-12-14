@@ -620,6 +620,8 @@ impl Engine {
             // A chat's info (info.tsx): advanced chat privacy, join approval, a group's rules, a contact taken off or put back,
             // and a member's tag (sealed here first, member_tag_cipher).
             "chatPrivacy" | "joinApproval" | "groupPermissions" | "slowMode" | "removeContact" | "memberTag" | "chatTone" => {}
+            // Updates (updates.tsx): someone's updates muted or not.
+            "muteUpdates" => {}
             "chat" => {
                 // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
                 let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked", "wallpaper", "bubble", "tone", "vibrate", "mediaDownload"].contains(&k.as_str()))).unwrap_or(false);
@@ -2009,24 +2011,34 @@ impl Engine {
         let copy = self.inner.copy.read().unwrap();
         let me = copy.me_id();
         let mut by: Vec<StatusPerson> = Vec::new();
-        for st in &copy.statuses {
+        // Oldest first, so each person's pieces go round from the top in the order their updates were shared (StoryRing).
+        let mut list: Vec<&Value> = copy.statuses.iter().collect();
+        list.sort_by_key(|st| i(st, "createdAt"));
+        for st in list {
             let uid = s(st, "userId").to_string();
             let at = i(st, "createdAt");
-            let unseen = !b(st, "viewed") && uid != me;
+            let viewed = b(st, "viewed") || uid == me;
+            let close = s(st, "audience") == "close";
             if let Some(p) = by.iter_mut().find(|p| p.user_id == uid) {
                 p.count += 1;
-                p.unseen += unseen as i32;
-                p.latest_at = p.latest_at.max(at);
+                p.unseen += (!viewed) as i32;
+                p.pieces.push(if viewed { '1' } else { '0' });
+                if at >= p.latest_at {
+                    p.latest_at = at;
+                    p.close = close;
+                }
             } else {
-                let u = copy.user(&uid);
+                let person = copy.user(&uid).map(|u| self.inner.person_of(u, &copy));
                 by.push(StatusPerson {
-                    name: u.map(|u| s(u, "name").to_string()).unwrap_or_default(),
-                    hue: u.map(|u| i(u, "hue") as i32).unwrap_or(0),
-                    photo: u.map(|u| s(u, "photo").to_string()).unwrap_or_default(),
+                    name: person.as_ref().map(|p| p.name.clone()).unwrap_or_default(),
+                    hue: person.as_ref().map(|p| p.hue).unwrap_or(0),
+                    photo: person.as_ref().map(|p| p.photo.clone()).unwrap_or_default(),
                     count: 1,
-                    unseen: unseen as i32,
+                    unseen: (!viewed) as i32,
                     latest_at: at,
                     mine: uid == me,
+                    pieces: if viewed { "1".into() } else { "0".into() },
+                    close,
                     user_id: uid,
                 });
             }
