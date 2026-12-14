@@ -196,6 +196,10 @@ pub struct StatusView {
     /// Sealed, and this device has no key for it yet.
     pub waiting: bool,
     pub duration_ms: i64,
+    /// The update's sealed meta as JSON (font, ink, decor, words, sticker...), as the website reads it.
+    pub meta: String,
+    /// "close" for close friends, "group" or "channel" for one of those; empty for the status privacy.
+    pub audience: String,
 }
 
 #[derive(uniffi::Enum, Clone, Debug)]

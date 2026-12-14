@@ -384,6 +384,13 @@ private fun pickVisibility(title: String, key: String, s: JSONObject) {
 }
 
 /** status-privacy.tsx: who sees your updates, in a few words ("My contacts", "Hidden from Cy", "Shared with 3 people"). */
+/** A few people in words: one or two by first name ("Ana and Cy"), more as a count. */
+internal fun peopleWords(list: List<String>): String {
+    val repo = ParleyApp.instance.repo
+    val names = list.mapNotNull { repo.person(it)?.name?.substringBefore(' ') }
+    return if (list.size in 1..2 && names.size == list.size) app.parley.android.ui.chats.nameList(names) else t("status.privacy.people", "count" to list.size)
+}
+
 private fun statusAudienceLabel(s: JSONObject): String {
     val repo = ParleyApp.instance.repo
     fun ids(k: String) = s.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
@@ -399,7 +406,7 @@ private fun statusAudienceLabel(s: JSONObject): String {
 }
 
 /** status-privacy.tsx: My contacts, My contacts except…, or Only share with…, the last two with the people picked. */
-private fun pickStatusAudience(s: JSONObject) {
+internal fun pickStatusAudience(s: JSONObject) {
     val repo = ParleyApp.instance.repo
     fun ids(k: String) = s.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
     app.parley.android.ui.components.Sheets.show(t("status.privacy.title")) { close ->

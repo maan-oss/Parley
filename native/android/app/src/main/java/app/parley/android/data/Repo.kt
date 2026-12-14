@@ -337,6 +337,18 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         }
     }
 
+    /**
+     * Shares (or books, with "\$at" in the meta) an update with its look in `meta` (font, ink, decor, mentions) and who it goes
+     * to ("\$audience", "\$scope"). Null once it's gone; otherwise what went wrong, as the website's failure.
+     */
+    suspend fun postStatusMeta(kind: String, text: String, bg: String, meta: org.json.JSONObject): org.json.JSONObject? = try {
+        engine.postStatus(kind, text, bg, ByteArray(0), "", meta.toString())
+        null
+    } catch (e: EngineException) {
+        val code = (e as? EngineException.Failed)?.code ?: e.message.orEmpty()
+        org.json.JSONObject().put("code", if (code == "network" || code.isBlank()) "network" else code)
+    }
+
     /** Shares a text update. False when it couldn't go (no connection, or the server said no). */
     suspend fun postStatus(kind: String, text: String, bg: String): Boolean = try {
         engine.postStatus(kind, text, bg, ByteArray(0), "", "{}")
@@ -346,8 +358,9 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     /** Shares a photo as an update, sized for a full screen. */
-    suspend fun postPhotoStatus(p: Photos.Prepared, caption: String): Boolean = withContext(Dispatchers.Default) {
+    suspend fun postPhotoStatus(p: Photos.Prepared, caption: String, share: org.json.JSONObject? = null): Boolean = withContext(Dispatchers.Default) {
         val meta = org.json.JSONObject().put("w", p.width).put("h", p.height).put("thumb", p.thumb)
+        share?.keys()?.forEach { meta.put(it, share.get(it)) }
         if (caption.isNotEmpty()) meta.put("caption", caption)
         try {
             engine.postStatus("photo", "", "", p.bytes, p.mime, meta.toString())
@@ -358,13 +371,14 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     /** Shares a video update: made smaller on the phone to fit (a minute, 16 MB), then sealed with its still frame. */
-    suspend fun postVideoStatus(context: android.content.Context, uri: android.net.Uri, caption: String): String? {
+    suspend fun postVideoStatus(context: android.content.Context, uri: android.net.Uri, caption: String, share: org.json.JSONObject? = null): String? {
         val v = Videos.prepare(context, uri, Videos.STATUS_BITRATE) ?: return "This video couldn't be made ready."
         return withContext(Dispatchers.IO) {
             try {
                 if (v.file.length() > 16L * 1024 * 1024) return@withContext "This clip is too big for an update. Try a shorter one."
                 val meta = org.json.JSONObject().put("w", v.width).put("h", v.height).put("duration", Math.round(v.durationS * 10) / 10.0).put("thumb", v.thumb)
                 if (caption.isNotEmpty()) meta.put("caption", caption)
+                share?.keys()?.forEach { meta.put(it, share.get(it)) }
                 engine.postVideoStatus(v.file.absolutePath, v.poster ?: ByteArray(0), if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg", meta.toString())
                 null
             } catch (e: EngineException) {

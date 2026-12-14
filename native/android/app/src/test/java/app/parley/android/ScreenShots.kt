@@ -47,6 +47,12 @@ class ScreenShots {
     @get:Rule val compose = createComposeRule()
 
     private val shots = System.getProperty("parley.shots") ?: "build/shots"
+
+    /** Each test starts on Chats: the tab is kept app-wide (so it survives pushed pages), and so from one test to the next. */
+    @org.junit.Before
+    fun onChats() {
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
+    }
     private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
 
     private fun shot(name: String) {
@@ -740,12 +746,21 @@ class ScreenShots {
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Updates").performClick()
-        compose.onNodeWithContentDescription("Write an update").performClick()
+        compose.onNodeWithContentDescription("Add to my updates").performClick()
+        compose.waitForIdle()
         shot("17-compose-empty")
-        compose.onNodeWithContentDescription("Colour").performClick()
-        compose.onNodeWithContentDescription("Colour").performClick()
-        compose.onNodeWithText("Type an update").performClick()
+        compose.onNodeWithContentDescription("Backgrounds").performClick()
+        compose.waitForIdle()
         shot("18-compose-colour")
+        compose.onNodeWithText("Done").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Update text").performTextInput("Sunrise swim done. The water was perfect")
+        compose.onNodeWithContentDescription("Font: Clean").performClick()
+        compose.waitForIdle()
+        shot("18b-compose-words")
+        compose.onNodeWithContentDescription("Who can see this", substring = true).performClick()
+        compose.waitForIdle()
+        shot("18c-compose-who")
     }
 
     @Test

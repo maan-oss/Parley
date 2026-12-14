@@ -933,7 +933,11 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 49] = [
+        const ALLOWED: [&str; 52] = [
+            // Updates: the channels one may post an update to, and the updates booked for later (status-schedule.tsx).
+            "postingChannels",
+            "listScheduledStatuses",
+            "cancelScheduledStatusUpdate",
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -3276,6 +3280,15 @@ impl Inner {
         if !meta.is_object() {
             meta = json!({});
         }
+        // Who it goes to and when (status-composer.tsx useShareStatus): "$audience" close, group or channel (with "$scope"),
+        // and "$at" to book it for later (status-schedule.tsx bookStatus). Taken out here: they are not the update's content.
+        let obj = meta.as_object_mut().unwrap();
+        let audience = obj.remove("$audience").and_then(|v| v.as_str().map(str::to_string)).unwrap_or_default();
+        let scope = obj.remove("$scope").and_then(|v| v.as_str().map(str::to_string)).filter(|v| !v.is_empty());
+        let at = obj.remove("$at").and_then(|v| v.as_i64()).filter(|v| *v > 0);
+        let close = audience == "close";
+        let scoped = if audience == "group" || audience == "channel" { scope.clone() } else { None };
+        let circle = if close { "close".to_string() } else if let Some(sc) = &scoped { format!("{audience}:{sc}") } else { "rule".to_string() };
         let mut media = Map::new();
         let mut wire_meta = Map::new();
         let mut body = text.to_string();
@@ -3307,7 +3320,7 @@ impl Inner {
         let key = secret::new_key();
         let content = json!({ "body": body, "bg": bg, "meta": meta, "media": Value::Object(media) });
         let cipher = secret::seal_with(&key, &content).ok_or("e2e.badEnvelope")?;
-        let res = self.api.call("statusAudienceDevices", json!(["rule"])).await.map_err(net)?;
+        let res = self.api.call("statusAudienceDevices", json!([circle])).await.map_err(net)?;
         if let Some(code) = failure_code(&res) {
             return Err(code);
         }
@@ -3321,7 +3334,17 @@ impl Inner {
         if !wire_meta.is_empty() {
             wire["meta"] = Value::Object(wire_meta);
         }
-        let res = self.api.commit(&json!({ "type": "addStatus", "status": wire }), &self.client_id).await.map_err(net)?;
+        if close {
+            wire["audience"] = json!("close");
+        }
+        if let Some(sc) = &scoped {
+            wire["audience"] = json!(audience);
+            wire["scope"] = json!(sc);
+        }
+        let res = match at {
+            Some(when) => self.api.call("scheduleStatusUpdate", json!([wire, when, []])).await.map_err(net)?,
+            None => self.api.commit(&json!({ "type": "addStatus", "status": wire }), &self.client_id).await.map_err(net)?,
+        };
         if let Some(code) = failure_code(&res) {
             self.e2e.forget_plain(&id);
             return Err(code);
@@ -3757,6 +3780,8 @@ impl Inner {
                 mine: user_id == me,
                 waiting: false,
                 duration_ms: 0,
+                meta: String::new(),
+                audience: s(&st, "audience").to_string(),
             };
             if st.get("cipher").is_none() {
                 // An update from before updates were sealed.
@@ -3790,6 +3815,8 @@ impl Inner {
                         view.poster = s(&meta, "poster").to_string();
                     }
                     view.duration_ms = (meta.get("duration").and_then(|d| d.as_f64()).unwrap_or(0.0) * 1000.0) as i64;
+                    // The rest of its look (the face, the words' colour, what's placed on it), as the website's meta.
+                    view.meta = meta.to_string();
                 }
                 None => view.waiting = true,
             }

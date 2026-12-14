@@ -55,22 +55,6 @@ import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.theme.P
 import uniffi.parley_core.StatusView
 
-/** The colours a text update can wear (lib/look.ts), each washed from a lighter top to a deeper foot. */
-private val COLOURS = mapOf(
-    "teal" to 0xFF0B7A70, "green" to 0xFF147D46, "blue" to 0xFF1D68D6, "indigo" to 0xFF4450D4, "violet" to 0xFF7445D9,
-    "magenta" to 0xFFB5288A, "rose" to 0xFFC2265F, "coral" to 0xFFC33D2C, "orange" to 0xFFB3520B, "amber" to 0xFFA06000,
-    "slate" to 0xFF4A5A6E, "midnight" to 0xFF1E2B47, "cream" to 0xFFF4EEE2,
-)
-
-internal fun statusColour(bg: String): Color = Color(COLOURS[bg] ?: 0xFF1E2B47)
-
-internal fun wash(bg: String): Brush {
-    val base = statusColour(bg)
-    val light = Color(base.red + (1 - base.red) * 0.04f, base.green + (1 - base.green) * 0.04f, base.blue + (1 - base.blue) * 0.04f)
-    val deep = Color(base.red * 0.86f, base.green * 0.86f, base.blue * 0.86f)
-    return Brush.verticalGradient(listOf(light, base, deep))
-}
-
 /** Someone's updates, one after another: tap the right to go on, the left to go back, hold to pause. */
 @Composable
 fun StatusViewer(nav: Navigator, userId: String) {
@@ -161,8 +145,12 @@ private fun StatusBody(s: StatusView, paused: Boolean) {
         s.waiting -> Box(Modifier.fillMaxSize().background(wash("midnight")), contentAlignment = Alignment.Center) {
             Txt("This update was shared before this phone joined your account, so it can't be opened here.", P.type.callout, color = Color.White, align = TextAlign.Center, modifier = Modifier.padding(40.dp))
         }
-        s.kind == "text" -> Box(Modifier.fillMaxSize().background(wash(s.bg)), contentAlignment = Alignment.Center) {
-            Txt(s.text, P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 38.sp), color = if (s.bg == "cream") Color(0xFF1F1D1A) else Color.White, align = TextAlign.Center, modifier = Modifier.padding(32.dp))
+        s.kind == "text" -> androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(wash(s.bg)), contentAlignment = Alignment.Center) {
+            // The words fitted to the card's text area and grown with it; what was put on the card where it was put.
+            val m = remember(s.meta) { runCatching { org.json.JSONObject(s.meta) }.getOrNull() }
+            val grow = maxWidth.value / 360f
+            StatusWords(s.text, s.bg, m?.optString("font"), m?.optString("ink")?.takeIf { it.startsWith("#") }, maxWidth, maxHeight, Modifier.padding(horizontal = (STATUS_TEXT_INSET * grow).dp))
+            DecorView(m?.optJSONArray("decor"), maxWidth.value, maxHeight.value)
         }
         s.kind == "video" -> StatusVideo(s, paused)
         else -> {

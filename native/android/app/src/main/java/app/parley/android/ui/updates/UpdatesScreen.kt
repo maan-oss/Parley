@@ -97,6 +97,9 @@ fun UpdatesScreen(nav: Navigator) {
         }
     }
     val pickPhoto = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+    // The composer's Photo and Video open these pickers (status-composer.tsx ModeBar).
+    UpdatesPick.photo = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    UpdatesPick.video = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) }
     var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     // updates.tsx: … (who sees your updates, a new channel) and, at the far end, the camera for a photo or video update.
     TitledList(
@@ -312,15 +315,19 @@ private fun androidx.compose.foundation.layout.BoxScope.UpdateThumb(s: uniffi.pa
     val repo = ParleyApp.instance.repo
     when (s.kind) {
         "text", "voice" -> Box(Modifier.matchParentSize().background(wash(s.bg)), contentAlignment = Alignment.Center) {
-            val ink = if (s.bg == "cream") Color(0xFF1D1B18) else Color.White
+            val ink = if (isLightStatus(s.bg)) Color(0xFF1D1B18) else Color.White
             if (s.kind == "voice") Icon(Lucide.mic, ink, size = 12.dp, stroke = 2f)
             else androidx.compose.foundation.layout.BoxWithConstraints(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
                 // status-bits.tsx MiniWords: the words laid out as on the 360-wide card, then shrunk to the thumb.
                 val k = maxWidth.value / 360f
+                val cardH = (360f * maxHeight.value / maxWidth.value).dp
                 Box(
                     Modifier.wrapContentSize(unbounded = true).requiredSize(360.dp, (360f * maxHeight.value / maxWidth.value).dp).graphicsLayer { scaleX = k; scaleY = k },
                     contentAlignment = Alignment.Center,
-                ) { Txt(s.text, P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 38.sp), color = ink, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(32.dp)) }
+                ) {
+                    val m = remember(s.meta) { runCatching { org.json.JSONObject(s.meta) }.getOrNull() }
+                    StatusWords(s.text, s.bg, m?.optString("font"), m?.optString("ink")?.takeIf { it.startsWith("#") }, 360.dp, cardH, Modifier.padding(horizontal = STATUS_TEXT_INSET.dp))
+                }
             }
         }
         else -> {

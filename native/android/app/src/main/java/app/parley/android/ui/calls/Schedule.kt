@@ -312,14 +312,14 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -
 }
 
 @Composable
-private fun Pill(text: String, onClick: () -> Unit) {
+internal fun Pill(text: String, onClick: () -> Unit) {
     val c = P.colors
     Box(Modifier.height(36.dp).clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.065f)).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
         Txt(text, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), weight = FontWeight.Medium, maxLines = 1)
     }
 }
 
-private fun withDay(value: Long, day: Long): Long {
+internal fun withDay(value: Long, day: Long): Long {
     val v = Calendar.getInstance().apply { timeInMillis = value }
     return Calendar.getInstance().apply { timeInMillis = day; set(Calendar.HOUR_OF_DAY, v.get(Calendar.HOUR_OF_DAY)); set(Calendar.MINUTE, v.get(Calendar.MINUTE)) }.timeInMillis
 }
