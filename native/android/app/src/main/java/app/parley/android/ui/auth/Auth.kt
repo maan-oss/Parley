@@ -1,5 +1,14 @@
 package app.parley.android.ui.auth
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import app.parley.android.ui.components.press
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.LogoMark
 import android.annotation.SuppressLint
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
@@ -65,7 +74,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-private enum class Step { Welcome, SignIn, SignUp }
+private enum class Step { Welcome, SignIn, SignUp, Recover }
 
 @Composable
 fun AuthFlow() {
@@ -80,35 +89,57 @@ fun AuthFlow() {
     ) { s ->
         when (s) {
             Step.Welcome -> Welcome(onSignIn = { step = Step.SignIn }, onCreate = { step = Step.SignUp })
-            Step.SignIn -> SignIn(onBack = { step = Step.Welcome })
+            Step.SignIn -> SignIn(onCreate = { step = Step.SignUp }, onForgot = { step = Step.Recover }, onBack = { step = Step.Welcome })
             Step.SignUp -> SignUp(onBack = { step = Step.Welcome })
+            Step.Recover -> Recover(onBack = { step = Step.SignIn })
         }
     }
 }
 
+/** Light status bar icons while a dark screen shows (the welcome), put back after. */
+@Composable
+private fun LightBars() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val dark = P.colors.dark
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        val window = (view.context as? android.app.Activity)?.window
+        val bars = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, view) }
+        bars?.isAppearanceLightStatusBars = false
+        bars?.isAppearanceLightNavigationBars = false
+        onDispose { bars?.isAppearanceLightStatusBars = !dark; bars?.isAppearanceLightNavigationBars = !dark }
+    }
+}
+
+// The website's welcome (components/parley/auth-screen.tsx): the warm near-black page whatever the theme, the mark and the
+// name in ivory, the line under them, and Create account as an ivory pill with Sign in under it.
+private val NIGHT = androidx.compose.ui.graphics.Color(0xFF141311)
+private val IVORY = androidx.compose.ui.graphics.Color(0xFFF2EDE3)
+
 @Composable
 private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
-    val c = P.colors
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(24.dp)) {
-        Spacer(Modifier.weight(1f))
-        Box(Modifier.size(96.dp).clip(RoundedCornerShape(26.dp)).align(Alignment.CenterHorizontally)) {
-            Image(painterResource(R.mipmap.ic_launcher_background), null, Modifier.fillMaxSize())
-            Image(painterResource(R.mipmap.ic_launcher_foreground), null, Modifier.fillMaxSize())
+    LightBars()
+    val rise = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) { rise.animateTo(1f, tween(700, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
+    Column(Modifier.fillMaxSize().background(NIGHT).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.weight(1.15f))
+        Column(
+            Modifier.graphicsLayer { alpha = rise.value; translationY = (1f - rise.value) * 24f * density },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            LogoMark(IVORY, 120.dp)
+            Spacer(Modifier.height(28.dp))
+            Txt("Parley", P.type.largeTitle.copy(fontSize = 52.sp, lineHeight = 52.sp, letterSpacing = (-1.82).sp), color = IVORY)
+            Spacer(Modifier.height(16.dp))
+            Txt("Messages, calls and updates, in one calm place.", P.type.body.copy(fontSize = 16.sp, lineHeight = 23.2.sp), color = IVORY.copy(alpha = 0.55f), align = TextAlign.Center, modifier = Modifier.width(273.dp))
         }
-        Spacer(Modifier.height(28.dp))
-        Txt("Parley", P.type.largeTitle.copy(fontSize = 44.sp, lineHeight = 50.sp), modifier = Modifier.align(Alignment.CenterHorizontally))
-        Spacer(Modifier.height(10.dp))
-        Txt(
-            "Talk to the people you care about. Every message and call is end-to-end encrypted.",
-            P.type.callout,
-            color = c.mutedForeground,
-            align = TextAlign.Center,
-            modifier = Modifier.align(Alignment.CenterHorizontally).padding(horizontal = 16.dp),
-        )
-        Spacer(Modifier.weight(1.2f))
-        PrimaryButton("Create account", Modifier.fillMaxWidth(), onClick = onCreate)
-        Spacer(Modifier.height(12.dp))
-        SecondaryButton("Sign in", Modifier.fillMaxWidth(), onClick = onSignIn)
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(IVORY),
+            contentAlignment = Alignment.Center,
+        ) { Txt("Create account", P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = NIGHT) }
+        Box(Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn), contentAlignment = Alignment.Center) {
+            Txt("Sign in", P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY.copy(alpha = 0.7f))
+        }
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -127,20 +158,63 @@ private val ERRORS = mapOf(
     "auth.tooYoung" to "You're too young for an account.",
     "auth.phoneRequired" to "Add your mobile number.",
     "auth.phoneInvalid" to "That number doesn't look right.",
+    "auth.recoveryWrong" to "That recovery code doesn't match this username.",
     "network" to "No connection. Check your internet and try again.",
 )
 
 private fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: "Something went wrong ($code). Try again."
 
+/**
+ * The website's field: an outline (ink at 22%) with its label inside, which rises to the top edge, smaller, once the field
+ * has words or is being typed in.
+ */
 @Composable
-private fun FormPage(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxSize().background(P.colors.background).statusBarsPadding().imePadding().navigationBarsPadding()) {
-        Row(Modifier.padding(start = 8.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircleButton(Lucide.chevronLeft, "Back", iconSize = 22.dp, onClick = onBack)
-            Spacer(Modifier.size(10.dp))
-            Txt(title, P.type.title)
+private fun FloatField(
+    value: String,
+    onChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    height: androidx.compose.ui.unit.Dp = 62.dp,
+    big: Boolean = false,
+    password: Boolean = false,
+    keyboard: KeyboardType = KeyboardType.Text,
+    ime: ImeAction = ImeAction.Next,
+    onDone: () -> Unit = {},
+) {
+    val c = P.colors
+    var focused by remember { mutableStateOf(false) }
+    var shown by remember { mutableStateOf(false) }
+    val up by androidx.compose.animation.core.animateFloatAsState(if (focused || value.isNotEmpty()) 1f else 0f, tween(180), label = "label")
+    val shape = RoundedCornerShape(if (big) 18.dp else 16.dp)
+    val labelSize = if (big) 20f else 16f
+    Box(
+        modifier.fillMaxWidth().height(height).clip(shape).background(c.field)
+            .border(if (focused) 1.5.dp else 1.dp, c.foreground.copy(alpha = if (focused) 0.5f else 0.22f), shape)
+            .padding(horizontal = 16.dp),
+    ) {
+        Txt(
+            label,
+            P.type.body.copy(fontSize = (labelSize - (labelSize - 12f) * up).sp, lineHeight = (labelSize + 5f - (labelSize - 10f) * up).sp),
+            color = c.mutedForeground,
+            modifier = Modifier.align(Alignment.CenterStart).graphicsLayer { translationY = -up * (height.toPx() / 2f - 14.dp.toPx()) },
+        )
+        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = if (big) 12.dp else 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.foundation.text.BasicTextField(
+                value = value,
+                onValueChange = onChange,
+                singleLine = true,
+                textStyle = P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, color = c.foreground),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
+                visualTransformation = if (password && !shown) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime, autoCorrectEnabled = false),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }, onGo = { onDone() }),
+                modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
+            )
+            if (password) Box(
+                Modifier.size(28.dp).semantics { contentDescription = if (shown) "Hide password" else "Show password" }.press { shown = !shown },
+                contentAlignment = Alignment.Center,
+            ) { app.parley.android.ui.icons.Icon(if (shown) Lucide.eye else Lucide.eyeOff, c.mutedForeground, size = 20.dp) }
         }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { content() }
     }
 }
 
@@ -149,9 +223,11 @@ private fun ErrorLine(text: String?) {
     if (text != null) Txt(text, P.type.subhead, color = P.colors.destructive)
 }
 
+/** The website's sign-in: the mark and the name, the two fields, Forgot your password?, Sign in, and Create account at the foot. */
 @Composable
-private fun SignIn(onBack: () -> Unit) {
+private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Unit) {
     val repo = ParleyApp.instance.repo
+    val c = P.colors
     val scope = rememberCoroutineScope()
     var handle by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -160,19 +236,10 @@ private fun SignIn(onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val bot = rememberBotCheck()
-    FormPage("Sign in", onBack) {
-        Field(handle, { handle = it.trim().lowercase(Locale.ROOT) }, "Username", Modifier.fillMaxWidth(), lead = Lucide.atSign)
-        Field(password, { password = it }, "Password", Modifier.fillMaxWidth(), password = true, lead = Lucide.keyRound, ime = if (needsCode) ImeAction.Next else ImeAction.Done)
-        if (needsCode) Field(code, { code = it.filter(Char::isDigit).take(6) }, "6-digit code from your authenticator", Modifier.fillMaxWidth(), keyboard = KeyboardType.Number, lead = Lucide.shieldCheck, ime = ImeAction.Done)
-        BotCheckView(bot)
-        ErrorLine(error)
-        Spacer(Modifier.height(4.dp))
-        PrimaryButton(
-            "Sign in",
-            Modifier.fillMaxWidth(),
-            enabled = handle.length >= 3 && password.length >= 8 && (!needsCode || code.length == 6) && bot.ready,
-            busy = busy,
-        ) {
+    androidx.activity.compose.BackHandler(onBack = onBack)
+    val ready = handle.length >= 3 && password.length >= 8 && (!needsCode || code.length == 6) && bot.ready
+    val go = {
+        if (ready && !busy) {
             busy = true
             error = null
             scope.launch {
@@ -186,12 +253,71 @@ private fun SignIn(onBack: () -> Unit) {
             }
         }
     }
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+            Spacer(Modifier.height(112.dp))
+            LogoMark(c.foreground, 96.dp)
+            Spacer(Modifier.height(24.dp))
+            Txt("Parley", P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 34.sp, letterSpacing = (-1.02).sp))
+            Spacer(Modifier.height(34.dp))
+            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, "Username")
+            Spacer(Modifier.height(6.dp))
+            FloatField(password, { password = it }, "Password", password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
+            if (needsCode) {
+                Spacer(Modifier.height(6.dp))
+                FloatField(code, { code = it.filter(Char::isDigit).take(6) }, "6-digit code from your app", keyboard = KeyboardType.Number, ime = ImeAction.Go, onDone = go)
+            }
+            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.CenterEnd) {
+                Txt("Forgot your password?", P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.press(onClick = onForgot).padding(vertical = 4.dp))
+            }
+            BotCheckView(bot)
+            ErrorLine(error)
+            Spacer(Modifier.height(6.dp))
+            // Always metal, as on the website; pressed before it's filled in, it says what's missing.
+            Box(
+                Modifier.fillMaxWidth().height(48.dp).press(enabled = !busy, scaleTo = 0.97f) {
+                    when {
+                        handle.length < 3 -> error = "Enter your username."
+                        password.isEmpty() -> error = "Enter your password."
+                        needsCode && code.length < 6 -> error = "Enter the code from your authenticator app."
+                        else -> go()
+                    }
+                }.metal(c, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
+                else Txt("Sign in", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp), color = c.metalText)
+            }
+        }
+        Box(
+            Modifier.fillMaxWidth().padding(bottom = 16.dp).height(48.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(c.foreground.copy(alpha = 0.055f)),
+            contentAlignment = Alignment.Center,
+        ) { Txt("Create account", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp)) }
+    }
 }
 
+/** The step dots at the top of creating an account: the current one long, the rest small. */
+@Composable
+private fun StepDots(at: Int, count: Int) {
+    val c = P.colors
+    Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+        for (k in 0 until count) {
+            val w by androidx.compose.animation.core.animateDpAsState(if (k == at) 26.dp else 7.dp, label = "dot")
+            Box(Modifier.width(w).height(7.dp).clip(CircleShape).background(if (k <= at) c.foreground else c.foreground.copy(alpha = 0.15f)))
+        }
+    }
+}
+
+/**
+ * Creating an account as the website does it: one question a screen (name, username, password, date of birth), each with a big
+ * field and Next at the foot; then the recovery code.
+ */
 @Composable
 private fun SignUp(onBack: () -> Unit) {
     val repo = ParleyApp.instance.repo
+    val c = P.colors
     val scope = rememberCoroutineScope()
+    var at by rememberSaveable { mutableIntStateOf(0) }
     var name by rememberSaveable { mutableStateOf("") }
     var handle by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -213,29 +339,121 @@ private fun SignUp(onBack: () -> Unit) {
         RecoveryCode(r) { repo.finishSignUp() }
         return
     }
-    FormPage("Create account", onBack) {
-        Field(name, { name = it.take(40) }, "Your name", Modifier.fillMaxWidth(), lead = Lucide.user)
-        Field(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(30) }, "Username", Modifier.fillMaxWidth(), lead = Lucide.atSign)
-        if (taken) Txt("That username is taken.", P.type.footnote, color = P.colors.destructive)
-        Field(password, { password = it }, "Password (8 or more characters)", Modifier.fillMaxWidth(), password = true, lead = Lucide.keyRound)
-        Field(birth, { v -> birth = formatDate(v) }, "Date of birth (YYYY-MM-DD)", Modifier.fillMaxWidth(), keyboard = KeyboardType.Number, lead = Lucide.calendarClock, ime = ImeAction.Done)
-        Txt("Your date of birth is only checked, never kept.", P.type.footnote, color = P.colors.mutedForeground)
-        BotCheckView(bot)
-        ErrorLine(error)
-        PrimaryButton(
-            "Create account",
-            Modifier.fillMaxWidth(),
-            enabled = name.isNotBlank() && handle.length >= 3 && !taken && password.length >= 8 && birth.length == 10 && bot.ready,
-            busy = busy,
-        ) {
-            busy = true
-            error = null
-            scope.launch {
-                val res = repo.signUp(name.trim(), handle, password, birth, Locale.getDefault().country.ifEmpty { null }, Locale.getDefault().language, bot.token, holdUntilSaved = true)
-                res.onSuccess { recovery = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
-                bot.reset()
-                busy = false
+    val back = { error = null; if (at == 0) onBack() else at-- }
+    androidx.activity.compose.BackHandler { back() }
+    val ok = when (at) {
+        0 -> name.isNotBlank()
+        1 -> handle.length >= 3 && !taken
+        2 -> password.length >= 8
+        else -> birth.length == 10 && bot.ready
+    }
+    val next = {
+        if (ok && !busy) {
+            if (at < 3) { error = null; at++ } else {
+                busy = true
+                error = null
+                scope.launch {
+                    val res = repo.signUp(name.trim(), handle, password, birth, Locale.getDefault().country.ifEmpty { null }, Locale.getDefault().language, bot.token, holdUntilSaved = true)
+                    res.onSuccess { recovery = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
+                    bot.reset()
+                    busy = false
+                }
             }
+        }
+    }
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+        Box(Modifier.fillMaxWidth().height(56.dp)) {
+            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = "Back" }.press { back() }, contentAlignment = Alignment.Center) {
+                app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
+            }
+            Box(Modifier.align(Alignment.Center)) { StepDots(at, 4) }
+        }
+        Spacer(Modifier.height(34.dp))
+        Txt(
+            when (at) { 0 -> "What’s your name?"; 1 -> "Choose a username"; 2 -> "Create a password"; else -> "When were you born?" },
+            P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp),
+        )
+        Spacer(Modifier.height(20.dp))
+        when (at) {
+            0 -> FloatField(name, { name = it.take(40) }, "Your name", height = 72.dp, big = true, ime = ImeAction.Next, onDone = next)
+            1 -> {
+                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, "Username", height = 72.dp, big = true, onDone = next)
+                Txt(if (taken) "That username is taken." else "3–24 letters, numbers, dots or underscores", P.type.footnote, color = if (taken) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+            }
+            2 -> {
+                FloatField(password, { password = it }, "Password", height = 72.dp, big = true, password = true, onDone = next)
+                Txt("At least 8 characters", P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+            }
+            else -> {
+                FloatField(birth, { v -> birth = formatDate(v) }, "Date of birth (YYYY-MM-DD)", height = 72.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
+                Txt("Parley is for people aged 13 and over. We check your age and don’t keep your date of birth.", P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                BotCheckView(bot)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        ErrorLine(error)
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.fillMaxWidth().padding(bottom = 16.dp).height(56.dp).press(enabled = ok && !busy, scaleTo = 0.97f) { next() }
+                .then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
+            else Txt(if (at < 3) "Next" else "Create account", P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
+        }
+    }
+}
+
+/** Forgot your password: the username, the recovery code saved at sign-up, and a new password; then the new code, shown once. */
+@Composable
+private fun Recover(onBack: () -> Unit) {
+    val repo = ParleyApp.instance.repo
+    val c = P.colors
+    val scope = rememberCoroutineScope()
+    var handle by rememberSaveable { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var fresh by remember { mutableStateOf<String?>(null) }
+    val bot = rememberBotCheck()
+    androidx.activity.compose.BackHandler(onBack = onBack)
+    fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
+    val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8 && bot.ready
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+        Box(Modifier.fillMaxWidth().height(56.dp)) {
+            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = "Back" }.press(onClick = onBack), contentAlignment = Alignment.Center) {
+                app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        Txt("Reset your password", P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp))
+        Spacer(Modifier.height(8.dp))
+        Txt("Type your username first. A recovery code only works with the username it belongs to.", P.type.subhead, color = c.mutedForeground)
+        Spacer(Modifier.height(20.dp))
+        FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, "Username")
+        Spacer(Modifier.height(6.dp))
+        FloatField(code, { code = it.trim() }, "Recovery code")
+        Spacer(Modifier.height(6.dp))
+        FloatField(password, { password = it }, "New password (8+ characters)", password = true, ime = ImeAction.Done)
+        BotCheckView(bot)
+        Spacer(Modifier.height(8.dp))
+        ErrorLine(error)
+        Spacer(Modifier.weight(1f))
+        Box(
+            Modifier.fillMaxWidth().padding(bottom = 16.dp).height(56.dp).press(enabled = ok && !busy, scaleTo = 0.97f) {
+                busy = true
+                error = null
+                scope.launch {
+                    repo.recover(handle, code, password, bot.token).onSuccess { fresh = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
+                    bot.reset()
+                    busy = false
+                }
+            }.then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
+            else Txt("Reset password", P.type.headline.copy(fontSize = 17.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
         }
     }
 }

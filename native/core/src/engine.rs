@@ -241,6 +241,28 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    /// Forgot the password: the recovery code saved at sign-up sets a new one and signs in (recoverAccount). Returns the new
+    /// recovery code to show once (the old one is used up).
+    pub async fn recover(&self, handle: String, recovery_code: String, password: String, bot_token: Option<String>) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut input = json!({ "handle": handle, "recoveryCode": recovery_code, "password": password });
+                if let Some(t) = bot_token {
+                    input["botToken"] = json!(t);
+                }
+                let res = inner.api.call("recoverAccount", json!([input])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                let fresh = res.get("value").and_then(|v| v.get("recoveryCode")).or_else(|| res.get("recoveryCode")).and_then(|x| x.as_str()).unwrap_or_default().to_string();
+                inner.after_sign_in().await?;
+                Ok(fresh)
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Opens an account. Returns the recovery code to show once.
     #[allow(clippy::too_many_arguments)]
     pub async fn sign_up(&self, name: String, handle: String, password: String, phone: String, birth_date: String, region: Option<String>, language: Option<String>, bot_token: Option<String>) -> Result<String, EngineError> {

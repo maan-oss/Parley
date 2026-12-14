@@ -130,6 +130,13 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         Result.failure(e)
     }
 
+    /** Forgot the password: the recovery code sets a new one and signs in, held (like sign-up) to show the new code. */
+    suspend fun recover(handle: String, recoveryCode: String, password: String, botToken: String?): Result<String> = try {
+        Result.success(engine.recover(handle, recoveryCode, password, botToken))
+    } catch (e: EngineException) {
+        Result.failure(e)
+    }
+
     fun finishSignUp() {
         scope.launch { afterSignIn() }
     }

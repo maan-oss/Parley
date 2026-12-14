@@ -77,6 +77,9 @@ class ScreenShots {
         shot("01-welcome")
         compose.onNodeWithText("Sign in").performClick()
         shot("02-sign-in")
+        compose.onNodeWithText("Create account").performClick()
+        compose.waitForIdle()
+        shot("02b-sign-up")
     }
 
     @Test
