@@ -65,7 +65,7 @@ fun EmptyState(art: Art, title: String, text: String?, modifier: Modifier = Modi
         Txt(title, P.type.headline.copy(fontSize = if (compact) 16.sp else 17.sp, lineHeight = if (compact) 22.sp else 23.sp, letterSpacing = (if (compact) -0.16f else -0.17f).sp), align = TextAlign.Center)
         if (text != null) {
             Spacer(Modifier.height(6.dp))
-            Txt(text, P.type.callout.copy(lineHeight = 23.5.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 260.dp))
+            Txt(text, P.type.callout.copy(lineHeight = 23.5.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 312.dp))
         }
         actions()
     }

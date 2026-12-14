@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -124,7 +125,9 @@ fun PageTitleRow(title: String, morph: Float, actions: @Composable RowScope.() -
                     title,
                     P.type.largeTitle.copy(lineHeight = 34.sp, letterSpacing = (-0.748).sp),
                     maxLines = 1,
+                    // Inter's metrics set the big name 2 lower here than a browser sets it; lifted back to the website's line.
                     modifier = Modifier
+                        .offset(y = (-2).dp)
                         .androidx_bounds { bigBox = it }
                         .graphicsLayer {
                             transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
