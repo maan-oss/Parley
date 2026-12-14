@@ -184,3 +184,24 @@ fn sealed_profile_between_native_devices() {
     assert_eq!(got, photo, "Ben's device opens the same photo");
     drop(rt);
 }
+
+/// A photo forwarded natively reaches the next chat by the same file and key, marked forwarded, and opens there.
+#[test]
+fn forward_a_photo() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let (c, _hc, idc) = fresh(&rt, "cai");
+    let ab = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    let ac = rt.block_on(a.open_direct(idc.clone())).unwrap();
+    let bytes: Vec<u8> = (0..60_000).map(|i| (i % 249) as u8).collect();
+    let sent = a.send_media(ab.clone(), "image".into(), bytes.clone(), "image/webp".into(), "{\"w\":10,\"h\":10}".into(), "Sunset".into(), None).unwrap();
+    wait_for(&rt, "Ben has the photo", || b.messages(ab.clone(), None, 5).iter().any(|m| m.id == sent && !m.waiting));
+    assert_eq!(a.forward(sent.clone(), vec![ac.clone()]).unwrap(), 1);
+    wait_for(&rt, "Cai has the forward", || c.messages(ac.clone(), None, 5).iter().any(|m| m.forwarded && !m.waiting && !m.media.is_empty()));
+    let m = c.messages(ac.clone(), None, 5).into_iter().find(|m| m.forwarded).unwrap();
+    assert_eq!(m.body, "Sunset");
+    assert_eq!(rt.block_on(c.media(m.media[0].src.clone())).expect("opens"), bytes);
+    assert!(m.meta_json.contains("\"forwards\":1"), "{}", m.meta_json);
+    drop(rt);
+}

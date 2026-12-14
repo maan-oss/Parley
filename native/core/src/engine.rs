@@ -576,6 +576,42 @@ impl Engine {
         self.rt.spawn(async move { inner.set_photo(bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
     }
 
+    /// A message's details as this device opened them (JSON), "{}" when it isn't here.
+    pub fn message_meta(&self, message_id: String) -> String {
+        self.inner.store.message(&message_id).map(|(raw, opened)| opened.unwrap_or(raw).get("meta").cloned().unwrap_or(json!({})).to_string()).unwrap_or_else(|| "{}".into())
+    }
+
+    /// Forwards a message to other chats (at most five at once, lib/forwarding.ts), its files by the same keys, each copy
+    /// counting one more forward inside its sealed details. A message forwarded many times goes to one chat at a time.
+    pub fn forward(&self, message_id: String, chat_ids: Vec<String>) -> Result<u32, EngineError> {
+        let (raw, opened) = self.inner.store.message(&message_id).ok_or_else(|| fail("chats.gone"))?;
+        let m = opened.unwrap_or(raw);
+        let kind = s(&m, "kind").to_string();
+        if b(&m, "deleted") || matches!(kind.as_str(), "system" | "call" | "poll" | "event") {
+            return Err(fail("forward.notThis"));
+        }
+        let before = m.get("meta").and_then(|x| x.get("forwards")).and_then(|x| x.as_i64()).unwrap_or(if b(&m, "forwarded") { 1 } else { 0 }).clamp(0, 1000);
+        if chat_ids.is_empty() || chat_ids.len() > 5 || (before >= 5 && chat_ids.len() > 1) {
+            return Err(fail("forward.tooMany"));
+        }
+        let mut meta = m.get("meta").cloned().unwrap_or(json!({}));
+        if let Value::Object(o) = &mut meta {
+            for k in SERVER_META.iter().chain(["rk", "forwards", "viewOnce", "edited", "pinned"].iter()) {
+                o.remove(*k);
+            }
+        }
+        meta["forwards"] = json!(before + 1);
+        let mut sent = 0;
+        for chat in chat_ids {
+            if self.inner.queue_message_full(&chat, &kind, s(&m, "body").to_string(), meta.clone(), None, vec![], true).is_ok() {
+                sent += 1;
+            }
+        }
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(sent)
+    }
+
     /// Tries a message that failed to send again.
     pub fn retry(&self, message_id: String) {
         let inner = self.inner.clone();
@@ -1512,6 +1548,11 @@ impl Inner {
     }
 
     fn queue_message_with(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>, files: Vec<Value>) -> Result<String, EngineError> {
+        self.queue_message_full(chat_id, kind, body, meta, reply_to, files, false)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn queue_message_full(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>, files: Vec<Value>, forwarded: bool) -> Result<String, EngineError> {
         let me = self.copy.read().unwrap().me_id();
         if me.is_empty() {
             return Err(fail("session.signInAgain"));
@@ -1531,7 +1572,7 @@ impl Inner {
             "body": body,
             "meta": meta,
             "replyToId": reply_to,
-            "forwarded": false,
+            "forwarded": forwarded,
             "createdAt": self.server_now(),
             "ticks": "sending",
             "starred": false,

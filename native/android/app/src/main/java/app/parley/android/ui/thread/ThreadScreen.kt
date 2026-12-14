@@ -217,7 +217,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 val mine = m.reactions.firstOrNull { it.mine }?.emoji
                 repo.react(m.id, if (mine == e) "" else e)
                 menuFor = null
-            }, onReply = { replyTo = m; menuFor = null }, onEdit = { editing = m; replyTo = null; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null })
+            }, onReply = { replyTo = m; menuFor = null }, onEdit = { editing = m; replyTo = null; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null }, onForward = { menuFor = null; nav.push(Route.Forward(m.id)) })
         }
     }
 }
@@ -667,7 +667,7 @@ private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCanc
 
 /** Held on a message: a bar of reactions and what can be done with it, over a dimmed chat. */
 @Composable
-private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onEdit: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit) {
+private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onEdit: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit, onForward: () -> Unit) {
     val c = P.colors
     val context = LocalContext.current
     val appear = remember { Animatable(0f) }
@@ -705,6 +705,7 @@ private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) 
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("message", m.body))
                     onDismiss()
                 }
+                if (!m.deleted && !m.waiting && m.kind !in setOf("system", "call", "poll", "event")) MenuRow("Forward", Lucide.forward, onClick = onForward)
                 if (m.mine && m.kind == "text" && !m.deleted && System.currentTimeMillis() - m.createdAt < 15 * 60_000) MenuRow("Edit", Lucide.pencil, onClick = onEdit)
                 MenuRow(if (m.starred) "Unstar" else "Star", Lucide.star, onClick = onStar)
                 MenuRow("Delete for me", Lucide.trash, danger = true) { onDelete(false) }

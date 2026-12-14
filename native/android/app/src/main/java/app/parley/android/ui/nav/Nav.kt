@@ -48,6 +48,7 @@ sealed interface Route {
     data class Person(val userId: String) : Route { override val key = "person:$userId" }
     data object Profile : Route { override val key = "profile" }
     data object Account : Route { override val key = "account" }
+    data class Forward(val messageId: String) : Route { override val key = "forward:$messageId" }
     data object Username : Route { override val key = "username" }
     data object Privacy : Route { override val key = "privacy" }
     data class Visibility(val setting: String, val title: String) : Route { override val key = "visibility:$setting" }

@@ -66,6 +66,7 @@ private fun SignedIn() {
             is Route.Person -> PersonScreen(nav, route.userId)
             Route.Profile -> ProfileScreen(nav)
             Route.Account -> app.parley.android.ui.settings.AccountScreen(nav)
+            is Route.Forward -> app.parley.android.ui.thread.ForwardScreen(nav, route.messageId)
             Route.Username -> app.parley.android.ui.settings.UsernameScreen(nav)
             Route.Privacy -> app.parley.android.ui.settings.PrivacyScreen(nav)
             is Route.Visibility -> app.parley.android.ui.settings.VisibilityScreen(nav, route.setting, route.title)

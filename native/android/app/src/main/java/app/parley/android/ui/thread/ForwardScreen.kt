@@ -1,0 +1,111 @@
+package app.parley.android.ui.thread
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.parley.android.ParleyApp
+import app.parley.android.ui.components.Avatar
+import app.parley.android.ui.components.BackHeader
+import app.parley.android.ui.components.SearchField
+import app.parley.android.ui.components.SectionLabel
+import app.parley.android.ui.components.Toasts
+import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.press
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.nav.Navigator
+import app.parley.android.ui.theme.P
+
+/** Forwarding a message: up to five chats, picked from your chats; the bar at the foot names them and sends. */
+@Composable
+fun ForwardScreen(nav: Navigator, messageId: String) {
+    val repo = ParleyApp.instance.repo
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    var query by remember { mutableStateOf("") }
+    val picked = remember { mutableStateListOf<String>() }
+    val many = remember(messageId) { try { org.json.JSONObject(repo.engine.messageMeta(messageId)).optInt("forwards") >= 4 } catch (e: Exception) { false } }
+    val limit = if (many) 1 else 5
+    val shown = chats.filter { !it.archived || query.isNotBlank() }.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) }
+    Column(Modifier.fillMaxSize().background(P.colors.background)) {
+        BackHeader("Forward to", onBack = { nav.pop() })
+        SearchField(query, { query = it }, "Search", Modifier.padding(horizontal = 16.dp))
+        if (many) Txt("This message has been forwarded many times, so it can go to one chat at a time.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+        LazyColumn(Modifier.weight(1f)) {
+            item(key = "label") { SectionLabel("Recent chats") }
+            items(shown, key = { it.id }) { chat ->
+                val on = chat.id in picked
+                Row(
+                    Modifier.fillMaxWidth().press(scaleTo = 0.99f) {
+                        if (on) picked.remove(chat.id)
+                        else if (picked.size < limit) picked.add(chat.id)
+                        else Toasts.show(if (limit == 1) "One chat at a time for this message." else "You can forward to up to 5 chats at once.")
+                    }.padding(horizontal = 16.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Avatar(chat.name, chat.hue, chat.photo, 46.dp)
+                    Spacer(Modifier.width(12.dp))
+                    Txt(chat.name, P.type.headline, maxLines = 1, modifier = Modifier.weight(1f))
+                    PickTick(on)
+                }
+            }
+        }
+        AnimatedVisibility(picked.isNotEmpty(), enter = fadeIn() + slideInVertically { it }, exit = fadeOut() + slideOutVertically { it }) {
+            Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).clip(RoundedCornerShape(22.dp)).background(P.colors.card).border(1.dp, P.colors.border, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 13.dp)) {
+                    Txt(picked.mapNotNull { id -> chats.firstOrNull { it.id == id }?.name }.joinToString(", "), P.type.subhead, maxLines = 1)
+                }
+                Spacer(Modifier.width(10.dp))
+                Box(
+                    Modifier.size(48.dp).clip(CircleShape).background(P.colors.foreground).press(haptic = true) {
+                        val ok = try { repo.engine.forward(messageId, picked.toList()) > 0u } catch (e: Exception) { false }
+                        if (ok) { Toasts.show(if (picked.size == 1) "Forwarded" else "Forwarded to ${picked.size} chats"); nav.pop() }
+                        else Toasts.show("That message couldn't be forwarded.")
+                    },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Lucide.arrowUp, P.colors.background, size = 22.dp, stroke = 2.2f) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PickTick(on: Boolean) {
+    val c = P.colors
+    val scale by animateFloatAsState(if (on) 1f else 0f, label = "tick")
+    Box(Modifier.size(24.dp).clip(CircleShape).border(1.6.dp, if (on) c.foreground else c.border, CircleShape), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(24.dp).graphicsLayer { scaleX = scale; scaleY = scale; alpha = scale }.clip(CircleShape).background(c.foreground), contentAlignment = Alignment.Center) {
+            Icon(Lucide.check, c.background, size = 14.dp, stroke = 2.6f)
+        }
+    }
+}

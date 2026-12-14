@@ -94,7 +94,8 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
             Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Lucide.forward, meta, size = 13.dp)
                 Spacer(Modifier.width(4.dp))
-                Txt("Forwarded", P.type.footnote.copy(fontStyle = FontStyle.Italic), color = meta)
+                val many = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson).optInt("forwards") >= 5 } catch (e: Exception) { false } }
+                Txt(if (many) "Forwarded many times" else "Forwarded", P.type.footnote.copy(fontStyle = FontStyle.Italic), color = meta)
             }
         }
         m.reply?.let { r -> ReplyQuote(if (r.mine) "You" else r.senderName, r.text.ifEmpty { previewText(r.kind, "") }, mine, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp)) }
