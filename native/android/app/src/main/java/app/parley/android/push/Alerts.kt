@@ -101,6 +101,72 @@ object Alerts {
     }
 }
 
+/** An incoming call while Parley is closed: the phone's own call screen (full screen when locked), ringing, with Accept and
+ * Decline. Accept opens Parley, which hears the ring again as it connects and answers it; Decline answers no from here. */
+object Ring {
+    private const val CHANNEL = "calls-ring-1"
+
+    fun show(context: Context, fields: JSONObject) {
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        val nm = context.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null) {
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, "Incoming calls", NotificationManager.IMPORTANCE_HIGH).apply {
+                description = "Calls while Parley is closed"
+                setSound(android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_RINGTONE), android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_RINGTONE).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 700, 900, 700, 900)
+            })
+        }
+        val tag = fields.optString("tag", "call")
+        val callId = tag.removePrefix("call-")
+        val caller = fields.optString("caller").ifBlank { fields.optString("title", "Parley") }
+        val video = fields.optBoolean("video")
+        val open = { accept: Boolean, code: Int ->
+            PendingIntent.getActivity(
+                context, code,
+                Intent(context, MainActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    putExtra("ringCall", callId)
+                    if (accept) putExtra("acceptCall", callId)
+                },
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+        }
+        val decline = PendingIntent.getBroadcast(
+            context, tag.hashCode() + 2,
+            Intent(context, CallActions::class.java).putExtra("callId", callId).putExtra("tag", tag),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val person = androidx.core.app.Person.Builder().setName(caller).setImportant(true).build()
+        val n = NotificationCompat.Builder(context, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher_monochrome)
+            .setContentTitle(caller)
+            .setContentText(fields.optString("body", if (video) "Incoming video call" else "Incoming voice call"))
+            .setCategory(NotificationCompat.CATEGORY_CALL)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setOngoing(true)
+            .setTimeoutAfter(60_000)
+            .setContentIntent(open(false, tag.hashCode()))
+            .setFullScreenIntent(open(false, tag.hashCode() + 3), true)
+            .setStyle(NotificationCompat.CallStyle.forIncomingCall(person, decline, open(true, tag.hashCode() + 1)).setIsVideo(video))
+            .build()
+        NotificationManagerCompat.from(context).notify(tag, 1, n)
+    }
+}
+
+/** Decline from the ring: answered no through the engine (the session is kept on the phone), and the ring taken away. */
+class CallActions : android.content.BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val callId = intent.getStringExtra("callId") ?: return
+        NotificationManagerCompat.from(context).cancel(intent.getStringExtra("tag"), 1)
+        val done = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try { ParleyApp.instance.repo.engine.answerCall(callId, false, null) } catch (e: Exception) {}
+            done.finish()
+        }
+    }
+}
+
 class ParleyMessaging : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         Alerts.send(this, token)
@@ -113,8 +179,9 @@ class ParleyMessaging : FirebaseMessagingService() {
             NotificationManagerCompat.from(this).cancel(fields.optString("tag"), 1)
             return
         }
-        // With the app open, the chat itself shows the message; an alert is only for when it's away.
+        // With the app open, the chat itself shows the message (and rings for a call); an alert is only for when it's away.
         if (ParleyApp.instance.foreground) return
-        Alerts.show(this, fields)
+        val ring = fields.opt("ring")
+        if (ring == true || ring == "1" || ring == "true") Ring.show(this, fields) else Alerts.show(this, fields)
     }
 }

@@ -100,6 +100,15 @@ object Calls {
     private var ringtone: android.media.Ringtone? = null
     private var tones: ToneGenerator? = null
 
+    /** A call taken from Android's call screen while Parley was closed: answered as soon as its ring reaches this app. */
+    private var acceptOnRing: String? = null
+
+    fun acceptWhenRung(callId: String) {
+        val v = _view.value
+        if (v != null && v.callId == callId && v.phase == Phase.Incoming) CallPermissions.ask(v.video) { ok -> if (ok) accept() else decline() }
+        else acceptOnRing = callId
+    }
+
     // ----- What the screens call -----
 
     /** Calls someone. The caller of this has the microphone (and for video, the camera) permission already. */
@@ -244,7 +253,10 @@ object Calls {
                     video = e.optString("media") == "video", incoming = true, phase = Phase.Incoming, cameraOn = e.optString("media") == "video",
                     speaker = e.optString("media") == "video", note = if (e.optString("media") == "video") "Video call" else "Voice call",
                 )
-                ring(true)
+                if (acceptOnRing == callId) {
+                    acceptOnRing = null
+                    kotlinx.coroutines.withContext(Dispatchers.Main) { CallPermissions.ask(e.optString("media") == "video") { ok -> if (ok) accept() else decline() } }
+                } else ring(true)
             }
             "accepted" -> if (v != null && v.callId == callId) {
                 ringback(false)
