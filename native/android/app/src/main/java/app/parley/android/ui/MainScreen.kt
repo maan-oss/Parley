@@ -1,5 +1,7 @@
 package app.parley.android.ui
 
+import app.parley.android.ui.components.glass
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -115,12 +117,12 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
     Box(
         modifier
             .navigationBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp)
             .fillMaxWidth()
-            .height(66.dp)
-            .shadow(18.dp, RoundedCornerShape(33.dp), ambientColor = Color.Black.copy(alpha = 0.16f), spotColor = Color.Black.copy(alpha = 0.16f))
-            .clip(RoundedCornerShape(33.dp))
-            .background(c.card)
+            .height(68.dp)
+            // The website's tab bar: glass (a touch see-through) with its fine line and soft shadow, 28 round.
+            .glass(c, RoundedCornerShape(28.dp), floating = true)
+            .background(c.card.copy(alpha = 0.6f))
             .onSizeChanged { width = it.width },
     ) {
         if (width > 0) {
@@ -129,9 +131,9 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                     .offset(x = pillX)
                     .width(slot)
                     .fillMaxHeight()
-                    .padding(5.dp)
-                    .clip(RoundedCornerShape(28.dp))
-                    .background(c.muted),
+                    .padding(horizontal = 6.dp, vertical = 7.dp)
+                    .clip(CircleShape)
+                    .background(c.foreground.copy(alpha = 0.09f)),
             )
         }
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
@@ -146,8 +148,8 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Icon(t.icon, if (on) c.foreground else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop; scaleY = pop }, size = 23.dp, stroke = if (on) 2f else 1.7f, filled = on && (t == Tab.Chats || t == Tab.Calls))
-                    Spacer(Modifier.height(3.dp))
+                    Icon(t.icon, if (on) c.foreground else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop; scaleY = pop }, size = 22.dp, stroke = 1.7f, filled = on && (t == Tab.Chats || t == Tab.Calls))
+                    Spacer(Modifier.height(4.dp))
                     Txt(t.label, P.type.tab, color = if (on) c.foreground else c.mutedForeground)
                 }
             }

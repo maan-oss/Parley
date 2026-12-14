@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import kotlinx.coroutines.launch
+import androidx.compose.ui.unit.sp
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -53,7 +55,7 @@ import app.parley.android.ui.nav.Route
 import app.parley.android.ui.theme.P
 import uniffi.parley_core.ChatRow
 
-private enum class Filter(val label: String) { All("All"), Unread("Unread"), Groups("Groups"), Archived("Archived") }
+private enum class Filter(val label: String) { All("All"), Unread("Unread"), Unanswered("Unanswered"), Favourites("Favourites"), Groups("Groups"), Personal("Personal") }
 
 @Composable
 fun ChatsScreen(nav: Navigator) {
@@ -63,15 +65,23 @@ fun ChatsScreen(nav: Navigator) {
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf(Filter.All) }
     var held by remember { mutableStateOf<ChatRow?>(null) }
+    // The website's filters (chat-list.tsx). Message requests stay out of the list, under their own heading.
     val shown = remember(chats, query, filter) {
         chats.filter { c ->
-            !c.locked &&
-                (if (filter == Filter.Archived) c.archived else !c.archived) &&
-                (filter != Filter.Unread || c.unread > 0) &&
-                (filter != Filter.Groups || c.kind != "direct") &&
+            !c.locked && !c.archived && c.screen != "request" &&
+                when (filter) {
+                    Filter.All -> true
+                    Filter.Unread -> c.unread > 0
+                    Filter.Unanswered -> c.preview?.let { !it.mine && it.kind != "system" && !it.deleted } == true
+                    Filter.Favourites -> c.favorite
+                    Filter.Groups -> c.kind != "direct"
+                    Filter.Personal -> c.kind == "direct"
+                } &&
                 (query.isBlank() || c.name.contains(query.trim(), ignoreCase = true) || (c.preview?.text?.contains(query.trim(), ignoreCase = true) == true))
         }
     }
+    val requests = remember(chats) { requestsOf(chats) }
+    val archivedCount = remember(chats) { chats.count { it.archived && !it.locked } }
     // Words in messages, as well as chats by name, once something is typed.
     var foundMessages by remember { mutableStateOf(emptyList<uniffi.parley_core.MessageRow>()) }
     androidx.compose.runtime.LaunchedEffect(query) {
@@ -91,22 +101,37 @@ fun ChatsScreen(nav: Navigator) {
         item(key = "search", contentType = "search") {
             SearchField(query, { query = it }, "Search or start a new chat", Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         }
+        val searching = query.isNotBlank()
+        if (!searching) item(key = "cards", contentType = "cards") {
+            TopCards(requests.size, onRequests = { nav.push(Route.Requests) }, onCommunities = { nav.push(Route.Communities) }, onChannels = { nav.push(Route.ChannelsDirectory) })
+        }
         item(key = "filters", contentType = "filters") {
-            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(Filter.entries, key = { it.name }) { f -> Chip(f.label, filter == f) { filter = f } }
             }
         }
-        val searching = query.isNotBlank()
+        if (archivedCount > 0 && !searching && filter == Filter.All) {
+            item(key = "archived", contentType = "locked") { ArchivedRow(archivedCount) { nav.push(Route.Archived) } }
+        }
         val lockedCount = chats.count { it.locked }
         if (lockedCount > 0 && !searching && filter == Filter.All) {
             item(key = "locked", contentType = "locked") { LockedRow(lockedCount) { nav.push(Route.LockedChats) } }
         }
-        if (shown.isEmpty() && foundMessages.isEmpty()) {
-            item(key = "empty", contentType = "empty") { EmptyChats(searching || filter != Filter.All) { nav.push(Route.NewChat) } }
+        if (shown.isEmpty() && foundMessages.isEmpty() && (requests.isEmpty() || searching || filter != Filter.All)) {
+            item(key = "empty", contentType = "empty") { EmptyChats(searching, if (searching) null else filter.takeIf { it != Filter.All }) { nav.push(Route.NewChat) } }
         }
         if (searching && shown.isNotEmpty()) item(key = "chats-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Chats") }
         items(shown, key = { it.id }, contentType = { "chat" }) { chat ->
             ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { held = chat }) { nav.push(Route.Thread(chat.id)) }
+        }
+        if (!searching && filter == Filter.All && requests.isNotEmpty()) {
+            item(key = "requests-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Message requests") }
+            items(requests, key = { "r:" + it.id }, contentType = { "chat" }) { chat ->
+                ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { held = chat }) { nav.push(Route.Thread(chat.id)) }
+            }
+            item(key = "requests-note", contentType = "note") {
+                Txt("Messages from people you don’t know wait here until you accept them.", P.type.footnote.copy(lineHeight = 21.sp), color = P.colors.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp, vertical = 14.dp))
+            }
         }
         if (searching && foundMessages.isNotEmpty()) {
             item(key = "messages-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Messages") }
@@ -125,6 +150,9 @@ fun ChatsScreen(nav: Navigator) {
                 app.parley.android.ui.components.SheetAction(if (chat.muted) "Unmute" else "Mute", Lucide.bellOff) { repo.engine.setChat(chat.id, null, null, !chat.muted) },
                 if (chat.unread > 0) app.parley.android.ui.components.SheetAction("Mark as read", Lucide.checkCheck) { repo.read(chat.id) } else null,
                 app.parley.android.ui.components.SheetAction(if (chat.archived) "Unarchive" else "Archive", Lucide.archive) { repo.engine.setChat(chat.id, null, !chat.archived, null) },
+                if (chat.screen.isEmpty() && !chat.exited) app.parley.android.ui.components.SheetAction(if (chat.favorite) "Remove from favourites" else "Add to favourites", Lucide.heart) {
+                    repo.scope.launch { try { repo.engine.setFavorite(chat.id, !chat.favorite) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be changed.") } }
+                } else null,
                 app.parley.android.ui.components.SheetAction(if (chat.kind == "direct" || chat.exited) "Delete chat" else "Leave and delete", Lucide.trash, danger = true) { askDelete(chat, nav) },
             ),
         ) {
@@ -151,18 +179,19 @@ internal fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () 
                 feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                 onHold()
             }, onClick = onOpen)
-            .padding(horizontal = 16.dp, vertical = 9.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Avatar(chat.name, chat.hue, chat.photo, 56.dp, online = chat.online)
-        Spacer(Modifier.width(13.dp))
+        // The website's row: a 52 picture, the name at 15.5 semibold, the time at 12, the last message at 14.
+        Avatar(chat.name, chat.hue, chat.photo, 52.dp, online = chat.online)
+        Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(chat.name, P.type.headline, modifier = Modifier.weight(1f), maxLines = 1)
+                Txt(chat.name, P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp, letterSpacing = (-0.155).sp), modifier = Modifier.weight(1f), maxLines = 1)
                 Spacer(Modifier.width(8.dp))
-                Txt(When.short(chat.lastAt), P.type.footnote, color = if (chat.unread > 0) c.foreground else c.mutedForeground, weight = if (chat.unread > 0) FontWeight.SemiBold else null)
+                Txt(When.short(chat.lastAt), P.type.caption.copy(fontWeight = FontWeight.Normal), color = if (chat.unread > 0) c.foreground else c.mutedForeground, weight = if (chat.unread > 0) FontWeight.SemiBold else null)
             }
-            Spacer(Modifier.height(3.dp))
+            Spacer(Modifier.height(1.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { PreviewLine(chat, typing) }
                 if (chat.muted) {
@@ -247,23 +276,28 @@ fun TickMark(ticks: String, tint: androidx.compose.ui.graphics.Color, size: andr
 }
 
 @Composable
-private fun EmptyChats(filtered: Boolean, onNew: () -> Unit) {
-    val c = P.colors
-    Column(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(Lucide.messageCircle, c.mutedForeground, size = 44.dp, stroke = 1.5f)
-        Spacer(Modifier.height(16.dp))
-        Txt(if (filtered) "Nothing here" else "No chats yet", P.type.headline, align = androidx.compose.ui.text.style.TextAlign.Center)
-        Spacer(Modifier.height(6.dp))
-        Txt(
-            if (filtered) "Try another filter or search." else "Find someone by their name or username and say hello.",
-            P.type.subhead,
-            color = c.mutedForeground,
-            align = androidx.compose.ui.text.style.TextAlign.Center,
-        )
-        if (!filtered) {
-            Spacer(Modifier.height(20.dp))
-            app.parley.android.ui.components.PrimaryButton("Start a chat", Modifier.width(200.dp), onClick = onNew)
+private fun EmptyChats(searching: Boolean, filter: Filter?, onNew: () -> Unit) {
+    when {
+        searching -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Search, "No chats found", "Try another name, or a word from the message.")
+        filter == Filter.Favourites -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Favourites, "No favourites yet", "Hold a chat and choose Add to favourites to keep it here.")
+        filter == Filter.Unread -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Filter, "No unread chats", "You’re all caught up.")
+        filter != null -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Filter, "Nothing here", "No chats fit this filter yet.")
+        else -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Chats, "No chats yet", "Find people by name or username to start talking.") {
+            Spacer(Modifier.height(22.dp))
+            app.parley.android.ui.components.PrimaryButton("Find someone", Modifier.width(140.dp), onClick = onNew)
         }
+    }
+}
+
+/** The way into Archived, at the top of the list while any chat is archived. */
+@Composable
+private fun ArchivedRow(count: Int, onOpen: () -> Unit) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f, onClick = onOpen).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { Icon(Lucide.archive, c.foreground, size = 22.dp, stroke = 1.8f) }
+        Spacer(Modifier.width(14.dp))
+        Txt("Archived", P.type.headline.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
+        Txt(count.toString(), P.type.caption.copy(fontWeight = FontWeight.Normal), color = c.mutedForeground)
     }
 }
 
@@ -279,5 +313,18 @@ private fun LockedRow(count: Int, onOpen: () -> Unit) {
             Txt(if (count == 1) "1 chat" else "$count chats", P.type.subhead, color = c.mutedForeground)
         }
         Icon(Lucide.chevronRight, c.mutedForeground, size = 18.dp)
+    }
+}
+
+/** Archived chats, out of the list until unarchived (or, unless Keep chats archived is on, until a new message comes). */
+@Composable
+fun ArchivedScreen(nav: Navigator) {
+    val repo = ParleyApp.instance.repo
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val typing by repo.typing.collectAsStateWithLifecycle()
+    val list = remember(chats) { chats.filter { it.archived && !it.locked } }
+    app.parley.android.ui.settings.SettingsPage(nav, "Archived") {
+        if (list.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Archived, "No archived chats", "Chats you archive wait here, out of your list.")
+        list.forEach { chat -> ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { repo.engine.setChat(chat.id, null, false, null) }) { nav.push(Route.Thread(chat.id)) } }
     }
 }

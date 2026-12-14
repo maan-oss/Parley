@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.draw.dropShadow
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -276,7 +277,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 if (foundAt < found.lastIndex) { foundAt += 1; jumpTo(found[foundAt].id) }
             }, onNewer = {
                 if (foundAt > 0) { foundAt -= 1; jumpTo(found[foundAt].id) }
-            }) else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Composer(
+            }) else if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
+            else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Composer(
                 chatId = chatId,
                 replyTo = replyTo,
                 onCancelReply = { replyTo = null },
@@ -451,7 +453,7 @@ private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, flashing:
         Modifier
             .fillMaxWidth()
             .then(if (glow > 0f) Modifier.background(glowColor.copy(alpha = 0.16f * glow)) else Modifier)
-            .padding(top = if (item.run.first) 6.dp else 1.5.dp, bottom = if (m.reactions.isNotEmpty()) 14.dp else 0.dp)
+            .padding(top = if (item.run.first) 12.dp else 3.dp, bottom = if (m.reactions.isNotEmpty()) 14.dp else 0.dp)
             .pointerInput(m.id) {
                 detectHorizontalDragGestures(
                     onDragEnd = {
@@ -482,7 +484,7 @@ private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, flashing:
             Modifier
                 .fillMaxWidth()
                 .offset { androidx.compose.ui.unit.IntOffset(drag.value.roundToInt(), 0) }
-                .padding(horizontal = 10.dp),
+                .padding(horizontal = 12.dp),
             horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start,
         ) {
             Box {
@@ -603,8 +605,8 @@ private fun SystemLine(text: String) {
 private fun DayLabel(label: String) {
     val c = P.colors
     Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.clip(CircleShape).background(c.card).border(0.5.dp, c.border, CircleShape).padding(horizontal = 12.dp, vertical = 5.dp)) {
-            Txt(label, P.type.footnote, color = c.mutedForeground, weight = FontWeight.Medium)
+        Box(Modifier.clip(CircleShape).background(c.card).padding(horizontal = 12.dp, vertical = 4.dp)) {
+            Txt(label, P.type.caption, color = c.mutedForeground)
         }
     }
 }
@@ -612,18 +614,15 @@ private fun DayLabel(label: String) {
 @Composable
 private fun LockNotice(timer: String) {
     val c = P.colors
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.clip(RoundedCornerShape(14.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f)
-            Spacer(Modifier.width(6.dp))
-            Txt("Messages and calls are end-to-end encrypted.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
-        }
-        if (timer != "off") {
-            Row(Modifier.clip(RoundedCornerShape(14.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Lucide.clock, c.mutedForeground, size = 13.dp, stroke = 2f)
-                Spacer(Modifier.width(6.dp))
-                Txt("Messages here disappear after ${app.parley.android.ui.settings.timerLabel(timer).lowercase()}.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+    // One card, as the website has it: the encryption line, and the chat's timer under it.
+    Box(Modifier.fillMaxWidth().padding(horizontal = 30.dp, vertical = 16.dp), contentAlignment = Alignment.Center) {
+        Column(Modifier.clip(RoundedCornerShape(16.dp)).background(c.card).padding(horizontal = 14.dp, vertical = 9.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Lucide.lock, c.mutedForeground, size = 11.dp, stroke = 2f)
+                Spacer(Modifier.width(5.dp))
+                Txt("Messages and calls are end-to-end encrypted.", P.type.caption.copy(fontWeight = FontWeight.Normal, lineHeight = 17.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
             }
+            if (timer != "off") Txt("Disappearing after ${app.parley.android.ui.settings.timerLabel(timer).lowercase()}", P.type.caption.copy(fontWeight = FontWeight.Normal, lineHeight = 17.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }
@@ -739,30 +738,43 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
         chat.online -> "online"
         else -> When.lastSeen(other?.lastSeen)
     }
-    Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 10.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        CircleButton(Lucide.chevronLeft, "Back", size = 42.dp, iconSize = 22.dp) { nav.pop() }
-        Spacer(Modifier.width(8.dp))
+    // The website's chat header: a bar of the card colour with a soft shadow under it; back, the chat's picture and name, the
+    // two call keys together on one round face, and more.
+    Box(
+        Modifier.fillMaxWidth()
+            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
+            .background(c.card)
+            .statusBarsPadding(),
+    ) {
+    Row(Modifier.fillMaxWidth().height(62.dp).padding(start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(40.dp).semantics { contentDescription = "Back"; role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
+            Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
+        }
         Row(
             Modifier
                 .weight(1f)
-                .height(48.dp)
-                .shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
-                .clip(CircleShape)
-                .background(c.card)
-                .press(scaleTo = 0.98f) { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } }
-                .padding(start = 4.dp, end = 14.dp),
+                .height(52.dp)
+                .press(scaleTo = 0.98f) { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 40.dp)
+            Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 38.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 16.sp), maxLines = 1)
-                if (status.isNotEmpty()) Txt(status, P.type.footnote, color = if (typing.isNotEmpty() || chat?.online == true) c.online else c.mutedForeground, maxLines = 1)
+                Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1)
+                if (status.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
+                    val live = typing.isNotEmpty() || chat?.online == true
+                    if (live && typing.isEmpty()) {
+                        Box(Modifier.size(6.dp).clip(CircleShape).background(c.online))
+                        Spacer(Modifier.width(5.dp))
+                    }
+                    Txt(status, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = if (live) c.online else c.mutedForeground, maxLines = 1)
+                }
             }
         }
         Spacer(Modifier.width(8.dp))
         Row(
-            Modifier.height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 6.dp),
+            Modifier.height(40.dp).clip(CircleShape).background(c.chrome),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val call = { video: Boolean ->
@@ -779,9 +791,30 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                     else app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
                 }
             }
-            Box(Modifier.size(40.dp).semantics { contentDescription = "Video call"; role = androidx.compose.ui.semantics.Role.Button }.press { call(true) }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp) }
-            Box(Modifier.size(40.dp).semantics { contentDescription = "Voice call"; role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp) }
+            Box(Modifier.size(40.dp).semantics { contentDescription = "Video call"; role = androidx.compose.ui.semantics.Role.Button }.press { call(true) }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp, stroke = 1.8f) }
+            Box(Modifier.size(40.dp).semantics { contentDescription = "Voice call"; role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp, stroke = 1.8f) }
         }
+        Spacer(Modifier.width(8.dp))
+        CircleButton(Lucide.ellipsis, "More") { chat?.let { threadMore(nav, it) } }
+        Spacer(Modifier.width(2.dp))
+    }
+    }
+}
+
+/** The header's more: the chat's page, search, its media, its timer, and clearing it. */
+private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow) {
+    val direct = chat.kind == "direct"
+    app.parley.android.ui.components.Overlays.show {
+        app.parley.android.ui.components.ActionSheet(
+            null,
+            listOfNotNull(
+                app.parley.android.ui.components.SheetAction(if (direct) "Contact info" else "Group info", if (direct) Lucide.user else Lucide.users) { if (direct) chat.otherId?.let { nav.push(Route.Person(it)) } else nav.push(Route.GroupInfo(chat.id)) },
+                app.parley.android.ui.components.SheetAction("Search", Lucide.search) { nav.toThread(chat.id, find = true) },
+                app.parley.android.ui.components.SheetAction("Media, links and docs", Lucide.image) { nav.push(Route.SharedMedia(chat.id)) },
+                app.parley.android.ui.components.SheetAction("Disappearing messages", Lucide.clock) { nav.push(Route.Timer(chat.id)) },
+                app.parley.android.ui.components.SheetAction("Clear chat", Lucide.eraser, danger = true) { app.parley.android.ui.chats.askClear(chat.id) },
+            ),
+        ) { app.parley.android.ui.components.Overlays.close() }
     }
 }
 

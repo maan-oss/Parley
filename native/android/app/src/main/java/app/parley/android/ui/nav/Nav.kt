@@ -78,6 +78,9 @@ sealed interface Route {
     data class SharedMedia(val chatId: String) : Route { override val key = "shared:$chatId" }
     data object Blocked : Route { override val key = "blocked" }
     data object AppLock : Route { override val key = "app-lock" }
+    data object Requests : Route { override val key = "requests" }
+    data object Communities : Route { override val key = "communities" }
+    data object Archived : Route { override val key = "archived" }
     /** A chat's disappearing-messages timer; null for the one new chats start with. */
     data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }
     data class NewPhotoStatus(val uri: String) : Route { override val key = "new-photo-status:$uri" }

@@ -43,6 +43,11 @@ pub struct ChatRow {
     pub blocked: bool,
     /// An unread message in this group mentions this person (by name, or @everyone).
     pub mentioned: bool,
+    /// "request": someone outside this person's contacts started it, not accepted yet; "group": a group they were added to by
+    /// someone outside their contacts, on its safety card; "" otherwise (lib/requests.ts).
+    pub screen: String,
+    /// In this person's Favourites (the other person for a one-to-one chat, the chat for a group).
+    pub favorite: bool,
 }
 
 /// The newest message of a chat, as the chat list shows it.
@@ -292,4 +297,17 @@ pub struct AlbumPhoto {
     pub width: i32,
     pub height: i32,
     pub thumb: String,
+}
+
+/// A community this person is in: its name (opened with its announcements' key when sealed), and its chats.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct CommunityRow {
+    pub id: String,
+    pub name: String,
+    pub description: String,
+    pub hue: i32,
+    pub announcement_chat_id: String,
+    /// Its groups this person is in, the announcements first.
+    pub chat_ids: Vec<String>,
+    pub admin: bool,
 }

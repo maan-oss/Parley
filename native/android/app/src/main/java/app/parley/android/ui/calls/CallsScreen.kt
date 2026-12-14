@@ -1,5 +1,8 @@
 package app.parley.android.ui.calls
 
+import androidx.compose.ui.unit.sp
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,28 +65,41 @@ fun CallsScreen(nav: Navigator) {
     ) {
         item(key = "search") { SearchField(query, { query = it }, "Search", Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
         item(key = "filter") {
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip("All", !missedOnly) { missedOnly = false }
-                Chip("Missed", missedOnly) { missedOnly = true }
-            }
+            app.parley.android.ui.components.Segmented(listOf("all" to "All", "missed" to "Missed"), if (missedOnly) "missed" else "all", Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) { missedOnly = it == "missed" }
         }
         item(key = "quick") {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                 Quick(Lucide.phone, "Call") { nav.push(Route.NewChat) }
-                Quick(Lucide.calendarClock, "Schedule") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
-                Quick(Lucide.link, "Call link") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
-                Quick(Lucide.star, "Favourites") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
+                Quick(Lucide.calendarClock, "Schedule") { app.parley.android.ui.components.Toasts.show("Scheduling calls comes to the native app next") }
+                Quick(Lucide.star, "Favourites") {
+                    // Favourites to call, from the same list as Chats' Favourites.
+                    val favs = chats.filter { it.favorite && it.kind == "direct" && it.otherId != null }
+                    if (favs.isEmpty()) app.parley.android.ui.components.Toasts.show("Hold a chat in Chats and choose Add to favourites.")
+                    else app.parley.android.ui.components.Overlays.show {
+                        app.parley.android.ui.components.ActionSheet("Favourites", favs.map { f ->
+                            app.parley.android.ui.components.SheetAction("Call ${f.name}", Lucide.phone) {
+                                app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(f.otherId!!, false) }
+                            }
+                        }) { app.parley.android.ui.components.Overlays.close() }
+                    }
+                }
+            }
+        }
+        item(key = "link") {
+            // The website's New call link card: a metal round mark and the words, on glass.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).height(80.dp).press(scaleTo = 0.98f) { app.parley.android.ui.components.Toasts.show("Call links come to the native app next") }
+                    .glass(P.colors, androidx.compose.foundation.shape.RoundedCornerShape(24.dp)).padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(48.dp).metal(P.colors, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.link, P.colors.metalText, size = 20.dp, stroke = 1.8f) }
+                Spacer(Modifier.width(14.dp))
+                Txt("New call link", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp))
             }
         }
         if (shown.isEmpty()) {
             item(key = "empty") {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Lucide.phone, P.colors.mutedForeground, size = 44.dp, stroke = 1.5f)
-                    Spacer(Modifier.height(16.dp))
-                    Txt(if (missedOnly) "No missed calls" else "No calls yet", P.type.headline)
-                    Spacer(Modifier.height(6.dp))
-                    Txt("Calls you make and receive show up here.", P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center)
-                }
+                app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Calls, if (missedOnly) "No missed calls" else "No calls yet", "Calls you make and receive show up here.")
             }
         }
         items(shown, key = { it.id }) { call -> CallLine(call) }
@@ -92,10 +108,10 @@ fun CallsScreen(nav: Navigator) {
 
 @Composable
 private fun Quick(icon: LineIcon, label: String, onClick: () -> Unit) {
-    Column(Modifier.press(scaleTo = 0.94f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(58.dp).clip(CircleShape).background(P.colors.muted), contentAlignment = Alignment.Center) { Icon(icon, P.colors.foreground, size = 22.dp) }
-        Spacer(Modifier.height(6.dp))
-        Txt(label, P.type.footnote, color = P.colors.foreground)
+    Column(Modifier.width(76.dp).press(scaleTo = 0.94f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(60.dp).clip(CircleShape).background(P.colors.foreground.copy(alpha = 0.065f)), contentAlignment = Alignment.Center) { Icon(icon, P.colors.foreground, size = 22.dp, stroke = 1.8f) }
+        Spacer(Modifier.height(4.dp))
+        Txt(label, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.foreground)
     }
 }
 

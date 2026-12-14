@@ -357,6 +357,13 @@ impl Engine {
         Ok(id)
     }
 
+    /// Keeps the words typed in a chat and not sent yet, sealed to this person's own devices (lib/e2e/client.ts sealDraft), so the
+    /// website and their other phones show the draft too. "" clears it.
+    pub fn set_draft(&self, chat_id: String, text: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.set_draft(&chat_id, &text).await });
+    }
+
     /// Starts on the card for the first link in words being written, so the message doesn't wait for it when it's sent.
     pub fn warm_link(&self, text: String) {
         let Some(url) = card_link(&text) else { return };
@@ -475,6 +482,53 @@ impl Engine {
             })
             .await
             .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Adds a chat to Favourites or takes it out (the person for a one-to-one chat, the chat for a group).
+    pub async fn set_favorite(&self, chat_id: String, value: bool) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let target = {
+                    let copy = inner.copy.read().unwrap();
+                    let me = copy.me_id();
+                    let chat = copy.chat(&chat_id).cloned().ok_or_else(|| fail("chats.gone"))?;
+                    if s(&chat, "kind") == "direct" { strs(&chat, "memberIds").into_iter().find(|m| *m != me).unwrap_or(chat_id.clone()) } else { chat_id.clone() }
+                };
+                let res = inner.api.commit(&json!({ "type": "favorite", "userId": target, "value": value }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// The communities this person is in (lib/types.ts Community), with the chats of each they have.
+    pub fn communities(&self) -> Vec<crate::model::CommunityRow> {
+        let copy = self.inner.copy.read().unwrap();
+        let list = copy.singles.get("communities").and_then(|c| c.as_array()).cloned().unwrap_or_default();
+        list.iter()
+            .filter(|c| b(c, "joined"))
+            .map(|c| {
+                let id = s(c, "id").to_string();
+                let ann = s(c, "announcementChatId").to_string();
+                // A sealed community's name is its announcements' name as this device opened it.
+                let name = if c.get("nameCipher").is_some() || s(c, "name").is_empty() {
+                    copy.names.get(&ann).cloned().unwrap_or_else(|| "Community".to_string())
+                } else {
+                    s(c, "name").to_string()
+                };
+                let mut chat_ids: Vec<String> = copy.chats.iter().filter(|ch| s(ch, "communityId") == id && s(ch, "id") != ann).map(|ch| s(ch, "id").to_string()).collect();
+                if copy.chats.iter().any(|ch| s(ch, "id") == ann) {
+                    chat_ids.insert(0, ann.clone());
+                }
+                crate::model::CommunityRow { name, description: s(c, "description").to_string(), hue: i(c, "hue") as i32, announcement_chat_id: ann, chat_ids, admin: b(c, "admin"), id }
+            })
+            .collect()
     }
 
     /// The people this person has blocked.
@@ -771,7 +825,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 29] = [
+        const ALLOWED: [&str; 30] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -804,6 +858,8 @@ impl Engine {
             "reportChannelAction",
             // Why a chat was reported (components/parley/feedback.tsx); the report itself is the "report" op (chat_op).
             "sendReportReason",
+            // Accept on a message request, Stay on a group's safety card.
+            "decideChatScreen",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));
@@ -818,7 +874,7 @@ impl Engine {
                 } else if name == "changeUsername" && failure_code(&res).is_none() {
                     inner.sync().await;
                     inner.notify(EngineEvent::MeChanged);
-                } else if ["lockChat", "unlockChat", "turnOffChatLock"].contains(&name.as_str()) && failure_code(&res).is_none() {
+                } else if ["lockChat", "unlockChat", "turnOffChatLock", "decideChatScreen"].contains(&name.as_str()) && failure_code(&res).is_none() {
                     inner.sync().await;
                     inner.notify(EngineEvent::ChatsChanged);
                 }
@@ -1869,7 +1925,10 @@ impl Inner {
         let me = self.copy.read().unwrap().me_id();
         let have = self.have();
         match self.api.sync(&cursor, &have, &me).await {
-            SyncAnswer::Delta(delta) => self.apply_delta(delta).await,
+            SyncAnswer::Delta(delta) => {
+                self.apply_delta(delta).await;
+                self.open_drafts().await;
+            }
             SyncAnswer::SignedOut => self.forget_account().await,
             SyncAnswer::Moved => {}
             SyncAnswer::Failed => {}
@@ -2483,6 +2542,58 @@ impl Inner {
         })
         .await
         .clone()
+    }
+
+    async fn set_draft(&self, chat_id: &str, text: &str) {
+        let me = self.copy.read().unwrap().me_id();
+        let key = format!("draft:{chat_id}");
+        let cipher = if text.trim().is_empty() {
+            let _ = self.store.delete("kv", &key);
+            String::new()
+        } else {
+            let payload = json!({ "v": ENVELOPE_VERSION, "body": text, "meta": {} });
+            let Ok(cipher) = self.e2e.seal_for(&payload, &[me], true).await else { return };
+            // This device can't open what it sealed for the others, so it keeps the words with the envelope.
+            let _ = self.store.set("kv", &key, &json!({ "cipher": cipher, "body": text }));
+            cipher
+        };
+        {
+            let mut c = self.copy.write().unwrap();
+            if let Some(chat) = c.chats.iter_mut().find(|x| s(x, "id") == chat_id) {
+                chat["draftCipher"] = json!(cipher);
+            }
+        }
+        self.notify(EngineEvent::ChatsChanged);
+        let _ = self.api.commit(&json!({ "type": "chat", "chatId": chat_id, "patch": { "draftCipher": cipher } }), &self.client_id).await;
+    }
+
+    /// Opens drafts written on this person's other devices (each envelope once; the words are kept with it).
+    async fn open_drafts(&self) {
+        let me = self.copy.read().unwrap().me_id();
+        let waiting: Vec<(String, String)> = {
+            let c = self.copy.read().unwrap();
+            c.chats
+                .iter()
+                .filter_map(|chat| {
+                    let cipher = s(chat, "draftCipher");
+                    if cipher.is_empty() {
+                        return None;
+                    }
+                    let id = s(chat, "id").to_string();
+                    let kept = self.store.get("kv", &format!("draft:{id}"));
+                    if kept.map(|k| s(&k, "cipher") == cipher).unwrap_or(false) { None } else { Some((id, cipher.to_string())) }
+                })
+                .collect()
+        };
+        if waiting.is_empty() {
+            return;
+        }
+        for (id, cipher) in waiting {
+            // One this device can't read (written before it existed) is kept as empty, so it isn't tried again.
+            let body = self.e2e.open_sealed(&cipher, &me).await.map(|p| s(&p, "body").to_string()).unwrap_or_default();
+            let _ = self.store.set("kv", &format!("draft:{id}"), &json!({ "cipher": cipher, "body": body }));
+        }
+        self.notify(EngineEvent::ChatsChanged);
     }
 
     async fn deliver_pending(&self) {
@@ -3397,6 +3508,7 @@ impl Inner {
         let me = copy.me_id();
         let last = self.store.last_messages();
         let blocked: Vec<&str> = copy.singles.get("blocked").and_then(|b| b.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+        let favorites: Vec<&str> = copy.singles.get("favorites").and_then(|b| b.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
         let mut rows: Vec<ChatRow> = copy
             .chats
             .iter()
@@ -3452,6 +3564,9 @@ impl Inner {
                 };
                 let last_at = i(c, "lastAt").max(preview.as_ref().map(|p| p.at).unwrap_or(0));
                 let is_blocked = other.as_deref().map(|o| o != me && blocked.contains(&o)).unwrap_or(false);
+                let favorite_id = if kind == "direct" { other.as_deref().filter(|o| *o != me).unwrap_or(&id).to_string() } else { id.clone() };
+                let favorite = favorites.contains(&favorite_id.as_str());
+                let screen = c.get("screen").map(|x| s(x, "kind").to_string()).unwrap_or_default();
                 // Whether one of the unread messages names this person (the chat list marks it with @).
                 let unread = i(c, "unread");
                 let mentioned = kind != "direct"
@@ -3473,11 +3588,17 @@ impl Inner {
                     locked: b(c, "locked"),
                     last_at,
                     preview,
-                    draft: String::new(),
+                    // The draft as this device opened it (open_drafts), if it is the one the chat holds now.
+                    draft: {
+                        let cipher = s(c, "draftCipher");
+                        if cipher.is_empty() { String::new() } else { self.store.get("kv", &format!("draft:{id}")).filter(|k| s(k, "cipher") == cipher).map(|k| s(&k, "body").to_string()).unwrap_or_default() }
+                    },
                     disappearing: { let t = s(c, "disappearing"); if t.is_empty() { "off".to_string() } else { t.to_string() } },
                     exited: b(c, "exited"),
                     blocked: is_blocked,
                     mentioned,
+                    screen,
+                    favorite,
                     id,
                     kind,
                     name,

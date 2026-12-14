@@ -1,5 +1,8 @@
 package app.parley.android.ui.updates
 
+import androidx.compose.ui.unit.sp
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -77,22 +80,49 @@ private fun JSONObject.list(name: String): List<JSONObject> = optJSONArray(name)
 
 /** The Channels part of the Updates tab: the ones followed (newest post, unread), and a way to find more. */
 fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
+    // The website's Channels part: a heading with a + to make one, the ones followed (or a card saying they show here), then
+    // Discover, a card of channels to follow.
     item(key = "channels-label") {
-        Row(Modifier.fillMaxWidth().padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { SectionLabel("Channels") }
-            Txt("Explore", P.type.subhead, color = P.colors.foreground, weight = FontWeight.Medium, modifier = Modifier.padding(top = 10.dp).press { nav.push(Route.ChannelsDirectory) }.padding(6.dp))
+        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 18.dp, top = 22.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt("Channels", P.type.title.copy(fontSize = 19.sp, lineHeight = 28.5.sp, letterSpacing = 0.sp), modifier = Modifier.weight(1f))
+            app.parley.android.ui.components.CircleButton(Lucide.plus, "Make a channel") { nav.push(Route.NewChannel) }
         }
     }
     val following = overview?.list("following").orEmpty()
     if (overview == null) {
         item(key = "channels-loading") { Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.mutedForeground) } }
-    } else if (following.isEmpty()) {
+        return
+    }
+    if (following.isEmpty()) {
         item(key = "channels-none") {
-            Txt("Follow channels for news from people and places you care about.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 6.dp))
+            Card(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(46.dp).metal(P.colors, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.megaphone, P.colors.metalText, size = 20.dp, stroke = 1.8f) }
+                    Spacer(Modifier.width(12.dp))
+                    Txt("Channels you follow will show up here.", P.type.subhead, color = P.colors.mutedForeground)
+                }
+            }
         }
-        items(overview.list("discover").take(4), key = { "d:" + it.optString("id") }) { c -> ChannelRow(c, nav, showFollow = true) }
     } else {
-        items(following, key = { "c:" + it.optString("id") }) { c -> ChannelRow(c, nav, showFollow = false) }
+        item(key = "channels-followed") {
+            Card(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Column { following.forEachIndexed { k, c -> ChannelRow(c, nav, showFollow = false); if (k < following.lastIndex) app.parley.android.ui.components.Divider(start = 74.dp) } }
+            }
+        }
+    }
+    val discover = overview.list("discover").take(4)
+    if (discover.isNotEmpty()) {
+        item(key = "discover-label") {
+            Row(Modifier.fillMaxWidth().press { nav.push(Route.ChannelsDirectory) }.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Txt("Discover", P.type.footnote, color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Icon(Lucide.chevronRight, P.colors.mutedForeground, size = 16.dp)
+            }
+        }
+        item(key = "discover") {
+            Card(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Column { discover.forEachIndexed { k, c -> ChannelRow(c, nav, showFollow = true); if (k < discover.lastIndex) app.parley.android.ui.components.Divider(start = 74.dp) } }
+            }
+        }
     }
 }
 
@@ -104,12 +134,12 @@ private fun ChannelRow(c: JSONObject, nav: Navigator, showFollow: Boolean) {
     var following by remember(id) { mutableStateOf(!showFollow) }
     val last = c.optJSONObject("last")
     val unread = c.optInt("unread")
-    Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Channel(id)) }.padding(horizontal = 16.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-        Avatar(c.optString("name"), c.optInt("hue"), "", 52.dp)
-        Spacer(Modifier.width(14.dp))
+    Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Channel(id)) }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Avatar(c.optString("name"), c.optInt("hue"), c.optString("photo"), 46.dp, shape = RoundedCornerShape(14.dp))
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(c.optString("name"), P.type.headline, maxLines = 1, modifier = Modifier.weight(1f))
+                Txt(c.optString("name"), P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
                 if (last != null) {
                     Spacer(Modifier.width(8.dp))
                     Txt(When.short(last.optLong("at")), P.type.footnote, color = if (unread > 0) P.colors.foreground else P.colors.mutedForeground)
@@ -117,9 +147,9 @@ private fun ChannelRow(c: JSONObject, nav: Navigator, showFollow: Boolean) {
             }
             val sub = when {
                 last != null -> last.optString("poll").ifBlank { null }?.let { "Poll: $it" } ?: last.optString("body").replace('\n', ' ').ifBlank { if (last.optBoolean("picture")) "Photo" else "" }
-                else -> "${c.optInt("followers")} followers"
+                else -> c.optString("description").ifBlank { "${c.optInt("followers")} followers" }
             }
-            Txt(sub, P.type.subhead, color = P.colors.mutedForeground, maxLines = 1)
+            Txt(sub, P.type.footnote.copy(lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
         }
         if (showFollow) {
             Spacer(Modifier.width(10.dp))
@@ -141,9 +171,15 @@ private fun ChannelRow(c: JSONObject, nav: Navigator, showFollow: Boolean) {
 private fun FollowButton(following: Boolean, onClick: () -> Unit) {
     val c = P.colors
     Box(
-        Modifier.clip(CircleShape).background(if (following) c.card else c.foreground).then(if (following) Modifier.border(1.dp, c.border, CircleShape) else Modifier).press(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
+        // The website's: a glass pill, "+ Follow"; once followed, "Following".
+        Modifier.height(32.dp).press(onClick = onClick).glass(c, CircleShape, shadow = false).padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
-    ) { Txt(if (following) "Following" else "Follow", P.type.subhead, color = if (following) c.foreground else c.background, weight = FontWeight.SemiBold) }
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (!following) { Icon(Lucide.plus, c.foreground, size = 14.dp, stroke = 2f); Spacer(Modifier.width(4.dp)) }
+            Txt(if (following) "Following" else "Follow", P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.foreground, weight = FontWeight.Medium)
+        }
+    }
 }
 
 /** Every channel to follow, and making one's own. */

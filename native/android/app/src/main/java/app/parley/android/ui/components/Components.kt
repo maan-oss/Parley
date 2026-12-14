@@ -101,20 +101,21 @@ fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modi
 
 /** A person's or a group's picture: their photo, or their initials on their hue's gradient. */
 @Composable
-fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier = Modifier, online: Boolean = false) {
+fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier = Modifier, online: Boolean = false, shape: androidx.compose.ui.graphics.Shape = CircleShape) {
     val repo = ParleyApp.instance.repo
     var bmp by remember(photo) { mutableStateOf<Bitmap?>(if (photo.isNotEmpty()) repo.cachedPicture(photo) else null) }
     LaunchedEffect(photo) {
         if (photo.isNotEmpty() && bmp == null) bmp = repo.picture(photo, maxSide = 256)
     }
     Box(modifier.size(size)) {
-        val shape = CircleShape
         if (bmp != null) {
             Image(bmp!!.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).clip(shape))
         } else {
             val (a, b) = hueColors(hue)
+            // The hue's two colours across, a soft white sheen over the top half (as the website draws it).
             Box(Modifier.size(size).clip(shape).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
-                Txt(initials(name), P.type.headline.copy(fontSize = (size.value * 0.36f).sp, lineHeight = (size.value * 0.4f).sp), color = Color.White, weight = FontWeight.SemiBold)
+                Box(Modifier.matchParentSize().background(sheen()))
+                Txt(initials(name), P.type.headline.copy(fontSize = (size.value * 0.365f).sp, lineHeight = (size.value * 0.42f).sp, letterSpacing = 0.sp), color = Color.White, weight = FontWeight.SemiBold)
             }
         }
         if (online) {
@@ -147,11 +148,10 @@ fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, s
                 role = Role.Button
             }
             .press(onClick = onClick)
-            .clip(CircleShape)
-            .background(if (dark) c.primary else c.muted),
+            .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.chrome)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, if (dark) c.onPrimary else c.foreground, size = iconSize, stroke = 2f)
+        Icon(icon, if (dark) c.metalText else c.foreground, size = iconSize, stroke = 1.8f)
     }
 }
 
@@ -162,13 +162,12 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
     Box(
         modifier
             .height(52.dp)
-            .press(enabled = enabled && !busy, scaleTo = 0.98f, onClick = onClick)
-            .clip(CircleShape)
-            .background(if (enabled) c.primary else c.muted),
+            .press(enabled = enabled && !busy, scaleTo = 0.97f, onClick = onClick)
+            .then(if (enabled) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.muted)),
         contentAlignment = Alignment.Center,
     ) {
-        if (busy) Spinner(color = c.onPrimary, size = 20.dp)
-        else Txt(text, P.type.headline, color = if (enabled) c.onPrimary else c.mutedForeground)
+        if (busy) Spinner(color = c.metalText, size = 20.dp)
+        else Txt(text, P.type.headline.copy(fontSize = 16.5.sp, letterSpacing = (-0.17).sp), color = if (enabled) c.metalText else c.mutedForeground)
     }
 }
 
@@ -176,7 +175,7 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
 fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val c = P.colors
     Box(
-        modifier.height(52.dp).press(scaleTo = 0.98f, onClick = onClick).clip(CircleShape).background(c.card).border(1.dp, c.border, CircleShape),
+        modifier.height(52.dp).press(scaleTo = 0.97f, onClick = onClick).glass(c, CircleShape),
         contentAlignment = Alignment.Center,
     ) { Txt(text, P.type.headline) }
 }
@@ -196,11 +195,11 @@ fun Field(
 ) {
     val c = P.colors
     Row(
-        modifier.height(height).clip(RoundedCornerShape(16.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp),
+        modifier.height(height).field(c, if (height <= 46.dp) CircleShape else RoundedCornerShape(16.dp)).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (lead != null) {
-            Icon(lead, c.mutedForeground, size = 18.dp)
+            Icon(lead, c.mutedForeground, size = 17.dp, stroke = 2f)
             Spacer(Modifier.width(10.dp))
         }
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -233,33 +232,31 @@ fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
         Modifier
             .height(34.dp)
             .press(scaleTo = 0.95f, onClick = onClick)
-            .clip(CircleShape)
-            .background(if (selected) c.primary else c.card)
-            .border(1.dp, if (selected) c.primary else c.border, CircleShape)
+            .then(if (selected) Modifier.metal(c, CircleShape) else Modifier.glass(c, CircleShape))
             .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center,
-    ) { Txt(text, P.type.subhead, color = if (selected) c.onPrimary else c.foreground, weight = FontWeight.Medium) }
+    ) { Txt(text, P.type.footnote, color = if (selected) c.metalText else c.mutedForeground, weight = FontWeight.Medium) }
 }
 
 @Composable
 fun Badge(count: Int, muted: Boolean = false) {
     val c = P.colors
     Box(
-        Modifier.height(22.dp).widthIn(min = 22.dp).clip(CircleShape).background(if (muted) c.mutedForeground else c.primary).padding(horizontal = 6.dp),
+        Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(if (muted) c.mutedForeground else c.primary).padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
-    ) { Txt(if (count > 999) "999+" else count.toString(), P.type.caption.copy(fontSize = 12.sp), color = c.onPrimary, weight = FontWeight.SemiBold) }
+    ) { Txt(if (count > 999) "999+" else count.toString(), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = c.onPrimary, weight = FontWeight.Bold) }
 }
 
 /** A card of rows (settings and lists), rounded, on the card colour. */
 @Composable
 fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val c = P.colors
-    Box(modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(22.dp), ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(RoundedCornerShape(22.dp)).background(c.card)) { content() }
+    Box(modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) { content() }
 }
 
 @Composable
 fun Divider(modifier: Modifier = Modifier, start: Dp = 0.dp) {
-    Box(modifier.fillMaxWidth().padding(start = start).height(0.5.dp).background(P.colors.foreground.copy(alpha = 0.12f)))
+    Box(modifier.fillMaxWidth().padding(start = start).height(1.dp).background(P.colors.foreground.copy(alpha = 0.07f)))
 }
 
 @Composable

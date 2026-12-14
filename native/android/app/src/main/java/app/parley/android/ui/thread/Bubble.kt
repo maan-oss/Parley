@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -81,12 +82,13 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
     if (m.kind == "sticker" && !m.deleted && !m.waiting) return StickerBubble(m, time, modifier)
     val c = P.colors
     val mine = m.mine
-    val big = 18.dp
-    val small = 5.dp
+    // The website's bubble (app/globals.css): 22 round, with a 6 corner on the sender's side of the first of a run only.
+    val big = 22.dp
+    val small = 6.dp
     val shape = if (mine) {
-        RoundedCornerShape(topStart = big, topEnd = if (run.first) big else small, bottomEnd = if (run.last) big else small, bottomStart = big)
+        RoundedCornerShape(topStart = big, topEnd = if (run.first) small else big, bottomEnd = big, bottomStart = big)
     } else {
-        RoundedCornerShape(topStart = if (run.first) big else small, topEnd = big, bottomEnd = big, bottomStart = if (run.last) big else small)
+        RoundedCornerShape(topStart = if (run.first) small else big, topEnd = big, bottomEnd = big, bottomStart = big)
     }
     val bg = if (mine) c.bubbleOut else c.bubbleIn
     val fg = if (mine) c.bubbleOutText else c.foreground
@@ -102,9 +104,11 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
     Column(
         modifier
             .widthIn(max = maxWidth)
+            // Received: a fine ring and a hairline shadow; sent: the shadow alone (--bubble-in-shadow, --bubble-out-shadow).
+            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = if (mine) c.glassShadow else c.foreground.copy(alpha = 0.06f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
             .clip(shape)
             .background(bg)
-            .then(if (!mine && !c.dark) Modifier.border(0.5.dp, Color.Black.copy(alpha = 0.06f), shape) else Modifier)
+            .then(if (!mine) Modifier.border(1.dp, c.foreground.copy(alpha = 0.07f), shape) else Modifier)
             .padding(if (hasMedia) 3.dp else 0.dp),
     ) {
         if (group && !mine && run.first) {
