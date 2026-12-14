@@ -57,6 +57,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -192,9 +194,11 @@ fun ChatsScreen(nav: Navigator) {
     val lockedChats = all.filter { it.locked }
     val view = if (ChatsView.view == "locked" && !ChatsView.lockedOpen) "chats" else ChatsView.view
     val searching = query.trim().isNotEmpty()
+    // search-fold.tsx: the search lifted to the top (focused, or with words in it), the title folded away above it.
+    var lifted by remember { mutableStateOf(false) }
     val q = query.trim().lowercase()
     BackHandler(view != "chats") { ChatsView.view = "chats" }
-    BackHandler(searching) { query = "" }
+    BackHandler(searching || lifted) { query = ""; lifted = false }
     val requests = remember(all) { all.filter { it.screen == "request" }.sortedByDescending { it.lastAt } }
     LaunchedEffect(requests.size) { if (ChatsView.view == "requests" && requests.isEmpty()) ChatsView.view = "chats" }
     val archived = all.filter { it.archived && !it.locked && it.screen != "request" }
@@ -315,17 +319,18 @@ fun ChatsScreen(nav: Navigator) {
                 { query = it; swiped = null },
                 when (view) { "locked" -> t("chats.search.locked"); "archived" -> t("chats.search.archived"); "requests" -> t("chats.requests.search"); else -> t("chats.search.placeholder") },
                 Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                lifted = lifted || searching, onLift = { lifted = true }, onDrop = { lifted = false },
             )
         }
         val body: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
-            if (shelfOpen && tiles.isNotEmpty()) item(key = "shelf", contentType = "shelf") { Shelf(tiles) }
+            if (shelfOpen && !lifted && tiles.isNotEmpty()) item(key = "shelf", contentType = "shelf") { Shelf(tiles) }
             if (view == "chats") item(key = "filters", contentType = "filters") {
                 FilterRow(tabs, liveFilter, onPick = { value ->
                     val own = if (value == liveFilter) folders.firstOrNull { "folder:${it.id}" == value } else null
                     if (own != null) editFolder(own, folders, scope) else { filter = value; swiped = null }
                 }, onNewFolder = { editFolder(null, folders, scope) })
             } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
-            if (shortcutChats.isNotEmpty() && view == "chats" && !searching) item(key = "people", contentType = "people") {
+            if (shortcutChats.isNotEmpty() && view == "chats" && !searching && !lifted) item(key = "people", contentType = "people") {
                 LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(shortcutChats, key = { it.id }) { chat ->
                         Column(
@@ -416,6 +421,7 @@ fun ChatsScreen(nav: Navigator) {
                     CircleButton(Lucide.plus, t("chats.newChat"), size = 40.dp, iconSize = 22.dp) { nav.push(Route.NewChat) }
                 },
                 under = header,
+                folded = lifted || searching,
                 content = body,
             )
         } else {
@@ -470,10 +476,26 @@ fun SubHeader(title: String, lead: LineIcon? = null, leadLabel: String, onLead: 
 
 /** The search field (search-fold.tsx SearchBar): 44 high, round, the field's face, a search mark at 17 and the words at 15. */
 @Composable
-fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
+fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, lifted: Boolean = false, onLift: () -> Unit = {}, onDrop: () -> Unit = {}) {
     val c = P.colors
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val scope = rememberCoroutineScope()
+    // search-fold.tsx SearchBar: Cancel slides in at the field's end as the field draws in to make room for it.
+    val cancelW = remember { mutableStateOf(0) }
+    val room by androidx.compose.animation.core.animateDpAsState(if (lifted) with(androidx.compose.ui.platform.LocalDensity.current) { cancelW.value.toDp() } + 10.dp else 0.dp, tween(380, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "room")
+    Box(modifier.fillMaxWidth()) {
+    androidx.compose.animation.AnimatedVisibility(
+        lifted, Modifier.align(Alignment.CenterEnd),
+        enter = fadeIn(tween(300, delayMillis = 110)) + androidx.compose.animation.slideInHorizontally(tween(380)) { it / 3 },
+        exit = fadeOut(tween(140)) + androidx.compose.animation.slideOutHorizontally(tween(380)) { it / 3 },
+    ) {
+        Box(Modifier.height(44.dp).onSizeChanged { cancelW.value = it.width }.semantics { contentDescription = t("common.cancel") }
+            .clickable(interactionSource = null, indication = null) { onValue(""); focus.clearFocus(); onDrop() }.padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+            Txt(t("common.cancel"), P.type.body.copy(fontSize = 16.sp), weight = FontWeight.Medium, maxLines = 1)
+        }
+    }
     Row(
-        modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(horizontal = 16.dp),
+        Modifier.padding(end = room).fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -486,7 +508,10 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
                 textStyle = P.type.body.copy(fontSize = 15.sp, color = c.foreground),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.search.label") },
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.search.label") }.onFocusChanged { f ->
+                    // Focused, the search lifts; an empty field left puts it down again, one with words in it stays up.
+                    if (f.isFocused) onLift() else if (value.isEmpty()) scope.launch { delay(140); onDrop() }
+                },
             )
         }
         AnimatedVisibility(value.isNotEmpty(), enter = fadeIn(tween(160)) + androidx.compose.animation.scaleIn(tween(160), 0.6f), exit = fadeOut(tween(160)) + androidx.compose.animation.scaleOut(tween(160), 0.6f)) {
@@ -494,6 +519,7 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
                 Icon(Lucide.x, c.mutedForeground, size = 13.dp, stroke = 2f)
             }
         }
+    }
     }
 }
 

@@ -40,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.ime
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -120,7 +121,10 @@ fun MainScreen(nav: Navigator) {
                 }
             }
         }
-        TabBar(tab, Modifier.align(Alignment.BottomCenter)) {
+        // globals.css html[data-typing]: while the keyboard is up, the tab bar steps down out of the way rather than riding on it.
+        val typing = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+        val away by androidx.compose.animation.core.animateFloatAsState(if (typing) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
+        TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }) {
             if (it !in opened) opened.add(it)
             tab = it
         }

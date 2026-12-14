@@ -69,6 +69,7 @@ fun TitledList(
     bottom: Dp = 0.dp,
     actions: @Composable RowScope.() -> Unit = {},
     under: (@Composable () -> Unit)? = null,
+    folded: Boolean = false,
     content: LazyListScope.() -> Unit,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -88,7 +89,13 @@ fun TitledList(
             content = content,
         )
         androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
-            PageTitleRow(title, morph, actions)
+            // search-fold.tsx: a search lifted, the title slides up and fades, and the field takes its place under the status bar.
+            androidx.compose.animation.AnimatedVisibility(
+                !folded,
+                enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(stiffness = 520f, dampingRatio = 1f)) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(260)),
+                exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(stiffness = 520f, dampingRatio = 1f)) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(200)),
+            ) { PageTitleRow(title, morph, actions) }
+            if (folded) androidx.compose.foundation.layout.Spacer(Modifier.statusBarsPadding().height(8.dp))
             under?.invoke()
         }
     }

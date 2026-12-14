@@ -538,13 +538,17 @@ class ScreenShots {
             runBlocking { repo.refresh() }
             repo.engine.messages(chat, null, 50).count { !it.waiting } >= lines.size
         }
+        // Maya has answered, so the chat is hers (not a request), and its messages are searched.
+        repo.send(chat, "See you there", null)
+        waitFor("Ravi reads Maya") { ravi.messages(chat, null, 20).any { it.body == "See you there" } }
         val first = repo.engine.messages(chat, null, 50).first { it.body.startsWith("The ferry") }
         repo.star(first.id, true)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextInput("ferry")
         Thread.sleep(400)
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("Messages").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
         shot("32-search-everywhere")
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Messages").fetchSemanticsNodes().isNotEmpty() }
         // A found message opens its chat there; the chat's search is in the person's page.
         compose.onNodeWithText("Circular Quay", substring = true).performClick()
         compose.waitForIdle()
@@ -561,9 +565,13 @@ class ScreenShots {
         compose.waitUntil(5_000) { compose.onAllNodesWithText("2 of 2").fetchSemanticsNodes().isNotEmpty() }
         shot("33-search-in-chat")
         compose.onNodeWithContentDescription("Close search").performClick()
-        compose.onNodeWithContentDescription("Back").performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Settings").performClick()
+        repeat(4) {
+            if (compose.onAllNodesWithContentDescription("More").fetchSemanticsNodes().isEmpty()) { androidx.test.espresso.Espresso.pressBack(); compose.waitForIdle() }
+        }
+        // chat-list.tsx: Starred messages is in the list's … menu.
+        compose.onNodeWithContentDescription("More").performClick()
+        compose.waitForIdle()
         compose.onNodeWithText("Starred messages").performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Circular Quay", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("34-starred")
