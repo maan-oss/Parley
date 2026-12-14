@@ -11,10 +11,13 @@ use std::time::{Duration, Instant};
 struct Calls(std::sync::Mutex<Vec<Value>>);
 impl EngineListener for Calls {
     fn on_event(&self, e: EngineEvent) {
-        if let EngineEvent::Call { json } = e {
-            if let Ok(v) = serde_json::from_str(&json) {
-                self.0.lock().unwrap().push(v);
+        match e {
+            EngineEvent::Call { json } | EngineEvent::Group { json } => {
+                if let Ok(v) = serde_json::from_str(&json) {
+                    self.0.lock().unwrap().push(v);
+                }
             }
+            _ => {}
         }
     }
 }
@@ -108,6 +111,26 @@ fn main() {
             },
             "signal" => match rt.block_on(e.send_signal(g("call"), c.get("payload").map(|p| p.to_string()).unwrap_or_default())) {
                 Ok(()) => json!({ "ok": true }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "group" => match rt.block_on(e.new_group(g("name"), String::new(), c.get("members").and_then(|m| m.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect()).unwrap_or_default())) {
+                Ok(id) => json!({ "ok": true, "chat": id }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "groupjoin" => match rt.block_on(e.join_group_call(g("call"), "nativeagent00001".into())) {
+                Ok(v) => serde_json::from_str(&v).unwrap_or(json!({ "ok": false })),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "groupstart" => match rt.block_on(e.start_group_call(g("chat"), g("media"), vec![], "nativeagent00001".into())) {
+                Ok(v) => serde_json::from_str(&v).unwrap_or(json!({ "ok": false })),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "groupsignal" => match rt.block_on(e.group_signal(g("call"), g("to"), c.get("payload").map(|p| p.to_string()).unwrap_or_default())) {
+                Ok(()) => json!({ "ok": true }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "groupleave" => match rt.block_on(e.leave_group_call(g("call"))) {
+                Ok(v) => serde_json::from_str(&v).unwrap_or(json!({ "ok": false })),
                 Err(err) => json!({ "ok": false, "code": err.to_string() }),
             },
             "hangup" => {
