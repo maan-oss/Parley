@@ -113,10 +113,17 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   app.parley.messenger.beta added to parley-359ac (Parley account); native/android/app/google-services.json carries both
   clients. 0.5.0 built and sent.
 
+- 2026-12-14 12:20 — Search (chat list and in a chat), starred messages, disappearing timer (per chat and default), view once
+  photos and videos, message info, chat lock (server PIN), push ring fixes (level 2, name, video). 0.6.0.
+- 2026-12-14 13:00 — Video updates (clip + still, 16 MB), GIFs (Parley's GIPHY proxy, silent loops), location and live
+  location (foreground service, positions sealed with the share's key), channels (Updates tab, feed, reactions, polls,
+  comments, posting), events (sealed answers), group calls: the app joins as a participant that doesn't frame-encrypt,
+  so the server runs the call as mesh for everyone (the website's own mode); tests/groupcall.mjs connects website <->
+  native in 1.3 s with audio. 0.7.0.
+
 ## Not done yet (next sessions)
-- GIFs, events, live location; video status posting; channels; starred messages and chat search; disappearing and view-once;
-  message info; chat lock.
-- Group calls (mediasoup SFU + frame encryption), Plus (Play Billing for the Play build), backup restore.
+- Group calls through the media server (mediasoup + frame encryption) for calls bigger than mesh allows; Plus (Play Billing for
+  the Play build), backup restore.
 - Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
 - iOS app (SwiftUI over the same engine via UniFFI Swift).
 - Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.
