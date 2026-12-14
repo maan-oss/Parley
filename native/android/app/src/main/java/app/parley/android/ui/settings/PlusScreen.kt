@@ -96,6 +96,8 @@ fun PlusScreen(nav: Navigator) {
     // What each benefit opens, where the app has it: themes and bubbles, the app's look, its sounds.
     fun openPerk(key: String) {
         val words = PERKS.firstOrNull { it.first == key }?.third ?: return
+        // With Plus, each thing itself, in its drawer.
+        if (plusNow && PlusDrawers.open(key)) return
         Sheets.show(null) { close ->
             Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 PerkArt(key)

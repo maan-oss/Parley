@@ -250,8 +250,11 @@ object P {
 }
 
 @Composable
-fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), black: Boolean = false, contrast: Boolean = false, content: @Composable () -> Unit) {
-    val base = if (black) Black else if (dark) Dark else Light
+fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), black: Boolean = false, contrast: Boolean = false, plusTheme: String? = null, plusLook: String? = null, content: @Composable () -> Unit) {
+    // Parley Plus's app colour and whole look (lib/plus-look.ts), on the theme; pure black keeps its own page.
+    val base = (if (black) Black else if (dark) Dark else Light).let { b ->
+        if (plusTheme.isNullOrEmpty() && plusLook.isNullOrEmpty()) b else androidx.compose.runtime.remember(b, plusTheme, plusLook) { PlusColours.apply(b, plusTheme, if (black) null else plusLook) }
+    }
     // globals.css html[data-contrast="high"]: glass edges at 45% ink (40% white in dark), and Apple's higher-contrast red.
     val palette = if (!contrast) base else base.copy(
         glassLine = if (dark) Color(0x66FFFFFF) else Color(0x731F1D1A),

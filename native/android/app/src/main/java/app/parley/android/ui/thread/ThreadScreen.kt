@@ -17,6 +17,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -377,8 +378,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val bubbleChoice = Wallpapers.chatBubble(chat?.rawJson, themeSettings)
     val photoHue by androidx.compose.runtime.produceState<Int?>(null, wallId, bubbleChoice) { value = if (bubbleChoice == "auto") Wallpapers.photoHue(wallId) else null }
     val basePalette = P.colors
-    val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue) }
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides themed) {
+    // The Plus bubble style (soft, glass, pill, sticker, pop): its finish on the sent colour, and its shape on every bubble.
+    val bubbleStyle = bubbleShapeOf(bubbleChoice)
+    val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { bubbleStyled(Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue), bubbleStyle) }
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides themed, LocalBubbleStyle provides bubbleStyle) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
         Wallpapers.Layer(wallId)
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
@@ -427,7 +430,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val dock = with(density) { dockH.toDp() }
         val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
-        val headH = status + 63.dp
+        // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
+        val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && !searching
+        val headH = status + if (portrait) 146.dp else 63.dp
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
         Box(Modifier.fillMaxSize().imePadding()) {
             androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "") {
@@ -436,7 +441,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     reverseLayout = true,
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
-                    modifier = Modifier.fillMaxSize().dockFade(dockH),
+                    modifier = Modifier.fillMaxSize().dockFade(dockH).then(if (portrait) Modifier.portraitFade(headH) else Modifier),
                     contentPadding = PaddingValues(top = headH + bands, bottom = dock + 12.dp),
                 ) {
                     if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") {
@@ -603,6 +608,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         Box(Modifier.fillMaxWidth()) {
             if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
             else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
+            else if (portrait) PortraitHeader(nav, chat, typing, group)
             else ThreadHeader(nav, chat, typing, group)
             // Choosing: the header turns into what can be done to the messages picked (WhatsApp's way). It comes over the
             // chat's own on the spring, and the picks it acts on stay drawn while it goes.
@@ -635,7 +641,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
         val callView by app.parley.android.calls.GroupCalls.view.collectAsStateWithLifecycle()
         val liveHere = liveCalls[chatId]
-        AnimatedVisibility(pins.isNotEmpty() && !searching, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        AnimatedVisibility(pins.isNotEmpty() && !searching, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = if (portrait) 146.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             val k = if (pins.isEmpty()) 0 else pinShown % pins.size
             pins.getOrNull(k)?.let { p ->
                 PinnedBar(p, k, pins.size, onTap = {
@@ -651,7 +657,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 })
             }
         }
-        AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             val l = liveHere ?: return@AnimatedVisibility
             Row(
                 Modifier.padding(horizontal = 16.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f)).clip(CircleShape).background(P.colors.online)
@@ -1251,11 +1257,155 @@ private fun SearchSteps(empty: Boolean, count: Int, at: Int, onOlder: () -> Unit
     }
 }
 
+/** A call from the chat's header: one to one, or the group's (joining one already going). */
+private fun headerCall(chat: uniffi.parley_core.ChatRow?): (Boolean) -> Unit = { video: Boolean ->
+    val other = chat?.otherId
+    if (chat?.kind != "direct" || other == null) {
+        val id = chat?.id
+        if (id != null) app.parley.android.calls.CallPermissions.ask(video) { ok ->
+            if (!ok) return@ask app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+            if (app.parley.android.calls.GroupCalls.live.value.containsKey(id)) app.parley.android.calls.GroupCalls.join(id) else app.parley.android.calls.GroupCalls.start(id, video)
+        }
+    }
+    else app.parley.android.calls.CallPermissions.ask(video) { ok ->
+        if (ok) app.parley.android.calls.Calls.start(other, video)
+        else app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+    }
+}
+
+/** thread.tsx PORTRAIT_FADE: under the portrait header the messages fade out as they go up, so it stands on the wallpaper alone. */
+private fun Modifier.portraitFade(head: androidx.compose.ui.unit.Dp): Modifier = this
+    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        val end = head.toPx() + 2.dp.toPx()
+        val start = (head.toPx() - 44.dp.toPx()).coerceAtLeast(0f)
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, (start / size.height) to Color.Transparent, (end / size.height) to Color.Black, 1f to Color.Black),
+            blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+        )
+    }
+
+/**
+ * The Plus chat style "Portrait" (portrait-head.tsx): the picture large in the middle, under it one glass tile with the name and
+ * how they are; a round glass back key at one side, and at the other the call key (it opens downward into a voice and a video
+ * call) and the … key. A tap on the picture or the name opens the chat's info.
+ */
+@Composable
+private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val other = chat?.otherId?.let { repo.person(it) }
+    val typers = typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
+    val activity = app.parley.android.ui.chats.activityLine(typers, !group, list = false)
+    val selfChat = chat?.otherId != null && chat.otherId == repo.me.value?.id
+    val online = activity == null && chat?.kind == "direct" && chat.online && !chat.blocked && !selfChat
+    val line = when {
+        activity != null -> activity.second
+        chat == null -> ""
+        chat.kind == "direct" -> if (chat.blocked) t("thread.blocked") else app.parley.android.data.Fmt.lastSeenText(chat.online, other?.lastSeen).ifEmpty { t("thread.tapForInfo") }
+        chat.kind == "announcement" -> t("thread.channelSubtitle", "count" to chat.memberIds.size)
+        else -> {
+            val me = repo.me.value?.id
+            val others = chat.memberIds.filter { it != me }.mapNotNull { repo.person(it)?.name?.substringBefore(' ') }
+            if (others.isEmpty()) t(if (chat.exited) "thread.noLongerIn" else "thread.justYou") else app.parley.android.ui.chats.nameList(if (chat.exited) others else others + t("common.you"))
+        }
+    }
+    val openInfo = { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } ?: Unit }
+    val call = headerCall(chat)
+    val glassKey = Modifier.size(44.dp)
+        .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+        .clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
+    Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
+        Box(glassKey.align(Alignment.TopStart).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
+            Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f)
+        }
+        Column(Modifier.align(Alignment.TopCenter).widthIn(max = 300.dp).press(scaleTo = 0.97f) { openInfo() }, horizontalAlignment = Alignment.CenterHorizontally) {
+            Box {
+                Box(
+                    Modifier.dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 34.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
+                        .clip(CircleShape).background(c.background.copy(alpha = 0.78f)).padding(3.dp),
+                ) { Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 64.dp) }
+                if (online) {
+                    val pop = remember { Animatable(0f) }
+                    LaunchedEffect(Unit) { pop.animateTo(1f, Motion.springOf(0.3f)) }
+                    Box(Modifier.align(Alignment.BottomEnd).padding(end = 3.dp, bottom = 3.dp).size(15.dp).graphicsLayer { scaleX = pop.value; scaleY = pop.value }.clip(CircleShape).background(c.background).padding(3.dp).clip(CircleShape).background(c.live))
+                }
+            }
+            Column(
+                Modifier.padding(top = 8.dp)
+                    .dropShadow(RoundedCornerShape(18.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
+                    .clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(18.dp))
+                    .then(Modifier.animateContentSize())
+                    .padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 7.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.sp, lineHeight = 19.sp, letterSpacing = (-0.15).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    if (chat?.kind == "announcement") Icon(Lucide.megaphone, c.mutedForeground, size = 14.dp, stroke = 1.8f)
+                }
+                if (line.isNotEmpty()) androidx.compose.animation.AnimatedContent(
+                    Triple(activity?.first, online, line),
+                    transitionSpec = { (fadeIn(Motion.webSpring) + androidx.compose.animation.slideInVertically(Motion.springOf(0.28f)) { it / 2 }) togetherWith (fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.28f)) { -it / 2 }) },
+                    label = "portraitLine",
+                ) { (kind, on, words) ->
+                    val quiet = P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp)
+                    Row(Modifier.padding(top = 1.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        when {
+                            kind != null -> {
+                                if (kind == "typing") app.parley.android.ui.chats.TypingDots(c.live) else app.parley.android.ui.chats.ActivityMark(kind)
+                                Txt(words, quiet.copy(fontWeight = FontWeight.Medium), color = c.liveInk, maxLines = 1)
+                            }
+                            on -> {
+                                Box(Modifier.size(7.dp).clip(CircleShape).background(c.live))
+                                Txt(app.parley.android.data.Fmt.lastSeenText(true, other?.lastSeen), quiet.copy(fontWeight = FontWeight.Medium), color = c.liveInk, maxLines = 1)
+                            }
+                            else -> Txt(words, quiet, color = c.mutedForeground, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+        Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            if (chat != null && !selfChat && !chat.blocked && chat.kind != "announcement") CallUnfold(onVoice = { call(false) }, onVideo = { call(true) })
+            var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+            Box(glassKey.onGloballyPositioned { moreAt = it.boundsInWindow() }.semantics { contentDescription = t("thread.moreOptions"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { chat?.let { threadMore(nav, it, moreAt) } }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f)
+            }
+        }
+    }
+}
+
+/** portrait-head.tsx CallUnfold: the call key opens downward into a voice call (where the key was) and a video call under it. */
+@Composable
+private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
+    val c = P.colors
+    var open by remember { mutableStateOf(false) }
+    val k by androidx.compose.animation.core.animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.34f) else Motion.springOf(0.24f), label = "unfold")
+    // Folds back by itself after a while, as a tap elsewhere folds it on the website.
+    LaunchedEffect(open) { if (open) { delay(4000); open = false } }
+    Box(Modifier.size(44.dp)) {
+        Box(
+            Modifier.width(44.dp).height(44.dp + 46.dp * k)
+                .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+                .clip(RoundedCornerShape(22.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(22.dp)),
+        )
+        Box(Modifier.size(44.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { if (open) { open = false; onVoice() } else open = true }, contentAlignment = Alignment.Center) {
+            Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 19.dp, stroke = 1.8f)
+        }
+        if (k > 0.01f) Box(
+            Modifier.offset(y = 46.dp * k).size(44.dp).graphicsLayer { alpha = k }.semantics { contentDescription = t("thread.call.video"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { open = false; onVideo() },
+            contentAlignment = Alignment.Center,
+        ) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 21.dp, stroke = 1.8f) }
+    }
+}
+
 @Composable
 private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val other = chat?.otherId?.let { repo.person(it) }
+    val call = headerCall(chat)
     // thread.tsx: what they're doing ("typing…"), else online or last seen, a channel's followers, or a group's first names.
     val typers = typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
     val activity = app.parley.android.ui.chats.activityLine(typers, !group, list = false)
@@ -1348,20 +1498,6 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             Modifier.height(40.dp).clip(CircleShape).background(c.chrome),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val call = { video: Boolean ->
-                val other = chat?.otherId
-                if (chat?.kind != "direct" || other == null) {
-                    val id = chat?.id
-                    if (id != null) app.parley.android.calls.CallPermissions.ask(video) { ok ->
-                        if (!ok) return@ask app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
-                        if (app.parley.android.calls.GroupCalls.live.value.containsKey(id)) app.parley.android.calls.GroupCalls.join(id) else app.parley.android.calls.GroupCalls.start(id, video)
-                    }
-                }
-                else app.parley.android.calls.CallPermissions.ask(video) { ok ->
-                    if (ok) app.parley.android.calls.Calls.start(other, video)
-                    else app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
-                }
-            }
             // call-glyphs.tsx: the camera at 24 and the handset a little smaller (21), so the two weigh the same.
             Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.video"); role = androidx.compose.ui.semantics.Role.Button }.press { call(true) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 24.dp, stroke = 1.8f) }
             Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 21.dp, stroke = 1.8f) }

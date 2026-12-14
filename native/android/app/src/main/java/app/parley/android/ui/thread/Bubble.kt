@@ -130,8 +130,38 @@ fun jumboCount(m: MessageRow): Int {
  * The bubble itself (messages.tsx Bubble, the "plain" style in app/globals.css): 22 round, the first of a run with a 6 corner on
  * the sender's side at the top. Received: white with a fine ring and a hairline shadow; sent: ink with a soft shadow.
  */
+/** The Parley Plus bubble style the chat wears (globals.css [data-chat-bubble]): plain, or soft, glass, pill, sticker or pop. */
+val LocalBubbleStyle = androidx.compose.runtime.staticCompositionLocalOf { "plain" }
+
+/** The Plus bubble styles, in the order the drawer shows them (plus.tsx PLUS_BUBBLES). */
+val PLUS_BUBBLES = listOf("plain", "soft", "glass", "pill", "sticker", "pop")
+
+/** bubbleShape: a choice's style ("pill@#2563eb" is the pill), plain when it names none of them. */
+fun bubbleShapeOf(choice: String): String = choice.substringBefore('@').takeIf { it in PLUS_BUBBLES } ?: "plain"
+
+private fun mixIn(a: Color, b: Color, amountOfB: Float): Color = androidx.compose.ui.graphics.lerp(a, b, amountOfB)
+
+/**
+ * A style's finish on the chat's own sent colour (globals.css: each style is a finish, not a colour of its own): soft lays it
+ * on pale with its words in a deep shade of it, sticker in a light tint with the words in ink, glass lets the wallpaper show
+ * through it. Received bubbles take the style's own face.
+ */
+fun bubbleStyled(p: app.parley.android.ui.theme.Palette, style: String): app.parley.android.ui.theme.Palette {
+    val out = p.bubbleOut
+    return when (style) {
+        "soft" -> if (!p.dark) p.copy(bubbleOut = mixIn(Color.White, out, 0.32f), bubbleOutText = mixIn(Color.Black, out, 0.40f), readOnOut = Color(0xFF1F5FD8))
+        else p.copy(bubbleOut = mixIn(Color(0xFF1C1B19), out, 0.30f), bubbleOutText = mixIn(Color.White, out, 0.40f), readOnOut = Color(0xFF8FB9FF))
+        "sticker" -> if (!p.dark) p.copy(bubbleOut = mixIn(Color.White, out, 0.40f), bubbleOutText = Color(0xFF1F1D1A), readOnOut = Color(0xFF1F5FD8))
+        else p.copy(bubbleOut = mixIn(Color(0xFF22201D), out, 0.34f), bubbleOutText = Color(0xFFF2EDE3), readOnOut = Color(0xFF8FB9FF))
+        "glass" -> p.copy(bubbleOut = out.copy(alpha = if (p.dark) 0.84f else 0.82f), bubbleIn = if (p.dark) Color(0x17FFF8EB) else Color(0x80FFFFFF))
+        else -> p
+    }
+}
+
 @Composable
 fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    val style = LocalBubbleStyle.current
+    if (style != "plain") return StyledFace(style, mine, tail, modifier, content)
     val c = P.colors
     val big = 22.dp
     val corner = if (tail) 6.dp else big
@@ -151,6 +181,36 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
             .clip(shape)
             .background(if (mine) c.bubbleOut else c.bubbleIn)
             .then(if (ring.alpha > 0f) Modifier.border(1.dp, ring, shape) else Modifier),
+        content = content,
+    )
+}
+
+/** A Plus style's bubble: its own roundness, and its shadow, outline or raised edge (globals.css, Parley Plus bubble styles). */
+@Composable
+private fun StyledFace(style: String, mine: Boolean, tail: Boolean, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    val c = P.colors
+    val dark = c.dark
+    val (radius, cornerR) = when (style) { "soft" -> 22.dp to 10.dp; "glass" -> 20.dp to 6.dp; "pill" -> 24.dp to 24.dp; "sticker" -> 16.dp to 4.dp; else -> 22.dp to 6.dp }
+    val corner = if (tail) cornerR else radius
+    val shape = if (mine) RoundedCornerShape(topStart = radius, topEnd = corner, bottomEnd = radius, bottomStart = radius)
+    else RoundedCornerShape(topStart = corner, topEnd = radius, bottomEnd = radius, bottomStart = radius)
+    val out = c.bubbleOut
+    fun shadow(blur: androidx.compose.ui.unit.Dp, y: androidx.compose.ui.unit.Dp, color: Color, x: androidx.compose.ui.unit.Dp = 0.dp) =
+        Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = blur, color = color, offset = androidx.compose.ui.unit.DpOffset(x, y)))
+    val ink = if (dark) Color(0xCCF2EDE3) else c.foreground
+    val (lift, ring) = when (style) {
+        "soft" -> (if (mine) shadow(14.dp, 3.dp, out.copy(alpha = if (dark) 0.18f else 0.26f)) else shadow(12.dp, 2.dp, if (dark) Color.Black.copy(alpha = 0.32f) else Color(0x1A3C3850))) to null
+        "glass" -> (if (mine) shadow(18.dp, 6.dp, if (dark) Color.Black.copy(alpha = 0.28f) else out.copy(alpha = 0.3f)) else shadow(18.dp, 6.dp, if (dark) Color.Black.copy(alpha = 0.22f) else Color(0x141F1D1A))) to
+            (if (mine) Color.White.copy(alpha = if (dark) 0.1f else 0.16f) else if (dark) Color(0x1FFFF8EB) else Color.White.copy(alpha = 0.75f))
+        "pill" -> (if (mine) shadow(12.dp, 4.dp, if (dark) Color.Black.copy(alpha = 0.32f) else out.copy(alpha = 0.34f)) else shadow(if (dark) 8.dp else 6.dp, 2.dp, if (dark) Color.Black.copy(alpha = 0.3f) else Color(0x0F1F1D1A))) to
+            (if (mine) null else if (dark) Color(0x0FFFF8EB) else Color(0x0F1F1D1A))
+        "sticker" -> shadow(0.dp, 2.dp, ink, 2.dp) to ink
+        "pop" -> shadow(0.dp, 3.dp, if (mine) mixIn(Color.Black, out.copy(alpha = 1f), if (dark) 0.55f else 0.62f) else if (dark) Color(0xFF0B0A09) else Color(0xFFE2DDD3)) to null
+        else -> Modifier to null
+    }
+    Column(
+        modifier.then(lift).clip(shape).background(if (mine) c.bubbleOut else c.bubbleIn)
+            .then(if (ring != null) Modifier.border(if (style == "sticker") 1.5.dp else 1.dp, ring, shape) else Modifier),
         content = content,
     )
 }

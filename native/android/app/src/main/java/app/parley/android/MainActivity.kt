@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity() {
                     androidx.compose.ui.platform.LocalHapticFeedback provides if (settings.optBoolean("haptics", true)) feel else quiet,
                     app.parley.android.ui.theme.LocalReduceMotion provides settings.optBoolean("reduceMotion"),
                 ) {
-                    ParleyTheme(dark, black, settings.optBoolean("highContrast")) { AppRoot() }
+                    ParleyTheme(dark, black, settings.optBoolean("highContrast"), settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { AppRoot() }
                 }
             }
         }

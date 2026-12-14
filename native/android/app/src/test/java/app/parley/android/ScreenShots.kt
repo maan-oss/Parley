@@ -573,6 +573,38 @@ class ScreenShots {
     }
 
     @Test
+    fun plusDrawers() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
+        ravi.sendText(chat, "Yes! Harbour Kitchen at 7", null)
+        waitFor("Ravi's answer") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.mine && !it.waiting } }
+        runBlocking { listOf("/stickers/still/plus-hi.webp?r=16", "/stickers/still/plus-bao-hi.webp?r=16", "/stickers/still/plus-kiko-hi.webp?r=16", "/plus-art/still/lists.webp", "/icon-192.png", "/plus-icons/sunset-192.png", "/plus-icons/tide-192.png", "/plus-icons/ember-192.png").forEach { repo.picture(it, maxSide = 512) } }
+        runBlocking { app.parley.android.ui.thread.Stickers.packs.first { it.id == "ziggy" }.ids.forEach { repo.picture("/stickers/still/$it.webp?r=16", maxSide = 512) } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        for ((key, name) in listOf("bubbles" to "103-plus-bubbles", "colours" to "104-plus-colours", "looks" to "105-plus-looks", "portrait" to "106-plus-header", "stickers" to "107-plus-stickers")) {
+            compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(key) }
+            compose.mainClock.advanceTimeBy(1500)
+            shot(name)
+            compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+            compose.mainClock.advanceTimeBy(400)
+        }
+        // A chat in the glass bubbles under the portrait header.
+        // As an account with Plus has them (this test account has no Plus, so the server would refuse them): set here only.
+        repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("bubbleDefault", "glass").put("chatStyle", "portrait").put("wallpaperDefault", "plus-lagoon").put("plusTheme", "tide")
+        compose.mainClock.advanceTimeBy(600)
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Harbour Kitchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1500)
+        shot("108-plus-chat")
+    }
+
+    @Test
     fun plans() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
