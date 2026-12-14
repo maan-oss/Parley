@@ -156,6 +156,15 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   website's twelve layouts). The video update editor (filmstrip trim, mute, HD where it fits, crop shapes, turn, mirror,
   words/emoji/name tags; made with Media3 at Share) and words on videos in the viewer. The chat video sender (loop, length
   and size, HD, Send as GIF). The Plus page's deck of cards and the benefits' own pictures. 0.11.0 built.
+- 2026-12-15 00:30 — Motion rebuilt to the website's. Screen push as screen-push.tsx (340 in, 290 out, iOS's curve; a move
+  cut short turns round; the edge pull's thresholds and release curve; predictive back follows the finger; the top two
+  screens composed in one place so nothing is rebuilt as a move ends). The send flight (send-flight.ts): words lift out of
+  the box into the bubble with the chat carried on the same springs; stickers from their tile, voice notes from the bar,
+  photos from the editor. Arrivals rise from the tail's corner; outgoing rise and sit faded. The tab bar's lens as iOS 26's
+  (lifts into glass, drags, ink through it). Chats drop in once and reorder on the spring. Notices as the website's. Springs
+  of 0-to-1 amounts run all the way in (no end judder). Smoothness: engine reads on every chat change moved off the main
+  thread, no state writes or recompositions per scroll frame, a baseline profile for the app's code (wildcards; no device
+  run needed). Film of it: ScreenShots.motion (native/shots/m*.png). 0.12.0 built.
 
 ## Not done yet (next sessions)
 - Website parts still to port natively: chat backup (the website's sealed backup format, lib/e2e/cloud-backup*); chat imports
@@ -166,4 +175,5 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   the Play build), backup restore.
 - Key directory (key transparency) checks and safety-number change notices; SQLCipher for the database.
 - iOS app (SwiftUI over the same engine via UniFFI Swift).
-- Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.
+- A generated baseline profile from a device run (the hand-written one covers the app's own code), Play release under
+  app.parley.messenger with the upload key.
