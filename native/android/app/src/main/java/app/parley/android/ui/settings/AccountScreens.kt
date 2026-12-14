@@ -308,6 +308,8 @@ fun PrivacyScreen(nav: Navigator) {
         Group {
             val blocked = remember(s) { repo.engine.blocked().size }
             SettingRow(Lucide.ban, "Blocked", if (blocked == 0) "None" else if (blocked == 1) "1 person" else "$blocked people") { nav.push(Route.Blocked) }
+            val lock = app.parley.android.data.AppLock
+            SettingRow(Lucide.lockKeyhole, "App lock", if (lock.enabled) lock.AFTER.firstOrNull { it.first == lock.after }?.second ?: "On" else "Off") { nav.push(Route.AppLock) }
             SettingRow(Lucide.shieldCheck, "Encryption", "End-to-end, post-quantum", last = true) { nav.push(Route.Info("Encryption", ENCRYPTION_TEXT)) }
         }
     }
@@ -513,3 +515,26 @@ fun DeleteAccountScreen(nav: Navigator) {
 }
 
 const val ENCRYPTION_TEXT = "Every message, reaction and call key is sealed on this phone before it leaves, with Olm and Megolm (the double ratchet), and sealed again with ML-KEM-1024, so it stays closed even to a future quantum computer. Your photo and about line are sealed too, under a key only the people you let in hold. Parley's servers carry only sealed copies."
+
+/** App lock: on or off, and how long Parley may be away before it asks again. This phone's own setting. */
+@Composable
+fun AppLockScreen(nav: Navigator) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val lock = app.parley.android.data.AppLock
+    SettingsPage(nav, "App lock") {
+        Group {
+            ToggleRow("Lock Parley", "Ask for your fingerprint, face or screen lock to open Parley. Calls can still be answered.", lock.enabled, last = true) { on ->
+                if (on && !lock.possible(context)) app.parley.android.ui.components.Toasts.show("Set a screen lock on this phone first.")
+                else {
+                    lock.set(context, on)
+                    if (android.os.Build.VERSION.SDK_INT >= 33) (context as? android.app.Activity)?.setRecentsScreenshotEnabled(!on)
+                }
+            }
+        }
+        if (lock.enabled) {
+            SectionLabel("Lock after")
+            Group { ChoiceRows(lock.AFTER.map { it.first.toString() to it.second }, lock.after.toString()) { lock.set(context, true, it.toLong()) } }
+        }
+        Txt("This is set on this phone only. Your other devices keep their own.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+    }
+}

@@ -986,4 +986,27 @@ class ScreenShots {
         pumpUntil("the line") { compose.onAllNodesWithText("Ravi's safety number changed. Tap to check it.").fetchSemanticsNodes().isNotEmpty() }
         shot("68-safety-changed")
     }
+
+    @Test
+    fun appLock() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val lock = app.parley.android.data.AppLock
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Privacy").performClick()
+        compose.onNodeWithText("App lock").performScrollTo().performClick()
+        lock.set(context, true, 0L)
+        compose.waitForIdle()
+        shot("69-app-lock-settings")
+        // Away and back with "Immediately": Parley is covered until the phone's lock passes.
+        lock.away()
+        Thread.sleep(5)
+        lock.back()
+        compose.waitForIdle()
+        check(lock.locked)
+        shot("70-app-locked")
+        lock.set(context, false)
+    }
 }

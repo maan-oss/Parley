@@ -40,9 +40,28 @@ class MainActivity : ComponentActivity() {
         ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat)
     }
 
+    override fun onStart() {
+        super.onStart()
+        app.parley.android.data.AppLock.back()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        app.parley.android.data.AppLock.away()
+    }
+
+    @Deprecated("The screen lock on Android 8 answers here")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == app.parley.android.data.AppLock.OLD_REQUEST) app.parley.android.data.AppLock.onOldResult(resultCode == RESULT_OK)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        app.parley.android.data.AppLock.load(this)
+        // With app lock on, the recent apps screen shows no chats.
+        if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!app.parley.android.data.AppLock.enabled)
         handle(intent)
         setContent {
             val dark = isSystemInDarkTheme()
