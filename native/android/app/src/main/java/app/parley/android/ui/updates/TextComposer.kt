@@ -113,7 +113,7 @@ import java.util.Calendar
 // status-composer.tsx, as the website has it: a text update made on its own colour, the bar at the top (close; the face, the
 // colour and stickers), the foot (who it goes to, when, Share) and the kinds of update under it (Text, Photo, Video).
 
-private val INK_DARK = Color(0xFF1D1B18)
+internal val INK_DARK = Color(0xFF1D1B18)
 
 /** status-share.tsx: who this update goes to (the status privacy, close friends, a group or a channel) and when. */
 internal class ShareChoice {
@@ -143,7 +143,9 @@ private object TextDraft {
 }
 
 /** Something put on the card (an emoji or a name tag), where it sits: `x` across, `dy` from the middle in card widths, size, turn. */
-internal class Decor(val key: String, val kind: String, val e: String = "", val id: String = "", val name: String = "") {
+internal class Decor(val key: String, val kind: String, val e: String = "", val id: String = "", val name: String = "", sticker: StickerDraft? = null) {
+    /** A question or poll sticker (kind "question" or "poll"): what it says, and a poll's own key. */
+    var sticker by mutableStateOf(sticker)
     var x by mutableFloatStateOf(0.5f)
     var dy by mutableFloatStateOf(0f)
     var s by mutableFloatStateOf(1f)
@@ -170,6 +172,8 @@ fun TextStatusComposer(nav: Navigator) {
     var wordsInk by remember { mutableStateOf(kept?.optString("ink")?.takeIf { it.startsWith("#") }) }
     val choice = remember { ShareChoice() }
     val decor = remember { mutableStateListOf<Decor>() }
+    // The one question or poll this update may carry, placed as the rest are (status-stickers.tsx).
+    var stuck by remember { mutableStateOf<Decor?>(null) }
     var decorKey by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<String?>(null) }
     var colourOpen by remember { mutableStateOf(false) }
@@ -187,7 +191,7 @@ fun TextStatusComposer(nav: Navigator) {
     LaunchedEffect(flash) { if (flash > 0) { kotlinx.coroutines.delay(1100); flash = 0 } }
 
     val text = body.trim()
-    val ready = text.isNotEmpty() || decor.isNotEmpty()
+    val ready = text.isNotEmpty() || decor.isNotEmpty() || stuck != null
     val send = send@{
         if (!ready) return@send
         shared[0] = true
@@ -197,6 +201,15 @@ fun TextStatusComposer(nav: Navigator) {
         val tags = decor.filter { it.kind == "mention" }
         if (tags.isNotEmpty()) meta.put("mentions", JSONArray(tags.take(10).map { JSONObject().put("id", it.id).put("name", it.name) }))
         if (decor.isNotEmpty()) meta.put("decor", JSONArray(decor.map { it.json() }))
+        stuck?.let { st ->
+            val d = st.sticker ?: return@let
+            val placed = JSONObject(d.sticker.toString()).put("x", Math.round(st.x * 1000) / 1000.0).put("dy", Math.round(st.dy * 1000) / 1000.0)
+            placed.remove("y")
+            if (Math.abs(st.s - 1) > 0.005f) placed.put("s", Math.round(st.s * 1000) / 1000.0) else placed.remove("s")
+            if (Math.abs(st.r) >= 0.5f) placed.put("r", Math.round(st.r)) else placed.remove("r")
+            meta.put("sticker", placed)
+            d.pollKey?.let { meta.put("pollKey", it) }
+        }
         if (text.isNotEmpty() && wordsInk != null) meta.put("ink", wordsInk)
         val later = choice.at
         choice.into(meta)
@@ -269,6 +282,13 @@ fun TextStatusComposer(nav: Navigator) {
             decor.forEach { item ->
                 Placed(item, stageW, stageH, picked == item.key, onPick = { picked = if (picked == item.key) null else item.key }, onRemove = { decor.remove(item); picked = null })
             }
+            stuck?.let { item ->
+                Placed(item, stageW, stageH, picked == item.key, onPick = {
+                    // A second tap on the picked sticker opens it to change its words.
+                    if (picked == item.key) { picked = null; stickerSheet(item.sticker, null, onDone = { d -> item.sticker = d }, onRemove = { stuck = null }) }
+                    else picked = item.key
+                }, onRemove = { stuck = null; picked = null })
+            }
         }
 
         // The face's name, for a moment, under the bar while the faces are gone through.
@@ -302,6 +322,18 @@ fun TextStatusComposer(nav: Navigator) {
                         picked = null
                         colourOpen = false
                         stickerTray(bg, mentionOff = decor.count { it.kind == "mention" } >= 10) { pick ->
+                            if (pick == "?question" || pick == "?poll") {
+                                val kind = pick.substring(1)
+                                val now = stuck
+                                stickerSheet(now?.sticker, kind, onDone = { d ->
+                                    if (now != null) { now.sticker = d; return@stickerSheet }
+                                    decorKey++
+                                    val item = Decor("d$decorKey", d.sticker.optString("kind"), sticker = d)
+                                    item.x = 0.5f; item.dy = 0.5f
+                                    stuck = item
+                                }, onRemove = { stuck = null })
+                                return@stickerTray
+                            }
                             if (decor.size >= 24) return@stickerTray
                             decorKey++
                             val item = if (pick.startsWith("@")) {
@@ -368,11 +400,11 @@ private fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, onP
     val d = LocalDensity.current
     val W = cardW * d.density
     val lim = cardH * 0.46f / cardW
-    val (min, max) = if (item.kind == "emoji") 0.4f to 3.6f else 0.6f to 2.4f
+    val (min, max) = when (item.kind) { "emoji" -> 0.4f to 3.6f; "question", "poll" -> 0.6f to 1.6f; else -> 0.6f to 2.4f }
     Box(
         Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer {
             translationX = item.x * W
-            translationY = size.height / 2 + item.dy.coerceIn(-lim, lim) * W
+            translationY = cardH * density / 2 + item.dy.coerceIn(-lim, lim) * W
         },
     ) {
         Box(
@@ -388,9 +420,13 @@ private fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, onP
                 }
                 .pointerInput(item.key) { detectTapGestures { onPick() } },
         ) {
-            if (item.kind == "emoji") EmojiArt(item.e) else NameTag(item.name, ParleyApp.instance.repo.person(item.id)?.hue ?: 0, ParleyApp.instance.repo.person(item.id)?.photo ?: "")
+            val st = item.sticker
+            if (st != null) {
+                if (item.kind == "question") QuestionSticker(st.sticker.optString("prompt"), StickerMode.Compose)
+                else PollSticker(st.sticker, StickerMode.Compose)
+            } else if (item.kind == "emoji") EmojiArt(item.e) else NameTag(item.name, ParleyApp.instance.repo.person(item.id)?.hue ?: 0, ParleyApp.instance.repo.person(item.id)?.photo ?: "")
             if (picked) {
-                Box(Modifier.matchParentSize().border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(14.dp)))
+                Box(Modifier.matchParentSize().border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(if (st != null) 28.dp else 14.dp)))
                 Box(
                     Modifier.align(Alignment.TopStart).offset((-13).dp, (-13).dp).size(26.dp).dropShadow(CircleShape, Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.35f)))
                         .clip(CircleShape).background(Color.White).semantics { contentDescription = t("status.place.remove"); role = Role.Button }.press(scaleTo = 0.9f, onClick = onRemove),
@@ -730,6 +766,18 @@ private fun stickerTray(bg: String, mentionOff: Boolean, onPick: (String) -> Uni
             horizontalArrangement = Arrangement.Center,
         ) {
             val me = repo.me.value
+            // A question and a poll (status-place.tsx StickerTray): a white tile each with its own drawn sign.
+            for ((kind, label) in listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll"))) {
+                Column(
+                    Modifier.width(72.dp).press(scaleTo = 0.93f) { close(); onPick("?$kind") },
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Box(Modifier.size(56.dp).dropShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
+                        if (kind == "question") QuestionSign() else PollSign()
+                    }
+                    Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                }
+            }
             Column(
                 Modifier.width(72.dp).alpha(if (mentionOff) 0.4f else 1f).press(enabled = !mentionOff, scaleTo = 0.93f) {
                     close()
@@ -927,7 +975,7 @@ internal fun DecorView(list: JSONArray?, cardW: Float, cardH: Float) {
         val dy = o.optDouble("dy", 0.0).toFloat().coerceIn(-2f, 2f)
         val s = o.optDouble("s", 1.0).toFloat().coerceIn(0.3f, 4f)
         val r = o.optDouble("r", 0.0).toFloat().coerceIn(-180f, 180f)
-        Box(Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer { translationX = x * W; translationY = size.height / 2 + dy.coerceIn(-lim, lim) * W }) {
+        Box(Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer { translationX = x * W; translationY = cardH * density / 2 + dy.coerceIn(-lim, lim) * W }) {
             Box(Modifier.wrapContentSize(unbounded = true).requiredSize(0.dp).wrapContentSize(unbounded = true).graphicsLayer { val k = s * cardW / 360f; scaleX = k; scaleY = k; rotationZ = r }) {
                 if (kind == "emoji") EmojiArt(o.optString("e")) else {
                     val p = repo.person(o.optString("id"))

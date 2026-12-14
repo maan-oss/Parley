@@ -205,7 +205,7 @@ fun NewChatScreen(nav: Navigator) {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
                     Triple(Lucide.users, t("chats.menu.newGroup")) { nav.swap(Route.NewGroup) },
                     Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { nav.swap(Route.NewBroadcast) },
-                    Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { openOnWeb(nav, "/chats?plan=1") },
+                    Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { PlanSheet.open(nav) },
                     Triple(Lucide.scanQrCode, t("chats.new.scanQr")) { QrCodeSheet.open(nav, "scan") },
                     Triple(Lucide.userPlus, t("settings.invite.someone")) { InviteSheet.open() },
                 )

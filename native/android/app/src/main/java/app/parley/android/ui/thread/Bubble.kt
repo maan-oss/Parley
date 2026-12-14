@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -190,8 +191,12 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                         )
                         m.waiting -> BodyWithMeta(t("thread.waiting"), c.mutedForeground, meta, time, if (mine) m.ticks else null, false, Modifier, italic = true)
                         else -> {
-                            val body = if (m.kind == "text") m.body else previewText(m.kind, m.body)
-                            val card = if (m.kind == "text" && m.metaJson.contains("\"preview\"")) {
+                            val body0 = if (m.kind == "text") m.body else previewText(m.kind, m.body)
+                            // A plan's link is drawn as the plan itself (plan-card.tsx); the link alone needs no words under it.
+                            val plan = if (m.kind == "text" && body0.contains("/plan/")) remember(body0) { planIn(body0) } else null
+                            if (plan != null) PlanCardBlock(plan.first, plan.second, plan.third, mine, fg)
+                            val body = if (plan != null && body0.trim() == plan.third) "" else body0
+                            val card = if (plan == null && m.kind == "text" && m.metaJson.contains("\"preview\"")) {
                                 val show = app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle().value.optBoolean("linkPreviews", true)
                                 remember(m.metaJson, show) { if (show) linkCardOf(m.metaJson) else null }
                             } else null
@@ -199,6 +204,10 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                             // A customer's words about a catalogue item carry the item, shown over them as a reply's quote is.
                             val asked = if (m.kind == "text" && m.metaJson.contains("\"product\"")) remember(m.metaJson) { readProductCard(m.metaJson) } else null
                             if (asked != null) AskedQuote(asked, fg)
+                            // A reply to a status update (or an answer to its question) carries a small picture of the update.
+                            val quote = if (m.kind == "text" && m.metaJson.contains("\"status")) remember(m.metaJson) { org.json.JSONObject(m.metaJson).let { it.optJSONObject("status") to it.optJSONObject("statusMention") } } else null
+                            quote?.first?.let { StatusQuoteCard(it, mine, fg) }
+                            quote?.second?.let { StatusMentionCard(it, mine, fg) }
                             val mentions = if (group && m.kind == "text") remember(m.metaJson) { mentionLabels(m.metaJson) } else emptyList()
                             BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier, mentions, mine)
                         }
@@ -881,3 +890,139 @@ private fun EventBlock(m: MessageRow, fg: Color, meta: Color, time: String, tick
         Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }
 }
+
+
+/** messages.tsx StatusQuoteThumb: the update's words on its colour, its picture, or a voice update's microphone. */
+@Composable
+internal fun StatusQuoteThumb(quote: org.json.JSONObject, modifier: Modifier) {
+    val kind = quote.optString("kind")
+    val coloured = kind == "text" || kind == "voice"
+    val light = coloured && app.parley.android.ui.updates.isLightStatus(quote.optString("bg"))
+    val ink = if (light) Color(0xFF1D1B18) else Color.White
+    Box(modifier.clip(RoundedCornerShape(0.dp)).then(if (coloured) Modifier.background(app.parley.android.ui.updates.wash(quote.optString("bg"))) else Modifier.background(Color(0xFF12110F))), contentAlignment = Alignment.Center) {
+        val thumb = quote.optString("thumb")
+        when {
+            kind == "text" -> Txt(quote.optString("text"), P.type.caption.copy(fontSize = 7.5.sp, lineHeight = 8.6.sp), color = ink, weight = FontWeight.Bold, maxLines = 4, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 4.dp))
+            thumb.startsWith("data:image") -> {
+                val bmp = remember(thumb) { runCatching { val b = android.util.Base64.decode(thumb.substringAfter(","), android.util.Base64.DEFAULT); android.graphics.BitmapFactory.decodeByteArray(b, 0, b.size) }.getOrNull() }
+                bmp?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.matchParentSize()) }
+                if (kind == "video") Icon(Lucide.play, Color.White, size = 14.dp, stroke = 2f, filled = true)
+            }
+            else -> Icon(when (kind) { "video" -> Lucide.video; "photo" -> Lucide.camera; else -> Lucide.mic }, ink, size = 16.dp, stroke = 2f)
+        }
+    }
+}
+
+/** messages.tsx StatusQuoteCard: whose update, its words or caption, and its little picture, over the reply. */
+@Composable
+internal fun StatusQuoteCard(quote: org.json.JSONObject, mine: Boolean, fg: Color) {
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val me = repo.me.value
+    val ownerId = quote.optString("ownerId")
+    val owner = if (ownerId == me?.id) t("common.you") else repo.person(ownerId)?.name ?: t("thread.someone")
+    val question = quote.optString("question")
+    val kind = quote.optString("kind")
+    val line = question.ifEmpty { quote.optString("text") }.ifEmpty { when (kind) { "video" -> t("thread.preview.video"); "photo" -> t("thread.preview.photo"); "voice" -> t("status.tile.voice"); else -> "" } }
+    val hue = repo.person(ownerId)?.hue ?: me?.hue ?: 0
+    Row(
+        Modifier.padding(bottom = 6.dp).widthIn(min = 200.dp).fillMaxWidth().heightIn(min = 54.dp).clip(RoundedCornerShape(10.dp)).background(fg.copy(alpha = if (mine) 0.12f else 0.06f))
+            .height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+    ) {
+        Box(Modifier.width(3.dp).fillMaxHeight().clip(CircleShape).background(androidx.compose.ui.graphics.Brush.verticalGradient(app.parley.android.ui.theme.hueColors(hue).toList())))
+        Column(Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.Center) {
+            Txt(if (question.isNotEmpty()) t("thread.statusAnswer", "name" to owner) else t("thread.statusQuote", "name" to owner), P.type.caption.copy(fontSize = 12.5.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                val icon = if (question.isNotEmpty()) Lucide.messageCircleQuestion else when (kind) { "video" -> Lucide.video; "photo" -> Lucide.camera; "voice" -> Lucide.mic; else -> null }
+                icon?.let { Icon(it, fg.copy(alpha = 0.8f), size = 12.dp, stroke = 2f) }
+                Txt(line, P.type.caption.copy(fontSize = 12.5.sp), color = fg.copy(alpha = 0.8f), maxLines = 1)
+            }
+        }
+        StatusQuoteThumb(quote, Modifier.width(46.dp).fillMaxHeight())
+    }
+}
+
+/** messages.tsx StatusMentionCard: someone named this person in their update; its little picture, who and what, and View. */
+@Composable
+internal fun StatusMentionCard(quote: org.json.JSONObject, mine: Boolean, fg: Color) {
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val ownerId = quote.optString("ownerId")
+    val owner = repo.person(ownerId)?.name?.substringBefore(' ') ?: t("thread.someone")
+    val kind = quote.optString("kind")
+    val line = quote.optString("text").ifEmpty { when (kind) { "video" -> t("thread.preview.video"); "photo" -> t("thread.preview.photo"); "voice" -> t("status.tile.voice"); else -> "" } }
+    Column(Modifier.padding(bottom = 4.dp).widthIn(min = 220.dp).clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))) {
+        Row(Modifier.padding(8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            StatusQuoteThumb(quote, Modifier.width(44.dp).height(64.dp).clip(RoundedCornerShape(10.dp)))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Icon(Lucide.atSign, fg.copy(alpha = 0.75f), size = 12.dp, stroke = 2.4f)
+                    Txt(t("thread.statusMention.label"), P.type.caption.copy(fontSize = 12.sp), color = fg.copy(alpha = 0.75f), weight = FontWeight.SemiBold)
+                }
+                Txt(if (mine) t("thread.statusMention.mine") else t("thread.statusMention.theirs", "name" to owner), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), color = fg, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 2.dp))
+                if (line.isNotEmpty()) Txt(line, P.type.caption.copy(fontSize = 12.5.sp), color = fg.copy(alpha = 0.75f), maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+            }
+        }
+    }
+}
+
+
+private val PLAN_LINK = Regex("https?://([^\\s/]+)/plan/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})")
+
+/** messages.tsx planIn: a plan's link on Parley's own site in a message's words: its id, key, and the link as written. */
+internal fun planIn(body: String): Triple<String, String, String>? {
+    val m = PLAN_LINK.find(body) ?: return null
+    val host = m.groupValues[1]
+    val ours = runCatching { android.net.Uri.parse(app.parley.android.BuildConfig.SERVER).host }.getOrNull()
+    if (host != ours && host != "parleymessenger.com") return null
+    return Triple(m.groupValues[2], m.groupValues[3], m.value)
+}
+
+/** plan-card.tsx PlanCard: the plan's cover, name and time, how many are going, and Open plan (its page, in the browser). */
+@Composable
+internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean, fg: Color) {
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val live by androidx.compose.runtime.produceState<String?>(null, id) {
+        while (true) {
+            val got = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.openPlan(id, key) }
+            if (got.isNotEmpty()) value = got
+            kotlinx.coroutines.delay(30_000)
+        }
+    }
+    val ready = live?.takeIf { it.startsWith("{") }?.let { runCatching { org.json.JSONObject(it) }.getOrNull() }
+    val lost = live == "gone" || live == "badKey"
+    val plan = ready?.optJSONObject("plan")
+    val off = ready?.optBoolean("cancelled") == true
+    Column(
+        Modifier.padding(bottom = 6.dp).width(310.dp).clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))
+            .press(enabled = !lost, scaleTo = 0.985f) { runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(link))) } },
+    ) {
+        if (plan != null) {
+            val times = plan.optJSONArray("times")
+            val fixed = if (plan.isNull("fixed")) -1 else plan.optInt("fixed", -1)
+            val at = times?.optJSONObject(if (fixed >= 0) fixed else if (times.length() == 1) 0 else -1)?.optLong("start")
+            Column(
+                Modifier.fillMaxWidth().height(156.dp).planCoverOf(plan.optInt("cover")).graphicsLayer { if (off) alpha = 0.82f }.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+                verticalArrangement = Arrangement.Bottom,
+            ) {
+                val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.28f), androidx.compose.ui.geometry.Offset(0f, 1f), 24f)
+                Txt(if (at != null) app.parley.android.ui.chats.dayWords(at) + " · " + app.parley.android.data.Fmt.clock(at) else t("chats.plan.finding"), P.type.footnote.copy(fontSize = 12.5.sp, shadow = shade), color = Color.White.copy(alpha = 0.9f), weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(plan.optString("title"), P.type.title.copy(fontSize = 20.sp, lineHeight = 22.4.sp, letterSpacing = (-0.36).sp, shadow = shade, textDecoration = if (off) androidx.compose.ui.text.style.TextDecoration.LineThrough else null), color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = FontWeight.Bold, maxLines = 2)
+            }
+        } else Box(Modifier.fillMaxWidth().height(156.dp).background(fg.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
+            if (lost) Icon(Lucide.calendarOff, fg.copy(alpha = 0.5f), size = 26.dp, stroke = 1.6f)
+        }
+        Row(Modifier.fillMaxWidth().height(32.dp).padding(start = 12.dp, end = 12.dp, bottom = 7.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val news = plan?.optJSONArray("news")?.let { a -> a.optJSONObject(a.length() - 1) }?.takeIf { System.currentTimeMillis() - it.optLong("at") < 3 * 86_400_000L }?.optString("text")
+            Txt(
+                when { lost -> t("chats.plan.goneTitle"); plan == null -> " "; off -> t("chats.plan.off"); news != null -> news; else -> t("chats.plan.going", "count" to (ready?.optInt("going") ?: 0)) },
+                P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), color = fg.copy(alpha = if (news != null && !off) 0.9f else 0.7f), weight = if (news != null && !off) FontWeight.Medium else null, maxLines = 1, modifier = Modifier.weight(1f),
+            )
+            if (!lost) Row(verticalAlignment = Alignment.CenterVertically) {
+                Txt(t("chats.plan.open"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), color = fg.copy(alpha = 0.85f), weight = FontWeight.SemiBold)
+                Icon(Lucide.chevronRight, fg.copy(alpha = 0.85f), size = 13.dp, stroke = 2.4f)
+            }
+        }
+    }
+}
+
+private fun Modifier.planCoverOf(cover: Int): Modifier = with(app.parley.android.ui.chats.PlanLook) { this@planCoverOf.cover(cover) }

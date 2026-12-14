@@ -399,6 +399,73 @@ class ScreenShots {
     }
 
     @Test
+    fun statusStickers() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "Morning!", null)
+        waitFor("Ana's message") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.preview?.waiting == false } }
+        repo.send(chat, "Morning Ana", null)
+        waitFor("Ana reads Sam") { ana.messages(chat, null, 20).any { it.body == "Morning Ana" } }
+        runBlocking {
+            ana.postStatus("text", "Cooking for six on Friday", "violet", ByteArray(0), "", org.json.JSONObject().put("sticker", org.json.JSONObject().put("kind", "question").put("prompt", "What should I make?").put("x", 0.5).put("dy", 0.42)).toString())
+        }
+        val keys = org.json.JSONObject(repo.engine.newPollKeys())
+        val poll = org.json.JSONObject().put("kind", "poll").put("question", "Beach or mountains?").put("options", org.json.JSONArray(listOf("Beach", "Mountains", "Both"))).put("pub", keys.optString("pub")).put("x", 0.5).put("dy", 0.4)
+        runBlocking { check(repo.postStatusMeta("text", "Planning the long weekend", "teal", org.json.JSONObject().put("sticker", poll).put("pollKey", keys.optString("priv"))) == null) }
+        waitFor("both updates") { runBlocking { repo.refresh() }; repo.engine.statusPeople().let { ps -> ps.any { !it.mine } && ps.any { it.mine } } }
+        // Ana sees Sam's poll and votes for Mountains; only Sam's phone can open it.
+        val mine = runBlocking { repo.engine.statusesOf(me) }.first()
+        waitFor("Ana has Sam's update") { runBlocking { ana.refresh(); ana.statusesOf(me) }.any { it.id == mine.id && !it.waiting } }
+        runBlocking { ana.statusVote(mine.id, 1u) }
+        waitFor("the vote opened") { runBlocking { repo.refresh(); repo.engine.statusesOf(me) }.first().meta.contains("\"tally\":[{") }
+        check(runBlocking { ana.statusesOf(me) }.first().meta.contains("\"myChoice\":1")) { "Ana's own pick isn't shown back" }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Updates").performClick()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Morning", substring = true)).performClick()
+        var until = System.currentTimeMillis() + 10_000
+        while (System.currentTimeMillis() < until && compose.onAllNodesWithText("What should I make?").fetchSemanticsNodes().isEmpty()) {
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(30)
+        }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.onRoot().captureRoboImage("$shots/90-status-question.png")
+        compose.onNodeWithContentDescription("Close updates").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onAllNodesWithText("My updates").onFirst().performClick()
+        until = System.currentTimeMillis() + 10_000
+        while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Beach or mountains?").fetchSemanticsNodes().isEmpty()) {
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(30)
+        }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.onRoot().captureRoboImage("$shots/91-status-poll-own.png")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun plans() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithContentDescription("New chat").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("New plan").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onNodeWithContentDescription("What’s the plan?").performTextInput("Picnic at the Botanic Gardens")
+        compose.mainClock.advanceTimeBy(500)
+        shot("85-plan-form")
+        compose.onNodeWithText("Create plan").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Copy link").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("86-plan-made")
+    }
+
+    @Test
     fun newGroup() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

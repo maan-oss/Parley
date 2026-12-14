@@ -106,9 +106,17 @@ pub enum SyncAnswer {
 impl Api {
     pub fn new(base: &str, store: Arc<Store>) -> Api {
         let cookies = Arc::new(Cookies::new(store));
+        let base = base.trim_end_matches('/').to_string();
+        // The routes the website guards against other sites (sameOrigin: a plan, its answers) want the request to say it comes
+        // from the server's own address, as the website's own pages do.
+        let mut headers = reqwest::header::HeaderMap::new();
+        if let Ok(v) = reqwest::header::HeaderValue::from_str(&base) {
+            headers.insert(reqwest::header::ORIGIN, v);
+        }
         let build = |timeout: Option<Duration>| {
             let mut b = reqwest::Client::builder()
                 .user_agent(USER_AGENT)
+                .default_headers(headers.clone())
                 .cookie_provider(cookies.clone())
                 .connect_timeout(Duration::from_secs(10))
                 .pool_idle_timeout(Duration::from_secs(90))
@@ -119,7 +127,7 @@ impl Api {
             }
             b.build().expect("an HTTP client")
         };
-        Api { skew: std::sync::atomic::AtomicI64::new(0), base: base.trim_end_matches('/').to_string(), http: build(Some(Duration::from_secs(45))), stream_http: build(None), cookies }
+        Api { skew: std::sync::atomic::AtomicI64::new(0), base, http: build(Some(Duration::from_secs(45))), stream_http: build(None), cookies }
     }
 
     fn url(&self, path: &str) -> String {

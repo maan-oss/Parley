@@ -302,7 +302,7 @@ private fun messageFrom(nav: Navigator, userId: String) {
 }
 
 /** status-bits.tsx useStatusTime: Just now, minutes ago, else the day and the time. */
-private fun statusTime(ts: Long): String {
+internal fun statusTime(ts: Long): String {
     val ago = System.currentTimeMillis() - ts
     if (Math.abs(ago) < 60_000) return t("status.time.justNow")
     if (ago < 3_600_000) return android.icu.text.RelativeDateTimeFormatter.getInstance(app.parley.android.data.Fmt.javaLocale).format(Math.max(1, ago / 60_000).toDouble(), android.icu.text.RelativeDateTimeFormatter.Direction.LAST, android.icu.text.RelativeDateTimeFormatter.RelativeUnit.MINUTES)

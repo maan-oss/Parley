@@ -893,6 +893,67 @@ impl Engine {
 
     /// Shares an update: words on a colour (`bg`), or a photo or clip (`bytes`, with `mime`) and its caption in `meta_json`
     /// (caption, w, h, thumb, duration). Sealed here under a key of its own, which goes to everyone who may see it.
+    /// A new plan (plan-sheet.tsx): sealed here with a key of its own that lives only in its link (after the "#", so no server
+    /// ever sees it), kept by the server for a month after its last time, and its maker's own answer (going, every time works).
+    /// `plan_json` is lib/plans.ts PlanBody. Answers {id, key, link}.
+    pub async fn make_plan(&self, plan_json: String, name: String) -> Result<String, EngineError> {
+        let plan: Value = serde_json::from_str(&plan_json).map_err(|_| fail("failed"))?;
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let key = crate::b64::url(&crate::util::random_bytes(32));
+                let body = secret::seal_with(&key, &plan).ok_or_else(|| fail("failed"))?;
+                let times = plan.get("times").and_then(|t| t.as_array()).cloned().unwrap_or_default();
+                if times.is_empty() {
+                    return Err(fail("failed"));
+                }
+                let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
+                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64 })).await.map_err(api_err)?;
+                let id = s(&res, "id").to_string();
+                if id.is_empty() {
+                    return Err(fail(res.get("error").and_then(|e| e.as_str()).unwrap_or("failed")));
+                }
+                let answer = json!({ "name": name, "choice": "yes", "can": (0..times.len()).collect::<Vec<_>>(), "bring": [] });
+                if let Some(sealed) = secret::seal_with(&key, &answer) {
+                    let _ = inner.api.send_json(reqwest::Method::POST, &format!("/api/plans/{id}/answer"), &json!({ "sealed": sealed })).await;
+                }
+                let link = format!("{}/plan/{id}#k={key}", inner.api.origin());
+                Ok(json!({ "id": id, "key": key, "link": link }).to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// A plan as its card in a chat shows it (plan-card.tsx): opened with the key from its link. JSON {plan, cancelled, going},
+    /// "gone" when the server has no such plan, "badKey" when the key doesn't open it, "" when it couldn't be asked.
+    pub async fn open_plan(&self, id: String, key: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                if !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') || id.len() != 22 {
+                    return "gone".to_string();
+                }
+                let bytes = match inner.api.get_bytes(&format!("/api/plans/{id}")).await {
+                    Ok(b) => b,
+                    Err(ApiError::Status(404)) => return "gone".into(),
+                    Err(_) => return String::new(),
+                };
+                let Ok(wire) = serde_json::from_slice::<Value>(&bytes) else { return String::new() };
+                let Some(plan) = secret::open_with(&key, s(&wire, "body")) else { return "badKey".into() };
+                let mut going = 0i64;
+                for a in wire.get("answers").and_then(|x| x.as_array()).cloned().unwrap_or_default() {
+                    if let Some(answer) = secret::open_with(&key, s(&a, "sealed")) {
+                        if s(&answer, "choice") == "yes" {
+                            going += 1 + answer.get("plus").and_then(|p| p.as_i64()).unwrap_or(0).clamp(0, 50);
+                        }
+                    }
+                }
+                json!({ "plan": plan, "cancelled": b(&wire, "cancelled"), "going": going }).to_string()
+            })
+            .await
+            .unwrap_or_default()
+    }
+
     /// A poll sticker's own key pair (status-stickers.tsx newPollKeys): JSON {pub, priv}. The private half goes in the update's
     /// meta as "pollKey", which post_status sends only to this person's own devices.
     pub fn new_poll_keys(&self) -> String {

@@ -68,7 +68,8 @@ import kotlinx.coroutines.launch
  * One drawer at a time: a sheet opened from inside another takes its place.
  */
 /** `held`: closes only from its own button (not Back, a drag or a tap outside), as the recovery code's sheet does. */
-class SheetSpec(val title: String?, val description: String? = null, val held: Boolean = false, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
+/** `footer`: a bar that stays at the sheet's foot over what scrolls (globals.css sheet-bar), its main button in it. */
+class SheetSpec(val title: String?, val description: String? = null, val held: Boolean = false, val footer: (@Composable (close: () -> Unit) -> Unit)? = null, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
 
 object Sheets {
     private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false) }
@@ -81,6 +82,8 @@ object Sheets {
     }
 
     fun show(title: String?, description: String? = null, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = show(SheetSpec(title, description, content = content))
+
+    fun show(title: String?, footer: @Composable (close: () -> Unit) -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = show(SheetSpec(title, null, footer = footer, content = content))
 
     /** Closes the top drawer. */
     fun close() {
@@ -105,6 +108,7 @@ object Sheets {
         val shade = remember { Animatable(0f) }
         val pull = remember { Animatable(0f) }
         var tall by remember { mutableStateOf(0) }
+        var footH by remember { mutableStateOf(0) }
         val scope = rememberCoroutineScope()
         LaunchedEffect(Unit) {
             launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
@@ -172,6 +176,12 @@ object Sheets {
                         entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 12.dp)) }
                     } else Spacer(Modifier.height(16.dp))
                     entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
+                    if (entry.spec.footer != null) Spacer(Modifier.height(with(density) { footH.toDp() }))
+                }
+                entry.spec.footer?.let { foot ->
+                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 16.dp)) {
+                        foot { if (!entry.leaving) entry.leaving = true }
+                    }
                 }
                 if (over) {
                     Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
