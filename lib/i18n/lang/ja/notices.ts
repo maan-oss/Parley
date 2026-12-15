@@ -107,4 +107,6 @@ export const ja: Translation<typeof en> = {
   "family.endKeptTeen": "あなたは見守りを続けることにし、{parent}に通知されました",
   "family.ended": "{teen}のアカウントの見守りが終了しました。設定は、本人が再び変更できます。",
   "family.endedTeen": "{parent}による見守りが終了しました。設定は、あなたが再び変更できます。",
+  boardAdded: "{who}さんがボードに追加しました",
+  boardAddedYou: "ボードに追加しました",
 };

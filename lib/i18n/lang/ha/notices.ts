@@ -107,4 +107,6 @@ export const ha: Translation<typeof en> = {
   "family.endKeptTeen": "Kun zaɓi ci gaba da sa ido, kuma an gaya wa {parent}",
   "family.ended": "Sa ido kan asusun {teen} ya ƙare. Saitunansa nasa ne su sake canzawa.",
   "family.endedTeen": "Sa ido daga {parent} ya ƙare. Saitunanku naku ne ku sake canzawa.",
+  boardAdded: "{who} ya ƙara wani abu a allo",
+  boardAddedYou: "Ka ƙara wani abu a allo",
 };

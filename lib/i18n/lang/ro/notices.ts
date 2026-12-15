@@ -115,4 +115,6 @@ export const ro: Translation<typeof en> = {
   "family.endKeptTeen": "Ați ales să păstrați supravegherea, iar {parent} a fost informat",
   "family.ended": "Supravegherea contului lui {teen} s-a încheiat. Setările lui pot fi din nou schimbate de el.",
   "family.endedTeen": "Supravegherea de către {parent} s-a încheiat. Setările dumneavoastră pot fi din nou schimbate de dumneavoastră.",
+  boardAdded: "{who} a adăugat ceva pe panou",
+  boardAddedYou: "Ai adăugat ceva pe panou",
 };

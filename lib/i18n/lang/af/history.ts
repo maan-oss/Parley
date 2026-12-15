@@ -14,4 +14,8 @@ export const af: Translation<typeof en> = {
   "arriving": "Jou vorige boodskappe word oorgebring…",
   "arrived": "Jou vorige boodskappe is hier",
   "missed": "Jou ander toestel het nie geantwoord nie.",
+  "offerTitle": "Bring jou vroeëre kletse hierheen?",
+  "offerFrom": "Vra {device} om jou vroeëre boodskappe te stuur. Niks skuif voordat jy dit daar goedkeur nie.",
+  "offerAny": "Vra jou ander toestel om jou vroeëre boodskappe te stuur. Niks skuif voordat jy dit daar goedkeur nie.",
+  "offerYes": "Bring hulle hierheen",
 };

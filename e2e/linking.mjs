@@ -151,6 +151,9 @@ try {
   log(true, "the new browser is signed in as Ada");
   await A.getByText("Chrome on Linux is signed in", { exact: true }).waitFor({ timeout: T });
   log(true, "Ada's sheet says the new browser is signed in");
+  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
+  // the first device is asked.
+  await D.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
   // The new browser also asks to see earlier messages. Ada's first browser asks her; this test declines.
   const earlier = A.getByRole("dialog", { name: "Share earlier messages with this device?" });
   await earlier.waitFor({ state: "visible", timeout: T });

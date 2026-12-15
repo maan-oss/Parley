@@ -14,4 +14,8 @@ export const ga: Translation<typeof en> = {
   "arriving": "Do theachtaireachtaí roimhe seo á dtabhairt anall…",
   "arrived": "Tá do theachtaireachtaí roimhe seo anseo",
   "missed": "Níor fhreagair do ghléas eile.",
+  "offerTitle": "An dtabharfar do chomhráite níos luaithe anseo?",
+  "offerFrom": "Iarr ar {device} do theachtaireachtaí níos luaithe a sheoladh. Ní bhogfaidh aon rud go dtí go gceadóidh tú é ansin.",
+  "offerAny": "Iarr ar do ghléas eile do theachtaireachtaí níos luaithe a sheoladh. Ní bhogfaidh aon rud go dtí go gceadóidh tú é ansin.",
+  "offerYes": "Tabhair anseo iad",
 };

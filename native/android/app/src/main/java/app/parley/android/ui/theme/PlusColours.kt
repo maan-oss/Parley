@@ -7,6 +7,9 @@ import androidx.compose.ui.graphics.Color
  * a colour of one's own), as overrides on the palette. Written from the website's CSS by a script, so the two read the same.
  */
 object PlusColours {
+    /** The colour being mixed right now ("c-rrggbb"): the whole app wears it while the knob moves, before it is kept. */
+    val live = androidx.compose.runtime.mutableStateOf<String?>(null)
+
     val THEMES: Map<String, Pair<Map<String, Long>, Map<String, Long>>> = mapOf(
         "tide" to (mapOf("metalTop" to 0xFF3A8A92, "metalMid" to 0xFF22616A, "metalBottom" to 0xFF163F46, "metalText" to 0xFFEFFCFC, "bubbleOut" to 0xFF7FD3E4, "bubbleOutText" to 0xFF06222A) to mapOf("metalTop" to 0xFFF1FDFD, "metalMid" to 0xFFC7F0F4, "metalBottom" to 0xFF8FDBE3, "metalText" to 0xFF0B2F35, "bubbleOut" to 0xFF5BD2EC, "bubbleOutText" to 0xFF05161D)),
         "ember" to (mapOf("metalTop" to 0xFFB5532F, "metalMid" to 0xFF8A3A1F, "metalBottom" to 0xFF5E2412, "metalText" to 0xFFFFF4EE, "bubbleOut" to 0xFFF6B48C, "bubbleOutText" to 0xFF2E1307) to mapOf("metalTop" to 0xFFFFF4EC, "metalMid" to 0xFFF8CDB0, "metalBottom" to 0xFFE89A70, "metalText" to 0xFF3B1807, "bubbleOut" to 0xFFF6A87C, "bubbleOutText" to 0xFF2E1307)),

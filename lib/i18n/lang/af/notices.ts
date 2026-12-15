@@ -107,4 +107,6 @@ export const af: Translation<typeof en> = {
   "family.endKeptTeen": "U het gekies om die toesig te behou, en {parent} is meegedeel",
   "family.ended": "Toesig oor {teen} se rekening het geëindig. Hul instellings is weer hulle s’n om te verander.",
   "family.endedTeen": "Toesig deur {parent} het geëindig. U instellings is weer u s’n om te verander.",
+  boardAdded: "{who} het iets by die bord gevoeg",
+  boardAddedYou: "Jy het iets by die bord gevoeg",
 };

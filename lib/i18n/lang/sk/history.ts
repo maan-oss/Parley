@@ -14,4 +14,8 @@ export const sk: Translation<typeof en> = {
   "arriving": "Prenášajú sa staršie správy…",
   "arrived": "Staršie správy sú tu",
   "missed": "Druhé zariadenie neodpovedalo.",
+  "offerTitle": "Preniesť sem vaše predchádzajúce čety?",
+  "offerFrom": "Požiadajte {device} o odoslanie vašich predchádzajúcich správ. Nič sa nepresunie, kým to tam neschválite.",
+  "offerAny": "Požiadajte svoje druhé zariadenie o odoslanie vašich predchádzajúcich správ. Nič sa nepresunie, kým to tam neschválite.",
+  "offerYes": "Preniesť sem",
 };

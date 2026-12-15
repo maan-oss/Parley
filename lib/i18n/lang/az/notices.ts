@@ -107,4 +107,6 @@ export const az: Translation<typeof en> = {
   "family.endKeptTeen": "Nəzarəti saxlamağı seçdiniz və {parent} adlı şəxsə bildirildi",
   "family.ended": "{teen} adlı şəxsin hesabına nəzarət başa çatdı. Parametrlərini yenidən o dəyişə bilər.",
   "family.endedTeen": "{parent} tərəfindən nəzarət başa çatdı. Parametrlərinizi yenidən siz dəyişə bilərsiniz.",
+  boardAdded: "{who} lövhəyə əlavə etdi",
+  boardAddedYou: "Siz lövhəyə əlavə etdiniz",
 };

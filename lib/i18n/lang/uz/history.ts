@@ -14,4 +14,8 @@ export const uz: Translation<typeof en> = {
   "arriving": "Oldingi xabarlaringiz olib kelinmoqda…",
   "arrived": "Oldingi xabarlaringiz shu yerda",
   "missed": "Boshqa qurilmangiz javob bermadi.",
+  "offerTitle": "Avvalgi suhbatlaringiz shu yerga olib kelinsinmi?",
+  "offerFrom": "{device} qurilmasidan avvalgi xabarlaringizni yuborishni so‘rang. U yerda tasdiqlamaguningizcha hech narsa ko‘chmaydi.",
+  "offerAny": "Boshqa qurilmangizdan avvalgi xabarlaringizni yuborishni so‘rang. U yerda tasdiqlamaguningizcha hech narsa ko‘chmaydi.",
+  "offerYes": "Shu yerga olib kelish",
 };

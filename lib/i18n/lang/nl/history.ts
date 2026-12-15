@@ -14,4 +14,8 @@ export const nl: Translation<typeof en> = {
   "arriving": "Je eerdere berichten worden overgezet…",
   "arrived": "Je eerdere berichten staan hier",
   "missed": "Je andere apparaat heeft niet geantwoord.",
+  "offerTitle": "Je eerdere chats hierheen halen?",
+  "offerFrom": "Vraag {device} om je eerdere berichten te sturen. Er wordt niets verplaatst tot je het daar goedkeurt.",
+  "offerAny": "Vraag je andere apparaat om je eerdere berichten te sturen. Er wordt niets verplaatst tot je het daar goedkeurt.",
+  "offerYes": "Hierheen halen",
 };

@@ -107,4 +107,6 @@ export const da: Translation<typeof en> = {
   "family.endKeptTeen": "Du valgte at beholde tilsynet, og {parent} fik besked",
   "family.ended": "Tilsynet med {teen}s konto er afsluttet. Indstillingerne kan nu igen ændres af personen selv.",
   "family.endedTeen": "Tilsynet fra {parent} er afsluttet. Dine indstillinger kan du nu selv ændre igen.",
+  boardAdded: "{who} føjede noget til tavlen",
+  boardAddedYou: "Du føjede noget til tavlen",
 };

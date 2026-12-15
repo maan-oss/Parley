@@ -14,4 +14,8 @@ export const fr: Translation<typeof en> = {
   "arriving": "Récupération de vos messages précédents…",
   "arrived": "Vos messages précédents sont là",
   "missed": "Votre autre appareil n’a pas répondu.",
+  "offerTitle": "Récupérer ici vos discussions précédentes ?",
+  "offerFrom": "Demandez à {device} d’envoyer vos messages précédents. Rien n’est transféré tant que vous ne l’approuvez pas là-bas.",
+  "offerAny": "Demandez à votre autre appareil d’envoyer vos messages précédents. Rien n’est transféré tant que vous ne l’approuvez pas là-bas.",
+  "offerYes": "Les récupérer ici",
 };

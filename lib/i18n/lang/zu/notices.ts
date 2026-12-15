@@ -107,4 +107,6 @@ export const zu: Translation<typeof en> = {
   "family.endKeptTeen": "Ukhethe ukugcina ukwengamela, futhi {parent} utshelwe",
   "family.ended": "Ukwengamela i-akhawunti ka-{teen} kuphelile. Izilungiselelo zakhe ziphinde ziba ngezakhe ukuzishintsha.",
   "family.endedTeen": "Ukwengamela kuka-{parent} kuphelile. Izilungiselelo zakho ziphinde ziba ngezakho ukuzishintsha.",
+  boardAdded: "U-{who} wengeze okuthile ebhodini",
+  boardAddedYou: "Wengeze okuthile ebhodini",
 };

@@ -107,4 +107,6 @@ export const de: Translation<typeof en> = {
   "family.endKeptTeen": "Sie haben sich für die Beibehaltung der Beaufsichtigung entschieden, und {parent} wurde informiert",
   "family.ended": "Die Beaufsichtigung des Kontos von {teen} ist beendet. Die Einstellungen kann die Person wieder selbst ändern.",
   "family.endedTeen": "Die Beaufsichtigung durch {parent} ist beendet. Sie können Ihre Einstellungen wieder selbst ändern.",
+  boardAdded: "{who} hat etwas an die Pinnwand geheftet",
+  boardAddedYou: "Du hast etwas an die Pinnwand geheftet",
 };

@@ -107,4 +107,6 @@ export const id: Translation<typeof en> = {
   "family.endKeptTeen": "Anda memilih untuk tetap diawasi, dan {parent} sudah diberi tahu",
   "family.ended": "Pengawasan akun {teen} telah berakhir. Pengaturan mereka kini bisa mereka ubah sendiri lagi.",
   "family.endedTeen": "Pengawasan oleh {parent} telah berakhir. Pengaturan Anda kini bisa Anda ubah sendiri lagi.",
+  boardAdded: "{who} menambahkan sesuatu ke papan",
+  boardAddedYou: "Anda menambahkan sesuatu ke papan",
 };

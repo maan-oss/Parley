@@ -107,4 +107,6 @@ export const tr: Translation<typeof en> = {
   "family.endKeptTeen": "Denetimi sürdürmeyi seçtiniz ve {parent} kişisine bildirildi",
   "family.ended": "{teen} kişisinin hesabının denetimi sona erdi. Ayarlarını yeniden o değiştirebilir.",
   "family.endedTeen": "{parent} tarafından yapılan denetim sona erdi. Ayarlarınızı yeniden siz değiştirebilirsiniz.",
+  boardAdded: "{who} panoya bir şey ekledi",
+  boardAddedYou: "Panoya bir şey eklediniz",
 };

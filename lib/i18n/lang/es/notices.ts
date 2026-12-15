@@ -115,4 +115,6 @@ export const es: Translation<typeof en> = {
   "family.endKeptTeen": "Decidiste mantener la supervisión y se avisó a {parent}",
   "family.ended": "La supervisión de la cuenta de {teen} terminó. Sus ajustes vuelven a ser suyos.",
   "family.endedTeen": "La supervisión de {parent} terminó. Tus ajustes vuelven a ser tuyos.",
+  boardAdded: "{who} añadió algo al tablón",
+  boardAddedYou: "Añadiste algo al tablón",
 };

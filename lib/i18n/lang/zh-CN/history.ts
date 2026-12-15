@@ -14,4 +14,8 @@ export const zhCN: Translation<typeof en> = {
   "arriving": "正在传输以前的消息…",
   "arrived": "以前的消息已传到这里",
   "missed": "你的另一台设备没有回应。",
+  "offerTitle": "要把之前的聊天带到这里吗？",
+  "offerFrom": "请 {device} 发送你之前的消息。在那里批准之前，什么都不会转移。",
+  "offerAny": "请你的另一台设备发送你之前的消息。在那里批准之前，什么都不会转移。",
+  "offerYes": "带到这里",
 };

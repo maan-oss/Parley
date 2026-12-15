@@ -123,4 +123,6 @@ export const pl: Translation<typeof en> = {
   "family.endKeptTeen": "Wybrano pozostawienie nadzoru, a {parent} został(a) o tym poinformowany(-a)",
   "family.ended": "Nadzór nad kontem użytkownika {teen} się zakończył. Może on znów samodzielnie zmieniać swoje ustawienia.",
   "family.endedTeen": "Nadzór ze strony {parent} się zakończył. Możesz znów samodzielnie zmieniać swoje ustawienia.",
+  boardAdded: "{who} dodał(a) coś do tablicy",
+  boardAddedYou: "Dodałeś(-aś) coś do tablicy",
 };

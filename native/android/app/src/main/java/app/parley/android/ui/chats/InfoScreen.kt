@@ -352,6 +352,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         Txt(description, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 23.5.sp), modifier = Modifier.padding(top = 2.dp))
                     } else SettingRow(Lucide.plus, t("info.description.add"), chevron = false, last = true) { editDescription(chat, info?.name ?: chat.name, "") }
                 }
+                // The group's board: what it keeps at its top (Board.kt).
+                if (chat.kind == "group" && encrypted && !chat.exited) BoardTile(chat.id)
                 // Media, links and docs, with the latest photos under it; then Starred messages.
                 InfoCard {
                     Column(Modifier.fillMaxWidth()) {

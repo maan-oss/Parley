@@ -107,4 +107,6 @@ export const rw: Translation<typeof en> = {
   "family.endKeptTeen": "Wahisemo gukomeza ubugenzuzi, kandi {parent} yabimenyeshejwe",
   "family.ended": "Ubugenzuzi kuri konti ya {teen} bwararangiye. Igenamiterere ryabo ni ryo bongera guhindura.",
   "family.endedTeen": "Ubugenzuzi bwa {parent} bwararangiye. Igenamiterere ryawe ni ryo wongera guhindura.",
+  boardAdded: "{who} yongeye ikintu ku kibaho",
+  boardAddedYou: "Wongeye ikintu ku kibaho",
 };

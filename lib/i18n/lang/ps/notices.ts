@@ -107,4 +107,6 @@ export const ps: Translation<typeof en> = {
   "family.endKeptTeen": "تاسو د څارنې ادامه غوره کړه، او {parent} ته ویل شول",
   "family.ended": "د {teen} د حساب څارنه پای ته ورسېده. د دوی تنظیمات بیا د دوی د بدلولو دي.",
   "family.endedTeen": "د {parent} څارنه پای ته ورسېده. ستاسو تنظیمات بیا ستاسو د بدلولو دي.",
+  boardAdded: "{who} تختې ته یو څه ورزیات کړل",
+  boardAddedYou: "تاسې تختې ته یو څه ورزیات کړل",
 };

@@ -107,4 +107,6 @@ export const nl: Translation<typeof en> = {
   "family.endKeptTeen": "U heeft gekozen om het toezicht te laten doorlopen, en {parent} is op de hoogte gebracht",
   "family.ended": "Het toezicht op het account van {teen} is beëindigd. De instellingen kunnen weer door de persoon zelf worden gewijzigd.",
   "family.endedTeen": "Het toezicht door {parent} is beëindigd. U kunt uw instellingen weer zelf wijzigen.",
+  boardAdded: "{who} heeft iets op het prikbord gezet",
+  boardAddedYou: "Je hebt iets op het prikbord gezet",
 };

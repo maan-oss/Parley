@@ -115,4 +115,6 @@ export const hr: Translation<typeof en> = {
   "family.endKeptTeen": "Odlučili/odlučile ste zadržati nadzor, a {parent} je obaviješten/obaviještena",
   "family.ended": "Nadzor računa osobe {teen} je završio. Postavke tog računa opet može mijenjati njegov vlasnik.",
   "family.endedTeen": "Nadzor osobe {parent} je završio. Svoje postavke opet možete mijenjati sami.",
+  boardAdded: "{who} je nešto dodao/la na ploču",
+  boardAddedYou: "Dodali ste nešto na ploču",
 };

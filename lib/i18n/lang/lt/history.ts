@@ -14,4 +14,8 @@ export const lt: Translation<typeof en> = {
   "arriving": "Perkeliamos ankstesnės žinutės…",
   "arrived": "Ankstesnės žinutės jau čia",
   "missed": "Kitas jūsų įrenginys neatsakė.",
+  "offerTitle": "Perkelti čia ankstesnius pokalbius?",
+  "offerFrom": "Paprašykite {device} atsiųsti ankstesnes jūsų žinutes. Niekas nepersikels, kol to nepatvirtinsite ten.",
+  "offerAny": "Paprašykite kito savo įrenginio atsiųsti ankstesnes jūsų žinutes. Niekas nepersikels, kol to nepatvirtinsite ten.",
+  "offerYes": "Perkelti čia",
 };

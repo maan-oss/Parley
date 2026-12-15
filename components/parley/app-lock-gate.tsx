@@ -5,7 +5,7 @@
 // the lock is on; until it is there, a plain cover hides the app.
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { justSignedIn, readAppLock } from "@/lib/app-lock";
+import { awayLimit, justSignedIn, noteSeen, readAppLock, seenWithin } from "@/lib/app-lock";
 import { deviceAsked } from "@/lib/device-ask";
 import { restartNote } from "./updating";
 
@@ -41,7 +41,8 @@ function openLocked(): boolean {
   const lock = readAppLock();
   if (signedInNow || lock === null) return false;
   const restart = restartNote();
-  restartLocks ??= !restart || restart.locked === true || (restart.awayAt !== null && document.visibilityState === "visible" && Date.now() - restart.awayAt >= lock.lockAfter);
+  // On a computer, a page opened again soon after Parley was last open and unlocked here is the same person at the same desk.
+  restartLocks ??= restart?.locked === true || (!seenWithin(lock) && (!restart || (restart.awayAt !== null && document.visibilityState === "visible" && Date.now() - restart.awayAt >= awayLimit(lock))));
   return restartLocks;
 }
 
@@ -76,7 +77,7 @@ export function AppLockGate({ children }: { children: ReactNode }) {
       const lock = readAppLock();
       // The screen's code is fetched while the app is out of sight, so it is there when the person comes back.
       if (lock) void import("./app-lock");
-      if (lock && since !== null && Date.now() - since >= lock.lockAfter) setLocked(true);
+      if (lock && since !== null && Date.now() - since >= awayLimit(lock)) setLocked(true);
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
@@ -85,6 +86,27 @@ export function AppLockGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     lockUp = shown;
     for (const l of lockListeners) l();
+  }, [shown]);
+  // While Parley is open, unlocked and in sight, it notes so now and then, and as it goes out of sight or closes: the time a
+  // computer's lock counts runs from the last of these (lib/app-lock.ts seenWithin).
+  useEffect(() => {
+    if (shown || !readAppLock()) return;
+    const note = () => {
+      if (document.visibilityState === "visible") noteSeen();
+    };
+    note();
+    const every = window.setInterval(note, 30_000);
+    const leaving = () => noteSeen();
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") noteSeen();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", leaving);
+    return () => {
+      window.clearInterval(every);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", leaving);
+    };
   }, [shown]);
   return (
     <>

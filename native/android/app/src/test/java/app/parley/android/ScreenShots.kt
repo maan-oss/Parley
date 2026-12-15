@@ -619,13 +619,20 @@ class ScreenShots {
         ravi.sendText(chat, "Yes! Harbour Kitchen at 7", null)
         waitFor("Ravi's answer") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.mine && !it.waiting } }
         runBlocking { listOf("/stickers/still/plus-hi.webp?r=16", "/stickers/still/plus-bao-hi.webp?r=16", "/stickers/still/plus-kiko-hi.webp?r=16", "/plus-art/still/lists.webp", "/icon-192.png", "/plus-icons/sunset-192.png", "/plus-icons/tide-192.png", "/plus-icons/ember-192.png").forEach { repo.picture(it, maxSide = 512) } }
+        runBlocking { app.parley.android.ui.settings.RING_COVERS.keys.forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
         runBlocking { app.parley.android.ui.thread.Stickers.packs.first { it.id == "ziggy" }.ids.forEach { repo.picture("/stickers/still/$it.webp?r=16", maxSide = 512) } }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
-        for ((key, name) in listOf("bubbles" to "103-plus-bubbles", "colours" to "104-plus-colours", "looks" to "105-plus-looks", "portrait" to "106-plus-header", "stickers" to "107-plus-stickers")) {
+        for ((key, name) in listOf("bubbles" to "103-plus-bubbles", "colours" to "104-plus-colours", "looks" to "105-plus-looks", "portrait" to "106-plus-header", "stickers" to "107-plus-stickers", "ringtones" to "109-plus-ringtones")) {
             compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(key) }
             compose.mainClock.advanceTimeBy(1500)
             shot(name)
+            if (key == "colours") {
+                // The pipette at the bottom right folds the mixer open under the colours.
+                compose.onAllNodesWithContentDescription("Custom colour").onFirst().performClick()
+                compose.mainClock.advanceTimeBy(1200)
+                shot("104b-plus-colours-mixer")
+            }
             compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
             compose.mainClock.advanceTimeBy(400)
         }
@@ -637,6 +644,26 @@ class ScreenShots {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Harbour Kitchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1500)
         shot("108-plus-chat")
+    }
+
+    @Test
+    fun earlier() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        // A phone that has just signed in: the offer to bring the earlier messages from the computer.
+        compose.runOnUiThread { app.parley.android.ui.chats.Earlier.offer("Chrome on Windows") }
+        compose.mainClock.autoAdvance = false
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("140-earlier-offer")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(400)
+        // A phone with keys: the computer asks it to share.
+        compose.runOnUiThread { app.parley.android.ui.chats.Earlier.ask("req-1", "Chrome on Windows", System.currentTimeMillis(), "device-x") }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("141-earlier-share")
+        compose.mainClock.autoAdvance = true
     }
 
     @Test
@@ -729,6 +756,66 @@ class ScreenShots {
         compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("90b-plan-answered")
+    }
+
+    @Test
+    fun board() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.BoardOverlay.close()
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val direct = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(direct, "Hi Maya", null)
+        waitFor("the chat") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.preview?.waiting == false } }
+        val g = runBlocking { repo.engine.newGroup("Saturday football", "Five-a-side at Victoria Park, every Saturday.", listOf(ravi.me()!!.id)) }
+        waitFor("Ravi has the group's key") { runBlocking { ravi.refresh() }; ravi.groupInfo(g)?.name == "Saturday football" }
+        // The board, empty, then from the group's info.
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        app.parley.android.ui.chats.BoardOverlay.show(g)
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Nothing on the board yet").fetchSemanticsNodes().isNotEmpty() }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("130-board-empty")
+        compose.onNodeWithText("Write a note").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("131-board-compose")
+        // Maya's note, then Ravi's list, link and date; a tick and a pin.
+        val made = org.json.JSONObject(runBlocking { repo.engine.boardMake(g) })
+        val key = made.optString("key")
+        val item = { o: org.json.JSONObject -> o.put("v", 1) }
+        runBlocking {
+            repo.engine.boardAdd(g, key, item(org.json.JSONObject().put("kind", "note").put("text", "Kick-off is 9 sharp. Bring both shirts, light and dark.").put("tone", 1)).toString())
+            ravi.boardAdd(g, key, item(org.json.JSONObject().put("kind", "list").put("title", "Who’s bringing what").put("lines", org.json.JSONArray(listOf("Balls", "Bibs", "Cones", "Water"))).put("tone", 2)).toString())
+            ravi.boardAdd(g, key, item(org.json.JSONObject().put("kind", "link").put("url", "https://maps.google.com/?q=Victoria+Park").put("title", "Victoria Park, pitch 3").put("tone", 3)).toString())
+            val at = java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, 4); set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 0) }.timeInMillis
+            ravi.boardAdd(g, key, item(org.json.JSONObject().put("kind", "date").put("title", "Grand final").put("when", at).put("place", "Victoria Park").put("tone", 4)).toString())
+            repo.engine.boardAdd(g, key, item(org.json.JSONObject().put("kind", "note").put("title", "Subs").put("text", "\$5 a game, paid to Ravi on the day.").put("tone", 5)).toString())
+        }
+        val opened = org.json.JSONObject(runBlocking { repo.engine.boardOpen(g) }).optJSONArray("items")!!
+        val ids = (0 until opened.length()).map { opened.getJSONObject(it) }
+        val list = ids.first { it.getJSONObject("item").optString("kind") == "list" }.optString("id")
+        val note = ids.first { it.getJSONObject("item").optString("kind") == "note" && it.getJSONObject("item").optString("text").startsWith("Kick") }.optString("id")
+        runBlocking {
+            ravi.boardChange(g, key, list, "", "{\"done\":[0,1]}", -1)
+            repo.engine.boardChange(g, "", note, "", "", 1)
+        }
+        androidx.test.espresso.Espresso.pressBack()
+        compose.mainClock.advanceTimeBy(600)
+        app.parley.android.ui.chats.BoardOverlay.close()
+        compose.waitForIdle()
+        app.parley.android.ui.chats.BoardOverlay.show(g)
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Grand final").fetchSemanticsNodes().isNotEmpty() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("132-board")
+        compose.onNodeWithContentDescription("Board settings").performClick()
+        compose.mainClock.advanceTimeBy(1200)
+        shot("134-board-settings")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("133-board-foot")
     }
 
     @Test

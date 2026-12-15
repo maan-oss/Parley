@@ -123,4 +123,6 @@ export const lt: Translation<typeof en> = {
   "family.endKeptTeen": "Nusprendėte palikti priežiūrą, ir {parent} apie tai sužinojo",
   "family.ended": "Vartotojo {teen} paskyros priežiūra baigėsi. Nustatymus vėl gali keisti pats vartotojas.",
   "family.endedTeen": "Vartotojo {parent} vykdyta priežiūra baigėsi. Nustatymus vėl galite keisti patys.",
+  boardAdded: "{who} kai ką pridėjo į lentą",
+  boardAddedYou: "Jūs kai ką pridėjote į lentą",
 };

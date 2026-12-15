@@ -157,41 +157,44 @@ export function BusinessSettings() {
 
   return (
     <div className="px-4 md:px-6" data-business-settings>
-      <AutoHeight className="relative mb-6">
-      <AnimatePresence initial={false} mode="popLayout">
-        {on && card ? (
-          // Who customers see: your picture and name with the Business mark and your category. A tap shows the whole profile.
-          <motion.button
-            key="card"
-            type="button"
-            initial={{ opacity: 0, transform: "scale(0.98)" }}
-            animate={{ opacity: 1, transform: "scale(1)", transitionEnd: { transform: "none" } }}
-            exit={{ opacity: 0, transform: "scale(0.98)", transition: { duration: 0.16 } }}
-            transition={spring}
-            onClick={() => setSheet("preview")}
-            className="glass flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-transform duration-150 active:scale-[0.98] md:p-5"
-          >
-            <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={60} />
-            <span className="flex min-w-0 flex-1 flex-col items-start">
-              <span className="max-w-full truncate text-[17px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
-              <BusinessPill card={card} />
-            </span>
-          </motion.button>
-        ) : (
-          <motion.section
-            key="intro"
-            initial={{ opacity: 0, transform: "scale(0.98)" }}
-            animate={{ opacity: 1, transform: "scale(1)", transitionEnd: { transform: "none" } }}
-            exit={{ opacity: 0, transform: "scale(0.98)", transition: { duration: 0.16 } }}
-            transition={spring}
-            className="glass flex flex-col items-center gap-3 rounded-[24px] px-6 py-7 text-center"
-          >
-            <EmptyArt variant="business" className="mb-1" />
-            <p className="text-[18px] font-semibold tracking-tight">{t("settings.business.introTitle")}</p>
-            <p className="max-w-[340px] text-[14px] leading-relaxed text-muted-foreground">{t("settings.business.introText")}</p>
-          </motion.section>
-        )}
-      </AnimatePresence>
+      {/* One card that stays, its shadow with it: it eases to the height of what is in it as the account turns on or off,
+          and the intro and the profile card cross inside it. Two cards crossing (and a block clipped while it moved) left
+          the shadow behind, to arrive once everything had settled. */}
+      <AutoHeight eased className="glass relative mb-6 rounded-[24px]">
+        <AnimatePresence initial={false} mode="popLayout">
+          {on && card ? (
+            // Who customers see: your picture and name with the Business mark and your category. A tap shows the whole profile.
+            <motion.button
+              key="card"
+              type="button"
+              initial={{ opacity: 0, filter: "blur(6px)", transform: "scale(0.97)" }}
+              animate={{ opacity: 1, filter: "blur(0px)", transform: "scale(1)", transitionEnd: { transform: "none", filter: "none" } }}
+              exit={{ opacity: 0, filter: "blur(6px)", transform: "scale(0.97)", transition: { duration: 0.18 } }}
+              transition={spring}
+              onClick={() => setSheet("preview")}
+              className="flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-[scale] duration-150 active:scale-[0.98] md:p-5"
+            >
+              <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={60} />
+              <span className="flex min-w-0 flex-1 flex-col items-start">
+                <span className="max-w-full truncate text-[17px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
+                <BusinessPill card={card} />
+              </span>
+            </motion.button>
+          ) : (
+            <motion.section
+              key="intro"
+              initial={{ opacity: 0, filter: "blur(6px)", transform: "scale(0.97)" }}
+              animate={{ opacity: 1, filter: "blur(0px)", transform: "scale(1)", transitionEnd: { transform: "none", filter: "none" } }}
+              exit={{ opacity: 0, filter: "blur(6px)", transform: "scale(0.97)", transition: { duration: 0.18 } }}
+              transition={spring}
+              className="flex w-full flex-col items-center gap-3 px-6 py-7 text-center"
+            >
+              <EmptyArt variant="business" className="mb-1" />
+              <p className="text-[18px] font-semibold tracking-tight">{t("settings.business.introTitle")}</p>
+              <p className="max-w-[340px] text-[14px] leading-relaxed text-muted-foreground">{t("settings.business.introText")}</p>
+            </motion.section>
+          )}
+        </AnimatePresence>
       </AutoHeight>
 
       <Group>

@@ -14,4 +14,8 @@ export const ro: Translation<typeof en> = {
   "arriving": "Se aduc mesajele anterioare…",
   "arrived": "Mesajele anterioare sunt aici",
   "missed": "Celălalt dispozitiv nu a răspuns.",
+  "offerTitle": "Aduci aici conversațiile anterioare?",
+  "offerFrom": "Cere-i lui {device} să trimită mesajele tale anterioare. Nimic nu se mută până nu aprobi acolo.",
+  "offerAny": "Cere-i celuilalt dispozitiv să trimită mesajele tale anterioare. Nimic nu se mută până nu aprobi acolo.",
+  "offerYes": "Adu-le aici",
 };

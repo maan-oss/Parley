@@ -14,4 +14,8 @@ export const hu: Translation<typeof en> = {
   "arriving": "Korábbi üzeneteid áthozása…",
   "arrived": "Korábbi üzeneteid itt vannak",
   "missed": "A másik eszközöd nem válaszolt.",
+  "offerTitle": "Áthozod ide a korábbi csevegéseidet?",
+  "offerFrom": "Kérd meg ezt: {device}, hogy küldje el a korábbi üzeneteidet. Semmi sem kerül át, amíg ott jóvá nem hagyod.",
+  "offerAny": "Kérd meg a másik eszközödet, hogy küldje el a korábbi üzeneteidet. Semmi sem kerül át, amíg ott jóvá nem hagyod.",
+  "offerYes": "Áthozás ide",
 };

@@ -596,9 +596,7 @@ fun NotificationsScreen(nav: Navigator) {
                 app.parley.android.ui.components.Sheets.show(t("settings.ringtone.title")) { close ->
                     // Plus's ringtones are Plus's: the others show, chosen only with it.
                     val plus = runCatching { JSONObject(repo.engine.single("plus")).optBoolean("active") }.getOrDefault(false)
-                    app.parley.android.ui.components.RadioCard(rings.filter { it == "classic" || plus }.map { Triple(it, t("settings.ringtone.$it"), null) }, ring) { v ->
-                        repo.changeSettings(JSONObject().put("ringtone", v)); close()
-                    }
+                    RingtoneWall(ring, plus, onLocked = { close(); PlusDrawers.open("ringtones") }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
                 }
             }
         }

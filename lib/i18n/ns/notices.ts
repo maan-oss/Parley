@@ -117,4 +117,7 @@ export const en = {
   "family.endKeptTeen": "You chose to keep supervision, and {parent} was told",
   "family.ended": "Supervision of {teen}’s account has ended. Their settings are theirs to change again.",
   "family.endedTeen": "Supervision by {parent} has ended. Your settings are yours to change again.",
+  // Someone added to the group's board (lib/server/boards.ts); the line opens it.
+  boardAdded: "{who} added to the board",
+  boardAddedYou: "You added to the board",
 } satisfies Messages;

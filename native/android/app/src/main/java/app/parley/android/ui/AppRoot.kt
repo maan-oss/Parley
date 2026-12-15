@@ -38,7 +38,8 @@ fun AppRoot() {
     val repo = ParleyApp.instance.repo
     val signedIn by repo.signedIn.collectAsStateWithLifecycle()
     // Each account starts on Chats: the tab kept across pages is let go when the account is.
-    androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)); app.parley.android.ui.chats.PlanOverlay.close() } }
+    androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)); app.parley.android.ui.chats.PlanOverlay.close()
+            app.parley.android.ui.chats.BoardOverlay.close() } }
     // Under a held thing's card the screen is frosted (held-veil: blur(24px)), as an iPhone's is.
     // Read as each frame draws, so the app under the card isn't composed again for every step of the blur.
     val frost = androidx.compose.animation.core.animateFloatAsState(if (app.parley.android.ui.components.Menus.frosted) 24f else 0f, androidx.compose.animation.core.tween(200), label = "frost")
@@ -54,6 +55,8 @@ fun AppRoot() {
         }
         app.parley.android.ui.components.Overlays.current?.invoke()
         if (signedIn) app.parley.android.ui.chats.PlanOverlay.Host()
+        if (signedIn) app.parley.android.ui.chats.BoardOverlay.Host()
+        if (signedIn) app.parley.android.ui.chats.Earlier.Host()
         app.parley.android.ui.components.Sheets.Host()
         app.parley.android.ui.components.Menus.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()

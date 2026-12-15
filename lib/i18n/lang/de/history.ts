@@ -14,4 +14,8 @@ export const de: Translation<typeof en> = {
   "arriving": "Deine früheren Nachrichten werden übertragen…",
   "arrived": "Deine früheren Nachrichten sind da",
   "missed": "Dein anderes Gerät hat nicht geantwortet.",
+  "offerTitle": "Frühere Chats hierher holen?",
+  "offerFrom": "Bitte {device}, deine früheren Nachrichten zu senden. Nichts wird übertragen, bis du es dort bestätigst.",
+  "offerAny": "Bitte dein anderes Gerät, deine früheren Nachrichten zu senden. Nichts wird übertragen, bis du es dort bestätigst.",
+  "offerYes": "Hierher holen",
 };

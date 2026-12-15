@@ -107,4 +107,6 @@ export const uz: Translation<typeof en> = {
   "family.endKeptTeen": "Siz nazoratni saqlab qolishni tanladingiz va {parent} ga xabar berildi",
   "family.ended": "{teen} hisobini nazorat qilish tugadi. Uning sozlamalarini endi o‘zi o‘zgartira oladi.",
   "family.endedTeen": "{parent} tomonidan nazorat tugadi. Sozlamalaringizni endi o‘zingiz o‘zgartira olasiz.",
+  boardAdded: "{who} doskaga nimadir qo‘shdi",
+  boardAddedYou: "Siz doskaga nimadir qo‘shdingiz",
 };

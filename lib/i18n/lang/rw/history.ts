@@ -14,4 +14,8 @@ export const rw: Translation<typeof en> = {
   "arriving": "Ubutumwa bwawe bwa mbere buri kuzanwa…",
   "arrived": "Ubutumwa bwawe bwa mbere bwageze hano",
   "missed": "Ikindi gikoresho cyawe nticyasubije.",
+  "offerTitle": "Uzane hano ibiganiro byawe bya mbere?",
+  "offerFrom": "Saba {device} kohereza ubutumwa bwawe bwa mbere. Nta kintu kimuka kugeza ubyemeje aho.",
+  "offerAny": "Saba ikindi gikoresho cyawe kohereza ubutumwa bwawe bwa mbere. Nta kintu kimuka kugeza ubyemeje aho.",
+  "offerYes": "Bizane hano",
 };

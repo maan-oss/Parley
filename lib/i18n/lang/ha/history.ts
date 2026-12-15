@@ -14,4 +14,8 @@ export const ha: Translation<typeof en> = {
   "arriving": "Ana kawo saƙonninka na baya…",
   "arrived": "Saƙonninka na baya sun iso",
   "missed": "Ɗayan na'urarka ba ta amsa ba.",
+  "offerTitle": "A kawo tsoffin hirarrakinka nan?",
+  "offerFrom": "Nemi {device} ya aiko tsoffin saƙonninka. Babu abin da zai motsa sai ka amince a can.",
+  "offerAny": "Nemi ɗayan na'urarka ta aiko tsoffin saƙonninka. Babu abin da zai motsa sai ka amince a can.",
+  "offerYes": "Kawo su nan",
 };

@@ -14,4 +14,8 @@ export const cs: Translation<typeof en> = {
   "arriving": "Přenášejí se starší zprávy…",
   "arrived": "Starší zprávy jsou tady",
   "missed": "Druhé zařízení neodpovědělo.",
+  "offerTitle": "Přenést sem vaše dřívější chaty?",
+  "offerFrom": "Požádejte {device} o odeslání vašich dřívějších zpráv. Nic se nepřesune, dokud to tam neschválíte.",
+  "offerAny": "Požádejte své druhé zařízení o odeslání vašich dřívějších zpráv. Nic se nepřesune, dokud to tam neschválíte.",
+  "offerYes": "Přenést sem",
 };

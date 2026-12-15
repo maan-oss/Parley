@@ -14,4 +14,8 @@ export const lv: Translation<typeof en> = {
   "arriving": "Tiek pārnestas iepriekšējās ziņas…",
   "arrived": "Iepriekšējās ziņas ir šeit",
   "missed": "Jūsu otrā ierīce neatbildēja.",
+  "offerTitle": "Pārnest šeit jūsu iepriekšējās tērzēšanas?",
+  "offerFrom": "Palūdziet {device} nosūtīt jūsu iepriekšējās ziņas. Nekas netiks pārnests, kamēr jūs to tur neapstiprināsiet.",
+  "offerAny": "Palūdziet savai otrai ierīcei nosūtīt jūsu iepriekšējās ziņas. Nekas netiks pārnests, kamēr jūs to tur neapstiprināsiet.",
+  "offerYes": "Pārnest šeit",
 };

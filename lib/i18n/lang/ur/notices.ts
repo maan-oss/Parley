@@ -107,4 +107,6 @@ export const ur: Translation<typeof en> = {
   "family.endKeptTeen": "آپ نے نگرانی جاری رکھنے کا انتخاب کیا، اور {parent} کو بتا دیا گیا",
   "family.ended": "{teen} کے اکاؤنٹ کی نگرانی ختم ہو گئی۔ ان کی ترتیبات اب دوبارہ انہی کے اختیار میں ہیں۔",
   "family.endedTeen": "{parent} کی نگرانی ختم ہو گئی۔ آپ کی ترتیبات اب دوبارہ آپ کے اختیار میں ہیں۔",
+  boardAdded: "{who} نے بورڈ میں کچھ شامل کیا",
+  boardAddedYou: "آپ نے بورڈ میں کچھ شامل کیا",
 };

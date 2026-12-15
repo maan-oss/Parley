@@ -41,6 +41,7 @@ import { retrySealedImage } from "./sealed-retry";
 import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
+import { BoardTile } from "./board-view";
 import { VoiceNote, mediaItems } from "./messages";
 import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
@@ -612,6 +613,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             )}
           </Group>
         )}
+
+        {/* The group's board: what it keeps at its top, opened from here (board-view.tsx). */}
+        {chat.kind === "group" && isEncryptedGroup(chat) && !chat.exited && <BoardTile chat={chat} />}
 
         {/* While anyone shares their live location here: who, and the map of them all. */}
         <AnimatePresence initial={false}>

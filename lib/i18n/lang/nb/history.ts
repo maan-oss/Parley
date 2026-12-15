@@ -14,4 +14,8 @@ export const nb: Translation<typeof en> = {
   "arriving": "Henter de tidligere meldingene dine…",
   "arrived": "De tidligere meldingene dine er her",
   "missed": "Den andre enheten din svarte ikke.",
+  "offerTitle": "Vil du hente de tidligere chattene dine hit?",
+  "offerFrom": "Be {device} om å sende de tidligere meldingene dine. Ingenting flyttes før du godkjenner det der.",
+  "offerAny": "Be den andre enheten din om å sende de tidligere meldingene dine. Ingenting flyttes før du godkjenner det der.",
+  "offerYes": "Hent dem hit",
 };

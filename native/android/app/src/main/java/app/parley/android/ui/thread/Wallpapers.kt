@@ -524,7 +524,7 @@ object Wallpapers {
 
     /** pickers.tsx ColourMixer: a field for how strong and how light, the hue strip, and the colour with its code and Done. */
     @Composable
-    private fun ColourMixer(start: String, onLive: (String?) -> Unit, onCommit: (String) -> Unit, onDone: () -> Unit) {
+    internal fun ColourMixer(start: String, onLive: (String?) -> Unit, onCommit: (String) -> Unit, onDone: () -> Unit) {
         val c = P.colors
         val hsv = remember { FloatArray(3).also { android.graphics.Color.colorToHSV(android.graphics.Color.parseColor(start), it) } }
         var h by remember { mutableStateOf(hsv[0]) }

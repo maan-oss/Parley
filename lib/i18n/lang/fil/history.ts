@@ -14,4 +14,8 @@ export const fil: Translation<typeof en> = {
   "arriving": "Inililipat ang mga nauna mong mensahe…",
   "arrived": "Nandito na ang mga nauna mong mensahe",
   "missed": "Hindi sumagot ang iba mong device.",
+  "offerTitle": "Dalhin dito ang mga dati mong chat?",
+  "offerFrom": "Hilingin sa {device} na ipadala ang mga dati mong mensahe. Walang lilipat hangga't hindi mo ito inaaprubahan doon.",
+  "offerAny": "Hilingin sa iba mong device na ipadala ang mga dati mong mensahe. Walang lilipat hangga't hindi mo ito inaaprubahan doon.",
+  "offerYes": "Dalhin dito",
 };

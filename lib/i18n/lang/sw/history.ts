@@ -14,4 +14,8 @@ export const sw: Translation<typeof en> = {
   "arriving": "Inaleta jumbe zako za awali…",
   "arrived": "Jumbe zako za awali zimefika",
   "missed": "Kifaa chako kingine hakikujibu.",
+  "offerTitle": "Leta hapa gumzo zako za awali?",
+  "offerFrom": "Omba {device} itume ujumbe wako wa awali. Hakuna kitakachohamishwa hadi uidhinishe huko.",
+  "offerAny": "Omba kifaa chako kingine kitume ujumbe wako wa awali. Hakuna kitakachohamishwa hadi uidhinishe huko.",
+  "offerYes": "Zilete hapa",
 };

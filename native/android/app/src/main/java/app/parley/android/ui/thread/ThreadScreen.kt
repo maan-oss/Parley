@@ -451,7 +451,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                     items(items, key = { it.key }, contentType = { it::class }) { item ->
                         when (item) {
-                            is Item.Msg -> if (item.m.kind == "system") SystemLine(item.m.body) else if (item.m.kind == "pin") PinLine(item.m) { jumpTo(it) } else {
+                            is Item.Msg -> if (item.m.kind == "system" && boardLine(item.m) && chat?.let { hasBoard(it) } == true) BoardLine(item.m) { app.parley.android.ui.chats.BoardOverlay.show(item.m.chatId) } else if (item.m.kind == "system") SystemLine(item.m.body) else if (item.m.kind == "pin") PinLine(item.m) { jumpTo(it) } else {
                                 val r = item.m.reply
                                 val quoted = r?.let { byId[it.messageId] }
                                 MessageLine(
@@ -1084,6 +1084,27 @@ private fun KeyChangeLine(first: String, onOpen: () -> Unit) {
 }
 
 /** What happened in the chat (made, someone added or left): centred, quiet, not a message from anyone. */
+/** A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in. */
+private fun hasBoard(chat: uniffi.parley_core.ChatRow): Boolean = chat.kind == "group" && !chat.exited && chat.rawJson.contains("\"nameCipher\"")
+
+/** Someone added to the group's board (lib/server/boards.ts). */
+private fun boardLine(m: MessageRow): Boolean = app.parley.android.ui.chats.metaOf(m.metaJson).optJSONObject("notice")?.optString("key")?.contains("boardAdded") == true
+
+/** The line that says so: it opens the board. */
+@Composable
+private fun BoardLine(m: MessageRow, onOpen: () -> Unit) {
+    val c = P.colors
+    Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.97f, onClick = onOpen).padding(horizontal = 12.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(Lucide.stickyNote, c.mutedForeground, size = 12.dp, stroke = 2.2f)
+            Txt(app.parley.android.ui.chats.systemText(m.body, app.parley.android.ui.chats.metaOf(m.metaJson)), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
+        }
+    }
+}
+
 @Composable
 private fun SystemLine(text: String) {
     val c = P.colors
@@ -1554,6 +1575,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
             repo.scope.launch { runCatching { repo.engine.setFavorite(chat.id, !chat.favorite) } }
         })
         add(app.parley.android.ui.components.MenuItem("info", if (group) t("info.groupInfo") else t("info.contactInfo"), Lucide.info) { if (direct) chat.otherId?.let { nav.push(Route.Person(it)) } else nav.push(Route.GroupInfo(chat.id)) })
+        if (hasBoard(chat)) add(app.parley.android.ui.components.MenuItem("board", t("groups.board.title"), Lucide.stickyNote) { app.parley.android.ui.chats.BoardOverlay.show(chat.id) })
         add(app.parley.android.ui.components.MenuItem("dis", t("thread.disappearing.title"), Lucide.timer, detail = dis ?: t("thread.disappearing.off"), divider = true) { app.parley.android.ui.chats.DisappearingSheet.open(chat) })
         add(app.parley.android.ui.components.MenuItem("wall", t("thread.wallpaper.title"), Lucide.wallpaper) { Wallpapers.open(chat.id, chat.rawJson) })
         add(app.parley.android.ui.components.MenuItem("more", t("common.more"), Lucide.ellipsis, divider = true, children = rest) {})

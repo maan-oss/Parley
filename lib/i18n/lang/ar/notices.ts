@@ -139,4 +139,6 @@ export const ar: Translation<typeof en> = {
   "family.endKeptTeen": "اخترت إبقاء الإشراف وأُبلغ {parent}",
   "family.ended": "انتهى الإشراف على حساب {teen}. أصبح بإمكانه تغيير إعداداته من جديد.",
   "family.endedTeen": "انتهى إشراف {parent}. أصبح بإمكانك تغيير إعداداتك من جديد.",
+  boardAdded: "أضاف {who} إلى اللوحة",
+  boardAddedYou: "أضفت إلى اللوحة",
 };

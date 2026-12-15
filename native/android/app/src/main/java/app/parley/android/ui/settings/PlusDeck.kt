@@ -1,6 +1,8 @@
 package app.parley.android.ui.settings
 
 import android.graphics.Bitmap
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -52,6 +54,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -344,6 +350,70 @@ internal fun PerkArt(perk: String) {
                 }
             }
             else -> SiteArt("/plus-art/still/$perk.webp", Modifier.size(210.dp))
+        }
+    }
+}
+
+/** ringtone-name.ts COVER_BG: each ringtone's colour, light to deep. */
+internal val RING_COVERS = linkedMapOf(
+    "classic" to (0xFF34467EL to 0xFF141C3DL),
+    "marimba" to (0xFFE2F7ECL to 0xFF94D6B8L),
+    "harbour" to (0xFFE3F4FFL to 0xFF86C6EFL),
+    "orbit" to (0xFF5A4CC4L to 0xFF1A1452L),
+    "pebbles" to (0xFFEEF1FFL to 0xFFB8C2EEL),
+    "lantern" to (0xFF26606BL to 0xFF0B2A31L),
+    "parade" to (0xFFFFF5CCL to 0xFFF3C64FL),
+    "kite" to (0xFFDBF2FFL to 0xFF74C2F2L),
+    "carnival" to (0xFFF1E9FFL to 0xFFBBA5F1L),
+    "murmur" to (0xFFFFEADBL to 0xFFF2A98CL),
+    "clockwork" to (0xFF2F6264L to 0xFF0E2526L),
+)
+
+/**
+ * ringtone-picker.tsx RingtoneSheet: the ringtones as a wall of covers, each a picture of something you can hear, its name under
+ * it. Parley's own first; then Plus's, each with a lock while the account hasn't Plus (a tap on one then shows what Plus is). The
+ * chosen one is ringed; a pick shows at once.
+ */
+@Composable
+internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, onPick: (String) -> Unit) {
+    val c = P.colors
+    var picked by remember { mutableStateOf(current) }
+    @Composable
+    fun Cover(id: String, locked: Boolean, modifier: Modifier) {
+        val on = picked == id
+        val ring by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 500f), label = "ring")
+        Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(
+                Modifier.fillMaxWidth().aspectRatio(1f)
+                    .border(2.dp * ring, c.foreground.copy(alpha = ring), RoundedCornerShape(24.dp)).padding(3.dp * ring + 0.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .semantics { role = androidx.compose.ui.semantics.Role.RadioButton; stateDescription = if (on) "Selected" else "" }
+                    .press(scaleTo = 0.96f) { if (locked) onLocked() else { picked = id; onPick(id) } },
+            ) {
+                val (light, deep) = RING_COVERS[id] ?: (0xFF34467EL to 0xFF141C3DL)
+                CoverTile(id, light, deep, Modifier.fillMaxSize())
+                if (locked) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) {
+                    Icon(Lucide.lock, c.mutedForeground, size = 11.dp, stroke = 2.4f)
+                }
+            }
+            Txt(t("settings.ringtone.$id"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Cover("classic", false, Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.size(28.dp).clip(RoundedCornerShape(9.dp)).background(c.foreground), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.background, size = 15.dp, stroke = 2f) }
+            Txt(t("settings.plus.title"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
+        }
+        RING_COVERS.keys.filter { it != "classic" }.chunked(3).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { Cover(it, !plus, Modifier.weight(1f)) }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
         }
     }
 }

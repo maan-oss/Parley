@@ -14,4 +14,8 @@ export const ca: Translation<typeof en> = {
   "arriving": "S’estan portant els missatges anteriors…",
   "arrived": "Els missatges anteriors ja són aquí",
   "missed": "L’altre dispositiu no ha respost.",
+  "offerTitle": "Vols portar aquí els xats anteriors?",
+  "offerFrom": "Demana a {device} que enviï els teus missatges anteriors. No es mou res fins que ho aprovis allà.",
+  "offerAny": "Demana a l'altre dispositiu que enviï els teus missatges anteriors. No es mou res fins que ho aprovis allà.",
+  "offerYes": "Porta'ls aquí",
 };

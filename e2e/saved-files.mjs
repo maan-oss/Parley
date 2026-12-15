@@ -232,6 +232,9 @@ try {
     await signIn(B, ANN);
     await waitForDevices(ANN, 2, B);
   })());
+  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
+  // the first device is asked.
+  await B.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
   await check("the first device is asked to share earlier messages, and declines", (async () => {
     await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ timeout: T });
     await A.getByRole("button", { name: "Not now", exact: true }).click();

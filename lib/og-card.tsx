@@ -397,3 +397,72 @@ export async function planCard(words: { title: string; button: string; line: str
     </Paper>,
   );
 }
+
+// A group board's link (/board/<id>): what's on it is sealed in the link, so the card shows what a board looks like: the
+// invitation and Open board on the left; on the right a board as it opens, its cover lit at dusk, and a wall of notes in
+// their colours, a list half ticked, a date.
+export async function boardCard(words: { title: string; button: string; line: string }) {
+  const cover = `radial-gradient(90% 70% at 12% 0%, #6fe0cfcc 0%, rgba(111,224,207,0) 62%), radial-gradient(70% 80% at 100% 30%, #2c94a6b3 0%, rgba(44,148,166,0) 60%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.28) 100%), linear-gradient(160deg, #135a66, #0b2731)`;
+  const paper = (bg: string, children: React.ReactNode, h: number) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, height: h, padding: "16px 16px", borderRadius: 20, background: bg, border: "1px solid rgba(31,29,26,0.07)", boxShadow: "0 10px 20px -16px rgba(31,29,26,0.5)" }}>{children}</div>
+  );
+  const tick = (on: boolean, w: number) => (
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <div style={{ display: "flex", width: 18, height: 18, borderRadius: 999, ...(on ? { backgroundImage: "linear-gradient(180deg, #34302b 0%, #161412 100%)" } : { border: "2px solid rgba(31,29,26,0.3)" }) }} />
+      <Bar w={w} tone={on ? "rgba(31,29,26,0.18)" : "rgba(31,29,26,0.38)"} />
+    </div>
+  );
+  return draw(
+    <Paper hue={186}>
+      <Story button={words.button} line={words.line}>
+        {/* A note pinned on a board: Parley's sign for a board. */}
+        <div style={{ display: "flex", width: 104, height: 104, borderRadius: 30, alignItems: "center", justifyContent: "center", backgroundImage: "linear-gradient(160deg, #135a66, #0b2731)", boxShadow: "0 22px 40px -20px rgba(11,39,49,0.8)" }}>
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" />
+            <path d="M15 3v4a2 2 0 0 0 2 2h4" />
+          </svg>
+        </div>
+        <span style={{ fontSize: 56, fontWeight: 700, letterSpacing: -1.8, lineHeight: 1.06, maxWidth: 460 }}>{words.title}</span>
+      </Story>
+      <div
+        style={{
+          position: "absolute",
+          right: 74,
+          top: 80,
+          width: 420,
+          height: 470,
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: 40,
+          background: "rgba(255,255,255,0.62)",
+          border: "1.5px solid rgba(255,255,255,0.9)",
+          boxShadow: "0 40px 80px -40px rgba(31,29,26,0.55)",
+          transform: "rotate(3deg)",
+          overflow: "hidden",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 16, height: 150, padding: "0 26px 22px", backgroundImage: cover }}>
+          <Face hue={186} text={null} size={58} ring={4} glyph="group" />
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingBottom: 6 }}>
+            <div style={{ display: "flex", width: 190, height: 22, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />
+            <Bar w={130} tone="rgba(255,255,255,0.7)" />
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 14, padding: "18px 18px 0" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
+            {paper("#f3e4b4", [<Bar key="a" w={130} tone="rgba(31,29,26,0.55)" />, <Bar key="b" w={100} tone="rgba(31,29,26,0.55)" />, <Bar key="c" w={70} tone="rgba(31,29,26,0.2)" />], 128)}
+            {paper("#d5e2ec", [<Bar key="a" w={60} tone="rgba(31,29,26,0.22)" />, <Bar key="b" w={140} tone="rgba(31,29,26,0.5)" />], 120)}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
+            {paper("#dce6cc", [<Bar key="t" w={110} tone="rgba(31,29,26,0.55)" />, tick(true, 90), tick(true, 70), tick(false, 100)], 158)}
+            {paper("#f1d8d0", [
+              <div key="d" style={{ display: "flex", flexDirection: "column", width: 46, height: 52, borderRadius: 12, overflow: "hidden", background: "#fff" }}>
+                <div style={{ display: "flex", height: 16, background: "#e5484d" }} />
+              </div>,
+            ], 90)}
+          </div>
+        </div>
+      </div>
+    </Paper>,
+  );
+}

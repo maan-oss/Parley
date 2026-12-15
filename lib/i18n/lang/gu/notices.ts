@@ -107,4 +107,6 @@ export const gu: Translation<typeof en> = {
   "family.endKeptTeen": "તમે દેખરેખ ચાલુ રાખવાનું પસંદ કર્યું અને {parent}ને જણાવવામાં આવ્યું",
   "family.ended": "{teen}ના ખાતા પરની દેખરેખ પૂરી થઈ ગઈ છે. હવે તેમની સેટિંગ્સ તેઓ પોતે ફરી બદલી શકે છે.",
   "family.endedTeen": "{parent}ની દેખરેખ પૂરી થઈ ગઈ છે. હવે તમારી સેટિંગ્સ તમે પોતે ફરી બદલી શકો છો.",
+  boardAdded: "{who}એ બોર્ડમાં ઉમેર્યું",
+  boardAddedYou: "તમે બોર્ડમાં ઉમેર્યું",
 };

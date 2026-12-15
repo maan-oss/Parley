@@ -14,4 +14,8 @@ export const sr: Translation<typeof en> = {
   "arriving": "Prenose se ranije poruke…",
   "arrived": "Ranije poruke su ovde",
   "missed": "Drugi uređaj nije odgovorio.",
+  "offerTitle": "Preneti ovde vaše ranije četove?",
+  "offerFrom": "Zamolite {device} da pošalje vaše ranije poruke. Ništa se ne prenosi dok to tamo ne odobrite.",
+  "offerAny": "Zamolite svoj drugi uređaj da pošalje vaše ranije poruke. Ništa se ne prenosi dok to tamo ne odobrite.",
+  "offerYes": "Prenesi ovde",
 };

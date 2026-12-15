@@ -366,7 +366,7 @@ html[data-theme-switch] *::after {
   --bubble-out-text: #fbf8f2;
   --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
-  --bubble-out-shadow: 0 1px 2px rgb(31 29 26 / 0.22);
+  --bubble-out-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 1px 2px rgb(31 29 26 / 0.22);
 }
 /* Neon: a near-black sent bubble with a cyan glow; received ones are white, ringed in violet. */
 [data-chat-bubble="neon"] {
@@ -419,7 +419,7 @@ html[data-theme-switch] *::after {
 .dark,
 .dark [data-chat-bubble] {
   --bubble-in: #262420;
-  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.05);
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.05), 0 0 0 0 transparent;
   --bubble-out-wash: var(--bubble-out-text);
 }
 .dark.black,
@@ -441,7 +441,7 @@ html[data-theme-switch] *::after {
   --bubble-out: #f2ede3;
   --bubble-out-text: #1f1d1a;
   --read-on-out: #1f5fd8;
-  --bubble-out-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --bubble-out-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 1px 2px rgb(0 0 0 / 0.3);
 }
 .dark [data-chat-bubble="neon"] {
   --bubble-in-shadow: inset 0 0 0 1.5px #7b5cff, 0 0 12px rgb(123 92 255 / 0.35);
@@ -454,6 +454,9 @@ html[data-theme-switch] *::after {
   --bubble-in-shadow: inset 0 0 0 1px rgb(155 227 191 / 0.12);
 }
 
+/* Every style's shadows are written as the same layers, in the same order (a ring and a drop for the received bubble; a
+   highlight, a ring and a drop for the sent one), empty ones as transparent, so one style eases into the next (the Plus
+   bubbles drawer, a chat whose style changes) instead of jumping where an inner shadow met an outer one. */
 /* Parley Plus bubble styles (Settings, Parley Plus). Each is a finish on the chat's own sent colour (plain's ink, a Plus look's
    colours, or the colour picked for the bubbles), not a colour of its own, so every style is made for every colour: the
    sent colour stays what it is, and how it is laid on is the style. The finish is drawn on the sent bubble itself
@@ -483,24 +486,24 @@ html[data-theme-switch] *::after {
 [data-chat-bubble="soft"] {
   --bubble-radius: 22px;
   --bubble-corner: 10px;
-  --bubble-in-shadow: 0 2px 12px rgb(60 56 80 / 0.1);
+  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 2px 12px rgb(60 56 80 / 0.1);
 }
 [data-chat-bubble="soft"] [data-bubble-face][data-mine] {
   background-color: color-mix(in oklab, var(--bubble-out) 32%, #ffffff);
   --bubble-out-text: color-mix(in oklab, var(--bubble-out) 40%, #000000);
   --bubble-out-wash: var(--bubble-out-text);
   --read-on-out: #1f5fd8;
-  box-shadow: 0 3px 14px color-mix(in oklab, var(--bubble-out) 26%, transparent);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 14px color-mix(in oklab, var(--bubble-out) 26%, transparent);
 }
 .dark [data-chat-bubble="soft"] {
-  --bubble-in-shadow: 0 2px 12px rgb(0 0 0 / 0.32);
+  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 2px 12px rgb(0 0 0 / 0.32);
 }
 .dark [data-chat-bubble="soft"] [data-bubble-face][data-mine] {
   background-color: color-mix(in oklab, var(--bubble-out) 30%, #1c1b19);
   --bubble-out-text: color-mix(in oklab, var(--bubble-out) 40%, #ffffff);
   --bubble-out-wash: var(--bubble-out-text);
   --read-on-out: #8fb9ff;
-  box-shadow: 0 3px 14px color-mix(in oklab, var(--bubble-out) 18%, transparent);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 14px color-mix(in oklab, var(--bubble-out) 18%, transparent);
 }
 /* Glass: the colour as tinted glass over the wallpaper, frosted, with a bright hairline round it; received in clear glass. */
 [data-chat-bubble="glass"] {
@@ -529,13 +532,13 @@ html[data-theme-switch] *::after {
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.06), 0 2px 6px rgb(31 29 26 / 0.06);
 }
 [data-chat-bubble="pill"] [data-bubble-face][data-mine] {
-  box-shadow: 0 4px 12px color-mix(in oklab, var(--bubble-out) 34%, transparent);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 4px 12px color-mix(in oklab, var(--bubble-out) 34%, transparent);
 }
 .dark [data-chat-bubble="pill"] {
   --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.06), 0 2px 8px rgb(0 0 0 / 0.3);
 }
 .dark [data-chat-bubble="pill"] [data-bubble-face][data-mine] {
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.32);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 4px 12px rgb(0 0 0 / 0.32);
 }
 /* Sticker: a cut-out sticker, an outline in the page's ink and a hard shadow under it; sent in a light tint of the colour
    with the words in ink, received in white. */
@@ -549,7 +552,7 @@ html[data-theme-switch] *::after {
   background-color: color-mix(in oklab, var(--bubble-out) 40%, #ffffff);
   --bubble-out-text: #1f1d1a;
   --bubble-out-wash: #1f1d1a;
-  box-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
 }
 .dark [data-chat-bubble="sticker"] {
   --bubble-in-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
@@ -559,22 +562,22 @@ html[data-theme-switch] *::after {
   background-color: color-mix(in oklab, var(--bubble-out) 34%, #22201d);
   --bubble-out-text: #f2ede3;
   --bubble-out-wash: #f2ede3;
-  box-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
 }
 /* Pop: the colour solid, with a raised lower edge in a deeper shade of it, like a key you can press. */
 [data-chat-bubble="pop"] {
   --bubble-radius: 22px;
   --bubble-corner: 6px;
-  --bubble-in-shadow: 0 3px 0 #e2ddd3;
+  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 3px 0 #e2ddd3;
 }
 [data-chat-bubble="pop"] [data-bubble-face][data-mine] {
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--bubble-out) 62%, #000000);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 0 color-mix(in oklab, var(--bubble-out) 62%, #000000);
 }
 .dark [data-chat-bubble="pop"] {
-  --bubble-in-shadow: 0 3px 0 #0b0a09;
+  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 3px 0 #0b0a09;
 }
 .dark [data-chat-bubble="pop"] [data-bubble-face][data-mine] {
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--bubble-out) 55%, #000000);
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 0 color-mix(in oklab, var(--bubble-out) 55%, #000000);
 }
 
 /* The colours of a payment's state, in a sent bubble and in a received one: the light ones on the ink, the deep ones on the
@@ -4915,6 +4918,23 @@ main[data-screens] > [data-screen-covered] {
   from { opacity: 0; }
 }
 
+/* The offer to bring a new device its earlier messages (history-share.tsx, EarlierOffer): small bubbles hop from the other
+   device to this one along an arc, a beat apart. Still, they sit on the arc. */
+@keyframes earlier-hop {
+  0% { transform: translateX(0); opacity: 0; }
+  14%, 82% { opacity: 1; }
+  100% { transform: translateX(var(--hop, 96px)); opacity: 0; }
+}
+@keyframes earlier-arc {
+  0%, 100% { transform: translateY(0) scale(0.82); }
+  50% { transform: translateY(-22px) scale(1); }
+}
+.earlier-hop { animation: earlier-hop 2.4s linear infinite both; }
+.earlier-hop > span { animation: earlier-arc 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .earlier-hop, .earlier-hop > span { animation: none; opacity: 1; }
+}
+
 /* Sign in opened straight (auth-screen.tsx, `entering`): the mark settles from just above, then the name, the fields and the
    way to make an account rise in after it, a beat apart. */
 @keyframes auth-mark-in {
@@ -5378,10 +5398,12 @@ html[data-reduce-motion="true"] .icon-shine::before {
 }
 /* The frost eases in and out with the rest (Glass's): switched on or off at once, the wallpaper showed sharp through a bubble
    still clearing, or blurred behind one still solid, for a moment, a flicker at each change. */
-.deck-bubble {
+.deck-bubble,
+[data-bubble-morph] [data-bubble-face] {
   transition:
     border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.55s ease,
+    color 0.55s ease,
     box-shadow 0.55s ease,
     border-color 0.55s ease,
     backdrop-filter 0.55s ease,
@@ -5591,4 +5613,30 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 }
 [data-plus-stage][data-scrolled] .plus-light {
   animation-play-state: paused;
+}
+
+/* A group's board (components/parley/board-view.tsx): its notes, lists, links and dates are paper in six tones, the first
+   the page's own card, the rest soft colours of the same warm paper; deepened in the dark, never bright. */
+:root {
+  --board-tone-0: var(--card);
+  --board-tone-1: #f3e4b4;
+  --board-tone-2: #dce6cc;
+  --board-tone-3: #d5e2ec;
+  --board-tone-4: #f1d8d0;
+  --board-tone-5: #e3dbee;
+}
+:root.dark {
+  --board-tone-0: #201e1a;
+  --board-tone-1: #3a3220;
+  --board-tone-2: #263127;
+  --board-tone-3: #212c36;
+  --board-tone-4: #382725;
+  --board-tone-5: #2d2838;
+}
+.board-card {
+  background-color: var(--board-tone, var(--board-tone-0));
+  border: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 14px 30px -22px rgb(0 0 0 / 0.4);
 }

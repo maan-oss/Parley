@@ -14,4 +14,8 @@ export const az: Translation<typeof en> = {
   "arriving": "Əvvəlki mesajlarınız gətirilir…",
   "arrived": "Əvvəlki mesajlarınız buradadır",
   "missed": "Digər cihazınız cavab vermədi.",
+  "offerTitle": "Əvvəlki söhbətləriniz bura gətirilsin?",
+  "offerFrom": "{device} cihazından əvvəlki mesajlarınızı göndərməsini istəyin. Siz orada təsdiqləyənə qədər heç nə köçmür.",
+  "offerAny": "Digər cihazınızdan əvvəlki mesajlarınızı göndərməsini istəyin. Siz orada təsdiqləyənə qədər heç nə köçmür.",
+  "offerYes": "Bura gətir",
 };

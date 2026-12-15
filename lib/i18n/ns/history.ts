@@ -19,4 +19,10 @@ export const en = {
   arriving: "Bringing over your earlier messages…",
   arrived: "Your earlier messages are here",
   missed: "Your other device didn’t answer.",
+  // On a device that has just signed in: the offer to bring the messages from before it here (history-share.tsx,
+  // EarlierOffer). {device} is the other device's name ("Parley on Android"). Nothing is asked until the person says so.
+  offerTitle: "Bring your earlier chats here?",
+  offerFrom: "Ask {device} to send your earlier messages. Nothing moves until you approve it there.",
+  offerAny: "Ask your other device to send your earlier messages. Nothing moves until you approve it there.",
+  offerYes: "Bring them here",
 } satisfies Messages;

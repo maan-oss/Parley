@@ -14,4 +14,8 @@ export const et: Translation<typeof en> = {
   "arriving": "Varasemaid sõnumeid tuuakse üle…",
   "arrived": "Varasemad sõnumid on siin",
   "missed": "Sinu teine seade ei vastanud.",
+  "offerTitle": "Kas tuua varasemad vestlused siia?",
+  "offerFrom": "Palu seadmel {device} saata sinu varasemad sõnumid. Midagi ei liigu enne, kui sa selle seal kinnitad.",
+  "offerAny": "Palu oma teisel seadmel saata sinu varasemad sõnumid. Midagi ei liigu enne, kui sa selle seal kinnitad.",
+  "offerYes": "Too need siia",
 };

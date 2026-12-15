@@ -107,4 +107,6 @@ export const vi: Translation<typeof en> = {
   "family.endKeptTeen": "Bạn đã chọn tiếp tục được giám sát và {parent} đã được báo",
   "family.ended": "Việc giám sát tài khoản của {teen} đã kết thúc. Họ có thể tự đổi lại cài đặt của mình.",
   "family.endedTeen": "Việc giám sát bởi {parent} đã kết thúc. Bạn có thể tự đổi lại cài đặt của mình.",
+  boardAdded: "{who} đã thêm vào bảng",
+  boardAddedYou: "Bạn đã thêm vào bảng",
 };

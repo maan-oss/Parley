@@ -107,4 +107,6 @@ export const fa: Translation<typeof en> = {
   "family.endKeptTeen": "ادامه نظارت را انتخاب کردید و به {parent} گفته شد",
   "family.ended": "نظارت بر حساب {teen} پایان یافت. اکنون دوباره تنظیمات او دست خودش است.",
   "family.endedTeen": "نظارت {parent} پایان یافت. اکنون دوباره تنظیمات شما دست خودتان است.",
+  boardAdded: "{who} چیزی به تابلو افزود",
+  boardAddedYou: "شما چیزی به تابلو افزودید",
 };

@@ -209,7 +209,15 @@ try {
     await after.click();
     await A.getByText("Right away", { exact: true }).waitFor({ timeout: T });
     await A.screenshot({ path: path.join(OUT, "app-lock-settings.png") });
+    // On a computer, going to another window and back (alt-tab) is not being away: no PIN.
     await awayAndBack(A);
+    await A.waitForTimeout(1000);
+    if (await A.getByRole("dialog", { name: "Parley is locked", exact: true }).isVisible()) throw new Error("the computer locked on switching windows");
+    // Away for longer than a computer's quarter of an hour (lib/app-lock.ts): opened again, it asks.
+    await A.evaluate(() => {
+      for (const k of Object.keys(localStorage)) if (k.startsWith("parley.appLock.seen")) localStorage.setItem(k, String(Date.now() - 20 * 60_000));
+    });
+    await A.reload();
     await A.getByRole("dialog", { name: "Parley is locked", exact: true }).waitFor({ timeout: T });
     const dialog = A.getByRole("dialog", { name: "Parley is locked", exact: true });
     await dialog.getByLabel("Enter your PIN", { exact: true }).fill("9999");
@@ -219,13 +227,10 @@ try {
     await dialog.getByLabel("Enter your PIN", { exact: true }).fill("1234");
     await dialog.getByRole("button", { name: "Unlock", exact: true }).click();
     await A.getByRole("dialog", { name: "Parley is locked", exact: true }).waitFor({ state: "detached", timeout: T });
-    // Turned off again. Opening Parley afresh asks for the PIN first, so unlock before reaching the switch.
+    // Turned off again. Opened afresh just after it was unlocked, a computer doesn't ask again.
     await A.goto(`${BASE}/settings/privacy`);
-    const again = A.getByRole("dialog", { name: "Parley is locked", exact: true });
-    await again.waitFor({ timeout: T });
-    await again.getByLabel("Enter your PIN", { exact: true }).fill("1234");
-    await again.getByRole("button", { name: "Unlock", exact: true }).click();
-    await again.waitFor({ state: "detached", timeout: T });
+    await A.getByRole("switch", { name: "App lock", exact: true }).waitFor({ timeout: T });
+    if (await A.getByRole("dialog", { name: "Parley is locked", exact: true }).isVisible()) throw new Error("the computer asked again right after it was unlocked");
     await A.getByRole("switch", { name: "App lock", exact: true }).click();
     const off = A.getByRole("dialog", { name: "Turn off app lock", exact: true });
     await off.waitFor({ timeout: T });

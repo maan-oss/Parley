@@ -115,4 +115,6 @@ export const fr: Translation<typeof en> = {
   "family.endKeptTeen": "Vous avez choisi de garder la supervision, et {parent} en a été informé(e)",
   "family.ended": "La supervision du compte de {teen} est terminée. Ses paramètres lui appartiennent de nouveau.",
   "family.endedTeen": "La supervision par {parent} est terminée. Vos paramètres vous appartiennent de nouveau.",
+  boardAdded: "{who} a ajouté quelque chose au tableau",
+  boardAddedYou: "Vous avez ajouté quelque chose au tableau",
 };

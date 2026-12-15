@@ -23,7 +23,12 @@ export function BackupBoot({ userId }: { userId: string }) {
       const backup = await import("@/lib/e2e/cloud-backup");
       if (!alive || (await backup.heldKey(userId)) || (await backup.wasOffered())) return;
       const status = await backup.backupStatus().catch(() => null);
-      if (alive && status?.backup) setOffer(status.backup);
+      if (alive && status?.backup) {
+        // The backup brings everything back: it is offered instead of asking the other device.
+        const { closeEarlierOffer } = await import("@/lib/e2e/history");
+        closeEarlierOffer();
+        setOffer(status.backup);
+      }
     });
     const cancel = whenIdle(async () => {
       await whenDeviceReady();

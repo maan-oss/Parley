@@ -14,4 +14,8 @@ export const vi: Translation<typeof en> = {
   "arriving": "Đang chuyển các tin nhắn trước đây…",
   "arrived": "Các tin nhắn trước đây của bạn đã có ở đây",
   "missed": "Thiết bị khác của bạn không phản hồi.",
+  "offerTitle": "Đưa các cuộc trò chuyện trước đây về đây?",
+  "offerFrom": "Yêu cầu {device} gửi các tin nhắn trước đây của bạn. Không có gì được chuyển cho đến khi bạn chấp thuận ở đó.",
+  "offerAny": "Yêu cầu thiết bị khác của bạn gửi các tin nhắn trước đây của bạn. Không có gì được chuyển cho đến khi bạn chấp thuận ở đó.",
+  "offerYes": "Đưa về đây",
 };

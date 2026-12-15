@@ -14,4 +14,8 @@ export const ms: Translation<typeof en> = {
   "arriving": "Membawa mesej terdahulu anda…",
   "arrived": "Mesej terdahulu anda sudah ada di sini",
   "missed": "Peranti anda yang lain tidak menjawab.",
+  "offerTitle": "Bawa sembang terdahulu anda ke sini?",
+  "offerFrom": "Minta {device} menghantar mesej terdahulu anda. Tiada apa-apa berpindah sehingga anda meluluskannya di sana.",
+  "offerAny": "Minta peranti anda yang satu lagi menghantar mesej terdahulu anda. Tiada apa-apa berpindah sehingga anda meluluskannya di sana.",
+  "offerYes": "Bawa ke sini",
 };

@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -196,8 +197,12 @@ fun FloatField(
     keyboard: KeyboardType = KeyboardType.Text,
     ime: ImeAction = ImeAction.Next,
     onDone: () -> Unit = {},
+    lines: Int = 1,
+    capitalize: Boolean = false,
 ) {
     val c = P.colors
+    // More than one line (a note): the field grows with its words, and its name sits by the first line rather than the middle.
+    val multi = lines > 1
     var focused by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf(false) }
     val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
@@ -209,7 +214,7 @@ fun FloatField(
     var labelW by remember { mutableIntStateOf(0) }
     val density = androidx.compose.ui.platform.LocalDensity.current
     Box(
-        modifier.fillMaxWidth().height(height)
+        modifier.fillMaxWidth().then(if (multi) Modifier.heightIn(min = height) else Modifier.height(height))
             .drawBehind {
                 val r = radius.toPx()
                 val stroke = 1.dp.toPx()
@@ -227,24 +232,33 @@ fun FloatField(
             P.type.body.copy(fontSize = labelSize.sp, lineHeight = (labelSize * 1.25f).sp),
             color = ink,
             maxLines = 1,
-            modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp, end = 16.dp)
+            modifier = Modifier.align(if (multi) Alignment.TopStart else Alignment.CenterStart).padding(start = 16.dp, end = 16.dp, top = if (multi) 16.dp else 0.dp)
                 .onSizeChanged { labelW = it.width }
                 .graphicsLayer {
                     val k = 1f - 0.25f * up
                     scaleX = k; scaleY = k
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
-                    translationY = -up * (size.height / 2f + (height.toPx() - size.height) / 2f)
+                    translationY = -up * (if (multi) 16.dp.toPx() + size.height / 2f else size.height / 2f + (height.toPx() - size.height) / 2f)
                 },
         )
-        Row(Modifier.align(Alignment.CenterStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.align(if (multi) Alignment.TopStart else Alignment.CenterStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (multi) 16.dp else 0.dp, bottom = if (multi) 14.dp else 0.dp),
+            verticalAlignment = if (multi) Alignment.Top else Alignment.CenterVertically,
+        ) {
             androidx.compose.foundation.text.BasicTextField(
                 value = value,
                 onValueChange = onChange,
-                singleLine = true,
+                singleLine = !multi,
+                minLines = if (multi) lines else 1,
                 textStyle = P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, fontWeight = if (big) FontWeight.Medium else FontWeight.Normal, letterSpacing = if (big) (-0.2).sp else 0.sp, color = c.foreground),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
                 visualTransformation = if (password && !shown) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
-                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime, autoCorrectEnabled = false),
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                    capitalization = if (capitalize) androidx.compose.ui.text.input.KeyboardCapitalization.Sentences else androidx.compose.ui.text.input.KeyboardCapitalization.None,
+                    keyboardType = if (password) KeyboardType.Password else keyboard,
+                    imeAction = if (multi) ImeAction.Default else ime,
+                    autoCorrectEnabled = capitalize,
+                ),
                 keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }, onGo = { onDone() }),
                 modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
             )

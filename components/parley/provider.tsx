@@ -63,7 +63,7 @@ import { plainPartBytes, partCount } from "@/lib/e2e/chunks";
 // The upload code loads when something is first sent (or a kept send carries on), so opening the app doesn't carry it.
 import type { Report, SendFile, SendSpec, UploadOutcome } from "./upload";
 const uploadCode = () => import("./upload");
-import { EARLIER_STORED, HISTORY_EVENT, HistoryShare } from "./history-share";
+import { EARLIER_STORED, EarlierOffer, HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
 import { DirectoryWatch } from "./key-directory";
@@ -2639,6 +2639,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                   <AccountLanguage lang={state.settings.language} onChange={setLanguage}>
                     {children}
                     <HistoryShare state={state} />
+                    <EarlierOffer />
                     <BackupBoot userId={state.me.id} />
                     <StatusArchiveKeeper statuses={state.statuses} me={state.me.id} on={state.settings.statusArchive !== false} />
                     <DirectoryWatch userId={state.me.id} alerts={state.settings.securityAlerts !== false} toast={toast} />

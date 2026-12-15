@@ -210,6 +210,42 @@ export function setLockAfter(lockAfter: LockAfter): void {
   if (lock) writeAppLock({ ...lock, lockAfter });
 }
 
+// On a computer, going to another window (alt-tab, another browser tab) hides the page, but the person is still at their
+// desk: the lock there waits at least a quarter of an hour, counted from when Parley was last open and unlocked, so switching
+// windows never asks for the PIN again. Phones keep the time the person chose.
+const COMPUTER_AWAY = 15 * 60_000;
+const SEEN_KEY = "parley.appLock.seen";
+// A computer: a mouse that hovers, or a desktop browser with no touch at all (some report no pointer). An iPad asks for the
+// desktop site but has touch, so it stays a tablet; the phone apps are never one.
+export function onComputer(): boolean {
+  try {
+    if ((window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true) return false;
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return true;
+    return !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && (navigator.maxTouchPoints ?? 0) === 0;
+  } catch {
+    return false;
+  }
+}
+export function awayLimit(lock: AppLock): number {
+  return onComputer() ? Math.max(lock.lockAfter, COMPUTER_AWAY) : lock.lockAfter;
+}
+// When this account's Parley was last open and unlocked on this browser, so a page opened again soon after (a new tab, the
+// browser opened again, a reload) on a computer isn't locked.
+export function noteSeen(): void {
+  try {
+    window.localStorage.setItem(spaced(SEEN_KEY), String(Date.now()));
+  } catch {}
+}
+export function seenWithin(lock: AppLock): boolean {
+  if (!onComputer()) return false;
+  try {
+    const at = Number(window.localStorage.getItem(spaced(SEEN_KEY)) || 0);
+    return at > 0 && Date.now() - at < awayLimit(lock);
+  } catch {
+    return false;
+  }
+}
+
 // Signing in with the account's password is a stronger check than the app lock, so the page it opens isn't locked again
 // (auth-screen.tsx notes it; app-lock-gate.tsx reads it once, at the start). It lasts the next minute only.
 const SIGNED_IN_KEY = "parley.signedInAt";

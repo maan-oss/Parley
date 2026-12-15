@@ -625,6 +625,17 @@ impl E2e {
         self.seal(&mut st, &payload.to_string(), &[], None, false, true, Some(devices), Some(chat_id), 0).await
     }
 
+    /// A batch of earlier messages for the one device of this account that asked for them (lib/e2e/client.ts sealHistoryBatch).
+    pub async fn seal_history(&self, text: &str, user_id: &str, device_id: &str) -> R<String> {
+        let mut st = self.lock.lock().await;
+        self.seal(&mut st, text, &[user_id.to_string()], Some(device_id), false, false, None, None, 0).await
+    }
+
+    /// One page of what this device keeps opened (the texts of messages, and the groups' keys under "group:<id>"), in id order.
+    pub fn plain_page(&self, after: Option<&str>, limit: i64) -> Vec<(String, Value)> {
+        self.store.entries_page("plain", after, limit, "")
+    }
+
     /// A call signal's text for every device of the other person (lib/e2e/client.ts sealSignalText). Their device list may be
     /// a minute old: a call's signals come seconds apart, and each fresh ask is a trip the call's setup waits on.
     pub async fn seal_signal(&self, text: &str, user_id: &str) -> R<String> {

@@ -14,4 +14,8 @@ export const zu: Translation<typeof en> = {
   "arriving": "Kulethwa imilayezo yakho yangaphambilini…",
   "arrived": "Imilayezo yakho yangaphambilini ilapha",
   "missed": "Enye idivayisi yakho ayiphendulanga.",
+  "offerTitle": "Ulethe lapha izingxoxo zakho zangaphambili?",
+  "offerFrom": "Cela i-{device} ithumele imilayezo yakho yangaphambili. Akukho okudluliswayo uze ukuvume lapho.",
+  "offerAny": "Cela enye idivayisi yakho ithumele imilayezo yakho yangaphambili. Akukho okudluliswayo uze ukuvume lapho.",
+  "offerYes": "Kulethe lapha",
 };

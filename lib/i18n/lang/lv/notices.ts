@@ -115,4 +115,6 @@ export const lv: Translation<typeof en> = {
   "family.endKeptTeen": "Jūs izvēlējāties saglabāt uzraudzību, un {parent} saņēma paziņojumu",
   "family.ended": "Uzraudzība personai {teen} ir beigusies. Iestatījumus atkal var mainīt pati persona.",
   "family.endedTeen": "Uzraudzība, ko veica {parent}, ir beigusies. Iestatījumus atkal varat mainīt paši.",
+  boardAdded: "{who} kaut ko pievienoja dēlim",
+  boardAddedYou: "Jūs kaut ko pievienojāt dēlim",
 };

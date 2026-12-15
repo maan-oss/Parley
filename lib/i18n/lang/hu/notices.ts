@@ -107,4 +107,6 @@ export const hu: Translation<typeof en> = {
   "family.endKeptTeen": "A felügyelet megtartása mellett döntött, és {parent} értesült róla",
   "family.ended": "{teen} fiókjának felügyelete véget ért. A beállításait újra ő maga módosíthatja.",
   "family.endedTeen": "{parent} felügyelete véget ért. A beállításait újra Ön módosíthatja.",
+  boardAdded: "{who} hozzáadott valamit a táblához",
+  boardAddedYou: "Hozzáadtál valamit a táblához",
 };

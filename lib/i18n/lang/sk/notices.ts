@@ -123,4 +123,6 @@ export const sk: Translation<typeof en> = {
   "family.endKeptTeen": "Rozhodli ste sa dohľad ponechať a {parent} bol(a) informovaný(á)",
   "family.ended": "Dohľad nad účtom používateľa {teen} sa skončil. Svoje nastavenia si teraz môže opäť meniť samostatne.",
   "family.endedTeen": "Dohľad používateľa {parent} sa skončil. Svoje nastavenia si môžete opäť meniť samostatne.",
+  boardAdded: "{who} pridal(a) niečo na nástenku",
+  boardAddedYou: "Pridali ste niečo na nástenku",
 };

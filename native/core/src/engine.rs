@@ -89,6 +89,9 @@ pub struct Inner {
     /// Own-sealed values as this device has seen them (lib/e2e/own.ts): words → cipher, and cipher → words, so sealing words
     /// already held gives the same cipher back and an unchanged list hashes as the server's does.
     own: std::sync::Mutex<(HashMap<String, String>, HashMap<String, Value>)>,
+    /// On a device that has just signed in, while the offer to bring the earlier messages here waits for an answer: the other
+    /// device's name (lib/e2e/history.ts earlierOffer).
+    earlier_offer: std::sync::Mutex<Option<String>>,
 }
 
 /// The first web link in some words, as the website finds it (lib/message-meta.ts firstLink): http or https, up to a space or
@@ -224,6 +227,7 @@ impl Engine {
             profile_lock: tokio::sync::Mutex::new(()),
             cards: std::sync::Mutex::new(HashMap::new()),
             own: std::sync::Mutex::new((HashMap::new(), HashMap::new())),
+            earlier_offer: std::sync::Mutex::new(None),
         });
         inner.load_copy();
         Arc::new(Engine { rt, inner })
@@ -1109,6 +1113,236 @@ impl Engine {
                     None => json!({}),
                 };
                 plan_out(inner.api.send_json(reqwest::Method::DELETE, &format!("/api/plans/{id}"), &req).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// A group's board (board-live.ts): its key opened with the group's, and everything on it opened with that key. JSON
+    /// {id, key, open, link, meta, version, members, items:[{id, by, at, edited, pinned, item, state}]}; {"none":true} while the
+    /// group has no board; "locked" when this device hasn't the group's key; "" when it couldn't be asked.
+    pub async fn board_open(&self, chat_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let bytes = match inner.api.get_bytes(&format!("/api/boards/chat/{chat_id}")).await {
+                    Ok(b) => b,
+                    Err(_) => return String::new(),
+                };
+                let Ok(res) = serde_json::from_slice::<Value>(&bytes) else { return String::new() };
+                let board = res.get("board").cloned().unwrap_or(Value::Null);
+                if board.is_null() {
+                    return json!({ "none": true }).to_string();
+                }
+                match inner.board_key(&chat_id, s(&board, "keyCipher")) {
+                    Some(key) => inner.board_view(&board, &key).to_string(),
+                    None => "locked".into(),
+                }
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// The group's board made (board-live.ts ensureBoard): a new key, sealed under the group's. Two made at once keep the
+    /// first, whose key comes back to use. The same JSON as board_open, or {code}.
+    pub async fn board_make(&self, chat_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let Some(group_key) = inner.group_key(&chat_id) else { return json!({ "code": "e2e.badKeys" }).to_string() };
+                let key = crate::b64::url(&crate::util::random_bytes(32));
+                let Some(key_cipher) = secret::seal_with(&group_key, &json!(key)) else { return json!({ "code": "failed" }).to_string() };
+                let res = match inner.api.send_json(reqwest::Method::POST, &format!("/api/boards/chat/{chat_id}"), &json!({ "keyCipher": key_cipher })).await {
+                    Ok(v) => v,
+                    Err(ApiError::Network) => return json!({ "code": "network" }).to_string(),
+                    Err(_) => return json!({ "code": "failed" }).to_string(),
+                };
+                if let Some(code) = res.get("error").and_then(|e| e.as_str()) {
+                    return json!({ "code": code }).to_string();
+                }
+                let board = res.get("board").cloned().unwrap_or(Value::Null);
+                match inner.board_key(&chat_id, s(&board, "keyCipher")) {
+                    Some(key) => inner.board_view(&board, &key).to_string(),
+                    None => json!({ "code": "e2e.badKeys" }).to_string(),
+                }
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// Something added to a board (board-live.ts addToBoard), sealed with its key. `item_json` is lib/boards.ts BoardItem.
+    /// JSON {ok:true, id} or {code}.
+    pub async fn board_add(&self, chat_id: String, key: String, item_json: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let Ok(item) = serde_json::from_str::<Value>(&item_json) else { return json!({ "code": "failed" }).to_string() };
+                let Some(body) = secret::seal_with(&key, &item) else { return json!({ "code": "failed" }).to_string() };
+                plan_out(inner.api.send_json(reqwest::Method::POST, &format!("/api/boards/chat/{chat_id}/items"), &json!({ "body": body })).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// A change to one thing on a board: its words (`item_json`, whoever added it or an admin), the ticks on a list
+    /// (`state_json`, anyone in the group), or pinning it (`pinned`: 1 pins, 0 unpins, -1 leaves it). Empty strings leave those
+    /// parts as they are. JSON {ok:true} or {code}.
+    pub async fn board_change(&self, chat_id: String, key: String, item_id: String, item_json: String, state_json: String, pinned: i32) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut req = json!({});
+                if !item_json.trim().is_empty() {
+                    let Ok(item) = serde_json::from_str::<Value>(&item_json) else { return json!({ "code": "failed" }).to_string() };
+                    let Some(body) = secret::seal_with(&key, &item) else { return json!({ "code": "failed" }).to_string() };
+                    req["body"] = json!(body);
+                }
+                if !state_json.trim().is_empty() {
+                    let Ok(state) = serde_json::from_str::<Value>(&state_json) else { return json!({ "code": "failed" }).to_string() };
+                    let Some(sealed) = secret::seal_with(&key, &state) else { return json!({ "code": "failed" }).to_string() };
+                    req["state"] = json!(sealed);
+                }
+                if pinned >= 0 {
+                    req["pinned"] = json!(pinned == 1);
+                }
+                plan_out(inner.api.send_json(reqwest::Method::PUT, &format!("/api/boards/chat/{chat_id}/items/{item_id}"), &req).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// Something taken off a board (whoever added it, or an admin). JSON {ok:true} or {code}.
+    pub async fn board_remove(&self, chat_id: String, item_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { plan_out(inner.api.send_json(reqwest::Method::DELETE, &format!("/api/boards/chat/{chat_id}/items/{item_id}"), &json!({})).await) })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// On a device that has just signed in: the offer to bring the earlier messages here, while it waits for an answer. JSON
+    /// {from} (the other device's name, "" when it has none), or "" when there is none.
+    pub fn earlier_offer(&self) -> String {
+        self.inner.earlier_offer.lock().unwrap().as_ref().map(|from| json!({ "from": from }).to_string()).unwrap_or_default()
+    }
+
+    /// The offer answered or put away: it doesn't come back.
+    pub fn close_earlier_offer(&self) {
+        *self.inner.earlier_offer.lock().unwrap() = None;
+    }
+
+    /// Asks the account's other devices to share their earlier messages with this one (lib/e2e/history.ts askForEarlier); with
+    /// `again`, afresh. JSON {requested, id, from} or {code}.
+    pub async fn earlier_ask(&self, again: bool) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                *inner.earlier_offer.lock().unwrap() = None;
+                match inner.api.call("requestHistory", json!([again])).await {
+                    Ok(v) => match failure_code(&v) {
+                        Some(code) => json!({ "code": code }).to_string(),
+                        None => json!({ "requested": v.get("requested").cloned().unwrap_or(json!(false)), "id": v.get("id").cloned().unwrap_or(Value::Null), "from": v.get("from").cloned().unwrap_or(json!("")) }).to_string(),
+                    },
+                    Err(e) => json!({ "code": net_code(e) }).to_string(),
+                }
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// Shares what this device can read with the device of this account that asked (`requester`), once the person approved it
+    /// here (lib/e2e/history.ts shareEarlier): the texts in batches of at most 200 messages and 512 KB, the groups' keys with the
+    /// first, each sealed to that device alone. "" when every batch went, or the refusal's code.
+    pub async fn earlier_share(&self, request_id: String, requester: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let me = inner.copy.read().unwrap().me_id();
+                let mut items: Vec<Value> = Vec::new();
+                let mut keys: Vec<Value> = Vec::new();
+                let mut after: Option<String> = None;
+                loop {
+                    let page = inner.e2e.plain_page(after.as_deref(), 500);
+                    if page.is_empty() {
+                        break;
+                    }
+                    after = page.last().map(|(k, _)| k.clone());
+                    for (id, p) in page {
+                        if let Some(chat) = id.strip_prefix("group:") {
+                            if let Some(key) = p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()) {
+                                keys.push(json!({ "chatId": chat, "key": key }));
+                            }
+                            continue;
+                        }
+                        if id.is_empty() || id.len() > 100 || !p.get("body").map(|b| b.is_string()).unwrap_or(false) {
+                            continue;
+                        }
+                        let mut payload = json!({ "v": crate::e2e::ENVELOPE_VERSION, "body": p.get("body").cloned().unwrap_or(json!("")), "meta": p.get("meta").cloned().filter(|m| m.is_object()).unwrap_or(json!({})) });
+                        if let Some(media) = p.get("media").filter(|m| m.is_object()) {
+                            payload["media"] = media.clone();
+                        }
+                        items.push(json!({ "id": id, "p": payload }));
+                    }
+                }
+                // Batches of at most 200 messages and 512 KB of text; always at least one, so the device that asked learns the
+                // share is over.
+                let mut batches: Vec<Vec<Value>> = vec![Vec::new()];
+                let mut bytes = 0usize;
+                for item in items {
+                    let size = item.to_string().len();
+                    let full = batches.last().map(|b| !b.is_empty() && (b.len() >= 200 || bytes + size > 512 * 1024)).unwrap_or(false);
+                    if full {
+                        batches.push(Vec::new());
+                        bytes = 0;
+                    }
+                    batches.last_mut().unwrap().push(item);
+                    bytes += size;
+                }
+                let last = batches.len() - 1;
+                for (seq, messages) in batches.into_iter().enumerate() {
+                    let mut batch = json!({ "v": crate::e2e::ENVELOPE_VERSION, "messages": messages });
+                    if seq == 0 && !keys.is_empty() {
+                        batch["keys"] = json!(keys);
+                    }
+                    let cipher = match inner.e2e.seal_history(&batch.to_string(), &me, &requester).await {
+                        Ok(c) => c,
+                        Err(e) => return e.code,
+                    };
+                    match inner.api.call("sendHistoryBatch", json!([request_id, cipher, seq, seq == last])).await {
+                        Ok(v) => {
+                            if let Some(code) = failure_code(&v) {
+                                return code;
+                            }
+                        }
+                        Err(e) => return net_code(e),
+                    }
+                }
+                String::new()
+            })
+            .await
+            .unwrap_or_else(|_| "e2e.historyFailed".to_string())
+    }
+
+    /// The board itself (board-live.ts setBoardFace): its face as its link shows it (`meta_json`, lib/boards.ts BoardMeta, sealed
+    /// with its key; empty leaves it), whether anyone with the link can see it (`open`: 1, 0, or -1 to leave it), and a new link
+    /// (`reset`). JSON {ok:true, id, open} or {code}.
+    pub async fn board_face(&self, chat_id: String, key: String, meta_json: String, open: i32, reset: bool) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut req = json!({});
+                if !meta_json.trim().is_empty() {
+                    let Ok(meta) = serde_json::from_str::<Value>(&meta_json) else { return json!({ "code": "failed" }).to_string() };
+                    let Some(sealed) = secret::seal_with(&key, &meta) else { return json!({ "code": "failed" }).to_string() };
+                    req["meta"] = json!(sealed);
+                }
+                if open >= 0 {
+                    req["open"] = json!(open == 1);
+                }
+                if reset {
+                    req["reset"] = json!(true);
+                }
+                plan_out(inner.api.send_json(reqwest::Method::PUT, &format!("/api/boards/chat/{chat_id}"), &req).await)
             })
             .await
             .unwrap_or_default()
@@ -2807,9 +3041,16 @@ impl Inner {
         }
         let me = self.copy.read().unwrap().me_id();
         self.e2e.own_device(&me).await.map_err(|e| fail(&e.code))?;
-        // A device that has just registered asks the account's other devices for the messages from before it.
+        // A device that has just registered offers to bring the messages from before it here, when another device of the
+        // account could share them. Nothing is asked of that device until the person says so (earlier_ask).
         if self.e2e.take_new_registration().await {
-            let _ = self.api.call("requestHistory", json!([false])).await;
+            if let Ok(v) = self.api.call("earlierSource", json!([])).await {
+                if failure_code(&v).is_none() && v.get("other").and_then(|o| o.as_bool()) == Some(true) {
+                    let from = v.get("from").and_then(|f| f.as_str()).unwrap_or_default().to_string();
+                    *self.earlier_offer.lock().unwrap() = Some(from.clone());
+                    self.notify(EngineEvent::Link { json: json!({ "earlierOffer": { "from": from } }).to_string() });
+                }
+            }
         }
         if self.started.swap(true, Ordering::SeqCst) {
             self.want_sync();
@@ -3370,6 +3611,11 @@ impl Inner {
                 }
             }
             "history" => {
+                // A request from another device of this account, its end, or a batch on its way: the screens hear of each
+                // (the ask to share, and the note while this device waits).
+                if let Some(event) = ev.get("event") {
+                    self.notify(EngineEvent::Link { json: json!({ "history": event }).to_string() });
+                }
                 if ev.get("event").and_then(|e| e.get("kind")).and_then(|k| k.as_str()) == Some("batch") {
                     if self.take_earlier().await > 0 {
                         self.reopen_waiting().await;
@@ -4325,6 +4571,45 @@ impl Inner {
     }
 
     /// A group's key as this device holds it (lib/e2e/group.ts groupKeyOf, from its copy only).
+    /// A board's key (lib/boards.ts): kept sealed under the group's key, opened with this device's copy of it.
+    fn board_key(&self, chat_id: &str, key_cipher: &str) -> Option<String> {
+        let group_key = self.group_key(chat_id)?;
+        let key = secret::open_with(&group_key, key_cipher)?;
+        let key = key.as_str()?.to_string();
+        (key.len() == 43 && key.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')).then_some(key)
+    }
+
+    /// A board as its page shows it: everything on it opened with its key (what doesn't open is left out), its face, its
+    /// link, and how many are in the group.
+    fn board_view(&self, board: &Value, key: &str) -> Value {
+        let id = s(board, "id").to_string();
+        let mut items = Vec::new();
+        for w in board.get("items").and_then(|x| x.as_array()).cloned().unwrap_or_default() {
+            let Some(item) = secret::open_with(key, s(&w, "body")) else { continue };
+            let state = w.get("state").and_then(|x| x.as_str()).and_then(|c| secret::open_with(key, c)).unwrap_or(json!({ "done": [] }));
+            items.push(json!({
+                "id": s(&w, "id"),
+                "by": s(&w, "by"),
+                "at": w.get("at").cloned().unwrap_or(json!(0)),
+                "edited": w.get("edited").cloned().unwrap_or(json!(0)),
+                "pinned": w.get("pinned").cloned().unwrap_or(Value::Null),
+                "item": item,
+                "state": state,
+            }));
+        }
+        let meta = board.get("meta").and_then(|x| x.as_str()).and_then(|c| secret::open_with(key, c)).unwrap_or(Value::Null);
+        json!({
+            "id": id,
+            "key": key,
+            "open": b(board, "open"),
+            "link": format!("{}/board/{id}#k={key}", self.api.origin()),
+            "meta": meta,
+            "version": board.get("version").cloned().unwrap_or(json!(0)),
+            "members": board.get("members").cloned().unwrap_or(json!(0)),
+            "items": items,
+        })
+    }
+
     fn group_key(&self, chat_id: &str) -> Option<String> {
         self.e2e.plain_for(&format!("group:{chat_id}")).and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from))
     }

@@ -107,4 +107,6 @@ export const fi: Translation<typeof en> = {
   "family.endKeptTeen": "Päätitte jatkaa valvontaa, ja {parent} sai tiedon",
   "family.ended": "Käyttäjän {teen} tilin valvonta on päättynyt. Hän voi taas itse muuttaa asetuksiaan.",
   "family.endedTeen": "{parent} ei enää valvo tiliänne. Voitte taas itse muuttaa asetuksianne.",
+  boardAdded: "{who} lisäsi jotain tauluun",
+  boardAddedYou: "Lisäsit jotain tauluun",
 };

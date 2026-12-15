@@ -14,4 +14,8 @@ export const fi: Translation<typeof en> = {
   "arriving": "Aiempia viestejäsi siirretään…",
   "arrived": "Aiemmat viestisi ovat täällä",
   "missed": "Toinen laitteesi ei vastannut.",
+  "offerTitle": "Tuodaanko aiemmat keskustelusi tänne?",
+  "offerFrom": "Pyydä laitetta {device} lähettämään aiemmat viestisi. Mitään ei siirry, ennen kuin hyväksyt sen siellä.",
+  "offerAny": "Pyydä toista laitettasi lähettämään aiemmat viestisi. Mitään ei siirry, ennen kuin hyväksyt sen siellä.",
+  "offerYes": "Tuo ne tänne",
 };

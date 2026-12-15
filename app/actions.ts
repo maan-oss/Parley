@@ -131,7 +131,7 @@ import { ageGate } from "@/lib/age";
 import { t } from "@/lib/i18n";
 import type { Op } from "@/lib/ops";
 import { addKeys, audienceDevicesOf, claimKeys, devicesOf, groupDevicesOf, kemKeysOf, registerDevice, rotateKem, unclaimedFor, type DeviceInfo, type DeviceRegistration, type KemKey, type KeyClaim, type PublicKeyInput } from "@/lib/server/e2e";
-import { ackBatch, batchesFor, relayBatch, requestEarlier } from "@/lib/server/history";
+import { ackBatch, batchesFor, earlierSourceOf, relayBatch, requestEarlier } from "@/lib/server/history";
 import { ackShare, sharesFor, type ShareForDevice } from "@/lib/server/member-share";
 import { ackKeys, hydrateMessages, pendingKeys, sendTargets, shareSession } from "@/lib/server/sender-keys";
 import type { EnvelopeEntry } from "@/lib/e2e/envelope";
@@ -1846,6 +1846,13 @@ export async function requestHistory(again = false): Promise<Result<{ requested:
   if (!session) return failure("session.signInAgain");
   const out = await requestEarlier(session.userId, session.sessionId, again === true);
   return out.ok ? { ok: true, requested: out.requested, id: out.id ?? null, from: out.from ?? "" } : out;
+}
+
+// On a new device, before it offers to bring the earlier messages: whether another device of the account could share them.
+export async function earlierSource(): Promise<Result<{ other: boolean; from: string }>> {
+  const session = await currentSession();
+  if (!session) return failure("session.signInAgain");
+  return await earlierSourceOf(session.userId, session.sessionId);
 }
 
 // On a device that approved a request: one sealed batch of earlier messages, for the device that asked.

@@ -14,4 +14,8 @@ export const sq: Translation<typeof en> = {
   "arriving": "Po sillen mesazhet e mëparshme…",
   "arrived": "Mesazhet e mëparshme janë këtu",
   "missed": "Pajisja jote tjetër nuk u përgjigj.",
+  "offerTitle": "T’i sjellim këtu bisedat e mëparshme?",
+  "offerFrom": "Kërkoji {device} të dërgojë mesazhet e tua të mëparshme. Asgjë nuk lëviz derisa ta miratosh atje.",
+  "offerAny": "Kërkoji pajisjes tënde tjetër të dërgojë mesazhet e tua të mëparshme. Asgjë nuk lëviz derisa ta miratosh atje.",
+  "offerYes": "Sill këtu",
 };

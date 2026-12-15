@@ -595,6 +595,26 @@ async function eachAtOnce<T>(items: T[], limit: number, work: (item: T) => Promi
   if (failed) throw failed;
 }
 
+// For a group's board (lib/server/boards.ts): someone's place in a group (null when they aren't in it), whether its rules let
+// them do something, and a line in the chat everyone in it sees ("Ada added to the board"), the one who did it reading it as
+// theirs.
+export function memberRole(chatId: string, userId: string): Promise<string | null> {
+  return roleOf(chatId, userId);
+}
+export function nameOfUser(userId: string): Promise<string> {
+  return nameOf(userId);
+}
+export async function mayDoInGroup(chatId: string, userId: string, action: GroupAction): Promise<boolean> {
+  const row = await chatRow(chatId);
+  return !!row && allowedIn(row, userId, action);
+}
+export async function postGroupLine(chatId: string, actor: string, line: (you: boolean) => Line): Promise<void> {
+  const base = systemMessage(chatId, actor, line(false));
+  await eachAtOnce(await memberIds(chatId), FAN_OUT, async (m) => {
+    await send(m, [{ type: "insert", message: lineFor(base, actor, m, line), bumpUnread: false }]);
+  });
+}
+
 async function deliverMessage(actor: string, chatId: string, message: Message, clientId: string, known?: Map<string, "held" | "declined">) {
   const members = await memberIds(chatId);
   const held = known ?? (await heldIn(chatId));

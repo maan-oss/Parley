@@ -557,6 +557,33 @@ export const SCHEMA = `
     PRIMARY KEY (plan_id, id)
   );
 
+  -- Group boards (lib/server/boards.ts): one board per encrypted group, the notes, lists, links and dates its members keep at
+  -- the top of the group. Each thing on it is sealed in a browser with the board's own key, which the members hold sealed under
+  -- the group's key (key_cipher), and which a board link carries after the "#" when its admins open it to anyone with the link.
+  -- The server keeps who added each thing and when, and text it can't read.
+  CREATE TABLE IF NOT EXISTS boards (
+    chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
+    id TEXT NOT NULL UNIQUE,
+    key_cipher TEXT NOT NULL,
+    meta TEXT,
+    open BOOLEAN NOT NULL DEFAULT false,
+    version BIGINT NOT NULL DEFAULT 1,
+    created_by TEXT,
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS board_items (
+    chat_id TEXT NOT NULL REFERENCES boards(chat_id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    author_id TEXT NOT NULL,
+    body TEXT NOT NULL,
+    state TEXT,
+    pinned_at BIGINT,
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL,
+    PRIMARY KEY (chat_id, id)
+  );
+
   -- Contact links (lib/server/contact-links.ts): each account's own link, /add/<token>, which its QR code holds. The token
   -- is kept as it is, so the owner can show the same code again; Reset replaces it, and the old one stops working.
   CREATE TABLE IF NOT EXISTS contact_links (

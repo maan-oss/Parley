@@ -53,6 +53,19 @@ async function expireDue(now: number): Promise<void> {
   await run("DELETE FROM history_requests WHERE created_at < ?", [now - KEEP_MS]);
 }
 
+// Whether this device has another of the account's devices to bring its earlier messages from, and that device's name (the
+// one used most recently; "" for a browser that couldn't be named). Asked before the offer to bring them is shown, so a
+// person whose only device this is isn't offered something nothing can answer.
+export async function earlierSourceOf(userId: string, sessionId: string): Promise<{ ok: true; other: boolean; from: string } | Failure> {
+  const device = await deviceOf(userId, sessionId);
+  if (!device) return failure("e2e.notRegistered");
+  const other = await one<{ device: string }>(
+    "SELECT s.device FROM e2e_devices d JOIN sessions s ON s.id = d.session_id WHERE d.user_id = ? AND d.id <> ? ORDER BY s.last_seen DESC LIMIT 1",
+    [userId, device],
+  );
+  return { ok: true, other: !!other, from: other && !other.device.startsWith("Browser on") ? other.device : "" };
+}
+
 // Asks the account's other devices to share their earlier messages with this one. Does nothing when the account has no
 // other device with keys.
 // With `again` (the person on the new device tapped Ask again), a request still open is put away and a new one made, so a

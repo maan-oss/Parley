@@ -3,7 +3,7 @@
 // on one of them, that device seals the messages it can read to the new device alone, in batches (shareEarlier). The new
 // device opens each batch, keeps the text in its own store, and deletes the batch from the server (takeEarlier). Nothing is
 // shared without that approval.
-import { ackHistoryBatch, fetchHistoryBatches, requestHistory, sendHistoryBatch } from "@/app/actions";
+import { ackHistoryBatch, earlierSource, fetchHistoryBatches, requestHistory, sendHistoryBatch } from "@/app/actions";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import type { State } from "../types";
 import { ENVELOPE_VERSION, type HistoryBatch } from "./envelope";
@@ -185,13 +185,56 @@ export async function askForEarlier(again = false): Promise<boolean> {
   return res.requested;
 }
 
-// On start: asks for the earlier messages if this browser has just registered its keys, then stores whatever is waiting.
+// The offer a browser that has just signed in makes, before anything is asked of the other devices: bring the earlier
+// messages here (history-share.tsx, EarlierOffer). `from` names the other device, as the ask does. Kept for the tab a few
+// minutes, since a page that has just signed in can load again before the person answers.
+export interface EarlierOffer {
+  from: string;
+}
+const OFFER_KEY = "parley.earlierOffer";
+const OFFER_LASTS_MS = 10 * 60_000;
+let offer: EarlierOffer | null | undefined;
+const offerListeners = new Set<() => void>();
+function readOffer(): EarlierOffer | null {
+  try {
+    const v: unknown = JSON.parse(sessionStorage.getItem(spaced(OFFER_KEY)) ?? "null");
+    if (!v || typeof v !== "object") return null;
+    const { from, at } = v as Record<string, unknown>;
+    if (typeof from !== "string" || typeof at !== "number" || Date.now() - at > OFFER_LASTS_MS) return null;
+    return { from };
+  } catch {
+    return null;
+  }
+}
+export function earlierOffer(): EarlierOffer | null {
+  if (offer === undefined) offer = typeof window === "undefined" ? null : readOffer();
+  return offer;
+}
+export function onEarlierOffer(listener: () => void): () => void {
+  offerListeners.add(listener);
+  return () => offerListeners.delete(listener);
+}
+function setOffer(next: EarlierOffer | null) {
+  offer = next;
+  try {
+    if (next) sessionStorage.setItem(spaced(OFFER_KEY), JSON.stringify({ ...next, at: Date.now() }));
+    else sessionStorage.removeItem(spaced(OFFER_KEY));
+  } catch {
+    // Storage is blocked: the offer lasts this load only.
+  }
+  for (const l of offerListeners) l();
+}
+// Answered (or put away, or a chat backup is offered instead, backup-boot.tsx): it doesn't come back.
+export function closeEarlierOffer() {
+  if (earlierOffer()) setOffer(null);
+}
+
+// On start: offers to bring the earlier messages here if this browser has just registered its keys and another device of the
+// account could share them, then stores whatever is waiting.
 export async function earlierOnStart(userId: string): Promise<number> {
   if (takeNewRegistration()) {
-    await askForEarlier().catch((err) => {
-      console.error("[e2e] earlier messages could not be asked for:", err);
-      return false;
-    });
+    const source = await earlierSource().catch(() => null);
+    if (source?.ok && source.other) setOffer({ from: source.from });
   }
   const stored = await takeEarlier(userId);
   // Batches that came while the page was loading again: the note hears that they're here.

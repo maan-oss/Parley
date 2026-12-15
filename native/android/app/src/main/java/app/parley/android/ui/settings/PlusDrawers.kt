@@ -1,6 +1,13 @@
 package app.parley.android.ui.settings
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -156,30 +163,68 @@ object PlusDrawers {
         val c = P.colors
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
         var chosen by remember { mutableStateOf(settings.optString("plusTheme").ifEmpty { "ink" }) }
+        var mixing by remember { mutableStateOf(false) }
+        val custom = chosen.takeIf { it.startsWith("c-") && it.length == 8 }
+        DisposableEffect(Unit) { onDispose { PlusColours.live.value = null } }
+        val tiles: List<String?> = DOTS.map { it.first } + listOf(null)
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            DOTS.chunked(4).forEach { row ->
+            tiles.chunked(4).forEach { row ->
                 Row(Modifier.widthIn(max = 360.dp).fillMaxWidth().padding(bottom = 14.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    row.forEach { (id, hex) ->
-                        val on = id == chosen
+                    row.forEach { id ->
+                        val on = if (id == null) custom != null else id == chosen
                         val ring by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "ring")
+                        val label = if (id == null) t("thread.wallpaper.customColour") else t("settings.plus.colour.$id")
                         Box(
-                            Modifier.size(68.dp).semantics { contentDescription = t("settings.plus.colour.$id") }.press(scaleTo = 0.94f) {
-                                chosen = id
-                                save(JSONObject().put("plusTheme", id))
+                            Modifier.size(68.dp).semantics { contentDescription = label }.press(scaleTo = 0.94f) {
+                                if (id == null) mixing = !mixing
+                                else { chosen = id; PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) }
                             },
                             contentAlignment = Alignment.Center,
                         ) {
                             Box(Modifier.size(68.dp).graphicsLayer { alpha = ring }.border(2.5.dp, c.foreground, CircleShape))
-                            Box(
-                                Modifier.size(56.dp).clip(CircleShape).background(Color(hex))
-                                    .background(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.22f), 0.35f to Color.Transparent, 0.7f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.2f))),
-                            )
+                            if (id == null) {
+                                // A colour of one's own: the rainbow until one is mixed, then that colour's metal with the pipette on it.
+                                val turn by animateFloatAsState(if (mixing) -24f else 0f, spring(dampingRatio = 0.55f, stiffness = 420f), label = "pipette")
+                                val grow by animateFloatAsState(if (mixing) 1.1f else 1f, spring(dampingRatio = 0.55f, stiffness = 420f), label = "pipetteSize")
+                                val rainbow = listOf(0xFFE8615A, 0xFFE8B35A, 0xFF8CCF6A, 0xFF4FC2C9, 0xFF6B7CF0, 0xFFC66BE0, 0xFFE8615A).map { Color(it) }
+                                Box(
+                                    Modifier.size(56.dp).clip(CircleShape)
+                                        .then(if (custom != null) Modifier.metal(c, CircleShape) else Modifier.background(Brush.sweepGradient(rainbow))),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(Lucide.pipette, if (custom != null) c.metalText else Color.White, size = 20.dp, modifier = Modifier.graphicsLayer { rotationZ = turn; scaleX = grow; scaleY = grow })
+                                }
+                            } else {
+                                val hex = DOTS.first { it.first == id }.second
+                                Box(
+                                    Modifier.size(56.dp).clip(CircleShape).background(Color(hex))
+                                        .background(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.22f), 0.35f to Color.Transparent, 0.7f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.2f))),
+                                )
+                            }
                         }
                     }
                     repeat(4 - row.size) { Spacer(Modifier.size(68.dp)) }
                 }
             }
-            Txt(t("settings.plus.colour.$chosen"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 4.dp))
+            // The mixer folds open under the colours from the pipette, and folds away with Done or a second tap on it.
+            AnimatedVisibility(mixing, enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 380f)) + fadeIn(tween(220)), exit = shrinkVertically(tween(260)) + fadeOut(tween(160))) {
+                Box(Modifier.widthIn(max = 420.dp).fillMaxWidth().padding(top = 10.dp, bottom = 6.dp)) {
+                    Wallpapers.ColourMixer(
+                        start = custom?.let { "#" + it.substring(2) } ?: "#3a7bd5",
+                        onLive = { hex -> PlusColours.live.value = hex?.let { "c-" + it.removePrefix("#").lowercase() } },
+                        onCommit = { hex ->
+                            val id = "c-" + hex.removePrefix("#").lowercase()
+                            chosen = id
+                            PlusColours.live.value = id
+                            save(JSONObject().put("plusTheme", id))
+                        },
+                        onDone = { mixing = false },
+                    )
+                }
+            }
+            Crossfade(custom == null, label = "colourName") { named ->
+                Txt(if (named) t("settings.plus.colour.$chosen") else t("thread.wallpaper.customColour"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 4.dp))
+            }
         }
     }
 
@@ -191,10 +236,7 @@ object PlusDrawers {
     private fun RingtonesBody(close: () -> Unit) {
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
         val ring = settings.optString("ringtone", "classic").takeIf { it in RINGS } ?: "classic"
-        app.parley.android.ui.components.RadioCard(RINGS.map { Triple(it, t("settings.ringtone.$it"), null) }, ring) { v ->
-            save(JSONObject().put("ringtone", v))
-            close()
-        }
+        RingtoneWall(ring, plus = true, onLocked = {}) { v -> save(JSONObject().put("ringtone", v)) }
     }
 
     // ----- Lists -----
@@ -340,17 +382,32 @@ object PlusDrawers {
         val wall = if (wallDefault.startsWith("plus-")) wallDefault else "plus-dawn"
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // The chat in the style chosen, as it will look.
+            // One style eases into the next: the new bubbles grow out of the old ones as those dissolve (the website's
+            // deck-bubble morph of corners, colour and shadow).
             Box(Modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(26.dp))) {
                 Wallpapers.Layer(wall)
-                StyledChat(shape, colour, big = true, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
+                androidx.compose.animation.AnimatedContent(
+                    shape to colour,
+                    transitionSpec = {
+                        (androidx.compose.animation.fadeIn(tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) + androidx.compose.animation.scaleIn(spring(dampingRatio = 0.8f, stiffness = 300f), initialScale = 0.94f)) togetherWith
+                            (androidx.compose.animation.fadeOut(tween(300)) + androidx.compose.animation.scaleOut(tween(360), targetScale = 1.03f))
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                    label = "bubbleMorph",
+                ) { (s2, c2) ->
+                    StyledChat(s2, c2, big = true, Modifier.padding(horizontal = 16.dp))
+                }
             }
             PLUS_BUBBLES.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { id ->
                         val on = shape == id
+                        val ring by androidx.compose.animation.animateColorAsState(if (on) c.metalMid else c.metalMid.copy(alpha = 0f), tween(260), label = "bubbleRing")
+                        val wash by androidx.compose.animation.animateColorAsState(if (on) c.foreground.copy(alpha = 0.05f) else c.foreground.copy(alpha = 0f), tween(260), label = "bubbleWash")
                         Column(
                             Modifier.weight(1f).clip(RoundedCornerShape(20.dp))
-                                .then(if (on) Modifier.background(c.foreground.copy(alpha = 0.05f)).border(2.dp, c.metalMid, RoundedCornerShape(20.dp)) else Modifier)
+                                .background(wash).border(2.dp, ring, RoundedCornerShape(20.dp))
                                 .press(scaleTo = 0.97f) {
                                     val next = if (id == "plain" && saved == "auto") "auto" else if (colour != null) "$id@$colour" else id
                                     choice = next

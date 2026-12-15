@@ -14,4 +14,8 @@ export const zhTW: Translation<typeof en> = {
   "arriving": "正在傳送先前的訊息…",
   "arrived": "先前的訊息已傳到這裡",
   "missed": "你的另一台裝置沒有回應。",
+  "offerTitle": "要把先前的聊天帶到這裡嗎？",
+  "offerFrom": "請 {device} 傳送你先前的訊息。在那裡核准之前，什麼都不會轉移。",
+  "offerAny": "請你的另一部裝置傳送你先前的訊息。在那裡核准之前，什麼都不會轉移。",
+  "offerYes": "帶到這裡",
 };

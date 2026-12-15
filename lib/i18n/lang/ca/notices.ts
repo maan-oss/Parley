@@ -115,4 +115,6 @@ export const ca: Translation<typeof en> = {
   "family.endKeptTeen": "Ha decidit mantenir la supervisió, i {parent} n’ha rebut l’avís",
   "family.ended": "La supervisió del compte de {teen} ha acabat. Ara aquesta persona pot tornar a canviar la seva configuració.",
   "family.endedTeen": "La supervisió de {parent} ha acabat. Ara pot tornar a canviar la seva configuració.",
+  boardAdded: "{who} ha afegit alguna cosa al tauler",
+  boardAddedYou: "Has afegit alguna cosa al tauler",
 };

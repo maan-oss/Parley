@@ -107,4 +107,6 @@ export const et: Translation<typeof en> = {
   "family.endKeptTeen": "Otsustasite järelevalve alles jätta ja {parent} sai sellest teada",
   "family.ended": "Kasutaja {teen} konto järelevalve on lõppenud. Tema seaded on taas tema enda muuta.",
   "family.endedTeen": "Kasutaja {parent} järelevalve on lõppenud. Teie seaded on taas teie enda muuta.",
+  boardAdded: "{who} lisas tahvlile midagi",
+  boardAddedYou: "Sa lisasid tahvlile midagi",
 };

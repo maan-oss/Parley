@@ -107,4 +107,6 @@ export const sw: Translation<typeof en> = {
   "family.endKeptTeen": "Umechagua kuendelea na usimamizi, na {parent} ameambiwa",
   "family.ended": "Usimamizi wa akaunti ya {teen} umeisha. Mipangilio yake ni yake kubadilisha tena.",
   "family.endedTeen": "Usimamizi wa {parent} umeisha. Mipangilio yako ni yako kubadilisha tena.",
+  boardAdded: "{who} ameongeza kitu kwenye ubao",
+  boardAddedYou: "Umeongeza kitu kwenye ubao",
 };

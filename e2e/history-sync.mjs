@@ -136,6 +136,9 @@ await check("Ben signs in on a second device, and it registers its keys", (async
   await waitRegistered(C, BEN);
 })());
 
+// The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
+// the first device is asked.
+await C.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
 // ===== 2b. The first device is asked, and approves =====
 await check("Ben's first device asks whether to share the earlier messages", B.getByRole("dialog", { name: ASK }).waitFor({ state: "visible", timeout: T }));
 await check("Ben approves on his first device: Share", B.getByRole("dialog", { name: ASK }).getByRole("button", { name: "Share", exact: true }).click());

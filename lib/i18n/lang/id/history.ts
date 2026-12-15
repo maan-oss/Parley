@@ -14,4 +14,8 @@ export const id: Translation<typeof en> = {
   "arriving": "Membawa pesan-pesan lama Anda…",
   "arrived": "Pesan-pesan lama Anda sudah di sini",
   "missed": "Perangkat Anda yang lain tidak menjawab.",
+  "offerTitle": "Bawa chat lama Anda ke sini?",
+  "offerFrom": "Minta {device} mengirim pesan lama Anda. Tidak ada yang berpindah sampai Anda menyetujuinya di sana.",
+  "offerAny": "Minta perangkat Anda yang lain mengirim pesan lama Anda. Tidak ada yang berpindah sampai Anda menyetujuinya di sana.",
+  "offerYes": "Bawa ke sini",
 };

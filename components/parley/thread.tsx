@@ -15,7 +15,7 @@ import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -324,6 +324,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   }, [chatId]);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [wallOpen, setWallOpen] = useState(false);
+  // The group's board (board-view.tsx), over the chat.
+  const [boardOpen, setBoardOpen] = useState(false);
   // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
   const [cryptoOpen, setCryptoOpen] = useState(false);
   // A group member's profile, opened from their picture beside their messages.
@@ -971,6 +973,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   };
   const wall = photoWall;
   const bubbleChoice = chatBubble(chat.bubble, state.settings.bubbleDefault);
+  // A new bubble style on the chat that is open eases in (globals.css, data-bubble-morph): every bubble's corners, colour and
+  // shadow move to the new style together, then the chat goes back to drawing without the transitions. Set before the
+  // frame is drawn, so the change and the easing land in the same frame. Another chat opening is not a change of style.
+  const morphFrom = useRef({ chat: chat.id, choice: bubbleChoice });
+  useLayoutEffect(() => {
+    const was = morphFrom.current;
+    morphFrom.current = { chat: chat.id, choice: bubbleChoice };
+    const el = stageRef.current;
+    if (!el || was.chat !== chat.id || was.choice === bubbleChoice || reduceMotion) return;
+    el.setAttribute("data-bubble-morph", "");
+    const id = window.setTimeout(() => el.removeAttribute("data-bubble-morph"), 700);
+    return () => window.clearTimeout(id);
+  }, [chat.id, bubbleChoice, reduceMotion]);
 
   // The messages a day at a time, as indexes into `visible`.
   const days: { key: string; at: number; items: number[] }[] = [];
@@ -1109,6 +1124,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       ? [{ key: "favorite", label: favorite ? t("chats.select.unfavourite") : t("chats.select.favourite"), icon: favorite ? HeartOff : Heart, strip: true, onSelect: () => toggleFavorite(chat) }]
       : []),
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
+    ...(hasBoard(chat) ? [{ key: "board", label: t("groups.board.title"), icon: StickyNote, onSelect: () => setBoardOpen(true) }] : []),
     ...(groupCallExtras.items.length
       ? [{ key: "calls", label: t("calls.log.options"), icon: Phone, onSelect: () => {}, children: groupCallExtras.items.map((x) => ({ ...x, divider: false })) }]
       : []),
@@ -1807,6 +1823,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             </span>
                           </button>
                         </div>
+                      ) : m.kind === "system" && m.meta.notice?.key?.includes("boardAdded") && hasBoard(chat) ? (
+                        // Someone added to the group's board: the line opens it.
+                        <div className="my-2 flex justify-center">
+                          <button
+                            type="button"
+                            data-board-line
+                            onClick={() => setBoardOpen(true)}
+                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08]"
+                          >
+                            <StickyNote size={12} strokeWidth={2.2} className="shrink-0" aria-hidden />
+                            <span dir="auto" className="truncate">{systemText(m, lang)}</span>
+                          </button>
+                        </div>
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
                           <span data-system-line dir="auto" className="max-w-[86%] rounded-[16px] bg-foreground/[0.05] px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-muted-foreground">{systemText(m, lang)}</span>
@@ -2049,6 +2078,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       />
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
+      <AnimatePresence>{boardOpen && <BoardOverlay key="board" chat={chat} onClose={() => setBoardOpen(false)} />}</AnimatePresence>
       {chat.kind === "direct" && partner && !selfChat && (
         <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />
       )}
@@ -2097,6 +2127,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // the picture seemed to zoom.
 // Someone's profile, from their picture beside their messages in a group.
 const PersonSheet = lazyPart(() => import("./person-sheet").then((m) => m.PersonSheet));
+const BoardOverlay = lazyPart(() => import("./board-view").then((m) => m.BoardOverlay));
+// A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in.
+const hasBoard = (chat: Chat) => chat.kind === "group" && chat.nameCipher !== undefined && !chat.exited;
 
 // A Plus scene's moving picture, loaded only for a chat that has one.
 const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingWallpaper));

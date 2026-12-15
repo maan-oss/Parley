@@ -57,9 +57,20 @@ export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { o
   const [resting, setResting] = useState(false);
   // Which card is in front, read from where the strip has scrolled to (once a frame at most).
   const frame = useRef(0);
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  // A card dealt by itself is moved by this page, frame by frame, with the strip's snapping off until it lands: the browser's
+  // own smooth scroll, fighting the snap and the next card's picture being built as the front changed half way, stopped
+  // part way and then jumped. The front only changes once it has landed.
+  const deal = useRef(0);
+  const dealing = useRef(false);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      cancelAnimationFrame(deal.current);
+    },
+    [],
+  );
   const onScroll = () => {
-    if (frame.current) return;
+    if (dealing.current || frame.current) return;
     frame.current = requestAnimationFrame(() => {
       frame.current = 0;
       const el = track.current;
@@ -68,14 +79,48 @@ export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { o
       setAt(Math.max(0, Math.min(n - 1, i)));
     });
   };
+  const stopDeal = () => {
+    if (!dealing.current) return;
+    cancelAnimationFrame(deal.current);
+    dealing.current = false;
+    if (track.current) track.current.style.scrollSnapType = "";
+  };
   const go = (i: number, smooth = true) => {
     const el = track.current;
     if (!el) return;
-    el.scrollTo({ left: (rtl ? -1 : 1) * i * el.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" });
+    stopDeal();
+    const to = (rtl ? -1 : 1) * i * el.clientWidth;
+    if (!smooth || reduce) {
+      el.scrollTo({ left: to, behavior: "auto" });
+      return;
+    }
+    const from = el.scrollLeft;
+    const span = to - from;
+    if (Math.abs(span) < 1) return;
+    // A card's width in about half a second; back from the last to the first a little longer, never long.
+    const ms = Math.min(900, 480 + (Math.abs(span) / el.clientWidth - 1) * 90);
+    dealing.current = true;
+    el.style.scrollSnapType = "none";
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / ms);
+      // Ease in and out, the way a card is slid by hand and set down.
+      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      el.scrollLeft = from + span * e;
+      if (p < 1) {
+        deal.current = requestAnimationFrame(step);
+        return;
+      }
+      dealing.current = false;
+      el.style.scrollSnapType = "";
+      setAt(i);
+    };
+    deal.current = requestAnimationFrame(step);
   };
   // A finger or the pointer on the stack holds it still, and for a while after it lets go.
   const hold = () => {
     touched.current = Date.now();
+    stopDeal();
     setResting(true);
   };
   useEffect(() => {

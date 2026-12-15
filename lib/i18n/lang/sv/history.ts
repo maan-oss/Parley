@@ -14,4 +14,8 @@ export const sv: Translation<typeof en> = {
   "arriving": "Hämtar dina tidigare meddelanden…",
   "arrived": "Dina tidigare meddelanden är här",
   "missed": "Din andra enhet svarade inte.",
+  "offerTitle": "Hämta dina tidigare chattar hit?",
+  "offerFrom": "Be {device} att skicka dina tidigare meddelanden. Inget flyttas förrän du godkänner det där.",
+  "offerAny": "Be din andra enhet att skicka dina tidigare meddelanden. Inget flyttas förrän du godkänner det där.",
+  "offerYes": "Hämta hit",
 };

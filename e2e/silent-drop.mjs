@@ -104,6 +104,9 @@ try {
   await C.locator("form button[type=submit]").click();
   await C.waitForURL("**/chats", { timeout: T });
   await waitRegistered(C, "the phone");
+  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
+  // the first device is asked.
+  await C.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
   await check("the first device is asked to share earlier messages", asked(B).waitFor({ timeout: T }));
 
   // The phone's network drops without the connection closing. The server stops hearing from the phone, lets its stream go,

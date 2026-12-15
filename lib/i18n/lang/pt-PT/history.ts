@@ -14,4 +14,8 @@ export const ptPT: Translation<typeof en> = {
   "arriving": "A trazer as suas mensagens anteriores…",
   "arrived": "As suas mensagens anteriores estão aqui",
   "missed": "O seu outro dispositivo não respondeu.",
+  "offerTitle": "Trazer as suas conversas anteriores para aqui?",
+  "offerFrom": "Peça a {device} para enviar as suas mensagens anteriores. Nada é transferido até aprovar lá.",
+  "offerAny": "Peça ao seu outro dispositivo para enviar as suas mensagens anteriores. Nada é transferido até aprovar lá.",
+  "offerYes": "Trazer para aqui",
 };

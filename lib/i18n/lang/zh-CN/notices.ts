@@ -107,4 +107,6 @@ export const zhCN: Translation<typeof en> = {
   "family.endKeptTeen": "你选择继续接受监护，并已通知 {parent}",
   "family.ended": "对 {teen} 账号的监护已结束。对方可以重新自行更改设置。",
   "family.endedTeen": "{parent} 的监护已结束。你可以重新自行更改设置。",
+  boardAdded: "{who}在看板上添加了内容",
+  boardAddedYou: "你在看板上添加了内容",
 };

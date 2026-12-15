@@ -14,4 +14,8 @@ export const sl: Translation<typeof en> = {
   "arriving": "Prenašanje prejšnjih sporočil …",
   "arrived": "Prejšnja sporočila so tukaj",
   "missed": "Druga naprava se ni odzvala.",
+  "offerTitle": "Želite sem prenesti prejšnje klepete?",
+  "offerFrom": "Prosite {device}, naj pošlje vaša prejšnja sporočila. Nič se ne prenese, dokler tega tam ne odobrite.",
+  "offerAny": "Prosite svojo drugo napravo, naj pošlje vaša prejšnja sporočila. Nič se ne prenese, dokler tega tam ne odobrite.",
+  "offerYes": "Prenesi sem",
 };
