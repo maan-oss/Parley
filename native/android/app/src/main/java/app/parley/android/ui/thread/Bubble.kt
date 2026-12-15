@@ -885,10 +885,13 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
     val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
     val src = info.optString("sticker").takeIf { it.isNotBlank() }?.let { "/stickers/$it.webp?r=16" } ?: m.media.firstOrNull()?.src ?: info.optString("src")
     val sprite = info.optString("sticker").isNotBlank()
+    // One of Parley's: its frames read at the size shown and kept (StickerArt), so scrolling back to it reads nothing again.
+    val px = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.roundToPx() }
     var drawable by remember(src) { mutableStateOf<android.graphics.drawable.Drawable?>(null) }
-    var sheet by remember(src) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    var sheet by remember(src) { mutableStateOf(if (sprite) StickerArt.cachedSheet(info.optString("sticker"), px) else null) }
     LaunchedEffect(src) {
         if (src.isNullOrBlank()) return@LaunchedEffect
+        if (sprite) { if (sheet == null) sheet = StickerArt.sheet(info.optString("sticker"), px); return@LaunchedEffect }
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             try {
                 val bytes = repo.engine.media(src)
@@ -940,7 +943,7 @@ fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Mod
             srcOffset = androidx.compose.ui.unit.IntOffset(frame * side, 0),
             srcSize = androidx.compose.ui.unit.IntSize(side, side),
             dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()),
-            filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
+            filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
         )
     }
 }

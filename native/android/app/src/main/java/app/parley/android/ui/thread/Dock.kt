@@ -1,0 +1,449 @@
+package app.parley.android.ui.thread
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.isImeVisible
+import kotlinx.coroutines.flow.first
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.parley.android.ParleyApp
+import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.press
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.LineIcon
+import app.parley.android.ui.theme.P
+import kotlinx.coroutines.launch
+import kotlin.math.sign
+
+/** One way to add something to a message (composer.tsx AttachItem): its key (which picks its colour), name and symbol. */
+class AttachItem(val key: String, val label: String, val icon: LineIcon, val run: () -> Unit)
+
+/** composer.tsx ATTACH_TONES: each way has a colour of its own, as WhatsApp's do. */
+private val TONES = mapOf(
+    "gallery" to Color(0xFF2F6FEB),
+    "camera" to Color(0xFFE0366F),
+    "location" to Color(0xFF1D9A57),
+    "contact" to Color(0xFF0A8FC2),
+    "document" to Color(0xFF6E52E0),
+    "scan" to Color(0xFF3F5BD8),
+    "audio" to Color(0xFFE5602A),
+    "poll" to Color(0xFFB98300),
+    "event" to Color(0xFFE0434A),
+    "catalogue" to Color(0xFFC2541D),
+    "schedule" to Color(0xFF0F8577),
+)
+
+/**
+ * The keyboard's curve (composer.tsx, globals.css data-emoji-move): how the dock rises and falls when it opens or closes on its
+ * own, the box riding it.
+ */
+internal val KEYS_EASE = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+
+/**
+ * How tall the dock stands (composer.tsx dockHeight): the keyboard's own height as it was last seen on this phone, kept, or a
+ * usual keyboard's (40% of the screen) until the keys have once been up. Between 220 dp and 60% of the screen.
+ */
+object DockHeight {
+    private val prefs get() = ParleyApp.instance.getSharedPreferences("dock", android.content.Context.MODE_PRIVATE)
+    fun keep(px: Int) { if (px > 0 && prefs.getInt("kb", 0) != px) prefs.edit().putInt("kb", px).apply() }
+    fun of(screenPx: Int, density: Float): Int {
+        val kept = prefs.getInt("kb", 0)
+        val usual = (screenPx * 0.4f).toInt()
+        val h = if (kept > 120 * density) kept else usual
+        return h.coerceIn((220 * density).toInt(), (screenPx * 0.6f).toInt().coerceAtLeast((220 * density).toInt()))
+    }
+}
+
+/**
+ * A field inside the dock (the emoji, sticker or GIF search) in use: the keys come up for it, and the dock then stands on them,
+ * a little lower (globals.css html[data-emoji-kb][data-keyboard]), the box over it.
+ */
+object DockSearch {
+    private var owner by mutableStateOf<Any?>(null)
+    val focused: Boolean get() = owner != null
+    val watch: Modifier = Modifier.composed {
+        val me = remember { Any() }
+        onFocusChanged { if (it.isFocused) owner = me else if (owner === me) owner = null }
+    }
+}
+
+/**
+ * panel-tuck.ts useTuck: the search at the top of the emoji and sticker panels tucks away as the list is scrolled down by hand,
+ * and comes back as it is scrolled up (or pulled at its top). The first tuck tells the panel's holder (`onBrowse`, the dock
+ * grows then). Not while the search is in use (`busy`).
+ */
+@Stable
+class Tuck internal constructor(private val onBrowse: () -> (() -> Unit)?, private val busy: () -> Boolean, private val density: Float, private val scope: kotlinx.coroutines.CoroutineScope) {
+    var tucked by mutableStateOf(false)
+        private set
+    val k = Animatable(0f)
+    private var travel = 0f
+    private var calm = 0L
+
+    private fun set(on: Boolean) {
+        travel = 0f
+        calm = System.currentTimeMillis() + 360
+        tucked = on
+        scope.launch { k.animateTo(if (on) 1f else 0f, tween(380, easing = KEYS_EASE)) }
+        if (on) onBrowse()?.invoke()
+    }
+
+    val connection = object : NestedScrollConnection {
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+            val d = -consumed.y
+            // Pulled down at the top of the list: the search comes back.
+            if (available.y > 0.5f && d == 0f) {
+                if (tucked) set(false)
+                return Offset.Zero
+            }
+            if (busy() || System.currentTimeMillis() < calm || d == 0f) return Offset.Zero
+            travel = if (sign(d) == sign(travel)) travel + d else d
+            if (!tucked && travel > 28 * density) set(true) else if (tucked && travel < -40 * density) set(false)
+            return Offset.Zero
+        }
+    }
+}
+
+@Composable
+fun rememberTuck(onBrowse: (() -> Unit)?, busy: () -> Boolean): Tuck {
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    val browse = rememberUpdatedState(onBrowse)
+    val isBusy = rememberUpdatedState(busy)
+    val scope = rememberCoroutineScope()
+    return remember { Tuck({ browse.value }, { isBusy.value() }, density, scope) }
+}
+
+/**
+ * globals.css tuck-col: the column is as tall as the panel and the search row together and slides up by the row's height as
+ * it tucks, the row fading and shrinking a little under the panel's top: one move of what is already drawn, never a change of
+ * layout under a scrolling finger. `rest` gets the row's height to pad its list's foot by, so its end stays in reach.
+ */
+@Composable
+fun TuckColumn(tuck: Tuck, row: @Composable () -> Unit, rowH: Dp = 44.dp, rest: @Composable ColumnScope.(foot: Dp) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds()) {
+        Column(
+            Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true).height(maxHeight + rowH)
+                .graphicsLayer { translationY = -rowH.toPx() * tuck.k.value }
+                .nestedScroll(tuck.connection),
+        ) {
+            Box(
+                Modifier.fillMaxWidth().height(rowH).graphicsLayer {
+                    val v = tuck.k.value
+                    alpha = (1f - v * 1.6f).coerceIn(0f, 1f)
+                    val s = 1f - 0.06f * v
+                    scaleX = s
+                    scaleY = s
+                    transformOrigin = TransformOrigin(0.5f, 1f)
+                },
+            ) { row() }
+            rest(rowH + 8.dp)
+        }
+    }
+}
+
+/**
+ * The + menu's tiles in the dock (composer.tsx, data-attach on a phone): a few across, their names under them, the rows spread
+ * over the dock whatever its height and the tiles a little smaller in a short one, so it is a still panel as a keyboard is, never
+ * a list to scroll. Four across when that fills the rows or leaves fewer gaps, else three.
+ */
+@Composable
+fun AttachGrid(items: List<AttachItem>, onRun: (AttachItem) -> Unit) {
+    val cols = when {
+        items.size <= 4 -> items.size.coerceAtLeast(1)
+        items.size % 3 == 0 -> 3
+        else -> 4
+    }
+    val rows = (items.size + cols - 1) / cols
+    BoxWithConstraints(Modifier.fillMaxSize().semantics { contentDescription = app.parley.android.data.t("thread.composer.attach") }, contentAlignment = Alignment.TopCenter) {
+        // clamp(40px, (100cqh - 16px) / rows - 44px, 54px)
+        val tile = ((maxHeight - 16.dp) / rows - 44.dp).coerceIn(40.dp, 54.dp)
+        Column(Modifier.widthIn(max = 560.dp).fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+            items.chunked(cols).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    row.forEach { item -> AttachTile(item, tile, Modifier.weight(1f)) { onRun(item) } }
+                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: () -> Unit) {
+    val c = P.colors
+    val tone = TONES[item.key] ?: c.foreground
+    Column(
+        modifier.semantics(mergeDescendants = true) { contentDescription = item.label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick).padding(vertical = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        // color-mix(in oklab, tone 13%, transparent) on the dock's surface, and the icon in tone 92% with the ink.
+        Box(Modifier.size(tile).clip(CircleShape).background(lerp(c.surface, tone, 0.13f)), contentAlignment = Alignment.Center) {
+            Icon(item.icon, lerp(c.foreground, tone, 0.92f), size = 23.dp, stroke = 1.85f)
+        }
+        Txt(item.label, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 2, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 2.dp))
+    }
+}
+
+/**
+ * composer.tsx, the dock on a phone: the emoji panel and the + menu are keyboards, as in WhatsApp. Each stands where the keys
+ * stand, at their height, along the foot of the chat, and the box sits on it as on the keys. Switched from the keys it is there
+ * as they go down, and the box doesn't move; switched back (the keyboard key, or a tap in the box), the keys come up over it as
+ * it holds its place under them. From one to the other, only what is in it changes. Opened or closed on its own, it rises and
+ * falls on the keys' curve with the box riding it. Browsed on down through the emoji or stickers, it grows to about half the
+ * screen; it is back at the keys' height the next time it opens. With the keys up for a search in it, it stands on them, lower.
+ *
+ * Its height is read where it is laid out, not where it is composed: the keys and the dock moving lay the foot out again, frame
+ * by frame, and draw nothing else anew.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+internal fun ComposerDock(
+    chatId: String,
+    kind: String?,
+    toKeys: BooleanArray,
+    attachItems: List<AttachItem>,
+    onRunAttach: (AttachItem) -> Unit,
+    onClose: () -> Unit,
+    onEmoji: (String) -> Unit,
+    pillAt: Array<androidx.compose.ui.layout.LayoutCoordinates?>,
+    replyTo: String?,
+    onSent: () -> Unit,
+) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val win = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    val ime = WindowInsets.ime
+    val navBars = WindowInsets.navigationBars
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val base = remember(win.height) { DockHeight.of(win.height, density.density) }
+    var tall by remember { mutableStateOf(false) }
+    val target = if (tall) maxOf(base, (win.height * 0.55f).toInt()) else base
+    val hold = remember { Animatable(0f) }
+    // What it shows: the last of the two asked for, kept while it falls away.
+    var shown by remember { mutableStateOf("emoji") }
+    if (kind != null && shown != kind) shown = kind
+    // The emoji panel stays built once opened, so opening it again is only the move.
+    var built by remember { mutableStateOf(false) }
+    if (kind == "emoji") built = true
+    // Built ahead, a moment after the chat opens, so its first opening is only the move (composer.tsx `ahead`).
+    androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(900); built = true }
+    val keysUp = WindowInsets.isImeVisible
+    val open = kind != null
+    androidx.compose.runtime.LaunchedEffect(open) {
+        if (open) {
+            if (keysUp || still) hold.snapTo(target.toFloat()) else hold.animateTo(target.toFloat(), tween(320, easing = KEYS_EASE))
+        } else {
+            tall = false
+            if (toKeys[0]) {
+                toKeys[0] = false
+                // Holds its place under the keys until they are up; if they never come, it falls as it would on its own.
+                val came = kotlinx.coroutines.withTimeoutOrNull(700) {
+                    androidx.compose.runtime.snapshotFlow { ime.getBottom(density) }.first { it >= hold.value - 4 * density.density }
+                }
+                if (came != null || still) hold.snapTo(0f) else hold.animateTo(0f, tween(320, easing = KEYS_EASE))
+            } else if (still) hold.snapTo(0f) else hold.animateTo(0f, tween(320, easing = KEYS_EASE))
+        }
+    }
+    // Grown for browsing, and back to the keys' height for the + menu.
+    androidx.compose.runtime.LaunchedEffect(tall, kind) {
+        if (kind == "attach" && tall) tall = false
+        if (kind != null && !hold.isRunning) hold.animateTo(target.toFloat(), if (still) androidx.compose.animation.core.snap() else tween(320, easing = KEYS_EASE))
+    }
+    // The keys' height, kept once they have settled, so the dock opens at it next time.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        androidx.compose.runtime.snapshotFlow { ime.getBottom(density) }.collect { v ->
+            if (v > 150 * density.density) { kotlinx.coroutines.delay(400); DockHeight.keep(v) }
+        }
+    }
+    androidx.activity.compose.BackHandler(enabled = open) { onClose() }
+    val searching = DockSearch.focused && open
+    val nav = navBars.getBottom(density)
+    val inner = if (searching) minOf(target - nav, (252 * density.density).toInt()) else target - nav
+    val showing by remember { androidx.compose.runtime.derivedStateOf { hold.value > 0.5f } }
+    val live = showing || searching
+
+    // Make a GIF: a video from the phone, its first six seconds, silent (Repo.sendVideo, gif). Create: a photo, made a sticker.
+    val makeGif = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) { repo.startVideo(context, chatId, uri, "", replyTo, gif = true); onSent() }
+    }
+    val makeSticker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) repo.scope.launch {
+            val bytes = stickerFrom(context, uri)
+            if (bytes == null) { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.media.photoUnreadable")); return@launch }
+            val id = StickerShelf.addOwn(bytes)
+            sendPicture(chatId, id, replyTo)
+        }
+    }
+
+    Box(
+        Modifier.fillMaxWidth().clipToBounds()
+            .layout { m, cons ->
+                val imeB = ime.getBottom(this)
+                val navB = navBars.getBottom(this)
+                val h = if (searching) inner else (maxOf(hold.value, navB.toFloat()) - imeB).coerceAtLeast(0f).let { kotlin.math.round(it).toInt() }
+                val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, maxOf(inner + if (searching) 0 else navB, 0)))
+                layout(cons.maxWidth, h) { p.place(0, 0) }
+            },
+    ) {
+        Column(Modifier.fillMaxSize().drawWithSurface(c.surface, live)) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
+            Box(Modifier.fillMaxWidth().weight(1f)) {
+                val emojiOn = shown == "emoji"
+                val fade by androidx.compose.animation.core.animateFloatAsState(if (emojiOn) 1f else 0f, tween(150), label = "dockKind")
+                if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = fade }) {
+                    if (fade > 0f || emojiOn) app.parley.android.ui.thread.EmojiPanel(
+                        onPick = onEmoji,
+                        onSticker = { pick ->
+                            // A sticker grows out of the tile that was tapped.
+                            SendFlight.armTile(chatId, pillAt[0]?.boundsInWindowSafe())
+                            when (pick) {
+                                is StickerPick.Pack -> { sendBuiltIn(chatId, pick.id, replyTo); StickerShelf.noteSent(pick.id) }
+                                is StickerPick.Plus -> sendBuiltIn(chatId, pick.id, replyTo)
+                                is StickerPick.Picture -> sendPicture(chatId, pick.id, replyTo)
+                            }
+                            onSent()
+                        },
+                        onCreateSticker = { makeSticker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                        onGif = { send ->
+                            SendFlight.armTile(chatId, pillAt[0]?.boundsInWindowSafe())
+                            when (send) {
+                                is GifSend.Giphy -> {
+                                    GifShelf.noteSent(send.gif)
+                                    repo.scope.launch { if (!repo.sendGif(chatId, send.gif, replyTo)) app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network")) }
+                                }
+                                is GifSend.Own -> repo.scope.launch { sendOwnGif(chatId, send.own, replyTo) }
+                            }
+                            onSent()
+                        },
+                        onMakeGif = { makeGif.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) },
+                        onBrowse = { if (!tall) tall = true },
+                        live = live && emojiOn,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                if (shown == "attach" || fade < 1f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - fade }) {
+                    if (attachItems.isNotEmpty()) AttachGrid(attachItems, onRunAttach)
+                }
+            }
+        }
+    }
+}
+
+private fun androidx.compose.ui.layout.LayoutCoordinates.boundsInWindowSafe(): androidx.compose.ui.geometry.Rect? =
+    if (isAttached) boundsInWindow() else null
+
+/** The dock's solid ground, drawn only while it shows (and under the system bar at its foot). */
+private fun Modifier.drawWithSurface(color: Color, on: Boolean): Modifier = if (on) this.background(color) else this
+
+/** One of Parley's stickers (or Plus's): only its id goes, as on the website. */
+private fun sendBuiltIn(chatId: String, id: String, replyTo: String?) {
+    val repo = ParleyApp.instance.repo
+    repo.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        try { repo.engine.sendKind(chatId, "sticker", "", org.json.JSONObject().put("sticker", id).toString(), replyTo) } catch (e: Exception) {
+            app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network"))
+        }
+    }
+}
+
+/** A picture sticker of one's own (composer.tsx sendPictureSticker): sealed and uploaded, 512 square. */
+private fun sendPicture(chatId: String, id: String, replyTo: String?) {
+    val repo = ParleyApp.instance.repo
+    StickerShelf.noteSent(StickerShelf.pictureRef(id))
+    repo.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        val f = StickerShelf.file(id)
+        val bytes = runCatching { f.readBytes() }.getOrNull() ?: return@launch
+        try { repo.engine.sendMedia(chatId, "sticker", bytes, "image/webp", org.json.JSONObject().put("w", 512).put("h", 512).toString(), "", replyTo) } catch (e: Exception) {
+            app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network"))
+        }
+    }
+}
+
+/** A GIF made here, sent again: its kept clip, silent and looping, marked gif. */
+private suspend fun sendOwnGif(chatId: String, o: GifShelf.Own, replyTo: String?) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    val repo = ParleyApp.instance.repo
+    val meta = org.json.JSONObject().put("duration", o.seconds).put("w", o.w).put("h", o.h).put("gif", true)
+    val poster = runCatching { o.still.readBytes() }.getOrNull()
+    try { repo.engine.sendFile(chatId, "video", o.clip.absolutePath, "video/mp4", meta.toString(), "", replyTo, poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg") } catch (e: Exception) {
+        app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network"))
+    }
+}
+
+/**
+ * A photo made a sticker (sticker-maker.tsx, its plain case): the middle square of it, 512 on a side, as WebP. Null when the
+ * photo can't be read.
+ */
+private suspend fun stickerFrom(context: android.content.Context, uri: android.net.Uri): ByteArray? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    try {
+        val bmp = if (android.os.Build.VERSION.SDK_INT >= 28) {
+            android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(context.contentResolver, uri)) { d, info, _ ->
+                val side = minOf(info.size.width, info.size.height)
+                val k = (1024f / side).coerceAtMost(1f)
+                d.setTargetSize((info.size.width * k).toInt().coerceAtLeast(1), (info.size.height * k).toInt().coerceAtLeast(1))
+                d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+            }
+        } else context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it) } ?: return@withContext null
+        val side = minOf(bmp.width, bmp.height)
+        val square = android.graphics.Bitmap.createBitmap(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side)
+        val out = android.graphics.Bitmap.createScaledBitmap(square, 512, 512, true)
+        val buf = java.io.ByteArrayOutputStream()
+        @Suppress("DEPRECATION")
+        out.compress(if (android.os.Build.VERSION.SDK_INT >= 30) android.graphics.Bitmap.CompressFormat.WEBP_LOSSY else android.graphics.Bitmap.CompressFormat.WEBP, 86, buf)
+        buf.toByteArray()
+    } catch (e: Exception) {
+        null
+    }
+}

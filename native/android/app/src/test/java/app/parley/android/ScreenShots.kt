@@ -61,6 +61,8 @@ class ScreenShots {
         app.parley.android.ui.components.Menus.clear()
         app.parley.android.ui.components.Toasts.clear()
         app.parley.android.ui.components.Overlays.close()
+        app.parley.android.ui.chats.BoardOverlay.close()
+        app.parley.android.ui.chats.PlanOverlay.close()
     }
     private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
 
@@ -696,6 +698,74 @@ class ScreenShots {
         compose.onAllNodesWithContentDescription("Close").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("153-held-settled")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun dockAndPanels() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday? I booked the table for seven, and Leo said he might come along if he finishes work in time.", null)
+        waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
+        runBlocking { app.parley.android.ui.thread.Stickers.packs.forEach { p -> p.stickers.take(6).forEach { repo.picture(app.parley.android.ui.thread.StickerArt.stillPath(it.id), maxSide = 256) } } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun frames(n: Int) = repeat(n) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        compose.mainClock.autoAdvance = false
+        // The chat's header choice, and the looks: the ring moves without moving what is in the cards.
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("portrait") }
+        frames(30)
+        shot("166-header-choice")
+        compose.onAllNodesWithText("Portrait").onFirst().performClick()
+        frames(3)
+        shot("166a-header-ring-mid")
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("166b-header-portrait")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        frames(10)
+        compose.mainClock.autoAdvance = true
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.mainClock.autoAdvance = false
+        // The emoji key: the panel rises in the keyboard's place.
+        compose.onAllNodesWithContentDescription("Emoji and stickers").onFirst().performClick()
+        frames(4)
+        shot("160a-dock-rising")
+        frames(20)
+        shot("160-dock-emoji")
+        val tab = { name: String -> compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Tab).and(androidx.compose.ui.test.hasText(name))).onFirst() }
+        tab("GIFs").performClick()
+        frames(4)
+        shot("161a-dock-slide")
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
+        shot("161-dock-gifs")
+        tab("Stickers").performClick()
+        repeat(50) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
+        shot("162-dock-stickers")
+        tab("Emoji").performClick()
+        frames(20)
+        // The +: the same dock now holds the ways to add something; only what is in it changes.
+        compose.onAllNodesWithContentDescription("Attach").onFirst().performClick()
+        frames(3)
+        shot("163a-dock-to-attach")
+        frames(20)
+        shot("163-dock-attach")
+        compose.onAllNodesWithContentDescription("Close attachments").onFirst().performClick()
+        frames(4)
+        shot("164a-dock-falling")
+        frames(20)
+        shot("164-dock-closed")
+        // Held, then More reactions: the message right on the sheet's top.
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        frames(20)
+        compose.onAllNodesWithContentDescription("More reactions").onFirst().performClick()
+        frames(30)
+        shot("165-held-on-sheet")
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick()
+        frames(30)
         compose.mainClock.autoAdvance = true
     }
 
@@ -1364,7 +1434,7 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onNodeWithText("Iris Lane").performTouchInput { longClick() }
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        compose.onNodeWithText("Pin chat").performClick()
+        compose.onAllNodesWithText("Pin").onLast().performClick()
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("122-pin-limit")
     }
@@ -1816,7 +1886,7 @@ class ScreenShots {
         compose.waitForIdle()
         // Pin is folded under More on a phone, with the other choices used less often.
         if (compose.onAllNodesWithText("Pin").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
-        compose.onNodeWithText("Pin chat").performClick()
+        compose.onAllNodesWithText("Pin").onLast().performClick()
         compose.waitForIdle()
         shot("66-pin-how-long")
         compose.onNodeWithText("For 7 days").performClick()

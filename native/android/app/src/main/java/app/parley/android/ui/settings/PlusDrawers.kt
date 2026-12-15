@@ -12,6 +12,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -48,6 +49,7 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -178,7 +180,7 @@ object PlusDrawers {
                         Box(
                             Modifier.size(68.dp).semantics { contentDescription = label }.press(scaleTo = 0.94f) {
                                 if (id == null) mixing = !mixing
-                                else { chosen = id; PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) }
+                                else if (id != chosen) { chosen = id; app.parley.android.ui.theme.ThemeReveal.run { PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) } }
                             },
                             contentAlignment = Alignment.Center,
                         ) {
@@ -307,8 +309,10 @@ object PlusDrawers {
                         // A ringtone someone picked themselves stays; Parley's own, or one a look set, goes with the look.
                         val ring = settings.optString("ringtone", "classic")
                         val lookRing = ring == "classic" || LOOKS.any { it.ringtone == ring }
-                        save(JSONObject().put("plusLook", if (look.id == "classic") "" else look.id).put("plusTheme", look.colour).put("appIcon", look.icon)
-                            .put("wallpaperDefault", look.wallpaper).put("bubbleDefault", "plain").apply { if (lookRing) put("ringtone", look.ringtone) })
+                        app.parley.android.ui.theme.ThemeReveal.run {
+                            save(JSONObject().put("plusLook", if (look.id == "classic") "" else look.id).put("plusTheme", look.colour).put("appIcon", look.icon)
+                                .put("wallpaperDefault", look.wallpaper).put("bubbleDefault", "plain").apply { if (lookRing) put("ringtone", look.ringtone) })
+                        }
                     }) {
                         LookScreen(look, on)
                         Txt(t(look.name), P.type.bodyMedium.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(start = 6.dp, top = 10.dp))
@@ -331,14 +335,15 @@ object PlusDrawers {
         val base = if (P.colors.dark) app.parley.android.ui.theme.Dark else app.parley.android.ui.theme.Light
         val palette = remember(look.id, base) { PlusColours.apply(base, look.colour, if (look.id == "classic") null else look.id) }
         val outer = P.colors
+        val ring by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "lookRing")
         CompositionLocalProvider(LocalPalette provides palette) {
             val c = P.colors
             val shape = RoundedCornerShape(28.dp)
             Column(
                 Modifier.fillMaxWidth().height(288.dp)
                     .dropShadow(shape, Shadow(radius = 28.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 14.dp)))
-                    .then(if (on) Modifier.border(2.dp, outer.foreground, shape).padding(4.dp) else Modifier.border(1.dp, outer.border, shape))
-                    .clip(if (on) RoundedCornerShape(24.dp) else shape).background(c.background),
+                    .choiceRing(ring, 28.dp, outer.foreground, outer.border)
+                    .clip(shape).background(c.background),
             ) {
                 Row(Modifier.fillMaxWidth().background(c.chrome).padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SiteArt(if (look.icon == "default") "/icon-192.png" else "/plus-icons/${look.icon}-192.png", Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)))
@@ -464,36 +469,39 @@ object PlusDrawers {
         val c = P.colors
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
         var style by remember { mutableStateOf(if (settings.optString("chatStyle") == "portrait") "portrait" else "classic") }
-        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val icon = settings.optString("appIcon").let { if (it.isEmpty() || it == "default") "/icon-192.png" else "/plus-icons/$it-192.png" }
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf("classic", "portrait").forEach { id ->
                 val on = style == id
-                Column(Modifier.weight(1f).press(scaleTo = 0.97f) { style = id; save(JSONObject().put("chatStyle", id)) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val ring by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "styleRing")
+                Column(Modifier.weight(1f).press(scaleTo = 0.97f) { if (style != id) { style = id; save(JSONObject().put("chatStyle", id)) } }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val shape = RoundedCornerShape(24.dp)
                     Box(
                         Modifier.fillMaxWidth().height(208.dp)
                             .dropShadow(shape, Shadow(radius = 28.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.45f), offset = DpOffset(0.dp, 14.dp)))
-                            .then(if (on) Modifier.border(2.dp, c.foreground, shape).padding(4.dp) else Modifier.border(1.dp, c.border, shape))
-                            .clip(if (on) RoundedCornerShape(20.dp) else shape),
+                            .choiceRing(ring, 24.dp, c.foreground, c.border)
+                            .clip(shape),
                     ) {
                         Wallpapers.Layer("plus-lagoon")
-                        if (id == "classic") MiniClassic() else MiniPortrait()
+                        if (id == "classic") MiniClassic(icon) else MiniPortrait(icon, play = on)
                         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Box(Modifier.fillMaxWidth(0.62f).height(24.dp).clip(RoundedCornerShape(3.dp, 12.dp, 12.dp, 12.dp)).background(Color.White.copy(alpha = 0.9f)))
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { Box(Modifier.fillMaxWidth(0.52f).height(24.dp).clip(RoundedCornerShape(12.dp, 3.dp, 12.dp, 12.dp)).background(c.bubbleOut)) }
                         }
                     }
-                    Txt(t(if (id == "classic") "settings.plus.chatStyle.classic" else "settings.plus.chatStyle.portrait"), P.type.subhead.copy(fontSize = 14.sp), color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Medium)
+                    val ink by androidx.compose.animation.animateColorAsState(if (on) c.foreground else c.mutedForeground, tween(200), label = "styleInk")
+                    Txt(t(if (id == "classic") "settings.plus.chatStyle.classic" else "settings.plus.chatStyle.portrait"), P.type.subhead.copy(fontSize = 14.sp), color = ink, weight = if (on) FontWeight.SemiBold else FontWeight.Medium)
                 }
             }
         }
     }
 
     @Composable
-    private fun MiniClassic() {
+    private fun MiniClassic(icon: String) {
         val c = P.colors
         Row(Modifier.fillMaxWidth().height(46.dp).background(c.surface.copy(alpha = 0.92f)).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Lucide.arrowLeft, c.foreground, size = 14.dp, stroke = 2.2f)
-            SiteArt("/icon-192.png", Modifier.size(26.dp).clip(CircleShape))
+            SiteArt(icon, Modifier.size(26.dp).clip(CircleShape))
             Column(Modifier.weight(1f)) {
                 Txt("Parley", P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), weight = FontWeight.SemiBold, maxLines = 1)
                 Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 11.sp), color = c.liveInk, weight = FontWeight.Medium, maxLines = 1)
@@ -504,13 +512,22 @@ object PlusDrawers {
     }
 
     @Composable
-    private fun MiniPortrait() {
+    private fun MiniPortrait(icon: String, play: Boolean) {
         val c = P.colors
         val key = Modifier.size(24.dp).clip(CircleShape).background(c.field)
+        // The call key opens into its two calls and folds back, again and again, while the drawer shows it (mini-call-pill).
+        val still = app.parley.android.ui.theme.LocalReduceMotion.current
+        val loop = androidx.compose.animation.core.rememberInfiniteTransition(label = "miniCall")
+        val clock by loop.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(tween(3200, easing = androidx.compose.animation.core.LinearEasing)), label = "miniClock")
+        val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+        fun between(t: Float, a: Float, b: Float) = ease.transform(((t - a) / (b - a)).coerceIn(0f, 1f))
+        val t = if (play && !still) clock else 0f
+        val open = when { t < 0.22f -> 0f; t < 0.36f -> between(t, 0.22f, 0.36f); t < 0.72f -> 1f; t < 0.88f -> 1f - between(t, 0.72f, 0.88f); else -> 0f }
+        val video = when { t < 0.26f -> 0f; t < 0.40f -> between(t, 0.26f, 0.40f); t < 0.70f -> 1f; t < 0.80f -> 1f - between(t, 0.70f, 0.80f); else -> 0f }
         Box(Modifier.fillMaxWidth().padding(8.dp)) {
             Box(key.align(Alignment.TopStart), contentAlignment = Alignment.Center) { Icon(Lucide.arrowLeft, c.foreground, size = 12.dp, stroke = 2.2f) }
             Column(Modifier.align(Alignment.TopCenter), horizontalAlignment = Alignment.CenterHorizontally) {
-                SiteArt("/icon-192.png", Modifier.size(44.dp).clip(CircleShape))
+                SiteArt(icon, Modifier.size(44.dp).clip(CircleShape))
                 Column(Modifier.padding(top = 6.dp).clip(RoundedCornerShape(10.dp)).background(c.field).padding(horizontal = 8.dp, vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Txt("Parley", P.type.caption.copy(fontSize = 11.sp, lineHeight = 12.sp), weight = FontWeight.SemiBold)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -520,9 +537,34 @@ object PlusDrawers {
                 }
             }
             Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(key, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 11.dp, stroke = 1.8f) }
+                Box(Modifier.size(24.dp)) {
+                    Box(Modifier.size(24.dp, 24.dp + 26.dp * open).clip(CircleShape).background(c.field))
+                    Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 11.dp, stroke = 1.8f) }
+                    Box(
+                        Modifier.offset(y = 26.dp).size(24.dp).graphicsLayer { alpha = video; translationY = -6.dp.toPx() * (1f - video); val sc = 0.85f + 0.15f * video; scaleX = sc; scaleY = sc },
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 12.dp, stroke = 1.8f) }
+                }
                 Box(key, contentAlignment = Alignment.Center) { Icon(Lucide.ellipsis, c.foreground, size = 12.dp, stroke = 2f) }
             }
         }
+    }
+}
+
+/**
+ * plus.tsx's ring round the one chosen (0 0 0 2.5px background, 0 0 0 4.5px foreground): drawn outside the card, so choosing
+ * never moves what is in it; the hairline round the others fades as the ring comes. `k` 0 to 1.
+ */
+internal fun Modifier.choiceRing(k: Float, radius: androidx.compose.ui.unit.Dp, ink: Color, line: Color): Modifier = this.drawWithContent {
+    drawContent()
+    val r = radius.toPx()
+    if (k < 1f) {
+        val w = 1.dp.toPx()
+        drawRoundRect(line.copy(alpha = line.alpha * (1f - k)), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w), cornerRadius = androidx.compose.ui.geometry.CornerRadius(r - w / 2), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+    }
+    if (k > 0f) {
+        val w = 2.dp.toPx() * (0.6f + 0.4f * k)
+        val o = 2.5.dp.toPx() + w / 2
+        drawRoundRect(ink.copy(alpha = ink.alpha * k), topLeft = androidx.compose.ui.geometry.Offset(-o, -o), size = androidx.compose.ui.geometry.Size(size.width + 2 * o, size.height + 2 * o), cornerRadius = androidx.compose.ui.geometry.CornerRadius(r + o), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
     }
 }

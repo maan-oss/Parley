@@ -89,7 +89,6 @@ sealed interface Route {
     data object ChannelsDirectory : Route { override val key = "channels" }
     data object NewChannel : Route { override val key = "new-channel" }
     data class ChannelComments(val postId: String) : Route { override val key = "channel-comments:$postId" }
-    data class Gifs(val chatId: String, val replyTo: String?) : Route { override val key = "gifs:$chatId" }
     data class LockChat(val chatId: String, val lock: Boolean) : Route { override val key = "lock-chat:$chatId" }
     data class Report(val chatId: String) : Route { override val key = "report:$chatId" }
     data class SharedMedia(val chatId: String) : Route { override val key = "shared:$chatId" }

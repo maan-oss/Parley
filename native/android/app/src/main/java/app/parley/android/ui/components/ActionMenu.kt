@@ -385,18 +385,24 @@ object Menus {
                 var shift = 0f
                 if (r.bottom > limit) shift = limit - r.bottom
                 if (r.top + shift < ceiling) shift = ceiling - r.top
-                // Over a drawer it was held for: just above the drawer's top, or its own place when that is clear of it;
-                // never above the header.
-                val sheetTop = Sheets.restTop
-                if (toSheet.value > 0f && !sheetTop.isNaN()) {
-                    var over = 0f
-                    val foot = r.bottom + lift.below + 12.dp.toPx()
-                    if (foot > sheetTop) over = sheetTop - foot
-                    if (r.top + over < top + 8.dp.toPx()) over = top + 8.dp.toPx() - r.top
-                    shift += (over - shift) * toSheet.value
-                }
                 val room = maxOf(64.dp.toPx(), vh - menuH - 12.dp.toPx() - lift.below - (r.top + shift))
                 val tall = r.height > room
+                // How much of the message shows (all of it, unless it is taller than the room it has).
+                var shownH = if (tall) room else r.height
+                // Over a drawer it was held for: sitting right on the drawer's top, its foot (and its reactions) 10 over it,
+                // never above the header. A message too tall for that room shows its start, cut off where the drawer begins,
+                // so nothing of it ever lies over the drawer.
+                val sheetTop = Sheets.restTop
+                if (toSheet.value > 0f && !sheetTop.isNaN()) {
+                    val gap = 12.dp.toPx()
+                    val ceilingY = top + 8.dp.toPx()
+                    val heldTop = maxOf(sheetTop - gap - lift.below - r.height, ceilingY)
+                    val heldH = minOf(r.height, sheetTop - gap - lift.below - heldTop).coerceAtLeast(24.dp.toPx())
+                    val k = toSheet.value.coerceIn(0f, 1f)
+                    shift += (heldTop - r.top - shift) * k
+                    shownH += (heldH - shownH) * k
+                }
+                val cut = shownH < r.height - 0.5f
                 val barW = 304.dp.toPx()
                 val barH = 52.dp.toPx()
                 val left = (if (lift.atRight) r.right - barW else r.left).coerceIn(12.dp.toPx(), maxOf(12.dp.toPx(), window.width - barW - 12.dp.toPx()))
@@ -410,7 +416,7 @@ object Menus {
                     Modifier
                         .offset { IntOffset(r.left.toInt(), (r.top + shift * up.value).toInt()) }
                         .width(r.width.toDp())
-                        .then(if (tall) Modifier.height((room + lift.below).toDp()).clip(androidx.compose.ui.graphics.RectangleShape) else Modifier)
+                        .then(if (cut) Modifier.height((shownH + lift.below).toDp()).clip(androidx.compose.ui.graphics.RectangleShape) else Modifier)
                         .graphicsLayer {
                             val sc = 1f + 0.03f * up.value
                             scaleX = sc

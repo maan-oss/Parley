@@ -105,7 +105,6 @@ private fun SignedIn() {
             Route.ChannelsDirectory -> app.parley.android.ui.updates.ChannelsDirectoryScreen(nav)
             Route.NewChannel -> app.parley.android.ui.updates.NewChannelScreen(nav)
             is Route.ChannelComments -> app.parley.android.ui.updates.ChannelCommentsScreen(nav, route.postId)
-            is Route.Gifs -> app.parley.android.ui.thread.GifPickerScreen(nav, route.chatId, route.replyTo)
             is Route.LockChat -> app.parley.android.ui.chats.LockChatScreen(nav, route.chatId, route.lock)
             is Route.Report -> app.parley.android.ui.chats.ReportScreen(nav, route.chatId)
             is Route.SharedMedia -> app.parley.android.ui.chats.SharedMediaScreen(nav, route.chatId)

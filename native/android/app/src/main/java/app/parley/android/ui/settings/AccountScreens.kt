@@ -816,7 +816,7 @@ fun AppearanceScreen(nav: Navigator) {
         app.parley.android.ui.components.Segmented(
             listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
             if (theme == "schedule") "auto" else theme, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-        ) { set(JSONObject().put("theme", it)) }
+        ) { v -> app.parley.android.ui.theme.ThemeReveal.run { set(JSONObject().put("theme", v)) } }
         // One card under the choice, always there: the chat theme stays put, pure black joins it for Dark and Automatic, and
         // Automatic's schedule, then its hours, join at the card's foot.
         Group {
@@ -824,7 +824,7 @@ fun AppearanceScreen(nav: Navigator) {
             SettingRow(Lucide.wallpaper, t("settings.chats.theme"), app.parley.android.ui.thread.Wallpapers.name(s.optString("wallpaperDefault", "default")), last = theme == "light") {
                 app.parley.android.ui.thread.Wallpapers.open()
             }
-            if (theme != "light") ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moonStar, last = !auto) { set(JSONObject().put("darkBlack", it)) }
+            if (theme != "light") ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moonStar, last = !auto) { v -> app.parley.android.ui.theme.ThemeReveal.run { set(JSONObject().put("darkBlack", v)) } }
             if (auto) ToggleRow(
                 t("settings.appearance.schedule"),
                 if (theme == "schedule") t("settings.appearance.scheduleSub", "from" to clockOf(hours.optInt("from")), "to" to clockOf(hours.optInt("to"))) else t("settings.appearance.scheduleOff"),

@@ -282,6 +282,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             try {
                 Usage.mediaOut(app.parley.android.ParleyApp.instance, v.file.length())
                 engine.sendFile(chatId, "video", v.file.absolutePath, "video/mp4", meta.toString(), if (once) "" else caption, if (once) null else replyTo, if (once) null else v.poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg")
+                // A GIF made here is kept under Made by you, to send again from the GIF tab.
+                if (gif) app.parley.android.ui.thread.GifShelf.addOwn(v.file, v.poster, v.width, v.height, v.durationS)
                 v.file.delete()
                 versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
                 true
@@ -293,10 +295,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     /** Sends a document picked from the phone, up to 4 GB: sealed and sent in parts, carrying on if the network drops. */
-    fun startDocument(context: android.content.Context, chatId: String, uri: android.net.Uri, replyTo: String?) {
+    fun startDocument(context: android.content.Context, chatId: String, uri: android.net.Uri, replyTo: String?, named: String? = null) {
         val appContext = context.applicationContext
         scope.launch {
-            val d = Documents.copy(appContext, uri)
+            val d = Documents.copy(appContext, uri, named)
             val ok = d != null && withContext(Dispatchers.IO) {
                 val meta = org.json.JSONObject().put("name", d.name).put("size", d.size)
                 try {

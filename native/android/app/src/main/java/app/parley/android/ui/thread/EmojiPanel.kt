@@ -144,20 +144,42 @@ private val CATEGORY_ICONS = mapOf(
 )
 
 /**
- * emoji-panel.tsx EmojiPanel: Emoji, GIFs and Stickers as pages that slide, a metal pill under the one showing. Solid
- * (menu-surface), no blur. `height`: the panel's own height (the website's 320 with stickers, 296 without).
+ * emoji-panel.tsx EmojiPanel: Emoji, GIFs and Stickers as pages side by side that slide like pages (quick, with no give), the old
+ * one out as the new one comes in, a metal pill under the tab showing. The tabs stay where they are; only what is under them
+ * moves. Each page is built the first time it is opened and kept, so going back to it is at once (the stickers are built a
+ * moment after the panel opens). The panel keeps its tab between openings. `height`: its own height, else what holds it.
  */
 @Composable
-fun EmojiPanel(onPick: (String) -> Unit, modifier: Modifier = Modifier, onSticker: ((String) -> Unit)? = null, onGifs: (() -> Unit)? = null, height: androidx.compose.ui.unit.Dp? = null) {
+fun EmojiPanel(
+    onPick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    onSticker: ((StickerPick) -> Unit)? = null,
+    onCreateSticker: (() -> Unit)? = null,
+    onGif: ((GifSend) -> Unit)? = null,
+    onMakeGif: (() -> Unit)? = null,
+    onBrowse: (() -> Unit)? = null,
+    height: androidx.compose.ui.unit.Dp? = null,
+    live: Boolean = true,
+) {
     val c = P.colors
-    val tabs = buildList { add("emoji"); if (onGifs != null) add("gif"); if (onSticker != null) add("stickers") }
-    var tab by remember { mutableStateOf(EmojiSet.tab.takeIf { it in tabs && it != "gif" } ?: "emoji") }
+    val tabs = buildList { add("emoji"); if (onGif != null) add("gif"); if (onSticker != null) add("stickers") }
+    var tab by remember { mutableStateOf(EmojiSet.tab.takeIf { it in tabs } ?: "emoji") }
     val index = tabs.indexOf(tab).coerceAtLeast(0)
     val slide = remember { Animatable(index.toFloat()) }
-    LaunchedEffect(index) { slide.animateTo(index.toFloat(), Motion.springOf(0.36f)) }
+    // The tabs opened so far (each stays built once opened), and the ones to draw: the one showing, and while sliding the one leaving.
+    var opened by remember { mutableStateOf(setOf(tab)) }
+    var leaving by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(index) {
+        slide.animateTo(index.toFloat(), Motion.springOf(0.36f))
+        leaving = null
+    }
+    // Built ahead, out of sight (the composer's dock), it fetches nothing: the GIFs and the stickers wait for its first real opening.
+    var seen by remember { mutableStateOf(live) }
+    if (live && !seen) seen = true
+    // Stickers are built a moment after the panel opens, so the first slide over to them doesn't wait on building them.
+    if (onSticker != null) LaunchedEffect(seen) { if (seen) { kotlinx.coroutines.delay(700); opened = opened + "stickers" } }
     Column(modifier) {
         if (tabs.size > 1) {
-            // The tabs, with the metal pill sliding to the one showing.
             BoxWithConstraints(Modifier.fillMaxWidth().padding(6.dp)) {
                 val w = (maxWidth - 4.dp * (tabs.size - 1)) / tabs.size
                 Box(Modifier.offset { IntOffset(((w + 4.dp).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).metal(c, CircleShape))
@@ -168,14 +190,19 @@ fun EmojiPanel(onPick: (String) -> Unit, modifier: Modifier = Modifier, onSticke
                             Modifier.width(w).height(32.dp).clip(CircleShape)
                                 .semantics { role = androidx.compose.ui.semantics.Role.Tab; selected = on }
                                 .press(scaleTo = 0.97f) {
-                                    // GIFs open on their own page here, where searching them has the room it needs.
-                                    if (k == "gif") onGifs?.invoke() else { tab = k; EmojiSet.tab = k }
+                                    if (k != tab) {
+                                        leaving = tab
+                                        tab = k
+                                        EmojiSet.tab = k
+                                        opened = opened + k
+                                    }
                                 },
                             contentAlignment = Alignment.Center,
                         ) {
+                            val ink by androidx.compose.animation.animateColorAsState(if (on) c.metalText else c.mutedForeground, androidx.compose.animation.core.tween(180), label = "tabInk")
                             Txt(
                                 when (k) { "emoji" -> t("thread.emoji.tab"); "gif" -> t("thread.emoji.gifs"); else -> t("thread.emoji.stickers") },
-                                P.type.caption.copy(fontSize = 13.sp, lineHeight = 16.sp), color = if (on) c.metalText else c.mutedForeground, weight = FontWeight.Medium,
+                                P.type.caption.copy(fontSize = 13.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.Medium,
                             )
                         }
                     }
@@ -186,11 +213,21 @@ fun EmojiPanel(onPick: (String) -> Unit, modifier: Modifier = Modifier, onSticke
         BoxWithConstraints(Modifier.fillMaxWidth().then(if (height != null) Modifier.height(height) else Modifier.weight(1f)).clipToBounds()) {
             val w = maxWidth
             for ((i, k) in tabs.withIndex()) {
-                Box(Modifier.width(w).fillMaxSize().graphicsLayer { translationX = (i - slide.value) * w.toPx() }) {
+                if (k !in opened) continue
+                val showing = k == tab || k == leaving
+                // The GIF page is drawn only while it shows (its tiles play); the others stay built, out of sight.
+                if (k == "gif" && (!showing || !live)) continue
+                if (k == "stickers" && !seen) continue
+                Box(
+                    Modifier.width(w).fillMaxSize().graphicsLayer {
+                        translationX = (i - slide.value) * w.toPx()
+                        alpha = if (showing) 1f else 0f
+                    },
+                ) {
                     when (k) {
-                        "emoji" -> EmojiGrid(onPick)
-                        "stickers" -> if (onSticker != null) StickerPage(onSticker)
-                        else -> {}
+                        "emoji" -> EmojiGrid(onPick, onBrowse)
+                        "gif" -> if (onGif != null) GifPage(onGif, { onMakeGif?.invoke() })
+                        "stickers" -> if (onSticker != null) StickerPage(onSticker, { onCreateSticker?.invoke() }, onBrowse, playing = k == tab && live)
                     }
                 }
             }
@@ -198,9 +235,12 @@ fun EmojiPanel(onPick: (String) -> Unit, modifier: Modifier = Modifier, onSticke
     }
 }
 
-/** emoji-panel.tsx EmojiGrid: search and skin tone, the categories' bar, then every section, eight to a row. */
+/**
+ * emoji-panel.tsx EmojiGrid: search and skin tone, the categories' bar, then every section, eight to a row. Scrolled down by
+ * hand, the search tucks away (and the dock grows, onBrowse); up, it comes back.
+ */
 @Composable
-private fun EmojiGrid(onPick: (String) -> Unit) {
+private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
     val c = P.colors
     var q by remember { mutableStateOf("") }
     var recent by remember { mutableStateOf(EmojiSet.recent()) }
@@ -215,33 +255,26 @@ private fun EmojiGrid(onPick: (String) -> Unit) {
         var at = 0
         sections.associateWith { s -> val here = at; at += 1 + (if (s == "recent") recent.size else EmojiSet.all[s]!!.size); here }
     }
-    val active by remember(starts) { derivedStateOf { starts.entries.lastOrNull { it.value <= grid.firstVisibleItemIndex }?.key ?: sections.first() } }
+    // The highlight stays on the one picked until the jump has landed.
+    var jumping by remember { mutableStateOf<String?>(null) }
+    val scrolled by remember(starts) { derivedStateOf { starts.entries.lastOrNull { it.value <= grid.firstVisibleItemIndex }?.key ?: sections.first() } }
+    val active = jumping ?: scrolled
     val pick = { e: String ->
         onPick(e)
         EmojiSet.remember(e)
         recent = EmojiSet.recent()
     }
-    Column(Modifier.fillMaxSize()) {
+    val tuck = rememberTuck(onBrowse) { q.isNotEmpty() || toneOpen || DockSearch.focused }
+    TuckColumn(tuck, row = {
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(
-                Modifier.weight(1f).height(36.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Lucide.search, c.mutedForeground, size = 15.dp, stroke = 2f)
-                Spacer(Modifier.width(8.dp))
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    val style = P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp)
-                    if (q.isEmpty()) Txt(t("thread.emoji.search"), style, color = c.mutedForeground, maxLines = 1)
-                    BasicTextField(q, { q = it }, singleLine = true, textStyle = style.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("thread.emoji.search") })
-                }
-                if (q.isNotEmpty()) Box(Modifier.size(24.dp).clip(CircleShape).press { q = "" }.semantics { contentDescription = t("chats.search.clear") }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp) }
-            }
+            PanelSearch(q, { q = it }, t("thread.emoji.search"), Modifier.weight(1f))
             Box(
                 Modifier.size(36.dp).clip(CircleShape).background(if (toneOpen) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
                     .semantics { contentDescription = t("thread.emoji.skinTone") }.press { toneOpen = !toneOpen },
                 contentAlignment = Alignment.Center,
             ) { BasicText(EmojiSet.withTone(EmojiEntry("👋", "", true), tone), style = P.type.body.copy(fontSize = 19.sp, lineHeight = 22.sp)) }
         }
+    }) { foot ->
         AnimatedVisibility(toneOpen, enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut()) {
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 for (n in 0..5) {
@@ -270,7 +303,11 @@ private fun EmojiGrid(onPick: (String) -> Unit) {
                         Box(
                             Modifier.width(w).height(32.dp).clip(CircleShape)
                                 .semantics { contentDescription = t("thread.emoji.$s") }
-                                .press(scaleTo = 0.94f) { scope.launch { grid.scrollToItem(starts[s] ?: 0) } },
+                                .press(scaleTo = 0.94f) {
+                                    // Straight there: a smooth scroll through a long grid of emoji reads as lag, and the pill still glides.
+                                    jumping = s
+                                    scope.launch { grid.scrollToItem(starts[s] ?: 0); kotlinx.coroutines.delay(80); jumping = null }
+                                },
                             contentAlignment = Alignment.Center,
                         ) { Icon(CATEGORY_ICONS[s]!!, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f) }
                     }
@@ -284,27 +321,33 @@ private fun EmojiGrid(onPick: (String) -> Unit) {
                     .semantics { contentDescription = t("thread.emoji.insert", "emoji" to e) }
                     .press(scaleTo = 0.82f) { pick(e) },
                 contentAlignment = Alignment.Center,
-            ) { BasicText(e, style = P.type.body.copy(fontSize = 24.sp, lineHeight = 28.sp)) }
+            ) { BasicText(e, style = EMOJI_STYLE) }
         }
         if (results != null && results.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().weight(1f).padding(start = 24.dp, end = 24.dp, bottom = foot), contentAlignment = Alignment.Center) {
                 Txt(t("thread.emoji.noResults", "query" to q.trim()), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium)
             }
-            return@Column
+            return@TuckColumn
         }
-        LazyVerticalGrid(GridCells.Fixed(8), Modifier.fillMaxSize().padding(horizontal = 6.dp), state = grid, horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        LazyVerticalGrid(
+            GridCells.Fixed(8), Modifier.fillMaxWidth().weight(1f), state = grid,
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 6.dp, end = 6.dp, bottom = foot),
+            horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             if (results != null) {
-                items(results.size, key = { "q" + results[it].char }) { cell(EmojiSet.withTone(results[it], tone)) }
+                items(results.size, key = { "q" + results[it].char }, contentType = { 1 }) { cell(EmojiSet.withTone(results[it], tone)) }
             } else for (s in sections) {
-                item(key = "h-$s", span = { GridItemSpan(maxLineSpan) }) {
+                item(key = "h-$s", span = { GridItemSpan(maxLineSpan) }, contentType = 0) {
                     Txt(t("thread.emoji.$s"), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 4.dp))
                 }
-                if (s == "recent") items(recent.size, key = { "r$it-${recent[it]}" }) { cell(recent[it]) }
+                if (s == "recent") items(recent.size, key = { "r$it-${recent[it]}" }, contentType = { 1 }) { cell(recent[it]) }
                 else {
                     val list = EmojiSet.all[s]!!
-                    items(list.size, key = { "$s-${list[it].char}" }) { cell(EmojiSet.withTone(list[it], tone)) }
+                    items(list.size, key = { "$s-${list[it].char}" }, contentType = { 1 }) { cell(EmojiSet.withTone(list[it], tone)) }
                 }
             }
         }
     }
 }
+
+private val EMOJI_STYLE = androidx.compose.ui.text.TextStyle(fontSize = 24.sp, lineHeight = 28.sp)

@@ -84,23 +84,67 @@ import app.parley.android.ui.theme.P
 import app.parley.android.ui.theme.hueColors
 import androidx.compose.foundation.text.BasicText
 
-/** A tap target that gives under the finger (a slight shrink and dim), the way iOS controls do. No ripple. */
-fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Boolean = false, role: Role = Role.Button, onClick: () -> Unit): Modifier = composed {
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed) scaleTo else 1f, Motion.press, label = "press")
-    val alpha by animateFloatAsState(if (pressed) 0.72f else 1f, Motion.press, label = "pressAlpha")
-    val feel = LocalHapticFeedback.current
-    this
-        .graphicsLayer {
-            scaleX = scale
-            scaleY = scale
-            this.alpha = alpha
-        }
-        .clickable(interactionSource = source, indication = null, enabled = enabled, role = role) {
-            if (haptic) feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+/**
+ * A tap target that gives under the finger (a slight shrink and dim), the way iOS controls do. No ripple. The give is drawn by
+ * a node of its own (PressLook) that follows the tap's presses, so a list of hundreds of these keeps no state per row and a
+ * press redraws the one row and nothing else. With `haptic`, the tap is felt too.
+ */
+fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Boolean = false, role: Role = Role.Button, onClick: () -> Unit): Modifier =
+    if (!haptic) this.clickable(interactionSource = null, indication = PressLook.of(scaleTo), enabled = enabled, role = role, onClick = onClick)
+    else composed {
+        val feel = LocalHapticFeedback.current
+        this.clickable(interactionSource = null, indication = PressLook.of(scaleTo), enabled = enabled, role = role) {
+            feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             onClick()
         }
+    }
+
+/** The give itself: scaled towards `scaleTo` and dimmed to 72% while pressed, on the press spring, back as it lets go. */
+private class PressLook private constructor(private val scaleTo: Float) : androidx.compose.foundation.IndicationNodeFactory {
+    override fun create(interactionSource: androidx.compose.foundation.interaction.InteractionSource): androidx.compose.ui.node.DelegatableNode = Node(interactionSource, scaleTo)
+    override fun equals(other: Any?) = other is PressLook && other.scaleTo == scaleTo
+    override fun hashCode() = scaleTo.hashCode()
+
+    companion object {
+        private val made = HashMap<Float, PressLook>()
+        fun of(scaleTo: Float): PressLook = made.getOrPut(scaleTo) { PressLook(scaleTo) }
+    }
+
+    private class Node(private val source: androidx.compose.foundation.interaction.InteractionSource, private val scaleTo: Float) : Modifier.Node(), androidx.compose.ui.node.DrawModifierNode {
+        private val k = androidx.compose.animation.core.Animatable(0f)
+        private val paint = androidx.compose.ui.graphics.Paint()
+
+        override fun onAttach() {
+            coroutineScope.launch {
+                var down = 0
+                source.interactions.collect { i ->
+                    when (i) {
+                        is androidx.compose.foundation.interaction.PressInteraction.Press -> down++
+                        is androidx.compose.foundation.interaction.PressInteraction.Release, is androidx.compose.foundation.interaction.PressInteraction.Cancel -> down = (down - 1).coerceAtLeast(0)
+                    }
+                    val target = if (down > 0) 1f else 0f
+                    launch { k.animateTo(target, Motion.press) }
+                }
+            }
+        }
+
+        override fun androidx.compose.ui.graphics.drawscope.ContentDrawScope.draw() {
+            val v = k.value
+            if (v <= 0.0005f) { drawContent(); return }
+            val s = 1f + (scaleTo - 1f) * v
+            val a = (1f - 0.28f * v).coerceIn(0f, 1f)
+            val canvas = drawContext.canvas
+            canvas.save()
+            canvas.translate(center.x, center.y)
+            canvas.scale(s, s)
+            canvas.translate(-center.x, -center.y)
+            paint.alpha = a
+            canvas.saveLayer(androidx.compose.ui.geometry.Rect(androidx.compose.ui.geometry.Offset.Zero, size), paint)
+            drawContent()
+            canvas.restore()
+            canvas.restore()
+        }
+    }
 }
 
 @Composable

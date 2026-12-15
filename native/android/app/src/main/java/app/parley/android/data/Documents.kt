@@ -14,7 +14,7 @@ object Documents {
     class Picked(val file: File, val name: String, val mime: String, val size: Long)
 
     /** A copy of a picked file in this app's cache, with its name and type as the phone gave them. */
-    suspend fun copy(context: Context, uri: Uri): Picked? = withContext(Dispatchers.IO) {
+    suspend fun copy(context: Context, uri: Uri, named: String? = null): Picked? = withContext(Dispatchers.IO) {
         try {
             val r = context.contentResolver
             var name = "Document"
@@ -29,7 +29,7 @@ object Documents {
             val dir = File(context.cacheDir, "outgoing").apply { mkdirs() }
             val out = File(dir, "doc-${System.nanoTime()}")
             r.openInputStream(uri)?.use { input -> out.outputStream().use { input.copyTo(it, 1 shl 16) } } ?: return@withContext null
-            Picked(out, name.take(200), mime, if (size >= 0) size else out.length())
+            Picked(out, (named ?: name).take(200), if (named != null && named.endsWith(".pdf")) "application/pdf" else mime, if (size >= 0) size else out.length())
         } catch (e: Exception) {
             null
         }

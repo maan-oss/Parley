@@ -202,6 +202,13 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(30)) { uris ->
         if (uris.size == 1) picked = uris[0] else if (uris.size > 1) pickedMany = uris
     }
+    val scan = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult()) { r ->
+        if (r.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        val pdf = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult.fromActivityResultIntent(r.data)?.pdf?.uri ?: return@rememberLauncherForActivityResult
+        val name = (t("media.scan.fileName", "date" to app.parley.android.data.Fmt.date(System.currentTimeMillis())) + ".pdf").replace(Regex("[\\\\/:*?\"<>|]"), "-")
+        repo.startDocument(context, chatId, pdf, replyTo?.id, name)
+        replyTo = null
+    }
     val pickDoc = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             repo.startDocument(context, chatId, uri, replyTo?.id)
@@ -431,8 +438,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 ),
             )
         }
-        var dockH by remember { mutableStateOf(0) }
-        val dock = with(density) { dockH.toDp() }
+        // How tall the foot is (the box, and the dock or the keys under it), read only where it is laid out or drawn: the dock
+        // and the keys moving lay the list out again, frame by frame, without composing the chat again.
+        val dockH = remember { androidx.compose.runtime.mutableIntStateOf(0) }
         val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
@@ -447,7 +455,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
                     modifier = Modifier.fillMaxSize().dockFade(dockH).then(if (portrait) Modifier.portraitFade(headH) else Modifier),
-                    contentPadding = PaddingValues(top = headH + bands, bottom = dock + 12.dp),
+                    contentPadding = remember(headH, bands, density) { FootPadding(headH + bands, dockH, density, 12.dp) },
                 ) {
                     if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") {
                         val who = typing.keys.firstOrNull()?.let { repo.person(it) }
@@ -521,7 +529,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             // Back to the newest message, with how many new ones are waiting below (thread.tsx).
             AnimatedVisibility(
                 away && !searching,
-                Modifier.align(Alignment.BottomEnd).padding(end = 14.dp, bottom = dock + 10.dp),
+                Modifier.align(Alignment.BottomEnd).padding(end = 14.dp).offset { androidx.compose.ui.unit.IntOffset(0, -(dockH.intValue + 10.dp.roundToPx())) },
                 enter = fadeIn(Motion.webSpring) + scaleIn(Motion.webSpring, initialScale = 0.6f) + androidx.compose.animation.slideInVertically(Motion.springOf(0.28f)) { (12 * density.density).toInt() },
                 exit = fadeOut(Motion.webSpring) + scaleOut(Motion.webSpring, targetScale = 0.6f) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.28f)) { (12 * density.density).toInt() },
             ) {
@@ -543,8 +551,49 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }
             }
 
+            // What the + offers (composer.tsx allItems): a broadcast list sends photos and videos only.
+            val meId = meNow?.id
+            val payable = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != meId)
+            val attachItems = buildList {
+                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
+                add(AttachItem("camera", t("media.attach.camera"), Lucide.camera) {
+                    if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
+                    else askCamera.launch(android.Manifest.permission.CAMERA)
+                })
+                add(AttachItem("location", t("thread.preview.location"), Lucide.mapPin) {
+                    if (app.parley.android.data.Where.allowed(context)) locationNext = true
+                    else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
+                })
+                add(AttachItem("contact", t("thread.preview.contact"), Lucide.contact) {
+                    val reply = replyTo?.id
+                    app.parley.android.ui.components.PersonPicker.show(t("thread.contactSheet.title")) { p ->
+                        try { repo.engine.sendKind(chatId, "contact", "", org.json.JSONObject().put("contactId", p.id).toString(), reply) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
+                    }
+                    replyTo = null
+                })
+                add(AttachItem("document", t("thread.preview.document"), Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) })
+                // doc-scanner.tsx: the pages photographed, squared up and sent as one PDF, "Scan <date>".
+                add(AttachItem("scan", t("media.attach.scan"), Lucide.scanLine) {
+                    val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()
+                    val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
+                        .setGalleryImportAllowed(true).setPageLimit(24)
+                        .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_PDF)
+                        .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_FULL).build()
+                    if (activity == null) app.parley.android.ui.components.Toasts.show(t("errors.network"))
+                    else com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options).getStartScanIntent(activity)
+                        .addOnSuccessListener { sender -> scan.launch(androidx.activity.result.IntentSenderRequest.Builder(sender).build()) }
+                        .addOnFailureListener { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
+                })
+                add(AttachItem("audio", t("media.attach.audio"), Lucide.headphones) { pickAudio.launch(arrayOf("audio/*")) })
+                add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
+                if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { nav.push(Route.NewEvent(chatId)) })
+                if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
+                add(AttachItem("schedule", t("thread.schedule.menu"), Lucide.clock3) {
+                    scheduleFromMenu(chatId, chat?.kind == "direct" && chat.otherId != meId, replyTo?.id) { replyTo = null }
+                })
+            }
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH = it.height }.liftsToasts()) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.liftsToasts()) {
                 if (searching) SearchSteps(query.isBlank(), found.size, foundAt, onOlder = {
                     if (foundAt < found.lastIndex) { foundAt += 1; jumpTo(found[foundAt].id) }
                 }, onNewer = {
@@ -563,6 +612,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     onAttach = if (listMode) ({ pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }) else ({ attachOpen = !attachOpen }),
                     attachOpen = attachOpen,
                     plusAt = plusAt,
+                    attachItems = if (listMode) emptyList() else attachItems,
+                    onCloseAttach = { attachOpen = false },
                     members = groupPeople,
                     canEveryone = iAmAdmin,
                     partnerBusiness = partnerBusiness,
@@ -584,37 +635,6 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 )
                 }
             }
-        }
-        if (!listMode) {
-            val meId = meNow?.id
-            val payable = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != meId)
-            val attachItems = buildList {
-                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
-                add(AttachItem("camera", t("media.attach.camera"), Lucide.camera) {
-                    if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
-                    else askCamera.launch(android.Manifest.permission.CAMERA)
-                })
-                add(AttachItem("location", t("thread.preview.location"), Lucide.mapPin) {
-                    if (app.parley.android.data.Where.allowed(context)) locationNext = true
-                    else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
-                })
-                add(AttachItem("contact", t("thread.preview.contact"), Lucide.contact) {
-                    val reply = replyTo?.id
-                    app.parley.android.ui.components.PersonPicker.show(t("thread.contactSheet.title")) { p ->
-                        try { repo.engine.sendKind(chatId, "contact", "", org.json.JSONObject().put("contactId", p.id).toString(), reply) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
-                    }
-                    replyTo = null
-                })
-                add(AttachItem("document", t("thread.preview.document"), Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) })
-                add(AttachItem("audio", t("media.attach.audio"), Lucide.headphones) { pickAudio.launch(arrayOf("audio/*")) })
-                add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
-                if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { nav.push(Route.NewEvent(chatId)) })
-                if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
-                add(AttachItem("schedule", t("thread.schedule.menu"), Lucide.clock3) {
-                    scheduleFromMenu(chatId, chat?.kind == "direct" && chat.otherId != meId, replyTo?.id) { replyTo = null }
-                })
-            }
-            AttachPanel(attachOpen, attachItems, with(androidx.compose.ui.platform.LocalDensity.current) { dockH.toDp() }, plusAt) { attachOpen = false }
         }
         Box(Modifier.fillMaxWidth()) {
             if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
@@ -749,10 +769,12 @@ private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = empt
 }
 
 /** The website's DOCK_FADE: the messages fade out as they reach the floating composer (opaque to 2 above it, gone 35% into it). */
-private fun Modifier.dockFade(dockPx: Int): Modifier = if (dockPx <= 0) this else this
+private fun Modifier.dockFade(dock: androidx.compose.runtime.IntState): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
+        val dockPx = dock.intValue
+        if (dockPx <= 0) return@drawWithContent
         val a = size.height - dockPx - 2.dp.toPx()
         val b = size.height - dockPx * 0.35f
         drawRect(
@@ -760,6 +782,15 @@ private fun Modifier.dockFade(dockPx: Int): Modifier = if (dockPx <= 0) this els
             blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
         )
     }
+
+/** The list's padding: under the header at the top, and the foot's height (read as the list is laid out) at the bottom. */
+@Stable
+private class FootPadding(private val top: Dp, private val foot: androidx.compose.runtime.IntState, private val density: androidx.compose.ui.unit.Density, private val extra: Dp) : PaddingValues {
+    override fun calculateLeftPadding(layoutDirection: androidx.compose.ui.unit.LayoutDirection) = 0.dp
+    override fun calculateTopPadding() = top
+    override fun calculateRightPadding(layoutDirection: androidx.compose.ui.unit.LayoutDirection) = 0.dp
+    override fun calculateBottomPadding() = with(density) { foot.intValue.toDp() } + extra
+}
 
 /**
  * One message's row (messages.tsx MessageRowView): 12 above the first of a run and 3 within one, 30 below when it has
@@ -1592,7 +1623,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */
 @Composable
-private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, attachOpen: Boolean = false, plusAt: Array<androidx.compose.ui.layout.LayoutCoordinates?> = arrayOfNulls(1), members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
+private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, attachOpen: Boolean = false, plusAt: Array<androidx.compose.ui.layout.LayoutCoordinates?> = arrayOfNulls(1), attachItems: List<AttachItem> = emptyList(), onCloseAttach: () -> Unit = {}, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     // The words and where the cursor is (a name picked for an @ goes in with the cursor after it).
@@ -1629,6 +1660,9 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     // The sticker panel opens in the keyboard's place (and the keyboard in its place), as WhatsApp's does.
     var panel by remember { mutableStateOf(false) }
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val typeHere = remember { androidx.compose.ui.focus.FocusRequester() }
+    // Whether the dock's going is a swap with the keys (they come up over it as it holds its place), not a fall on its own.
+    val toKeys = remember { booleanArrayOf(false) }
     LaunchedEffect(text) {
         val now = System.currentTimeMillis()
         if (text.isNotBlank() && now - lastTyping > 2500) {
@@ -1654,7 +1688,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         field = androidx.compose.ui.text.input.TextFieldValue(words, androidx.compose.ui.text.TextRange(sel.min + e.length))
     }
     Column(Modifier.fillMaxWidth()) {
-    Column(Modifier.fillMaxWidth().then(if (panel) Modifier else Modifier.navigationBarsPadding()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp)) {
+    Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp)) {
         // A business's away note, and the item a customer is asking about, over the box (business-view.tsx).
         if (partnerBusiness != null) AwayBar(chatId, partnerName, partnerBusiness)
         if (editing == null) AskBar(chatId)
@@ -1715,7 +1749,13 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         Modifier.size(40.dp).clip(CircleShape).background(if (panel) c.foreground.copy(alpha = 0.07f) else Color.Transparent)
                             .semantics { contentDescription = if (panel) t("thread.composer.keyboard") else t("thread.composer.emoji"); role = androidx.compose.ui.semantics.Role.Button }
                             .press(scaleTo = 0.92f) {
-                                if (panel) { panel = false; keyboard?.show() } else { focus.clearFocus(); keyboard?.hide(); panel = true }
+                                if (panel) {
+                                    // Back to the keys: they come up over the panel, which holds its place under them until they are up.
+                                    toKeys[0] = true
+                                    panel = false
+                                    runCatching { typeHere.requestFocus() }
+                                    keyboard?.show()
+                                } else { if (attachOpen) onCloseAttach(); focus.clearFocus(); keyboard?.hide(); panel = true }
                             },
                         contentAlignment = Alignment.Center,
                     ) {
@@ -1742,7 +1782,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                             textStyle = words.copy(color = c.foreground),
                             cursorBrush = SolidColor(c.foreground),
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                            modifier = Modifier.fillMaxWidth().onGloballyPositioned { fieldAt[0] = it }.semantics { contentDescription = t("thread.composer.placeholder") }.onFocusChanged { if (it.isFocused) panel = false },
+                            modifier = Modifier.fillMaxWidth().onGloballyPositioned { fieldAt[0] = it }.semantics { contentDescription = t("thread.composer.placeholder") }.focusRequester(typeHere).onFocusChanged { if (it.isFocused) { if (panel || attachOpen) toKeys[0] = true; panel = false; if (attachOpen) onCloseAttach() } },
                         )
                     }
                     val canSend = text.isNotBlank()
@@ -1789,26 +1829,18 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             }
         }
     }
-        // The emoji panel opens in the keyboard's place (composer.tsx, the keyboard-high dock): solid, along the foot of the
-        // screen, square at the top as a keyboard is.
-        AnimatedVisibility(panel, enter = expandVertically(Motion.springOf(0.3f)), exit = shrinkVertically(Motion.springOf(0.3f))) {
-            Column(Modifier.fillMaxWidth().background(c.surface).navigationBarsPadding()) {
-                Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
-                EmojiPanel(
-                    onPick = insert,
-                    onSticker = { id ->
-                        // A sticker grows out of the tile that was tapped.
-                        SendFlight.armTile(chatId, pillAt[0]?.takeIf { it.isAttached }?.boundsInWindow())
-                        try { repo.engine.sendKind(chatId, "sticker", "", org.json.JSONObject().put("sticker", id).toString(), replyTo?.id) } catch (e: Exception) {
-                            app.parley.android.ui.components.Toasts.show("That sticker couldn't be sent.")
-                        }
-                        onCancelReply()
-                    },
-                    onGifs = { nav?.push(Route.Gifs(chatId, replyTo?.id)); onCancelReply() },
-                    height = 300.dp,
-                )
-            }
-        }
+        ComposerDock(
+            chatId = chatId,
+            kind = if (attachOpen) "attach" else if (panel) "emoji" else null,
+            toKeys = toKeys,
+            attachItems = attachItems,
+            onRunAttach = { item -> onCloseAttach(); item.run() },
+            onClose = { panel = false; if (attachOpen) onCloseAttach() },
+            onEmoji = insert,
+            pillAt = pillAt,
+            replyTo = replyTo?.id,
+            onSent = { panel = false; onCancelReply() },
+        )
     }
 }
 

@@ -1,0 +1,473 @@
+package app.parley.android.ui.thread
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.LruCache
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.parley.android.ParleyApp
+import app.parley.android.data.t
+import app.parley.android.ui.components.MenuItem
+import app.parley.android.ui.components.MenuSpec
+import app.parley.android.ui.components.Menus
+import app.parley.android.ui.components.Toasts
+import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.press
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.theme.Motion
+import app.parley.android.ui.theme.P
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import kotlin.math.roundToInt
+
+/** What the sticker tab hands the composer (sticker-panel.tsx StickerPick): one of Parley's, a picture of one's own, or Plus's. */
+sealed class StickerPick {
+    data class Pack(val id: String) : StickerPick()
+    data class Picture(val id: String) : StickerPick()
+    data class Plus(val id: String) : StickerPick()
+}
+
+/**
+ * lib/sticker-store.ts on this phone: the stickers sent lately (Recent), the ones kept (Favourites) and one's own made here (Your
+ * stickers), by reference: a built-in sticker by its id, a picture as "pic:<id>" with its file under files/stickers/own.
+ * `version` moves on every change, so the tab draws again.
+ */
+object StickerShelf {
+    var version by mutableIntStateOf(0)
+        private set
+    private val prefs get() = ParleyApp.instance.getSharedPreferences("stickerShelf", android.content.Context.MODE_PRIVATE)
+    private fun list(key: String): List<String> = prefs.getString(key, "")!!.split('\n').filter { it.isNotEmpty() }
+    private fun put(key: String, v: List<String>) { prefs.edit().putString(key, v.joinToString("\n")).apply(); version++ }
+
+    fun recent(): List<String> = list("recent")
+    fun favourites(): List<String> = list("favourites")
+    fun own(): List<String> = list("own").filter { file(it).exists() }
+
+    fun pictureRef(id: String) = "pic:$id"
+    fun pictureIdOf(ref: String): String? = ref.removePrefix("pic:").takeIf { ref.startsWith("pic:") }
+    fun file(id: String) = File(ParleyApp.instance.filesDir, "stickers/own/$id.webp")
+
+    fun noteSent(ref: String) = put("recent", (listOf(ref) + recent().filter { it != ref }).take(24))
+    fun setFavourite(ref: String, on: Boolean) = put("favourites", if (on) listOf(ref) + favourites().filter { it != ref } else favourites().filter { it != ref })
+
+    /** Keeps a picture made here as one of Your stickers; answers its id. */
+    fun addOwn(bytes: ByteArray): String {
+        val id = java.util.UUID.randomUUID().toString().replace("-", "").take(16)
+        val f = file(id)
+        f.parentFile?.mkdirs()
+        f.writeBytes(bytes)
+        put("own", listOf(id) + list("own"))
+        return id
+    }
+
+    fun removeOwn(id: String) {
+        file(id).delete()
+        val ref = pictureRef(id)
+        prefs.edit().putString("own", list("own").filter { it != id }.joinToString("\n"))
+            .putString("recent", recent().filter { it != ref }.joinToString("\n"))
+            .putString("favourites", favourites().filter { it != ref }.joinToString("\n")).apply()
+        version++
+    }
+}
+
+/**
+ * The stickers' pictures (sticker-art.tsx): the still of each, and its sixteen frames side by side (the sheet it plays from),
+ * read at the size it is shown at so a panel of them stays light. Kept a while, by size.
+ */
+object StickerArt {
+    private val sheets = object : LruCache<String, ImageBitmap>(56 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
+    }
+    private val own = object : LruCache<String, ImageBitmap>(12 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
+    }
+
+    fun stillPath(id: String) = "/stickers/still/$id.webp?r=16"
+    fun cachedSheet(id: String, px: Int): ImageBitmap? = sheets.get("$id@$px")
+
+    /** The frames, each about `px` square (never larger than they were drawn). */
+    suspend fun sheet(id: String, px: Int): ImageBitmap? = sheets.get("$id@$px") ?: withContext(Dispatchers.IO) {
+        val bytes = try { ParleyApp.instance.repo.engine.media("/stickers/$id.webp?r=16") } catch (e: Exception) { return@withContext null }
+        decodeScaled(bytes, px)?.also { sheets.put("$id@$px", it) }
+    }
+
+    fun cachedOwn(id: String): ImageBitmap? = own.get(id)
+    suspend fun ownPicture(id: String): ImageBitmap? = own.get(id) ?: withContext(Dispatchers.IO) {
+        val f = StickerShelf.file(id)
+        if (!f.exists()) return@withContext null
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(f.absolutePath, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= 256) sample *= 2
+        BitmapFactory.decodeFile(f.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()?.also { own.put(id, it) }
+    }
+
+    private fun decodeScaled(bytes: ByteArray, px: Int): ImageBitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        val fh = bounds.outHeight.coerceAtLeast(1)
+        val k = (px.toFloat() / fh).coerceAtMost(1f)
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            try {
+                return android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))) { d, info, _ ->
+                    d.setTargetSize((info.size.width * k).roundToInt().coerceAtLeast(1), (info.size.height * k).roundToInt().coerceAtLeast(1))
+                    d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+                }.asImageBitmap()
+            } catch (e: Exception) {
+                // Read whole and scaled below.
+            }
+        }
+        val whole = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+        if (k >= 0.999f) return whole.asImageBitmap()
+        val small = Bitmap.createScaledBitmap(whole, (whole.width * k).roundToInt().coerceAtLeast(1), (whole.height * k).roundToInt().coerceAtLeast(1), true)
+        if (small !== whole) whole.recycle()
+        return small.asImageBitmap()
+    }
+}
+
+/**
+ * One of Parley's stickers as the panel shows it (sticker-art.tsx PackStickerImage): its still at once, then its frames playing
+ * on the panel's one clock (`tick`, read only as it is drawn, so a frame is a draw and nothing more). `tick` null: the still.
+ */
+@Composable
+internal fun StickerArtwork(id: String, tick: State<Int>?, modifier: Modifier) {
+    val repo = ParleyApp.instance.repo
+    val density = LocalDensity.current
+    val px = with(density) { 84.dp.roundToPx() }
+    val still by produceState(repo.cachedPicture(StickerArt.stillPath(id))?.asImageBitmap(), id) { if (value == null) value = repo.picture(StickerArt.stillPath(id), maxSide = 256)?.asImageBitmap() }
+    val sheet by produceState(if (tick != null) StickerArt.cachedSheet(id, px) else null, id, tick != null) {
+        if (tick != null && value == null) { delay(120); value = StickerArt.sheet(id, px) }
+    }
+    Canvas(modifier) {
+        val w = size.width.roundToInt()
+        val h = size.height.roundToInt()
+        val sh = sheet
+        if (sh != null && tick != null) {
+            val fh = sh.height.coerceAtLeast(1)
+            val frames = (sh.width / fh).coerceIn(1, 32)
+            val f = tick.value % frames
+            drawImage(sh, srcOffset = IntOffset(f * fh, 0), srcSize = IntSize(fh, fh), dstSize = IntSize(w, h), filterQuality = FilterQuality.Medium)
+        } else still?.let { drawImage(it, dstSize = IntSize(w, h), filterQuality = FilterQuality.Medium) }
+    }
+}
+
+/** A picture sticker of one's own (sticker-art.tsx OwnSticker). */
+@Composable
+internal fun OwnStickerArtwork(id: String, modifier: Modifier) {
+    val bmp by produceState(StickerArt.cachedOwn(id), id) { if (value == null) value = StickerArt.ownPicture(id) }
+    Canvas(modifier) { bmp?.let { drawImage(it, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Medium) } }
+}
+
+/** The panel's one clock for every sticker playing on it: a frame each 83 ms, as the website steps them. Null under reduced motion. */
+@Composable
+internal fun stickerClock(playing: Boolean = true): State<Int>? {
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current || !playing
+    val tick = produceState(0, still) { if (!still) while (true) { delay(83); value = value + 1 } }
+    return if (still) null else tick
+}
+
+// The section bar's kinds: Recent, Favourites, Your stickers, then each pack and Plus's sets by id.
+private const val RECENT = "recent"
+private const val FAVOURITES = "favourites"
+private const val YOURS = "yours"
+
+/** A sticker as the tab lists it: one of Parley's (id), or a picture of one's own (pic). */
+private class Cell(val ref: String, val pack: String?, val pic: String?)
+
+private fun cellOf(ref: String, own: Set<String>): Cell? {
+    val pid = StickerShelf.pictureIdOf(ref)
+    if (pid != null) return if (pid in own) Cell(ref, null, pid) else null
+    return if (Stickers.of(ref) != null) Cell(ref, ref, null) else null
+}
+
+/**
+ * sticker-panel.tsx StickerPanel: a search over the stickers' names, a bar of the sections to jump between, then one list:
+ * Recent (one row), Favourites, Your stickers (with Create, which makes one from a photo), Parley's four packs, and Plus's sets on
+ * their own ground for an account with Plus. A long press offers Add to favourites, and Delete for one's own. Every sticker plays
+ * while it can be seen. Scrolled down by hand, the search tucks away and the dock grows (onBrowse).
+ */
+@Composable
+fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: () -> Unit, onBrowse: (() -> Unit)? = null, playing: Boolean = true) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val version = StickerShelf.version
+    val own = remember(version) { StickerShelf.own() }
+    val ownSet = remember(own) { own.toSet() }
+    val recent = remember(version) { StickerShelf.recent().mapNotNull { cellOf(it, ownSet) }.distinctBy { it.ref } }
+    val favourites = remember(version) { StickerShelf.favourites().mapNotNull { cellOf(it, ownSet) }.distinctBy { it.ref } }
+    val member = remember { runCatching { repo.engine.single("plusOn") == "true" && org.json.JSONObject(repo.engine.single("plus")).optBoolean("plus") }.getOrDefault(false) }
+    val sections = buildList {
+        if (recent.isNotEmpty()) add(RECENT)
+        if (favourites.isNotEmpty()) add(FAVOURITES)
+        add(YOURS)
+        Stickers.free.forEach { add(it.id) }
+        if (member) Stickers.plusSets.forEach { add(it.id) }
+    }
+    var q by remember { mutableStateOf("") }
+    val needle = q.trim().lowercase()
+    val results = remember(needle) {
+        if (needle.isEmpty()) null
+        else Stickers.free.flatMap { it.stickers }.filter { s -> "${t("media.sticker.name.${s.name}")} ${s.name} ${s.tags}".lowercase().contains(needle) }
+    }
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val tick = stickerClock(playing)
+    // The section the list is on, unless a tap on the bar is still taking it to the one picked.
+    var jumping by remember { mutableStateOf<String?>(null) }
+    val scrolled by remember(sections) { derivedStateOf { sections.getOrElse(list.firstVisibleItemIndex) { sections.last() } } }
+    val active = jumping ?: scrolled
+    val tuck = rememberTuck(onBrowse) { q.isNotEmpty() }
+    TuckColumn(tuck, row = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) }) { foot ->
+        if (results == null) {
+            SectionBar(sections, active, Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 4.dp)) { s ->
+                val at = sections.indexOf(s)
+                if (at < 0) return@SectionBar
+                jumping = s
+                scope.launch {
+                    try { list.animateScrollToItem(at) } finally { delay(60); jumping = null }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+        }
+        val heading = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp)
+        if (results != null) {
+            if (results.isEmpty()) {
+                Box(Modifier.fillMaxWidth().weight(1f).padding(start = 24.dp, end = 24.dp, bottom = foot), contentAlignment = Alignment.Center) {
+                    Txt(t("thread.sticker.noResults", "query" to q.trim()), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium)
+                }
+            } else LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 8.dp, bottom = foot)) {
+                item { Grid(results.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, onPick) } }
+            }
+            return@TuckColumn
+        }
+        LazyColumn(Modifier.fillMaxWidth().weight(1f), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
+            for (s in sections) item(key = s) {
+                Column {
+                    val plusSet = Stickers.plusSets.firstOrNull { it.id == s }
+                    Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (plusSet != null) Icon(Lucide.gem, c.mutedForeground, size = 12.dp, stroke = 2.2f)
+                        Txt(sectionName(s), heading, color = c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                    when {
+                        s == RECENT -> Grid(recent.take(4)) { StickerCell(it, tick, onPick) }
+                        s == FAVOURITES -> Grid(favourites) { StickerCell(it, tick, onPick) }
+                        s == YOURS -> Grid(listOf<Cell?>(null) + own.map { Cell(StickerShelf.pictureRef(it), null, it) }) { cell ->
+                            if (cell == null) CreateTile(onCreate) else StickerCell(cell, tick, onPick)
+                        }
+                        plusSet != null -> Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(plusGround(plusSet.id)).padding(4.dp)) {
+                            Grid(plusSet.stickers.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, { _ -> onPick(StickerPick.Plus(cell.ref)) }, plus = true) }
+                        }
+                        else -> Grid(Stickers.free.first { it.id == s }.stickers.map { Cell(it.id, it.id, null) }) { StickerCell(it, tick, onPick) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun sectionName(s: String): String = when (s) {
+    RECENT -> t("thread.sticker.recent")
+    FAVOURITES -> t("thread.sticker.favourites")
+    YOURS -> t("thread.sticker.yours")
+    else -> Stickers.packs.firstOrNull { it.id == s }?.title ?: ""
+}
+
+/** lib/stickers.ts PLUS_SETS bg: a set's own ground, a soft light at its foot over a three-stop wash. */
+internal fun plusGround(set: String): Brush = when (set) {
+    "bao" -> Brush.linearGradient(0f to Color(0xFFFFE9D6), 0.55f to Color(0xFFFFC9A3), 1f to Color(0xFFF3A273), start = androidx.compose.ui.geometry.Offset(0f, 0f), end = androidx.compose.ui.geometry.Offset(600f, 1300f))
+    "kiko" -> Brush.linearGradient(0f to Color(0xFFE7F2FF), 0.55f to Color(0xFFC9E2F0), 1f to Color(0xFF9FC6C8), start = androidx.compose.ui.geometry.Offset(0f, 0f), end = androidx.compose.ui.geometry.Offset(600f, 1300f))
+    else -> Brush.linearGradient(0f to Color(0xFFEFE4FF), 0.55f to Color(0xFFD9C6FF), 1f to Color(0xFFB9A2F5), start = androidx.compose.ui.geometry.Offset(0f, 0f), end = androidx.compose.ui.geometry.Offset(600f, 1300f))
+}
+
+/** Four across, gap 4 (grid-cols-4 gap-1), the last row kept to the same widths. */
+@Composable
+private fun <T> Grid(items: List<T>, cell: @Composable (T) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        items.chunked(4).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                row.forEach { Box(Modifier.weight(1f).aspectRatio(1f)) { cell(it) } }
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+/** A sticker to tap and send, or hold for its menu (sticker-panel.tsx cellButton). */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun StickerCell(cell: Cell, tick: State<Int>?, onPick: (StickerPick) -> Unit, plus: Boolean = false) {
+    val c = P.colors
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val k = remember { Animatable(1f) }
+    LaunchedEffect(pressed) { k.animateTo(if (pressed) 0.92f else 1f, Motion.press) }
+    val feel = LocalHapticFeedback.current
+    val at = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    var held by remember { mutableStateOf(false) }
+    val name = Stickers.of(cell.ref)?.let { t("media.sticker.name.${it.name}") }
+    Box(
+        Modifier.fillMaxSize()
+            .onGloballyPositioned { at[0] = it }
+            .flightTile()
+            .graphicsLayer { scaleX = k.value; scaleY = k.value }
+            .clip(RoundedCornerShape(18.dp))
+            .background(if (held) c.foreground.copy(alpha = 0.07f) else Color.Transparent)
+            .semantics { contentDescription = if (name != null) t("thread.sticker.sendNamed", "name" to name) else t("thread.sticker.sendPicture") }
+            .combinedClickable(
+                interactionSource = source,
+                indication = null,
+                onLongClick = if (plus) null else ({
+                    feel.performHapticFeedback(HapticFeedbackType.LongPress)
+                    val rect = at[0]?.takeIf { it.isAttached }?.boundsInWindow()
+                    held = true
+                    stickerMenu(cell, rect) { held = false }
+                }),
+            ) {
+                if (cell.pic != null) onPick(StickerPick.Picture(cell.pic)) else onPick(StickerPick.Pack(cell.ref))
+            }
+            .padding(if (plus) 5.dp else 7.dp),
+    ) {
+        if (cell.pic != null) OwnStickerArtwork(cell.pic, Modifier.fillMaxSize()) else StickerArtwork(cell.ref, tick, Modifier.fillMaxSize())
+    }
+}
+
+/** Add to favourites (or take it out), and Delete for one's own. */
+private fun stickerMenu(cell: Cell, at: Rect?, onDone: () -> Unit) {
+    val favourite = cell.ref in StickerShelf.favourites()
+    val items = buildList {
+        add(MenuItem("fav", if (favourite) t("thread.sticker.removeFavourite") else t("thread.sticker.addFavourite"), if (favourite) Lucide.heartOff else Lucide.heart) {
+            StickerShelf.setFavourite(cell.ref, !favourite)
+            Toasts.show(if (favourite) t("thread.sticker.unfavourited") else t("thread.sticker.favourited"))
+            onDone()
+        })
+        if (cell.pic != null) add(MenuItem("delete", t("thread.sticker.delete"), Lucide.trash2, danger = true) {
+            StickerShelf.removeOwn(cell.pic)
+            Toasts.show(t("thread.sticker.deleted"))
+            onDone()
+        })
+    }
+    Menus.show(MenuSpec(items, anchor = at))
+    // The menu's own going is not reported back: the tile's tint lifts a moment after it opens.
+    ParleyApp.instance.repo.scope.launch { delay(1600); onDone() }
+}
+
+/** Your stickers' first tile: a soft square with the picture-and-plus mark and Create under it. */
+@Composable
+private fun CreateTile(onCreate: () -> Unit) {
+    val c = P.colors
+    Column(
+        Modifier.fillMaxSize().padding(3.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.05f))
+            .semantics { contentDescription = t("thread.sticker.createLabel") }
+            .press(scaleTo = 0.92f, onClick = onCreate),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(Lucide.imagePlus, c.foreground.copy(alpha = 0.75f), size = 26.dp, stroke = 1.6f)
+        Spacer(Modifier.height(6.dp))
+        Txt(t("thread.sticker.create"), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 13.sp), color = c.foreground.copy(alpha = 0.75f), weight = FontWeight.Medium, maxLines = 1)
+    }
+}
+
+/**
+ * The bar of sections (sticker-panel.tsx): an icon for Recent, Favourites and Your stickers, each pack's own sticker, Plus's
+ * sets marked with Plus's gem; a soft pill slides under the one the list is on.
+ */
+@Composable
+private fun SectionBar(sections: List<String>, active: String, modifier: Modifier, onJump: (String) -> Unit) {
+    val c = P.colors
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val gap = 2.dp
+        val w = (maxWidth - gap * (sections.size - 1)) / sections.size
+        val at = sections.indexOf(active).coerceAtLeast(0)
+        val slide = remember { Animatable(at.toFloat()) }
+        LaunchedEffect(at) { slide.animateTo(at.toFloat(), Motion.webSpring) }
+        Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)))
+        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            for (s in sections) {
+                val on = s == active
+                Box(
+                    Modifier.width(w).height(32.dp).clip(CircleShape).semantics { contentDescription = sectionName(s) }.press(scaleTo = 0.94f) { onJump(s) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    when (s) {
+                        RECENT -> Icon(Lucide.clock3, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        FAVOURITES -> Icon(Lucide.heart, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        YOURS -> Icon(Lucide.sticker, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        else -> {
+                            val pack = Stickers.packs.firstOrNull { it.id == s }
+                            Box(Modifier.size(22.dp)) {
+                                if (pack != null) app.parley.android.ui.settings.SiteArt(StickerArt.stillPath(pack.icon), Modifier.size(22.dp).graphicsLayer { alpha = if (on) 1f else 0.75f })
+                                if (pack?.plus == true) Box(
+                                    Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 2.dp).size(12.dp).clip(CircleShape).background(c.surface),
+                                    contentAlignment = Alignment.Center,
+                                ) { Icon(Lucide.gem, c.foreground, size = 7.dp, stroke = 2.6f) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

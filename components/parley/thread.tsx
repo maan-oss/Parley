@@ -2324,7 +2324,9 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
     const limit = vh - menuH - 12 - below;
     // Over a held sheet the reaction row has gone, so the message may sit higher.
     const ceiling = top + (focus.held ? 0 : BAR_H) + 8;
-    if (r.bottom > limit) shift = limit - r.bottom;
+    // Over a held sheet (More reactions, Delete message?) the message sits right on its top, wherever it was in the chat; else
+    // it moves only as far as the card under it needs.
+    if (r.bottom > limit || focus.held) shift = limit - r.bottom;
     if (r.top + shift < ceiling) shift = ceiling - r.top;
   }
   // The row lines up with the bubble's outer edge: the right for your messages in English, the left in Arabic.
@@ -2421,8 +2423,9 @@ function FocusLayer({
     },
   };
   // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
-  // Under a held sheet (Delete message?) the message glides down to sit just above it, or back to its own place if that is
-  // clear of the sheet, rather than float mid-chat over other messages where the taller menu had put it.
+  // Under a held sheet (More reactions, Delete message?) the message glides to sit right on top of it, rather than float
+  // mid-chat over other messages where the taller menu had put it. One too tall for the room shows its start, cut off above
+  // the sheet, so the sheet's own words are never under it.
   // On a phone the menu is a card hung just under the lifted message (ui.tsx, the "pull" card): a row of quick actions, 44px
   // a row under it, a slim band between groups. The message rises far enough for the card to fit under it.
   const strip = items.filter((i) => i.strip);
