@@ -65,6 +65,7 @@ import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -132,6 +133,7 @@ object Menus {
         }
         this.spec = spec
         leaving = false
+        held = false
         shownSeq = ++seq
     }
 
@@ -139,16 +141,29 @@ object Menus {
         if (spec != null) leaving = true
     }
 
+    /**
+     * thread.tsx `held`: a drawer chosen from a held message (More reactions) comes up under the same lifted message. The
+     * reactions and the card go, the message glides to sit just above the drawer, and it settles back as the drawer closes.
+     */
+    var held by mutableStateOf(false)
+        private set
+
+    fun hold() {
+        if (spec?.lift != null && !leaving) held = true
+    }
+
     /** Takes the menu away at once (a fresh start). */
     fun clear() {
         spec = null
         leaving = false
+        held = false
     }
 
     internal fun gone(at: Int) {
         if (at == shownSeq && leaving) {
             spec = null
             leaving = false
+            held = false
         }
     }
 
@@ -164,7 +179,8 @@ object Menus {
     fun Host() {
         val spec = spec ?: return
         val at = shownSeq
-        BackHandler { close() }
+        // Over a drawer it was held for, Back is the drawer's.
+        BackHandler(enabled = !held) { close() }
         when {
             spec.lift != null -> Lifted(spec, at)
             spec.preview != null -> Context(spec, at)
@@ -181,7 +197,8 @@ object Menus {
                 .fillMaxSize()
                 .graphicsLayer { this.alpha = alpha() }
                 .background(color)
-                .pointerInput(Unit) { detectTapGestures { close() } },
+                // Held over a drawer, taps go through to the drawer under it.
+                .then(if (held) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } }),
         )
     }
 
@@ -338,6 +355,21 @@ object Menus {
             }
             gone(at)
         }
+        // Held for a drawer: the reactions and the card go and the frost's tint with them (the drawer dims the screen), and
+        // once that drawer has come and gone again, the message settles back down.
+        val toSheet = remember { Animatable(0f) }
+        LaunchedEffect(held) {
+            if (!held) return@LaunchedEffect
+            coroutineScope {
+                launch { fade.animateTo(0f, tween(140, easing = ease)) }
+                launch { pop.animateTo(0.6f, tween(200, easing = ease)) }
+                launch { shade.animateTo(0f, tween(220, easing = ease)) }
+                launch { toSheet.animateTo(1f, Motion.springOf(0.42f, 0f)) }
+                androidx.compose.runtime.snapshotFlow { Sheets.open }.first { it }
+                androidx.compose.runtime.snapshotFlow { Sheets.open }.first { !it }
+                close()
+            }
+        }
         val status = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toFloat()
         val nav = navBar()
         Box(Modifier.fillMaxSize()) {
@@ -353,6 +385,16 @@ object Menus {
                 var shift = 0f
                 if (r.bottom > limit) shift = limit - r.bottom
                 if (r.top + shift < ceiling) shift = ceiling - r.top
+                // Over a drawer it was held for: just above the drawer's top, or its own place when that is clear of it;
+                // never above the header.
+                val sheetTop = Sheets.restTop
+                if (toSheet.value > 0f && !sheetTop.isNaN()) {
+                    var over = 0f
+                    val foot = r.bottom + lift.below + 12.dp.toPx()
+                    if (foot > sheetTop) over = sheetTop - foot
+                    if (r.top + over < top + 8.dp.toPx()) over = top + 8.dp.toPx() - r.top
+                    shift += (over - shift) * toSheet.value
+                }
                 val room = maxOf(64.dp.toPx(), vh - menuH - 12.dp.toPx() - lift.below - (r.top + shift))
                 val tall = r.height > room
                 val barW = 304.dp.toPx()
@@ -377,7 +419,7 @@ object Menus {
                         },
                 ) { lift.copy() }
                 // The reactions row rides up with the message from over where it starts, and sinks back into it.
-                lift.reactions?.let { bar ->
+                lift.reactions?.takeIf { !held || fade.value > 0.02f }?.let { bar ->
                     Box(
                         Modifier
                             .offset { IntOffset(left.toInt(), (barTop - shift * (1f - up.value)).toInt()) }
@@ -390,7 +432,7 @@ object Menus {
                             },
                     ) { bar() }
                 }
-                Column(
+                if (!held || fade.value > 0.02f) Column(
                     Modifier
                         .offset { IntOffset(cardX.toInt(), cardY.toInt()) }
                         .width(CARD_W.dp)

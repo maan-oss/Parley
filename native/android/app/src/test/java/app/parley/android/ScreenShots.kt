@@ -605,6 +605,16 @@ class ScreenShots {
         compose.mainClock.autoAdvance = false
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         shot("102-plus")
+        // The deck deals itself all the way to each next card: midway through a deal, then landed, three deals on.
+        repeat(3) { round ->
+            repeat(80) { compose.mainClock.advanceTimeBy(50) }
+            if (round == 2) {
+                repeat(5) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+                shot("102b-plus-dealing")
+            }
+        }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        shot("102c-plus-dealt")
     }
 
     @Test
@@ -644,6 +654,49 @@ class ScreenShots {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Harbour Kitchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1500)
         shot("108-plus-chat")
+    }
+
+    @Test
+    fun holdAndRingtones() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
+        runBlocking { app.parley.android.ui.settings.RING_COVERS.keys.forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
+        // The chat in a colour of its own and the soft bubbles: the held copy must wear both.
+        repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("bubbleDefault", "soft@#f28c28")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        // Two ringtones picked one after the other (the second used to crash the app).
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("ringtones") }
+        compose.mainClock.advanceTimeBy(1500)
+        val covers = androidx.compose.ui.test.SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.RadioButton)
+        for (i in listOf(1, 3, 6, 2)) {
+            compose.onAllNodes(covers)[i].performClick()
+            repeat(10) { compose.mainClock.advanceTimeBy(40) }
+        }
+        compose.mainClock.advanceTimeBy(600)
+        shot("150-ringtones-picked")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(400)
+        // Held, then More reactions: the message stays up, just above the emoji sheet.
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        compose.mainClock.autoAdvance = false
+        repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("151-held")
+        compose.onAllNodesWithContentDescription("More reactions").onFirst().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("152-held-over-sheet")
+        // The sheet's own close, tapped through the held layer over it.
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("153-held-settled")
+        compose.mainClock.autoAdvance = true
     }
 
     @Test

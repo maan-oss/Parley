@@ -381,7 +381,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // The Plus bubble style (soft, glass, pill, sticker, pop): its finish on the sent colour, and its shape on every bubble.
     val bubbleStyle = bubbleShapeOf(bubbleChoice)
     val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { bubbleStyled(Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue), bubbleStyle) }
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides themed, LocalBubbleStyle provides bubbleStyle) {
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed), LocalBubbleStyle provides bubbleStyle) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
         Wallpapers.Layer(wallId)
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
@@ -412,7 +412,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
                         reactions = if (listMode || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
                             val live = latest.value[m.id] ?: m
-                            ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji, onMore = { app.parley.android.ui.components.Menus.close(); reactSheet(m.id) }) { e ->
+                            // More: the message stays lifted, now just above the emoji sheet, so it's clear what the reaction is for.
+                            ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji, onMore = { app.parley.android.ui.components.Menus.hold(); reactSheet(m.id) }) { e ->
                                 val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
                                 repo.react(m.id, if (mineNow == e) "" else e)
                                 scope.launch { delay(160); app.parley.android.ui.components.Menus.close() }
@@ -420,7 +421,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         }),
                         copy = {
                             val live = latest.value[m.id] ?: m
-                            MessageColumn(live, item.run, group, bubbleMax, pins.any { it.id == m.id }, quoteHue, quoted, {}, {}, {}, {}, Modifier, item.time)
+                            // The copy is drawn over the whole app, outside the chat: it wears the chat's own colours and bubble
+                            // style, so the held message looks exactly as it does in the chat.
+                            androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides themed, LocalBubbleStyle provides bubbleStyle) {
+                                MessageColumn(live, item.run, group, bubbleMax, pins.any { it.id == m.id }, quoteHue, quoted, {}, {}, {}, {}, Modifier, item.time)
+                            }
                         },
                     ),
                 ),
@@ -432,7 +437,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
         val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && !searching
-        val headH = status + if (portrait) 146.dp else 63.dp
+        val headH = status + if (portrait) 154.dp else 63.dp
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
         Box(Modifier.fillMaxSize().imePadding()) {
             androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "") {
@@ -1305,8 +1310,10 @@ private fun Modifier.portraitFade(head: androidx.compose.ui.unit.Dp): Modifier =
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
-        val end = head.toPx() + 2.dp.toPx()
-        val start = (head.toPx() - 44.dp.toPx()).coerceAtLeast(0f)
+        // Clear down to the foot of the name tile (18 above `head`), so nothing of a card or a day label shows
+        // round the picture or the tile; the messages come in over a short way just under it.
+        val end = head.toPx() + 4.dp.toPx()
+        val start = (head.toPx() - 18.dp.toPx()).coerceAtLeast(0f)
         drawRect(
             androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, (start / size.height) to Color.Transparent, (end / size.height) to Color.Black, 1f to Color.Black),
             blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,

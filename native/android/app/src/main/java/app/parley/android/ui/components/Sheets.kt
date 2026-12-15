@@ -97,6 +97,10 @@ object Sheets {
 
     val open: Boolean get() = stack.any { !it.leaving }
 
+    /** Where the top drawer's top edge rests, in px from the window's top (NaN with none up): a held message sits just above it. */
+    var restTop by mutableStateOf(Float.NaN)
+        internal set
+
     /** Drops every drawer at once, with no way out drawn (a fresh start: signing out, a new window). */
     fun clear() = stack.clear()
 
@@ -153,7 +157,7 @@ object Sheets {
                 Modifier
                     .fillMaxWidth()
                     .heightIn(max = maxH)
-                    .onSizeChanged { tall = it.height }
+                    .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
                     .graphicsLayer { translationY = rise.value * drop() + pull.value }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     .background(if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))

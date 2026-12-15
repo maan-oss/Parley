@@ -4935,6 +4935,13 @@ main[data-screens] > [data-screen-covered] {
   .earlier-hop, .earlier-hop > span { animation: none; opacity: 1; }
 }
 
+/* The A to Z rail's bubble (new-chat.tsx LetterIndex): a new letter comes in from the way the finger is going. */
+@keyframes letter-swap {
+  from { opacity: 0; transform: translateY(var(--from, 12px)); }
+}
+.letter-swap { animation: letter-swap 160ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .letter-swap { animation: none; } }
+
 /* Sign in opened straight (auth-screen.tsx, `entering`): the mark settles from just above, then the name, the fields and the
    way to make an account rise in after it, a beat apart. */
 @keyframes auth-mark-in {

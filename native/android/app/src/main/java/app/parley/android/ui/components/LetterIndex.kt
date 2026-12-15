@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -60,15 +64,11 @@ fun landingLetter(letter: String, letters: List<String>, filed: Set<String>): St
     return (letters.drop(from) + letters.take(from).reversed()).firstOrNull { it in filed }
 }
 
-private const val BOW_REST = 46f
-private const val BOW_PULL = 64f
-
 /**
- * new-chat.tsx LetterIndex: the letters down the list's edge, held and pulled as Niagara's are. A touch on one, or a slide
- * along them, jumps the list to that letter, with a tick for each new one. Held, the column bends out from the edge in one long,
- * smooth curve towards the finger, so nothing is left under the thumb: the letter under it comes out in a round bubble at the
- * top of the curve, and the letters either side of it make room for the bubble and run back along the curve to the edge.
- * Pulling the finger in from the edge pulls the curve further out, up to a point. Let go, it eases back into the edge.
+ * new-chat.tsx LetterIndex: the letters down the list's edge. A touch on one, or a slide along them, jumps the list to that
+ * letter, with a tick for each new one. Held, the column stays where it is, straight and readable: a soft backing comes in
+ * under it, the letters round the finger swell a little in place (the one under it most), and the letter under the finger
+ * stands out big in a round glass bubble just clear of the thumb, gliding up and down with it. Let go, it all eases back.
  *
  * Placed in a Box over the list (it aligns itself to the end, in the middle).
  */
@@ -83,47 +83,48 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     val slot = with(density) { 15.dp.toPx() }
     var held by remember { mutableStateOf(false) }
     var target by remember { mutableFloatStateOf(0f) }
-    var reach by remember { mutableFloatStateOf(0f) }
     var shown by remember { mutableIntStateOf(0) }
     val pos = remember { Animatable(0f) }
-    LaunchedEffect(target) { pos.animateTo(target, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 900f)) }
-    val amount by animateFloatAsState(if (held) 1f else 0f, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = if (held) 520f else 240f), label = "bow")
-    val pull by animateFloatAsState(reach, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 500f), label = "pull")
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(target) { pos.animateTo(target, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 1100f)) }
+    val amount by animateFloatAsState(if (held) 1f else 0f, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = if (held) 700f else 320f), label = "held")
     var columnTop by remember { mutableFloatStateOf(0f) }
-
-    val bowPx = with(density) { ((BOW_REST + BOW_PULL * pull) * amount).dp.toPx() }
     val p = pos.value
-    val at = floor(p).toInt().coerceIn(0, (n - 1).coerceAtLeast(0))
-    // Each letter's place along the curve: out from the edge on a wide bell round the finger, and, close to it, apart from its
-    // neighbours, so the bubble has room and no two letters touch.
-    val curve = FloatArray(n) { i -> val d = p - (i + 0.5f); exp(-(d * d) / 18f) }
-    val room = FloatArray(n) { i -> val d = p - (i + 0.5f); 1.6f * slot * exp(-(d * d) / 2.2f) * amount }
-    var before = 0f
-    for (i in 0 until n) before += room[i] * (p - i).coerceIn(0f, 1f)
 
-    // The bubble with the letter under the finger, at the top of the curve.
+    // The bubble with the letter under the finger, just clear of the column, at the finger's height.
     Box(
-        Modifier.align(Alignment.TopEnd).padding(end = 4.dp)
+        Modifier.align(Alignment.TopEnd).padding(end = 34.dp)
             .graphicsLayer {
-                val k = 0.6f + 0.4f * amount
-                translationX = out * (bowPx - 13.dp.toPx())
-                translationY = columnTop + p * slot - 24.dp.toPx()
+                val k = 0.5f + 0.5f * amount
+                translationX = out * 10.dp.toPx() * amount
+                translationY = columnTop + p * slot - 26.dp.toPx()
                 scaleX = k; scaleY = k
-                alpha = (amount * 1.4f).coerceAtMost(1f)
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (rtl) 0f else 1f, 0.5f)
+                alpha = (amount * 1.3f).coerceAtMost(1f)
             }
-            .size(48.dp)
-            .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 30.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f), spread = (-12).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
-            .background(c.card.copy(alpha = 0.94f), CircleShape),
+            .size(52.dp)
+            .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.4f), spread = (-12).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
+            .background(c.card, CircleShape),
         contentAlignment = Alignment.Center,
-    ) { Txt(letters.getOrElse(shown) { "" }, P.type.title.copy(fontSize = 22.sp, lineHeight = 26.sp), weight = FontWeight.SemiBold) }
+    ) {
+        // A new letter comes in from the side the finger is going, the last one goes out the other way.
+        androidx.compose.animation.AnimatedContent(
+            shown,
+            transitionSpec = {
+                val down = targetState > initialState
+                (androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(160)) { h -> if (down) h / 2 else -h / 2 } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(120))) togetherWith
+                    (androidx.compose.animation.slideOutVertically(androidx.compose.animation.core.tween(160)) { h -> if (down) -h / 2 else h / 2 } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100)))
+            },
+            label = "letter",
+        ) { i -> Txt(letters.getOrElse(i) { "" }, P.type.title.copy(fontSize = 24.sp, lineHeight = 28.sp), weight = FontWeight.SemiBold) }
+    }
 
     Box(
         Modifier.align(Alignment.CenterEnd).padding(end = 4.dp)
             .onGloballyPositioned { columnTop = it.positionInParent().y + with(density) { 6.dp.toPx() } }
             .pointerInput(letters) {
-                fun follow(x: Float, y: Float, startX: Float) {
+                fun follow(y: Float) {
                     target = ((y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
-                    reach = ((out * (x - startX)) / BOW_PULL.dp.toPx()).coerceIn(0f, 1f)
                     val i = floor(target).toInt()
                     if (i != shown || !held) {
                         if (i != shown) view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
@@ -134,38 +135,41 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     down.consume()
-                    val startX = down.position.x
-                    follow(down.position.x, down.position.y, startX)
+                    // From rest the bubble starts at the finger rather than running down to it from wherever it last was.
+                    if (amount < 0.05f) {
+                        val start = ((down.position.y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
+                        target = start
+                        scope.launch { pos.snapTo(start) }
+                    }
+                    follow(down.position.y)
                     held = true
                     while (true) {
                         val e = awaitPointerEvent()
                         val ch = e.changes.firstOrNull { it.id == down.id } ?: break
                         if (!ch.pressed) break
                         ch.consume()
-                        follow(ch.position.x, ch.position.y, startX)
+                        follow(ch.position.y)
                     }
                     held = false
-                    reach = 0f
                 }
             },
     ) {
         // The column's own backing comes in under the letters while a finger has them.
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = (amount * 1.5f).coerceAtMost(1f) }.background(c.background.copy(alpha = 0.62f), RoundedCornerShape(50)))
+        Box(Modifier.matchParentSize().graphicsLayer { alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
         Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
-            var above = 0f
             letters.forEachIndexed { i, l ->
-                val dy = above + room[i] / 2f - before
-                above += room[i]
                 Txt(
                     l,
                     P.type.caption.copy(fontSize = 11.sp, lineHeight = 15.sp),
                     color = if (l in have) c.freshInk else c.mutedForeground.copy(alpha = 0.55f),
                     weight = FontWeight.SemiBold,
                     align = TextAlign.Center,
-                    modifier = Modifier.width(14.dp).graphicsLayer {
-                        translationX = out * bowPx * curve[i]
-                        translationY = dy
-                        alpha = if (i == at) 1f - (amount * 1.6f).coerceAtMost(1f) else 1f
+                    modifier = Modifier.width(14.dp).height(15.dp).graphicsLayer {
+                        // A gentle swell round the finger: the letter under it largest, its neighbours a little, nothing moves.
+                        val d = p - (i + 0.5f)
+                        val k = 1f + 0.42f * exp(-(d * d) / 1.6f) * amount
+                        scaleX = k; scaleY = k
+                        translationX = out * 3.dp.toPx() * exp(-(d * d) / 2.4f) * amount
                     },
                 )
             }

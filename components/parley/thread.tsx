@@ -129,9 +129,10 @@ function scrollBy(el: HTMLElement, dy: number) {
 }
 const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // The Plus "Portrait" header (portrait-head.tsx) has no bar behind it: the messages fade out as they go up under it instead,
-// so the picture and the name stand on the wallpaper alone.
+// so the picture and the name stand on the wallpaper alone. Nothing shows round the picture or the name's tile (the header
+// ends 8px under the tile): the messages come in over a short way just under it, solid where they rest at the top.
 const PORTRAIT_FADE =
-  "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) - 44px), #000 calc(var(--head-h, 64px) + 2px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+  "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) - 8px), #000 calc(var(--head-h, 64px) + 6px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // While the chat is searched, the field and its kinds float under the header with no band behind them: the messages fade
 // out as they go up under them too, so the field and the pills stand on the wallpaper alone.
 const SEARCH_FADE =

@@ -164,61 +164,87 @@ fun bubbleStyled(p: app.parley.android.ui.theme.Palette, style: String): app.par
     }
 }
 
+/** What a bubble looks like in a style (globals.css [data-chat-bubble]): its roundness, fill, edge and the shadow under it. */
+private class BubbleLook(val radius: Dp, val corner: Dp, val fill: Color, val ring: Color, val ringW: Dp, val blur: Dp, val dx: Dp, val dy: Dp, val shadow: Color)
+
+private fun lookOf(style: String, mine: Boolean, tail: Boolean, c: app.parley.android.ui.theme.Palette, field: Boolean): BubbleLook {
+    val dark = c.dark
+    val out = c.bubbleOut
+    val fill = if (mine) c.bubbleOut else c.bubbleIn
+    val ink = if (dark) Color(0xCCF2EDE3) else c.foreground
+    val none = Color.Transparent
+    val (radius, cornerR) = when (style) { "soft" -> 22.dp to 10.dp; "glass" -> 20.dp to 6.dp; "pill" -> 24.dp to 24.dp; "sticker" -> 16.dp to 4.dp; else -> 22.dp to 6.dp }
+    val corner = if (tail) cornerR else radius
+    return when (style) {
+        "soft" -> if (mine) BubbleLook(radius, corner, fill, none, 0.dp, 14.dp, 0.dp, 3.dp, out.copy(alpha = if (dark) 0.18f else 0.26f))
+        else BubbleLook(radius, corner, fill, none, 0.dp, 12.dp, 0.dp, 2.dp, if (dark) Color.Black.copy(alpha = 0.32f) else Color(0x1A3C3850))
+        "glass" -> if (mine) BubbleLook(radius, corner, fill, Color.White.copy(alpha = if (dark) 0.1f else 0.16f), 1.dp, 18.dp, 0.dp, 6.dp, if (dark) Color.Black.copy(alpha = 0.28f) else out.copy(alpha = 0.3f))
+        else BubbleLook(radius, corner, fill, if (dark) Color(0x1FFFF8EB) else Color.White.copy(alpha = 0.75f), 1.dp, 18.dp, 0.dp, 6.dp, if (dark) Color.Black.copy(alpha = 0.22f) else Color(0x141F1D1A))
+        "pill" -> if (mine) BubbleLook(radius, corner, fill, none, 0.dp, 12.dp, 0.dp, 4.dp, if (dark) Color.Black.copy(alpha = 0.32f) else out.copy(alpha = 0.34f))
+        else BubbleLook(radius, corner, fill, if (dark) Color(0x0FFFF8EB) else Color(0x0F1F1D1A), 1.dp, if (dark) 8.dp else 6.dp, 0.dp, 2.dp, if (dark) Color.Black.copy(alpha = 0.3f) else Color(0x0F1F1D1A))
+        "sticker" -> BubbleLook(radius, corner, fill, ink, 1.5.dp, 0.dp, 2.dp, 2.dp, ink)
+        "pop" -> BubbleLook(radius, corner, fill, none, 0.dp, 0.dp, 0.dp, 3.dp, if (mine) mixIn(Color.Black, out.copy(alpha = 1f), if (dark) 0.55f else 0.62f) else if (dark) Color(0xFF0B0A09) else Color(0xFFE2DDD3))
+        // Plain (messages.tsx Bubble): received white with a fine ring and a hairline shadow; sent ink with a soft shadow.
+        else -> {
+            val drop = when {
+                field -> none
+                mine && dark -> Color.Black.copy(alpha = 0.3f)
+                mine -> Color(0x381F1D1A)
+                dark -> none
+                else -> Color(0x0F1F1D1A)
+            }
+            val ring = if (mine || field) none else if (dark) Color(0x0DFFF8EB) else Color(0x121F1D1A)
+            BubbleLook(radius, corner, fill, ring, 1.dp, 2.dp, 0.dp, 1.dp, drop)
+        }
+    }
+}
+
+/**
+ * The bubble in the chat's style. Every part of it eases when the style changes (globals.css data-bubble-morph): its corners,
+ * its fill, its edge and its shadow move to the new style's together, so one style turns into the next rather than swapping.
+ */
 @Composable
 fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     val style = LocalBubbleStyle.current
-    if (style != "plain") return StyledFace(style, mine, tail, modifier, content)
     val c = P.colors
-    val big = 22.dp
-    val corner = if (tail) 6.dp else big
-    val shape = if (mine) RoundedCornerShape(topStart = big, topEnd = corner, bottomEnd = big, bottomStart = big)
-    else RoundedCornerShape(topStart = corner, topEnd = big, bottomEnd = big, bottomStart = big)
-    val drop = when {
-        mine && c.dark -> Color.Black.copy(alpha = 0.3f)
-        mine -> Color(0x381F1D1A)
-        c.dark -> Color.Transparent
-        else -> Color(0x0F1F1D1A)
-    }
     val field = LocalFlightField.current
-    val ring = if (mine || field) Color.Transparent else if (c.dark) Color(0x0DFFF8EB) else Color(0x121F1D1A)
+    val look = lookOf(style, mine, tail, c, field)
+    val ease = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+    val dps = androidx.compose.animation.core.tween<Dp>(550, easing = ease)
+    val cols = androidx.compose.animation.core.tween<Color>(550)
+    val radius by androidx.compose.animation.core.animateDpAsState(look.radius, dps, label = "r")
+    val corner by androidx.compose.animation.core.animateDpAsState(look.corner, dps, label = "k")
+    val ring by androidx.compose.animation.animateColorAsState(look.ring, cols, label = "ring")
+    val ringW by androidx.compose.animation.core.animateDpAsState(look.ringW, dps, label = "rw")
+    val blur by androidx.compose.animation.core.animateDpAsState(look.blur, dps, label = "b")
+    val dx by androidx.compose.animation.core.animateDpAsState(look.dx, dps, label = "dx")
+    val dy by androidx.compose.animation.core.animateDpAsState(look.dy, dps, label = "dy")
+    val shade by androidx.compose.animation.animateColorAsState(look.shadow, cols, label = "s")
+    val shape = if (mine) RoundedCornerShape(topStart = radius, topEnd = corner, bottomEnd = radius, bottomStart = radius)
+    else RoundedCornerShape(topStart = corner, topEnd = radius, bottomEnd = radius, bottomStart = radius)
     Column(
         modifier
-            .then(if (drop.alpha > 0f && !field) Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = drop, offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp))) else Modifier)
+            .then(if (shade.alpha > 0.004f && !field) Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = blur.coerceAtLeast(0.dp), color = shade, offset = androidx.compose.ui.unit.DpOffset(dx, dy))) else Modifier)
             .clip(shape)
-            .background(if (mine) c.bubbleOut else c.bubbleIn)
-            .then(if (ring.alpha > 0f) Modifier.border(1.dp, ring, shape) else Modifier),
+            .background(look.fill)
+            .then(if (ring.alpha > 0.004f && ringW > 0.05.dp) Modifier.border(ringW, ring, shape) else Modifier),
         content = content,
     )
 }
 
-/** A Plus style's bubble: its own roundness, and its shadow, outline or raised edge (globals.css, Parley Plus bubble styles). */
+/**
+ * The bubble colours of a palette, eased from the last ones: a style or a colour picked for the bubbles changes the sent
+ * colour, its words and the received bubbles, and they move over in step with the bubbles' shapes.
+ */
 @Composable
-private fun StyledFace(style: String, mine: Boolean, tail: Boolean, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    val c = P.colors
-    val dark = c.dark
-    val (radius, cornerR) = when (style) { "soft" -> 22.dp to 10.dp; "glass" -> 20.dp to 6.dp; "pill" -> 24.dp to 24.dp; "sticker" -> 16.dp to 4.dp; else -> 22.dp to 6.dp }
-    val corner = if (tail) cornerR else radius
-    val shape = if (mine) RoundedCornerShape(topStart = radius, topEnd = corner, bottomEnd = radius, bottomStart = radius)
-    else RoundedCornerShape(topStart = corner, topEnd = radius, bottomEnd = radius, bottomStart = radius)
-    val out = c.bubbleOut
-    fun shadow(blur: androidx.compose.ui.unit.Dp, y: androidx.compose.ui.unit.Dp, color: Color, x: androidx.compose.ui.unit.Dp = 0.dp) =
-        Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = blur, color = color, offset = androidx.compose.ui.unit.DpOffset(x, y)))
-    val ink = if (dark) Color(0xCCF2EDE3) else c.foreground
-    val (lift, ring) = when (style) {
-        "soft" -> (if (mine) shadow(14.dp, 3.dp, out.copy(alpha = if (dark) 0.18f else 0.26f)) else shadow(12.dp, 2.dp, if (dark) Color.Black.copy(alpha = 0.32f) else Color(0x1A3C3850))) to null
-        "glass" -> (if (mine) shadow(18.dp, 6.dp, if (dark) Color.Black.copy(alpha = 0.28f) else out.copy(alpha = 0.3f)) else shadow(18.dp, 6.dp, if (dark) Color.Black.copy(alpha = 0.22f) else Color(0x141F1D1A))) to
-            (if (mine) Color.White.copy(alpha = if (dark) 0.1f else 0.16f) else if (dark) Color(0x1FFFF8EB) else Color.White.copy(alpha = 0.75f))
-        "pill" -> (if (mine) shadow(12.dp, 4.dp, if (dark) Color.Black.copy(alpha = 0.32f) else out.copy(alpha = 0.34f)) else shadow(if (dark) 8.dp else 6.dp, 2.dp, if (dark) Color.Black.copy(alpha = 0.3f) else Color(0x0F1F1D1A))) to
-            (if (mine) null else if (dark) Color(0x0FFFF8EB) else Color(0x0F1F1D1A))
-        "sticker" -> shadow(0.dp, 2.dp, ink, 2.dp) to ink
-        "pop" -> shadow(0.dp, 3.dp, if (mine) mixIn(Color.Black, out.copy(alpha = 1f), if (dark) 0.55f else 0.62f) else if (dark) Color(0xFF0B0A09) else Color(0xFFE2DDD3)) to null
-        else -> Modifier to null
-    }
-    Column(
-        modifier.then(lift).clip(shape).background(if (mine) c.bubbleOut else c.bubbleIn)
-            .then(if (ring != null) Modifier.border(if (style == "sticker") 1.5.dp else 1.dp, ring, shape) else Modifier),
-        content = content,
-    )
+fun easedBubbles(p: app.parley.android.ui.theme.Palette): app.parley.android.ui.theme.Palette {
+    val spec = androidx.compose.animation.core.tween<Color>(550)
+    val out by androidx.compose.animation.animateColorAsState(p.bubbleOut, spec, label = "out")
+    val outText by androidx.compose.animation.animateColorAsState(p.bubbleOutText, spec, label = "outText")
+    val inn by androidx.compose.animation.animateColorAsState(p.bubbleIn, spec, label = "in")
+    val read by androidx.compose.animation.animateColorAsState(p.readOnOut, spec, label = "read")
+    return if (out == p.bubbleOut && outText == p.bubbleOutText && inn == p.bubbleIn && read == p.readOnOut) p
+    else p.copy(bubbleOut = out, bubbleOutText = outText, bubbleIn = inn, readOnOut = read)
 }
 
 @Composable

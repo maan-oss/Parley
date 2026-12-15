@@ -79,6 +79,7 @@ import app.parley.android.ui.thread.PLUS_BUBBLES
 import app.parley.android.ui.thread.Wallpapers
 import app.parley.android.ui.thread.bubbleShapeOf
 import app.parley.android.ui.thread.bubbleStyled
+import app.parley.android.ui.thread.easedBubbles
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -381,23 +382,11 @@ object PlusDrawers {
         val wallDefault = settings.optString("wallpaperDefault")
         val wall = if (wallDefault.startsWith("plus-")) wallDefault else "plus-dawn"
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            // The chat in the style chosen, as it will look.
-            // One style eases into the next: the new bubbles grow out of the old ones as those dissolve (the website's
-            // deck-bubble morph of corners, colour and shadow).
+            // The chat in the style chosen, as it will look. One style eases into the next: corners, colours and shadows move
+            // together (BubbleFace, easedBubbles).
             Box(Modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(26.dp))) {
                 Wallpapers.Layer(wall)
-                androidx.compose.animation.AnimatedContent(
-                    shape to colour,
-                    transitionSpec = {
-                        (androidx.compose.animation.fadeIn(tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) + androidx.compose.animation.scaleIn(spring(dampingRatio = 0.8f, stiffness = 300f), initialScale = 0.94f)) togetherWith
-                            (androidx.compose.animation.fadeOut(tween(300)) + androidx.compose.animation.scaleOut(tween(360), targetScale = 1.03f))
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center,
-                    label = "bubbleMorph",
-                ) { (s2, c2) ->
-                    StyledChat(s2, c2, big = true, Modifier.padding(horizontal = 16.dp))
-                }
+                StyledChat(shape, colour, big = true, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
             }
             PLUS_BUBBLES.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -429,7 +418,7 @@ object PlusDrawers {
 
     /** BubbleChat: one bubble each way, in a style, as a chat draws them. */
     @Composable
-    private fun StyledChat(style: String, colour: String?, big: Boolean, modifier: Modifier) {
+    internal fun StyledChat(style: String, colour: String?, big: Boolean, modifier: Modifier) {
         val base = P.colors
         val palette = remember(base, style, colour) {
             val coloured = if (colour != null && colour.matches(Regex("#[0-9a-fA-F]{6}"))) {
@@ -438,15 +427,25 @@ object PlusDrawers {
             } else base
             bubbleStyled(coloured, style)
         }
-        CompositionLocalProvider(LocalPalette provides palette, LocalBubbleStyle provides style) {
+        // Big ones ease from style to style (the small swatches are each one style and never change).
+        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette) else palette, LocalBubbleStyle provides style) {
             val c = P.colors
             Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 5.dp)) {
                 if (big) {
-                    BubbleFace(false, true, Modifier.align(Alignment.Start).widthIn(max = 240.dp)) {
-                        Txt(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim() + "   " + Fmt.clock(nineFortyOne()), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.foreground, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                    // plus-deck.tsx BubbleChat: the words, and the time at the end of their last line.
+                    val words = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
+                    val small = P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 16.sp)
+                    BubbleFace(false, true, Modifier.align(Alignment.Start).widthIn(max = 260.dp)) {
+                        Row(Modifier.padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 7.dp), verticalAlignment = Alignment.Bottom) {
+                            Txt(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), words, color = c.foreground, modifier = Modifier.weight(1f, fill = false))
+                            Txt(Fmt.clock(nineFortyOne()), small, color = c.mutedForeground, modifier = Modifier.padding(start = 8.dp))
+                        }
                     }
-                    BubbleFace(true, true, Modifier.align(Alignment.End).widthIn(max = 240.dp)) {
-                        Txt(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim() + "   " + Fmt.clock(nineFortyOne() + 60_000), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.bubbleOutText, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
+                    BubbleFace(true, true, Modifier.align(Alignment.End).widthIn(max = 260.dp)) {
+                        Row(Modifier.padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 7.dp), verticalAlignment = Alignment.Bottom) {
+                            Txt(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), words, color = c.bubbleOutText, modifier = Modifier.weight(1f, fill = false))
+                            Txt(Fmt.clock(nineFortyOne() + 60_000), small, color = c.bubbleOutText.copy(alpha = 0.65f), modifier = Modifier.padding(start = 8.dp))
+                        }
                     }
                 } else {
                     BubbleFace(false, true, Modifier.align(Alignment.Start).fillMaxWidth(0.54f)) { Spacer(Modifier.height(15.dp)) }

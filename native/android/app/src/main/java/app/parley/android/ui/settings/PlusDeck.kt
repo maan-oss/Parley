@@ -117,10 +117,24 @@ internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
     val n = keys.size
     val pager = rememberPagerState { n }
     var touched by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(pager.currentPage, touched) {
+    // It deals itself: one loop for as long as the deck is on screen. Keyed on the page, the wait restarted when the page
+    // number changed half way through a deal and cancelled the deal there, leaving two cards half shown. A finger on the
+    // deck stops a deal where it is (the pager settles it) and the next waits a little longer.
+    LaunchedEffect(n) {
         if (n < 2) return@LaunchedEffect
-        delay(if (System.currentTimeMillis() - touched < 6000) 6000 else 4200)
-        pager.animateScrollToPage((pager.currentPage + 1) % n, animationSpec = tween(520))
+        while (true) {
+            delay(4200)
+            if (pager.isScrollInProgress || System.currentTimeMillis() - touched < 6000) continue
+            val from = pager.settledPage
+            val to = (from + 1) % n
+            // plus-deck.tsx deal: an ease in and out, longer the further it goes (back to the first card from the last).
+            val cards = kotlin.math.abs(to - from)
+            try {
+                pager.animateScrollToPage(to, animationSpec = tween(minOf(900, 480 + (cards - 1) * 90), easing = androidx.compose.animation.core.CubicBezierEasing(0.65f, 0f, 0.35f, 1f)))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (!kotlinx.coroutines.currentCoroutineContext().let { it[kotlinx.coroutines.Job]?.isActive ?: false }) throw e
+            }
+        }
     }
     val c = P.colors
     val width = min(LocalConfiguration.current.screenWidthDp * 0.78f, 300f).dp
@@ -226,14 +240,19 @@ private fun BubbleChat(big: Boolean, glass: Boolean = false) {
 
 @Composable
 private fun BubbleCard(on: Boolean) {
-    val at = cycle(6, 1400, on)
+    // plus-deck.tsx BubbleCard: a chat turning through the bubble styles on a Plus wallpaper, each style's shape and finish
+    // easing into the next (BubbleFace), and a dot for each style at the foot, the one showing drawn out long.
+    val at = cycle(app.parley.android.ui.thread.PLUS_BUBBLES.size, 1400, on)
+    val style = app.parley.android.ui.thread.PLUS_BUBBLES[at]
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Wallpapers.Layer("plus-dawn", Modifier.fillMaxSize())
-        Box(Modifier.fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, top = maxHeight * 0.26f)) { BubbleChat(big = true) }
+        Box(Modifier.fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, top = maxHeight * 0.26f)) {
+            PlusDrawers.StyledChat(style, "#6a5cf0", big = true, Modifier)
+        }
         Row(Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.09f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            repeat(6) { i ->
-                val w by animateDpAsState(if (i == at) 24.dp else 8.dp, tween(500), label = "b")
-                Box(Modifier.width(w).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = if (i == at) 0.95f else 0.45f)))
+            app.parley.android.ui.thread.PLUS_BUBBLES.indices.forEach { i ->
+                val k by animateFloatAsState(if (i == at) 1f else 0f, tween(500, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "b")
+                Box(Modifier.width(8.dp + 16.dp * k).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.45f + 0.5f * k)))
             }
         }
     }
@@ -381,7 +400,9 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
     @Composable
     fun Cover(id: String, locked: Boolean, modifier: Modifier) {
         val on = picked == id
-        val ring by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 500f), label = "ring")
+        // The ring eases in and out without passing zero: a spring that overshoots gave the cover a negative padding as it was let
+        // go, and Compose throws on that (the crash on picking a second ringtone).
+        val ring = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "ring").value.coerceIn(0f, 1f)
         Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Box(
                 Modifier.fillMaxWidth().aspectRatio(1f)
