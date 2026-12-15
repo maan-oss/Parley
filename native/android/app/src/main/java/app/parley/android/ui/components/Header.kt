@@ -202,6 +202,16 @@ fun TitlePill(title: String, shown: Float, modifier: Modifier = Modifier) {
 /** A pushed screen's top: the back arrow with the big name beside it in the same row, and its own buttons. */
 @Composable
 fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
+    // In a drawer (ui.tsx Sheet): the name big and plain at the start, the drawer's own keys, then the close on its round glass.
+    if (app.parley.android.ui.nav.LocalInSheet.current && app.parley.android.ui.nav.LocalSheetRoot.current) {
+        Row(modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(title, P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), modifier = Modifier.weight(1f), maxLines = 1)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            Spacer(Modifier.width(10.dp))
+            CircleButton(Lucide.x, app.parley.android.data.t("common.close"), onClick = onBack)
+        }
+        return
+    }
     // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
     Row(modifier.fillMaxWidth().statusBarsPadding().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(

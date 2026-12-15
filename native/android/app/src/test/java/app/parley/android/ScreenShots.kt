@@ -605,6 +605,40 @@ class ScreenShots {
     }
 
     @Test
+    fun drawersAsSheets() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        waitFor("sent") { repo.engine.messages(chat, null, 20).any { it.mine && !it.waiting } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithContentDescription("New chat").performClick()
+        compose.mainClock.advanceTimeBy(160)
+        shot("110-newchat-rising")
+        compose.mainClock.advanceTimeBy(900)
+        shot("111-newchat-sheet")
+        compose.onNodeWithText("New group").performClick()
+        compose.mainClock.advanceTimeBy(180)
+        shot("112-newgroup-moving")
+        compose.mainClock.advanceTimeBy(900)
+        shot("113-newgroup-sheet")
+        compose.mainClock.autoAdvance = true
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        compose.mainClock.advanceTimeBy(900)
+        compose.onAllNodesWithText("More").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodesWithText("Message info").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(1200)
+        shot("114-message-info-sheet")
+    }
+
+    @Test
     fun plans() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

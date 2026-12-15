@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -26,6 +28,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -201,6 +204,8 @@ class Navigator(private val scope: CoroutineScope) {
             withFrameNanos { }
             shown.animateTo(1f, tween(Motion.PushMs, easing = Motion.Push))
             drop()
+            // Leaving the drawer for a screen of its own (the chat a new group opens): the drawer's other pages go with it.
+            if (!route.isSheet) while (stack.size >= 2 && stack[stack.size - 2].isSheet) stack.removeAt(stack.size - 2)
         }
     }
 
@@ -291,43 +296,152 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
         val width = constraints.maxWidth.toFloat()
-        val topEdge = WindowInsets.statusBars.getTop(LocalDensity.current) + 64 * LocalDensity.current.density
+        val height = constraints.maxHeight.toFloat()
+        val density = LocalDensity.current
+        val statusTop = WindowInsets.statusBars.getTop(density)
+        val topEdge = statusTop + 64 * density.density
         val stack = nav.stack
         val top = stack.last()
-        // The top two screens, drawn from one place: a screen that moves from top to below (or back) keeps its composition.
-        for (r in stack.takeLast(2)) {
+        val below = stack.getOrNull(stack.size - 2)
+        // New chat, New group and New broadcast list come up as one tall drawer over the chats (chats-frame.tsx, the new chat
+        // Sheet): its top sits under the status bar, rounded 28; pages inside it come in from the end as on an iPhone.
+        val sheetTop = top.isSheet
+        val sheetBelow = below?.isSheet == true
+        // The screen the drawer stands on stays in view under it, dimmed, while any drawer page is up or moving.
+        val base: Route? = when {
+            sheetTop && !sheetBelow -> below
+            sheetBelow -> stack.subList(0, stack.size - 2).lastOrNull { !it.isSheet }
+            else -> null
+        }
+        val drawn = (listOfNotNull(base) + stack.takeLast(2)).distinctBy { it.key }
+        val sheetY = (statusTop + 8 * density.density)
+        val sheetShape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        val sheetBg = if (c.dark) Color(0xFF211F1C) else c.background
+        // How far the drawer is up: it rises and falls with the move when it opens over (or closes to) the screen below.
+        val rising = sheetTop && !sheetBelow
+        for (r in drawn) {
             key(r.key) {
                 val isTop = r === top
-                Box(
-                    if (isTop) {
-                        Modifier
-                            .fillMaxSize()
-                            .graphicsLayer { translationX = width * (1f - nav.shown.value) }
-                            .drawWithCache {
-                                val w = 40.dp.toPx()
-                                val shade = Brush.horizontalGradient(*EdgeShade.map { (at, a) -> at to Color.Black.copy(alpha = a) }.toTypedArray(), startX = -w, endX = 0f)
-                                onDrawBehind {
-                                    if (nav.shown.value < 1f && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
-                                }
+                val isBase = r === base
+                val inSheet = r.isSheet
+                val mod: Modifier = when {
+                    isBase -> Modifier
+                        .fillMaxSize()
+                        .then(if (isTop) Modifier else Modifier.clearAndSetSemantics { })
+                        .drawWithContent {
+                            drawContent()
+                            // The dim under the drawer: full while a drawer is up, following the drawer as it rises or falls.
+                            val k = if (rising) nav.shown.value else 1f
+                            drawRect(Color.Black.copy(alpha = (if (c.dark) 0.55f else 0.35f) * k))
+                        }
+                    inSheet && isTop && rising -> Modifier
+                        .fillMaxSize()
+                        .padding(top = with(density) { sheetY.toDp() })
+                        // The drawer's top is below the status bar: what's inside keeps no room for it.
+                        .consumeWindowInsets(WindowInsets.statusBars)
+                        .graphicsLayer { translationY = (height - sheetY) * (1f - nav.shown.value) }
+                        .clip(sheetShape)
+                        .background(sheetBg)
+                        .sheetPull(nav, height - sheetY, scope)
+                    inSheet -> Modifier
+                        .fillMaxSize()
+                        .padding(top = with(density) { sheetY.toDp() })
+                        .consumeWindowInsets(WindowInsets.statusBars)
+                        .clip(sheetShape)
+                        .then(if (isTop) Modifier.edgePull(nav, width, 64 * density.density, scope) else Modifier.clearAndSetSemantics { })
+                    isTop -> Modifier
+                        .fillMaxSize()
+                        .graphicsLayer { translationX = width * (1f - nav.shown.value) }
+                        .drawWithCache {
+                            val w = 40.dp.toPx()
+                            val shade = Brush.horizontalGradient(*EdgeShade.map { (at, a) -> at to Color.Black.copy(alpha = a) }.toTypedArray(), startX = -w, endX = 0f)
+                            onDrawBehind {
+                                if (nav.shown.value < 1f && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
                             }
-                            .then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
-                    } else {
-                        Modifier
-                            .fillMaxSize()
-                            // Out of sight under the top screen: nothing in it is read out or found by a screen reader.
-                            .clearAndSetSemantics { }
-                            .graphicsLayer { translationX = -0.28f * width * nav.shown.value }
-                            .drawWithContent {
-                                // Hidden under the top screen except while one is moving; the shade between them dims it.
-                                if (nav.shown.value < 1f) {
-                                    drawContent()
-                                    drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value))
-                                }
+                        }
+                        .then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
+                    else -> Modifier
+                        .fillMaxSize()
+                        // Out of sight under the top screen: nothing in it is read out or found by a screen reader.
+                        .clearAndSetSemantics { }
+                        .graphicsLayer { translationX = -0.28f * width * nav.shown.value }
+                        .drawWithContent {
+                            // Hidden under the top screen except while one is moving; the shade between them dims it.
+                            if (nav.shown.value < 1f) {
+                                drawContent()
+                                drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value))
                             }
-                    },
-                ) { androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop) { holder.SaveableStateProvider(r.key) { content(r) } } }
+                        }
+                }
+                // Inside the drawer a page moves within it: the one coming in from the end, the one under it back a little.
+                val inner: Modifier = when {
+                    inSheet && !(isTop && rising) && isTop -> Modifier.fillMaxSize().graphicsLayer { translationX = width * (1f - nav.shown.value) }.background(sheetBg)
+                    inSheet && !(isTop && rising) && !isBase -> Modifier.fillMaxSize().graphicsLayer { translationX = -0.28f * width * nav.shown.value }
+                        .drawWithContent { if (nav.shown.value < 1f || !top.isSheet) { drawContent(); drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value)) } }.background(sheetBg)
+                    else -> Modifier.fillMaxSize()
+                }
+                Box(mod) {
+                    Box(inner) {
+                        val idx = stack.indexOfFirst { it.key == r.key }
+                        val sheetRoot = inSheet && (idx <= 0 || !stack[idx - 1].isSheet)
+                        androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot) {
+                            holder.SaveableStateProvider(r.key) { content(r) }
+                        }
+                    }
+                }
             }
         }
+    }
+}
+
+/** Screens drawn as the tall drawer (chats-frame.tsx): New chat and the pages it opens. */
+val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGroup || this is Route.NewBroadcast ||
+    // Drawers on the website (pickers.tsx, message-info.tsx, chat-media.tsx, chat-sheets.tsx, safety-number.tsx,
+    // channel-comments.tsx, channel-create.tsx, event-sheet.tsx), drawn as the same tall drawer here.
+    this is Route.Forward || this is Route.NewPoll || this is Route.NewEvent || this is Route.MessageInfo || this is Route.Timer ||
+    this is Route.SharedMedia || this is Route.AddMembers || this is Route.Report || this is Route.LockChat || this is Route.SafetyNumber ||
+    this is Route.ChannelComments || this is Route.EditGroup || this is Route.NewChannel
+
+/** In the drawer, whether this page is its first (a close at its top) or one pushed inside it (a back arrow). */
+val LocalSheetRoot = androidx.compose.runtime.compositionLocalOf { true }
+
+/** Whether the screen is drawn in the tall drawer: its top is the drawer's (no status bar to keep clear of). */
+val LocalInSheet = androidx.compose.runtime.compositionLocalOf { false }
+
+/** The drawer follows a finger down from its top, and goes past a third (or a flick); else it settles back. */
+private fun Modifier.sheetPull(nav: Navigator, height: Float, scope: CoroutineScope): Modifier = pointerInput(nav, height) {
+    val grab = 64.dp.toPx()
+    val slop = viewConfiguration.touchSlop
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        if (down.position.y > grab || !nav.canPop) return@awaitEachGesture
+        val tracker = VelocityTracker()
+        tracker.addPosition(down.uptimeMillis, down.position)
+        var on = false
+        var p = 0f
+        while (true) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            val ch = event.changes.firstOrNull { it.id == down.id } ?: break
+            if (!ch.pressed) break
+            val dx = ch.position.x - down.position.x
+            val dy = ch.position.y - down.position.y
+            if (!on) {
+                if (abs(dx) > slop && abs(dx) > abs(dy)) return@awaitEachGesture
+                if (dy < slop) continue
+                if (!nav.beginPull()) return@awaitEachGesture
+                on = true
+            }
+            ch.consume()
+            tracker.addPosition(ch.uptimeMillis, ch.position)
+            p = (dy / height).coerceIn(0f, 1f)
+            scope.launch { nav.pullTo(p) }
+        }
+        if (!on) return@awaitEachGesture
+        val v = tracker.calculateVelocity().y / density
+        val go = p > 0.33f || (v > 600f && p > 0.06f)
+        val left = if (go) 1f - p else p
+        val ms = ((left * height / density) / max(abs(v), 1300f) * 1000f).coerceIn(160f, 360f)
+        nav.release(go, ms.toInt())
     }
 }
 

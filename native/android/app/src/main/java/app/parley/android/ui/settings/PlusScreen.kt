@@ -103,16 +103,10 @@ fun PlusScreen(nav: Navigator) {
                 PerkArt(key)
                 Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
                 Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-                Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
-                Button(t("settings.plus.done"), Modifier.fillMaxWidth().padding(top = 24.dp), icon = Lucide.gem) {
-                    close()
-                    when (key) {
-                        "looks", "wallpapers", "bubbles" -> app.parley.android.ui.thread.Wallpapers.open()
-                        "colours" -> nav.push(app.parley.android.ui.nav.Route.Appearance)
-                        "ringtones" -> nav.push(app.parley.android.ui.nav.Route.Notifications)
-                        "portrait" -> nav.push(app.parley.android.ui.nav.Route.ChatSettings)
-                    }
-                }
+                // plus-perks.tsx PerkSheet: someone with Plus already knows what it is (the picture, the name, Done); before it's
+                // bought, what it does and the way in. The button only closes the drawer: it never takes you to another page.
+                if (!plusNow) Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
+                Button(t(if (plusNow) "settings.plus.done" else "settings.plus.getPlus"), Modifier.fillMaxWidth().padding(top = 24.dp), icon = Lucide.gem) { close() }
             }
         }
     }

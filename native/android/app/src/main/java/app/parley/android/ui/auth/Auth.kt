@@ -264,7 +264,7 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
             }
         }
     }
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(112.dp))
             LogoMark(c.foreground, 96.dp)
@@ -372,7 +372,7 @@ private fun SignUp(onBack: () -> Unit) {
             }
         }
     }
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Box(Modifier.fillMaxWidth().height(56.dp)) {
             Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = "Back" }.press { back() }, contentAlignment = Alignment.Center) {
                 app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
@@ -431,7 +431,7 @@ private fun Recover(onBack: () -> Unit) {
     androidx.activity.compose.BackHandler(onBack = onBack)
     fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
     val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8 && bot.ready
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Box(Modifier.fillMaxWidth().height(56.dp)) {
             Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = "Back" }.press(onClick = onBack), contentAlignment = Alignment.Center) {
                 app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)

@@ -203,8 +203,8 @@ fun NewChatScreen(nav: Navigator) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 28.dp)) {
             if (!typing) item(key = "start") {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
-                    Triple(Lucide.users, t("chats.menu.newGroup")) { nav.swap(Route.NewGroup) },
-                    Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { nav.swap(Route.NewBroadcast) },
+                    Triple(Lucide.users, t("chats.menu.newGroup")) { nav.push(Route.NewGroup) },
+                    Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { nav.push(Route.NewBroadcast) },
                     Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { PlanSheet.open(nav) },
                     Triple(Lucide.scanQrCode, t("chats.new.scanQr")) { QrCodeSheet.open(nav, "scan") },
                     Triple(Lucide.userPlus, t("settings.invite.someone")) { InviteSheet.open() },
