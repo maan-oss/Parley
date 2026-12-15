@@ -59,6 +59,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.clip
@@ -463,7 +465,7 @@ fun ChatsScreen(nav: Navigator) {
                 }
             }
         }
-        if (view == "chats" && !selecting) {
+        if (view == "chats") {
             TitledList(
                 title = t("chats.title"),
                 state = listState,
@@ -495,9 +497,29 @@ fun ChatsScreen(nav: Navigator) {
                 androidx.compose.foundation.lazy.LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 112.dp), content = body)
             }
         }
+        // Choosing chats from the main list: the list stays exactly where it is (no page swap, no flicker) and the choosing
+        // header comes down over its top on a spring, the tab bar steps down out of the way and the actions rise in its place.
+        if (view == "chats") {
+            AnimatedVisibility(
+                selecting, Modifier.align(Alignment.TopCenter),
+                enter = fadeIn(tween(160)) + slideInVertically(Motion.springOf(0.3f)) { -it / 3 },
+                exit = fadeOut(tween(140)) + slideOutVertically(tween(220)) { -it / 3 },
+            ) {
+                Box(Modifier.fillMaxWidth().background(c.background).pointerInput(Unit) { detectTapGestures { } }) {
+                    SubHeader(
+                        t("chats.select.count", "count" to (selection?.size ?: 0)),
+                        lead = Lucide.x,
+                        leadLabel = t("chats.select.cancel"),
+                        onLead = { selection = null },
+                    )
+                }
+            }
+        }
+        LaunchedEffect(selecting) { app.parley.android.ui.TabBarAway.choosing = selecting }
+        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { app.parley.android.ui.TabBarAway.choosing = false } }
         // alerts-notice.tsx: just above the tab bar while message alerts are off, with Allow and a way to hide it.
         if (view == "chats" && !selecting) Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 96.dp, start = 16.dp, end = 16.dp)) { AlertsNotice() }
-        AnimatedVisibility(selecting, enter = slideInVertically(Motion.springOf(0.28f)) { it } + fadeIn(), exit = slideOutVertically(Motion.springOf(0.28f)) { it } + fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
+        AnimatedVisibility(selecting, enter = slideInVertically(tween(340, delayMillis = 90, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f))) { it } + fadeIn(tween(200, delayMillis = 90)), exit = slideOutVertically(tween(240, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f))) { it } + fadeOut(tween(160)), modifier = Modifier.align(Alignment.BottomCenter)) {
             SelectBar(all.filter { it.id in selection.orEmpty() }, onExit = { selection = null }, onDelete = { picked -> askDeleteMany(picked) { selection = null } })
         }
     }
@@ -739,6 +761,7 @@ private fun ChatRowView(
     val startW = with(density) { (SWIPE_W * 2).dp.toPx() }
     val endW = with(density) { (SWIPE_W * 3).dp.toPx() }
     val x = remember { Animatable(0f) }
+    val swipeFrom = remember { floatArrayOf(0f) }
     LaunchedEffect(open) { if (!open && x.value != 0f) x.animateTo(0f, Motion.webSpring) }
     val sink = remember { Animatable(1f) }
     // Where the row is, read when it's held (kept out of state: it changes on every frame of a scroll).
@@ -770,14 +793,24 @@ private fun ChatRowView(
                 .background(if (pressed) c.foreground.copy(alpha = 0.1f).compositeOverBg(c.background) else if (x.value != 0f) c.background else Color.Transparent)
                 .then(
                     if (select == null && swipes) Modifier.draggable(
-                        rememberDraggableState { d -> scope.launch { x.snapTo((x.value + d).let { v -> if (v > startW) startW + (v - startW) * 0.08f else if (v < -endW) -endW + (v + endW) * 0.08f else v }) } },
+                        // Each move lands at once and in order (a move queued behind the settle used to stop it half way).
+                        rememberDraggableState { d -> scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { x.snapTo((x.value + d).let { v -> if (v > startW) startW + (v - startW) * 0.08f else if (v < -endW) -endW + (v + endW) * 0.08f else v }) } },
                         Orientation.Horizontal,
-                        onDragStarted = { if (!open) onSwipe(true) },
+                        onDragStarted = { if (!open) onSwipe(true); swipeFrom[0] = x.value },
                         onDragStopped = { v ->
+                            // A short pull is enough: past 20 it opens all the way (or, open, shuts all the way); a flick goes the
+                            // way it was flicked. It never rests part of the way out.
                             val at = x.value
-                            val projected = at + v * 0.12f
-                            val stops = if (at < 0 && !open) listOf(-endW, 0f) else if (at > 0 && !open) listOf(0f, startW) else listOf(-endW, 0f, startW)
-                            val to = stops.minByOrNull { abs(it - projected) } ?: 0f
+                            val from = swipeFrom[0]
+                            val nudge = 20f * density.density
+                            val fling = 500f * density.density
+                            val to = when {
+                                v < -fling -> if (from > 0f) 0f else -endW
+                                v > fling -> if (from < 0f) 0f else startW
+                                from == 0f -> if (at <= -nudge) -endW else if (at >= nudge) startW else 0f
+                                from < 0f -> if (at > from + nudge) (if (at >= nudge) startW else 0f) else -endW
+                                else -> if (at < from - nudge) (if (at <= -nudge) -endW else 0f) else startW
+                            }
                             x.animateTo(to, Motion.webSpring)
                             onSwipe(to != 0f)
                         },
@@ -1110,7 +1143,14 @@ private fun ChatPeek(chat: ChatRow, meId: String) {
         value = if (chat.locked) emptyList() else withContext(Dispatchers.Default) { repo.engine.messages(chat.id, null, 40) }.filter { it.kind != "system" && it.kind != "pin" && !it.deleted }.takeLast(4)
     }
     val conf = androidx.compose.ui.platform.LocalConfiguration.current
-    Column(Modifier.width(minOf(340, (conf.screenWidthDp * 0.88f).toInt()).dp).clip(RoundedCornerShape(22.dp)).background(c.background)) {
+    // A card of its own, lifted clear of the frosted list behind it: a deep soft shadow under it and a hairline round it, so
+    // the preview never melts into the screen it floats over.
+    val peekShape = RoundedCornerShape(22.dp)
+    Column(
+        Modifier.width(minOf(340, (conf.screenWidthDp * 0.88f).toInt()).dp)
+            .dropShadow(peekShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-14).dp, color = Color(0x730F0C1E), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
+            .clip(peekShape).background(c.background).border(1.dp, c.foreground.copy(alpha = if (c.dark) 0.14f else 0.09f), peekShape),
+    ) {
         Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Avatar(chat.name, chat.hue, chat.photo, 44.dp)
             Column(Modifier.weight(1f)) {

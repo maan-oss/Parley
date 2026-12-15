@@ -213,8 +213,11 @@ fun FloatField(
     val labelSize = if (big) 20f else 16f
     var labelW by remember { mutableIntStateOf(0) }
     val density = androidx.compose.ui.platform.LocalDensity.current
+    // The name, risen, stands half above the outline: the field keeps that room inside its own bounds, so a list or a drawer
+    // that clips at its top edge never cuts the name in half.
+    Box(modifier.fillMaxWidth().padding(top = 9.dp)) {
     Box(
-        modifier.fillMaxWidth().then(if (multi) Modifier.heightIn(min = height) else Modifier.height(height))
+        Modifier.fillMaxWidth().then(if (multi) Modifier.heightIn(min = height) else Modifier.height(height))
             .drawBehind {
                 val r = radius.toPx()
                 val stroke = 1.dp.toPx()
@@ -267,6 +270,7 @@ fun FloatField(
                 contentAlignment = Alignment.Center,
             ) { app.parley.android.ui.icons.Icon(if (shown) Lucide.eye else Lucide.eyeOff, c.mutedForeground, size = 20.dp) }
         }
+    }
     }
 }
 

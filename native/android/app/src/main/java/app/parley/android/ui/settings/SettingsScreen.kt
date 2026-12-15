@@ -108,10 +108,10 @@ fun SettingsScreen(nav: Navigator) {
             }
             Group {
                 SettingRow(Lucide.user, t("settings.section.account")) { nav.push(Route.Account) }
-                if (singles.first) SettingRow(Lucide.sparkles, t("settings.section.plus"), sub = t("settings.plus.rowActive")) { nav.push(Route.Plus) }
+                if (singles.first) SettingRow(Lucide.gem, t("settings.section.plus"), sub = t("settings.plus.rowActive")) { nav.push(Route.Plus) }
                 SettingRow(Lucide.lock, t("settings.section.privacy")) { nav.push(Route.Privacy) }
                 SettingRow(Lucide.shieldCheck, t("settings.section.safety")) { nav.push(Route.Safety) }
-                SettingRow(Lucide.compass, t("meet.section.title")) { app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Connect }
+                SettingRow(Lucide.compass, t("meet.section.title")) { app.parley.android.ui.connect.meetSettingsSheet() }
                 SettingRow(Lucide.shieldHouse, t("settings.section.family"), sub = singles.second, last = true) { nav.push(Route.Family) }
             }
             // Business tools: free for every shop, so it sits with the account rows rather than behind a separate app.

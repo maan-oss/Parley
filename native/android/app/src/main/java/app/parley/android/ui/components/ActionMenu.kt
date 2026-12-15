@@ -109,6 +109,8 @@ class MenuSpec(
 class Lift(
     val key: String,
     val rect: Rect,
+    /** Where the message itself is now: the copy follows it (the keyboard going, a reply bar coming) and settles onto it. */
+    val live: (() -> Rect?)? = null,
     val atRight: Boolean,
     val below: Float,
     val reactions: (@Composable () -> Unit)?,
@@ -375,7 +377,7 @@ object Menus {
         Box(Modifier.fillMaxSize()) {
             Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f)) { shade.value }
             with(density) {
-                val r = lift.rect
+                val r = lift.live?.invoke()?.takeIf { it.height > 0f } ?: lift.rect
                 val vh = window.height - nav
                 // The card's height with the gap over it and the margin under it; a guess until it has been measured.
                 val menuH = if (cardH > 0) cardH + 20.dp.toPx() else (12 + 8 + 70 + 44 * 5).dp.toPx()
@@ -521,11 +523,11 @@ object Menus {
                         Column(Modifier.background(c.foreground.copy(alpha = 0.05f))) {
                             item.children.forEachIndexed { j, child ->
                                 Box(Modifier.padding(start = if (j == 0) 0.dp else 16.dp).fillMaxWidth().height(0.5.dp).background(c.foreground.copy(alpha = 0.14f)))
-                                CardRow(child) { close(); child.onSelect() }
+                                CardRow(child) { if (child.key == "react" && spec.lift != null) hold() else close(); child.onSelect() }
                             }
                         }
                     }
-                } else CardRow(item) { close(); item.onSelect() }
+                } else CardRow(item) { if (item.key == "react" && spec.lift != null) hold() else close(); item.onSelect() }
             }
         }
     }

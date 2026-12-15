@@ -38,7 +38,7 @@ export function ChatPeek({ chat, state }: { chat: Chat; state: Peek }) {
   return (
     // A clean card with a crisp edge, as a phone's chat preview is: no wide soft shadow, which the lifted layer's own edges
     // cut off into a grey square around it.
-    <div className="flex min-h-0 w-[min(340px,88vw)] flex-col overflow-hidden rounded-[22px] bg-background">
+    <div className="flex min-h-0 w-[min(340px,88vw)] flex-col overflow-hidden rounded-[22px] bg-background shadow-[0_22px_44px_-14px_rgb(15_12_30/0.45)] ring-1 ring-foreground/[0.09] dark:ring-foreground/[0.14]">
       <div className="flex shrink-0 items-center gap-3 px-4 pt-4 pb-3">
         <Avatar name={chat.name} hue={chat.hue} photo={chat.photo || partner?.photo} size={44} />
         <div className="min-w-0 flex-1">

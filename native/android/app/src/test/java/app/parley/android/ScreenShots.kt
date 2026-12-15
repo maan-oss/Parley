@@ -801,6 +801,14 @@ class ScreenShots {
         compose.mainClock.autoAdvance = false
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         shot("170-stamps")
+        // Held, then React in its card: the message stays lifted, now just above the emoji drawer.
+        compose.onAllNodesWithText("weekend", substring = true).onFirst().performTouchInput { longClick() }
+        repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        compose.onAllNodesWithText("React").onFirst().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(20) }
+        shot("171-held-react")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.components.Menus.clear() }
+        repeat(10) { compose.mainClock.advanceTimeBy(40); Thread.sleep(10) }
         compose.mainClock.autoAdvance = true
     }
 

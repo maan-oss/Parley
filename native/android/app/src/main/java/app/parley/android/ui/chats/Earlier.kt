@@ -32,6 +32,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
@@ -75,9 +79,14 @@ object Earlier {
     private var showing: String? = null
     private val sharing = mutableStateOf(false)
 
+    /** The new device's own messages coming over: null (nothing), "arriving" or "arrived". Drawn as a banner by Host. */
+    private val coming = mutableStateOf<String?>(null)
+    private var comingFrom = ""
+
     @Composable
     fun Host() {
         val repo = ParleyApp.instance.repo
+        SyncBanner()
         LaunchedEffect(Unit) {
             // An offer made before this screen was listening: it rises a moment after the app has drawn.
             delay(700)
@@ -104,90 +113,108 @@ object Earlier {
                 // A question not yet answered here goes; a share in progress stays until it finishes.
                 if (e.optString("id") == showing && !sharing.value) { showing = null; Sheets.close() }
             }
-            "batch" -> if (e.optString("to") == me && e.optBoolean("last")) Toasts.show(t("history.arrived"))
+            "batch" -> if (e.optString("to") == me) {
+                if (e.optBoolean("last")) {
+                    coming.value = "arrived"
+                    ParleyApp.instance.repo.scope.launch { delay(4000); if (coming.value == "arrived") coming.value = null }
+                } else if (coming.value == null) coming.value = "arriving"
+            }
         }
     }
 
-    /** EarlierOffer: the other device and this one, with messages hopping across, a line, and Not now or Bring them here. */
+    /**
+     * A device that has just signed in brings its earlier chats over by itself: no offer to accept and nothing to approve on
+     * the other device. A banner shows them coming (the two devices with messages hopping across) and that they are here.
+     */
     internal fun offer(from: String) {
-        val engine = ParleyApp.instance.repo.engine
-        // The offer is in front of the person now: it isn't made again, however this sheet is closed.
-        runCatching { engine.closeEarlierOffer() }
-        Sheets.show(t("history.offerTitle")) { close ->
-            val c = P.colors
-            val scope = rememberCoroutineScope()
-            var asking by remember { mutableStateOf(false) }
-            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                Hop(from)
-                val device = if (from.isNotEmpty()) deviceName(from) else ""
-                Txt(if (device.isNotEmpty()) t("history.offerFrom", "device" to device) else t("history.offerAny"), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 21.sp), color = c.mutedForeground, align = TextAlign.Center)
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(t("history.notNow"), Modifier.weight(1f), kind = ButtonKind.Glass, enabled = !asking) { close() }
-                    Button(t("history.offerYes"), Modifier.weight(1f), busy = asking, enabled = !asking) {
-                        asking = true
-                        scope.launch {
-                            val res = runCatching { JSONObject(engine.earlierAsk(false)) }.getOrNull()
-                            asking = false
-                            close()
-                            if (res?.optBoolean("requested") == true) {
-                                val name = res.optString("from").let { if (it.isNotEmpty()) deviceName(it) else "" }
-                                Toasts.show(if (name.isNotEmpty()) t("history.waitFrom", "device" to name) else t("history.waitAny"))
-                            } else if (res?.has("code") == true) Toasts.show(failText(res))
+        val repo = ParleyApp.instance.repo
+        runCatching { repo.engine.closeEarlierOffer() }
+        comingFrom = from
+        coming.value = "arriving"
+        repo.scope.launch {
+            val res = runCatching { JSONObject(repo.engine.earlierAsk(false)) }.getOrNull()
+            if (res?.optBoolean("requested") != true) {
+                coming.value = null
+                if (res?.has("code") == true) Toasts.show(failText(res))
+            }
+        }
+    }
+
+    /** The banner over the foot of the screen while the earlier messages come over: it rises in, the hop plays, then a tick. */
+    @Composable
+    private fun SyncBanner() {
+        val state = coming.value
+        val c = P.colors
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            androidx.compose.animation.AnimatedVisibility(
+                state != null,
+                Modifier.navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 100.dp),
+                enter = fadeIn(tween(200)) + androidx.compose.animation.slideInVertically(app.parley.android.ui.theme.Motion.springOf(0.34f)) { it / 2 } + androidx.compose.animation.scaleIn(app.parley.android.ui.theme.Motion.springOf(0.34f), initialScale = 0.96f),
+                exit = fadeOut(tween(220)) + androidx.compose.animation.slideOutVertically(tween(220)) { it / 3 },
+            ) {
+                val shown = state ?: "arrived"
+                Row(
+                    Modifier.widthIn(max = 420.dp).fillMaxWidth().dropShadow(RoundedCornerShape(22.dp), Shadow(24.dp, Color.Black.copy(alpha = 0.18f), offset = DpOffset(0.dp, 10.dp)))
+                        .glass(c, RoundedCornerShape(22.dp)).padding(start = 10.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(Modifier.width(76.dp).height(40.dp), contentAlignment = Alignment.Center) {
+                        AnimatedContent(shown, transitionSpec = { (fadeIn(tween(200)) + androidx.compose.animation.scaleIn(tween(220), initialScale = 0.6f)) togetherWith (fadeOut(tween(140)) + androidx.compose.animation.scaleOut(tween(160), targetScale = 0.6f)) }, label = "syncMark") { s ->
+                            if (s == "arrived") Box(Modifier.size(34.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.check, c.metalText, size = 18.dp, stroke = 2.4f) }
+                            else MiniHop(comingFrom)
                         }
                     }
+                    AnimatedContent(shown, Modifier.weight(1f), transitionSpec = { (fadeIn(tween(240)) + androidx.compose.animation.slideInVertically(tween(240)) { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "syncText") { s ->
+                        Txt(if (s == "arrived") t("history.arrived") else t("history.arriving"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), weight = FontWeight.Medium)
+                    }
                 }
+            }
+        }
+    }
+
+    /** The hop in small: the other device, this one, and bubbles going across between them, round and round. */
+    @Composable
+    private fun MiniHop(from: String) {
+        val c = P.colors
+        val still = LocalReduceMotion.current
+        val run = rememberInfiniteTransition(label = "miniHop")
+        val t0 by run.animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart), label = "miniHopT")
+        Box(Modifier.width(76.dp).height(40.dp)) {
+            Box(Modifier.align(Alignment.BottomStart).size(26.dp).metal(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.metalText, size = 14.dp, stroke = 1.8f)
+            }
+            Box(Modifier.align(Alignment.BottomEnd).size(26.dp).glass(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+                Icon(Lucide.smartphone, c.foreground, size = 14.dp, stroke = 1.8f)
+            }
+            for (k in 0 until 3) {
+                val p = if (still) 0.25f + k * 0.25f else ((t0 + k / 3f) % 1f)
+                val arc = FastOutSlowInEasing.transform(if (p < 0.5f) p * 2 else (1 - p) * 2)
+                val a = if (still) 1f else when { p < 0.14f -> p / 0.14f; p > 0.82f -> (1 - p) / 0.18f; else -> 1f }
+                Box(
+                    Modifier.offset(22.dp + 26.dp * p, 16.dp - 12.dp * arc)
+                        .graphicsLayer { alpha = a; scaleX = 0.82f + 0.18f * arc; scaleY = 0.82f + 0.18f * arc }
+                        .size(10.dp, 7.dp).clip(RoundedCornerShape(4.dp, 4.dp, 4.dp, 2.dp)).background(c.bubbleOut),
+                )
             }
         }
     }
 
     /** HistoryShare: which device asked and when, a word on only sharing with one you know, then Not now or Share. */
     internal fun ask(id: String, device: String, at: Long, requester: String) {
+        // Another device of this account signed in: its earlier chats go to it by themselves, sealed for that device alone,
+        // with only a note here saying so. A share that fails says why.
+        if (showing == id) return
         showing = id
-        val spec = app.parley.android.ui.components.SheetSpec(t("history.title")) { close ->
-            val c = P.colors
-            val scope = rememberCoroutineScope()
-            var phase by remember { mutableStateOf("ask") }
-            var error by remember { mutableStateOf("") }
-            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                Box(Modifier.size(64.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
-                    Icon(if (Regex("iPhone|Android").containsMatchIn(device)) Lucide.smartphone else Lucide.laptop, c.metalText, size = 30.dp, stroke = 1.6f)
-                }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Txt(if (device.isNotEmpty()) deviceName(device) else t("history.newDevice"), P.type.body.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
-                    Txt(t("history.asked", "time" to Fmt.clock(at)), P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 4.dp))
-                }
-                AnimatedContent(phase, transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(140)) }, label = "share") { p ->
-                    when (p) {
-                        "sharing" -> Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                            Spinner(c.mutedForeground, 18.dp)
-                            Txt(t("history.sharing"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground)
-                        }
-                        "failed" -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Txt(error, P.type.body.copy(fontSize = 14.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                            Button(t("common.close"), Modifier.fillMaxWidth(), kind = ButtonKind.Glass) { close() }
-                        }
-                        else -> Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                            Txt(t("history.onlyKnown"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground)
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Button(t("history.notNow"), Modifier.weight(1f), kind = ButtonKind.Glass) { dismissed += id; showing = null; close() }
-                                Button(t("history.share"), Modifier.weight(1f)) {
-                                    phase = "sharing"
-                                    sharing.value = true
-                                    scope.launch {
-                                        val code = runCatching { ParleyApp.instance.repo.engine.earlierShare(id, requester) }.getOrDefault("e2e.historyFailed")
-                                        sharing.value = false
-                                        showing = null
-                                        if (code.isEmpty()) close()
-                                        else { error = failText(JSONObject().put("code", code)); phase = "failed" }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+        sharing.value = true
+        val name = if (device.isNotEmpty()) deviceName(device) else t("history.newDevice")
+        Toasts.show(t("history.sharing") + " " + name)
+        ParleyApp.instance.repo.scope.launch {
+            val code = runCatching { ParleyApp.instance.repo.engine.earlierShare(id, requester) }.getOrDefault("e2e.historyFailed")
+            sharing.value = false
+            showing = null
+            dismissed += id
+            if (code.isNotEmpty()) Toasts.show(failText(JSONObject().put("code", code)))
         }
-        Sheets.show(spec)
     }
 
     /** The other device (metal) and this phone (glass), with three small bubbles hopping from one to the other along an arc. */

@@ -75,14 +75,21 @@ export function HistoryShare({ state }: { state: State }) {
       // A device never answers its own request, and a tab without keys of its own can't share anything.
       void thisDeviceId().then((me) => {
         if (!me || me === requester || ended.current.has(id)) return;
-        setAsks((list) => (list.some((a) => a.id === id) ? list : [...list, { id, device, at, requester, phase: "ask" }]));
+        // Another device of this account signed in: its earlier chats go to it by themselves, sealed for that device alone.
+        // Nothing is asked here; only a share that fails shows, with why.
+        setAsks((list) => (list.some((a) => a.id === id) ? list : [...list, { id, device, at, requester, phase: "sharing" }]));
+        void shareEarlier(stateRef.current, id, requester).then((res) => {
+          remember(id);
+          setAsks((list) => (res ? list.map((a) => (a.id === id ? { ...a, phase: "failed", error: res } : a)) : list.filter((a) => a.id !== id)));
+        });
       });
     };
     window.addEventListener(HISTORY_EVENT, onEvent);
     return () => window.removeEventListener(HISTORY_EVENT, onEvent);
   }, []);
 
-  const current = asks[0];
+  // Only a share that failed is shown; the others go quietly.
+  const current = asks.find((a) => a.phase === "failed");
 
   const share = (ask: Ask) => {
     setAsks((list) => list.map((a) => (a.id === ask.id ? { ...a, phase: "sharing" } : a)));
@@ -207,12 +214,10 @@ export function EarlierNotice() {
   }, [wait, update]);
 
   const shown = !!cur && !!ask && !cur.hidden;
-  const device = ask?.from ? deviceName(ask.from, t) : "";
+  // The other device sends them by itself, so there is nothing to do there: waiting reads as on their way.
   const text =
     wait === "waiting"
-      ? device
-        ? t("history.waitFrom", { device })
-        : t("history.waitAny")
+      ? t("history.arriving")
       : wait === "arriving"
         ? t("history.arriving")
         : wait === "arrived"
@@ -284,55 +289,17 @@ export function EarlierNotice() {
 // asked of the other device until the person says so here, and nothing is shared until they approve it there. It rises a
 // moment after the app has drawn, so it doesn't land on a page still loading.
 export function EarlierOffer() {
-  const { t } = useI18n();
   const offer = useSyncExternalStore(onEarlierOffer, earlierOffer, () => null);
-  const [ready, setReady] = useState(false);
-  const [asking, setAsking] = useState(false);
+  // A browser that has just signed in brings its earlier chats over by itself, a moment after the app has drawn: the note
+  // over the chat list (EarlierNotice) shows them coming and then that they are here.
   useEffect(() => {
     if (!offer) return;
-    const id = window.setTimeout(() => setReady(true), 700);
+    const id = window.setTimeout(() => {
+      void askForEarlier()
+        .catch(() => false)
+        .then(() => closeEarlierOffer());
+    }, 700);
     return () => window.clearTimeout(id);
   }, [offer]);
-  const here = typeof navigator === "undefined" ? "" : navigator.userAgent;
-  const device = offer?.from ? deviceName(offer.from, t) : "";
-  const bring = () => {
-    setAsking(true);
-    void askForEarlier()
-      .catch(() => false)
-      .then(() => {
-        setAsking(false);
-        closeEarlierOffer();
-      });
-  };
-  return (
-    <Sheet open={!!offer && ready} onClose={() => !asking && closeEarlierOffer()} title={t("history.offerTitle")}>
-      <div className="flex flex-col gap-5 px-5 pt-1 pb-6" data-earlier-offer>
-        {/* The other device, and this one, with the messages hopping across. */}
-        <div aria-hidden className="relative mx-auto flex h-[104px] w-[248px] items-end justify-between pb-1">
-          <span className="metal grid size-[76px] place-items-center rounded-[26px]">
-            <DeviceIcon device={offer?.from ?? ""} size={32} />
-          </span>
-          <span className="glass grid size-[76px] place-items-center rounded-[26px] text-foreground">
-            <DeviceIcon device={here} size={32} />
-          </span>
-          {[0, 0.8, 1.6].map((delay) => (
-            <span key={delay} className="earlier-hop pointer-events-none absolute start-[70px] bottom-[52px] [--hop:96px]" style={{ animationDelay: `${delay}s` }}>
-              <span className="block h-[13px] w-[19px] rounded-[7px] rounded-es-[3px] bg-(--metal-mid) shadow-[0_2px_6px_rgb(0_0_0/0.12)]" style={{ animationDelay: `${delay}s` }} />
-            </span>
-          ))}
-        </div>
-        <p className="text-center text-[14.5px] leading-relaxed text-muted-foreground" dir="auto">
-          {device ? t("history.offerFrom", { device }) : t("history.offerAny")}
-        </p>
-        <div className="grid grid-cols-2 gap-2.5">
-          <Button variant="glass" disabled={asking} onClick={closeEarlierOffer}>
-            {t("history.notNow")}
-          </Button>
-          <Button disabled={asking} onClick={bring}>
-            {asking ? <Spinner size={16} /> : t("history.offerYes")}
-          </Button>
-        </div>
-      </div>
-    </Sheet>
-  );
+  return null;
 }

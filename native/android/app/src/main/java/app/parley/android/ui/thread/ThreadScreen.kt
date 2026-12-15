@@ -65,6 +65,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.focus.onFocusChanged
@@ -258,6 +260,18 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val partnerBusiness = remember(other, meNow, chat?.lastAt) { other?.takeIf { it != meNow?.id }?.let { businessOf(it) } }
     val iAmBusiness = remember(meNow) { !listMode && runCatching { org.json.JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
     val blist by androidx.compose.runtime.produceState<org.json.JSONObject?>(null, meNow, chats) { if (listMode) value = app.parley.android.ui.chats.Broadcasts.of(chatId) }
+    // Search in this chat: matches newest first; up goes to older ones.
+    var searching by rememberSaveable(chatId) { mutableStateOf(false) }
+    var query by rememberSaveable(chatId) { mutableStateOf("") }
+    var found by remember { mutableStateOf(emptyList<MessageRow>()) }
+    // thread.tsx search: the chat shows only what matches the words and the kind picked (media, links, docs, audio).
+    var searchKind by rememberSaveable(chatId) { mutableStateOf("all") }
+    LaunchedEffect(searching, query) {
+        if (!searching || query.isBlank()) { found = emptyList(); return@LaunchedEffect }
+        delay(160)
+        found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.engine.searchChat(chatId, query) }
+    }
+    androidx.activity.compose.BackHandler(searching) { searching = false; query = ""; searchKind = "all" }
     val alerts = repo.settings.collectAsStateWithLifecycle().value.optBoolean("securityAlerts", true)
     var keyChanges by remember(chatId) { mutableStateOf(emptyList<Long>()) }
     LaunchedEffect(other, alerts) {
@@ -267,7 +281,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         keyChanges = repo.engine.keyNotices(other)
     }
     // A message sent to a list shows how far the slowest copy has got (lib/groups.ts broadcastTicks).
-    val shownMessages = remember(messages) { if (listMode) messages.map { if (it.mine) it.copy(ticks = app.parley.android.ui.chats.Broadcasts.ticksOf(it)) else it } else messages }
+    val listed = remember(messages) { if (listMode) messages.map { if (it.mine) it.copy(ticks = app.parley.android.ui.chats.Broadcasts.ticksOf(it)) else it } else messages }
+    val filtering = searching && (query.isNotBlank() || searchKind != "all")
+    val shownMessages = remember(listed, filtering, found, searchKind, query) {
+        if (!filtering) listed
+        else {
+            val ids = if (query.isNotBlank()) found.map { it.id }.toHashSet() else null
+            listed.filter { (ids == null || it.id in ids) && searchKindMatches(it, searchKind) }
+        }
+    }
     val items = remember(shownMessages, keyChanges) { buildItems(shownMessages, keyChanges) }
     // The messages pinned here now, newest pin first (worked out from the sealed pin messages, as every device does).
     val pins by androidx.compose.runtime.produceState(emptyList<MessageRow>(), messages) {
@@ -311,19 +333,6 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         if (flash == t) flash = null
     }
 
-    // Search in this chat: matches newest first; up goes to older ones.
-    var searching by rememberSaveable(chatId) { mutableStateOf(false) }
-    var query by rememberSaveable(chatId) { mutableStateOf("") }
-    var found by remember { mutableStateOf(emptyList<MessageRow>()) }
-    var foundAt by remember { mutableStateOf(0) }
-    LaunchedEffect(searching, query) {
-        if (!searching || query.isBlank()) { found = emptyList(); foundAt = 0; return@LaunchedEffect }
-        delay(200)
-        found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.engine.searchChat(chatId, query) }
-        foundAt = 0
-        found.firstOrNull()?.let { jumpTo(it.id) }
-    }
-    androidx.activity.compose.BackHandler(searching) { searching = false; query = "" }
     // thread.tsx pick: messages selected (Select in a message's menu), a tap toggling each; the bar at the foot acts on them.
     var choosing by remember(chatId) { mutableStateOf<List<String>?>(null) }
     androidx.activity.compose.BackHandler(choosing != null) { choosing = null }
@@ -397,8 +406,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // Held on a message (thread.tsx FocusLayer and messageItems): it lifts where it is over the frosted chat, the quick
         // reactions over it and its card under it.
         val latest = androidx.compose.runtime.rememberUpdatedState(byId)
+        val holdKeys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+        val holdFocus = androidx.compose.ui.platform.LocalFocusManager.current
         val holdMessage = { item: Item.Msg, rect: androidx.compose.ui.geometry.Rect, quoteHue: Int, quoted: MessageRow? ->
             val m = item.m
+            // Holding a message puts the keys away, so the menu has the room; the lifted copy follows the message down.
+            holdFocus.clearFocus()
+            holdKeys?.hide()
+            HeldAt.key = m.id
+            HeldAt.rect = rect
             val pinnedNow = pins.any { it.id == m.id }
             app.parley.android.ui.components.Menus.show(
                 app.parley.android.ui.components.MenuSpec(
@@ -415,6 +431,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     lift = app.parley.android.ui.components.Lift(
                         key = m.id,
                         rect = rect,
+                        live = { HeldAt.rect.takeIf { HeldAt.key == m.id } },
                         atRight = m.mine,
                         below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
                         reactions = if (listMode || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
@@ -445,7 +462,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
         val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && !searching
-        val headH = status + if (portrait) 154.dp else 63.dp
+        val headH = status + if (searching) 112.dp else if (portrait) 154.dp else 63.dp
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
         Box(Modifier.fillMaxSize().imePadding()) {
             androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "") {
@@ -594,11 +611,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.liftsToasts()) {
-                if (searching) SearchSteps(query.isBlank(), found.size, foundAt, onOlder = {
-                    if (foundAt < found.lastIndex) { foundAt += 1; jumpTo(found[foundAt].id) }
-                }, onNewer = {
-                    if (foundAt > 0) { foundAt -= 1; jumpTo(found[foundAt].id) }
-                }) else if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
+                if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
                 else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Column {
                 if (!listMode) ScheduledBar(chatId)
                 Composer(
@@ -637,7 +650,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
         }
         Box(Modifier.fillMaxWidth()) {
-            if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
+            if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onClose = { searching = false; query = ""; searchKind = "all" })
             else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
             else if (portrait) PortraitHeader(nav, chat, typing, group)
             else ThreadHeader(nav, chat, typing, group)
@@ -878,7 +891,15 @@ private fun MessageLine(
         // Selected: the same wash across the whole row, edge to edge, while it stays picked.
         val pickWash by animateFloatAsState(if (picking && isPicked) 1f else 0f, androidx.compose.animation.core.tween(150), label = "pickWash")
         if (wash.value > 0f || pickWash > 0f) Box(
-            Modifier.matchParentSize().padding(top = if (item.run.first) 6.dp else 1.dp).offset(y = if (item.run.last) 6.dp else 1.dp)
+            // As the website's wash: from halfway into the gap over the row to halfway into the gap under it (its reactions
+            // included), so two picked rows meet without a seam and the wash sits squarely on the message.
+            Modifier.matchParentSize().layout { mm, cc ->
+                val up = (if (item.run.first) 6.dp else 2.dp).roundToPx()
+                val down = (if (m.reactions.isNotEmpty()) 30.dp else 0.dp).roundToPx() + (if (item.run.last) 6.dp else 1.dp).roundToPx()
+                val h = cc.maxHeight + up + down
+                val p = mm.measure(androidx.compose.ui.unit.Constraints.fixed(cc.maxWidth, h))
+                layout(cc.maxWidth, cc.maxHeight) { p.place(0, -up) }
+            }
                 .graphicsLayer { alpha = maxOf(wash.value, pickWash) }.background(c.foreground.copy(alpha = 0.07f)),
         )
         Row(
@@ -896,9 +917,9 @@ private fun MessageLine(
             Box(
                 Modifier
                     .widthIn(max = bubbleMax)
-                    .onGloballyPositioned { at[0] = it }
+                    .onGloballyPositioned { at[0] = it; if (lifted && it.isAttached) HeldAt.rect = it.boundsInWindow() }
                     .graphicsLayer {
-                        translationX = drag.value
+                        translationX = -drag.value
                         val r = rise.value
                         alpha = if (lifted || (flight != null && !flight.done)) 0f else r.coerceIn(0f, 1f) * faded
                         val out = entrance == Entrance.Out
@@ -917,10 +938,11 @@ private fun MessageLine(
                             },
                             onDragCancel = { armed = false; scope.launch { drag.animateTo(0f, Motion.webSpring) } },
                         ) { change, dx ->
-                            // Up to 72 it follows the finger; past that it gives a little (framer's dragElastic 0.12).
-                            val raw = (drag.value + if (drag.value > most) dx * 0.12f else dx).coerceAtLeast(0f)
+                            // Pulled to the left, whoever sent it: up to 72 it follows the finger; past that it gives a little
+                            // (framer's dragElastic 0.12). The pull is kept as a positive amount and drawn leftwards.
+                            val raw = (drag.value + if (drag.value > most) -dx * 0.12f else -dx).coerceAtLeast(0f)
                             if (raw > 0f) change.consume()
-                            scope.launch { drag.snapTo(raw) }
+                            scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { drag.snapTo(raw) }
                             if (!armed && raw > line) {
                                 armed = true
                                 feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -947,7 +969,7 @@ private fun MessageLine(
                 // The reply arrow: 36 out from the bubble's side, filling and popping once letting go would reply.
                 val pulled = (drag.value / line).coerceIn(0f, 1f)
                 if (pulled > 0.01f) Box(
-                    Modifier.align(Alignment.CenterStart).offset(x = (-36).dp)
+                    Modifier.align(Alignment.CenterEnd).offset(x = 36.dp)
                         .graphicsLayer { alpha = pulled; val sc = 0.6f + 0.4f * pulled; scaleX = sc; scaleY = sc }
                         .size(28.dp).clip(CircleShape).background(if (armed) c.foreground else c.foreground.copy(alpha = 0.08f)),
                     contentAlignment = Alignment.Center,
@@ -1245,79 +1267,92 @@ private fun WaitingCard(count: Int) {
 }
 
 /** The top of a chat: back, who it is with (on its own pill), and the call buttons; no band behind them. */
-/** The header while searching the chat: close, and the field (the keyboard opens when it's tapped). */
+/**
+ * thread.tsx's search, on a phone: no band across the chat, a floating field of glass over the wallpaper with how many match
+ * in it, a round key beside it to close, and the kinds of message to look for as pills under it, each coming in after the
+ * field. The chat itself shows only what matches.
+ */
 @Composable
-private fun SearchHeader(query: String, onQuery: (String) -> Unit, onClose: () -> Unit) {
+private fun SearchHeader(query: String, onQuery: (String) -> Unit, kind: String, onKind: (String) -> Unit, count: Int?, onClose: () -> Unit) {
     val c = P.colors
-    Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 10.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        CircleButton(Lucide.x, "Close search", size = 42.dp, iconSize = 20.dp, onClick = onClose)
-        Spacer(Modifier.width(8.dp))
-        Row(
-            Modifier
-                .weight(1f)
-                .height(48.dp)
-                .shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
-                .clip(CircleShape)
-                .background(c.card)
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Lucide.search, c.mutedForeground, size = 18.dp)
-            Spacer(Modifier.width(10.dp))
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                if (query.isEmpty()) Txt("Search this chat", P.type.body, color = c.mutedForeground, maxLines = 1)
-                BasicTextField(
-                    value = query,
-                    onValueChange = onQuery,
-                    singleLine = true,
-                    textStyle = P.type.body.copy(color = c.foreground),
-                    cursorBrush = SolidColor(c.foreground),
-                    keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
-                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Search this chat" },
-                )
+    val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+    val come = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { come.animateTo(1f, androidx.compose.animation.core.tween(300, easing = ease)) }
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(Unit) { delay(60); runCatching { focus.requestFocus() } }
+    Column(
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 6.dp)
+            .graphicsLayer { alpha = come.value; translationY = (1f - come.value) * -10.dp.toPx(); val sc = 0.97f + 0.03f * come.value; scaleX = sc; scaleY = sc; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f) },
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.weight(1f).height(44.dp).crisp(c, CircleShape).padding(start = 14.dp, end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Lucide.search, c.mutedForeground, size = 17.dp, stroke = 2f)
+                Spacer(Modifier.width(8.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (query.isEmpty()) Txt(t("thread.search.placeholder"), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground, maxLines = 1)
+                    BasicTextField(
+                        value = query,
+                        onValueChange = onQuery,
+                        singleLine = true,
+                        textStyle = P.type.body.copy(fontSize = 15.5.sp, color = c.foreground),
+                        cursorBrush = SolidColor(c.foreground),
+                        keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                        modifier = Modifier.fillMaxWidth().focusRequester(focus).semantics { contentDescription = t("thread.search.placeholder") },
+                    )
+                }
+                androidx.compose.animation.AnimatedVisibility(
+                    count != null,
+                    enter = fadeIn(androidx.compose.animation.core.tween(160)) + androidx.compose.animation.scaleIn(Motion.webSpring, initialScale = 0.8f),
+                    exit = fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(120), targetScale = 0.8f),
+                ) {
+                    Box(Modifier.padding(start = 6.dp, end = 4.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(horizontal = 8.dp, vertical = 2.dp)) {
+                        Txt(t("thread.search.found", "count" to (count ?: 0)), P.type.caption.copy(fontSize = 12.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium)
+                    }
+                }
             }
-            if (query.isNotEmpty()) {
-                Box(Modifier.size(32.dp).press { onQuery("") }.semantics { contentDescription = "Clear" }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 16.dp) }
+            val xIn = remember { Animatable(0.6f) }
+            LaunchedEffect(Unit) { delay(40); xIn.animateTo(1f, Motion.webSpring) }
+            Box(
+                Modifier.size(44.dp).graphicsLayer { scaleX = xIn.value; scaleY = xIn.value; alpha = ((xIn.value - 0.6f) / 0.4f).coerceIn(0f, 1f) }
+                    .crisp(c, CircleShape).semantics { contentDescription = t("thread.search.close"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f, onClick = onClose),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Lucide.x, c.foreground, size = 19.dp, stroke = 2.1f) }
+        }
+        // What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go.
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(top = 6.dp, bottom = 10.dp).semantics { contentDescription = t("thread.search.filters") },
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            listOf("media" to (Lucide.image to "info.media.tabMedia"), "links" to (Lucide.link2 to "info.media.tabLinks"), "docs" to (Lucide.fileText to "info.media.tabDocs"), "audio" to (Lucide.mic to "info.media.tabAudio")).forEachIndexed { i, (k, look) ->
+                val on = kind == k
+                val inK = remember { Animatable(0f) }
+                LaunchedEffect(Unit) { delay(50L + i * 30L); inK.animateTo(1f, Motion.webSpring) }
+                Row(
+                    Modifier.height(36.dp).graphicsLayer { alpha = inK.value.coerceIn(0f, 1f); translationY = (1f - inK.value) * -6.dp.toPx() }
+                        .press(scaleTo = 0.96f) { onKind(if (on) "all" else k) }
+                        .then(if (on) Modifier.metal(c, CircleShape) else Modifier.crisp(c, CircleShape))
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(look.first, if (on) c.metalText else c.foreground.copy(alpha = 0.85f), size = 15.dp, stroke = 1.9f)
+                    Spacer(Modifier.width(6.dp))
+                    Txt(t(look.second), P.type.footnote.copy(fontSize = 13.5.sp), color = if (on) c.metalText else c.foreground.copy(alpha = 0.85f), weight = FontWeight.Medium)
+                }
             }
         }
     }
 }
 
-/** In place of the message box while searching: where the match is, and older / newer. */
-@Composable
-private fun SearchSteps(empty: Boolean, count: Int, at: Int, onOlder: () -> Unit, onNewer: () -> Unit) {
-    val c = P.colors
-    Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.weight(1f).height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 18.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            Txt(
-                when {
-                    empty -> "Type to find words in this chat"
-                    count == 0 -> "No messages found"
-                    else -> "${at + 1} of $count"
-                },
-                P.type.callout,
-                color = if (count == 0) c.mutedForeground else c.foreground,
-                maxLines = 1,
-            )
-        }
-        Spacer(Modifier.width(8.dp))
-        Row(
-            Modifier.height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val canOlder = at < count - 1
-            val canNewer = at > 0 && count > 0
-            Box(Modifier.size(40.dp).semantics { contentDescription = "Older match"; role = androidx.compose.ui.semantics.Role.Button }.press(enabled = canOlder, onClick = onOlder), contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronUp, if (canOlder) c.foreground else c.mutedForeground.copy(alpha = 0.5f), size = 22.dp)
-            }
-            Box(Modifier.size(40.dp).semantics { contentDescription = "Newer match"; role = androidx.compose.ui.semantics.Role.Button }.press(enabled = canNewer, onClick = onNewer), contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronDown, if (canNewer) c.foreground else c.mutedForeground.copy(alpha = 0.5f), size = 22.dp)
-            }
-        }
-    }
+/** thread.tsx kindMatches: the kinds of message a search can be narrowed to. */
+private fun searchKindMatches(m: MessageRow, kind: String): Boolean = when (kind) {
+    "media" -> m.kind == "image" || m.kind == "album" || m.kind == "video"
+    "links" -> m.kind == "text" && Regex("https?://|www\\.", RegexOption.IGNORE_CASE).containsMatchIn(m.body)
+    "docs" -> m.kind == "document"
+    "audio" -> m.kind == "voice"
+    else -> true
 }
 
 /** A call from the chat's header: one to one, or the group's (joining one already going). */
@@ -1665,6 +1700,14 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     val typeHere = remember { androidx.compose.ui.focus.FocusRequester() }
     // Whether the dock's going is a swap with the keys (they come up over it as it holds its place), not a fall on its own.
     val toKeys = remember { booleanArrayOf(false) }
+    // Replying (a swipe, or Reply in a held message's menu) puts the cursor in the box with the keys up, ready to type.
+    LaunchedEffect(replyTo?.id) {
+        if (replyTo == null) return@LaunchedEffect
+        delay(90)
+        if (panel || attachOpen) toKeys[0] = true
+        runCatching { typeHere.requestFocus() }
+        keyboard?.show()
+    }
     LaunchedEffect(text) {
         val now = System.currentTimeMillis()
         if (text.isNotBlank() && now - lastTyping > 2500) {
@@ -2253,8 +2296,27 @@ private fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> 
 /** Every emoji to react with (thread.tsx, More reactions): the emoji panel in a sheet; one tap reacts and closes it. */
 private fun reactSheet(messageId: String) {
     val repo = ParleyApp.instance.repo
-    app.parley.android.ui.components.Sheets.show(t("thread.react.more")) { close ->
-        EmojiPanel(onPick = { e -> repo.react(messageId, e); close() }, height = 340.dp)
+    // Its own title row: when the search is tapped, the title goes up out of sight, the field rises next to the close key and
+    // the skin-tone hand leaves, all on one spring; they come back as the search is left.
+    app.parley.android.ui.components.Sheets.show(null) { close ->
+        val k by androidx.compose.animation.core.animateFloatAsState(if (DockSearch.focused) 1f else 0f, Motion.springOf(0.32f, 0f), label = "squeeze")
+        Box(Modifier.fillMaxWidth().padding(top = 0.dp)) {
+            Column(Modifier.fillMaxWidth()) {
+                Box(
+                    Modifier.fillMaxWidth().layout { mm, cc ->
+                        val p = mm.measure(cc)
+                        val h = (p.height * (1f - k)).toInt().coerceAtLeast(0)
+                        layout(p.width, h) { p.placeWithLayer(0, h - p.height) { alpha = (1f - k * 1.6f).coerceIn(0f, 1f) } }
+                    },
+                ) {
+                    Txt(t("thread.react.more"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 0.dp, bottom = 4.dp))
+                }
+                androidx.compose.runtime.CompositionLocalProvider(LocalSearchSqueeze provides { k }) {
+                    EmojiPanel(onPick = { e -> repo.react(messageId, e); close() }, height = 340.dp)
+                }
+            }
+            app.parley.android.ui.components.CloseX(Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = (2 - 2 * k).dp)) { close() }
+        }
     }
 }
 
@@ -2324,4 +2386,10 @@ private fun Modifier.chatPaper(): Modifier {
         androidx.compose.ui.graphics.ShaderBrush(androidx.compose.ui.graphics.ImageShader(scaled.asImageBitmap(), androidx.compose.ui.graphics.TileMode.Repeated, androidx.compose.ui.graphics.TileMode.Repeated))
     }
     return this.background(brush)
+}
+
+/** Where the held message is in the window right now, so its lifted copy follows it (the keys going, a reply bar coming). */
+internal object HeldAt {
+    var key: String? = null
+    var rect by androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
 }

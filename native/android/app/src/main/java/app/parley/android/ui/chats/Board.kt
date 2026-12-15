@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -356,7 +358,7 @@ object BoardOverlay {
                         }
                     }
                     .background(c.background)
-                    .press(scaleTo = 1f) {},
+                    .pointerInput(Unit) { detectTapGestures { } },
             ) {
                 GroupBoard(o.chatId, scroll) { leaving = true }
             }

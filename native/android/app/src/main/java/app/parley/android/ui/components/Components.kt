@@ -130,7 +130,8 @@ private class PressLook private constructor(private val scaleTo: Float) : androi
 
         override fun androidx.compose.ui.graphics.drawscope.ContentDrawScope.draw() {
             val v = k.value
-            if (v <= 0.0005f) { drawContent(); return }
+            // A big surface that doesn't shrink when pressed (a page catching taps) doesn't dim: dimming a whole page flashed it.
+            if (v <= 0.0005f || (scaleTo >= 0.995f && size.height > 320f * density)) { drawContent(); return }
             val s = 1f + (scaleTo - 1f) * v
             val a = (1f - 0.28f * v).coerceIn(0f, 1f)
             val canvas = drawContext.canvas

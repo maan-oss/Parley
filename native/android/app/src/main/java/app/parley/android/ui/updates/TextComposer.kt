@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -270,8 +271,12 @@ fun TextStatusComposer(nav: Navigator) {
         val size = fitted * grow
         val (edgeTop, edgeFoot) = statusEdges(bg)
         val arranging = picked != null
-        val footGone = arranging || colourOpen
         val d = LocalDensity.current
+        // While the keys are up the foot (who it goes to, Share, the kinds of update) steps down under them: nothing rides
+        // on the keyboard but what is being written.
+        val imeNow = androidx.compose.foundation.layout.WindowInsets.Companion.ime
+        val keysUp by remember(d) { androidx.compose.runtime.derivedStateOf { imeNow.getBottom(d) > 0 } }
+        val footGone = arranging || colourOpen || keysUp
 
         // The card itself: a tap ends the typing, lets go of what is picked out, or starts the words while there are none.
         Box(Modifier.fillMaxSize().pointerInput(body.isEmpty(), editing, picked) {

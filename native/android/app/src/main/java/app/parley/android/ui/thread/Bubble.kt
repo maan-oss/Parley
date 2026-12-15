@@ -216,10 +216,19 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
     val corner by androidx.compose.animation.core.animateDpAsState(look.corner, dps, label = "k")
     val ring by androidx.compose.animation.animateColorAsState(look.ring, cols, label = "ring")
     val ringW by androidx.compose.animation.core.animateDpAsState(look.ringW, dps, label = "rw")
-    val blur by androidx.compose.animation.core.animateDpAsState(look.blur, dps, label = "b")
-    val dx by androidx.compose.animation.core.animateDpAsState(look.dx, dps, label = "dx")
-    val dy by androidx.compose.animation.core.animateDpAsState(look.dy, dps, label = "dy")
-    val shade by androidx.compose.animation.animateColorAsState(look.shadow, cols, label = "s")
+    // Only the bubble itself morphs from one style to the next. Its shadow isn't blended across (a soft one easing into a
+    // hard one glowed on the way): the old one goes at once and the new one, already its own size, fades in under the shape.
+    val blur = look.blur
+    val dx = look.dx
+    val dy = look.dy
+    val shadeIn = remember { androidx.compose.animation.core.Animatable(1f) }
+    val firstLook = remember { arrayOf<Any?>(null) }
+    androidx.compose.runtime.LaunchedEffect(style) {
+        if (firstLook[0] == null) { firstLook[0] = style; return@LaunchedEffect }
+        shadeIn.snapTo(0f)
+        shadeIn.animateTo(1f, androidx.compose.animation.core.tween(420, delayMillis = 200, easing = ease))
+    }
+    val shade = look.shadow.let { it.copy(alpha = it.alpha * shadeIn.value) }
     val shape = if (mine) RoundedCornerShape(topStart = radius, topEnd = corner, bottomEnd = radius, bottomStart = radius)
     else RoundedCornerShape(topStart = corner, topEnd = radius, bottomEnd = radius, bottomStart = radius)
     Column(

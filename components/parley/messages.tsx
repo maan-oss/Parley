@@ -298,7 +298,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   "use memo";
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
-  const sign = dir === "rtl" ? -1 : 1;
+  // A message is pulled towards the start of the line to reply (left, or right in Arabic or Hebrew), with a finger or a mouse.
+  const sign = dir === "rtl" ? 1 : -1;
   const mine = m.senderId === state.me.id;
   const sender = state.users[m.senderId];
   const x = useMotionValue(0);
@@ -455,8 +456,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         data-bubble
         data-message={m.id}
         data-media-src={m.meta.src?.startsWith("/media/") ? m.meta.src : undefined}
-        style={{ x: desktop ? 0 : x, transformOrigin: mine ? "100% 100%" : "0% 100%" }}
-        drag={desktop || picking || noSwipe ? false : "x"}
+        style={{ x, transformOrigin: mine ? "100% 100%" : "0% 100%" }}
+        drag={picking || noSwipe ? false : "x"}
         dragConstraints={sign === 1 ? { left: 0, right: 72 } : { left: -72, right: 0 }}
         dragElastic={0.12}
         dragDirectionLock
@@ -488,12 +489,12 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           picking && "pointer-events-none",
         )}
       >
-        {!desktop && (
+        {(
           <motion.span
             ref={hintRef}
             aria-hidden
             style={{ opacity: replyHint, scale: replyScale }}
-            className="absolute top-1/2 -start-9 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground transition-colors duration-150 data-armed:bg-foreground data-armed:text-background"
+            className="absolute top-1/2 -end-9 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground transition-colors duration-150 data-armed:bg-foreground data-armed:text-background"
           >
             <span ref={popRef} className="grid place-items-center">
               <Reply size={15} className="rtl:-scale-x-100" />

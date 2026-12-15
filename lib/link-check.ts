@@ -147,6 +147,61 @@ function unconfuse(host: string): string {
   return [...host.normalize("NFKC")].map((c) => CONFUSABLE[c] ?? c).join("");
 }
 
+// A host as it reads at a glance: digits and letter pairs that pass for letters ("paypa1", "arnazon", "netfIix") read as the
+// letters they stand in for, so a typosquat spells out the name it is copying.
+function asRead(host: string): string {
+  return host
+    .replace(/rn/g, "m")
+    .replace(/vv/g, "w")
+    .replace(/cl/g, "d")
+    .replace(/0/g, "o")
+    .replace(/[1|]/g, "l")
+    .replace(/3/g, "e")
+    .replace(/4/g, "a")
+    .replace(/5/g, "s")
+    .replace(/7/g, "t")
+    .replace(/8/g, "b")
+    .replace(/9/g, "g")
+    .replace(/\$/g, "s");
+}
+
+// How many single letters must change (added, dropped, swapped or replaced next to each other) to turn one word into the other.
+function nearlySame(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+// A host made to look like one of the brands' own sites without being it: its name a letter or two off theirs ("paypai.com",
+// "amazom.in", "hdfcbnak.com"), or theirs written with lookalike digits ("paypa1.com"). Short names (under five letters) are
+// left alone, as too many honest sites are a letter away from them.
+export function typoBrand(host: string): { name: string } | null {
+  const site = siteOf(host);
+  const label = site.split(".")[0];
+  if (label.length < 4) return null;
+  const read = asRead(label);
+  for (const brand of BRANDS) {
+    if (brand.domains.some((d) => under(host, d))) return null;
+    for (const d of brand.domains) {
+      const own = siteOf(d).split(".")[0];
+      if (own.length < 5 || own === label) continue;
+      // Written with digits or letter pairs for its letters: only a copy does that.
+      if (read !== label && read.includes(own)) return { name: brand.name };
+      // A letter or two off: only for longer names, where an honest site is unlikely to be that close by chance.
+      if (own.length >= 7 && nearlySame(read, own) <= (own.length >= 10 ? 2 : 1)) return { name: brand.name };
+    }
+  }
+  return null;
+}
+
 // The brand a host borrows without being one of the brand's own sites, if any.
 export function borrowedBrand(host: string): { name: string } | null {
   const flat = host.replace(/[-_.]/g, "");
@@ -195,6 +250,11 @@ export function addressSignals(href: string): Signal[] {
   if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.startsWith("[") || /^(?:0x[0-9a-f]+|\d{8,10})$/i.test(host)) out.push({ code: "number", weight: 4, host });
   const borrowed = borrowedBrand(host);
   if (borrowed) out.push({ code: "lookalike", weight: 6, brand: borrowed.name, host: site });
+  else {
+    // A name a letter off a brand's own, or written with digits for letters: made to be misread, so as strong as a borrowed one.
+    const typo = typoBrand(host);
+    if (typo) out.push({ code: "lookalike", weight: 7, brand: typo.name, host: site });
+  }
   if (APP_FILE.test(url.pathname)) out.push({ code: "app", weight: 6, host: site });
   if (SHORTENERS.has(host)) out.push({ code: "short", weight: 1, host });
   // The small signs, which count only together.
@@ -208,6 +268,14 @@ export function addressSignals(href: string): Signal[] {
   if (url.port && url.port !== "80" && url.port !== "443") small += 1.5;
   if (host.length > 45) small += 0.5;
   if (/%[0-9a-f]{2}/i.test(rawHost)) small += 1.5;
+  // A brand's name, or a sign-in word, down the path of a site that isn't the brand's ("/paypal/signin", "/sbi-kyc/verify").
+  const path = decodeURIComponentSafe(url.pathname + url.search).toLowerCase();
+  if (!borrowed && BRANDS.some((b) => b.name !== "Parley" && b.tokens.some((tok) => !tok.endsWith("-") && path.includes(tok)) && !b.domains.some((d) => under(host, d)))) small += 1;
+  if (/(?:log-?in|sign-?in|verify|kyc|otp|password|passcode|pin|wallet|seed|recover|unlock|refund|claim)/.test(path) && (CHEAP_TLDS.has(tld) || sharedHost(host) || SHORTENERS.has(host))) small += 1;
+  // A page asking to be opened with an address in its query (an open redirect: "...?url=https://...").
+  if (/[?&](?:url|redirect|next|goto|target|dest|r|u)=(?:https?%3a|https?:)/i.test(url.search)) small += 1;
+  // A host made mostly of digits and dashes, or a long run of random letters, isn't a name anyone gave a real shop.
+  if (/^[\d-]{6,}$/.test(site.split(".")[0]) || /[bcdfghjklmnpqrstvwxz]{6,}/.test(site.split(".")[0])) small += 1;
   // Beside a strong finding, any small sign tips it over: a borrowed name on a free host, or with "verify" in it, is a scam.
   const strong = out.some((s) => s.weight >= 4);
   if (small >= 2 || (strong && small >= 1)) out.push({ code: "address", weight: Math.min(3, Math.max(1, Math.round(small))), host: site });
@@ -215,11 +283,20 @@ export function addressSignals(href: string): Signal[] {
   return out.sort((a, b) => b.weight - a.weight);
 }
 
-// The verdict from every finding: the weights add up, and a strong one alone is enough.
+function decodeURIComponentSafe(v: string): string {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return v;
+  }
+}
+
+// The verdict from every finding: the weights add up, and a strong one alone is enough. Set tight on purpose: a link that only
+// might be a scam is still worth a second look, so caution comes early and danger as soon as one strong sign has company.
 export function verdictOf(signals: readonly Signal[], reached = true): LinkLevel {
   const score = signals.reduce((sum, s) => sum + s.weight, 0);
-  if (score >= 7 || signals.some((s) => s.code === "listed")) return "danger";
-  if (score >= 3) return "caution";
+  if (score >= 6 || signals.some((s) => s.code === "listed") || signals.some((s) => s.weight >= 6 && s.code !== "userinfo") ) return "danger";
+  if (score >= 2) return "caution";
   return reached ? "safe" : "unknown";
 }
 

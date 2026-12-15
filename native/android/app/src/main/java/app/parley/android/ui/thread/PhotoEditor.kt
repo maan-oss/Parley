@@ -61,6 +61,11 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.unit.Density
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -705,9 +710,15 @@ fun PhotoEditor(
     val barsAlpha by animateFloatAsState(if (quiet || !settled) 0f else 1f, tween(300, easing = SLIDE), label = "bars")
     var rootH by remember { mutableFloatStateOf(0f) }
     val navBottom = WindowInsets.navigationBars.getBottom(LocalDensity.current).toFloat()
+    val imeNow = WindowInsets.ime
+    val navNow = WindowInsets.navigationBars
 
     Box(Modifier.fillMaxSize().background(STAGE).onGloballyPositioned { rootH = it.size.height.toFloat() }.semantics { contentDescription = t("media.editor.label") }) {
-        Column(Modifier.fillMaxSize().imePadding()) {
+        // The picture never shrinks for the keys or for a tray opening under it (WhatsApp's way): the stage keeps the size
+        // it has over the plain foot, and the foot (caption, the drawing tools with their colours) rides up over the picture's
+        // lower edge instead, on the keys when they are up.
+        val keysOpen by remember(density) { derivedStateOf { imeNow.getBottom(Density(density)) > 0 } }
+        Column(Modifier.fillMaxSize()) {
             // ----- The top bar: what each mode offers -----
             Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 60.dp).padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 8.dp).alpha(barsAlpha), contentAlignment = Alignment.CenterStart) {
                 val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
@@ -851,10 +862,17 @@ fun PhotoEditor(
             }
 
             // ----- The foot: what each mode offers -----
-            Box(Modifier.fillMaxWidth().padding(top = 8.dp).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 14.dp).alpha(barsAlpha), contentAlignment = Alignment.BottomCenter) {
+            val navDp = with(LocalDensity.current) { navBottom.toDp() }
+            Box(
+                Modifier.fillMaxWidth().height(8.dp + 48.dp + 14.dp + navDp + (if (footer != null) 58.dp else 0.dp))
+                    .graphicsLayer { translationY = -(imeNow.getBottom(this) - navNow.getBottom(this)).coerceAtLeast(0).toFloat() }
+                    .padding(top = 8.dp).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 14.dp).alpha(barsAlpha),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
                 val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
                 AnimatedContent(
-                    mode,
+                    modifier = Modifier.wrapContentHeight(Alignment.Bottom, unbounded = true),
+                    targetState = mode,
                     transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 420f)) { it / 4 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 6 }) },
                     contentAlignment = Alignment.BottomCenter,
                     label = "foot",
@@ -916,7 +934,8 @@ fun PhotoEditor(
                                     if (st.sending) Spinner(Color(0xFF1F1D1A), 20.dp) else Icon(Glyphs.send, Color(0xFF1F1D1A), size = 20.dp, stroke = 2f)
                                 }
                             }
-                            footer?.let { Spacer(Modifier.height(10.dp)); it() }
+                            // Who it goes to and the like stay below, under the keys, while the caption is being written.
+                            footer?.let { f -> AnimatedVisibility(!keysOpen, enter = fadeIn(tween(160)) + expandVertically(), exit = fadeOut(tween(100)) + shrinkVertically()) { Column { Spacer(Modifier.height(10.dp)); f() } } }
                         }
                     }
                 }
@@ -1386,13 +1405,15 @@ private fun DrawDock(st: Editor) {
                 Row(Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     DRAW_TOOLS.forEach { id ->
                         val on = st.brush == id
-                        val lift by animateFloatAsState(if (on) -12f else 0f, spring(dampingRatio = 0.55f, stiffness = 400f), label = "lift")
+                        // The tool in hand rises out of the tray in one calm move (no bounce, no dimming on the press), drawn
+                        // higher rather than laid out again, so nothing round it moves.
+                        val lift = androidx.compose.animation.core.animateFloatAsState(if (on) -12f else 0f, spring(dampingRatio = 0.82f, stiffness = 520f), label = "lift")
                         Box(
                             Modifier.width(46.dp).fillMaxHeight().semantics { contentDescription = t("media.editor.tool.$id"); role = Role.RadioButton }
-                                .press(scaleTo = 1f) { st.brush = id; if (id == "eraser") st.colourOpen = false },
+                                .clickable(interactionSource = null, indication = null) { st.brush = id; if (id == "eraser") st.colourOpen = false },
                             contentAlignment = Alignment.TopCenter,
                         ) {
-                            Box(Modifier.wrapContentHeight(Alignment.Top, unbounded = true).offset(y = lift.dp)) {
+                            Box(Modifier.wrapContentHeight(Alignment.Top, unbounded = true).graphicsLayer { translationY = lift.value * density }) {
                                 val art = when (id) { "pen" -> R.drawable.draw_pen; "marker" -> R.drawable.draw_marker; "highlighter" -> R.drawable.draw_highlighter; "ruler" -> R.drawable.draw_ruler; else -> R.drawable.draw_eraser }
                                 val tint = when (id) { "pen" -> R.drawable.draw_pen_tint; "marker" -> R.drawable.draw_marker_tint; "highlighter" -> R.drawable.draw_highlighter_tint; else -> null }
                                 Image(painterResource(art), null, Modifier.height(104.dp))

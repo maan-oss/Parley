@@ -307,7 +307,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: () -> Unit, onBrowse: (
                 Column {
                     val plusSet = Stickers.plusSets.firstOrNull { it.id == s }
                     Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (plusSet != null) Icon(Lucide.gem, c.mutedForeground, size = 12.dp, stroke = 2.2f)
+                        if (plusSet != null) Icon(Lucide.gem, c.mutedForeground, size = 15.dp, stroke = 2f)
                         Txt(sectionName(s), heading, color = c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
                     }
                     when {
@@ -460,9 +460,9 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
                             Box(Modifier.size(22.dp)) {
                                 if (pack != null) app.parley.android.ui.settings.SiteArt(StickerArt.stillPath(pack.icon), Modifier.size(22.dp).graphicsLayer { alpha = if (on) 1f else 0.75f })
                                 if (pack?.plus == true) Box(
-                                    Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 2.dp).size(12.dp).clip(CircleShape).background(c.surface),
+                                    Modifier.align(Alignment.BottomEnd).offset(x = 5.dp, y = 3.dp).size(15.dp).clip(CircleShape).background(c.surface),
                                     contentAlignment = Alignment.Center,
-                                ) { Icon(Lucide.gem, c.foreground, size = 7.dp, stroke = 2.6f) }
+                                ) { Icon(Lucide.gem, c.foreground, size = 10.dp, stroke = 2.3f) }
                             }
                         }
                     }

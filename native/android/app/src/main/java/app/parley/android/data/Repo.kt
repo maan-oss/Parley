@@ -405,18 +405,58 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         }
     }
 
-    /** Changes some settings: shown at once, sent, and put back if the server says no. */
+    /**
+     * Changes some settings: shown at once, then sent. Changes made in quick succession go together as one (the last value of
+     * each wins), so flicking through colours or rings sends one change, not twenty. A change that can't reach the server yet
+     * (no connection, the server busy) stays as chosen and is sent again until it lands; only one the server refuses is put
+     * back, with the server's own reason.
+     */
     fun changeSettings(patch: org.json.JSONObject) {
-        val before = settings.value
-        val after = org.json.JSONObject(before.toString())
+        val prior = settings.value
+        val after = org.json.JSONObject(prior.toString())
         patch.keys().forEach { after.put(it, patch.get(it)) }
         settings.value = after
-        scope.launch {
-            val ok = try { engine.setSettings(patch.toString()); true } catch (e: EngineException) { false }
-            if (!ok) {
-                settings.value = before
-                app.parley.android.ui.components.Toasts.show("That setting couldn't be changed. Check your connection.")
+        synchronized(settingsLock) {
+            patch.keys().forEach { k ->
+                if (!settingsBefore.has(k)) settingsBefore.put(k, prior.opt(k) ?: org.json.JSONObject.NULL)
+                settingsPending.put(k, patch.get(k))
             }
+        }
+        settingsJob?.cancel()
+        settingsJob = scope.launch { kotlinx.coroutines.delay(350); flushSettings() }
+    }
+
+    private val settingsLock = Any()
+    private var settingsPending = org.json.JSONObject()
+    private var settingsBefore = org.json.JSONObject()
+    private var settingsJob: kotlinx.coroutines.Job? = null
+
+    private suspend fun flushSettings() {
+        val (patch, before) = synchronized(settingsLock) {
+            val p = settingsPending; val b = settingsBefore
+            settingsPending = org.json.JSONObject(); settingsBefore = org.json.JSONObject()
+            p to b
+        }
+        if (patch.length() == 0) return
+        var wait = 1500L
+        repeat(8) {
+            val code = try { engine.setSettings(patch.toString()); null } catch (e: EngineException) { e.code() } catch (e: Exception) { "network" }
+            if (code == null) return
+            val passing = code == "network" || code == "engine.stopped" || code.startsWith("server.") || code == "session.moved"
+            if (!passing) {
+                // Refused: put back what this change replaced, unless a newer change of the same setting is on its way.
+                val back = org.json.JSONObject(settings.value.toString())
+                synchronized(settingsLock) { before.keys().forEach { k -> if (!settingsPending.has(k)) { val v = before.get(k); if (v == org.json.JSONObject.NULL) back.remove(k) else back.put(k, v) } } }
+                settings.value = back
+                val words = app.parley.android.data.t("errors.$code")
+                app.parley.android.ui.components.Toasts.show(if (words != "errors.$code") words else app.parley.android.data.t("errors.network"))
+                return
+            }
+            kotlinx.coroutines.delay(wait)
+            wait = (wait * 2).coerceAtMost(30_000L)
+            // A newer change of the same keys takes over from this one.
+            synchronized(settingsLock) { patch.keys().asSequence().toList().forEach { if (settingsPending.has(it)) patch.remove(it) } }
+            if (patch.length() == 0) return
         }
     }
 

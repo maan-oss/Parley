@@ -87,14 +87,16 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     val pos = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(target) { pos.animateTo(target, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 1100f)) }
-    val amount by animateFloatAsState(if (held) 1f else 0f, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = if (held) 700f else 320f), label = "held")
+    // Read only where the letters and the bubble are drawn, so the finger moving never composes the column again.
+    val amountState = animateFloatAsState(if (held) 1f else 0f, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = if (held) 700f else 320f), label = "held")
     var columnTop by remember { mutableFloatStateOf(0f) }
-    val p = pos.value
 
     // The bubble with the letter under the finger, just clear of the column, at the finger's height.
     Box(
         Modifier.align(Alignment.TopEnd).padding(end = 34.dp)
             .graphicsLayer {
+                val amount = amountState.value
+                val p = pos.value
                 val k = 0.5f + 0.5f * amount
                 translationX = out * 10.dp.toPx() * amount
                 translationY = columnTop + p * slot - 26.dp.toPx()
@@ -136,7 +138,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                     val down = awaitFirstDown()
                     down.consume()
                     // From rest the bubble starts at the finger rather than running down to it from wherever it last was.
-                    if (amount < 0.05f) {
+                    if (amountState.value < 0.05f) {
                         val start = ((down.position.y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
                         target = start
                         scope.launch { pos.snapTo(start) }
@@ -155,7 +157,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
             },
     ) {
         // The column's own backing comes in under the letters while a finger has them.
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
+        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
         Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
             letters.forEachIndexed { i, l ->
                 Txt(
@@ -166,7 +168,8 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                     align = TextAlign.Center,
                     modifier = Modifier.width(14.dp).height(15.dp).graphicsLayer {
                         // A gentle swell round the finger: the letter under it largest, its neighbours a little, nothing moves.
-                        val d = p - (i + 0.5f)
+                        val amount = amountState.value
+                        val d = pos.value - (i + 0.5f)
                         val k = 1f + 0.42f * exp(-(d * d) / 1.6f) * amount
                         scaleX = k; scaleY = k
                         translationX = out * 3.dp.toPx() * exp(-(d * d) / 2.4f) * amount

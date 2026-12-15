@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -139,7 +141,15 @@ object Sheets {
         }
         val over = entry.spec.title != null
         val statusTop = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
-        val maxH = with(density) { window.height.toDp() } - maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
+        // With the keys up the drawer stands on them: it rides up with them frame by frame (a move of its layer only, nothing
+        // laid out again while they move) and, if it is tall, gives up the room they take once, so its field sits right above
+        // them. It comes back down with them the same way.
+        val imeNow = WindowInsets.ime
+        val navNow = WindowInsets.navigationBars
+        val keysAt = WindowInsets.imeAnimationTarget.getBottom(density)
+        val navPx = navNow.getBottom(density)
+        val keysRoom = with(density) { (keysAt - navPx).coerceAtLeast(0).toDp() }
+        val maxH = with(density) { window.height.toDp() } - maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp) - keysRoom
         val drop = { if (tall > 0) tall.toFloat() else 3000f }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             // Pulled down, the screen behind brightens as the sheet goes.
@@ -158,7 +168,7 @@ object Sheets {
                     .fillMaxWidth()
                     .heightIn(max = maxH)
                     .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
-                    .graphicsLayer { translationY = rise.value * drop() + pull.value }
+                    .graphicsLayer { translationY = rise.value * drop() + pull.value - (imeNow.getBottom(this) - navNow.getBottom(this)).coerceAtLeast(0) }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     .background(if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
                     // Only the top of the sheet starts a drag, so its own lists still scroll with a finger.

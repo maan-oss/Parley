@@ -38,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -225,11 +226,11 @@ fun ConnectScreen(nav: Navigator) {
         if (tab == "for-you") {
             if (hasProfile) item(key = "filters") {
                 Column {
-                    Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf("all" to "meet.people.all", "nearby" to "meet.people.nearby", "languages" to "meet.people.languages", "interests" to "meet.people.interests").forEach { (v, k) ->
-                            MeetChip(t(k), filter == v) { filter = v }
-                        }
-                    }
+                    // The same sliding pill as the chats' folders.
+                    app.parley.android.ui.components.SlidingChips(
+                        listOf("all" to "meet.people.all", "nearby" to "meet.people.nearby", "languages" to "meet.people.languages", "interests" to "meet.people.interests").map { (v, k) -> app.parley.android.ui.components.ChipChoice(v, t(k)) },
+                        filter, height = 36.dp, padding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp),
+                    ) { filter = it }
                     AnimatedVisibility(filter == "interests") { InterestRows(interest) { k -> interest = if (interest == k) null else k } }
                 }
             }
@@ -525,6 +526,33 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
                 AnimatedVisibility(step > 0) { Button(t("common.back"), kind = ButtonKind.Glass) { step-- } }
                 Button(if (step == 3) t("common.done") else t("common.next"), Modifier.weight(1f)) { if (step == 3) close() else step++ }
             }
+        }
+    }
+}
+
+/**
+ * Settings → Meet people (settings.tsx MeetSection, MeetSettings): everything about being found, on one page in Settings
+ * itself, each part a section with its own title: who can find you, the languages you speak, what you like and your area.
+ * Each change is saved as it is made.
+ */
+fun meetSettingsSheet() {
+    Sheets.show(t("meet.section.title")) { _ ->
+        var meet by remember { mutableStateOf(meetOf()) }
+        fun save(patch: JSONObject) {
+            patch.keys().forEach { meet.put(it, patch.get(it)) }
+            meet = JSONObject(meet.toString())
+            saveMeet(patch) { }
+        }
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
+            @Composable
+            fun Section(title: String, content: @Composable () -> Unit) {
+                Txt(title, P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp, bottom = 12.dp))
+                content()
+            }
+            Section(t("meet.visibility.label")) { VisibilityChoice(meet.optString("visibility", "everyone")) { save(JSONObject().put("visibility", it)) } }
+            Section(t("meet.section.languages")) { LanguagesEditor(meet.strings("languages")) { save(JSONObject().put("languages", JSONArray(it))) } }
+            Section(t("meet.section.interests")) { InterestsEditor(meet.strings("interests")) { save(JSONObject().put("interests", JSONArray(it))) } }
+            Section(t("meet.section.area")) { AreaEditor(meet.optJSONObject("area")) { save(JSONObject().put("area", it ?: JSONObject.NULL)) } }
         }
     }
 }

@@ -149,7 +149,7 @@ fun PlusScreen(nav: Navigator) {
         // A member's page ends on their plan: what it is, and for a monthly plan the way out or, once set to end, the way to keep it.
         if (plusNow) Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(40.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.metalText, size = 17.dp, stroke = 2.1f) }
+                Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.metalText, size = 23.dp, stroke = 1.9f) }
                 Column {
                     Txt(t("settings.plus.title"), P.type.bodyMedium.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
                     Txt(if (forever) t("settings.plus.once") else t("settings.plus.monthly"), P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground)

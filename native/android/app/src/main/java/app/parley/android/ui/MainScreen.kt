@@ -144,7 +144,8 @@ fun MainScreen(nav: Navigator) {
         val ime = androidx.compose.foundation.layout.WindowInsets.ime
         // Read as a yes or no, so the keyboard sliding up doesn't compose the tabs again on each of its frames.
         val typing by remember(d) { androidx.compose.runtime.derivedStateOf { ime.getBottom(d) > 0 } }
-        val away by androidx.compose.animation.core.animateFloatAsState(if (typing) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
+        // Choosing chats, it steps down too: the choosing bar comes up in its place.
+        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || TabBarAway.choosing) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
         TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }) {
             if (it !in opened) opened.add(it)
             tab = it
@@ -393,4 +394,9 @@ private fun TabIcon(t: Tab, on: Boolean, tint: Color) {
         Tab.Calls -> Icon(Glyphs.phone, tint, size = s, stroke = if (on) 2f else 1.7f, filled = on)
         Tab.Settings -> if (on) Icon(Glyphs.gearSolid, tint, size = s, stroke = 1f, filled = true) else Icon(Lucide.settings, tint, size = s, stroke = 1.7f)
     }
+}
+
+/** Asks the tab bar to step down out of the way (choosing chats, whose bar takes its place). */
+object TabBarAway {
+    var choosing by androidx.compose.runtime.mutableStateOf(false)
 }

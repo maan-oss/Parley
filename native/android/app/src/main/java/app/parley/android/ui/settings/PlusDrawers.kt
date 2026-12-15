@@ -525,7 +525,8 @@ object PlusDrawers {
         val video = when { t < 0.26f -> 0f; t < 0.40f -> between(t, 0.26f, 0.40f); t < 0.70f -> 1f; t < 0.80f -> 1f - between(t, 0.70f, 0.80f); else -> 0f }
         Box(Modifier.fillMaxWidth().padding(8.dp)) {
             Box(key.align(Alignment.TopStart), contentAlignment = Alignment.Center) { Icon(Lucide.arrowLeft, c.foreground, size = 12.dp, stroke = 2.2f) }
-            Column(Modifier.align(Alignment.TopCenter), horizontalAlignment = Alignment.CenterHorizontally) {
+            // In the small preview the picture and the name sit a little left of the middle, clear of the call key as it opens.
+            Column(Modifier.align(Alignment.TopCenter).offset(x = (-10).dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 SiteArt(icon, Modifier.size(44.dp).clip(CircleShape))
                 Column(Modifier.padding(top = 6.dp).clip(RoundedCornerShape(10.dp)).background(c.field).padding(horizontal = 8.dp, vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Txt("Parley", P.type.caption.copy(fontSize = 11.sp, lineHeight = 12.sp), weight = FontWeight.SemiBold)
@@ -536,8 +537,9 @@ object PlusDrawers {
                 }
             }
             Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Box(Modifier.size(24.dp)) {
-                    Box(Modifier.size(24.dp, 24.dp + 26.dp * open).clip(CircleShape).background(c.field))
+                // The key's own box grows with its pill (a pill drawn past a box of 24 was cut back to 24, so it never showed).
+                Box(Modifier.width(24.dp).height(24.dp + 26.dp * open)) {
+                    Box(Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).background(c.field))
                     Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 11.dp, stroke = 1.8f) }
                     Box(
                         Modifier.offset(y = 26.dp).size(24.dp).graphicsLayer { alpha = video; translationY = -6.dp.toPx() * (1f - video); val sc = 0.85f + 0.15f * video; scaleX = sc; scaleY = sc },

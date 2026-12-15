@@ -61,6 +61,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import kotlin.math.abs
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -620,7 +623,45 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
             Spacer(Modifier.weight(1f))
             Txt(t("thread.trim.seconds", "seconds" to fmt1(duration)), small, color = Color.White.copy(alpha = 0.6f), weight = FontWeight.Medium)
         }
-        BoxWithConstraints(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.08f))) {
+        val startNow by rememberUpdatedState(start)
+        val endNow by rememberUpdatedState(end)
+        BoxWithConstraints(
+            Modifier.fillMaxWidth().height(56.dp)
+                // The phone's back swipe stays off the strip, so pulling an end in from the screen's edge trims, not leaves.
+                .systemGestureExclusion()
+                .clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.08f))
+                // One gesture for the whole strip, kept across the changes it makes (it used to start over on every step of
+                // a drag, so an end barely moved): the nearer end within reach is taken, else the stretch itself slides.
+                .pointerInput(duration) {
+                    val width = size.width.toFloat()
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        val sx = width * (startNow / max(0.001, duration)).toFloat()
+                        val ex = width * (endNow / max(0.001, duration)).toFloat()
+                        val reach = 30.dp.toPx()
+                        val x = down.position.x
+                        val toStart = abs(x - sx)
+                        val toEnd = abs(x - ex)
+                        val part = when {
+                            toStart <= reach && (toStart < toEnd || x < sx) -> "start"
+                            toEnd <= reach -> "end"
+                            x > sx && x < ex -> "move"
+                            else -> return@awaitEachGesture
+                        }
+                        down.consume()
+                        val s0 = startNow; val e0 = endNow
+                        while (true) {
+                            val ev = awaitPointerEvent()
+                            val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
+                            if (!ch.pressed) break
+                            val dt = (ch.position.x - down.position.x) * duration / max(1f, width)
+                            val (ns, ne) = when (part) { "move" -> clampStretch(s0 + dt, e0 + dt, part); "start" -> clampStretch(s0 + dt, e0, part); else -> clampStretch(s0, e0 + dt, part) }
+                            onChange(ns, ne, part)
+                            ch.consume()
+                        }
+                    }
+                },
+        ) {
             val wPx = constraints.maxWidth.toFloat()
             fun pct(sec: Double) = (sec / max(0.001, duration)).toFloat()
             Row(Modifier.fillMaxSize()) {
@@ -628,7 +669,11 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
                     Box(Modifier.weight(1f).fillMaxHeight().background(Color.White.copy(alpha = 0.06f)).clip(RoundedCornerShape(0.dp))) {
                         frames.getOrNull(i)?.let { b ->
                             val img = remember(b) { b.asImageBitmap() }
+                            // Each frame fades in as it is read, rather than popping in.
+                            val inK = remember(b) { androidx.compose.animation.core.Animatable(0f) }
+                            LaunchedEffect(b) { inK.animateTo(1f, androidx.compose.animation.core.tween(240)) }
                             Image(img, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().graphicsLayer {
+                                alpha = inK.value
                                 rotationZ = if (flip) -turn.toFloat() else turn.toFloat(); scaleX = (if (flip) -1f else 1f) * (if (turn % 180 != 0) 1.8f else 1f); scaleY = if (turn % 180 != 0) 1.8f else 1f
                             })
                         }
@@ -644,29 +689,7 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
             // The frame: its body moves the stretch, its sides change its ends.
             val fx = wPx * pct(start); val fw = wPx * (pct(end) - pct(start))
             Box(
-                Modifier.offset(x = (fx / d).dp).width((fw / d).dp).fillMaxHeight().border(3.dp, Color.White, RoundedCornerShape(14.dp))
-                    .pointerInput(start, end, duration) {
-                        awaitEachGesture {
-                            val down = awaitFirstDown()
-                            down.consume()
-                            val handle = 14.dp.toPx() + 15.dp.toPx()
-                            val part = when {
-                                down.position.x <= handle -> "start"
-                                down.position.x >= size.width - handle -> "end"
-                                else -> "move"
-                            }
-                            val s0 = start; val e0 = end
-                            while (true) {
-                                val ev = awaitPointerEvent()
-                                val c = ev.changes.firstOrNull { it.id == down.id } ?: break
-                                if (!c.pressed) break
-                                val dt = (c.position.x - down.position.x) * duration / max(1f, wPx)
-                                val (s, e) = when (part) { "move" -> clampStretch(s0 + dt, e0 + dt, part); "start" -> clampStretch(s0 + dt, e0, part); else -> clampStretch(s0, e0 + dt, part) }
-                                onChange(s, e, part)
-                                c.consume()
-                            }
-                        }
-                    },
+                Modifier.offset(x = (fx / d).dp).width((fw / d).dp).fillMaxHeight().border(3.dp, Color.White, RoundedCornerShape(14.dp)),
             ) {
                 listOf("start", "end").forEach { part ->
                     Box(

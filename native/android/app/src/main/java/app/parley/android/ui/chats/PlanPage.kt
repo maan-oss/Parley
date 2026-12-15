@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.focus.onFocusChanged
@@ -207,7 +209,7 @@ object PlanOverlay {
                         }
                     }
                     .background(c.background)
-                    .press(scaleTo = 1f) {},
+                    .pointerInput(Unit) { detectTapGestures { } },
             ) {
                 PlanView(o.id, o.key, scroll) { leaving = true }
             }

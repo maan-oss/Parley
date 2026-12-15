@@ -267,9 +267,10 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
     val tuck = rememberTuck(onBrowse) { q.isNotEmpty() || toneOpen || DockSearch.focused }
     TuckColumn(tuck, row = {
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            PanelSearch(q, { q = it }, t("thread.emoji.search"), Modifier.weight(1f))
-            Box(
-                Modifier.size(36.dp).clip(CircleShape).background(if (toneOpen) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
+            val squeeze = LocalSearchSqueeze.current
+            PanelSearch(q, { q = it }, t("thread.emoji.search"), Modifier.weight(1f).padding(end = 46.dp * squeeze()))
+            if (squeeze() < 0.99f) Box(
+                Modifier.size(36.dp).graphicsLayer { val k = 1f - squeeze(); alpha = k; scaleX = 0.5f + 0.5f * k; scaleY = 0.5f + 0.5f * k }.clip(CircleShape).background(if (toneOpen) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
                     .semantics { contentDescription = t("thread.emoji.skinTone") }.press { toneOpen = !toneOpen },
                 contentAlignment = Alignment.Center,
             ) { BasicText(EmojiSet.withTone(EmojiEntry("👋", "", true), tone), style = P.type.body.copy(fontSize = 19.sp, lineHeight = 22.sp)) }
@@ -351,3 +352,9 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
 }
 
 private val EMOJI_STYLE = androidx.compose.ui.text.TextStyle(fontSize = 24.sp, lineHeight = 28.sp)
+
+/**
+ * More reactions: while its search is in use, the search rises into the title's place beside the drawer's close key (1 is
+ * all the way); the skin-tone hand beside the field goes as it does.
+ */
+internal val LocalSearchSqueeze = androidx.compose.runtime.staticCompositionLocalOf<() -> Float> { { 0f } }

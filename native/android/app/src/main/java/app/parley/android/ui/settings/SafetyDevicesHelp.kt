@@ -225,8 +225,15 @@ private fun DeviceLogo(device: String) {
     val main = browser ?: system
     Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
         if (main != null) Image(painterResource(main), null, Modifier.size(40.dp)) else Icon(Lucide.laptop, c.foreground, size = 28.dp, stroke = 1.6f)
-        if (browser != null && system != null) Box(Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).size(25.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) {
-            Image(painterResource(system), null, Modifier.size(22.dp))
+        // The system's mark whole over the corner, cut out of the browser's by a 1.5 rim of the card's colour round its own
+        // outline (device-logo.tsx CUT), never cropped to a circle.
+        if (browser != null && system != null) Box(Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).size(22.dp)) {
+            val mark = painterResource(system)
+            val rim = androidx.compose.ui.graphics.ColorFilter.tint(c.card, androidx.compose.ui.graphics.BlendMode.SrcIn)
+            listOf(1.5f to 0f, -1.5f to 0f, 0f to 1.5f, 0f to -1.5f, 1.1f to 1.1f, -1.1f to 1.1f, 1.1f to -1.1f, -1.1f to -1.1f).forEach { (dx, dy) ->
+                Image(mark, null, Modifier.matchParentSize().offset(dx.dp, dy.dp), colorFilter = rim)
+            }
+            Image(mark, null, Modifier.matchParentSize())
         }
     }
 }
