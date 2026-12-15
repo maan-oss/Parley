@@ -33,11 +33,12 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.imeAnimationTarget
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
@@ -67,7 +68,8 @@ import kotlinx.coroutines.launch
 import kotlin.math.sign
 
 /** One way to add something to a message (composer.tsx AttachItem): its key (which picks its colour), name and symbol. */
-class AttachItem(val key: String, val label: String, val icon: LineIcon, val run: () -> Unit)
+/** One of the + menu. `onPicked` takes what the gallery inside the dock picked (EmbeddedGallery), where it can show. */
+class AttachItem(val key: String, val label: String, val icon: LineIcon, val onPicked: ((List<android.net.Uri>) -> Unit)? = null, val run: () -> Unit)
 
 /** composer.tsx ATTACH_TONES: each way has a colour of its own, as WhatsApp's do. */
 private val TONES = mapOf(
@@ -89,6 +91,10 @@ private val TONES = mapOf(
  * own, the box riding it.
  */
 internal val KEYS_EASE = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+
+/** Android's own keyboard curve and length (globals.css data-kb-overlay), for the moves made beside the keys. */
+internal val KEYS_CURVE = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+internal const val KEYS_MS = 285
 
 /**
  * How tall the dock stands (composer.tsx dockHeight): the keyboard's own height as it was last seen on this phone, kept, or a
@@ -229,7 +235,12 @@ private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: 
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         // color-mix(in oklab, tone 13%, transparent) on the dock's surface, and the icon in tone 92% with the ink.
-        Box(Modifier.size(tile).clip(CircleShape).background(lerp(c.surface, tone, 0.13f)), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(tile)
+                .then(if (item.key == "gallery") Modifier.androidxOnPlaced { EmbeddedGallery.tiles[item.key] = it } else Modifier)
+                .clip(CircleShape).background(lerp(c.surface, tone, 0.13f)),
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(item.icon, lerp(c.foreground, tone, 0.92f), size = 23.dp, stroke = 1.85f)
         }
         Txt(item.label, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 2, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 2.dp))
@@ -271,8 +282,19 @@ internal fun ComposerDock(
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     val base = remember(win.height) { DockHeight.of(win.height, density.density) }
     var tall by remember { mutableStateOf(false) }
-    val target = if (tall) maxOf(base, (win.height * 0.55f).toInt()) else base
+    // The gallery in the dock, grown out of its tile in the + menu; it goes with the menu.
+    var gallery by remember { mutableStateOf(false) }
+    if (kind != "attach" && gallery) gallery = false
+    val galleryK = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    // A grown dock goes back to the keys' height for the + menu (composer.tsx shrinkDock); the gallery grows it.
+    if (kind == "attach" && tall && !gallery) tall = false
+    val tallH = maxOf(base, (win.height * 0.55f).toInt())
+    // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
+    // sits on it, or on the keys when they are higher.
     val hold = remember { Animatable(0f) }
+    // The height its content is laid out at: raised before it grows, lowered only once it has come down, so no edge of it
+    // ever shows and nothing in it is laid out again while it moves.
+    var laidOut by remember { androidx.compose.runtime.mutableIntStateOf(base) }
     // What it shows: the last of the two asked for, kept while it falls away.
     var shown by remember { mutableStateOf("emoji") }
     if (kind != null && shown != kind) shown = kind
@@ -281,27 +303,38 @@ internal fun ComposerDock(
     if (kind == "emoji") built = true
     // Built ahead, a moment after the chat opens, so its first opening is only the move (composer.tsx `ahead`).
     androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(900); built = true }
-    val keysUp = WindowInsets.isImeVisible
     val open = kind != null
-    androidx.compose.runtime.LaunchedEffect(open) {
-        if (open) {
-            if (keysUp || still) hold.snapTo(target.toFloat()) else hold.animateTo(target.toFloat(), tween(320, easing = KEYS_EASE))
-        } else {
-            tall = false
-            if (toKeys[0]) {
+    val imeTarget = WindowInsets.imeAnimationTarget
+    // One sequence for every move, so two can never pull against each other.
+    androidx.compose.runtime.LaunchedEffect(open, tall) {
+        val want = if (!open) 0 else if (tall) tallH else base
+        if (open) laidOut = maxOf(laidOut, want)
+        val keysNow = ime.getBottom(density)
+        when {
+            still -> hold.snapTo(want.toFloat())
+            // From the keys into the dock: it is already standing where they stand, and settles to its own height as they go.
+            open && hold.value < 1f && keysNow > 0 -> {
+                hold.snapTo(maxOf(keysNow, imeTarget.getBottom(density), want / 2).toFloat())
+                hold.animateTo(want.toFloat(), tween(KEYS_MS, easing = KEYS_CURVE))
+            }
+            // Back to the keys: it settles to the keys' own height as they rise over it, then is gone under them. If they
+            // never come, it falls as it would on its own.
+            !open && toKeys[0] -> {
                 toKeys[0] = false
-                // Holds its place under the keys until they are up; if they never come, it falls as it would on its own.
-                val came = kotlinx.coroutines.withTimeoutOrNull(700) {
-                    androidx.compose.runtime.snapshotFlow { ime.getBottom(density) }.first { it >= hold.value - 4 * density.density }
+                val keys = kotlinx.coroutines.withTimeoutOrNull(450) {
+                    androidx.compose.runtime.snapshotFlow { imeTarget.getBottom(density) }.first { it > 150 * density.density }
                 }
-                if (came != null || still) hold.snapTo(0f) else hold.animateTo(0f, tween(320, easing = KEYS_EASE))
-            } else if (still) hold.snapTo(0f) else hold.animateTo(0f, tween(320, easing = KEYS_EASE))
+                if (keys == null) hold.animateTo(0f, tween(320, easing = KEYS_EASE))
+                else {
+                    hold.animateTo(keys.toFloat(), tween(KEYS_MS, easing = KEYS_CURVE))
+                    kotlinx.coroutines.withTimeoutOrNull(500) { androidx.compose.runtime.snapshotFlow { ime.getBottom(density) }.first { it >= keys - 2 * density.density } }
+                    hold.snapTo(0f)
+                }
+            }
+            else -> hold.animateTo(want.toFloat(), tween(320, easing = KEYS_EASE))
         }
-    }
-    // Grown for browsing, and back to the keys' height for the + menu.
-    androidx.compose.runtime.LaunchedEffect(tall, kind) {
-        if (kind == "attach" && tall) tall = false
-        if (kind != null && !hold.isRunning) hold.animateTo(target.toFloat(), if (still) androidx.compose.animation.core.snap() else tween(320, easing = KEYS_EASE))
+        laidOut = if (open) want else base
+        if (!open) tall = false
     }
     // The keys' height, kept once they have settled, so the dock opens at it next time.
     androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -312,7 +345,8 @@ internal fun ComposerDock(
     androidx.activity.compose.BackHandler(enabled = open) { onClose() }
     val searching = DockSearch.focused && open
     val nav = navBars.getBottom(density)
-    val inner = if (searching) minOf(target - nav, (252 * density.density).toInt()) else target - nav
+    // With the keys up for a search in it, it stands on them, lower (--ekb-s, 252 at most).
+    val searchH = minOf(base - nav, (252 * density.density).toInt())
     val showing by remember { androidx.compose.runtime.derivedStateOf { hold.value > 0.5f } }
     val live = showing || searching
 
@@ -334,18 +368,29 @@ internal fun ComposerDock(
             .layout { m, cons ->
                 val imeB = ime.getBottom(this)
                 val navB = navBars.getBottom(this)
-                val h = if (searching) inner else (maxOf(hold.value, navB.toFloat()) - imeB).coerceAtLeast(0f).let { kotlin.math.round(it).toInt() }
-                val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, maxOf(inner + if (searching) 0 else navB, 0)))
-                layout(cons.maxWidth, h) { p.place(0, 0) }
+                val top = hold.value
+                if (searching) {
+                    val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, searchH))
+                    return@layout layout(cons.maxWidth, searchH) { p.place(0, 0) }
+                }
+                // The box sits on whichever is highest: the dock, the keys, or the system bar.
+                val boxH = (maxOf(top, navB.toFloat(), imeB.toFloat()) - imeB).let { kotlin.math.round(it).toInt() }.coerceAtLeast(0)
+                val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, laidOut))
+                // The dock's top edge is always where it stands, never pulled up into the bar or the box.
+                val y = kotlin.math.round(boxH + imeB - top).toInt()
+                layout(cons.maxWidth, boxH) { if (top > 0.5f) p.place(0, y) }
             },
     ) {
-        Column(Modifier.fillMaxSize().drawWithSurface(c.surface, live)) {
+        // The system bar's room at its foot, as a fixed amount: the keys coming up mustn't lay it out again.
+        Column(Modifier.fillMaxSize().background(c.surface).padding(bottom = if (searching) 0.dp else with(density) { nav.toDp() })) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 val emojiOn = shown == "emoji"
-                val fade by androidx.compose.animation.core.animateFloatAsState(if (emojiOn) 1f else 0f, tween(150), label = "dockKind")
-                if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = fade }) {
-                    if (fade > 0f || emojiOn) app.parley.android.ui.thread.EmojiPanel(
+                // From one to the other only what is in it changes: the one leaving goes at once, the new one comes in.
+                val fade = remember { Animatable(if (emojiOn) 1f else 0f) }
+                androidx.compose.runtime.LaunchedEffect(emojiOn) { if (emojiOn) { fade.snapTo(0.001f); fade.animateTo(1f, tween(140)) } else fade.snapTo(0f) }
+                if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (emojiOn) fade.value else 0f }) {
+                    app.parley.android.ui.thread.EmojiPanel(
                         onPick = onEmoji,
                         onSticker = { pick ->
                             // A sticker grows out of the tile that was tapped.
@@ -375,19 +420,39 @@ internal fun ComposerDock(
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
-                if (shown == "attach" || fade < 1f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - fade }) {
-                    if (attachItems.isNotEmpty()) AttachGrid(attachItems, onRunAttach)
+                if (!emojiOn) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - fade.value }) {
+                    val galleryItem = attachItems.firstOrNull { it.key == "gallery" }
+                    if (attachItems.isNotEmpty()) Box(
+                        Modifier.fillMaxSize().graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
+                    ) {
+                        AttachGrid(attachItems) { item ->
+                            if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; gallery = true; tall = true }
+                            else onRunAttach(item)
+                        }
+                    }
+                    if (gallery && galleryItem != null && android.os.Build.VERSION.SDK_INT >= 34) {
+                        GalleryPage(
+                            from = EmbeddedGallery.tiles["gallery"],
+                            tint = lerp(c.surface, TONES["gallery"] ?: c.foreground, 0.13f),
+                            progress = galleryK,
+                            onBack = { gallery = false; tall = false; galleryK.floatValue = 0f },
+                            onSend = { uris -> onClose(); galleryItem.onPicked?.invoke(uris) },
+                            onFail = { gallery = false; tall = false; galleryK.floatValue = 0f; onRunAttach(galleryItem) },
+                        )
+                    }
                 }
             }
         }
     }
 }
 
+/** Where this is in the window, each time it is placed. */
+private fun Modifier.androidxOnPlaced(at: (androidx.compose.ui.geometry.Rect) -> Unit): Modifier =
+    this.then(Modifier.onGloballyPositioned { if (it.isAttached) at(it.boundsInWindow()) })
+
 private fun androidx.compose.ui.layout.LayoutCoordinates.boundsInWindowSafe(): androidx.compose.ui.geometry.Rect? =
     if (isAttached) boundsInWindow() else null
 
-/** The dock's solid ground, drawn only while it shows (and under the system bar at its foot). */
-private fun Modifier.drawWithSurface(color: Color, on: Boolean): Modifier = if (on) this.background(color) else this
 
 /** One of Parley's stickers (or Plus's): only its id goes, as on the website. */
 private fun sendBuiltIn(chatId: String, id: String, replyTo: String?) {

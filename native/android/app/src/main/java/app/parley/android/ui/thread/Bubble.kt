@@ -311,7 +311,13 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             }
             if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
             Column(Modifier.padding(if (hasMedia) 3.dp else 0.dp)) {
-                if (isGif) GifBlock(m, maxWidth) else if (hasMedia && m.kind == "album" && m.media.size > 1) AlbumBlock(m, maxWidth, onOpenMedia) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
+                // A photo, clip, album or GIF without words carries its time on a pill over its own corner (messages.tsx
+                // MediaFrame); with a caption, the time ends the caption's last line as in any bubble.
+                val overMedia = hasMedia && m.kind != "sticker" && m.body.isEmpty() && !m.viewOnce
+                Box {
+                    if (isGif) GifBlock(m, maxWidth) else if (hasMedia && m.kind == "album" && m.media.size > 1) AlbumBlock(m, maxWidth, onOpenMedia) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
+                    if (overMedia) MediaStamp(time, if (mine) m.ticks else null, m.edited, Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 6.dp))
+                }
                 when {
                     m.viewOnce -> ViewOnceBlock(m, fg, meta, time, if (mine) m.ticks else null, onOpenMedia)
                     isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
@@ -322,7 +328,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                     isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
                     isProduct -> ProductBlock(m, fg, meta, time, if (mine) m.ticks else null) { card -> BusinessAsk.asks[m.chatId] = card }
                     m.body.isNotEmpty() -> BodyWithMeta(m.body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 5.dp, end = 5.dp, top = 3.dp, bottom = 1.dp), mine = mine)
-                    else -> Box(Modifier.align(Alignment.End).padding(end = 5.dp, bottom = 3.dp, top = 5.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
+                    !overMedia -> Box(Modifier.align(Alignment.End).padding(end = 5.dp, bottom = 3.dp, top = 5.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }
             }
         }
@@ -354,8 +360,26 @@ private fun JumboBody(m: MessageRow, n: Int, time: String, header: (@Composable 
         if (header != null) Box(Modifier.padding(bottom = 4.dp).widthIn(max = 260.dp)) { header() }
         Column(horizontalAlignment = Alignment.End) {
             BasicText(m.body.trim(), style = P.type.body.copy(fontSize = size.sp, lineHeight = (size * 1.12f).sp, letterSpacing = (size * 0.02f).sp, color = c.foreground))
-            Box(Modifier.offset(y = (-10).dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
+            Box(Modifier.tuckUp(10.dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
         }
+    }
+}
+
+/** Drawn this much higher and taking that much less room under it, as a negative top margin does (-mt-2.5). */
+internal fun Modifier.tuckUp(by: Dp): Modifier = this.layout { measurable, constraints ->
+    val p = measurable.measure(constraints)
+    val up = by.roundToPx()
+    layout(p.width, (p.height - up).coerceAtLeast(0)) { p.place(0, -up) }
+}
+
+/** The time and ticks on a dark pill over the bottom-end corner of a photo, a clip or a GIF with no caption (Stamp onMedia). */
+@Composable
+private fun MediaStamp(time: String, ticks: String?, edited: Boolean, modifier: Modifier = Modifier) {
+    Box(
+        modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).height(24.dp).padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalReadTone provides Color(0xFF7AB2FF)) { MetaRow(time, Color.White, ticks, edited) }
     }
 }
 
@@ -903,6 +927,7 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
         }
     }
     Column(modifier, horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start) {
+      Column(horizontalAlignment = Alignment.End) {
         Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
             val d = drawable
             val img = sheet
@@ -919,7 +944,8 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
                 else -> app.parley.android.ui.components.Spinner(c.mutedForeground, 20.dp)
             }
         }
-        Box(Modifier.offset(y = (-10).dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, false) }
+        Box(Modifier.tuckUp(10.dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, false) }
+      }
     }
 }
 

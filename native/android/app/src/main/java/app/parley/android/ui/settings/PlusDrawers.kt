@@ -214,19 +214,19 @@ object PlusDrawers {
                 Box(Modifier.widthIn(max = 420.dp).fillMaxWidth().padding(top = 10.dp, bottom = 6.dp)) {
                     Wallpapers.ColourMixer(
                         start = custom?.let { "#" + it.substring(2) } ?: "#3a7bd5",
-                        onLive = { hex -> PlusColours.live.value = hex?.let { "c-" + it.removePrefix("#").lowercase() } },
+                        // The colour shows in the mixer as the finger moves; the whole app takes it once, as the finger lifts
+                        // (recolouring every screen at each move of the finger is what froze the app).
+                        onLive = { },
                         onCommit = { hex ->
                             val id = "c-" + hex.removePrefix("#").lowercase()
-                            chosen = id
-                            PlusColours.live.value = id
-                            save(JSONObject().put("plusTheme", id))
+                            if (id != chosen) {
+                                chosen = id
+                                app.parley.android.ui.theme.ThemeReveal.run { PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) }
+                            }
                         },
                         onDone = { mixing = false },
                     )
                 }
-            }
-            Crossfade(custom == null, label = "colourName") { named ->
-                Txt(if (named) t("settings.plus.colour.$chosen") else t("thread.wallpaper.customColour"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 4.dp))
             }
         }
     }
@@ -440,16 +440,15 @@ object PlusDrawers {
                     // plus-deck.tsx BubbleChat: the words, and the time at the end of their last line.
                     val words = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
                     val small = P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 16.sp)
-                    BubbleFace(false, true, Modifier.align(Alignment.Start).widthIn(max = 260.dp)) {
-                        Row(Modifier.padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 7.dp), verticalAlignment = Alignment.Bottom) {
-                            Txt(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), words, color = c.foreground, modifier = Modifier.weight(1f, fill = false))
-                            Txt(Fmt.clock(nineFortyOne()), small, color = c.mutedForeground, modifier = Modifier.padding(start = 8.dp))
+                    // Each bubble as wide as its words need, at most 88% of the card (plus-deck.tsx max-w-[88%]).
+                    Box(Modifier.fillMaxWidth(0.88f).align(Alignment.Start)) {
+                        BubbleFace(false, true, Modifier) {
+                            PreviewWords(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), Fmt.clock(nineFortyOne()), words, small, c.foreground, c.mutedForeground, Modifier.padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 7.dp))
                         }
                     }
-                    BubbleFace(true, true, Modifier.align(Alignment.End).widthIn(max = 260.dp)) {
-                        Row(Modifier.padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 7.dp), verticalAlignment = Alignment.Bottom) {
-                            Txt(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), words, color = c.bubbleOutText, modifier = Modifier.weight(1f, fill = false))
-                            Txt(Fmt.clock(nineFortyOne() + 60_000), small, color = c.bubbleOutText.copy(alpha = 0.65f), modifier = Modifier.padding(start = 8.dp))
+                    Box(Modifier.fillMaxWidth(0.88f).align(Alignment.End), contentAlignment = Alignment.CenterEnd) {
+                        BubbleFace(true, true, Modifier) {
+                            PreviewWords(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), Fmt.clock(nineFortyOne() + 60_000), words, small, c.bubbleOutText, c.bubbleOutText.copy(alpha = 0.65f), Modifier.padding(start = 14.dp, end = 12.dp, top = 8.dp, bottom = 7.dp))
                         }
                     }
                 } else {
@@ -566,5 +565,41 @@ internal fun Modifier.choiceRing(k: Float, radius: androidx.compose.ui.unit.Dp, 
         val w = 2.dp.toPx() * (0.6f + 0.4f * k)
         val o = 2.5.dp.toPx() + w / 2
         drawRoundRect(ink.copy(alpha = ink.alpha * k), topLeft = androidx.compose.ui.geometry.Offset(-o, -o), size = androidx.compose.ui.geometry.Size(size.width + 2 * o, size.height + 2 * o), cornerRadius = androidx.compose.ui.geometry.CornerRadius(r + o), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+    }
+}
+
+/**
+ * A preview bubble's words and time (plus-deck.tsx BubbleChat): the bubble as wide as its longest line, the time at the end of the
+ * last line when it fits there, else just under it at the end. Never wider than the words need.
+ */
+@Composable
+internal fun PreviewWords(words: String, time: String, style: androidx.compose.ui.text.TextStyle, timeStyle: androidx.compose.ui.text.TextStyle, ink: Color, timeInk: Color, modifier: Modifier) {
+    val laid = remember { arrayOfNulls<androidx.compose.ui.text.TextLayoutResult>(1) }
+    androidx.compose.ui.layout.Layout(
+        modifier = modifier,
+        content = {
+            androidx.compose.foundation.text.BasicText(words, style = style.copy(color = ink), onTextLayout = { laid[0] = it })
+            androidx.compose.foundation.text.BasicText(time, style = timeStyle.copy(color = timeInk, fontFeatureSettings = "tnum"), maxLines = 1)
+        },
+    ) { m, cons ->
+        val text = m[0].measure(cons.copy(minWidth = 0))
+        val stamp = m[1].measure(androidx.compose.ui.unit.Constraints())
+        val gap = 8.dp.roundToPx()
+        val l = laid[0]
+        var left = 0f
+        var right = text.width.toFloat()
+        if (l != null && l.lineCount > 0) {
+            left = (0 until l.lineCount).minOf { l.getLineLeft(it) }
+            right = (0 until l.lineCount).maxOf { l.getLineRight(it) }
+        }
+        val tight = kotlin.math.ceil(right - left).toInt().coerceAtMost(text.width)
+        val lastRight = (l?.let { it.getLineRight(it.lineCount - 1) - left } ?: right).let { kotlin.math.ceil(it).toInt() }
+        val inline = lastRight + gap + stamp.width <= cons.maxWidth
+        val width = if (inline) maxOf(tight, lastRight + gap + stamp.width) else maxOf(tight, stamp.width)
+        val height = if (inline) text.height else text.height + stamp.height
+        layout(width, height) {
+            text.place(-kotlin.math.floor(left).toInt(), 0)
+            stamp.place(width - stamp.width, height - stamp.height + if (inline) 1.dp.roundToPx() else 0)
+        }
     }
 }

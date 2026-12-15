@@ -83,8 +83,44 @@ import kotlin.math.sin
 @Composable
 internal fun SiteArt(path: String, modifier: Modifier = Modifier, contentScale: ContentScale = ContentScale.Fit) {
     val repo = ParleyApp.instance.repo
-    val bmp by produceState<Bitmap?>(repo.cachedPicture(path), path) { if (value == null) value = repo.picture(path, maxSide = 512) }
-    bmp?.let { Image(remember(it) { it.asImageBitmap() }, null, modifier, contentScale = contentScale) } ?: Box(modifier)
+    val kept = remember(path) { repo.cachedPicture(path) }
+    val bmp by produceState(kept, path) { if (value == null) value = repo.picture(path, maxSide = 512) }
+    // One already kept is simply there; one still on its way fades in as it arrives, rather than popping in.
+    val fade = remember(path) { androidx.compose.animation.core.Animatable(if (kept != null) 1f else 0f) }
+    LaunchedEffect(bmp != null) { if (bmp != null && fade.value < 1f) fade.animateTo(1f, androidx.compose.animation.core.tween(240, easing = app.parley.android.ui.theme.Motion.Ease)) }
+    bmp?.let { Image(remember(it) { it.asImageBitmap() }, null, modifier.graphicsLayer { alpha = fade.value }, contentScale = contentScale) } ?: Box(modifier)
+}
+
+/**
+ * The painted grounds behind the deck's cards (res/drawable-nodpi/plus_ground_*, made for Parley with ChatGPT, as the
+ * website's public/plus-art/ground): read once off the main thread and kept, so a card never waits on one.
+ */
+internal object Grounds {
+    private val ids = mapOf(
+        "ziggy" to app.parley.android.R.drawable.plus_ground_ziggy,
+        "bao" to app.parley.android.R.drawable.plus_ground_bao,
+        "kiko" to app.parley.android.R.drawable.plus_ground_kiko,
+        "pearl" to app.parley.android.R.drawable.plus_ground_pearl,
+        "ink" to app.parley.android.R.drawable.plus_ground_ink,
+    )
+    private val kept = java.util.concurrent.ConcurrentHashMap<String, androidx.compose.ui.graphics.ImageBitmap>()
+    fun cached(id: String) = kept[id]
+    suspend fun get(id: String): androidx.compose.ui.graphics.ImageBitmap? = kept[id] ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val res = ids[id] ?: return@withContext null
+        runCatching {
+            android.graphics.BitmapFactory.decodeResource(ParleyApp.instance.resources, res, android.graphics.BitmapFactory.Options().apply { inScaled = false })?.asImageBitmap()?.also { it.prepareToDraw(); kept[id] = it }
+        }.getOrNull()
+    }
+}
+
+/** A painted ground filling its card: there at once when kept, else fading in over the card's gradient as it is read. */
+@Composable
+internal fun Ground(id: String, modifier: Modifier = Modifier) {
+    val first = remember(id) { Grounds.cached(id) }
+    val img by produceState(first, id) { if (value == null) value = Grounds.get(id) }
+    val fade = remember(id) { androidx.compose.animation.core.Animatable(if (first != null) 1f else 0f) }
+    LaunchedEffect(img != null) { if (img != null && fade.value < 1f) fade.animateTo(1f, tween(260)) }
+    img?.let { Image(it, null, modifier.fillMaxSize().graphicsLayer { alpha = fade.value }, contentScale = ContentScale.Crop) }
 }
 
 internal val DECK = listOf("stickers", "looks", "bubbles", "colours", "ringtones", "wallpapers")
@@ -115,7 +151,10 @@ private fun cycle(n: Int, ms: Long, on: Boolean): Int {
 @Composable
 internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
     val n = keys.size
-    val pager = rememberPagerState { n }
+    // Endless: the cards go round and round, so a deal always moves one card on (from the last to the first too) and never
+    // runs back past every card in between. It starts on a page that is the first card.
+    val laps = 2000
+    val pager = rememberPagerState(initialPage = if (n > 0) (laps / 2) * n else 0) { if (n > 1) n * laps else n }
     var touched by remember { mutableLongStateOf(0L) }
     // It deals itself: one loop for as long as the deck is on screen. Keyed on the page, the wait restarted when the page
     // number changed half way through a deal and cancelled the deal there, leaving two cards half shown. A finger on the
@@ -125,18 +164,18 @@ internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
         while (true) {
             delay(4200)
             if (pager.isScrollInProgress || System.currentTimeMillis() - touched < 6000) continue
-            val from = pager.settledPage
-            val to = (from + 1) % n
-            // plus-deck.tsx deal: an ease in and out, longer the further it goes (back to the first card from the last).
-            val cards = kotlin.math.abs(to - from)
+            val to = pager.settledPage + 1
+            // plus-deck.tsx deal: one card on, an ease in and out.
             try {
-                pager.animateScrollToPage(to, animationSpec = tween(minOf(900, 480 + (cards - 1) * 90), easing = androidx.compose.animation.core.CubicBezierEasing(0.65f, 0f, 0.35f, 1f)))
+                pager.animateScrollToPage(to, animationSpec = tween(520, easing = androidx.compose.animation.core.CubicBezierEasing(0.65f, 0f, 0.35f, 1f)))
             } catch (e: kotlinx.coroutines.CancellationException) {
                 if (!kotlinx.coroutines.currentCoroutineContext().let { it[kotlinx.coroutines.Job]?.isActive ?: false }) throw e
             }
         }
     }
     val c = P.colors
+    // The grounds read ahead, so the first card and each one dealt after it show theirs at once.
+    LaunchedEffect(c.dark) { listOf("ziggy", if (c.dark) "ink" else "pearl", "bao", "kiko").forEach { Grounds.get(it) } }
     val width = min(LocalConfiguration.current.screenWidthDp * 0.78f, 300f).dp
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.width(width).padding(bottom = 12.dp)) {
@@ -151,15 +190,17 @@ internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
                     .clip(RoundedCornerShape(34.dp))
                     .pointerInput(Unit) { awaitPointerEventScope { while (true) { awaitPointerEvent(); touched = System.currentTimeMillis() } } }
                     .semantics { contentDescription = t("settings.plus.title") },
+                key = { it },
+                beyondViewportPageCount = 1,
             ) { i ->
-                val k = keys[i]
+                val k = keys[i % n]
                 Box(Modifier.fillMaxSize().press(scaleTo = 0.99f) { onOpen(k) }) { DeckCard(k, on = pager.currentPage == i && !pager.isScrollInProgress) }
             }
         }
         // Where it is in the stack.
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(0.dp)) {
             keys.forEachIndexed { i, _ ->
-                val on = i == pager.currentPage
+                val on = n > 0 && i == pager.currentPage % n
                 val w by animateDpAsState(if (on) 16.dp else 5.dp, tween(300), label = "dot")
                 Box(Modifier.height(20.dp).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
                     Box(Modifier.width(w).height(5.dp).clip(CircleShape).background(c.foreground.copy(alpha = if (on) 0.75f else 0.2f)))
@@ -191,7 +232,9 @@ private fun StickersCard(on: Boolean) {
     val set = setOf(id)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Crossfade(set.first, Modifier.fillMaxSize(), animationSpec = tween(700), label = "ground") { s ->
-            Box(Modifier.fillMaxSize().background(setGround(s)).background(Brush.radialGradient(listOf(setGlow(s), Color.Transparent), center = androidx.compose.ui.geometry.Offset(constraints.maxWidth / 2f, constraints.maxHeight.toFloat()), radius = constraints.maxWidth * 0.9f)))
+            Box(Modifier.fillMaxSize().background(setGround(s)).background(Brush.radialGradient(listOf(setGlow(s), Color.Transparent), center = androidx.compose.ui.geometry.Offset(constraints.maxWidth / 2f, constraints.maxHeight.toFloat()), radius = constraints.maxWidth * 0.9f))) {
+                Ground(s)
+            }
         }
         Row(Modifier.fillMaxWidth().padding(top = maxHeight * 0.09f), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
             SETS.forEach { (sid, title, _) ->
@@ -211,6 +254,7 @@ private fun StickersCard(on: Boolean) {
 private fun ArtCard(perk: String) {
     val c = P.colors
     BoxWithConstraints(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(androidx.compose.ui.graphics.lerp(c.background, c.metalTop, 0.3f), androidx.compose.ui.graphics.lerp(c.background, c.metalBottom, 0.45f)), end = androidx.compose.ui.geometry.Offset(500f, 1100f))), contentAlignment = Alignment.Center) {
+        Ground(if (c.dark) "ink" else "pearl")
         Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(c.metalMid.copy(alpha = 0.26f), Color.Transparent))))
         SiteArt("/plus-art/still/$perk.webp", Modifier.size(maxWidth * 0.74f).offset(y = -maxHeight * 0.04f))
     }
@@ -225,14 +269,19 @@ private fun BubbleChat(big: Boolean, glass: Boolean = false) {
     val plain = { s: String -> s.replace(Regex("\\p{So}\uFE0F?"), "").trim() }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val inBg = if (glass) Color.White.copy(alpha = 0.72f) else c.card
-        Row(Modifier.fillMaxWidth(0.88f).clip(RoundedCornerShape(18.dp, 18.dp, 18.dp, 6.dp)).background(inBg).padding(horizontal = if (big) 14.dp else 12.dp, vertical = 7.dp), verticalAlignment = Alignment.Bottom) {
-            Txt(plain(t("settings.appearance.previewIn")), style, modifier = Modifier.weight(1f, fill = false))
-            Txt("9:41", small, color = c.mutedForeground, modifier = Modifier.padding(start = 8.dp))
+        // Each bubble as wide as its words (with the time on their last line when it fits), up to 88% of the row.
+        Box(Modifier.fillMaxWidth(0.88f)) {
+            PreviewWords(
+                plain(t("settings.appearance.previewIn")), "9:41", style, small, c.foreground, c.mutedForeground,
+                Modifier.clip(RoundedCornerShape(18.dp, 18.dp, 18.dp, 6.dp)).background(inBg).padding(horizontal = if (big) 14.dp else 12.dp, vertical = 7.dp),
+            )
         }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-            Row(Modifier.fillMaxWidth(0.88f).clip(RoundedCornerShape(18.dp, 18.dp, 6.dp, 18.dp)).background(Color(0xFF6A5CF0)).padding(horizontal = if (big) 14.dp else 12.dp, vertical = 7.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
-                Txt(plain(t("settings.appearance.previewOut")), style, color = Color.White, modifier = Modifier.weight(1f, fill = false))
-                Txt("9:42", small, color = Color.White.copy(alpha = 0.65f), modifier = Modifier.padding(start = 8.dp))
+            Box(Modifier.fillMaxWidth(0.88f), contentAlignment = Alignment.CenterEnd) {
+                PreviewWords(
+                    plain(t("settings.appearance.previewOut")), "9:42", style, small, Color.White, Color.White.copy(alpha = 0.65f),
+                    Modifier.clip(RoundedCornerShape(18.dp, 18.dp, 6.dp, 18.dp)).background(Color(0xFF6A5CF0)).padding(horizontal = if (big) 14.dp else 12.dp, vertical = 7.dp),
+                )
             }
         }
     }
@@ -266,6 +315,7 @@ private fun ColoursCard(on: Boolean) {
     val c = P.colors
     val colour by androidx.compose.animation.animateColorAsState(Color(COLOUR_TURNS[at].second), tween(700), label = "colour")
     BoxWithConstraints(Modifier.fillMaxSize().background(c.surface)) {
+        Ground(if (c.dark) "ink" else "pearl")
         val w = maxWidth; val h = maxHeight
         Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(colour.copy(alpha = 0.42f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(constraints.maxWidth / 2f, constraints.maxHeight * 0.45f), radius = constraints.maxWidth * 0.75f)))
         COLOUR_TURNS.forEachIndexed { i, (_, hex) ->

@@ -589,8 +589,12 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         true
     }
 
+    /** Pictures kept at their full size, so no request for a bigger one need decode them again. */
+    private val wholePictures = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
+
     suspend fun picture(src: String, maxSide: Int = 1600): Bitmap? = withContext(Dispatchers.IO) {
-        pictures.get(src)?.let { return@withContext it }
+        // One kept for a small place (an avatar, a tile) isn't stretched over a big one: that size is decoded again.
+        pictures.get(src)?.let { if (maxOf(it.width, it.height) >= maxSide || src in wholePictures) return@withContext it }
         val bytes = try { engine.media(src) } catch (e: Exception) { return@withContext null }
         Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -598,7 +602,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         var sample = 1
         while (bounds.outWidth / (sample * 2) >= maxSide || bounds.outHeight / (sample * 2) >= maxSide) sample *= 2
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@withContext null
-        pictureLock.withLock { pictures.put(src, bmp) }
+        if (sample == 1) wholePictures += src
+        pictureLock.withLock { val kept = pictures.get(src); if (kept == null || maxOf(kept.width, kept.height) < maxOf(bmp.width, bmp.height)) pictures.put(src, bmp) }
         bmp
     }
 }

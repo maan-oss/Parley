@@ -251,16 +251,27 @@ impl Store {
 
     /// The newest message of each chat, for the chat list.
     pub fn last_messages(&self) -> HashMap<String, (Value, Option<Value>)> {
+        // Chat by chat down the (chat_id, created_at) index, so the list reads a few rows per chat rather than
+        // opening every message there is (lib/pins.ts lastShown: a pin message never shows as a chat's latest).
         self.with(|c| {
-            let mut stmt = c.prepare(
-                // A pin message never shows as a chat's latest (lib/pins.ts lastShown).
-                "SELECT m.chat_id, m.raw, m.opened FROM messages m JOIN (SELECT chat_id, MAX(created_at) AS at FROM messages WHERE COALESCE(json_extract(opened, '$.kind'), '') != 'pin' GROUP BY chat_id) l ON l.chat_id = m.chat_id AND l.at = m.created_at",
+            let chats: Vec<String> = {
+                let mut st = c.prepare_cached("SELECT DISTINCT chat_id FROM messages")?;
+                let ids = st.query_map([], |r| r.get::<_, String>(0))?.filter_map(|r| r.ok()).collect();
+                ids
+            };
+            let mut one = c.prepare_cached(
+                "SELECT raw, opened FROM messages WHERE chat_id = ?1 AND COALESCE(json_extract(opened, '$.kind'), '') != 'pin' ORDER BY created_at DESC LIMIT 1",
             )?;
-            let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?)))?;
-            Ok(rows
-                .filter_map(|r| r.ok())
-                .filter_map(|(chat, raw, opened)| Some((chat, (serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok())))))
-                .collect())
+            let mut out = HashMap::new();
+            for chat in chats {
+                let row = one.query_row(params![chat], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?))).optional()?;
+                if let Some((raw, opened)) = row {
+                    if let Ok(v) = serde_json::from_str(&raw) {
+                        out.insert(chat, (v, opened.and_then(|o| serde_json::from_str(&o).ok())));
+                    }
+                }
+            }
+            Ok(out)
         })
         .unwrap_or_default()
     }
@@ -406,5 +417,35 @@ impl Store {
             Ok(rows.filter_map(|r| r.ok()).filter_map(|s| serde_json::from_str(&s).ok()).collect())
         })
         .unwrap_or_default()
+    }
+}
+
+#[cfg(test)]
+mod last_tests {
+    use super::*;
+    use serde_json::json;
+
+    /// Each chat's newest message that isn't a pin, read quickly from many.
+    #[test]
+    fn newest_not_pin() {
+        let dir = std::env::temp_dir().join(format!("parley-last-{}", std::process::id()));
+        let _ = std::fs::remove_file(&dir);
+        let st = Store::open(dir.to_str().unwrap()).unwrap();
+        let mut rows = Vec::new();
+        for chat in 0..60 {
+            for n in 0..500i64 {
+                let raw = json!({"id": format!("m{chat}-{n}"), "chatId": format!("c{chat}"), "createdAt": n});
+                let kind = if n == 499 && chat % 2 == 0 { "pin" } else { "text" };
+                rows.push((raw, Some(json!({"kind": kind, "body": "x".repeat(300)}))));
+            }
+        }
+        st.put_messages(&rows).unwrap();
+        let t = std::time::Instant::now();
+        let last = st.last_messages();
+        eprintln!("last_messages over 30000: {:?}", t.elapsed());
+        assert_eq!(last.len(), 60);
+        assert_eq!(last["c0"].0["id"], "m0-498");
+        assert_eq!(last["c1"].0["id"], "m1-499");
+        let _ = std::fs::remove_file(&dir);
     }
 }

@@ -212,9 +212,10 @@ function StickersCard({ on }: { on: boolean }) {
   return (
     <span className="absolute inset-0">
       {/* The next set's ground fades in over the last one, which stays solid under it until it is covered: two grounds
-          crossfading were each half see-through midway, and the cards behind showed through the front one. */}
+          crossfading were each half see-through midway, and the cards behind showed through the front one. Each ground is a
+          painted wash (public/plus-art/ground), over its gradient while it loads. */}
       {PLUS_SETS.map((s) => (
-        <span key={s.id} className={cn("absolute inset-0 transition-opacity", s.id === set.id ? "z-[1] opacity-100 duration-700" : "z-0 opacity-0 delay-700 duration-0")} style={{ background: s.bg }} />
+        <span key={s.id} className={cn("absolute inset-0 transition-opacity", s.id === set.id ? "z-[1] opacity-100 duration-700" : "z-0 opacity-0 delay-700 duration-0")} style={{ background: `url(/plus-art/ground/${s.id}.webp) center / cover no-repeat, ${s.bg}` }} />
       ))}
       <span className="absolute inset-x-0 top-[9%] z-[2] flex justify-center gap-1.5">
         {PLUS_SETS.map((s) => (
@@ -339,6 +340,7 @@ function ColoursCard({ on }: { on: boolean }) {
   const colour = THEME_DOTS[COLOUR_TURNS[at]];
   return (
     <span className="absolute inset-0 bg-(--surface)">
+      <span aria-hidden className="absolute inset-0 bg-[url(/plus-art/ground/pearl.webp)] bg-cover bg-center dark:bg-[url(/plus-art/ground/ink.webp)]" />
       <span className="absolute inset-0 transition-[background] duration-700" style={{ background: `radial-gradient(70% 55% at 50% 45%, color-mix(in oklab, ${colour} 42%, transparent), transparent 75%)` }} />
       {/* Round, whatever the card's shape (a width and a height both in % of a card taller than it is wide drew ovals), and
           clear of its edges even when lifted. */}
@@ -413,6 +415,8 @@ function ArtCard({ perk, on }: { perk: PerkKey; on: boolean }) {
   const art = PERK_ART[perk as keyof typeof PERK_ART];
   return (
     <span className="absolute inset-0 bg-[linear-gradient(165deg,color-mix(in_oklab,var(--metal-top)_30%,var(--background)),color-mix(in_oklab,var(--metal-bottom)_45%,var(--background)))]">
+      {/* The painted ground (public/plus-art/ground), the night one in dark mode, over the gradient while it loads. */}
+      <span aria-hidden className="absolute inset-0 bg-[url(/plus-art/ground/pearl.webp)] bg-cover bg-center dark:bg-[url(/plus-art/ground/ink.webp)]" />
       <span className="absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_48%,color-mix(in_oklab,var(--metal-mid)_26%,transparent),transparent_75%)]" />
       {art && <ArtSprite art={art} playing={on} className="absolute top-[46%] left-1/2 size-[74%] -translate-x-1/2 -translate-y-1/2" />}
     </span>

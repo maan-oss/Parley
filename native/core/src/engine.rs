@@ -79,6 +79,8 @@ pub struct Inner {
     started: AtomicBool,
     away: AtomicBool,
     typing_seq: AtomicU64,
+    /// Files kept since this start, so the kept files are trimmed now and then rather than on every one.
+    kept_writes: AtomicU64,
     /// The other person in each one-to-one call this device is part of, by call id: whose devices a signal is sealed to,
     /// and whose a signal that comes is opened as.
     calls: std::sync::Mutex<HashMap<String, String>>,
@@ -223,6 +225,7 @@ impl Engine {
             started: AtomicBool::new(false),
             away: AtomicBool::new(false),
             typing_seq: AtomicU64::new(1),
+            kept_writes: AtomicU64::new(0),
             calls: std::sync::Mutex::new(HashMap::new()),
             profile_lock: tokio::sync::Mutex::new(()),
             cards: std::sync::Mutex::new(HashMap::new()),
@@ -3075,6 +3078,7 @@ impl Inner {
     async fn forget_account(&self) {
         self.e2e.forget().await;
         let _ = std::fs::remove_dir_all(format!("{}/imports", self.dir.trim_end_matches('/')));
+        let _ = std::fs::remove_dir_all(format!("{}/cache/media", self.dir.trim_end_matches('/')));
         self.api.cookies.clear();
         *self.copy.write().unwrap() = Copy::default();
         self.started.store(false, Ordering::SeqCst);
@@ -5004,10 +5008,41 @@ impl Inner {
         let local = format!("{}/outbox/{id}", self.dir.trim_end_matches('/'));
         let bytes = match std::fs::read(&local) {
             Ok(b) => b,
-            Err(_) => self.api.get_bytes(src).await.map_err(api_err)?,
+            Err(_) => self.fetch_kept(src).await?,
         };
         let Some(record) = self.store.get("media", &id) else { return Ok(bytes) };
         crate::media::open_file(&record, &bytes).ok_or_else(|| fail("media.badKey"))
+    }
+
+    /// A file as the server sends it (still sealed when it is sealed), kept on the phone once fetched, so a photo, a face or
+    /// a sticker seen before shows at once and costs no data the next time. The oldest go first past 400 MB.
+    async fn fetch_kept(&self, src: &str) -> Result<Vec<u8>, EngineError> {
+        use sha2::{Digest, Sha256};
+        let dir = format!("{}/cache/media", self.dir.trim_end_matches('/'));
+        let name: String = Sha256::digest(src.as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect();
+        let path = format!("{dir}/{name}");
+        if let Ok(b) = std::fs::read(&path) {
+            if !b.is_empty() {
+                // Read now: last to go when room is made.
+                if let Ok(f) = std::fs::File::options().append(true).open(&path) {
+                    let _ = f.set_modified(std::time::SystemTime::now());
+                }
+                return Ok(b);
+            }
+        }
+        let bytes = self.api.get_bytes(src).await.map_err(api_err)?;
+        if !bytes.is_empty() {
+            let _ = std::fs::create_dir_all(&dir);
+            let part = format!("{path}.part");
+            if std::fs::write(&part, &bytes).is_ok() {
+                let _ = std::fs::rename(&part, &path);
+            }
+            if self.kept_writes.fetch_add(1, Ordering::Relaxed) % 40 == 0 {
+                let dir = dir.clone();
+                tokio::task::spawn_blocking(move || trim_kept(&dir, 400 * 1024 * 1024));
+            }
+        }
+        Ok(bytes)
     }
 
     // ----- Rows for the screens -----
@@ -5036,9 +5071,10 @@ impl Inner {
     }
 
     fn chat_rows(&self) -> Vec<ChatRow> {
+        // The database is read before the copy is held, so a reader of the copy on the main thread never waits on it.
+        let last = self.store.last_messages();
         let copy = self.copy.read().unwrap();
         let me = copy.me_id();
-        let last = self.store.last_messages();
         let blocked: Vec<&str> = copy.singles.get("blocked").and_then(|b| b.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
         let favorites: Vec<&str> = copy.singles.get("favorites").and_then(|b| b.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
         let mut rows: Vec<ChatRow> = copy
@@ -5258,6 +5294,31 @@ impl Inner {
     fn chat_timer(&self, chat_id: &str) -> Option<i64> {
         let copy = self.copy.read().unwrap();
         copy.chats.iter().find(|c| s(c, "id") == chat_id).and_then(|c| timer_ms(s(c, "disappearing")))
+    }
+}
+
+/// Makes room in the kept files: the least lately read go first until they come under `cap` bytes.
+fn trim_kept(dir: &str, cap: u64) {
+    let Ok(read) = std::fs::read_dir(dir) else { return };
+    let mut files: Vec<(std::time::SystemTime, u64, std::path::PathBuf)> = read
+        .filter_map(|e| e.ok())
+        .filter_map(|e| {
+            let m = e.metadata().ok()?;
+            m.is_file().then(|| (m.modified().unwrap_or(std::time::UNIX_EPOCH), m.len(), e.path()))
+        })
+        .collect();
+    let mut total: u64 = files.iter().map(|f| f.1).sum();
+    if total <= cap {
+        return;
+    }
+    files.sort_by_key(|f| f.0);
+    for (_, len, path) in files {
+        if total <= cap * 9 / 10 {
+            break;
+        }
+        if std::fs::remove_file(&path).is_ok() {
+            total = total.saturating_sub(len);
+        }
     }
 }
 

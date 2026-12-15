@@ -770,6 +770,41 @@ class ScreenShots {
     }
 
     @Test
+    fun stamps() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(36, 110, 170))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(250, 196, 70); strokeWidth = 18f }
+            for (k in 0 until 900 step 60) drawLine(k.toFloat(), 0f, (900 - k).toFloat(), 600f, p)
+        }
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        repo.send(chat, "Photos from the weekend?", null)
+        waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("weekend") } }
+        ravi.sendPhoto(chat, out.toByteArray(), "image/jpeg", 900, 600, app.parley.android.data.Photos.thumbOf(bmp), "", null)
+        ravi.sendKind(chat, "sticker", "", "{\"sticker\":\"capy-bigHug\"}", null)
+        waitFor("Ravi's photo and sticker") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).let { ms -> ms.any { it.kind == "image" && !it.waiting } && ms.any { it.kind == "sticker" && !it.waiting } }
+        }
+        repo.send(chat, "\uD83D\uDE02\uD83C\uDF89", null)
+        runBlocking { repo.picture(repo.engine.messages(chat, null, 50).first { it.kind == "image" }.media.first().src) }
+        runBlocking { repo.picture(app.parley.android.ui.thread.StickerArt.stillPath("capy-bigHug"), maxSide = 256) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("weekend", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.autoAdvance = false
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
+        shot("170-stamps")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
     fun earlier() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

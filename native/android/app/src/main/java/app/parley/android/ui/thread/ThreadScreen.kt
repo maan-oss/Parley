@@ -555,7 +555,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             val meId = meNow?.id
             val payable = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != meId)
             val attachItems = buildList {
-                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
+                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images, onPicked = { uris -> if (uris.size == 1) picked = uris[0] else if (uris.size > 1) pickedMany = uris }) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
                 add(AttachItem("camera", t("media.attach.camera"), Lucide.camera) {
                     if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
                     else askCamera.launch(android.Manifest.permission.CAMERA)
@@ -1449,10 +1449,12 @@ private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
     val k by androidx.compose.animation.core.animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.34f) else Motion.springOf(0.24f), label = "unfold")
     // Folds back by itself after a while, as a tap elsewhere folds it on the website.
     LaunchedEffect(open) { if (open) { delay(4000); open = false } }
-    Box(Modifier.size(44.dp)) {
+    // The key's own box grows with its pill, so the video call under it is on a solid face and can be tapped (a key drawn
+    // outside its box is neither).
+    Box(Modifier.width(44.dp).height(44.dp + 46.dp * k)) {
         Box(
-            Modifier.width(44.dp).height(44.dp + 46.dp * k)
-                .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+            Modifier.fillMaxSize()
+                .dropShadow(RoundedCornerShape(22.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
                 .clip(RoundedCornerShape(22.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(22.dp)),
         )
         Box(Modifier.size(44.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { if (open) { open = false; onVoice() } else open = true }, contentAlignment = Alignment.Center) {
