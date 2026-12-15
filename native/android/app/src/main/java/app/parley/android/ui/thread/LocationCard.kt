@@ -339,14 +339,14 @@ private fun metersBetween(aLat: Double, aLng: Double, bLat: Double, bLng: Double
     return 2 * 6_371_008.8 * asin(min(1.0, sqrt(h)))
 }
 
-/** Open in Maps: the phone's maps app at the spot, or Google Maps on the web when there is none. */
+/** Open in Maps: straight into Google Maps at the spot (no app to pick), the phone's own maps app without it, and Google Maps
+ * on the web when there is neither. */
 private fun openMaps(context: android.content.Context, lat: Double, lng: Double, label: String?) {
     val name = android.net.Uri.encode(label ?: "")
-    val geo = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:$lat,$lng?q=$lat,$lng" + if (name.isNotEmpty()) "($name)" else "")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-    try { context.startActivity(geo) } catch (e: Exception) {
-        try {
-            context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://www.google.com/maps/search/?api=1&query=$lat,$lng")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (x: Exception) {}
+    val geo = android.net.Uri.parse("geo:$lat,$lng?q=$lat,$lng" + if (name.isNotEmpty()) "($name)" else "")
+    fun view(uri: android.net.Uri, pkg: String? = null) = android.content.Intent(android.content.Intent.ACTION_VIEW, uri).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK).apply { if (pkg != null) setPackage(pkg) }
+    for (intent in listOf(view(geo, "com.google.android.apps.maps"), view(geo), view(android.net.Uri.parse("https://www.google.com/maps/search/?api=1&query=$lat,$lng")))) {
+        try { context.startActivity(intent); return } catch (e: Exception) {}
     }
 }
 
@@ -381,7 +381,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
     val arrived = info.optJSONObject("arrived")
     if (arrived != null) {
         // The note a share leaves when its sharer arrives ("Until I arrive"): where, when, and how long it took.
-        Column(Modifier.width(262.dp)) {
+        Column(Modifier.width(240.dp)) {
             Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(40.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.mapPinCheck, c.metalText, size = 18.dp, stroke = 1.9f) }
                 Column(Modifier.weight(1f)) {
@@ -400,11 +400,11 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
 
     val live = info.optJSONObject("live")
     if (live == null) {
-        Column(Modifier.width(262.dp)) {
-            MapArt(if (point) mapSeed(lat, lng) else m.id, false, Modifier.fillMaxWidth().height(132.dp).press(enabled = point, scaleTo = 1f, onClick = open)) {
-                PhotoPin(who.first, who.second, who.third, 36.dp)
+        Column(Modifier.width(240.dp)) {
+            MapArt(if (point) mapSeed(lat, lng) else m.id, false, Modifier.padding(3.dp).fillMaxWidth().height(100.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
+                PhotoPin(who.first, who.second, who.third, 28.dp)
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.Bottom) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
                     Txt(placeLabel(place), title, color = fg, weight = FontWeight.Medium, maxLines = 1)
                     if (point) OpenInMaps(fg, open)
@@ -436,11 +436,11 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
         else -> t("thread.location.headingPin")
     }
     val subline = if (running) t("thread.location.updated", "time" to Fmt.clock(updated)) else t("thread.location.lastUpdated", "time" to Fmt.clock(updated))
-    Column(Modifier.width(262.dp)) {
-        MapArt(m.id, !running, Modifier.fillMaxWidth().height(132.dp).press(enabled = point, scaleTo = 1f, onClick = open)) {
-            AvatarPin(who.first, who.second, who.third, running, 38.dp)
+    Column(Modifier.width(240.dp)) {
+        MapArt(m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(100.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
+            AvatarPin(who.first, who.second, who.third, running, 30.dp)
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (running) Box(Modifier.size(14.dp).background(c.fresh.copy(alpha = 0.22f), CircleShape).padding(3.dp).background(c.fresh, CircleShape))
                 Txt(headline, title, color = fg, weight = FontWeight.Medium, maxLines = 1)

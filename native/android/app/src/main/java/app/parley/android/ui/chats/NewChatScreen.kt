@@ -64,6 +64,7 @@ import app.parley.android.ui.components.Segmented
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Toasts
+import app.parley.android.ui.components.LetterIndex
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.boundsInto
 import app.parley.android.ui.components.glass
@@ -223,7 +224,26 @@ fun NewChatScreen(nav: Navigator) {
             CircleButton(Lucide.x, t("common.close")) { nav.pop() }
         }
         SearchField(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 28.dp)) {
+        // The A to Z down the edge (new-chat.tsx LetterIndex), while the list is longer than its room.
+        val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+        val filed = remember(sections) { sections.map { it.first }.toSet() }
+        val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
+        val lettered = contacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
+        val jump = { letter: String ->
+            app.parley.android.ui.components.landingLetter(letter, letters, filed)?.let { target ->
+                // Where its section sits in the list: the items before it, in the order they're listed below.
+                var at = 0
+                if (!typing) at++
+                if (imported != null) at++
+                if (meShown || contacts.isNotEmpty()) at++
+                if (meShown && me != null) at++
+                at += sections.indexOfFirst { it.first == target }.coerceAtLeast(0)
+                scope.launch { listState.scrollToItem(at) }
+            }
+            Unit
+        }
+        Box(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 28.dp, end = if (contacts.size >= 2) 14.dp else 0.dp)) {
             if (!typing) item(key = "start") {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
                     Triple(Lucide.users, t("chats.menu.newGroup")) { nav.push(Route.NewGroup) },
@@ -275,6 +295,8 @@ fun NewChatScreen(nav: Navigator) {
                     }
                 }
             }
+        }
+        if (lettered) LetterIndex(letters, filed, jump)
         }
     }
 }

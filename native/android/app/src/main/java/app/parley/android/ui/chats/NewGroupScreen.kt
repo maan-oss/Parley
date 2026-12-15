@@ -58,6 +58,7 @@ import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import app.parley.android.ui.components.LetterIndex
 import org.json.JSONArray
 import uniffi.parley_core.Person
 
@@ -118,7 +119,14 @@ fun NewGroupScreen(nav: Navigator) {
             if (s == 1) {
                 PickHeader(t("chats.menu.newGroup"), null) { nav.pop() }
                 SearchField(q, { q = it }, t("chats.group.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
-                LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = 16.dp)) {
+                // The A to Z down the edge, as New chat has it, while the list is longer than its room.
+                val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+                val groupScope = androidx.compose.runtime.rememberCoroutineScope()
+                val filed = remember(unpickedContacts) { unpickedContacts.map { app.parley.android.ui.components.letterOf(it.name) }.toSet() }
+                val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
+                val lettered = unpickedContacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
+                Box(Modifier.weight(1f).fillMaxWidth()) {
+                LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 16.dp, end = if (unpickedContacts.size >= 2) 14.dp else 0.dp)) {
                     if (picked.isNotEmpty()) item(key = "h-picked") { ListLabel(t("chats.group.selected"), top = 0.dp) }
                     items(picked, key = { "p:" + it.id }) { u -> PickPerson(u, true) { toggle(u) } }
                     if (unpickedContacts.isNotEmpty()) item(key = "h-contacts") { ListLabel(t("chats.new.contacts"), top = 12.dp) }
@@ -131,6 +139,16 @@ fun NewGroupScreen(nav: Navigator) {
                     if (contacts.isEmpty() && q.trim().length < 2 && picked.isEmpty()) item(key = "empty") {
                         EmptyState(app.parley.android.ui.components.Art.Contacts, t("chats.empty.action"), t("chats.empty.text"), compact = true)
                     }
+                }
+                if (lettered) LetterIndex(letters, filed) { letter ->
+                        app.parley.android.ui.components.landingLetter(letter, letters, filed)?.let { target ->
+                            val first = unpickedContacts.indexOfFirst { app.parley.android.ui.components.letterOf(it.name) == target }
+                            if (first >= 0) {
+                                val at = (if (picked.isNotEmpty()) 1 + picked.size else 0) + 1 + first
+                                groupScope.launch { listState.scrollToItem(at) }
+                            }
+                        }
+                }
                 }
                 PickFoot(if (picked.isNotEmpty()) t("chats.selected", "count" to picked.size) else t("chats.group.choose"), picked.isNotEmpty()) { step = 2 }
             } else {

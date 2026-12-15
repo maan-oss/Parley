@@ -126,6 +126,40 @@ class ScreenShots {
         compose.onNodeWithText("Create account").performClick()
         compose.waitForIdle()
         shot("02b-sign-up")
+        // The field's name rises into a gap in the outline as it's typed in.
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya Fernandes")
+        repeat(10) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("02c-sign-up-typed")
+    }
+
+    @Test
+    fun letterIndex() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Zoe Hart", "zoe" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val names = listOf("Ana Silva", "Ben Ortiz", "Chloe Park", "Dev Patel", "Ella Moore", "Finn Walsh", "Grace Lee", "Hugo Brandt", "Isla Reid", "Jack Moss", "Mia Wong", "Noah Reed", "Omar Aziz", "Ravi Kumar", "Sara Diaz", "Tom Becker")
+        val chats = names.map { n -> val f = friend(n); runBlocking { repo.engine.openDirect(f.me()!!.id) } }
+        chats.forEach { repo.send(it, "Hi", null) }
+        waitFor("sixteen chats") { repo.engine.chats().count { it.kind == "direct" } >= 16 }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("New chat").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("123-letters")
+        // A finger held on the letters, pulled a little in from the edge, on R.
+        compose.mainClock.autoAdvance = false
+        val root = compose.onRoot().fetchSemanticsNode().size
+        compose.onRoot().performTouchInput {
+            val x = width - 14f * density
+            val y = height * 0.62f
+            down(androidx.compose.ui.geometry.Offset(x, y))
+            moveTo(androidx.compose.ui.geometry.Offset(x - 30f * density, y + 20f * density))
+        }
+        repeat(16) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
+        shot("124-letters-held")
+        compose.onRoot().performTouchInput { up() }
+        repeat(20) { compose.mainClock.advanceTimeBy(32) }
+        compose.mainClock.autoAdvance = true
+        check(root.width > 0)
     }
 
     @Test

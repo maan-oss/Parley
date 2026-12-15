@@ -97,20 +97,21 @@ internal fun ContactCard(m: MessageRow, fg: Color, meta: Color, time: String, ti
         return
     }
     val self = person.id == me?.id
-    Column(Modifier.width(264.dp)) {
+    Column(Modifier.width(248.dp)) {
+        // The person on a soft panel, the time tucked into its corner, and Message and Save across the foot.
         Row(
-            Modifier.padding(3.dp).fillMaxWidth().clip(shape).background(panel).press(scaleTo = 0.98f) { nav?.push(Route.Person(person.id)) }.padding(10.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Modifier.padding(3.dp).fillMaxWidth().clip(shape).background(panel).press(scaleTo = 0.98f) { nav?.push(Route.Person(person.id)) }.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Avatar(person.name, person.hue, person.photo, 48.dp)
+            Avatar(person.name, person.hue, person.photo, 40.dp)
             Column(Modifier.weight(1f)) {
-                Txt(person.name, P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
-                Txt("@" + person.handle, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+                Txt(person.name, P.type.headline.copy(fontSize = 15.sp, lineHeight = 18.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt("@" + person.handle, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), maxLines = 1)
             }
+            Box(Modifier.align(Alignment.Bottom)) { MetaRow(time, meta, ticks, m.edited) }
         }
-        Box(Modifier.align(Alignment.End).padding(start = 8.dp, end = 11.dp, top = 2.dp, bottom = 6.dp)) { MetaRow(time, meta, ticks, m.edited) }
         Box(Modifier.fillMaxWidth().height(1.dp).background(fg.copy(alpha = 0.12f)))
-        Row(Modifier.fillMaxWidth().height(44.dp)) {
+        Row(Modifier.fillMaxWidth().height(38.dp)) {
             if (!self) {
                 ContactAction(Lucide.messageCircle, t("thread.contact.message"), fg, Modifier.weight(1f)) {
                     val chats = repo.chats.value
@@ -121,7 +122,7 @@ internal fun ContactCard(m: MessageRow, fg: Color, meta: Color, time: String, ti
                         if (chat != null) nav?.push(Route.Thread(chat)) else Toasts.show(t("errors.network"))
                     }
                 }
-                Box(Modifier.width(1.dp).fillMaxHeight().background(fg.copy(alpha = 0.12f)))
+                Box(Modifier.width(1.dp).fillMaxHeight().padding(vertical = 8.dp).background(fg.copy(alpha = 0.12f)))
             }
             // Save: into the phone's contacts, with their name, their number when they show it, and their Parley username.
             ContactAction(Lucide.userPlus, t("common.save"), fg, Modifier.weight(1f)) {
@@ -142,7 +143,7 @@ private fun ContactAction(icon: app.parley.android.ui.icons.LineIcon, label: Str
         modifier.fillMaxHeight().press(scaleTo = 0.97f, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
     ) {
-        Icon(icon, fg, size = 16.dp, stroke = 1.9f)
-        Txt(label, P.type.subhead.copy(fontSize = 14.sp), color = fg, weight = FontWeight.SemiBold)
+        Icon(icon, fg, size = 15.dp, stroke = 1.9f)
+        Txt(label, P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 17.sp), color = fg, weight = FontWeight.SemiBold)
     }
 }

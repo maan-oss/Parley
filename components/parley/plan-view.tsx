@@ -17,7 +17,6 @@ import { copyText } from "./call-link-store";
 import { PlanCover, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
 import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
 import { usePlan, type PlanPerson } from "./plan-live";
-import { PlanOffArt } from "./plan-off-art";
 import { PlanCosts } from "./plan-costs";
 import { PlanUpdates, PlanWatch } from "./plan-news";
 import { PlanPhotos } from "./plan-photos";
@@ -200,9 +199,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
       <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-4 pb-10">
         {off && (
-          <motion.div {...enter(1)} role="status" className="glass flex flex-col items-center rounded-[22px] px-4 pt-3 pb-5 text-center" data-plan-off>
-            <PlanOffArt className="h-[150px] w-auto max-w-full" />
-            <p className="mt-1 text-[17px] font-semibold tracking-[-0.01em]">{t("chats.plan.off")}</p>
+          <motion.div {...enter(1)} role="status" className="glass flex flex-col items-center rounded-[22px] px-4 py-4 text-center" data-plan-off>
+            <p className="text-[17px] font-semibold tracking-[-0.01em]">{t("chats.plan.off")}</p>
           </motion.div>
         )}
 

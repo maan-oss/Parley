@@ -93,14 +93,14 @@ private fun scheduleSheet(chatId: String, words: String, direct: Boolean, replyT
         var busy by remember { mutableStateOf(false) }
         val waiting = at == WHEN_ONLINE
         val bad = !waiting && (at < now + MIN || at > now + YEAR)
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // The words, as they will go: in the chat's own sent bubble, the first lines of a long message.
             Box(Modifier.fillMaxWidth().padding(end = 10.dp), contentAlignment = Alignment.CenterEnd) {
-                Box(Modifier.widthIn(max = 300.dp).clip(RoundedCornerShape(topStart = 22.dp, topEnd = 6.dp, bottomEnd = 22.dp, bottomStart = 22.dp)).background(c.bubbleOut).padding(horizontal = 14.dp, vertical = 8.dp)) {
-                    Txt(words, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.bubbleOutText, maxLines = 4)
+                Box(Modifier.widthIn(max = 280.dp).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 6.dp, bottomEnd = 20.dp, bottomStart = 20.dp)).background(c.bubbleOut).padding(horizontal = 12.dp, vertical = 7.dp)) {
+                    Txt(words, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = c.bubbleOutText, maxLines = 2)
                 }
             }
-            app.parley.android.ui.updates.QuickTimes(at, now, if (direct) waiting else null) { at = it }
+            app.parley.android.ui.updates.QuickTimes(at, now, if (direct) waiting else null, compact = true) { at = it }
             AnimatedVisibility(!waiting, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                 app.parley.android.ui.updates.DateTimeCard(if (waiting) now + 60 * MIN else at, now, now + YEAR) { at = it }
             }
@@ -169,24 +169,26 @@ internal fun ScheduledBar(chatId: String) {
     }
     AnimatedVisibility(rows.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
         Column(
-            Modifier.padding(start = 68.dp, end = 12.dp, bottom = 8.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp), floating = true).padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.padding(start = 68.dp, end = 12.dp, bottom = 6.dp).fillMaxWidth().glass(c, RoundedCornerShape(16.dp), floating = true).padding(start = 12.dp, end = 4.dp, top = 7.dp, bottom = 5.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Lucide.clock3, c.mutedForeground, size = 14.dp, stroke = 2f)
-                Txt(t("thread.schedule.barTitle"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, weight = FontWeight.Medium)
+                Icon(Lucide.clock3, c.mutedForeground, size = 12.dp, stroke = 2f)
+                Txt(t("thread.schedule.barTitle") + if (rows.size > 1) " · ${rows.size}" else "", P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp), color = c.mutedForeground, weight = FontWeight.Medium)
             }
-            rows.forEach { r ->
+            // The next one to go; the rest wait behind it (the count is in the title).
+            rows.sortedBy { it.sendAt }.take(1).forEach { r ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Column(Modifier.weight(1f)) {
                         val words = remember(r.messageId) { runCatching { repo.engine.sealedWords(r.messageId) }.getOrNull() }
-                        Txt(words ?: t("thread.schedule.hidden"), P.type.body.copy(fontSize = 14.sp, lineHeight = 19.sp), maxLines = 1)
+                        Txt(words ?: t("thread.schedule.hidden"), P.type.body.copy(fontSize = 13.5.sp, lineHeight = 17.sp), maxLines = 1)
                         val line = when {
                             r.failed.isNotEmpty() -> t("errors.${r.failed}")
                             r.sendAt == WHEN_ONLINE -> t("thread.schedule.actionOnline")
-                            else -> t("thread.schedule.sendsAt", "when" to "${Fmt.date(r.sendAt)}, ${Fmt.clock(r.sendAt)}")
+                            // Today, the time alone: the bar is one short line.
+                            else -> t("thread.schedule.sendsAt", "when" to if (Fmt.dayLabel(r.sendAt) == Fmt.dayLabel(System.currentTimeMillis())) Fmt.clock(r.sendAt) else "${Fmt.date(r.sendAt)}, ${Fmt.clock(r.sendAt)}")
                         }
-                        Txt(line, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = if (r.failed.isNotEmpty()) c.destructive else c.mutedForeground, maxLines = if (r.failed.isNotEmpty()) 2 else 1)
+                        Txt(line, P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp, fontWeight = FontWeight.Normal), color = if (r.failed.isNotEmpty()) c.destructive else c.mutedForeground, maxLines = if (r.failed.isNotEmpty()) 2 else 1)
                     }
                     val off = busy == r.id
                     BarKey(t("thread.schedule.sendNow"), true, off) { run("sendScheduledMessageNow", r.id) }
@@ -201,7 +203,7 @@ internal fun ScheduledBar(chatId: String) {
 private fun BarKey(label: String, strong: Boolean, off: Boolean, onClick: () -> Unit) {
     val c = P.colors
     Box(
-        Modifier.height(32.dp).clip(CircleShape).alpha(if (off) 0.5f else 1f).press(enabled = !off, scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp),
+        Modifier.height(30.dp).clip(CircleShape).alpha(if (off) 0.5f else 1f).press(enabled = !off, scaleTo = 0.96f, onClick = onClick).padding(horizontal = 9.dp),
         contentAlignment = Alignment.Center,
-    ) { Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = if (strong) c.foreground else c.mutedForeground, weight = if (strong) FontWeight.Medium else FontWeight.Normal) }
+    ) { Txt(label, P.type.footnote.copy(fontSize = 12.5.sp), color = if (strong) c.foreground else c.mutedForeground, weight = if (strong) FontWeight.Medium else FontWeight.Normal) }
 }

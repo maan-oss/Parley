@@ -1,6 +1,10 @@
 package app.parley.android.ui.auth
 
 import androidx.compose.ui.semantics.contentDescription
+import app.parley.android.data.t
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
@@ -176,8 +180,9 @@ private val ERRORS = mapOf(
 private fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: "Something went wrong ($code). Try again."
 
 /**
- * The website's field: an outline (ink at 22%) with its label inside, which rises to the top edge, smaller, once the field
- * has words or is being typed in.
+ * The website's field (ui.tsx FloatField, globals.css .notched): an outline (ink at 22%, at 70% while typed in) with the field's
+ * name inside, which glides up onto the outline, at three quarters of its size, once the field has words or the cursor. The
+ * outline opens a gap round it there, so the name sits in the line, on what's behind the field, and reads clearly.
  */
 @Composable
 fun FloatField(
@@ -185,7 +190,7 @@ fun FloatField(
     onChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    height: androidx.compose.ui.unit.Dp = 62.dp,
+    height: androidx.compose.ui.unit.Dp = 56.dp,
     big: Boolean = false,
     password: Boolean = false,
     keyboard: KeyboardType = KeyboardType.Text,
@@ -195,26 +200,48 @@ fun FloatField(
     val c = P.colors
     var focused by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf(false) }
-    val up by androidx.compose.animation.core.animateFloatAsState(if (focused || value.isNotEmpty()) 1f else 0f, tween(180), label = "label")
-    val shape = RoundedCornerShape(if (big) 18.dp else 16.dp)
+    val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+    val up by androidx.compose.animation.core.animateFloatAsState(if (focused || value.isNotEmpty()) 1f else 0f, tween(280, easing = ease), label = "label")
+    val line by androidx.compose.animation.animateColorAsState(c.foreground.copy(alpha = if (focused) 0.7f else 0.22f), tween(280, easing = ease), label = "line")
+    val ink by androidx.compose.animation.animateColorAsState(if (focused) c.foreground else c.mutedForeground, tween(280), label = "ink")
+    val radius = if (big) 18.dp else 16.dp
     val labelSize = if (big) 20f else 16f
+    var labelW by remember { mutableIntStateOf(0) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
     Box(
-        modifier.fillMaxWidth().height(height).clip(shape).background(c.field)
-            .border(if (focused) 1.5.dp else 1.dp, c.foreground.copy(alpha = if (focused) 0.5f else 0.22f), shape)
-            .padding(horizontal = 16.dp),
+        modifier.fillMaxWidth().height(height)
+            .drawBehind {
+                val r = radius.toPx()
+                val stroke = 1.dp.toPx()
+                drawRoundRect(c.field, cornerRadius = androidx.compose.ui.geometry.CornerRadius(r))
+                // The gap in the outline for the name, opening as it rises (the legend's width on the website).
+                val gapStart = 11.dp.toPx()
+                val gapW = (labelW * 0.75f + 10.dp.toPx()) * up
+                clipRect(gapStart, -stroke * 2, gapStart + gapW, stroke * 2, androidx.compose.ui.graphics.ClipOp.Difference) {
+                    drawRoundRect(line, topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2), size = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke), cornerRadius = androidx.compose.ui.geometry.CornerRadius(r), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
+                }
+            },
     ) {
         Txt(
             label,
-            P.type.body.copy(fontSize = (labelSize - (labelSize - 12f) * up).sp, lineHeight = (labelSize + 5f - (labelSize - 10f) * up).sp),
-            color = c.mutedForeground,
-            modifier = Modifier.align(Alignment.CenterStart).graphicsLayer { translationY = -up * (height.toPx() / 2f - 14.dp.toPx()) },
+            P.type.body.copy(fontSize = labelSize.sp, lineHeight = (labelSize * 1.25f).sp),
+            color = ink,
+            maxLines = 1,
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp, end = 16.dp)
+                .onSizeChanged { labelW = it.width }
+                .graphicsLayer {
+                    val k = 1f - 0.25f * up
+                    scaleX = k; scaleY = k
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                    translationY = -up * (size.height / 2f + (height.toPx() - size.height) / 2f)
+                },
         )
-        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = if (big) 12.dp else 9.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.align(Alignment.CenterStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             androidx.compose.foundation.text.BasicTextField(
                 value = value,
                 onValueChange = onChange,
                 singleLine = true,
-                textStyle = P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, color = c.foreground),
+                textStyle = P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, fontWeight = if (big) FontWeight.Medium else FontWeight.Normal, letterSpacing = if (big) (-0.2).sp else 0.sp, color = c.foreground),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
                 visualTransformation = if (password && !shown) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime, autoCorrectEnabled = false),
@@ -222,7 +249,7 @@ fun FloatField(
                 modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
             )
             if (password) Box(
-                Modifier.size(28.dp).semantics { contentDescription = if (shown) "Hide password" else "Show password" }.press { shown = !shown },
+                Modifier.size(32.dp).semantics { contentDescription = if (shown) t("auth.field.hidePassword") else t("auth.field.showPassword") }.press { shown = !shown },
                 contentAlignment = Alignment.Center,
             ) { app.parley.android.ui.icons.Icon(if (shown) Lucide.eye else Lucide.eyeOff, c.mutedForeground, size = 20.dp) }
         }
@@ -386,17 +413,17 @@ private fun SignUp(onBack: () -> Unit) {
         )
         Spacer(Modifier.height(20.dp))
         when (at) {
-            0 -> FloatField(name, { name = it.take(40) }, "Your name", height = 72.dp, big = true, ime = ImeAction.Next, onDone = next)
+            0 -> FloatField(name, { name = it.take(40) }, "Your name", height = 64.dp, big = true, ime = ImeAction.Next, onDone = next)
             1 -> {
-                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, "Username", height = 72.dp, big = true, onDone = next)
+                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, "Username", height = 64.dp, big = true, onDone = next)
                 Txt(if (taken) "That username is taken." else "3–24 letters, numbers, dots or underscores", P.type.footnote, color = if (taken) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
             }
             2 -> {
-                FloatField(password, { password = it }, "Password", height = 72.dp, big = true, password = true, onDone = next)
+                FloatField(password, { password = it }, "Password", height = 64.dp, big = true, password = true, onDone = next)
                 Txt("At least 8 characters", P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
             }
             else -> {
-                FloatField(birth, { v -> birth = formatDate(v) }, "Date of birth (YYYY-MM-DD)", height = 72.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
+                FloatField(birth, { v -> birth = formatDate(v) }, "Date of birth (YYYY-MM-DD)", height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
                 Txt("Parley is for people aged 13 and over. We check your age and don’t keep your date of birth.", P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
                 BotCheckView(bot)
             }

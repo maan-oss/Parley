@@ -760,7 +760,7 @@ internal fun quickAt(key: String, from: Long): Long {
  * online, as glass tiles, the one picked in metal; four go two by two. `online` is null where When online isn't offered, and
  * otherwise whether it is the one picked (it picks lib/when-online.ts WHEN_ONLINE). */
 @Composable
-internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, onPick: (Long) -> Unit) {
+internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, compact: Boolean = false, onPick: (Long) -> Unit) {
     val c = P.colors
     val today = Fmt.dayLabel(now)
     val tiles = buildList<Triple<app.parley.android.ui.icons.LineIcon, String, Long?>> {
@@ -775,12 +775,20 @@ internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, onPick:
                 row.forEach { (icon, title, at) ->
                     val on = if (at == null) online == true else online != true && Math.abs(at - value) < 60_000
                     val shape = RoundedCornerShape(18.dp)
-                    Column(
-                        Modifier.weight(1f).heightIn(min = 72.dp).then(if (on) Modifier.metal(c, shape) else Modifier.glass(c, shape))
-                            .semantics { contentDescription = if (at == null) title else "$title, ${Fmt.clock(at)}"; role = Role.Button }.press(scaleTo = 0.97f) { onPick(at ?: WHEN_ONLINE) }.padding(8.dp),
+                    val ink = if (on) c.metalText else c.foreground
+                    val tileMod = Modifier.weight(1f).then(if (on) Modifier.metal(c, shape) else Modifier.glass(c, shape))
+                        .semantics { contentDescription = if (at == null) title else "$title, ${Fmt.clock(at)}"; role = Role.Button }.press(scaleTo = 0.97f) { onPick(at ?: WHEN_ONLINE) }
+                    // Compact (a message booked for later): the mark beside the words, so the tiles are half as tall.
+                    if (compact) Row(tileMod.height(50.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(icon, if (on) c.metalText.copy(alpha = 0.9f) else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        Column(Modifier.weight(1f)) {
+                            Txt(title, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
+                            if (at != null) Txt(Fmt.clock(at), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText.copy(alpha = 0.75f) else c.mutedForeground, maxLines = 1)
+                        }
+                    } else Column(
+                        tileMod.heightIn(min = 72.dp).padding(8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                     ) {
-                        val ink = if (on) c.metalText else c.foreground
                         Icon(icon, if (on) c.metalText.copy(alpha = 0.9f) else c.mutedForeground, size = 18.dp, stroke = 1.9f, modifier = Modifier.padding(bottom = 2.dp))
                         Txt(title, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
                         if (at != null) Txt(Fmt.clock(at), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText.copy(alpha = 0.75f) else c.mutedForeground, maxLines = 1)
