@@ -23,7 +23,7 @@ import { useApp } from "./provider";
 import { shareInBackground } from "./status-pending";
 import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { ColourButtonFace, ColourPanel, ColourPicker, PanelSwitch } from "./colour-popover";
-import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
+import { EDIT_PLACE, EmojiArt, StickerArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import type { EditedVideo } from "./status-video-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
@@ -919,7 +919,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   // the larger space, made as much smaller as it may be (`least`), and never under the composer's bars.
   const stickerH = (s: StatusSticker) => (s.kind === "poll" ? 112 + 52 * s.options.length : 160);
   const sizes = (skip?: string): { place: StatusPlace; w: number; h: number }[] => [
-    ...decor.map((d) => ({ place: d as StatusPlace, w: d.kind === "emoji" ? 84 : 130, h: d.kind === "emoji" ? 84 : 42 })),
+    ...decor.map((d) => ({ place: d as StatusPlace, w: d.kind === "emoji" ? 84 : d.kind === "sticker" ? 112 : 130, h: d.kind === "emoji" ? 84 : d.kind === "sticker" ? 112 : 42 })),
     ...(skip === "music" ? [] : music && music.shown !== false ? [{ place: musicAt, w: 236, h: 66 }] : voice ? [{ place: musicAt, w: 228, h: 56 }] : []),
     ...(sticker && skip !== "sticker" ? [{ place: sticker.sticker as StatusPlace, w: 280, h: stickerH(sticker.sticker) }] : []),
   ];
@@ -981,6 +981,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const fromTray = (pick: TrayPick) => {
     setTrayOpen(false);
     if (pick.kind === "emoji") return addDecor({ kind: "emoji", e: pick.e, ...spot(84, 84, PLACE_SCALE.emoji.min) });
+    if (pick.kind === "sticker") return addDecor({ kind: "sticker", id: pick.id, ...spot(112, 112, PLACE_SCALE.emoji.min) });
     if (pick.kind === "question" || pick.kind === "poll") {
       setStickerStart(pick.kind);
       setStickerOpen(true);
@@ -1023,6 +1024,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   for (const d of decor) {
     if (d.kind === "emoji") placed.push({ key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> });
     else if (d.kind === "mention") placed.push({ key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> });
+    else if (d.kind === "sticker") placed.push({ key: d.key, place: d, label: t("thread.emoji.stickers"), scale: PLACE_SCALE.emoji, children: <StickerArt id={d.id} /> });
   }
   if (sticker) {
     const s = sticker.sticker;

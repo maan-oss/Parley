@@ -17,7 +17,7 @@ import { HdIcon, spring, useLayer, useReduceMotion } from "./ui";
 import { springCss } from "./spring-css";
 import { ClipTrimmer, type Stretch } from "./clip-trimmer";
 import { HdButton } from "./media-quality";
-import { EmojiArt, MentionSheet, NameTag, PLACE_SCALE, PlaceLayer, STATUS_TEXT_DECOR_MAX, StickerTray, TextArt, type PlacedItem, type TrayPick } from "./status-place";
+import { EmojiArt, StickerArt, MentionSheet, NameTag, PLACE_SCALE, PlaceLayer, STATUS_TEXT_DECOR_MAX, StickerTray, TextArt, type PlacedItem, type TrayPick } from "./status-place";
 import { BOX_PAD, DONE_BUTTON, PLAIN_PAD, TEXT_MAX, TEXT_MIN, TEXT_START, TextWriter, WRAP_EM, type TextFont, type TextStyle, type Typing } from "./text-look";
 import { mentionsIn, useMentionPicker } from "./status-mentions";
 import { ShareButton, Stage, StageButton, useSize, type PickedVideo } from "./status-composer";
@@ -441,6 +441,7 @@ export function VideoEditor({
   const fromTray = (pick: TrayPick) => {
     setTrayOpen(false);
     if (pick.kind === "emoji") return void addDecor({ kind: "emoji", e: pick.e, ...nextSpot() });
+    if (pick.kind === "sticker") return void addDecor({ kind: "sticker", id: pick.id, ...nextSpot() });
     if (pick.kind === "mention") setTagOpen(true);
   };
   const placeOne = (key: string, p: StatusPlace) => setDecor((list) => list.map((d) => (d.key === key ? { ...d, x: p.x, dy: p.dy, s: p.s, r: p.r } : d)));
@@ -510,7 +511,9 @@ export function VideoEditor({
         ? { key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> }
         : d.kind === "text"
           ? { key: d.key, place: d, label: t("media.editor.textItem", { text: d.text }), scale: PLACE_SCALE.words, onEdit: () => openText(d.key), children: <TextArt text={d.text} color={d.color} look={d.look} font={d.font} size={d.size} wrap={d.wrap} /> }
-          : { key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> },
+          : d.kind === "sticker"
+            ? { key: d.key, place: d, label: t("thread.emoji.stickers"), scale: PLACE_SCALE.emoji, children: <StickerArt id={d.id} /> }
+            : { key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> },
     );
 
   // ----- The caption -----

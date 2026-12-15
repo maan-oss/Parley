@@ -22,6 +22,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Dp
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -128,6 +132,56 @@ private fun Modifier.paper(tone: Int, radius: Int = 20): Modifier {
     val shape = RoundedCornerShape(radius.dp)
     return this.dropShadow(shape, Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.07f), offset = DpOffset(0.dp, 7.dp)))
         .clip(shape).background(toneOf(tone)).border(1.dp, P.colors.foreground.copy(alpha = 0.07f), shape)
+}
+
+/**
+ * animateContentSize, but with room around it: the size animation clips to its bounds, which cut the cards' shadows into
+ * hard squares at their corners. The animated box is laid out [room] bigger on every side and drawn back in place.
+ */
+private fun Modifier.resizeWithRoom(spec: androidx.compose.animation.core.FiniteAnimationSpec<androidx.compose.ui.unit.IntSize>, room: Dp = 24.dp): Modifier =
+    this.layout { m, cons ->
+        val p = room.roundToPx()
+        val grow = { v: Int -> if (v == androidx.compose.ui.unit.Constraints.Infinity) v else v + 2 * p }
+        val pl = m.measure(androidx.compose.ui.unit.Constraints(cons.minWidth + 2 * p, grow(cons.maxWidth), cons.minHeight + 2 * p, grow(cons.maxHeight)))
+        layout((pl.width - 2 * p).coerceAtLeast(0), (pl.height - 2 * p).coerceAtLeast(0)) { pl.place(-p, -p) }
+    }.animateContentSize(spec).padding(room)
+
+/** The board's ground: a pinboard's paper, a fine grid of dots the cards sit on. */
+@Composable
+private fun Modifier.dotted(): Modifier {
+    val c = P.colors
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val brush = remember(c.dark, density.density) {
+        val step = with(density) { 18.dp.roundToPx() }
+        val bmp = androidx.compose.ui.graphics.ImageBitmap(step, step)
+        val canvas = androidx.compose.ui.graphics.Canvas(bmp)
+        val paint = androidx.compose.ui.graphics.Paint().apply { color = c.foreground.copy(alpha = if (c.dark) 0.09f else 0.075f); isAntiAlias = true }
+        canvas.drawCircle(androidx.compose.ui.geometry.Offset(step / 2f, step / 2f), with(density) { 1.1.dp.toPx() }, paint)
+        androidx.compose.ui.graphics.ShaderBrush(androidx.compose.ui.graphics.ImageShader(bmp, androidx.compose.ui.graphics.TileMode.Repeated, androidx.compose.ui.graphics.TileMode.Repeated))
+    }
+    return this.background(brush)
+}
+
+/** A strip of tape holding a pinned card up, a little askew, half over its top edge. */
+@Composable
+private fun Tape(modifier: Modifier = Modifier) {
+    val c = P.colors
+    Box(
+        modifier.size(52.dp, 18.dp).graphicsLayer { rotationZ = -3.5f }
+            .dropShadow(RoundedCornerShape(3.dp), Shadow(radius = 3.dp, color = Color.Black.copy(alpha = 0.08f), offset = DpOffset(0.dp, 1.dp)))
+            .clip(RoundedCornerShape(3.dp)).background(if (c.dark) Color.White.copy(alpha = 0.2f) else Color(0xFFFFFDF6).copy(alpha = 0.72f))
+            .border(0.5.dp, c.foreground.copy(alpha = 0.06f), RoundedCornerShape(3.dp)),
+    )
+}
+
+/** A small heading over a stretch of the wall. */
+@Composable
+private fun WallLabel(icon: app.parley.android.ui.icons.LineIcon, text: String, modifier: Modifier = Modifier) {
+    val c = P.colors
+    Row(modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(icon, c.mutedForeground, size = 13.dp, stroke = 2.2f)
+        Txt(text, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
+    }
 }
 
 /** One thing on the board, as opened. */
@@ -538,7 +592,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
             // The cover: the group's face and its line, Back, Share and the board's settings on it.
             Box {
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 236.dp + top).planCover(cover).padding(start = 20.dp, end = 20.dp, top = top + 66.dp, bottom = 20.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 236.dp + top).clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)).planCover(cover).padding(start = 20.dp, end = 20.dp, top = top + 66.dp, bottom = 20.dp),
                     verticalArrangement = Arrangement.Bottom,
                 ) {
                     val shown = remember { Animatable(0f) }
@@ -577,7 +631,14 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                         Box(Modifier.offset(x = (-8 * i).dp).clip(CircleShape).background(c.background).padding(2.dp)) { Avatar(m.person.name, m.person.hue, m.person.photo, 24.dp) }
                     }
                 }
-                Txt(t("groups.join.members", "count" to (members.size.takeIf { it > 0 } ?: chat?.memberIds?.size ?: 0)), P.type.subhead.copy(fontSize = 13.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.offset(x = (-8 * (minOf(4, members.size) - 1).coerceAtLeast(0)).dp))
+                Txt(t("groups.join.members", "count" to (members.size.takeIf { it > 0 } ?: chat?.memberIds?.size ?: 0)), P.type.subhead.copy(fontSize = 13.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f).offset(x = (-8 * (minOf(4, members.size) - 1).coerceAtLeast(0)).dp))
+                val count = board?.entries?.size ?: 0
+                androidx.compose.animation.AnimatedVisibility(count > 0, enter = fadeIn(), exit = fadeOut()) {
+                    Row(Modifier.height(26.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Icon(Lucide.stickyNote, c.mutedForeground, size = 13.dp, stroke = 2.1f)
+                        Txt(t(if (count == 1) "groups.board.count_one" else "groups.board.count_other", "count" to count), P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                }
             }
             if (board?.open == true) Row(
                 Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp).fillMaxWidth().height(36.dp).glass(c, CircleShape).press(scaleTo = 0.985f) { share() }.padding(start = 12.dp, end = 16.dp),
@@ -588,7 +649,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                 Txt(t("common.share"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold)
             }
 
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp + bottom)) {
+            Column(Modifier.fillMaxWidth().padding(top = 12.dp).then(if (board?.entries?.isNotEmpty() == true) Modifier.dotted() else Modifier).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 96.dp + bottom)) {
                 when (live) {
                     BoardLive.Loading -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -617,12 +678,15 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                                 out
                             }
                             val author = { e: BoardEntry -> if (e.by.isEmpty()) null else repo.person(e.by) }
-                            if (pinned.isNotEmpty()) Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                pinned.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, true, i, author(e), now, !rights.exited, ::menu, ::tick) } }
+                            if (pinned.isNotEmpty()) {
+                                WallLabel(Lucide.pin, t("groups.board.pinned"), Modifier.padding(bottom = 14.dp))
+                                Column(Modifier.fillMaxWidth().padding(bottom = 18.dp).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                                    pinned.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, true, i, author(e), now, !rights.exited, ::menu, ::tick) } }
+                                }
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                                 cols.forEachIndexed { k, col ->
-                                    Column(Modifier.weight(1f).animateContentSize(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Column(Modifier.weight(1f).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                         col.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, false, pinned.size + i * 2 + k, author(e), now, !rights.exited, ::menu, ::tick) } }
                                     }
                                 }
@@ -708,15 +772,17 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
         else -> null
     }
     Box(
+        Modifier.fillMaxWidth().graphicsLayer {
+            val p = shown.value
+            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+            alpha = p * (if (past) 0.62f else 1f)
+            val s = 0.94f + 0.06f * p
+            scaleX = s; scaleY = s
+            translationY = (1f - p) * 14.dp.toPx()
+        },
+    ) {
+    Box(
         Modifier.fillMaxWidth().onGloballyPositioned { at = it.boundsInRoot() }
-            .graphicsLayer {
-                val p = shown.value
-                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                alpha = p * (if (past) 0.62f else 1f)
-                val s = 0.94f + 0.06f * p
-                scaleX = s; scaleY = s
-                translationY = (1f - p) * 14.dp.toPx()
-            }
             .paper(e.tone)
             .then(if (tap != null) Modifier.press(scaleTo = 0.985f, onClick = tap) else Modifier)
             .padding(if (wide) 16.dp else 14.dp),
@@ -737,7 +803,7 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
                 }
                 "list" -> {
                     val lines = e.lines
-                    Txt(e.title ?: t("groups.board.kind.list"), title(15.5f), weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.padding(end = if (e.pinned != null) 20.dp else 0.dp))
+                    Txt(e.title ?: t("groups.board.kind.list"), title(15.5f), weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier)
                     val fill by androidx.compose.animation.core.animateFloatAsState(if (lines.isEmpty()) 0f else e.done.size.toFloat() / lines.size, tween(500), label = "done")
                     Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Box(Modifier.weight(1f).height(3.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f))) {
@@ -771,7 +837,7 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
                             Txt(host.take(1).uppercase(), P.type.headline.copy(fontSize = 15.sp), color = c.background, weight = FontWeight.Bold)
                         }
                         Spacer(Modifier.weight(1f))
-                        Box(Modifier.padding(top = 2.dp, end = if (e.pinned != null) 20.dp else 0.dp)) { Icon(Lucide.arrowUpRight, c.foreground.copy(alpha = 0.55f), size = 16.dp, stroke = 2f) }
+                        Box(Modifier.padding(top = 2.dp)) { Icon(Lucide.arrowUpRight, c.foreground.copy(alpha = 0.55f), size = 16.dp, stroke = 2f) }
                     }
                     Txt(e.title ?: host, title(if (wide) 16.5f else 15f), weight = FontWeight.SemiBold, maxLines = 3, modifier = Modifier.padding(top = 10.dp))
                     Txt(host, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
@@ -816,7 +882,8 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
                 ) { Icon(Lucide.ellipsis, c.foreground.copy(alpha = 0.6f), size = 17.dp, stroke = 2f) }
             }
         }
-        if (e.pinned != null) Box(Modifier.align(Alignment.TopEnd).graphicsLayer { rotationZ = 45f }) { Icon(Lucide.pin, c.foreground.copy(alpha = 0.55f), size = 14.dp, stroke = 2.2f) }
+    }
+        if (e.pinned != null) Tape(Modifier.align(Alignment.TopCenter).offset(y = (-9).dp).semantics { contentDescription = t("groups.board.pinned") })
     }
 }
 

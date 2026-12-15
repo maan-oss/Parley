@@ -28,8 +28,8 @@ android {
         applicationId = if (play) "app.parley.messenger" else "app.parley.messenger.beta"
         minSdk = 26
         targetSdk = 37
-        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 22
-        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.22.0"
+        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 23
+        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.23.0"
         resValue("string", "app_name", if (play) "Parley" else "Parley Native")
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SERVER", "\"" + (project.findProperty("parleyServer") ?: "https://parleymessenger.com") + "\"")

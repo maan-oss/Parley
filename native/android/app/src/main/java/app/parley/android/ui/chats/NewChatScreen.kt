@@ -33,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import app.parley.android.ui.components.foldAway
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
@@ -219,16 +220,23 @@ fun NewChatScreen(nav: Navigator) {
 
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding()) {
         // "New chat" big and plain at the start; the close on its own round glass at the end.
-        Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
-            CircleButton(Lucide.x, t("common.close")) { nav.pop() }
+        // new-chat.tsx FoldTitle: lifting the search, the title and the close go up together and fade, the field takes their
+        // place and draws in for Cancel, all on one curve.
+        var lifted by remember { mutableStateOf(false) }
+        androidx.activity.compose.BackHandler(lifted) { query = ""; lifted = false }
+        val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "fold")
+        Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) {
+            Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
+                CircleButton(Lucide.x, t("common.close")) { nav.pop() }
+            }
         }
-        SearchField(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
+        app.parley.android.ui.chats.SearchBar(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp), lifted = lifted || query.isNotEmpty(), onLift = { lifted = true }, onDrop = { lifted = false })
         // The A to Z down the edge (new-chat.tsx LetterIndex), while the list is longer than its room.
         val listState = androidx.compose.foundation.lazy.rememberLazyListState()
         val filed = remember(sections) { sections.map { it.first }.toSet() }
         val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
-        val lettered = contacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
+        val lettered = query.isBlank() && contacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
         val jump = { letter: String ->
             app.parley.android.ui.components.landingLetter(letter, letters, filed)?.let { target ->
                 // Where its section sits in the list: the items before it, in the order they're listed below.
@@ -296,7 +304,9 @@ fun NewChatScreen(nav: Navigator) {
                 }
             }
         }
-        if (lettered) LetterIndex(letters, filed, jump)
+        androidx.compose.animation.AnimatedVisibility(lettered, Modifier.matchParentSize(), enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve))) {
+            Box(Modifier.fillMaxSize()) { LetterIndex(letters, filed, jump) }
+        }
         }
     }
 }

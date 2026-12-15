@@ -329,32 +329,21 @@ private fun InterestRows(picked: String?, onPick: (String) -> Unit) {
     var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> th.second.any { it.first == picked } }.coerceAtLeast(0)) }
     Column(Modifier.padding(top = 10.dp)) {
         ThemeRow(theme, picked = { i -> picked != null && INTEREST_THEMES[i].second.any { it.first == picked } }, count = null) { theme = it }
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            INTEREST_THEMES[theme].second.forEach { (k, e) -> MeetChip(interestLabel(k), picked == k, lead = e) { onPick(k) } }
-        }
+        app.parley.android.ui.components.SlidingChips(
+            INTEREST_THEMES[theme].second.map { (k, e) -> app.parley.android.ui.components.ChipChoice(k, interestLabel(k), lead = e) },
+            picked, height = 36.dp,
+        ) { onPick(it) }
     }
 }
 
 /** The themes, a quiet glass light under the one shown. */
 @Composable
 private fun ThemeRow(theme: Int, picked: (Int) -> Boolean, count: ((Int) -> Int)?, onTheme: (Int) -> Unit) {
-    val c = P.colors
-    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-        INTEREST_THEMES.forEachIndexed { i, th ->
-            val on = i == theme
-            Box(Modifier.height(32.dp).then(if (on) Modifier.glass(c, CircleShape) else Modifier.clip(CircleShape)).press(scaleTo = 0.95f) { onTheme(i) }.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(t(th.first), P.type.body.copy(fontSize = 13.5.sp, lineHeight = 17.sp), color = if (on) c.foreground else c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
-                    count?.invoke(i)?.takeIf { it > 0 }?.let { n ->
-                        Box(Modifier.heightIn(min = 17.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f)).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                            Txt(Fmt.number(n), P.type.caption.copy(fontSize = 11.sp, lineHeight = 17.sp), weight = FontWeight.SemiBold)
-                        }
-                    }
-                }
-                if (!on && picked(i)) Box(Modifier.align(Alignment.TopEnd).padding(top = 4.dp).size(6.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.7f)))
-            }
-        }
-    }
+    // The quiet glass light slides from theme to theme on the chats' folders' spring.
+    app.parley.android.ui.components.SlidingChips(
+        INTEREST_THEMES.mapIndexed { i, th -> app.parley.android.ui.components.ChipChoice(i.toString(), t(th.first), badge = count?.invoke(i)?.takeIf { it > 0 }?.let { Fmt.number(it) }, dot = picked(i)) },
+        theme.toString(), height = 32.dp, padding = PaddingValues(horizontal = 12.dp), quiet = true,
+    ) { onTheme(it.toInt()) }
 }
 
 /** PersonView: one person on a glass card, with why they are here and what can be done. */

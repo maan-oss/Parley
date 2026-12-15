@@ -124,7 +124,7 @@ fun NewGroupScreen(nav: Navigator) {
                 val groupScope = androidx.compose.runtime.rememberCoroutineScope()
                 val filed = remember(unpickedContacts) { unpickedContacts.map { app.parley.android.ui.components.letterOf(it.name) }.toSet() }
                 val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
-                val lettered = unpickedContacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
+                val lettered = q.isBlank() && unpickedContacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                 LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 16.dp, end = if (unpickedContacts.size >= 2) 14.dp else 0.dp)) {
                     if (picked.isNotEmpty()) item(key = "h-picked") { ListLabel(t("chats.group.selected"), top = 0.dp) }

@@ -651,26 +651,24 @@ private fun TeenControls(link: JSONObject) {
             save(JSONObject().put("quiet", if (it) JSONObject().put("from", 22 * 60).put("to", 7 * 60) else JSONObject.NULL))
         }
         AnimatedVisibility(quiet != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                listOf("from" to "settings.family.parent.quietFrom", "to" to "settings.family.parent.quietTo").forEach { (part, key) ->
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Txt(t(key), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp))
-                        val minutes = quiet?.optInt(part) ?: 0
-                        Box(Modifier.fillMaxWidth().semantics { contentDescription = "${t("settings.family.parent.quiet")}: ${t(key)}" }) {
-                            app.parley.android.ui.calls.Pill(minutesLabel(minutes)) {
-                                Sheets.show(t(key)) { _ ->
-                                    var v by remember { mutableStateOf(atMinutes(minutes)) }
-                                    app.parley.android.ui.calls.TimeWheels(v) { next ->
-                                        v = next
-                                        val cal = Calendar.getInstance().apply { timeInMillis = next }
-                                        val m = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-                                        val q = JSONObject(quiet.toString()).put(part, m)
-                                        // A span from a time to the same time is no span: the change waits for a time that differs.
-                                        if (q.optInt("from") != q.optInt("to")) save(JSONObject().put("quiet", q))
-                                    }
-                                }
+            val parts = listOf("from" to "settings.family.parent.quietFrom", "to" to "settings.family.parent.quietTo")
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    parts.forEach { (part, key) ->
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Txt(t(key), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp))
+                            val minutes = quiet?.optInt(part) ?: 0
+                            Box(Modifier.fillMaxWidth().semantics { contentDescription = "${t("settings.family.parent.quiet")}: ${t(key)}" }) {
+                                app.parley.android.ui.calls.Pill(minutesLabel(minutes), on = app.parley.android.ui.calls.OpenPicker.key == "quiet/$part") { app.parley.android.ui.calls.togglePicker("quiet/$part") }
                             }
                         }
+                    }
+                }
+                parts.forEach { (part, key) ->
+                    app.parley.android.ui.calls.MinutesCard("quiet/$part", quiet?.optInt(part) ?: 0, t(key)) { m ->
+                        val q = JSONObject((quiet ?: JSONObject()).toString()).put(part, m)
+                        // A span from a time to the same time is no span: the change waits for a time that differs.
+                        if (q.optInt("from") != q.optInt("to")) save(JSONObject().put("quiet", q))
                     }
                 }
             }

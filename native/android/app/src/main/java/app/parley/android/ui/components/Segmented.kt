@@ -33,7 +33,7 @@ fun Segmented(options: List<Pair<String, String>>, chosen: String, modifier: Mod
     BoxWithConstraints(modifier.fillMaxWidth().height(42.dp).glass(c, CircleShape).padding(4.dp)) {
         val each = maxWidth / options.size
         val index = options.indexOfFirst { it.first == chosen }.coerceAtLeast(0)
-        val at by animateDpAsState(each * index, spring(dampingRatio = 0.82f, stiffness = 520f), label = "segment")
+        val at by animateDpAsState(each * index, app.parley.android.ui.theme.Motion.springOf(0.28f), label = "segment")
         Box(Modifier.offset(x = at).width(each).height(32.dp).metal(c, CircleShape, lifted = false))
         Row(Modifier.fillMaxWidth()) {
             options.forEach { (value, label) ->

@@ -613,6 +613,8 @@ export type StatusSticker =
 export type StatusDecor =
   | ({ kind: "emoji"; e: string } & StatusPlace)
   | ({ kind: "mention"; id: Id; name: string } & StatusPlace)
+  // A sticker from the packs (or Plus's sets), by its id: drawn from /stickers/still/<id>.webp.
+  | ({ kind: "sticker"; id: string } & StatusPlace)
   | ({ kind: "text"; text: string; color: string; look?: "plain" | "box" | "outline"; font?: string; size: number; wrap: number } & StatusPlace);
 
 export interface StatusMeta {

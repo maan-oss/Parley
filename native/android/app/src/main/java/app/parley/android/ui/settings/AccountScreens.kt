@@ -864,24 +864,19 @@ private fun TimeRow(label: String, minutes: Int, last: Boolean, onChange: (Int) 
     val c = P.colors
     val rule = c.foreground.copy(alpha = 0.07f)
     val clock = app.parley.android.data.Fmt.clock(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, minutes / 60); set(java.util.Calendar.MINUTE, minutes % 60) }.timeInMillis)
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 56.dp).then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 1.dp.toPx()) })
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Txt(label, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
-        Box(
-            Modifier.height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.1f), RoundedCornerShape(12.dp)).press(scaleTo = 0.96f) {
-                app.parley.android.ui.components.Sheets.show(label) { _ ->
-                    val day = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, minutes / 60); set(java.util.Calendar.MINUTE, minutes % 60) }.timeInMillis
-                    app.parley.android.ui.calls.TimeWheels(day) { at ->
-                        val k = java.util.Calendar.getInstance().apply { timeInMillis = at }
-                        onChange(k.get(java.util.Calendar.HOUR_OF_DAY) * 60 + k.get(java.util.Calendar.MINUTE))
-                    }
-                }
-            }.padding(horizontal = 12.dp),
-            contentAlignment = Alignment.Center,
-        ) { Txt(clock, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)) }
+    val key = "time/$label"
+    val open = app.parley.android.ui.calls.OpenPicker.key == key
+    Column(Modifier.fillMaxWidth().then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 1.dp.toPx()) })) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(label, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
+            Box(
+                Modifier.height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.card).border(if (open) 2.dp else 1.dp, c.foreground.copy(alpha = if (open) 0.2f else 0.1f), RoundedCornerShape(12.dp))
+                    .press(scaleTo = 0.96f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) { Txt(clock, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum")) }
+        }
+        Box(Modifier.padding(start = 12.dp, end = 12.dp)) { app.parley.android.ui.calls.MinutesCard(key, minutes, label, onChange) }
+        if (open) Spacer(Modifier.height(12.dp))
     }
 }
 

@@ -43,6 +43,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +56,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -165,6 +167,7 @@ internal class Decor(val key: String, val kind: String, val e: String = "", val 
         val o = JSONObject().put("kind", kind)
         when (kind) {
             "emoji" -> o.put("e", e)
+            "sticker" -> o.put("id", id)
             "text" -> {
                 o.put("text", text).put("color", color).put("size", Math.round(size * 100) / 100.0).put("wrap", Math.round(wrap * 100) / 100.0)
                 if (look != "plain") o.put("look", look)
@@ -369,7 +372,11 @@ fun TextStatusComposer(nav: Navigator) {
                         font = faces[(faces.indexOf(face) + 1) % faces.size].id
                         flash++
                     }) { tint -> Txt("Aa", wordsStyle(statusLook("Aa", face.id), 17f, tint, false).copy(lineHeight = 17.sp), color = tint) }
-                    StageButton(t("status.compose.backgrounds"), light, pressed = colourOpen, onClick = { colourOpen = !colourOpen }) { ColourButtonFace(statusColour(bg), light) }
+                    StageButton(t("status.compose.backgrounds"), light, pressed = colourOpen, onClick = {
+                        // The keys go down as the colours come up, the two on the same move, so the panel is never under them.
+                        if (!colourOpen && keysUp) { focusManager.clearFocus(); keyboard?.hide() }
+                        colourOpen = !colourOpen
+                    }) { ColourButtonFace(statusColour(bg), light) }
                     StageButton(t("thread.emoji.stickers"), light, onClick = {
                         picked = null
                         colourOpen = false
@@ -390,7 +397,7 @@ fun TextStatusComposer(nav: Navigator) {
                             }
                             if (decor.size >= 24) return@stickerTray
                             decorKey++
-                            val item = if (pick.startsWith("@")) {
+                            val item = if (pick.startsWith("#")) Decor("d$decorKey", "sticker", id = pick.substring(1)) else if (pick.startsWith("@")) {
                                 val p = repo.person(pick.substring(1))
                                 Decor("d$decorKey", "mention", id = pick.substring(1), name = p?.name ?: "")
                             } else Decor("d$decorKey", "emoji", e = pick)
@@ -435,12 +442,12 @@ private fun spotFor(kind: String, list: List<Decor>, top: Float, bottom: Float, 
     val W = stageW * density
     val H = stageH * density
     val k = W / 360f
-    val (w, h) = if (kind == "emoji") 84f to 84f else 130f to 42f
+    val (w, h) = if (kind == "emoji") 84f to 84f else if (kind == "sticker") 112f to 112f else 130f to 42f
     val wide = w * k; val tall = h * k
     val gap = 22 * k
     val mid = H / 2
     val ceil = 88 * density; val floor = H - 132 * density
-    val boxes = list.map { o -> val (ow, oh) = if (o.kind == "emoji") 84f to 84f else 130f to 42f; floatArrayOf(o.x * W, mid + o.dy * W, ow * o.s * k, oh * o.s * k) }
+    val boxes = list.map { o -> val (ow, oh) = if (o.kind == "emoji") 84f to 84f else if (o.kind == "sticker") 112f to 112f else 130f to 42f; floatArrayOf(o.x * W, mid + o.dy * W, ow * o.s * k, oh * o.s * k) }
     fun clear(x: Float, y: Float) = boxes.all { b -> Math.abs(x - b[0]) * 2 >= wide + b[2] + 6 * k || Math.abs(y - b[1]) * 2 >= tall + b[3] + 6 * k }
     val xs = if (wide > 0.5f * W) listOf(0.5f) else listOf(0.5f, 0.25f, 0.75f, 0.16f, 0.84f)
     for (r in 0 until 5) for (y in listOf(top - gap - tall / 2 - r * (tall + 10 * k), bottom + gap + tall / 2 + r * (tall + 10 * k))) {
@@ -456,7 +463,7 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
     val d = LocalDensity.current
     val W = cardW * d.density
     val lim = cardH * 0.46f / cardW
-    val (min, max) = when (item.kind) { "emoji" -> 0.4f to 3.6f; "text" -> 0.35f to 3.5f; "question", "poll" -> 0.6f to 1.6f; "music" -> 0.6f to 1.8f; else -> 0.6f to 2.4f }
+    val (min, max) = when (item.kind) { "emoji", "sticker" -> 0.4f to 3.6f; "text" -> 0.35f to 3.5f; "question", "poll" -> 0.6f to 1.6f; "music" -> 0.6f to 1.8f; else -> 0.6f to 2.4f }
     Box(
         Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer {
             translationX = item.x * W
@@ -482,7 +489,7 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
                 if (item.kind == "question") QuestionSticker(st.sticker.optString("prompt"), StickerMode.Compose)
                 else PollSticker(st.sticker, StickerMode.Compose)
             } else if (item.kind == "text") TextArt(item.text, item.color, item.look, item.font, item.size, item.wrap)
-            else if (item.kind == "emoji") EmojiArt(item.e) else NameTag(item.name, ParleyApp.instance.repo.person(item.id)?.hue ?: 0, ParleyApp.instance.repo.person(item.id)?.photo ?: "")
+            else if (item.kind == "emoji") EmojiArt(item.e) else if (item.kind == "sticker") StickerStill(item.id) else NameTag(item.name, ParleyApp.instance.repo.person(item.id)?.hue ?: 0, ParleyApp.instance.repo.person(item.id)?.photo ?: "")
             if (picked) {
                 Box(Modifier.matchParentSize().border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(if (st != null) 28.dp else 14.dp)))
                 Box(
@@ -807,25 +814,40 @@ internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, compact
 /** lib/when-online.ts WHEN_ONLINE: a send held until someone else in the chat is online, rather than for a time. */
 internal const val WHEN_ONLINE = 8_640_000_000_000_000L
 
-/** schedule.tsx DateTimeCard: the day and the time, each a row with its pill. */
+/**
+ * schedule.tsx DateTimeCard: the day and the time, each a row with its pill. A pill opens its picker right under its row,
+ * inside the card (the website's popover, on a phone): the card grows to hold it on a spring, the pill lights in metal, and
+ * tapping the other pill closes the open one as the other opens, in the same move. Tapping a lit pill folds it away; picking a
+ * day folds the calendar.
+ */
 @Composable
 internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
     val c = P.colors
+    val open = app.parley.android.ui.calls.OpenPicker.key?.removePrefix("card/")
+    fun toggle(k: String) { app.parley.android.ui.calls.OpenPicker.key = if (open == k) null else "card/$k" }
+    DisposableEffect(Unit) { onDispose { if (app.parley.android.ui.calls.OpenPicker.key?.startsWith("card/") == true) app.parley.android.ui.calls.OpenPicker.key = null } }
     val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().get(Calendar.YEAR)
     val day = android.icu.text.DateFormat.getInstanceForSkeleton(if (otherYear) "EEEdMMMy" else "EEEdMMM", Fmt.javaLocale).format(java.util.Date(value))
+    val enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 420f), expandFrom = Alignment.Top) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(200, delayMillis = 60))
+    val exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f), shrinkTowards = Alignment.Top) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120))
     Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("thread.schedule.date"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
-            app.parley.android.ui.calls.Pill(day) { Sheets.show(t("thread.schedule.date")) { close -> app.parley.android.ui.calls.MonthCalendar(value, min, max) { d -> onChange(app.parley.android.ui.calls.withDay(value, d)); close() } } }
+            app.parley.android.ui.calls.Pill(day, on = open == "date") { toggle("date") }
+        }
+        androidx.compose.animation.AnimatedVisibility(open == "date", enter = enter, exit = exit) {
+            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
+                app.parley.android.ui.calls.MonthCalendar(value, min, max) { d -> onChange(app.parley.android.ui.calls.withDay(value, d)); app.parley.android.ui.calls.OpenPicker.key = null }
+            }
         }
         Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("thread.schedule.time"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
-            app.parley.android.ui.calls.Pill(Fmt.clock(value)) {
-                Sheets.show(t("thread.schedule.time")) { _ ->
-                    var v by remember { mutableStateOf(value) }
-                    app.parley.android.ui.calls.TimeWheels(v) { v = it; onChange(it) }
-                }
+            app.parley.android.ui.calls.Pill(Fmt.clock(value), on = open == "time") { toggle("time") }
+        }
+        androidx.compose.animation.AnimatedVisibility(open == "time", enter = enter, exit = exit) {
+            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
+                app.parley.android.ui.calls.TimeWheels(value) { onChange(it) }
             }
         }
     }
@@ -869,7 +891,15 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
             }
         }
         Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(1.dp).background(P.colors.foreground.copy(alpha = 0.08f)))
-        app.parley.android.ui.thread.EmojiPanel(onPick = { e -> close(); onPick(e) }, height = 360.dp)
+        // Emoji, and the sticker packs (with Plus's sets): a sticker goes on the update like an emoji, to move, size and turn.
+        app.parley.android.ui.thread.EmojiPanel(onPick = { e -> close(); onPick(e) }, onSticker = if (stickers) { pick ->
+            when (pick) {
+                is app.parley.android.ui.thread.StickerPick.Pack -> { close(); onPick("#" + pick.id) }
+                is app.parley.android.ui.thread.StickerPick.Plus -> { close(); onPick("#" + pick.id) }
+                // One's own stickers live only on this phone, so they can't be drawn on others' screens.
+                is app.parley.android.ui.thread.StickerPick.Picture -> app.parley.android.ui.components.Toasts.show(t("errors.sticker.ownOnly").let { if (it == "errors.sticker.ownOnly") t("thread.emoji.stickers") else it })
+            }
+        } else null, height = 380.dp)
     }
 }
 
@@ -1047,7 +1077,8 @@ internal fun DecorView(list: JSONArray?, cardW: Float, cardH: Float) {
     for (i in 0 until minOf(list.length(), 24)) {
         val o = list.optJSONObject(i) ?: continue
         val kind = o.optString("kind")
-        if (kind != "emoji" && kind != "mention" && kind != "text") continue
+        if (kind != "emoji" && kind != "mention" && kind != "text" && kind != "sticker") continue
+        if (kind == "sticker" && !Regex("^[a-z0-9][a-z0-9-]{0,63}$", RegexOption.IGNORE_CASE).matches(o.optString("id"))) continue
         val x = o.optDouble("x", 0.5).toFloat().coerceIn(0f, 1f)
         val dy = o.optDouble("dy", 0.0).toFloat().coerceIn(-2f, 2f)
         val s = o.optDouble("s", 1.0).toFloat().coerceIn(0.3f, 4f)
@@ -1055,11 +1086,22 @@ internal fun DecorView(list: JSONArray?, cardW: Float, cardH: Float) {
         Box(Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer { translationX = x * W; translationY = cardH * density / 2 + dy.coerceIn(-lim, lim) * W }) {
             Box(Modifier.wrapContentSize(unbounded = true).requiredSize(0.dp).wrapContentSize(unbounded = true).graphicsLayer { val k = s * cardW / 360f; scaleX = k; scaleY = k; rotationZ = r }) {
                 if (kind == "text") TextArt(o.optString("text"), o.optString("color", "#ffffff"), o.optString("look", "plain"), o.optString("font", "sans"), o.optDouble("size", 34.0).toFloat(), o.optDouble("wrap", 11.0).toFloat())
-                else if (kind == "emoji") EmojiArt(o.optString("e")) else {
+                else if (kind == "emoji") EmojiArt(o.optString("e")) else if (kind == "sticker") StickerStill(o.optString("id")) else {
                     val p = repo.person(o.optString("id"))
                     NameTag(p?.name ?: o.optString("name"), p?.hue ?: 0, p?.photo ?: "")
                 }
             }
         }
+    }
+}
+
+/** A pack sticker on an update (status-place.tsx StickerArt): its still picture, 112 across, with an emoji sticker's shadow. */
+@Composable
+internal fun StickerStill(id: String) {
+    val repo = ParleyApp.instance.repo
+    val path = app.parley.android.ui.thread.StickerArt.stillPath(id)
+    val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(repo.cachedPicture(path), path) { if (value == null) value = repo.picture(path, maxSide = 512) }
+    Box(Modifier.size(112.dp).dropShadow(RoundedCornerShape(28.dp), Shadow(radius = 10.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.2f), offset = DpOffset(0.dp, 7.dp)))) {
+        bmp?.let { androidx.compose.foundation.Image(remember(it) { it.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Fit) }
     }
 }

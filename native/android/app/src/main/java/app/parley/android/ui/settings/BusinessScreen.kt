@@ -18,6 +18,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -454,10 +455,14 @@ private fun hoursSheet(hours: JSONObject?) {
                             AnimatedVisibility(day != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
                                 val dd = day ?: (9 * 60 to 18 * 60)
                                 Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    if (!whole) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                        TimeBox(t("settings.business.hoursOpen"), t("settings.business.hoursOpenOn", "day" to name), dd.first, Modifier.weight(1f)) { m -> setDay(d, (m % 1440) to dd.second) }
+                                    if (!whole) Column {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                            TimeBox("hours/$d/open", t("settings.business.hoursOpen"), t("settings.business.hoursOpenOn", "day" to name), dd.first, Modifier.weight(1f))
+                                            TimeBox("hours/$d/close", t("settings.business.hoursClose"), t("settings.business.hoursCloseOn", "day" to name), dd.second % 1440, Modifier.weight(1f))
+                                        }
+                                        app.parley.android.ui.calls.MinutesCard("hours/$d/open", dd.first, t("settings.business.hoursOpenOn", "day" to name)) { m -> setDay(d, (m % 1440) to dd.second) }
                                         // Midnight as a closing time is the end of the day.
-                                        TimeBox(t("settings.business.hoursClose"), t("settings.business.hoursCloseOn", "day" to name), dd.second % 1440, Modifier.weight(1f)) { m -> setDay(d, dd.first to (if (m == 0) 1440 else m)) }
+                                        app.parley.android.ui.calls.MinutesCard("hours/$d/close", dd.second % 1440, t("settings.business.hoursCloseOn", "day" to name)) { m -> setDay(d, dd.first to (if (m == 0) 1440 else m)) }
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Box(
@@ -492,22 +497,14 @@ private fun hoursSheet(hours: JSONObject?) {
 }
 
 @Composable
-private fun TimeBox(label: String, a11y: String, minutes: Int, modifier: Modifier, onChange: (Int) -> Unit) {
+private fun TimeBox(key: String, label: String, a11y: String, minutes: Int, modifier: Modifier) {
     val c = P.colors
+    val open = app.parley.android.ui.calls.OpenPicker.key == key
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Txt(label, P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.padding(start = 4.dp))
         Box(
-            Modifier.fillMaxWidth().height(44.dp).field(c, RoundedCornerShape(12.dp)).semantics { contentDescription = a11y }.press(scaleTo = 0.98f) {
-                Sheets.show(label) { _ ->
-                    val base = remember { java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, minutes / 60); set(java.util.Calendar.MINUTE, minutes % 60); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0) }.timeInMillis }
-                    var v by remember { mutableStateOf(base) }
-                    app.parley.android.ui.calls.TimeWheels(v) { next ->
-                        v = next
-                        val cal = java.util.Calendar.getInstance().apply { timeInMillis = next }
-                        onChange(cal.get(java.util.Calendar.HOUR_OF_DAY) * 60 + cal.get(java.util.Calendar.MINUTE))
-                    }
-                }
-            }.padding(horizontal = 12.dp),
+            Modifier.fillMaxWidth().height(44.dp).field(c, RoundedCornerShape(12.dp)).then(if (open) Modifier.border(2.dp, c.foreground.copy(alpha = 0.2f), RoundedCornerShape(12.dp)) else Modifier)
+                .semantics { contentDescription = a11y }.press(scaleTo = 0.98f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 12.dp),
             contentAlignment = Alignment.CenterStart,
         ) { Txt(minuteText(minutes), P.type.body.copy(fontSize = 15.sp, fontFeatureSettings = "tnum")) }
     }

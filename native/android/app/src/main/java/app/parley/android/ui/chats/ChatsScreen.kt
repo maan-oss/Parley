@@ -362,7 +362,10 @@ fun ChatsScreen(nav: Navigator) {
             )
         }
         val body: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
-            if (shelfOpen && !lifted && tiles.isNotEmpty()) item(key = "shelf", contentType = "shelf") { Shelf(tiles) }
+            if (shelfOpen && !lifted && tiles.isNotEmpty()) item(key = "shelf", contentType = "shelf") {
+                // search-fold.tsx data-search-aside: the tiles fade where they stood as the search lifts, the list rising into their place.
+                Box(Modifier.animateItem(fadeInSpec = tween(300, easing = app.parley.android.ui.components.LiftCurve), placementSpec = null, fadeOutSpec = tween(260, easing = app.parley.android.ui.components.LiftCurve))) { Shelf(tiles) }
+            }
             if (view == "chats") item(key = "filters", contentType = "filters") {
                 FilterRow(tabs, liveFilter, colors = tabColors, onPick = { value ->
                     val own = if (value == liveFilter) folders.firstOrNull { "folder:${it.id}" == value } else null

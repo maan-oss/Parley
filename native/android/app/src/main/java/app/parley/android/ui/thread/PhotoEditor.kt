@@ -361,7 +361,29 @@ private fun wrapText(p: Paint, text: String, max: Float): List<String> {
     return out
 }
 
+/**
+ * Picture stickers on a photo (the sticker panel's packs, Plus's sets and one's own): the mark's text is "art:<key>" and the
+ * picture is kept here by that key, read once when it is added. Drawn as a square of the mark's size, like an emoji sticker.
+ */
+internal object EditorArt {
+    val kept = java.util.concurrent.ConcurrentHashMap<String, android.graphics.Bitmap>()
+    suspend fun load(pick: StickerPick): String? {
+        val key = when (pick) { is StickerPick.Pack -> "p:" + pick.id; is StickerPick.Plus -> "x:" + pick.id; is StickerPick.Picture -> "o:" + pick.id }
+        if (kept.containsKey(key)) return key
+        val bmp = when (pick) {
+            is StickerPick.Picture -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { android.graphics.BitmapFactory.decodeFile(StickerShelf.file(pick.id).path) }.getOrNull() }
+            is StickerPick.Pack -> app.parley.android.ParleyApp.instance.repo.picture(StickerArt.stillPath(pick.id), 512)
+            is StickerPick.Plus -> app.parley.android.ParleyApp.instance.repo.picture(StickerArt.stillPath(pick.id), 512)
+        } ?: return null
+        kept[key] = bmp
+        return key
+    }
+}
+
+private fun artOf(m: Mark): android.graphics.Bitmap? = if (m.text.startsWith("art:")) EditorArt.kept[m.text.removePrefix("art:")] else null
+
 private fun layoutText(context: Context, m: Mark): Layout {
+    if (m.text.startsWith("art:")) return Layout(emptyList(), m.size, m.size, m.size, m.size * 1.1f, m.size * 1.1f)
     val p = textPaint(context, m)
     val lineH = m.size * LINE_EM
     val lines = wrapText(p, m.text, m.wrap * m.size)
@@ -373,6 +395,16 @@ private fun layoutText(context: Context, m: Mark): Layout {
 
 // A text drawn with its middle at the canvas's origin, turned by its own angle.
 private fun paintTextAt(c: ACanvas, context: Context, m: Mark) {
+    if (m.text.startsWith("art:")) {
+        val art = artOf(m) ?: return
+        c.save()
+        c.rotate(deg(m.angle))
+        val k = m.size / max(art.width, art.height).toFloat()
+        val w = art.width * k; val h = art.height * k
+        c.drawBitmap(art, null, android.graphics.RectF(-w / 2, -h / 2, w / 2, h / 2), Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+        c.restore()
+        return
+    }
     val L = layoutText(context, m)
     c.save()
     c.rotate(deg(m.angle))
@@ -519,7 +551,23 @@ private class Editor {
     var sending by mutableStateOf(false)
     var before: Pair<Int, Frame>? = null
     var nextId = 0
+    /** A turn to be seen: the picture's width on screen before it, and the angle the turned picture starts at. */
     var turnFrom: Pair<Float, Float>? = null
+    var turnStart = -90f
+    /** Bumped by a change the picture should glide through (into and out of cropping, Undo, Reset) rather than jump to. */
+    var morph by mutableIntStateOf(0)
+    /** The picture's size on screen now, for a turn's start. */
+    var shownW = 0f
+
+    /** Turned to [to], seen to turn: from where it is now, the short way round. */
+    fun turnTo(to: Int) {
+        if (to == rotation) return
+        var d = ((to - rotation) % 360 + 360) % 360
+        if (d > 180) d -= 360
+        turnFrom = shownW to 0f
+        turnStart = -d.toFloat()
+        rotation = to
+    }
 
     fun snapshot(kind: String) = Snap(rotation, frame, marks, kind)
     fun keep(s: Snap) {
@@ -528,7 +576,8 @@ private class Editor {
     }
     fun undo() {
         val last = past.removeLastOrNull() ?: return
-        rotation = last.rotation; frame = last.frame; marks = last.marks
+        turnTo(last.rotation); frame = last.frame; marks = last.marks
+        morph++
     }
     val lastKind get() = past.lastOrNull()?.kind
     val edited get() = rotation != 0 || frame.crop != FULL || marks.strokes.isNotEmpty() || marks.texts.isNotEmpty()
@@ -576,12 +625,12 @@ fun PhotoEditor(
     }
     LaunchedEffect(st.hint) { if (st.hint != null) { delay(2200); st.hint = null } }
 
-    fun startCrop() { st.chosen = null; st.before = st.rotation to st.frame; st.cropping = true }
+    fun startCrop() { st.chosen = null; st.before = st.rotation to st.frame; st.cropping = true; st.morph++ }
     fun finishCrop() {
         st.before?.let { (r, f) -> if (r != st.rotation || f != st.frame) st.keep(Snap(r, f, st.marks, "transform")) }
-        st.before = null; st.cropping = false
+        st.before = null; st.cropping = false; st.morph++
     }
-    fun cancelCrop() { st.before?.let { (r, f) -> st.rotation = r; st.frame = f }; st.before = null; st.cropping = false }
+    fun cancelCrop() { st.before?.let { (r, f) -> st.turnTo(r); st.frame = f }; st.before = null; st.cropping = false; st.morph++ }
     fun openText(id: Int?, scale: Float) {
         st.chosen = null
         val m = id?.let { i -> st.marks.texts.firstOrNull { it.id == i } }
@@ -618,23 +667,21 @@ fun PhotoEditor(
         val mark = Mark(++st.nextId, text, ty.color, ty.style, ty.font, c.x, c.y, ty.px * density / g.scale, rad(-st.rotation.toFloat()), wrap)
         st.marks = st.marks.copy(texts = st.marks.texts + mark)
     }
-    fun addSticker(emoji: String) {
+    fun addSticker(emoji: String, big: Boolean = false) {
         val bmp = st.bmp ?: return
         val g = geoRef.value ?: return
         st.keep(st.snapshot("text"))
         val f = st.frame.crop
         val c = unturned(bmp.width.toFloat(), bmp.height.toFloat(), st.rotation, Pt(f.x + f.w / 2, f.y + f.h / 2))
         val hi = max(220f * density, max(g.w, g.h)) / g.scale
-        val size = clampF(min(g.w, g.h) * 0.3f / g.scale, 10f * density / g.scale, hi)
+        val size = clampF(min(g.w, g.h) * (if (big) 0.42f else 0.3f) / g.scale, 10f * density / g.scale, hi)
         val mark = Mark(++st.nextId, emoji, INK, "plain", "sans", c.x, c.y, size, rad(-st.rotation.toFloat()), 4f, sticker = true)
         st.marks = st.marks.copy(texts = st.marks.texts + mark)
         st.chosen = mark.id
     }
     fun rotate() {
-        val g = geoRef.value
-        if (g != null) st.turnFrom = g.w to g.h
         if (!st.cropping) st.keep(st.snapshot("transform"))
-        st.rotation = (st.rotation + 90) % 360
+        st.turnTo((st.rotation + 90) % 360)
         st.frame = Frame(rotateRect(st.frame.crop), rotateRect(st.frame.view))
     }
     fun send() {
@@ -735,7 +782,7 @@ fun PhotoEditor(
                                 val f = st.frame
                                 val changed = st.rotation != 0 || f.crop != FULL || f.view.w != 1f
                                 val shown by animateFloatAsState(if (changed) 1f else 0f, tween(150), label = "reset")
-                                if (shown > 0f) Box(Modifier.alpha(shown)) { TextKey(t("media.editor.reset")) { if (changed) { st.rotation = 0; st.frame = START } } }
+                                if (shown > 0f) Box(Modifier.alpha(shown)) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
                             }
                         }
                         "draw" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -761,7 +808,15 @@ fun PhotoEditor(
                             ToolKey(Lucide.type, t("media.editor.addText"), enabled = settled) { openText(null, geoRef.value?.scale ?: 1f) }
                             ToolKey(Lucide.smile, t("thread.emoji.stickers"), enabled = settled) {
                                 st.chosen = null
-                                Sheets.show(t("thread.emoji.stickers")) { close -> EmojiPanel(onPick = { e -> close(); addSticker(e) }) }
+                                // Emoji and the sticker packs (with Plus's sets and one's own), each put on the photo to move,
+                                // size and turn like a text.
+                                Sheets.show(t("thread.emoji.stickers")) { close ->
+                                    val scope = rememberCoroutineScope()
+                                    EmojiPanel(onPick = { e -> close(); addSticker(e) }, onSticker = { pick ->
+                                        close()
+                                        scope.launch { EditorArt.load(pick)?.let { key -> addSticker("art:$key", big = true) } }
+                                    }, height = 380.dp)
+                                }
                             }
                             ToolKey(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
                         }
@@ -802,11 +857,33 @@ fun PhotoEditor(
                 LaunchedEffect(st.rotation) {
                     val from = st.turnFrom ?: return@LaunchedEffect
                     st.turnFrom = null
-                    val k = from.first / max(1f, bh)
-                    turn.snapTo(-90f); turnScale.snapTo(k)
-                    launch { turn.animateTo(0f, tween(420, easing = SLIDE)) }
-                    turnScale.animateTo(1f, tween(420, easing = SLIDE))
+                    // From where it stands now, a turn tapped again before the last one landed carrying on from mid-turn.
+                    val quarter = abs(st.turnStart) % 180f == 90f
+                    val k = (from.first * turnScale.value) / max(1f, if (quarter) bh else bw)
+                    turn.snapTo(turn.value + st.turnStart); turnScale.snapTo(if (from.first > 0f) k else 1f)
+                    val ease = spring<Float>(dampingRatio = 1f, stiffness = 260f)
+                    launch { turn.animateTo(0f, ease) }
+                    turnScale.animateTo(1f, ease)
                 }
+                // Into and out of cropping, Undo and Reset: the picture glides from its old place and framing to the new on
+                // one spring, its box and the part of it shown moving together. A finger cropping moves it at once.
+                val goal = floatArrayOf(left, top, bw, bh, region.x, region.y, region.w, region.h)
+                val glide = remember { List(8) { Animatable(Float.NaN) } }
+                var seen by remember { mutableIntStateOf(st.morph) }
+                var seenTurn by remember { mutableIntStateOf(st.rotation) }
+                LaunchedEffect(goal.toList(), st.morph) {
+                    // A change that also turns the picture is seen as the turn (above), not as a glide on top of it.
+                    val smooth = st.morph != seen && st.rotation == seenTurn && !glide[0].value.isNaN()
+                    seen = st.morph
+                    seenTurn = st.rotation
+                    if (!smooth) { glide.forEachIndexed { i, a -> a.snapTo(goal[i]) }; return@LaunchedEffect }
+                    val ease = spring<Float>(dampingRatio = 1f, stiffness = 340f)
+                    glide.forEachIndexed { i, a -> launch { a.animateTo(goal[i], ease) } }
+                }
+                fun now(i: Int) = glide[i].value.takeUnless { it.isNaN() } ?: goal[i]
+                val sL = now(0); val sT = now(1); val sW = now(2); val sH = now(3)
+                val shownRegion = Rc(now(4), now(5), now(6), now(7))
+                st.shownW = sW
 
                 Box(
                     Modifier.fillMaxSize().pointerInput(st.cropping, st.drawing) {
@@ -823,7 +900,7 @@ fun PhotoEditor(
                 ) {
                     // The picture, drawn with its marks in the photo's pixels.
                     Box(
-                        Modifier.offset { IntOffset(left.roundToInt(), top.roundToInt()) }.size((bw / density).dp, (bh / density).dp)
+                        Modifier.offset { IntOffset(sL.roundToInt(), sT.roundToInt()) }.size((sW / density).dp, (sH / density).dp)
                             // The photo leaves from here into the chat once sent (SendFlight): it already looks like what lands.
                             .onGloballyPositioned { SendFlight.source[0] = it }
                             .graphicsLayer { rotationZ = turn.value; scaleX = turnScale.value; scaleY = turnScale.value }
@@ -831,10 +908,11 @@ fun PhotoEditor(
                     ) {
                         Canvas(Modifier.fillMaxSize()) {
                             st.liveTick
-                            drawIntoCanvas { c -> paintPicture(c.nativeCanvas, context, bmp, st.rotation, region, size.width, size.height, st.marks, st.live, st.typing?.id ?: st.dragging) }
+                            drawIntoCanvas { c -> paintPicture(c.nativeCanvas, context, bmp, st.rotation, shownRegion, size.width, size.height, st.marks, st.live, st.typing?.id ?: st.dragging) }
                         }
                     }
-                    if (st.cropping) CropOverlay(st.frame, left, top, bw, bh, density)
+                    // The crop's frame comes in once the picture has nearly settled into its place for cropping.
+                    androidx.compose.animation.AnimatedVisibility(st.cropping, enter = fadeIn(tween(220, delayMillis = 170)), exit = fadeOut(tween(110))) { CropOverlay(st.frame, left, top, bw, bh, density) }
                     // The text being moved, drawn over the stage rather than on the picture, so it isn't cut off at the edge;
                     // over the bin it dims and shrinks a little, as it will go if let go there.
                     st.dragging?.let { id ->
@@ -1546,7 +1624,7 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
     }
 }
 
-private fun Modifier.animateContentSizeSpring(): Modifier = this.then(Modifier.animateContentSize(spring(stiffness = 500f)))
+private fun Modifier.animateContentSizeSpring(): Modifier = this.then(Modifier.animateContentSize(spring(dampingRatio = 1f, stiffness = 420f)))
 
 @Composable
 private fun Choice(on: Boolean, label: String, modifier: Modifier, onClick: () -> Unit, content: @Composable (Color) -> Unit) {
@@ -1581,8 +1659,13 @@ private fun Color.luminanceOf(): Float = 0.2126f * red + 0.7152f * green + 0.072
 private fun Swatches(value: String, onChange: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val custom = !isSwatch(value)
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    val imeNow = androidx.compose.foundation.layout.WindowInsets.ime
+    val density = LocalDensity.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        AnimatedVisibility(open) {
+        // The panel round it grows on its own spring (animateContentSizeSpring), so the sliders only fade in and out: the panel
+        // and what is in it never run on two springs at once.
+        AnimatedVisibility(open, enter = fadeIn(tween(220, delayMillis = 70)) + scaleIn(tween(260), initialScale = 0.97f), exit = fadeOut(tween(90))) {
             Box(Modifier.fillMaxWidth().padding(bottom = 12.dp)) { ColourPicker(value, alpha = true, light = false, onMix = onChange) }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1598,7 +1681,11 @@ private fun Swatches(value: String, onChange: (String) -> Unit) {
                 }
             }
             Box(
-                Modifier.size(36.dp).semantics { contentDescription = if (open) t("common.close") else t("thread.wallpaper.customColour"); role = Role.Button }.press(scaleTo = 0.92f) { open = !open },
+                Modifier.size(36.dp).semantics { contentDescription = if (open) t("common.close") else t("thread.wallpaper.customColour"); role = Role.Button }.press(scaleTo = 0.92f) {
+                    // Opened with the keys up, they go down as it opens, giving the words and the sliders the room together.
+                    if (!open && imeNow.getBottom(density) > 0) keyboard?.hide()
+                    open = !open
+                },
                 contentAlignment = Alignment.Center,
             ) {
                 Box(Modifier.size(28.dp).drawBehind { conic() }.padding(3.dp).clip(CircleShape).background(Color(0xFF1B1A18)).padding(2.dp).clip(CircleShape).background(if (custom) inkOf(value) ?: Color.Transparent else Color(0xFF1B1A18)))

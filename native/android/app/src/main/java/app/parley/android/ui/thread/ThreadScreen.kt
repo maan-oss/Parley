@@ -1322,27 +1322,10 @@ private fun SearchHeader(query: String, onQuery: (String) -> Unit, kind: String,
             ) { Icon(Lucide.x, c.foreground, size = 19.dp, stroke = 2.1f) }
         }
         // What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go.
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(top = 6.dp, bottom = 10.dp).semantics { contentDescription = t("thread.search.filters") },
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            listOf("media" to (Lucide.image to "info.media.tabMedia"), "links" to (Lucide.link2 to "info.media.tabLinks"), "docs" to (Lucide.fileText to "info.media.tabDocs"), "audio" to (Lucide.mic to "info.media.tabAudio")).forEachIndexed { i, (k, look) ->
-                val on = kind == k
-                val inK = remember { Animatable(0f) }
-                LaunchedEffect(Unit) { delay(50L + i * 30L); inK.animateTo(1f, Motion.webSpring) }
-                Row(
-                    Modifier.height(36.dp).graphicsLayer { alpha = inK.value.coerceIn(0f, 1f); translationY = (1f - inK.value) * -6.dp.toPx() }
-                        .press(scaleTo = 0.96f) { onKind(if (on) "all" else k) }
-                        .then(if (on) Modifier.metal(c, CircleShape) else Modifier.crisp(c, CircleShape))
-                        .padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(look.first, if (on) c.metalText else c.foreground.copy(alpha = 0.85f), size = 15.dp, stroke = 1.9f)
-                    Spacer(Modifier.width(6.dp))
-                    Txt(t(look.second), P.type.footnote.copy(fontSize = 13.5.sp), color = if (on) c.metalText else c.foreground.copy(alpha = 0.85f), weight = FontWeight.Medium)
-                }
-            }
-        }
+        app.parley.android.ui.components.SlidingChips(
+            listOf("media" to (Lucide.image to "info.media.tabMedia"), "links" to (Lucide.link2 to "info.media.tabLinks"), "docs" to (Lucide.fileText to "info.media.tabDocs"), "audio" to (Lucide.mic to "info.media.tabAudio")).map { (k, look) -> app.parley.android.ui.components.ChipChoice(k, t(look.second), icon = look.first) },
+            kind.takeIf { it != "all" }, Modifier.semantics { contentDescription = t("thread.search.filters") }, height = 36.dp, padding = PaddingValues(top = 6.dp, bottom = 10.dp),
+        ) { k -> onKind(if (kind == k) "all" else k) }
     }
 }
 

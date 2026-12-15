@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
@@ -94,16 +95,29 @@ fun TitledList(
             content = content,
         )
         androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
-            // search-fold.tsx: a search lifted, the title slides up and fades, and the field takes its place under the status bar.
-            androidx.compose.animation.AnimatedVisibility(
-                !folded,
-                enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(stiffness = 520f, dampingRatio = 1f)) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(260)),
-                exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(stiffness = 520f, dampingRatio = 1f)) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(200)),
-            ) { PageTitleRow(title, { morph }, actions) }
-            if (folded) androidx.compose.foundation.layout.Spacer(Modifier.statusBarsPadding().height(8.dp))
+            // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes, so the two stay
+            // one above the other the whole way; the field takes its place under the status bar and the list rises with it. One
+            // curve for all of it (the field drawing in for Cancel runs on the same), so nothing lands after the rest.
+            val fold = androidx.compose.animation.core.animateFloatAsState(if (folded) 1f else 0f, androidx.compose.animation.core.tween(380, easing = LiftCurve), label = "fold")
+            Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp)            ) { PageTitleRow(title, { morph }, actions) }
             under?.invoke()
         }
     }
+}
+
+/** search-fold.tsx LIFT: the curve a search lifts and comes back down on, the field drawing in for Cancel with it. */
+val LiftCurve = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+
+/**
+ * search-fold.tsx FoldTitle: a title row going up by as much as the room it gives back (down to [rest] high) and fading as it
+ * goes, as [fold] runs 0 to 1. Read while laid out, so the fold never composes the row again.
+ */
+fun Modifier.foldAway(fold: androidx.compose.runtime.State<Float>, rest: Dp = 0.dp): Modifier = this.layout { m, cons ->
+    val p = m.measure(cons)
+    val f = fold.value
+    val r = rest.roundToPx()
+    val h = (p.height + (r - p.height) * f).toInt().coerceAtLeast(0)
+    layout(p.width, h) { p.placeWithLayer(0, h - p.height) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
 }
 
 /** What scrolls up under the floating title is gone by the title row's middle (globals.css, data-over-page: 30 to 63). */

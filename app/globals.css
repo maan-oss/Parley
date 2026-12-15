@@ -5640,6 +5640,23 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
   --board-tone-4: #382725;
   --board-tone-5: #2d2838;
 }
+/* The board's ground: a pinboard's paper, a fine grid of dots the cards sit on. */
+.board-ground {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 7.5%, transparent) 1.1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+:root.dark .board-ground {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 9%, transparent) 1.1px, transparent 1.4px);
+}
+/* A strip of tape holding a pinned card up. */
+.board-tape {
+  background: rgb(255 253 246 / 0.72);
+  border: 0.5px solid color-mix(in oklab, var(--foreground) 6%, transparent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+:root.dark .board-tape {
+  background: rgb(255 255 255 / 0.2);
+}
 .board-card {
   background-color: var(--board-tone, var(--board-tone-0));
   border: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);

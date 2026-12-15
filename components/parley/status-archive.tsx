@@ -14,7 +14,7 @@ import { Unfold, BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, 
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { STATUS_TEXT_INSET, textBox, useFontsTick, useSize } from "./status-composer";
-import { EmojiArt, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
+import { EmojiArt, StickerArt, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
 import { describeStatus } from "./status-strip";
 import { ArchiveSetting } from "./status-privacy";
 import { useI18n } from "./i18n";
@@ -435,6 +435,8 @@ function ArchivedDecor({ update: u }: { update: ArchivedUpdate }) {
             <PlacedView key={i} place={d} cardW={box.w} cardH={box.h}>
               {d.kind === "emoji" ? (
                 <EmojiArt e={d.e} />
+              ) : d.kind === "sticker" ? (
+                <StickerArt id={d.id} />
               ) : d.kind === "text" ? (
                 <TextArt text={d.text} color={d.color} look={d.look} font={d.font} size={d.size} wrap={d.wrap} />
               ) : (

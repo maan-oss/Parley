@@ -37,6 +37,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -292,30 +297,75 @@ fun scheduleSheet(initial: Booked?, presetUserId: String? = null) {
 @Composable
 private fun Sep() = Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(P.colors.foreground.copy(alpha = 0.07f)))
 
-/** schedule.tsx WhenRow: its name, then the day and the time as two pills, each opening its picker. */
+/** Which date or time picker is open, app-wide: opening one folds whichever was open, as the website's popovers do. */
+object OpenPicker { var key by mutableStateOf<String?>(null) }
+
+internal val pickerEnter = expandVertically(spring(dampingRatio = 1f, stiffness = 420f), expandFrom = Alignment.Top) + fadeIn(tween(200, delayMillis = 60))
+internal val pickerExit = shrinkVertically(spring(dampingRatio = 1f, stiffness = 520f), shrinkTowards = Alignment.Top) + fadeOut(tween(120))
+
+/**
+ * schedule.tsx WhenRow: its name, then the day and the time as two pills. A pill opens its picker under the row, inside the
+ * card, lit in metal while open; tapping the other pill swaps them in one move, tapping a lit pill folds it.
+ */
 @Composable
 fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
-    val c = P.colors
     val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().get(Calendar.YEAR)
     val day = android.icu.text.DateFormat.getInstanceForSkeleton(if (otherYear) "EEEdMMMy" else "EEEdMMM", Fmt.javaLocale).format(java.util.Date(value))
-    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Txt(label, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
-        Pill(day) { Sheets.show(label) { close -> MonthCalendar(value, min, max) { d -> onChange(withDay(value, d)); close() } } }
-        Spacer(Modifier.width(8.dp))
-        Pill(Fmt.clock(value)) {
-            Sheets.show(label) { _ ->
-                var v by remember { mutableLongStateOf(value) }
-                TimeWheels(v) { v = it; onChange(it) }
+    val dateKey = "$label/date"
+    val timeKey = "$label/time"
+    DisposableEffect(label) { onDispose { if (OpenPicker.key == dateKey || OpenPicker.key == timeKey) OpenPicker.key = null } }
+    Column(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(label, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
+            Pill(day, on = OpenPicker.key == dateKey) { OpenPicker.key = if (OpenPicker.key == dateKey) null else dateKey }
+            Spacer(Modifier.width(8.dp))
+            Pill(Fmt.clock(value), on = OpenPicker.key == timeKey) { OpenPicker.key = if (OpenPicker.key == timeKey) null else timeKey }
+        }
+        AnimatedVisibility(OpenPicker.key == dateKey, enter = pickerEnter, exit = pickerExit) {
+            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
+                MonthCalendar(value, min, max) { d -> onChange(withDay(value, d)); OpenPicker.key = null }
+            }
+        }
+        AnimatedVisibility(OpenPicker.key == timeKey, enter = pickerEnter, exit = pickerExit) {
+            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
+                TimeWheels(value) { onChange(it) }
             }
         }
     }
 }
 
+/**
+ * time-field.tsx's card: the wheels for a time of day (minutes after midnight), folding open under the field that owns [key]
+ * rather than in a second drawer, and moving the time live. One open at a time, app-wide.
+ */
 @Composable
-internal fun Pill(text: String, onClick: () -> Unit) {
+fun MinutesCard(key: String, minutes: Int, label: String? = null, onChange: (Int) -> Unit) {
+    DisposableEffect(key) { onDispose { if (OpenPicker.key == key) OpenPicker.key = null } }
+    AnimatedVisibility(OpenPicker.key == key, enter = pickerEnter, exit = pickerExit) {
+        val c = P.colors
+        Column(Modifier.fillMaxWidth().padding(top = 8.dp).glass(c, RoundedCornerShape(18.dp)).padding(top = 10.dp)) {
+            if (label != null) Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, bottom = 6.dp))
+            val at = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, ((minutes % 1440) + 1440) % 1440 / 60); set(Calendar.MINUTE, minutes % 60); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis
+            TimeWheels(at) { next -> val k = Calendar.getInstance().apply { timeInMillis = next }; onChange(k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE)) }
+        }
+    }
+}
+
+/** Opens [key]'s picker, or folds it when it is the open one. */
+fun togglePicker(key: String) { OpenPicker.key = if (OpenPicker.key == key) null else key }
+
+@Composable
+internal fun Pill(text: String, on: Boolean = false, onClick: () -> Unit) {
     val c = P.colors
-    Box(Modifier.height(36.dp).clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.065f)).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
-        Txt(text, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), weight = FontWeight.Medium, maxLines = 1)
+    // schedule.tsx pillClass: lit in metal while its picker is open; the words change with a quick cross-fade.
+    Box(
+        Modifier.height(36.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(11.dp)) else Modifier.clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.065f)))
+            .press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp).animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.animation.AnimatedContent(text, transitionSpec = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(160)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100)) }, label = "pill") { w ->
+            Txt(w, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText else c.foreground, weight = FontWeight.Medium, maxLines = 1)
+        }
     }
 }
 

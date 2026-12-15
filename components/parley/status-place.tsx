@@ -6,6 +6,7 @@
 // can change opens it again, and one dragged onto the bin at the foot is taken off. Where each sits and how big it is go with
 // the update as fractions of the card (StatusPlace), drawn for a card 360 wide, so everyone sees it as it was put, on any screen.
 
+import { STICKER_PACKS, stickerSrc } from "@/lib/stickers";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
@@ -69,6 +70,7 @@ export function cleanDecor(list: unknown): StatusDecor[] {
     const place = cleanPlace(d as Partial<StatusPlace>);
     if (d.kind === "emoji" && typeof d.e === "string" && d.e.length > 0 && d.e.length <= 16) out.push({ kind: "emoji", e: d.e, ...place });
     else if (d.kind === "mention" && typeof d.id === "string" && typeof d.name === "string" && d.name.trim()) out.push({ kind: "mention", id: d.id, name: d.name.slice(0, 80), ...place });
+    else if (d.kind === "sticker" && typeof d.id === "string" && /^[a-z0-9][a-z0-9-]{0,63}$/i.test(d.id)) out.push({ kind: "sticker", id: d.id, ...place });
     else if (d.kind === "text" && typeof d.text === "string" && d.text.trim() && typeof d.color === "string" && COLOUR_HEX.test(d.color))
       out.push({
         kind: "text",
@@ -131,6 +133,14 @@ export function EmojiArt({ e }: { e: string }) {
     <span aria-hidden className="emoji-text block px-1 text-[72px] leading-[1.12] [filter:drop-shadow(0_7px_10px_rgb(0_0_0/0.2))]">
       {e}
     </span>
+  );
+}
+
+// A sticker from the packs on an update: its still picture, the size an emoji sticker is drawn, with the same soft shadow.
+export function StickerArt({ id }: { id: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img alt="" aria-hidden draggable={false} src={stickerSrc(id, true)} className="block size-[112px] object-contain [filter:drop-shadow(0_7px_10px_rgb(0_0_0/0.2))]" />
   );
 }
 
@@ -962,7 +972,7 @@ export function PlacedView({ place, cardW, cardH, children, interactive = false,
 
 // ----- The tray -----
 
-export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mention" } | { kind: "emoji"; e: string };
+export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mention" } | { kind: "emoji"; e: string } | { kind: "sticker"; id: string };
 
 // Everything that can go on a text update, in one sheet: the five that do something (a question, a poll, music, a voice note,
 // a name tag), each shown as it will look on this update's colour, and every emoji under them.
@@ -1021,6 +1031,24 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
           </button>
         ))}
       </div>
+      )}
+      {!only && (
+        // The sticker packs, each a row that scrolls sideways, to put on the update like an emoji.
+        <div className="-mx-5 mt-4 space-y-3 border-t border-foreground/[0.08] px-5 pt-3" data-sticker-packs>
+          {STICKER_PACKS.map((pack) => (
+            <div key={pack.id}>
+              <p className="mb-1.5 text-[12.5px] font-semibold text-muted-foreground">{pack.title}</p>
+              <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
+                {pack.stickers.map((st) => (
+                  <button key={st.id} type="button" aria-label={st.name} onClick={() => onPick({ kind: "sticker", id: st.id })} className="grid size-[68px] shrink-0 place-items-center rounded-[16px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.06] active:scale-[0.92] focus-light">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img alt="" loading="lazy" draggable={false} src={stickerSrc(st.id, true)} className="size-[60px] object-contain" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       )}
       <div className="-mx-5 mt-4 border-t border-foreground/[0.08] px-2 pt-1">
         <EmojiPanel surface={false} onPick={(e) => onPick({ kind: "emoji", e })} />

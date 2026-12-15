@@ -44,6 +44,7 @@ import { openInfoWithFlight } from "./chat-morph";
 import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
+import { useSlidingPill } from "./sliding-pill";
 import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
 import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
@@ -103,6 +104,42 @@ const SEARCH_KINDS: { kind: Exclude<SearchKind, "all">; label: "info.media.tabMe
   { kind: "docs", label: "info.media.tabDocs", icon: FileText },
   { kind: "audio", label: "info.media.tabAudio", icon: Mic },
 ];
+
+// The kinds as a row of chips, one metal face gliding from the picked one to the next as the chat list's filters do (rather
+// than one chip going dark as another lights), and leaving when a second tap lets go.
+function SearchKindRow({ kind, onKind }: { kind: SearchKind; onKind: (kind: SearchKind) => void }) {
+  const { t } = useI18n();
+  const still = usePrefersReducedMotion();
+  const { row, pill } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(kind, still);
+  return (
+    <div ref={row} role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar relative -mx-3 mt-1 flex gap-1.5 overflow-x-auto px-3 pt-1 pb-2.5 md:-mx-5 md:px-5">
+      <span ref={pill} aria-hidden className="metal pointer-events-none absolute top-0 left-0 rounded-full opacity-0" />
+      {SEARCH_KINDS.map((k, i) => {
+        const on = kind === k.kind;
+        return (
+          <motion.button
+            key={k.kind}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            data-pill-on={on ? "" : undefined}
+            onClick={() => onKind(on ? "all" : k.kind)}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: 0.05 + i * 0.03 }}
+            className={cn(
+              "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
+              on ? "bg-transparent text-(--metal-text)" : "crisp-face text-foreground/85",
+            )}
+          >
+            <k.icon size={15} strokeWidth={1.9} aria-hidden />
+            {t(k.label)}
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
 
 function kindMatches(m: Message, kind: SearchKind): boolean {
   switch (kind) {
@@ -1607,30 +1644,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
                   {/* Room above and under the pills inside the row that scrolls sideways (it clips both ways), so their edges and
                       shadows are whole: they were cut flat along the foot. */}
-                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar -mx-3 mt-1 flex gap-1.5 overflow-x-auto px-3 pt-1 pb-2.5 md:-mx-5 md:px-5">
-                    {SEARCH_KINDS.map((k, i) => {
-                      const on = searchKind === k.kind;
-                      return (
-                        <motion.button
-                          key={k.kind}
-                          type="button"
-                          role="radio"
-                          aria-checked={on}
-                          onClick={() => setSearchKind(on ? "all" : k.kind)}
-                          initial={{ opacity: 0, y: -6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ ...spring, delay: 0.05 + i * 0.03 }}
-                          className={cn(
-                            "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
-                            on ? "metal" : "crisp-face text-foreground/85",
-                          )}
-                        >
-                          <k.icon size={15} strokeWidth={1.9} aria-hidden />
-                          {t(k.label)}
-                        </motion.button>
-                      );
-                    })}
-                  </div>
+                  <SearchKindRow kind={searchKind} onKind={setSearchKind} />
                 </div>
               </motion.div>
             )}

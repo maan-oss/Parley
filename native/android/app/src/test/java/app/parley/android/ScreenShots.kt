@@ -1264,9 +1264,9 @@ class ScreenShots {
         compose.waitForIdle()
         shot("dbg3")
         compose.onNodeWithContentDescription("Search this chat").performTextInput("ferry")
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("1 of 2").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithContentDescription("Older match").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("2 of 2").fetchSemanticsNodes().isNotEmpty() }
+        // The web's search: the chat narrowed to what matches, how many on the field's chip.
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("2", substring = true).fetchSemanticsNodes().any { n -> n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.any { it.text.matches(Regex("^2\\b.*")) } == true } }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
         shot("33-search-in-chat")
         compose.onNodeWithContentDescription("Close search").performClick()
         compose.waitForIdle()

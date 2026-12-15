@@ -135,7 +135,7 @@ export function BoardPage({
   return (
     <div className="flex min-h-dvh flex-col" data-board-page>
       <div className="relative mx-auto w-full max-w-[640px] md:px-4 md:pt-6">
-        <PlanCover cover={face.cover} className="flex min-h-[236px] flex-col justify-end px-5 pt-[calc(env(safe-area-inset-top)+66px)] pb-5 md:rounded-[28px]">
+        <PlanCover cover={face.cover} className="flex min-h-[236px] flex-col justify-end overflow-hidden rounded-b-[28px] px-5 pt-[calc(env(safe-area-inset-top)+66px)] pb-5 md:rounded-[28px]">
           <motion.div
             initial={reduce ? false : { opacity: 0, transform: "translateY(10px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
@@ -176,11 +176,17 @@ export function BoardPage({
           </span>
         )}
         <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-muted-foreground">{t("groups.join.members", { count: face.members })}</span>
+        {entries && entries.length > 0 && (
+          <span className="flex h-[26px] shrink-0 items-center gap-[5px] rounded-full bg-foreground/[0.06] px-2.5 text-[12px] font-semibold text-muted-foreground" data-board-count>
+            <StickyNote size={13} strokeWidth={2.1} aria-hidden />
+            {t("groups.board.count", { count: entries.length })}
+          </span>
+        )}
       </div>
 
       {under}
 
-      <main className="mx-auto flex w-full max-w-[640px] flex-1 flex-col px-4 pt-3 pb-6">
+      <main className={cn("mx-auto mt-3 flex w-full max-w-[640px] flex-1 flex-col px-4 pt-3.5 pb-6", entries && entries.length > 0 && "board-ground")}>
         {entries === null ? (
           <div className="grid grid-cols-2 items-start gap-3" aria-busy>
             <div className="flex flex-col gap-3">
@@ -197,9 +203,15 @@ export function BoardPage({
         ) : (
           <LayoutGroup>
             {pinned.length > 0 && (
-              <div className="mb-3 flex flex-col gap-3" data-board-pinned>
-                <AnimatePresence initial={false}>{pinned.map((e, i) => card(e, true, i))}</AnimatePresence>
-              </div>
+              <>
+                <p className="mb-3.5 flex items-center gap-1.5 ps-1 text-[12.5px] font-semibold text-muted-foreground">
+                  <Pin size={13} strokeWidth={2.2} aria-hidden />
+                  {t("groups.board.pinned")}
+                </p>
+                <div className="mb-[18px] flex flex-col gap-5" data-board-pinned>
+                  <AnimatePresence initial={false}>{pinned.map((e, i) => card(e, true, i))}</AnimatePresence>
+                </div>
+              </>
             )}
             <div className="grid grid-cols-2 items-start gap-3" data-board-wall>
               <div className="flex min-w-0 flex-col gap-3">
@@ -283,7 +295,8 @@ export function BoardCard({
     </div>
   );
   const pin = entry.pinned !== null && (
-    <Pin size={14} strokeWidth={2.2} aria-label={t("groups.board.pinned")} className="absolute end-3 top-3 rotate-45 text-foreground/55" />
+    // A strip of tape holding it up, a little askew, half over its top edge.
+    <span role="img" aria-label={t("groups.board.pinned")} className="board-tape pointer-events-none absolute -top-[9px] left-1/2 h-[18px] w-[52px] -translate-x-1/2 -rotate-[3.5deg] rounded-[3px]" />
   );
   const shell = (kind: string, inner: ReactNode, opts: { onClick?: (ev: { clientX: number; clientY: number }) => void; dim?: boolean } = {}) => (
     <motion.article
@@ -329,7 +342,7 @@ export function BoardCard({
     return shell(
       "list",
       <>
-        <h3 className={cn("line-clamp-2 text-[15.5px] leading-snug font-semibold tracking-[-0.01em] break-words", entry.pinned !== null && "pe-5")} dir="auto">{it.title ?? t("groups.board.kind.list")}</h3>
+        <h3 className={cn("line-clamp-2 text-[15.5px] leading-snug font-semibold tracking-[-0.01em] break-words", false)} dir="auto">{it.title ?? t("groups.board.kind.list")}</h3>
         <div className="mt-2 flex items-center gap-2.5">
           <span aria-hidden className="block h-[3px] min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/[0.08]">
             <span className="block h-full rounded-full bg-foreground/70 transition-[width] duration-500 ease-out" style={{ width: `${lines.length ? (done.length / lines.length) * 100 : 0}%` }} />
@@ -377,7 +390,7 @@ export function BoardCard({
         <a href={it.url} target="_blank" rel="noopener noreferrer nofollow" className="-m-1 flex flex-col rounded-[14px] p-1 outline-offset-2" data-board-link>
           <span className="flex items-start justify-between gap-2.5">
             <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground text-[15px] font-bold text-background uppercase">{host.slice(0, 1)}</span>
-            <ArrowUpRight size={16} strokeWidth={2} aria-hidden className={cn("mt-0.5 shrink-0 opacity-55", entry.pinned !== null && "me-5")} />
+            <ArrowUpRight size={16} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0 opacity-55" />
           </span>
           <span className={cn("mt-2.5 line-clamp-3 font-semibold leading-snug tracking-[-0.01em] break-words", wide ? "text-[16.5px]" : "text-[15px]")} dir="auto">
             {it.title ?? host}
@@ -648,7 +661,7 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
         )}
         foot={
           !chat.exited && !locked && entries && entries.length > 0 ? (
-            <div className="pointer-events-none sticky bottom-0 flex justify-center pt-2 pb-[calc(env(safe-area-inset-bottom)+18px)]">
+            <div className="pointer-events-none sticky bottom-0 flex justify-center bg-gradient-to-t from-background via-background/80 to-transparent pt-10 pb-[calc(env(safe-area-inset-bottom)+18px)]">
               <button type="button" onClick={() => setCompose({ kind: "note" })} className="metal metal-sheen pointer-events-auto flex h-12 items-center gap-2 rounded-full ps-4 pe-5 text-[15px] font-semibold transition-[scale] active:scale-[0.96]" data-board-add>
                 <Plus size={19} strokeWidth={2.3} aria-hidden />
                 {t("groups.board.add")}

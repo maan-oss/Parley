@@ -20,7 +20,7 @@ import { EmojiPanel } from "./emoji-panel";
 import { MentionOpen, MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PersonSheet } from "./person-sheet";
 import { PollResults, PollSticker, QuestionSticker, STICKER_WIDTH } from "./status-stickers";
-import { EmojiArt, MusicRecord, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
+import { EmojiArt, StickerArt, MusicRecord, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
 import { VoiceNoteArt } from "./status-voice-note";
 import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
@@ -1014,6 +1014,8 @@ function Story({
               <PlacedView key={`${current.id}-${i}`} place={d} cardW={decorBox?.w ?? card.w} cardH={decorBox?.h ?? card.h}>
                 {d.kind === "emoji" ? (
                   <EmojiArt e={d.e} />
+                ) : d.kind === "sticker" ? (
+                  <StickerArt id={d.id} />
                 ) : d.kind === "text" ? (
                   <TextArt text={d.text} color={d.color} look={d.look} font={d.font} size={d.size} wrap={d.wrap} />
                 ) : (

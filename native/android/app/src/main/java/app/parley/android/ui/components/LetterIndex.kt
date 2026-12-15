@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -81,6 +82,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     val view = androidx.compose.ui.platform.LocalView.current
     val n = letters.size
     val slot = with(density) { 15.dp.toPx() }
+    val step = with(density) { 12.dp.roundToPx() }
     var held by remember { mutableStateOf(false) }
     var target by remember { mutableFloatStateOf(0f) }
     var shown by remember { mutableIntStateOf(0) }
@@ -106,7 +108,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
             }
             .size(52.dp)
             .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.4f), spread = (-12).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
-            .background(c.card, CircleShape),
+            .background(c.card.copy(alpha = 0.96f), CircleShape).border(0.5.dp, c.glassLine, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         // A new letter comes in from the side the finger is going, the last one goes out the other way.
@@ -114,8 +116,8 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
             shown,
             transitionSpec = {
                 val down = targetState > initialState
-                (androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(160)) { h -> if (down) h / 2 else -h / 2 } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(120))) togetherWith
-                    (androidx.compose.animation.slideOutVertically(androidx.compose.animation.core.tween(160)) { h -> if (down) -h / 2 else h / 2 } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100)))
+                (androidx.compose.animation.slideInVertically(androidx.compose.animation.core.tween(160)) { if (down) step else -step } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(120))) togetherWith
+                    (androidx.compose.animation.slideOutVertically(androidx.compose.animation.core.tween(160)) { if (down) -step else step } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(100)))
             },
             label = "letter",
         ) { i -> Txt(letters.getOrElse(i) { "" }, P.type.title.copy(fontSize = 24.sp, lineHeight = 28.sp), weight = FontWeight.SemiBold) }
@@ -129,7 +131,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                     target = ((y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
                     val i = floor(target).toInt()
                     if (i != shown || !held) {
-                        if (i != shown) view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                        view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
                         shown = i
                         onPick(letters[i])
                     }
@@ -157,7 +159,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
             },
     ) {
         // The column's own backing comes in under the letters while a finger has them.
-        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
+        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.dropShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 20.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f), spread = (-10).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp))).background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
         Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
             letters.forEachIndexed { i, l ->
                 Txt(
