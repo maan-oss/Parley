@@ -259,7 +259,7 @@ private fun EventChip(icon: LineIcon, label: String, fg: Color, on: Boolean, onC
     }
 }
 
-private fun openLink(context: android.content.Context, url: String) {
+internal fun openLink(context: android.content.Context, url: String) {
     try {
         context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (e: Exception) {
@@ -378,38 +378,48 @@ private fun calendarSheet(id: String, title: String, startsAt: Long, endsAt: Lon
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).border(1.dp, c.foreground.copy(alpha = 0.07f), RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))) {
                 CalendarRow(Lucide.calendarDays, t("thread.event.calendar.google"), true) {
-                    val q = android.net.Uri.Builder().scheme("https").authority("calendar.google.com").path("calendar/render")
-                        .appendQueryParameter("action", "TEMPLATE").appendQueryParameter("text", name)
-                        .appendQueryParameter("dates", "${utc(startsAt)}/${utc(endsAt)}").appendQueryParameter("details", note)
-                    if (place.isNotBlank()) q.appendQueryParameter("location", place)
-                    when (repeat) { "weekly" -> q.appendQueryParameter("recur", "RRULE:FREQ=WEEKLY"); "monthly" -> q.appendQueryParameter("recur", "RRULE:FREQ=MONTHLY") }
-                    openLink(context, q.build().toString())
+                    openGoogleCalendar(context, name, startsAt, endsAt, repeat, place, note)
                     close()
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 CalendarRow(Lucide.download, t("thread.event.calendar.file"), false) {
-                    try {
-                        val dir = java.io.File(context.cacheDir, "docs").apply { mkdirs() }
-                        val clean = name.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]+"), " ").replace(Regex("\\s+"), " ").trim().take(60)
-                        val file = java.io.File(dir, "${clean.ifEmpty { "event" }}.ics")
-                        file.writeText(icsFor(id, name, startsAt, endsAt, repeat, place, callUrl, note, before))
-                        val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
-                        val view = android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, "text/calendar")
-                            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                        val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/calendar").putExtra(android.content.Intent.EXTRA_STREAM, uri)
-                            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        try { context.startActivity(view) } catch (e: android.content.ActivityNotFoundException) {
-                            context.startActivity(android.content.Intent.createChooser(send, name).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
-                        }
-                        Toasts.show(t("thread.event.calendar.saved"))
-                    } catch (e: Exception) {
-                        Toasts.show(t("errors.network"))
-                    }
+                    saveCalendarFile(context, id, name, startsAt, endsAt, repeat, place, callUrl, note, before)
                     close()
                 }
             }
             Txt(t("thread.event.calendar.note"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
         }
+    }
+}
+
+/** lib/events.ts googleCalendarUrl: Google Calendar's page for a new event, filled in. */
+internal fun openGoogleCalendar(context: android.content.Context, name: String, startsAt: Long, endsAt: Long, repeat: String, place: String, note: String) {
+    val q = android.net.Uri.Builder().scheme("https").authority("calendar.google.com").path("calendar/render")
+        .appendQueryParameter("action", "TEMPLATE").appendQueryParameter("text", name)
+        .appendQueryParameter("dates", "${utc(startsAt)}/${utc(endsAt)}").appendQueryParameter("details", note)
+    if (place.isNotBlank()) q.appendQueryParameter("location", place)
+    when (repeat) { "weekly" -> q.appendQueryParameter("recur", "RRULE:FREQ=WEEKLY"); "monthly" -> q.appendQueryParameter("recur", "RRULE:FREQ=MONTHLY") }
+    openLink(context, q.build().toString())
+}
+
+/** The event as a calendar file, opened in the phone's calendar app (or offered to any app that takes one). */
+internal fun saveCalendarFile(context: android.content.Context, id: String, name: String, startsAt: Long, endsAt: Long, repeat: String, place: String, callUrl: String, note: String, before: Int?) {
+    try {
+        val dir = java.io.File(context.cacheDir, "docs").apply { mkdirs() }
+        val clean = name.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]+"), " ").replace(Regex("\\s+"), " ").trim().take(60)
+        val file = java.io.File(dir, "${clean.ifEmpty { "event" }}.ics")
+        file.writeText(icsFor(id, name, startsAt, endsAt, repeat, place, callUrl, note, before))
+        val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
+        val view = android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, "text/calendar")
+            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/calendar").putExtra(android.content.Intent.EXTRA_STREAM, uri)
+            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        try { context.startActivity(view) } catch (e: android.content.ActivityNotFoundException) {
+            context.startActivity(android.content.Intent.createChooser(send, name).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+        Toasts.show(t("thread.event.calendar.saved"))
+    } catch (e: Exception) {
+        Toasts.show(t("errors.network"))
     }
 }
 

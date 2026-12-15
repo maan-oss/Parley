@@ -1,5 +1,7 @@
 package app.parley.android.ui.components
 
+import androidx.compose.animation.togetherWith
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -69,7 +71,10 @@ import kotlinx.coroutines.launch
  */
 /** `held`: closes only from its own button (not Back, a drag or a tap outside), as the recovery code's sheet does. */
 /** `footer`: a bar that stays at the sheet's foot over what scrolls (globals.css sheet-bar), its main button in it. */
-class SheetSpec(val title: String?, val description: String? = null, val held: Boolean = false, val footer: (@Composable (close: () -> Unit) -> Unit)? = null, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
+class SheetSpec(title: String?, val description: String? = null, val held: Boolean = false, val footer: (@Composable (close: () -> Unit) -> Unit)? = null, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+    /** Its name, which can change while it's open (New plan becomes Your plan is ready); the name crossfades. */
+    var title by mutableStateOf(title)
+}
 
 object Sheets {
     private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false) }
@@ -174,11 +179,13 @@ object Sheets {
             ) {
                 Column(Modifier.fillMaxWidth().verticalScroll(scroll).navigationBarsPadding()) {
                     if (over) {
-                        Txt(
-                            entry.spec.title!!,
-                            P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
-                            modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 14.dp, bottom = 12.dp).graphicsLayer { alpha = 1f - pillOn },
-                        )
+                        androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
+                            Txt(
+                                name,
+                                P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
+                                modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 14.dp, bottom = 12.dp).graphicsLayer { alpha = 1f - pillOn },
+                            )
+                        }
                         entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 12.dp)) }
                     } else Spacer(Modifier.height(16.dp))
                     entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
@@ -195,7 +202,7 @@ object Sheets {
                             Modifier.align(Alignment.Center).padding(horizontal = 48.dp)
                                 .graphicsLayer { alpha = pillOn; val s = 0.86f + 0.14f * pillOn; scaleX = s; scaleY = s; translationY = (1f - pillOn) * 8.dp.toPx() }
                                 .glass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
-                        ) { Txt(entry.spec.title!!, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = FontWeight.SemiBold, maxLines = 1) }
+                        ) { Txt(entry.spec.title.orEmpty(), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = FontWeight.SemiBold, maxLines = 1) }
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }
                 }

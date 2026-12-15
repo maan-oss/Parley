@@ -21,6 +21,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.parley.android.ui.AppRoot
 import app.parley.android.ui.theme.ParleyTheme
@@ -688,6 +689,46 @@ class ScreenShots {
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Copy link").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(800)
         shot("86-plan-made")
+        // Open plan: the plan's own page, over everything.
+        compose.onNodeWithText("Open plan").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Are you in?").fetchSemanticsNodes().isNotEmpty() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("87-plan-page")
+    }
+
+    @Test
+    fun planFromCard() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val start = java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, 4); set(java.util.Calendar.HOUR_OF_DAY, 18); set(java.util.Calendar.MINUTE, 0) }.timeInMillis
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Sunset drinks at the river").put("place", "Howard Smith Wharves").put("details", "Meet by the stairs. First round's on me.")
+            .put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start)).put(org.json.JSONObject().put("start", start + 86_400_000L)))
+            .put("fixed", org.json.JSONObject.NULL).put("bring", org.json.JSONArray(listOf("Snacks", "Speaker"))).put("cover", 2).put("party", true).put("asks", org.json.JSONArray(listOf("Any food allergies?"))).put("currency", "AUD")
+        val made = org.json.JSONObject(runBlocking { ravi.makePlan(plan.toString(), "Ravi Kumar") })
+        ravi.sendText(chat, made.optString("link"), null)
+        waitFor("the plan's link") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting && it.body.contains("/plan/") } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Sunset drinks", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("88-plan-card")
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodesWithText("Sunset drinks", substring = true).onFirst().performClick()
+        repeat(5) { compose.mainClock.advanceTimeBy(32); Thread.sleep(30) }
+        shot("89-plan-growing")
+        compose.mainClock.autoAdvance = true
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Are you in?").fetchSemanticsNodes().isNotEmpty() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("90-plan-open")
+        compose.onAllNodesWithText("Going").onFirst().performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Going · ", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("90b-plan-answered")
     }
 
     @Test

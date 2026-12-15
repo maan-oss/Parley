@@ -163,7 +163,7 @@ private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: Str
 
 /** plan-parts.tsx Stepper: − the number +. */
 @Composable
-private fun Stepper(value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
+internal fun Stepper(value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
     val c = P.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val key = { icon: LineIcon, label: String, on: Boolean, go: () -> Unit ->
@@ -243,7 +243,9 @@ private class PlanDraft {
     var busy by mutableStateOf(false)
     var failed by mutableStateOf(false)
     var made by mutableStateOf<Any?>(null)
-    val past get() = times.any { it < opened }
+    /** Editing a plan already made: times already past may stay. */
+    var editing = false
+    val past get() = !editing && times.any { it < opened }
     val valid get() = title.isNotBlank() && !past && !busy
     val line get() = if (times.size > 1) t("chats.plan.finding") else (times.firstOrNull() ?: opened).let { dayWords(it) + " · " + Fmt.clock(it) }
 }
@@ -254,11 +256,63 @@ object PlanSheet {
 
     fun open(nav: Navigator) {
         val d = PlanDraft()
-        Sheets.show(t("chats.menu.newPlan"), footer = { _ -> if (d.made == null) Foot(d) }) { close ->
-            AnimatedContent(d.made as Made?, transitionSpec = { (fadeIn(tween(260)) + slideInVertically { it / 12 }).togetherWith(fadeOut(tween(140))) }, label = "plan") { m ->
+        var spec: app.parley.android.ui.components.SheetSpec? = null
+        spec = app.parley.android.ui.components.SheetSpec(t("chats.menu.newPlan"), footer = { _ -> if (d.made == null) Foot(d) }) { close ->
+            // Made, the drawer's own name says so (plan-sheet.tsx): "Your plan is ready" in place of New plan.
+            androidx.compose.runtime.LaunchedEffect(d.made) { if (d.made != null) spec?.title = t("chats.plan.ready") }
+            AnimatedContent(d.made as Made?, transitionSpec = { (fadeIn(tween(260)) + slideInVertically(androidx.compose.animation.core.spring(dampingRatio = 0.86f, stiffness = 380f)) { 14 * it / 100 }).togetherWith(fadeOut(tween(140))) }, label = "plan") { m ->
                 if (m == null) Form(d) else MadeView(m, nav, close)
             }
         }
+        Sheets.show(spec)
+    }
+
+    /** Its maker's Edit (plan-view.tsx): the same form, filled in with the plan, and Save. A time moved is told to everyone
+     * who asked to hear. */
+    fun edit(id: String, key: String, plan: JSONObject, onSaved: () -> Unit) {
+        val d = PlanDraft()
+        d.title = plan.optString("title")
+        d.details = plan.optString("details")
+        d.place = plan.optString("place")
+        d.cover = plan.optInt("cover")
+        d.party = plan.optBoolean("party")
+        d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
+        val times = plan.optJSONArray("times")
+        d.times.clear()
+        for (i in 0 until (times?.length() ?: 0)) d.times.add(times!!.getJSONObject(i).optLong("start"))
+        plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
+        plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
+        d.editing = true
+        Sheets.show(t("chats.plan.edit"), footer = { close ->
+            val repo = ParleyApp.instance.repo
+            val scope = rememberCoroutineScope()
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (d.failed) Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.danger, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Button(t("common.save"), Modifier.fillMaxWidth(), enabled = d.title.isNotBlank() && !d.busy, busy = d.busy) {
+                    d.busy = true; d.failed = false
+                    val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("place", d.place.trim()).put("details", d.details.trim())
+                        .put("bring", JSONArray(d.bring.toList())).put("asks", JSONArray(d.asks.toList())).put("party", d.party)
+                    if (d.place.isBlank()) next.remove("place")
+                    if (d.details.isBlank()) next.remove("details")
+                    if (d.spots != null) next.put("spots", d.spots) else next.remove("spots")
+                    // The times as now set; those kept keep their ends, and a time picked stays picked while it's still there.
+                    val old = (0 until (times?.length() ?: 0)).map { times!!.getJSONObject(it) }
+                    next.put("times", JSONArray(d.times.map { at -> old.firstOrNull { it.optLong("start") == at } ?: JSONObject().put("start", at) }))
+                    val wasFixed = if (plan.isNull("fixed")) -1 else plan.optInt("fixed", -1)
+                    val keptAt = old.getOrNull(wasFixed)?.optLong("start")
+                    next.put("fixed", when { d.times.size == 1 -> 0; keptAt != null && keptAt in d.times -> d.times.indexOf(keptAt); else -> JSONObject.NULL })
+                    val nowAt = if (next.isNull("fixed")) null else d.times.getOrNull(next.optInt("fixed"))
+                    val moved = nowAt != null && nowAt != keptAt
+                    scope.launch {
+                        val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            runCatching { JSONObject(repo.engine.planChange(id, key, next.toString(), if (moved) next.optString("title") else "", if (moved) t("chats.plan.noteTime", "when" to dayWords(nowAt!!) + " · " + Fmt.clock(nowAt)) else "")) }.getOrNull()
+                        }
+                        d.busy = false
+                        if (res?.optBoolean("ok") == true) { close(); onSaved() } else d.failed = true
+                    }
+                }
+            }
+        }) { _ -> Form(d) }
     }
 
     /** The sheet's foot: what is wrong, if anything, and Create plan. */
@@ -366,8 +420,10 @@ object PlanSheet {
         var copied by remember { mutableStateOf(false) }
         val scope = rememberCoroutineScope()
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Txt(t("chats.plan.ready"), P.type.largeTitle.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp), weight = FontWeight.Bold)
-            PlanCover(m.cover, m.line, m.title, faint = false)
+            // The cover lands with a little spring, as the plan is made.
+            val pop = remember { androidx.compose.animation.core.Animatable(0.94f) }
+            androidx.compose.runtime.LaunchedEffect(Unit) { pop.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 320f)) }
+            Box(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }) { PlanCover(m.cover, m.line, m.title, faint = false) }
             Row(Modifier.fillMaxWidth().height(48.dp).glass(c, RoundedCornerShape(16.dp)).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Txt(m.link, P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f))
                 Row(
@@ -390,7 +446,7 @@ object PlanSheet {
                 }
                 Button(t("chats.plan.sendInChat"), Modifier.fillMaxWidth(), ButtonKind.Glass, icon = Lucide.messageCircle) { chatPicker(t("chats.plan.sendInChat")) { chat -> ParleyApp.instance.repo.send(chat.id, m.link, null); Toasts.show(t("calls.link.sentTo", "name" to chat.name)); close() } }
                 Button(t("chats.plan.open"), Modifier.fillMaxWidth(), ButtonKind.Glass, icon = Lucide.externalLink) {
-                    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(m.link))) }
+                    PlanOverlay.show(m.id, m.key, null)
                     close()
                 }
             }

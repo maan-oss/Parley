@@ -71,6 +71,8 @@ import androidx.compose.ui.graphics.takeOrElse
 import app.parley.android.data.t
 import app.parley.android.ui.theme.nameInk
 import kotlin.math.max
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.withStyle
 import app.parley.android.ui.components.glass
@@ -1035,7 +1037,7 @@ private val PLAN_LINK = Regex("https?://([^\\s/]+)/plan/([A-Za-z0-9_-]{22})#k=([
 internal fun planIn(body: String): Triple<String, String, String>? {
     val m = PLAN_LINK.find(body) ?: return null
     val host = m.groupValues[1]
-    val ours = runCatching { android.net.Uri.parse(app.parley.android.BuildConfig.SERVER).host }.getOrNull()
+    val ours = runCatching { android.net.Uri.parse(System.getProperty("parley.server") ?: app.parley.android.BuildConfig.SERVER).authority }.getOrNull()
     if (host != ours && host != "parleymessenger.com") return null
     return Triple(m.groupValues[2], m.groupValues[3], m.value)
 }
@@ -1056,9 +1058,11 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
     val lost = live == "gone" || live == "badKey"
     val plan = ready?.optJSONObject("plan")
     val off = ready?.optBoolean("cancelled") == true
+    // Where the card is, for the plan to grow out of it (plan-view.tsx PlanOverlay).
+    var at by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     Column(
-        Modifier.padding(bottom = 6.dp).width(310.dp).clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))
-            .press(enabled = !lost, scaleTo = 0.985f) { runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(link))) } },
+        Modifier.padding(bottom = 6.dp).width(310.dp).onGloballyPositioned { at = it.boundsInRoot() }.clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))
+            .press(enabled = !lost, scaleTo = 0.985f) { app.parley.android.ui.chats.PlanOverlay.show(id, key, at) },
     ) {
         if (plan != null) {
             val times = plan.optJSONArray("times")

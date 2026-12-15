@@ -144,6 +144,24 @@ pub struct Engine {
     inner: Arc<Inner>,
 }
 
+/// A plan route's answer as the screens read it: {ok:true, ...} or {code}.
+fn plan_out(res: Result<Value, ApiError>) -> String {
+    match res {
+        Ok(v) if v.get("error").is_none() => {
+            let mut v = v;
+            if v.is_object() {
+                v["ok"] = json!(true);
+            } else {
+                v = json!({ "ok": true });
+            }
+            v.to_string()
+        }
+        Ok(v) => json!({ "code": v.get("error").and_then(|e| e.as_str()).unwrap_or("failed") }).to_string(),
+        Err(ApiError::Network) => json!({ "code": "network" }).to_string(),
+        Err(_) => json!({ "code": "failed" }).to_string(),
+    }
+}
+
 fn fail(code: &str) -> EngineError {
     EngineError::code(code)
 }
@@ -995,6 +1013,102 @@ impl Engine {
                     }
                 }
                 json!({ "plan": plan, "cancelled": b(&wire, "cancelled"), "going": going }).to_string()
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// The whole plan as its page shows it (plan-view.tsx): the plan, everyone's answers opened with its key, who made it, who
+    /// this account is, and whether it was called off. JSON {plan, people:[{who, at, answer}], creator, me, cancelled, version},
+    /// "gone", "badKey", or "" when it couldn't be asked.
+    pub async fn plan_page(&self, id: String, key: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                if !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') || id.len() != 22 {
+                    return "gone".to_string();
+                }
+                let bytes = match inner.api.get_bytes(&format!("/api/plans/{id}")).await {
+                    Ok(b) => b,
+                    Err(ApiError::Status(404)) => return "gone".into(),
+                    Err(_) => return String::new(),
+                };
+                let Ok(wire) = serde_json::from_slice::<Value>(&bytes) else { return String::new() };
+                let Some(plan) = secret::open_with(&key, s(&wire, "body")) else { return "badKey".into() };
+                let mut people = Vec::new();
+                for a in wire.get("answers").and_then(|x| x.as_array()).cloned().unwrap_or_default() {
+                    if let Some(answer) = secret::open_with(&key, s(&a, "sealed")) {
+                        people.push(json!({ "who": s(&a, "who"), "at": a.get("at").cloned().unwrap_or(json!(0)), "answer": answer }));
+                    }
+                }
+                json!({
+                    "plan": plan,
+                    "people": people,
+                    "creator": wire.get("creator").cloned().unwrap_or(json!({})),
+                    "me": wire.get("me").cloned().unwrap_or(Value::Null),
+                    "cancelled": b(&wire, "cancelled"),
+                    "version": wire.get("version").cloned().unwrap_or(json!(0)),
+                })
+                .to_string()
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// This account's answer to a plan (plan-api.ts sendAnswer), sealed with its key; "" takes it back. JSON {ok:true} or {code}.
+    pub async fn plan_answer(&self, id: String, key: String, answer_json: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let sealed = if answer_json.trim().is_empty() {
+                    Value::Null
+                } else {
+                    let Ok(answer) = serde_json::from_str::<Value>(&answer_json) else { return json!({ "code": "failed" }).to_string() };
+                    match secret::seal_with(&key, &answer) {
+                        Some(x) => json!(x),
+                        None => return json!({ "code": "failed" }).to_string(),
+                    }
+                };
+                plan_out(inner.api.send_json(reqwest::Method::POST, &format!("/api/plans/{id}/answer"), &json!({ "sealed": sealed })).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// Its maker's change to a plan (plan-api.ts changePlan): the plan (lib/plans.ts PlanBody) sealed again, kept a month past
+    /// its last time, and, with `note_title`, a line told to everyone who asked to hear. JSON {ok:true} or {code}.
+    pub async fn plan_change(&self, id: String, key: String, plan_json: String, note_title: String, note_body: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let Ok(plan) = serde_json::from_str::<Value>(&plan_json) else { return json!({ "code": "failed" }).to_string() };
+                let Some(body) = secret::seal_with(&key, &plan) else { return json!({ "code": "failed" }).to_string() };
+                let times = plan.get("times").and_then(|t| t.as_array()).cloned().unwrap_or_default();
+                let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
+                let mut req = json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64 });
+                if !note_title.is_empty() {
+                    let note = json!({ "title": note_title.chars().take(120).collect::<String>(), "body": note_body.chars().take(400).collect::<String>() });
+                    if let Some(sealed) = secret::seal_with(&key, &note) {
+                        req["note"] = json!(sealed);
+                    }
+                }
+                plan_out(inner.api.send_json(reqwest::Method::PUT, &format!("/api/plans/{id}"), &req).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// Its maker calls a plan off (plan-api.ts callOffPlan), telling everyone who asked to hear. JSON {ok:true} or {code}.
+    pub async fn plan_call_off(&self, id: String, key: String, note_title: String, note_body: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let note = json!({ "title": note_title.chars().take(120).collect::<String>(), "body": note_body.chars().take(400).collect::<String>() });
+                let req = match secret::seal_with(&key, &note) {
+                    Some(sealed) => json!({ "note": sealed }),
+                    None => json!({}),
+                };
+                plan_out(inner.api.send_json(reqwest::Method::DELETE, &format!("/api/plans/{id}"), &req).await)
             })
             .await
             .unwrap_or_default()
