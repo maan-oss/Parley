@@ -293,7 +293,14 @@ fun ChatsScreen(nav: Navigator) {
     }
     fun patch(chat: ChatRow, patch: JSONObject) = scope.launch { try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", patch).toString()) } catch (e: Exception) { Toasts.show(t("errors.generic")) } }
     val actions = RowActions(
-        pin = { chat -> patch(chat, JSONObject().put("pinned", !chat.pinned)) },
+        pin = { chat ->
+            // pin-limit.tsx: three pinned chats (twenty with Plus); at the limit the pin isn't made and a drawer says so.
+            val member = runCatching { repo.engine.single("plusOn") == "true" && JSONObject(repo.engine.single("plus")).optBoolean("plus") }.getOrDefault(false)
+            val limit = if (member) 20 else 3
+            val pinned = repo.chats.value.count { it.pinned && !it.exited && it.id != chat.id }
+            if (!chat.pinned && pinned >= limit) pinLimitSheet(chat, limit, folders, scope)
+            else patch(chat, JSONObject().put("pinned", !chat.pinned))
+        },
         mute = { chat -> if (muted(chat, System.currentTimeMillis())) { patch(chat, JSONObject().put("mutedUntil", 0)); Toasts.show(t("info.mute.unmuted")) } else askMute(chat) },
         read = { chat -> if (chat.unread > 0) repo.read(chat.id) else patch(chat, JSONObject().put("unread", 1)) },
         archive = { chat -> patch(chat, JSONObject().put("archived", !chat.archived)) },
@@ -1253,6 +1260,19 @@ private fun askDeleteMany(chats: List<ChatRow>, done: () -> Unit) {
 /** A new list, or one of the person's lists to rename, pick chats for, or delete (folders.tsx FolderSheet). */
 private fun editFolder(folder: Folder?, all: List<Folder>, scope: kotlinx.coroutines.CoroutineScope) {
     FolderEditor.open(folder?.id, folder?.name.orEmpty(), folder?.chatIds.orEmpty(), folder?.rules)
+}
+
+/** pin-limit-sheet.tsx: the limit, and putting the chat in a folder instead (folders show as filters at the top of Chats). */
+private fun pinLimitSheet(chat: ChatRow, limit: Int, all: List<Folder>, scope: kotlinx.coroutines.CoroutineScope) {
+    Sheets.show(t("chats.pins.limitTitle", "count" to limit)) { close ->
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Txt(t("chats.pins.limitBody"), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 22.sp), color = P.colors.mutedForeground)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                app.parley.android.ui.components.Button(t("chats.pins.addToFolder"), Modifier.fillMaxWidth()) { close(); addToFolder(chat, all, scope) }
+                app.parley.android.ui.components.Button(t("common.done"), Modifier.fillMaxWidth(), app.parley.android.ui.components.ButtonKind.Ghost) { close() }
+            }
+        }
+    }
 }
 
 /** Which of the person's lists a chat is in (folders.tsx AddToFolderSheet). */

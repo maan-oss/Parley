@@ -157,6 +157,29 @@ fun NewChatScreen(nav: Navigator) {
     var found by remember { mutableStateOf<List<Person>>(emptyList()) }
     var opening by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    // new-chat.tsx importFromContacts: a contact picked from the phone's own picker (which needs no access to the address
+    // book), its numbers checked once on the server, and whoever is on Parley listed. Nothing else is kept.
+    var imported by remember { mutableStateOf<List<org.json.JSONObject>?>(null) }
+    var importing by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { res ->
+        val uri = res.data?.data ?: return@rememberLauncherForActivityResult
+        val numbers = runCatching {
+            context.contentResolver.query(uri, arrayOf(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use { cur ->
+                buildList { while (cur.moveToNext()) cur.getString(0)?.takeIf { it.isNotBlank() }?.let { add(it) } }
+            }.orEmpty()
+        }.getOrDefault(emptyList())
+        if (numbers.isEmpty()) return@rememberLauncherForActivityResult Toasts.show(t("chats.new.noNumbers"))
+        importing = true
+        scope.launch {
+            val region = java.util.Locale.getDefault().country.ifEmpty { null }
+            val res = repo.action("findByNumbers", org.json.JSONArray().put(org.json.JSONArray(numbers)).put(region ?: org.json.JSONObject.NULL).toString())
+            importing = false
+            val people = res?.optJSONArray("people")
+            if (people == null) Toasts.show(t(res?.optString("code")?.takeIf { it.contains('.') }?.let { "errors.$it" } ?: "errors.network"))
+            else imported = List(people.length()) { people.getJSONObject(it) }.filter { it.optString("id") != me?.id }
+        }
+    }
     val typing = query.trim().isNotEmpty()
     val asking = query.trim().length >= 2
     LaunchedEffect(query) {
@@ -207,9 +230,27 @@ fun NewChatScreen(nav: Navigator) {
                     Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { nav.push(Route.NewBroadcast) },
                     Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { PlanSheet.open(nav) },
                     Triple(Lucide.scanQrCode, t("chats.new.scanQr")) { QrCodeSheet.open(nav, "scan") },
+                    Triple(Lucide.contactRound, t("chats.new.fromContacts")) {
+                        if (!importing) runCatching { picker.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }
+                    },
                     Triple(Lucide.userPlus, t("settings.invite.someone")) { InviteSheet.open() },
                 )
-                CardRows(rows.size) { i -> ActionRow(rows[i].first, rows[i].second, onClick = rows[i].third) }
+                CardRows(rows.size) { i -> ActionRow(rows[i].first, rows[i].second, if (i == 4 && importing) t("chats.new.importing") else null, onClick = rows[i].third) }
+            }
+            imported?.let { found ->
+                item(key = "imported") {
+                    Column(Modifier.animateItem()) {
+                        Heading(t("chats.new.fromContacts"))
+                        if (found.isEmpty()) Txt(t("chats.new.importNone"), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 32.dp, end = 32.dp, bottom = 16.dp))
+                        else Box(Modifier.padding(bottom = 12.dp)) {
+                            CardRows(found.size) { i ->
+                                val u = found[i]
+                                val id = u.optString("id")
+                                PersonLine(u.optString("name"), u.optInt("hue"), u.optString("photo"), false, "@" + u.optString("handle"), opener(id)) { open(id) }
+                            }
+                        }
+                    }
+                }
             }
             if (meShown || contacts.isNotEmpty()) item(key = "contacts") { Heading(t("chats.new.contacts")) }
             if (meShown && me != null) item(key = "me") {

@@ -1111,6 +1111,50 @@ class ScreenShots {
     }
 
     @Test
+    fun scheduleMessage() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Hi Ravi", null)
+        waitFor("sent") { repo.engine.messages(chat, null, 20).any { it.mine && !it.waiting } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Message").performTextInput("Happy birthday! Hope the day is a good one")
+        compose.onNodeWithContentDescription("Attach").performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onNodeWithText("Schedule").performClick()
+        repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("120-schedule-sheet")
+        compose.onNodeWithText("Schedule for", substring = true).performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Sends ", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("121-scheduled-bar")
+        compose.onNodeWithText("Cancel").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Sends ", substring = true).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    fun pinLimit() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Noah Reed", "noah" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val names = listOf("Ana Silva", "Ravi Kumar", "Leo Grant", "Iris Lane")
+        val chats = names.map { n -> val f = friend(n); runBlocking { repo.engine.openDirect(f.me()!!.id) } }
+        chats.forEach { repo.send(it, "Hello", null) }
+        waitFor("four chats") { repo.engine.chats().count { it.kind == "direct" } >= 4 }
+        chats.take(3).forEach { id -> runBlocking { repo.engine.act(org.json.JSONObject().put("type", "chat").put("chatId", id).put("patch", org.json.JSONObject().put("pinned", true)).toString()) } }
+        waitFor("three pinned") { repo.engine.chats().count { it.pinned } == 3 }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Iris Lane").performTouchInput { longClick() }
+        repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        compose.onNodeWithText("Pin chat").performClick()
+        repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("122-pin-limit")
+    }
+
+    @Test
     fun liveLocation() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
@@ -1557,7 +1601,7 @@ class ScreenShots {
         compose.waitForIdle()
         // Pin is folded under More on a phone, with the other choices used less often.
         if (compose.onAllNodesWithText("Pin").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
-        compose.onNodeWithText("Pin").performClick()
+        compose.onNodeWithText("Pin chat").performClick()
         compose.waitForIdle()
         shot("66-pin-how-long")
         compose.onNodeWithText("For 7 days").performClick()

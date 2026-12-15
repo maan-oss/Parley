@@ -545,7 +545,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }, onNewer = {
                     if (foundAt > 0) { foundAt -= 1; jumpTo(found[foundAt].id) }
                 }) else if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
-                else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Composer(
+                else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Column {
+                if (!listMode) ScheduledBar(chatId)
+                Composer(
                     chatId = chatId,
                     replyTo = replyTo,
                     replyHue = replyTo?.let { if (it.mine) repo.me.value?.hue ?: 0 else it.senderHue } ?: 0,
@@ -575,6 +577,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
                     },
                 )
+                }
             }
         }
         if (!listMode) {
@@ -602,6 +605,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
                 if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { nav.push(Route.NewEvent(chatId)) })
                 if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
+                add(AttachItem("schedule", t("thread.schedule.menu"), Lucide.clock3) {
+                    scheduleFromMenu(chatId, chat?.kind == "direct" && chat.otherId != meId, replyTo?.id) { replyTo = null }
+                })
             }
             AttachPanel(attachOpen, attachItems, with(androidx.compose.ui.platform.LocalDensity.current) { dockH.toDp() }, plusAt) { attachOpen = false }
         }
@@ -1564,6 +1570,12 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     var field by rememberSaveable(chatId, stateSaver = androidx.compose.ui.text.input.TextFieldValue.Saver) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
     val text by remember { androidx.compose.runtime.derivedStateOf { field.text } }
     fun setText(v: String) { field = androidx.compose.ui.text.input.TextFieldValue(v, androidx.compose.ui.text.TextRange(v.length)) }
+    // The + menu's Schedule reads the words here, and empties the box once they're booked.
+    androidx.compose.runtime.DisposableEffect(chatId) {
+        ComposerWords.text[chatId] = { field.text }
+        ComposerWords.clear[chatId] = { setText("") }
+        onDispose { ComposerWords.text.remove(chatId); ComposerWords.clear.remove(chatId) }
+    }
     val focus = LocalFocusManager.current
     LaunchedEffect(editing?.id) { if (editing != null) setText(editing.body) }
     val context = LocalContext.current

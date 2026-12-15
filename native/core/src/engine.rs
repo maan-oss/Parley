@@ -395,6 +395,52 @@ impl Engine {
         Ok(id)
     }
 
+    /// Books a text to go later (provider.tsx scheduleSend): sealed now for every device in the chat, kept by the server and sent
+    /// at `send_at`, or, at lib/when-online.ts WHEN_ONLINE, as soon as someone else in the chat is online. Answers the server's
+    /// result as JSON ({ok, id} or a failure with its code).
+    pub async fn schedule_text(&self, chat_id: String, body: String, reply_to: Option<String>, send_at: i64) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                const WHEN_ONLINE: i64 = 8_640_000_000_000_000;
+                if chat_id.starts_with("bl_") {
+                    return Err(fail("schedule.textOnly"));
+                }
+                let me = inner.copy.read().unwrap().me_id();
+                let gone = inner.copy.read().unwrap().chat(&chat_id).map(|c| c.get("exited").map(sync::truthy).unwrap_or(false)).unwrap_or(true);
+                if gone {
+                    return Err(fail("chats.gone"));
+                }
+                let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0);
+                let message = json!({
+                    "id": uuid(),
+                    "chatId": chat_id,
+                    "senderId": me,
+                    "kind": "text",
+                    "body": body,
+                    "meta": {},
+                    "replyToId": reply_to,
+                    "forwarded": false,
+                    "createdAt": if send_at == WHEN_ONLINE { now } else { send_at },
+                    "ticks": "sending",
+                    "starred": false,
+                    "deleted": false,
+                    "edited": false,
+                    "reactions": {},
+                });
+                let wire = inner.seal_insert_as(&message, false, true).await.map_err(|code| fail(&code))?;
+                let res = inner.api.call("scheduleMessage", json!([wire, send_at])).await.map_err(api_err)?;
+                Ok(res.to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// The words of a message this device sealed (a booked one, before it goes), or None when this device doesn't have them.
+    pub fn sealed_words(&self, message_id: String) -> Option<String> {
+        self.inner.e2e.plain_for(&message_id).and_then(|p| p.get("body").and_then(|b| b.as_str()).map(|b| b.to_string())).filter(|b| !b.is_empty())
+    }
+
     /// Keeps the words typed in a chat and not sent yet, sealed to this person's own devices (lib/e2e/client.ts sealDraft), so the
     /// website and their other phones show the draft too. "" clears it.
     pub fn set_draft(&self, chat_id: String, text: String) {
@@ -1350,7 +1396,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 88] = [
+        const ALLOWED: [&str; 91] = [
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",
             "bumpKnock",
@@ -1395,6 +1441,10 @@ impl Engine {
             "postingChannels",
             "listScheduledStatuses",
             "cancelScheduledStatusUpdate",
+            // Messages booked to go later (scheduled-bar.tsx): the chat's list, sending one now, taking one back.
+            "listScheduled",
+            "sendScheduledMessageNow",
+            "cancelScheduledMessage",
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -3691,6 +3741,12 @@ impl Inner {
 
     /// The insert as the server takes it: text and details sealed, only the clear parts of meta beside them.
     async fn seal_insert(&self, message: &Value, refresh: bool) -> Result<Value, String> {
+        self.seal_insert_as(message, refresh, false).await
+    }
+
+    /// As seal_insert; `pairwise` seals for each device even in a group (provider.tsx scheduleSend): a booked message goes later,
+    /// when the group's sender key may have been replaced.
+    async fn seal_insert_as(&self, message: &Value, refresh: bool, pairwise: bool) -> Result<Value, String> {
         let chat_id = s(message, "chatId");
         let list = if chat_id.starts_with("bl_") { self.broadcast_list(chat_id) } else { None };
         let (chat, me, sender_keys) = {
@@ -3766,7 +3822,7 @@ impl Inner {
         let members = strs(&chat, "memberIds");
         let alone = members.iter().all(|m| m == &me);
         let kind = s(&chat, "kind");
-        let cipher = if sender_keys && kind != "direct" {
+        let cipher = if sender_keys && kind != "direct" && !pairwise {
             let shown = match (chat.get("memberCount").and_then(|x| x.as_i64()), members.len() as i64) {
                 (Some(count), n) if count > n => None,
                 _ => Some(members.clone()),

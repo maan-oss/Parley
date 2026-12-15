@@ -73,6 +73,7 @@ private val TONES = mapOf(
     "poll" to Color(0xFFB98300),
     "event" to Color(0xFFE0434A),
     "catalogue" to Color(0xFFC2541D),
+    "schedule" to Color(0xFF0F8577),
 )
 
 private val EASE_IN = CubicBezierEasing(0.4f, 0f, 1f, 1f)

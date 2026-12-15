@@ -742,7 +742,7 @@ private fun scheduleSheetFor(choice: ShareChoice) {
 }
 
 /** schedule.tsx quickAt: an hour on (to the next five minutes), this evening at 8, tomorrow at 9. */
-private fun quickAt(key: String, from: Long): Long {
+internal fun quickAt(key: String, from: Long): Long {
     val MIN = 60_000L
     if (key == "hour") return (Math.ceil((from + 60 * MIN) / (5.0 * MIN)) * 5 * MIN).toLong()
     val c = Calendar.getInstance().apply { timeInMillis = from }
@@ -756,33 +756,43 @@ private fun quickAt(key: String, from: Long): Long {
     return c.timeInMillis
 }
 
-/** schedule.tsx QuickTimes: In 1 hour, Tonight (while it's still today), Tomorrow, as glass tiles, the one picked in metal. */
+/** schedule.tsx QuickTimes: In 1 hour, Tonight (while it's still today), Tomorrow, and (for a message to one person) When
+ * online, as glass tiles, the one picked in metal; four go two by two. `online` is null where When online isn't offered, and
+ * otherwise whether it is the one picked (it picks lib/when-online.ts WHEN_ONLINE). */
 @Composable
-private fun QuickTimes(value: Long, now: Long, onPick: (Long) -> Unit) {
+internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, onPick: (Long) -> Unit) {
     val c = P.colors
     val today = Fmt.dayLabel(now)
-    val tiles = buildList {
+    val tiles = buildList<Triple<app.parley.android.ui.icons.LineIcon, String, Long?>> {
         add(Triple(Lucide.clock3, t("chats.reminder.inHour"), quickAt("hour", now)))
         if (Fmt.dayLabel(quickAt("evening", now)) == today) add(Triple(Lucide.moon, t("chats.reminder.tonight"), quickAt("evening", now)))
         add(Triple(Lucide.sunrise, t("calls.schedule.tomorrow"), quickAt("morning", now)))
+        if (online != null) add(Triple(Lucide.wifi, t("thread.schedule.online"), null))
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        tiles.forEach { (icon, title, at) ->
-            val on = Math.abs(at - value) < 60_000
-            val shape = RoundedCornerShape(18.dp)
-            Column(
-                Modifier.weight(1f).heightIn(min = 72.dp).then(if (on) Modifier.metal(c, shape) else Modifier.glass(c, shape))
-                    .semantics { contentDescription = "$title, ${Fmt.clock(at)}"; role = Role.Button }.press(scaleTo = 0.97f) { onPick(at) }.padding(8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-            ) {
-                val ink = if (on) c.metalText else c.foreground
-                Icon(icon, if (on) c.metalText.copy(alpha = 0.9f) else c.mutedForeground, size = 18.dp, stroke = 1.9f, modifier = Modifier.padding(bottom = 2.dp))
-                Txt(title, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
-                Txt(Fmt.clock(at), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText.copy(alpha = 0.75f) else c.mutedForeground, maxLines = 1)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        tiles.chunked(if (tiles.size == 4) 2 else tiles.size).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { (icon, title, at) ->
+                    val on = if (at == null) online == true else online != true && Math.abs(at - value) < 60_000
+                    val shape = RoundedCornerShape(18.dp)
+                    Column(
+                        Modifier.weight(1f).heightIn(min = 72.dp).then(if (on) Modifier.metal(c, shape) else Modifier.glass(c, shape))
+                            .semantics { contentDescription = if (at == null) title else "$title, ${Fmt.clock(at)}"; role = Role.Button }.press(scaleTo = 0.97f) { onPick(at ?: WHEN_ONLINE) }.padding(8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                    ) {
+                        val ink = if (on) c.metalText else c.foreground
+                        Icon(icon, if (on) c.metalText.copy(alpha = 0.9f) else c.mutedForeground, size = 18.dp, stroke = 1.9f, modifier = Modifier.padding(bottom = 2.dp))
+                        Txt(title, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
+                        if (at != null) Txt(Fmt.clock(at), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText.copy(alpha = 0.75f) else c.mutedForeground, maxLines = 1)
+                    }
+                }
             }
         }
     }
 }
+
+/** lib/when-online.ts WHEN_ONLINE: a send held until someone else in the chat is online, rather than for a time. */
+internal const val WHEN_ONLINE = 8_640_000_000_000_000L
 
 /** schedule.tsx DateTimeCard: the day and the time, each a row with its pill. */
 @Composable
