@@ -830,6 +830,9 @@ class ScreenShots {
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
         compose.mainClock.advanceTimeBy(800)
         shot("28-poll")
+        compose.onNodeWithText("View votes").performClick()
+        repeat(12) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("28b-poll-votes")
     }
 
     @Test
@@ -1161,8 +1164,17 @@ class ScreenShots {
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Going").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Going").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("2 going").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Going: ", substring = true).fetchSemanticsNodes().any { n -> n.config.toString().contains("You") } }
         shot("46-event")
+        // Its Remind me and Add to calendar drawers.
+        compose.onNodeWithText("Remind me").performClick()
+        repeat(12) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("46b-event-remind")
+        app.parley.android.ui.components.Sheets.clear()
+        compose.waitForIdle()
+        compose.onNodeWithText("Add to calendar").performClick()
+        repeat(12) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("46c-event-calendar")
     }
 
     @Test

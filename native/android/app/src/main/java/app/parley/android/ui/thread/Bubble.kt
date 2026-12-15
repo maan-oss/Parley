@@ -71,6 +71,10 @@ import androidx.compose.ui.graphics.takeOrElse
 import app.parley.android.data.t
 import app.parley.android.ui.theme.nameInk
 import kotlin.math.max
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.text.withStyle
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.metal
 
 /** Where a message sits in a run of messages from one sender: the first of a run has the square corner on the sender's side. */
 data class Run(val first: Boolean, val last: Boolean)
@@ -689,122 +693,160 @@ internal fun UploadRing(messageId: String) {
     }
 }
 
-/** A poll: its question, each option with a bar for its share of the votes, and a tap to vote. */
+/**
+ * A poll (messages.tsx Poll): its question, a line saying what kind it is (and whether voters are hidden, when it closes),
+ * each option with its mark, words, count and bar, the number of votes, and under a rule the way to see who voted for what.
+ */
 @Composable
 private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
     val repo = app.parley.android.ParleyApp.instance.repo
+    val c = P.colors
     val version by repo.version(m.chatId).collectAsStateWithLifecycle(0L)
     val poll = app.parley.android.ui.rememberRead(m.id, version) { repo.engine.poll(m.id) } ?: return
-    val total = poll.options.sumOf { it.count.toInt() }.coerceAtLeast(1)
-    Column(Modifier.widthIn(min = 240.dp).padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 6.dp)) {
-        Txt(poll.question, P.type.headline, color = fg)
-        Txt(if (poll.ended) "Poll ended" else if (poll.multi) "Choose one or more" else "Choose one", P.type.footnote, color = meta, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
-        poll.options.forEachIndexed { k, o ->
-            val share by androidx.compose.animation.core.animateFloatAsState(o.count.toFloat() / total, label = "share")
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).press(enabled = !poll.ended, scaleTo = 0.98f, haptic = true) {
-                    val mine = poll.options.mapIndexedNotNull { i, x -> if (x.mine) i else null }
-                    val next = when {
-                        o.mine -> mine - k
-                        poll.multi -> mine + k
-                        else -> listOf(k)
+    val info = remember(m.metaJson) { runCatching { org.json.JSONObject(m.metaJson) }.getOrDefault(org.json.JSONObject()) }
+    val hidden = info.optBoolean("hideVoters")
+    val endsAt = info.optLong("endsAt", 0L)
+    val quiz = poll.quizAnswer >= 0
+    val answered = quiz && poll.options.any { it.mine }
+    val closed = poll.ended
+    val showCounts = !quiz || answered || closed
+    val total = poll.options.sumOf { it.count.toInt() }
+    val top = poll.options.maxOfOrNull { it.count.toInt() } ?: 0
+    val ready = !closed && !answered && !m.waiting
+    val whenOf = { at: Long -> if (When.dayKey(at) == When.dayKey(System.currentTimeMillis())) When.clock(at) else "${app.parley.android.data.Fmt.date(at)}, ${When.clock(at)}" }
+    val subtitle = listOfNotNull(
+        if (closed) t("thread.poll.closed") else if (quiz) t("thread.poll.quiz") else if (poll.multi) t("thread.poll.multi") else t("thread.poll.single"),
+        if (hidden) t("thread.poll.hiddenVoters") else null,
+        if (!closed && endsAt > 0) t("thread.poll.closes", "when" to whenOf(endsAt)) else null,
+    ).joinToString(" · ")
+    val explain = info.optJSONObject("quiz")?.optString("explain").orEmpty()
+    Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 9.dp).width(268.dp)) {
+        Txt(poll.question, P.type.headline.copy(fontSize = 15.sp, lineHeight = 20.sp), color = fg, weight = FontWeight.SemiBold)
+        Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Icon(if (closed) Lucide.lock else if (quiz) Lucide.graduationCap else if (hidden) Lucide.eyeOff else Lucide.chartColumn, fg.copy(alpha = 0.7f), size = if (closed) 11.dp else 12.dp, stroke = if (closed) 2.2f else 2f)
+            Txt(subtitle, P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), maxLines = 1)
+        }
+        Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            poll.options.forEachIndexed { k, o ->
+                val voted = o.mine
+                val right = quiz && (answered || closed) && k == poll.quizAnswer
+                val wrong = quiz && answered && voted && k != poll.quizAnswer
+                val share by androidx.compose.animation.core.animateFloatAsState(if (total > 0 && showCounts) o.count.toFloat() / total else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.85f, stiffness = 260f), label = "share")
+                Column(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).press(enabled = ready, scaleTo = 0.98f, haptic = !quiz) {
+                        val mineNow = poll.options.mapIndexedNotNull { i, x -> if (x.mine) i else null }
+                        val next = when {
+                            o.mine && poll.multi -> mineNow - k
+                            o.mine -> emptyList()
+                            poll.multi -> mineNow + k
+                            else -> listOf(k)
+                        }
+                        repo.vote(m.id, next)
+                    },
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        val markShape = if (poll.multi) RoundedCornerShape(6.dp) else CircleShape
+                        val pop by androidx.compose.animation.core.animateFloatAsState(if (voted || right) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 600f), label = "mark")
+                        Box(
+                            Modifier.size(20.dp).clip(markShape)
+                                .then(
+                                    when {
+                                        right -> Modifier.background(Color(0xFF22A06B))
+                                        wrong -> Modifier.background(Color(0xFFE5484D))
+                                        voted && m.mine -> Modifier.background(fg)
+                                        voted -> Modifier.metal(c, markShape, lifted = false)
+                                        else -> Modifier.border(1.5.dp, fg.copy(alpha = 0.4f), markShape)
+                                    },
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (pop > 0.01f) Icon(if (wrong) Lucide.x else Lucide.check, if (right || wrong) Color.White else if (m.mine) c.bubbleOut else c.metalText, Modifier.graphicsLayer { scaleX = pop; scaleY = pop }, size = 12.dp, stroke = 3f)
+                        }
+                        Txt(o.text, P.type.callout.copy(fontSize = 14.5.sp, lineHeight = 20.sp), color = fg, weight = if ((closed && !quiz && o.count > 0u && o.count.toInt() == top) || right) FontWeight.SemiBold else FontWeight.Normal, modifier = Modifier.weight(1f))
+                        if (showCounts) Txt(o.count.toString(), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = if (o.count > 0u) 0.8f else 0.4f))
                     }
-                    repo.vote(m.id, next)
-                }.padding(vertical = 7.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.size(22.dp).clip(if (poll.multi) RoundedCornerShape(6.dp) else CircleShape).background(if (o.mine) fg else Color.Transparent).border(1.6.dp, if (o.mine) fg else meta, if (poll.multi) RoundedCornerShape(6.dp) else CircleShape), contentAlignment = Alignment.Center) {
-                    if (o.mine) Icon(Lucide.check, if (fg == Color.White) Color.Black else Color.White, size = 13.dp, stroke = 2.8f)
-                }
-                Spacer(Modifier.width(10.dp))
-                Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Txt(o.text, P.type.callout, color = fg, modifier = Modifier.weight(1f))
-                        if (poll.quizAnswer == k && poll.options.any { it.mine }) Icon(Lucide.circleCheck, fg, size = 15.dp)
-                        Spacer(Modifier.width(6.dp))
-                        Txt(o.count.toString(), P.type.footnote, color = meta)
-                    }
-                    Spacer(Modifier.height(5.dp))
-                    Box(Modifier.fillMaxWidth().height(5.dp).clip(CircleShape).background(fg.copy(alpha = 0.12f))) {
-                        Box(Modifier.fillMaxWidth(share).height(5.dp).clip(CircleShape).background(fg.copy(alpha = if (o.mine) 0.9f else 0.45f)))
+                    Box(Modifier.padding(start = 30.dp).fillMaxWidth().height(5.dp).clip(CircleShape).background(fg.copy(alpha = 0.15f))) {
+                        Box(Modifier.fillMaxWidth(share).height(5.dp).clip(CircleShape).background(if (right) Color(0xFF22A06B) else if (wrong) Color(0xFFE5484D) else fg))
                     }
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt(if (poll.voters == 1u) "1 vote" else "${poll.voters} votes", P.type.footnote, color = meta, modifier = Modifier.weight(1f))
+        androidx.compose.animation.AnimatedVisibility(explain.isNotEmpty() && (answered || closed), enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()) {
+            BasicText(
+                androidx.compose.ui.text.buildAnnotatedString {
+                    withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.SemiBold)) { append(t("thread.poll.why") + " ") }
+                    append(explain)
+                },
+                style = P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 18.sp, color = fg),
+                modifier = Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.08f)).padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(if (quiz && !showCounts) t("thread.poll.answerToSee") else t("thread.poll.votes", "count" to total), P.type.caption.copy(fontSize = 12.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), modifier = Modifier.weight(1f))
             MetaRow(time, meta, ticks, m.edited)
         }
-    }
-}
-
-/** A place: its name and where it is; a tap opens it in the phone's maps app. Live sharing shows where it was sent from. */
-@Composable
-private fun LocationBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
-    val lat = info.optDouble("lat", Double.NaN)
-    val lng = info.optDouble("lng", Double.NaN)
-    val liveInfo = info.optJSONObject("live")
-    val live = liveInfo != null
-    val until = liveInfo?.optLong("until") ?: 0L
-    val ended = liveInfo?.has("ended") == true
-    var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(until) { while (live && !ended && now < until) { kotlinx.coroutines.delay(30_000); now = System.currentTimeMillis() } }
-    val active = live && !ended && now < until
-    Column(Modifier.widthIn(min = 230.dp).padding(6.dp)) {
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = !lat.isNaN()) {
-                val label = android.net.Uri.encode(info.optString("place").ifBlank { "Shared location" })
-                val uri = android.net.Uri.parse("geo:$lat,$lng?q=$lat,$lng($label)")
-                try { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, uri).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {
-                    app.parley.android.ui.components.Toasts.show("There's no maps app on this phone.")
-                }
-            }.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(fg.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) { Icon(Lucide.mapPin, fg, size = 20.dp, stroke = 1.9f) }
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Txt(if (live) "Live location" else info.optString("place").ifBlank { "Location" }, P.type.callout, color = fg, maxLines = 2, weight = FontWeight.Medium)
-                if (live) Txt(if (active) "Live until ${When.clock(until)}" else "Live location ended", P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
-                if (!lat.isNaN()) Txt("%.4f, %.4f".format(lat, lng), P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
-            }
-        }
-        if (m.mine && active) {
+        // Who voted for what, in a drawer (or only the counts, when the poll hides its voters).
+        if (total > 0 && showCounts) {
+            Box(Modifier.bleed(12.dp).height(1.dp).background(fg.copy(alpha = 0.12f)))
             Box(
-                Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.07f)).press {
-                    app.parley.android.data.LiveLocationService.stop(context, m.id)
-                }.padding(vertical = 10.dp),
+                Modifier.bleed(12.dp).press(scaleTo = 0.98f) { pollResults(m.id, poll, hidden) }.padding(top = 10.dp, bottom = 12.dp),
                 contentAlignment = Alignment.Center,
-            ) { Txt("Stop sharing", P.type.callout, color = P.colors.destructive, weight = FontWeight.Medium) }
+            ) { Txt(if (hidden) t("thread.poll.viewResults") else t("thread.poll.viewVotes"), P.type.subhead.copy(fontSize = 14.sp), color = fg, weight = FontWeight.SemiBold) }
         }
-        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }
 }
 
-/** A person shared into the chat: their name and photo; a tap opens their profile. */
-@Composable
-private fun ContactBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+/** Reaches out past the bubble's side padding on both sides (the website's -mx-3), as wide as the bubble. */
+private fun Modifier.bleed(by: androidx.compose.ui.unit.Dp): Modifier = layout { measurable, constraints ->
+    val extra = by.roundToPx() * 2
+    val w = constraints.maxWidth + extra
+    val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w))
+    layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
+}
+
+/** The poll's results (messages.tsx): the question, then each option on its card with its count and who chose it. */
+private fun pollResults(messageId: String, poll: uniffi.parley_core.PollView, hidden: Boolean) {
     val repo = app.parley.android.ParleyApp.instance.repo
-    val id = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson).optString("contactId") } catch (e: Exception) { "" } }
-    val person = remember(id) { repo.person(id) }
-    val open = app.parley.android.ui.nav.LocalNav.current
-    Column(Modifier.widthIn(min = 220.dp).padding(6.dp)) {
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = id.isNotEmpty()) { open?.push(app.parley.android.ui.nav.Route.Person(id)) }.padding(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            app.parley.android.ui.components.Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 40.dp)
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Txt(person?.name ?: "A Parley contact", P.type.callout, color = fg, maxLines = 1, weight = FontWeight.Medium)
-                if (person != null) Txt("@" + person.handle, P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta, maxLines = 1)
+    app.parley.android.ui.components.Sheets.show(if (hidden) t("thread.poll.viewResults") else t("thread.poll.viewVotes")) { _ ->
+        val c = P.colors
+        val me = repo.me.value?.id
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Txt(poll.question, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold)
+            poll.options.forEachIndexed { k, o ->
+                Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        if (poll.quizAnswer >= 0) Box(Modifier.size(20.dp).clip(CircleShape).background(if (k == poll.quizAnswer) Color(0xFF22A06B) else Color(0xFFE5484D)), contentAlignment = Alignment.Center) {
+                            Icon(if (k == poll.quizAnswer) Lucide.check else Lucide.x, Color.White, size = 12.dp, stroke = 3f)
+                        }
+                        Txt(o.text, P.type.bodyMedium.copy(fontSize = 15.sp), weight = if (poll.quizAnswer == k) FontWeight.SemiBold else FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Txt(t("thread.poll.votes", "count" to o.count.toInt()), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
+                    }
+                    if (!hidden) {
+                        if (o.voterIds.isEmpty()) Txt(t("thread.poll.noVotes"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 4.dp))
+                        else Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            o.voterIds.forEach { id ->
+                                val u = repo.person(id)
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    app.parley.android.ui.components.Avatar(u?.name ?: "?", u?.hue ?: 0, u?.photo ?: "", 32.dp)
+                                    Txt(if (id == me) t("common.you") else u?.name ?: t("common.unknown"), P.type.subhead.copy(fontSize = 14.5.sp), maxLines = 1)
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
-        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }
 }
+
+/** A place, a live share, or the note a share leaves on arrival (LocationCard.kt, messages.tsx LocationBubble). */
+@Composable
+private fun LocationBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) = LocationCard(m, fg, meta, time, ticks)
+
+/** A person shared into the chat (ContactCard.kt, messages.tsx ContactCard). */
+@Composable
+private fun ContactBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) = ContactCard(m, fg, meta, time, ticks)
 
 /** A sticker stands on the chat itself, with no bubble: Parley's own (a looping animated WebP from the server) or a picture of
  * the sender's own (an encrypted file), with the time on a small pill beside it. */
@@ -909,53 +951,9 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
     }
 }
 
-/** An event: its name, when and where, how many are going, and Going / Maybe / Can't go (sealed answers, taken back by tapping again). */
+/** An event (EventCard.kt, messages.tsx EventCard). */
 @Composable
-private fun EventBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
-    val repo = ParleyApp.instance.repo
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val version by repo.version(m.chatId).collectAsState(0L)
-    var e by remember(m.id) { mutableStateOf(repo.engine.event(m.id)) }
-    LaunchedEffect(version, m.metaJson) { e = repo.engine.event(m.id) }
-    val ev = e ?: return BodyWithMeta(previewText("event", ""), fg, meta, time, ticks, false, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
-    val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault())
-    Column(Modifier.widthIn(min = 250.dp).padding(6.dp)) {
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).padding(12.dp), verticalAlignment = Alignment.Top) {
-            Column(Modifier.size(44.dp).clip(RoundedCornerShape(11.dp)).background(fg.copy(alpha = 0.10f)), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                Txt(java.text.SimpleDateFormat("MMM", java.util.Locale.getDefault()).format(java.util.Date(ev.startsAt)).uppercase(), P.type.caption, color = meta)
-                Txt(java.text.SimpleDateFormat("d", java.util.Locale.getDefault()).format(java.util.Date(ev.startsAt)), P.type.headline, color = fg)
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Txt(ev.title, P.type.callout, color = fg, weight = FontWeight.SemiBold, maxLines = 3)
-                val whenText = day.format(java.util.Date(ev.startsAt)) + ", " + When.clock(ev.startsAt) + if (ev.endsAt > 0) " to " + When.clock(ev.endsAt) else ""
-                Txt(whenText, P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
-                if (ev.place.isNotBlank()) Txt(ev.place, P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta, maxLines = 2)
-                if (ev.details.isNotBlank()) Txt(ev.details, P.type.caption.copy(fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.85f), maxLines = 4, modifier = Modifier.padding(top = 4.dp))
-                val counts = listOfNotNull(
-                    if (ev.going.isNotEmpty()) "${ev.going.size} going" else null,
-                    if (ev.maybe.isNotEmpty()) "${ev.maybe.size} maybe" else null,
-                ).joinToString(", ")
-                if (counts.isNotEmpty()) Txt(counts, P.type.caption, color = fg, modifier = Modifier.padding(top = 4.dp))
-            }
-        }
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf("yes" to "Going", "maybe" to "Maybe", "no" to "Can't go").forEach { (value, label) ->
-                val on = ev.mine == value
-                Box(
-                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(if (on) fg else fg.copy(alpha = 0.07f)).press {
-                        scope.launch {
-                            try { repo.engine.rsvp(m.id, if (on) null else value) } catch (x: Exception) { app.parley.android.ui.components.Toasts.show("Your answer couldn't be sent.") }
-                            e = repo.engine.event(m.id)
-                        }
-                    }.padding(vertical = 9.dp),
-                    contentAlignment = Alignment.Center,
-                ) { Txt(label, P.type.footnote, color = if (on) (if (m.mine) P.colors.bubbleOut else P.colors.bubbleIn) else fg, weight = FontWeight.Medium) }
-            }
-        }
-        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
-    }
-}
+private fun EventBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) = EventCard(m, fg, meta, time, ticks)
 
 
 /** messages.tsx StatusQuoteThumb: the update's words on its colour, its picture, or a voice update's microphone. */
