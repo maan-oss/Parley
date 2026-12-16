@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
@@ -454,18 +455,28 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
         // go, and Compose throws on that (the crash on picking a second ringtone).
         val ring = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "ring").value.coerceIn(0f, 1f)
         Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // The ring is drawn and the cover shrinks inside it as pictures only: nothing is laid out again while it moves (the
+            // padding that used to animate re-measured each cover, and its picture, at every frame).
+            val ink = c.foreground
             Box(
                 Modifier.fillMaxWidth().aspectRatio(1f)
-                    .border(2.dp * ring, c.foreground.copy(alpha = ring), RoundedCornerShape(24.dp)).padding(3.dp * ring + 0.dp)
-                    .clip(RoundedCornerShape(22.dp))
+                    .drawWithContent {
+                        drawContent()
+                        if (ring > 0f) {
+                            val w = 2.dp.toPx()
+                            drawRoundRect(ink.copy(alpha = ring), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w), cornerRadius = androidx.compose.ui.geometry.CornerRadius(24.dp.toPx() - w / 2), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                        }
+                    }
                     .semantics { role = androidx.compose.ui.semantics.Role.RadioButton; stateDescription = if (on) "Selected" else "" }
                     .press(scaleTo = 0.96f) { if (locked) onLocked() else { picked = id; onPick(id) } },
             ) {
+            Box(Modifier.fillMaxSize().graphicsLayer { val k = 1f - 2f * 5.dp.toPx() * ring / size.width.coerceAtLeast(1f); scaleX = k; scaleY = k }.clip(RoundedCornerShape(22.dp))) {
                 val (light, deep) = RING_COVERS[id] ?: (0xFF34467EL to 0xFF141C3DL)
                 CoverTile(id, light, deep, Modifier.fillMaxSize())
                 if (locked) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) {
                     Icon(Lucide.lock, c.mutedForeground, size = 11.dp, stroke = 2.4f)
                 }
+            }
             }
             Txt(t("settings.ringtone.$id"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
         }

@@ -189,20 +189,20 @@ object Wallpapers {
     private val memory = android.util.LruCache<String, Bitmap>(6)
 
     private suspend fun fileBitmap(file: String, maxSide: Int): Bitmap? = withContext(Dispatchers.IO) {
-        memory.get("f:$file")?.let { return@withContext it }
+        memory.get("f:$file@$maxSide")?.let { return@withContext it }
         val ctx = ParleyApp.instance
         val disk = File(File(ctx.filesDir, "wallpapers").apply { mkdirs() }, "$file.webp")
         if (!disk.exists()) {
             val bytes = try { ParleyApp.instance.repo.engine.wallpaperFile(file) } catch (e: Exception) { return@withContext null }
             disk.writeBytes(bytes)
         }
-        decode(disk.readBytes(), maxSide)?.also { memory.put("f:$file", it) }
+        decode(disk.readBytes(), maxSide)?.also { memory.put("f:$file@$maxSide", it) }
     }
 
     private suspend fun assetBitmap(path: String, maxSide: Int): Bitmap? = withContext(Dispatchers.IO) {
-        memory.get("a:$path")?.let { return@withContext it }
+        memory.get("a:$path@$maxSide")?.let { return@withContext it }
         val bytes = try { ParleyApp.instance.assets.open(path).use { it.readBytes() } } catch (e: Exception) { return@withContext null }
-        decode(bytes, maxSide)?.also { memory.put("a:$path", it) }
+        decode(bytes, maxSide)?.also { memory.put("a:$path@$maxSide", it) }
     }
 
     private fun decode(bytes: ByteArray, maxSide: Int): Bitmap? {
@@ -221,7 +221,7 @@ object Wallpapers {
      * a colour, a drawn look, or a photo of the person's own under a light veil.
      */
     @Composable
-    fun Layer(id: String, modifier: Modifier = Modifier) {
+    fun Layer(id: String, modifier: Modifier = Modifier, maxSide: Int? = null) {
         val c = P.colors
         val dark = c.dark
         if (id == "default" || id.isEmpty()) return
@@ -238,12 +238,13 @@ object Wallpapers {
             }
             else -> {
                 val photo = PHOTO.matchEntire(id)?.groupValues?.get(1)
-                val maxSide = LocalConfiguration.current.screenHeightDp * 3
+                // A small preview (a look's card) decodes the picture small: seven screen-sized pictures at once was a heavy load.
+                val side = maxSide ?: (LocalConfiguration.current.screenHeightDp * 3)
                 val bmp by produceState<Bitmap?>(null, id, dark) {
                     value = when {
-                        photo != null -> ParleyApp.instance.repo.picture("/media/$photo", maxSide = maxSide)
-                        id.startsWith("plus-") || id in DRAWN -> assetBitmap("wallpapers/full/$id-${if (dark) "d" else "l"}.webp", maxSide)
-                        else -> WallData.FILES[id]?.let { fileBitmap(it, maxSide) }
+                        photo != null -> ParleyApp.instance.repo.picture("/media/$photo", maxSide = side)
+                        id.startsWith("plus-") || id in DRAWN -> assetBitmap("wallpapers/full/$id-${if (dark) "d" else "l"}.webp", side)
+                        else -> WallData.FILES[id]?.let { fileBitmap(it, side) }
                     }
                 }
                 Crossfade(bmp, modifier.fillMaxSize(), animationSpec = tween(360), label = "wall") { b ->

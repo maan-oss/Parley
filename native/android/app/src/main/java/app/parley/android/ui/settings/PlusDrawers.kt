@@ -353,7 +353,7 @@ object PlusDrawers {
                     }
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
-                    Wallpapers.Layer(look.wallpaper)
+                    Wallpapers.Layer(look.wallpaper, maxSide = 640)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf(false to 0.7f, true to 0.56f, false to 0.46f, true to 0.66f).forEach { (mine, share) ->
                             Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {

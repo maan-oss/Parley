@@ -85,7 +85,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             }
             is EngineEvent.MeChanged -> {
                 _me.value = engine.me()
-                settings.value = readSettings()
+                adoptSettings(readSettings())
                 loadReminders()
             }
             is EngineEvent.SignedOut -> {
@@ -358,6 +358,19 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     /** This person's settings as the server keeps them, updated at once when they change one here. */
     val settings = MutableStateFlow(readSettings())
 
+    /**
+     * The server's copy of the settings, taken in without undoing what this device has just changed: a change still waiting
+     * to go, or on its way, stays as picked (the server's echo of an earlier pick used to flip the app's colours back and
+     * forth, each flip recolouring every screen). Nothing is set when nothing differs, so the screens aren't drawn again.
+     */
+    private fun adoptSettings(server: org.json.JSONObject) {
+        synchronized(settingsLock) {
+            settingsPending.keys().forEach { k -> server.put(k, settingsPending.get(k)) }
+            settingsInflight.keys().forEach { k -> if (!settingsPending.has(k)) server.put(k, settingsInflight.get(k)) }
+        }
+        if (server.toString() != settings.value.toString()) settings.value = server
+    }
+
     private fun readSettings(): org.json.JSONObject = try { org.json.JSONObject(engine.settings()) } catch (e: Exception) { org.json.JSONObject() }
 
     /** The language the screens are drawn in; the root redraws when it changes. */
@@ -413,6 +426,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
      */
     fun changeSettings(patch: org.json.JSONObject) {
         val prior = settings.value
+        // Picking what is already there changes nothing, and draws nothing again.
+        if (patch.keys().asSequence().all { k -> prior.has(k) && prior.get(k).toString() == patch.get(k).toString() }) return
         val after = org.json.JSONObject(prior.toString())
         patch.keys().forEach { after.put(it, patch.get(it)) }
         settings.value = after
@@ -429,14 +444,23 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private val settingsLock = Any()
     private var settingsPending = org.json.JSONObject()
     private var settingsBefore = org.json.JSONObject()
+    private var settingsInflight = org.json.JSONObject()
     private var settingsJob: kotlinx.coroutines.Job? = null
 
     private suspend fun flushSettings() {
         val (patch, before) = synchronized(settingsLock) {
             val p = settingsPending; val b = settingsBefore
             settingsPending = org.json.JSONObject(); settingsBefore = org.json.JSONObject()
+            p.keys().forEach { k -> settingsInflight.put(k, p.get(k)) }
             p to b
         }
+        val sent = org.json.JSONObject(patch.toString())
+        try { sendSettings(patch, before) } finally {
+            synchronized(settingsLock) { sent.keys().forEach { k -> if (settingsInflight.opt(k)?.toString() == sent.opt(k)?.toString()) settingsInflight.remove(k) } }
+        }
+    }
+
+    private suspend fun sendSettings(patch: org.json.JSONObject, before: org.json.JSONObject) {
         if (patch.length() == 0) return
         var wait = 1500L
         repeat(8) {

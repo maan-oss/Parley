@@ -14,6 +14,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ClipOp
@@ -63,18 +66,26 @@ fun RevealHost(content: @Composable () -> Unit) {
     val radius = remember { Animatable(0f) }
     // The app's size, as last drawn (read only by the reveal, never while composing).
     val drawn = remember { floatArrayOf(0f, 0f) }
+    // Where the app sits in its window, for the copy of the window taken below.
+    val atInWindow = remember { floatArrayOf(0f, 0f) }
+    val view = androidx.compose.ui.platform.LocalView.current
     LaunchedEffect(Unit) { ThemeReveal.hosted = true }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { ThemeReveal.hosted = false } }
     val ask = ThemeReveal.ask
     LaunchedEffect(ask) {
         val a = ask ?: return@LaunchedEffect
         if (still || drawn[0] <= 0f) { ThemeReveal.ask = null; a.change(); return@LaunchedEffect }
-        // The app as it is now, drawn once into the picture.
-        capturing = true
-        androidx.compose.runtime.withFrameNanos { }
-        androidx.compose.runtime.withFrameNanos { }
-        val pic = try { layer.toImageBitmap() } catch (e: Throwable) { null }
-        capturing = false
+        // The app as it is now: a copy of what is already on the screen, made by the GPU off the main thread (PixelCopy), so
+        // the tap never waits on the whole app being drawn a second time. Where that can't be had, the app drawn once into a
+        // picture, as before.
+        val pic = copyWindow(view, drawn, atInWindow) ?: run {
+            capturing = true
+            androidx.compose.runtime.withFrameNanos { }
+            androidx.compose.runtime.withFrameNanos { }
+            val p = try { layer.toImageBitmap() } catch (e: Throwable) { null }
+            capturing = false
+            p
+        }
         ThemeReveal.ask = null
         if (pic == null) { a.change(); return@LaunchedEffect }
         val press = ThemeReveal.lastPress?.takeIf { System.currentTimeMillis() - it.second < 1200 }?.first
@@ -99,6 +110,7 @@ fun RevealHost(content: @Composable () -> Unit) {
                     }
                 }
             }
+            .onGloballyPositioned { val p = it.positionInWindow(); atInWindow[0] = p.x; atInWindow[1] = p.y }
             .drawWithContent {
                 drawn[0] = this.size.width
                 drawn[1] = this.size.height
@@ -111,4 +123,27 @@ fun RevealHost(content: @Composable () -> Unit) {
                 clipPath(path, ClipOp.Difference) { drawImage(o) }
             },
     ) { content() }
+}
+
+/** The window's pixels under the app, copied by the GPU; null where the copy can't be made. */
+private suspend fun copyWindow(view: android.view.View, drawn: FloatArray, at: FloatArray): ImageBitmap? {
+    var ctx = view.context
+    while (ctx is android.content.ContextWrapper && ctx !is android.app.Activity) ctx = ctx.baseContext
+    val window = (ctx as? android.app.Activity)?.window ?: return null
+    val w = drawn[0].toInt()
+    val h = drawn[1].toInt()
+    if (w <= 0 || h <= 0) return null
+    val left = at[0].toInt()
+    val top = at[1].toInt()
+    val bmp = try { android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888) } catch (e: Throwable) { return null }
+    val ok = kotlinx.coroutines.withTimeoutOrNull(400) {
+        kotlinx.coroutines.suspendCancellableCoroutine<Boolean> { cont ->
+            try {
+                android.view.PixelCopy.request(window, android.graphics.Rect(left, top, left + w, top + h), bmp, { r -> if (cont.isActive) cont.resumeWith(Result.success(r == android.view.PixelCopy.SUCCESS)) }, android.os.Handler(android.os.Looper.getMainLooper()))
+            } catch (e: Throwable) {
+                if (cont.isActive) cont.resumeWith(Result.success(false))
+            }
+        }
+    } ?: false
+    return if (ok) bmp.asImageBitmap() else null
 }

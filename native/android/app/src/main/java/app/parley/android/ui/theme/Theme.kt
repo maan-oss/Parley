@@ -238,7 +238,7 @@ object Motion {
 /** globals.css .dark.black: Pure black (Appearance), the page black and the surfaces a near-black. */
 val Black = Dark.copy(background = Color(0xFF000000), card = Color(0xFF121212), surface = Color(0xFF121212), bubbleIn = Color(0xFF1B1B1B))
 
-val LocalPalette = staticCompositionLocalOf { Light }
+val LocalPalette = androidx.compose.runtime.compositionLocalOf { Light }
 
 /** Reduce motion (Appearance): html[data-reduce-motion] turns movement into a plain cut, so lifts, rises and springs read this. */
 val LocalReduceMotion = staticCompositionLocalOf { false }

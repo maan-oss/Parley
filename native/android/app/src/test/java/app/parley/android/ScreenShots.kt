@@ -23,6 +23,8 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import app.parley.android.ui.AppRoot
 import app.parley.android.ui.theme.ParleyTheme
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -656,6 +658,59 @@ class ScreenShots {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Harbour Kitchen", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1500)
         shot("108-plus-chat")
+    }
+
+    @Test
+    fun themeSwitchCost() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        compose.setContent {
+            val settings by repo.settings.collectAsState()
+            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+        }
+        compose.waitForIdle()
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
+        compose.mainClock.advanceTimeBy(1500)
+        fun timed(label: String, n: Int, change: (Int) -> Unit) {
+            val times = mutableListOf<Long>()
+            repeat(n) { i ->
+                val t0 = System.nanoTime()
+                compose.runOnUiThread { change(i) }
+                compose.mainClock.advanceTimeByFrame()
+                compose.mainClock.advanceTimeByFrame()
+                times += (System.nanoTime() - t0) / 1_000_000
+                compose.mainClock.advanceTimeBy(900)
+            }
+            println("COST $label ${times.joinToString(",")} median=${times.sorted()[times.size / 2]}")
+        }
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        // Real taps, the reveal hosted: each pick's whole settling (75 frames), against frames with nothing happening.
+        fun settle(label: String, pick: () -> Unit) {
+            val t0 = System.nanoTime()
+            pick()
+            var worst = 0L
+            repeat(75) { val f = System.nanoTime(); compose.mainClock.advanceTimeByFrame(); worst = maxOf(worst, (System.nanoTime() - f) / 1_000_000) }
+            println("COST $label total=${(System.nanoTime() - t0) / 1_000_000} worstFrame=$worst")
+        }
+        settle("idle") { }
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("colours") }
+        compose.mainClock.advanceTimeBy(1500)
+        for (name in listOf("Tide", "Ember", "Rose", "Fern")) settle("colour-$name") { compose.onAllNodesWithContentDescription(name).onFirst().performClick() }
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("ringtones") }
+        compose.mainClock.advanceTimeBy(1500)
+        val covers = androidx.compose.ui.test.SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.RadioButton)
+        for (i in listOf(1, 3, 6, 2)) settle("ring-$i") { compose.onAllNodes(covers)[i].performClick() }
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
+        compose.mainClock.advanceTimeBy(1500)
+        for (name in listOf("Tide", "Ember")) settle("look-$name") { compose.onAllNodesWithText(name).onFirst().performClick() }
     }
 
     @Test
