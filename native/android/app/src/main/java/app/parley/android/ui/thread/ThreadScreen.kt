@@ -1242,9 +1242,13 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
 /** pickers.tsx disappearingLength: 24 hours, 7 days, 90 days, in the language's own words. */
 internal fun disappearingLengthOf(value: String): String = disappearingLength(value)
 
-private fun disappearingLength(value: String): String {
+// Made once per language and length: ICU builds a whole formatter each time it is asked, and the card asked on every redraw (a
+// colour change in an open chat spent most of its time here).
+private val disappearingNames = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+private fun disappearingLength(value: String): String = disappearingNames.getOrPut("${app.parley.android.data.Fmt.javaLocale}|$value") {
     val (n, unit) = when (value) { "24h" -> 24 to android.icu.util.MeasureUnit.HOUR; "7d" -> 7 to android.icu.util.MeasureUnit.DAY; else -> 90 to android.icu.util.MeasureUnit.DAY }
-    return android.icu.text.MeasureFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))
+    android.icu.text.MeasureFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))
 }
 
 /** Messages from before this phone joined the account, or ones whose key hasn't reached it: one card, with a way to ask again. */

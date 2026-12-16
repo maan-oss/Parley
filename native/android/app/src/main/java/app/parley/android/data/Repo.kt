@@ -66,6 +66,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     override fun onEvent(event: EngineEvent) {
+        if (event is EngineEvent.ChatsChanged || event is EngineEvent.MeChanged || event is EngineEvent.MessagesChanged || event is EngineEvent.SignedOut) forgetPeople()
         when (event) {
             is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); importsTick.update { it + 1 } }
             is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
@@ -610,7 +611,17 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     suspend fun openDirect(userId: String): String? = try { engine.openDirect(userId) } catch (e: EngineException) { null }
     suspend fun handleTaken(h: String) = engine.handleTaken(h)
     suspend fun refresh() = engine.refresh()
-    fun person(id: String): Person? = engine.person(id)
+    // A person as the engine knows them, kept for a moment: a screen asks on every redraw (a colour change redraws the whole
+    // chat at once, and each ask crossed into the engine). Anything that can change a name or picture lets them all go.
+    private val people = HashMap<String, Pair<Long, Person?>>()
+    fun person(id: String): Person? {
+        val now = android.os.SystemClock.uptimeMillis()
+        synchronized(people) { people[id]?.takeIf { now - it.first < 2_000 }?.let { return it.second } }
+        val p = engine.person(id)
+        synchronized(people) { people[id] = now to p }
+        return p
+    }
+    private fun forgetPeople() = synchronized(people) { people.clear() }
     fun chat(id: String): ChatRow? = _chats.value.firstOrNull { it.id == id } ?: engine.chat(id)
 
     // ----- Pictures: opened by the engine, decoded once, kept in memory -----

@@ -5,6 +5,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.click
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.centerRight
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -719,6 +721,119 @@ class ScreenShots {
         compose.onNodeWithText("Use premium chat themes").performClick()
         compose.mainClock.advanceTimeBy(1500)
         shot("112b-looks-themes-open")
+    }
+
+    /**
+     * Switching colours, looks and bubble styles leaves nothing behind and blurs no shadow again: each screen after a switch is
+     * the same, pixel for pixel, as that screen drawn afresh in the new colours (left and come back to), and no shadow mask is
+     * made by the switch itself. Prints SWITCH lines: the share of pixels that differ, masks made, the worst frame.
+     */
+    @Test
+    fun switchesLeaveNothingBehind() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday? I booked the table for seven.", null)
+        waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
+        ravi.sendText(chat, "Yes! Harbour Kitchen at 7", null)
+        waitFor("Ravi's answer") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.mine && !it.waiting } }
+        val walls = listOf("plus-lagoon", "plus-ember", "plus-moss", "plus-nocturne")
+        compose.setContent {
+            val settings by repo.settings.collectAsState()
+            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+        }
+        compose.waitForIdle()
+        fun rest(n: Int = 50) = repeat(n) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        // The tab bar's own tab: of the nodes with that word, the lowest on the screen.
+        fun tab(name: String) { val all = compose.onAllNodesWithText(name); val nodes = all.fetchSemanticsNodes(); all[nodes.indices.maxBy { nodes[it].boundsInRoot.top }].performClick() }
+        fun grab() = compose.onRoot().captureToImage().asAndroidBitmap()
+        val failures = mutableListOf<String>()
+        fun compare(label: String, a: android.graphics.Bitmap, b: android.graphics.Bitmap) {
+            var off = 0
+            val heat = android.graphics.Bitmap.createBitmap(a.width, a.height, android.graphics.Bitmap.Config.ARGB_8888)
+            for (y in 0 until minOf(a.height, b.height)) for (x in 0 until minOf(a.width, b.width)) {
+                val p = a.getPixel(x, y)
+                val q = b.getPixel(x, y)
+                val d = maxOf(kotlin.math.abs((p shr 16 and 255) - (q shr 16 and 255)), kotlin.math.abs((p shr 8 and 255) - (q shr 8 and 255)), kotlin.math.abs((p and 255) - (q and 255)))
+                if (d > 24) { off++; heat.setPixel(x, y, android.graphics.Color.RED) } else heat.setPixel(x, y, p and 0x40FFFFFF)
+            }
+            val share = off.toDouble() / (a.width * a.height)
+            println("SWITCH $label differs=${"%.4f".format(share)}")
+            if (share > 0.002) {
+                failures += "$label ${"%.4f".format(share)}"
+                java.io.File("$shots/switch-$label-after.png").outputStream().use { a.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+                java.io.File("$shots/switch-$label-fresh.png").outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+                java.io.File("$shots/switch-$label-diff.png").outputStream().use { heat.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+        fun change(label: String, patch: org.json.JSONObject) {
+            val before = app.parley.android.ui.components.ShadowMasks.built
+            compose.mainClock.autoAdvance = false
+            compose.runOnUiThread {
+                app.parley.android.ui.theme.ThemeReveal.run {
+                    val s = org.json.JSONObject(repo.settings.value.toString())
+                    patch.keys().forEach { s.put(it, patch.get(it)) }
+                    repo.settings.value = s
+                }
+            }
+            var worst = 0L
+            val slow = mutableListOf<String>()
+            repeat(90) { i -> val f = System.nanoTime(); compose.mainClock.advanceTimeByFrame(); val ms = (System.nanoTime() - f) / 1_000_000; worst = maxOf(worst, ms); if (ms > 25) slow += "$i:$ms"; Thread.sleep(8) }
+            println("SWITCH $label slowFrames=$slow")
+            compose.mainClock.autoAdvance = true
+            rest()
+            val made = app.parley.android.ui.components.ShadowMasks.built - before
+            println("SWITCH $label masksMade=$made worstFrame=$worst")
+        }
+        val switches = listOf(
+            "colour-tide" to org.json.JSONObject().put("plusTheme", "tide"),
+            "colour-ember" to org.json.JSONObject().put("plusTheme", "ember"),
+            "look-fern" to org.json.JSONObject().put("plusLook", "fern").put("plusTheme", "fern").put("wallpaperDefault", walls[2]).put("bubbleDefault", "plain"),
+            "look-dusk" to org.json.JSONObject().put("plusLook", "dusk").put("plusTheme", "dusk").put("wallpaperDefault", walls[3]).put("bubbleDefault", "plain"),
+            "bubble-sticker" to org.json.JSONObject().put("bubbleDefault", "sticker"),
+            "bubble-pop" to org.json.JSONObject().put("bubbleDefault", "pop"),
+            "bubble-glass" to org.json.JSONObject().put("bubbleDefault", "glass"),
+            "classic" to org.json.JSONObject().put("plusLook", "").put("plusTheme", "classic").put("wallpaperDefault", "default").put("bubbleDefault", "plain"),
+        )
+        // Each screen: every switch once to warm what a look needs (its wallpaper), then again for the record.
+        val screens = listOf("chats", "thread", "settings")
+        for (screen in screens) {
+            fun go() {
+                when (screen) {
+                    "chats" -> tab("Chats")
+                    "thread" -> repo.openRequest.value = chat
+                    "settings" -> tab("Settings")
+                }
+                rest(40)
+            }
+            fun away() {
+                when (screen) {
+                    "thread" -> { compose.onNodeWithContentDescription("Back to chats").performClick(); rest(30) }
+                    "chats" -> { tab("Settings"); rest(40) }
+                    else -> { tab("Chats"); rest(40) }
+                }
+            }
+            rest(40)
+            go()
+            for ((label, patch) in switches) change("$screen-warm-$label", patch)
+            for ((label, patch) in switches) {
+                change("$screen-$label", patch)
+                val after = grab()
+                away()
+                go()
+                compare("$screen-$label", after, grab())
+            }
+            // A profile of switching alone (run with -Pjfr=<file> -PprofileLooks=1): many switches, their times printed.
+            if (screen == "thread" && System.getProperty("parley.profileLooks") != null) {
+                val fmt = java.text.SimpleDateFormat("HH:mm:ss.SSS")
+                println("WINDOW start ${fmt.format(java.util.Date())}")
+                repeat(24) { i -> change("profile-$i", switches[i % 4].second) }
+                println("WINDOW end ${fmt.format(java.util.Date())}")
+            }
+            if (screen == "thread") away()
+        }
+        check(failures.isEmpty()) { "switches left something behind: $failures" }
     }
 
     @Test

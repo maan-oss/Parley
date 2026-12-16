@@ -316,14 +316,17 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
         }
-        val cell: @Composable (String) -> Unit = { e ->
+        // The same cell function from one redraw to the next, so a colour change (which redraws this panel even while it is
+        // shut) doesn't draw every emoji again: none of them wears the app's colours.
+        val picking = androidx.compose.runtime.rememberUpdatedState(pick)
+        val cell: @Composable (String) -> Unit = remember { { e ->
             Box(
                 Modifier.aspectRatio(1f).clip(RoundedCornerShape(12.dp))
                     .semantics { contentDescription = t("thread.emoji.insert", "emoji" to e) }
-                    .press(scaleTo = 0.82f) { pick(e) },
+                    .press(scaleTo = 0.82f) { picking.value(e) },
                 contentAlignment = Alignment.Center,
             ) { BasicText(e, style = EMOJI_STYLE) }
-        }
+        } }
         if (results != null && results.isEmpty()) {
             Box(Modifier.fillMaxWidth().weight(1f).padding(start = 24.dp, end = 24.dp, bottom = foot), contentAlignment = Alignment.Center) {
                 Txt(t("thread.emoji.noResults", "query" to q.trim()), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium)

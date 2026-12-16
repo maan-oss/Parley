@@ -15,10 +15,16 @@ data class PreviewLine(val icon: LineIcon? = null, val text: String, val you: St
 fun metaOf(json: String?): JSONObject = try { if (json.isNullOrEmpty()) JSONObject() else JSONObject(json) } catch (e: Exception) { JSONObject() }
 
 /** lib/format-text.ts plainMarks: the words without their marks (*bold*, _italic_, ~struck~, `code`, ```blocks```). */
+// Built once: every row of the chat list strips its line on each redraw.
+private val BLOCK_MARK = Regex("```[A-Za-z0-9_+#.-]{0,24}\\n([\\s\\S]*?)\\n```")
+private val CODE_MARK = Regex("`([^`\\n]+)`")
+private val SPAN_MARKS = listOf("\\*", "_", "~").map { mark -> Regex("(?<![\\w$mark])$mark(?=\\S)([^\\n]*?\\S)$mark(?![\\w$mark])") }
+
 fun plainMarks(text: String): String {
-    var s = text.replace(Regex("```[A-Za-z0-9_+#.-]{0,24}\\n([\\s\\S]*?)\\n```"), "$1")
-    s = s.replace(Regex("`([^`\\n]+)`"), "$1")
-    for (mark in listOf("\\*", "_", "~")) s = s.replace(Regex("(?<![\\w$mark])$mark(?=\\S)([^\\n]*?\\S)$mark(?![\\w$mark])"), "$1")
+    if (text.none { it == '`' || it == '*' || it == '_' || it == '~' }) return text
+    var s = text.replace(BLOCK_MARK, "$1")
+    s = s.replace(CODE_MARK, "$1")
+    for (r in SPAN_MARKS) s = s.replace(r, "$1")
     return s
 }
 
@@ -152,12 +158,20 @@ fun activityLine(typers: List<Pair<String, String>>, direct: Boolean, list: Bool
     return kind to t(key, "names" to nameList(who), "count" to who.size)
 }
 
+// One formatter per language, not one per muted row each time the list is drawn.
+private var narrow: Pair<java.util.Locale, android.icu.text.MeasureFormat>? = null
+private fun narrowFormat(): android.icu.text.MeasureFormat {
+    val loc = app.parley.android.data.Fmt.javaLocale
+    narrow?.takeIf { it.first == loc }?.let { return it.second }
+    return android.icu.text.MeasureFormat.getInstance(loc, android.icu.text.MeasureFormat.FormatWidth.NARROW).also { narrow = loc to it }
+}
+
 /** lib/mute.ts muteLeftShort: how long a mute has left, narrow ("45m", "8h", "3d"); null for none or always. */
 fun muteLeftShort(mutedUntil: Long, now: Long): String? {
     if (mutedUntil <= now) return null
     val hour = 3_600_000L
     val left = maxOf(0L, mutedUntil - now - 60_000)
-    val fmt = android.icu.text.MeasureFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.NARROW)
+    val fmt = narrowFormat()
     val (n, unit) = when {
         left < hour -> maxOf(1L, Math.ceil(left / 60_000.0).toLong()) to android.icu.util.MeasureUnit.MINUTE
         left < 24 * hour -> Math.ceil(left.toDouble() / hour).toLong() to android.icu.util.MeasureUnit.HOUR

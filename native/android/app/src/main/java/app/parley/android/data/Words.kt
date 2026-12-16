@@ -73,13 +73,30 @@ object Words {
         val count = vars["count"] as? Number
         val template = lookup(table, area, name, count) ?: lookup(english, area, name, count) ?: return key
         if (vars.isEmpty()) return template
-        return Regex("\\{(\\w+)\\}").replace(template) { m ->
-            when (val v = vars[m.groupValues[1]]) {
-                null -> m.value
-                is Number -> numbers.format(v)
-                else -> v.toString()
+        // Each {name} filled in, read straight through (a regular expression was built for every word drawn: on a colour
+        // change, every label on the screen at once).
+        if (template.indexOf('{') < 0) return template
+        val out = StringBuilder(template.length + 16)
+        var i = 0
+        while (i < template.length) {
+            val ch = template[i]
+            if (ch == '{') {
+                val end = template.indexOf('}', i + 1)
+                val name = if (end > i + 1) template.substring(i + 1, end) else null
+                if (name != null && name.all { it.isLetterOrDigit() || it == '_' }) {
+                    when (val v = vars[name]) {
+                        null -> out.append(template, i, end + 1)
+                        is Number -> out.append(numbers.format(v))
+                        else -> out.append(v.toString())
+                    }
+                    i = end + 1
+                    continue
+                }
             }
+            out.append(ch)
+            i++
         }
+        return out.toString()
     }
 
     fun number(n: Number): String = numbers.format(n)

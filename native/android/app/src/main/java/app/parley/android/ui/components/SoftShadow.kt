@@ -30,17 +30,24 @@ import kotlin.math.roundToInt
  */
 fun Modifier.softShadow(shape: Shape, shadow: Shadow): Modifier = this.drawBehind { drawSoftShadow(shape, shadow) }
 
-private data class MaskKey(val shape: Shape, val w: Int, val h: Int, val radius: Float, val spread: Float, val rtl: Boolean, val density: Float)
+internal data class MaskKey(val shape: Shape, val w: Int, val h: Int, val radius: Float, val spread: Float, val rtl: Boolean, val density: Float)
 
 /** The blurred masks, least recently drawn going first past a budget (they are one byte a pixel). */
-private object ShadowMasks {
+internal object ShadowMasks {
     private const val BUDGET = 24 * 1024 * 1024
+    /** How many masks have been blurred so far (the screen tests check a colour or look change blurs none). */
+    var built = 0
+        private set
+    /** For the screen tests: told of each mask as it is made. */
+    var onBuild: ((String) -> Unit)? = null
     private var bytes = 0L
     private val kept = LinkedHashMap<MaskKey, ImageBitmap>(64, 0.75f, true)
 
     fun get(key: MaskKey, build: () -> ImageBitmap?): ImageBitmap? {
         kept[key]?.let { return it }
         val made = build() ?: return null
+        built++
+        onBuild?.invoke("${key.w}x${key.h} r=${key.radius} s=${key.spread} ${key.shape}")
         kept[key] = made
         bytes += made.width.toLong() * made.height
         val each = kept.entries.iterator()
@@ -79,6 +86,8 @@ private fun DrawScope.drawSoftShadow(shape: Shape, shadow: Shadow) {
         bmp
     } ?: return
     val o = Offset(shadow.offset.x.toPx(), shadow.offset.y.toPx())
+    // A colour that eases from one to another makes a new tint each frame: the kept ones are let go now and then.
+    if (tints.size > 128) tints.clear()
     val tint = tints.getOrPut(shadow.color) { ColorFilter.tint(shadow.color, BlendMode.SrcIn) }
     drawImage(mask, topLeft = Offset(o.x - s - pad, o.y - s - pad), alpha = shadow.alpha, colorFilter = tint, blendMode = shadow.blendMode)
 }

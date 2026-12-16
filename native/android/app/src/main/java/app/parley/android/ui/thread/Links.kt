@@ -49,10 +49,12 @@ fun linkCardOf(metaJson: String): LinkCardInfo? = try {
 } catch (e: Exception) { null }
 
 /** Where the web links are in some words (http and https, as the website finds them: lib/message-meta.ts). */
+private val LINK = Regex("https?://[^\\s<>\"]+", RegexOption.IGNORE_CASE)
+
 fun linkRanges(body: String): List<IntRange> {
     val out = mutableListOf<IntRange>()
-    val re = Regex("https?://[^\\s<>\"]+", RegexOption.IGNORE_CASE)
-    for (m in re.findAll(body)) {
+    if (!body.contains("http", ignoreCase = true)) return out
+    for (m in LINK.findAll(body)) {
         var url = m.value
         while (url.isNotEmpty()) {
             val last = url.last()
