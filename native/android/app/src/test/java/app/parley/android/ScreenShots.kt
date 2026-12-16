@@ -22,6 +22,8 @@ import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -1172,6 +1174,59 @@ class ScreenShots {
         compose.onAllNodesWithText("Cancel").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("155-held-delete-settled")
+        // Deleted for me from the held message: the copy goes where it stands (no ghost flying back), the row folds away.
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        compose.onAllNodesWithText("Delete").onLast().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        compose.onAllNodesWithText("Delete for me").onLast().performClick()
+        repeat(4) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("156a-deleted-going")
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("156-deleted")
+        check(compose.onAllNodesWithText("Are we still on for Saturday?").fetchSemanticsNodes().isEmpty()) { "the deleted message left the chat" }
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun holdMedia() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).drawColor(android.graphics.Color.rgb(36, 110, 170))
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        runBlocking { ravi.sendPhoto(chat, out.toByteArray(), "image/jpeg", 900, 600, app.parley.android.data.Photos.thumbOf(bmp), "Harbour at dusk", null) }
+        waitFor("the photo") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).any { it.kind == "image" && !it.waiting }
+        }
+        val src = repo.engine.messages(chat, null, 50).first { it.kind == "image" }.media.first().src
+        runBlocking { repo.picture(src) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        repo.openRequest.value = chat
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Harbour at dusk").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.mainClock.autoAdvance = false
+        // Pulled to the left on the picture: the reply shortcut.
+        val named = compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().size
+        compose.onAllNodesWithText("Harbour at dusk").onFirst().performTouchInput {
+            val y = -height * 4f
+            swipe(androidx.compose.ui.geometry.Offset(width * 0.9f, y), androidx.compose.ui.geometry.Offset(width * 0.9f - 200f * density, y), 300)
+        }
+        repeat(25) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("158-photo-swiped-reply")
+        check(compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().size > named) { "the photo swiped to a reply" }
+        // Held on the picture itself (above its caption): the message's menu, not the photo opening.
+        compose.onAllNodesWithText("Harbour at dusk").onFirst().performTouchInput { longClick(androidx.compose.ui.geometry.Offset(width / 2f, -height * 4f)) }
+        repeat(25) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("157-photo-held")
+        check(compose.onAllNodesWithText("Reply").fetchSemanticsNodes().isNotEmpty()) { "the photo's menu opened" }
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }
+        repeat(40) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.mainClock.autoAdvance = true
     }
 

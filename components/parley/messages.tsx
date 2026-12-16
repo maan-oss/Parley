@@ -469,7 +469,13 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         onPointerLeave={press.onPointerUp}
         onPointerCancel={press.onPointerUp}
         onContextMenu={(e) => {
-          if (!desktop || inert) return;
+          // On a phone a long press on a photo or a video would bring up the browser's own image menu in place of the
+          // message's: the hold is the message's, whatever is in it.
+          if (!desktop) {
+            e.preventDefault();
+            return;
+          }
+          if (inert) return;
           e.preventDefault();
           // The menu opens under the bubble, at the pointer's side, so it does not cover the words that were clicked.
           const bubble = bubbleRef.current;

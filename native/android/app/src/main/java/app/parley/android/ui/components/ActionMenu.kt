@@ -136,11 +136,25 @@ object Menus {
         this.spec = spec
         leaving = false
         held = false
+        vanishing = false
         shownSeq = ++seq
     }
 
     fun close() {
         if (spec != null) leaving = true
+    }
+
+    /**
+     * The held message was deleted: its lifted copy fades and shrinks away where it stands instead of settling back onto a
+     * place that is no longer there (or that now says it was deleted), so no ghost of it flies back over the chat.
+     */
+    var vanishing by mutableStateOf(false)
+        private set
+
+    fun vanish() {
+        if (spec?.lift == null) return
+        vanishing = true
+        leaving = true
     }
 
     /**
@@ -173,6 +187,7 @@ object Menus {
         spec = null
         leaving = false
         held = false
+        vanishing = false
     }
 
     internal fun gone(at: Int) {
@@ -180,6 +195,7 @@ object Menus {
             spec = null
             leaving = false
             held = false
+            vanishing = false
         }
     }
 
@@ -360,9 +376,20 @@ object Menus {
             launch { pop.animateTo(1f, Motion.springOf(0.36f, 0.14f)) }
             up.animateTo(1f, Motion.springOf(0.34f, 0.18f))
         }
+        val away = remember { Animatable(0f) }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
             if (still) { gone(at); return@LaunchedEffect }
+            if (vanishing) {
+                // Deleted: it goes where it stands.
+                coroutineScope {
+                    launch { shade.animateTo(0f, tween(240, easing = ease)) }
+                    launch { fade.animateTo(0f, tween(140, easing = ease)) }
+                    away.animateTo(1f, tween(220, easing = ease))
+                }
+                gone(at)
+                return@LaunchedEffect
+            }
             coroutineScope {
                 launch { shade.animateTo(0f, tween(260, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))) }
                 launch { fade.animateTo(0f, tween(150, easing = ease)) }
@@ -435,9 +462,10 @@ object Menus {
                         .width(r.width.toDp())
                         .then(if (cut) Modifier.height((shownH + lift.below).toDp()).clip(androidx.compose.ui.graphics.RectangleShape) else Modifier)
                         .graphicsLayer {
-                            val sc = 1f + 0.03f * up.value
+                            val sc = (1f + 0.03f * up.value) * (1f - 0.12f * away.value)
                             scaleX = sc
                             scaleY = sc
+                            alpha = 1f - away.value
                             transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0.5f)
                         },
                 ) { lift.copy() }

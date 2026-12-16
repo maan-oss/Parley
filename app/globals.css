@@ -5786,3 +5786,12 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
     0 1px 2px rgb(0 0 0 / 0.04),
     0 14px 30px -22px rgb(0 0 0 / 0.4);
 }
+
+/* A held photo, video or sticker in a message is the message's hold (messages.tsx useLongPress): no image callout, no
+   dragging the picture out, so a long press opens the message's menu and a sideways pull is the reply, as on any message. */
+[data-bubble] img,
+[data-bubble] video {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}

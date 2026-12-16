@@ -83,6 +83,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.ui.composed
+import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.platform.LocalContext
@@ -482,6 +484,13 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     }
                     if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                     items(items, key = { it.key }, contentType = { it::class }) { item ->
+                        // A message going (deleted for me) fades as the ones round it close the gap, rather than the chat
+                        // jumping; what comes in keeps its own entrance (no fade here).
+                        Box(Modifier.animateItem(
+                            fadeInSpec = null,
+                            placementSpec = androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
+                            fadeOutSpec = androidx.compose.animation.core.tween(180),
+                        )) {
                         when (item) {
                             is Item.Msg -> if (item.m.kind == "system" && boardLine(item.m) && chat?.let { hasBoard(it) } == true) BoardLine(item.m) { app.parley.android.ui.chats.BoardOverlay.show(item.m.chatId) } else if (item.m.kind == "system") SystemLine(item.m.body) else if (item.m.kind == "pin") PinLine(item.m) { jumpTo(it) } else {
                                 val r = item.m.reply
@@ -515,6 +524,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 }
                             }
                             is Item.KeyChange -> KeyChangeLine((chat?.name ?: "").substringBefore(' ')) { other?.let { nav.push(Route.Person(it)) } }
+                        }
                         }
                     }
                 }
@@ -940,8 +950,18 @@ private fun MessageLine(
                         scaleY = sc
                         transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (mine) 1f else 0f, 1f)
                     }
+                    // Held anywhere on it, a photo, a video, a contact or a document as much as words: the hold is seen before
+                    // what is inside it (a photo opening on a tap), and once it fires, the press is the hold's alone, so the
+                    // photo doesn't open as the finger lifts.
+                    .holdOver(m.id, onTap = { if (m.ticks == "failed") retryNow.value() }) {
+                        if (!inert) {
+                            feel.performHapticFeedback(HapticFeedbackType.LongPress)
+                            at[0]?.takeIf { it.isAttached }?.let { holdNow.value(it.boundsInWindow()) }
+                        }
+                    }
                     .then(if (inert) Modifier else Modifier.pointerInput(m.id) {
-                        detectHorizontalDragGestures(
+                        // Seen before what's inside (a photo, a video, a card), so the pull works over any message.
+                        swipeOver(
                             onDragEnd = {
                                 if (drag.value > line) replyNow.value()
                                 armed = false
@@ -962,21 +982,7 @@ private fun MessageLine(
                         }
                     }),
             ) {
-                MessageColumn(
-                    m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, onOpenMedia, onJump, onPerson, onRetry,
-                    Modifier.pointerInput(m.id) {
-                        detectTapGestures(
-                            onLongPress = {
-                                if (!inert) {
-                                    feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    at[0]?.takeIf { it.isAttached }?.let { holdNow.value(it.boundsInWindow()) }
-                                }
-                            },
-                            onTap = { if (m.ticks == "failed") retryNow.value() },
-                        )
-                    },
-                    item.time,
-                )
+                MessageColumn(m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, onOpenMedia, onJump, onPerson, onRetry, Modifier, item.time)
                 // The reply arrow: 36 out from the bubble's side, filling and popping once letting go would reply.
                 val pulled = (drag.value / line).coerceIn(0f, 1f)
                 if (pulled > 0.01f) Box(
@@ -989,6 +995,91 @@ private fun MessageLine(
         }
         // While choosing, a tap anywhere on the row picks it or lets it go (over the bubble, which takes no taps of its own then).
         if (picking && !m.deleted) Box(Modifier.matchParentSize().pointerInput(m.id) { detectTapGestures(onLongPress = { onPick() }) { onPick() } }.semantics { contentDescription = m.body.take(40); selected = isPicked })
+    }
+}
+
+/**
+ * A sideways pull over a whole message, seen before anything inside it (as [holdOver]): once the finger has gone past the
+ * slop more across than up or down, the rest of the press is the pull's (the list doesn't scroll, the photo doesn't open).
+ * A mostly vertical move lets go, so the chat scrolls as ever.
+ */
+private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOver(
+    onDragEnd: () -> Unit,
+    onDragCancel: () -> Unit,
+    onDrag: (androidx.compose.ui.input.pointer.PointerInputChange, Float) -> Unit,
+) {
+    val pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = pass)
+        val slop = viewConfiguration.touchSlop
+        var started = false
+        while (!started) {
+            val ev = awaitPointerEvent(pass)
+            val ch = ev.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
+            if (!ch.pressed || ch.isConsumed) return@awaitEachGesture
+            val d = ch.position - down.position
+            if (kotlin.math.abs(d.y) > slop && kotlin.math.abs(d.y) >= kotlin.math.abs(d.x)) return@awaitEachGesture
+            // Only leftwards is the reply's; a pull to the right is left to the screen (going back).
+            if (d.x > slop) return@awaitEachGesture
+            if (-d.x > slop) {
+                started = true
+                ch.consume()
+                onDrag(ch, d.x - kotlin.math.sign(d.x) * slop)
+            }
+        }
+        var ended = false
+        while (true) {
+            val ev = awaitPointerEvent(pass)
+            val ch = ev.changes.firstOrNull { it.id == down.id }
+            if (ch == null) break
+            if (!ch.pressed) { ch.consume(); ended = true; break }
+            val dx = ch.position.x - ch.previousPosition.x
+            ch.consume()
+            if (dx != 0f) onDrag(ch, dx)
+        }
+        if (ended) onDragEnd() else onDragCancel()
+    }
+}
+
+/**
+ * A long press over the whole of a message, seen before anything inside it: a photo, a video, a contact card or a file takes
+ * its own taps, but a hold is the message's. A short tap is left to what is under the finger ([onTap] also runs); moving
+ * past the slop is a swipe or a scroll and lets go. Once the hold fires, the rest of the press is consumed, so nothing under
+ * it opens and the list doesn't scroll under the menu.
+ */
+private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onLong: () -> Unit): Modifier = composed {
+    val tapNow = androidx.compose.runtime.rememberUpdatedState(onTap)
+    val longNow = androidx.compose.runtime.rememberUpdatedState(onLong)
+    pointerInput(key) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+            val slop = viewConfiguration.touchSlop
+            // 0: lifted in time (a tap), 1: moved off or taken by something else, null: held long enough.
+            val outcome = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                var r = 1
+                while (true) {
+                    val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    val ch = ev.changes.firstOrNull { it.id == down.id }
+                    if (ch == null) { r = 1; break }
+                    if (!ch.pressed) { r = 0; break }
+                    if (ev.changes.size > 1 || (ch.position - down.position).getDistance() > slop) { r = 1; break }
+                }
+                r
+            }
+            when (outcome) {
+                null -> {
+                    longNow.value()
+                    // The rest of the press is the hold's.
+                    while (true) {
+                        val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                        ev.changes.forEach { it.consume() }
+                        if (ev.changes.none { it.pressed }) break
+                    }
+                }
+                0 -> tapNow.value()
+                else -> {}
+            }
+        }
     }
 }
 
@@ -2049,7 +2140,7 @@ private fun messageItems(
     // A deleted one ("This message was deleted") can only be picked, or taken off this phone too.
     if (m.deleted) return listOf(
         app.parley.android.ui.components.MenuItem("select", t("thread.msg.select"), Lucide.listChecks, false, null, null, false, false, emptyList(), select),
-        app.parley.android.ui.components.MenuItem("delete", t("thread.msg.deleteForMe"), Lucide.trash2, true, null, null, true, false, emptyList()) { repo.delete(m.id, false) },
+        app.parley.android.ui.components.MenuItem("deleteNow", t("thread.msg.deleteForMe"), Lucide.trash2, true, null, null, true, false, emptyList()) { app.parley.android.ui.components.Menus.vanish(); repo.delete(m.id, false) },
     )
     val exited = chat?.exited == true || chat?.blocked == true
     // Still going, or not sent: only what can be done with it here.
@@ -2209,8 +2300,8 @@ private fun askDelete(m: MessageRow, admin: Boolean = false) {
     app.parley.android.ui.components.Sheets.show(t("thread.deleteOne")) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val tall = Modifier.fillMaxWidth().height(48.dp)
-            if (everyoneOk(m, admin)) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, true); close() }
-            app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, false); close() }
+            if (everyoneOk(m, admin)) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { app.parley.android.ui.components.Menus.vanish(); repo.delete(m.id, true); close() }
+            app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { app.parley.android.ui.components.Menus.vanish(); repo.delete(m.id, false); close() }
             app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
         }
     }
