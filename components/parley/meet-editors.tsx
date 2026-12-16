@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Bike, Building2, CarFront, Download, Eye, Footprints, Globe2, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
+import { Bike, Building2, CarFront, Check, Download, Eye, Footprints, Globe2, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { languageInfo, type Key, type Lang, type Translate } from "@/lib/i18n";
 import {
@@ -147,7 +147,43 @@ function radioKeys<T>(e: KeyboardEvent<HTMLElement>, values: readonly T[], curre
 }
 
 // A search box, the same shape as every other search field (search-field in globals.css).
-function SearchBox({ value, onChange, placeholder, clearLabel, trailing }: { value: string; onChange: (v: string) => void; placeholder: string; clearLabel?: string; trailing?: ReactNode }) {
+// Given `onLift`, a press on it lifts it (meet-setup.tsx): the field draws in and Cancel comes in at its end, where the clear
+// key was, with the room its word needs.
+function SearchBox({ value, onChange, placeholder, clearLabel, trailing, lifted, onLift }: { value: string; onChange: (v: string) => void; placeholder: string; clearLabel?: string; trailing?: ReactNode; lifted?: boolean; onLift?: (on: boolean) => void }) {
+  const { t } = useI18n();
+  if (onLift)
+    return (
+      <div className="flex items-center">
+        <div data-search-field onPointerDown={() => onLift(true)} onFocus={() => onLift(true)} className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full ps-4 pe-3">
+          <Search size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
+          <input
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            aria-label={placeholder}
+            enterKeyHint="search"
+            autoComplete="off"
+            dir="auto"
+            className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground"
+          />
+        </div>
+        <div className="grid transition-[grid-template-columns,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]" style={{ gridTemplateColumns: lifted ? "1fr" : "0fr", opacity: lifted ? 1 : 0 }}>
+          <button
+            type="button"
+            tabIndex={lifted ? undefined : -1}
+            aria-hidden={!lifted || undefined}
+            onClick={() => {
+              onChange("");
+              onLift(false);
+              (document.activeElement as HTMLElement | null)?.blur?.();
+            }}
+            className="overflow-hidden ps-3 text-[15px] font-medium whitespace-nowrap"
+          >
+            {t("common.cancel")}
+          </button>
+        </div>
+      </div>
+    );
   return (
     <div data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full ps-4 pe-1">
       <Search size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
@@ -177,11 +213,24 @@ function SearchBox({ value, onChange, placeholder, clearLabel, trailing }: { val
   );
 }
 
+// A lifted search's rows (Connect's set-up): the mark and the words in a row, and at the end a plus, or, once picked, a
+// round metal tick in the picked colour. Pressing one picks it or puts it back, and the row stays where it is.
+function LiftRow({ on, onClick, disabled, children }: { on: boolean; onClick: () => void; disabled?: boolean; children: ReactNode }) {
+  return (
+    <button type="button" aria-pressed={on} disabled={disabled} onClick={onClick} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1] disabled:opacity-50">
+      <span className="flex min-w-0 flex-1 items-center gap-3">{children}</span>
+      <span className={cn("grid size-8 shrink-0 place-items-center rounded-full transition-[background-color,color,scale] duration-200", on ? "metal text-(--metal-text)" : "bg-foreground/[0.06] text-muted-foreground")}>
+        {on ? <Check size={16} strokeWidth={2.6} aria-hidden /> : <Plus size={16} strokeWidth={2} aria-hidden />}
+      </span>
+    </button>
+  );
+}
+
 // ---------- Languages ----------
 
 // The languages a person speaks, as a plain list of codes. The order is the order they were added. Picked ones
 // are metal chips at the top; under them, a search, and quick picks while nothing is typed.
-export function LanguagesEditor({ value, onChange }: { value: string[]; onChange: (languages: string[]) => void }) {
+export function LanguagesEditor({ value, onChange, lifted = false, onLift }: { value: string[]; onChange: (languages: string[]) => void; lifted?: boolean; onLift?: (on: boolean) => void }) {
   const { t, dir } = useI18n();
   const [query, setQuery] = useState("");
   const sign = dir === "rtl" ? -1 : 1;
@@ -196,6 +245,20 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
     onChange(value.filter((c) => c !== code));
   };
   const q = query.trim();
+  const [wasLifted, setWasLifted] = useState(lifted);
+  if (wasLifted !== lifted) {
+    setWasLifted(lifted);
+    if (!lifted) setQuery("");
+  }
+  // Lifted: every language in rows, the picked ones marked where they stand, the search narrowing it.
+  const liftRows = lifted
+    ? q
+      ? LANGUAGE_ORDER.map((code, i) => ({ code, i, rank: matchesLanguage(q, code, englishName(code), nativeName(code)) }))
+          .filter((r) => r.rank > 0)
+          .sort((a, b) => b.rank - a.rank || a.i - b.i)
+          .map((r) => r.code)
+      : LANGUAGE_ORDER
+    : [];
   // Every language is in the list from the start, the common ones first; the search narrows it in place, the best matches
   // first (a name starting with what was typed before one that only has it inside, and a near miss last).
   const rows = q
@@ -208,7 +271,8 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
   return (
     <div>
       {/* The languages picked: the block grows and shrinks with them (a chip starting a new line, the last one going), so what
-          is under it moves down and back up with them rather than jumping. */}
+          is under it moves down and back up with them rather than jumping. Folded away while a search is lifted. */}
+      <Folding show={!lifted} id="language-chips">
       <AutoHeight>
       <ul role="list" aria-label={value.length ? t("meet.speak.yours") : undefined} className={cn("relative flex flex-wrap gap-2", value.length > 0 && "pb-5")}>
         <AnimatePresence mode="popLayout" initial={false}>
@@ -229,12 +293,37 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
         </AnimatePresence>
       </ul>
       </AutoHeight>
+      </Folding>
 
-      {full ? (
+      {full && !lifted ? (
         <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("meet.speak.limit", { max: MAX_LANGUAGES })}</p>
       ) : (
         <>
-          <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.search")} clearLabel={t("meet.speak.clear")} />
+          <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.search")} clearLabel={onLift ? undefined : t("meet.speak.clear")} lifted={lifted} onLift={onLift} />
+          {lifted ? (
+        <div className="pt-3" data-lift-list>
+            {liftRows.length > 0 ? (
+              <ul role="list" className="glass overflow-hidden rounded-[20px]">
+                {liftRows.map((code) => {
+                  const on = taken.has(code);
+                  return (
+                    <li key={code} className="border-t border-foreground/[0.07] first:border-t-0">
+                      <LiftRow on={on} disabled={!on && full} onClick={() => (on ? remove(code) : onChange([...value, code]))}>
+                        <Languages size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+                        <span className="min-w-0 flex-1">
+                          <span dir="auto" className="block truncate text-[15px] font-medium">{nativeName(code)}</span>
+                          {englishName(code) !== nativeName(code) && <span className="block truncate text-[13px] text-muted-foreground">{englishName(code)}</span>}
+                        </span>
+                      </LiftRow>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.noMatch", { query: q })}</p>
+            )}
+          </div>
+          ) : (
           <div className="pt-4">
             {rows.length > 0 ? (
               // The whole list, in the page's own scroll: a short box scrolling inside the page left the rest of the sheet empty.
@@ -261,6 +350,7 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
               <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.noMatch", { query: q })}</p>
             )}
           </div>
+          )}
         </>
       )}
     </div>
@@ -347,7 +437,7 @@ export function interestEmoji(key: string): string {
 // Sixty-odd interests in six themes, one theme at a time so the picker stays short: the themes in a row (each with how many
 // of its interests are picked), the chosen theme's interests under it, and a search over all of them, whose matches show
 // together. Picking never moves the chips around it: a picked chip only takes the metal finish.
-export function InterestsEditor({ value, onChange }: { value: string[]; onChange: (interests: string[]) => void }) {
+export function InterestsEditor({ value, onChange, lifted = false, onLift }: { value: string[]; onChange: (interests: string[]) => void; lifted?: boolean; onLift?: (on: boolean) => void }) {
   const { t, dir } = useI18n();
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState(() => Math.max(0, THEMES.findIndex((x) => x.items.some((k) => value.includes(k)))));
@@ -384,9 +474,44 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
   useLayoutEffect(() => {
     if (seen.n) swapIn(block.current, seen.dx);
   }, [seen]);
+  const [wasLifted, setWasLifted] = useState(lifted);
+  if (wasLifted !== lifted) {
+    setWasLifted(lifted);
+    if (!lifted) setQuery("");
+  }
+  // Lifted: every interest (or what the search finds) in rows, its picture and its name, picked ones marked at the end.
+  if (onLift && lifted) {
+    const list = found ?? INTEREST_ORDER;
+    return (
+      <div>
+        <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} lifted onLift={onLift} />
+        <div className="pt-3" data-lift-list>
+          {list.length > 0 ? (
+            <ul role="list" className="glass overflow-hidden rounded-[20px]">
+              {list.map((key) => {
+                const on = value.includes(key);
+                return (
+                  <li key={key} className="border-t border-foreground/[0.07] first:border-t-0">
+                    <LiftRow on={on} disabled={!on && full} onClick={() => toggle(key)}>
+                      <span aria-hidden className="w-6 shrink-0 text-center text-[18px] leading-none">
+                        {interestEmoji(key)}
+                      </span>
+                      <span className="block min-w-0 flex-1 truncate text-[15px] font-medium">{interestLabel(t, key)}</span>
+                    </LiftRow>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
+          )}
+        </div>
+      </div>
+    );
+  }
   return (
     <div>
-      <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={t("meet.speak.clear")} />
+      <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={onLift ? undefined : t("meet.speak.clear")} lifted={lifted} onLift={onLift} />
       <Folding show={!searching} id="interest-themes">
         <div className="-mx-1 flex items-center gap-2 pt-3">
           <ChipRow chosen={String(theme)} label={t("meet.section.interests")} pill="glass" className="min-w-0 flex-1 gap-0.5 px-1">

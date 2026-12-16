@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.animation.AnimatedVisibility
@@ -208,7 +209,11 @@ object PlanOverlay {
                             translationY = (1f - p) * 28.dp.toPx()
                         }
                     }
-                    .background(c.background)
+                    .drawBehind {
+                        // The card's own colour as it leaves its place, the page's once it is open: one colour all the way,
+                        // whatever the theme, never a flash of a different one.
+                        drawRect(androidx.compose.ui.graphics.lerp(c.field, c.background, grow.value.coerceIn(0f, 1f)))
+                    }
                     .pointerInput(Unit) { detectTapGestures { } },
             ) {
                 PlanView(o.id, o.key, scroll) { leaving = true }

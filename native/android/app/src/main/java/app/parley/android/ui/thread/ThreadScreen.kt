@@ -397,7 +397,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // The Plus bubble style (soft, glass, pill, sticker, pop): its finish on the sent colour, and its shape on every bubble.
     val bubbleStyle = bubbleShapeOf(bubbleChoice)
     val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { bubbleStyled(Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue), bubbleStyle) }
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle) {
+    val selfThread = chat?.kind == "direct" && chat.memberIds.all { it == repo.me.value?.id }
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle, LocalNoTicks provides selfThread) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
         Wallpapers.Layer(wallId)
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
@@ -427,6 +428,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
                         react = { reactSheet(m.id) },
                         select = { choosing = listOf(m.id) },
+                        admin = iAmAdmin,
                     ),
                     lift = app.parley.android.ui.components.Lift(
                         key = m.id,
@@ -434,7 +436,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         live = { HeldAt.rect.takeIf { HeldAt.key == m.id } },
                         atRight = m.mine,
                         below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
-                        reactions = if (listMode || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
+                        reactions = if (listMode || m.deleted || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
                             val live = latest.value[m.id] ?: m
                             // More: the message stays lifted, now just above the emoji sheet, so it's clear what the reaction is for.
                             ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji, onMore = { app.parley.android.ui.components.Menus.hold(); reactSheet(m.id) }) { e ->
@@ -678,7 +680,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     onStar = { val v = !msgs.filter { !it.viewOnce }.all { it.starred }; msgs.filter { it.starred != v && !it.viewOnce }.forEach { repo.star(it.id, v) }; choosing = null },
                     onCopy = { copyWords(msgs.filter { it.kind == "text" }.sortedBy { it.createdAt }.joinToString("\n") { it.body }); choosing = null },
                     onForward = { nav.push(Route.Forward(msgs.sortedBy { it.createdAt }.joinToString(",") { it.id })); choosing = null },
-                    onDelete = { askDeleteMany(msgs) { choosing = null } },
+                    onDelete = { askDeleteMany(msgs, iAmAdmin) { choosing = null } },
                 )
             }
         }
@@ -834,6 +836,11 @@ private fun MessageLine(
     arrivals: Arrivals? = null,
 ) {
     val m = item.m
+    // The gestures below are set up once per message: they read what to do (and the message's state, starred or pinned) as it
+    // is now, so a menu opened after an unstar says Star.
+    val holdNow = androidx.compose.runtime.rememberUpdatedState(onHold)
+    val replyNow = androidx.compose.runtime.rememberUpdatedState(onReply)
+    val retryNow = androidx.compose.runtime.rememberUpdatedState(onRetry)
     // Where the bubble is, read when it's held or flown to (kept out of state: it changes on every frame of a scroll).
     val at = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     // While its lifted copy is up over the chat, the message itself is hidden, so there is only ever one of it.
@@ -936,7 +943,7 @@ private fun MessageLine(
                     .then(if (inert) Modifier else Modifier.pointerInput(m.id) {
                         detectHorizontalDragGestures(
                             onDragEnd = {
-                                if (drag.value > line) onReply()
+                                if (drag.value > line) replyNow.value()
                                 armed = false
                                 scope.launch { drag.animateTo(0f, Motion.webSpring) }
                             },
@@ -962,10 +969,10 @@ private fun MessageLine(
                             onLongPress = {
                                 if (!inert) {
                                     feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    at[0]?.takeIf { it.isAttached }?.let { onHold(it.boundsInWindow()) }
+                                    at[0]?.takeIf { it.isAttached }?.let { holdNow.value(it.boundsInWindow()) }
                                 }
                             },
-                            onTap = { if (m.ticks == "failed") onRetry() },
+                            onTap = { if (m.ticks == "failed") retryNow.value() },
                         )
                     },
                     item.time,
@@ -1287,7 +1294,6 @@ private fun SearchHeader(query: String, onQuery: (String) -> Unit, kind: String,
     val come = remember { Animatable(0f) }
     LaunchedEffect(Unit) { come.animateTo(1f, androidx.compose.animation.core.tween(300, easing = ease)) }
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
-    LaunchedEffect(Unit) { delay(60); runCatching { focus.requestFocus() } }
     Column(
         Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 6.dp)
             .graphicsLayer { alpha = come.value; translationY = (1f - come.value) * -10.dp.toPx(); val sc = 0.97f + 0.03f * come.value; scaleX = sc; scaleY = sc; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f) },
@@ -1389,11 +1395,12 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     val other = chat?.otherId?.let { repo.person(it) }
     val typers = typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
     val activity = app.parley.android.ui.chats.activityLine(typers, !group, list = false)
-    val selfChat = chat?.otherId != null && chat.otherId == repo.me.value?.id
+    val selfChat = chat?.kind == "direct" && (chat.otherId == null || chat.otherId == repo.me.value?.id) && chat.memberIds.all { it == repo.me.value?.id }
     val online = activity == null && chat?.kind == "direct" && chat.online && !chat.blocked && !selfChat
     val line = when {
         activity != null -> activity.second
         chat == null -> ""
+        selfChat -> t("chats.messageYourselfHint")
         chat.kind == "direct" -> if (chat.blocked) t("thread.blocked") else app.parley.android.data.Fmt.lastSeenText(chat.online, other?.lastSeen).ifEmpty { t("thread.tapForInfo") }
         chat.kind == "announcement" -> t("thread.channelSubtitle", "count" to chat.memberIds.size)
         else -> {
@@ -1459,6 +1466,9 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
         }
         Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
             if (chat != null && !selfChat && !chat.blocked && chat.kind != "announcement") CallUnfold(onVoice = { call(false) }, onVideo = { call(true) })
+            if (chat != null && selfChat) Box(Modifier.size(44.dp).clip(CircleShape).background(c.field).semantics { contentDescription = t("info.media.title") }.press(scaleTo = 0.92f) { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.folder, c.foreground, size = 19.dp, stroke = 1.8f)
+            }
             var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
             Box(glassKey.onGloballyPositioned { moreAt = it.boundsInWindow() }.semantics { contentDescription = t("thread.moreOptions"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { chat?.let { threadMore(nav, it, moreAt) } }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f)
@@ -1503,11 +1513,14 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
     val typers = typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
     val activity = app.parley.android.ui.chats.activityLine(typers, !group, list = false)
     val live = activity != null
+    // Message yourself: no calls, no presence; its files are a tap away instead (a folder key).
+    val selfChat = chat?.kind == "direct" && (chat.otherId == null || chat.otherId == repo.me.value?.id) && chat.memberIds.all { it == repo.me.value?.id }
     // A business's category leads its line, with its online or last seen after it.
     val partnerBusiness = remember(other?.id) { other?.id?.takeIf { it != repo.me.value?.id }?.let { businessOf(it) } }
     val status = when {
         activity != null -> activity.second
         chat == null -> ""
+        selfChat -> t("chats.messageYourselfHint")
         chat.kind == "direct" && !chat.blocked && partnerBusiness != null -> {
             val seen = app.parley.android.data.Fmt.lastSeenText(chat.online, other?.lastSeen)
             val category = app.parley.android.ui.settings.categoryName(partnerBusiness.optString("category"))
@@ -1587,7 +1600,11 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             }
         }
         Spacer(Modifier.width(8.dp))
-        Row(
+        if (selfChat && chat != null) {
+            Box(Modifier.size(40.dp).clip(CircleShape).background(c.chrome).semantics { contentDescription = t("info.media.title"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.folder, c.foreground, size = 20.dp, stroke = 1.8f)
+            }
+        } else Row(
             Modifier.height(40.dp).clip(CircleShape).background(c.chrome),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1946,7 +1963,7 @@ private fun StillSticker(id: String, onClick: () -> Unit) {
     LaunchedEffect(id) {
         bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             try {
-                val bytes = repo.engine.media("/stickers/still/$id.webp?r=16")
+                val bytes = repo.engine.media("/stickers/still/$id.webp?r=17")
                 android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
             } catch (e: Exception) { null }
         }
@@ -2026,9 +2043,14 @@ private fun messageItems(
     pin: () -> Unit,
     react: () -> Unit,
     select: () -> Unit,
+    admin: Boolean = false,
 ): List<app.parley.android.ui.components.MenuItem> {
     val repo = ParleyApp.instance.repo
-    if (m.deleted) return emptyList()
+    // A deleted one ("This message was deleted") can only be picked, or taken off this phone too.
+    if (m.deleted) return listOf(
+        app.parley.android.ui.components.MenuItem("select", t("thread.msg.select"), Lucide.listChecks, false, null, null, false, false, emptyList(), select),
+        app.parley.android.ui.components.MenuItem("delete", t("thread.msg.deleteForMe"), Lucide.trash2, true, null, null, true, false, emptyList()) { repo.delete(m.id, false) },
+    )
     val exited = chat?.exited == true || chat?.blocked == true
     // Still going, or not sent: only what can be done with it here.
     if (m.ticks == "sending" || m.ticks == "failed") {
@@ -2057,7 +2079,7 @@ private fun messageItems(
     val editable = m.kind == "text" || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
     if (m.mine && editable && System.currentTimeMillis() - m.createdAt < 15 * 60_000 && !exited) add("edit", t("thread.msg.edit"), Lucide.pencil, run = edit)
     if (m.mine) add("minfo", t("thread.msg.info"), Lucide.info, run = info)
-    add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m) }
+    add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m, admin) }
     val strip = listOf("reply", "copy", "forward", "star")
     val foldKeys = setOf("remind", "pin", "minfo")
     val tiles = items.filter { it.key in strip }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, it.danger, null, null, false, true, emptyList(), it.onSelect) }
@@ -2158,9 +2180,13 @@ private fun PickKey(on: Boolean, icon: app.parley.android.ui.icons.LineIcon, lab
 }
 
 /** thread.tsx DeleteSheet for several: for everyone (all one's own, still in time) or for me. */
-private fun askDeleteMany(msgs: List<MessageRow>, done: () -> Unit) {
+/** message-policy.ts: one's own for 60 hours after it went, or anyone's for an admin of the group (thread.tsx everyoneOk). */
+private const val UNSEND_WINDOW_MS = 60L * 60 * 60_000
+private fun everyoneOk(m: MessageRow, admin: Boolean) = !m.deleted && (if (m.mine) System.currentTimeMillis() - m.createdAt < UNSEND_WINDOW_MS else admin)
+
+private fun askDeleteMany(msgs: List<MessageRow>, admin: Boolean = false, done: () -> Unit) {
     val repo = ParleyApp.instance.repo
-    val everyone = msgs.isNotEmpty() && msgs.all { it.mine && System.currentTimeMillis() - it.createdAt < 2L * 24 * 3600 * 1000 }
+    val everyone = msgs.isNotEmpty() && msgs.all { everyoneOk(it, admin) }
     app.parley.android.ui.components.Sheets.show(if (msgs.size == 1) t("thread.deleteOne") else t("thread.deleteMany", "count" to msgs.size)) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val tall = Modifier.fillMaxWidth().height(48.dp)
@@ -2178,12 +2204,12 @@ private fun copyWords(words: String) {
 }
 
 /** thread.tsx DeleteSheet: Delete for everyone (one's own, while it still can be), Delete for me, Cancel. */
-private fun askDelete(m: MessageRow) {
+private fun askDelete(m: MessageRow, admin: Boolean = false) {
     val repo = ParleyApp.instance.repo
     app.parley.android.ui.components.Sheets.show(t("thread.deleteOne")) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val tall = Modifier.fillMaxWidth().height(48.dp)
-            if (m.mine && !m.deleted) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, true); close() }
+            if (everyoneOk(m, admin)) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, true); close() }
             app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, false); close() }
             app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
         }

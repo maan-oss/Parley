@@ -782,7 +782,6 @@ object TwoStep {
                             ErrorLine(error)
                         }
                         2 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            LaunchedEffect(Unit) { kotlinx.coroutines.delay(380); try { focus.requestFocus() } catch (e: Exception) {} }
                             Txt(t("settings.twoStep.codeLabel"), P.type.title.copy(fontSize = 20.sp, lineHeight = 25.sp, letterSpacing = (-0.24).sp), weight = FontWeight.Bold, align = TextAlign.Center)
                             SheetField(code, { code = it.replace(Regex("[^\\d\\s]"), "").take(8); error = null }, t("settings.twoStep.codePlaceholder"), keyboard = KeyboardType.Number, height = 56.dp, center = true, big = true, invalid = error != null, focus = focus) { confirm() }
                             ErrorLine(error)

@@ -48,7 +48,7 @@ function warmEmoji() {
       canvas.height = 64;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      ctx.font = '24px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "Twemoji Mozilla", sans-serif';
+      ctx.font = '24px "Parley Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "Twemoji Mozilla", sans-serif';
       for (const c of EMOJI_CATEGORIES.slice(0, 3)) for (const e of EMOJI[c]) ctx.fillText(e.char, 0, 40);
     } catch {
       // Nothing to warm: the panel draws them as it opens, as before.

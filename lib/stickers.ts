@@ -168,7 +168,7 @@ function packStickerForGlyph(glyph: string | undefined): PackSticker | undefined
 
 // The drawings' round: the files keep their names when they are drawn again, so a copy kept by the browser or the service
 // worker from an earlier round (two frames, not sixteen) is never shown with this round's frame count.
-const STICKER_ROUND = 16;
+const STICKER_ROUND = 17;
 export function stickerSrc(id: string, still = false, big = false): string {
   return `/stickers/${still ? "still/" : big ? "big/" : ""}${id}.webp?r=${STICKER_ROUND}`;
 }

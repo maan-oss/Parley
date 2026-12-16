@@ -330,9 +330,14 @@ internal fun inkFor(style: String, color: String) = if (style == "box") contrast
 private class Layout(val lines: List<String>, val lineH: Float, val w: Float, val h: Float, val outerW: Float, val outerH: Float)
 
 private fun textPaint(context: Context, m: Mark): Paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
-    typeface = Faces.of(context, m.font)
-    // Inter is one variable file: its weight is set on the axis, 700 as the website draws text.
-    if (m.font == "sans" || m.font.isEmpty()) fontVariationSettings = "'wght' 700"
+    val sans = m.font == "sans" || m.font.isEmpty()
+    // Inter at 700 as the website draws text, with Parley's emoji behind it: an emoji grown across a photo stays sharp.
+    if (sans && android.os.Build.VERSION.SDK_INT >= 33) typeface = app.parley.android.ui.theme.EmojiFace.typeface(context, 700)
+    else {
+        typeface = Faces.of(context, m.font)
+        // Inter is one variable file: its weight is set on the axis.
+        if (sans) fontVariationSettings = "'wght' 700"
+    }
     textSize = m.size
     textAlign = Paint.Align.CENTER
 }
@@ -552,7 +557,7 @@ private class Editor {
     var before: Pair<Int, Frame>? = null
     var nextId = 0
     /** A turn to be seen: the picture's width on screen before it, and the angle the turned picture starts at. */
-    var turnFrom: Pair<Float, Float>? = null
+    var turnFrom by mutableStateOf<Pair<Float, Float>?>(null)
     var turnStart = -90f
     /** Bumped by a change the picture should glide through (into and out of cropping, Undo, Reset) rather than jump to. */
     var morph by mutableIntStateOf(0)
@@ -618,6 +623,11 @@ fun PhotoEditor(
     val density = LocalDensity.current.density
     val scope = rememberCoroutineScope()
     val st = remember { Editor().also { it.caption = initialCaption; it.original = allowOriginal && keepOriginal; it.hd = initialHd } }
+    // Create, in the stickers: a photo through the maker, then on this photo like any sticker.
+    val addOwnRef = remember { arrayOfNulls<(String) -> Unit>(1) }
+    val makeOwn = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { picked ->
+        if (picked != null) StickerMaker.open(picked) { id -> addOwnRef[0]?.invoke(id) }
+    }
     var failed by remember { mutableStateOf(false) }
     LaunchedEffect(uri) {
         val b = withContext(Dispatchers.Default) { Photos.decode(context, uri, Photos.HD) }
@@ -679,6 +689,7 @@ fun PhotoEditor(
         st.marks = st.marks.copy(texts = st.marks.texts + mark)
         st.chosen = mark.id
     }
+    addOwnRef[0] = { id -> scope.launch { EditorArt.load(StickerPick.Picture(id))?.let { key -> addSticker("art:$key", big = true) } } }
     fun rotate() {
         if (!st.cropping) st.keep(st.snapshot("transform"))
         st.turnTo((st.rotation + 90) % 360)
@@ -755,6 +766,8 @@ fun PhotoEditor(
     val settled = bmp != null
     val quiet = st.stroking || st.dragging != null || st.typing != null
     val barsAlpha by animateFloatAsState(if (quiet || !settled) 0f else 1f, tween(300, easing = SLIDE), label = "bars")
+    val picked = st.chosen != null && !st.cropping && !st.drawing && st.typing == null
+    val footAlpha by animateFloatAsState(if (quiet || !settled || picked) 0f else 1f, tween(240, easing = SLIDE), label = "foot")
     var rootH by remember { mutableFloatStateOf(0f) }
     val navBottom = WindowInsets.navigationBars.getBottom(LocalDensity.current).toFloat()
     val imeNow = WindowInsets.ime
@@ -815,7 +828,7 @@ fun PhotoEditor(
                                     EmojiPanel(onPick = { e -> close(); addSticker(e) }, onSticker = { pick ->
                                         close()
                                         scope.launch { EditorArt.load(pick)?.let { key -> addSticker("art:$key", big = true) } }
-                                    }, height = 380.dp)
+                                    }, onCreateSticker = { close(); makeOwn.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }, height = 380.dp)
                                 }
                             }
                             ToolKey(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
@@ -854,13 +867,19 @@ fun PhotoEditor(
                 // A turn is seen to turn: the turned picture starts a quarter back, at the old size, and settles into place.
                 val turn = remember { Animatable(0f) }
                 val turnScale = remember { Animatable(1f) }
-                LaunchedEffect(st.rotation) {
-                    val from = st.turnFrom ?: return@LaunchedEffect
-                    st.turnFrom = null
-                    // From where it stands now, a turn tapped again before the last one landed carrying on from mid-turn.
+                // Where a turn just asked for starts, worked out here so the very first frame already shows it there: the turned
+                // picture never shows upright for a frame before it spins (the flicker).
+                val pendingTurn = st.turnFrom
+                val startK = pendingTurn?.let { from ->
                     val quarter = abs(st.turnStart) % 180f == 90f
-                    val k = (from.first * turnScale.value) / max(1f, if (quarter) bh else bw)
-                    turn.snapTo(turn.value + st.turnStart); turnScale.snapTo(if (from.first > 0f) k else 1f)
+                    if (from.first > 0f) (from.first * turnScale.value) / max(1f, if (quarter) bh else bw) else 1f
+                } ?: 1f
+                val startAngle = st.turnStart
+                LaunchedEffect(st.rotation) {
+                    if (st.turnFrom == null) return@LaunchedEffect
+                    // From where it stands now, a turn tapped again before the last one landed carrying on from mid-turn.
+                    turn.snapTo(turn.value + startAngle); turnScale.snapTo(startK)
+                    st.turnFrom = null
                     val ease = spring<Float>(dampingRatio = 1f, stiffness = 260f)
                     launch { turn.animateTo(0f, ease) }
                     turnScale.animateTo(1f, ease)
@@ -903,7 +922,12 @@ fun PhotoEditor(
                         Modifier.offset { IntOffset(sL.roundToInt(), sT.roundToInt()) }.size((sW / density).dp, (sH / density).dp)
                             // The photo leaves from here into the chat once sent (SendFlight): it already looks like what lands.
                             .onGloballyPositioned { SendFlight.source[0] = it }
-                            .graphicsLayer { rotationZ = turn.value; scaleX = turnScale.value; scaleY = turnScale.value }
+                            .graphicsLayer {
+                                val waiting = st.turnFrom != null
+                                rotationZ = if (waiting) turn.value + startAngle else turn.value
+                                val k = if (waiting) startK else turnScale.value
+                                scaleX = k; scaleY = k
+                            }
                             .then(if (st.cropping) Modifier else Modifier.clip(RoundedCornerShape(4.dp))),
                     ) {
                         Canvas(Modifier.fillMaxSize()) {
@@ -912,7 +936,9 @@ fun PhotoEditor(
                         }
                     }
                     // The crop's frame comes in once the picture has nearly settled into its place for cropping.
-                    androidx.compose.animation.AnimatedVisibility(st.cropping, enter = fadeIn(tween(220, delayMillis = 170)), exit = fadeOut(tween(110))) { CropOverlay(st.frame, left, top, bw, bh, density) }
+                    // It rides on the picture as it glides (the shown box and region), so its lines stay on the picture's edges going in
+                    // and out instead of jumping to the new size and fading there.
+                    androidx.compose.animation.AnimatedVisibility(st.cropping, enter = fadeIn(tween(200, delayMillis = 60)), exit = fadeOut(tween(160))) { CropOverlay(st.frame, shownRegion, sL, sT, sW, sH, density) }
                     // The text being moved, drawn over the stage rather than on the picture, so it isn't cut off at the edge;
                     // over the bin it dims and shrinks a little, as it will go if let go there.
                     st.dragging?.let { id ->
@@ -944,12 +970,22 @@ fun PhotoEditor(
             Box(
                 Modifier.fillMaxWidth().height(8.dp + 48.dp + 14.dp + navDp + (if (footer != null) 58.dp else 0.dp))
                     .graphicsLayer { translationY = -(imeNow.getBottom(this) - navNow.getBottom(this)).coerceAtLeast(0).toFloat() }
-                    .padding(top = 8.dp).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 14.dp).alpha(barsAlpha),
+                    .padding(top = 8.dp).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
                 AnimatedContent(
-                    modifier = Modifier.wrapContentHeight(Alignment.Bottom, unbounded = true),
+                    // The fade rides on the dock's own full height: on the short foot it would fade in only its lower half,
+                    // the rest (the tools' tops, the colours) popping in after.
+                    modifier = Modifier.wrapContentHeight(Alignment.Bottom, unbounded = true).graphicsLayer { alpha = footAlpha }
+                        // Stepped aside for the bin, a press on it only puts the picked one down.
+                        .then(if (picked) Modifier.pointerInput(Unit) {
+                            awaitEachGesture {
+                                val d = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                                d.changes.forEach { it.consume() }
+                                st.chosen = null
+                            }
+                        } else Modifier),
                     targetState = mode,
                     transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 420f)) { it / 4 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 6 }) },
                     contentAlignment = Alignment.BottomCenter,
@@ -1030,8 +1066,10 @@ fun PhotoEditor(
         }
 
         // The bin a text is dragged onto to throw it away.
+        // A picked one shows it too (tap to throw it away), and the foot steps aside for it.
+        val pickedForBin = st.chosen != null && !st.cropping && !st.drawing && st.typing == null
         AnimatedVisibility(
-            st.dragging != null && !st.knob,
+            (st.dragging != null && !st.knob) || pickedForBin,
             Modifier.align(Alignment.BottomCenter).padding(bottom = max(22f, navBottom / density + 14f).dp),
             enter = fadeIn(tween(150)) + slideInVertically { it / 4 }, exit = fadeOut(tween(150)) + slideOutVertically { it / 4 },
         ) {
@@ -1041,6 +1079,10 @@ fun PhotoEditor(
                     .border(1.dp, if (st.overBin) Color.Transparent else Color.White.copy(alpha = 0.25f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.trash2, Color.White, size = 22.dp, stroke = 1.9f) }
+            if (st.dragging == null) Box(
+                Modifier.size(56.dp).clip(CircleShape).semantics { contentDescription = t("common.delete"); role = Role.Button }
+                    .ownTap { st.chosen?.let { id -> st.keep(st.snapshot("text")); st.removeText(id) }; st.chosen = null },
+            )
         }
 
         // Writing: the photo dims, the words are written large in the middle, and their looks sit above the keyboard.
@@ -1239,17 +1281,16 @@ private fun hits(g: Geo, m: Mark, o: Offset, density: Float, ctx: Context): Bool
     val lx = dx * cos(a) - dy * sin(a)
     val ly = dx * sin(a) + dy * cos(a)
     val L = layoutText(ctx, m)
-    val hw = max(44f * density, L.outerW * g.scale + 12f * density) / 2
-    val hh = max(44f * density, L.outerH * g.scale + 12f * density) / 2
+    val hw = max(44f * density, L.outerW * g.scale + 20f * density) / 2
+    val hh = max(44f * density, L.outerH * g.scale + 20f * density) / 2
     return abs(lx) <= hw && abs(ly) <= hh
 }
 
 // ----- The parts -----
 
 @Composable
-private fun CropOverlay(f: Frame, left: Float, top: Float, bw: Float, bh: Float, density: Float) {
+private fun CropOverlay(f: Frame, v: Rc, left: Float, top: Float, bw: Float, bh: Float, density: Float) {
     Canvas(Modifier.fillMaxSize()) {
-        val v = f.view
         val x = left + (f.crop.x - v.x) / v.w * bw
         val y = top + (f.crop.y - v.y) / v.h * bh
         val w = f.crop.w / v.w * bw
@@ -1288,8 +1329,8 @@ private fun CropOverlay(f: Frame, left: Float, top: Float, bw: Float, bh: Float,
 private fun PickedRing(st: Editor, m: Mark, g: Geo, density: Float, context: Context, onEdit: () -> Unit) {
     val L = remember(m, context) { layoutText(context, m) }
     val c = g.onStage(Pt(m.x, m.y))
-    val w = max(44f * density, L.outerW * g.scale + 12f * density)
-    val h = max(44f * density, L.outerH * g.scale + 12f * density)
+    val w = max(44f * density, L.outerW * g.scale + 20f * density)
+    val h = max(44f * density, L.outerH * g.scale + 20f * density)
     Box(
         Modifier.offset { IntOffset((c.x - w / 2).roundToInt(), (c.y - h / 2).roundToInt()) }.size((w / density).dp, (h / density).dp)
             .graphicsLayer { rotationZ = deg(m.angle) + st.rotation },
@@ -1381,7 +1422,7 @@ private fun TextKey(label: String, onClick: () -> Unit) {
 }
 
 /** metal-bright: the white metal of a key on a dark stage. */
-private fun Modifier.brightMetal(shape: androidx.compose.ui.graphics.Shape): Modifier =
+internal fun Modifier.brightMetal(shape: androidx.compose.ui.graphics.Shape): Modifier =
     this.clip(shape).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
 
 private fun Modifier.glassDarkPill(): Modifier = this.clip(CircleShape).background(Color(0xB3121211)).border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
@@ -1413,11 +1454,12 @@ private fun ViewOnceKey(on: Boolean, onClick: () -> Unit) {
 @Composable
 private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, onChange: (Float) -> Unit) {
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val changeNow by rememberUpdatedState(onChange)
     BoxWithConstraints(
         modifier.height(32.dp).semantics { contentDescription = label }.pointerInput(rtl) {
             awaitEachGesture {
                 val down = awaitFirstDown()
-                fun at(x: Float) { val f = ((x - 11.dp.toPx()) / (size.width - 22.dp.toPx())).coerceIn(0f, 1f); onChange(if (rtl) 1 - f else f) }
+                fun at(x: Float) { val f = ((x - 11.dp.toPx()) / (size.width - 22.dp.toPx())).coerceIn(0f, 1f); changeNow(if (rtl) 1 - f else f) }
                 at(down.position.x); down.consume()
                 while (true) {
                     val ev = awaitPointerEvent()
@@ -1531,7 +1573,8 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
     val folded = keysUp && !toolsOpen
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(Unit) { focus.requestFocus(); keyboard?.show() }
+    // The keyboard waits to be asked for: a press on the words brings it up.
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
     val families = remember { HashMap<String, FontFamily>() }
     fun family(f: String) = families.getOrPut(f) { if (f == "sans") Inter else FontFamily(Faces.of(context, f)) }
     val px = ty.px
@@ -1587,7 +1630,7 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
                 Box(Modifier.clip(shape).background(Color(0xCC161614)).border(1.dp, Color.White.copy(alpha = 0.09f), shape).animateContentSizeSpring()) {
                     if (folded) {
                         Row(
-                            Modifier.height(48.dp).semantics { contentDescription = t("media.editor.look"); role = Role.Button }.press(scaleTo = 0.97f) { toolsOpen = true }.padding(start = 16.dp, end = 14.dp),
+                            Modifier.height(48.dp).semantics { contentDescription = t("media.editor.look"); role = Role.Button }.press(scaleTo = 0.97f) { toolsOpen = true; keyboard?.hide(); focusManager.clearFocus() }.padding(start = 16.dp, end = 14.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             FontGlyph(family(ty.font), Color.White)
@@ -1595,11 +1638,6 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
                         }
                     } else {
                         Column(Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            if (keysUp) Box(Modifier.fillMaxWidth().padding(bottom = 0.dp), contentAlignment = Alignment.CenterEnd) {
-                                Box(Modifier.size(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f)).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.92f) { toolsOpen = false }, contentAlignment = Alignment.Center) {
-                                    Icon(Lucide.x, Color.White.copy(alpha = 0.85f), size = 16.dp, stroke = 2.2f)
-                                }
-                            }
                             SizeSlider(t("media.editor.textSize"), ty.px, TEXT_MIN, TEXT_MAX,
                                 { Txt("A", P.type.footnote.copy(fontSize = 12.sp, lineHeight = 12.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.Bold) },
                                 { Txt("A", P.type.title.copy(fontSize = 21.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.Bold) },

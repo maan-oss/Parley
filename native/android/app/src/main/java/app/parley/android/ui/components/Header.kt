@@ -329,15 +329,24 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
     // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
     Box(modifier.fillMaxWidth().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Scrolled, with the name on its pill, the back arrow and the page's own keys stand on the same glass as the pill,
+            // grown in with it, so they read over what scrolls under them.
+            val c = P.colors
             Box(
                 Modifier.size(40.dp).semantics { contentDescription = "Back"; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
                 contentAlignment = Alignment.Center,
-            ) { app.parley.android.ui.icons.Icon(Lucide.chevronLeft, P.colors.foreground, size = 24.dp, stroke = 2f) }
+            ) {
+                if (morph != null) Box(Modifier.matchParentSize().graphicsLayer { val k = morph(); alpha = k; scaleX = 0.8f + 0.2f * k; scaleY = 0.8f + 0.2f * k }.glass(c, CircleShape))
+                app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
+            }
             Spacer(Modifier.width(6.dp))
             Box(Modifier.weight(1f)) {
                 Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.56).sp), maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, morph) else Modifier)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            Box(contentAlignment = Alignment.Center) {
+                if (morph != null) Box(Modifier.matchParentSize().graphicsLayer { val k = morph(); alpha = k; scaleX = 0.9f + 0.1f * k; scaleY = 0.9f + 0.1f * k }.glass(c, CircleShape))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            }
         }
         if (morph != null) MorphPill(title, tm, 15.5f / 28f, morph, Modifier.align(Alignment.TopCenter).padding(top = 16.dp).padding(horizontal = 56.dp))
     }

@@ -20,6 +20,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -561,6 +563,11 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
     val scope = rememberCoroutineScope()
     // search-fold.tsx SearchBar: Cancel slides in at the field's end as the field draws in to make room for it.
     val cancelW = remember { mutableStateOf(0) }
+    // Put down from outside (Back, a tab changed), the field lets go of the keys too: a field left focused never told it was
+    // pressed again, so a second press didn't lift the search.
+    val fieldFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    var focused by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted && focused) focus.clearFocus() }
     val room by androidx.compose.animation.core.animateDpAsState(if (lifted) with(androidx.compose.ui.platform.LocalDensity.current) { cancelW.value.toDp() } + 10.dp else 0.dp, tween(380, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "room")
     Box(modifier.fillMaxWidth()) {
     androidx.compose.animation.AnimatedVisibility(
@@ -574,7 +581,16 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
         }
     }
     Row(
-        Modifier.padding(end = room).fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(horizontal = 16.dp),
+        Modifier.padding(end = room).fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
+            // Any press on the field lifts the search, focused or not.
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    val up = waitForUpOrCancellation(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    if (up != null) { onLift(); runCatching { fieldFocus.requestFocus() } }
+                }
+            }
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -587,9 +603,11 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
                 textStyle = P.type.body.copy(fontSize = 15.sp, color = c.foreground),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.search.label") }.onFocusChanged { f ->
+                modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus).semantics { contentDescription = t("chats.search.label") }.onFocusChanged { f ->
                     // Focused, the search lifts; an empty field left puts it down again, one with words in it stays up.
-                    if (f.isFocused) onLift() else if (value.isEmpty()) scope.launch { delay(140); onDrop() }
+                    val was = focused
+                    focused = f.isFocused
+                    if (f.isFocused) onLift() else if (was && value.isEmpty()) scope.launch { delay(140); if (!focused) onDrop() }
                 },
             )
         }
@@ -758,6 +776,9 @@ private fun ChatRowView(
     modifier: Modifier = Modifier,
 ) {
     val c = P.colors
+    // The hold reads the chat as it is now (pinned, muted, read), not as it was when the row first took a finger: the gesture
+    // below is set up once, and a pin from a swipe changed the chat under it.
+    val holdNow = androidx.compose.runtime.rememberUpdatedState(onHold)
     val density = LocalDensity.current
     val feel = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
@@ -830,7 +851,7 @@ private fun ChatRowView(
                         scope.launch { sink.animateTo(1f, tween(180)) }
                         if (!lifted && x.value == 0f) {
                             feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                            at[0]?.takeIf { it.isAttached }?.let { onHold(it.boundsInWindow()) }
+                            at[0]?.takeIf { it.isAttached }?.let { holdNow.value(it.boundsInWindow()) }
                             consumeUntilUp()
                         }
                     }
@@ -951,7 +972,7 @@ private fun RowLine(chat: ChatRow, meId: String, meName: String, now: Long, type
         val meta = metaOf(p!!.metaJson)
         line = if (p.waiting) PreviewLine(text = t("thread.waiting")) else previewOf(p.kind, p.text, meta, p.deleted, p.mine, p.senderName.substringBefore(' '), meId, meName, { id -> ParleyApp.instance.repo.person(id)?.name.orEmpty() }, now)
         fromMe = p.mine
-        ticks = if (p.kind == "system") "" else p.ticks
+        ticks = if (p.kind == "system" || (chat.kind == "direct" && chat.memberIds.all { it == meId })) "" else p.ticks
         sender = if (!p.mine && chat.kind != "direct" && p.kind != "system") p.senderName.substringBefore(' ').ifEmpty { null } else null
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

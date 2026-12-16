@@ -149,7 +149,7 @@ fun NewGroupScreen(nav: Navigator) {
                                 val first = unpickedContacts.indexOfFirst { app.parley.android.ui.components.letterOf(it.name) == target }
                                 if (first >= 0) {
                                     val at = (if (picked.isNotEmpty()) 1 + picked.size else 0) + 1 + first
-                                    groupScope.launch { listState.animateScrollToItem(at) }
+                                    groupScope.launch { listState.scrollToItem(at) }
                                 }
                             }
                         }

@@ -150,9 +150,6 @@ export function ClipTrimmer({
             </span>
           ))}
         </div>
-        {/* Outside the kept stretch, the filmstrip dims. */}
-        <span aria-hidden className="absolute inset-y-0 start-0 bg-black/55" style={{ width: pct(value.start) }} />
-        <span aria-hidden className="absolute inset-y-0 end-0 bg-black/55" style={{ width: `calc(100% - ${pct(value.end)})` }} />
         <span ref={line} aria-hidden className="pointer-events-none absolute inset-y-1 w-[2px] -translate-x-1/2 rounded-full bg-white opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.25)]" />
         {/* The frame: its body moves the stretch, its two sides change its ends. */}
         <div
@@ -163,8 +160,10 @@ export function ClipTrimmer({
           onPointerUp={onUp}
           onPointerCancel={onUp}
         >
-          {/* Its edge: one rounded white line all the way round, so its corners are as round as the strip's. */}
-          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_3px_white,0_0_0_1px_rgb(0_0_0/0.2)]" />
+          {/* Its edge: one rounded white line all the way round, so its corners are as round as the strip's. Outside it the
+              filmstrip dims, right up to those round corners (a wide shadow the strip cuts off), so none of the clip shows
+              bright in the little gaps round them. */}
+          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_3px_white,0_0_0_1px_rgb(0_0_0/0.2),0_0_0_2000px_rgb(0_0_0/0.58)]" />
           {(["start", "end"] as const).map((part) => (
             <button
               key={part}

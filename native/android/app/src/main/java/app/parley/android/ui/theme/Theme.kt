@@ -154,7 +154,9 @@ val Dark = Palette(
 
 /** Inter, one variable file for every weight (the same face the website uses on Android). */
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-private fun inter(weight: Int) = Font(R.font.inter, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+private fun inter(weight: Int): androidx.compose.ui.text.font.Font =
+    if (android.os.Build.VERSION.SDK_INT >= 33) EmojiFace.InterWithEmoji(weight)
+    else Font(R.font.inter, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
 
 @OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
 val Inter = FontFamily(inter(400), inter(500), inter(600), inter(700), inter(800))

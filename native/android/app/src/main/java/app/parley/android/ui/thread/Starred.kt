@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -68,16 +69,10 @@ fun StarredScreen(nav: Navigator, chatId: String?) {
     }
     var held by remember { mutableStateOf<MessageRow?>(null) }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader("Starred messages", onBack = { nav.pop() })
+        BackHeader(t("chats.starred"), onBack = { nav.pop() })
         val list = rows
         if (list != null && list.isEmpty()) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 72.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Lucide.star, P.colors.mutedForeground, size = 44.dp, stroke = 1.5f)
-                Spacer(Modifier.height(16.dp))
-                Txt("No starred messages", P.type.headline, align = TextAlign.Center)
-                Spacer(Modifier.height(6.dp))
-                Txt("Hold a message and tap Star to find it here later.", P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center)
-            }
+            app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Starred, t("chats.starredEmpty.title"), t("chats.starredEmpty.text"), Modifier.fillMaxWidth().padding(top = 24.dp))
         } else {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                 items(list.orEmpty(), key = { it.id }) { m ->

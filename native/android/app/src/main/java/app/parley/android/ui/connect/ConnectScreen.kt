@@ -1,5 +1,8 @@
 package app.parley.android.ui.connect
 
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import app.parley.android.ui.components.foldAway
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -495,23 +498,38 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
             saveMeet(patch, onChanged)
         }
         val titles = listOf(t("meet.section.languages"), t("meet.section.interests"), t("meet.section.area"), t("meet.visibility.label"))
+        // A search lifted (languages, interests): the drawer's name, the step dots, the step's title and the keys at its foot
+        // fold away on the keys' curve, and come back when it is put down.
+        var lifted by remember { mutableStateOf(false) }
+        val sheet = app.parley.android.ui.components.LocalSheet.current
+        androidx.compose.runtime.SideEffect { sheet?.folded = lifted }
+        androidx.activity.compose.BackHandler(lifted) { lifted = false }
+        val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "fold")
         Column(Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.78f).dp)) {
-            Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.auth.StepDots(step, 4) }
+            Box(Modifier.fillMaxWidth().foldAway(fold).padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.auth.StepDots(step, 4) }
             AnimatedContent(step, Modifier.weight(1f), transitionSpec = {
                 val way = if (targetState > initialState) 1 else -1
                 (androidx.compose.animation.slideInHorizontally(tween(360)) { it * way }) togetherWith (androidx.compose.animation.slideOutHorizontally(tween(360)) { -it * way })
             }, label = "step") { s ->
-                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) {
-                    Txt(titles[s], P.type.largeTitle.copy(fontSize = 22.sp, lineHeight = 27.5.sp, letterSpacing = (-0.33).sp), weight = FontWeight.Bold, modifier = Modifier.padding(bottom = 16.dp))
+                val focus = androidx.compose.ui.platform.LocalFocusManager.current
+                Column(
+                    Modifier.fillMaxWidth()
+                        // A press on an open part of the drawer puts a lifted search down, what was picked kept.
+                        .pointerInput(lifted) { if (lifted) detectTapGestures { focus.clearFocus(); lifted = false } }
+                        .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                ) {
+                    Box(Modifier.foldAway(fold)) {
+                        Txt(titles[s], P.type.largeTitle.copy(fontSize = 22.sp, lineHeight = 27.5.sp, letterSpacing = (-0.33).sp), weight = FontWeight.Bold, modifier = Modifier.padding(bottom = 16.dp))
+                    }
                     when (s) {
-                        0 -> LanguagesEditor(meet.strings("languages")) { save(JSONObject().put("languages", JSONArray(it))) }
-                        1 -> InterestsEditor(meet.strings("interests")) { save(JSONObject().put("interests", JSONArray(it))) }
+                        0 -> LanguagesEditor(meet.strings("languages"), lifted, { lifted = it }) { save(JSONObject().put("languages", JSONArray(it))) }
+                        1 -> InterestsEditor(meet.strings("interests"), lifted, { lifted = it }) { save(JSONObject().put("interests", JSONArray(it))) }
                         2 -> AreaEditor(meet.optJSONObject("area")) { save(JSONObject().put("area", it ?: JSONObject.NULL)) }
                         else -> VisibilityChoice(meet.optString("visibility", "everyone")) { save(JSONObject().put("visibility", it)) }
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth().foldAway(fold).padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 AnimatedVisibility(step > 0) { Button(t("common.back"), kind = ButtonKind.Glass) { step-- } }
                 Button(if (step == 3) t("common.done") else t("common.next"), Modifier.weight(1f)) { if (step == 3) close() else step++ }
             }
@@ -539,21 +557,26 @@ fun meetSettingsSheet() {
                 content()
             }
             Section(t("meet.visibility.label")) { VisibilityChoice(meet.optString("visibility", "everyone")) { save(JSONObject().put("visibility", it)) } }
-            Section(t("meet.section.languages")) { LanguagesEditor(meet.strings("languages")) { save(JSONObject().put("languages", JSONArray(it))) } }
-            Section(t("meet.section.interests")) { InterestsEditor(meet.strings("interests")) { save(JSONObject().put("interests", JSONArray(it))) } }
+            Section(t("meet.section.languages")) { LanguagesEditor(meet.strings("languages"), false, {}) { save(JSONObject().put("languages", JSONArray(it))) } }
+            Section(t("meet.section.interests")) { InterestsEditor(meet.strings("interests"), false, {}) { save(JSONObject().put("interests", JSONArray(it))) } }
             Section(t("meet.section.area")) { AreaEditor(meet.optJSONObject("area")) { save(JSONObject().put("area", it ?: JSONObject.NULL)) } }
         }
     }
 }
 
-/** LanguagesEditor: the ones picked as metal chips (tap to take off); under them a search and the whole list. */
+/**
+ * LanguagesEditor: the ones picked as metal chips (tap to take off); under them a search and the whole list. With `onLift`, the
+ * search lifts (search-fold.tsx): pressed, it goes to the top and draws in for Cancel while the rest folds away, and the
+ * languages show as rows, a picked one with its mark in colour at the end; a press anywhere else puts it down, picks kept.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LanguagesEditor(value: List<String>, onChange: (List<String>) -> Unit) {
+private fun LanguagesEditor(value: List<String>, lifted: Boolean, onLift: (Boolean) -> Unit, onChange: (List<String>) -> Unit) {
     val c = P.colors
     var query by remember { mutableStateOf("") }
     val full = value.size >= MAX_LANGUAGES
-    if (value.isNotEmpty()) FlowRow(Modifier.padding(bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "langFold")
+    if (value.isNotEmpty()) FlowRow(Modifier.foldAway(fold).padding(bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         value.forEach { code ->
             Row(
                 Modifier.height(40.dp).metal(c, CircleShape).semantics { contentDescription = t("meet.speak.remove", "language" to englishName(code)); role = Role.Button }
@@ -565,31 +588,47 @@ private fun LanguagesEditor(value: List<String>, onChange: (List<String>) -> Uni
             }
         }
     }
-    if (full) { Txt(t("meet.speak.limit", "max" to MAX_LANGUAGES), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp)); return }
-    SearchField(query, { query = it }, t("meet.speak.search"))
+    if (full && !lifted) { Txt(t("meet.speak.limit", "max" to MAX_LANGUAGES), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp)); return }
+    app.parley.android.ui.chats.SearchBar(query, { query = it }, t("meet.speak.search"), lifted = lifted, onLift = { onLift(true) }, onDrop = { onLift(false) })
+    androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted) query = "" }
     val q = query.trim().lowercase()
-    val rows = LANGUAGE_ORDER.filter { it !in value }.filter { q.isEmpty() || englishName(it).lowercase().contains(q) || nativeName(it).lowercase().contains(q) || it == q }
+    val rows = LANGUAGE_ORDER.filter { lifted || it !in value }.filter { q.isEmpty() || englishName(it).lowercase().contains(q) || nativeName(it).lowercase().contains(q) || it == q }
         .sortedBy { if (q.isEmpty()) 0 else if (englishName(it).lowercase().startsWith(q) || nativeName(it).lowercase().startsWith(q)) 0 else 1 }
     Spacer(Modifier.height(16.dp))
     if (rows.isEmpty()) Txt(t("meet.speak.noMatch", "query" to query.trim()), P.type.body.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
     else Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
         rows.forEachIndexed { i, code ->
+            val on = code in value
             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-            Row(Modifier.fillMaxWidth().press(scaleTo = 1f) { onChange(value + code); query = "" }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth().press(scaleTo = 1f) { if (on) onChange(value - code) else if (!full) onChange(value + code) }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Icon(Lucide.languages, c.mutedForeground, size = 16.dp, stroke = 1.9f) }
                 Column(Modifier.weight(1f)) {
                     Txt(nativeName(code), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1)
                     if (englishName(code) != nativeName(code)) Txt(englishName(code), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1)
                 }
-                Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2f) }
+                PickedMark(on)
             }
         }
     }
 }
 
-/** InterestsEditor: a search, the themes (with how many are picked in each), and the theme's interests as chips. */
+/** At a row's end: a plus while not picked, a tick in the app's colour once picked, going over on a spring. */
+@Composable
+private fun PickedMark(on: Boolean) {
+    val c = P.colors
+    androidx.compose.animation.Crossfade(on, animationSpec = tween(180), label = "picked") { picked ->
+        if (picked) Box(Modifier.size(28.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.check, c.metalText, size = 15.dp, stroke = 2.6f) }
+        else Box(Modifier.size(28.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Icon(Lucide.plus, c.mutedForeground, size = 15.dp, stroke = 2f) }
+    }
+}
+
+/**
+ * InterestsEditor: a search, the themes (with how many are picked in each), and the theme's interests as chips. With the search
+ * lifted, the themes and the count fold away and the interests show as rows, a picked one marked in colour at the end.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun InterestsEditor(value: List<String>, onChange: (List<String>) -> Unit) {
+private fun InterestsEditor(value: List<String>, lifted: Boolean, onLift: (Boolean) -> Unit, onChange: (List<String>) -> Unit) {
     val c = P.colors
     var query by remember { mutableStateOf("") }
     var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> th.second.any { it.first in value } }.coerceAtLeast(0)) }
@@ -597,18 +636,32 @@ private fun InterestsEditor(value: List<String>, onChange: (List<String>) -> Uni
     val q = query.trim().lowercase()
     val found = if (q.isEmpty()) null else INTEREST_ORDER.filter { interestLabel(it).lowercase().contains(q) || it.lowercase().contains(q) }
     val shown = if (!found.isNullOrEmpty()) found else INTEREST_THEMES[theme].second.map { it.first }
-    SearchField(query, { query = it }, t("meet.speak.interests.search"))
-    if (found.isNullOrEmpty()) Box(Modifier.padding(top = 12.dp)) {
+    val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "intFold")
+    app.parley.android.ui.chats.SearchBar(query, { query = it }, t("meet.speak.interests.search"), lifted = lifted, onLift = { onLift(true) }, onDrop = { onLift(false) })
+    androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted) query = "" }
+    if (found.isNullOrEmpty()) Box(Modifier.foldAway(fold).padding(top = 12.dp)) {
         ThemeRow(theme, picked = { false }, count = { i -> INTEREST_THEMES[i].second.count { it.first in value } }) { theme = it }
     }
-    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp), horizontalArrangement = Arrangement.End) {
+    Row(Modifier.fillMaxWidth().foldAway(fold).padding(start = 4.dp, end = 4.dp, top = 8.dp), horizontalArrangement = Arrangement.End) {
         Txt(if (value.isNotEmpty()) t("meet.speak.interests.count", "count" to value.size, "max" to MAX_INTERESTS) else " ", P.type.footnote.copy(fontSize = 12.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium)
     }
     if (found != null && found.isEmpty()) Txt(t("meet.speak.interests.noMatch", "query" to query.trim()), P.type.body.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
-    FlowRow(Modifier.padding(top = 4.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        shown.forEach { k ->
-            val on = k in value
-            MeetChip(interestLabel(k), on, enabled = on || !full, lead = interestEmoji(k)) { onChange(if (on) value - k else value + k) }
+    androidx.compose.animation.AnimatedContent(lifted, transitionSpec = { fadeIn(tween(220, 80)) togetherWith fadeOut(tween(120)) }, label = "intView") { asRows ->
+        if (asRows) Column(Modifier.padding(top = 12.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
+            shown.forEachIndexed { i, k ->
+                val on = k in value
+                if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                Row(Modifier.fillMaxWidth().press(scaleTo = 1f) { if (on) onChange(value - k) else if (!full) onChange(value + k) }.padding(horizontal = 16.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Txt(interestEmoji(k), P.type.body.copy(fontSize = 16.sp)) }
+                    Txt(interestLabel(k), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+                    PickedMark(on)
+                }
+            }
+        } else FlowRow(Modifier.padding(top = 4.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            shown.forEach { k ->
+                val on = k in value
+                MeetChip(interestLabel(k), on, enabled = on || !full, lead = interestEmoji(k)) { onChange(if (on) value - k else value + k) }
+            }
         }
     }
 }

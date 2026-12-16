@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.ime
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.LruCache
@@ -144,7 +145,7 @@ object StickerArt {
         override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
     }
 
-    fun stillPath(id: String) = "/stickers/still/$id.webp?r=16"
+    fun stillPath(id: String) = "/stickers/still/$id.webp?r=17"
     fun cachedSheet(id: String, px: Int): ImageBitmap? = sheets.get("$id@$px")
 
     /** The frames, each about `px` square (never larger than they were drawn). */
@@ -196,7 +197,7 @@ internal fun StickerArtwork(id: String, tick: State<Int>?, modifier: Modifier) {
     val repo = ParleyApp.instance.repo
     val density = LocalDensity.current
     val px = with(density) { 84.dp.roundToPx() }
-    val still by produceState(repo.cachedPicture(StickerArt.stillPath(id))?.asImageBitmap(), id) { if (value == null) value = repo.picture(StickerArt.stillPath(id), maxSide = 256)?.asImageBitmap() }
+    val still by produceState(repo.cachedPicture(StickerArt.stillPath(id))?.asImageBitmap(), id) { if (value == null) value = repo.picture(StickerArt.stillPath(id), maxSide = 512)?.asImageBitmap() }
     val sheet by produceState(if (tick != null) StickerArt.cachedSheet(id, px) else null, id, tick != null) {
         if (tick != null && value == null) { delay(120); value = StickerArt.sheet(id, px) }
     }
@@ -249,7 +250,7 @@ private fun cellOf(ref: String, own: Set<String>): Cell? {
  * while it can be seen. Scrolled down by hand, the search tucks away and the dock grows (onBrowse).
  */
 @Composable
-fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: () -> Unit, onBrowse: (() -> Unit)? = null, playing: Boolean = true) {
+fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse: (() -> Unit)? = null, playing: Boolean = true) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val version = StickerShelf.version
@@ -261,7 +262,8 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: () -> Unit, onBrowse: (
     val sections = buildList {
         if (recent.isNotEmpty()) add(RECENT)
         if (favourites.isNotEmpty()) add(FAVOURITES)
-        add(YOURS)
+        // Your stickers, with Create, only where one's own can go (not on an update, which others' phones draw).
+        if (onCreate != null) add(YOURS)
         Stickers.free.forEach { add(it.id) }
         if (member) Stickers.plusSets.forEach { add(it.id) }
     }
@@ -278,7 +280,11 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: () -> Unit, onBrowse: (
     var jumping by remember { mutableStateOf<String?>(null) }
     val scrolled by remember(sections) { derivedStateOf { sections.getOrElse(list.firstVisibleItemIndex) { sections.last() } } }
     val active = jumping ?: scrolled
-    val tuck = rememberTuck(onBrowse) { q.isNotEmpty() }
+    val imeUp = androidx.compose.foundation.layout.WindowInsets.Companion.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val typing = androidx.compose.runtime.rememberUpdatedState(imeUp)
+    val panelFocus = androidx.compose.ui.platform.LocalFocusManager.current
+    androidx.compose.runtime.LaunchedEffect(imeUp) { if (!imeUp && DockSearch.focused) { kotlinx.coroutines.delay(120); panelFocus.clearFocus() } }
+    val tuck = rememberTuck(onBrowse) { (q.isNotEmpty() || DockSearch.focused) && typing.value }
     TuckColumn(tuck, row = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) }) { foot ->
         if (results == null) {
             SectionBar(sections, active, Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 4.dp)) { s ->
@@ -314,7 +320,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: () -> Unit, onBrowse: (
                         s == RECENT -> Grid(recent.take(4)) { StickerCell(it, tick, onPick) }
                         s == FAVOURITES -> Grid(favourites) { StickerCell(it, tick, onPick) }
                         s == YOURS -> Grid(listOf<Cell?>(null) + own.map { Cell(StickerShelf.pictureRef(it), null, it) }) { cell ->
-                            if (cell == null) CreateTile(onCreate) else StickerCell(cell, tick, onPick)
+                            if (cell == null) CreateTile(onCreate ?: {}) else StickerCell(cell, tick, onPick)
                         }
                         plusSet != null -> Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(plusGround(plusSet.id)).padding(4.dp)) {
                             Grid(plusSet.stickers.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, { _ -> onPick(StickerPick.Plus(cell.ref)) }, plus = true) }

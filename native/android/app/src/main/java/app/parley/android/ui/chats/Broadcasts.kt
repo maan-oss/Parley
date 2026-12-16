@@ -288,7 +288,6 @@ fun textSheet(title: String, initial: String, max: Int, onSave: (String) -> Unit
         val clean = value.text.split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ")
         val ok = clean.isNotEmpty() && clean != initial.trim()
         val focus = remember { FocusRequester() }
-        LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth().height(56.dp).glass(c, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 BasicTextField(
@@ -448,7 +447,6 @@ internal fun NameRow(picture: @Composable () -> Unit, value: String, onValue: (S
     val c = P.colors
     val focus = remember { FocusRequester() }
     var focused by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     val shape = RoundedCornerShape(16.dp)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         picture()

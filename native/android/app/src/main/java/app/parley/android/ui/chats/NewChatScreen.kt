@@ -253,7 +253,7 @@ fun NewChatScreen(nav: Navigator) {
                 if (meShown || contacts.isNotEmpty()) at++
                 if (meShown && me != null) at++
                 at += sections.indexOfFirst { it.first == target }.coerceAtLeast(0)
-                scope.launch { listState.animateScrollToItem(at) }
+                scope.launch { listState.scrollToItem(at) }
             }
             Unit
         }

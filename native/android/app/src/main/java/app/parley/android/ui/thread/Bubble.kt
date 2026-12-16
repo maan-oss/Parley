@@ -453,6 +453,9 @@ fun SoftStamp(time: String, ticks: String?, edited: Boolean) {
     }
 }
 
+/** In Message yourself there is no one to deliver to or be read by: its messages carry no ticks. */
+val LocalNoTicks = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 /** messages.tsx Stamp: pinned, starred, "Edited", the time and the ticks, 11 px on a 14 px line, 4 apart. */
 @Composable
 fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
@@ -463,7 +466,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
         if (LocalStarred.current) Icon(Lucide.star, tint.copy(alpha = tint.alpha * 0.8f), size = 10.dp, stroke = 2f, filled = true)
         if (edited) Txt(t("thread.edited"), style, color = tint)
         Txt(time, style.copy(fontFeatureSettings = "tnum"), color = tint)
-        if (ticks != null && ticks != "failed") TickMark(ticks, tint, 14.dp, read)
+        if (ticks != null && ticks != "failed" && !LocalNoTicks.current) TickMark(ticks, tint, 14.dp, read)
     }
 }
 

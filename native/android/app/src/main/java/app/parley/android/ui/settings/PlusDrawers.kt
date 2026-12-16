@@ -134,7 +134,7 @@ object PlusDrawers {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     SETS.forEach { (id, title) ->
                         Row(Modifier.width(w).height(40.dp).clip(CircleShape).press(scaleTo = 0.96f) { at = id }, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                            SiteArt("/stickers/still/${if (id == "ziggy") "plus-hi" else "plus-$id-hi"}.webp?r=16", Modifier.size(24.dp))
+                            SiteArt("/stickers/still/${if (id == "ziggy") "plus-hi" else "plus-$id-hi"}.webp?r=17", Modifier.size(24.dp))
                             Txt(title, P.type.subhead.copy(fontSize = 14.sp), color = if (id == at) c.foreground else c.mutedForeground, weight = FontWeight.Medium)
                         }
                     }
@@ -148,7 +148,7 @@ object PlusDrawers {
                 ) {
                     ids.chunked(4).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            row.forEach { id -> SiteArt("/stickers/still/$id.webp?r=16", Modifier.weight(1f).aspectRatio(1f).padding(4.dp)) }
+                            row.forEach { id -> SiteArt("/stickers/still/$id.webp?r=17", Modifier.weight(1f).aspectRatio(1f).padding(4.dp)) }
                         }
                     }
                 }

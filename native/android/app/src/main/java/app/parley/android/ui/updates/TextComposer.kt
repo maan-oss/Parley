@@ -864,36 +864,31 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
     val repo = ParleyApp.instance.repo
     Sheets.show(t("thread.emoji.stickers")) { close ->
         val onLight = isLightStatus(bg)
+        // status-place.tsx StickerTray: the five in one even row on a panel the update's colour, each a white tile with its own
+        // drawn sign and its name under it, the same width each so they sit evenly whatever the phone's width.
         Row(
             Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(wash(bg))
-                .innerShadow(RoundedCornerShape(22.dp), Shadow(radius = 0.dp, spread = 1.dp, color = Color.Black.copy(alpha = 0.06f))).padding(start = 8.dp, end = 8.dp, top = 14.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.Center,
+                .innerShadow(RoundedCornerShape(22.dp), Shadow(radius = 0.dp, spread = 1.dp, color = Color.Black.copy(alpha = 0.06f))).padding(start = 6.dp, end = 6.dp, top = 14.dp, bottom = 12.dp),
         ) {
             val me = repo.me.value
-            // A question and a poll (status-place.tsx StickerTray): a white tile each with its own drawn sign.
-            for ((kind, label) in if (stickers) listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll"), "music" to t("status.music.title"), "voice" to t("status.compose.mode.voice")) else emptyList()) {
+            @Composable
+            fun Tile(label: String, enabled: Boolean, onClick: () -> Unit, sign: @Composable () -> Unit) {
                 Column(
-                    Modifier.width(72.dp).press(scaleTo = 0.93f) { close(); onPick("?$kind") },
+                    Modifier.weight(1f).alpha(if (enabled) 1f else 0.4f).press(enabled = enabled, scaleTo = 0.93f, onClick = onClick),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Box(Modifier.size(56.dp).softShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-                        // The app's own line icons in ink on the white tile (no coloured badges).
-                        Icon(when (kind) { "question" -> Lucide.messageCircleQuestionMark; "poll" -> Lucide.chartColumn; "music" -> Lucide.music; else -> Lucide.mic }, INK_DARK, size = 26.dp, stroke = 1.8f)
-                    }
-                    Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                    Box(Modifier.size(56.dp).softShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) { sign() }
+                    Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 2.dp))
                 }
             }
-            Column(
-                Modifier.width(72.dp).alpha(if (mentionOff) 0.4f else 1f).press(enabled = !mentionOff, scaleTo = 0.93f) {
-                    close()
-                    PersonPicker.show(t("status.mention.add")) { p -> onPick("@${p.id}") }
-                },
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(Modifier.size(56.dp).softShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-                    Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 34.dp)
-                }
-                Txt(t("status.compose.addon.mention"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+            if (stickers) {
+                Tile(t("status.sticker.question"), true, { close(); onPick("?question") }) { QuestionSign() }
+                Tile(t("status.sticker.poll"), true, { close(); onPick("?poll") }) { PollSign() }
+                Tile(t("status.music.title"), true, { close(); onPick("?music") }) { TrayMusicSign() }
+                Tile(t("status.compose.mode.voice"), true, { close(); onPick("?voice") }) { TrayVoiceSign() }
+            }
+            Tile(t("status.compose.addon.mention"), !mentionOff, { close(); PersonPicker.show(t("status.mention.add")) { p -> onPick("@${p.id}") } }) {
+                Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 34.dp)
             }
         }
         Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(1.dp).background(P.colors.foreground.copy(alpha = 0.08f)))
@@ -1039,7 +1034,11 @@ internal fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, onMix: (S
 @Composable
 private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color, light: Boolean, enabled: Boolean = true, onChange: (Float) -> Unit) {
     var held by remember { mutableStateOf(false) }
-    val grow by animateFloatAsState(if (held) 1.16f else 1f, spring(stiffness = 500f), label = "thumb")
+    // The gesture outlives a composition: it calls whatever this slider is for now (the words or the background), never
+    // the one it was first drawn for.
+    val changeNow by androidx.compose.runtime.rememberUpdatedState(onChange)
+    val grow by animateFloatAsState(if (held) 1.1f else 1f, spring(stiffness = 500f), label = "thumb")
+    val clear = thumb.alpha < 0.999f || label == t("media.editor.transparency")
     val ink = if (light) INK_DARK else Color.White
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Txt(label, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = ink.copy(alpha = 0.85f), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 4.dp))
@@ -1054,13 +1053,15 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
                             val ch = down.changes.firstOrNull() ?: continue
                             if (ch.pressed) {
                                 held = true
-                                onChange(((ch.position.x - 16.dp.toPx()) / (size.width - 32.dp.toPx())).coerceIn(0f, 1f))
+                                changeNow(((ch.position.x - 16.dp.toPx()) / (size.width - 32.dp.toPx())).coerceIn(0f, 1f))
                                 ch.consume()
                             } else held = false
                         }
                     }
                 }),
         ) {
+            // See-through shows as see-through: a check under the track and the thumb, as the colour thins over it live.
+            if (clear) Box(Modifier.matchParentSize().clip(CircleShape).drawBehind { checks(size.width, size.height) })
             Box(
                 Modifier.matchParentSize().clip(CircleShape).background(track)
                     .innerShadow(CircleShape, Shadow(radius = 0.dp, spread = 1.dp, color = if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.14f)))
@@ -1069,10 +1070,24 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
             val f = value.coerceIn(0f, 1f)
             Box(
                 Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp).size(30.dp).scale(grow)
-                    .softShadow(CircleShape, Shadow(radius = 14.dp, spread = (-3).dp, color = Color.Black.copy(alpha = 0.55f), offset = DpOffset(0.dp, 4.dp)))
-                    .clip(CircleShape).background(Color.White).padding(3.dp).clip(CircleShape).background(thumb),
+                    // A tight shadow: held at either end, or in a panel's last row, nothing of the knob is cut off.
+                    .softShadow(CircleShape, Shadow(radius = 6.dp, spread = (-1).dp, color = Color.Black.copy(alpha = 0.45f), offset = DpOffset(0.dp, 2.dp)))
+                    .clip(CircleShape).background(Color.White).padding(3.dp).clip(CircleShape)
+                    .then(if (clear) Modifier.drawBehind { checks(size.width, size.height) } else Modifier).background(thumb),
             )
         }
+    }
+}
+
+/** A light-and-grey check, the usual sign of see-through under a colour. */
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.checks(w: Float, h: Float) {
+    val cell = 6f * density
+    drawRect(Color(0xFFF2F2F2))
+    var y = 0f; var row = 0
+    while (y < h) {
+        var x = if (row % 2 == 0) 0f else cell
+        while (x < w) { drawRect(Color(0xFFC9C9C9), Offset(x, y), androidx.compose.ui.geometry.Size(cell, cell)); x += cell * 2 }
+        y += cell; row++
     }
 }
 

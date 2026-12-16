@@ -41,6 +41,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
@@ -127,8 +130,8 @@ import kotlin.math.roundToInt
 private const val MAX_SECONDS = 60.0
 private const val MAX_BYTES = 16.0 * 1024 * 1024
 private const val FRAMES = 10
-private const val CROP_TOP = 76f
-private const val CROP_FOOT = 176f
+private const val CROP_TOP = 62f
+private const val CROP_FOOT = 158f
 private const val MIN_CROP = 0.14f
 private const val DECOR_MAX = 24
 private val ASPECTS = listOf("original", "free", "square", "9:16", "4:5", "16:9")
@@ -210,6 +213,7 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
     var caption by remember { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
     var paused by remember { mutableStateOf(false) }
+    var trimming by remember { mutableStateOf(false) }
     val decor = remember { mutableStateListOf<Decor>() }
     var decorKey by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<String?>(null) }
@@ -238,7 +242,7 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
     LaunchedEffect(Unit) {
         while (isActive) {
             val at = player.currentPosition / 1000.0
-            if (at >= end - 0.03 || at < start - 0.3) player.seekTo((start * 1000).toLong())
+            if (!trimming && (at >= end - 0.03 || at < start - 0.3)) player.seekTo((start * 1000).toLong())
             delay(60)
         }
     }
@@ -274,7 +278,16 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         val stageW = constraints.maxWidth / density
         val stageH = constraints.maxHeight / density
         val view = if (cropping != null) full else kept
-        val area = if (cropping != null) VRect(16f, CROP_TOP, max(40f, stageW - 32), max(40f, stageH - CROP_TOP - CROP_FOOT)) else VRect(0f, 0f, stageW, stageH)
+        // The crop tool's room: under its bar and above its shapes, each measured from the phone's own bars, so the
+        // picture never runs under Cancel and Done or the shapes under the phone's buttons.
+        val dens = LocalDensity.current
+        val barTop = WindowInsets.statusBars.getTop(dens) / density
+        val barFoot = WindowInsets.navigationBars.getBottom(dens) / density
+        val cropTop = barTop + CROP_TOP
+        val cropFoot = barFoot + CROP_FOOT
+        val area = if (cropping != null) VRect(16f, cropTop, max(40f, stageW - 32), max(40f, stageH - cropTop - cropFoot)) else VRect(0f, 0f, stageW, stageH)
+        // Writing on it: everything round the picture steps away, the words have it to themselves.
+        val chrome by animateFloatAsState(if (writing != null) 0f else 1f, tween(200), label = "chrome")
         val k = min(area.width / view.width, area.height / view.height)
         val box = VRect(area.left + (area.width - view.width * k) / 2, area.top + (area.height - view.height * k) / 2, view.width * k, view.height * k)
         val glide = spring<Float>(dampingRatio = 1f, stiffness = 260f)
@@ -317,9 +330,9 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         }
 
         // The top: close and the tools, the filmstrip under them; the crop tool's own bar while it is open.
-        Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(if (cropping != null) listOf(Color.Transparent, Color.Transparent) else listOf(Color.Black.copy(alpha = 0.6f), Color.Black.copy(alpha = 0.25f), Color.Transparent)))) {
+        Column(Modifier.fillMaxWidth().graphicsLayer { alpha = chrome }.background(Brush.verticalGradient(if (cropping != null) listOf(Color.Transparent, Color.Transparent) else listOf(Color.Black.copy(alpha = 0.6f), Color.Black.copy(alpha = 0.25f), Color.Transparent)))) {
             AnimatedContent(cropping != null, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { -it / 8 }) togetherWith fadeOut(tween(120)) }, label = "top") { inCrop ->
-                if (inCrop) Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (inCrop) Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         Box(Modifier.height(40.dp).glassDark(CircleShape).press(scaleTo = 0.96f) { cancelCrop() }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
                             Txt(t("common.cancel"), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color.White, weight = FontWeight.SemiBold)
@@ -349,7 +362,13 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
                         }) { Icon(Lucide.sticker, it, size = 19.dp, stroke = 1.8f) }
                         StageButton(t("media.editor.addText"), false, enabled = decor.size < DECOR_MAX, onClick = { openText(null) }) { Icon(Lucide.type, it, size = 19.dp, stroke = 2f) }
                     }
-                    ClipTrimmer(v.durationS, MAX_SECONDS, start, end, frames, rotate, flip, { player.currentPosition / 1000.0 }) { s, e, moved -> changeStretch(s, e, moved) }
+                    ClipTrimmer(v.durationS, MAX_SECONDS, start, end, frames, rotate, flip, { player.currentPosition / 1000.0 }, onHold = { held ->
+                        // While an end is pulled the picture jumps to the nearest key frame, quick enough to keep up with the
+                        // finger; let go, it lands on the exact moment.
+                        trimming = held
+                        player.setSeekParameters(if (held) androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC else androidx.media3.exoplayer.SeekParameters.EXACT)
+                        if (!held) player.seekTo((start * 1000).toLong())
+                    }) { s, e, moved -> changeStretch(s, e, moved) }
                     if (v.durationS > MAX_SECONDS + 0.5) Txt(t("media.editor.trimLong", "max" to MAX_SECONDS.toInt()), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.7f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp))
                 }
             }
@@ -358,9 +377,9 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         }
 
         // The foot: the caption, Share and who sees it; the crop tool's shapes and turns while it is open.
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Brush.verticalGradient(if (cropping != null) listOf(Color.Transparent, Color.Transparent) else listOf(Color.Transparent, Color.Black.copy(alpha = 0.4f), Color.Black.copy(alpha = 0.75f)))).imePadding().navigationBarsPadding()) {
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = chrome }.background(Brush.verticalGradient(if (cropping != null) listOf(Color.Transparent, Color.Transparent) else listOf(Color.Transparent, Color.Black.copy(alpha = 0.4f), Color.Black.copy(alpha = 0.75f)))).imePadding().navigationBarsPadding()) {
             AnimatedContent(cropping != null, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 6 }) togetherWith fadeOut(tween(120)) }, label = "foot") { inCrop ->
-                if (inCrop) Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 16.dp, top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (inCrop) Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 6.dp, top = 14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Shapes(aspect, RW, RH) { a ->
                         aspect = a
                         ratioOf(a, RW, RH)?.let { r -> draft = largest(r, RW, RH, frame) }
@@ -597,7 +616,7 @@ private fun CropFrame(frame: VRect, box: VRect, k: Float, grid: Boolean, rw: Flo
 
 /** clip-trimmer.tsx: the filmstrip, with the stretch kept framed in white, its ends dragged, its body slid. */
 @Composable
-private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Double, frames: List<Bitmap?>, turn: Int, flip: Boolean, playhead: () -> Double, onChange: (Double, Double, String) -> Unit) {
+private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Double, frames: List<Bitmap?>, turn: Int, flip: Boolean, playhead: () -> Double, onHold: (Boolean) -> Unit = {}, onChange: (Double, Double, String) -> Unit) {
     val span = max(0.5, min(maxS, duration))
     fun clampStretch(s0: Double, e0: Double, part: String): Pair<Double, Double> {
         var s = s0; var e = e0
@@ -610,7 +629,11 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
         return r2(max(0.0, s)) to r2(min(duration, e))
     }
     var now by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) { while (true) { now = playhead().toFloat(); delay(33) } }
+    var holding by remember { mutableStateOf(false) }
+    val holdNow by rememberUpdatedState(onHold)
+    val changeNow by rememberUpdatedState(onChange)
+    // Read about as often as the screen draws, so the line moves with the picture rather than in steps.
+    LaunchedEffect(Unit) { while (true) { now = playhead().toFloat(); delay(16) } }
     val length = Math.round((end - start) * 10) / 10.0
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -650,15 +673,18 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
                         }
                         down.consume()
                         val s0 = startNow; val e0 = endNow
-                        while (true) {
-                            val ev = awaitPointerEvent()
-                            val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
-                            if (!ch.pressed) break
-                            val dt = (ch.position.x - down.position.x) * duration / max(1f, width)
-                            val (ns, ne) = when (part) { "move" -> clampStretch(s0 + dt, e0 + dt, part); "start" -> clampStretch(s0 + dt, e0, part); else -> clampStretch(s0, e0 + dt, part) }
-                            onChange(ns, ne, part)
-                            ch.consume()
-                        }
+                        holding = true; holdNow(true)
+                        try {
+                            while (true) {
+                                val ev = awaitPointerEvent()
+                                val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
+                                if (!ch.pressed) break
+                                val dt = (ch.position.x - down.position.x) * duration / max(1f, width)
+                                val (ns, ne) = when (part) { "move" -> clampStretch(s0 + dt, e0 + dt, part); "start" -> clampStretch(s0 + dt, e0, part); else -> clampStretch(s0, e0 + dt, part) }
+                                changeNow(ns, ne, part)
+                                ch.consume()
+                            }
+                        } finally { holding = false; holdNow(false) }
                     }
                 },
         ) {
@@ -680,14 +706,22 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
                     }
                 }
             }
-            // Outside the kept stretch, the filmstrip dims.
-            Box(Modifier.fillMaxHeight().width((wPx * pct(start) / LocalDensity.current.density).dp).background(Color.Black.copy(alpha = 0.55f)))
-            Box(Modifier.align(Alignment.CenterEnd).fillMaxHeight().width((wPx * (1 - pct(end)) / LocalDensity.current.density).dp).background(Color.Black.copy(alpha = 0.55f)))
-            // Where it is playing.
-            val d = LocalDensity.current.density
-            Box(Modifier.offset(x = ((wPx * (now / max(0.001, duration).toFloat()).coerceIn(0f, 1f)) / d - 1).dp).padding(vertical = 4.dp).width(2.dp).fillMaxHeight().clip(CircleShape).background(Color.White))
             // The frame: its body moves the stretch, its sides change its ends.
             val fx = wPx * pct(start); val fw = wPx * (pct(end) - pct(start))
+            // Outside the kept stretch the filmstrip dims, right up to the frame's round corners: none of the clip shows
+            // bright in the little gaps round them.
+            Canvas(Modifier.fillMaxSize()) {
+                val cut = androidx.compose.ui.graphics.Path().apply {
+                    fillType = androidx.compose.ui.graphics.PathFillType.EvenOdd
+                    addRect(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height))
+                    addRoundRect(androidx.compose.ui.geometry.RoundRect(fx, 0f, fx + fw, size.height, androidx.compose.ui.geometry.CornerRadius(14.dp.toPx())))
+                }
+                drawPath(cut, Color.Black.copy(alpha = 0.6f))
+            }
+            // Where it is playing (out of the way while an end is held: the picture is finding the new place).
+            val d = LocalDensity.current.density
+            val headK by animateFloatAsState(if (holding) 0f else 1f, tween(160), label = "head")
+            Box(Modifier.graphicsLayer { translationX = wPx * (now / max(0.001, duration).toFloat()).coerceIn(0f, 1f) - d; alpha = headK }.padding(vertical = 4.dp).width(2.dp).fillMaxHeight().clip(CircleShape).background(Color.White))
             Box(
                 Modifier.offset(x = (fx / d).dp).width((fw / d).dp).fillMaxHeight().border(3.dp, Color.White, RoundedCornerShape(14.dp)),
             ) {

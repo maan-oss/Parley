@@ -77,7 +77,15 @@ import kotlinx.coroutines.launch
 class SheetSpec(title: String?, val description: String? = null, val held: Boolean = false, val footer: (@Composable (close: () -> Unit) -> Unit)? = null, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
     /** Its name, which can change while it's open (New plan becomes Your plan is ready); the name crossfades. */
     var title by mutableStateOf(title)
+    /**
+     * A search in it lifted to the top (search-fold.tsx): the drawer's name and its close fold away above it, on the keys'
+     * curve, and come back when it is put down.
+     */
+    var folded by mutableStateOf(false)
 }
+
+/** The drawer a piece of content is drawn in, so it can fold the drawer's name away for a lifted search. */
+val LocalSheet = androidx.compose.runtime.compositionLocalOf<SheetSpec?> { null }
 
 object Sheets {
     /** `parked`: stepped down out of view under a drawer opened over it (push), kept alive, and back up when that one goes. */
@@ -232,7 +240,8 @@ object Sheets {
                     },
             ) {
                 Column(Modifier.fillMaxWidth().verticalScroll(scroll).navigationBarsPadding()) {
-                    if (over) {
+                    val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
+                    if (over) Column(Modifier.fillMaxWidth().foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
                                 name,
@@ -242,7 +251,9 @@ object Sheets {
                         }
                         entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 12.dp)) }
                     } else Spacer(Modifier.height(16.dp))
-                    entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
+                    androidx.compose.runtime.CompositionLocalProvider(LocalSheet provides entry.spec) {
+                        entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
+                    }
                     if (entry.spec.footer != null) Spacer(Modifier.height(with(density) { footH.toDp() }))
                 }
                 entry.spec.footer?.let { foot ->
@@ -251,7 +262,8 @@ object Sheets {
                     }
                 }
                 if (over) {
-                    Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
+                    val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
+                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - gone; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
                         MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 48.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }

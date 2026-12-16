@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.data.t
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateDpAsState
@@ -101,14 +102,15 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
     val show = { m: MessageRow -> nav.toThread(chatId, focus = m.id) }
     Box(Modifier.fillMaxSize().background(P.colors.background)) {
         Column(Modifier.fillMaxSize()) {
-            BackHeader("Media, links and docs", onBack = { nav.pop() })
+            BackHeader(t("info.media.title"), onBack = { nav.pop() })
             Segmented(TABS, tab, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { tab = it }
             if (loaded == null) {
                 Spacer(Modifier.height(1.dp))
             } else if (rows.isEmpty()) {
-                Txt(
-                    when (tab) { "media" -> "No photos or videos yet"; "links" -> "No links yet"; "docs" -> "No documents yet"; else -> "No voice messages yet" },
-                    P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 60.dp),
+                app.parley.android.ui.components.EmptyState(
+                    when (tab) { "media" -> app.parley.android.ui.components.Art.Photos; "links" -> app.parley.android.ui.components.Art.Links; "docs" -> app.parley.android.ui.components.Art.Docs; else -> app.parley.android.ui.components.Art.Audio },
+                    t(when (tab) { "media" -> "info.media.emptyMedia"; "links" -> "info.media.emptyLinks"; "docs" -> "info.media.emptyDocs"; else -> "info.media.emptyAudio" }),
+                    null, Modifier.fillMaxWidth().padding(top = 24.dp), compact = true,
                 )
             } else when (tab) {
                 "media" -> MediaGrid(rows, onOpen = { m, r -> viewing = m to r }, onHold = show)

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Lock, UserPlus } from "lucide-react";
+import { UserMinus, UserPlus } from "lucide-react";
 import { CARD_LIMITS, cleanCard, emailOk, phoneOk, type ContactCard } from "@/lib/contact-cards";
 import type { Id, User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Button, NotchedField, Row, Group, Sheet } from "./ui";
+import { Button, ConfirmSheet, NotchedField, Row, Group, Sheet } from "./ui";
 
 // Edit contact (WhatsApp's): a name of the person's own for someone, and a number, an email address, a home address and a note.
 // Only their own devices read it (lib/contact-cards.ts): it is sealed before it leaves, and the server keeps the sealed copy.
@@ -32,6 +32,7 @@ function ContactEditForm({ user, onClose }: { user: User; onClose: () => void })
   const [address, setAddress] = useState(was.address ?? "");
   const [note, setNote] = useState(was.note ?? "");
   const removed = (state.removedContacts ?? []).includes(user.id);
+  const [asking, setAsking] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const badPhone = !phoneOk(phone);
   const badEmail = !emailOk(email);
   const valid = !badPhone && !badEmail;
@@ -75,10 +76,6 @@ function ContactEditForm({ user, onClose }: { user: User; onClose: () => void })
           />
         </Group>
       )}
-      <p className="flex items-start gap-2 px-1 text-[12.5px] leading-snug text-muted-foreground">
-        <Lock size={13} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0" />
-        {t("info.contact.private")}
-      </p>
       <div className="sheet-foot mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>
           {t("common.cancel")}
@@ -87,6 +84,31 @@ function ContactEditForm({ user, onClose }: { user: User; onClose: () => void })
           {t("common.save")}
         </Button>
       </div>
+      {/* Delete contact, last and in red (as the contacts app ends its edit page): asked first, the chat stays. */}
+      {!removed && (
+        <Group className="mb-0">
+          <Row
+            icon={UserMinus}
+            title={t("info.contact.delete")}
+            danger
+            chevron={false}
+            onClick={() =>
+              setAsking({
+                title: t("info.contact.deleteTitle", { name: own }),
+                body: t("info.contact.deleteBody"),
+                label: t("info.contact.delete"),
+                danger: true,
+                run: () => {
+                  act({ type: "removeContact", userId: user.id, value: true });
+                  toast(t("info.contact.deleted", { name: own.split(" ")[0] }));
+                  onClose();
+                },
+              })
+            }
+          />
+        </Group>
+      )}
+      <ConfirmSheet state={asking} onClose={() => setAsking(null)} />
     </div>
   );
 }

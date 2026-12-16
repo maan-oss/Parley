@@ -96,13 +96,23 @@ object ContactEdit {
                 Icon(Lucide.userPlus, c.foreground, size = 20.dp, stroke = 1.8f)
                 Txt(t("info.contact.add"), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium)
             }
-            Row(Modifier.padding(horizontal = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f, modifier = Modifier.padding(top = 2.dp))
-                Txt(t("info.contact.private"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground)
-            }
             Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(t("common.cancel"), Modifier.weight(1f), ButtonKind.Glass) { close() }
                 Button(t("common.save"), Modifier.weight(1f), enabled = valid && !busy, busy = busy) { save() }
+            }
+            // Delete contact, last and in red (as the contacts app ends its edit page): asked first, the chat stays.
+            if (!removed && !added) Row(
+                Modifier.fillMaxWidth().padding(top = 2.dp).glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) {
+                    app.parley.android.ui.components.Confirm.show(t("info.contact.deleteTitle", "name" to own), t("info.contact.deleteBody"), t("info.contact.delete"), danger = true) {
+                        scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "removeContact").put("userId", userId).put("value", true).toString()) } }
+                        Toasts.show(t("info.contact.deleted", "name" to own.substringBefore(' ')))
+                        close()
+                    }
+                }.padding(horizontal = 16.dp, vertical = 15.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(Lucide.userMinus, c.danger, size = 20.dp, stroke = 1.8f)
+                Txt(t("info.contact.delete"), P.type.body.copy(fontSize = 15.5.sp), color = c.danger, weight = FontWeight.Medium)
             }
         }
     }

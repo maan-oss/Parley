@@ -246,7 +246,7 @@ private fun StickersCard(on: Boolean) {
             }
         }
         Crossfade(id, Modifier.fillMaxSize().padding(start = maxWidth * 0.12f, end = maxWidth * 0.12f, top = maxHeight * 0.22f, bottom = maxHeight * 0.06f), animationSpec = tween(260), label = "sticker") { s ->
-            SiteArt("/stickers/still/$s.webp?r=16", Modifier.fillMaxSize())
+            SiteArt("/stickers/still/$s.webp?r=17", Modifier.fillMaxSize())
         }
     }
 }
@@ -393,7 +393,7 @@ internal fun PerkMini(perk: String, big: Boolean = false) {
     val shape = RoundedCornerShape(if (big) 20.dp else 14.dp)
     Box(Modifier.size(tile).clip(shape).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.08f), shape), contentAlignment = Alignment.Center) {
         when (perk) {
-            "stickers" -> SiteArt("/stickers/still/plus-hi.webp?r=16", Modifier.size(if (big) 58.dp else 38.dp))
+            "stickers" -> SiteArt("/stickers/still/plus-hi.webp?r=17", Modifier.size(if (big) 58.dp else 38.dp))
             "ringtones" -> CoverTile("lantern", 0xFF26606B, 0xFF0B2A31, Modifier.size(if (big) 50.dp else 34.dp).clip(RoundedCornerShape(if (big) 13.dp else 9.dp)))
             else -> SiteArt("/plus-art/still/$perk.webp", Modifier.size(if (big) 62.dp else 40.dp))
         }
@@ -409,7 +409,7 @@ internal fun PerkArt(perk: String) {
         when (perk) {
             "stickers" -> Box(contentAlignment = Alignment.Center) {
                 listOf("plus-bao-hi" to -1, "plus-kiko-hi" to 1, "plus-hi" to 0).forEach { (id, k) ->
-                    SiteArt("/stickers/still/$id.webp?r=16", Modifier.offset(x = (k * 70).dp, y = (abs(k) * 10).dp).size(if (k == 0) 150.dp else 110.dp).graphicsLayer { rotationZ = k * 8f })
+                    SiteArt("/stickers/still/$id.webp?r=17", Modifier.offset(x = (k * 70).dp, y = (abs(k) * 10).dp).size(if (k == 0) 150.dp else 110.dp).graphicsLayer { rotationZ = k * 8f })
                 }
             }
             "ringtones" -> Box(contentAlignment = Alignment.Center) {

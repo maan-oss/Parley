@@ -222,6 +222,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             },
             MenuItem("shortcut", if (isShortcut) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut() },
         )
+        // A person's own details for someone they know (ContactEdit): their name for them, a number, an email, an address.
+        if (partner != null && !selfChat) items += MenuItem("edit", t("info.contact.edit"), Lucide.pencil) { ContactEdit.open(partner.id) }
         if (shareUser != null) items += MenuItem("share", t("info.share.contact"), Lucide.qrCode) { ShareContact.open(shareUser) }
         if (canInvite) items += MenuItem("invite", t("groups.invite.title"), Lucide.link2) { openInvite() }
         if (canExport) items += MenuItem("export", t("info.export"), Lucide.share) { ExportChat.open(chat) }
@@ -283,12 +285,13 @@ fun InfoScreen(nav: Navigator, chatId: String) {
 
     Column(Modifier.fillMaxSize().background(c.background)) {
         // The header as every step-in page's on a phone: back, the name big beside it, and More on its own face.
-        app.parley.android.ui.components.BackHeader(title, onBack = { nav.pop() }) {
-            // A person's own details for someone they know: their name for them, a number, an email, an address (ContactEdit).
-            if (partner != null && !selfChat) app.parley.android.ui.components.Button(t("groups.board.edit"), kind = app.parley.android.ui.components.ButtonKind.Glass, small = true, modifier = Modifier.padding(end = 6.dp)) { ContactEdit.open(partner.id) }
+        // Scrolled, the big name goes over onto a small pill in the middle of the bar, as every step-in page's does.
+        val pageScroll = rememberScrollState()
+        val tucked = app.parley.android.ui.components.rememberTitleMorph(pageScroll)
+        app.parley.android.ui.components.BackHeader(title, onBack = { nav.pop() }, morph = { tucked.value }) {
             CircleButton(Lucide.ellipsis, t("common.more")) { menu() }
         }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 40.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
             // The banner band across the top: the person's or the group's banner, or its colour.
             Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(24.dp)).bannerTone(bandHue, c.dark).border(1.dp, c.glassLine, RoundedCornerShape(24.dp))
                 .then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 0.99f) { pictureMenu("banner") } else Modifier)) {
@@ -458,7 +461,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         val change = { v: Boolean -> act(JSONObject().put("type", "removeContact").put("userId", partner.id).put("value", v)); Toasts.show(t(if (v) "info.contact.deleted" else "info.contact.added", "name" to first)) }
                         if (removed) change(false) else Confirm.show(t("info.contact.deleteTitle", "name" to partner.name), t("info.contact.deleteBody"), t("info.contact.delete"), danger = true) { change(true) }
                     }
-                    if (chat.kind == "direct" && partner != null) SettingRow(if (blocked) Lucide.userCheck else Lucide.userX, if (blocked) t("info.block.unblockName", "name" to first) else t("info.block.blockName", "name" to first), danger = !blocked, chevron = false) { Decisions.block(partner.id, partner.name, !blocked) }
+                    if (chat.kind == "direct" && partner != null && !selfChat) SettingRow(if (blocked) Lucide.userCheck else Lucide.userX, if (blocked) t("info.block.unblockName", "name" to first) else t("info.block.blockName", "name" to first), danger = !blocked, chevron = false) { Decisions.block(partner.id, partner.name, !blocked) }
                     if (!selfChat) SettingRow(Lucide.flag, if (isGroup) t("info.report.group") else t("info.report.contact"), danger = true, chevron = false) { ReportSheet.open(chat, null, nav) }
                     SettingRow(Lucide.eraser, t("info.clear.action"), danger = true, chevron = false) { Decisions.clear(chat, nav, hasMessages, privacy) }
                     SettingRow(Lucide.trash, if (isGroup && !chat.exited) t("info.delete.groupAction") else t("chats.row.delete"), danger = true, chevron = false, last = true) { Decisions.remove(chat, nav) }
@@ -581,7 +584,6 @@ object TextEdit {
             val changed = clean != initial.trim()
             val valid = !required || clean.isNotEmpty()
             val focus = remember { androidx.compose.ui.focus.FocusRequester() }
-            LaunchedEffect(Unit) { kotlinx.coroutines.delay(350); runCatching { focus.requestFocus() } }
             Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (preview != null) Row(Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Avatar(preview.first, preview.second, preview.third, 40.dp)
@@ -682,26 +684,19 @@ object ShareContact {
             Toasts.show(done)
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).glass(c, RoundedCornerShape(26.dp)).padding(bottom = 20.dp)) {
-                Box(Modifier.fillMaxWidth().height(84.dp).bannerTone(user.hue, c.dark)) {
-                    if (user.banner.isNotEmpty()) {
-                        val repo = ParleyApp.instance.repo
-                        val bmp by produceState<Bitmap?>(repo.cachedPicture(user.banner), user.banner) { if (value == null) value = repo.picture(user.banner, maxSide = 1200) }
-                        bmp?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-                    }
-                }
-                Column(Modifier.fillMaxWidth().layout { m, k -> val p = m.measure(k); val up = 40.dp.roundToPx(); layout(p.width, p.height - up) { p.place(0, -up) } }.padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.size(80.dp).clip(CircleShape).background(c.card).padding(4.dp)) { Avatar(user.name, user.hue, user.photo, 72.dp) }
-                    Txt(user.name, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = 8.dp))
-                    Txt("@" + user.handle, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
-                    Box(Modifier.padding(top = 16.dp).widthIn(max = 212.dp).fillMaxWidth(0.56f).clip(RoundedCornerShape(22.dp)).border(1.dp, c.foreground.copy(alpha = 0.1f), RoundedCornerShape(22.dp)).padding(6.dp)) {
-                        QrPlate(url) { Avatar(user.name, user.hue, user.photo, 40.dp, Modifier.fillMaxSize()) }
+            // The card: their name at the top and the code big in the middle, ringed with a fine line, their picture whole in it.
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(28.dp)).padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Txt(user.name, P.type.title.copy(fontSize = 20.sp, lineHeight = 25.sp), weight = FontWeight.Bold, maxLines = 1, align = TextAlign.Center)
+                Txt("@" + user.handle, P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+                Box(Modifier.padding(top = 18.dp).widthIn(max = 300.dp).fillMaxWidth(0.86f).border(1.5.dp, c.foreground.copy(alpha = 0.16f), RoundedCornerShape(26.dp)).padding(10.dp)) {
+                    QrPlate(url) {
+                        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Avatar(user.name, user.hue, user.photo, maxWidth) }
                     }
                 }
             }
             LinkField(url) { copy(url, t("info.share.copied")) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ShareTile(Lucide.send, t("info.share.send"), Modifier.weight(1f)) {
+                ShareTile(Lucide.messageCirclePlus, t("info.share.send"), Modifier.weight(1f)) {
                     ChatPicker.pick(t("info.share.sendTitle", "name" to user.name.substringBefore(' '))) { chatId, name ->
                         ParleyApp.instance.repo.scope.launch {
                             val ok = runCatching { ParleyApp.instance.repo.engine.sendKind(chatId, "contact", "", JSONObject().put("contactId", user.id).toString(), null) }.isSuccess
@@ -724,7 +719,8 @@ private fun ShareTile(icon: LineIcon, label: String, modifier: Modifier, onClick
     val c = P.colors
     Column(modifier.heightIn(min = 76.dp).glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 6.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
         Icon(icon, c.foreground, size = 20.dp, stroke = 1.8f)
-        Txt(label, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 15.6.sp), weight = FontWeight.Medium, align = TextAlign.Center, maxLines = 2)
+        // One line each: a long word is set a touch smaller rather than broken over two.
+        androidx.compose.foundation.text.BasicText(label, style = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, color = c.foreground, textAlign = TextAlign.Center), maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 13.sp))
     }
 }
 

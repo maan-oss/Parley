@@ -1243,8 +1243,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       hold();
       setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
     };
-    // "You deleted this message" is already gone: there is nothing left to do with it, so no menu at all.
-    if (m.deleted) return [];
+    // "This message was deleted" is already gone: all that is left is to take its mark off this copy too.
+    if (m.deleted) return [{ key: "delete", label: t("thread.msg.deleteForMe"), icon: Trash2, danger: true, onSelect: () => act({ type: "delete", messageId: m.id, forEveryone: false }) }];
     const items: MenuItem[] = [];
     if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => replyWith(m) });
     // In a group, the person who sent a message can be messaged privately from it.

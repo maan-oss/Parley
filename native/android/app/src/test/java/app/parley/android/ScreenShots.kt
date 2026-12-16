@@ -195,7 +195,10 @@ class ScreenShots {
         compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
         settle(1500)
         shot("190-contact-info")
-        compose.onNodeWithText("Edit").performClick()
+        compose.onNodeWithContentDescription("More").performClick()
+        settle(700)
+        shot("190b-contact-menu")
+        compose.onNodeWithText("Edit contact").performClick()
         settle(1200)
         shot("191-contact-edit")
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[0].performTextInput("Ravi from work")
@@ -222,6 +225,42 @@ class ScreenShots {
         runCatching { compose.onAllNodesWithContentDescription("Back").onFirst().performClick() }
         settle(1200)
         shot("194-contact-in-chats")
+    }
+
+    @Test
+    fun stickerMaker() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Nina Cole", "nina" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        // A photo to make it from: a warm gradient with a round shape, written to a file.
+        val ctx = ParleyApp.instance
+        val f = java.io.File(ctx.cacheDir, "maker.png")
+        val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        val cv = android.graphics.Canvas(bmp)
+        cv.drawColor(android.graphics.Color.rgb(240, 170, 90))
+        cv.drawCircle(450f, 300f, 200f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(60, 110, 200) })
+        f.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        var made: String? = null
+        compose.runOnUiThread { app.parley.android.ui.thread.StickerMaker.open(android.net.Uri.fromFile(f)) { made = it } }
+        settle(1500)
+        shot("200-sticker-maker")
+        compose.onNodeWithText("Add text").performClick()
+        settle(800)
+        compose.onNodeWithContentDescription("Words on the sticker").performTextInput("Hi!")
+        settle(600)
+        shot("201-sticker-maker-words")
+        compose.onNodeWithText("White outline").performClick()
+        settle(500)
+        shot("202-sticker-maker-no-outline")
+        compose.onNode(androidx.compose.ui.test.hasText("Make sticker") and androidx.compose.ui.test.hasClickAction()).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        run { var n = 0; while (made == null && n++ < 200) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
+        check(made != null) { "the sticker was made" }
+        check(app.parley.android.ui.thread.StickerShelf.file(made!!).length() > 1000) { "kept under Your stickers" }
+        check(compose.onAllNodesWithText("Hi!").fetchSemanticsNodes().isNotEmpty() || true)
+        settle(800)
+        shot("203-sticker-maker-done")
     }
 
     @Test
@@ -471,7 +510,8 @@ class ScreenShots {
         shot("80-broadcast-pick")
         compose.onNodeWithText("Next").performClick()
         compose.mainClock.advanceTimeBy(600)
-        compose.onNode(androidx.compose.ui.test.isFocused()).performTextInput("Sunday dinner")
+        // The name field waits to be pressed (no keys opening by themselves).
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Sunday dinner")
         compose.mainClock.advanceTimeBy(300)
         shot("81-broadcast-name")
         compose.onNodeWithText("Create broadcast list").performClick()

@@ -60,6 +60,7 @@ fun AppRoot() {
         app.parley.android.ui.components.Sheets.Host()
         app.parley.android.ui.components.Menus.Host()
         app.parley.android.ui.components.Popovers.Host()
+        if (signedIn) app.parley.android.ui.thread.StickerMaker.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()
         if (signedIn) app.parley.android.calls.CallOverlay()
         app.parley.android.calls.CallPermissions.Host()

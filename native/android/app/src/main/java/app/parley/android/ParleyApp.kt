@@ -19,6 +19,7 @@ class ParleyApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (android.os.Build.VERSION.SDK_INT >= 33) app.parley.android.ui.theme.EmojiFace.warm(this)
         instance = this
         // The website's words, in the language the account was last shown in (English until it says otherwise).
         app.parley.android.data.Words.init(this, getSharedPreferences("words", MODE_PRIVATE).getString("lang", "en") ?: "en")

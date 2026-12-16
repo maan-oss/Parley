@@ -6,7 +6,7 @@ import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AtSign, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
+import { AtSign, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
@@ -299,6 +299,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       onSelect: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),
     },
     { key: "shortcut", label: isShortcut ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: toggleShortcut },
+    // A person's own details for someone they know: their name for them, a number, an email, an address (contact-edit.tsx).
+    ...(chat.kind === "direct" && partner && !selfChat ? [{ key: "edit", label: t("info.contact.edit"), icon: Pencil, onSelect: () => setEditingContact(true) }] : []),
     ...(shareUser ? [{ key: "share", label: t("info.share.contact"), icon: QrCode, onSelect: () => setSharing(true) }] : []),
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
     ...(canExport ? [{ key: "export", label: t("info.export"), icon: Share, onSelect: () => decisions.exportChat(chat) }] : []),
@@ -479,12 +481,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
         <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
-        {/* A person's own details for someone they know: their name for them, a number, an email, an address (contact-edit.tsx). */}
-        {chat.kind === "direct" && partner && !selfChat && (
-          <Button variant="glass" size="sm" className="me-1 rounded-full px-3.5" data-contact-edit-open onClick={() => setEditingContact(true)}>
-            {t("groups.board.edit")}
-          </Button>
-        )}
         <IconButton label={t("common.more")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
       <ScrollPage edge={false} className="pb-[calc(env(safe-area-inset-bottom)+40px)] md:pb-10 [&_.group:active]:scale-100">
@@ -865,7 +861,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               }}
             />
           )}
-          {chat.kind === "direct" && partner && (
+          {chat.kind === "direct" && partner && !selfChat && (
             <Row
               icon={blocked ? UserCheck : UserX}
               title={blocked ? t("info.block.unblockName", { name: first }) : t("info.block.blockName", { name: first })}
@@ -1049,7 +1045,8 @@ function ShareTile({ icon: Icon, label, onClick, disabled, mirror }: { icon: Luc
       className="glass flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[13px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.065] active:scale-[0.96] disabled:opacity-40"
     >
       <Icon size={20} strokeWidth={1.8} className={mirror ? "rtl:-scale-x-100" : undefined} />
-      <span className="line-clamp-2 max-w-full text-center leading-tight">{label}</span>
+      {/* One line each, set a touch smaller where a word would run over (FitText). */}
+      <FitText className="text-center leading-tight">{label}</FitText>
     </button>
   );
 }
@@ -1079,29 +1076,19 @@ function ShareContactBody({ user }: { user: User }) {
   // Every block is as wide as the sheet's body and no wider: nothing here is pulled past the padding, so no edge shows.
   return (
     <div className="flex min-w-0 flex-col gap-4 px-5 pt-0.5 pb-6">
-      <div className="glass w-full min-w-0 overflow-hidden rounded-[26px] pb-5">
-        <div className="relative h-[84px] w-full" style={user.banner ? undefined : { background: bannerTone(user.hue) }}>
-          {user.banner && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img ref={revealWhenLoaded} src={user.banner} alt="" className="size-full object-cover" draggable={false} onError={retrySealedImage} />
-          )}
-        </div>
-        <div className="-mt-10 flex flex-col items-center px-5 text-center">
-          <span className="rounded-full ring-4 ring-(--card)">
-            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={72} />
-          </span>
-          <p className="mt-2 max-w-full truncate text-[17px] font-semibold tracking-tight" dir="auto">{user.name}</p>
-          <p className="text-[13px] text-muted-foreground"><bdi dir="ltr">@{user.handle}</bdi></p>
-          <div className="mt-4 w-[min(212px,56vw)] rounded-[22px] p-1.5 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.55)] ring-1 ring-foreground/10" data-share-qr>
-            <QrPlate value={url} label={t("info.share.qr", { name: user.name })} center={<Avatar name={user.name} hue={user.hue} photo={user.photo} size={40} className="!size-full" />} />
-          </div>
+      {/* Their name at the top and the code big in the middle, ringed with a fine line, their picture whole in it. */}
+      <div className="glass flex w-full min-w-0 flex-col items-center rounded-[28px] px-5 pt-5 pb-[22px] text-center">
+        <p className="max-w-full truncate text-[20px] font-bold tracking-[-0.015em]" dir="auto">{user.name}</p>
+        <p className="mt-0.5 text-[13.5px] text-muted-foreground"><bdi dir="ltr">@{user.handle}</bdi></p>
+        <div className="mt-[18px] w-[min(300px,86%)] rounded-[26px] p-2.5 ring-[1.5px] ring-foreground/[0.16]" data-share-qr>
+          <QrPlate value={url} label={t("info.share.qr", { name: user.name })} center={<Avatar name={user.name} hue={user.hue} photo={user.photo} size={64} className="!size-full" />} />
         </div>
       </div>
 
       <LinkField url={url} onCopy={() => copy(url, t("info.share.copied"))} />
 
       <div className={cn("grid gap-2.5", native ? "grid-cols-3" : "grid-cols-2")}>
-        <ShareTile icon={Send} mirror label={t("info.share.send")} onClick={() => setPicking(true)} />
+        <ShareTile icon={MessageCirclePlus} label={t("info.share.send")} onClick={() => setPicking(true)} />
         <ShareTile icon={AtSign} label={t("info.share.copyUsername")} onClick={() => copy(`@${user.handle}`, t("info.share.usernameCopied"))} />
         {native && <ShareTile icon={Share2} label={t("info.share.more")} onClick={() => void navigator.share({ title: user.name, text: t("info.share.text", { name: user.name }), url }).catch(() => {})} />}
       </div>

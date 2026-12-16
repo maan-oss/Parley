@@ -21,6 +21,10 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
   const reduce = useReduceMotion();
   const [step, setStep] = useState(0);
   const [way, setWay] = useState<1 | -1>(1);
+  // A search lifted (the languages' or the interests'): the sheet's name, the dots, the step's title and the buttons at
+  // the foot fold away, the field goes to the top with Cancel, and what it finds shows in rows. A press on an open part of
+  // the sheet, or Cancel, puts it all back with what was picked.
+  const [lifted, setLifted] = useState(false);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -28,12 +32,13 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
       setStep(0);
       setWay(1);
     }
+    setLifted(false);
   }
   const meet = state.meet;
   const save = (patch: Partial<MeetProfile>) => act({ type: "meet", patch });
   const steps: { title: string; body: ReactNode }[] = [
-    { title: t("meet.section.languages"), body: <LanguagesEditor value={meet.languages} onChange={(languages) => save({ languages })} /> },
-    { title: t("meet.section.interests"), body: <InterestsEditor value={meet.interests} onChange={(interests) => save({ interests })} /> },
+    { title: t("meet.section.languages"), body: <LanguagesEditor value={meet.languages} onChange={(languages) => save({ languages })} lifted={lifted} onLift={setLifted} /> },
+    { title: t("meet.section.interests"), body: <InterestsEditor value={meet.interests} onChange={(interests) => save({ interests })} lifted={lifted} onLift={setLifted} /> },
     { title: t("meet.section.area"), body: <AreaEditor value={meet.area} onChange={(area) => save({ area })} /> },
     { title: t("meet.visibility.label"), body: <VisibilityChoice id="meet-setup-visibility" value={meet.visibility} onChange={(visibility) => save({ visibility })} /> },
   ];
@@ -41,6 +46,7 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
   const go = (to: number) => {
     setWay(to > step ? 1 : -1);
     setStep(to);
+    setLifted(false);
   };
   const sign = (dir === "rtl" ? -1 : 1) * way;
   // One size from the first step to the last, as a phone's set-up pages are. Each step is a page with its own title that
@@ -48,8 +54,23 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
   // and nothing around the pages (the dots, Back and Next) moves or resizes between them.
   return (
     <Sheet open={open} onClose={onClose} title={t("meet.people.setupButton")} className="foot-off-searching h-[min(92dvh,760px)] md:h-[min(680px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
+      <div
+        className="contents"
+        data-meet-lifted={lifted || undefined}
+        onPointerDown={(e) => {
+          if (!lifted) return;
+          const at = e.target as HTMLElement;
+          if (at.closest("[data-search-field], [data-lift-list], button, input")) return;
+          setLifted(false);
+          (document.activeElement as HTMLElement | null)?.blur?.();
+        }}
+      >
       {/* Where you are in the four, as creating an account shows it. */}
-      <StepDots count={steps.length} at={step} label={t("setup.progress", { step: step + 1, total: steps.length })} name={t("meet.people.setupButton")} className="shrink-0 pt-1 pb-3" />
+      <div className="meet-fold shrink-0">
+        <div>
+          <StepDots count={steps.length} at={step} label={t("setup.progress", { step: step + 1, total: steps.length })} name={t("meet.people.setupButton")} className="pt-1 pb-3" />
+        </div>
+      </div>
       <div className="relative min-h-0 flex-1 overflow-hidden">
         <AnimatePresence initial={false} custom={sign}>
           <motion.div
@@ -66,14 +87,19 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
             transition={reduce ? { duration: 0 } : PAGE}
             className="scroll-edge absolute inset-0 overflow-y-auto overscroll-contain px-5 pb-4 md:px-6"
           >
-            <h3 className="pb-4 text-[22px] leading-tight font-bold tracking-[-0.015em]">{steps[step].title}</h3>
+            <div className="meet-fold">
+              <div>
+                <h3 className="pb-4 text-[22px] leading-tight font-bold tracking-[-0.015em]">{steps[step].title}</h3>
+              </div>
+            </div>
             {steps[step].body}
           </motion.div>
         </AnimatePresence>
       </div>
       {/* Only the buttons at the foot, no band behind them. On the first step Next is the whole width; from the second, Back
           opens out at the start as Next gives it the room, the two moving as one, and folds away again going back. */}
-      <div data-sheet-pinned className="flex shrink-0 px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
+      <div className="meet-fold shrink-0">
+      <div data-sheet-pinned className="flex px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
         <motion.div
           aria-hidden={step === 0 || undefined}
           initial={false}
@@ -88,6 +114,8 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
         <Button className="min-w-0 flex-1" onClick={() => (last ? onClose() : go(step + 1))}>
           {last ? t("common.done") : t("common.next")}
         </Button>
+      </div>
+      </div>
       </div>
     </Sheet>
   );

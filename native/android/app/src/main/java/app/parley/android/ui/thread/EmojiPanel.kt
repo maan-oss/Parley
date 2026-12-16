@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.ime
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.expandVertically
@@ -227,7 +228,7 @@ fun EmojiPanel(
                     when (k) {
                         "emoji" -> EmojiGrid(onPick, onBrowse)
                         "gif" -> if (onGif != null) GifPage(onGif, { onMakeGif?.invoke() })
-                        "stickers" -> if (onSticker != null) StickerPage(onSticker, { onCreateSticker?.invoke() }, onBrowse, playing = k == tab && live)
+                        "stickers" -> if (onSticker != null) StickerPage(onSticker, onCreateSticker, onBrowse, playing = k == tab && live)
                     }
                 }
             }
@@ -264,7 +265,13 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
         EmojiSet.remember(e)
         recent = EmojiSet.recent()
     }
-    val tuck = rememberTuck(onBrowse) { q.isNotEmpty() || toneOpen || DockSearch.focused }
+    // The search only holds still while it is being typed in (the keys up): once they go down, a scroll tucks it away and
+    // brings it back as before, words in it or not, and the field lets go so the dock settles back to its own height.
+    val imeUp = androidx.compose.foundation.layout.WindowInsets.Companion.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val typing = androidx.compose.runtime.rememberUpdatedState(imeUp)
+    val panelFocus = androidx.compose.ui.platform.LocalFocusManager.current
+    androidx.compose.runtime.LaunchedEffect(imeUp) { if (!imeUp && DockSearch.focused) { kotlinx.coroutines.delay(120); panelFocus.clearFocus() } }
+    val tuck = rememberTuck(onBrowse) { toneOpen || ((q.isNotEmpty() || DockSearch.focused) && typing.value) }
     TuckColumn(tuck, row = {
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val squeeze = LocalSearchSqueeze.current
@@ -354,7 +361,7 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
     }
 }
 
-private val EMOJI_STYLE = androidx.compose.ui.text.TextStyle(fontSize = 24.sp, lineHeight = 28.sp)
+private val EMOJI_STYLE = androidx.compose.ui.text.TextStyle(fontFamily = app.parley.android.ui.theme.Inter, fontSize = 24.sp, lineHeight = 28.sp)
 
 /**
  * More reactions: while its search is in use, the search rises into the title's place beside the drawer's close key (1 is

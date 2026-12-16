@@ -356,12 +356,8 @@ internal fun ComposerDock(
         if (uri != null) { repo.startVideo(context, chatId, uri, "", replyTo, gif = true); onSent() }
     }
     val makeSticker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) repo.scope.launch {
-            val bytes = stickerFrom(context, uri)
-            if (bytes == null) { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.media.photoUnreadable")); return@launch }
-            val id = StickerShelf.addOwn(bytes)
-            sendPicture(chatId, id, replyTo)
-        }
+        // The maker opens on it: placed, zoomed, outlined and written on as wanted, then sent.
+        if (uri != null) StickerMaker.open(uri) { id -> repo.scope.launch { sendPicture(chatId, id, replyTo) } }
     }
 
     Box(
@@ -371,8 +367,12 @@ internal fun ComposerDock(
                 val navB = navBars.getBottom(this)
                 val top = hold.value
                 if (searching) {
-                    val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, searchH))
-                    return@layout layout(cons.maxWidth, searchH) { p.place(0, 0) }
+                    // Searching, it stands on the keys at the search's height, but never lower than it stood: as the keys
+                    // rise it is carried up from where it was, and as they go it comes back down to it, with no jump
+                    // either way. Its list ends at the keys, so every result can be scrolled to.
+                    val h = maxOf(kotlin.math.round(top).toInt() - imeB, searchH)
+                    val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, h))
+                    return@layout layout(cons.maxWidth, h) { p.place(0, 0) }
                 }
                 // The box sits on whichever is highest: the dock, the keys, or the system bar.
                 val boxH = (maxOf(top, navB.toFloat(), imeB.toFloat()) - imeB).let { kotlin.math.round(it).toInt() }.coerceAtLeast(0)
@@ -385,8 +385,10 @@ internal fun ComposerDock(
         // Kept built while shut (so it opens at once), but out of the screen reader's way and the tests': a shut panel's search
         // field was still there to be found, at no size.
         val showing by remember { androidx.compose.runtime.derivedStateOf { hold.value > 0.5f } }
-        // The system bar's room at its foot, as a fixed amount: the keys coming up mustn't lay it out again.
-        Column(Modifier.fillMaxSize().then(if (showing || searching) Modifier else Modifier.clearAndSetSemantics { }).background(c.surface).padding(bottom = if (searching) 0.dp else with(density) { nav.toDp() })) {
+        // The system bar's room at its foot, as a fixed amount: the keys coming up mustn't lay it out again. Searching, the
+        // keys cover the bar, and the room eases away with them rather than going at once.
+        val navPad by androidx.compose.animation.core.animateDpAsState(if (searching) 0.dp else with(density) { nav.toDp() }, tween(KEYS_MS, easing = KEYS_CURVE), label = "navPad")
+        Column(Modifier.fillMaxSize().then(if (showing || searching) Modifier else Modifier.clearAndSetSemantics { }).background(c.surface).padding(bottom = navPad)) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 val emojiOn = shown == "emoji"
