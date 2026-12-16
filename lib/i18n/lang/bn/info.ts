@@ -387,4 +387,10 @@ export const bn: Translation<typeof en> = {
   "contact.deleteBody": "আপনাদের চ্যাট থাকবে। তিনি শুধু সেটুকুই দেখবেন যা আপনি সবাইকে দেখান।",
   "contact.deleted": "{name}-কে আপনার পরিচিতি থেকে সরানো হয়েছে",
   "contact.added": "{name}-কে আপনার পরিচিতিতে যোগ করা হয়েছে",
+  "contact.edit": "কন্টাক্ট এডিট করুন",
+  "contact.nickname": "আপনি যে নাম দেখবেন",
+  "contact.nicknameHint": "তাদের প্রোফাইলে: {name}",
+  "contact.private": "এই তথ্য শুধু আপনিই দেখতে পান। এগুলো আপনার ডিভাইসে এনক্রিপ্ট করা, তাই Parley-ও পড়তে পারে না।",
+  "contact.saved": "কন্টাক্ট সেভ হয়েছে",
+  "contact.invalid": "ফোন নম্বর ও ইমেল ঠিকানা দেখে নিন",
 };

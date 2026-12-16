@@ -30,7 +30,7 @@ import uniffi.parley_core.SignInOutcome
 
 /** Everything the screens read and do, over the engine. Lists are snapshots: a new list for every change. */
 class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
-    private val _chats = MutableStateFlow(engine.chats())
+    private val _chats = MutableStateFlow(named(engine.chats()))
     val chats: StateFlow<List<ChatRow>> = _chats.asStateFlow()
     private val _me = MutableStateFlow(engine.me())
     val me: StateFlow<Person?> = _me.asStateFlow()
@@ -60,7 +60,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         scope.launch { _me.collect { m -> if (m != null && m.id.isNotEmpty()) runCatching { app.parley.android.data.Accounts.remember(app.parley.android.ParleyApp.instance, m.id, m.name, m.handle, m.hue, m.photo) } } }
         engine.setListener(this)
         scope.launch {
-            for (u in chatsDirty) _chats.value = engine.chats()
+            for (u in chatsDirty) _chats.value = named(engine.chats())
         }
         if (_signedIn.value) scope.launch { start() }
     }
@@ -68,7 +68,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     override fun onEvent(event: EngineEvent) {
         if (event is EngineEvent.ChatsChanged || event is EngineEvent.MeChanged || event is EngineEvent.MessagesChanged || event is EngineEvent.SignedOut) forgetPeople()
         when (event) {
-            is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); importsTick.update { it + 1 } }
+            is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); importsTick.update { it + 1 }; app.parley.android.ui.chats.FolderLooks.forget() }
             is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
             is EngineEvent.Typing -> {
                 val now = _typing.value[event.chatId].orEmpty()
@@ -105,7 +105,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         try {
             engine.start()
             _me.value = engine.me()
-            _chats.value = engine.chats()
+            _chats.value = named(engine.chats())
             loadReminders()
             app.parley.android.push.Alerts.register(app.parley.android.ParleyApp.instance)
         } catch (e: EngineException) {
@@ -159,7 +159,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     private suspend fun afterSignIn() {
         _me.value = engine.me()
-        _chats.value = engine.chats()
+        _chats.value = named(engine.chats())
         _signedIn.value = true
         start()
     }
@@ -370,6 +370,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             settingsInflight.keys().forEach { k -> if (!settingsPending.has(k)) server.put(k, settingsInflight.get(k)) }
         }
         if (server.toString() != settings.value.toString()) settings.value = server
+        ContactCards.refresh(server)
         // A ringtone of one's own chosen on another device: its sound is fetched now, so the next call rings with it.
         val ring = server.optString("ringtone")
         if (ring.startsWith("sound:") && ring != soundFetched) {
@@ -383,6 +384,18 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private var soundFetched: String? = null
 
     private fun readSettings(): org.json.JSONObject = try { org.json.JSONObject(engine.settings()) } catch (e: Exception) { org.json.JSONObject() }
+
+    init {
+        // A name given someone (or taken away) shows at once, in the chat list and everywhere a person is drawn.
+        scope.launch {
+            var first = true
+            ContactCards.cards.collect {
+                if (first) { first = false; return@collect }
+                forgetPeople()
+                _chats.value = named(engine.chats())
+            }
+        }
+    }
 
     /** The language the screens are drawn in; the root redraws when it changes. */
     val language = MutableStateFlow(Words.language)
@@ -617,9 +630,20 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     fun person(id: String): Person? {
         val now = android.os.SystemClock.uptimeMillis()
         synchronized(people) { people[id]?.takeIf { now - it.first < 2_000 }?.let { return it.second } }
-        val p = engine.person(id)
+        val p = engine.person(id)?.let { named(it) }
         synchronized(people) { people[id] = now to p }
         return p
+    }
+
+    /** Their own name on their profile, where the person gave them one of their own (ContactCards). */
+    fun profileName(id: String): String? = if (ContactCards.nickname(id) != null) engine.person(id)?.name else null
+
+    /** Someone the person named themselves shows by that name (lib/contact-cards.ts withCards). */
+    private fun named(p: uniffi.parley_core.Person): uniffi.parley_core.Person = ContactCards.nickname(p.id)?.let { p.copy(name = it) } ?: p
+    private fun named(rows: List<ChatRow>): List<ChatRow> {
+        val cards = ContactCards.cards.value
+        if (cards.isEmpty()) return rows
+        return rows.map { r -> if (r.kind == "direct") r.otherId?.let { cards[it]?.nickname?.takeIf { n -> n.isNotEmpty() } }?.let { r.copy(name = it) } ?: r else r }
     }
     private fun forgetPeople() = synchronized(people) { people.clear() }
     fun chat(id: String): ChatRow? = _chats.value.firstOrNull { it.id == id } ?: engine.chat(id)

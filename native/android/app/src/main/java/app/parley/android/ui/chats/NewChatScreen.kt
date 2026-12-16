@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.morphBig
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -225,18 +226,24 @@ fun NewChatScreen(nav: Navigator) {
         var lifted by remember { mutableStateOf(false) }
         androidx.activity.compose.BackHandler(lifted) { query = ""; lifted = false }
         val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "fold")
+        // Scrolled down, the big name goes over onto a small pill in the middle of the row (morphTitle), and back at the top.
+        val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+        val tucked = app.parley.android.ui.components.rememberTitleMorph(listState)
+        val tm = remember { app.parley.android.ui.components.TitleMorph() }
         Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) {
             Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
+                Box(Modifier.weight(1f)) {
+                    Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.morphBig(tm, 15.5f / 26f) { if (lifted) 0f else tucked.value })
+                }
                 CircleButton(Lucide.x, t("common.close")) { nav.pop() }
             }
+            app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 26f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
         }
         app.parley.android.ui.chats.SearchBar(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp), lifted = lifted || query.isNotEmpty(), onLift = { lifted = true }, onDrop = { lifted = false })
         // The A to Z down the edge (new-chat.tsx LetterIndex), while the list is longer than its room.
-        val listState = androidx.compose.foundation.lazy.rememberLazyListState()
         val filed = remember(sections) { sections.map { it.first }.toSet() }
         val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
-        val lettered = query.isBlank() && contacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
+        val lettered = query.isBlank() && !lifted && contacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
         val jump = { letter: String ->
             app.parley.android.ui.components.landingLetter(letter, letters, filed)?.let { target ->
                 // Where its section sits in the list: the items before it, in the order they're listed below.
@@ -246,12 +253,12 @@ fun NewChatScreen(nav: Navigator) {
                 if (meShown || contacts.isNotEmpty()) at++
                 if (meShown && me != null) at++
                 at += sections.indexOfFirst { it.first == target }.coerceAtLeast(0)
-                scope.launch { listState.scrollToItem(at) }
+                scope.launch { listState.animateScrollToItem(at) }
             }
             Unit
         }
         Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 28.dp, end = if (contacts.size >= 2) 14.dp else 0.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 28.dp, end = if (contacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
             if (!typing) item(key = "start") {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
                     Triple(Lucide.users, t("chats.menu.newGroup")) { nav.push(Route.NewGroup) },

@@ -387,4 +387,10 @@ export const vi: Translation<typeof en> = {
   "contact.deleteBody": "Cuộc trò chuyện vẫn còn. Họ chỉ thấy những gì bạn hiển thị cho mọi người.",
   "contact.deleted": "Đã xóa {name} khỏi danh bạ",
   "contact.added": "Đã thêm {name} vào danh bạ",
+  "contact.edit": "Sửa liên hệ",
+  "contact.nickname": "Tên bạn thấy",
+  "contact.nicknameHint": "Trên hồ sơ của họ: {name}",
+  "contact.private": "Chỉ bạn mới thấy những thông tin này. Chúng được mã hoá trên thiết bị của bạn, nên ngay cả Parley cũng không đọc được.",
+  "contact.saved": "Đã lưu liên hệ",
+  "contact.invalid": "Hãy kiểm tra số điện thoại và địa chỉ email",
 };

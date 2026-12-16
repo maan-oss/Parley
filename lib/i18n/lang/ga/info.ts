@@ -423,4 +423,10 @@ export const ga: Translation<typeof en> = {
   "contact.deleteBody": "Fanann an comhrá. Ní fheicfidh siad ach a thaispeánann tú do chách.",
   "contact.deleted": "Baineadh {name} de do theagmhálacha",
   "contact.added": "Cuireadh {name} le do theagmhálacha",
+  "contact.edit": "Cuir an teagmháil in eagar",
+  "contact.nickname": "An t-ainm a fheiceann tú",
+  "contact.nicknameHint": "Ar a bpróifíl: {name}",
+  "contact.private": "Is tusa amháin a fheiceann na sonraí seo. Tá siad criptithe ar do ghléasanna, mar sin ní féidir le Parley féin iad a léamh.",
+  "contact.saved": "Teagmháil sábháilte",
+  "contact.invalid": "Seiceáil an uimhir theileafóin agus an seoladh ríomhphoist",
 };

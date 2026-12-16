@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.morphBig
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -407,7 +408,7 @@ internal fun PickFoot(text: String, enabled: Boolean, onNext: () -> Unit) {
 
 /** A sub-page's header (ui.tsx SUB_HEADER at the top of its list): the back arrow, the name big beside it, a line under it. */
 @Composable
-internal fun PickHeader(title: String, sub: String?, small: Boolean = false, onBack: () -> Unit) {
+internal fun PickHeader(title: String, sub: String?, small: Boolean = false, morph: (() -> Float)? = null, onBack: () -> Unit) {
     val c = P.colors
     // With nothing under it to scroll, the name sits small in the middle (SUB_TITLE as titleMorph leaves it).
     if (small) {
@@ -419,17 +420,25 @@ internal fun PickHeader(title: String, sub: String?, small: Boolean = false, onB
         }
         return
     }
+    // Scrolled, the big name goes over onto a small pill in the middle of the row (morphTitle), and back at the top.
+    val tm = remember { app.parley.android.ui.components.TitleMorph() }
+    val k = morph ?: { 0f }
+    Box(Modifier.fillMaxWidth()) {
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 6.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).semantics { contentDescription = t("common.back") }.press(onClick = onBack), contentAlignment = Alignment.Center) {
                 Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
             }
             Spacer(Modifier.width(6.dp))
-            Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
+            Box(Modifier.weight(1f)) {
+                Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp), weight = FontWeight.Bold, maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, k) else Modifier)
+            }
         }
         if (sub != null) AnimatedContent(sub, transitionSpec = { fadeIn(tween(120)) togetherWith fadeOut(tween(90)) }, label = "sub") { s ->
             Txt(s, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 46.dp))
         }
+    }
+    if (morph != null) app.parley.android.ui.components.MorphPill(title, tm, 15.5f / 28f, k, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 12.dp).padding(horizontal = 56.dp))
     }
 }
 

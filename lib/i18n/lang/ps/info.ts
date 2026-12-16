@@ -387,4 +387,10 @@ export const ps: Translation<typeof en> = {
   "contact.deleteBody": "ستاسو چټ پاتې کېږي. هغوی به یوازې هغه څه وویني چې تاسو یې ټولو ته ښیئ.",
   "contact.deleted": "{name} ستاسو له اړیکو لرې شو",
   "contact.added": "{name} ستاسو اړیکو ته ورزیات شو",
+  "contact.edit": "اړیکه سمول",
+  "contact.nickname": "هغه نوم چې تاسو یې وینئ",
+  "contact.nicknameHint": "د دوی په پروفایل کې: {name}",
+  "contact.private": "دا معلومات یوازې تاسو لیدلی شئ. ستاسو په وسیلو کې کوډ شوي دي، نو حتی Parley یې هم نشي لوستلی.",
+  "contact.saved": "اړیکه خوندي شوه",
+  "contact.invalid": "د تلیفون شمېره او برېښنالیک پته وګورئ",
 };

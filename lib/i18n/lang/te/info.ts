@@ -387,4 +387,10 @@ export const te: Translation<typeof en> = {
   "contact.deleteBody": "మీ చాట్ అలాగే ఉంటుంది. మీరు అందరికీ చూపేది మాత్రమే వారు చూస్తారు.",
   "contact.deleted": "{name}ని మీ పరిచయాల నుండి తీసివేశాం",
   "contact.added": "{name}ని మీ పరిచయాలకు జోడించాం",
+  "contact.edit": "కాంటాక్ట్‌ను ఎడిట్ చేయండి",
+  "contact.nickname": "మీకు కనిపించే పేరు",
+  "contact.nicknameHint": "వారి ప్రొఫైల్‌లో: {name}",
+  "contact.private": "ఈ వివరాలు మీకు మాత్రమే కనిపిస్తాయి. అవి మీ పరికరాల్లో ఎన్‌క్రిప్ట్ చేయబడ్డాయి, కాబట్టి Parley కూడా చదవలేదు.",
+  "contact.saved": "కాంటాక్ట్ సేవ్ అయింది",
+  "contact.invalid": "ఫోన్ నంబర్, ఈమెయిల్ చిరునామాను తనిఖీ చేయండి",
 };

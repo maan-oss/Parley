@@ -387,4 +387,10 @@ export const hu: Translation<typeof en> = {
   "contact.deleteBody": "A csevegés megmarad. Csak azt látja, amit mindenkinek megmutatsz.",
   "contact.deleted": "{name} eltávolítva a névjegyeid közül",
   "contact.added": "{name} hozzáadva a névjegyeidhez",
+  "contact.edit": "Névjegy szerkesztése",
+  "contact.nickname": "Az általad látott név",
+  "contact.nicknameHint": "A profilján: {name}",
+  "contact.private": "Ezeket az adatokat csak te látod. Az eszközeiden titkosítva vannak, így még a Parley sem tudja elolvasni őket.",
+  "contact.saved": "Névjegy mentve",
+  "contact.invalid": "Ellenőrizd a telefonszámot és az e-mail-címet",
 };

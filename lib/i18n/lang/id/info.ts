@@ -387,4 +387,10 @@ export const id: Translation<typeof en> = {
   "contact.deleteBody": "Chat Anda tetap ada. Mereka hanya melihat yang Anda tampilkan untuk semua orang.",
   "contact.deleted": "{name} dihapus dari kontak Anda",
   "contact.added": "{name} ditambahkan ke kontak Anda",
+  "contact.edit": "Edit kontak",
+  "contact.nickname": "Nama yang kamu lihat",
+  "contact.nicknameHint": "Di profil mereka: {name}",
+  "contact.private": "Hanya kamu yang bisa melihat detail ini. Detail ini dienkripsi di perangkatmu, jadi Parley pun tidak bisa membacanya.",
+  "contact.saved": "Kontak disimpan",
+  "contact.invalid": "Periksa nomor telepon dan alamat email",
 };

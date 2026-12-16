@@ -1,0 +1,106 @@
+package app.parley.android.data
+
+import app.parley.android.ParleyApp
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+
+/**
+ * lib/contact-cards.ts: what the person keeps about the people they know (Edit contact): their own name for someone, a number,
+ * an email, a home address and a note. Only their own devices read it: the whole set is sealed under the account's key by the
+ * engine before it leaves (settings.contactsCipher), so the server, and anyone who reaches it, sees nothing of it. A card never
+ * changes who someone is on Parley: their own name stays on their profile.
+ */
+object ContactCards {
+    data class Card(val nickname: String = "", val phone: String = "", val email: String = "", val address: String = "", val note: String = "", val at: Long = 0) {
+        val empty: Boolean get() = nickname.isEmpty() && phone.isEmpty() && email.isEmpty() && address.isEmpty() && note.isEmpty()
+    }
+
+    const val NICKNAME_MAX = 40
+    const val PHONE_MAX = 32
+    const val EMAIL_MAX = 120
+    const val ADDRESS_MAX = 240
+    const val NOTE_MAX = 500
+    private const val MAX_CARDS = 2000
+    private val PHONE = Regex("^[+0-9 ()\\-.]{3,32}$")
+    private val EMAIL = Regex("^[^\\s@]{1,64}@[^\\s@]{1,100}\\.[^\\s@]{2,24}$")
+    private val ID = Regex("^[A-Za-z0-9_-]{1,64}$")
+
+    fun phoneOk(v: String) = v.isBlank() || PHONE.matches(v.trim())
+    fun emailOk(v: String) = v.isBlank() || EMAIL.matches(v.trim())
+
+    /** The cards by user id, opened; empty until read (and while this phone hasn't the account's key yet). */
+    val cards = MutableStateFlow<Map<String, Card>>(emptyMap())
+    private var readCipher: String? = null
+
+    private fun clean(v: String, max: Int, lines: Boolean = false): String {
+        val noControl = if (lines) v.replace(Regex("[\\u0000-\\u0009\\u000B-\\u001F\\u007F]"), "") else v.replace(Regex("[\\u0000-\\u001F\\u007F]"), " ")
+        return noControl.replace(Regex("[\\u202A-\\u202E\\u2066-\\u2069]"), "").trim().take(max)
+    }
+
+    /** A card as it is kept (cleanCard): each field checked, a number or an email that doesn't look like one left out. */
+    fun clean(c: Card): Card = Card(
+        clean(c.nickname, NICKNAME_MAX),
+        clean(c.phone, PHONE_MAX).takeIf { PHONE.matches(it) }.orEmpty(),
+        clean(c.email, EMAIL_MAX).takeIf { EMAIL.matches(it) }?.lowercase().orEmpty(),
+        clean(c.address, ADDRESS_MAX, lines = true),
+        clean(c.note, NOTE_MAX, lines = true),
+        c.at,
+    )
+
+    private fun fromJson(o: JSONObject): Map<String, Card> {
+        val out = LinkedHashMap<String, Card>()
+        for (id in o.keys()) {
+            if (!ID.matches(id)) continue
+            val j = o.optJSONObject(id) ?: continue
+            val c = clean(Card(j.optString("nickname"), j.optString("phone"), j.optString("email"), j.optString("address"), j.optString("note"), j.optLong("at")))
+            if (!c.empty) out[id] = c
+        }
+        return out
+    }
+
+    private fun toJson(m: Map<String, Card>): JSONObject {
+        val o = JSONObject()
+        m.entries.sortedByDescending { it.value.at }.take(MAX_CARDS).forEach { (id, c) ->
+            val j = JSONObject()
+            if (c.nickname.isNotEmpty()) j.put("nickname", c.nickname)
+            if (c.phone.isNotEmpty()) j.put("phone", c.phone)
+            if (c.email.isNotEmpty()) j.put("email", c.email)
+            if (c.address.isNotEmpty()) j.put("address", c.address)
+            if (c.note.isNotEmpty()) j.put("note", c.note)
+            if (c.at > 0) j.put("at", c.at)
+            o.put(id, j)
+        }
+        return o
+    }
+
+    /** Opens the sealed set again when the account's copy of it changed (another device saved it, or this one). */
+    fun refresh(settings: JSONObject) {
+        val cipher = settings.optString("contactsCipher")
+        if (cipher == readCipher) return
+        readCipher = cipher
+        if (cipher.isEmpty()) { cards.value = emptyMap(); return }
+        val repo = ParleyApp.instance.repo
+        repo.scope.launch {
+            val opened = runCatching { JSONObject(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.contactCards() }) }.getOrNull() ?: return@launch
+            if (readCipher == cipher) cards.value = fromJson(opened)
+        }
+    }
+
+    /** Saves one person's card (an empty one takes it away): sealed here, then kept with the settings. */
+    suspend fun save(userId: String, card: Card): Boolean {
+        val repo = ParleyApp.instance.repo
+        val c = clean(card.copy(at = System.currentTimeMillis()))
+        val next = cards.value.toMutableMap()
+        if (c.empty) next.remove(userId) else next[userId] = c
+        val json = toJson(next).toString()
+        val cipher = try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sealContactCards(json) } } catch (e: Exception) { android.util.Log.w("ContactCards", "seal failed: $e"); return false }
+        cards.value = next
+        readCipher = cipher
+        repo.changeSettings(JSONObject().put("contactsCipher", cipher))
+        return true
+    }
+
+    /** The name the person gave someone, if any. */
+    fun nickname(userId: String?): String? = userId?.let { cards.value[it]?.nickname?.takeIf { n -> n.isNotEmpty() } }
+}

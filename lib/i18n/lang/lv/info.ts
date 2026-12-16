@@ -400,4 +400,10 @@ export const lv: Translation<typeof en> = {
   "contact.deleteBody": "Tērzēšana paliek. Viņš(-a) redzēs tikai to, ko rādāt visiem.",
   "contact.deleted": "{name} noņemts(-a) no kontaktiem",
   "contact.added": "{name} pievienots(-a) kontaktiem",
+  "contact.edit": "Rediģēt kontaktu",
+  "contact.nickname": "Vārds, ko redzat",
+  "contact.nicknameHint": "Viņa profilā: {name}",
+  "contact.private": "Šīs ziņas redzat tikai jūs. Tās ir šifrētas jūsu ierīcēs, tāpēc pat Parley tās nevar izlasīt.",
+  "contact.saved": "Kontakts saglabāts",
+  "contact.invalid": "Pārbaudiet tālruņa numuru un e-pasta adresi",
 };

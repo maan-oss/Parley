@@ -394,4 +394,10 @@ export const ca: Translation<typeof en> = {
   "contact.deleteBody": "El xat es manté. Només veurà el que mostres a tothom.",
   "contact.deleted": "{name} s’ha eliminat dels teus contactes",
   "contact.added": "{name} s’ha afegit als teus contactes",
+  "contact.edit": "Edita el contacte",
+  "contact.nickname": "Nom que veus",
+  "contact.nicknameHint": "Al seu perfil: {name}",
+  "contact.private": "Només tu pots veure aquestes dades. Estan xifrades als teus dispositius, així que ni Parley les pot llegir.",
+  "contact.saved": "Contacte desat",
+  "contact.invalid": "Revisa el número de telèfon i l’adreça electrònica",
 };

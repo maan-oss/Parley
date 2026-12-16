@@ -387,4 +387,10 @@ export const nl: Translation<typeof en> = {
   "contact.deleteBody": "Je chat blijft. Diegene ziet alleen wat je aan iedereen laat zien.",
   "contact.deleted": "{name} is uit je contacten verwijderd",
   "contact.added": "{name} is aan je contacten toegevoegd",
+  "contact.edit": "Contact bewerken",
+  "contact.nickname": "Naam die je ziet",
+  "contact.nicknameHint": "Op hun profiel: {name}",
+  "contact.private": "Alleen jij ziet deze gegevens. Ze zijn versleuteld op je apparaten, dus zelfs Parley kan ze niet lezen.",
+  "contact.saved": "Contact opgeslagen",
+  "contact.invalid": "Controleer het telefoonnummer en het e-mailadres",
 };

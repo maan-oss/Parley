@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.DisposableEffect
@@ -90,6 +91,12 @@ import org.json.JSONObject
  * colour, the ringtones, the lists, the whole looks, the bubbles and the chat's header. A pick shows at once and is saved to
  * the account, so the website and the account's other devices take it too.
  */
+/** Whether this account has Parley Plus: the account's Plus switched on and its status saying so (usePlusPlace.has). */
+fun hasPlus(): Boolean = runCatching {
+    val e = app.parley.android.ParleyApp.instance.repo.engine
+    e.single("plusOn") == "true" && org.json.JSONObject(e.single("plus")).optBoolean("plus")
+}.getOrDefault(false)
+
 object PlusDrawers {
     /** Opens the drawer for one of Plus's benefits; false when it has none of its own (pins, moving pictures). */
     fun open(key: String): Boolean {
@@ -247,7 +254,15 @@ object PlusDrawers {
     @Composable
     private fun FoldersBody(close: () -> Unit) {
         val c = P.colors
-        val folders by produceState(JSONArray()) { value = runCatching { JSONArray(ParleyApp.instance.repo.engine.ownList("folders")) }.getOrDefault(JSONArray()) }
+        val folders by produceState(JSONArray(), app.parley.android.ui.chats.FolderEditor.saved) { value = runCatching { JSONArray(ParleyApp.instance.repo.engine.ownList("folders")) }.getOrDefault(JSONArray()) }
+        // What each folder sets for its chats, under its name (plus-pages.tsx FoldersSheet summary).
+        val summary = { f: JSONObject ->
+            listOfNotNull(
+                f.optString("wallpaper").takeIf { it.isNotEmpty() }?.let { app.parley.android.ui.thread.Wallpapers.name(it) },
+                f.optString("tone").takeIf { it.isNotEmpty() }?.let { if (it == "silent") t("info.notify.silent") else t("settings.tone.$it") },
+                f.optString("ringtone").takeIf { it.isNotEmpty() }?.let { ringtoneName(it) },
+            ).joinToString(", ")
+        }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 PerkArt("lists")
@@ -259,23 +274,24 @@ object PlusDrawers {
                 for (i in 0 until folders.length()) {
                     val f = folders.getJSONObject(i)
                     Row(
-                        Modifier.fillMaxWidth().press(scaleTo = 0.99f) {
-                            close()
+                        Modifier.fillMaxWidth().heightIn(min = 58.dp).press(scaleTo = 0.99f) {
                             val ids = f.optJSONArray("chatIds")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() }.orEmpty()
-                            app.parley.android.ui.chats.FolderEditor.open(f.optString("id"), f.optString("name"), ids, f.optJSONObject("rules"))
-                        }.padding(horizontal = 16.dp, vertical = 14.dp),
+                            app.parley.android.ui.chats.FolderEditor.open(f.optString("id"), f.optString("name"), ids, f.optJSONObject("rules"), over = true)
+                        }.padding(horizontal = 16.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Icon(Lucide.folders, c.foreground, size = 20.dp, stroke = 1.8f)
-                        Txt(f.optString("name"), P.type.bodyMedium.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                        Column(Modifier.weight(1f)) {
+                            Txt(f.optString("name"), P.type.bodyMedium.copy(fontSize = 15.5.sp), maxLines = 1)
+                            summary(f).takeIf { it.isNotEmpty() }?.let { Txt(it, P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1) }
+                        }
                         Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 17.dp)
                     }
                     if (i < folders.length() - 1) Box(Modifier.padding(start = 48.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 }
             }
             Button(t("chats.folders.new"), Modifier.fillMaxWidth(), kind = ButtonKind.Glass, icon = Lucide.plus) {
-                close()
-                app.parley.android.ui.chats.FolderEditor.open(null, "", emptySet(), null)
+                app.parley.android.ui.chats.FolderEditor.open(null, "", emptySet(), null, over = true)
             }
         }
     }
@@ -390,7 +406,7 @@ object PlusDrawers {
             // The chat in the style chosen, as it will look. One style eases into the next: corners, colours and shadows move
             // together (BubbleFace, easedBubbles).
             Box(Modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(26.dp))) {
-                Wallpapers.Layer(wall)
+                Wallpapers.Layer(wall, maxSide = 900)
                 StyledChat(shape, colour, big = true, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
             }
             PLUS_BUBBLES.chunked(3).forEach { row ->
@@ -410,7 +426,7 @@ object PlusDrawers {
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Box(Modifier.fillMaxWidth().height(60.dp).clip(RoundedCornerShape(14.dp))) {
-                                Wallpapers.Layer(wall)
+                                Wallpapers.Layer(wall, maxSide = 900)
                                 StyledChat(id, colour, big = false, Modifier.align(Alignment.Center).padding(horizontal = 8.dp))
                             }
                             Txt(t("thread.wallpaper.bubble.$id"), P.type.subhead.copy(fontSize = 13.5.sp), color = if (on) c.foreground else c.foreground.copy(alpha = 0.7f), weight = if (on) FontWeight.SemiBold else FontWeight.Medium)
@@ -433,7 +449,7 @@ object PlusDrawers {
             bubbleStyled(coloured, style)
         }
         // Big ones ease from style to style (the small swatches are each one style and never change).
-        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette, style) else palette, LocalBubbleStyle provides style) {
+        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette, style) else palette, LocalBubbleStyle provides style, app.parley.android.ui.thread.LocalSoftBubbleShadow provides false) {
             val c = P.colors
             Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 5.dp)) {
                 if (big) {
@@ -481,7 +497,7 @@ object PlusDrawers {
                             .choiceRing(ring, 24.dp, c.foreground, c.border)
                             .clip(shape),
                     ) {
-                        Wallpapers.Layer("plus-lagoon")
+                        Wallpapers.Layer("plus-lagoon", maxSide = 900)
                         if (id == "classic") MiniClassic(icon) else MiniPortrait(icon, play = on)
                         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Box(Modifier.fillMaxWidth(0.62f).height(24.dp).clip(RoundedCornerShape(3.dp, 12.dp, 12.dp, 12.dp)).background(Color.White.copy(alpha = 0.9f)))

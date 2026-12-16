@@ -387,4 +387,10 @@ export const ur: Translation<typeof en> = {
   "contact.deleteBody": "آپ کی چیٹ برقرار رہے گی۔ وہ صرف وہی دیکھ سکیں گے جو آپ سب کو دکھاتے ہیں۔",
   "contact.deleted": "{name} کو آپ کے رابطوں سے ہٹا دیا گیا",
   "contact.added": "{name} کو آپ کے رابطوں میں شامل کر دیا گیا",
+  "contact.edit": "رابطہ میں ترمیم کریں",
+  "contact.nickname": "آپ کو نظر آنے والا نام",
+  "contact.nicknameHint": "ان کی پروفائل پر: {name}",
+  "contact.private": "یہ تفصیلات صرف آپ دیکھ سکتے ہیں۔ یہ آپ کے آلات پر انکرپٹ ہیں، اس لیے Parley بھی انہیں نہیں پڑھ سکتا۔",
+  "contact.saved": "رابطہ محفوظ ہو گیا",
+  "contact.invalid": "فون نمبر اور ای میل پتہ چیک کریں",
 };

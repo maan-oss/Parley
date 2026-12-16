@@ -387,4 +387,10 @@ export const uz: Translation<typeof en> = {
   "contact.deleteBody": "Chat qoladi. U faqat hammaga ko‘rsatganingizni ko‘radi.",
   "contact.deleted": "{name} kontaktlaringizdan olib tashlandi",
   "contact.added": "{name} kontaktlaringizga qo‘shildi",
+  "contact.edit": "Kontaktni tahrirlash",
+  "contact.nickname": "Siz ko‘radigan ism",
+  "contact.nicknameHint": "Profilida: {name}",
+  "contact.private": "Bu ma’lumotlarni faqat siz ko‘rasiz. Ular qurilmalaringizda shifrlangan, shuning uchun ularni hatto Parley ham o‘qiy olmaydi.",
+  "contact.saved": "Kontakt saqlandi",
+  "contact.invalid": "Telefon raqami va elektron pochta manzilini tekshiring",
 };

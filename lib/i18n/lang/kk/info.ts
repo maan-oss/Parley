@@ -387,4 +387,10 @@ export const kk: Translation<typeof en> = {
   "contact.deleteBody": "Чат сақталады. Ол тек барлығына көрсететініңізді ғана көреді.",
   "contact.deleted": "{name} контактілеріңізден жойылды",
   "contact.added": "{name} контактілеріңізге қосылды",
+  "contact.edit": "Контактіні өңдеу",
+  "contact.nickname": "Сіз көретін аты",
+  "contact.nicknameHint": "Профилінде: {name}",
+  "contact.private": "Бұл деректерді тек сіз көресіз. Олар құрылғыларыңызда шифрланған, сондықтан оларды тіпті Parley де оқи алмайды.",
+  "contact.saved": "Контакт сақталды",
+  "contact.invalid": "Телефон нөмірі мен электрондық пошта мекенжайын тексеріңіз",
 };

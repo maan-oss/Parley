@@ -125,7 +125,7 @@ export async function openDelta(delta: SyncDelta, me: string, lang: State["setti
     one.broadcasts = await openBroadcasts(one.broadcasts as BroadcastList[]);
     changed = true;
   }
-  if (one.settings && (one.settings as Settings).quickRepliesCipher) {
+  if (one.settings && ((one.settings as Settings).quickRepliesCipher || (one.settings as Settings).contactsCipher)) {
     one.settings = await openSettings(one.settings as Settings);
     changed = true;
   }

@@ -387,4 +387,10 @@ export const mr: Translation<typeof en> = {
   "contact.deleteBody": "तुमची चॅट राहील. तुम्ही सर्वांना जे दाखवता तेवढेच त्यांना दिसेल.",
   "contact.deleted": "{name} यांना तुमच्या संपर्कांतून काढले",
   "contact.added": "{name} यांना तुमच्या संपर्कांमध्ये जोडले",
+  "contact.edit": "संपर्क संपादित करा",
+  "contact.nickname": "तुम्हाला दिसणारे नाव",
+  "contact.nicknameHint": "त्यांच्या प्रोफाइलवर: {name}",
+  "contact.private": "हे तपशील फक्त तुम्हीच पाहू शकता. ते तुमच्या डिव्हाइसवर एन्क्रिप्ट केलेले आहेत, त्यामुळे Parley सुद्धा ते वाचू शकत नाही.",
+  "contact.saved": "संपर्क सेव्ह झाला",
+  "contact.invalid": "फोन नंबर आणि ईमेल पत्ता तपासा",
 };

@@ -30,6 +30,7 @@ import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp, useGroupView } from "./provider";
 import { ScrollPage } from "./shell";
 import { groupCallHref } from "./call-href";
+import { ContactCardRows, ContactEditSheet } from "./contact-edit";
 import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
 import { morphToChat } from "./chat-morph";
@@ -90,6 +91,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [more, setMore] = useState<{ x: number; y: number } | null>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [editText, setEditText] = useState<null | "name" | "description">(null);
+  const [editingContact, setEditingContact] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [requestsOpen, setRequestsOpen] = useState(false);
   const [memberMenu, setMemberMenu] = useState<{ id: Id; x: number; y: number } | null>(null);
@@ -477,6 +479,12 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
         <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
+        {/* A person's own details for someone they know: their name for them, a number, an email, an address (contact-edit.tsx). */}
+        {chat.kind === "direct" && partner && !selfChat && (
+          <Button variant="glass" size="sm" className="me-1 rounded-full px-3.5" data-contact-edit-open onClick={() => setEditingContact(true)}>
+            {t("groups.board.edit")}
+          </Button>
+        )}
         <IconButton label={t("common.more")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
       <ScrollPage edge={false} className="pb-[calc(env(safe-area-inset-bottom)+40px)] md:pb-10 [&_.group:active]:scale-100">
@@ -564,6 +572,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               ? <bdi dir="ltr">@{shareUser.handle}</bdi>
               : ""}
         </p>
+        {/* Named by the person: their own name, as their profile has it, under the one given them. */}
+        {partner?.profileName && <p className="mt-px text-[13px] leading-[1.3] text-muted-foreground" dir="auto">~ {partner.profileName}</p>}
         {partner && <p suppressHydrationWarning className="mt-px text-[12.5px] leading-[1.3] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
         {partner?.business && <div className="mt-2"><BusinessPill card={partner.business} /></div>}
         {community && (
@@ -594,6 +604,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             </div>
           </Group>
         )}
+        {partner && !selfChat && <ContactCardRows card={state.settings.contactCards?.[partner.id]} />}
         {/* A business's public profile: its category and description, hours, address, website and email, and its catalogue. */}
         {partner?.business && <BusinessDetails user={partner} />}
         {isGroup && (chat.description || (canEditText && !chat.descriptionCipher)) && (
@@ -980,6 +991,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       </AnimatePresence>
       <ActionMenu open={!!more} onClose={() => setMore(null)} items={menu} anchor={more} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      {partner && !selfChat && <ContactEditSheet user={partner} open={editingContact} onClose={() => setEditingContact(false)} />}
       {mute.sheet}
       {decisions.sheets}
       <AddToFolderSheet chatId={folderOpen && !chat.locked && !chat.exited ? chat.id : null} onClose={() => setFolderOpen(false)} />

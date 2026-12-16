@@ -14,11 +14,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.height
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -46,6 +48,21 @@ import app.parley.android.ui.theme.P
 import kotlin.math.exp
 import kotlin.math.floor
 
+/** How far in from the edge the A to Z stands: past the phone's back-swipe edge (its system gesture inset), at least 4. */
+@Composable
+fun railInset(): androidx.compose.ui.unit.Dp {
+    val density = LocalDensity.current
+    val dir = LocalLayoutDirection.current
+    val g = androidx.compose.foundation.layout.WindowInsets.Companion.systemGestures
+    val px = if (dir == LayoutDirection.Rtl) g.getLeft(density, dir) else g.getRight(density, dir)
+    val inset = with(density) { px.toDp() } + 2.dp
+    return (if (inset > 4.dp) inset else 4.dp).coerceAtMost(40.dp)
+}
+
+/** The list's end padding that leaves the A to Z its room. */
+@Composable
+fun railRoom(): androidx.compose.ui.unit.Dp = railInset() + 18.dp
+
 /** The whole alphabet, as an iPhone's contacts have it, whatever letters are in use. */
 val ALPHABET: List<String> = ('A'..'Z').map { it.toString() }
 
@@ -66,10 +83,10 @@ fun landingLetter(letter: String, letters: List<String>, filed: Set<String>): St
 }
 
 /**
- * new-chat.tsx LetterIndex: the letters down the list's edge. A touch on one, or a slide along them, jumps the list to that
- * letter, with a tick for each new one. Held, the column stays where it is, straight and readable: a soft backing comes in
- * under it, the letters round the finger swell a little in place (the one under it most), and the letter under the finger
- * stands out big in a round glass bubble just clear of the thumb, gliding up and down with it. Let go, it all eases back.
+ * The letters down the list's edge (new-chat.tsx LetterIndex, on a phone). Held, the column slides out from under the thumb
+ * towards the middle (so the letters are never under it) and follows the finger left as far as half the screen; the letters
+ * round the finger swell, and the letter under it stands out big in a round glass bubble beside the column, gliding with it,
+ * a tick for each new one. Let go, the list goes to that letter and the column eases back to the edge.
  *
  * Placed in a Box over the list (it aligns itself to the end, in the middle).
  */
@@ -83,25 +100,39 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     val n = letters.size
     val slot = with(density) { 15.dp.toPx() }
     val step = with(density) { 12.dp.roundToPx() }
+    val inset = railInset()
+    val pick = androidx.compose.runtime.rememberUpdatedState(onPick)
     var held by remember { mutableStateOf(false) }
     var target by remember { mutableFloatStateOf(0f) }
     var shown by remember { mutableIntStateOf(0) }
+    // How far out from the edge the column stands (px, towards the middle), and where the bubble is down it.
+    var pullTo by remember { mutableFloatStateOf(0f) }
+    val pull = remember { Animatable(0f) }
     val pos = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(target) { pos.animateTo(target, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 1100f)) }
-    // Read only where the letters and the bubble are drawn, so the finger moving never composes the column again.
+    // Each follows its target on a spring, read where they're drawn: the finger moving never composes the column again.
+    LaunchedEffect(Unit) {
+        androidx.compose.runtime.snapshotFlow { target }.collectLatest { pos.animateTo(it, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 1100f)) }
+    }
+    LaunchedEffect(Unit) {
+        androidx.compose.runtime.snapshotFlow { pullTo to held }.collectLatest { (to, h) ->
+            pull.animateTo(to, spring(dampingRatio = if (h) 0.82f else 1f, stiffness = if (h) 900f else 380f))
+        }
+    }
     val amountState = animateFloatAsState(if (held) 1f else 0f, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = if (held) 700f else 320f), label = "held")
     var columnTop by remember { mutableFloatStateOf(0f) }
+    var columnW by remember { mutableFloatStateOf(0f) }
+    var room by remember { mutableFloatStateOf(0f) }
+    androidx.compose.foundation.layout.Spacer(Modifier.matchParentSize().onGloballyPositioned { room = it.size.width.toFloat() })
 
     // The bubble with the letter under the finger, just clear of the column, at the finger's height.
     Box(
-        Modifier.align(Alignment.TopEnd).padding(end = 34.dp)
+        Modifier.align(Alignment.TopEnd).padding(end = inset + 30.dp)
             .graphicsLayer {
                 val amount = amountState.value
-                val p = pos.value
                 val k = 0.5f + 0.5f * amount
-                translationX = out * 10.dp.toPx() * amount
-                translationY = columnTop + p * slot - 26.dp.toPx()
+                translationX = out * (pull.value + 10.dp.toPx() * amount)
+                translationY = columnTop + pos.value * slot - 26.dp.toPx()
                 scaleX = k; scaleY = k
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (rtl) 0f else 1f, 0.5f)
                 alpha = (amount * 1.3f).coerceAtMost(1f)
@@ -123,46 +154,13 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
         ) { i -> Txt(letters.getOrElse(i) { "" }, P.type.title.copy(fontSize = 24.sp, lineHeight = 28.sp), weight = FontWeight.SemiBold) }
     }
 
+    // The letters, drawn where the column stands (out from the edge while held).
     Box(
-        Modifier.align(Alignment.CenterEnd).padding(end = 4.dp)
-            .onGloballyPositioned { columnTop = it.positionInParent().y + with(density) { 6.dp.toPx() } }
-            // The letters sit in the phone's back-swipe edge: a slide down them was read as Back and shut the drawer. Android
-            // gives up the edge here (it allows 200 dp of each edge, from the middle of the column, where a thumb rests).
-            .systemGestureExclusion { coords -> val h = coords.size.height.toFloat(); val keep = minOf(h, 200f * density.density); androidx.compose.ui.geometry.Rect(0f, (h - keep) / 2f, coords.size.width.toFloat(), (h + keep) / 2f) }
-            .pointerInput(letters) {
-                fun follow(y: Float) {
-                    target = ((y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
-                    val i = floor(target).toInt()
-                    if (i != shown || !held) {
-                        view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
-                        shown = i
-                        onPick(letters[i])
-                    }
-                }
-                awaitEachGesture {
-                    val down = awaitFirstDown()
-                    down.consume()
-                    // From rest the bubble starts at the finger rather than running down to it from wherever it last was.
-                    if (amountState.value < 0.05f) {
-                        val start = ((down.position.y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
-                        target = start
-                        scope.launch { pos.snapTo(start) }
-                    }
-                    follow(down.position.y)
-                    held = true
-                    while (true) {
-                        val e = awaitPointerEvent()
-                        val ch = e.changes.firstOrNull { it.id == down.id } ?: break
-                        if (!ch.pressed) break
-                        ch.consume()
-                        follow(ch.position.y)
-                    }
-                    held = false
-                }
-            },
+        Modifier.align(Alignment.CenterEnd).padding(end = inset)
+            .graphicsLayer { translationX = out * pull.value },
     ) {
         // The column's own backing comes in under the letters while a finger has them.
-        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.softShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 20.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f), spread = (-10).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp))).background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
+        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.softShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 26.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.32f), spread = (-8).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp))).background(c.card, RoundedCornerShape(50)).border(0.5.dp, c.glassLine, RoundedCornerShape(50)))
         Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
             letters.forEachIndexed { i, l ->
                 Txt(
@@ -172,7 +170,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                     weight = FontWeight.SemiBold,
                     align = TextAlign.Center,
                     modifier = Modifier.width(14.dp).height(15.dp).graphicsLayer {
-                        // A gentle swell round the finger: the letter under it largest, its neighbours a little, nothing moves.
+                        // A gentle swell round the finger: the letter under it largest, its neighbours a little.
                         val amount = amountState.value
                         val d = pos.value - (i + 0.5f)
                         val k = 1f + 0.42f * exp(-(d * d) / 1.6f) * amount
@@ -182,5 +180,50 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 )
             }
         }
+    }
+
+    // Where the finger takes hold: the column's place at the edge, which never moves (the letters drawn out from it do), so
+    // the finger's place is always read against the same frame.
+    Box(
+        Modifier.align(Alignment.CenterEnd).padding(end = inset)
+            .onGloballyPositioned { columnTop = it.positionInParent().y + with(density) { 6.dp.toPx() }; columnW = it.size.width.toFloat() }
+            // Clear of the phone's back-swipe edge: Android gives up 200 dp of each edge, from the middle of the column.
+            .systemGestureExclusion { coords -> val h = coords.size.height.toFloat(); val keep = minOf(h, 200f * density.density); androidx.compose.ui.geometry.Rect(0f, (h - keep) / 2f, coords.size.width.toFloat(), (h + keep) / 2f) }
+            .pointerInput(letters) {
+                val base = 64.dp.toPx()
+                fun letterAt(y: Float) = ((y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
+                fun tick() = view.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 34) android.view.HapticFeedbackConstants.SEGMENT_FREQUENT_TICK else android.view.HapticFeedbackConstants.CLOCK_TICK)
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    down.consume()
+                    // As far as half the screen: past that the column won't come any further.
+                    val most = (room / 2f - with(density) { inset.toPx() } - columnW).coerceAtLeast(base)
+                    val start = letterAt(down.position.y)
+                    target = start
+                    scope.launch { pos.snapTo(start) }
+                    shown = floor(start).toInt()
+                    tick()
+                    held = true
+                    pullTo = base
+                    while (true) {
+                        val e = awaitPointerEvent()
+                        val ch = e.changes.firstOrNull { it.id == down.id } ?: break
+                        if (!ch.pressed) break
+                        ch.consume()
+                        target = letterAt(ch.position.y)
+                        val i = floor(target).toInt()
+                        if (i != shown) { shown = i; tick() }
+                        // Out from the edge, and with the finger as it moves in, up to half the screen.
+                        val inward = (if (rtl) ch.position.x - down.position.x else down.position.x - ch.position.x).coerceAtLeast(0f)
+                        pullTo = (base + inward).coerceAtMost(most)
+                    }
+                    // Let go: the list goes to the letter, and the column eases back to the edge.
+                    held = false
+                    pullTo = 0f
+                    letters.getOrNull(shown)?.let { pick.value(it) }
+                }
+            },
+    ) {
+        Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) { repeat(n) { Box(Modifier.width(14.dp).height(15.dp)) } }
     }
 }

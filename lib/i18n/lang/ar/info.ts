@@ -428,4 +428,10 @@ export const ar: Translation<typeof en> = {
   "contact.deleteBody": "تبقى محادثتكما. لن يرى إلا ما تُظهره للجميع.",
   "contact.deleted": "تمت إزالة {name} من جهات اتصالك",
   "contact.added": "تمت إضافة {name} إلى جهات اتصالك",
+  "contact.edit": "تعديل جهة الاتصال",
+  "contact.nickname": "الاسم الذي تراه",
+  "contact.nicknameHint": "في ملفه الشخصي: {name}",
+  "contact.private": "أنت فقط من يرى هذه التفاصيل. إنها مشفّرة على أجهزتك، فلا يستطيع حتى Parley قراءتها.",
+  "contact.saved": "تم حفظ جهة الاتصال",
+  "contact.invalid": "تحقّق من رقم الهاتف والبريد الإلكتروني",
 };

@@ -53,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -121,8 +122,12 @@ object Wallpapers {
 
     /** chatWallpaperId: the chat's own theme, or else the default every chat takes. */
     fun chatWallpaper(raw: String?, settings: JSONObject): String {
-        val own = raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }.orEmpty()
-        return if (own.isNotEmpty() && own != "default") own else settings.optString("wallpaperDefault", "default").ifEmpty { "default" }
+        val o = raw?.let { runCatching { JSONObject(it) }.getOrNull() }
+        val own = o?.optString("wallpaper").orEmpty()
+        if (own.isNotEmpty() && own != "default") return own
+        // Else its folder's (Parley Plus), else the one in Settings.
+        app.parley.android.ui.chats.FolderLooks.setting(o?.optString("id"), "wallpaper")?.let { return it }
+        return settings.optString("wallpaperDefault", "default").ifEmpty { "default" }
     }
 
     /** chatBubble: the chat's own bubble choice, or else the default. */
@@ -301,8 +306,11 @@ object Wallpapers {
     /** Opens the chat theme sheet: for one chat (its id and the chat as the server keeps it), or the default for every chat. */
     fun open(chatId: String? = null, raw: String? = null, backgroundOnly: Boolean = false) = Sheets.show(t("thread.wallpaper.title")) { _ -> Body(chatId, raw, backgroundOnly) }
 
+    /** A theme picked for something else (a folder's): over the form that asked, saved by it, not here. */
+    fun pick(current: String, onPick: (String) -> Unit) = Sheets.push(t("thread.wallpaper.title")) { _ -> Body(null, null, true, current, onPick) }
+
     @Composable
-    private fun Body(chatId: String?, raw: String?, backgroundOnly: Boolean) {
+    private fun Body(chatId: String?, raw: String?, backgroundOnly: Boolean, current: String? = null, onPick: ((String) -> Unit)? = null) {
         val repo = ParleyApp.instance.repo
         val c = P.colors
         val context = LocalContext.current
@@ -310,14 +318,14 @@ object Wallpapers {
         val settings by repo.settings.collectAsStateWithLifecycle()
         var tab by remember { mutableStateOf("background") }
         // A pick shows at once, before the app has caught up (useQuickPick).
-        var wall by remember { mutableStateOf(raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")) }
+        var wall by remember { mutableStateOf(current ?: raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")) }
         var bubble by remember { mutableStateOf(raw?.let { runCatching { JSONObject(it).optString("bubble") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("bubbleDefault", DEFAULT_BUBBLE)) }
         var busy by remember { mutableStateOf(false) }
         var selecting by remember { mutableStateOf(false) }
         val picked = remember { mutableStateListOf<String>() }
         var mixing by remember { mutableStateOf(false) }
         var mixLive by remember { mutableStateOf<String?>(null) }
-        val plus = remember { runCatching { JSONObject(repo.engine.single("plus")).optBoolean("active") }.getOrDefault(false) }
+        val plus = remember { app.parley.android.ui.settings.hasPlus() }
         val photos = remember(settings) {
             val out = mutableListOf<String>()
             val saved = settings.optJSONArray("wallpaperPhotos") ?: JSONArray()
@@ -327,6 +335,8 @@ object Wallpapers {
         }
         val setWall = { id: String ->
             wall = id
+            if (onPick != null) onPick(id)
+            else
             if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("wallpaper", id)).toString()) } }
             else repo.changeSettings(JSONObject().put("wallpaperDefault", id))
         }
@@ -536,33 +546,40 @@ object Wallpapers {
         val current = String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)
         val commit = { onLive(null); onCommit(current) }
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            // The square: its knob's middle reaches 14 in from every edge, so the whole knob always shows, even in a corner.
+            val knob = 14.dp
             Box(
-                Modifier.fillMaxWidth().aspectRatio(2f).clip(RoundedCornerShape(18.dp))
-                    .drawBehind {
-                        drawRect(Brush.horizontalGradient(listOf(Color.White, Color.hsv(h, 1f, 1f))))
-                        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
-                    }
+                Modifier.fillMaxWidth().aspectRatio(2f)
                     .pointerInput(Unit) {
-                        fun reach(p: Offset) { s = (p.x / size.width).coerceIn(0f, 1f); v = 1f - (p.y / size.height).coerceIn(0f, 1f); onLive(String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)) }
+                        val m = knob.toPx()
+                        fun reach(p: Offset) { s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); onLive(String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)) }
                         detectDragGestures(onDragStart = { held = true; reach(it) }, onDragEnd = { held = false; commit() }, onDragCancel = { held = false; commit() }) { ch, _ -> reach(ch.position) }
                     }
-                    .pointerInput(Unit) { detectTapGestures { p -> s = (p.x / size.width).coerceIn(0f, 1f); v = 1f - (p.y / size.height).coerceIn(0f, 1f); commit() } },
+                    .pointerInput(Unit) { val m = knob.toPx(); detectTapGestures { p -> s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); commit() } },
             ) {
+                Box(
+                    Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)).drawBehind {
+                        drawRect(Brush.horizontalGradient(listOf(Color.White, Color.hsv(h, 1f, 1f)), startX = knob.toPx(), endX = size.width - knob.toPx()))
+                        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = knob.toPx(), endY = size.height - knob.toPx()))
+                    },
+                )
                 val k by animateFloatAsState(if (held) 1.28f else 1f, label = "knob")
                 androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
                     Box(
-                        Modifier.offset(maxWidth * s - 14.dp, maxHeight * (1 - v) - 14.dp).size(28.dp).androidxScale(k).clip(CircleShape).background(hex(current)).border(3.dp, Color.White, CircleShape),
+                        Modifier.offset((maxWidth - knob * 2) * s, (maxHeight - knob * 2) * (1 - v)).size(knob * 2).androidxScale(k)
+                            .shadow(4.dp, CircleShape).clip(CircleShape).background(hex(current)).border(3.dp, Color.White, CircleShape),
                     )
                 }
             }
-            // The hue strip: a thin rainbow 16 high in a 28 high reach, its knob centred on it.
+            // The hue strip: a thin rainbow 16 high in a 28 high reach, its knob centred on it and always whole at either end.
             androidx.compose.foundation.layout.BoxWithConstraints(
                 Modifier.fillMaxWidth().height(28.dp).pointerInput(Unit) {
-                    detectDragGestures(onDragEnd = { commit() }, onDragCancel = { commit() }) { ch, _ -> h = (ch.position.x / size.width).coerceIn(0f, 1f) * 360f; onLive(null) }
-                }.pointerInput(Unit) { detectTapGestures { p -> h = (p.x / size.width).coerceIn(0f, 1f) * 360f; commit() } },
+                    val m = knob.toPx()
+                    detectDragGestures(onDragEnd = { commit() }, onDragCancel = { commit() }) { ch, _ -> h = ((ch.position.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; onLive(null) }
+                }.pointerInput(Unit) { val m = knob.toPx(); detectTapGestures { p -> h = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; commit() } },
             ) {
                 Box(Modifier.align(Alignment.Center).fillMaxWidth().height(16.dp).clip(CircleShape).background(Brush.horizontalGradient(listOf(0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000).map { Color(it) })))
-                Box(Modifier.offset(maxWidth * (h / 360f) - 14.dp, 0.dp).size(28.dp).clip(CircleShape).background(Color.hsv(h, 1f, 1f)).border(3.dp, Color.White, CircleShape))
+                Box(Modifier.offset((maxWidth - knob * 2) * (h / 360f), 0.dp).size(knob * 2).shadow(4.dp, CircleShape).clip(CircleShape).background(Color.hsv(h, 1f, 1f)).border(3.dp, Color.White, CircleShape))
             }
             Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(36.dp).clip(CircleShape).background(hex(current)).border(1.dp, Color.Black.copy(alpha = 0.1f), CircleShape))

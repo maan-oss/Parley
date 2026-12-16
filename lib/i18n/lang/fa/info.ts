@@ -387,4 +387,10 @@ export const fa: Translation<typeof en> = {
   "contact.deleteBody": "گفتگوی شما می‌ماند. او فقط چیزی را می‌بیند که به همه نشان می‌دهید.",
   "contact.deleted": "{name} از مخاطبان شما حذف شد",
   "contact.added": "{name} به مخاطبان شما اضافه شد",
+  "contact.edit": "ویرایش مخاطب",
+  "contact.nickname": "نامی که می‌بینید",
+  "contact.nicknameHint": "در نمایه‌اش: {name}",
+  "contact.private": "فقط شما این جزئیات را می‌بینید. روی دستگاه‌هایتان رمزگذاری شده‌اند، پس حتی Parley هم نمی‌تواند آن‌ها را بخواند.",
+  "contact.saved": "مخاطب ذخیره شد",
+  "contact.invalid": "شماره تلفن و نشانی ایمیل را بررسی کنید",
 };

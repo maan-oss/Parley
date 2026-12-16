@@ -43,6 +43,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.draw.clip
+import app.parley.android.ui.components.boundsInto
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -217,7 +218,7 @@ fun scheduleSheet(initial: Booked?, presetUserId: String? = null) {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.fillMaxWidth().glass(c, card)) {
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 52.dp).press(scaleTo = 0.99f) { PersonPicker.show(t("calls.pick.title")) { userId = it.id } }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 52.dp).press(scaleTo = 0.99f) { PersonPicker.show(t("calls.pick.title"), over = true) { userId = it.id } }.padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Txt(t("calls.schedule.with"), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground)
@@ -247,8 +248,28 @@ fun scheduleSheet(initial: Booked?, presetUserId: String? = null) {
             }
             if (problem != null && person != null) Txt(problem, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.danger, modifier = Modifier.padding(horizontal = 16.dp).offset(y = (-16).dp))
             Column(Modifier.fillMaxWidth().glass(c, card)) {
+                // Voice or video, from a small menu over the form, as WhatsApp's Call type is (schedule.tsx).
+                var typeAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+                val liveMedia = androidx.compose.runtime.rememberUpdatedState(media)
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 52.dp).press(scaleTo = 0.99f) { media = if (media == "voice") "video" else "voice" }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 52.dp).boundsInto { typeAt = it }.press(scaleTo = 0.99f) {
+                        app.parley.android.ui.components.Popovers.show(typeAt, t("calls.callType"), 250, 136) {
+                            for (m in listOf("voice", "video")) {
+                                val on = liveMedia.value == m
+                                Row(
+                                    Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(17.dp)).press(scaleTo = 0.98f) { media = m; app.parley.android.ui.components.Popovers.close() }.padding(horizontal = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Icon(if (m == "video") Glyphs.video else Glyphs.phone, c.mutedForeground, size = 21.dp, stroke = 1.9f)
+                                    Spacer(Modifier.width(14.dp))
+                                    Txt(if (m == "video") t("calls.video") else t("calls.voice"), P.type.body.copy(fontSize = 17.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+                                    androidx.compose.animation.AnimatedVisibility(on, enter = fadeIn(tween(160)) + androidx.compose.animation.scaleIn(tween(200), 0.6f), exit = fadeOut(tween(120)) + androidx.compose.animation.scaleOut(tween(160), 0.6f)) {
+                                        Icon(Lucide.check, c.foreground, size = 17.dp, stroke = 2.4f)
+                                    }
+                                }
+                            }
+                        }
+                    }.padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Txt(t("calls.callType"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
@@ -314,21 +335,29 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -
     val dateKey = "$label/date"
     val timeKey = "$label/time"
     DisposableEffect(label) { onDispose { if (OpenPicker.key == dateKey || OpenPicker.key == timeKey) OpenPicker.key = null } }
-    Column(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt(label, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
-            Pill(day, on = OpenPicker.key == dateKey) { OpenPicker.key = if (OpenPicker.key == dateKey) null else dateKey }
-            Spacer(Modifier.width(8.dp))
-            Pill(Fmt.clock(value), on = OpenPicker.key == timeKey) { OpenPicker.key = if (OpenPicker.key == timeKey) null else timeKey }
-        }
-        AnimatedVisibility(OpenPicker.key == dateKey, enter = pickerEnter, exit = pickerExit) {
-            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
-                MonthCalendar(value, min, max) { d -> onChange(withDay(value, d)); OpenPicker.key = null }
+    // A pill opens its picker in a card over the form (date-picker.tsx Popover): the month for the day, the wheels for the time.
+    val live = androidx.compose.runtime.rememberUpdatedState(value)
+    val change = androidx.compose.runtime.rememberUpdatedState(onChange)
+    var dayAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    var timeAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Txt(label, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
+        Box(Modifier.boundsInto { dayAt = it }) {
+            Pill(day, on = OpenPicker.key == dateKey) {
+                OpenPicker.key = dateKey
+                app.parley.android.ui.components.Popovers.show(dayAt, label, 340, 372, onClose = { if (OpenPicker.key == dateKey) OpenPicker.key = null }) {
+                    MonthCalendar(live.value, min, max) { d -> change.value(withDay(live.value, d)); app.parley.android.ui.components.Popovers.close() }
+                }
             }
         }
-        AnimatedVisibility(OpenPicker.key == timeKey, enter = pickerEnter, exit = pickerExit) {
-            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
-                TimeWheels(value) { onChange(it) }
+        Spacer(Modifier.width(8.dp))
+        Box(Modifier.boundsInto { timeAt = it }) {
+            Pill(Fmt.clock(value), on = OpenPicker.key == timeKey) {
+                OpenPicker.key = timeKey
+                app.parley.android.ui.components.Popovers.show(timeAt, label, 292, 256, onClose = { if (OpenPicker.key == timeKey) OpenPicker.key = null }) {
+                    Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp, top = 2.dp, bottom = 8.dp))
+                    TimeWheels(live.value) { change.value(it) }
+                }
             }
         }
     }
@@ -340,13 +369,24 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -
  */
 @Composable
 fun MinutesCard(key: String, minutes: Int, label: String? = null, onChange: (Int) -> Unit) {
+    // The wheels in a card over the form, under the field that owns [key] (date-picker.tsx Popover, which time-field.tsx
+    // opens on a phone too), moving the time live.
     DisposableEffect(key) { onDispose { if (OpenPicker.key == key) OpenPicker.key = null } }
-    AnimatedVisibility(OpenPicker.key == key, enter = pickerEnter, exit = pickerExit) {
-        val c = P.colors
-        Column(Modifier.fillMaxWidth().padding(top = 8.dp).glass(c, RoundedCornerShape(18.dp)).padding(top = 10.dp)) {
-            if (label != null) Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, bottom = 6.dp))
-            val at = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, ((minutes % 1440) + 1440) % 1440 / 60); set(Calendar.MINUTE, minutes % 60); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis
-            TimeWheels(at) { next -> val k = Calendar.getInstance().apply { timeInMillis = next }; onChange(k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE)) }
+    val live = androidx.compose.runtime.rememberUpdatedState(minutes)
+    val change = androidx.compose.runtime.rememberUpdatedState(onChange)
+    var at by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    Box(Modifier.fillMaxWidth().height(0.dp).boundsInto { at = it })
+    val open = OpenPicker.key == key
+    LaunchedEffect(open) {
+        if (!open) return@LaunchedEffect
+        // The field sits just above where this stands: the card opens under it, at its end.
+        val under = androidx.compose.ui.geometry.Rect(at.left, at.top - 44f, at.right, at.top)
+        app.parley.android.ui.components.Popovers.show(under, label ?: "", 292, if (label != null) 280 else 256, onClose = { if (OpenPicker.key == key) OpenPicker.key = null }) {
+            val c = P.colors
+            if (label != null) Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp, top = 2.dp, bottom = 8.dp))
+            val m = live.value
+            val stamp = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, ((m % 1440) + 1440) % 1440 / 60); set(Calendar.MINUTE, ((m % 60) + 60) % 60); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis
+            TimeWheels(stamp) { next -> val k = Calendar.getInstance().apply { timeInMillis = next }; change.value(k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE)) }
         }
     }
 }

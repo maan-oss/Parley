@@ -70,6 +70,7 @@ import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
 import { mark } from "./timing";
 import { takeTurn } from "./security";
+import { CONTACTS_CIPHER_MAX } from "../contact-cards";
 
 // Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
 // is loaded when first needed rather than imported, and the two don't import each other.
@@ -1375,6 +1376,12 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.quickRepliesCipher !== undefined) {
     if (patch.quickRepliesCipher !== "" && !sealedTextOk(patch.quickRepliesCipher)) return "business.quickRepliesInvalid";
     patch.quickReplies = [];
+  }
+  // Contact cards (lib/contact-cards.ts) are kept sealed only: never in the clear, and the sealed set within its size. "" is none.
+  delete patch.contactCards;
+  if (patch.contactsCipher !== undefined) {
+    const c = patch.contactsCipher;
+    if (c !== "" && (typeof c !== "string" || c.length > CONTACTS_CIPHER_MAX || !SEALED_TEXT.test(c))) return "settings.unavailable";
   }
   return null;
 }

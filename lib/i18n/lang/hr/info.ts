@@ -406,4 +406,10 @@ export const hr: Translation<typeof en> = {
   "contact.deleteBody": "Razgovor ostaje. Vidjet će samo ono što pokazujete svima.",
   "contact.deleted": "{name} uklonjen/a iz kontakata",
   "contact.added": "{name} dodan/a u kontakte",
+  "contact.edit": "Uredi kontakt",
+  "contact.nickname": "Ime koje vidite",
+  "contact.nicknameHint": "Na njihovom profilu: {name}",
+  "contact.private": "Samo vi vidite ove podatke. Šifrirani su na vašim uređajima, pa ih ni Parley ne može pročitati.",
+  "contact.saved": "Kontakt je spremljen",
+  "contact.invalid": "Provjerite broj telefona i adresu e-pošte",
 };

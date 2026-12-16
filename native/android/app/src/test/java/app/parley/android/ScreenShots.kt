@@ -163,10 +163,65 @@ class ScreenShots {
         }
         repeat(16) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
         shot("124-letters-held")
+        // Drawn further in, the column follows the finger (no further than half the screen), and on down to S.
+        compose.onRoot().performTouchInput {
+            val x = width - 14f * density
+            moveTo(androidx.compose.ui.geometry.Offset(x - 150f * density, height * 0.64f))
+        }
+        repeat(16) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
+        shot("124b-letters-pulled")
         compose.onRoot().performTouchInput { up() }
-        repeat(20) { compose.mainClock.advanceTimeBy(32) }
+        repeat(6) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
+        shot("124c-letters-letting-go")
+        repeat(30) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
+        shot("124d-letters-landed")
         compose.mainClock.autoAdvance = true
         check(root.width > 0)
+    }
+
+    @Test
+    fun contactEdit() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        runBlocking { repo.refresh() }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        compose.runOnUiThread { ParleyApp.instance.repo.openRequest.value = chat }
+        settle(1500)
+        compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
+        settle(1500)
+        shot("190-contact-info")
+        compose.onNodeWithText("Edit").performClick()
+        settle(1200)
+        shot("191-contact-edit")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[0].performTextInput("Ravi from work")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[1].performTextInput("+61 400 123 456")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[2].performTextInput("ravi@example.com")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[3].performTextInput("12 Harbour St, Brisbane")
+        settle(400)
+        shot("192-contact-filled")
+        compose.onNode(androidx.compose.ui.test.hasText("Save") and androidx.compose.ui.test.hasClickAction()).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        // The sealing runs on the engine (making the account's vault the first time) and comes back to the main thread.
+        run { var n = 0; while (repo.settings.value.optString("contactsCipher").isEmpty() && n++ < 300) { Thread.sleep(100); compose.mainClock.advanceTimeBy(50) } }
+        shot("192b-contact-after-save")
+        println("CARDS now: " + app.parley.android.data.ContactCards.cards.value + " toast? settings=" + repo.settings.value.optString("contactsCipher").take(10))
+        check(repo.settings.value.optString("contactsCipher").isNotEmpty()) { "the card sealed and kept" }
+        settle(1500)
+        shot("193-contact-saved")
+        check(compose.onAllNodesWithText("Ravi from work").fetchSemanticsNodes().isNotEmpty()) { "the name given shows" }
+        check(compose.onAllNodesWithText("~ Ravi Kumar").fetchSemanticsNodes().isNotEmpty()) { "their own name shows under it" }
+        // The server keeps it sealed: nothing of it in the clear.
+        val kept = repo.settings.value.toString()
+        check(!kept.contains("Harbour St") && !kept.contains("ravi@example.com") && !kept.contains("Ravi from work")) { "nothing in the clear" }
+        compose.onNodeWithContentDescription("Back to chats", useUnmergedTree = true).let { runCatching { it.performClick() } }
+        settle(800)
+        runCatching { compose.onAllNodesWithContentDescription("Back").onFirst().performClick() }
+        settle(1200)
+        shot("194-contact-in-chats")
     }
 
     @Test
@@ -834,6 +889,134 @@ class ScreenShots {
             if (screen == "thread") away()
         }
         check(failures.isEmpty()) { "switches left something behind: $failures" }
+    }
+
+    /** A Plus account (a grant in the test database) applies whole looks from the Looks drawer, one after another, the real way. */
+    @Test
+    fun lookApplied() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val now = System.currentTimeMillis()
+        val sql = "INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at) VALUES ('test:$me', '$me', 'cus_test', 'price_test', 'monthly', 'active', ${now + 30L * 86_400_000}, false, $now, $now, $now)"
+        val p = ProcessBuilder("psql", "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e", "-c", sql).redirectErrorStream(true).start()
+        println("PLUS grant: " + p.inputStream.bufferedReader().readText().trim())
+        runBlocking { repo.refresh() }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        compose.setContent {
+            val settings by repo.settings.collectAsState()
+            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+        }
+        compose.waitForIdle()
+        println("PLUS active: " + repo.engine.single("plus"))
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("160-looks-plus")
+        for (name in listOf("Tide", "Ember", "Fern", "Dusk", "Rose", "Classic")) {
+            val t0 = System.nanoTime()
+            compose.onAllNodesWithText(name).onFirst().performScrollTo()
+            compose.onAllNodesWithText(name).onFirst().performClick()
+            var worst = 0L
+            repeat(80) { val f = System.nanoTime(); compose.mainClock.advanceTimeByFrame(); worst = maxOf(worst, (System.nanoTime() - f) / 1_000_000); Thread.sleep(15) }
+            // The app answers again: a tap on the drawer's close goes through.
+            val settled = runCatching { compose.waitForIdle(); true }.getOrDefault(false)
+            println("LOOK $name total=${(System.nanoTime() - t0) / 1_000_000} worstFrame=$worst idle=$settled look=${repo.settings.value.optString("plusLook")} theme=${repo.settings.value.optString("plusTheme")}")
+        }
+        shot("161-looks-after")
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        repo.openRequest.value = chat
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("162-looks-chat")
+    }
+
+    @Test
+    fun pickersAndFolders() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val now = System.currentTimeMillis()
+        val sql = "INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at) VALUES ('test:$me', '$me', 'cus_test', 'price_test', 'monthly', 'active', ${now + 30L * 86_400_000}, false, $now, $now, $now)"
+        ProcessBuilder("psql", "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e", "-c", sql).redirectErrorStream(true).start().waitFor()
+        runBlocking { repo.refresh() }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        runBlocking { repo.refresh() }
+        println("PLUS has=" + app.parley.android.ui.settings.hasPlus() + " plusOn=" + repo.engine.single("plusOn") + " plus=" + repo.engine.single("plus"))
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        // Schedule a call: the day, the time and the call type open as cards over the form.
+        compose.runOnUiThread { app.parley.android.ui.calls.scheduleSheet(null) }
+        settle(1500)
+        shot("170-schedule")
+        compose.onAllNodesWithText(":", substring = true).onLast().performClick()
+        settle()
+        shot("171-schedule-time")
+        compose.runOnUiThread { app.parley.android.ui.components.Popovers.close() }
+        settle(400)
+        compose.onNodeWithText("Call type").performScrollTo().performClick()
+        settle()
+        shot("172-schedule-type")
+        compose.onAllNodesWithText("Video").onLast().performClick()
+        settle(600)
+        // With: the person picker over the form; its close brings the form back.
+        compose.onNodeWithText("With").performScrollTo().performClick()
+        settle(1200)
+        shot("173-schedule-with")
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick()
+        settle(1500)
+        shot("174-schedule-back")
+        check(compose.onAllNodesWithText("Call type").fetchSemanticsNodes().isNotEmpty()) { "the schedule form came back" }
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        settle(400)
+        // The theme sheet with Plus's own themes.
+        compose.runOnUiThread { app.parley.android.ui.thread.Wallpapers.open() }
+        settle(1500)
+        runCatching { compose.onAllNodesWithText("Dawn", substring = true).onFirst().performScrollTo() }
+        settle(600)
+        shot("175-themes-plus")
+        runCatching { compose.onNodeWithText("Background").performScrollTo() }
+        settle(400)
+        compose.onNodeWithText("Chat").performClick()
+        settle(300)
+        shot("175b-themes-growing")
+        settle(900)
+        shot("175c-themes-chat")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        settle(400)
+        // Upgrade your folders: New folder over it, with the folder's own theme, tone and ringtone.
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("lists") }
+        settle(1500)
+        shot("176-folders")
+        compose.onNodeWithText("New folder").performScrollTo().performClick()
+        settle(1500)
+        runCatching { compose.onNodeWithText("Theme", substring = true).performScrollTo() }
+        settle(400)
+        shot("177-folder-new")
+        compose.onAllNodesWithText("Ringtone").onFirst().performClick()
+        settle(1500)
+        shot("178-folder-ringtone")
+        val harbour = compose.onAllNodesWithText("Harbour").onFirst().fetchSemanticsNode().boundsInRoot
+        compose.onRoot().performTouchInput { click(androidx.compose.ui.geometry.Offset(harbour.center.x, harbour.top - 120f)) }
+        settle(300)
+        compose.runOnUiThread { app.parley.android.calls.Rings.stopPreview() }
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick()
+        settle(1500)
+        shot("179-folder-back")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        settle(400)
+        // Calls: the search lifts as Chats' does.
+        fun tab(name: String) { val all = compose.onAllNodesWithText(name); val nodes = all.fetchSemanticsNodes(); all[nodes.indices.maxBy { nodes[it].boundsInRoot.top }].performClick() }
+        tab("Calls")
+        settle(1200)
+        shot("180-calls")
+        compose.onAllNodesWithText("Search").onFirst().performClick()
+        settle(900)
+        shot("181-calls-search")
     }
 
     @Test

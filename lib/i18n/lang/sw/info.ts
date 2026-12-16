@@ -387,4 +387,10 @@ export const sw: Translation<typeof en> = {
   "contact.deleteBody": "Gumzo lenu linabaki. Ataona tu unachoonyesha kila mtu.",
   "contact.deleted": "{name} ameondolewa kwenye waasiliani wako",
   "contact.added": "{name} ameongezwa kwa waasiliani wako",
+  "contact.edit": "Hariri mwasiliani",
+  "contact.nickname": "Jina unaloliona",
+  "contact.nicknameHint": "Kwenye wasifu wao: {name}",
+  "contact.private": "Ni wewe tu unayeona maelezo haya. Yamesimbwa kwenye vifaa vyako, kwa hivyo hata Parley haiwezi kuyasoma.",
+  "contact.saved": "Mwasiliani amehifadhiwa",
+  "contact.invalid": "Kagua nambari ya simu na anwani ya barua pepe",
 };

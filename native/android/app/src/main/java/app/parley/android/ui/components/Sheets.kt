@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -79,14 +80,29 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
 }
 
 object Sheets {
-    private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false) }
+    /** `parked`: stepped down out of view under a drawer opened over it (push), kept alive, and back up when that one goes. */
+    private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false); var parked by mutableStateOf(false) }
     private val stack = mutableStateListOf<Entry>()
     private var seq = 0
 
     fun show(spec: SheetSpec) {
         stack.lastOrNull()?.leaving = true
+        stack.forEach { if (it.parked) it.leaving = true }
         stack.add(Entry(spec, ++seq))
     }
+
+    /**
+     * Opens a drawer over the current one (a picker opened from a form): the form steps down out of view, kept as it is, and
+     * comes back up when the one over it closes, picked or not. With none open, it is `show`.
+     */
+    fun push(spec: SheetSpec) {
+        val under = stack.lastOrNull { !it.leaving }
+        if (under == null) return show(spec)
+        under.parked = true
+        stack.add(Entry(spec, ++seq))
+    }
+
+    fun push(title: String?, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = push(SheetSpec(title, null, content = content))
 
     fun show(title: String?, description: String? = null, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = show(SheetSpec(title, description, content = content))
 
@@ -133,11 +149,30 @@ object Sheets {
         }
         LaunchedEffect(entry.leaving) {
             if (!entry.leaving) return@LaunchedEffect
+            // A card opened over it (a date, a time) goes as it starts to go.
+            Popovers.close()
             coroutineScope {
                 launch { shade.animateTo(0f, tween(220)) }
                 rise.animateTo(1f, tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
             }
+            val i = stack.indexOf(entry)
             stack.remove(entry)
+            // The drawer under it, if it stepped down for this one, comes back up.
+            if (i > 0) stack.getOrNull(i - 1)?.takeIf { it.parked && !it.leaving }?.parked = false
+        }
+        val wasParked = remember { booleanArrayOf(false) }
+        LaunchedEffect(entry.parked) {
+            if (entry.leaving || (!entry.parked && !wasParked[0])) return@LaunchedEffect
+            wasParked[0] = entry.parked
+            coroutineScope {
+                if (entry.parked) {
+                    launch { shade.animateTo(0f, tween(200)) }
+                    rise.animateTo(1f, tween(260, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
+                } else {
+                    launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
+                    rise.animateTo(0f, Motion.springOf(0.36f, 0f))
+                }
+            }
         }
         val over = entry.spec.title != null
         val statusTop = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
@@ -162,11 +197,16 @@ object Sheets {
             )
             val scroll = rememberScrollState()
             val bigGone by remember { derivedStateOf { scroll.value > 30 } }
-            val pillOn by androidx.compose.animation.core.animateFloatAsState(if (over && bigGone) 1f else 0f, Motion.springOf(0.3f, 0f), label = "pill")
+            // Scrolled, the drawer's name goes over onto its small pill (morphTitle: 440 ms on iOS's curve), and back at the top.
+            val pillOn by androidx.compose.animation.core.animateFloatAsState(if (over && bigGone) 1f else 0f, tween(440, easing = Motion.Push), label = "pill")
+            val tm = remember { TitleMorph() }
             Box(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(max = maxH)
+                    // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring
+                    // rather than jumping to its new height.
+                    .animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f))
                     .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
                     .graphicsLayer { translationY = rise.value * drop() + pull.value - (imeNow.getBottom(this) - navNow.getBottom(this)).coerceAtLeast(0) }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
@@ -197,7 +237,7 @@ object Sheets {
                             Txt(
                                 name,
                                 P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
-                                modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 14.dp, bottom = 12.dp).graphicsLayer { alpha = 1f - pillOn },
+                                modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 14.dp, bottom = 12.dp).morphBig(tm, 15.5f / 26f) { pillOn },
                             )
                         }
                         entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 12.dp)) }
@@ -212,11 +252,7 @@ object Sheets {
                 }
                 if (over) {
                     Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
-                        if (pillOn > 0.01f) Box(
-                            Modifier.align(Alignment.Center).padding(horizontal = 48.dp)
-                                .graphicsLayer { alpha = pillOn; val s = 0.86f + 0.14f * pillOn; scaleX = s; scaleY = s; translationY = (1f - pillOn) * 8.dp.toPx() }
-                                .glass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
-                        ) { Txt(entry.spec.title.orEmpty(), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = FontWeight.SemiBold, maxLines = 1) }
+                        MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 48.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }
                 }

@@ -387,4 +387,10 @@ export const sv: Translation<typeof en> = {
   "contact.deleteBody": "Chatten finns kvar. Personen ser bara det du visar alla.",
   "contact.deleted": "{name} har tagits bort från dina kontakter",
   "contact.added": "{name} har lagts till i dina kontakter",
+  "contact.edit": "Redigera kontakt",
+  "contact.nickname": "Namnet du ser",
+  "contact.nicknameHint": "På deras profil: {name}",
+  "contact.private": "Bara du kan se de här uppgifterna. De är krypterade på dina enheter, så inte ens Parley kan läsa dem.",
+  "contact.saved": "Kontakten har sparats",
+  "contact.invalid": "Kontrollera telefonnumret och e-postadressen",
 };

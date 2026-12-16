@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.press
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -84,6 +86,7 @@ private suspend fun readFolders(): JSONArray = try { JSONArray(ParleyApp.instanc
 
 private suspend fun saveFolders(list: JSONArray): Boolean = try {
     ParleyApp.instance.repo.engine.setOwnList("folders", list.toString())
+    FolderEditor.saved++
     true
 } catch (e: Exception) {
     Toasts.show(t("errors.generic"))
@@ -95,8 +98,13 @@ private suspend fun saveFolders(list: JSONArray): Boolean = try {
  * deleting one, and which lists a chat is in.
  */
 object FolderEditor {
-    fun open(id: String?, name: String, chatIds: Set<String>, rules: JSONObject?) {
-        Sheets.show(if (id != null) t("chats.folders.edit") else t("chats.folders.new")) { close -> FolderForm(id, name, chatIds, rules, close) }
+    /** Counts each save of the folders, so a list of them reads them again. */
+    var saved by androidx.compose.runtime.mutableIntStateOf(0)
+
+    /** `over`: opened from another drawer (Plus's folders), over it; saved or not, that one comes back. */
+    fun open(id: String?, name: String, chatIds: Set<String>, rules: JSONObject?, over: Boolean = false) {
+        val spec = app.parley.android.ui.components.SheetSpec(if (id != null) t("chats.folders.edit") else t("chats.folders.new")) { close -> FolderForm(id, name, chatIds, rules, close) }
+        if (over) Sheets.push(spec) else Sheets.show(spec)
     }
 
     fun addTo(chatId: String) {
@@ -114,6 +122,15 @@ object FolderEditor {
         var rules by remember { mutableStateOf(listOf("groups", "direct", "unread", "excludeMuted", "excludeRead").filter { startRules?.optBoolean(it) == true }.toSet()) }
         val folders by produceState<JSONArray?>(null) { value = readFolders() }
         val chats = remember(all) { all.filter { !it.locked && !it.exited }.sortedBy { it.name.lowercase() } }
+        // Parley Plus: a theme, an alert tone and a ringtone for every chat in the folder (folders.tsx FolderLook).
+        var look by remember { mutableStateOf<Map<String, String>?>(if (id == null) emptyMap() else null) }
+        LaunchedEffect(folders) {
+            val list = folders ?: return@LaunchedEffect
+            if (look != null) return@LaunchedEffect
+            val f = (0 until list.length()).map { list.getJSONObject(it) }.firstOrNull { it.optString("id") == id }
+            look = listOf("wallpaper", "tone", "ringtone").mapNotNull { k -> f?.optString(k)?.takeIf { it.isNotEmpty() }?.let { k to it } }.toMap()
+        }
+        val member = remember { app.parley.android.ui.settings.hasPlus() }
         val clean = name.trim()
         val full = id == null && (folders?.length() ?: 0) >= MAX_FOLDERS
         val valid = clean.isNotEmpty() && !full && folders != null
@@ -124,6 +141,7 @@ object FolderEditor {
             val item = { base: JSONObject ->
                 base.put("name", clean).put("chatIds", JSONArray(picked))
                 if (rules.isNotEmpty()) base.put("rules", JSONObject().apply { rules.forEach { put(it, true) } }) else base.remove("rules")
+                look?.let { l -> for (k in listOf("wallpaper", "tone", "ringtone")) { val v = l[k]; if (v != null) base.put(k, v) else base.remove(k) } }
                 base.remove("nameCipher")
                 base
             }
@@ -149,6 +167,7 @@ object FolderEditor {
                     listOf("excludeMuted", "excludeRead").forEachIndexed { i, k -> RuleRow(t("chats.folders.rule.$k"), k in rules, i > 0) { on -> rules = if (on) rules + k else rules - k } }
                 }
             }
+            if (member) look?.let { l -> FolderLook(l) { k, v -> look = if (v == null || v == "default") l - k else l + (k to v) } }
             FolderChats(chats, picked, startOpen = id == null) { cid -> picked = if (cid in picked) picked - cid else if (picked.size >= MAX_FOLDER_CHATS) picked else picked + cid }
             if (full) Txt(t("chats.folders.limit"), P.type.footnote, color = c.danger, modifier = Modifier.padding(horizontal = 4.dp))
             if (id != null) Button(t("chats.folders.delete"), Modifier.fillMaxWidth(), ButtonKind.Danger, icon = Lucide.trash2) {
@@ -163,6 +182,67 @@ object FolderEditor {
                 }
             }
             SheetFoot(t("common.save"), enabled = valid, onCancel = close, onAction = { save() })
+        }
+    }
+
+    /** "Parley Plus" and its three rows: Theme, Alert tone, Ringtone, each with what it is set to; each opens its picker over the form. */
+    @Composable
+    private fun FolderLook(look: Map<String, String>, onSet: (String, String?) -> Unit) {
+        val c = P.colors
+        val none = t("settings.plus.listDefault")
+        val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
+        val rows = listOf(
+            Triple("wallpaper", Lucide.wallpaper, t("settings.plus.listTheme")) to (look["wallpaper"]?.let { app.parley.android.ui.thread.Wallpapers.name(it) } ?: none),
+            Triple("tone", Lucide.bellRing, t("info.notify.tone")) to (look["tone"]?.let { if (it == "silent") t("info.notify.silent") else t("settings.tone.$it") } ?: none),
+            Triple("ringtone", Lucide.phoneIncoming, t("settings.ringtone.title")) to (look["ringtone"]?.let { app.parley.android.ui.settings.ringtoneName(it) } ?: none),
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.padding(horizontal = 4.dp).heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.size(28.dp).metal(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.metalText, size = 14.dp, stroke = 2.2f) }
+                Txt(t("settings.plus.title"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
+            }
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
+                rows.forEachIndexed { i, (row, value) ->
+                    val (k, icon, title) = row
+                    if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 52.dp).press(scaleTo = 0.99f) {
+                            when (k) {
+                                "wallpaper" -> app.parley.android.ui.thread.Wallpapers.pick(look["wallpaper"] ?: "default") { v -> onSet("wallpaper", v) }
+                                "tone" -> toneOver(look["tone"] ?: "default", settings.optString("tone", "glass")) { v -> onSet("tone", v) }
+                                else -> Sheets.push(t("settings.ringtone.title")) { _ ->
+                                    app.parley.android.ui.settings.RingtoneWall(look["ringtone"] ?: "default", plus = true, onLocked = {}, defaultLabel = t("info.notify.default", "name" to app.parley.android.ui.settings.ringtoneName(settings.optString("ringtone", "classic")))) { v -> onSet("ringtone", v) }
+                                }
+                            }
+                        }.padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Icon(icon, c.foreground, size = 19.dp, stroke = 1.8f)
+                        Txt(title, P.type.body.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
+                        Txt(value, P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.widthIn(max = 150.dp))
+                        Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 17.dp)
+                    }
+                }
+            }
+            Txt(t("settings.plus.listNote"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
+        }
+    }
+
+    /** The alert tone for the folder's chats: follow the app's, one of the tones, or none; over the form. */
+    private fun toneOver(current: String, appTone: String, onPick: (String) -> Unit) = Sheets.push(t("info.notify.tone")) { close ->
+        val name = { k: String -> t("settings.tone.$k") }
+        val choices = buildList {
+            add(Triple("default", t("info.notify.default", "name" to name(appTone)), null as String?))
+            listOf("glass", "pop", "chime", "drop").forEach { add(Triple(it, name(it), t("settings.tone.${it}Hint") as String?)) }
+            add(Triple("silent", t("info.notify.silent"), null as String?))
+        }
+        var now by remember { mutableStateOf(current) }
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp)) {
+            app.parley.android.ui.components.RadioCard(choices, now) { v ->
+                now = v
+                onPick(v)
+                app.parley.android.ui.settings.Tones.play(if (v == "default") appTone else v)
+            }
         }
     }
 

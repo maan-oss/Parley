@@ -387,4 +387,10 @@ export const zhCN: Translation<typeof en> = {
   "contact.deleteBody": "聊天会保留。对方只能看到你向所有人展示的内容。",
   "contact.deleted": "已将 {name} 从联系人中移除",
   "contact.added": "已将 {name} 添加到联系人",
+  "contact.edit": "编辑联系人",
+  "contact.nickname": "你看到的名字",
+  "contact.nicknameHint": "对方资料中的名字：{name}",
+  "contact.private": "只有你能看到这些信息。它们在你的设备上加密，连 Parley 也无法读取。",
+  "contact.saved": "联系人已保存",
+  "contact.invalid": "请检查电话号码和电子邮件地址",
 };

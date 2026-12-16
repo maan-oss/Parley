@@ -411,4 +411,10 @@ export const be: Translation<typeof en> = {
   "contact.deleteBody": "Чат застанецца. Ён(-а) будзе бачыць толькі тое, што вы паказваеце ўсім.",
   "contact.deleted": "{name} выдалены(-а) з кантактаў",
   "contact.added": "{name} дададзены(-а) ў кантакты",
+  "contact.edit": "Рэдагаваць кантакт",
+  "contact.nickname": "Імя, якое вы бачыце",
+  "contact.nicknameHint": "У іх профілі: {name}",
+  "contact.private": "Гэтыя звесткі бачыце толькі вы. Яны зашыфраваныя на вашых прыладах, таму нават Parley не можа іх прачытаць.",
+  "contact.saved": "Кантакт захаваны",
+  "contact.invalid": "Праверце нумар тэлефона і адрас электроннай пошты",
 };

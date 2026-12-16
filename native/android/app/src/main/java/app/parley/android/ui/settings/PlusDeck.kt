@@ -295,7 +295,7 @@ private fun BubbleCard(on: Boolean) {
     val at = cycle(app.parley.android.ui.thread.PLUS_BUBBLES.size, 1400, on)
     val style = app.parley.android.ui.thread.PLUS_BUBBLES[at]
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Wallpapers.Layer("plus-dawn", Modifier.fillMaxSize())
+        Wallpapers.Layer("plus-dawn", Modifier.fillMaxSize(), maxSide = 720)
         Box(Modifier.fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, top = maxHeight * 0.26f)) {
             PlusDrawers.StyledChat(style, "#6a5cf0", big = true, Modifier)
         }
@@ -366,7 +366,7 @@ private fun RingtonesCard() {
                     .clip(RoundedCornerShape(side * 0.26f)),
             ) { CoverTile(id, cols.first, cols.second, Modifier.fillMaxSize()) }
         }
-        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.11f), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.11f), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
             listOf(0.5f, 0.9f, 0.65f, 1f, 0.75f, 0.45f, 0.8f).forEach { h ->
                 Box(Modifier.width(6.dp).height((h * 26).dp).clip(CircleShape).background((if (dark) Color(0xFFFFB59E) else Color(0xFFB0503A)).copy(alpha = 0.7f)))
             }
@@ -380,7 +380,7 @@ private val WALL_TURNS = listOf("plus-moss", "plus-dawn", "plus-lagoon", "plus-n
 private fun WallpapersCard(on: Boolean) {
     val at = cycle(WALL_TURNS.size, 2600, on)
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Crossfade(WALL_TURNS[at], Modifier.fillMaxSize(), animationSpec = tween(700), label = "wall") { w -> Wallpapers.Layer(w, Modifier.fillMaxSize()) }
+        Crossfade(WALL_TURNS[at], Modifier.fillMaxSize(), animationSpec = tween(700), label = "wall") { w -> Wallpapers.Layer(w, Modifier.fillMaxSize(), maxSide = 720) }
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, bottom = maxHeight * 0.11f)) { BubbleChat(big = false, glass = true) }
     }
 }

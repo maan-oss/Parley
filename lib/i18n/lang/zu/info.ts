@@ -387,4 +387,10 @@ export const zu: Translation<typeof en> = {
   "contact.deleteBody": "Ingxoxo yenu iyahlala. Uzobona kuphela lokho okubonisa wonke umuntu.",
   "contact.deleted": "U-{name} ususiwe koxhumana nabo",
   "contact.added": "U-{name} wengeziwe koxhumana nabo",
+  "contact.edit": "Hlela oxhumana naye",
+  "contact.nickname": "Igama olibonayo",
+  "contact.nicknameHint": "Kuphrofayela yakhe: {name}",
+  "contact.private": "Nguwe kuphela obona le mininingwane. Ibethelwe kumadivayisi akho, ngakho ngisho ne-Parley ayikwazi ukuyifunda.",
+  "contact.saved": "Oxhumana naye ulondoloziwe",
+  "contact.invalid": "Hlola inombolo yocingo nekheli le-imeyili",
 };

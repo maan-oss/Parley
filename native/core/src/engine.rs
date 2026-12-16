@@ -877,6 +877,44 @@ impl Engine {
         Value::Array(out).to_string()
     }
 
+    /// What this person keeps about the people they know (lib/contact-cards.ts): their own name for someone, a number, an email,
+    /// an address, a note, by user id (JSON). Opened here from the sealed copy the account keeps (settings.contactsCipher); "{}"
+    /// with none, or while this device doesn't hold the account's key yet.
+    pub async fn contact_cards(&self) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let cipher = inner.copy.read().unwrap().singles.get("settings").map(|v| s(v, "contactsCipher").to_string()).unwrap_or_default();
+                if cipher.is_empty() {
+                    return "{}".to_string();
+                }
+                let Some(vault) = inner.account_key(false).await else { return "{}".to_string() };
+                inner.own_open(&vault, &cipher).filter(|v| v.is_object()).map(|v| v.to_string()).unwrap_or_else(|| "{}".into())
+            })
+            .await
+            .unwrap_or_else(|_| "{}".into())
+    }
+
+    /// Seals the person's contact cards for their own devices, for settings.contactsCipher ("" for none). Nothing about them ever
+    /// leaves in the clear: with no account key here, it fails (own.locked) rather than send them.
+    pub async fn seal_contact_cards(&self, cards: String) -> Result<String, EngineError> {
+        let value: Value = serde_json::from_str(&cards).map_err(|_| fail("failed"))?;
+        if !value.is_object() {
+            return Err(fail("failed"));
+        }
+        if value.as_object().map(|o| o.is_empty()).unwrap_or(true) {
+            return Ok(String::new());
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let vault = inner.account_key(true).await.ok_or_else(|| fail("own.locked"))?;
+                inner.own_seal(&vault, &value).ok_or_else(|| fail("failed"))
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     pub async fn set_own_list(&self, key: String, list: String) -> Result<(), EngineError> {
         if key != "folders" && key != "labels" {
             return Err(fail("sync.notAllowed"));

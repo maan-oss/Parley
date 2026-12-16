@@ -387,4 +387,10 @@ export const sq: Translation<typeof en> = {
   "contact.deleteBody": "Biseda mbetet. Do të shohë vetëm atë që u tregon të gjithëve.",
   "contact.deleted": "{name} u hoq nga kontaktet",
   "contact.added": "{name} u shtua te kontaktet",
+  "contact.edit": "Redakto kontaktin",
+  "contact.nickname": "Emri që sheh",
+  "contact.nicknameHint": "Në profilin e tyre: {name}",
+  "contact.private": "Vetëm ti i sheh këto të dhëna. Janë të enkriptuara në pajisjet e tua, ndaj as Parley nuk mund t’i lexojë.",
+  "contact.saved": "Kontakti u ruajt",
+  "contact.invalid": "Kontrollo numrin e telefonit dhe adresën e email-it",
 };

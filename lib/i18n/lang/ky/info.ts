@@ -387,4 +387,10 @@ export const ky: Translation<typeof en> = {
   "contact.deleteBody": "Маек калат. Ал баарына көрсөткөнүңүздү гана көрөт.",
   "contact.deleted": "{name} байланыштарыңыздан өчүрүлдү",
   "contact.added": "{name} байланыштарыңызга кошулду",
+  "contact.edit": "Байланышты түзөтүү",
+  "contact.nickname": "Сиз көргөн ат",
+  "contact.nicknameHint": "Профилинде: {name}",
+  "contact.private": "Бул маалыматтарды сиз гана көрөсүз. Алар түзмөктөрүңүздө шифрленген, андыктан аларды Parley да окуй албайт.",
+  "contact.saved": "Байланыш сакталды",
+  "contact.invalid": "Телефон номерин жана электрондук почта дарегин текшериңиз",
 };

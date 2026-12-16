@@ -118,13 +118,21 @@ fun CallsScreen(nav: Navigator) {
 
     var moreAt by remember { mutableStateOf(Rect.Zero) }
     val startCall = { PersonPicker.show(t("calls.pick.title")) { p -> dial(p.id, false) } }
+    // The chats search exactly: lifted to the top while focused or holding words, the title and its buttons folded away.
+    var lifted by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(looking || lifted) { needle = ""; lifted = false }
     val header: @Composable () -> Unit = {
-        app.parley.android.ui.chats.SearchBar(needle, { needle = it }, t("common.search"))
+        app.parley.android.ui.chats.SearchBar(
+            needle, { needle = it }, t("common.search"),
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+            lifted = lifted || looking, onLift = { lifted = true }, onDrop = { lifted = false },
+        )
     }
     TitledList(
         t("calls.title"),
         bottom = TabBarClearance,
         under = header,
+        folded = lifted || looking,
         actions = {
             CircleButton(Lucide.ellipsis, t("calls.header.options"), Modifier.boundsInto { moreAt = it }) {
                 val items = buildList {
@@ -144,7 +152,7 @@ fun CallsScreen(nav: Navigator) {
     ) {
         item(key = "filter") {
             // The search bar's own room under it (pb-3), then the switch.
-            Segmented(listOf("all" to t("calls.filter.all"), "missed" to t("calls.filter.missed")), tab, Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) { tab = it }
+            Segmented(listOf("all" to t("calls.filter.all"), "missed" to t("calls.filter.missed")), tab, Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp)) { tab = it }
         }
         if (!looking) {
             // The shortcuts: call someone, schedule a call, the favourites, then a way to pick them (no keypad: people, not numbers).

@@ -283,7 +283,11 @@ fun InfoScreen(nav: Navigator, chatId: String) {
 
     Column(Modifier.fillMaxSize().background(c.background)) {
         // The header as every step-in page's on a phone: back, the name big beside it, and More on its own face.
-        app.parley.android.ui.components.BackHeader(title, onBack = { nav.pop() }) { CircleButton(Lucide.ellipsis, t("common.more")) { menu() } }
+        app.parley.android.ui.components.BackHeader(title, onBack = { nav.pop() }) {
+            // A person's own details for someone they know: their name for them, a number, an email, an address (ContactEdit).
+            if (partner != null && !selfChat) app.parley.android.ui.components.Button(t("groups.board.edit"), kind = app.parley.android.ui.components.ButtonKind.Glass, small = true, modifier = Modifier.padding(end = 6.dp)) { ContactEdit.open(partner.id) }
+            CircleButton(Lucide.ellipsis, t("common.more")) { menu() }
+        }
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 40.dp)) {
             // The banner band across the top: the person's or the group's banner, or its colour.
             Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(24.dp)).bannerTone(bandHue, c.dark).border(1.dp, c.glassLine, RoundedCornerShape(24.dp))
@@ -319,6 +323,10 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     if (isGroup) (if (chat.kind == "announcement") t("info.subtitle.channel", "count" to (raw.optInt("memberCount", members.size))) else t("info.subtitle.group", "count" to members.size)) else shareUser?.let { "@" + it.handle } ?: "",
                     P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 18.85.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp),
                 )
+                // Named by the person: their own name, as their profile has it, under the one given them.
+                val cards by app.parley.android.data.ContactCards.cards.collectAsStateWithLifecycle()
+                val ownName = remember(cards, partner?.id) { partner?.let { repo.profileName(it.id) } }
+                if (ownName != null) Txt("~ $ownName", P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
                 if (partner != null) Txt(app.parley.android.data.Fmt.lastSeenText(partner.online, partner.lastSeen), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.25.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 1.dp))
                 if (business != null) Box(Modifier.padding(top = 2.dp)) { app.parley.android.ui.settings.BusinessPill(business) }
             }
@@ -339,6 +347,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         Txt(partner.about, P.type.body.copy(fontSize = 15.sp, lineHeight = 24.4.sp), modifier = Modifier.padding(top = 2.dp))
                     }
                 }
+                if (partner != null && !selfChat) ContactEdit.Rows(partner.id)
                 // A business's public profile: its category and description, hours, address, website and email, and its catalogue.
                 if (business != null && partner != null) Column {
                     app.parley.android.ui.settings.BusinessDetails(partner.id, business, preview = false, inset = false, onAsk = { item -> app.parley.android.ui.thread.askAbout(nav, partner.id, item) })

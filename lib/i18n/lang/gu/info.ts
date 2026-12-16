@@ -387,4 +387,10 @@ export const gu: Translation<typeof en> = {
   "contact.deleteBody": "તમારી ચેટ રહેશે. તમે બધાને જે બતાવો છો તે જ તેઓ જોઈ શકશે.",
   "contact.deleted": "{name}ને તમારા સંપર્કોમાંથી કાઢ્યા",
   "contact.added": "{name}ને તમારા સંપર્કોમાં ઉમેર્યા",
+  "contact.edit": "સંપર્ક એડિટ કરો",
+  "contact.nickname": "તમને દેખાતું નામ",
+  "contact.nicknameHint": "તેમની પ્રોફાઇલ પર: {name}",
+  "contact.private": "આ વિગતો ફક્ત તમે જ જોઈ શકો છો. તે તમારા ડિવાઇસ પર એન્ક્રિપ્ટ કરેલી છે, એટલે Parley પણ તેને વાંચી શકતું નથી.",
+  "contact.saved": "સંપર્ક સેવ થયો",
+  "contact.invalid": "ફોન નંબર અને ઇમેઇલ સરનામું તપાસો",
 };

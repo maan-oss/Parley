@@ -406,4 +406,10 @@ export const lt: Translation<typeof en> = {
   "contact.deleteBody": "Pokalbis lieka. Jis (ji) matys tik tai, ką rodote visiems.",
   "contact.deleted": "{name} pašalintas (-a) iš kontaktų",
   "contact.added": "{name} pridėtas (-a) prie kontaktų",
+  "contact.edit": "Redaguoti kontaktą",
+  "contact.nickname": "Jūsų matomas vardas",
+  "contact.nicknameHint": "Jo profilyje: {name}",
+  "contact.private": "Šiuos duomenis matote tik jūs. Jie užšifruoti jūsų įrenginiuose, todėl jų negali perskaityti net Parley.",
+  "contact.saved": "Kontaktas išsaugotas",
+  "contact.invalid": "Patikrinkite telefono numerį ir el. pašto adresą",
 };

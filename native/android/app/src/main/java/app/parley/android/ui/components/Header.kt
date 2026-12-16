@@ -178,7 +178,20 @@ fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowSc
                 .statusBarsPadding()
                 .padding(top = 16.dp)
                 .androidx_bounds { pillBox = it }
-                .graphicsLayer { alpha = comeAlpha(morphOf()) }
+                .graphicsLayer {
+                    val k = morphOf()
+                    alpha = comeAlpha(k)
+                    if (k < 1f && bigBox != androidx.compose.ui.geometry.Rect.Zero && size.width > 0f) {
+                        // It comes from where the big name is, grown to its size, as the big one goes onto it.
+                        val s = 15.5f / 34f
+                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(16.dp.toPx() / size.width, 0.5f)
+                        translationX = (bigBox.left - (pillBox.left + 16.dp.toPx())) * (1f - k)
+                        translationY = (bigBox.center.y - pillBox.center.y) * (1f - k)
+                        val g = 1f + (1f / s - 1f) * (1f - k)
+                        scaleX = g
+                        scaleY = g
+                    }
+                }
                 .glass(c, CircleShape)
                 .padding(horizontal = 16.dp, vertical = 6.dp),
         ) { Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }
@@ -190,6 +203,84 @@ fun leaveAlpha(p: Float) = when { p <= 0.12f -> 1f; p >= 0.5f -> 0f; else -> 1f 
 fun comeAlpha(p: Float) = when { p <= 0.3f -> 0f; p >= 0.68f -> 1f; else -> (p - 0.3f) / 0.38f }
 
 private fun Modifier.androidx_bounds(f: (androidx.compose.ui.geometry.Rect) -> Unit) = this.onGloballyPositioned { f(it.boundsInRoot()) }
+
+/**
+ * morphTitle (ui.tsx): a big name and the small one on its pill, each travelling into the other's place as [morph] runs 0 to 1.
+ * The big one moves and shrinks onto the pill's words and fades out early; the pill comes from the big one's place, grown to
+ * its size, and fades in late; so for most of the way one name is seen moving, never two side by side.
+ */
+class TitleMorph {
+    internal var big by androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
+    internal var pill by androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
+}
+
+/** The big name: [scale] is the pill's words over the big name's (15.5 over 26, say). */
+fun Modifier.morphBig(m: TitleMorph, scale: Float, morph: () -> Float): Modifier = this
+    .onGloballyPositioned { m.big = it.boundsInRoot() }
+    .graphicsLayer {
+        val k = morph()
+        if (k <= 0f || m.pill == androidx.compose.ui.geometry.Rect.Zero) { alpha = 1f; return@graphicsLayer }
+        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+        translationX = (m.pill.left + 16.dp.toPx() - m.big.left) * k
+        translationY = (m.pill.center.y - m.big.center.y) * k
+        val s = 1f + (scale - 1f) * k
+        scaleX = s
+        scaleY = s
+        alpha = leaveAlpha(k)
+    }
+
+/** The pill (its words 16 in from its start). */
+fun Modifier.morphPill(m: TitleMorph, scale: Float, morph: () -> Float): Modifier = this
+    .onGloballyPositioned { m.pill = it.boundsInRoot() }
+    .graphicsLayer {
+        val k = morph()
+        alpha = comeAlpha(k)
+        if (k >= 1f || m.big == androidx.compose.ui.geometry.Rect.Zero || size.width <= 0f) return@graphicsLayer
+        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(16.dp.toPx() / size.width, 0.5f)
+        translationX = (m.big.left - (m.pill.left + 16.dp.toPx())) * (1f - k)
+        translationY = (m.big.center.y - m.pill.center.y) * (1f - k)
+        val s = 1f + (1f / scale - 1f) * (1f - k)
+        scaleX = s
+        scaleY = s
+    }
+
+/** The small pill a scrolled page or drawer shows its name on (SHEET_TITLE_PILL). */
+@Composable
+fun MorphPill(title: String, m: TitleMorph, scale: Float, morph: () -> Float, modifier: Modifier = Modifier) {
+    val c = P.colors
+    Box(
+        modifier.morphPill(m, scale, morph).glass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
+    ) { Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }
+}
+
+/** How far a scrolled list's name has gone over onto its pill: over 24 down it goes, back under 8 it returns (440 ms, iOS's curve). */
+@Composable
+fun rememberTitleMorph(listState: LazyListState): androidx.compose.runtime.State<Float> {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val small = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val px24 = with(density) { 24.dp.toPx() }
+    val px8 = with(density) { 8.dp.toPx() }
+    androidx.compose.runtime.LaunchedEffect(listState, px24, px8) {
+        androidx.compose.runtime.snapshotFlow { if (listState.firstVisibleItemIndex > 0) Int.MAX_VALUE else listState.firstVisibleItemScrollOffset }.collect { o ->
+            if (!small.value && o > px24) small.value = true else if (small.value && o < px8) small.value = false
+        }
+    }
+    return animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "titleMorph")
+}
+
+@Composable
+fun rememberTitleMorph(scroll: androidx.compose.foundation.ScrollState, on: Boolean = true): androidx.compose.runtime.State<Float> {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val small = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val px24 = with(density) { 24.dp.toPx() }
+    val px8 = with(density) { 8.dp.toPx() }
+    androidx.compose.runtime.LaunchedEffect(scroll, px24, px8) {
+        androidx.compose.runtime.snapshotFlow { scroll.value }.collect { o ->
+            if (!small.value && o > px24) small.value = true else if (small.value && o < px8) small.value = false
+        }
+    }
+    return animateFloatAsState(if (small.value && on) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "titleMorph")
+}
 
 @Composable
 fun TitlePill(title: String, shown: Float, modifier: Modifier = Modifier) {
@@ -213,28 +304,42 @@ fun TitlePill(title: String, shown: Float, modifier: Modifier = Modifier) {
     ) { Txt(title, P.type.headline.copy(fontSize = P.type.subhead.fontSize), maxLines = 1) }
 }
 
-/** A pushed screen's top: the back arrow with the big name beside it in the same row, and its own buttons. */
+/**
+ * A pushed screen's top: the back arrow with the big name beside it in the same row, and its own buttons. Given [morph] (the
+ * page scrolled), the big name goes over onto a small pill in the middle of the row, as a tab's does (morphTitle).
+ */
 @Composable
-fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
+fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, morph: (() -> Float)? = null, actions: @Composable RowScope.() -> Unit = {}) {
+    val tm = androidx.compose.runtime.remember { TitleMorph() }
     // In a drawer (ui.tsx Sheet): the name big and plain at the start, the drawer's own keys, then the close on its round glass.
     if (app.parley.android.ui.nav.LocalInSheet.current && app.parley.android.ui.nav.LocalSheetRoot.current) {
-        Row(modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt(title, P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), modifier = Modifier.weight(1f), maxLines = 1)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
-            Spacer(Modifier.width(10.dp))
-            CircleButton(Lucide.x, app.parley.android.data.t("common.close"), onClick = onBack)
+        Box(modifier.fillMaxWidth()) {
+            Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    Txt(title, P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 26f, morph) else Modifier)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+                Spacer(Modifier.width(10.dp))
+                CircleButton(Lucide.x, app.parley.android.data.t("common.close"), onClick = onBack)
+            }
+            if (morph != null) MorphPill(title, tm, 15.5f / 26f, morph, Modifier.align(Alignment.TopCenter).padding(top = 18.dp).padding(horizontal = 64.dp))
         }
         return
     }
     // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
-    Row(modifier.fillMaxWidth().statusBarsPadding().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(40.dp).semantics { contentDescription = "Back"; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
-            contentAlignment = Alignment.Center,
-        ) { app.parley.android.ui.icons.Icon(Lucide.chevronLeft, P.colors.foreground, size = 24.dp, stroke = 2f) }
-        Spacer(Modifier.width(6.dp))
-        Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.56).sp), modifier = Modifier.weight(1f), maxLines = 1)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+    Box(modifier.fillMaxWidth().statusBarsPadding()) {
+        Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(40.dp).semantics { contentDescription = "Back"; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
+                contentAlignment = Alignment.Center,
+            ) { app.parley.android.ui.icons.Icon(Lucide.chevronLeft, P.colors.foreground, size = 24.dp, stroke = 2f) }
+            Spacer(Modifier.width(6.dp))
+            Box(Modifier.weight(1f)) {
+                Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.56).sp), maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, morph) else Modifier)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+        if (morph != null) MorphPill(title, tm, 15.5f / 28f, morph, Modifier.align(Alignment.TopCenter).padding(top = 16.dp).padding(horizontal = 56.dp))
     }
 }
 

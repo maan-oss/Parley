@@ -393,4 +393,10 @@ export const he: Translation<typeof en> = {
   "contact.deleteBody": "הצ׳אט נשאר. יראו רק את מה שמוצג לכולם.",
   "contact.deleted": "{name} הוסר/ה מאנשי הקשר",
   "contact.added": "{name} נוסף/ה לאנשי הקשר",
+  "contact.edit": "עריכת איש קשר",
+  "contact.nickname": "השם שמוצג לך",
+  "contact.nicknameHint": "בפרופיל שלו: {name}",
+  "contact.private": "רק את/ה רואה את הפרטים האלה. הם מוצפנים במכשירים שלך, כך שאפילו Parley לא יכולה לקרוא אותם.",
+  "contact.saved": "איש הקשר נשמר",
+  "contact.invalid": "כדאי לבדוק את מספר הטלפון ואת כתובת האימייל",
 };

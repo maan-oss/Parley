@@ -14,7 +14,8 @@ import { newKey, openWith, sealWith } from "./secret";
 import { newReactionKey, openReaction, reactionKeyOf, sealReaction, withReactions } from "./reactions";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect, thisDeviceId } from "./client";
 import { noteOpened } from "./opened";
-import { OwnSealError, openBroadcast, openBroadcasts, openFolders, openLabels, openSettings, sealBroadcast, sealFolders, sealLabels, sealQuickReplies } from "./own";
+import { OwnSealError, openBroadcast, openBroadcasts, openFolders, openLabels, openSettings, sealBroadcast, sealFolders, sealLabels, sealQuickReplies, sealContacts } from "./own";
+import { cleanCards } from "../contact-cards";
 import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openCommunity, openGroupBanner, openGroupInfo, openGroupPhoto, sealGroupBanner, sealGroupPhoto, type GroupInfoPatch } from "./group";
 import { openMyAbout, openMyPhoto, openUser, openUserMap, openUsers, sealMyAbout, sealMyPhoto } from "./profile";
 import type { Lang } from "../i18n/languages";
@@ -337,9 +338,13 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
     if (op.type === "folders") return { ...op, folders: await sealFolders(op.folders) };
     if (op.type === "labels") return { ...op, labels: await sealLabels(op.labels) };
     if (op.type === "broadcastList") return { ...op, list: await sealBroadcast(op.list) };
-    if (op.type === "settings" && op.patch.quickReplies !== undefined) {
-      const { quickReplies, ...rest } = op.patch;
-      return { ...op, patch: { ...rest, quickRepliesCipher: await sealQuickReplies(quickReplies ?? []) } };
+    if (op.type === "settings" && (op.patch.quickReplies !== undefined || op.patch.contactCards !== undefined)) {
+      // Quick replies and contact cards leave only sealed for the person's own devices (lib/e2e/own.ts).
+      const { quickReplies, contactCards, ...rest } = op.patch;
+      const patch: typeof rest = { ...rest };
+      if (quickReplies !== undefined) patch.quickRepliesCipher = await sealQuickReplies(quickReplies ?? []);
+      if (contactCards !== undefined) patch.contactsCipher = await sealContacts(cleanCards(contactCards ?? {}));
+      return { ...op, patch };
     }
     if (op.type === "chat" && op.patch.draft !== undefined) {
       // A draft leaves the browser only as its envelope, sealed to this person's devices. The words stay here.
@@ -603,9 +608,12 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
       out.push({ ...op, labels: await openLabels(op.labels) });
     } else if (op.type === "broadcastList" && op.list.nameCipher) {
       out.push({ ...op, list: await openBroadcast(op.list) });
-    } else if (op.type === "settings" && op.patch.quickRepliesCipher !== undefined) {
-      const quick = await openSettings({ quickRepliesCipher: op.patch.quickRepliesCipher } as Settings);
-      out.push({ ...op, patch: { ...op.patch, quickReplies: quick.quickReplies ?? [] } });
+    } else if (op.type === "settings" && (op.patch.quickRepliesCipher !== undefined || op.patch.contactsCipher !== undefined)) {
+      const opened = await openSettings({ quickRepliesCipher: op.patch.quickRepliesCipher, contactsCipher: op.patch.contactsCipher } as Settings);
+      const patch = { ...op.patch };
+      if (op.patch.quickRepliesCipher !== undefined) patch.quickReplies = opened.quickReplies ?? [];
+      if (op.patch.contactsCipher !== undefined) patch.contactCards = opened.contactCards ?? {};
+      out.push({ ...op, patch });
     } else if (op.type === "chat" && op.patch.draftCipher !== undefined) {
       // The sealed draft stays beside the opened one, so the chat compares equal to the server's at the next sync (lib/sync.ts).
       out.push({ ...op, patch: { ...op.patch, draft: await openDraft(op.chatId, op.patch.draftCipher, ctx.userId) } });

@@ -387,4 +387,10 @@ export const de: Translation<typeof en> = {
   "contact.deleteBody": "Euer Chat bleibt. Die Person sieht nur, was du allen zeigst.",
   "contact.deleted": "{name} aus deinen Kontakten entfernt",
   "contact.added": "{name} zu deinen Kontakten hinzugefügt",
+  "contact.edit": "Kontakt bearbeiten",
+  "contact.nickname": "Angezeigter Name",
+  "contact.nicknameHint": "In ihrem Profil: {name}",
+  "contact.private": "Nur du siehst diese Angaben. Sie sind auf deinen Geräten verschlüsselt, sodass nicht einmal Parley sie lesen kann.",
+  "contact.saved": "Kontakt gespeichert",
+  "contact.invalid": "Prüfe die Telefonnummer und die E-Mail-Adresse",
 };

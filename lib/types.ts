@@ -58,6 +58,9 @@ export type StatusAudience = "contacts" | "except" | "only";
 export interface User {
   id: Id;
   name: string;
+  // Their own name on their profile, where the person gave them one of their own (lib/contact-cards.ts): `name` is then that one.
+  // Only ever set on this device, never kept or sent.
+  profileName?: string;
   handle: string;
   phone: string;
   hue: number;
@@ -889,6 +892,10 @@ export interface Settings {
   quickReplies?: QuickReply[];
   // The quick replies sealed for the person's own devices (lib/e2e/own.ts): the server keeps this and no quickReplies.
   quickRepliesCipher?: string;
+  // What the person keeps about the people they know (lib/contact-cards.ts): a name of their own for them, a number, an email,
+  // an address, a note. Opened on their own devices from contactsCipher; the server keeps the sealed copy only.
+  contactCards?: import("./contact-cards").ContactCards;
+  contactsCipher?: string;
 }
 
 export type PowerSaving = "off" | "on" | "auto";

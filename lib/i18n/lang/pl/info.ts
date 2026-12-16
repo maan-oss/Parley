@@ -413,4 +413,10 @@ export const pl: Translation<typeof en> = {
   "contact.deleteBody": "Czat zostaje. Ta osoba zobaczy tylko to, co pokazujesz wszystkim.",
   "contact.deleted": "Usunięto {name} z kontaktów",
   "contact.added": "Dodano {name} do kontaktów",
+  "contact.edit": "Edytuj kontakt",
+  "contact.nickname": "Nazwa, którą widzisz",
+  "contact.nicknameHint": "W profilu: {name}",
+  "contact.private": "Tylko ty widzisz te dane. Są zaszyfrowane na twoich urządzeniach, więc nawet Parley nie może ich odczytać.",
+  "contact.saved": "Kontakt zapisany",
+  "contact.invalid": "Sprawdź numer telefonu i adres e-mail",
 };

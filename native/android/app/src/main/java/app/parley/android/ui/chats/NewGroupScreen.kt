@@ -117,16 +117,17 @@ fun NewGroupScreen(nav: Navigator) {
     ) { s ->
         Column(Modifier.fillMaxSize().background(c.background).imePadding()) {
             if (s == 1) {
-                PickHeader(t("chats.menu.newGroup"), null) { nav.pop() }
+                val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+                val tucked = app.parley.android.ui.components.rememberTitleMorph(listState)
+                PickHeader(t("chats.menu.newGroup"), null, morph = { tucked.value }) { nav.pop() }
                 SearchField(q, { q = it }, t("chats.group.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
                 // The A to Z down the edge, as New chat has it, while the list is longer than its room.
-                val listState = androidx.compose.foundation.lazy.rememberLazyListState()
                 val groupScope = androidx.compose.runtime.rememberCoroutineScope()
                 val filed = remember(unpickedContacts) { unpickedContacts.map { app.parley.android.ui.components.letterOf(it.name) }.toSet() }
                 val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
                 val lettered = q.isBlank() && unpickedContacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
                 Box(Modifier.weight(1f).fillMaxWidth()) {
-                LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 16.dp, end = if (unpickedContacts.size >= 2) 14.dp else 0.dp)) {
+                LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 16.dp, end = if (unpickedContacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
                     if (picked.isNotEmpty()) item(key = "h-picked") { ListLabel(t("chats.group.selected"), top = 0.dp) }
                     items(picked, key = { "p:" + it.id }) { u -> PickPerson(u, true) { toggle(u) } }
                     if (unpickedContacts.isNotEmpty()) item(key = "h-contacts") { ListLabel(t("chats.new.contacts"), top = 12.dp) }
@@ -148,7 +149,7 @@ fun NewGroupScreen(nav: Navigator) {
                                 val first = unpickedContacts.indexOfFirst { app.parley.android.ui.components.letterOf(it.name) == target }
                                 if (first >= 0) {
                                     val at = (if (picked.isNotEmpty()) 1 + picked.size else 0) + 1 + first
-                                    groupScope.launch { listState.scrollToItem(at) }
+                                    groupScope.launch { listState.animateScrollToItem(at) }
                                 }
                             }
                         }

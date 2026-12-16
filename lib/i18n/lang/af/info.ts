@@ -387,4 +387,10 @@ export const af: Translation<typeof en> = {
   "contact.deleteBody": "Julle klets bly. Hulle sien net wat jy vir almal wys.",
   "contact.deleted": "{name} uit jou kontakte verwyder",
   "contact.added": "{name} by jou kontakte gevoeg",
+  "contact.edit": "Wysig kontak",
+  "contact.nickname": "Naam wat jy sien",
+  "contact.nicknameHint": "Op hul profiel: {name}",
+  "contact.private": "Net jy kan hierdie besonderhede sien. Hulle is op jou toestelle geïnkripteer, so selfs Parley kan dit nie lees nie.",
+  "contact.saved": "Kontak gestoor",
+  "contact.invalid": "Kyk na die foonnommer en e-posadres",
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { withCards } from "@/lib/contact-cards";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
@@ -1999,8 +2000,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     }, 0);
   }, []);
 
-  const user = useCallback((id: Id) => stateRef.current.users[id], []);
-  const chat = useCallback((id: Id) => stateRef.current.chats.find((c) => c.id === id), []);
+  // The app as the person sees it: someone they named themselves shows by that name (lib/contact-cards.ts). Only what is shown
+  // changes; what is kept and synced is the account's copy as it is.
+  const shown = useMemo(() => withCards(state), [state]);
+  const shownRef = useRef(shown);
+  shownRef.current = shown;
+  const user = useCallback((id: Id) => shownRef.current.users[id], []);
+  const chat = useCallback((id: Id) => shownRef.current.chats.find((c) => c.id === id), []);
 
   const markRead = useCallback(
     (chatId: Id) => {
@@ -2606,8 +2612,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const setLanguage = useCallback((language: Lang) => act({ type: "settings", patch: { language } }), [act]);
 
   const value = useMemo<AppContext>(
-    () => ({ state, act, refresh, sync: syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, uid, user, chat, markRead, controller, groupController, listView, setListView, lockedOpen, setLockedOpen }),
-    [state, act, refresh, syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, user, chat, markRead, controller, groupController, listView, lockedOpen],
+    () => ({ state: shown, act, refresh, sync: syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, uid, user, chat, markRead, controller, groupController, listView, setListView, lockedOpen, setLockedOpen }),
+    [shown, act, refresh, syncDelta, confirmed, flush, send, scheduleSend, sendWithUpload, retrySend, cancelSend, discardSend, notifyTyping, toast, dismissToast, refreshRequests, user, chat, markRead, controller, groupController, listView, lockedOpen],
   );
 
   // Kept as a joined list of ids, so the set (and every bubble that reads it) changes only when the chats in it do.

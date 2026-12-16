@@ -387,4 +387,10 @@ export const ja: Translation<typeof en> = {
   "contact.deleteBody": "チャットは残ります。相手には全員に公開している内容だけが表示されます。",
   "contact.deleted": "{name}さんを連絡先から削除しました",
   "contact.added": "{name}さんを連絡先に追加しました",
+  "contact.edit": "連絡先を編集",
+  "contact.nickname": "表示する名前",
+  "contact.nicknameHint": "プロフィールの名前：{name}",
+  "contact.private": "この情報はあなたにしか見えません。あなたの端末で暗号化されているため、Parley も読むことはできません。",
+  "contact.saved": "連絡先を保存しました",
+  "contact.invalid": "電話番号とメールアドレスを確認してください",
 };

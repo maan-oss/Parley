@@ -387,4 +387,10 @@ export const fi: Translation<typeof en> = {
   "contact.deleteBody": "Keskustelu säilyy. Hän näkee vain sen, minkä näytät kaikille.",
   "contact.deleted": "{name} poistettiin yhteystiedoistasi",
   "contact.added": "{name} lisättiin yhteystietoihisi",
+  "contact.edit": "Muokkaa yhteystietoa",
+  "contact.nickname": "Näkemäsi nimi",
+  "contact.nicknameHint": "Profiilissa: {name}",
+  "contact.private": "Vain sinä näet nämä tiedot. Ne on salattu laitteillasi, joten edes Parley ei voi lukea niitä.",
+  "contact.saved": "Yhteystieto tallennettu",
+  "contact.invalid": "Tarkista puhelinnumero ja sähköpostiosoite",
 };

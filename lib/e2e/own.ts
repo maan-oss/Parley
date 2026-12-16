@@ -9,6 +9,7 @@ import { openWith, sealWith } from "./secret";
 import type { BroadcastList, ChatFolder, Settings } from "../types";
 import type { ChatLabel } from "../labels";
 import type { QuickReply } from "../business";
+import { cleanCards, type ContactCards } from "../contact-cards";
 
 const accountKey = async (create: boolean): Promise<string | null> => (await import("../import/vault")).accountKey(create).catch(() => null);
 
@@ -73,10 +74,24 @@ export async function sealQuickReplies(list: QuickReply[]): Promise<string> {
   return list.length ? seal(list) : "";
 }
 
+// ----- Contact cards (lib/contact-cards.ts) -----
+
+export async function sealContacts(cards: ContactCards): Promise<string> {
+  return Object.keys(cards).length ? seal(cards) : "";
+}
+
 export async function openSettings(settings: Settings): Promise<Settings> {
-  if (!settings.quickRepliesCipher) return settings;
-  const list = await open<QuickReply[]>(settings.quickRepliesCipher);
-  return { ...settings, quickReplies: Array.isArray(list) ? list : [] };
+  if (!settings.quickRepliesCipher && !settings.contactsCipher) return settings;
+  let out = settings;
+  if (settings.quickRepliesCipher) {
+    const list = await open<QuickReply[]>(settings.quickRepliesCipher);
+    out = { ...out, quickReplies: Array.isArray(list) ? list : [] };
+  }
+  if (settings.contactsCipher) {
+    const cards = await open<ContactCards>(settings.contactsCipher);
+    out = { ...out, contactCards: cleanCards(cards) };
+  }
+  return out;
 }
 
 // Whether a copy still holds any of these in the clear (from before they were sealed): it is sealed once, on load.

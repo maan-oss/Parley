@@ -129,9 +129,11 @@ export function singleHash(key: SingleKey, value: unknown): string {
   if ((key === "folders" || key === "labels" || key === "broadcasts") && Array.isArray(value)) {
     return hashOf({ k: key, v: (value as { name: string; nameCipher?: string }[]).map((x) => (x.nameCipher ? { ...x, name: "" } : x)) });
   }
-  if (key === "settings" && value && (value as Settings).quickRepliesCipher) {
+  if (key === "settings" && value && ((value as Settings).quickRepliesCipher || (value as Settings).contactCards !== undefined)) {
     const rest: Partial<Settings> = { ...(value as Settings) };
-    delete rest.quickReplies;
+    if (rest.quickRepliesCipher) delete rest.quickReplies;
+    // Contact cards are only ever opened here: the server keeps them sealed (contactsCipher).
+    delete rest.contactCards;
     return hashOf({ k: key, v: rest });
   }
   return hashOf({ k: key, v: value ?? null });

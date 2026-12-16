@@ -387,4 +387,10 @@ export const ha: Translation<typeof en> = {
   "contact.deleteBody": "Hirarku za ta ci gaba. Abin da kake nuna wa kowa kawai za su gani.",
   "contact.deleted": "An cire {name} daga lambobinka",
   "contact.added": "An ƙara {name} zuwa lambobinka",
+  "contact.edit": "Gyara lamba",
+  "contact.nickname": "Sunan da kake gani",
+  "contact.nicknameHint": "A bayanan su: {name}",
+  "contact.private": "Kai kaɗai ke ganin waɗannan bayanai. An ɓoye su a na'urorinka, don haka ko Parley ba zai iya karanta su ba.",
+  "contact.saved": "An ajiye lambar",
+  "contact.invalid": "Duba lambar waya da adireshin imel",
 };

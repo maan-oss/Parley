@@ -45,7 +45,12 @@ fun knownPeople(): List<Person> {
  * their username; each a row with their picture, name and handle. `multi`: a list to tick (Favourites), saved with Done.
  */
 object PersonPicker {
-    fun show(title: String, emptyText: String = t("calls.pick.noMatch"), onPick: (Person) -> Unit) {
+    /** `over`: opened from a drawer's form, over it; closed or picked, the form comes back. */
+    fun show(title: String, emptyText: String = t("calls.pick.noMatch"), over: Boolean = false, onPick: (Person) -> Unit) {
+        val spec = SheetSpec(title) { close ->
+            PickerBody(emptyText, null) { p -> close(); onPick(p) }
+        }
+        if (over) return Sheets.push(spec)
         Sheets.show(title) { close ->
             PickerBody(emptyText, null) { p -> close(); onPick(p) }
         }

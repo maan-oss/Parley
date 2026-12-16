@@ -39,17 +39,30 @@ import kotlin.math.max
  * is and opens from its own point. Straight on, with no motion, under reduced motion or where no picture can be taken.
  */
 object ThemeReveal {
-    internal class Ask(val at: Offset?, val change: () -> Unit)
-    internal var ask by mutableStateOf<Ask?>(null)
+    internal class Ask(val at: Offset?, private val change: () -> Unit) {
+        private var applied = false
+        /** Makes the change, once. */
+        fun apply() { if (!applied) { applied = true; change() } }
+    }
+    // Asks wait in a queue the host reads one at a time. (It was a state the host's effect was keyed on and cleared itself:
+    // clearing it cancelled the reveal half way, and the picture of the app as it was could stay drawn over the app.)
+    internal val asks = kotlinx.coroutines.channels.Channel<Ask>(kotlinx.coroutines.channels.Channel.UNLIMITED)
+    // The one not yet taken up: a newer one makes its change at once, so no change is ever lost.
+    @Volatile internal var pending: Ask? = null
     internal var hosted = false
     internal var lastPress: Pair<Offset, Long>? = null
 
     /** Runs `change` (which changes the app's colours) inside the reveal; `at` is where it opens from, else the last tap. */
     fun run(at: Offset? = null, change: () -> Unit) {
         if (!hosted) { change(); return }
-        ask?.change?.invoke()
-        ask = Ask(at, change)
+        pending?.let { pending = null; it.apply() }
+        val a = Ask(at, change)
+        pending = a
+        asks.trySend(a)
     }
+
+    /** Takes `a` up if it is still waiting (it was not overtaken by a newer one, which made its change already). */
+    internal fun take(a: Ask): Boolean = if (pending === a) { pending = null; true } else false
 }
 
 private val EASE = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
@@ -71,10 +84,8 @@ fun RevealHost(content: @Composable () -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
     LaunchedEffect(Unit) { ThemeReveal.hosted = true }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { ThemeReveal.hosted = false } }
-    val ask = ThemeReveal.ask
-    LaunchedEffect(ask) {
-        val a = ask ?: return@LaunchedEffect
-        if (still || drawn[0] <= 0f) { ThemeReveal.ask = null; a.change(); return@LaunchedEffect }
+    suspend fun reveal(a: ThemeReveal.Ask, still: Boolean) {
+        if (still || drawn[0] <= 0f) { a.apply(); return }
         // The app as it is now: a copy of what is already on the screen, made by the GPU off the main thread (PixelCopy), so
         // the tap never waits on the whole app being drawn a second time. Where that can't be had, the app drawn once into a
         // picture, as before.
@@ -82,23 +93,38 @@ fun RevealHost(content: @Composable () -> Unit) {
             capturing = true
             androidx.compose.runtime.withFrameNanos { }
             androidx.compose.runtime.withFrameNanos { }
-            val p = try { layer.toImageBitmap() } catch (e: Throwable) { null }
+            // Never left waiting on the picture: past half a second the change simply happens.
+            val p = try { withTimeoutOrNull(500) { layer.toImageBitmap() } } catch (e: Throwable) { null }
             capturing = false
             p
         }
-        ThemeReveal.ask = null
-        if (pic == null) { a.change(); return@LaunchedEffect }
+        if (pic == null) { a.apply(); return }
         val press = ThemeReveal.lastPress?.takeIf { System.currentTimeMillis() - it.second < 1200 }?.first
         center = a.at ?: press ?: Offset(drawn[0] / 2f, drawn[1] / 2f)
         radius.snapTo(0f)
         old = pic
         val before = palette.value
-        a.change()
+        a.apply()
         // The new colours drawn under the picture before the circle opens (or a moment, if nothing changed).
         withTimeoutOrNull(700) { snapshotFlow { palette.value }.first { it != before } }
         androidx.compose.runtime.withFrameNanos { }
         val end = max(hypot(max(center.x, drawn[0] - center.x), max(center.y, drawn[1] - center.y)), 1f)
         try { radius.animateTo(end, tween(560, easing = EASE)) } finally { old = null }
+    }
+    val stillNow = rememberUpdatedState(still)
+    LaunchedEffect(Unit) {
+        for (a in ThemeReveal.asks) {
+            if (!ThemeReveal.take(a)) continue
+            try { reveal(a, stillNow.value) } finally { old = null; capturing = false; a.apply() }
+        }
+    }
+    // The picture of the app as it was never stays over it: should the reveal ever be stopped short (the frame clock paused, a
+    // change cut off), it goes after a moment, and the app is the app again.
+    val stuck = old
+    LaunchedEffect(stuck) {
+        if (stuck == null) return@LaunchedEffect
+        kotlinx.coroutines.delay(2400)
+        if (old === stuck) old = null
     }
     Box(
         Modifier.fillMaxSize()

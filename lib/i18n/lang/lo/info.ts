@@ -387,4 +387,10 @@ export const lo: Translation<typeof en> = {
   "contact.deleteBody": "ການສົນທະນາຍັງຢູ່. ເຂົາຈະເຫັນແຕ່ສິ່ງທີ່ທ່ານສະແດງໃຫ້ທຸກຄົນ.",
   "contact.deleted": "ລຶບ {name} ອອກຈາກລາຍຊື່ຕິດຕໍ່ແລ້ວ",
   "contact.added": "ເພີ່ມ {name} ໃສ່ລາຍຊື່ຕິດຕໍ່ແລ້ວ",
+  "contact.edit": "ແກ້ໄຂລາຍຊື່ຕິດຕໍ່",
+  "contact.nickname": "ຊື່ທີ່ທ່ານເຫັນ",
+  "contact.nicknameHint": "ໃນໂປຣໄຟລ໌ຂອງເຂົາ: {name}",
+  "contact.private": "ມີແຕ່ທ່ານທີ່ເຫັນລາຍລະອຽດເຫຼົ່ານີ້. ພວກມັນຖືກເຂົ້າລະຫັດໃນອຸປະກອນຂອງທ່ານ, ດັ່ງນັ້ນແມ່ນແຕ່ Parley ກໍອ່ານບໍ່ໄດ້.",
+  "contact.saved": "ບັນທຶກລາຍຊື່ຕິດຕໍ່ແລ້ວ",
+  "contact.invalid": "ກວດເບີໂທ ແລະ ທີ່ຢູ່ອີເມວ",
 };

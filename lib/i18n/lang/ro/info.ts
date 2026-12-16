@@ -400,4 +400,10 @@ export const ro: Translation<typeof en> = {
   "contact.deleteBody": "Conversația rămâne. Va vedea doar ce arăți tuturor.",
   "contact.deleted": "{name} a fost eliminat(ă) din contacte",
   "contact.added": "{name} a fost adăugat(ă) la contacte",
+  "contact.edit": "Editează contactul",
+  "contact.nickname": "Numele pe care îl vezi",
+  "contact.nicknameHint": "Pe profilul său: {name}",
+  "contact.private": "Doar tu vezi aceste detalii. Sunt criptate pe dispozitivele tale, așa că nici Parley nu le poate citi.",
+  "contact.saved": "Contact salvat",
+  "contact.invalid": "Verifică numărul de telefon și adresa de e-mail",
 };

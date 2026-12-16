@@ -387,4 +387,10 @@ export const ko: Translation<typeof en> = {
   "contact.deleteBody": "채팅은 그대로 남아요. 상대방은 모두에게 공개한 내용만 볼 수 있어요.",
   "contact.deleted": "{name}님을 연락처에서 삭제했어요",
   "contact.added": "{name}님을 연락처에 추가했어요",
+  "contact.edit": "연락처 편집",
+  "contact.nickname": "내가 볼 이름",
+  "contact.nicknameHint": "프로필 이름: {name}",
+  "contact.private": "이 정보는 나만 볼 수 있어요. 내 기기에서 암호화되므로 Parley도 읽을 수 없어요.",
+  "contact.saved": "연락처를 저장했어요",
+  "contact.invalid": "전화번호와 이메일 주소를 확인하세요",
 };

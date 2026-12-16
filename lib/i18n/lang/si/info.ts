@@ -387,4 +387,10 @@ export const si: Translation<typeof en> = {
   "contact.deleteBody": "ඔබේ කතාබස් පවතී. ඔබ සැමට පෙන්වන දේ පමණක් ඔවුන්ට පෙනේ.",
   "contact.deleted": "{name} ඔබේ සම්බන්ධතාවලින් ඉවත් කළා",
   "contact.added": "{name} ඔබේ සම්බන්ධතාවලට එක් කළා",
+  "contact.edit": "සම්බන්ධතාව සංස්කරණය",
+  "contact.nickname": "ඔබට පෙනෙන නම",
+  "contact.nicknameHint": "ඔවුන්ගේ පැතිකඩේ: {name}",
+  "contact.private": "මෙම විස්තර ඔබට පමණක් පෙනේ. ඒවා ඔබේ උපාංගවල සංකේතනය කර ඇති නිසා Parley ට පවා කියවිය නොහැක.",
+  "contact.saved": "සම්බන්ධතාව සුරැකිණි",
+  "contact.invalid": "දුරකථන අංකය සහ ඊමේල් ලිපිනය පරීක්ෂා කරන්න",
 };

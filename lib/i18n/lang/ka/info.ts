@@ -393,4 +393,10 @@ export const ka: Translation<typeof en> = {
   "contact.deleteBody": "ჩატი დარჩება. ის მხოლოდ იმას დაინახავს, რასაც ყველას უჩვენებთ.",
   "contact.deleted": "{name} წაიშალა თქვენი კონტაქტებიდან",
   "contact.added": "{name} დაემატა თქვენს კონტაქტებს",
+  "contact.edit": "კონტაქტის რედაქტირება",
+  "contact.nickname": "სახელი, რომელსაც ხედავთ",
+  "contact.nicknameHint": "მის პროფილში: {name}",
+  "contact.private": "ამ მონაცემებს მხოლოდ თქვენ ხედავთ. ისინი თქვენს მოწყობილობებზე დაშიფრულია, ამიტომ მათ Parley-იც ვერ წაიკითხავს.",
+  "contact.saved": "კონტაქტი შენახულია",
+  "contact.invalid": "შეამოწმეთ ტელეფონის ნომერი და ელფოსტის მისამართი",
 };

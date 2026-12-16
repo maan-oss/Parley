@@ -63,7 +63,7 @@ internal object ShadowMasks {
 
 private val tints = HashMap<Color, ColorFilter>()
 
-private fun DrawScope.drawSoftShadow(shape: Shape, shadow: Shadow) {
+internal fun DrawScope.drawSoftShadow(shape: Shape, shadow: Shadow) {
     if (size.width <= 0f || size.height <= 0f || shadow.color.alpha <= 0f || shadow.alpha <= 0f) return
     val r = shadow.radius.toPx()
     val s = shadow.spread.toPx()

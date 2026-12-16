@@ -387,4 +387,10 @@ export const bg: Translation<typeof en> = {
   "contact.deleteBody": "Чатът остава. Ще вижда само това, което показвате на всички.",
   "contact.deleted": "{name} е премахнат(а) от контактите ви",
   "contact.added": "{name} е добавен(а) към контактите ви",
+  "contact.edit": "Редактиране на контакт",
+  "contact.nickname": "Име, което виждате",
+  "contact.nicknameHint": "В профила му: {name}",
+  "contact.private": "Само вие виждате тези данни. Те са шифровани на вашите устройства, така че дори Parley не може да ги прочете.",
+  "contact.saved": "Контактът е запазен",
+  "contact.invalid": "Проверете телефонния номер и имейл адреса",
 };

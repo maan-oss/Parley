@@ -387,4 +387,10 @@ export const el: Translation<typeof en> = {
   "contact.deleteBody": "Η συνομιλία παραμένει. Θα βλέπει μόνο ό,τι δείχνετε σε όλους.",
   "contact.deleted": "Ο/Η {name} αφαιρέθηκε από τις επαφές σας",
   "contact.added": "Ο/Η {name} προστέθηκε στις επαφές σας",
+  "contact.edit": "Επεξεργασία επαφής",
+  "contact.nickname": "Όνομα που βλέπετε",
+  "contact.nicknameHint": "Στο προφίλ του: {name}",
+  "contact.private": "Μόνο εσείς βλέπετε αυτά τα στοιχεία. Είναι κρυπτογραφημένα στις συσκευές σας, οπότε ούτε το Parley δεν μπορεί να τα διαβάσει.",
+  "contact.saved": "Η επαφή αποθηκεύτηκε",
+  "contact.invalid": "Ελέγξτε τον αριθμό τηλεφώνου και τη διεύθυνση email",
 };

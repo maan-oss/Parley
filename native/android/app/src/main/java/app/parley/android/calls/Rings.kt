@@ -22,6 +22,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
@@ -68,12 +69,12 @@ object Rings {
                 readWav(File(path).readBytes())
             } else {
                 val res = RAW[id] ?: return null
-                val ctx = ParleyApp.instance
-                val fd = ctx.resources.openRawResourceFd(res)
-                val decoded = fd.use { a -> Decode.read({ it.setDataSource(a.fileDescriptor, a.startOffset, a.length) }, 0, 60.0) } ?: return null
-                // Exactly one phrase, so the loop has no seam (the encoder pads the end).
-                val n = (PERIOD.getValue(id) * decoded.rate).toInt()
-                Pcm(decoded.rate, ShortArray(n) { i -> if (i < decoded.data.size) (decoded.data[i] * 32767f).toInt().coerceIn(-32768, 32767).toShort() else 0 })
+                // Kept as plain one-channel WAV: read straight, nothing to decode.
+                val wav = ParleyApp.instance.resources.openRawResource(res).use { it.readBytes() }
+                val read = readWav(wav) ?: return null
+                // Exactly one phrase, so the loop has no seam.
+                val n = (PERIOD.getValue(id) * read.rate).roundToInt()
+                Pcm(read.rate, ShortArray(n) { i -> if (i < read.data.size) read.data[i] else 0 })
             }
         }.getOrNull() ?: return null
         synchronized(cache) { cache[id] = read }
@@ -149,7 +150,7 @@ object Rings {
         _playing.value = id
         Thread {
             val p = pcm(id) ?: pcm("classic")
-            if (p == null) return@Thread run { if (mine == seq) _playing.value = null }
+            if (p == null) return@Thread run { if (!fallback(id, mine, loop = false)) { if (mine == seq) _playing.value = null } }
             if (mine != seq) return@Thread
             val t = track(p, AudioAttributes.USAGE_MEDIA, false) ?: return@Thread run { if (mine == seq) _playing.value = null }
             synchronized(this) {
@@ -170,8 +171,34 @@ object Rings {
     fun stopPreview() {
         val t = synchronized(this) { preview.also { preview = null; previewPcm = null; previewSeconds = 0.0 } }
         runCatching { t?.pause(); t?.flush(); t?.release() }
+        val m = synchronized(this) { player.also { player = null } }
+        runCatching { m?.stop(); m?.release() }
         _playing.value = null
     }
+
+    // Where the sound can't be read sample by sample: the phone's own player plays the file instead.
+    private var player: android.media.MediaPlayer? = null
+    private fun fallback(id: String, mine: Int, loop: Boolean): Boolean {
+        val ctx = ParleyApp.instance
+        val usage = if (loop) AudioAttributes.USAGE_NOTIFICATION_RINGTONE else AudioAttributes.USAGE_MEDIA
+        val m = runCatching {
+            android.media.MediaPlayer().apply {
+                setAudioAttributes(AudioAttributes.Builder().setUsage(usage).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                if (isSound(id)) setDataSource(soundPath(id) ?: return false)
+                else { val fd = ctx.resources.openRawResourceFd(RAW[id] ?: R.raw.ring_classic); setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); fd.close() }
+                isLooping = loop
+                prepare()
+            }
+        }.getOrNull() ?: return false
+        synchronized(this) {
+            if (loop) { if (ringWanted != id) { m.release(); return true }; ringPlayer = m }
+            else { if (mine != seq) { m.release(); return true }; player = m; previewSeconds = m.duration / 1000.0 }
+        }
+        if (!loop) m.setOnCompletionListener { android.os.Handler(android.os.Looper.getMainLooper()).post { if (mine == seq) stopPreview() } }
+        m.start()
+        return true
+    }
+    private var ringPlayer: android.media.MediaPlayer? = null
 
     /** How loud the ringtone a picker plays is right now, in `into.size` bands (0 to 1); false when none plays. */
     fun levels(into: FloatArray): Boolean {
@@ -192,8 +219,8 @@ object Rings {
         val am = ParleyApp.instance.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         if (am.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
         Thread {
-            val p = pcm(id) ?: pcm("classic") ?: return@Thread
-            val t = track(p, AudioAttributes.USAGE_NOTIFICATION_RINGTONE, true) ?: return@Thread
+            val p = pcm(id) ?: pcm("classic") ?: return@Thread run { fallback(id, 0, loop = true) }
+            val t = track(p, AudioAttributes.USAGE_NOTIFICATION_RINGTONE, true) ?: return@Thread run { fallback(id, 0, loop = true) }
             synchronized(this) {
                 if (ringWanted != id) return@Thread t.release()
                 ringTrack = t
@@ -208,10 +235,17 @@ object Rings {
         ringWanted = null
         val t = synchronized(this) { ringTrack.also { ringTrack = null } }
         runCatching { t?.stop(); t?.release() }
+        val m = synchronized(this) { ringPlayer.also { ringPlayer = null } }
+        runCatching { m?.stop(); m?.release() }
     }
 
-    /** The ringtone an incoming call rings with: the app's (chat-sound.ts ringtoneFor; the phone doesn't keep a chat's own yet). */
-    fun chosen(): String {
+    /** The ringtone an incoming call rings with (chat-sound.ts ringtoneFor): the caller's chat's folder's (Parley Plus), else the app's. */
+    fun chosen(userId: String? = null): String {
+        val listed = userId?.let { u ->
+            runCatching { ParleyApp.instance.repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == u }?.id }.getOrNull()
+                ?.let { app.parley.android.ui.chats.FolderLooks.setting(it, "ringtone") }
+        }
+        if (listed != null && isChoice(listed)) return listed
         val app = runCatching { ParleyApp.instance.repo.settings.value.optString("ringtone", "classic") }.getOrDefault("classic")
         return if (isChoice(app)) app else "classic"
     }

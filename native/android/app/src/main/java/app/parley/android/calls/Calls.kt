@@ -513,7 +513,7 @@ object Calls {
     private fun ring(on: Boolean) {
         if (!on) return stopRinging()
         try {
-            Rings.startRing(Rings.chosen())
+            Rings.startRing(Rings.chosen(_view.value?.otherId))
         } catch (e: Exception) {}
         val vib = if (Build.VERSION.SDK_INT >= 31) (context.getSystemService(VibratorManager::class.java))?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
         vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 700, 900), 0))

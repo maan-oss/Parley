@@ -419,4 +419,10 @@ export const sl: Translation<typeof en> = {
   "contact.deleteBody": "Klepet ostane. Videl(a) bo samo to, kar pokažete vsem.",
   "contact.deleted": "{name} je odstranjen(a) iz stikov",
   "contact.added": "{name} je dodan(a) med stike",
+  "contact.edit": "Uredi stik",
+  "contact.nickname": "Ime, ki ga vidite",
+  "contact.nicknameHint": "Na njegovem profilu: {name}",
+  "contact.private": "Te podatke vidite samo vi. Šifrirani so v vaših napravah, zato jih ne more prebrati niti Parley.",
+  "contact.saved": "Stik je shranjen",
+  "contact.invalid": "Preverite telefonsko številko in e-poštni naslov",
 };

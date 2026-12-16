@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.boundsInto
 import app.parley.android.ui.thread.TextArt
 
 import android.content.Context
@@ -815,39 +816,44 @@ internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, compact
 internal const val WHEN_ONLINE = 8_640_000_000_000_000L
 
 /**
- * schedule.tsx DateTimeCard: the day and the time, each a row with its pill. A pill opens its picker right under its row,
- * inside the card (the website's popover, on a phone): the card grows to hold it on a spring, the pill lights in metal, and
- * tapping the other pill closes the open one as the other opens, in the same move. Tapping a lit pill folds it away; picking a
- * day folds the calendar.
+ * schedule.tsx DateTimeCard: the day and the time, each a row with its pill, as an iPhone's date and time do. A pill opens its
+ * picker in a card over the form (date-picker.tsx Popover), so the drawer around it keeps its size; the pill lights in metal
+ * while its card is open. Picking a day closes the calendar; the wheels move the time live.
  */
 @Composable
 internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
     val c = P.colors
     val open = app.parley.android.ui.calls.OpenPicker.key?.removePrefix("card/")
-    fun toggle(k: String) { app.parley.android.ui.calls.OpenPicker.key = if (open == k) null else "card/$k" }
     DisposableEffect(Unit) { onDispose { if (app.parley.android.ui.calls.OpenPicker.key?.startsWith("card/") == true) app.parley.android.ui.calls.OpenPicker.key = null } }
-    val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().get(Calendar.YEAR)
+    val live = androidx.compose.runtime.rememberUpdatedState(value)
+    val change = androidx.compose.runtime.rememberUpdatedState(onChange)
+    val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().apply { timeInMillis = min }.get(Calendar.YEAR)
     val day = android.icu.text.DateFormat.getInstanceForSkeleton(if (otherYear) "EEEdMMMy" else "EEEdMMM", Fmt.javaLocale).format(java.util.Date(value))
-    val enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 420f), expandFrom = Alignment.Top) + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(200, delayMillis = 60))
-    val exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f), shrinkTowards = Alignment.Top) + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120))
-    Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
+    var dayAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    var timeAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    val shut = { k: String -> { if (app.parley.android.ui.calls.OpenPicker.key == "card/$k") app.parley.android.ui.calls.OpenPicker.key = null } }
+    Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("thread.schedule.date"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
-            app.parley.android.ui.calls.Pill(day, on = open == "date") { toggle("date") }
-        }
-        androidx.compose.animation.AnimatedVisibility(open == "date", enter = enter, exit = exit) {
-            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
-                app.parley.android.ui.calls.MonthCalendar(value, min, max) { d -> onChange(app.parley.android.ui.calls.withDay(value, d)); app.parley.android.ui.calls.OpenPicker.key = null }
+            Box(Modifier.boundsInto { dayAt = it }) {
+                app.parley.android.ui.calls.Pill(day, on = open == "date") {
+                    app.parley.android.ui.calls.OpenPicker.key = "card/date"
+                    app.parley.android.ui.components.Popovers.show(dayAt, t("thread.schedule.date"), 340, 372, onClose = shut("date")) {
+                        app.parley.android.ui.calls.MonthCalendar(live.value, min, max) { d -> change.value(app.parley.android.ui.calls.withDay(live.value, d)); app.parley.android.ui.components.Popovers.close() }
+                    }
+                }
             }
         }
-        Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+        Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("thread.schedule.time"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
-            app.parley.android.ui.calls.Pill(Fmt.clock(value), on = open == "time") { toggle("time") }
-        }
-        androidx.compose.animation.AnimatedVisibility(open == "time", enter = enter, exit = exit) {
-            Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
-                app.parley.android.ui.calls.TimeWheels(value) { onChange(it) }
+            Box(Modifier.boundsInto { timeAt = it }) {
+                app.parley.android.ui.calls.Pill(Fmt.clock(value), on = open == "time") {
+                    app.parley.android.ui.calls.OpenPicker.key = "card/time"
+                    app.parley.android.ui.components.Popovers.show(timeAt, t("thread.schedule.time"), 292, 256, onClose = shut("time")) {
+                        app.parley.android.ui.calls.TimeWheels(live.value) { change.value(it) }
+                    }
+                }
             }
         }
     }
@@ -1037,10 +1043,9 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
     val ink = if (light) INK_DARK else Color.White
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Txt(label, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = ink.copy(alpha = 0.85f), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 4.dp))
+        // The track is clipped round; the knob over it isn't, so it grows and casts its shadow past the track's ends.
         BoxWithConstraints(
-            Modifier.fillMaxWidth().height(32.dp).clip(CircleShape).background(track)
-                .innerShadow(CircleShape, Shadow(radius = 0.dp, spread = 1.dp, color = if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.14f)))
-                .innerShadow(CircleShape, Shadow(radius = 3.dp, color = Color.Black.copy(alpha = if (light) 0.18f else 0.35f), offset = DpOffset(0.dp, 1.dp)))
+            Modifier.fillMaxWidth().height(32.dp)
                 .semantics { contentDescription = label }
                 .then(if (!enabled) Modifier else Modifier.pointerInput(Unit) {
                     awaitPointerEventScope {
@@ -1056,6 +1061,11 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
                     }
                 }),
         ) {
+            Box(
+                Modifier.matchParentSize().clip(CircleShape).background(track)
+                    .innerShadow(CircleShape, Shadow(radius = 0.dp, spread = 1.dp, color = if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.14f)))
+                    .innerShadow(CircleShape, Shadow(radius = 3.dp, color = Color.Black.copy(alpha = if (light) 0.18f else 0.35f), offset = DpOffset(0.dp, 1.dp))),
+            )
             val f = value.coerceIn(0f, 1f)
             Box(
                 Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp).size(30.dp).scale(grow)

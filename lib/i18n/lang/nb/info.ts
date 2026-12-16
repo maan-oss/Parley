@@ -387,4 +387,10 @@ export const nb: Translation<typeof en> = {
   "contact.deleteBody": "Chatten blir værende. De ser bare det du viser alle.",
   "contact.deleted": "{name} er fjernet fra kontaktene dine",
   "contact.added": "{name} er lagt til i kontaktene dine",
+  "contact.edit": "Rediger kontakt",
+  "contact.nickname": "Navnet du ser",
+  "contact.nicknameHint": "På profilen deres: {name}",
+  "contact.private": "Bare du kan se disse opplysningene. De er kryptert på enhetene dine, så ikke engang Parley kan lese dem.",
+  "contact.saved": "Kontakten er lagret",
+  "contact.invalid": "Sjekk telefonnummeret og e-postadressen",
 };

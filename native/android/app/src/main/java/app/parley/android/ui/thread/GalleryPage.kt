@@ -152,23 +152,30 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
             },
         )
         Column(Modifier.fillMaxSize().graphicsLayer { alpha = ((grow.value - 0.45f) / 0.55f).coerceIn(0f, 1f); translationY = (1f - grow.value.coerceIn(0f, 1f)) * 24.dp.toPx() }) {
-            Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The gallery's name in the middle; once a photo is picked it morphs into the pill that adds them (the name
+            // drawing in to a metal pill with the count), and back to the name when none are left.
+            Box(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 10.dp)) {
                 Box(
-                    Modifier.size(38.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.9f) { back() },
+                    Modifier.align(Alignment.CenterStart).size(38.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.9f) { back() },
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.chevronLeft, c.foreground, size = 20.dp, stroke = 2f) }
-                Spacer(Modifier.width(10.dp))
-                Txt(t("media.attach.gallery"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                AnimatedVisibility(
+                AnimatedContent(
                     picked.isNotEmpty(),
-                    enter = scaleIn(spring(dampingRatio = 0.6f, stiffness = 520f), initialScale = 0.4f) + expandHorizontally(spring(dampingRatio = 0.85f, stiffness = 520f), expandFrom = Alignment.End) + fadeIn(tween(120)),
-                    exit = scaleOut(tween(160), targetScale = 0.6f) + shrinkHorizontally(tween(200), shrinkTowards = Alignment.End) + fadeOut(tween(140)),
-                ) {
-                    Row(
-                        Modifier.height(38.dp).metal(c, CircleShape).semantics { contentDescription = t("media.scan.send") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 12.dp, end = 6.dp),
+                    Modifier.align(Alignment.Center),
+                    transitionSpec = {
+                        (fadeIn(tween(180, delayMillis = 60)) + scaleIn(spring(dampingRatio = 0.72f, stiffness = 520f), initialScale = 0.7f)) togetherWith
+                            (fadeOut(tween(120)) + scaleOut(tween(180), targetScale = 0.8f)) using
+                            androidx.compose.animation.SizeTransform(clip = false) { _, _ -> spring(dampingRatio = 0.8f, stiffness = 480f) }
+                    },
+                    contentAlignment = Alignment.Center,
+                    label = "add",
+                ) { adding ->
+                    if (!adding) Txt(t("media.attach.gallery"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                    else Row(
+                        Modifier.height(38.dp).metal(c, CircleShape).semantics { contentDescription = t("thread.tray.add") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 14.dp, end = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Txt(t("media.scan.send"), P.type.callout.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold)
+                        Txt(t("thread.tray.add"), P.type.callout.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
                         Spacer(Modifier.width(8.dp))
                         Box(Modifier.size(26.dp).clip(CircleShape).background(c.metalText.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                             AnimatedContent(
@@ -240,7 +247,11 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
         modifier.size(54.dp).graphicsLayer { val s = 0.5f + 0.5f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
             .clip(RoundedCornerShape(12.dp)).background(c.muted).press(scaleTo = 0.9f, onClick = onRemove),
     ) {
-        bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+        // Loading: a small spinner where it will be, and the picture fades in over it.
+        androidx.compose.animation.Crossfade(bmp, animationSpec = tween(200), label = "thumb") { b ->
+            if (b != null) Image(b.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(c.mutedForeground, 16.dp) }
+        }
         Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, Color.White, size = 11.dp, stroke = 2.4f)
         }

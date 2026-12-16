@@ -387,4 +387,10 @@ export const rw: Translation<typeof en> = {
   "contact.deleteBody": "Ikiganiro cyanyu kigumaho. Azabona gusa ibyo werekana buri wese.",
   "contact.deleted": "{name} yakuwe mu bo muvugana",
   "contact.added": "{name} yongewe mu bo muvugana",
+  "contact.edit": "Hindura umuntu",
+  "contact.nickname": "Izina ubona",
+  "contact.nicknameHint": "Ku mwirondoro we: {name}",
+  "contact.private": "Ni wowe wenyine ubona aya makuru. Ahishwe ku bikoresho byawe, ku buryo na Parley itayasoma.",
+  "contact.saved": "Umuntu yabitswe",
+  "contact.invalid": "Reba nimero ya telefoni na aderesi ya imeri",
 };

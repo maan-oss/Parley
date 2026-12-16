@@ -413,4 +413,10 @@ export const ru: Translation<typeof en> = {
   "contact.deleteBody": "Чат останется. Человек будет видеть только то, что вы показываете всем.",
   "contact.deleted": "{name} удалён(-а) из контактов",
   "contact.added": "{name} добавлен(-а) в контакты",
+  "contact.edit": "Изменить контакт",
+  "contact.nickname": "Имя, которое вы видите",
+  "contact.nicknameHint": "В профиле: {name}",
+  "contact.private": "Эти данные видите только вы. Они зашифрованы на ваших устройствах, поэтому даже Parley не может их прочитать.",
+  "contact.saved": "Контакт сохранён",
+  "contact.invalid": "Проверьте номер телефона и адрес электронной почты",
 };

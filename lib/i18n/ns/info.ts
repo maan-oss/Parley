@@ -396,4 +396,10 @@ export const en = {
   "contact.deleteBody": "Your chat stays. They’ll only see what you show everyone.",
   "contact.deleted": "{name} removed from your contacts",
   "contact.added": "{name} added to your contacts",
+  "contact.edit": "Edit contact",
+  "contact.nickname": "Name you see",
+  "contact.nicknameHint": "On their profile: {name}",
+  "contact.private": "Only you can see these details. They’re encrypted on your devices, so not even Parley can read them.",
+  "contact.saved": "Contact saved",
+  "contact.invalid": "Check the phone number and email address",
 } satisfies Messages;

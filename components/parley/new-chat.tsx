@@ -151,7 +151,8 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
   const [step, setStep] = useState(1);
   // The finger (`target`, in letters down the column), where the bubble is (`pos`, following it on a spring) and how far
   // the column is taken (`amount`, 0 at rest to 1 held), with their speeds.
-  const run = useRef({ target: 0, pos: 0, v: 0, amount: 0, av: 0, held: false, raf: 0, last: 0, picked: -1 });
+  // `pull`: how far out from the edge the column stands (px), following `pullTo` while held, back to 0 once let go.
+  const run = useRef({ target: 0, pos: 0, v: 0, amount: 0, av: 0, held: false, raf: 0, last: 0, picked: -1, pull: 0, pv: 0, pullTo: 0, startX: 0, most: 0 });
   const geo = useRef({ boxTop: 0, top: 0, slot: 15 });
   const n = letters.length;
   const out = dir === "rtl" ? 1 : -1;
@@ -169,8 +170,9 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
       el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) scale(${k.toFixed(3)})`;
     }
     const y = top + r.pos * slot;
+    if (box.current) box.current.style.translate = `${(out * r.pull).toFixed(2)}px -50%`;
     if (bubble.current) {
-      bubble.current.style.transform = `translate3d(${(out * 10 * a).toFixed(2)}px, ${(y - 26).toFixed(2)}px, 0) scale(${(0.5 + 0.5 * a).toFixed(3)})`;
+      bubble.current.style.transform = `translate3d(${(out * (r.pull + 10 * a)).toFixed(2)}px, ${(y - 26).toFixed(2)}px, 0) scale(${(0.5 + 0.5 * a).toFixed(3)})`;
       bubble.current.style.opacity = String(Math.min(1, a * 1.3));
     }
     if (pad.current) {
@@ -190,10 +192,16 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const ka = r.held ? 700 : 320;
     r.av += ((goal - r.amount) * ka - 2 * Math.sqrt(ka) * r.av) * dt;
     r.amount += r.av * dt;
-    const done = Math.abs(r.target - r.pos) < 0.002 && Math.abs(r.v) < 0.01 && Math.abs(goal - r.amount) < 0.002 && Math.abs(r.av) < 0.01;
+    // The column out from the edge: quick and a touch springy while held, softer going home.
+    const kp = r.held ? 900 : 380;
+    const zp = r.held ? 0.82 : 1;
+    r.pv += ((r.pullTo - r.pull) * kp - 2 * zp * Math.sqrt(kp) * r.pv) * dt;
+    r.pull += r.pv * dt;
+    const done = Math.abs(r.target - r.pos) < 0.002 && Math.abs(r.v) < 0.01 && Math.abs(goal - r.amount) < 0.002 && Math.abs(r.av) < 0.01 && Math.abs(r.pullTo - r.pull) < 0.3 && Math.abs(r.pv) < 1;
     if (done) {
       r.pos = r.target;
       r.amount = goal;
+      r.pull = r.pullTo;
     }
     draw();
     r.raf = done ? 0 : requestAnimationFrame(frame);
@@ -212,16 +220,20 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     // The letters start 6px into the column (its padding).
     if (b) geo.current = { boxTop: b.top + 6, top: b.top + 6 - top, slot: (b.height - 12) / Math.max(1, n) };
   };
-  const follow = (clientY: number) => {
+  // Held, the column slides out from under the thumb towards the middle and follows the finger in, no further than half the
+  // screen; the list goes to the letter once the finger lets go.
+  const BASE = 64;
+  const follow = (clientX: number, clientY: number) => {
     const r = run.current;
     const { boxTop, slot } = geo.current;
     r.target = Math.min(n - 0.001, Math.max(0, (clientY - boxTop) / slot));
+    const inward = Math.max(0, dir === "rtl" ? clientX - r.startX : r.startX - clientX);
+    r.pullTo = Math.min(r.most, BASE + inward);
     const at = Math.floor(r.target);
     if (at !== r.picked) {
       setStep(r.picked < 0 || at > r.picked ? 1 : -1);
       r.picked = at;
       haptic("selection");
-      onPick(letters[at]);
       setShown(at);
     }
     kick();
@@ -230,6 +242,8 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const r = run.current;
     if (!r.held) return;
     r.held = false;
+    r.pullTo = 0;
+    if (r.picked >= 0) onPick(letters[r.picked]);
     r.picked = -1;
     kick();
   };
@@ -249,10 +263,13 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
             r.v = 0;
           }
           r.held = true;
-          follow(e.clientY);
+          r.startX = e.clientX;
+          const wide = root.current?.getBoundingClientRect().width ?? window.innerWidth;
+          r.most = Math.max(BASE, wide / 2 - (box.current?.getBoundingClientRect().width ?? 22) - 4);
+          follow(e.clientX, e.clientY);
         }}
         onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) follow(e.clientY);
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) follow(e.clientX, e.clientY);
         }}
         onPointerUp={release}
         onPointerCancel={release}

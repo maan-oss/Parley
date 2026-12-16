@@ -387,4 +387,10 @@ export const ms: Translation<typeof en> = {
   "contact.deleteBody": "Sembang anda kekal. Mereka hanya nampak apa yang anda tunjukkan kepada semua orang.",
   "contact.deleted": "{name} dibuang daripada kenalan anda",
   "contact.added": "{name} ditambah ke kenalan anda",
+  "contact.edit": "Edit kenalan",
+  "contact.nickname": "Nama yang anda lihat",
+  "contact.nicknameHint": "Pada profil mereka: {name}",
+  "contact.private": "Hanya anda yang boleh melihat butiran ini. Ia disulitkan pada peranti anda, jadi Parley pun tidak boleh membacanya.",
+  "contact.saved": "Kenalan disimpan",
+  "contact.invalid": "Semak nombor telefon dan alamat e-mel",
 };

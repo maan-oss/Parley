@@ -406,4 +406,10 @@ export const sk: Translation<typeof en> = {
   "contact.deleteBody": "Čet zostane. Uvidí len to, čo ukazujete všetkým.",
   "contact.deleted": "{name} odstránený(-á) z kontaktov",
   "contact.added": "{name} pridaný(-á) do kontaktov",
+  "contact.edit": "Upraviť kontakt",
+  "contact.nickname": "Meno, ktoré vidíte",
+  "contact.nicknameHint": "V jeho profile: {name}",
+  "contact.private": "Tieto údaje vidíte len vy. Sú zašifrované vo vašich zariadeniach, takže ich neprečíta ani Parley.",
+  "contact.saved": "Kontakt je uložený",
+  "contact.invalid": "Skontrolujte telefónne číslo a e-mailovú adresu",
 };

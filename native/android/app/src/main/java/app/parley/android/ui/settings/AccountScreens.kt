@@ -94,9 +94,12 @@ import java.io.ByteArrayOutputStream
 /** A page of settings: a back arrow with the title beside it, then the groups, scrolling under it. */
 @Composable
 fun SettingsPage(nav: Navigator, title: String, content: @Composable () -> Unit) {
+    val scroll = rememberScrollState()
+    // Scrolled, the page's name goes over onto a small pill in the middle of its row (morphTitle), as every tab's does.
+    val morph = app.parley.android.ui.components.rememberTitleMorph(scroll)
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader(title, onBack = { nav.pop() })
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding().padding(top = 4.dp, bottom = 28.dp)) { content() }
+        BackHeader(title, onBack = { nav.pop() }, morph = { morph.value })
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().imePadding().padding(top = 4.dp, bottom = 28.dp)) { content() }
     }
 }
 
@@ -606,7 +609,7 @@ object RingtoneSheet {
             val settings by repo.settings.collectAsStateWithLifecycle()
             val ring = settings.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
             // Plus's ringtones are Plus's: the others show, chosen only with it.
-            val plus = remember { runCatching { JSONObject(repo.engine.single("plus")).optBoolean("active") }.getOrDefault(false) }
+            val plus = remember { app.parley.android.ui.settings.hasPlus() }
             RingtoneWall(ring, plus, onLocked = { close(); PlusDrawers.open("ringtones") }, reopen = { open(repo) }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
         }
     }

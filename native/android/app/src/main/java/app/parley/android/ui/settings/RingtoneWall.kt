@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -56,6 +57,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -137,6 +139,34 @@ object OwnSounds {
         refresh()
     }
 
+    // A sound's picture (the video's frame or the song's cover), kept on this phone beside its sound.
+    private val covers = java.util.concurrent.ConcurrentHashMap<String, androidx.compose.ui.graphics.ImageBitmap>()
+    fun coverFile(id: String) = File(File(ParleyApp.instance.filesDir, "sound-covers").apply { mkdirs() }, "${id.removePrefix("sound:").filter { it.isLetterOrDigit() || it == '-' }}.jpg")
+    fun coverCached(id: String) = covers[id.removePrefix("sound:")]
+    suspend fun cover(id: String): androidx.compose.ui.graphics.ImageBitmap? = withContext(Dispatchers.IO) {
+        val key = id.removePrefix("sound:")
+        covers[key] ?: coverFile(key).takeIf { it.exists() }?.let { f -> android.graphics.BitmapFactory.decodeFile(f.path)?.asImageBitmap()?.also { covers[key] = it } }
+    }
+    fun keepCover(id: String, bmp: android.graphics.Bitmap) {
+        val key = id.removePrefix("sound:")
+        runCatching { coverFile(key).outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 86, it) } }
+        covers[key] = bmp.asImageBitmap()
+    }
+
+    /** The picture a file gives a ringtone made from it: a song's own cover, else a video's frame at `at` seconds. */
+    fun pictureOf(context: android.content.Context, uri: Uri, at: Double): android.graphics.Bitmap? = runCatching {
+        val r = android.media.MediaMetadataRetriever()
+        try {
+            r.setDataSource(context, uri)
+            val art = r.embeddedPicture?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }
+            val pic = art ?: r.getFrameAtTime((at * 1_000_000).toLong(), android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+            pic?.let { b ->
+                val side = 480f / maxOf(b.width, b.height)
+                if (side < 1f) android.graphics.Bitmap.createScaledBitmap(b, (b.width * side).toInt().coerceAtLeast(1), (b.height * side).toInt().coerceAtLeast(1), true) else b
+            }
+        } finally { r.release() }
+    }.getOrNull()
+
     fun name(ref: String): String = _list.value.firstOrNull { "sound:${it.id}" == ref }?.name?.takeIf { it.isNotBlank() } ?: t("settings.ringtone.yourSound")
 
     /** custom-sounds.ts peaksOf: the loudness in `n` steps, 0 to 1. */
@@ -196,19 +226,32 @@ private fun SoundCover(id: String, peaks: List<Float>, modifier: Modifier = Modi
     val (hue, sat) = SOUND_HUES[(h % SOUND_HUES.size).toInt()]
     val light = Color.hsl(hue.toFloat(), sat / 100f, 0.72f)
     val deep = Color.hsl(((hue + 28) % 360).toFloat(), sat / 100f, 0.46f)
+    // Its own picture where it has one: the video's frame at the part chosen, or the song's own cover.
+    val picture by androidx.compose.runtime.produceState(OwnSounds.coverCached(id), id) { if (value == null) value = OwnSounds.cover(id) }
     val bars = peaks.ifEmpty { List(24) { 0.4f } }
-    val step = max(1, bars.size / 16)
-    val shown = bars.filterIndexed { i, _ -> i % step == 0 }.take(16)
-    Canvas(modifier.fillMaxSize()) {
-        drawRect(Brush.radialGradient(listOf(light, deep), center = Offset(size.width * 0.3f, size.height * 0.15f), radius = size.width * 1.1f))
-        val padX = size.width * 0.16f
-        val gap = 3.dp.toPx()
-        val w = (size.width - 2 * padX - gap * (shown.size - 1)) / shown.size
-        shown.forEachIndexed { i, p ->
-            val bh = size.height * (0.14f + p * 0.52f)
-            val x = padX + i * (w + gap)
-            drawRoundRect(Color.Black.copy(alpha = 0.12f), Offset(x, (size.height - bh) / 2 + 1.dp.toPx()), Size(w, bh), CornerRadius(w / 2))
-            drawRoundRect(Color.White.copy(alpha = 0.9f), Offset(x, (size.height - bh) / 2), Size(w, bh), CornerRadius(w / 2))
+    val count = 12
+    val shown = List(count) { k -> bars.getOrElse((k * bars.size) / count) { 0.4f }.coerceIn(0f, 1f) }
+    Box(modifier.fillMaxSize()) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawRect(Brush.radialGradient(listOf(light, deep), center = Offset(size.width * 0.3f, size.height * 0.15f), radius = size.width * 1.1f))
+        }
+        picture?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
+        Canvas(Modifier.fillMaxSize()) {
+            // The sound's own shape: twelve bars, centred in the tile and well inside its edges (over a picture, along its foot
+            // on a soft shade so they read on any frame).
+            val onPicture = picture != null
+            val band = if (onPicture) size.height * 0.22f else size.height * 0.5f
+            val mid = if (onPicture) size.height - band * 0.5f - size.height * 0.09f else size.height / 2f
+            if (onPicture) drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.42f)), startY = size.height * 0.55f, endY = size.height), Offset(0f, size.height * 0.55f), Size(size.width, size.height * 0.45f))
+            val span = size.width * 0.62f
+            val gap = span * 0.045f
+            val w = (span - gap * (count - 1)) / count
+            val x0 = (size.width - span) / 2f
+            shown.forEachIndexed { i, p ->
+                val bh = (band * (0.22f + p * 0.78f)).coerceAtLeast(w)
+                val x = x0 + i * (w + gap)
+                drawRoundRect(Color.White.copy(alpha = 0.92f), Offset(x, mid - bh / 2), Size(w, bh), CornerRadius(w / 2))
+            }
         }
     }
 }
@@ -367,7 +410,7 @@ private fun Arriving(fresh: Boolean, leaving: Boolean, onGone: () -> Unit, conte
  * a ring (SoundMaker), kept on every device of the account. `reopen` shows the wall again after the maker closes.
  */
 @Composable
-internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, reopen: () -> Unit = {}, onPick: (String) -> Unit) {
+internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, reopen: () -> Unit = {}, defaultLabel: String? = null, onPick: (String) -> Unit) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     var picked by remember { mutableStateOf(current) }
@@ -415,6 +458,19 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
     }
 
     Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        // A chat's or a folder's first choice: follow what is above it, with the name it comes to.
+        if (defaultLabel != null) Row(
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) {
+                picked = "default"
+                onPick("default")
+                Rings.preview(Rings.chosen())
+            }.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(Lucide.phoneIncoming, c.foreground, size = 19.dp, stroke = 1.8f)
+            Txt(defaultLabel, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+            app.parley.android.ui.components.RadioMark(picked == "default")
+        }
         CoverGrid(listOf("classic")) {
             RingCover(t("settings.ringtone.classic"), picked == "classic", playing == "classic", false, onTap = { tap("classic") }) {
                 val (light, deep) = RING_COVERS.getValue("classic")
@@ -458,7 +514,7 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
                 Arriving(fresh = seen != null && s.id !in seen, leaving = s.id in leaving, onGone = {
                     Rings.forget(ref)
                     scope.launch {
-                        withContext(Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.soundsRemove(ref) } }
+                        withContext(Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.soundsRemove(ref); OwnSounds.coverFile(ref).delete() } }
                         OwnSounds.refresh()
                         leaving = leaving - s.id
                         Toasts.show(t("settings.ringtone.deleted"))
@@ -505,6 +561,7 @@ object SoundMaker {
         var name by remember { mutableStateOf(fileName(context, uri)) }
         var busy by remember { mutableStateOf(false) }
         var preview by remember { mutableStateOf<Preview?>(null) }
+        var picture by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
         var head by remember { mutableFloatStateOf(0f) }
         val saved = remember { mutableStateOf(false) }
 
@@ -544,6 +601,7 @@ object SoundMaker {
             length = span
             from = min(bestAt * per, max(0.0, read.seconds - span))
             sound = read
+            if (testSound == null) picture = withContext(Dispatchers.IO) { OwnSounds.pictureOf(context, uri, from + length / 2) }
         }
         // The playhead crosses the part once, as long as it plays.
         LaunchedEffect(preview) {
@@ -591,6 +649,8 @@ object SoundMaker {
                 }
                 busy = false
                 id.onSuccess { ref ->
+                    val pic = if (testSound == null) withContext(Dispatchers.IO) { OwnSounds.pictureOf(context, uri, from + length / 2) } ?: picture else picture
+                    pic?.let { b -> withContext(Dispatchers.IO) { OwnSounds.keepCover(ref, b) } }
                     OwnSounds.refresh()
                     saved.value = true
                     onSaved(ref)
@@ -606,15 +666,20 @@ object SoundMaker {
         val total = sound?.seconds ?: 1.0
         val ready = sound != null
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 12.dp)) {
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 12.dp)) {
                 // Read, each bar grows from the waiting wave to the sound's own height, a little after the one before it.
                 val grow = remember { Animatable(0f) }
                 LaunchedEffect(ready) { if (ready) grow.animateTo(1f, tween(720)) }
                 val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-                BoxWithConstraints(Modifier.fillMaxWidth().height(92.dp)) {
-                    val widthPx = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+                // The trim, as a phone's video trim: the sound across the middle, inset so the window's grips at each end always fit;
+                // the window is the two grips with a frame between them along its top and foot, so nothing of it lies over a grip.
+                BoxWithConstraints(Modifier.fillMaxWidth().height(104.dp)) {
+                    val density = androidx.compose.ui.platform.LocalDensity.current
+                    val grip = 16.dp
+                    val gripPx = with(density) { grip.toPx() }
+                    val widthPx = (constraints.maxWidth - 2 * gripPx).coerceAtLeast(1f)
                     val perPx = total / widthPx
-                    Canvas(Modifier.fillMaxSize()) {
+                    Canvas(Modifier.fillMaxSize().padding(horizontal = grip, vertical = 14.dp)) {
                         val n = 120
                         val gap = 2.dp.toPx()
                         val bw = (size.width - gap * (n - 1)) / n
@@ -624,32 +689,35 @@ object SoundMaker {
                             val real = peaks.getOrElse(i) { 0f }
                             val local = ((shown * 720f - i.toFloat() / n * 220f) / 500f).coerceIn(0f, 1f)
                             val e = 1f - (1f - local) * (1f - local) * (1f - local)
-                            val p = if (ready) wait + (real - wait) * e else wait
-                            val at = i.toDouble() / n * total
+                            val p = (if (ready) wait + (real - wait) * e else wait).coerceIn(0f, 1f)
+                            val at = (i + 0.5) / n * total
                             val inside = ready && at >= from && at <= from + length
                             val col = if (!ready) c.foreground.copy(alpha = 0.08f) else if (inside) c.foreground.copy(alpha = 0.8f) else c.foreground.copy(alpha = 0.16f)
-                            val bh = size.height * (0.08f + p * 0.84f)
+                            // Every bar stays inside the band, centred on its middle line.
+                            val bh = (size.height * (0.1f + p * 0.9f)).coerceAtLeast(bw)
                             val x = if (rtl) size.width - (i + 1) * bw - i * gap else i * (bw + gap)
                             drawRoundRect(col, Offset(x, (size.height - bh) / 2), Size(bw, bh), CornerRadius(bw / 2))
                         }
                     }
                     if (ready) {
-                        val density = androidx.compose.ui.platform.LocalDensity.current
                         val left = (from / total * widthPx).toFloat()
                         val w = (length / total * widthPx).toFloat()
                         val start = if (rtl) widthPx - left - w else left
-                        // The window: dragged along the sound, or by an end to make the part shorter or longer.
+                        // The window: dragged along the sound, or by a grip to make the part shorter or longer.
                         Box(
-                            Modifier.absoluteOffset { IntOffset(start.roundToInt(), (-6).dp.roundToPx()) }
-                                .width(with(density) { w.toDp() }).height(104.dp)
+                            Modifier.absoluteOffset { IntOffset(start.roundToInt(), 0) }
+                                .width(with(density) { w.toDp() } + grip * 2).fillMaxHeight()
                                 .drawWithContent {
-                                    drawRoundRect(c.metalMid.copy(alpha = 0.1f), cornerRadius = CornerRadius(14.dp.toPx()))
-                                    drawContent()
-                                    drawRoundRect(c.metalMid, topLeft = Offset(1.25.dp.toPx(), 1.25.dp.toPx()), size = Size(size.width - 2.5.dp.toPx(), size.height - 2.5.dp.toPx()), cornerRadius = CornerRadius(13.dp.toPx()), style = Stroke(2.5.dp.toPx()))
+                                    val g = gripPx
+                                    val edge = 3.dp.toPx()
+                                    drawRect(c.metalMid.copy(alpha = 0.08f), Offset(g, 0f), Size(size.width - 2 * g, size.height))
+                                    drawRect(c.metalMid, Offset(g - 1f, 0f), Size(size.width - 2 * g + 2f, edge))
+                                    drawRect(c.metalMid, Offset(g - 1f, size.height - edge), Size(size.width - 2 * g + 2f, edge))
                                     if (preview != null) {
-                                        val x = 0 + head * size.width
-                                        drawRoundRect(c.metalMid, Offset(if (rtl) size.width - x - 2.dp.toPx() else x, 4.dp.toPx()), Size(2.dp.toPx(), size.height - 8.dp.toPx()), CornerRadius(1.dp.toPx()))
+                                        val x = g + head * (size.width - 2 * g)
+                                        drawRoundRect(c.metalMid, Offset((if (rtl) size.width - x else x) - 1.dp.toPx(), edge + 4.dp.toPx()), Size(2.dp.toPx(), size.height - 2 * edge - 8.dp.toPx()), CornerRadius(1.dp.toPx()))
                                     }
+                                    drawContent()
                                 }
                                 .pointerInput(total, widthPx) {
                                     var a0 = 0.0
@@ -663,8 +731,8 @@ object SoundMaker {
                         ) {
                             listOf(true, false).forEach { isStart ->
                                 Box(
-                                    Modifier.align(if (isStart) Alignment.CenterStart else Alignment.CenterEnd).offset(x = if (isStart) (-8).dp else 8.dp)
-                                        .width(16.dp).height(104.dp)
+                                    Modifier.align(if (isStart) Alignment.CenterStart else Alignment.CenterEnd)
+                                        .width(grip).fillMaxHeight()
                                         .metal(c, if (isStart) RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp) else RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp))
                                         .semantics { contentDescription = if (isStart) fmt(from) else fmt(from + length) }
                                         .pointerInput(total, widthPx, isStart) {
@@ -712,7 +780,15 @@ object SoundMaker {
                 Txt(t("settings.ringtone.fade"), P.type.body.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
                 Toggle(fade)
             }
-            FloatField(name, { name = it.take(32) }, t("settings.ringtone.name"))
+            // The ringtone as it will show on the wall: its picture and its name.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(60.dp).clip(RoundedCornerShape(16.dp))) {
+                    val pic = picture
+                    if (pic != null) androidx.compose.foundation.Image(remember(pic) { pic.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                    else SoundCover("maker", peaks)
+                }
+                FloatField(name, { name = it.take(32) }, t("settings.ringtone.name"), Modifier.weight(1f))
+            }
             Button(t("settings.ringtone.save"), Modifier.fillMaxWidth(), enabled = ready && !busy, busy = busy) { save() }
             Spacer(Modifier.height(0.dp))
         }
@@ -724,3 +800,8 @@ object SoundMaker {
         }
     }.getOrNull().orEmpty().replace(Regex("\\.[^.]+$"), "").replace(Regex("[_-]+"), " ").take(32)
 }
+
+/** A ringtone's name: Parley's and Plus's by their own, one's own by the name it was given. */
+fun ringtoneName(id: String): String =
+    if (Rings.isSound(id)) OwnSounds.list.value.firstOrNull { "sound:${it.id}" == id }?.name ?: t("settings.ringtone.title")
+    else t("settings.ringtone.${if (id in Rings.NAMES) id else "classic"}")

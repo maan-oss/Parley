@@ -387,4 +387,10 @@ export const fil: Translation<typeof en> = {
   "contact.deleteBody": "Mananatili ang chat ninyo. Ang ipinapakita mo lang sa lahat ang makikita nila.",
   "contact.deleted": "Inalis si {name} sa mga contact mo",
   "contact.added": "Naidagdag si {name} sa mga contact mo",
+  "contact.edit": "I-edit ang contact",
+  "contact.nickname": "Pangalang nakikita mo",
+  "contact.nicknameHint": "Sa profile nila: {name}",
+  "contact.private": "Ikaw lang ang nakakakita ng mga detalyeng ito. Naka-encrypt ang mga ito sa mga device mo, kaya kahit ang Parley ay hindi ito mababasa.",
+  "contact.saved": "Na-save ang contact",
+  "contact.invalid": "Tingnan ang numero ng telepono at email address",
 };

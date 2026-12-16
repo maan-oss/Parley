@@ -387,4 +387,10 @@ export const th: Translation<typeof en> = {
   "contact.deleteBody": "แชทยังอยู่ อีกฝ่ายจะเห็นเฉพาะสิ่งที่คุณแสดงให้ทุกคนเห็น",
   "contact.deleted": "ลบ {name} ออกจากรายชื่อติดต่อแล้ว",
   "contact.added": "เพิ่ม {name} ในรายชื่อติดต่อแล้ว",
+  "contact.edit": "แก้ไขรายชื่อติดต่อ",
+  "contact.nickname": "ชื่อที่คุณเห็น",
+  "contact.nicknameHint": "ในโปรไฟล์ของเขา: {name}",
+  "contact.private": "มีแค่คุณที่เห็นรายละเอียดเหล่านี้ ข้อมูลถูกเข้ารหัสในอุปกรณ์ของคุณ แม้แต่ Parley ก็อ่านไม่ได้",
+  "contact.saved": "บันทึกรายชื่อติดต่อแล้ว",
+  "contact.invalid": "ตรวจสอบหมายเลขโทรศัพท์และอีเมล",
 };

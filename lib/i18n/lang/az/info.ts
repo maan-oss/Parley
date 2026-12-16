@@ -387,4 +387,10 @@ export const az: Translation<typeof en> = {
   "contact.deleteBody": "Söhbətiniz qalır. O, yalnız hamıya göstərdiklərinizi görəcək.",
   "contact.deleted": "{name} kontaktlarınızdan silindi",
   "contact.added": "{name} kontaktlarınıza əlavə edildi",
+  "contact.edit": "Kontaktı redaktə et",
+  "contact.nickname": "Gördüyünüz ad",
+  "contact.nicknameHint": "Profilində: {name}",
+  "contact.private": "Bu məlumatları yalnız siz görürsünüz. Onlar cihazlarınızda şifrələnib, ona görə hətta Parley də onları oxuya bilməz.",
+  "contact.saved": "Kontakt saxlanıldı",
+  "contact.invalid": "Telefon nömrəsini və e-poçt ünvanını yoxlayın",
 };

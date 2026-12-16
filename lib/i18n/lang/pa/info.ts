@@ -387,4 +387,10 @@ export const pa: Translation<typeof en> = {
   "contact.deleteBody": "ਤੁਹਾਡੀ ਚੈਟ ਰਹੇਗੀ। ਉਹ ਸਿਰਫ਼ ਉਹੀ ਦੇਖਣਗੇ ਜੋ ਤੁਸੀਂ ਸਭ ਨੂੰ ਦਿਖਾਉਂਦੇ ਹੋ।",
   "contact.deleted": "{name} ਨੂੰ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ",
   "contact.added": "{name} ਨੂੰ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਜੋੜਿਆ ਗਿਆ",
+  "contact.edit": "ਸੰਪਰਕ ਸੋਧੋ",
+  "contact.nickname": "ਤੁਹਾਨੂੰ ਦਿਸਣ ਵਾਲਾ ਨਾਂ",
+  "contact.nicknameHint": "ਉਹਨਾਂ ਦੀ ਪ੍ਰੋਫ਼ਾਈਲ 'ਤੇ: {name}",
+  "contact.private": "ਇਹ ਵੇਰਵੇ ਸਿਰਫ਼ ਤੁਸੀਂ ਦੇਖ ਸਕਦੇ ਹੋ। ਇਹ ਤੁਹਾਡੇ ਡਿਵਾਈਸਾਂ 'ਤੇ ਇਨਕ੍ਰਿਪਟ ਹਨ, ਇਸ ਲਈ Parley ਵੀ ਇਹਨਾਂ ਨੂੰ ਨਹੀਂ ਪੜ੍ਹ ਸਕਦਾ।",
+  "contact.saved": "ਸੰਪਰਕ ਸੇਵ ਹੋ ਗਿਆ",
+  "contact.invalid": "ਫ਼ੋਨ ਨੰਬਰ ਅਤੇ ਈਮੇਲ ਪਤਾ ਜਾਂਚੋ",
 };

@@ -387,4 +387,10 @@ export const et: Translation<typeof en> = {
   "contact.deleteBody": "Vestlus jääb alles. Ta näeb ainult seda, mida näitad kõigile.",
   "contact.deleted": "{name} eemaldati kontaktidest",
   "contact.added": "{name} lisati kontaktidesse",
+  "contact.edit": "Muuda kontakti",
+  "contact.nickname": "Nimi, mida näed",
+  "contact.nicknameHint": "Tema profiilis: {name}",
+  "contact.private": "Neid andmeid näed ainult sina. Need on sinu seadmetes krüpteeritud, nii et isegi Parley ei saa neid lugeda.",
+  "contact.saved": "Kontakt salvestatud",
+  "contact.invalid": "Kontrolli telefoninumbrit ja e-posti aadressi",
 };

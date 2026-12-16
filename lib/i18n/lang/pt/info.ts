@@ -391,4 +391,10 @@ export const pt: Translation<typeof en> = {
   "contact.deleteBody": "A conversa continua. A pessoa só verá o que você mostra para todos.",
   "contact.deleted": "{name} foi removido(a) dos seus contatos",
   "contact.added": "{name} foi adicionado(a) aos seus contatos",
+  "contact.edit": "Editar contato",
+  "contact.nickname": "Nome que você vê",
+  "contact.nicknameHint": "No perfil da pessoa: {name}",
+  "contact.private": "Só você vê esses dados. Eles são criptografados nos seus aparelhos, então nem o Parley consegue lê-los.",
+  "contact.saved": "Contato salvo",
+  "contact.invalid": "Confira o número de telefone e o e-mail",
 };
