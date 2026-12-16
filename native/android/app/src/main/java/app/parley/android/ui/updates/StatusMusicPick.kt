@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.remembered
 import android.content.Context
 import android.media.MediaCodec
 import android.media.MediaExtractor
@@ -277,7 +278,7 @@ fun MusicChip(pick: MusicPick, light: Boolean, onEdit: () -> Unit, onRemove: () 
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             val art = remember(pick.art) { songArtOf(pick.art) }
-            if (art != null) androidx.compose.foundation.Image(art.asImageBitmap(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.size(20.dp).clip(RoundedCornerShape(5.dp)))
+            if (art != null) androidx.compose.foundation.Image(art.remembered(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.size(20.dp).clip(RoundedCornerShape(5.dp)))
             else Icon(Lucide.music, ink, size = 14.dp, stroke = 2f)
             Txt(pick.title, P.type.footnote.copy(fontSize = 13.sp), color = ink, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.width(androidx.compose.ui.unit.Dp.Unspecified).padding(end = 2.dp))
         }

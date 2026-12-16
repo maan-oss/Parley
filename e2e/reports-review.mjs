@@ -32,6 +32,7 @@ const O = await (await browser.newContext({ viewport: { width: 1280, height: 820
 for (const p of [A, B, O]) p.on("pageerror", (e) => errors.push(e.message));
 
 async function signUp(p, who) {
+  await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
   await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -48,6 +49,7 @@ async function signUp(p, who) {
   await p.waitForURL("**/chats", { timeout: T });
 }
 async function signIn(p, who) {
+  await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
   await p.getByLabel("Password", { exact: true }).fill(who.pw);

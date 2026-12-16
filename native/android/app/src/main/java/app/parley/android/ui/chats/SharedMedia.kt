@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -211,7 +212,7 @@ private fun Tile(m: MessageRow, r: MediaRef, onOpen: () -> Unit, onHold: () -> U
         contentAlignment = Alignment.Center,
     ) {
         val shown = bmp ?: thumb
-        if (shown != null) Image(shown.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        if (shown != null) Image(shown.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else Icon(if (video) Lucide.video else Lucide.image, P.colors.mutedForeground, size = 24.dp)
         if (video) Row(
             Modifier.align(Alignment.BottomStart).padding(6.dp).clip(RoundedCornerShape(8.dp)).background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 2.dp),
@@ -262,7 +263,7 @@ private fun LinkRow(m: MessageRow, onHold: () -> Unit) {
     ListRow(
         icon = {
             val p = picture
-            if (p != null) Image(p.asImageBitmap(), null, Modifier.size(42.dp).clip(RoundedCornerShape(11.dp)), contentScale = ContentScale.Crop)
+            if (p != null) Image(p.remembered(), null, Modifier.size(42.dp).clip(RoundedCornerShape(11.dp)), contentScale = ContentScale.Crop)
             else IconSquare(Lucide.link)
         },
         title = card?.title?.ifEmpty { null } ?: url,

@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -84,8 +85,8 @@ private fun AlbumTile(r: MediaRef, modifier: Modifier, more: Int, onOpen: () -> 
     val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) { if (value == null) value = repo.picture(r.src, 900) }
     Box(modifier.clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { onOpen() }) }, contentAlignment = Alignment.Center) {
         val b = bmp
-        if (b != null) Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else if (thumb != null) Image(thumb.asImageBitmap(), null, Modifier.fillMaxSize().blur(12.dp), contentScale = ContentScale.Crop)
+        if (b != null) Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        else if (thumb != null) Image(thumb.remembered(), null, Modifier.fillMaxSize().blur(12.dp), contentScale = ContentScale.Crop)
         else Icon(Lucide.image, P.colors.mutedForeground, size = 22.dp)
         if (more > 0) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
             Txt("+$more", P.type.title.copy(fontSize = 26.sp), color = Color.White, weight = FontWeight.SemiBold)
@@ -200,7 +201,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                     if (kinds[current] == true) app.parley.android.data.Videos.info(context, current)?.poster else Photos.decode(context, current, 1600)
                 }
             }
-            big?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(bottom = 150.dp).statusBarsPadding()) }
+            big?.let { Image(it.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(bottom = 150.dp).statusBarsPadding()) }
                 ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }
         Box(Modifier.statusBarsPadding().padding(12.dp).size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onDone), contentAlignment = Alignment.Center) {
@@ -217,7 +218,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                             .then(if (k == shown) Modifier.border(2.dp, Color.White, RoundedCornerShape(10.dp)) else Modifier)
                             .press(scaleTo = 0.94f) { shown = k },
                     ) {
-                        small?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                        small?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                         if (kinds[u] == true) Icon(Lucide.video, Color.White, size = 14.dp, stroke = 2f, modifier = Modifier.align(Alignment.BottomStart).padding(4.dp))
                         Box(
                             Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.6f))

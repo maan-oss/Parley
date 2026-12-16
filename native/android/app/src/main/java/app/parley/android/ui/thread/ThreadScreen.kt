@@ -729,8 +729,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         viewing?.let { src ->
             if (src.startsWith("album:")) {
                 val parts = src.split(":", limit = 3)
-                val album = remember(src) { repo.engine.messages(chatId, null, 400).firstOrNull { it.id == parts[1] }?.media.orEmpty() }
-                if (album.isEmpty()) viewing = null else AlbumViewer(album, parts[2].toIntOrNull() ?: 0) { viewing = null }
+                // From the messages on screen; only one further back is read from the store, off the main thread.
+                val here = remember(src) { messages.firstOrNull { it.id == parts[1] }?.media }
+                val album by androidx.compose.runtime.produceState(here, src) {
+                    if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == parts[1] }?.media.orEmpty() }.getOrDefault(emptyList()) }
+                }
+                album?.let { a -> if (a.isEmpty()) viewing = null else AlbumViewer(a, parts[2].toIntOrNull() ?: 0) { viewing = null } }
             } else if (src.startsWith("once:")) {
                 val parts = src.split(":", limit = 3)
                 OnceViewer(parts[1], parts[2] == "video") { viewing = null }

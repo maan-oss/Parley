@@ -31,6 +31,7 @@ const composer = () => A.getByLabel("Message", { exact: true });
 const thread = () => A.locator("section[aria-label^='Chat with']").first();
 
 try {
+  await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await A.goto(`${BASE}/welcome`);
   await A.getByRole("button", { name: "Create account", exact: true }).click();
   await A.getByLabel("Your name", { exact: true }).fill(ANN.name);

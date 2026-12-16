@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.remembered
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentSize
@@ -345,7 +346,7 @@ private fun androidx.compose.foundation.layout.BoxScope.UpdateThumb(s: uniffi.pa
         else -> {
             val src = if (s.kind == "video") s.poster else s.src
             val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(if (src.isNotEmpty()) repo.cachedPicture(src) else null, src) { if (value == null && src.isNotEmpty()) value = repo.picture(src, maxSide = maxSide) }
-            bmp?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null, Modifier.matchParentSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
+            bmp?.let { androidx.compose.foundation.Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
         }
     }
 }

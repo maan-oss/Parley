@@ -54,6 +54,7 @@ for (const [n, p] of [["A", A], ["B", B], ["C", C]]) p.on("pageerror", (e) => er
 const composer = (page) => page.getByLabel("Message", { exact: true });
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -71,6 +72,7 @@ async function signUp(page, who) {
 }
 
 async function signIn(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Sign in", exact: true }).waitFor(); // sign in is the first screen
   await page.getByLabel("Username", { exact: true }).fill(who.handle);

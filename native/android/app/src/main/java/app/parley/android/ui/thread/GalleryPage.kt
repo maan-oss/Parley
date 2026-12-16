@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import android.net.Uri
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -239,7 +240,7 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
         modifier.size(54.dp).graphicsLayer { val s = 0.5f + 0.5f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
             .clip(RoundedCornerShape(12.dp)).background(c.muted).press(scaleTo = 0.9f, onClick = onRemove),
     ) {
-        bmp?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+        bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, Color.White, size = 11.dp, stroke = 2.4f)
         }

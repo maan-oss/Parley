@@ -71,6 +71,7 @@ async function waitRegistered(page, who) {
 try {
   // Ann signs up on the first device and starts her chat with herself.
   await check("Ann signs up on the first device", (async () => {
+    await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await A.goto(`${BASE}/welcome`);
     await A.getByRole("button", { name: "Create account", exact: true }).click();
     await A.getByLabel("Your name", { exact: true }).fill(ANN.name);
@@ -96,6 +97,7 @@ try {
 
   // Her second device signs in to the same account and saves its registration.
   await check("Ann signs in on the second device", (async () => {
+    await B.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await B.goto(`${BASE}/welcome`);
     await B.getByLabel("Username", { exact: true }).fill(ANN.handle);
     await B.getByLabel("Password", { exact: true }).fill(ANN.pw);

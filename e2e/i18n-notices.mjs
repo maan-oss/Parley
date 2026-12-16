@@ -46,6 +46,7 @@ const track = (page, who) => {
 };
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -299,6 +300,7 @@ try {
   const ctxD = await browser.newContext(desk);
   await ctxD.addCookies([{ name: "parley_lang", value: "hi", url: BASE }]);
   const D = track(await ctxD.newPage(), "new browser");
+  await D.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await D.goto(`${BASE}/welcome`);
   await D.getByRole("button", { name: "कोड से लिंक करें", exact: true }).click();
   await D.getByLabel("छह अंकों का कोड", { exact: true }).fill(code);

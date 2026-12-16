@@ -29,6 +29,7 @@ try {
   const desk = await browser.newContext({ viewport: { width: 1280, height: 820 } });
   const page = await desk.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(ANN.name);
@@ -64,6 +65,7 @@ try {
     p.on("pageerror", (e) => errors.push(`${label}: ${e.message}`));
     // The phone is a separate browser, so it signs in on its own. The desktop context is still signed in from above.
     if (label === "phone") {
+      await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
       await p.goto(`${BASE}/welcome`);
       await p.getByRole("button", { name: "Sign in", exact: true }).waitFor(); // sign in is the first screen
       await p.getByLabel("Username", { exact: true }).fill(ANN.handle);

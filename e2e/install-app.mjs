@@ -42,6 +42,7 @@ try {
   watch(page, "desktop");
 
   await check("the manifest is one Chrome can install, with its id and start", async () => {
+    await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await page.goto(`${BASE}/welcome`);
     const cdp = await desk.newCDPSession(page);
     // Chrome has named this list both ways.
@@ -90,6 +91,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: IPHONE });
     const p = await ctx.newPage();
     watch(p, "iphone");
+    await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await p.goto(`${BASE}/welcome`);
     const chip = p.getByRole("button", { name: "Get the app", exact: true });
     await chip.waitFor({ timeout: T });
@@ -104,6 +106,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 820 }, userAgent: MAC_SAFARI });
     const p = await ctx.newPage();
     watch(p, "mac");
+    await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await p.goto(`${BASE}/welcome`);
     const chip = p.getByRole("button", { name: "Get the app", exact: true });
     await chip.waitFor({ timeout: T });
@@ -115,6 +118,7 @@ try {
   await check("Firefox on a computer, which can't install, shows nothing", async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 820 }, userAgent: FIREFOX });
     const p = await ctx.newPage();
+    await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await p.goto(`${BASE}/welcome`);
     await p.getByRole("button", { name: "Create account", exact: true }).waitFor({ timeout: T });
     await p.waitForTimeout(800);
@@ -125,6 +129,7 @@ try {
   await check("signed in, Linked devices offers this computer as an app", async () => {
     const p = await desk.newPage();
     watch(p, "settings");
+    await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await p.goto(`${BASE}/welcome`);
     await p.getByRole("button", { name: "Create account", exact: true }).click();
     await p.getByLabel("Your name", { exact: true }).fill(ADA.name);

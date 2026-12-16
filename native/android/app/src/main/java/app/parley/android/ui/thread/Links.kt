@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -121,13 +122,13 @@ fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = M
         if (wide) {
             val ratio = (card.w.toFloat() / card.h.coerceAtLeast(1)).coerceIn(1.2f, 2f)
             Box(Modifier.fillMaxWidth().aspectRatio(ratio).background(fg.copy(alpha = 0.06f))) {
-                picture?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxWidth().aspectRatio(ratio), contentScale = ContentScale.Crop) }
+                picture?.let { Image(it.remembered(), null, Modifier.fillMaxWidth().aspectRatio(ratio), contentScale = ContentScale.Crop) }
             }
         }
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (!wide && card.image.isNotEmpty()) {
                 Box(Modifier.size(58.dp).clip(RoundedCornerShape(8.dp)).background(fg.copy(alpha = 0.06f))) {
-                    picture?.let { Image(it.asImageBitmap(), null, Modifier.size(58.dp), contentScale = ContentScale.Crop) }
+                    picture?.let { Image(it.remembered(), null, Modifier.size(58.dp), contentScale = ContentScale.Crop) }
                 }
                 Spacer(Modifier.width(10.dp))
             }

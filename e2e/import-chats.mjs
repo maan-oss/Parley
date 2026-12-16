@@ -115,6 +115,7 @@ try {
   A.on("pageerror", (e) => errors.push(e.message));
 
   // Sign up, then reach the setup's chats screen.
+  await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await A.goto(`${BASE}/welcome`);
   await A.getByRole("button", { name: "Create account", exact: true }).click();
   await A.getByLabel("Your name", { exact: true }).fill(ANA.name);

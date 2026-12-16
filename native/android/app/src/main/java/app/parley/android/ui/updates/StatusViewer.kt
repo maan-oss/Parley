@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -409,7 +410,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                 val art = remember(music.art) { songArtOf(music.art) }
                                 when {
                                     music.voice -> Icon(Lucide.mic, ink.copy(alpha = 0.85f), size = 12.dp, stroke = 2.2f)
-                                    art != null -> androidx.compose.foundation.Image(art.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)))
+                                    art != null -> androidx.compose.foundation.Image(art.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)))
                                     else -> Icon(Lucide.music, ink.copy(alpha = 0.85f), size = 12.dp, stroke = 2.2f)
                                 }
                                 Txt(if (music.voice) t("status.compose.mode.voice") else music.title, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.6.sp, shadow = shade), color = ink.copy(alpha = 0.85f), maxLines = 1)
@@ -657,7 +658,7 @@ private fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, muted: 
                     val card = maxWidth.value / maxHeight.value
                     if (Math.abs(pic / card - 1f) <= 0.125f) ContentScale.Crop else ContentScale.Fit
                 } else ContentScale.Fit
-                b?.let { Image(it.asImageBitmap(), null, contentScale = fit, modifier = Modifier.fillMaxSize()) } ?: Spinner(Color.White)
+                b?.let { Image(it.remembered(), null, contentScale = fit, modifier = Modifier.fillMaxSize()) } ?: Spinner(Color.White)
             }
         }
     }
@@ -699,6 +700,6 @@ private fun StatusVideo(s: StatusView, paused: Boolean, started0: Boolean, muted
     LaunchedEffect(muted) { player.volume = if (muted) 0f else 1f }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         if (started) androidx.media3.ui.compose.PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
-        else still?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) } ?: Spinner(Color.White)
+        else still?.let { Image(it.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) } ?: Spinner(Color.White)
     }
 }

@@ -81,6 +81,7 @@ const B = track(await ctxB.newPage(), "omar");
 
 try {
   // ----- 1. Asha picks Hindi before there is an account -----
+  await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await A.goto(`${BASE}/welcome`);
   const first = await htmlAttrs(A);
   log(first.lang === "en-AU" && first.dir === "ltr", "with no choice made, the welcome screen is English, left to right", JSON.stringify(first));
@@ -157,6 +158,7 @@ try {
   await shot(A, "04-hindi-sign-in.png");
 
   // ----- 3. Omar picks Arabic on a phone -----
+  await B.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await B.goto(`${BASE}/welcome`);
   await pickWelcomeLanguage(B, "العربية");
   await expectHtml(B, "ar", "rtl");

@@ -29,6 +29,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
@@ -381,8 +382,11 @@ internal fun ComposerDock(
                 layout(cons.maxWidth, boxH) { if (top > 0.5f) p.place(0, y) }
             },
     ) {
+        // Kept built while shut (so it opens at once), but out of the screen reader's way and the tests': a shut panel's search
+        // field was still there to be found, at no size.
+        val showing by remember { androidx.compose.runtime.derivedStateOf { hold.value > 0.5f } }
         // The system bar's room at its foot, as a fixed amount: the keys coming up mustn't lay it out again.
-        Column(Modifier.fillMaxSize().background(c.surface).padding(bottom = if (searching) 0.dp else with(density) { nav.toDp() })) {
+        Column(Modifier.fillMaxSize().then(if (showing || searching) Modifier else Modifier.clearAndSetSemantics { }).background(c.surface).padding(bottom = if (searching) 0.dp else with(density) { nav.toDp() })) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 val emojiOn = shown == "emoji"

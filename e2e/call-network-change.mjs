@@ -19,6 +19,7 @@ const rules = [];
 const block = (port) => { for (const r of [`INPUT -p udp --dport ${port} -j DROP`, `OUTPUT -p udp --sport ${port} -j DROP`, `INPUT -p udp --sport ${port} -j DROP`, `OUTPUT -p udp --dport ${port} -j DROP`]) { execSync(`iptables -I ${r}`); rules.push(r); } };
 const unblock = () => { for (const r of rules.splice(0)) try { execSync(`iptables -D ${r}`); } catch {} };
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);

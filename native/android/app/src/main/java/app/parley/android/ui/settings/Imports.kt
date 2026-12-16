@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.remembered
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -866,7 +867,7 @@ private fun ImportedMedia(m: JSONObject) {
                     val bmp by produceState<android.graphics.Bitmap?>(null, key) { value = withContext(Dispatchers.IO) { if (video) frameOf(file) else decodeSampled(file, 720) } }
                     val ratio = bmp?.let { (it.width.toFloat() / it.height).coerceIn(0.6f, 1.8f) } ?: 1.4f
                     Box(Modifier.width(260.dp).aspectRatio(ratio).clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.06f)).press(scaleTo = 0.98f, onClick = openIt).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
-                        bmp?.let { Image(it.asImageBitmap(), name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                        bmp?.let { Image(it.remembered(), name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                         if (video) Box(Modifier.size(48.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) { Icon(Lucide.play, Color.White, Modifier.offset(x = 1.dp), size = 22.dp, filled = true) }
                     }
                 }

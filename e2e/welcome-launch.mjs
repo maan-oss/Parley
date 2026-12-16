@@ -23,6 +23,7 @@ const log = (ok, label, extra = "") => {
 const phone = () => `9${String(Math.floor(Math.random() * 1e9)).padStart(9, "0")}`;
 
 async function createAccount(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   const next = () => page.locator("form button[type=submit]").click();
@@ -79,6 +80,7 @@ try {
   // ----- The same screen on a wide screen: intro on the left, the form on the right -----
   const deskCtx = await browser.newContext({ viewport: { width: 1280, height: 820 }, locale: "en-US" });
   const desk = await deskCtx.newPage();
+  await desk.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await desk.goto(`${BASE}/welcome`);
   await desk.getByRole("heading", { level: 1, name: "Parley", exact: true }).waitFor({ timeout: T });
   // The title is in the page under the launch cover; measure and capture only once the cover has gone.
@@ -97,6 +99,7 @@ try {
   // ----- An Indian number: sign-up asks for it -----
   const inCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-IN" });
   const ip = await inCtx.newPage();
+  await ip.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await ip.goto(`${BASE}/welcome`);
   await ip.getByRole("button", { name: "Create account", exact: true }).click();
   await ip.getByLabel("Your name", { exact: true }).fill("India Test");
@@ -129,6 +132,7 @@ try {
 
   const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-IN" });
   const fp = await fresh.newPage();
+  await fp.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await fp.goto(`${BASE}/welcome`);
   await fp.getByLabel("Username", { exact: true }).fill(indianHandle);
   await fp.getByLabel("Password", { exact: true }).fill(who.pw);
@@ -143,6 +147,7 @@ try {
   // The app's own sign-in is not refused for the same account.
   const appCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: APP_UA, locale: "en-IN" });
   const ap = await appCtx.newPage();
+  await ap.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await ap.goto(`${BASE}/welcome`);
   await ap.getByLabel("Username", { exact: true }).fill(indianHandle);
   await ap.getByLabel("Password", { exact: true }).fill(who.pw);
@@ -158,6 +163,7 @@ try {
   await plainCtx.close();
   const plainBack = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-US" });
   const pbp = await plainBack.newPage();
+  await pbp.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await pbp.goto(`${BASE}/welcome`);
   await pbp.getByLabel("Username", { exact: true }).fill(plain.handle);
   await pbp.getByLabel("Password", { exact: true }).fill(plain.pw);

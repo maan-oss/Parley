@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.remembered
 import androidx.compose.ui.unit.sp
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
@@ -329,7 +330,7 @@ private fun PostCard(p: JSONObject, nav: Navigator) {
                 var bmp by remember(media) { mutableStateOf<Bitmap?>(repo.cachedPicture("/media/$media")) }
                 LaunchedEffect(media) { if (bmp == null) bmp = repo.picture("/media/$media") }
                 Box(Modifier.fillMaxWidth().heightIn(min = 160.dp).padding(3.dp).clip(RoundedCornerShape(15.dp)).background(c.muted), contentAlignment = Alignment.Center) {
-                    bmp?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxWidth()) } ?: Icon(Lucide.image, c.mutedForeground, size = 26.dp)
+                    bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.FillWidth, modifier = Modifier.fillMaxWidth()) } ?: Icon(Lucide.image, c.mutedForeground, size = 26.dp)
                 }
             }
             val body = p.optString("body")

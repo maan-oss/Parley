@@ -43,12 +43,17 @@ import app.parley.android.ui.theme.P
 fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
     val repo = ParleyApp.instance.repo
     val version by remember(chatId) { repo.version(chatId) }.collectAsStateWithLifecycle(0L)
-    val m = app.parley.android.ui.rememberRead(version, messageId) { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == messageId } }
+    // Looked for off the main thread (up to 2,000 messages back is a real read of the store): "no longer here" only once looked.
+    val found by androidx.compose.runtime.produceState<Pair<Boolean, uniffi.parley_core.MessageRow?>>(false to null, version, messageId) {
+        value = true to kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == messageId } }.getOrNull() }
+    }
+    val m = found.second
     val chats by repo.chats.collectAsStateWithLifecycle()
     val chat = chats.firstOrNull { it.id == chatId }
     val partner = if (chat?.kind == "direct") chat.name else null
     SettingsPage(nav, "Message info") {
         if (m == null) {
+            if (!found.first) return@SettingsPage
             Txt("This message is no longer here.", P.type.callout, color = P.colors.mutedForeground, modifier = Modifier.padding(24.dp))
             return@SettingsPage
         }

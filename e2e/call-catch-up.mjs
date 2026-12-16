@@ -18,6 +18,7 @@ const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ARGS });
 const log = (ok, label, extra = "") => { if (!ok) process.exitCode = 1; console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`); };
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);

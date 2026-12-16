@@ -36,6 +36,7 @@ const settle = () => page.waitForTimeout(700);
 const switchNamed = (name) => page.getByRole("switch", { name, exact: true });
 
 async function signUp(who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);

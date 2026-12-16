@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -289,7 +290,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 .then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 0.99f) { pictureMenu("banner") } else Modifier)) {
                 if (banner.isNotEmpty()) {
                     val bmp by produceState<Bitmap?>(repo.cachedPicture(banner), banner) { if (value == null) value = repo.picture(banner, maxSide = 1500) }
-                    bmp?.let { Image(it.asImageBitmap(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
+                    bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
                 }
                 Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.12f))))
                 if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).padding(12.dp).size(36.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f) }
@@ -363,7 +364,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                                 strip.getOrNull(i)?.let { src ->
                                     val bmp by produceState<Bitmap?>(repo.cachedPicture(src), src) { if (value == null) value = repo.picture(src, maxSide = 240) }
                                     Box(Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)).background(c.foreground.copy(alpha = 0.06f)).press(scaleTo = 0.96f) { nav.push(Route.SharedMedia(chat.id)) }) {
-                                        bmp?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                                        bmp?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                                     }
                                 }
                             }
@@ -677,7 +678,7 @@ object ShareContact {
                     if (user.banner.isNotEmpty()) {
                         val repo = ParleyApp.instance.repo
                         val bmp by produceState<Bitmap?>(repo.cachedPicture(user.banner), user.banner) { if (value == null) value = repo.picture(user.banner, maxSide = 1200) }
-                        bmp?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                        bmp?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                     }
                 }
                 Column(Modifier.fillMaxWidth().layout { m, k -> val p = m.measure(k); val up = 40.dp.roundToPx(); layout(p.width, p.height - up) { p.place(0, -up) } }.padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {

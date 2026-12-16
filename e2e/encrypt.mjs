@@ -60,6 +60,7 @@ for (const [n, p] of [["A", A], ["B", B], ["C", C]]) {
 }
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -112,6 +113,7 @@ async function signIn(page, who) {
   // Each attempt starts from a full load of the page, and a second try covers that.
   for (let attempt = 1; ; attempt++) {
     try {
+      await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
       await page.goto(`${BASE}/welcome`);
       await page.getByLabel("Username", { exact: true }).fill(who.handle);
       await page.getByLabel("Password", { exact: true }).fill(who.pw);

@@ -37,6 +37,7 @@ const { authenticatorId } = await cdp.send("WebAuthn.addVirtualAuthenticator", {
 const storedKeys = async () => (await cdp.send("WebAuthn.getCredentials", { authenticatorId })).credentials.length;
 
 async function signUp(p, who) {
+  await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
   await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -71,6 +72,7 @@ try {
 
   // Sign out (the session ends; the browser keeps the passkey), then sign in with it.
   await context.clearCookies();
+  await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await A.goto(`${BASE}/welcome`);
   await passkeyButton().waitFor({ timeout: T });
   await passkeyButton().click();
@@ -92,6 +94,7 @@ try {
     () => log(false, "removing the passkey takes it off the list"),
   );
   await context.clearCookies();
+  await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await A.goto(`${BASE}/welcome`);
   await passkeyButton().waitFor({ timeout: T });
   await passkeyButton().click();

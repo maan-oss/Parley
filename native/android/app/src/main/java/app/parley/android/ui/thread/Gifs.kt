@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import android.graphics.ImageDecoder
 import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.Drawable
@@ -73,7 +74,7 @@ fun AnimatedFile(key: String, modifier: Modifier = Modifier, load: suspend (Stri
     }
     val d = drawable
     if (d is android.graphics.drawable.BitmapDrawable) {
-        androidx.compose.foundation.Image(d.bitmap.asImageBitmap(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier)
+        androidx.compose.foundation.Image(d.bitmap.remembered(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier)
     } else if (d != null) {
         AndroidView(
             factory = { ImageView(it).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },

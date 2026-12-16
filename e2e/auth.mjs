@@ -34,6 +34,7 @@ async function newPage() {
 
 try {
   const page = await newPage();
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
@@ -183,6 +184,7 @@ try {
   // 7. Sign-in: Forgot your password? sits under the password; the other ways in (a code from another device) are round
   // buttons beside Sign in, named for what they do.
   const fresh = await newPage();
+  await fresh.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await fresh.goto(`${BASE}/welcome`);
   const ways = await fresh.evaluate(() => {
     const forgot = [...document.querySelectorAll("main button")].find((b) => /forgot/i.test(b.textContent ?? ""));

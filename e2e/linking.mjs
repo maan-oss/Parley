@@ -46,6 +46,7 @@ const errors = [];
 for (const [n, p] of [["A", A], ["E", E]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -73,6 +74,7 @@ async function showCode() {
 }
 
 async function openLinkScreen(page) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Link with a code", exact: true }).click();
   await page.getByRole("heading", { name: "Link with a code" }).waitFor({ timeout: T });

@@ -71,6 +71,7 @@ async function nextTotpStep() {
 }
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -91,6 +92,7 @@ async function signUp(page, who) {
 }
 
 async function signIn(page, who, password, totpSecret) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.getByLabel("Password", { exact: true }).fill(password);
@@ -343,6 +345,7 @@ try {
   await E.addLocatorHandler(E.getByRole("dialog", { name: "Share earlier messages with this device?" }), async () => {
     await E.getByRole("button", { name: "Not now", exact: true }).click();
   });
+  await E.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await E.goto(`${BASE}/welcome`);
   await E.getByRole("button", { name: "Forgot your password?" }).click();
   await E.getByLabel("Username", { exact: true }).fill(ADA.handle);

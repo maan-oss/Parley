@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.remembered
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
@@ -339,7 +340,7 @@ fun ProfileCard() {
             val banner = me?.banner ?: ""
             var bmp by remember(banner) { mutableStateOf<Bitmap?>(if (banner.isNotEmpty()) repo.cachedPicture(banner) else null) }
             LaunchedEffect(banner) { if (banner.isNotEmpty() && bmp == null) bmp = repo.picture(banner, maxSide = 1500) }
-            bmp?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
+            bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
             Box(Modifier.align(Alignment.BottomEnd).padding(12.dp).size(36.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { menu("banner") }, contentAlignment = Alignment.Center) {
                 if (busy == "banner") Spinner(c.metalText, 15.dp) else Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
             }

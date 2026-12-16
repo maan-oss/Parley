@@ -119,6 +119,7 @@ async function pickLanguage(page, name) {
 }
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await tap(page.getByRole("button", { name: "Create account", exact: true }));
   // One question a screen; each screen's button goes on to the next, and the last (the optional phone number) makes the account.

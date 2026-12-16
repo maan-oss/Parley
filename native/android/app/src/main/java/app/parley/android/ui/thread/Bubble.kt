@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.semantics.contentDescription
@@ -557,7 +558,7 @@ fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb
             }
             if (thumb != null) {
                 Spacer(Modifier.width(10.dp))
-                Image(thumb.asImageBitmap(), null, Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
+                Image(thumb.remembered(), null, Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
             }
         }
     }
@@ -655,13 +656,13 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         if (thumb != null && shown < 1f) {
-            Image(thumb.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().blur(14.dp))
+            Image(thumb.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().blur(14.dp))
         } else if (bmp == null) {
             Icon(if (m.kind == "video") Lucide.video else Lucide.image, P.colors.mutedForeground, size = 28.dp, stroke = 1.6f)
         }
         val b = bmp
         if (b != null) {
-            Image(b.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = shown })
+            Image(b.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = shown })
         }
         val sending = m.mine && m.ticks == "sending"
         if (sending) UploadRing(m.id)
@@ -1035,7 +1036,7 @@ internal fun StatusQuoteThumb(quote: org.json.JSONObject, modifier: Modifier) {
             kind == "text" -> Txt(quote.optString("text"), P.type.caption.copy(fontSize = 7.5.sp, lineHeight = 8.6.sp), color = ink, weight = FontWeight.Bold, maxLines = 4, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 4.dp))
             thumb.startsWith("data:image") -> {
                 val bmp = remember(thumb) { runCatching { val b = android.util.Base64.decode(thumb.substringAfter(","), android.util.Base64.DEFAULT); android.graphics.BitmapFactory.decodeByteArray(b, 0, b.size) }.getOrNull() }
-                bmp?.let { androidx.compose.foundation.Image(it.asImageBitmap(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.matchParentSize()) }
+                bmp?.let { androidx.compose.foundation.Image(it.remembered(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.matchParentSize()) }
                 if (kind == "video") Icon(Lucide.play, Color.White, size = 14.dp, stroke = 2f, filled = true)
             }
             else -> Icon(when (kind) { "video" -> Lucide.video; "photo" -> Lucide.camera; else -> Lucide.mic }, ink, size = 16.dp, stroke = 2f)

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.remembered
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
@@ -271,7 +272,7 @@ internal fun ItemPicture(src: String?, modifier: Modifier, iconSize: Dp = 26.dp)
     val bmp by produceState<Bitmap?>(src?.let { repo.cachedPicture(it) }, src) { if (!src.isNullOrEmpty() && value == null) value = repo.picture(src, 900) }
     Box(modifier.background(c.foreground.copy(alpha = 0.05f)), contentAlignment = Alignment.Center) {
         val b = bmp
-        if (b != null) Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        if (b != null) Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else Icon(Lucide.shoppingBag, c.mutedForeground, size = iconSize, stroke = 1.6f)
     }
 }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -249,7 +250,7 @@ object Wallpapers {
                 }
                 Crossfade(bmp, modifier.fillMaxSize(), animationSpec = tween(360), label = "wall") { b ->
                     if (b != null) Box(Modifier.fillMaxSize()) {
-                        Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = if (id.startsWith("plus-") || id in DRAWN) Alignment.TopCenter else Alignment.Center)
+                        Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = if (id.startsWith("plus-") || id in DRAWN) Alignment.TopCenter else Alignment.Center)
                         // A photo of the person's own takes a light veil of the page (24%), and every picture the night's dimming.
                         if (photo != null) Box(Modifier.fillMaxSize().background(c.background.copy(alpha = 0.24f)))
                         if (dark && !(id.startsWith("plus-") || id in DRAWN)) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)))
@@ -492,14 +493,14 @@ object Wallpapers {
         val colour = WallData.COLOURS[id]
         if (colour != null) { Box(Modifier.matchParentSize().background(Color(if (dark) colour.second else colour.first))); return }
         val bmp by produceState<Bitmap?>(null, id, dark) { value = tileBitmap(id, dark) }
-        bmp?.let { Image(it.asImageBitmap(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
+        bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
     }
 
     @Composable
     private fun BoxScope.PhotoFill(id: String) {
         val media = PHOTO.matchEntire(id)?.groupValues?.get(1) ?: return
         val bmp by produceState<Bitmap?>(null, id) { value = ParleyApp.instance.repo.picture("/media/$media", maxSide = 480) }
-        bmp?.let { Image(it.asImageBitmap(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
+        bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
     }
 
     /** BubbleColourTile: a sent bubble's colour as a circle up to 44; the chosen one ringed, with a little of the sheet between. */

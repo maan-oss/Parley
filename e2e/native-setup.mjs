@@ -4,6 +4,7 @@ export const BASE = process.env.PROBE_URL ?? "http://localhost:3100";
 export const DB = "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e";
 const T = 30000;
 export async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.waitForTimeout(1200);
   for (let i = 0; i < 5; i++) { if (!(await page.locator("[data-launch]").count())) break; await page.getByRole("button", { name: "Create account", exact: true }).click({ force: true }).catch(() => {}); await page.waitForTimeout(900); }

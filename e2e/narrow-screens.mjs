@@ -22,6 +22,7 @@ const log = (ok, label, extra = "") => {
 };
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -100,6 +101,7 @@ try {
   const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: UA });
   const P = await pctx.newPage();
   P.on("pageerror", (e) => errors.push(e.message));
+  await P.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await P.goto(`${BASE}/welcome`);
   await P.getByLabel("Username", { exact: true }).fill(ADA.handle);
   await P.getByLabel("Password", { exact: true }).fill(ADA.pw);

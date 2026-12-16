@@ -108,6 +108,7 @@ for (const [n, ctx] of [["A", annCtx], ["B", benCtx]]) {
 const downloads = (n, id) => fetched[n].filter((f) => f.id === id && f.range !== "bytes=0-0").length;
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);

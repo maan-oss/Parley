@@ -35,6 +35,7 @@ const check = (label, promise) => promise.then(() => log(true, label), (e) => lo
 const shot = (page, name) => page.waitForTimeout(450).then(() => page.screenshot({ path: path.join(OUT, name) }));
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);

@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.animateFloat
@@ -81,7 +82,7 @@ fun songArtOf(art: String?): Bitmap? {
 fun SongCover(title: String?, art: Bitmap?, size: Dp, radius: Dp) {
     val hue = title?.let { songHue(it) } ?: 30f
     Box(Modifier.size(size).clip(RoundedCornerShape(radius)).border(1.dp, Color.Black.copy(alpha = 0.06f), RoundedCornerShape(radius))) {
-        if (art != null) Image(art.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        if (art != null) Image(art.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         else Canvas(Modifier.fillMaxSize()) {
             drawRect(Brush.linearGradient(listOf(Color.hsl(hue, 0.82f, 0.66f), Color.hsl((hue + 48f) % 360f, 0.70f, 0.44f)), start = Offset(0f, 0f), end = Offset(this.size.width, this.size.height)))
             val d = this.size.width * 0.77f

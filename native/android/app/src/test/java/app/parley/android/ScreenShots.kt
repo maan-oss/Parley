@@ -1438,15 +1438,16 @@ class ScreenShots {
         compose.waitUntil(20_000) { runBlocking { repo.refresh() }; repo.engine.chats().any { it.locked } && compose.onAllNodesWithText("Choose a PIN").fetchSemanticsNodes().isEmpty() }
         compose.waitForIdle()
         // A chat just locked closes itself; back out of anything still open to the chat list.
-        repeat(2) {
-            if (compose.onAllNodesWithText("Locked chats").fetchSemanticsNodes().isEmpty() && compose.onAllNodesWithContentDescription("Back").fetchSemanticsNodes().isNotEmpty()) {
-                compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+        // The thread's back key reads "Back to chats", as the website's does.
+        repeat(3) {
+            if (compose.onAllNodesWithContentDescription("Back", substring = true).fetchSemanticsNodes().isNotEmpty()) {
+                compose.onAllNodesWithContentDescription("Back", substring = true).onLast().performClick()
                 compose.waitForIdle()
             }
         }
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Locked chats").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("Locked chats").fetchSemanticsNodes().isNotEmpty() }
         shot("40-locked-row")
-        compose.onNodeWithText("Locked chats").performClick()
+        compose.onNodeWithContentDescription("Locked chats").performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         // Just locked, they stay open for this visit; otherwise the PIN first.
         if (compose.onAllNodesWithContentDescription("2").fetchSemanticsNodes().isNotEmpty()) {
@@ -1532,7 +1533,7 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onNodeWithText("Iris Lane").performTouchInput { longClick() }
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        compose.onAllNodesWithText("Pin").onLast().performClick()
+        compose.onAllNodesWithText("Pin chat").onLast().performClick()
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("122-pin-limit")
     }
@@ -1922,6 +1923,7 @@ class ScreenShots {
         compose.waitForIdle()
         shot("62-mention-picker")
         compose.onAllNodesWithText("Ravi Kumar", substring = true).onLast().performClick()
+        compose.waitForIdle()
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("bring the map")
         compose.waitForIdle()
         compose.onNodeWithContentDescription("Send").performClick()

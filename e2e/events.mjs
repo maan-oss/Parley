@@ -32,6 +32,7 @@ const B = await (await browser.newContext({ viewport: { width: 1280, height: 820
 B.on("pageerror", (e) => errors.push(`B: ${e.message}`));
 
 async function signUp(p, who) {
+  await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
   await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);

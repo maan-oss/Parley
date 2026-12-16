@@ -46,6 +46,7 @@ async function createAccount(page, who) {
 }
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await createAccount(page, who);
   await page.waitForURL("**/chats", { timeout: T });

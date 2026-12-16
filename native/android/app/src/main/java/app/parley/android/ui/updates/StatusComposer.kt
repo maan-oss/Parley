@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.compose.animation.animateColorAsState
@@ -138,7 +139,7 @@ fun VideoStatusComposer(nav: Navigator, uri: Uri) {
     }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         val still = info?.poster
-        if (still != null) Image(still.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+        if (still != null) Image(still.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
         else if (failed == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         failed?.let { Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) { Txt(it, P.type.callout, color = Color.White, align = androidx.compose.ui.text.style.TextAlign.Center) } }
         info?.let { v ->

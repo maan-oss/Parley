@@ -27,6 +27,7 @@ const guest = await (await browser.newContext({ viewport: { width: 1280, height:
 for (const p of [owner, guest]) p.on("pageerror", (e) => errors.push(e.message));
 
 async function signUp(p, who) {
+  await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
   await p.getByRole("button", { name: "Create account", exact: true }).click();
   await p.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -54,6 +55,7 @@ async function attemptCount() {
 // One sign-in try from a browser that isn't signed in. Resolves once the page shows the answer. The answer is shown only
 // after the server has decided the try, and the try is counted before it is decided, so the count can be read then.
 async function tryPassword(password) {
+  await guest.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await guest.goto(`${BASE}/welcome`);
   await guest.getByLabel("Username", { exact: true }).fill(WHO.handle);
   await guest.getByLabel("Password", { exact: true }).fill(password);

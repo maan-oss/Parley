@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import app.parley.android.ui.remembered
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.layout.findRootCoordinates
@@ -185,7 +186,7 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
     Box(modifier.size(size).clip(shape)) {
         if (waiting) {
             Box(Modifier.size(size).background(if (P.colors.dark) Color(0x1AF3EFE6) else Color(0x171F1D1A)))
-            bmp?.let { b -> Image(b.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { alpha = reveal.value }) }
+            bmp?.let { b -> Image(b.remembered(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { alpha = reveal.value }) }
         } else {
             val (a, b) = hueColors(hue)
             Box(Modifier.size(size).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {

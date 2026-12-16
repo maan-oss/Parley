@@ -70,6 +70,7 @@ async function waitRegistered(page, who) {
 try {
   // Ben, on his first device, with a note in his own chat.
   await check("Ben signs up on the first device", (async () => {
+    await B.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await B.goto(`${BASE}/welcome`);
     await B.getByRole("button", { name: "Create account", exact: true }).click();
     await B.getByLabel("Your name", { exact: true }).fill(BEN.name);
@@ -96,6 +97,7 @@ try {
   await waitRegistered(B, "Ben's first device");
 
   // The phone signs in and asks for the earlier messages. The first device is asked.
+  await C.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await C.goto(`${BASE}/welcome`);
   await C.getByLabel("Username", { exact: true }).fill(BEN.handle);
   await C.getByLabel("Password", { exact: true }).fill(BEN.pw);

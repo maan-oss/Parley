@@ -62,6 +62,7 @@ for (const [p, who] of [[A, "Ada"], [B, "Ben"]]) p.on("pageerror", (e) => errors
 Object.assign(pages, { ada: A, ben: B });
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);

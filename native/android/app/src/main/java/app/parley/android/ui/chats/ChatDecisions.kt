@@ -209,7 +209,10 @@ object ExportChat {
         var text by remember { mutableStateOf(true) }
         var events by remember { mutableStateOf(true) }
         var media by remember { mutableStateOf(true) }
-        val all = remember(chat.id) { runCatching { repo.engine.messages(chat.id, null, 5000L) }.getOrDefault(emptyList()) }
+        // Up to 5,000 messages, read off the main thread: read as the drawer opened, it held the app still.
+        val all by androidx.compose.runtime.produceState(emptyList<uniffi.parley_core.MessageRow>(), chat.id) {
+            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.messages(chat.id, null, 5000L) }.getOrDefault(emptyList()) }
+        }
         val picked = all.filter { m -> m.kind != "pin" && when (m.kind) { "text" -> text; "system" -> events; else -> media } }
         val lines = picked.map { m ->
             val who = if (m.mine) (repo.me.value?.name ?: "") else m.senderName.ifEmpty { t("common.unknown") }

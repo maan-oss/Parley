@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.remembered
 import androidx.compose.foundation.border
 import app.parley.android.data.code
 import androidx.compose.runtime.DisposableEffect
@@ -236,7 +237,7 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) { detectTapGestures { } }) {
         val f = file
         when {
-            bmp != null -> Image(bmp!!.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            bmp != null -> Image(bmp!!.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
             f != null -> OncePlayer(f)
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }

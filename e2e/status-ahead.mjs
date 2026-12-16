@@ -85,6 +85,7 @@ const errors = [];
 for (const [n, p] of [["A", A], ["B", B], ["C", C]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 
 async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -101,6 +102,7 @@ async function signUp(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 async function signIn(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   // A browser that has never opened Parley shows the opening film first, which ends on Sign in.
   const film = page.locator("[data-launch]").getByRole("button", { name: "Sign in", exact: true });
