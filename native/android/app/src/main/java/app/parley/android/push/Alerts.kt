@@ -104,19 +104,30 @@ object Alerts {
 /** An incoming call while Parley is closed: the phone's own call screen (full screen when locked), ringing, with Accept and
  * Decline. Accept opens Parley, which hears the ring again as it connects and answers it; Decline answers no from here. */
 object Ring {
-    private const val CHANNEL = "calls-ring-1"
-
-    fun show(context: Context, fields: JSONObject) {
-        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
-        val nm = context.getSystemService(NotificationManager::class.java)
-        if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, "Incoming calls", NotificationManager.IMPORTANCE_HIGH).apply {
+    // One channel per ringtone, as a channel's sound is fixed once made: the one in use is made when needed and the others go.
+    // A sound of one's own can't be a channel's sound, so it rings here with Parley's own.
+    private fun channel(context: Context, nm: NotificationManager): String {
+        val ring = runCatching { app.parley.android.calls.Rings.chosen() }.getOrDefault("classic").takeIf { it in app.parley.android.calls.Rings.NAMES } ?: "classic"
+        // Its sound's resource number in the name too: a new build can number it differently, and the channel then follows.
+        val id = "calls-ring-2-$ring-${app.parley.android.calls.Rings.rawId(ring)}"
+        if (Build.VERSION.SDK_INT < 26) return id
+        if (nm.getNotificationChannel(id) == null) {
+            val sound = android.net.Uri.parse("android.resource://${context.packageName}/${app.parley.android.calls.Rings.rawId(ring)}")
+            nm.createNotificationChannel(NotificationChannel(id, "Incoming calls", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "Calls while Parley is closed"
-                setSound(android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_RINGTONE), android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_RINGTONE).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+                setSound(sound, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_RINGTONE).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
                 enableVibration(true)
                 vibrationPattern = longArrayOf(0, 700, 900, 700, 900)
             })
         }
+        nm.notificationChannels.filter { it.id.startsWith("calls-ring-") && it.id != id }.forEach { nm.deleteNotificationChannel(it.id) }
+        return id
+    }
+
+    fun show(context: Context, fields: JSONObject) {
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        val nm = context.getSystemService(NotificationManager::class.java)
+        val CHANNEL = channel(context, nm)
         val tag = fields.optString("tag", "call")
         // A group's call (tag "group-call-<chat>"): Join opens the app, which joins it once it hears it is live.
         val groupChat = if (tag.startsWith("group-call-")) tag.removePrefix("group-call-") else null
@@ -158,6 +169,8 @@ object Ring {
             .setFullScreenIntent(open(false, tag.hashCode() + 3), true)
             .setStyle(NotificationCompat.CallStyle.forIncomingCall(person, decline, open(true, tag.hashCode() + 1)).setIsVideo(video))
             .build()
+        // The ringtone is one short phrase: it comes round again until the call is answered, declined or over.
+        n.flags = n.flags or android.app.Notification.FLAG_INSISTENT
         NotificationManagerCompat.from(context).notify(tag, 1, n)
     }
 }

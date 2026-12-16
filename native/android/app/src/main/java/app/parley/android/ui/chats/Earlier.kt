@@ -37,7 +37,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
@@ -154,7 +154,7 @@ object Earlier {
             ) {
                 val shown = state ?: "arrived"
                 Row(
-                    Modifier.widthIn(max = 420.dp).fillMaxWidth().dropShadow(RoundedCornerShape(22.dp), Shadow(24.dp, Color.Black.copy(alpha = 0.18f), offset = DpOffset(0.dp, 10.dp)))
+                    Modifier.widthIn(max = 420.dp).fillMaxWidth().softShadow(RoundedCornerShape(22.dp), Shadow(24.dp, Color.Black.copy(alpha = 0.18f), offset = DpOffset(0.dp, 10.dp)))
                         .glass(c, RoundedCornerShape(22.dp)).padding(start = 10.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -238,7 +238,7 @@ object Earlier {
                 Box(
                     Modifier.offset(70.dp + 96.dp * p, 52.dp - 22.dp * arc)
                         .graphicsLayer { this.alpha = alpha; scaleX = 0.82f + 0.18f * arc; scaleY = 0.82f + 0.18f * arc }
-                        .dropShadow(RoundedCornerShape(7.dp, 7.dp, 7.dp, 3.dp), Shadow(6.dp, Color.Black.copy(alpha = 0.12f), offset = DpOffset(0.dp, 2.dp)))
+                        .softShadow(RoundedCornerShape(7.dp, 7.dp, 7.dp, 3.dp), Shadow(6.dp, Color.Black.copy(alpha = 0.12f), offset = DpOffset(0.dp, 2.dp)))
                         .size(19.dp, 13.dp).clip(RoundedCornerShape(7.dp, 7.dp, 7.dp, 3.dp)).background(c.bubbleOut),
                 )
             }

@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import app.parley.android.data.t
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.layout.heightIn
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -110,7 +110,7 @@ fun Toggle(on: Boolean, modifier: Modifier = Modifier) {
     Box(modifier.size(width = 51.dp, height = 31.dp).clip(CircleShape).background(track).padding(2.dp)) {
         Box(
             Modifier.offset(x = x).size(27.dp)
-                .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(CircleShape).background(if (c.dark && on) c.metalText else androidx.compose.ui.graphics.Color.White),
         )
     }
@@ -590,15 +590,24 @@ fun NotificationsScreen(nav: Navigator) {
             }
         }
         Group {
-            val rings = listOf("classic", "marimba", "harbour", "orbit", "pebbles", "lantern", "parade", "kite", "carnival", "murmur", "clockwork")
-            val ring = s.optString("ringtone", "classic").takeIf { it in rings } ?: "classic"
-            SettingRow(Lucide.phoneIncoming, t("settings.ringtone.title"), value = t("settings.ringtone.$ring"), last = true) {
-                app.parley.android.ui.components.Sheets.show(t("settings.ringtone.title")) { close ->
-                    // Plus's ringtones are Plus's: the others show, chosen only with it.
-                    val plus = runCatching { JSONObject(repo.engine.single("plus")).optBoolean("active") }.getOrDefault(false)
-                    RingtoneWall(ring, plus, onLocked = { close(); PlusDrawers.open("ringtones") }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
-                }
-            }
+            val ring = s.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
+            val ownSounds by OwnSounds.list.collectAsStateWithLifecycle()
+            LaunchedEffect(Unit) { OwnSounds.refresh() }
+            val ringName = if (app.parley.android.calls.Rings.isSound(ring)) ownSounds.firstOrNull { "sound:${it.id}" == ring }?.name?.ifBlank { null } ?: t("settings.ringtone.yourSound") else t("settings.ringtone.$ring")
+            SettingRow(Lucide.phoneIncoming, t("settings.ringtone.title"), value = ringName, last = true) { RingtoneSheet.open(repo) }
+        }
+    }
+}
+
+/** Settings → Notifications → Ringtone: the wall in a drawer, shown again when a ringtone of one's own has been made. */
+object RingtoneSheet {
+    fun open(repo: app.parley.android.data.Repo) {
+        app.parley.android.ui.components.Sheets.show(t("settings.ringtone.title")) { close ->
+            val settings by repo.settings.collectAsStateWithLifecycle()
+            val ring = settings.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
+            // Plus's ringtones are Plus's: the others show, chosen only with it.
+            val plus = remember { runCatching { JSONObject(repo.engine.single("plus")).optBoolean("active") }.getOrDefault(false) }
+            RingtoneWall(ring, plus, onLocked = { close(); PlusDrawers.open("ringtones") }, reopen = { open(repo) }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
         }
     }
 }

@@ -2,7 +2,6 @@ package app.parley.android.calls
 
 import android.content.Context
 import android.media.AudioManager
-import android.media.RingtoneManager
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -93,7 +92,6 @@ object GroupCalls {
     private var capturer: CameraVideoCapturer? = null
     private var textures: SurfaceTextureHelper? = null
     private var ringJob: Job? = null
-    private var ringtone: android.media.Ringtone? = null
     /** A group call taken from the ring while Parley was closed: joined as soon as its call shows as live. */
     private var joinOnLive: String? = null
 
@@ -486,14 +484,13 @@ object GroupCalls {
     }
 
     private fun ring() {
-        try { ringtone = RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE))?.also { it.play() } } catch (e: Exception) {}
+        Rings.startRing(Rings.chosen())
         val vib = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(VibratorManager::class.java)?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
         vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 700, 900), 0))
     }
 
     private fun stopRinging() {
-        try { ringtone?.stop() } catch (e: Exception) {}
-        ringtone = null
+        Rings.stopRing()
         ringJob?.cancel()
         val vib = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(VibratorManager::class.java)?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
         vib?.cancel()

@@ -45,7 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -98,7 +98,9 @@ object PlusDrawers {
             "colours" -> Sheets.show(t("settings.section.plusColour")) { _ -> ColoursBody() }
             "ringtones" -> Sheets.show(t("settings.ringtone.title")) { close -> RingtonesBody(close) }
             "lists" -> Sheets.show(null) { close -> FoldersBody(close) }
-            "looks", "wallpapers" -> Sheets.show(t("settings.plus.row.looks")) { _ -> LooksBody() }
+            "looks" -> Sheets.show(t("settings.plus.row.looks")) { _ -> LooksBody() }
+            // "Use premium chat themes": the chat themes themselves, for every chat.
+            "wallpapers" -> app.parley.android.ui.thread.Wallpapers.open()
             "bubbles" -> Sheets.show(t("settings.plus.row.bubbles")) { _ -> BubblesBody() }
             "portrait" -> Sheets.show(t("settings.plus.chatStyle")) { _ -> HeaderBody() }
             else -> return false
@@ -121,7 +123,7 @@ object PlusDrawers {
             BoxWithConstraints(Modifier.fillMaxWidth().glass(c, CircleShape).padding(4.dp)) {
                 val w = (maxWidth - 8.dp) / 3
                 val x by animateDpAsState((w + 4.dp) * SETS.indexOfFirst { it.first == at }, spring(dampingRatio = 0.8f, stiffness = 500f), label = "chip")
-                Box(Modifier.offset(x = x).width(w).height(40.dp).dropShadow(CircleShape, Shadow(radius = 8.dp, spread = (-3).dp, color = Color.Black.copy(alpha = 0.3f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(c.surface))
+                Box(Modifier.offset(x = x).width(w).height(40.dp).softShadow(CircleShape, Shadow(radius = 8.dp, spread = (-3).dp, color = Color.Black.copy(alpha = 0.3f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(c.surface))
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     SETS.forEach { (id, title) ->
                         Row(Modifier.width(w).height(40.dp).clip(CircleShape).press(scaleTo = 0.96f) { at = id }, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
@@ -233,13 +235,11 @@ object PlusDrawers {
 
     // ----- Ringtones -----
 
-    private val RINGS = listOf("classic", "marimba", "harbour", "orbit", "pebbles", "lantern", "parade", "kite", "carnival", "murmur", "clockwork")
-
     @Composable
     private fun RingtonesBody(close: () -> Unit) {
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
-        val ring = settings.optString("ringtone", "classic").takeIf { it in RINGS } ?: "classic"
-        RingtoneWall(ring, plus = true, onLocked = {}) { v -> save(JSONObject().put("ringtone", v)) }
+        val ring = settings.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
+        RingtoneWall(ring, plus = true, onLocked = {}, reopen = { open("ringtones") }) { v -> save(JSONObject().put("ringtone", v)) }
     }
 
     // ----- Lists -----
@@ -341,7 +341,7 @@ object PlusDrawers {
             val shape = RoundedCornerShape(28.dp)
             Column(
                 Modifier.fillMaxWidth().height(288.dp)
-                    .dropShadow(shape, Shadow(radius = 28.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 14.dp)))
+                    .softShadow(shape, Shadow(radius = 28.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 14.dp)))
                     .choiceRing(ring, 28.dp, outer.foreground, outer.border)
                     .clip(shape).background(c.background),
             ) {
@@ -433,7 +433,7 @@ object PlusDrawers {
             bubbleStyled(coloured, style)
         }
         // Big ones ease from style to style (the small swatches are each one style and never change).
-        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette) else palette, LocalBubbleStyle provides style) {
+        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette, style) else palette, LocalBubbleStyle provides style) {
             val c = P.colors
             Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 5.dp)) {
                 if (big) {
@@ -477,7 +477,7 @@ object PlusDrawers {
                     val shape = RoundedCornerShape(24.dp)
                     Box(
                         Modifier.fillMaxWidth().height(208.dp)
-                            .dropShadow(shape, Shadow(radius = 28.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.45f), offset = DpOffset(0.dp, 14.dp)))
+                            .softShadow(shape, Shadow(radius = 28.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.45f), offset = DpOffset(0.dp, 14.dp)))
                             .choiceRing(ring, 24.dp, c.foreground, c.border)
                             .clip(shape),
                     ) {

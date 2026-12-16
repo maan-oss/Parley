@@ -43,7 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -182,12 +182,12 @@ internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
         Box(Modifier.width(width).padding(bottom = 12.dp)) {
             // The two cards under the front one, showing a little at its foot: one stack, not loose cards.
             val under = Shadow(radius = 28.dp, spread = (-22).dp, color = Color(0x800F0C1E), offset = DpOffset(0.dp, 14.dp))
-            Box(Modifier.matchParentSize().padding(start = width * 0.09f, end = width * 0.09f, top = 24.dp).offset(y = 12.dp).dropShadow(RoundedCornerShape(30.dp), under).clip(RoundedCornerShape(30.dp)).background(androidx.compose.ui.graphics.lerp(c.surface, c.foreground, 0.07f)))
-            Box(Modifier.matchParentSize().padding(start = width * 0.045f, end = width * 0.045f, top = 12.dp).offset(y = 6.dp).dropShadow(RoundedCornerShape(32.dp), under).clip(RoundedCornerShape(32.dp)).background(androidx.compose.ui.graphics.lerp(c.surface, c.foreground, 0.04f)))
+            Box(Modifier.matchParentSize().padding(start = width * 0.09f, end = width * 0.09f, top = 24.dp).offset(y = 12.dp).softShadow(RoundedCornerShape(30.dp), under).clip(RoundedCornerShape(30.dp)).background(androidx.compose.ui.graphics.lerp(c.surface, c.foreground, 0.07f)))
+            Box(Modifier.matchParentSize().padding(start = width * 0.045f, end = width * 0.045f, top = 12.dp).offset(y = 6.dp).softShadow(RoundedCornerShape(32.dp), under).clip(RoundedCornerShape(32.dp)).background(androidx.compose.ui.graphics.lerp(c.surface, c.foreground, 0.04f)))
             HorizontalPager(
                 pager,
                 Modifier.fillMaxWidth().aspectRatio(5f / 6f)
-                    .dropShadow(RoundedCornerShape(34.dp), Shadow(radius = 50.dp, spread = (-26).dp, color = Color(0x990F0C1E), offset = DpOffset(0.dp, 26.dp)))
+                    .softShadow(RoundedCornerShape(34.dp), Shadow(radius = 50.dp, spread = (-26).dp, color = Color(0x990F0C1E), offset = DpOffset(0.dp, 26.dp)))
                     .clip(RoundedCornerShape(34.dp))
                     .pointerInput(Unit) { awaitPointerEventScope { while (true) { awaitPointerEvent(); touched = System.currentTimeMillis() } } }
                     .semantics { contentDescription = t("settings.plus.title") },
@@ -333,7 +333,7 @@ private fun ColoursCard(on: Boolean) {
         // The app's button in the middle, in the colour of the moment.
         Box(
             Modifier.offset(x = w * 0.3f, y = h * 0.45f - h * 0.075f).width(w * 0.4f).height(h * 0.15f)
-                .dropShadow(CircleShape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp)))
+                .softShadow(CircleShape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp)))
                 .clip(CircleShape).background(Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(colour, Color.White, 0.25f), colour))),
             contentAlignment = Alignment.Center,
         ) { Box(Modifier.fillMaxWidth(0.55f).fillMaxHeight(0.18f).clip(CircleShape).background(Color.White.copy(alpha = 0.8f))) }
@@ -362,7 +362,7 @@ private fun RingtonesCard() {
             Box(
                 Modifier.offset(x = maxWidth / 2 - side / 2 + side * 0.62f * k, y = maxHeight * 0.46f - side / 2 + side * 0.10f * abs(k))
                     .size(side).graphicsLayer { rotationZ = k * 9f; val s = if (k == 0) 1.12f else 0.86f; scaleX = s; scaleY = s }
-                    .dropShadow(RoundedCornerShape(side * 0.26f), Shadow(radius = 30.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = DpOffset(0.dp, 18.dp)))
+                    .softShadow(RoundedCornerShape(side * 0.26f), Shadow(radius = 30.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = DpOffset(0.dp, 18.dp)))
                     .clip(RoundedCornerShape(side * 0.26f)),
             ) { CoverTile(id, cols.first, cols.second, Modifier.fillMaxSize()) }
         }
@@ -439,63 +439,3 @@ internal val RING_COVERS = linkedMapOf(
     "clockwork" to (0xFF2F6264L to 0xFF0E2526L),
 )
 
-/**
- * ringtone-picker.tsx RingtoneSheet: the ringtones as a wall of covers, each a picture of something you can hear, its name under
- * it. Parley's own first; then Plus's, each with a lock while the account hasn't Plus (a tap on one then shows what Plus is). The
- * chosen one is ringed; a pick shows at once.
- */
-@Composable
-internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, onPick: (String) -> Unit) {
-    val c = P.colors
-    var picked by remember { mutableStateOf(current) }
-    @Composable
-    fun Cover(id: String, locked: Boolean, modifier: Modifier) {
-        val on = picked == id
-        // The ring eases in and out without passing zero: a spring that overshoots gave the cover a negative padding as it was let
-        // go, and Compose throws on that (the crash on picking a second ringtone).
-        val ring = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "ring").value.coerceIn(0f, 1f)
-        Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // The ring is drawn and the cover shrinks inside it as pictures only: nothing is laid out again while it moves (the
-            // padding that used to animate re-measured each cover, and its picture, at every frame).
-            val ink = c.foreground
-            Box(
-                Modifier.fillMaxWidth().aspectRatio(1f)
-                    .drawWithContent {
-                        drawContent()
-                        if (ring > 0f) {
-                            val w = 2.dp.toPx()
-                            drawRoundRect(ink.copy(alpha = ring), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w), cornerRadius = androidx.compose.ui.geometry.CornerRadius(24.dp.toPx() - w / 2), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
-                        }
-                    }
-                    .semantics { role = androidx.compose.ui.semantics.Role.RadioButton; stateDescription = if (on) "Selected" else "" }
-                    .press(scaleTo = 0.96f) { if (locked) onLocked() else { picked = id; onPick(id) } },
-            ) {
-            Box(Modifier.fillMaxSize().graphicsLayer { val k = 1f - 2f * 5.dp.toPx() * ring / size.width.coerceAtLeast(1f); scaleX = k; scaleY = k }.clip(RoundedCornerShape(22.dp))) {
-                val (light, deep) = RING_COVERS[id] ?: (0xFF34467EL to 0xFF141C3DL)
-                CoverTile(id, light, deep, Modifier.fillMaxSize())
-                if (locked) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) {
-                    Icon(Lucide.lock, c.mutedForeground, size = 11.dp, stroke = 2.4f)
-                }
-            }
-            }
-            Txt(t("settings.ringtone.$id"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
-        }
-    }
-    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Cover("classic", false, Modifier.weight(1f))
-            Spacer(Modifier.weight(1f))
-            Spacer(Modifier.weight(1f))
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(c.foreground), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.background, size = 19.dp, stroke = 1.9f) }
-            Txt(t("settings.plus.title"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
-        }
-        RING_COVERS.keys.filter { it != "classic" }.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { Cover(it, !plus, Modifier.weight(1f)) }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
-            }
-        }
-    }
-}

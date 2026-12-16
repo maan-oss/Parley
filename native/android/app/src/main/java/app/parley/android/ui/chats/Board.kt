@@ -46,7 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
@@ -130,7 +130,7 @@ private fun toneOf(tone: Int): Color {
 @Composable
 private fun Modifier.paper(tone: Int, radius: Int = 20): Modifier {
     val shape = RoundedCornerShape(radius.dp)
-    return this.dropShadow(shape, Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.07f), offset = DpOffset(0.dp, 7.dp)))
+    return this.softShadow(shape, Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.07f), offset = DpOffset(0.dp, 7.dp)))
         .clip(shape).background(toneOf(tone)).border(1.dp, P.colors.foreground.copy(alpha = 0.07f), shape)
 }
 
@@ -168,7 +168,7 @@ private fun Tape(modifier: Modifier = Modifier) {
     val c = P.colors
     Box(
         modifier.size(52.dp, 18.dp).graphicsLayer { rotationZ = -3.5f }
-            .dropShadow(RoundedCornerShape(3.dp), Shadow(radius = 3.dp, color = Color.Black.copy(alpha = 0.08f), offset = DpOffset(0.dp, 1.dp)))
+            .softShadow(RoundedCornerShape(3.dp), Shadow(radius = 3.dp, color = Color.Black.copy(alpha = 0.08f), offset = DpOffset(0.dp, 1.dp)))
             .clip(RoundedCornerShape(3.dp)).background(if (c.dark) Color.White.copy(alpha = 0.2f) else Color(0xFFFFFDF6).copy(alpha = 0.72f))
             .border(0.5.dp, c.foreground.copy(alpha = 0.06f), RoundedCornerShape(3.dp)),
     )
@@ -848,7 +848,7 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         // A leaf off a calendar: its month on red, the day under it.
                         Column(
-                            Modifier.width(46.dp).dropShadow(RoundedCornerShape(12.dp), Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.12f), offset = DpOffset(0.dp, 4.dp)))
+                            Modifier.width(46.dp).softShadow(RoundedCornerShape(12.dp), Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.12f), offset = DpOffset(0.dp, 4.dp)))
                                 .clip(RoundedCornerShape(12.dp)).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.09f), RoundedCornerShape(12.dp)),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {

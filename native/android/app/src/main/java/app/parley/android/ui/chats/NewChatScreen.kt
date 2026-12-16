@@ -35,7 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.parley.android.ui.components.foldAway
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalContext
@@ -92,8 +92,8 @@ private val CARD_SHAPE = RoundedCornerShape(22.dp)
 
 /** The card the rows sit in: rounded 22 on the card colour, with its two soft shadows. */
 private fun Modifier.rowsCard(c: app.parley.android.ui.theme.Palette): Modifier = this.padding(horizontal = 16.dp).fillMaxWidth()
-    .dropShadow(CARD_SHAPE, Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = DpOffset(0.dp, 1.dp)))
-    .dropShadow(CARD_SHAPE, Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = DpOffset(0.dp, 8.dp)))
+    .softShadow(CARD_SHAPE, Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = DpOffset(0.dp, 1.dp)))
+    .softShadow(CARD_SHAPE, Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = DpOffset(0.dp, 8.dp)))
     .clip(CARD_SHAPE).background(c.card)
 
 /** One row of a card: 58 high, the mark or picture at 42, the name at 15.5 and a line under it. Rules start where the name does. */
@@ -386,7 +386,7 @@ object QrCodeSheet {
             }
             Box(
                 Modifier.padding(top = 16.dp).widthIn(max = 264.dp).fillMaxWidth().aspectRatio(1f)
-                    .dropShadow(RoundedCornerShape(24.dp), Shadow(radius = 44.dp, spread = (-24).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 22.dp)))
+                    .softShadow(RoundedCornerShape(24.dp), Shadow(radius = 44.dp, spread = (-24).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 22.dp)))
                     .clip(RoundedCornerShape(24.dp)).background(Color.White).border(1.dp, c.foreground.copy(alpha = 0.1f), RoundedCornerShape(24.dp)).padding(8.dp),
                 contentAlignment = Alignment.Center,
             ) {

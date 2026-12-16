@@ -62,7 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -784,7 +784,7 @@ private fun DayPill(label: String) {
 }
 
 private fun Modifier.dropShadowCompat(): Modifier =
-    this.dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
+    this.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
 
 /** One line: a note from the app it came from, or a bubble. The importer's own messages sit on the end side, as sent ones do. */
 @Composable
@@ -999,7 +999,7 @@ fun ImportedEarlier(userId: String, onOpen: (String) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (chat in mine) {
             Row(
-                Modifier.widthIn(max = 380.dp).dropShadow(RoundedCornerShape(16.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
+                Modifier.widthIn(max = 380.dp).softShadow(RoundedCornerShape(16.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
                     .clip(RoundedCornerShape(16.dp)).background(c.surface).press(scaleTo = 0.98f) { onOpen(chat.optString("id")) }.padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

@@ -59,7 +59,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.focus.onFocusChanged
@@ -1151,7 +1151,7 @@ private fun ChatPeek(chat: ChatRow, meId: String) {
     val peekShape = RoundedCornerShape(22.dp)
     Column(
         Modifier.width(minOf(340, (conf.screenWidthDp * 0.88f).toInt()).dp)
-            .dropShadow(peekShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-14).dp, color = Color(0x730F0C1E), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
+            .softShadow(peekShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-14).dp, color = Color(0x730F0C1E), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
             .clip(peekShape).background(c.background).border(1.dp, c.foreground.copy(alpha = if (c.dark) 0.14f else 0.09f), peekShape),
     ) {
         Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

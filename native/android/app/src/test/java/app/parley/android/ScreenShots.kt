@@ -661,6 +661,67 @@ class ScreenShots {
     }
 
     @Test
+    fun ringtones() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { (app.parley.android.ui.settings.RING_COVERS.keys + "yours").forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
+        // Two sounds of her own, as SoundMaker leaves them: a WAV each, with its picture.
+        val S = app.parley.android.ui.settings.OwnSounds
+        fun tone(seconds: Double, f: Double, beat: Double) = FloatArray((seconds * S.RATE).toInt()) { i -> val tt = i.toDouble() / S.RATE; (kotlin.math.sin(2 * Math.PI * f * tt) * (0.3 + 0.7 * kotlin.math.abs(kotlin.math.sin(Math.PI * tt / beat)))).toFloat() }
+        for ((name, data) in listOf("Morning birds" to tone(8.0, 660.0, 0.7), "Bass line" to tone(12.0, 110.0, 1.9))) {
+            val f = java.io.File.createTempFile("ring", ".wav").apply { writeBytes(S.wav(data)) }
+            repo.engine.soundsAdd(f.path, name, data.size.toDouble() / S.RATE, org.json.JSONArray(S.peaksOf(data, 48).map { it.toDouble() }).toString())
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.runOnUiThread { app.parley.android.ui.settings.RingtoneSheet.open(repo) }
+        compose.mainClock.advanceTimeBy(1500)
+        shot("110-ringtones")
+        compose.onNodeWithText("Your ringtones").performScrollTo()
+        compose.mainClock.advanceTimeBy(800)
+        shot("110b-ringtones-yours")
+        compose.onNodeWithText("Morning birds").performScrollTo()
+        compose.mainClock.advanceTimeBy(600)
+        // The cover above its name.
+        val name = compose.onNodeWithText("Morning birds").fetchSemanticsNode().boundsInRoot
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { click(androidx.compose.ui.geometry.Offset(name.center.x, name.top - 120f)) }
+        repeat(20) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
+        shot("110c-ringtones-playing")
+        compose.runOnUiThread { app.parley.android.calls.Rings.stopPreview() }
+        repeat(20) { compose.mainClock.advanceTimeBy(32) }
+        compose.mainClock.autoAdvance = true
+        // With Plus (the Plus drawer's wall): Edit shows the delete marks.
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(400)
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("ringtones") }
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithText("Edit").performScrollTo()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithText("Edit").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        shot("110d-ringtones-edit")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(400)
+        app.parley.android.ui.settings.SoundMaker.testSound = app.parley.android.calls.Decode.Sound(S.RATE, tone(64.0, 220.0, 3.1))
+        compose.runOnUiThread { app.parley.android.ui.settings.SoundMaker.open(android.net.Uri.parse("content://test/song.mp3"), onSaved = {}, back = {}) }
+        compose.mainClock.advanceTimeBy(1800)
+        shot("111-ringtone-maker")
+        app.parley.android.ui.settings.SoundMaker.testSound = null
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        // The Looks drawer's "Use premium chat themes" opens the chat themes.
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onNodeWithText("Use premium chat themes").performScrollTo()
+        compose.mainClock.advanceTimeBy(600)
+        shot("112-looks-themes-button")
+        compose.onNodeWithText("Use premium chat themes").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("112b-looks-themes-open")
+    }
+
+    @Test
     fun themeSwitchCost() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
@@ -711,6 +772,14 @@ class ScreenShots {
         compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
         compose.mainClock.advanceTimeBy(1500)
         for (name in listOf("Tide", "Ember")) settle("look-$name") { compose.onAllNodesWithText(name).onFirst().performClick() }
+        // Many switches in a row, for a profile of where a switch spends its time (run with -Pjfr=<file>).
+        if (System.getProperty("parley.profileLooks") != null) {
+            val t0 = System.nanoTime()
+            // As a look's tap does it, minus the server (the test account has no Plus): the reveal, then the settings.
+            val looks = listOf("tide" to "plus-lagoon", "ember" to "plus-ember", "fern" to "plus-moss", "dusk" to "plus-nocturne")
+            repeat(80) { i -> settle("look-many-$i") { compose.runOnUiThread { val (id, wall) = looks[i % 4]; app.parley.android.ui.theme.ThemeReveal.run { repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("plusLook", id).put("plusTheme", id).put("wallpaperDefault", wall).put("bubbleDefault", "plain") } } } }
+            println("COST looks24 total=${(System.nanoTime() - t0) / 1_000_000}")
+        }
     }
 
     @Test
@@ -753,6 +822,18 @@ class ScreenShots {
         compose.onAllNodesWithContentDescription("Close").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("153-held-settled")
+        // Held, then Delete: the message stays up over the delete drawer too, never sinking over it.
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        compose.onAllNodesWithText("Delete").onLast().performClick()
+        repeat(6) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("154a-held-delete-moving")
+        repeat(24) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("154-held-over-delete")
+        compose.onAllNodesWithText("Cancel").onLast().performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        shot("155-held-delete-settled")
         compose.mainClock.autoAdvance = true
     }
 

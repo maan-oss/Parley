@@ -1020,6 +1020,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     morphFrom.current = { chat: chat.id, choice: bubbleChoice };
     const el = stageRef.current;
     if (!el || was.chat !== chat.id || was.choice === bubbleChoice || reduceMotion) return;
+    // Sticker and Pop have a hard edge and a solid offset shadow: eased from or into a soft bubble they pass through shapes that
+    // are neither, so to or from either of them the bubbles change at once (as the Android app does).
+    const hard = (choice: string) => /^(sticker|pop)(@|$)/.test(choice);
+    if (hard(was.choice) || hard(bubbleChoice)) return;
     el.setAttribute("data-bubble-morph", "");
     const id = window.setTimeout(() => el.removeAttribute("data-bubble-morph"), 700);
     return () => window.clearTimeout(id);

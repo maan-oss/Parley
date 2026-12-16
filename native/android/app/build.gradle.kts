@@ -28,8 +28,8 @@ android {
         applicationId = if (play) "app.parley.messenger" else "app.parley.messenger.beta"
         minSdk = 26
         targetSdk = 37
-        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 25
-        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.23.2"
+        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 26
+        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.24.0"
         resValue("string", "app_name", if (play) "Parley" else "Parley Native")
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SERVER", "\"" + (project.findProperty("parleyServer") ?: "https://parleymessenger.com") + "\"")
@@ -71,7 +71,10 @@ android {
             t.systemProperty("parley.shots", rootProject.file("../shots").absolutePath)
             t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
             t.systemProperty("roborazzi.test.record", "true")
+            project.findProperty("profileLooks")?.let { t.systemProperty("parley.profileLooks", "1") }
             t.maxHeapSize = "2g"
+            // -Pjfr=<file>: a flight recording of the test run, for finding what a screen spends its time on.
+            project.findProperty("jfr")?.let { t.jvmArgs("-XX:StartFlightRecording=filename=$it,settings=" + (project.findProperty("jfc") ?: "profile")) }
         }
     }
     packaging {

@@ -35,6 +35,8 @@ export { PlusBackdrop } from "./plus-welcome";
 
 // Plus's living scenes: a still of each on its tile. Loaded only here.
 export const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
+// "Use premium chat themes" opens the chat themes themselves, for every chat (Settings → Chats → Theme).
+const WallpaperSheet = lazyPart(() => import("./pickers").then((m) => m.WallpaperSheet));
 
 export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean; trial?: boolean };
 type PriceView = { amount: number; currency: string; interval: Interval };
@@ -458,7 +460,8 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <PlusColourSheet open={open === "colours"} onClose={closeOpen} />
           <RingtoneSheet open={open === "ringtones"} onClose={closeOpen} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
           <FoldersSheet open={open === "lists"} onClose={closeOpen} />
-          <LooksSheet open={open === "looks" || open === "wallpapers"} onClose={closeOpen} />
+          <LooksSheet open={open === "looks"} onClose={closeOpen} />
+          <WallpaperSheet open={open === "wallpapers"} onClose={closeOpen} current={state.settings.wallpaperDefault} onPick={(id) => act({ type: "settings", patch: { wallpaperDefault: id } })} />
           <BubbleSheet open={open === "bubbles"} onClose={closeOpen} choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
           <HeaderSheet open={open === "portrait"} onClose={closeOpen} style={state.settings.chatStyle} />
           <PerkSheet perk={open === "pins" || open === "moving" ? open : null} onClose={closeOpen} member onOpen={() => {}} />

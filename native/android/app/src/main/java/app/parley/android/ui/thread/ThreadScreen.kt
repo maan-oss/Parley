@@ -1,6 +1,6 @@
 package app.parley.android.ui.thread
 
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -397,7 +397,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // The Plus bubble style (soft, glass, pill, sticker, pop): its finish on the sent colour, and its shape on every bubble.
     val bubbleStyle = bubbleShapeOf(bubbleChoice)
     val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { bubbleStyled(Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue), bubbleStyle) }
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed), LocalBubbleStyle provides bubbleStyle) {
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
         Wallpapers.Layer(wallId)
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
@@ -554,7 +554,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     val shape = CircleShape
                     Box(
                         Modifier.size(44.dp)
-                            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.4f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 12.dp)))
+                            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.4f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 12.dp)))
                             .clip(shape).background(P.colors.surface)
                             .semantics { contentDescription = t("thread.scrollDown"); role = androidx.compose.ui.semantics.Role.Button }
                             .press(scaleTo = 0.96f) { scope.launch { list.animateScrollToItem(0) } },
@@ -1075,7 +1075,7 @@ private fun ReactionChip(m: MessageRow, modifier: Modifier) {
     Row(
         modifier
             .graphicsLayer { alpha = ((appear.value - 0.5f) * 2f).coerceIn(0f, 1f); scaleX = appear.value; scaleY = appear.value; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f) }
-            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 12.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 4.dp)))
+            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 12.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 4.dp)))
             .height(26.dp)
             .clip(shape)
             .background(c.background)
@@ -1123,7 +1123,7 @@ private fun TypingBubble(group: Boolean, name: String?, hue: Int, photo: String)
         val shape = RoundedCornerShape(topStart = 0.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)
         Box(
             Modifier
-                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(shape).background(c.bubbleIn).padding(horizontal = 14.dp, vertical = 12.dp),
         ) { app.parley.android.ui.chats.TypingDots(c.foreground.copy(alpha = 0.55f)) }
     }
@@ -1189,7 +1189,7 @@ private fun DayPill(label: String, modifier: Modifier = Modifier) {
     val c = P.colors
     Box(
         modifier
-            .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
+            .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
             .clip(CircleShape).background(c.surface).padding(horizontal = 12.dp, vertical = 4.dp),
     ) { Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 18.sp), color = c.mutedForeground, weight = FontWeight.Medium) }
 }
@@ -1214,7 +1214,7 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
         Column(
             Modifier
                 .widthIn(max = 380.dp)
-                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
+                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
                 .clip(shape).background(c.surface)
                 .then(if (!self && chat?.kind != "announcement") Modifier.press(scaleTo = 0.98f, onClick = onOpen) else Modifier)
                 .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -1401,7 +1401,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     val openInfo = { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } ?: Unit }
     val call = headerCall(chat)
     val glassKey = Modifier.size(44.dp)
-        .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+        .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
         .clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
         Box(glassKey.align(Alignment.TopStart).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
@@ -1410,7 +1410,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = 300.dp).press(scaleTo = 0.97f) { openInfo() }, horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
                 Box(
-                    Modifier.dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 34.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
+                    Modifier.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 34.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
                         .clip(CircleShape).background(c.background.copy(alpha = 0.78f)).padding(3.dp),
                 ) { Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 64.dp) }
                 if (online) {
@@ -1421,7 +1421,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             }
             Column(
                 Modifier.padding(top = 8.dp)
-                    .dropShadow(RoundedCornerShape(18.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
+                    .softShadow(RoundedCornerShape(18.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
                     .clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(18.dp))
                     .then(Modifier.animateContentSize())
                     .padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 7.dp),
@@ -1476,7 +1476,7 @@ private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
     Box(Modifier.width(44.dp).height(44.dp + 46.dp * k)) {
         Box(
             Modifier.fillMaxSize()
-                .dropShadow(RoundedCornerShape(22.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+                .softShadow(RoundedCornerShape(22.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
                 .clip(RoundedCornerShape(22.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(22.dp)),
         )
         Box(Modifier.size(44.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { if (open) { open = false; onVoice() } else open = true }, contentAlignment = Alignment.Center) {
@@ -1522,8 +1522,8 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
     // two call keys together on one round face, and more.
     Box(
         Modifier.fillMaxWidth()
-            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
+            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
             .background(c.card)
             .statusBarsPadding(),
     ) {
@@ -1878,7 +1878,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
 
 /** The soft shadow under the composer's + and pill: 0 8 22 −14 black at 35%. */
 private fun Modifier.dockLift(shape: androidx.compose.ui.graphics.Shape): Modifier =
-    dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+    softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
 
 /** The message being replied to or edited, inside the composer's pill: whose (in their colour), a line of it, and a cancel key. */
 @Composable
@@ -2091,8 +2091,8 @@ private fun SelectHeader(
     Box(
         Modifier.fillMaxWidth()
             .graphicsLayer { alpha = shown().coerceIn(0f, 1f) }
-            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
+            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
             .background(c.card)
             .statusBarsPadding()
             // Taps stop here while it shows, so none reach the chat's own header under it.

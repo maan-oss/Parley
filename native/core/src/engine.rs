@@ -1483,6 +1483,44 @@ impl Engine {
         crate::cloud_backup::PROGRESS.lock().unwrap().as_ref().map(|v| v.to_string()).unwrap_or_default()
     }
 
+    // ----- The person's own sounds (lib/custom-sounds.ts, sounds.rs) -----
+
+    /// The sounds of the person's own on this device, oldest first: [{id, name, duration, peaks, createdAt, path}], "path" (the
+    /// WAV here) once it has come down.
+    pub fn sounds_list(&self) -> String {
+        crate::sounds::list(&self.inner.store, &self.inner.dir).to_string()
+    }
+
+    /// Keeps a sound cut on this device (a one-channel WAV at wav_path, read and kept here) as one of the person's own, and
+    /// sends it to the account's other devices. Answers its ringtone id ("sound:<id>").
+    pub fn sounds_add(&self, wav_path: String, name: String, duration: f64, peaks_json: String) -> Result<String, EngineError> {
+        let wav = std::fs::read(&wav_path).map_err(|_| fail("settings.ringtone.unreadable"))?;
+        let peaks: Value = serde_json::from_str(&peaks_json).unwrap_or(json!([]));
+        let id = crate::sounds::add(&self.inner.store, &self.inner.dir, &wav, &name, duration, &peaks, now_ms()).map_err(|c| fail(&c))?;
+        self.after_sounds_change();
+        Ok(id)
+    }
+
+    /// Deletes one of the person's own sounds here and on the account's other devices.
+    pub fn sounds_remove(&self, id: String) {
+        crate::sounds::remove(&self.inner.store, &self.inner.dir, &id);
+        self.after_sounds_change();
+    }
+
+    /// Brings the person's own sounds in line with the account's vault. Answers whether the list here changed.
+    pub async fn sounds_sync(&self) -> bool {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.sounds_sync().await }).await.unwrap_or(false)
+    }
+
+    fn after_sounds_change(&self) {
+        self.inner.notify(EngineEvent::MeChanged);
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.sounds_sync().await;
+        });
+    }
+
     // ----- Chats brought in from other apps (lib/import/*, imports.rs) -----
 
     /// Every imported chat on this device, latest first, as the website keeps their details, each with its last line ("last").
@@ -3635,6 +3673,8 @@ impl Inner {
                 self.open_profiles().await;
                 // An imported chat brought in, changed or removed on another device.
                 let _ = self.imports_sync().await;
+                // A sound of the person's own made or deleted on another device.
+                let _ = self.sounds_sync().await;
             }
             "call" => {
                 if let Some(event) = ev.get("event").cloned() {
@@ -4445,6 +4485,19 @@ impl Inner {
                 })
                 .collect(),
         )
+    }
+
+    /// One run of the person's own sounds' sync at a time (custom-sounds.ts sync). A sound made here makes the vault if the
+    /// account has none yet.
+    async fn sounds_sync(&self) -> bool {
+        let _one = crate::sounds::RUN.lock().await;
+        let create = crate::sounds::list(&self.store, &self.dir).as_array().map(|a| !a.is_empty()).unwrap_or(false);
+        let Some(key) = self.account_key(create).await else { return false };
+        let changed = crate::sounds::sync(&self.store, &self.api, &self.dir, &key).await.unwrap_or(false);
+        if changed {
+            self.notify(EngineEvent::MeChanged);
+        }
+        changed
     }
 
     /// One run of the imported chats' sync at a time (vault.ts syncVault). The first device to import makes the vault.

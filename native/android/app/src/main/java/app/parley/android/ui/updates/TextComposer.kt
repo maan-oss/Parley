@@ -60,7 +60,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
@@ -493,7 +493,7 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
             if (picked) {
                 Box(Modifier.matchParentSize().border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(if (st != null) 28.dp else 14.dp)))
                 Box(
-                    Modifier.align(Alignment.TopStart).offset((-13).dp, (-13).dp).size(26.dp).dropShadow(CircleShape, Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.35f)))
+                    Modifier.align(Alignment.TopStart).offset((-13).dp, (-13).dp).size(26.dp).softShadow(CircleShape, Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.35f)))
                         .clip(CircleShape).background(Color.White).semantics { contentDescription = t("status.place.remove"); role = Role.Button }.press(scaleTo = 0.9f, onClick = onRemove),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.x, INK_DARK, size = 13.dp, stroke = 2.4f) }
@@ -513,7 +513,7 @@ internal fun EmojiArt(e: String) {
 internal fun NameTag(name: String, hue: Int, photo: String) {
     val first = name.trim().split(Regex("\\s+")).firstOrNull()?.ifEmpty { null } ?: name
     Row(
-        Modifier.dropShadow(CircleShape, Shadow(radius = 30.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 16.dp)))
+        Modifier.softShadow(CircleShape, Shadow(radius = 30.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 16.dp)))
             .clip(CircleShape).background(Color.White).padding(start = 5.dp, top = 5.dp, bottom = 5.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -527,7 +527,7 @@ internal fun NameTag(name: String, hue: Int, photo: String) {
 
 /** glass-dark: a dark see-through glass with a light edge, over pictures and dark colours. */
 internal fun Modifier.glassDark(shape: androidx.compose.ui.graphics.Shape): Modifier =
-    this.dropShadow(shape, Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.7f), offset = DpOffset(0.dp, 14.dp)))
+    this.softShadow(shape, Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.7f), offset = DpOffset(0.dp, 14.dp)))
         .clip(shape).background(Color(0x66121211))
         .innerShadow(shape, Shadow(radius = 0.dp, color = Color.White.copy(alpha = 0.1f), offset = DpOffset(0.dp, 1.dp)))
         .border(1.dp, Color.White.copy(alpha = 0.14f), shape)
@@ -568,7 +568,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
     val ink = if (light) Color(0xFFF5F1E8) else Color(0xFF1F1D1A)
     Box(
         Modifier.size(52.dp).scale(k).alpha(a).semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
-            .dropShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (light) 0.6f else 0.8f), offset = DpOffset(0.dp, 10.dp)))
+            .softShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (light) 0.6f else 0.8f), offset = DpOffset(0.dp, 10.dp)))
             .clip(shape)
             .background(if (light) Brush.verticalGradient(0f to Color(0xFF4A4742), 0.55f to Color(0xFF1F1D1A), 1f to Color(0xFF12110F)) else Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
             .innerShadow(shape, Shadow(radius = 0.dp, color = Color.White.copy(alpha = if (light) 0.3f else 0.6f), offset = DpOffset(0.dp, 1.dp)))
@@ -870,7 +870,7 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
                     Modifier.width(72.dp).press(scaleTo = 0.93f) { close(); onPick("?$kind") },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Box(Modifier.size(56.dp).dropShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(56.dp).softShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
                         // The app's own line icons in ink on the white tile (no coloured badges).
                         Icon(when (kind) { "question" -> Lucide.messageCircleQuestionMark; "poll" -> Lucide.chartColumn; "music" -> Lucide.music; else -> Lucide.mic }, INK_DARK, size = 26.dp, stroke = 1.8f)
                     }
@@ -884,7 +884,7 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
                 },
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Box(Modifier.size(56.dp).dropShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(56.dp).softShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
                     Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 34.dp)
                 }
                 Txt(t("status.compose.addon.mention"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
@@ -960,7 +960,7 @@ private fun ColourPanel(open: Boolean, light: Boolean, onClose: () -> Unit, onTo
             Column(
                 Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 8.dp).widthIn(max = 420.dp).fillMaxWidth()
                     .onGloballyPositioned { onTop(it.boundsInRoot().top) }
-                    .dropShadow(shape, Shadow(radius = 50.dp, spread = (-20).dp, color = Color.Black.copy(alpha = if (light) 0.45f else 0.7f), offset = DpOffset(0.dp, 24.dp)))
+                    .softShadow(shape, Shadow(radius = 50.dp, spread = (-20).dp, color = Color.Black.copy(alpha = if (light) 0.45f else 0.7f), offset = DpOffset(0.dp, 24.dp)))
                     .clip(shape).background(if (light) Color.White.copy(alpha = 0.92f) else Color(0xE61B1A18))
                     .innerShadow(shape, Shadow(radius = 0.dp, spread = 1.dp, color = if (light) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.1f)))
                     .pointerInput(Unit) { detectTapGestures { } }
@@ -988,7 +988,7 @@ private fun PanelSwitch(options: List<Pair<String, String>>, value: String, ligh
     val slide by animateFloatAsState(at.toFloat(), spring(stiffness = 500f, dampingRatio = 1f), label = "switch")
     BoxWithConstraints(modifier.height(36.dp).clip(CircleShape).background(if (light) INK_DARK.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.1f)).padding(3.dp)) {
         val w = maxWidth / options.size
-        Box(Modifier.offset(x = w * slide).width(w).height(30.dp).dropShadow(CircleShape, Shadow(radius = 8.dp, spread = (-2).dp, color = Color.Black.copy(alpha = 0.35f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(if (light) INK_DARK else Color.White))
+        Box(Modifier.offset(x = w * slide).width(w).height(30.dp).softShadow(CircleShape, Shadow(radius = 8.dp, spread = (-2).dp, color = Color.Black.copy(alpha = 0.35f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(if (light) INK_DARK else Color.White))
         Row(Modifier.fillMaxSize()) {
             options.forEachIndexed { i, (key, label) ->
                 val on = i == at
@@ -1059,7 +1059,7 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
             val f = value.coerceIn(0f, 1f)
             Box(
                 Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp).size(30.dp).scale(grow)
-                    .dropShadow(CircleShape, Shadow(radius = 14.dp, spread = (-3).dp, color = Color.Black.copy(alpha = 0.55f), offset = DpOffset(0.dp, 4.dp)))
+                    .softShadow(CircleShape, Shadow(radius = 14.dp, spread = (-3).dp, color = Color.Black.copy(alpha = 0.55f), offset = DpOffset(0.dp, 4.dp)))
                     .clip(CircleShape).background(Color.White).padding(3.dp).clip(CircleShape).background(thumb),
             )
         }
@@ -1101,7 +1101,7 @@ internal fun StickerStill(id: String) {
     val repo = ParleyApp.instance.repo
     val path = app.parley.android.ui.thread.StickerArt.stillPath(id)
     val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(repo.cachedPicture(path), path) { if (value == null) value = repo.picture(path, maxSide = 512) }
-    Box(Modifier.size(112.dp).dropShadow(RoundedCornerShape(28.dp), Shadow(radius = 10.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.2f), offset = DpOffset(0.dp, 7.dp)))) {
+    Box(Modifier.size(112.dp).softShadow(RoundedCornerShape(28.dp), Shadow(radius = 10.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.2f), offset = DpOffset(0.dp, 7.dp)))) {
         bmp?.let { androidx.compose.foundation.Image(remember(it) { it.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Fit) }
     }
 }

@@ -369,7 +369,17 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             settingsInflight.keys().forEach { k -> if (!settingsPending.has(k)) server.put(k, settingsInflight.get(k)) }
         }
         if (server.toString() != settings.value.toString()) settings.value = server
+        // A ringtone of one's own chosen on another device: its sound is fetched now, so the next call rings with it.
+        val ring = server.optString("ringtone")
+        if (ring.startsWith("sound:") && ring != soundFetched) {
+            soundFetched = ring
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                val here = runCatching { org.json.JSONArray(engine.soundsList()) }.getOrNull()?.let { a -> (0 until a.length()).any { "sound:" + a.getJSONObject(it).optString("id") == ring && a.getJSONObject(it).optString("path").isNotEmpty() } } ?: false
+                if (!here) runCatching { engine.soundsSync() }
+            }
+        }
     }
+    private var soundFetched: String? = null
 
     private fun readSettings(): org.json.JSONObject = try { org.json.JSONObject(engine.settings()) } catch (e: Exception) { org.json.JSONObject() }
 

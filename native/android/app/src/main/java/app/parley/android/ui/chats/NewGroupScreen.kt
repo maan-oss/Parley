@@ -140,14 +140,19 @@ fun NewGroupScreen(nav: Navigator) {
                         EmptyState(app.parley.android.ui.components.Art.Contacts, t("chats.empty.action"), t("chats.empty.text"), compact = true)
                     }
                 }
-                if (lettered) LetterIndex(letters, filed) { letter ->
-                        app.parley.android.ui.components.landingLetter(letter, letters, filed)?.let { target ->
-                            val first = unpickedContacts.indexOfFirst { app.parley.android.ui.components.letterOf(it.name) == target }
-                            if (first >= 0) {
-                                val at = (if (picked.isNotEmpty()) 1 + picked.size else 0) + 1 + first
-                                groupScope.launch { listState.scrollToItem(at) }
+                // As New chat's: it fades in and out on the search's curve rather than popping.
+                androidx.compose.animation.AnimatedVisibility(lettered, Modifier.matchParentSize(), enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve))) {
+                    Box(Modifier.fillMaxSize()) {
+                        LetterIndex(letters, filed) { letter ->
+                            app.parley.android.ui.components.landingLetter(letter, letters, filed)?.let { target ->
+                                val first = unpickedContacts.indexOfFirst { app.parley.android.ui.components.letterOf(it.name) == target }
+                                if (first >= 0) {
+                                    val at = (if (picked.isNotEmpty()) 1 + picked.size else 0) + 1 + first
+                                    groupScope.launch { listState.scrollToItem(at) }
+                                }
                             }
                         }
+                    }
                 }
                 }
                 PickFoot(if (picked.isNotEmpty()) t("chats.selected", "count" to picked.size) else t("chats.group.choose"), picked.isNotEmpty()) { step = 2 }

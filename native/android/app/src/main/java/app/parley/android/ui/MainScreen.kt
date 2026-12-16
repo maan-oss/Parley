@@ -13,7 +13,7 @@ import androidx.compose.ui.semantics.onClick
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.contentDescription
@@ -223,7 +223,7 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                 .widthIn(max = 400.dp)
                 .fillMaxWidth()
                 .height(66.dp)
-                .dropShadow(RoundedCornerShape(28.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 18.dp)))
+                .softShadow(RoundedCornerShape(28.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 18.dp)))
                 // Not clipped: the lens lifted into glass reaches out past the bar's edges.
                 .background(if (c.dark) Color(0xE624221E) else Color(0xE0FBF8F2), RoundedCornerShape(28.dp))
                 .border(1.dp, c.glassLine, RoundedCornerShape(28.dp))
@@ -324,8 +324,8 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                             // Faded as it is drawn, not through a layer of its own, which would cut its shadow off square.
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                         }
-                        .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 30.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (c.dark) 0.6f else 0.38f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
-                        .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 6.dp, spread = (-2).dp, color = Color.Black.copy(alpha = if (c.dark) 0.3f else 0.16f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp)))
+                        .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 30.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (c.dark) 0.6f else 0.38f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
+                        .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 6.dp, spread = (-2).dp, color = Color.Black.copy(alpha = if (c.dark) 0.3f else 0.16f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp)))
                         .clip(CircleShape)
                         .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(glassTop, glassFoot)))
                         .border(0.5.dp, Color.Black.copy(alpha = if (c.dark) 0.3f else 0.07f), CircleShape),

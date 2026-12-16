@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.height
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.rememberCoroutineScope
@@ -30,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -107,7 +107,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 alpha = (amount * 1.3f).coerceAtMost(1f)
             }
             .size(52.dp)
-            .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.4f), spread = (-12).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
+            .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.4f), spread = (-12).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
             .background(c.card.copy(alpha = 0.96f), CircleShape).border(0.5.dp, c.glassLine, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
@@ -126,6 +126,9 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     Box(
         Modifier.align(Alignment.CenterEnd).padding(end = 4.dp)
             .onGloballyPositioned { columnTop = it.positionInParent().y + with(density) { 6.dp.toPx() } }
+            // The letters sit in the phone's back-swipe edge: a slide down them was read as Back and shut the drawer. Android
+            // gives up the edge here (it allows 200 dp of each edge, from the middle of the column, where a thumb rests).
+            .systemGestureExclusion { coords -> val h = coords.size.height.toFloat(); val keep = minOf(h, 200f * density.density); androidx.compose.ui.geometry.Rect(0f, (h - keep) / 2f, coords.size.width.toFloat(), (h + keep) / 2f) }
             .pointerInput(letters) {
                 fun follow(y: Float) {
                     target = ((y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
@@ -159,7 +162,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
             },
     ) {
         // The column's own backing comes in under the letters while a finger has them.
-        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.dropShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 20.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f), spread = (-10).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp))).background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
+        Box(Modifier.matchParentSize().graphicsLayer { val amount = amountState.value; alpha = (amount * 1.5f).coerceAtMost(1f); val k = 0.96f + 0.04f * amount; scaleX = k; scaleY = k }.softShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 20.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f), spread = (-10).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp))).background(c.card.copy(alpha = 0.86f), RoundedCornerShape(50)))
         Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
             letters.forEachIndexed { i, l ->
                 Txt(

@@ -12,7 +12,6 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.animation.core.Animatable
-import androidx.compose.ui.draw.dropShadow
 
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
@@ -485,8 +484,8 @@ object Toasts {
                     scaleY = s
                 }
                 .widthIn(max = 420.dp)
-                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 48.dp, spread = (-22).dp, color = Color.Black.copy(alpha = 0.45f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
-                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 48.dp, spread = (-22).dp, color = Color.Black.copy(alpha = 0.45f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
+                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(shape)
                 .background(c.surface)
                 .border(1.dp, c.glassLine, shape)

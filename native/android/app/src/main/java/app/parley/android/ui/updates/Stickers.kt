@@ -41,7 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -95,7 +95,7 @@ private fun StickerCard(label: String, icon: LineIcon, content: @Composable () -
     val shape = RoundedCornerShape(26.dp)
     Column(
         Modifier.width(STICKER_WIDTH.dp)
-            .dropShadow(shape, Shadow(radius = 48.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 22.dp)))
+            .softShadow(shape, Shadow(radius = 48.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 22.dp)))
             .clip(shape).background(Color.White.copy(alpha = 0.97f)).border(1.dp, Color.Black.copy(alpha = 0.04f), shape)
             .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
     ) {

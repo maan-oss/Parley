@@ -33,7 +33,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -102,7 +102,7 @@ fun MusicRecord(title: String, art: Bitmap?, playing: Boolean, at: () -> Double)
     val hue = songHue(title)
     Row(
         Modifier.width(236.dp)
-            .dropShadow(RoundedCornerShape(22.dp), Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 18.dp)))
+            .softShadow(RoundedCornerShape(22.dp), Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 18.dp)))
             .clip(RoundedCornerShape(22.dp)).background(Color.White).padding(start = 7.dp, top = 7.dp, bottom = 7.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -145,7 +145,7 @@ fun VoiceNoteArt(wave: List<Float>, seconds: Double, progress: () -> Float, play
     val k by pulse.animateFloat(1f, if (playing) 1.07f else 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween<Float>(700), androidx.compose.animation.core.RepeatMode.Reverse), label = "k")
     Row(
         Modifier.width(228.dp)
-            .dropShadow(CircleShape, Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 18.dp)))
+            .softShadow(CircleShape, Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 18.dp)))
             .clip(CircleShape).background(Color.White).padding(start = 7.dp, top = 7.dp, bottom = 7.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

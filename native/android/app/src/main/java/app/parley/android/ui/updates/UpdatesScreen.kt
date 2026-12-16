@@ -54,7 +54,7 @@ import app.parley.android.ui.theme.P
 import uniffi.parley_core.StatusPerson
 import app.parley.android.data.t
 import app.parley.android.ui.components.boundsInto
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
@@ -140,8 +140,8 @@ fun UpdatesScreen(nav: Navigator) {
             val shape = RoundedCornerShape(24.dp)
             Row(
                 Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-                    .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-                    .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+                    .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                    .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
                     .clip(shape).background(c.card),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -225,8 +225,8 @@ private fun PeopleCard(list: List<StatusPerson>, section: String, muted: Set<Str
     val shape = RoundedCornerShape(22.dp)
     Column(
         Modifier.fillMaxWidth()
-            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
             .clip(shape).background(c.card),
     ) {
         list.forEachIndexed { i, p ->
@@ -273,7 +273,7 @@ private fun PersonRow(p: StatusPerson, section: String, isMuted: Boolean, nav: N
         }
         if (!quiet) Box(
             Modifier.size(34.dp, 52.dp).clearAndSetSemantics {}.graphicsLayer { alpha = if (section == "seen") 0.8f else 1f }
-                .dropShadow(RoundedCornerShape(9.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color(0x1F000000), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .softShadow(RoundedCornerShape(9.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color(0x1F000000), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(RoundedCornerShape(9.dp)).background(Color(0xFF12110F)),
         ) { latest?.let { UpdateThumb(it) } }
     }
@@ -289,7 +289,7 @@ private fun HeldUpdate(p: StatusPerson, latest: uniffi.parley_core.StatusView?) 
     val shape = RoundedCornerShape(24.dp)
     Box(
         Modifier.height(h).width(h * 9f / 16f)
-            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 70.dp, spread = (-26).dp, color = Color(0xB3000000), offset = androidx.compose.ui.unit.DpOffset(0.dp, 30.dp)))
+            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 70.dp, spread = (-26).dp, color = Color(0xB3000000), offset = androidx.compose.ui.unit.DpOffset(0.dp, 30.dp)))
             .clip(shape).background(Color(0xFF12110F)),
     ) {
         latest?.let { UpdateThumb(it, maxSide = 900) }

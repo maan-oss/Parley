@@ -13,6 +13,7 @@ pub mod poll;
 pub mod pq;
 pub mod secret;
 pub mod sender_keys;
+pub mod sounds;
 pub mod store;
 pub mod sync;
 pub mod util;

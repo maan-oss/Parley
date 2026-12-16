@@ -154,6 +154,20 @@ object Menus {
         if (spec?.lift != null && !leaving) held = true
     }
 
+    // thread.tsx messageItems: from a held message, what opens a drawer about it keeps it lifted over that drawer (hold); what
+    // opens a page or a drawer about something else lets it go at once (toSheet, dropLift), so it never sinks back over the
+    // drawer coming up; the rest settle it back as the menu goes.
+    private val HOLDS = setOf("react", "delete", "remind", "pin")
+    private val DROPS = setOf("forward", "minfo", "searchWeb")
+
+    internal fun leave(key: String) {
+        when {
+            spec?.lift != null && key in HOLDS -> hold()
+            spec?.lift != null && key in DROPS -> clear()
+            else -> close()
+        }
+    }
+
     /** Takes the menu away at once (a fresh start). */
     fun clear() {
         spec = null
@@ -367,8 +381,9 @@ object Menus {
                 launch { pop.animateTo(0.6f, tween(200, easing = ease)) }
                 launch { shade.animateTo(0f, tween(220, easing = ease)) }
                 launch { toSheet.animateTo(1f, Motion.springOf(0.42f, 0f)) }
-                androidx.compose.runtime.snapshotFlow { Sheets.open }.first { it }
-                androidx.compose.runtime.snapshotFlow { Sheets.open }.first { !it }
+                // No drawer came after all (Unpin, say): it settles back at once rather than waiting for one.
+                val came = kotlinx.coroutines.withTimeoutOrNull(700) { androidx.compose.runtime.snapshotFlow { Sheets.open }.first { it } }
+                if (came != null) androidx.compose.runtime.snapshotFlow { Sheets.open }.first { !it }
                 close()
             }
         }
@@ -523,11 +538,11 @@ object Menus {
                         Column(Modifier.background(c.foreground.copy(alpha = 0.05f))) {
                             item.children.forEachIndexed { j, child ->
                                 Box(Modifier.padding(start = if (j == 0) 0.dp else 16.dp).fillMaxWidth().height(0.5.dp).background(c.foreground.copy(alpha = 0.14f)))
-                                CardRow(child) { if (child.key == "react" && spec.lift != null) hold() else close(); child.onSelect() }
+                                CardRow(child) { leave(child.key); child.onSelect() }
                             }
                         }
                     }
-                } else CardRow(item) { if (item.key == "react" && spec.lift != null) hold() else close(); item.onSelect() }
+                } else CardRow(item) { leave(item.key); item.onSelect() }
             }
         }
     }
@@ -544,7 +559,7 @@ object Menus {
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .clip15()
                 .background(c.foreground.copy(alpha = if (pressed) 0.1f else 0.045f))
-                .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }
+                .clickable(interactionSource = source, indication = null) { leave(item.key); item.onSelect() }
                 .semantics { role = Role.Button }
                 .padding(vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -604,7 +619,7 @@ object Menus {
                     val pressed by source.collectIsPressedAsState()
                     Column(
                         Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                            .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }.padding(vertical = 12.dp),
+                            .clickable(interactionSource = source, indication = null) { leave(item.key); item.onSelect() }.padding(vertical = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
@@ -620,7 +635,7 @@ object Menus {
             val pressed by source.collectIsPressedAsState()
             Row(
                 Modifier.fillMaxWidth().background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                    .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }
+                    .clickable(interactionSource = source, indication = null) { leave(item.key); item.onSelect() }
                     .padding(horizontal = 20.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

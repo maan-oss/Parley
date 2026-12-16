@@ -37,7 +37,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -267,7 +267,7 @@ private fun BoxScope.PhotoPin(name: String, hue: Int, photo: String, size: Dp) {
     Box(Modifier.align(Alignment.Center).size(16.dp, 7.dp).blur(1.5.dp).background(Color.Black.copy(alpha = 0.3f), CircleShape))
     val d = size + 6.dp
     Box(Modifier.align(Alignment.Center).offset(y = -(size + 15.dp) / 2).size(d, d + 9.dp)) {
-        Canvas(Modifier.fillMaxSize().dropShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 10.dp, color = Color.Black.copy(alpha = 0.32f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))) {
+        Canvas(Modifier.fillMaxSize().softShadow(RoundedCornerShape(50), androidx.compose.ui.graphics.shadow.Shadow(radius = 10.dp, color = Color.Black.copy(alpha = 0.32f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))) {
             val w = d.toPx()
             drawCircle(Color.White, w / 2, Offset(w / 2, w / 2))
             val tip = Path().apply { moveTo(w / 2 - 7.dp.toPx(), w - 5.dp.toPx()); lineTo(w / 2, size.toPx() + 15.dp.toPx() - 1.dp.toPx()); lineTo(w / 2 + 7.dp.toPx(), w - 5.dp.toPx()); close() }
@@ -292,7 +292,7 @@ private fun BoxScope.AvatarPin(name: String, hue: Int, photo: String, running: B
         }
     }
     Box(
-        Modifier.align(Alignment.Center).dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 18.dp, color = Color.Black.copy(alpha = 0.6f), spread = (-8).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
+        Modifier.align(Alignment.Center).softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 18.dp, color = Color.Black.copy(alpha = 0.6f), spread = (-8).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
             .background(if (running) c.fresh else Color.White.copy(alpha = 0.8f), CircleShape).padding(3.dp),
     ) { Avatar(name, hue, photo, size) }
 }

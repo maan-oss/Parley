@@ -59,7 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -428,7 +428,7 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                     val img = remember(p.key) { p.bmp.asImageBitmap() }
                     Box(
                         Modifier.align(Alignment.TopStart).offset { IntOffset((cardLeft + at.x - 48 * density).roundToInt(), (cardTop + at.y - 48 * density).roundToInt()) }.size(96.dp)
-                            .dropShadow(RoundedCornerShape(18.dp), DropShadow(radius = 40.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.7f), offset = DpOffset(0.dp, 18.dp)))
+                            .softShadow(RoundedCornerShape(18.dp), DropShadow(radius = 40.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.7f), offset = DpOffset(0.dp, 18.dp)))
                             .clip(RoundedCornerShape(18.dp)).border(2.dp, Color.White, RoundedCornerShape(18.dp)),
                     ) {
                         Canvas(Modifier.fillMaxSize()) {
@@ -480,7 +480,7 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                         Box {
                             if (layouts.isNotEmpty()) Box(
                                 Modifier.offset(x = (46 * slide).dp).size(42.dp, 58.dp)
-                                    .dropShadow(RoundedCornerShape(15.dp), DropShadow(radius = 14.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 6.dp)))
+                                    .softShadow(RoundedCornerShape(15.dp), DropShadow(radius = 14.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 6.dp)))
                                     .clip(RoundedCornerShape(15.dp)).background(Color.White),
                             )
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {

@@ -1,7 +1,7 @@
 package app.parley.android.ui.thread
 
 import app.parley.android.ui.remembered
-import androidx.compose.ui.draw.dropShadow
+import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -143,6 +143,9 @@ val LocalBubbleStyle = androidx.compose.runtime.staticCompositionLocalOf { "plai
 /** The Plus bubble styles, in the order the drawer shows them (plus.tsx PLUS_BUBBLES). */
 val PLUS_BUBBLES = listOf("plain", "soft", "glass", "pill", "sticker", "pop")
 
+/** The styles drawn with a hard edge (an outline, or a solid offset shadow): switched to and from at once, never eased. */
+private val HARD_BUBBLES = setOf("sticker", "pop")
+
 /** bubbleShape: a choice's style ("pill@#2563eb" is the pill), plain when it names none of them. */
 fun bubbleShapeOf(choice: String): String = choice.substringBefore('@').takeIf { it in PLUS_BUBBLES } ?: "plain"
 
@@ -211,8 +214,13 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
     val field = LocalFlightField.current
     val look = lookOf(style, mine, tail, c, field)
     val ease = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
-    val dps = androidx.compose.animation.core.tween<Dp>(550, easing = ease)
-    val cols = androidx.compose.animation.core.tween<Color>(550)
+    // Sticker and Pop are drawn with a hard edge and a solid offset shadow: eased from or into a soft bubble they wobbled
+    // through shapes that are neither, so to or from either of them the bubble changes at once, cleanly, in one frame.
+    val was = remember { arrayOf(style) }
+    val hard = style in HARD_BUBBLES || was[0] in HARD_BUBBLES
+    androidx.compose.runtime.SideEffect { was[0] = style }
+    val dps: androidx.compose.animation.core.AnimationSpec<Dp> = if (hard) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(550, easing = ease)
+    val cols: androidx.compose.animation.core.AnimationSpec<Color> = if (hard) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(550)
     val radius by androidx.compose.animation.core.animateDpAsState(look.radius, dps, label = "r")
     val corner by androidx.compose.animation.core.animateDpAsState(look.corner, dps, label = "k")
     val ring by androidx.compose.animation.animateColorAsState(look.ring, cols, label = "ring")
@@ -226,15 +234,18 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
     val firstLook = remember { arrayOf<Any?>(null) }
     androidx.compose.runtime.LaunchedEffect(style) {
         if (firstLook[0] == null) { firstLook[0] = style; return@LaunchedEffect }
+        if (style in HARD_BUBBLES || firstLook[0] in HARD_BUBBLES) { firstLook[0] = style; shadeIn.snapTo(1f); return@LaunchedEffect }
+        firstLook[0] = style
+        // In once the shape has settled: a shadow drawn under a shape still changing is blurred again at every frame.
         shadeIn.snapTo(0f)
-        shadeIn.animateTo(1f, androidx.compose.animation.core.tween(420, delayMillis = 200, easing = ease))
+        shadeIn.animateTo(1f, androidx.compose.animation.core.tween(260, delayMillis = 540, easing = ease))
     }
     val shade = look.shadow.let { it.copy(alpha = it.alpha * shadeIn.value) }
     val shape = if (mine) RoundedCornerShape(topStart = radius, topEnd = corner, bottomEnd = radius, bottomStart = radius)
     else RoundedCornerShape(topStart = corner, topEnd = radius, bottomEnd = radius, bottomStart = radius)
     Column(
         modifier
-            .then(if (shade.alpha > 0.004f && !field) Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = blur.coerceAtLeast(0.dp), color = shade, offset = androidx.compose.ui.unit.DpOffset(dx, dy))) else Modifier)
+            .then(if (shade.alpha > 0.004f && !field) Modifier.softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = blur.coerceAtLeast(0.dp), color = shade, offset = androidx.compose.ui.unit.DpOffset(dx, dy))) else Modifier)
             .clip(shape)
             .background(look.fill)
             .then(if (ring.alpha > 0.004f && ringW > 0.05.dp) Modifier.border(ringW, ring, shape) else Modifier),
@@ -247,8 +258,12 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
  * colour, its words and the received bubbles, and they move over in step with the bubbles' shapes.
  */
 @Composable
-fun easedBubbles(p: app.parley.android.ui.theme.Palette): app.parley.android.ui.theme.Palette {
-    val spec = androidx.compose.animation.core.tween<Color>(550)
+fun easedBubbles(p: app.parley.android.ui.theme.Palette, style: String? = null): app.parley.android.ui.theme.Palette {
+    // To or from Sticker and Pop the colours change at once, with the shape (BubbleFace).
+    val was = remember { arrayOf(style) }
+    val hard = style in HARD_BUBBLES || was[0] in HARD_BUBBLES
+    androidx.compose.runtime.SideEffect { was[0] = style }
+    val spec: androidx.compose.animation.core.AnimationSpec<Color> = if (hard && was[0] != style) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(550)
     val out by androidx.compose.animation.animateColorAsState(p.bubbleOut, spec, label = "out")
     val outText by androidx.compose.animation.animateColorAsState(p.bubbleOutText, spec, label = "outText")
     val inn by androidx.compose.animation.animateColorAsState(p.bubbleIn, spec, label = "in")
@@ -400,7 +415,7 @@ fun SoftStamp(time: String, ticks: String?, edited: Boolean) {
     val shape = CircleShape
     Box(
         Modifier
-            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = Color(0x1A1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = Color(0x1A1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
             .clip(shape)
             .background(c.bubbleIn.copy(alpha = 0.88f))
             .border(1.dp, Color(0x0F1F1D1A), shape)
@@ -537,7 +552,7 @@ fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb
             Modifier
                 .widthIn(max = 260.dp)
                 .graphicsLayer { alpha = 0.86f }
-                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = if (c.dark) Color.Black.copy(alpha = 0.25f) else Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = if (c.dark) Color.Black.copy(alpha = 0.25f) else Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(shape)
                 .background(face)
                 .then(if (!own) Modifier.border(1.dp, c.foreground.copy(alpha = 0.05f), shape) else Modifier)

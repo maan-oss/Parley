@@ -2,7 +2,6 @@ package app.parley.android.calls
 
 import android.content.Context
 import android.media.AudioManager
-import android.media.RingtoneManager
 import android.media.ToneGenerator
 import android.os.Build
 import android.os.VibrationEffect
@@ -97,7 +96,6 @@ object Calls {
     private var remoteSet = false
     private var offerer = false
     private var ringJob: Job? = null
-    private var ringtone: android.media.Ringtone? = null
     private var tones: ToneGenerator? = null
 
     /** A call taken from Android's call screen while Parley was closed: answered as soon as its ring reaches this app. */
@@ -515,7 +513,7 @@ object Calls {
     private fun ring(on: Boolean) {
         if (!on) return stopRinging()
         try {
-            ringtone = RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE))?.also { it.play() }
+            Rings.startRing(Rings.chosen())
         } catch (e: Exception) {}
         val vib = if (Build.VERSION.SDK_INT >= 31) (context.getSystemService(VibratorManager::class.java))?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
         vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 700, 900), 0))
@@ -523,8 +521,7 @@ object Calls {
     }
 
     private fun stopRinging() {
-        try { ringtone?.stop() } catch (e: Exception) {}
-        ringtone = null
+        Rings.stopRing()
         ringJob?.cancel()
         val vib = if (Build.VERSION.SDK_INT >= 31) (context.getSystemService(VibratorManager::class.java))?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
         vib?.cancel()
