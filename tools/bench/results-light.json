@@ -25,5 +25,5 @@
     "gujarati": {"file": "parley-pack-gujarati.gguf", "bytes": 25572736, "sha256": "c903a877f208523d7222915d8fbd8783e0448e246508735e5b4a5b5aa36d4715"}
   },
   "checks": {"hindi pack beats the core on XL-Sum by 3 points or more": true, "gujarati pack beats the core on XL-Sum by 3 points or more": true, "no regression in English (router picks no pack)": true},
-  "caveat": "The packs are LoRA-tuned on the XL-Sum training split (in-domain); the rivals are zero-shot. Belebele is not trained on. Gemma 3 1B is English-only per Google, which explains its Hindi and Gujarati XL-Sum scores."
+  "caveat": "The packs are LoRA-tuned on the XL-Sum training split (in-domain); the rivals are zero-shot. Belebele is not trained on. Why Gemma 3 1B scores near zero on Hindi and Gujarati XL-Sum was not checked (likely it replies in English)."
 }
