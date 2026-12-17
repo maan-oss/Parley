@@ -4,7 +4,10 @@ Run on a Colab GPU (T4 or better). Every model and dataset comes from public Hug
 licence click (the Gemma and Llama rivals come from unsloth's open mirrors).
     python3 tools/bench/make_notebook.py
 """
-import json, pathlib
+import json, pathlib, sys
+
+# "python3 make_notebook.py sharp" writes the same test for the sharp core (2B) against bigger rivals.
+SHARP = sys.argv[1:] == ["sharp"]
 
 cells = []
 md = lambda s: cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip()})
@@ -281,7 +284,13 @@ from google.colab import files
 for f in ["results.json", *[p["file"] for p in packs_out.values()]]: files.download(f)
 """)
 
+if SHARP:
+    cfg = cells[1]["source"]
+    cfg = cfg.replace('CORE = "Qwen/Qwen3.5-0.8B"          # Parley AI\'s light core; the sharp one is Qwen/Qwen3.5-2B', 'CORE = "Qwen/Qwen3.5-2B"            # Parley AI\'s sharp core')
+    cfg = cfg.replace('    "Gemma 3 1B": "unsloth/gemma-3-1b-it",\n    "Llama 3.2 1B": "unsloth/Llama-3.2-1B-Instruct",', '    "Llama 3.2 3B": "unsloth/Llama-3.2-3B-Instruct",')
+    assert "Qwen3.5-2B\"" in cfg and "3B" in cfg
+    cells[1]["source"] = cfg
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "L4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}}, "nbformat": 4, "nbformat_minor": 0}
-out = pathlib.Path(__file__).with_name("parley_ai_bench.ipynb")
+out = pathlib.Path(__file__).with_name("parley_ai_bench_sharp.ipynb" if SHARP else "parley_ai_bench.ipynb")
 out.write_text(json.dumps(nb, indent=1, ensure_ascii=False))
 print("wrote", out)
