@@ -120,13 +120,21 @@ def train_pack(rows, out, rank=16, epochs=1, lr=2e-4, bs=8, micro=2):
                 part = batch[j:j + micro]; L = max(len(x) for x, _ in part)
                 ids = torch.tensor([x + [tok.pad_token_id] * (L - len(x)) for x, _ in part], device=dev)
                 lab = torch.tensor([y + [-100] * (L - len(y)) for _, y in part], device=dev)
+                if (lab[:, 1:] != -100).sum() == 0: continue  # nothing to learn from: its loss would be 0/0
                 loss = model(input_ids=ids, attention_mask=(ids != tok.pad_token_id), labels=lab).loss * len(part) / len(batch)
                 loss.backward(); total += loss.item()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad(); s += 1
             if s % 50 == 0 or s == steps: print(f"{out}: step {s}/{steps} loss {total:.3f} {time.time() - t0:.0f}s")
     model.save_pretrained(out); del model, base; gc.collect(); torch.cuda.empty_cache()
 
-for k in train_rows: train_pack(train_rows[k], f"pack-{k}")
+from safetensors.torch import load_file
+def pack_ok(path):  # a pack with a single NaN weight would wreck every answer, so check before using it
+    try: return all(torch.isfinite(t).all().item() for t in load_file(f"{path}/adapter_model.safetensors").values())
+    except FileNotFoundError: return False
+for k in train_rows:
+    if not pack_ok(f"pack-{k}"): train_pack(train_rows[k], f"pack-{k}")
+    assert pack_ok(f"pack-{k}"), f"pack-{k} has broken weights"
+    print(f"pack-{k}: weights checked, all finite")
 """)
 
 md("## 3. Parley's router\nThe same rule as `lib/assistant/packs.ts`: Gujarati letters pick the Gujarati pack, Devanagari the Hindi pack, anything else no pack.")
