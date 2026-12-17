@@ -28,8 +28,10 @@ def sh(cmd, check=True):
     if check and r.returncode: raise RuntimeError(f"{cmd}\n{r.stdout[-2000:]}\n{r.stderr[-4000:]}")
     return r.stdout
 
-print(sh("pip -q install -U transformers accelerate datasets rouge_score sacrebleu langdetect immutabledict nltk 'lm_eval[ifeval]' flash-linear-attention 2>&1 | tail -2", check=False))
+# No -U and no llama.cpp requirements file: both can swap Colab's GPU build of PyTorch for a CPU one.
+print(sh("pip -q install rouge_score sacrebleu langdetect immutabledict nltk 'lm_eval[ifeval]' sentencepiece protobuf 2>&1 | tail -2", check=False))
 import torch
+assert torch.cuda.is_available(), f"PyTorch {torch.__version__} sees no GPU: reinstall the CUDA build of torch first"
 from datasets import load_dataset
 from huggingface_hub import HfApi, hf_hub_download, snapshot_download, list_repo_files
 from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -262,7 +264,7 @@ if not os.path.exists("llama.cpp"):
     sh("git clone -q --depth 1 https://github.com/ggml-org/llama.cpp")
 else:
     sh("cd llama.cpp && git pull -q", check=False)
-sh("cd llama.cpp && cmake -B build -DGGML_NATIVE=OFF > /dev/null && cmake --build build -j --target llama-bench llama-quantize > /dev/null && pip -q install -r requirements/requirements-convert_hf_to_gguf.txt")
+sh("cd llama.cpp && cmake -B build -DGGML_NATIVE=OFF > /dev/null && cmake --build build -j --target llama-bench llama-quantize > /dev/null")
 def gguf(name):
     stem = name.split("/")[-1]; q4 = f"{OUT}/{stem}-Q4_K_M.gguf"
     if os.path.exists(q4): return q4, "converted"
