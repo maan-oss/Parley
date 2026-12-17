@@ -12,7 +12,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -607,7 +607,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, section: 2 as const, phone: !state.settings.lockedChatsInList, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
       : []),
     { key: "starred", label: t("chats.starred"), icon: Star, section: 2, onSelect: () => router.push("/starred") },
-    { key: "feedback", label: t("chats.feedback.title"), icon: Bug, section: 3, onSelect: () => setFeedbackOpen(true) },
     { key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, section: 3, phone: false, onSelect: () => setShortcutsOpen(true) },
   ];
   // A computer's menu leaves out what the sidebar shows. A phone's keeps only what it can't reach another way.
@@ -1067,7 +1066,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           <section aria-labelledby="chats-waiting-requests" data-waiting-requests>
             <ResultsHeading id="chats-waiting-requests">{t("chats.requests.title")}</ResultsHeading>
             <RequestRows chats={requests} selectedId={selectedId} desktop={desktop} now={now} />
-            <p className="mx-auto max-w-[19rem] px-4 pt-3 text-center text-[13px] leading-relaxed text-muted-foreground">{t("chats.requests.emptyText")}</p>
           </section>
         )}
         {/* "No chats yet" when there are none at all; with every chat locked away (the Locked chats row above), a way to start one. */}

@@ -645,7 +645,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             <Row
               icon={Images}
               title={t("info.media.title")}
-              value={mediaCount > 0 ? format.number(mediaCount) : t("info.starredNone")}
+              value={mediaCount > 0 ? format.number(mediaCount) : undefined}
               onClick={() => setGallery("media")}
               className={strip.length > 0 ? "hover:bg-transparent active:bg-transparent" : undefined}
             />
@@ -674,7 +674,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             )}
           </div>
           {/* Opens over the info in a sheet, as Media, links and docs does. */}
-          <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : t("info.starredNone")} onClick={() => setStarredOpen(true)} />
+          <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : undefined} onClick={() => setStarredOpen(true)} />
         </Group>
 
         {/* How this chat behaves for you: each row a name, a switch and one line saying what it does. */}

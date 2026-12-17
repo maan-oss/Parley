@@ -180,7 +180,6 @@ fun UpdatesScreen(nav: Navigator) {
         val quiet = others.filter { it.userId in muted }
         if (others.isEmpty()) {
             // A quiet line rather than an empty screen's picture: the page has your card and channels on it.
-            item(key = "none") { Txt(t("status.empty.title"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 18.6.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp)) }
         }
         if (recent.isNotEmpty()) item(key = "recent") {
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) {

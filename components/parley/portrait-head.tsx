@@ -78,7 +78,8 @@ export function PortraitHead({
   const avatarRef = useRef<HTMLSpanElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   const line = linkLine ? "link" : activity ? activity.kind : presence.kind;
-  const hasLine = !!(linkLine || activity || presence.text);
+  // Online shows as the green dot on the picture alone: the tile under it is just the name.
+  const hasLine = !!(linkLine || activity || (presence.text && presence.kind !== "online"));
   return (
     <div className="pointer-events-none relative grid grid-cols-[1fr_auto_1fr] items-start gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-5 md:pt-3 [&_button]:pointer-events-auto" data-portrait-head>
       <div className="flex min-w-0 justify-start">

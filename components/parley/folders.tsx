@@ -267,7 +267,6 @@ function FolderLook({ look, member, onOpen }: { look: Pick<ChatFolder, "wallpape
           </button>
         ))}
       </div>
-      <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.listNote")}</p>
     </div>
   );
 }

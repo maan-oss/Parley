@@ -52,7 +52,6 @@ function ContactEditForm({ user, onClose }: { user: User; onClose: () => void })
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-contact-edit={user.id}>
       <div className="flex flex-col gap-1.5">
         <NotchedField id="contact-nickname" label={t("info.contact.nickname")} value={nickname} onChange={(v) => setNickname(v.slice(0, CARD_LIMITS.nickname))} maxLength={CARD_LIMITS.nickname} dir="auto" autoComplete="off" className="mt-1.5" />
-        <p className="px-1 text-[12.5px] text-muted-foreground" dir="auto">{t("info.contact.nicknameHint", { name: own })}</p>
       </div>
       <NotchedField id="contact-phone" label={t("settings.phone.title")} value={phone} onChange={(v) => setPhone(v.slice(0, CARD_LIMITS.phone))} invalid={badPhone} inputMode="tel" autoComplete="off" dir="ltr" />
       <NotchedField id="contact-email" label={t("info.business.email")} value={email} onChange={(v) => setEmail(v.slice(0, CARD_LIMITS.email))} invalid={badEmail} inputMode="email" autoComplete="off" dir="ltr" />

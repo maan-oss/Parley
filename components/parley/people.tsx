@@ -237,7 +237,6 @@ function PeopleView() {
       icon={UserRoundPlus}
       art="people"
       title={t("meet.people.setupTitle")}
-      text={t("meet.people.intro")}
       action={<Button onClick={() => setSetupOpen(true)}>{t("meet.people.setupButton")}</Button>}
     />
   ) : pickingInterest ? (
@@ -607,7 +606,7 @@ function PersonView({
 
       {card.reasons.length > 0 && (
         <div>
-          <p className="mt-3.5 mb-1.5 px-0.5 text-[12px] font-medium text-muted-foreground">{t("meet.card.why", { name: firstName(name) })}</p>
+          <div className="mt-3" />
           <ul className="flex flex-wrap gap-1.5">
             {card.reasons.map((reason, i) => {
               const Icon = reasonIcon(reason);

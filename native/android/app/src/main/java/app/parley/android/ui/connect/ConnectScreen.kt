@@ -240,7 +240,7 @@ fun ConnectScreen(nav: Navigator) {
             item(key = "for-you") {
                 Box(Modifier.padding(top = 16.dp)) {
                     when {
-                        !hasProfile -> EmptyState(Art.People, t("meet.people.setupTitle"), t("meet.people.intro"), tight = true) {
+                        !hasProfile -> EmptyState(Art.People, t("meet.people.setupTitle"), null, tight = true) {
                             Spacer(Modifier.height(20.dp)); Button(t("meet.people.setupButton"), onClick = setup)
                         }
                         pickingInterest -> EmptyState(Art.People, t("meet.people.interestPick"), null, tight = true)
@@ -371,7 +371,7 @@ private fun PersonView(card: JSONObject, actions: @Composable () -> Unit) {
         }
         val reasons = card.optJSONArray("reasons")
         if (reasons != null && reasons.length() > 0) {
-            Txt(t("meet.card.why", "name" to first(name)), P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.padding(start = 2.dp, end = 2.dp, top = 14.dp, bottom = 6.dp))
+            Spacer(Modifier.height(12.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (i in 0 until reasons.length()) {
                     val r = reasons.getJSONObject(i)

@@ -224,7 +224,6 @@ object FolderEditor {
                     }
                 }
             }
-            Txt(t("settings.plus.listNote"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
         }
     }
 

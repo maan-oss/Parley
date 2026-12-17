@@ -542,7 +542,7 @@ fun NotificationsScreen(nav: Navigator) {
     SettingsPage(nav, t("settings.section.notifications")) {
         Group {
             SettingRow(Lucide.bell, t("settings.notify.phone"), if (allowed) null else t("settings.notify.blocked"), chevron = false, value = if (allowed) t("settings.notify.on") else null, trailingButton = if (allowed) null else (t("settings.notify.allow") to allow)) { if (!allowed) allow() }
-            ToggleRow(t("settings.notify.closed"), if (allowed) t("settings.notify.closedOn") else null, on = allowed, icon = Lucide.smartphone) { allow() }
+            ToggleRow(t("settings.notify.closed"), null, on = allowed, icon = Lucide.smartphone) { allow() }
             SettingRow(Lucide.bellRing, t("settings.notify.testAlert"), if (allowed) null else t("settings.notify.testAlertOff"), chevron = false, last = true, trailingButton = t("settings.notify.testAlertSend") to {
                 if (allowed) {
                     app.parley.android.push.Alerts.show(context, JSONObject().put("title", "Parley").put("body", t("settings.notify.testBody")).put("tag", "test"))

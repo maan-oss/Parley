@@ -387,7 +387,6 @@ private fun calendarSheet(id: String, title: String, startsAt: Long, endsAt: Lon
                     close()
                 }
             }
-            Txt(t("thread.event.calendar.note"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
         }
     }
 }

@@ -2537,7 +2537,6 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
             </button>
           </li>
         </ul>
-        <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("thread.event.calendar.note")}</p>
       </div>
     </Sheet>
   );

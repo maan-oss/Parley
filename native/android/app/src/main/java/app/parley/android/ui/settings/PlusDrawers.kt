@@ -546,10 +546,6 @@ object PlusDrawers {
                 SiteArt(icon, Modifier.size(44.dp).clip(CircleShape))
                 Column(Modifier.padding(top = 6.dp).clip(RoundedCornerShape(10.dp)).background(c.field).padding(horizontal = 8.dp, vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Txt("Parley", P.type.caption.copy(fontSize = 11.sp, lineHeight = 12.sp), weight = FontWeight.SemiBold)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Box(Modifier.size(4.dp).clip(CircleShape).background(c.live))
-                        Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 8.5.sp, lineHeight = 10.sp), color = c.liveInk, weight = FontWeight.Medium)
-                    }
                 }
             }
             Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(4.dp)) {

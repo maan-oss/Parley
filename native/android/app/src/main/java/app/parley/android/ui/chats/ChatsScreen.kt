@@ -340,7 +340,6 @@ fun ChatsScreen(nav: Navigator) {
                 if (view == "locked") ChatsView.view = "chats" else if (ChatsView.lockedOpen) ChatsView.view = "locked" else nav.push(Route.LockedChats)
             }, 2))
             add(E(MenuItem("starred", t("chats.starred"), Lucide.star) { nav.push(Route.Starred(null)) }, 2))
-            add(E(MenuItem("feedback", t("chats.feedback.title"), Lucide.bug) { FeedbackSheet.open() }, 3))
         }
         return entries.mapIndexed { i, e -> MenuItem(e.item.key, e.item.label, e.item.icon, hint = e.item.hint, divider = i > 0 && entries[i - 1].section != e.section, onSelect = e.item.onSelect) }
     }
@@ -439,7 +438,6 @@ fun ChatsScreen(nav: Navigator) {
             if (!hasChats && view == "chats" && !searching && activeFilter == "all" && lockedChats.isEmpty() && requests.isNotEmpty()) {
                 item(key = "h-waiting", contentType = "heading") { ResultsHeading(t("chats.requests.title")) }
                 items(requests, key = { "w:" + it.id }, contentType = { "chat" }) { chat -> RequestRow(chat, meId, now) { repo.read(chat.id); nav.push(Route.Thread(chat.id)) } }
-                item(key = "w-note", contentType = "note") { Txt(t("chats.requests.emptyText"), P.type.footnote.copy(lineHeight = 21.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 44.dp, end = 44.dp, top = 12.dp)) }
             }
             if (!hasChats && view == "chats" && !searching && activeFilter == "all" && (lockedChats.isNotEmpty() || requests.isEmpty())) item(key = "empty", contentType = "empty") {
                 app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Chats, if (lockedChats.isNotEmpty()) t("chats.nav.newChat") else t("chats.empty.title"), t("chats.empty.text"), tight = true) {

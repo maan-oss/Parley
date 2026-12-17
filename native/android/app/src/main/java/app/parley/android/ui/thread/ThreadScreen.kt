@@ -1492,7 +1492,8 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
         activity != null -> activity.second
         chat == null -> ""
         selfChat -> t("chats.messageYourselfHint")
-        chat.kind == "direct" -> if (chat.blocked) t("thread.blocked") else app.parley.android.data.Fmt.lastSeenText(chat.online, other?.lastSeen).ifEmpty { t("thread.tapForInfo") }
+        // Online shows as the green dot on the picture alone: the tile under it is just the name.
+        chat.kind == "direct" -> if (chat.blocked) t("thread.blocked") else if (online) "" else app.parley.android.data.Fmt.lastSeenText(false, other?.lastSeen)
         chat.kind == "announcement" -> t("thread.channelSubtitle", "count" to chat.memberIds.size)
         else -> {
             val me = repo.me.value?.id

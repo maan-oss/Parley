@@ -67,5 +67,5 @@ export const LANGUAGE_FILES: Record<string, string> = {
   "zh-CN": "zh-CN.2952895e1008.json",
   "zh-TW": "zh-TW.22084529beda.json",
   "zu": "zu.0cbd68292f96.json",
-  "en": "en.395e098a7ded.json",
+  "en": "en.c4cb54a06001.json",
 };

@@ -17,7 +17,7 @@ export const en = {
   "mine.summary_one": "{count} update · {time}",
   "mine.summary_other": "{count} updates · {time}",
   "mine.addMore": "Add to my updates",
-  "mine.addHint": "Share a photo, a video or a few words for a day",
+  "mine.addHint": "Tap to add an update",
   recent: "Recent updates",
   viewed: "Viewed updates",
   muted: "Muted updates",

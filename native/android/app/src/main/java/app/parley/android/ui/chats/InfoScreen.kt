@@ -370,7 +370,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 // Media, links and docs, with the latest photos under it; then Starred messages.
                 InfoCard {
                     Column(Modifier.fillMaxWidth()) {
-                        SettingRow(Lucide.images, t("info.media.title"), value = if (shared > 0) app.parley.android.data.Fmt.number(shared) else t("info.starredNone"), last = strip.isEmpty()) { nav.push(Route.SharedMedia(chat.id)) }
+                        SettingRow(Lucide.images, t("info.media.title"), value = if (shared > 0) app.parley.android.data.Fmt.number(shared) else null, last = strip.isEmpty()) { nav.push(Route.SharedMedia(chat.id)) }
                         if (strip.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(start = 52.dp, end = 16.dp, top = 2.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             for (i in 0 until 4) Box(Modifier.weight(1f).aspectRatio(1f)) {
                                 strip.getOrNull(i)?.let { src ->
@@ -382,7 +382,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                             }
                         }
                         Box(Modifier.fillMaxWidth().padding(start = 54.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                        SettingRow(Lucide.star, t("chats.starred"), value = if (starred > 0) app.parley.android.data.Fmt.number(starred) else t("info.starredNone"), last = true) { nav.push(Route.Starred(chat.id)) }
+                        SettingRow(Lucide.star, t("chats.starred"), value = if (starred > 0) app.parley.android.data.Fmt.number(starred) else null, last = true) { nav.push(Route.Starred(chat.id)) }
                     }
                 }
                 // How this chat behaves for you.

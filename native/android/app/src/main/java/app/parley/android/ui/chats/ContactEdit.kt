@@ -78,7 +78,6 @@ object ContactEdit {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FloatField(nickname, { nickname = it.take(ContactCards.NICKNAME_MAX) }, t("info.contact.nickname"), Modifier.padding(top = 6.dp), capitalize = true)
-                Txt(t("info.contact.nicknameHint", "name" to own), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
             }
             FloatField(phone, { phone = it.take(ContactCards.PHONE_MAX) }, t("settings.phone.title"), keyboard = KeyboardType.Phone)
             FloatField(email, { email = it.take(ContactCards.EMAIL_MAX) }, t("info.business.email"), keyboard = KeyboardType.Email)

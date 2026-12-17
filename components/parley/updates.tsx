@@ -488,9 +488,7 @@ export function UpdatesScreen() {
           {people.length === 0 &&
             (channelsOff && mine.length === 0 ? (
               <Empty tight icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="py-6" />
-            ) : (
-              <p className="px-1 pt-1 text-[13.5px] leading-snug text-muted-foreground">{t("status.empty.title")}</p>
-            ))}
+            ) : null)}
         </div>
 
         {recent.length > 0 && (
