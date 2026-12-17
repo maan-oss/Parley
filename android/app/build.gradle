@@ -7,6 +7,15 @@ def releaseKeystore = System.getenv("PARLEY_KEYSTORE")
 android {
     namespace = "app.parley.messenger"
     compileSdk = rootProject.ext.compileSdkVersion
+    // Parley AI's native engine (src/main/cpp, ParleyAiPlugin.java) is built with this NDK, which Android Studio downloads
+    // the first time it is needed.
+    ndkVersion = "27.2.12479018"
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
     defaultConfig {
         applicationId "app.parley.messenger"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -14,6 +23,14 @@ android {
         versionCode = Integer.parseInt(System.getenv("PARLEY_VERSION_CODE") ?: "1")
         versionName = System.getenv("PARLEY_VERSION_NAME") ?: "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        externalNativeBuild {
+            cmake {
+                // arm64 phones only: on any other the app runs Parley AI with its WebAssembly engine, as before. Always an
+                // optimised build, since a debug build of llama.cpp is too slow to use.
+                abiFilters "arm64-v8a"
+                arguments "-DANDROID_STL=c++_shared", "-DCMAKE_BUILD_TYPE=Release"
+            }
+        }
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
@@ -30,9 +47,9 @@ android {
             }
         }
     }
-    // Parley AI's native engine (ParleyAiPlugin.java) ships one CPU backend per family of phone chip, and llama.cpp picks the
-    // best one at run time by reading the app's native library folder, so the libraries are installed as files there rather
-    // than read from inside the APK. libc++_shared.so may also come from a library the app uses; any copy will do.
+    // Parley AI's native engine ships one CPU backend per family of phone chip, and llama.cpp picks the best one at run time
+    // by reading the app's native library folder, so the libraries are installed as files there rather than read from inside
+    // the APK. libc++_shared.so may also come from a library the app uses; any copy will do.
     packaging {
         jniLibs {
             useLegacyPackaging = true

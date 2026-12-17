@@ -1,12 +1,28 @@
-# Parley AI's native engine for Android (arm64-v8a), built by tools/native-ai/build-android.sh with the NDK, not by Gradle:
-# the built libraries are kept in android/app/src/main/jniLibs/arm64-v8a, so building the app needs no NDK. The build follows
-# llama.cpp's own Android example: llama and ggml as shared libraries, and one CPU backend per family of phone chip, loaded
-# at run time (ggml_backend_load_all_from_path) so each phone gets the fastest code it can run.
+# Parley AI's native engine for Android (arm64-v8a), built by Gradle with the NDK (android/app/build.gradle) and checked on
+# its own by tools/native-ai/build-android.sh. The build follows llama.cpp's own Android example: llama and ggml as shared
+# libraries, and one CPU backend per family of phone chip, loaded at run time (ggml_backend_load_all_from_path) so each phone
+# gets the fastest code it can run.
+#
+# llama.cpp comes from one pinned commit, checked against its SHA-256, so every build runs the code that was tested
+# (tools/native-ai/smoke.cpp). LLAMA_SRC points at a local checkout instead.
 cmake_minimum_required(VERSION 3.22)
 project(parley_ai C CXX)
 set(CMAKE_CXX_STANDARD 17)
 
-set(LLAMA_SRC "" CACHE PATH "llama.cpp checkout")
+set(LLAMA_SRC "" CACHE PATH "llama.cpp checkout (empty: download the pinned commit)")
+if(NOT LLAMA_SRC)
+    include(FetchContent)
+    set(LLAMA_COMMIT 0c93da0d76cbbb62489684e048407cfeff73bd31)
+    FetchContent_Declare(llama_cpp
+        URL https://github.com/ggml-org/llama.cpp/archive/${LLAMA_COMMIT}.tar.gz
+        URL_HASH SHA256=cc167f4585c7953ce26d81f749b9985a1cecfc5c6c7ef4b0b202972270c36b18
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_GetProperties(llama_cpp)
+    if(NOT llama_cpp_POPULATED)
+        FetchContent_Populate(llama_cpp)
+    endif()
+    set(LLAMA_SRC ${llama_cpp_SOURCE_DIR})
+endif()
 set(BUILD_SHARED_LIBS ON CACHE BOOL "" FORCE)
 set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
