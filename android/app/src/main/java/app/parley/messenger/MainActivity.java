@@ -40,6 +40,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ParleySpeechPlugin.class);
         registerPlugin(ParleyNetworkPlugin.class);
         registerPlugin(ParleyLocationPlugin.class);
+        registerPlugin(ParleyAiPlugin.class);
         super.onCreate(savedInstanceState);
         open = this;
         updatePip();

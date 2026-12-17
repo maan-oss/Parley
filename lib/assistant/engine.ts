@@ -10,7 +10,8 @@
 import type { Model, Wllama } from "@wllama/wllama";
 import { AI_BASE, AI_WASM } from "./files";
 import { packsFor } from "./pack-catalogue";
-import { PackMismatch, dropPacksBut, keptPacks, packBlob, removePack as deletePack, savePack } from "./pack-store";
+import { PackMismatch, dropPacksBut, keptPacks, packBlob, packFile, removePack as deletePack, savePack } from "./pack-store";
+import { NativeError, hasNativeEngine, nativeDownload, nativeGenerate, nativeLoad, nativeRemove, nativeStatus, nativeUnload } from "./native";
 import type { Pack, Route } from "./packs";
 
 export type ModelId = "light" | "sharp";
@@ -79,6 +80,8 @@ export type EngineState = {
 const CHOICE_KEY = "parley.ai.model";
 const IDLE_MS = 90_000;
 const CONTEXT = 4096;
+// The native engine keeps the model's weights out of the app's memory, so it can afford a longer chat.
+const NATIVE_CONTEXT = 8192;
 
 function storedChoice(): ModelId {
   try {
@@ -120,6 +123,27 @@ function tightFor(id: ModelId): boolean {
   return mem !== null && mem < MODELS[id].minMemory;
 }
 
+// Which engine runs the model: llama.cpp built into the Android app (lib/assistant/native.ts) when the app has it and the phone
+// can run it, and llama.cpp for WebAssembly (@wllama/wllama) everywhere else. Settled once, by probe().
+type Backend = "wasm" | "native";
+let backend: Backend = "wasm";
+let backendPicked: Promise<Backend> | null = null;
+function pickBackend(): Promise<Backend> {
+  return (backendPicked ??= (async () => {
+    if (!hasNativeEngine()) return "wasm";
+    try {
+      return (await nativeStatus()).available ? "native" : "wasm";
+    } catch {
+      return "wasm";
+    }
+  })().then((b) => (backend = b)));
+}
+
+// The native engine's kept files, by name.
+async function nativeFiles(): Promise<Map<string, number>> {
+  return new Map((await nativeStatus()).files.map((f) => [f.file, f.size]));
+}
+
 type Lib = typeof import("@wllama/wllama");
 let lib: Promise<Lib> | null = null;
 const load = () => (lib ??= import("@wllama/wllama"));
@@ -135,6 +159,16 @@ let probing: Promise<void> | null = null;
 export function probe(): Promise<void> {
   return (probing ??= (async () => {
     const choice = storedChoice();
+    if ((await pickBackend()) === "native") {
+      try {
+        const files = await nativeFiles();
+        const size = files.get(MODELS[choice].file);
+        const packs = size ? packsFor(choice).filter((p) => files.has(packFile(p))).map((p) => p.id) : [];
+        return set({ phase: size ? "present" : "absent", choice, size: size ?? 0, tight: tightFor(choice), problem: null, packs });
+      } catch {
+        return set({ phase: "absent", choice, tight: tightFor(choice) });
+      }
+    }
     if (!supported()) return set({ phase: "unsupported", choice });
     try {
       const model = await kept(choice);
@@ -152,6 +186,7 @@ let downloadAbort: AbortController | null = null;
 export async function download(): Promise<void> {
   if (state.phase !== "absent") return;
   const info = MODELS[state.choice];
+  if (backend === "native") return downloadNative(info);
   try {
     const est = await navigator.storage.estimate();
     if (est.quota !== undefined && est.usage !== undefined && est.quota - est.usage < info.bytes * 1.1) return set({ problem: "space" });
@@ -178,6 +213,25 @@ export async function download(): Promise<void> {
   }
 }
 
+async function downloadNative(info: ModelInfo): Promise<void> {
+  downloadAbort = new AbortController();
+  set({ phase: "downloading", progress: 0, total: info.bytes, problem: null });
+  try {
+    const file = await nativeDownload(
+      { url: modelUrl(info), file: info.file },
+      (loaded, total) => set({ progress: total ? loaded / total : 0, total: total || info.bytes }),
+      downloadAbort.signal,
+    );
+    set({ phase: "present", size: file.size, progress: 1 });
+    void dropOthers();
+  } catch (err) {
+    const code = err instanceof NativeError ? err.code : "network";
+    set({ phase: "absent", progress: 0, problem: code === "cancelled" ? null : code === "space" ? "space" : "network" });
+  } finally {
+    downloadAbort = null;
+  }
+}
+
 export function cancelDownload() {
   downloadAbort?.abort();
 }
@@ -186,13 +240,13 @@ export function cancelDownload() {
 export async function remove(): Promise<void> {
   await unload();
   try {
-    const model = await kept(state.choice);
-    await model?.remove();
+    if (backend === "native") await nativeRemove([...(await nativeFiles()).keys()]);
+    else await (await kept(state.choice))?.remove();
   } catch {
     // Already gone.
   }
   // Packs are trained for this model and do nothing without it.
-  await dropPacksBut([]);
+  if (backend === "wasm") await dropPacksBut([]);
   set({ phase: "absent", size: 0, progress: 0, problem: null, packs: [] });
 }
 
@@ -213,6 +267,10 @@ export async function choose(id: ModelId): Promise<void> {
 // Deletes every kept model but the chosen one: the phone keeps one at a time.
 async function dropOthers() {
   try {
+    if (backend === "native") {
+      const keep = new Set([MODELS[state.choice].file, ...packsFor(state.choice).map(packFile)]);
+      return await nativeRemove([...(await nativeFiles()).keys()].filter((f) => !keep.has(f)));
+    }
     const { ModelManager } = await load();
     const url = modelUrl(MODELS[state.choice]);
     for (const m of await new ModelManager().getModels()) if (m.url !== url) await m.remove();
@@ -237,12 +295,20 @@ export async function downloadPack(id: string): Promise<void> {
   packAbort = new AbortController();
   set({ packJob: { id, progress: 0 }, packProblem: null });
   try {
-    await savePack(pack, packAbort.signal, (loaded, total) => set({ packJob: { id, progress: total ? loaded / total : 0 } }));
+    const progress = (loaded: number, total: number) => set({ packJob: { id, progress: total ? loaded / total : 0 } });
+    if (backend === "native") {
+      await nativeDownload({ url: pack.url, file: packFile(pack), bytes: pack.bytes, sha256: pack.sha256 }, progress, packAbort.signal).catch((err) => {
+        throw err instanceof NativeError && err.code === "mismatch" ? new PackMismatch(id) : err;
+      });
+    } else {
+      await savePack(pack, packAbort.signal, progress);
+    }
     set({ packs: [...state.packs, id], packJob: null });
     await unloadIfPacksChanged();
   } catch (err) {
     const stopped = packAbort?.signal.aborted;
-    set({ packJob: null, packProblem: stopped ? null : err instanceof PackMismatch ? "mismatch" : /quota|space/i.test(String(err)) ? "space" : "network" });
+    const space = /quota|space/i.test(String(err)) || (err instanceof NativeError && err.code === "space");
+    set({ packJob: null, packProblem: stopped ? null : err instanceof PackMismatch ? "mismatch" : space ? "space" : "network" });
   } finally {
     packAbort = null;
   }
@@ -255,18 +321,20 @@ export function cancelPack() {
 export async function removePack(id: string): Promise<void> {
   const pack = packsFor(state.choice).find((p) => p.id === id);
   if (!pack) return;
-  await deletePack(pack).catch(() => undefined);
+  await (backend === "native" ? nativeRemove([packFile(pack)]) : deletePack(pack)).catch(() => undefined);
   set({ packs: state.packs.filter((p) => p !== id) });
   await unloadIfPacksChanged();
 }
 
 // The model holds its packs from when it loaded, so a pack kept or deleted since means loading it again (at the next recap).
 async function unloadIfPacksChanged() {
-  if (!engine || state.phase === "writing") return;
+  if ((!engine && !nativeLoaded) || state.phase === "writing") return;
   if (loadedPacks.map((p) => p.id).join() !== state.packs.join()) await unload();
 }
 
 let engine: Wllama | null = null;
+// Whether the native engine holds the model (it lives in the app, not in this page).
+let nativeLoaded = false;
 // The packs the loaded model holds, in the order llama.cpp numbers them.
 let loadedPacks: Pack[] = [];
 let loading: Promise<Wllama> | null = null;
@@ -279,7 +347,32 @@ async function unload() {
   loading = null;
   loadedPacks = [];
   if (e) await e.exit().catch(() => undefined);
+  if (nativeLoaded) {
+    nativeLoaded = false;
+    await nativeUnload().catch(() => undefined);
+  }
   if (state.phase === "ready") set({ phase: "present" });
+}
+
+let nativeLoading: Promise<void> | null = null;
+function readyNative(): Promise<void> {
+  if (nativeLoaded) return Promise.resolve();
+  return (nativeLoading ??= (async () => {
+    set({ phase: "loading", problem: null });
+    try {
+      const packs = packsFor(state.choice).filter((p) => state.packs.includes(p.id));
+      const res = await nativeLoad(MODELS[state.choice].file, packs.map(packFile), NATIVE_CONTEXT);
+      // A pack that failed to load is left out; the rest keep their order, which is how the engine numbers them.
+      loadedPacks = packs.filter((p) => !res.skipped.includes(packFile(p)));
+      nativeLoaded = true;
+      set({ phase: "ready" });
+    } catch (err) {
+      set({ phase: "present", problem: "load" });
+      throw err;
+    } finally {
+      nativeLoading = null;
+    }
+  })());
 }
 
 async function ready(): Promise<Wllama> {
@@ -349,6 +442,7 @@ export async function* generate(
   route: Route = [],
   opts: GenerateOptions = {},
 ): AsyncGenerator<string> {
+  if (backend === "native") return yield* generateNative(prompt, signal, route, opts);
   const w = await ready();
   if (signal.aborted) return;
   clearTimeout(idle);
@@ -383,6 +477,45 @@ export async function* generate(
     }
   } finally {
     if (engine) set({ phase: "ready" });
+    idle = setTimeout(() => void unload(), IDLE_MS);
+  }
+}
+
+async function* generateNative(
+  prompt: { system: string; user: string } | { messages: Messages },
+  signal: AbortSignal,
+  route: Route,
+  opts: GenerateOptions,
+): AsyncGenerator<string> {
+  await readyNative();
+  if (signal.aborted) return;
+  clearTimeout(idle);
+  set({ phase: "writing" });
+  try {
+    const messages =
+      "messages" in prompt
+        ? prompt.messages
+        : [
+            { role: "system" as const, content: prompt.system },
+            { role: "user" as const, content: prompt.user },
+          ];
+    yield* nativeGenerate(
+      messages,
+      {
+        maxTokens: opts.maxTokens ?? 320,
+        temperature: opts.temperature ?? 0.2,
+        topP: 0.9,
+        packScales: loadedPacks.map((p) => route.find((r) => r.id === p.id)?.scale ?? 0),
+      },
+      signal,
+    );
+  } catch (err) {
+    if (!signal.aborted) {
+      set({ problem: "run" });
+      throw err;
+    }
+  } finally {
+    if (nativeLoaded) set({ phase: "ready" });
     idle = setTimeout(() => void unload(), IDLE_MS);
   }
 }

@@ -3,6 +3,7 @@
 #include "chat.h"
 #include "common.h"
 #include "llama.h"
+#include "ggml-backend.h"
 
 #include <algorithm>
 #include <chrono>
@@ -49,6 +50,15 @@ Engine::Engine() {
 
 Engine::~Engine() { unload(); }
 
+int load_backends(const std::string & dir) {
+    // The Android build ships one CPU backend per family of phone chip (with or without dot product, int8 matrix multiply,
+    // SVE) and ggml loads the best one this phone supports. The host build has its CPU backend built in, and this finds
+    // nothing more.
+    Engine probe;  // makes sure the backend is initialised once
+    if (!dir.empty()) ggml_backend_load_all_from_path(dir.c_str());
+    return static_cast<int>(ggml_backend_dev_count());
+}
+
 void Engine::unload() {
     if (tmpls_) { common_chat_templates_free(tmpls_); tmpls_ = nullptr; }
     if (ctx_) { llama_free(ctx_); ctx_ = nullptr; }
@@ -61,6 +71,7 @@ void Engine::unload() {
 bool Engine::load(const std::string & model_path, const std::vector<std::string> & pack_paths, const LoadOptions & opts,
                   std::string & error, std::vector<std::string> & skipped) {
     unload();
+    if (ggml_backend_dev_count() == 0) { error = "no engine for this phone's processor"; return false; }
     llama_model_params mp = llama_model_default_params();
     mp.n_gpu_layers = 0;
     mp.load_mode = LLAMA_LOAD_MODE_MMAP;

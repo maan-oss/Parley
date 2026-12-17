@@ -81,6 +81,10 @@ private:
     std::atomic<bool> cancel_{false};
 };
 
+// Loads the engine's CPU backends from a folder (the Android app's native library folder), and returns how many devices
+// there are. Call once before the first load(); the host build needs no folder.
+int load_backends(const std::string & dir);
+
 // The length of the longest prefix of `s` that ends on a whole UTF-8 character, so a character split across two tokens
 // (common in Gujarati and Hindi) is never handed on in halves.
 size_t complete_utf8_prefix(const std::string & s);
