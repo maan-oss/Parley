@@ -153,6 +153,7 @@ export const ro: Translation<typeof en> = {
   "calls.badExpiry": "Alegeți o dată care nu a trecut.",
   "calls.guestSignedIn": "Sunteți conectat la Parley. Intrați cu contul dumneavoastră.",
   "calls.guestName": "Scrieți-vă numele ca să intrați.",
+  "chats.guestLimited": "Fă-ți un cont Parley ca să faci asta.",
   "calls.reasonEmpty": "Mai întâi spuneți sau scrieți de ce sunați.",
   "calls.reminderUnavailable": "Acest memento nu poate fi setat.",
   "calls.reminderTime": "Alegeți o oră între un minut și 30 de zile de acum.",

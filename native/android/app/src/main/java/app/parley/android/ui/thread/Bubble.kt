@@ -96,6 +96,8 @@ val LocalReadTone = androidx.compose.runtime.compositionLocalOf { Color.Unspecif
 
 /** Words being searched for in the chat: they're marked in the bubbles' text. */
 val LocalFind = androidx.compose.runtime.compositionLocalOf { "" }
+/** What tapping a date, time or amount in a message does (the chat's own: ThreadScreen). Null where chips aren't offered. */
+val LocalChipOpen = androidx.compose.runtime.compositionLocalOf<((MessageRow, Chip) -> Unit)?> { null }
 
 /** A message's words, as the website sets them (text-[0.9375rem] leading-[1.42]): line boxes of exactly 21.3, as CSS draws them. */
 @Composable
@@ -368,7 +370,10 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                             quote?.first?.let { StatusQuoteCard(it, mine, fg) }
                             quote?.second?.let { StatusMentionCard(it, mine, fg) }
                             val mentions = if (group && m.kind == "text") remember(m.metaJson) { mentionLabels(m.metaJson) } else emptyList()
-                            BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier, mentions, mine)
+                            // Dates, times and rupee amounts in the words (Chips.kt): tapping one opens Remind me or Pay.
+                            val chipOpen = LocalChipOpen.current
+                            val chips = if (m.kind == "text" && chipOpen != null) remember(body, m.createdAt) { Chips.find(body, m.createdAt) } else emptyList()
+                            BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier, mentions, mine, chips = chips, onChip = { chipOpen?.invoke(m, it) })
                         }
                     }
                 }
@@ -490,7 +495,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
  * full width, as a block with a float that doesn't fit does.
  */
 @Composable
-internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null) {
+internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null, chips: List<Chip> = emptyList(), onChip: (Chip) -> Unit = {}) {
     val info = remember { arrayOf<TextLayoutResult?>(null) }
     val probeOf = LocalFlightProbe.current
     val style = messageText().let { if (italic) it.copy(fontStyle = FontStyle.Italic) else it }
@@ -502,8 +507,8 @@ internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String
             val nav = app.parley.android.ui.nav.LocalNav.current
             val dark = P.colors.dark
             // A mention in someone else's message wears the named person's colour, as a sender's name does; in one's own, bold alone.
-            val shown = remember(body, find, mentions, dark, lead) {
-                val words = linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else nameInk(m.hue, dark) }) { id ->
+            val shown = remember(body, find, mentions, dark, lead, chips) {
+                val words = linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else nameInk(m.hue, dark) }, chips = chips, onChip = onChip) { id ->
                     nav?.push(app.parley.android.ui.nav.Route.Person(id))
                 }
                 if (lead == null) words else androidx.compose.ui.text.buildAnnotatedString {
@@ -517,7 +522,24 @@ internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String
                 ) { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) { Icon(lead, fg, size = 14.dp, stroke = 2f) } },
             )
             val probe = LocalFlightProbe.current
-            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it }, inlineContent = inline, modifier = if (probe != null) Modifier.onPlaced { probe.words = it } else Modifier)
+            // A chip's dotted line, as the website draws it (a dotted underline at half the words' strength), under each line it covers.
+            val dotted = if (chips.isEmpty()) Modifier else Modifier.drawBehind {
+                val l = info[0] ?: return@drawBehind
+                val shift = if (lead == null) 0 else 1
+                val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(1.5.dp.toPx(), 2.5.dp.toPx()))
+                for (c in chips) {
+                    val s = c.start + shift
+                    val e = c.end + shift
+                    if (e > l.layoutInput.text.length) continue
+                    for (line in l.getLineForOffset(s)..l.getLineForOffset(e - 1)) {
+                        val x0 = if (line == l.getLineForOffset(s)) l.getHorizontalPosition(s, true) else l.getLineLeft(line)
+                        val x1 = if (line == l.getLineForOffset(e - 1)) l.getHorizontalPosition(e, true) else l.getLineRight(line)
+                        val y = l.getLineBaseline(line) + 3.dp.toPx()
+                        drawLine(fg.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(minOf(x0, x1), y), androidx.compose.ui.geometry.Offset(maxOf(x0, x1), y), 1.5.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round, dash)
+                    }
+                }
+            }
+            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it }, inlineContent = inline, modifier = (if (probe != null) Modifier.onPlaced { probe.words = it } else Modifier).then(dotted))
             // The copy of the words in the box's colours, flying out of it, has no time or ticks (.flight-field).
             if (LocalFlightField.current) Box(Modifier.graphicsLayer { alpha = 0f }) { MetaRow(time, metaTint, ticks, edited) } else MetaRow(time, metaTint, ticks, edited)
         },

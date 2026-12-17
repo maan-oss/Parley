@@ -150,6 +150,7 @@ export const fil: Translation<typeof en> = {
   "calls.badExpiry": "Pumili ng petsang hindi pa lumilipas.",
   "calls.guestSignedIn": "Naka-sign in ka sa Parley. Sumali na lang gamit ang iyong account.",
   "calls.guestName": "I-type ang iyong pangalan para sumali.",
+  "chats.guestLimited": "Gumawa ng Parley account para magawa iyan.",
   "calls.reasonEmpty": "Sabihin o i-type muna kung bakit ka tumatawag.",
   "calls.reminderUnavailable": "Hindi maitakda ang paalalang ito.",
   "calls.reminderTime": "Pumili ng oras mula isang minuto hanggang 30 araw mula ngayon.",

@@ -3,7 +3,8 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { currentUserId } from "@/lib/server/accounts";
-import { guestLinkOf, isGuestId } from "@/lib/server/guests";
+import { chatGuestOf, guestLinkOf, isGuestId } from "@/lib/server/guests";
+import { GuestChat } from "@/components/parley/guest-chat";
 import { projectState } from "@/lib/server/projection";
 import { buildId } from "@/lib/server/build-id";
 import { COPY_COOKIE, COPY_SEP } from "@/lib/device-store";
@@ -38,6 +39,19 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   await connection();
   const userId = await currentUserId();
   if (!userId) redirect("/welcome");
+  // A guest writing from a contact link has only that chat (guest-chat.tsx), on any address here.
+  const guestChat = isGuestId(userId) ? await chatGuestOf(userId) : null;
+  if (guestChat) {
+    const state = await projectState(userId);
+    if (!state) redirect("/welcome");
+    return (
+      <AppProvider initial={state} expect={userId} keep={false}>
+        <FeaturesProvider value={{ giphy: false }}>
+          <GuestChat chatId={guestChat.chatId} ownerId={guestChat.ownerId} />
+        </FeaturesProvider>
+      </AppProvider>
+    );
+  }
   // A guest (in a call through a link, without an account) has only that call.
   if (isGuestId(userId)) {
     const linkId = await guestLinkOf(userId);

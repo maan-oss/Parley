@@ -150,6 +150,7 @@ export const si: Translation<typeof en> = {
   "calls.badExpiry": "ගතවී නොමැති දිනයක් තෝරන්න.",
   "calls.guestSignedIn": "ඔබ Parley වෙත පිවිසී සිටී. ඒ වෙනුවට ඔබේ ගිණුමෙන් එක්වන්න.",
   "calls.guestName": "එක්වීමට ඔබේ නම ටයිප් කරන්න.",
+  "chats.guestLimited": "එය කිරීමට Parley ගිණුමක් සාදන්න.",
   "calls.reasonEmpty": "පළමුව ඔබ අමතන්නේ ඇයි දැයි කියන්න හෝ ටයිප් කරන්න.",
   "calls.reminderUnavailable": "මෙම මතක් කිරීම සැකසිය නොහැක.",
   "calls.reminderTime": "දැන් සිට මිනිත්තුවක් සහ දින 30 ක් අතර වේලාවක් තෝරන්න.",

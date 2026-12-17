@@ -1,5 +1,6 @@
 "use client";
 
+import { noteUnreadAtOpen } from "@/lib/unread-at-open";
 import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
 import Link from "next/link";
@@ -12,7 +13,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
+import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -54,7 +55,7 @@ import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
 import { lazyPart, useLatch, whenIdle } from "./lazy";
 import { SIDEBAR_ITEMS, TOUCH_RAIL_ITEMS } from "./shell";
-import { useChipRow } from "./chip-row";
+import { useChipRow, useRowEnds } from "./chip-row";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
 // `missed`: a call this person missed, its mark in red as WhatsApp has it.
@@ -90,6 +91,8 @@ const ENGLISH = translator("en");
 export function previewOf(m: Message | undefined, state: Pick<State, "me" | "users">, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): Preview {
   if (!m) return { text: "" };
   if (m.deleted) return { text: t("thread.preview.deleted") };
+  // Not opened on this device yet (its key is still on its way): said as a message, never an empty "Ada:".
+  if (m.meta.undecryptable) return { icon: Clock3, text: t("thread.preview.message") };
   if (m.meta.viewOnce) {
     const opened = m.senderId === state.me.id ? (m.meta.openedBy?.length ?? 0) > 0 : !!m.meta.openedBy?.includes(state.me.id);
     return { icon: ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : isVideoNote(m) ? t("thread.preview.videoNote") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
@@ -529,10 +532,13 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // Keyed by the view as well: the row is drawn afresh on coming back from Requests, Archived or Locked chats, and its new
   // highlight has to be placed under the chosen filter again (it would stay hidden, leaving "All" pale on the background).
   const { row: filterRowElRef, pill: filterPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(`${view}:${liveFilter}`, still);
+  const [filterRowEl, setFilterRowEl] = useState<HTMLDivElement | null>(null);
+  const rowEnds = useRowEnds(filterRowEl);
   const filterRow = useCallback(
     (el: HTMLDivElement | null) => {
       filterRowRef(el);
       filterRowElRef.current = el;
+      setFilterRowEl(el);
     },
     [filterRowRef, filterRowElRef],
   );
@@ -903,6 +909,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         </AnimatePresence>
 
         {view === "chats" ? (
+          <div className="group/chips relative">
           <div
             ref={filterRow}
             data-chat-filters
@@ -968,6 +975,26 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             >
               <Plus className="size-4" strokeWidth={2.2} aria-hidden />
             </button>
+          </div>
+          {/* On a computer, arrows at an end with more chips past it; they show while the pointer is over the row. */}
+          {([-1, 1] as const).map((d) =>
+            (d === -1 ? rowEnds.back : rowEnds.on) ? (
+              <button
+                key={d}
+                type="button"
+                tabIndex={-1}
+                aria-label={t(d === -1 ? "common.back" : "common.next")}
+                onClick={() => rowEnds.step(d)}
+                data-chip-arrow={d === -1 ? "back" : "on"}
+                className={cn(
+                  "glass pointer-coarse:hidden absolute top-3 hidden size-[30px] place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,color,transform] duration-base group-hover/chips:opacity-100 hover:text-foreground active:scale-[0.92] md:grid",
+                  d === -1 ? "start-2" : "end-2",
+                )}
+              >
+                {d === -1 ? <ChevronLeft className="size-4 rtl:rotate-180" strokeWidth={2.2} aria-hidden /> : <ChevronRight className="size-4 rtl:rotate-180" strokeWidth={2.2} aria-hidden />}
+              </button>
+            ) : null,
+          )}
           </div>
         ) : (
           <div className="h-3" />
@@ -1078,7 +1105,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             text={t("chats.empty.text")}
             action={
               // Find someone already here, or send your own link to someone who isn't yet (it opens a chat with you).
-              <div className="flex flex-col items-center gap-1.5">
+              // Side by side on a short screen, so both stay above the tab bar.
+              <div className="flex flex-col items-center gap-1.5 [@media(max-height:700px)]:flex-row [@media(max-height:700px)]:flex-wrap [@media(max-height:700px)]:justify-center">
                 <Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>
                 {!lockedChats.length && (
                   <Button variant="ghost" onClick={() => setInviting(true)}>
@@ -1370,6 +1398,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
             held.current = false;
             return;
           }
+          noteUnreadAtOpen(chat.id, chat.unread);
           markRead(chat.id);
         }}
         className={cn(
@@ -1791,6 +1820,7 @@ function ChatRowView({
               return;
             }
             if (e.metaKey || e.ctrlKey) return;
+            noteUnreadAtOpen(chat.id, chat.unread);
             markRead(chat.id);
             // Beside the list, the chat comes in where it shows (chat-morph.ts); on a phone the chat is
             // pushed over the list instead (screen-push.tsx). The move is made here, not by the link.

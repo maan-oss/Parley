@@ -9,7 +9,7 @@
 import { isHeld, noteDeviceKeys } from "./key-notices";
 import { KEPT_THROUGH_SIGN_OUT } from "../key-directory";
 import { MAX_SIGNAL_CHARS } from "@/lib/protocol";
-import { e2eAddKeys, e2eClaim, e2eDevices, e2eKemKeys, e2eRegisterDevice, e2eRotateKem, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
+import { e2eAddKeys, e2eClaim, e2eClaimAndKem, e2eDevices, e2eKemKeys, e2eRegisterDevice, e2eRotateKem, e2eUnclaimed, statusAudienceDevices } from "@/app/actions";
 import { loadCrypto, type CryptoLib } from "./crypto-lib";
 import { KEM_ROTATE_MS, isPqBody, kemSignedText, needsEpoch, newKemKey, pqKey, pqUnwrap, pqWrap, rotatedKem, type KemOwn, type KemPublic, type PqPeer } from "./pq";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
@@ -337,6 +337,11 @@ function directoryCheck(devices: Device[]): void {
 // Asks for some people's devices when the list kept here is older than a few minutes, so a change in their safety number shows
 // in the chat with them soon after it happens, even when nothing has been sent to them since.
 // `maxAge` 0 asks for them now (a call ringing: its answer is then sealed without asking again). Resolves to whether it worked.
+// Asked as a chat with someone new opens (thread.tsx), so the first message there doesn't wait for the list (bug 5).
+export function warmDirect(userIds: string[]): Promise<boolean> {
+  return checkDevices(userIds, DIRECT_DEVICES_MS);
+}
+
 export function checkDevices(userIds: string[], maxAge = 5 * 60_000): Promise<boolean> {
   return exclusive(async () => {
     await devicesUnlocked(userIds, maxAge <= 0, maxAge);
@@ -412,8 +417,12 @@ async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string
     // A fresh session is made with each device sealed for, even where one is held (a copy sent again, lib/e2e/resend.ts).
     const needed = targets.filter((d) => fresh || (heldBy.get(d.deviceId) ?? []).length === 0);
     const claims = new Map<string, string>();
+    // A first message needs both one-time keys and post-quantum keys: asked for in one trip (e2eClaimAndKem), not two.
+    const epochs = targets.filter((d) => needsEpoch(pqHeld.get(pqKey(d.deviceId)), d.kem, now, fresh));
+    const both = needed.length && epochs.length ? await e2eClaimAndKem(needed.map((d) => d.deviceId), epochs.map((d) => d.deviceId), group) : null;
+    if (both && !both.ok) throw new E2EError(both.code ?? "e2e.noDevices");
     if (needed.length) {
-      const res = await e2eClaim(needed.map((d) => d.deviceId), group);
+      const res = both ?? (await e2eClaim(needed.map((d) => d.deviceId), group));
       if (!res.ok) throw new E2EError(res.code ?? "e2e.noDevices");
       for (const d of needed) {
         const claim = res.claims.find((c) => c.deviceId === d.deviceId);
@@ -430,9 +439,8 @@ async function sealUnlocked(text: string, userIds: string[], onlyDevice?: string
     // The post-quantum keys of the devices a new epoch starts with (lib/e2e/pq.ts): asked for once, and each must be signed
     // by the device it is for. A device with no such key is never sealed to.
     const kems = new Map<string, KemPublic>();
-    const epochs = targets.filter((d) => needsEpoch(pqHeld.get(pqKey(d.deviceId)), d.kem, now, fresh));
     if (epochs.length) {
-      const res = await e2eKemKeys(epochs.map((d) => d.deviceId), group);
+      const res = both ?? (await e2eKemKeys(epochs.map((d) => d.deviceId), group));
       if (!res.ok) throw new E2EError(res.code ?? "e2e.badKeys");
       for (const d of epochs) {
         const k = res.keys.find((x) => x.deviceId === d.deviceId);
@@ -708,7 +716,9 @@ async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (tex
     return null;
   }
 
-  const account = Olm.OlmAccount.from_pickle((await getItem<string>("kv", "account"))!, self.pickleKey);
+  // The account is only needed to start a new session (a pre-key message); unpickling it for every message was most of the
+  // work of reading one, and a burst of messages paid it each time.
+  let account: Account | null = null;
   let session: Session | null = null;
   let text: string | null = null;
   let rest: string[] = [];
@@ -735,6 +745,7 @@ async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (tex
       } else {
         // Only a session with the device the server lists for the sender is accepted: the message must name that device's
         // key. Starting the session uses up the one-time key it was sealed to, and opens the message.
+        account = Olm.OlmAccount.from_pickle((await getItem<string>("kv", "account"))!, self.pickleKey);
         const started = account.create_inbound(sender.curve25519, body);
         try {
           text = started.plaintext;
@@ -771,7 +782,7 @@ async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (tex
     return null;
   } finally {
     session?.free();
-    account.free();
+    account?.free();
   }
   return text;
 }

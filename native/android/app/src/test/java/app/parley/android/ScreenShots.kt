@@ -1,5 +1,12 @@
 package app.parley.android
 
+import app.parley.android.ui.thread.Chip
+import app.parley.android.ui.thread.Chips
+import app.parley.android.ui.thread.moneySheet
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onNodeWithText
@@ -835,6 +842,8 @@ class ScreenShots {
         waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
         ravi.sendText(chat, "Yes! Harbour Kitchen at 7", null)
         waitFor("Ravi's answer") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.mine && !it.waiting } }
+        // Read before the chat opens: an unread line (shown until the chat is left) would otherwise differ from the fresh copy.
+        runBlocking { repo.read(chat) }
         val walls = listOf("plus-lagoon", "plus-ember", "plus-moss", "plus-nocturne")
         compose.setContent {
             val settings by repo.settings.collectAsState()
@@ -1194,6 +1203,8 @@ class ScreenShots {
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        // Ravi's own engine hears of the chat over its connection: sending into it before then is refused (chats.gone).
+        waitFor("Ravi to have the chat") { ravi.chats().any { it.id == chat } }
         val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
         android.graphics.Canvas(bmp).drawColor(android.graphics.Color.rgb(36, 110, 170))
         val out = java.io.ByteArrayOutputStream()
@@ -2167,6 +2178,74 @@ class ScreenShots {
         shot("05-chats-dark")
         compose.onNodeWithText("Zoe Adams").performClick()
         shot("06-thread-dark")
+    }
+
+    @Test
+    fun unreadLine() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        for (i in 1..6) ravi.sendText(chat, "Earlier note $i", null)
+        waitFor("the first six") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 50).count { !it.waiting } >= 6 }
+        runBlocking { repo.read(chat) }
+        for (i in 1..16) ravi.sendText(chat, "New line $i about the weekend plans", null)
+        waitFor("sixteen unread") { runBlocking { repo.refresh() }; (repo.engine.chats().firstOrNull { it.id == chat }?.unread ?: 0) >= 16 }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("240-unread-line")
+        compose.onNodeWithText("16 unread messages").assertExists()
+        compose.onNodeWithText("New line 1 about the weekend plans").assertExists()
+    }
+
+    @Test
+    fun chipsInMessages() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Dinner tomorrow at 7pm, ₹450 each to ravi@okaxis", null)
+        waitFor("the message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 10).any { !it.waiting && it.kind == "text" } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("241-chips")
+        // The words are drawn as one text with the chips as links in it: tap the amount and the time by their place in it.
+        val words = compose.onNodeWithText("Dinner tomorrow at 7pm, ₹450 each to ravi@okaxis", substring = true)
+        words.assertExists()
+        val chips = Chips.find("Dinner tomorrow at 7pm, ₹450 each to ravi@okaxis", System.currentTimeMillis())
+        org.junit.Assert.assertEquals(2, chips.size)
+        compose.runOnUiThread { moneySheet(chips.filterIsInstance<Chip.Money>().first(), "x", "Ravi Kumar") }
+        compose.mainClock.advanceTimeBy(900)
+        shot("242-chip-pay")
+        compose.onAllNodesWithText("Pay ₹450").onFirst().assertExists()
+        compose.onNodeWithText("Open a UPI app").assertExists()
+    }
+
+    @Test
+    fun assistantFace() {
+        compose.setContent {
+            ParleyTheme(false) {
+                androidx.compose.foundation.layout.Column(
+                    androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFFF4F1EA)).padding(24.dp),
+                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(20.dp),
+                ) {
+                    androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
+                        for (m in app.parley.android.ui.components.FaceMood.entries) app.parley.android.ui.components.AssistantFace(110.dp, m, plate = false)
+                    }
+                    androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
+                        for (sz in listOf(28.dp, 40.dp, 56.dp)) app.parley.android.ui.components.AssistantFace(sz)
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(600)
+        shot("243-assistant-face")
     }
 
     @Test

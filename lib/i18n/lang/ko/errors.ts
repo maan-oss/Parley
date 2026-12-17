@@ -150,6 +150,7 @@ export const ko: Translation<typeof en> = {
   "calls.badExpiry": "지나지 않은 날짜를 선택하세요.",
   "calls.guestSignedIn": "Parley에 로그인되어 있어요. 대신 계정으로 참여하세요.",
   "calls.guestName": "참여하려면 이름을 입력하세요.",
+  "chats.guestLimited": "이 작업을 하려면 Parley 계정을 만드세요.",
   "calls.reasonEmpty": "먼저 전화한 이유를 말하거나 입력하세요.",
   "calls.reminderUnavailable": "이 알림은 설정할 수 없어요.",
   "calls.reminderTime": "지금부터 1분 후에서 30일 이내의 시간을 선택하세요.",

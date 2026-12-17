@@ -150,6 +150,7 @@ export const pa: Translation<typeof en> = {
   "calls.badExpiry": "ਅਜਿਹੀ ਤਾਰੀਖ਼ ਚੁਣੋ ਜੋ ਲੰਘ ਨਾ ਚੁੱਕੀ ਹੋਵੇ।",
   "calls.guestSignedIn": "ਤੁਸੀਂ Parley ਵਿੱਚ ਸਾਈਨ ਇਨ ਹੋ। ਇਸਦੀ ਬਜਾਏ ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਸ਼ਾਮਲ ਹੋਵੋ।",
   "calls.guestName": "ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਆਪਣਾ ਨਾਮ ਟਾਈਪ ਕਰੋ।",
+  "chats.guestLimited": "ਇਹ ਕਰਨ ਲਈ Parley ਅਕਾਊਂਟ ਬਣਾਓ।",
   "calls.reasonEmpty": "ਪਹਿਲਾਂ ਦੱਸੋ ਜਾਂ ਟਾਈਪ ਕਰੋ ਕਿ ਤੁਸੀਂ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹੋ।",
   "calls.reminderUnavailable": "ਇਹ ਯਾਦ-ਦਹਾਨੀ ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।",
   "calls.reminderTime": "ਹੁਣ ਤੋਂ ਇੱਕ ਮਿੰਟ ਅਤੇ 30 ਦਿਨਾਂ ਦੇ ਵਿਚਕਾਰ ਦਾ ਸਮਾਂ ਚੁਣੋ।",

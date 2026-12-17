@@ -150,6 +150,7 @@ export const fr: Translation<typeof en> = {
   "calls.badExpiry": "Choisissez une date qui n’est pas déjà passée.",
   "calls.guestSignedIn": "Vous êtes connecté à Parley. Rejoignez plutôt l’appel avec votre compte.",
   "calls.guestName": "Saisissez votre nom pour rejoindre l’appel.",
+  "chats.guestLimited": "Créez un compte Parley pour faire cela.",
   "calls.reasonEmpty": "Dites ou écrivez d’abord pourquoi vous appelez.",
   "calls.reminderUnavailable": "Impossible de programmer ce rappel.",
   "calls.reminderTime": "Choisissez une heure comprise entre 1 minute et 30 jours à partir de maintenant.",

@@ -138,6 +138,8 @@ private sealed interface Item {
     data class Waiting(val count: Int, val first: String) : Item { override val key = "waiting:$first" }
     data object Lock : Item { override val key = "lock" }
     data class KeyChange(val at: Long) : Item { override val key = "keys:$at" }
+    /** thread.tsx's "unread messages" line, above the oldest message that was unread when the chat opened. */
+    data class Unread(val count: Int) : Item { override val key = "unread" }
 }
 
 val REACTIONS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏")
@@ -292,7 +294,14 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             listed.filter { (ids == null || it.id in ids) && searchKindMatches(it, searchKind) }
         }
     }
-    val items = remember(shownMessages, keyChanges) { buildItems(shownMessages, keyChanges) }
+    // thread.tsx unreadAnchor: how many were unread as the chat opened (read the moment it shows, so kept from then), and
+    // the oldest of them, others' messages only. Fixed for as long as the chat is open, as new ones arrive under it.
+    val unreadAtOpen = remember(chatId, chat != null) { chat?.unread ?: 0 }
+    val unreadAnchor = remember(chatId, unreadAtOpen, messages.isNotEmpty()) {
+        if (unreadAtOpen <= 0) null
+        else messages.filter { !it.mine && it.kind != "system" && it.kind != "pin" }.let { o -> o.getOrNull((o.size - unreadAtOpen).coerceAtLeast(0))?.id }
+    }
+    val items = remember(shownMessages, keyChanges, unreadAnchor, filtering) { buildItems(shownMessages, keyChanges, if (filtering) null else unreadAnchor, unreadAtOpen) }
     // The messages pinned here now, newest pin first (worked out from the sealed pin messages, as every device does).
     val pins by androidx.compose.runtime.produceState(emptyList<MessageRow>(), messages) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.pinned(chatId) }
@@ -333,6 +342,18 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         flash = t
         delay(1600)
         if (flash == t) flash = null
+    }
+
+    // Opening with unread messages: the line and the first of them come into view (thread.tsx's jump to the first unread),
+    // the newest still below. Once, as the chat opens.
+    var unreadShown by remember(chatId) { mutableStateOf(false) }
+    LaunchedEffect(items, unreadAnchor) {
+        if (unreadShown || unreadAnchor == null) return@LaunchedEffect
+        val at = items.indexOfFirst { it is Item.Unread }
+        if (at < 0) return@LaunchedEffect
+        unreadShown = true
+        val h = list.layoutInfo.viewportSize.height
+        list.scrollToItem(at + lead, -(h * 62 / 100))
     }
 
     // thread.tsx pick: messages selected (Select in a message's menu), a tap toggling each; the bar at the foot acts on them.
@@ -469,7 +490,16 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val headH = status + if (searching) 112.dp else if (portrait) 154.dp else 63.dp
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
         Box(Modifier.fillMaxSize().imePadding()) {
-            androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "") {
+            val myId = repo.me.value?.id
+            val canEvent = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != myId)
+            val chipOpen: (MessageRow, Chip) -> Unit = { m, chip ->
+                val ch = chat
+                if (ch != null) when (chip) {
+                    is Chip.When -> remindSheet(m, ch, suggested = chip.at, onEvent = if (canEvent) ({ nav.push(Route.NewEvent(chatId, m.body.replace(Regex("\\s+"), " ").trim().take(80), chip.at)) }) else null)
+                    is Chip.Money -> moneySheet(chip, if (m.mine) myId.orEmpty() else m.senderId, if (m.mine) "" else m.senderName)
+                }
+            }
+            androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "", LocalChipOpen provides chipOpen) {
                 LazyColumn(
                     state = list,
                     reverseLayout = true,
@@ -509,6 +539,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
                             is Item.Waiting -> WaitingCard(item.count)
+                            is Item.Unread -> UnreadLine(item.count)
                             Item.Lock -> if (listMode) Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                                 app.parley.android.ui.chats.BroadcastNote(blist)
                                 if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)
@@ -516,6 +547,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
                                 // The history with this person brought in from another app (imported-earlier.tsx).
                                 other?.let { o -> app.parley.android.ui.settings.ImportedEarlier(o) { id -> nav.push(Route.ImportedChat(id)) } }
+                                // A group moved here from another app (the group-move kit): its chat from before.
+                                if (chat?.kind == "group") app.parley.android.ui.settings.ImportedEarlier(chat.id) { id -> nav.push(Route.ImportedChat(id)) }
                                 // A business's greeting, at the top of a new chat with it until the business has written in it.
                                 val pb = partnerBusiness
                                 if (pb != null && chat?.blocked != true && !searching && messages.none { it.senderId == other && it.kind != "system" && it.kind != "call" }) {
@@ -759,7 +792,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     }
 }
 
-private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = emptyList()): List<Item> {
+private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = emptyList(), unreadAnchor: String? = null, unreadCount: Int = 0): List<Item> {
     val out = ArrayList<Item>(messages.size + 8)
     var lastDay = -1L
     var k = 0
@@ -773,6 +806,7 @@ private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = empt
             out.add(Item.Day(When.day(m.createdAt), day))
             lastDay = day
         }
+        if (unreadAnchor != null && m.id == unreadAnchor) out.add(Item.Unread(unreadCount))
         // A run of messages this phone can't open yet shows as one card, not a bubble each.
         if (m.waiting && !m.mine) {
             val lastItem = out.lastOrNull()
@@ -787,8 +821,8 @@ private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = empt
         }
         val prev = messages.getOrNull(i - 1)
         val next = messages.getOrNull(i + 1)
-        val first = prev == null || prev.senderId != m.senderId || When.dayKey(prev.createdAt) != day || m.createdAt - prev.createdAt > 5 * 60_000
-        val last = next == null || next.senderId != m.senderId || When.dayKey(next.createdAt) != day || next.createdAt - m.createdAt > 5 * 60_000
+        val first = prev == null || m.id == unreadAnchor || prev.senderId != m.senderId || When.dayKey(prev.createdAt) != day || m.createdAt - prev.createdAt > 5 * 60_000
+        val last = next == null || next.id == unreadAnchor || next.senderId != m.senderId || When.dayKey(next.createdAt) != day || next.createdAt - m.createdAt > 5 * 60_000
         out.add(Item.Msg(m, Run(first, last), When.clock(m.createdAt)))
     }
     while (k < changes.size) out.add(Item.KeyChange(changes[k++]))
@@ -2501,4 +2535,22 @@ private fun Modifier.chatPaper(): Modifier {
 internal object HeldAt {
     var key: String? = null
     var rect by androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
+}
+
+
+/** thread.tsx's unread divider: hairlines either side of a small metal pill with the count. */
+@Composable
+private fun UnreadLine(count: Int) {
+    val c = P.colors
+    val words = t("thread.unreadDivider", "count" to count)
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp).semantics { contentDescription = words },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.weight(1f).height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
+        Box(Modifier.padding(horizontal = 12.dp).clip(CircleShape).metal(c, CircleShape).padding(horizontal = 14.dp, vertical = 4.dp)) {
+            Txt(words, P.type.caption.copy(fontSize = 12.sp), color = c.metalText, weight = FontWeight.SemiBold)
+        }
+        Box(Modifier.weight(1f).height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
+    }
 }

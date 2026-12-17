@@ -150,6 +150,7 @@ export const bg: Translation<typeof en> = {
   "calls.badExpiry": "Изберете дата, която не е минала.",
   "calls.guestSignedIn": "Влезли сте в Parley. Включете се с акаунта си.",
   "calls.guestName": "Въведете името си, за да се включите.",
+  "chats.guestLimited": "Направете акаунт в Parley, за да направите това.",
   "calls.reasonEmpty": "Първо кажете или напишете защо се обаждате.",
   "calls.reminderUnavailable": "Това напомняне не може да бъде зададено.",
   "calls.reminderTime": "Изберете час между една минута и 30 дни от сега.",

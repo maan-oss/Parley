@@ -152,6 +152,7 @@ export const lt: Translation<typeof en> = {
   "calls.badExpiry": "Pasirinkite datą, kuri dar nepraėjo.",
   "calls.guestSignedIn": "Esate prisijungę prie Parley. Verčiau prisijunkite prie skambučio su savo paskyra.",
   "calls.guestName": "Įveskite savo vardą, kad prisijungtumėte.",
+  "chats.guestLimited": "Tam susikurkite „Parley“ paskyrą.",
   "calls.reasonEmpty": "Pirmiausia pasakykite arba parašykite, kodėl skambinate.",
   "calls.reminderUnavailable": "Šio priminimo nustatyti negalima.",
   "calls.reminderTime": "Pasirinkite laiką nuo 1 minutės iki 30 dienų nuo dabar.",

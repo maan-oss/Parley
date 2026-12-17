@@ -153,6 +153,7 @@ export const sr: Translation<typeof en> = {
   "calls.badExpiry": "Izaberite datum koji nije prošao.",
   "calls.guestSignedIn": "Prijavljeni ste na Parley. Pridružite se svojim nalogom.",
   "calls.guestName": "Unesite svoje ime da biste se pridružili.",
+  "chats.guestLimited": "За то направи Parley налог.",
   "calls.reasonEmpty": "Prvo recite ili napišite zašto zovete.",
   "calls.reminderUnavailable": "Ovaj podsetnik ne može da se podesi.",
   "calls.reminderTime": "Izaberite vreme od jednog minuta do 30 dana od sada.",

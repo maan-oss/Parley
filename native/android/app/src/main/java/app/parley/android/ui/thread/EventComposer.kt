@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.parley.android.ParleyApp
+import app.parley.android.data.t
 import app.parley.android.ui.components.Field
 import app.parley.android.ui.components.PrimaryButton
 import app.parley.android.ui.components.SectionLabel
@@ -30,19 +31,23 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
-/** A new event: its name, when it starts (and ends), where, and anything more. Everyone in the chat can answer it. */
+/**
+ * A new event, as the website's event sheet (event-sheet.tsx) makes it, in its words: a name, the day and time it starts (the
+ * same date and time card as Schedule message), an end if it has one, where, and what it's about. Begun from a time in a message
+ * (a chip, Chips.kt), the name and the time come filled in.
+ */
 @Composable
-fun EventComposer(nav: Navigator, chatId: String) {
+fun EventComposer(nav: Navigator, chatId: String, draftTitle: String = "", draftAt: Long = 0L) {
     val repo = ParleyApp.instance.repo
     val context = LocalContext.current
-    var title by remember { mutableStateOf("") }
+    val opened = remember { System.currentTimeMillis() }
+    var title by remember { mutableStateOf(draftTitle.take(120)) }
     var place by remember { mutableStateOf("") }
     var details by remember { mutableStateOf("") }
-    // Starts at the next whole hour; ends an hour later until changed.
-    var starts by remember { mutableLongStateOf(Calendar.getInstance().apply { add(Calendar.HOUR_OF_DAY, 1); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }.timeInMillis) }
+    // The next whole hour at least half an hour away, unless a message named the time.
+    var starts by remember { mutableLongStateOf(if (draftAt > opened) draftAt else Math.ceil((opened + 1_800_000).toDouble() / 3_600_000).toLong() * 3_600_000) }
     var ends by remember { mutableLongStateOf(0L) }
-    val day = SimpleDateFormat("EEE d MMM yyyy", Locale.getDefault())
-    val clock = SimpleDateFormat("h:mm a", Locale.getDefault())
+    val day = SimpleDateFormat("EEE d MMM", Locale.getDefault())
     fun pick(at: Long, done: (Long) -> Unit) {
         val cal = Calendar.getInstance().apply { timeInMillis = at }
         android.app.DatePickerDialog(context, { _, y, m, d ->
@@ -54,21 +59,22 @@ fun EventComposer(nav: Navigator, chatId: String) {
             }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(context)).show()
         }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
     }
-    SettingsPage(nav, "New event") {
-        SectionLabel("Event")
-        Field(title, { if (it.length <= 120) title = it }, "Event name", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
-        SectionLabel("When")
-        Group {
-            SettingRow(Lucide.calendarClock, "Starts", day.format(Date(starts)) + ", " + clock.format(Date(starts)).lowercase()) { pick(starts) { starts = it; if (ends != 0L && ends <= it) ends = 0L } }
-            SettingRow(Lucide.clock, "Ends", if (ends > 0) day.format(Date(ends)) + ", " + clock.format(Date(ends)).lowercase() else "Add an end time", last = true) { pick(if (ends > 0) ends else starts + 3_600_000) { if (it > starts) ends = it else Toasts.show("The end has to be after the start.") } }
+    SettingsPage(nav, t("thread.event.new")) {
+        Field(title, { if (it.length <= 120) title = it }, t("thread.event.title"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), ime = ImeAction.Next)
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            app.parley.android.ui.updates.DateTimeCard(starts, opened, opened + 2L * 365 * 86_400_000 - 86_400_000) { starts = it; if (ends != 0L && ends <= it) ends = 0L }
         }
-        SectionLabel("Where and what")
-        Field(place, { if (it.length <= 200) place = it }, "Place (optional)", Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), ime = ImeAction.Next)
-        Field(details, { if (it.length <= 1000) details = it }, "Details (optional)", Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), ime = ImeAction.Done)
-        Txt("The event and every answer are encrypted: only the people in this chat can see them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
-        PrimaryButton("Send event", Modifier.fillMaxWidth().padding(16.dp), enabled = title.isNotBlank()) {
-            val ok = try { repo.engine.sendEvent(chatId, title, starts, ends, place, details); true } catch (e: Exception) { false }
-            if (ok) nav.pop() else Toasts.show("The event couldn't be sent.")
+        Group {
+            SettingRow(Lucide.clock, t("thread.event.ends"), if (ends > 0) day.format(Date(ends)) + ", " + app.parley.android.data.Fmt.clock(ends) else "", last = true) {
+                pick(if (ends > 0) ends else starts + 3_600_000) { if (it > starts) ends = it else Toasts.show(t("thread.event.endsBefore")) }
+            }
+        }
+        Field(place, { if (it.length <= 200) place = it }, t("thread.event.place"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), ime = ImeAction.Next)
+        Field(details, { if (it.length <= 1000) details = it }, t("thread.event.details"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), ime = ImeAction.Done)
+        PrimaryButton(t("thread.event.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = title.isNotBlank()) {
+            if (starts < System.currentTimeMillis()) return@PrimaryButton Toasts.show(t("thread.event.past"))
+            val ok = try { repo.engine.sendEvent(chatId, title.trim(), starts, ends, place.trim(), details.trim()); true } catch (e: Exception) { false }
+            if (ok) nav.pop() else Toasts.show(t("errors.network"))
         }
     }
 }

@@ -9,6 +9,7 @@ import type { Message } from "./types";
 // open-tab alerts (components/parley/provider.tsx) and by Web Push. The one-word stand-ins are the ones
 // the chat list uses (thread.preview.*).
 export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
+  if (m.meta?.undecryptable) return t(lang, "thread.preview.message");
   switch (m.kind) {
     case "text":
       // A note that the sender mentioned you in their status update (sealed: an open tab reads it, the server's push can't).

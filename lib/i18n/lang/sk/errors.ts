@@ -153,6 +153,7 @@ export const sk: Translation<typeof en> = {
   "calls.badExpiry": "Vyberte dátum, ktorý ešte nenastal.",
   "calls.guestSignedIn": "Ste prihlásení do Parley. Pripojte sa radšej so svojím účtom.",
   "calls.guestName": "Ak sa chcete pripojiť, zadajte svoje meno.",
+  "chats.guestLimited": "Na to si založte účet Parley.",
   "calls.reasonEmpty": "Najprv povedzte alebo napíšte, prečo voláte.",
   "calls.reminderUnavailable": "Túto pripomienku nie je možné nastaviť.",
   "calls.reminderTime": "Vyberte čas od jednej minúty do 30 dní odteraz.",

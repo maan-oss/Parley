@@ -247,6 +247,14 @@ export async function mayMessage(person: string, sender: string): Promise<boolea
 // person shared it, so it counts as letting the holder in under My contacts. Nobody still means nobody, and blocks are
 // checked by the caller, as above. A supervised teen's code doesn't get round the family rules: a link can travel further
 // than the teen meant it to.
+// Someone without an account writing from a contact link (a guest chat): as anyone from the link, unless the owner takes messages
+// from no one new, or is a supervised teen (a guest has no account for a parent to look at).
+export async function mayGuestMessage(person: string): Promise<boolean> {
+  if (await supervisionOf(person)) return false;
+  const rule = await ruleOf(person, "messagesFrom");
+  return rule === null || rule === "everyone" || rule === "contacts";
+}
+
 export async function mayMessageByLink(person: string, sender: string): Promise<boolean> {
   if (await mayMessage(person, sender)) return true;
   if (await supervisionOf(person)) return false;

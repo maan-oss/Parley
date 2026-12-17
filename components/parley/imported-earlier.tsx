@@ -9,7 +9,7 @@ import { useI18n } from "./i18n";
 // At the top of a chat with someone, the history with them that was brought in from another app (a WhatsApp export, say),
 // once the importer has said it was with them (imports.tsx). A tap opens that history; the chat itself stays as it is.
 
-const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage" };
+const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage", parley: "Parley" };
 
 // What this device has imported, read once and kept, so a chat opens with its card already there rather than having it
 // arrive above the messages a moment later.

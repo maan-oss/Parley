@@ -98,7 +98,9 @@ function quickTimes(now: number): { key: "inHour" | "tonight" | "tomorrow"; at: 
 const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start text-[15.5px] transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] disabled:pointer-events-none disabled:opacity-40";
 
 // "Remind me about this message": in an hour, tonight, tomorrow, or a day and time picked. Setting it again moves it.
-export function RemindMessageSheet({ message, onClose }: { message: Message | null; onClose: () => void }) {
+// `suggested`: a time the message itself names (a date or time chip in its words, lib/chips.ts), offered first, with an hour
+// before it, and, in a group, making it an event for everyone.
+export function RemindMessageSheet({ message, onClose, suggested, onEvent }: { message: Message | null; onClose: () => void; suggested?: number | null; onEvent?: (() => void) | null }) {
   const { state, act, toast } = useApp();
   const { t, lang, format } = useI18n();
   const current = useReminderFor(message?.id ?? "");
@@ -113,10 +115,10 @@ export function RemindMessageSheet({ message, onClose }: { message: Message | nu
       const now = Date.now();
       setOpenedAt(now);
       setPicking(false);
-      setAt(Math.ceil((now + 3 * 60 * MIN) / (5 * MIN)) * 5 * MIN);
+      setAt(suggested && suggested > now + MIN ? suggested : Math.ceil((now + 3 * 60 * MIN) / (5 * MIN)) * 5 * MIN);
     }, 0);
     return () => window.clearTimeout(id);
-  }, [open]);
+  }, [open, suggested]);
   const chat = message ? state.chats.find((c) => c.id === message.chatId) : undefined;
 
   const set = async (when: number) => {
@@ -169,6 +171,21 @@ export function RemindMessageSheet({ message, onClose }: { message: Message | nu
       )}
       <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
         {openedAt > 0 &&
+          suggested &&
+          suggested > openedAt + MIN &&
+          [suggested, ...(suggested - 60 * MIN > openedAt + 5 * MIN ? [suggested - 60 * MIN] : [])].map((when, i) => (
+            <li key={`said-${i}`}>
+              <button type="button" data-remind-said={i === 0 ? "" : "before"} onClick={() => void set(when)} className={row}>
+                <AlarmClock size={19} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
+                <span className="min-w-0 flex-1">{i === 0 ? t("chats.reminder.atSaid") : t("chats.reminder.hourBefore")}</span>
+                <span className="shrink-0 text-[13.5px] text-muted-foreground tabular-nums" suppressHydrationWarning>
+                  {reminderWhen(when, openedAt, t, format)}
+                </span>
+              </button>
+            </li>
+          ))}
+        {openedAt > 0 &&
+          !suggested &&
           quickTimes(openedAt).map((q) => (
             <li key={q.key}>
               <button type="button" onClick={() => void set(q.at)} className={row}>
@@ -180,6 +197,22 @@ export function RemindMessageSheet({ message, onClose }: { message: Message | nu
               </button>
             </li>
           ))}
+        {onEvent && (
+          <li>
+            <button
+              type="button"
+              data-remind-event
+              onClick={() => {
+                onClose();
+                onEvent();
+              }}
+              className={row}
+            >
+              <CalendarDays size={19} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
+              <span className="min-w-0 flex-1">{t("chats.reminder.makeEvent")}</span>
+            </button>
+          </li>
+        )}
         <li>
           <button type="button" aria-expanded={picking} onClick={() => setPicking((p) => !p)} className={row}>
             <CalendarClock size={19} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />

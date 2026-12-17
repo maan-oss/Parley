@@ -150,6 +150,7 @@ export const tr: Translation<typeof en> = {
   "calls.badExpiry": "Geçmemiş bir tarih seçin.",
   "calls.guestSignedIn": "Parley’de oturum açtınız. Bunun yerine hesabınızla katılın.",
   "calls.guestName": "Katılmak için adınızı yazın.",
+  "chats.guestLimited": "Bunu yapmak için Parley hesabı aç.",
   "calls.reasonEmpty": "Önce neden aradığınızı söyleyin ya da yazın.",
   "calls.reminderUnavailable": "Bu hatırlatıcı kurulamıyor.",
   "calls.reminderTime": "Şu andan itibaren bir dakika ile 30 gün arasında bir zaman seçin.",

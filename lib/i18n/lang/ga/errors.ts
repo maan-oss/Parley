@@ -153,6 +153,7 @@ export const ga: Translation<typeof en> = {
   "calls.badExpiry": "Roghnaigh dáta nach bhfuil caite.",
   "calls.guestSignedIn": "Tá tú logáilte isteach ar Parley. Téigh isteach le do chuntas ina ionad sin.",
   "calls.guestName": "Clóscríobh d’ainm chun dul isteach.",
+  "chats.guestLimited": "Déan cuntas Parley chun é sin a dhéanamh.",
   "calls.reasonEmpty": "Abair nó clóscríobh ar dtús cén fáth a bhfuil tú ag glaoch.",
   "calls.reminderUnavailable": "Ní féidir an meabhrúchán seo a shocrú.",
   "calls.reminderTime": "Roghnaigh am idir nóiméad amháin agus 30 lá ó anois.",

@@ -150,6 +150,7 @@ export const fa: Translation<typeof en> = {
   "calls.badExpiry": "تاریخی انتخاب کنید که نگذشته باشد.",
   "calls.guestSignedIn": "شما وارد Parley شده‌اید. به‌جای آن با حساب خود بپیوندید.",
   "calls.guestName": "برای پیوستن، نام خود را وارد کنید.",
+  "chats.guestLimited": "برای این کار یک حساب Parley بسازید.",
   "calls.reasonEmpty": "اول بگویید یا بنویسید چرا تماس می‌گیرید.",
   "calls.reminderUnavailable": "این یادآوری را نمی‌توان تنظیم کرد.",
   "calls.reminderTime": "زمانی بین یک دقیقه تا ۳۰ روز دیگر انتخاب کنید.",

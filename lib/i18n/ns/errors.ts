@@ -158,6 +158,7 @@ export const en = {
   "calls.badExpiry": "Pick a date that hasn’t passed.",
   "calls.guestSignedIn": "You’re signed in to Parley. Join with your account instead.",
   "calls.guestName": "Type your name to join.",
+  "chats.guestLimited": "Make a Parley account to do that.",
   "calls.reasonEmpty": "Say or type why you’re calling first.",
   "calls.reminderUnavailable": "This reminder can’t be set.",
   "calls.reminderTime": "Pick a time from a minute to 30 days from now.",

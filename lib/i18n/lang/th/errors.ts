@@ -150,6 +150,7 @@ export const th: Translation<typeof en> = {
   "calls.badExpiry": "เลือกวันที่ที่ยังไม่ผ่านไป",
   "calls.guestSignedIn": "คุณลงชื่อเข้าใช้ Parley อยู่แล้ว เข้าร่วมด้วยบัญชีของคุณแทน",
   "calls.guestName": "พิมพ์ชื่อของคุณเพื่อเข้าร่วม",
+  "chats.guestLimited": "สร้างบัญชี Parley เพื่อทำสิ่งนั้น",
   "calls.reasonEmpty": "พูดหรือพิมพ์ก่อนว่าคุณโทรมาเรื่องอะไร",
   "calls.reminderUnavailable": "ตั้งการเตือนนี้ไม่ได้",
   "calls.reminderTime": "เลือกเวลาตั้งแต่ 1 นาทีถึง 30 วันนับจากนี้",

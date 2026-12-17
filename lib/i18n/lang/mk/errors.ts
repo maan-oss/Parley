@@ -150,6 +150,7 @@ export const mk: Translation<typeof en> = {
   "calls.badExpiry": "Изберете датум што не поминал.",
   "calls.guestSignedIn": "Најавени сте на Parley. Наместо тоа, придружете се со вашата сметка.",
   "calls.guestName": "Внесете го вашето име за да се придружите.",
+  "chats.guestLimited": "За тоа направи сметка на Parley.",
   "calls.reasonEmpty": "Прво кажете или напишете зошто се јавувате.",
   "calls.reminderUnavailable": "Овој потсетник не може да се постави.",
   "calls.reminderTime": "Изберете време од една минута до 30 дена од сега.",

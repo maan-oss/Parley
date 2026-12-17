@@ -34,6 +34,7 @@ import type { AlbumItem, Chat, Id, LinkPreview, Message, RsvpChoice, State, Stat
 import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "@/lib/message-meta";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
+import { findChips, type Chip } from "@/lib/chips";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
 import { TypingDots } from "./activity";
@@ -3472,7 +3473,7 @@ function withEmoji(text: string): ReactNode {
 }
 
 function markNode(node: Inline, key: number): ReactNode {
-  if (typeof node === "string") return <Fragment key={key}>{withEmoji(node)}</Fragment>;
+  if (typeof node === "string") return <Chipped key={key} text={node} />;
   const kids = node.children.map((c, i) => markNode(c, i));
   switch (node.mark) {
     case "bold":
@@ -3484,6 +3485,61 @@ function markNode(node: Inline, key: number): ReactNode {
     case "mono":
       return <code key={key} className="whitespace-pre-wrap rounded-[5px] bg-foreground/[0.08] px-1 py-px font-mono text-[0.9em]">{kids}</code>;
   }
+}
+
+// ----- Dates, times and amounts in text -----
+
+// The chips of the message being drawn (lib/chips.ts), by the words they cover, and what tapping one does.
+const ChipContext = createContext<{ byWords: Map<string, Chip>; pattern: RegExp; open: (c: Chip) => void } | null>(null);
+
+// Opening a chip is the chat's business (thread.tsx listens): Remind me at that time, or pay that amount.
+export type ChipOpen = { messageId: string; chip: Chip };
+export const CHIP_EVENT = "parley:chip";
+
+function ChipProvider({ m, children }: { m: Message; children: ReactNode }) {
+  const value = useMemo(() => {
+    if (m.kind !== "text" || m.deleted || m.meta.undecryptable) return null;
+    const chips = findChips(m.body, m.createdAt);
+    if (!chips.length) return null;
+    const byWords = new Map(chips.map((c) => [m.body.slice(c.start, c.end), c]));
+    const words = [...byWords.keys()].sort((a, b) => b.length - a.length).map(escapeRe);
+    return {
+      byWords,
+      pattern: new RegExp(`(${words.join("|")})`, "g"),
+      open: (chip: Chip) => window.dispatchEvent(new CustomEvent<ChipOpen>(CHIP_EVENT, { detail: { messageId: m.id, chip } })),
+    };
+  }, [m.kind, m.deleted, m.meta.undecryptable, m.body, m.createdAt, m.id]);
+  return value ? <ChipContext.Provider value={value}>{children}</ChipContext.Provider> : <>{children}</>;
+}
+
+// Plain words, with any chip in them drawn as a quiet dotted underline that opens what it's for.
+function Chipped({ text }: { text: string }) {
+  const chips = useContext(ChipContext);
+  if (!chips) return <>{withEmoji(text)}</>;
+  const parts = text.split(chips.pattern);
+  if (parts.length === 1) return <>{withEmoji(text)}</>;
+  return (
+    <>
+      {parts.map((part, i) => {
+        const chip = i % 2 ? chips.byWords.get(part) : undefined;
+        if (!chip) return <Fragment key={i}>{withEmoji(part)}</Fragment>;
+        return (
+          <button
+            key={i}
+            type="button"
+            data-chip={chip.kind}
+            onClick={(e) => {
+              e.stopPropagation();
+              chips.open(chip);
+            }}
+            className="inline cursor-pointer rounded-[4px] text-start underline decoration-current/50 decoration-dotted decoration-[1.5px] underline-offset-[3px] transition-[text-decoration-color] duration-150 hover:decoration-current [font:inherit] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-current/40"
+          >
+            {part}
+          </button>
+        );
+      })}
+    </>
+  );
 }
 
 // ----- Mentions and links in text -----
@@ -3514,7 +3570,15 @@ function RichText({ m, text, state, mine, onOpenContact }: { m: Message; text: s
 // stack in the order they were written, and the time sits after the last words, or under a block that ends the message.
 // A long message shows its first part, and "Show more" opens the rest. The cut is at a space, so no word is split.
 const LONG_TEXT = 600;
-function TextBody({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
+function TextBody(props: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
+  return (
+    <ChipProvider m={props.m}>
+      <TextBodyInner {...props} />
+    </ChipProvider>
+  );
+}
+
+function TextBodyInner({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const parts = splitCodeBlocks(m.body);

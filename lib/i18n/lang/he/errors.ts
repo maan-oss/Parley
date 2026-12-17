@@ -150,6 +150,7 @@ export const he: Translation<typeof en> = {
   "calls.badExpiry": "בחר תאריך שלא עבר.",
   "calls.guestSignedIn": "אתה מחובר ל-Parley. הצטרף עם החשבון שלך במקום זאת.",
   "calls.guestName": "הזן את השם שלך כדי להצטרף.",
+  "chats.guestLimited": "פתחו חשבון Parley כדי לעשות את זה.",
   "calls.reasonEmpty": "קודם אמור או כתוב למה אתה מתקשר.",
   "calls.reminderUnavailable": "אי אפשר להגדיר את התזכורת הזו.",
   "calls.reminderTime": "בחר שעה בין דקה אחת ל-30 ימים מעכשיו.",

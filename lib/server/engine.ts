@@ -2604,8 +2604,9 @@ export async function createGroup(
   }
   // Someone whose "Groups" privacy doesn't allow this person isn't added. The rest are.
   const { allowed: others, refused, held } = await screenAdds(actor, wanted);
-  if (others.length === 0) {
-    if (!refused.length) return failure("groups.addSomeone");
+  // A group of one is allowed: one moved here from another app (the group-move kit, imports.tsx) starts with its mover, and the
+  // others join by its link. The New group screen asks for people before it gets here.
+  if (others.length === 0 && refused.length) {
     // The names are listed the way the person's language lists them ("Ben and Cy", "Ben y Cy").
     const names = new Intl.ListFormat(languageInfo(await langOf(actor)).locale, { type: "conjunction" }).format(refused.map((r) => r.name));
     return failure("groups.allRefused", { count: refused.length, names });

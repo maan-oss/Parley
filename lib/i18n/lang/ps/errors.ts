@@ -150,6 +150,7 @@ export const ps: Translation<typeof en> = {
   "calls.badExpiry": "داسې نېټه وټاکئ چې نه وي تېره شوې.",
   "calls.guestSignedIn": "تاسو Parley ته ننوتي یاست. پرځای یې د خپل حساب سره ګډون وکړئ.",
   "calls.guestName": "د ګډون لپاره خپل نوم ولیکئ.",
+  "chats.guestLimited": "د دې لپاره د Parley حساب جوړ کړئ.",
   "calls.reasonEmpty": "لومړی ووایاست یا ولیکئ چې ولې زنګ وهئ.",
   "calls.reminderUnavailable": "دا یادونه نشي ټاکل کېدای.",
   "calls.reminderTime": "له اوس څخه د یوې دقیقې او ۳۰ ورځو ترمنځ یو وخت وټاکئ.",

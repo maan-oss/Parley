@@ -150,6 +150,7 @@ export const ptPT: Translation<typeof en> = {
   "calls.badExpiry": "Escolha uma data que ainda não tenha passado.",
   "calls.guestSignedIn": "Tem sessão iniciada no Parley. Entre com a sua conta.",
   "calls.guestName": "Escreva o seu nome para entrar.",
+  "chats.guestLimited": "Crie uma conta Parley para fazer isso.",
   "calls.reasonEmpty": "Primeiro, diga ou escreva porque está a ligar.",
   "calls.reminderUnavailable": "Não é possível definir este lembrete.",
   "calls.reminderTime": "Escolha uma hora entre daqui a um minuto e daqui a 30 dias.",

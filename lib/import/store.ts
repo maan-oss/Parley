@@ -8,7 +8,8 @@ import { spaced } from "../account-space";
 const DB = "parley-imports";
 const VERSION = 1;
 
-export type ImportSource = "whatsapp" | "telegram" | "messenger" | "instagram" | "imessage";
+// "parley": a guest chat kept on making an account (components/parley/guest-keep.ts).
+export type ImportSource = "whatsapp" | "telegram" | "messenger" | "instagram" | "imessage" | "parley";
 
 export type ChatDetails = {
   id: string;

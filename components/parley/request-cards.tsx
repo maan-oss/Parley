@@ -40,8 +40,10 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
   const person = state.users[other];
   const first = (person?.name ?? chat.name).split(" ")[0];
   const shared = groupsInCommon(state, other);
-  const together =
-    shared.length === 0 ? t("chats.requests.noGroups") : shared.length === 1 ? t("chats.requests.oneGroup", { name: shared[0].name }) : t("chats.requests.groups", { count: shared.length });
+  // Someone writing from your link without an account (a guest chat, lib/server/guests.ts) is said to be just that.
+  const together = person?.guest
+    ? t("chats.requests.guest")
+    : shared.length === 0 ? t("chats.requests.noGroups") : shared.length === 1 ? t("chats.requests.oneGroup", { name: shared[0].name }) : t("chats.requests.groups", { count: shared.length });
   const busy = actions.busy === chat.id;
   const flags = useSenderFlags(chat);
   // Blocks and reports are a warning; writing to many who don't answer is said plainly, since schools and clubs do it too.

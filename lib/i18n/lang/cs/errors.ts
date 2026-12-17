@@ -153,6 +153,7 @@ export const cs: Translation<typeof en> = {
   "calls.badExpiry": "Vyberte datum, které ještě nenastalo.",
   "calls.guestSignedIn": "Jste přihlášeni do Parley. Připojte se raději se svým účtem.",
   "calls.guestName": "Pro připojení zadejte své jméno.",
+  "chats.guestLimited": "Pro tohle si založte účet Parley.",
   "calls.reasonEmpty": "Nejdřív řekněte nebo napište, proč voláte.",
   "calls.reminderUnavailable": "Toto připomenutí nelze nastavit.",
   "calls.reminderTime": "Vyberte čas nejdříve za minutu a nejpozději za 30 dní.",

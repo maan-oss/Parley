@@ -109,7 +109,7 @@ private fun quickTimes(now: Long): List<Triple<String, Long, LineIcon>> {
 }
 
 /** reminders.tsx RemindMessageSheet: in an hour, tonight, tomorrow, or a day and time picked. Setting it again moves it. */
-internal fun remindSheet(m: MessageRow, chat: ChatRow) {
+internal fun remindSheet(m: MessageRow, chat: ChatRow, suggested: Long? = null, onEvent: (() -> Unit)? = null) {
     Sheets.show(t("chats.reminder.title")) { close ->
         val repo = ParleyApp.instance.repo
         val c = P.colors
@@ -118,7 +118,7 @@ internal fun remindSheet(m: MessageRow, chat: ChatRow) {
         val current = list.lastOrNull { it.optJSONObject("content")?.optString("messageId") == m.id }
         val openedAt = remember { System.currentTimeMillis() }
         var picking by remember { mutableStateOf(false) }
-        var at by remember { mutableStateOf(Math.ceil((openedAt + 3 * 60 * MIN).toDouble() / (5 * MIN)).toLong() * 5 * MIN) }
+        var at by remember { mutableStateOf(if (suggested != null && suggested > openedAt + MIN) suggested else Math.ceil((openedAt + 3 * 60 * MIN).toDouble() / (5 * MIN)).toLong() * 5 * MIN) }
         var busy by remember { mutableStateOf(false) }
 
         val set = { whenAt: Long ->
@@ -164,11 +164,25 @@ internal fun remindSheet(m: MessageRow, chat: ChatRow) {
                 }
             }
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))) {
-                val rows = quickTimes(openedAt)
-                rows.forEachIndexed { i, (key, whenAt, icon) ->
-                    if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                    val trailing = if (key == "inHour") Fmt.clock(whenAt) else reminderWhen(whenAt, openedAt)
-                    TimeRow(icon, t("chats.reminder.$key"), trailing) { set(whenAt) }
+                // A time the message names (a chip in its words): that time, and an hour before it, in place of the quick times.
+                val said = suggested?.takeIf { it > openedAt + MIN }
+                if (said != null) {
+                    TimeRow(Lucide.alarmClock, t("chats.reminder.atSaid"), reminderWhen(said, openedAt)) { set(said) }
+                    if (said - 60 * MIN > openedAt + 5 * MIN) {
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                        TimeRow(Lucide.alarmClock, t("chats.reminder.hourBefore"), reminderWhen(said - 60 * MIN, openedAt)) { set(said - 60 * MIN) }
+                    }
+                } else {
+                    val rows = quickTimes(openedAt)
+                    rows.forEachIndexed { i, (key, whenAt, icon) ->
+                        if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                        val trailing = if (key == "inHour") Fmt.clock(whenAt) else reminderWhen(whenAt, openedAt)
+                        TimeRow(icon, t("chats.reminder.$key"), trailing) { set(whenAt) }
+                    }
+                }
+                if (onEvent != null) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                    TimeRow(Lucide.calendarDays, t("chats.reminder.makeEvent"), null) { close(); onEvent() }
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 TimeRow(Lucide.calendarClock, t("chats.reminder.custom"), null) { picking = !picking }

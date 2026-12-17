@@ -152,6 +152,7 @@ export const lv: Translation<typeof en> = {
   "calls.badExpiry": "Izvēlieties datumu, kas vēl nav pagājis.",
   "calls.guestSignedIn": "Jūs esat pierakstījies Parley. Tā vietā pievienojieties ar savu kontu.",
   "calls.guestName": "Ierakstiet savu vārdu, lai pievienotos.",
+  "chats.guestLimited": "Lai to izdarītu, izveidojiet Parley kontu.",
   "calls.reasonEmpty": "Vispirms pasakiet vai uzrakstiet, kāpēc zvanāt.",
   "calls.reminderUnavailable": "Šo atgādinājumu nevar iestatīt.",
   "calls.reminderTime": "Izvēlieties laiku no vienas minūtes līdz 30 dienām no šī brīža.",

@@ -156,6 +156,7 @@ export const uk: Translation<typeof en> = {
   "calls.badExpiry": "Виберіть дату, що ще не минула.",
   "calls.guestSignedIn": "Ви ввійшли в Parley. Приєднайтеся через свій обліковий запис.",
   "calls.guestName": "Введіть своє ім’я, щоб приєднатися.",
+  "chats.guestLimited": "Створіть акаунт Parley, щоб зробити це.",
   "calls.reasonEmpty": "Спочатку скажіть або напишіть, чому ви дзвоните.",
   "calls.reminderUnavailable": "Не вдалося встановити це нагадування.",
   "calls.reminderTime": "Виберіть час у межах від хвилини до 30 днів від цього моменту.",

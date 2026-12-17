@@ -150,6 +150,7 @@ export const vi: Translation<typeof en> = {
   "calls.badExpiry": "Hãy chọn một ngày chưa qua.",
   "calls.guestSignedIn": "Bạn đã đăng nhập Parley. Hãy tham gia bằng tài khoản của bạn.",
   "calls.guestName": "Hãy nhập tên của bạn để tham gia.",
+  "chats.guestLimited": "Tạo tài khoản Parley để làm điều đó.",
   "calls.reasonEmpty": "Hãy nói hoặc nhập lý do bạn gọi trước.",
   "calls.reminderUnavailable": "Không thể đặt lời nhắc này.",
   "calls.reminderTime": "Hãy chọn thời điểm từ 1 phút đến 30 ngày kể từ bây giờ.",

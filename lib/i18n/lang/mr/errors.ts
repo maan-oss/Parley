@@ -150,6 +150,7 @@ export const mr: Translation<typeof en> = {
   "calls.badExpiry": "उलटून गेलेली नाही अशी तारीख निवडा.",
   "calls.guestSignedIn": "तुम्ही Parley मध्ये साइन इन केले आहे. त्याऐवजी तुमच्या खात्याने सामील व्हा.",
   "calls.guestName": "सामील होण्यासाठी तुमचे नाव टाइप करा.",
+  "chats.guestLimited": "ते करण्यासाठी Parley अकाउंट बनवा.",
   "calls.reasonEmpty": "आधी तुम्ही का कॉल करत आहात ते सांगा किंवा टाइप करा.",
   "calls.reminderUnavailable": "ही आठवण सेट करता येत नाही.",
   "calls.reminderTime": "आतापासून एक मिनिट ते 30 दिवसांमधील वेळ निवडा.",

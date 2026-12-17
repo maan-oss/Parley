@@ -150,6 +150,7 @@ export const fi: Translation<typeof en> = {
   "calls.badExpiry": "Valitse päivä, joka ei ole vielä mennyt.",
   "calls.guestSignedIn": "Olette kirjautuneet Parleyyn. Liittykää sen sijaan omalla tilillänne.",
   "calls.guestName": "Kirjoita nimi, jotta voitte liittyä.",
+  "chats.guestLimited": "Tee Parley-tili, niin voit tehdä sen.",
   "calls.reasonEmpty": "Kertokaa tai kirjoittakaa ensin, miksi soitatte.",
   "calls.reminderUnavailable": "Tätä muistutusta ei voi asettaa.",
   "calls.reminderTime": "Valitse aika, joka on vähintään minuutin ja enintään 30 päivän päässä.",

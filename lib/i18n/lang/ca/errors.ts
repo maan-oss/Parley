@@ -150,6 +150,7 @@ export const ca: Translation<typeof en> = {
   "calls.badExpiry": "Triï una data que encara no hagi passat.",
   "calls.guestSignedIn": "Ha iniciat sessió a Parley. Uneixi’s amb el seu compte.",
   "calls.guestName": "Escrigui el seu nom per unir-se.",
+  "chats.guestLimited": "Fes-te un compte de Parley per fer això.",
   "calls.reasonEmpty": "Primer digui o escrigui per què truca.",
   "calls.reminderUnavailable": "No es pot definir aquest recordatori.",
   "calls.reminderTime": "Triï una hora entre d’aquí a un minut i d’aquí a 30 dies.",

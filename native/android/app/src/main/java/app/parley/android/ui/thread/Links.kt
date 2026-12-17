@@ -74,12 +74,17 @@ fun linkRanges(body: String): List<IntRange> {
  * Words with their links made tappable (underlined, opened in the browser), the people they mention in bold (tapping one opens
  * them), and, when searching, the found words marked.
  */
-fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), tone: (Mention) -> Color? = { null }, onMention: (String) -> Unit = {}): AnnotatedString {
+fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), tone: (Mention) -> Color? = { null }, chips: List<Chip> = emptyList(), onChip: (Chip) -> Unit = {}, onMention: (String) -> Unit = {}): AnnotatedString {
     val needle = find.trim()
     val links = linkRanges(body)
-    if (needle.isEmpty() && links.isEmpty() && mentions.isEmpty()) return AnnotatedString(body)
+    if (needle.isEmpty() && links.isEmpty() && mentions.isEmpty() && chips.isEmpty()) return AnnotatedString(body)
     return buildAnnotatedString {
         append(body)
+        // A date, time or amount (Chips.kt): tappable, its dotted line drawn under it by BodyWithMeta.
+        for ((i, chip) in chips.withIndex()) {
+            if (links.any { it.first < chip.end && chip.start <= it.last }) continue
+            addLink(LinkAnnotation.Clickable("chip:$i", TextLinkStyles(SpanStyle())) { onChip(chip) }, chip.start, chip.end)
+        }
         for (r in links) addLink(LinkAnnotation.Url(body.substring(r), TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))), r.first, r.last + 1)
         // Each mention where it is written, longest label first, so "@Ben Pinto" isn't read as "@Ben Pin".
         val taken = mutableListOf<IntRange>()

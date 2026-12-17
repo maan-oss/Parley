@@ -150,6 +150,7 @@ export const nl: Translation<typeof en> = {
   "calls.badExpiry": "Kies een datum die nog niet voorbij is.",
   "calls.guestSignedIn": "U bent ingelogd bij Parley. Neem in plaats daarvan deel met uw account.",
   "calls.guestName": "Typ uw naam om deel te nemen.",
+  "chats.guestLimited": "Maak een Parley-account om dat te doen.",
   "calls.reasonEmpty": "Zeg of typ eerst waarom u belt.",
   "calls.reminderUnavailable": "Deze herinnering kan niet worden ingesteld.",
   "calls.reminderTime": "Kies een tijdstip tussen één minuut en 30 dagen vanaf nu.",

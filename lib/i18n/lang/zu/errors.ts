@@ -150,6 +150,7 @@ export const zu: Translation<typeof en> = {
   "calls.badExpiry": "Khetha usuku olungakadluli.",
   "calls.guestSignedIn": "Ungenile ku-Parley. Joyina nge-akhawunti yakho esikhundleni salokho.",
   "calls.guestName": "Bhala igama lakho ukuze ujoyine.",
+  "chats.guestLimited": "Yenza i-akhawunti ye-Parley ukuze wenze lokho.",
   "calls.reasonEmpty": "Qala ngokusho noma ubhale ukuthi kungani ushayela.",
   "calls.reminderUnavailable": "Lesi sikhumbuzo asikwazi ukusethwa.",
   "calls.reminderTime": "Khetha isikhathi esiphakathi komzuzu owodwa nezinsuku ezingu-30 kusukela manje.",

@@ -159,6 +159,7 @@ export const ar: Translation<typeof en> = {
   "calls.badExpiry": "اختر تاريخًا لم يمضِ بعد.",
   "calls.guestSignedIn": "أنت مسجّل الدخول إلى Parley. انضم بحسابك بدلًا من ذلك.",
   "calls.guestName": "اكتب اسمك للانضمام.",
+  "chats.guestLimited": "أنشئ حسابًا على Parley لتفعل ذلك.",
   "calls.reasonEmpty": "قل أو اكتب سبب اتصالك أولًا.",
   "calls.reminderUnavailable": "لا يمكن ضبط هذا التذكير.",
   "calls.reminderTime": "اختر وقتًا بين دقيقة واحدة و30 يومًا من الآن.",

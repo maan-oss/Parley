@@ -654,6 +654,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [clientId] = useState(() => uid());
   const queue = useRef<Promise<void>>(Promise.resolve());
+  // The changes being sealed, one after another, ahead of the queue that sends them (persist).
+  const sealing = useRef<Promise<unknown>>(Promise.resolve());
+  // The copies kept for a reload of messages the server now has, let go of in order without holding up the sending.
+  const letGo = useRef<Promise<unknown>>(Promise.resolve());
   // How many messages have been queued in each chat, for the drafts queued before them (persist).
   const sendsQueued = useRef(new Map<Id, number>());
   // Messages waiting for someone who has no device to seal them for yet, and how many times each has been tried.
@@ -1131,13 +1135,25 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         const fresh = await fetchState().catch(() => null);
         return fresh ? sealOp(o, { ...stateRef.current, chats: fresh.chats }, { refresh: true }) : first;
       };
+      // Sealed in its turn on a queue of its own, so the next change is sealed while this one is on its way to the server: a
+      // burst of messages goes out at the pace of the slower of the two, not of both added together. Still sealed one at a
+      // time and in the order queued, and still sent in that order below.
+      const sealedEarly = sealing.current.then(async () => {
+        ctime("seal-start", op.type === "insert" ? op.message.id : undefined, opKind);
+        const out = await sealSeeingAll(op);
+        ctime("sealed", op.type === "insert" ? op.message.id : undefined, opKind);
+        return out;
+      });
+      sealing.current = sealedEarly.catch(() => undefined);
       queue.current = queue.current
         .then(async () => {
-          if (draftOnly && (sendsQueued.current.get(draftOnly) ?? 0) !== sendsBefore) return;
           // Encrypted before it leaves the browser (lib/e2e/flow.ts). A message that can't be encrypted is not sent.
-          ctime("seal-start", op.type === "insert" ? op.message.id : undefined, opKind);
-          const sealed = await sealSeeingAll(op);
-          ctime("sealed", op.type === "insert" ? op.message.id : undefined, opKind);
+          const sealed = await sealedEarly;
+          if (draftOnly && (sendsQueued.current.get(draftOnly) ?? 0) !== sendsBefore) {
+            // A draft overtaken by a message in its chat: what sealing it kept here is taken back.
+            if (!("ok" in sealed)) await undoSealed(sealed);
+            return;
+          }
           if ("ok" in sealed) {
             // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
             if (op.type === "chat") {
@@ -1239,7 +1255,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
             // bookkeeping (a store write the person needn't wait for).
             const sending = stateRef.current.messages[op.message.chatId]?.find((m) => m.id === op.message.id)?.ticks === "sending";
             if (sending) dispatch({ type: "ticks", messageIds: [op.message.id], ticks: "sent" });
-            if (kept) await forgetPending(op.message.id);
+            // Not waited for: the next message needn't stand behind a store write (they still go in order, one after another).
+            if (kept) letGo.current = letGo.current.then(() => forgetPending(op.message.id)).catch(() => undefined);
           }
           // A draft's sealed copy, as the server now keeps it, goes beside the words here, so the chat compares equal to the
           // server's at the next sync (lib/sync.ts).
@@ -1586,6 +1603,59 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       setStreamUp(true);
       setLinkUp(true);
     };
+    // What the stream brings is opened and shown in batches: everything that arrived while the last batch was being opened
+    // goes into the next one, opened in order and shown in one render. One render per message made a burst (a forwarded
+    // batch, a paste, a bot) show minutes late, each new message drawing every chat and bubble again.
+    type Arrival = { ops?: Extract<ServerEvent, { type: "ops" }>["ops"]; rev?: Extract<ServerEvent, { type: "ops" }>["rev"] };
+    const arrived: Arrival[] = [];
+    const drain = async () => {
+      // At most 40 at a time, so a long burst shows as it opens rather than all at the end.
+      const batch = arrived.splice(0, 40);
+      const opened: { ops?: Awaited<ReturnType<typeof openOps>>; rev?: Arrival["rev"] }[] = [];
+      for (const a of batch) {
+        if (!a.ops) {
+          opened.push({ rev: a.rev });
+          continue;
+        }
+        const ops = await openOps(a.ops, {
+          messageOf: (id) => findMessage(stateRef.current, id),
+          chatOf: (id) => stateRef.current.chats.find((c) => c.id === id),
+          statusOf: (id) => stateRef.current.statuses.find((s) => s.id === id),
+          me: () => stateRef.current.me,
+          userId: stateRef.current.me.id,
+          lang: stateRef.current.settings.language,
+        });
+        ctime("opened", ops.find((o) => o.type === "insert")?.message.id);
+        opened.push({ ops, rev: a.rev });
+      }
+      // All in one render, in the order they came, each change's numbers with it so the copy on the device never runs ahead of
+      // what it holds.
+      for (const { ops, rev } of opened) {
+        if (rev) setCursor((c) => advance(c, rev));
+        for (const op of ops ?? []) {
+          noteOp(op);
+          dispatch(op);
+          ctime("dispatched", op.type === "insert" ? op.message.id : undefined, op.type === "insert" ? undefined : op.type);
+          notifyIncoming(op);
+          // A message from someone who was typing or recording ends that at once, before the server's "off".
+          if (op.type === "insert") dropTyper(op.message.chatId, op.message.senderId);
+          // A member joined without the group's key: this browser sends it, when it holds the key (lib/e2e/group.ts).
+          if (op.type === "keyNeeded") {
+            const chat = stateRef.current.chats.find((c) => c.id === op.chatId);
+            if (chat) void grantKeysTo(chat, stateRef.current.me.id, op.userId).catch(() => undefined);
+          }
+          // Who should hold this person's profile key may have changed (lib/e2e/profile.ts): people came or went, a block,
+          // a privacy choice, or the server said so.
+          if (PROFILE_KEY_OPS.has(op.type)) pokeProfileKeys();
+        }
+      }
+      if (arrived.length) queueInbound(drain);
+    };
+    const arrive = (a: Arrival) => {
+      arrived.push(a);
+      // The first to arrive queues the batch; the rest join it until it starts opening, or the one after.
+      if (arrived.length === 1) queueInbound(drain);
+    };
     es.onmessage = (raw) => {
       if (raw.lastEventId) lastEventId.current = raw.lastEventId;
       const event = JSON.parse(raw.data) as ServerEvent;
@@ -1628,42 +1698,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         case "rev": {
           // The numbers of a change this tab made itself (it applied it already): its sync cursor moves on (lib/sync.ts), in
           // turn with the changes that came before it.
-          const rev = event.rev;
-          queueInbound(async () => setCursor((c) => advance(c, rev)));
+          arrive({ rev: event.rev });
           return;
         }
         case "ops":
           changes.current += 1;
           ctime("recv", event.ops.find((o) => o.type === "insert")?.message.id, event.ops.map((o) => o.type).join("+"));
-          queueInbound(async () => {
-            const ops = await openOps(event.ops, {
-              messageOf: (id) => findMessage(stateRef.current, id),
-              chatOf: (id) => stateRef.current.chats.find((c) => c.id === id),
-              statusOf: (id) => stateRef.current.statuses.find((s) => s.id === id),
-              me: () => stateRef.current.me,
-              userId: stateRef.current.me.id,
-              lang: stateRef.current.settings.language,
-            });
-            ctime("opened", ops.find((o) => o.type === "insert")?.message.id);
-            // In the same render as the changes, so the copy on the device never runs ahead of what it holds.
-            if (event.rev) setCursor((c) => advance(c, event.rev));
-            for (const op of ops) {
-              noteOp(op);
-              dispatch(op);
-              ctime("dispatched", op.type === "insert" ? op.message.id : undefined, op.type === "insert" ? undefined : op.type);
-              notifyIncoming(op);
-              // A message from someone who was typing or recording ends that at once, before the server's "off".
-              if (op.type === "insert") dropTyper(op.message.chatId, op.message.senderId);
-              // A member joined without the group's key: this browser sends it, when it holds the key (lib/e2e/group.ts).
-              if (op.type === "keyNeeded") {
-                const chat = stateRef.current.chats.find((c) => c.id === op.chatId);
-                if (chat) void grantKeysTo(chat, stateRef.current.me.id, op.userId).catch(() => undefined);
-              }
-              // Who should hold this person's profile key may have changed (lib/e2e/profile.ts): people came or went, a block,
-              // a privacy choice, or the server said so.
-              if (PROFILE_KEY_OPS.has(op.type)) pokeProfileKeys();
-            }
-          });
+          arrive({ ops: event.ops, rev: event.rev });
           return;
         case "typing": {
           const key = `${event.chatId}:${event.userId}`;

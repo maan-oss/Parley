@@ -106,6 +106,9 @@ export function useChatImport() {
 
 export type ChatImport = ReturnType<typeof useChatImport>;
 
+// The apps a chat can be brought in from (a guest chat kept on making an account is the other source, guest-keep.ts).
+type Pickable = Exclude<ImportSource, "parley">;
+
 // Each source's tile: the app's own colour behind its logo (source-marks.tsx).
 export const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
   whatsapp: { name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#2fd46f,#12824a)]" },
@@ -113,6 +116,7 @@ export const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
   messenger: { name: "Messenger", tile: "bg-[linear-gradient(160deg,#4fa8ff,#7a3cff)]" },
   instagram: { name: "Instagram", tile: "bg-[linear-gradient(150deg,#feda75,#fa7e1e_28%,#d62976_52%,#962fbf_76%,#4f5bd5)]" },
   imessage: { name: "iMessage", tile: "bg-[linear-gradient(160deg,#4a4e57,#0c0d10)]" },
+  parley: { name: "Parley", tile: "bg-[linear-gradient(160deg,#3a3835,#141311)]" },
 };
 
 // A source's mark: its logo in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
@@ -157,7 +161,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
     setPicked(which);
     input.current?.click();
   };
-  const tiles: ImportSource[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
+  const tiles: Pickable[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
   // An odd last tile spans both columns, and reads across as a row instead of stacking into empty space.
   const spans = (i: number) => i === tiles.length - 1 && tiles.length % 2 === 1;
 
@@ -302,7 +306,7 @@ export function HowToExport({ open: always = false }: { open?: boolean }) {
   const t = useT();
   const [open, setOpen] = useState(always);
   const reduce = useReduceMotion();
-  const steps: ImportSource[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
+  const steps: Pickable[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
   const list = (
     <ul role="list" className="glass inset-rows overflow-hidden rounded-[22px]">
       {steps.map((which) => (

@@ -67,3 +67,35 @@ export function useChipRow(): (el: HTMLElement | null) => void {
 
   return setEl;
 }
+
+// Which ends of a sideways row have more chips past them, for the arrows a computer shows there (a mouse with no wheel
+// has no other way to see the chips that don't fit). Follows scrolling, resizing and chips coming and going.
+export function useRowEnds(el: HTMLElement | null): { back: boolean; on: boolean; step: (dir: 1 | -1) => void } {
+  const [ends, setEnds] = useState({ back: false, on: false });
+  useEffect(() => {
+    if (!el) return;
+    const read = () => {
+      const left = Math.abs(el.scrollLeft);
+      const room = el.scrollWidth - el.clientWidth;
+      const next = { back: left > 4, on: room - left > 4 };
+      setEnds((p) => (p.back === next.back && p.on === next.on ? p : next));
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const size = new ResizeObserver(read);
+    size.observe(el);
+    const kids = new MutationObserver(read);
+    kids.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => {
+      el.removeEventListener("scroll", read);
+      size.disconnect();
+      kids.disconnect();
+    };
+  }, [el]);
+  const step = (dir: 1 | -1) => {
+    if (!el) return;
+    const sign = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollBy({ left: dir * sign * Math.max(160, el.clientWidth * 0.6), behavior: "smooth" });
+  };
+  return { ...ends, step };
+}

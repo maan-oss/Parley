@@ -150,6 +150,7 @@ export const kn: Translation<typeof en> = {
   "calls.badExpiry": "ಮುಗಿದುಹೋಗದ ದಿನಾಂಕವನ್ನು ಆರಿಸಿ.",
   "calls.guestSignedIn": "ನೀವು Parley ಗೆ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ. ಬದಲಿಗೆ ನಿಮ್ಮ ಖಾತೆಯೊಂದಿಗೆ ಸೇರಿ.",
   "calls.guestName": "ಸೇರಲು ನಿಮ್ಮ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡಿ.",
+  "chats.guestLimited": "ಅದಕ್ಕಾಗಿ Parley ಖಾತೆ ಮಾಡಿ.",
   "calls.reasonEmpty": "ಮೊದಲು ನೀವು ಏಕೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ಹೇಳಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ.",
   "calls.reminderUnavailable": "ಈ ನೆನಪಿಸುವಿಕೆಯನ್ನು ಹೊಂದಿಸಲಾಗುವುದಿಲ್ಲ.",
   "calls.reminderTime": "ಈಗಿನಿಂದ ಒಂದು ನಿಮಿಷದಿಂದ 30 ದಿನಗಳೊಳಗಿನ ಸಮಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",

@@ -2,8 +2,9 @@ import { randomBytes } from "node:crypto";
 import { failure, type Failure } from "../i18n/errors";
 import { one, run, tx } from "./pg";
 import { userFor, userRow } from "./accounts";
-import { mayMessageByLink, messageGate } from "./contacts";
+import { mayGuestMessage, mayMessageByLink, messageGate } from "./contacts";
 import { endScreen, ensureDirectChat, isBlocked } from "./engine";
+import { createChatGuest } from "./guests";
 import type { User } from "../types";
 
 // Contact links: each account's own link, /add/<token>, which its QR code holds (Settings → QR code). Opening it shows
@@ -72,6 +73,17 @@ export async function contactLinkPreview(token: string): Promise<{ name: string;
 
 // Message on the card: the one-to-one chat with the link's owner, made if it isn't there yet. The link is checked and the
 // chat made in one write, so a reset at the same moment can't let an old link through.
+// Someone without an account writing from a contact link (a guest, lib/server/guests.ts): the same checks as anyone's, but the
+// chat reaches the owner as a message request, which they accept before the guest is anyone they talk with.
+export async function openGuestChat(token: string, name: string): Promise<{ ok: true; guestId: string; chatId: string } | Failure> {
+  const owner = await contactLinkOwner(token);
+  const row = owner ? await userRow(owner) : undefined;
+  if (!owner || !row) return failure("qr.invalid");
+  if (!(await mayGuestMessage(owner))) return failure("contacts.messagesRefused", { name: row.name });
+  const { id, chatId } = await createChatGuest(name, owner, (guestId) => ensureDirectChat(guestId, owner));
+  return { ok: true, guestId: id, chatId };
+}
+
 export async function openByContactLink(actor: string, token: string): Promise<{ ok: true; chatId: string } | Failure> {
   return tx(async (): Promise<{ ok: true; chatId: string } | Failure> => {
     const owner = await contactLinkOwner(token);

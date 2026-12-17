@@ -150,6 +150,7 @@ export const uz: Translation<typeof en> = {
   "calls.badExpiry": "O‘tib ketmagan sanani tanlang.",
   "calls.guestSignedIn": "Siz Parley’ga kirgansiz. Buning o‘rniga hisobingiz bilan qo‘shiling.",
   "calls.guestName": "Qo‘shilish uchun ismingizni kiriting.",
+  "chats.guestLimited": "Buning uchun Parley hisobini oching.",
   "calls.reasonEmpty": "Avval nega qo‘ng‘iroq qilayotganingizni ayting yoki yozing.",
   "calls.reminderUnavailable": "Bu eslatmani qo‘yib bo‘lmaydi.",
   "calls.reminderTime": "Hozirdan boshlab bir daqiqadan 30 kungacha bo‘lgan vaqtni tanlang.",

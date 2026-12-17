@@ -1,6 +1,6 @@
 import { sessionForCheckIn } from "@/lib/server/accounts";
 import { setTyping } from "@/lib/server/engine";
-import { isGuestId } from "@/lib/server/guests";
+import { chatGuestOf, isGuestId } from "@/lib/server/guests";
 import { fromOwnPage } from "@/lib/server/uploads";
 import type { TypingKind } from "@/lib/protocol";
 
@@ -13,13 +13,17 @@ const KINDS: readonly TypingKind[] = ["typing", "recording", "recordingVideo"];
 export async function POST(request: Request) {
   if (!fromOwnPage(request)) return new Response(null, { status: 403 });
   const session = await sessionForCheckIn();
-  if (!session || isGuestId(session.userId)) return new Response(null, { status: 401 });
+  if (!session) return new Response(null, { status: 401 });
+  // A guest types only in their one chat (a guest chat from a contact link); a call's guest not at all.
+  const guestChat = isGuestId(session.userId) ? await chatGuestOf(session.userId) : null;
+  if (isGuestId(session.userId) && !guestChat) return new Response(null, { status: 401 });
   let body: { chatId?: unknown; kind?: unknown; seq?: unknown };
   try {
     body = await request.json();
   } catch {
     return new Response(null, { status: 400 });
   }
+  if (guestChat && body.chatId !== guestChat.chatId) return new Response(null, { status: 403 });
   if (typeof body.chatId !== "string" || body.chatId.length > 200) return new Response(null, { status: 400 });
   const kind = KINDS.find((k) => k === body.kind) ?? null;
   // Each hint's place in the order its tab sent them, so one overtaken on the way is dropped (engine.ts setTyping).

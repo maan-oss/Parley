@@ -127,7 +127,7 @@ import java.io.File
  */
 object Imported {
     var list by mutableStateOf<List<JSONObject>?>(null)
-    val SOURCE = mapOf("whatsapp" to "WhatsApp", "telegram" to "Telegram", "messenger" to "Messenger", "instagram" to "Instagram", "imessage" to "iMessage")
+    val SOURCE = mapOf("whatsapp" to "WhatsApp", "telegram" to "Telegram", "messenger" to "Messenger", "instagram" to "Instagram", "imessage" to "iMessage", "parley" to "Parley")
     val ORDER = listOf("whatsapp", "telegram", "messenger", "instagram", "imessage")
 
     suspend fun refresh() {
@@ -240,6 +240,8 @@ private val MARKS = mapOf(
     "telegram" to "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
     // iMessage: Apple's mark, as the website's source-marks.tsx draws it.
     "imessage" to "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701",
+    // A guest chat kept on making an account (the website's guest-keep.ts): Parley's own bubble.
+    "parley" to "M12 2C6.48 2 2 5.94 2 10.8c0 2.6 1.28 4.94 3.3 6.55L4.4 21.5c-.1.5.42.88.86.62l4.3-2.42c.79.16 1.6.24 2.44.24 5.52 0 10-3.94 10-8.8S17.52 2 12 2Z",
     "messenger" to "M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13",
 )
 
@@ -249,6 +251,7 @@ private val TILES = mapOf(
     "messenger" to (Color(0xFF4FA8FF) to Color(0xFF7A3CFF)),
     "instagram" to (Color(0xFFFA7E1E) to Color(0xFF962FBF)),
     "imessage" to (Color(0xFF4A4E57) to Color(0xFF0C0D10)),
+    "parley" to (Color(0xFF3A3835) to Color(0xFF141311)),
 )
 
 /** A source's mark: its logo in its tile, which enters with a small turn and settles (import-chats.tsx SourceMark). */
@@ -711,6 +714,7 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
             }
         }
         if (chat != null) ContinueBar(nav, chat)
+        if (chat != null) GroupMoveBar(nav, chat)
     }
 }
 
@@ -981,6 +985,78 @@ private fun ContinueBar(nav: Navigator, chat: JSONObject) {
                 }
                 Button(t("settings.invite.short"), kind = ButtonKind.Glass, icon = Lucide.userPlus) {
                     app.parley.android.ui.chats.InviteSheet.open(t("settings.import.link.invite", "name" to others[0])) { url -> t("settings.invite.forName", "name" to others[0].split(Regex("\\s+")).first(), "url" to url) }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Under an imported group chat: moving the group itself to Parley, as the website's GroupMoveBar (imports.tsx). Move makes a Parley
+ * group of the same name with this person in it and the chat from before at its top; then the invite, worded to paste back into
+ * the group where it came from, and how many of its people are here so far.
+ */
+@Composable
+private fun GroupMoveBar(nav: Navigator, chat: JSONObject) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var busy by remember { mutableStateOf(false) }
+    val me = chat.optString("me")
+    val senders = chat.optJSONArray("senders")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty()
+    val others = senders.filter { it.isNotEmpty() && it != me }
+    if (others.size < 2) return
+    val id = chat.optString("id")
+    val title = chat.optString("title").trim()
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val group = chat.optString("peer").takeIf { it.isNotEmpty() }?.let { p -> chats.firstOrNull { it.id == p && it.kind == "group" } }
+    val source = Imported.SOURCE[chat.optString("source")].orEmpty()
+    fun invite(groupId: String) {
+        scope.launch {
+            val url = try { repo.engine.inviteLink(groupId, false) } catch (e: Exception) { null }
+            if (url == null) return@launch Toasts.show(t("errors.network"))
+            val text = t("settings.import.move.message", "name" to title, "url" to url)
+            app.parley.android.ui.components.Sheets.show(t("settings.import.move.inviteTitle")) { close ->
+                Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Txt(t("settings.import.move.inviteText", "source" to source), P.type.body.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)
+                    Txt(text, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 21.sp), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(14.dp))
+                    Button(t("info.share.section"), Modifier.fillMaxWidth().height(48.dp), icon = Lucide.share2) {
+                        context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), null))
+                        close()
+                    }
+                    Button(t("groups.invite.copy"), Modifier.fillMaxWidth().height(48.dp), ButtonKind.Ghost, icon = Lucide.copy) {
+                        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", text))
+                        Toasts.show(t("groups.invite.copied"))
+                    }
+                }
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth().background(c.surface.copy(alpha = 0.9f)).drawBehind { drawLine(c.foreground.copy(alpha = 0.07f), Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (group != null) {
+            val here = group.memberIds.count { it != repo.me.value?.id }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Lucide.users, c.mutedForeground, size = 15.dp, stroke = 2f)
+                Txt(t("settings.import.move.here", "count" to here, "total" to others.size), P.type.caption.copy(fontSize = 13.5.sp), color = c.mutedForeground)
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (group != null) {
+                Button(t("settings.import.move.open"), Modifier.weight(1f), icon = Lucide.messageCircle) { nav.toThread(group.id) }
+                Button(t("settings.invite.short"), kind = ButtonKind.Glass, icon = Lucide.userPlus) { invite(group.id) }
+            } else {
+                Button(if (busy) t("settings.import.move.moving") else t("settings.import.move.action"), Modifier.weight(1f), busy = busy, icon = Lucide.users) {
+                    busy = true
+                    scope.launch {
+                        val made = try { repo.engine.newGroup(title.take(100).ifEmpty { t("settings.import.move.untitled") }, "", emptyList()) } catch (e: Exception) { null }
+                        if (made == null) Toasts.show(t("errors.network"))
+                        else {
+                            kotlinx.coroutines.withContext(Dispatchers.IO) { repo.engine.importsLink(id, made) }
+                            invite(made)
+                        }
+                        busy = false
+                    }
                 }
             }
         }

@@ -1,21 +1,22 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import * as motion from "motion/react-m";
-import { FileText, FileUp, FileX, ImageOff, Lock, MessageCircle, MoreHorizontal, Trash2, UserPlus } from "lucide-react";
+import { FileText, FileUp, FileX, ImageOff, Lock, MessageCircle, MoreHorizontal, Trash2, UserPlus, Users } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { hueFor } from "@/lib/hues";
 import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type ImportSource, type StoredMessage } from "@/lib/import/store";
 import { clearImportedMedia, linkImportedChat, removeImportedChat } from "@/lib/import/vault";
-import { openDirect } from "@/app/actions";
-import { answered } from "@/lib/i18n/errors";
+import { newGroup, openDirect } from "@/app/actions";
+import { answered, failure } from "@/lib/i18n/errors";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
 import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, spring, useIsSplit, usePrefersReducedMotion, Skeleton } from "./ui";
 import { useApp } from "./provider";
 import { ContactSheet } from "./pickers";
-import { InviteSheet } from "./invite";
+import { InviteSheet, ShareLinkPanel } from "./invite";
+import { inviteLinkOf, rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 import { ScrollPage } from "./shell";
@@ -27,7 +28,7 @@ import { goBack } from "./app-nav";
 // The chats brought in from other apps, kept on this device. The list opens one chat at a time; a chat reads
 // as it was in the export, and nothing in it is sent anywhere.
 
-const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage" };
+const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage", parley: "Parley" };
 
 function back(router: ReturnType<typeof useRouter>, parent: string | string[] = "/imports") {
   goBack(router, parent);
@@ -541,6 +542,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
           )}
         </div>
         {chat && <ContinueBar chat={chat} />}
+        {chat && <GroupMoveBar chat={chat} />}
       </div>
       <ActionMenu
         open={!!menu}
@@ -642,6 +644,101 @@ function ContinueBar({ chat }: { chat: ChatDetails }) {
           void open(id);
         }}
       />
+    </div>
+  );
+}
+
+// Under an imported group chat: the kit for moving the group itself to Parley. Move makes a Parley group of the same name, with
+// this person in it, and the chat from before at its top (imported-earlier.tsx); then the invite, worded to paste back into the
+// group where it came from, and how many of the people in it are here so far. The group's link does the rest: whoever opens it
+// joins. Once moved, the bar opens the group and invites again.
+function GroupMoveBar({ chat }: { chat: ChatDetails }) {
+  const { state, sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [inviting, setInviting] = useState(false);
+  const [url, setUrl] = useState<string | null>(null);
+  // The group just made: its invite opens as soon as the group is here (the sync after making it brings it in).
+  const [moved, setMoved] = useState<string | null>(null);
+  const others = chat.senders.filter((s) => s !== "" && s !== chat.me);
+  const group = chat.peer ? state.chats.find((c) => c.id === chat.peer && c.kind === "group") : undefined;
+  const fresh = moved ? state.chats.find((c) => c.id === moved) : undefined;
+  const invite = async (g: NonNullable<typeof group>) => {
+    setInviting(true);
+    const res = await inviteLinkOf(g, false);
+    if (!res.ok) {
+      setInviting(false);
+      return toast(errorText(res));
+    }
+    setUrl(res.url);
+  };
+  const inviteFresh = useEffectEvent((g: NonNullable<typeof group>) => {
+    setMoved(null);
+    void invite(g);
+  });
+  useEffect(() => {
+    if (!fresh) return;
+    // From a timer, as the group arrives (an effect doesn't set state as it runs).
+    const id = window.setTimeout(() => inviteFresh(fresh), 0);
+    return () => window.clearTimeout(id);
+  }, [fresh]);
+  if (others.length < 2) return null;
+  const here = group ? group.memberIds.filter((id) => id !== state.me.id).length : 0;
+  const move = async () => {
+    setBusy(true);
+    const name = chat.title.trim().slice(0, 100) || t("settings.import.move.untitled");
+    const sealed = await sealNewGroup(name, "", [state.me.id]).catch(() => null);
+    if (!sealed) {
+      setBusy(false);
+      return toast(errorText(failure("e2e.badKeys")));
+    }
+    const res = await answered(() => newGroup({ name: "", description: "", memberIds: [], communityId: null, hue: hueFor(crypto.randomUUID()), nameCipher: sealed.nameCipher, descriptionCipher: sealed.descriptionCipher, keyEnvelope: sealed.keyEnvelope }));
+    if (!res.ok) {
+      setBusy(false);
+      return toast(errorText(res));
+    }
+    await rememberGroupKey(res.chatId, sealed.key);
+    await linkImportedChat(chat.id, res.chatId);
+    setMoved(res.chatId);
+    await sync();
+    setBusy(false);
+  };
+  return (
+    <div data-group-move className="relative border-t border-foreground/[0.07] bg-surface/80 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[560px] flex-col gap-2.5">
+        {group && (
+          <p data-group-move-count className="flex items-center gap-2 text-[13.5px] text-muted-foreground">
+            <Users size={15} strokeWidth={2} aria-hidden className="shrink-0" />
+            <span>{t("settings.import.move.here", { count: here, total: others.length })}</span>
+          </p>
+        )}
+        <div className="flex items-center gap-2">
+          {group ? (
+            <>
+              <Button className="min-w-0 flex-1" onClick={() => router.push(`/chats/${group.id}`)}>
+                <MessageCircle size={17} strokeWidth={2} aria-hidden />
+                <span className="truncate">{t("settings.import.move.open")}</span>
+              </Button>
+              <Button variant="glass" className="min-w-0 shrink-0" onClick={() => void invite(group)}>
+                <UserPlus size={17} strokeWidth={2} aria-hidden />
+                <span className="truncate">{t("settings.invite.short")}</span>
+              </Button>
+            </>
+          ) : (
+            <Button className="min-w-0 flex-1" disabled={busy} onClick={() => void move()}>
+              {busy ? <Spinner size={16} /> : <Users size={17} strokeWidth={2} aria-hidden />}
+              <span className="truncate">{busy ? t("settings.import.move.moving") : t("settings.import.move.action")}</span>
+            </Button>
+          )}
+        </div>
+      </div>
+      <Sheet open={inviting} onClose={() => setInviting(false)} title={t("settings.import.move.inviteTitle")}>
+        <div className="px-5 pt-1 pb-6">
+          <p className="mb-4 text-[14px] leading-relaxed text-muted-foreground">{t("settings.import.move.inviteText", { source: SOURCE[chat.source] })}</p>
+          <ShareLinkPanel url={url} message={(u) => t("settings.import.move.message", { name: chat.title.trim(), url: u })} />
+        </div>
+      </Sheet>
     </div>
   );
 }

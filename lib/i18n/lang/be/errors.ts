@@ -154,6 +154,7 @@ export const be: Translation<typeof en> = {
   "calls.badExpiry": "Абярыце дату, якая яшчэ не мінула.",
   "calls.guestSignedIn": "Вы ўвайшлі ў Parley. Далучайцеся праз свой уліковы запіс.",
   "calls.guestName": "Увядзіце сваё імя, каб далучыцца.",
+  "chats.guestLimited": "Стварыце акаўнт Parley, каб зрабіць гэта.",
   "calls.reasonEmpty": "Спачатку скажыце або напішыце, чаму вы тэлефануеце.",
   "calls.reminderUnavailable": "Гэта нагадванне немагчыма ўсталяваць.",
   "calls.reminderTime": "Абярыце час не раней чым праз хвіліну і не пазней чым праз 30 дзён.",

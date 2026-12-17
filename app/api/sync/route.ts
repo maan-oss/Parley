@@ -1,7 +1,7 @@
 import { gunzipSync } from "node:zlib";
 import { currentSession } from "@/lib/server/accounts";
 import { markDeliveredFor } from "@/lib/server/engine";
-import { isGuestId } from "@/lib/server/guests";
+import { chatGuestOf, isGuestId } from "@/lib/server/guests";
 import { takeTurn } from "@/lib/server/security";
 import { readHave, syncFor } from "@/lib/server/sync";
 import { fromOwnPage } from "@/lib/server/uploads";
@@ -16,7 +16,8 @@ const MAX_BODY = 4 * 1024 * 1024;
 export async function POST(request: Request) {
   if (!fromOwnPage(request)) return new Response(null, { status: 403 });
   const session = await currentSession();
-  if (!session || isGuestId(session.userId)) return new Response(null, { status: 401, headers: { "Cache-Control": "no-store" } });
+  // A call's guest has nothing to sync; a guest in a chat from a contact link has that chat.
+  if (!session || (isGuestId(session.userId) && !(await chatGuestOf(session.userId)))) return new Response(null, { status: 401, headers: { "Cache-Control": "no-store" } });
   // The account the page belongs to. Another tab may have switched this browser to another account since (lib/server/wallet.ts):
   // that account's changes are never handed to a page of this one (409), which loads again instead.
   const as = request.headers.get("x-parley-account");

@@ -60,6 +60,7 @@ object Lucide {
     val contact = LineIcon("contact", "M16 2v2", "M7 21v-2a2 2 0 012-2h6a2 2 0 012 2v2", "M8 2v2", "M9,10a3,3 0 1,0 6,0a3,3 0 1,0 -6,0", "M5,3h14a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2h-14a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2Z")
     val contactRound = LineIcon("contact-round", "M16 2v2", "M17.915 21a6 6 0 10-12 0", "M8 2v2", "M8,11a4,4 0 1,0 8,0a4,4 0 1,0 -8,0", "M5,3h14a2,2 0 0 1 2,2v14a2,2 0 0 1 -2,2h-14a2,2 0 0 1 -2,-2v-14a2,2 0 0 1 2,-2Z")
     val contrast = LineIcon("contrast", "M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0", "M12 18a6 6 0 0 0 0-12v12z")
+    val indianRupee = LineIcon("indian-rupee", "M6 3h12", "M6 8h12", "M6 13l8.5 8", "M6 13h3", "M9 13c6.667 0 6.667-10 0-10")
     val copy = LineIcon("copy", "M10,8h10a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2h-10a2,2 0 0 1 -2,-2v-10a2,2 0 0 1 2,-2Z", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2")
     val copyCheck = LineIcon("copy-check", "m12 15 2 2 4-4", "M10,8h10a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2h-10a2,2 0 0 1 -2,-2v-10a2,2 0 0 1 2,-2Z", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2")
     val cornerDownLeft = LineIcon("corner-down-left", "M20 4v7a4 4 0 0 1-4 4H4", "m9 10-5 5 5 5")

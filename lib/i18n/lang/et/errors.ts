@@ -150,6 +150,7 @@ export const et: Translation<typeof en> = {
   "calls.badExpiry": "Valige kuupäev, mis pole möödunud.",
   "calls.guestSignedIn": "Olete Parleysse sisse logitud. Liituge hoopis oma kontoga.",
   "calls.guestName": "Liitumiseks sisestage oma nimi.",
+  "chats.guestLimited": "Selleks tee Parley konto.",
   "calls.reasonEmpty": "Öelge või kirjutage kõigepealt, miks helistate.",
   "calls.reminderUnavailable": "Seda meeldetuletust ei saa määrata.",
   "calls.reminderTime": "Valige aeg, mis on vähemalt minuti ja kõige rohkem 30 päeva pärast.",

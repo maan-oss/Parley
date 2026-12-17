@@ -150,6 +150,7 @@ export const rw: Translation<typeof en> = {
   "calls.badExpiry": "Hitamo itariki itarenze.",
   "calls.guestSignedIn": "Winjiye muri Parley. Ahubwo injira ukoresheje konti yawe.",
   "calls.guestName": "Andika izina ryawe kugira ngo winjire.",
+  "chats.guestLimited": "Fungura konti ya Parley kugira ngo ubikore.",
   "calls.reasonEmpty": "Banza uvuge cyangwa wandike impamvu uhamagaye.",
   "calls.reminderUnavailable": "Ibi byibutsa ntibishobora gushyirwaho.",
   "calls.reminderTime": "Hitamo igihe kiri hagati y’umunota umwe n’iminsi 30 uhereye ubu.",

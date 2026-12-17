@@ -72,6 +72,8 @@ fun placeLabel(place: String?): String = when {
  */
 fun previewOf(kind: String, body: String, meta: JSONObject, deleted: Boolean, mine: Boolean, senderFirst: String, meId: String, meName: String, contactName: (String) -> String, now: Long): PreviewLine {
     if (deleted) return PreviewLine(text = t("thread.preview.deleted"))
+    // Not opened on this device yet (its key is still on its way): said as a message, never an empty "Ada:".
+    if (meta.optBoolean("undecryptable")) return PreviewLine(app.parley.android.ui.icons.Lucide.clock3, t("thread.preview.message"))
     if (meta.optBoolean("viewOnce")) {
         val opened = meta.optJSONArray("openedBy")?.let { a -> if (mine) a.length() > 0 else (0 until a.length()).any { a.optString(it) == meId } } ?: false
         val videoNote = kind == "video" && meta.optBoolean("videoNote")

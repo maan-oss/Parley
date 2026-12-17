@@ -63,7 +63,14 @@ export async function earlierSourceOf(userId: string, sessionId: string): Promis
     "SELECT s.device FROM e2e_devices d JOIN sessions s ON s.id = d.session_id WHERE d.user_id = ? AND d.id <> ? ORDER BY s.last_seen DESC LIMIT 1",
     [userId, device],
   );
+  // An account with no messages yet (one just made) has nothing earlier to bring over: no offer, so no "Bringing over your
+  // earlier messages" on a brand-new account.
+  if (other && !(await hasMessages(userId))) return { ok: true, other: false, from: "" };
   return { ok: true, other: !!other, from: other && !other.device.startsWith("Browser on") ? other.device : "" };
+}
+
+async function hasMessages(userId: string): Promise<boolean> {
+  return !!(await one<{ x: number }>("SELECT 1 AS x FROM messages WHERE user_id = ? LIMIT 1", [userId]));
 }
 
 // Asks the account's other devices to share their earlier messages with this one. Does nothing when the account has no
@@ -85,7 +92,7 @@ export async function requestEarlier(userId: string, sessionId: string, again = 
       "SELECT s.device FROM e2e_devices d JOIN sessions s ON s.id = d.session_id WHERE d.user_id = ? AND d.id <> ? ORDER BY s.last_seen DESC LIMIT 1",
       [userId, device],
     );
-    if (!other) return { ok: true, requested: false };
+    if (!other || !(await hasMessages(userId))) return { ok: true, requested: false };
     const from = other.device.startsWith("Browser on") ? "" : other.device;
     const open = await one<{ id: string; created_at: number }>("SELECT id, created_at FROM history_requests WHERE device_id = ? AND state = 'open'", [device]);
     if (open) {

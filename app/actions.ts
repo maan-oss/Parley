@@ -150,7 +150,7 @@ import { iceServersFor } from "@/lib/server/ice";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
-import { contactLinkCard, contactLinkFor, openByContactLink, type ContactLinkCard } from "@/lib/server/contact-links";
+import { contactLinkCard, contactLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
 // so a converted screen can show it in the person's language (lib/i18n/errors.ts).
@@ -1482,6 +1482,22 @@ export async function joinAsGuest(token: string, name: string, botToken?: string
   return { ok: true, linkId: row.link.id };
 }
 
+// Writes to a contact link's owner without an account (Message without an account on /add/<token>): a guest account with the
+// name typed, signed in on this browser, with one chat, which reaches the owner as a message request (lib/server/guests.ts).
+export async function startGuestChat(token: string, name: string, botToken?: string): Promise<Result<{ chatId: string }>> {
+  if (await currentUserId()) return failure("calls.guestSignedIn");
+  const who = guestName(name);
+  if (!who) return failure("calls.guestName");
+  const address = clientAddress(await headers());
+  if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
+  const bot = await checkBot(botToken, address);
+  if (bot === "failed" || bot === "unreachable") return failure("auth.botCheck");
+  const opened = await openGuestChat(typeof token === "string" ? token : "", who);
+  if (!opened.ok) return opened;
+  await startSession(opened.guestId);
+  return { ok: true, chatId: opened.chatId };
+}
+
 // A guest is done with the call: their account goes, and so does this browser's sign-in.
 export async function leaveAsGuest(): Promise<Result> {
   const id = await currentUserId();
@@ -1786,6 +1802,20 @@ export async function e2eKemKeys(deviceIds: string[], group: { chatId: string | 
   if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
   const out = await kemKeysOf(userId, deviceIds.filter((x) => typeof x === "string"), group);
   return out.ok ? { ok: true, keys: out.keys } : failure(out.code);
+}
+
+// Both at once, for a first message (bug 5): one-time keys for the devices a session starts with, and the post-quantum keys of
+// those a new epoch starts with. One trip to the server instead of two in a row (the browser runs actions one at a time).
+export async function e2eClaimAndKem(claimIds: string[], kemIds: string[], group: { chatId: string | null } | null = null): Promise<Result<{ claims: KeyClaim[]; keys: KemKey[] }>> {
+  const userId = await requireCaller();
+  if (!userId) return failure("session.signInAgain");
+  if (!Array.isArray(claimIds) || !Array.isArray(kemIds) || claimIds.length > 1000 || kemIds.length > 1000) return failure("e2e.badKeys");
+  if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
+  const kem = kemIds.length ? await kemKeysOf(userId, kemIds.filter((x) => typeof x === "string"), group) : { ok: true as const, keys: [] as KemKey[] };
+  if (!kem.ok) return failure(kem.code);
+  const claimed = claimIds.length ? await claimKeys(userId, claimIds.filter((x) => typeof x === "string"), group) : { ok: true as const, claims: [] as KeyClaim[] };
+  if (!claimed.ok) return failure(claimed.code);
+  return { ok: true, claims: claimed.claims, keys: kem.keys };
 }
 
 // Replaces this browser's device's post-quantum key with a new one it has signed.

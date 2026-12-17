@@ -27,7 +27,7 @@ import { slowStep } from "@/lib/slow-mode";
 import { useApp, type SendInput, type UploadJob } from "./provider";
 import { PollSheet, SearchField, useDirectory, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
-import { EventSheet } from "./event-sheet";
+import { EventSheet, EVENT_DRAFT } from "./event-sheet";
 import { LocationSheet, warmLocation } from "./location-sheet";
 import { useTooltip } from "./tooltip";
 import { useEventReminder } from "./reminders";
@@ -310,6 +310,8 @@ let emojiUsed = false;
 export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
   "use memo";
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
+  // A guest writing from a contact link (guest-chat.tsx) sends words only: no files, voice, stickers or anything from +.
+  const wordsOnly = state.me.guest === true;
   const remindEvent = useEventReminder();
   const { t, format, errorText, dir } = useI18n();
   // The largest file, as people say it: "4 GB", not "4.0 GB".
@@ -346,7 +348,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // finds Video message in the + menu instead.
   const finePointer = useFinePointer();
   const split = useIsSplit();
-  const recordSwitch = desktop && split && finePointer && !broadcast;
+  const recordSwitch = desktop && split && finePointer && !broadcast && !wordsOnly;
   // Keys and a mouse, not just a wide screen: on an iPad (wide, but a finger and the keyboard on the glass) the box acts as on
   // a phone, so an emoji picked, a message sent with the emoji panel up, or the panel closing never brings the keyboard up
   // over what the person was doing. The panel's place and shape still follow the screen's width (`desktop`).
@@ -382,6 +384,18 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !keys ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
   const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue">(null);
+  // An event begun from a time in a message (a chip, thread.tsx): its name and time filled in.
+  const [eventDraft, setEventDraft] = useState<{ title: string; at: number } | null>(null);
+  useEffect(() => {
+    const begin = (e: Event) => {
+      const d = (e as CustomEvent<{ chatId: string; title: string; at: number }>).detail;
+      if (d.chatId !== chat.id) return;
+      setEventDraft({ title: d.title, at: d.at });
+      setSheet("event");
+    };
+    window.addEventListener(EVENT_DRAFT, begin);
+    return () => window.removeEventListener(EVENT_DRAFT, begin);
+  }, [chat.id]);
   // A catalogue item the person is asking about (business-view.tsx): it waits over the box, as a reply's quote does, and goes
   // with the next words, sealed in the message.
   const ask = useAsk(chat.id);
@@ -1782,7 +1796,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         fill={docked}
         ahead={!emojiSeen}
         onPick={(e) => panelActs.current.insertEmoji(e)}
-        onSticker={broadcast ? undefined : (pick) => panelActs.current.sendSticker(pick)}
+        onSticker={broadcast || wordsOnly ? undefined : (pick) => panelActs.current.sendSticker(pick)}
         // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
         // leaves it where it was.
         onCreateSticker={() => stickerInput.current?.click()}
@@ -1799,7 +1813,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         onBrowse={docked ? () => panelActs.current.growDock() : undefined}
       />
     ),
-    [broadcast, docked, emojiSeen],
+    [broadcast, docked, emojiSeen, wordsOnly],
   );
   if (disabled) {
     return (
@@ -2128,7 +2142,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         <div className="relative z-20 flex items-end gap-2">
           {/* Attach: its own round button at the start of the dock, the same height as the pill beside it. */}
           <AnimatePresence initial={false} mode="popLayout">
-            {!voiceBusy && (
+            {!voiceBusy && !wordsOnly && (
               <motion.button
                 key="attach-button"
                 type="button"
@@ -2384,10 +2398,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 <SendVoiceButton key="send-note" autoFocus={focusSend} label={t("thread.videoNote.send")} onClick={() => note.stop("send")} />
               ) : reviewing ? (
                 <SendVoiceButton key="send-review" onClick={voice.sendReview} />
-              ) : hasWords ? (
+              ) : hasWords || wordsOnly ? (
                 <motion.button
                   key="send"
                   type="button"
+                  disabled={!hasWords}
                   aria-label={editing ? t("thread.composer.saveEdit") : t("thread.composer.send")}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => submit()}
@@ -2395,7 +2410,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   animate={{ transform: "scale(1) rotate(0deg)", opacity: 1 }}
                   exit={{ transform: "scale(0.5) rotate(30deg)", opacity: 0 }}
                   transition={spring}
-                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-[0.92]"
+                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-opacity active:scale-[0.92] disabled:opacity-45"
                 >
                   {editing ? <Check size={18} strokeWidth={2.2} /> : <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />}
                 </motion.button>
@@ -2440,7 +2455,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       <PollSheet open={sheet === "poll"} onClose={() => setSheet(null)} onCreate={(meta) => sendTo({ kind: "poll", meta })} />
       <EventSheet
         open={sheet === "event"}
-        onClose={() => setSheet(null)}
+        draft={eventDraft}
+        onClose={() => {
+          setSheet(null);
+          setEventDraft(null);
+        }}
         onCreate={(meta) => {
           const id = sendTo({ kind: "event", meta });
           // Whoever makes an event with a reminder for those going is reminded too.

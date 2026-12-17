@@ -150,6 +150,7 @@ export const te: Translation<typeof en> = {
   "calls.badExpiry": "గడిచిపోని తేదీని ఎంచుకోండి.",
   "calls.guestSignedIn": "మీరు Parleyకి సైన్ ఇన్ అయ్యారు. బదులుగా మీ ఖాతాతో చేరండి.",
   "calls.guestName": "చేరడానికి మీ పేరు టైప్ చేయండి.",
+  "chats.guestLimited": "అది చేయడానికి Parley ఖాతా చేయండి.",
   "calls.reasonEmpty": "ముందుగా మీరు ఎందుకు కాల్ చేస్తున్నారో చెప్పండి లేదా టైప్ చేయండి.",
   "calls.reminderUnavailable": "ఈ రిమైండర్‌ను సెట్ చేయలేము.",
   "calls.reminderTime": "ఇప్పటి నుండి ఒక నిమిషం నుండి 30 రోజుల లోపు సమయం ఎంచుకోండి.",

@@ -150,6 +150,7 @@ export const hu: Translation<typeof en> = {
   "calls.badExpiry": "Válasszon olyan dátumot, amely még nem telt el.",
   "calls.guestSignedIn": "Be van jelentkezve a Parleyba. Inkább a fiókjával csatlakozzon.",
   "calls.guestName": "A csatlakozáshoz írja be a nevét.",
+  "chats.guestLimited": "Ehhez csinálj Parley-fiókot.",
   "calls.reasonEmpty": "Először mondja el vagy írja be, miért hív.",
   "calls.reminderUnavailable": "Ez az emlékeztető nem állítható be.",
   "calls.reminderTime": "Válasszon mostantól számítva egy perc és 30 nap közötti időpontot.",

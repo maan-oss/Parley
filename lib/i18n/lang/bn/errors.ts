@@ -150,6 +150,7 @@ export const bn: Translation<typeof en> = {
   "calls.badExpiry": "যে তারিখ পেরিয়ে যায়নি এমন একটি তারিখ বেছে নিন।",
   "calls.guestSignedIn": "আপনি Parley-তে সাইন ইন করে আছেন। বরং আপনার অ্যাকাউন্ট দিয়ে যোগ দিন।",
   "calls.guestName": "যোগ দিতে আপনার নাম লিখুন।",
+  "chats.guestLimited": "এটি করতে Parley অ্যাকাউন্ট খুলুন।",
   "calls.reasonEmpty": "আগে বলুন বা লিখুন আপনি কেন কল করছেন।",
   "calls.reminderUnavailable": "এই রিমাইন্ডার সেট করা যাবে না।",
   "calls.reminderTime": "এখন থেকে এক মিনিট থেকে 30 দিনের মধ্যে একটি সময় বেছে নিন।",

@@ -4784,14 +4784,14 @@ export function Empty({
       data-empty
       className={cn(
         "flex flex-col items-center text-center transition-[opacity,scale] duration-300 ease-out",
-        pane ? "min-h-0 flex-1 justify-center px-10 pb-[6vh]" : compact ? "px-8 py-10" : tight ? "justify-center px-8 py-8 md:py-16" : "justify-center px-8 py-14",
+        pane ? "min-h-0 flex-1 justify-center px-10 pb-[6vh]" : compact ? "px-8 py-10" : tight ? "justify-center px-8 py-8 md:py-16 [@media(max-height:700px)]:py-4" : "justify-center px-8 py-14",
         !whole && "scale-[0.985] opacity-0",
         className,
       )}
     >
-      {art ? <EmptyArt variant={art} quiet={waited} late={late} onReady={ready} className={compact ? "w-[152px]" : pane ? "w-[232px]" : "w-[clamp(168px,48vw,208px)]"} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
+      {art ? <EmptyArt variant={art} quiet={waited} late={late} onReady={ready} className={compact ? "w-[152px]" : pane ? "w-[232px]" : "w-[clamp(168px,48vw,208px)] [@media(max-height:700px)]:w-[clamp(96px,17vh,150px)] [@media(max-height:600px)]:hidden"} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
       {/* A change of words in place (a filter switched) turns one line into the next, rather than the screen going and coming. */}
-      <div className={cn("grid", compact ? "mt-3.5" : "mt-5")}>
+      <div className={cn("grid", compact ? "mt-3.5" : "mt-5 [@media(max-height:700px)]:mt-3")}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div key={`${title}|${text ?? ""}`} className="col-start-1 row-start-1" initial={{ opacity: 0, filter: "blur(4px)", transform: "translateY(6px)" }} animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)", transitionEnd: { filter: "none", transform: "none" } }} exit={{ opacity: 0, filter: "blur(4px)", transform: "translateY(-6px)" }} transition={{ duration: 0.24, ease: EASE }}>
             <p className={cn("font-semibold tracking-[-0.01em] text-balance", pane ? "text-[20px]" : compact ? "text-[16px]" : "text-[17px]")}>{title}</p>

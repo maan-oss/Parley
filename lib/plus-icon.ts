@@ -27,8 +27,39 @@ function iconLinks(): HTMLLinkElement[] {
   return links;
 }
 
+// The icon's picture, decoded once per icon rather than for every count drawn on it.
+const pictures = new Map<string, Promise<HTMLImageElement>>();
+function picture(src: string): Promise<HTMLImageElement> {
+  let p = pictures.get(src);
+  if (!p) {
+    const img = new Image();
+    img.src = src;
+    p = img.decode().then(() => img);
+    p.catch(() => pictures.delete(src));
+    pictures.set(src, p);
+  }
+  return p;
+}
+
+// At most one drawing every 800 ms: a burst of messages changes the count with each one, and drawing the tab's icon each time
+// took more than half the work of showing them (17 Dec test). The last count always gets drawn.
+let lastPaint = 0;
+let paintTimer: ReturnType<typeof setTimeout> | null = null;
+function paintTab(): Promise<void> {
+  const wait = 800 - (Date.now() - lastPaint);
+  if (wait > 0) {
+    paintTimer ??= setTimeout(() => {
+      paintTimer = null;
+      void paintTab();
+    }, wait);
+    return Promise.resolve();
+  }
+  lastPaint = Date.now();
+  return paintNow();
+}
+
 // The tab's icon: the icon itself, or with the unread count drawn on its corner.
-async function paintTab() {
+async function paintNow() {
   const { svg, png } = hrefs(icon);
   const want = `${icon}:${count}`;
   if (want === drawn) return;
@@ -43,10 +74,9 @@ async function paintTab() {
     }
     return;
   }
-  const img = new Image();
-  img.src = png;
+  let img: HTMLImageElement;
   try {
-    await img.decode();
+    img = await picture(png);
   } catch {
     drawn = "";
     return;

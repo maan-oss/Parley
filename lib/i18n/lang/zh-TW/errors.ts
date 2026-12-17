@@ -150,6 +150,7 @@ export const zhTW: Translation<typeof en> = {
   "calls.badExpiry": "請選擇尚未過去的日期。",
   "calls.guestSignedIn": "你已登入 Parley。請改用你的帳號加入。",
   "calls.guestName": "請輸入你的名字以加入。",
+  "chats.guestLimited": "建立 Parley 帳號後即可執行此操作。",
   "calls.reasonEmpty": "請先說出或輸入你的來電原因。",
   "calls.reminderUnavailable": "無法設定這則提醒。",
   "calls.reminderTime": "請選擇從現在起 1 分鐘到 30 天內的時間。",

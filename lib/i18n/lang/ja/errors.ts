@@ -150,6 +150,7 @@ export const ja: Translation<typeof en> = {
   "calls.badExpiry": "過ぎていない日付を選んでください。",
   "calls.guestSignedIn": "Parley にサインインしています。アカウントで参加してください。",
   "calls.guestName": "参加するには名前を入力してください。",
+  "chats.guestLimited": "それにはParleyのアカウントが必要です。",
   "calls.reasonEmpty": "先に通話の用件を話すか入力してください。",
   "calls.reminderUnavailable": "このリマインダーは設定できません。",
   "calls.reminderTime": "1 分後から 30 日後までの時刻を選んでください。",

@@ -150,6 +150,7 @@ export const ha: Translation<typeof en> = {
   "calls.badExpiry": "Zaɓi ranar da ba ta wuce ba.",
   "calls.guestSignedIn": "Kun riga kun shiga Parley. Ku shiga da asusunku a maimakon haka.",
   "calls.guestName": "Rubuta sunanku don shiga.",
+  "chats.guestLimited": "Buɗe asusun Parley don yin hakan.",
   "calls.reasonEmpty": "Ku faɗi ko ku rubuta dalilin da kuke kira tukuna.",
   "calls.reminderUnavailable": "Ba za a iya saita wannan tunatarwar ba.",
   "calls.reminderTime": "Zaɓi lokaci tsakanin minti ɗaya zuwa kwana 30 daga yanzu.",

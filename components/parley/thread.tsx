@@ -1,5 +1,6 @@
 "use client";
 
+import { takeUnreadAtOpen } from "@/lib/unread-at-open";
 import { JUMP_EVENT, goBack, useAppRouter } from "./app-nav";
 import { EDIT_WINDOW_MS, MAX_PINS, UNSEND_WINDOW_MS, type PinFor } from "@/lib/message-policy";
 import { isPinMessage, pinChange, pinnedNow } from "@/lib/pins";
@@ -13,7 +14,7 @@ import { livingSceneOf } from "./living-scene";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
-import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
 import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote } from "lucide-react";
 import { messageText } from "./search-results";
@@ -22,6 +23,11 @@ import { firstLink } from "@/lib/message-meta";
 import { useMemberTags } from "./member-tags";
 import { useToggleFavorite } from "./favorite-toggle";
 import { RemindMessageSheet, reminderWhen } from "./reminders";
+import { MoneySheet } from "./chip-sheets";
+import { CHIP_EVENT, type ChipOpen } from "./messages";
+import { EVENT_DRAFT } from "./event-sheet";
+import { warmDirect } from "@/lib/e2e/client";
+import type { MoneyChip } from "@/lib/chips";
 import { reminderOf } from "./reminder-store";
 import { DayCalendar } from "./schedule";
 import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
@@ -294,13 +300,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const mute = useMuteToggle();
   // Where the "unread messages" line goes: above the oldest message that was unread when the chat opened,
   // counting only what others sent. Fixed for as long as the chat is open, as new messages arrive under it.
+  // Opened from the Chats list, the chat was marked read as its row was tapped: the count from that moment.
+  const [openedUnread] = useState(() => (chat ? Math.max(chat.unread ?? 0, takeUnreadAtOpen(chat.id)) : 0));
   const [unreadAnchor] = useState<Id | null>(() => {
-    const n = chat?.unread ?? 0;
+    const n = openedUnread;
     if (!chat || n <= 0) return null;
     const list = (state.messages[chat.id] ?? []).filter((m) => m.senderId !== state.me.id && m.kind !== "system" && m.kind !== "pin");
     return list[Math.max(0, list.length - n)]?.id ?? null;
   });
-  const [unreadAtOpen] = useState(() => chat?.unread ?? 0);
+  const [unreadAtOpen] = useState(() => openedUnread);
   // A private chat opened from a group message ("Message privately") starts with that message quoted in the reply box.
   // The waiting message is read once, when this chat opens, and then cleared so it can't turn up again later.
   const [replyTo, setReplyTo] = useState<Message | null>(() => (chat ? peekPrivateReply({ id: chatId, kind: chat.kind }) : null));
@@ -340,6 +348,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [infoMsg, setInfoMsg] = useState<Message | null>(null);
   // The message whose reminder is being set (Remind me in its menu).
   const [reminding, setReminding] = useState<Message | null>(null);
+  // A date, time or amount tapped in a message's words (lib/chips.ts): Remind me at that time, or pay that amount.
+  const [saidAt, setSaidAt] = useState<number | null>(null);
+  const [paying, setPaying] = useState<{ chip: MoneyChip; message: Message } | null>(null);
   const [reactionsOf, setReactionsOf] = useState<Id | null>(null);
   const [moreFor, setMoreFor] = useState<Id | null>(null);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
@@ -498,6 +509,23 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (calls.length === 0 && keys.length === 0) return withPending;
     return [...withPending, ...calls, ...keys].sort((a, b) => a.createdAt - b.createdAt);
   }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner]);
+  // The other person's devices, read as the chat opens, so a first message to them seals without waiting for the list.
+  const partnerId = chat?.kind === "direct" ? chat.memberIds.find((id) => id !== state.me.id) : undefined;
+  useEffect(() => {
+    if (partnerId) void warmDirect([partnerId, state.me.id]);
+  }, [partnerId, state.me.id]);
+  const chipOpened = useEffectEvent(({ messageId, chip }: ChipOpen) => {
+    const m = messages.find((x) => x.id === messageId);
+    if (!m) return;
+    if (chip.kind === "money") return setPaying({ chip, message: m });
+    setSaidAt(chip.at);
+    setReminding(m);
+  });
+  useEffect(() => {
+    const opened = (e: Event) => chipOpened((e as CustomEvent<ChipOpen>).detail);
+    window.addEventListener(CHIP_EVENT, opened);
+    return () => window.removeEventListener(CHIP_EVENT, opened);
+  }, []);
   // Searching shows the messages that match: their words (a text, a caption, a file's name, a voice note's transcript, an event,
   // a poll), within one kind when a filter is picked (photos and videos, links, documents, voice and audio).
   const [searchKind, setSearchKind] = useState<SearchKind>("all");
@@ -575,7 +603,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const to = Math.min(visible.length, end);
     const from = Math.max(0, Math.min(start, to - 1));
     const id = to >= visible.length ? null : visible[to - 1].id;
-    patchSpan((s) => ({ ...s, end: id, extra: Math.max(0, to - from - WINDOW), moved: s.moved || moved }));
+    // Drawn as a transition: the rows render a little at a time between the frames of the scroll that asked for them, rather
+    // than holding one frame for all of them (a stutter while scrolling up a long chat). The reader's row is held as before.
+    startTransition(() => patchSpan((s) => ({ ...s, end: id, extra: Math.max(0, to - from - WINDOW), moved: s.moved || moved })));
   };
   // Whether the newest message is among the drawn rows (so the foot of the list is the foot of the chat).
   const drawsNewest = windowEnd >= visible.length;
@@ -588,8 +618,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // Older messages that arrive while the reader is already at the top (the history loading in the background, from this device
   // or the server) are drawn at once, as scrolling up to them would draw them: at the top there is no scroll left to do it.
   // The reader's place is held as it is when scrolling draws them.
+  // Only for older messages coming in above: a burst of new ones at the foot slides the window too, and drawing rows above for
+  // each of them pushed the newest out of the drawn rows (the chat stuck partway up, "162" below, in a 200-message burst).
+  const firstSeen = useRef<string | null>(null);
   const drawArrived = useEffectEvent(() => {
     const el = scrollRef.current;
+    const first = `${chatId}:${visible[0]?.id ?? ""}`;
+    const olderCame = firstSeen.current !== null && firstSeen.current.startsWith(`${chatId}:`) && first !== firstSeen.current;
+    firstSeen.current = first;
+    if (!olderCame) return;
     if (!el || windowStart === 0 || growing.current || el.scrollTop >= GROW_AHEAD) return;
     growing.current = true;
     const top = el.getBoundingClientRect().top;
@@ -600,7 +637,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   });
   useEffect(() => {
     drawArrived();
-  }, [windowStart, visible.length]);
+  }, [windowStart, visible.length, visible[0]?.id]);
   useEffect(() => {
     if (opened) return;
     const id = window.setTimeout(() => {
@@ -744,6 +781,20 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     [],
   );
 
+  // A burst (three or more new messages within a second and a half, sent or received): the newest bubbles stop gliding into
+  // place while it lasts. Each glide measured the chat again for every message, which held the burst back; they glide again
+  // once it is quiet.
+  const arrivals = useRef<number[]>([]);
+  const burstTimer = useRef(0);
+  const [bursting, setBursting] = useState(false);
+  const noteArrival = useEffectEvent(() => {
+    const now = performance.now();
+    arrivals.current = [...arrivals.current.filter((t) => now - t < 1500), now];
+    if (arrivals.current.length >= 3 && !bursting) setBursting(true);
+    window.clearTimeout(burstTimer.current);
+    burstTimer.current = window.setTimeout(() => setBursting(false), 1500);
+  });
+  useEffect(() => () => window.clearTimeout(burstTimer.current), []);
   // Someone reading the newest messages stays with them: a new message, a link card arriving, the typing bubble.
   // Your own new message always brings you down. Anyone scrolled up stays where they are.
   // Who is typing or recording a voice or video message here, with what each is doing.
@@ -759,6 +810,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const last = messages.at(-1);
     const isNew = !!last && last.id !== lastId.current;
     lastId.current = last?.id ?? null;
+    if (isNew) noteArrival();
     const mine = isNew && last.senderId === state.me.id;
     // Your own message sent while reading far back: the newest page is drawn again, and the chat goes down to it. Sent
     // with older pages still drawn above the newest, those are let go too, so the chat is light again for what follows.
@@ -957,6 +1009,22 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const photoWall = usePhotoAccent(chat ? findWallpaper(chatWallpaperId(chat, state.settings.wallpaperDefault, state.folders)) : undefined);
   // A group's other call choices (voice chat, select people, call link, schedule) are in the header's … menu (canGroupCall).
   const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
+  // A new bubble style on the chat that is open eases in (globals.css, data-bubble-morph): every bubble's corners, colour and
+  // shadow move to the new style together, then the chat goes back to drawing without the transitions. Set before the
+  // frame is drawn, so the change and the easing land in the same frame. Another chat opening is not a change of style.
+  // Above the missing-chat return: a chat that arrives a moment after its page opened (a contact link's new chat) drew these
+  // hooks only on the later render, and React stopped the screen ("Something went wrong").
+  const morphChoice = chat ? chatBubble(chat.bubble, state.settings.bubbleDefault) : null;
+  const morphFrom = useRef({ chat: chatId, choice: morphChoice });
+  useLayoutEffect(() => {
+    const was = morphFrom.current;
+    morphFrom.current = { chat: chatId, choice: morphChoice };
+    const el = stageRef.current;
+    if (!el || morphChoice === null || was.choice === null || was.chat !== chatId || was.choice === morphChoice || reduceMotion) return;
+    el.setAttribute("data-bubble-morph", "");
+    const id = window.setTimeout(() => el.removeAttribute("data-bubble-morph"), 700);
+    return () => window.clearTimeout(id);
+  }, [chatId, morphChoice, reduceMotion]);
   if (!chat) return <MissingChat key={chatId} />;
 
   if (gated) {
@@ -987,7 +1055,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // Its pieces, one for each of their updates (lib/status.ts), as a string so it is equal from draw to draw.
   const storyPieces = storyRing && partner ? storySegmentsOf(state.statuses, partner.id, state.mutedUpdates ?? []).map((v) => (v ? "1" : "0")).join("") : "";
   // Calls are one-to-one only. Groups and announcement channels don't have a call button.
-  const canCall = chat.kind === "direct" && !!partner && !blocked && !chat.exited;
+  // A guest writing from a contact link (guest-chat.tsx) has this chat and nothing else: no calls, no info, no menu.
+  const guest = state.me.guest === true;
+  const canCall = chat.kind === "direct" && !!partner && !blocked && !chat.exited && !guest;
   const canPost = chat.kind !== "announcement" || chat.admins.includes(state.me.id);
   // A group whose admins have set "Send messages" to Only admins. The server refuses anyone else too.
   const adminsOnly = chat.kind === "group" && !chat.exited && !mayInGroup(chat, state.me.id, "send");
@@ -1011,19 +1081,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   };
   const wall = photoWall;
   const bubbleChoice = chatBubble(chat.bubble, state.settings.bubbleDefault);
-  // A new bubble style on the chat that is open eases in (globals.css, data-bubble-morph): every bubble's corners, colour and
-  // shadow move to the new style together, then the chat goes back to drawing without the transitions. Set before the
-  // frame is drawn, so the change and the easing land in the same frame. Another chat opening is not a change of style.
-  const morphFrom = useRef({ chat: chat.id, choice: bubbleChoice });
-  useLayoutEffect(() => {
-    const was = morphFrom.current;
-    morphFrom.current = { chat: chat.id, choice: bubbleChoice };
-    const el = stageRef.current;
-    if (!el || was.chat !== chat.id || was.choice === bubbleChoice || reduceMotion) return;
-    el.setAttribute("data-bubble-morph", "");
-    const id = window.setTimeout(() => el.removeAttribute("data-bubble-morph"), 700);
-    return () => window.clearTimeout(id);
-  }, [chat.id, bubbleChoice, reduceMotion]);
 
   // The messages a day at a time, as indexes into `visible`.
   const days: { key: string; at: number; items: number[] }[] = [];
@@ -1031,7 +1088,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (i < windowStart || i >= windowEnd) return;
     const last = days.at(-1);
     if (last && sameDay(last.at, m.createdAt)) last.items.push(i);
-    else days.push({ key: `d-${m.id}`, at: m.createdAt, items: [i] });
+    // Keyed by the day itself, not its first message: the drawn window slides as messages come in, and a key that followed
+    // its first message drew the whole day afresh (every bubble mounted again) on each new message.
+    else {
+      const d = new Date(m.createdAt);
+      days.push({ key: `d-${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`, at: m.createdAt, items: [i] });
+    }
   });
 
   // New messages from others below the screen, for the count on the button back down.
@@ -1053,8 +1115,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const onScroll = (el: HTMLDivElement) => {
     const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
     // Near the top with older messages still undrawn: draw the next batch (letting go of the newest drawn ones past
-    // MAX_DRAWN), and hold the reader's place.
-    if (el.scrollTop < GROW_AHEAD && windowStart > 0 && !growing.current) {
+    // MAX_DRAWN), and hold the reader's place. Only when the reader is scrolling: the chat gliding down to each new message
+    // in a short window is near the top too, and drawing older rows then (let go again by the next message of one's own)
+    // drew the same thirty bubbles afresh for every message sent.
+    if (el.scrollTop < GROW_AHEAD && windowStart > 0 && !growing.current && performance.now() - handScroll.current < 800) {
       holdReader(el);
       const start = Math.max(0, windowStart - GROW);
       drawRows(start, Math.min(windowEnd, start + MAX_DRAWN), false);
@@ -1078,12 +1142,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       // at once, rather than sitting over the top message for as long as the panel is open.
       settleDays(el, false);
     }
-    // At the bottom means at the newest message, not at the foot of rows drawn far back.
-    atBottom.current = gap < 80 && drawsNewest;
+    // At the bottom means at the newest message, not at the foot of rows drawn far back. Only the reader's own scrolling takes
+    // them away from it: while the chat glides down to a new message, the next ones arriving mid-glide (a burst) leave a gap
+    // for a moment, and counting that as having scrolled up left the chat behind ("162" new below).
+    const byHand = now - handScroll.current < 800;
+    if (gap < 80 && drawsNewest) atBottom.current = true;
+    else if (byHand || !drawsNewest) atBottom.current = false;
     if (gap < 80 && drawsNewest) {
       if (away !== null) setAway(null);
       if (!reachedEnd) setReachedEnd(true);
-    } else if (gap > 240 && away === null) {
+    } else if (gap > 240 && away === null && !atBottom.current) {
       // Opened at the unread line and not yet down to the newest: everything from that line on is new.
       const at = unreadAnchor && !reachedEnd ? messages.findIndex((m) => m.id === unreadAnchor) : -1;
       setAway(at === 0 ? START : at > 0 ? messages[at - 1].id : (messages.at(-1)?.id ?? START));
@@ -1321,6 +1389,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
     if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: toSheet(() => setInfoMsg(m)) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
+    // A guest (guest-chat.tsx) has only what writing in this one chat needs.
+    if (guest) items.splice(0, items.length, ...items.filter((i) => ["reply", "copy", "react", "edit", "delete", "retry", "pause", "resume"].includes(i.key)));
     // Laid out short, as the chat's … menu is: Reply, Copy, Forward and Star as small tiles across the top; what this
     // message alone offers (reply privately, react, translate, edit) under them; the rest folded into More; Delete last.
     const STRIP = ["reply", "copy", "forward", "star"];
@@ -1479,11 +1549,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />
+                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
                 <button
                   data-chat-header
                   onClick={(e) => {
-                    if (safety) return;
+                    if (safety || guest) return;
                     // A tap on the picture of someone with an update opens their updates, as their ring says it would.
                     if (storyRing && partner && (e.target as HTMLElement).closest("[data-chat-open-avatar]")) return router.push(`/updates?story=${encodeURIComponent(partner.id)}`);
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
@@ -1555,7 +1625,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" size="md" iconSize={20} className="head-key" onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
-                  {!safety && (
+                  {!safety && !guest && (
                     <IconButton
                       label={t("thread.moreOptions")}
                       icon={Ellipsis}
@@ -1678,7 +1748,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           onScroll={(e) => onScroll(e.currentTarget)}
           onPointerDown={() => (handScroll.current = performance.now())}
           onTouchMove={() => (handScroll.current = performance.now())}
-          onWheel={() => (handScroll.current = performance.now())}
+          onWheel={(e) => {
+            handScroll.current = performance.now();
+            // At the very top a wheel moves nothing, so no scroll comes to draw the older rows: draw them from here.
+            if (e.deltaY < 0 && e.currentTarget.scrollTop <= 0) onScroll(e.currentTarget);
+          }}
           onKeyDown={() => (handScroll.current = performance.now())}
           // No scrollbar of its own (a wheel, a trackpad or a finger scrolls it), so nothing takes a strip off its edge and the
           // banners under the header, the pinned tab among them, reach the side of the window.
@@ -1774,6 +1848,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             </AnimatePresence>
             {/* The history with this person brought in from another app, once it has been linked to them (imports.tsx). */}
             {chat.kind === "direct" && partner && !selfChat && search === null && <ImportedEarlier userId={partner.id} />}
+            {/* A group moved here from another app (imports.tsx, the group-move kit): its chat from before, at the top. */}
+            {chat.kind === "group" && search === null && <ImportedEarlier userId={chat.id} />}
             {search === null && sealedEarlier > 0 && <EarlierSealed />}
             {/* A business's greeting, at the top of a chat it hasn't written in yet. The customer's own app draws it from the
                 business's public profile (business-view.tsx), so nothing is added to the sealed chat. */}
@@ -1869,7 +1945,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           // chat on each change (motion's layout) was most of the work of opening one on a phone.
                           // And none of them until the chat has slid in: each one measured itself as it was first drawn,
                           // which held the slide back.
-                          settles={opened && visible.length - i <= SETTLING}
+                          settles={opened && !bursting && visible.length - i <= SETTLING}
                           replyable={canReply}
                           onReply={() => {
                             if (canReply) replyWith(m);
@@ -2030,10 +2106,27 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       />
       <RemindMessageSheet
         message={reminding}
+        suggested={saidAt}
+        onEvent={
+          saidAt && reminding && chat && (chat.kind === "group" || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id)))
+            ? () => {
+                const at = saidAt;
+                const title = reminding.body.replace(/\s+/g, " ").trim().slice(0, 80);
+                window.setTimeout(() => window.dispatchEvent(new CustomEvent(EVENT_DRAFT, { detail: { chatId: chat.id, title, at } })), 260);
+              }
+            : null
+        }
         onClose={() => {
           release();
           setReminding(null);
+          setSaidAt(null);
         }}
+      />
+      <MoneySheet
+        chip={paying?.chip ?? null}
+        who={paying?.message.senderId ?? ""}
+        name={paying ? (state.users[paying.message.senderId]?.name ?? "") : ""}
+        onClose={() => setPaying(null)}
       />
       <DateJumpSheet
         open={dateOpen}

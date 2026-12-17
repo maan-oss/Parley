@@ -150,6 +150,7 @@ export const sv: Translation<typeof en> = {
   "calls.badExpiry": "Välj ett datum som inte har passerat.",
   "calls.guestSignedIn": "Ni är inloggade på Parley. Anslut med ert konto i stället.",
   "calls.guestName": "Skriv ert namn för att ansluta.",
+  "chats.guestLimited": "Skapa ett Parley-konto för att göra det.",
   "calls.reasonEmpty": "Säg eller skriv först varför ni ringer.",
   "calls.reminderUnavailable": "Den här påminnelsen kan inte ställas in.",
   "calls.reminderTime": "Välj en tid från om en minut till om 30 dagar.",

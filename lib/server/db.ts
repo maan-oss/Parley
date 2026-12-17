@@ -503,6 +503,14 @@ export const SCHEMA = `
   -- A call link made for a call at a set time (Schedule): when the call starts. Null for a link to use any time it works.
   ALTER TABLE call_links ADD COLUMN IF NOT EXISTS starts_at BIGINT;
 
+  -- Someone without an account writing to a contact link's owner (lib/server/guests.ts, guest chats): the one chat they have.
+  CREATE TABLE IF NOT EXISTS chat_link_guests (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    chat_id TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS call_link_guests (
     link_id TEXT NOT NULL REFERENCES call_links(id) ON DELETE CASCADE,
     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

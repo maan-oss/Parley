@@ -154,6 +154,7 @@ export const sl: Translation<typeof en> = {
   "calls.badExpiry": "Izberite datum, ki še ni minil.",
   "calls.guestSignedIn": "Prijavljeni ste v Parley. Raje se pridružite s svojim računom.",
   "calls.guestName": "Za pridružitev vnesite svoje ime.",
+  "chats.guestLimited": "Za to ustvari račun Parley.",
   "calls.reasonEmpty": "Najprej povejte ali napišite, zakaj kličete.",
   "calls.reminderUnavailable": "Tega opomnika ni mogoče nastaviti.",
   "calls.reminderTime": "Izberite čas med eno minuto in 30 dnevi od zdaj.",

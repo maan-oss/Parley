@@ -150,6 +150,7 @@ export const sq: Translation<typeof en> = {
   "calls.badExpiry": "Zgjidhni një datë që nuk ka kaluar.",
   "calls.guestSignedIn": "Keni hyrë në Parley. Bashkohuni më mirë me llogarinë tuaj.",
   "calls.guestName": "Shkruani emrin tuaj për t’u bashkuar.",
+  "chats.guestLimited": "Krijo një llogari Parley për ta bërë këtë.",
   "calls.reasonEmpty": "Fillimisht thoni ose shkruani pse po telefononi.",
   "calls.reminderUnavailable": "Kjo kujtesë nuk mund të vendoset.",
   "calls.reminderTime": "Zgjidhni një kohë nga një minutë deri në 30 ditë nga tani.",

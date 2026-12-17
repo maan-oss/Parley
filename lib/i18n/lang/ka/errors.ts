@@ -154,6 +154,7 @@ export const ka: Translation<typeof en> = {
   "calls.badExpiry": "აირჩიეთ თარიღი, რომელიც ჯერ არ გასულა.",
   "calls.guestSignedIn": "Parley-ში შესული ხართ. ამის ნაცვლად შემოუერთდით თქვენი ანგარიშით.",
   "calls.guestName": "შემოსაერთებლად შეიყვანეთ თქვენი სახელი.",
+  "chats.guestLimited": "ამისთვის შექმენით Parley ანგარიში.",
   "calls.reasonEmpty": "ჯერ თქვით ან დაწერეთ, რატომ რეკავთ.",
   "calls.reminderUnavailable": "ამ შეხსენების დაყენება შეუძლებელია.",
   "calls.reminderTime": "აირჩიეთ დრო ახლიდან ერთი წუთიდან 30 დღემდე.",

@@ -150,6 +150,7 @@ export const ky: Translation<typeof en> = {
   "calls.badExpiry": "Өтүп кетпеген күндү тандаңыз.",
   "calls.guestSignedIn": "Сиз Parley'ге кирип алгансыз. Анын ордуна аккаунтуңуз менен кошулуңуз.",
   "calls.guestName": "Кошулуу үчүн атыңызды жазыңыз.",
+  "chats.guestLimited": "Ал үчүн Parley аккаунтун ачыңыз.",
   "calls.reasonEmpty": "Адегенде эмне үчүн чалып жатканыңызды айтыңыз же жазыңыз.",
   "calls.reminderUnavailable": "Бул эскертмени коюуга болбойт.",
   "calls.reminderTime": "Азыртадан бир мүнөттөн 30 күнгө чейинки убакытты тандаңыз.",

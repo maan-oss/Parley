@@ -50,6 +50,12 @@ export async function proxy(request: NextRequest) {
   // The landing page at "/" is for people who are not signed in. Someone who is goes straight to their chats, with a real 307.
   // (The id test and the query are lib/server/guests.ts's, kept here so the proxy doesn't load the rest of the server.)
   if (document && session && session.user_id.startsWith("gu_")) {
+    // A guest writing from a contact link has their chat, and may go to the welcome page to make an account (guest-chat.tsx).
+    const chat = await one<{ chat_id: string }>("SELECT chat_id FROM chat_link_guests WHERE user_id = ?", [session.user_id]);
+    if (chat) {
+      if (pathname === `/chats/${chat.chat_id}` || pathname === "/welcome" || pathname.startsWith("/add/")) return NextResponse.next();
+      return NextResponse.redirect(new URL(`/chats/${chat.chat_id}`, request.url));
+    }
     const row = await one<{ link_id: string }>("SELECT link_id FROM call_link_guests WHERE user_id = ? ORDER BY joined_at DESC LIMIT 1", [session.user_id]);
     const linkId = row?.link_id;
     return NextResponse.redirect(new URL(linkId ? `/guest/${linkId}` : "/welcome", request.url));

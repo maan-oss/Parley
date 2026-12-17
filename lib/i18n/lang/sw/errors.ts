@@ -150,6 +150,7 @@ export const sw: Translation<typeof en> = {
   "calls.badExpiry": "Chagua tarehe ambayo haijapita.",
   "calls.guestSignedIn": "Umeingia kwenye Parley. Jiunge kwa akaunti yako badala yake.",
   "calls.guestName": "Andika jina lako ili ujiunge.",
+  "chats.guestLimited": "Fungua akaunti ya Parley kufanya hivyo.",
   "calls.reasonEmpty": "Kwanza sema au andika kwa nini unapiga simu.",
   "calls.reminderUnavailable": "Kikumbusho hiki hakiwezi kuwekwa.",
   "calls.reminderTime": "Chagua muda kati ya dakika moja na siku 30 kuanzia sasa.",

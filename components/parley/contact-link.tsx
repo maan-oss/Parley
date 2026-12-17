@@ -4,10 +4,13 @@ import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, MessageCircle, QrCode } from "lucide-react";
-import { openContactLink } from "@/app/actions";
+import { openContactLink, startGuestChat } from "@/app/actions";
 import type { ContactLinkCard as Card } from "@/lib/server/contact-links";
 import { answered, type Failure } from "@/lib/i18n/errors";
-import { Avatar, Button, Empty, spring } from "./ui";
+import { AnimatePresence } from "motion/react";
+import { Avatar, Button, Empty, FloatField, Unfold, spring } from "./ui";
+import { useBotCheck } from "./bot-check";
+import { GUEST_LINK, adoptGuestChat } from "./guest-keep";
 import { useI18n } from "./i18n";
 import { Logo } from "./logo";
 import { hueGradient } from "@/lib/hues";
@@ -27,6 +30,29 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
   // The refusal itself, not its words, so it follows a change of language.
   const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
   const back = `/add/${token}`;
+  // Writing without an account (a guest chat, lib/server/guests.ts): a name, then the chat with them.
+  const [asGuest, setAsGuest] = useState(false);
+  const [guestName, setGuestName] = useState("");
+  const { on: botOn, asking: botAsking, setBox: setBotBox, token: botToken, reset: resetBot } = useBotCheck(signedOut && asGuest);
+  const startAsGuest = async () => {
+    if (!guestName.trim() || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(async () => startGuestChat(token, guestName, await botToken()));
+    if (!res.ok) {
+      setBusy(false);
+      resetBot();
+      return setError(res);
+    }
+    try {
+      sessionStorage.setItem(GUEST_LINK, token);
+    } catch {
+      // Without it, making an account later doesn't reopen the chat by itself.
+    }
+    // A full load, so the page starts with the guest's sign-in.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/chats/${res.chatId}`);
+  };
   // Came back here from signing in or making an account for this link: the chat opens by itself, as the person already
   // asked for it. Only once, and only when Message would be offered.
   const message = async () => {
@@ -37,6 +63,8 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
       setBusy(false);
       return setError(res);
     }
+    // Came here from a guest chat with this person (Make an account, guest-chat.tsx): that chat comes along as this one's history.
+    if (card?.user.id) await adoptGuestChat(card.user.id).catch(() => undefined);
     router.replace(`/chats/${res.chatId}`);
   };
   const autoOpened = useRef(false);
@@ -156,6 +184,38 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
               <Button variant="ghost" className="mt-1.5 w-full [animation:auth-rise_560ms_var(--ease-out)_340ms_both]" onClick={() => signInThen(false)}>
                 {t("auth.submit.signIn")}
               </Button>
+              {/* Or just write to them now, as a guest: a name, and the chat opens (it reaches them as a request). */}
+              <AnimatePresence initial={false} mode="popLayout">
+                {asGuest ? (
+                  <Unfold key="guest" className="w-full overflow-hidden">
+                    <form
+                      data-guest-chat-form
+                      className="flex flex-col gap-3 pt-4"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        void startAsGuest();
+                      }}
+                    >
+                      <FloatField id="guest-chat-name" label={t("chats.contactLink.guestName")} value={guestName} onChange={(v) => setGuestName(v.slice(0, 40))} autoComplete="name" />
+                      <p className="text-start text-[13px] leading-relaxed text-pretty text-muted-foreground">{t("chats.contactLink.guestText", { name: first })}</p>
+                      {botOn && <div ref={setBotBox} className={botAsking ? "" : "h-0 overflow-hidden"} />}
+                      <Button type="submit" variant="glass" className="h-12 w-full" disabled={!guestName.trim() || busy}>
+                        <MessageCircle size={18} aria-hidden /> {busy ? t("chats.contactLink.guestStarting") : t("chats.contactLink.guestStart")}
+                      </Button>
+                    </form>
+                  </Unfold>
+                ) : (
+                  <button
+                    key="as-guest"
+                    type="button"
+                    data-guest-chat
+                    onClick={() => setAsGuest(true)}
+                    className="mt-3 text-[14px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline [animation:auth-rise_560ms_var(--ease-out)_380ms_both]"
+                  >
+                    {t("chats.contactLink.asGuest")}
+                  </button>
+                )}
+              </AnimatePresence>
             </>
           ) : state === "open" ? (
             <>

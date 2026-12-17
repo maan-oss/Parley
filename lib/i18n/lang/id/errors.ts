@@ -150,6 +150,7 @@ export const id: Translation<typeof en> = {
   "calls.badExpiry": "Pilih tanggal yang belum lewat.",
   "calls.guestSignedIn": "Anda sudah masuk ke Parley. Bergabunglah dengan akun Anda saja.",
   "calls.guestName": "Ketik nama Anda untuk bergabung.",
+  "chats.guestLimited": "Buat akun Parley untuk melakukannya.",
   "calls.reasonEmpty": "Sebutkan atau ketik dulu alasan Anda menelepon.",
   "calls.reminderUnavailable": "Pengingat ini tidak dapat disetel.",
   "calls.reminderTime": "Pilih waktu antara satu menit hingga 30 hari dari sekarang.",

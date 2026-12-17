@@ -23,11 +23,16 @@ const HOUR = 3_600_000;
 // The server takes an event up to two years ahead (checkEvent in lib/server/engine.ts); the calendar stops a day short.
 const EVENT_AHEAD = 2 * 365 * 24 * HOUR - 24 * HOUR;
 
-export function EventSheet({ open, onClose, onCreate }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void }) {
+// Asks the open chat's composer to begin an event with a name and time filled in: { chatId, title, at }.
+export const EVENT_DRAFT = "parley:event-draft";
+
+export function EventSheet({ open, onClose, onCreate, draft }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void; draft?: { title: string; at: number } | null }) {
   const { t } = useI18n();
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.event.new")}>
       <EventForm
+        key={draft ? `${draft.at}:${draft.title}` : "new"}
+        draft={draft ?? null}
         onSend={(meta) => {
           onCreate(meta);
           onClose();
@@ -38,13 +43,13 @@ export function EventSheet({ open, onClose, onCreate }: { open: boolean; onClose
 }
 
 // Mounted as the sheet opens, so each new event starts from now: the next whole hour at least half an hour away.
-function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
+function EventForm({ onSend, draft }: { onSend: (meta: Meta) => void; draft: { title: string; at: number } | null }) {
   const { t } = useI18n();
   const [opened] = useState(() => Date.now());
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState(() => draft?.title ?? "");
   const [details, setDetails] = useState("");
   const [place, setPlace] = useState("");
-  const [at, setAt] = useState(() => Math.ceil((opened + HOUR / 2) / HOUR) * HOUR);
+  const [at, setAt] = useState(() => (draft && draft.at > opened ? draft.at : Math.ceil((opened + HOUR / 2) / HOUR) * HOUR));
   // An end of its own (off: an hour, as a calendar takes it). It moves with the start, keeping the length.
   const [hasEnd, setHasEnd] = useState(false);
   const [length, setLength] = useState(HOUR);
