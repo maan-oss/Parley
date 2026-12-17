@@ -14,7 +14,7 @@ import {
   ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, EllipsisVertical, Flag, Forward, List,
   Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper,
   X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle,
-  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play,
+  Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play, Sparkles,
 } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
@@ -59,6 +59,7 @@ import { ServerTranslateQuestion, requestTranslation, setTranslationOpen, transl
 import { transcribeNote } from "./voice-transcribe";
 import { localTranscript, useLocalTranscripts } from "./voice-words";
 import { MessageInfoSheet } from "./message-info";
+import { CatchUpSheet } from "./catch-up";
 import { GroupCallBanner } from "./group-call-screen";
 import { VoiceChatDock, useVoiceChat } from "./voice-chat";
 import { GroupCallMenu } from "./group-call-start";
@@ -115,6 +116,8 @@ function scrollBy(el: HTMLElement, dy: number) {
   el.scrollTop += dy;
 }
 const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+// How many unread messages put a Catch up button on the unread line.
+const CATCH_UP_FROM = 12;
 // Stands for "before the first message" when counting what's new below the screen.
 const START = "\u0000start";
 
@@ -204,6 +207,8 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   }, [chatId]);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [wallOpen, setWallOpen] = useState(false);
+  // Parley AI's recap of the chat, written on this device (catch-up.tsx).
+  const [catchUpOpen, setCatchUpOpen] = useState(false);
   // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
   const [cryptoOpen, setCryptoOpen] = useState(false);
   const [disOpen, setDisOpen] = useState(false);
@@ -806,6 +811,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
   const headerItems: MenuItem[] = [
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
     { key: "search", label: t("common.search"), icon: Search, onSelect: () => setSearch("") },
+    { key: "catchup", label: t("assistant.menu"), icon: Sparkles, onSelect: () => setCatchUpOpen(true) },
     ...(canFavorite(state, chat)
       ? [{ key: "favorite", label: favorite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favorite ? HeartOff : Heart, onSelect: () => toggleFavorite(chat) }]
       : []),
@@ -1354,6 +1360,17 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
                         <div data-unread-divider className="-mx-3 my-3 flex items-center gap-3 px-3 md:-mx-6 md:px-6" role="separator" aria-label={t("thread.unreadDivider", { count: unreadAtOpen })}>
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
                           <span className="metal rounded-full px-3.5 py-1 text-[12px] font-semibold">{t("thread.unreadDivider", { count: unreadAtOpen })}</span>
+                          {/* Many unread: a recap is one tap away (catch-up.tsx). */}
+                          {unreadAtOpen >= CATCH_UP_FROM && (
+                            <button
+                              type="button"
+                              onClick={() => setCatchUpOpen(true)}
+                              className="glass hit-area inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold transition-transform duration-fast active:scale-[0.96]"
+                            >
+                              <Sparkles size={13} strokeWidth={2} aria-hidden />
+                              {t("assistant.catchUp")}
+                            </button>
+                          )}
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
                         </div>
                       )}
@@ -1628,6 +1645,7 @@ export function ThreadScreen({ chatId, className }: { chatId: Id; className?: st
       />
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
+      <CatchUpSheet open={catchUpOpen} onClose={() => setCatchUpOpen(false)} chat={chat} messages={messages} unreadFrom={unreadAnchor} onJump={(id) => jump(id)} />
       <LinkWarningHost />
       {chat.kind === "direct" && partner && !selfChat && (
         <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />

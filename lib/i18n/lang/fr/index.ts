@@ -15,9 +15,11 @@ import { fr as notices } from "./notices";
 import { fr as settings } from "./settings";
 import { fr as setup } from "./setup";
 import { fr as status } from "./status";
+import { fr as assistant } from "./assistant";
 import { fr as thread } from "./thread";
 
 const dictionary = {
+  assistant,
   auth,
   calls,
   channels,

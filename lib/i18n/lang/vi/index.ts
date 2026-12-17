@@ -14,10 +14,12 @@ import { vi as notices } from "./notices";
 import { vi as settings } from "./settings";
 import { vi as setup } from "./setup";
 import { vi as status } from "./status";
+import { vi as assistant } from "./assistant";
 import { vi as thread } from "./thread";
 import { vi as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

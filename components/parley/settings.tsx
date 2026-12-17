@@ -75,6 +75,7 @@ import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
 import { deviceName } from "./device-name";
 import { useI18n, useT } from "./i18n";
+import { AssistantSettings } from "./assistant-settings";
 import { LanguageList } from "./language-picker";
 import type { MeetProfile } from "@/lib/meet";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
@@ -1624,6 +1625,7 @@ function ChatsSection() {
       <Group note={speechNote}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} subtitle={s.voiceTranscripts ? t("settings.chats.voiceTranscriptsOn") : t("settings.chats.voiceTranscriptsOff")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
       </Group>
+      <AssistantSettings />
       <Group title={t("settings.chats.links")} note={t("settings.chats.linkPreviewsNote")}>
         <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.strictMode ? t("settings.strict.heldShort") : s.linkPreviews ? t("settings.chats.linkPreviewsOn") : t("settings.chats.linkPreviewsOff")} chevron={false} trailing={<Switch checked={s.linkPreviews} disabled={s.strictMode === true} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
       </Group>

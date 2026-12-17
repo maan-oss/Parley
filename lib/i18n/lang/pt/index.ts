@@ -14,10 +14,12 @@ import { pt as notices } from "./notices";
 import { pt as settings } from "./settings";
 import { pt as setup } from "./setup";
 import { pt as status } from "./status";
+import { pt as assistant } from "./assistant";
 import { pt as thread } from "./thread";
 import { pt as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

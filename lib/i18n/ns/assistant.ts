@@ -1,0 +1,55 @@
+import type { Messages } from "../types";
+
+// Parley AI: the recap of a chat written on the device (components/parley/catch-up.tsx), and its settings under Chats
+// (components/parley/assistant-settings.tsx). "Parley AI" is the feature's name and stays in Latin letters where the app's
+// name does. See lib/i18n/CONVENTIONS.md.
+
+export const en = {
+  name: "Parley AI",
+  menu: "Catch up",
+  catchUp: "Catch up",
+  scopeUnread_one: "{count} unread message",
+  scopeUnread_other: "{count} unread messages",
+  scopeRecent_one: "{count} recent message",
+  scopeRecent_other: "{count} recent messages",
+  trustPhone: "Made on your phone. Your messages never leave it.",
+  trustDevice: "Made on this device. Your messages never leave it.",
+  points: "What happened",
+  waiting: "Waiting on you",
+  empty: "Nothing to catch up on yet.",
+  quick: "Quick recap",
+  writing: "Parley AI is writing a recap…",
+  loading: "Starting Parley AI…",
+  byModel: "Written by {model}, offline",
+  showInChat: "Show in chat",
+  // The card under a quick recap, until the model is downloaded.
+  getTitle: "Get Parley AI",
+  getBody: "A small AI model that writes recaps on your phone, even offline. Downloaded once, then kept here.",
+  getBodyDevice: "A small AI model that writes recaps on this device, even offline. Downloaded once, then kept here.",
+  download: "Download · {size}",
+  downloading: "Downloading · {done} of {size}",
+  cancel: "Cancel",
+  tightMemory: "This phone has little memory for it, so recaps may be slow.",
+  unsupported: "This browser can't run Parley AI, so recaps are quick ones.",
+  problemNetwork: "The download stopped. Check your connection and try again.",
+  problemSpace: "There isn't enough space. Parley AI needs {size}.",
+  problemLoad: "Parley AI couldn't start on this device. This is a quick recap.",
+  problemRun: "Parley AI stopped partway. This is a quick recap.",
+  // Settings → Chats.
+  settingsTitle: "Parley AI",
+  settingsNote: "Recaps are written on your phone from messages already on it. Nothing is sent to Parley or anyone else, and recaps work offline once the model is downloaded.",
+  settingsNoteDevice: "Recaps are written on this device from messages already on it. Nothing is sent to Parley or anyone else, and recaps work offline once the model is downloaded.",
+  modelRow: "On-device model",
+  modelAbsent: "Not downloaded",
+  modelKept: "Downloaded · {size}",
+  modelUnsupported: "Not available in this browser",
+  modelChoice: "Model",
+  modelLight: "Light",
+  modelLightSub: "{size}, quick on most phones",
+  modelSharp: "Sharper",
+  modelSharpSub: "{size}, for phones with 6 GB of memory or more",
+  delete: "Delete model",
+  deleteTitle: "Delete Parley AI's model?",
+  deleteBody: "Recaps go back to quick ones until you download it again.",
+  deleted: "Model deleted",
+} satisfies Messages;

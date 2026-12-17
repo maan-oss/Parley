@@ -14,10 +14,12 @@ import { bg as notices } from "./notices";
 import { bg as settings } from "./settings";
 import { bg as setup } from "./setup";
 import { bg as status } from "./status";
+import { bg as assistant } from "./assistant";
 import { bg as thread } from "./thread";
 import { bg as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

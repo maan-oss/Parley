@@ -30,6 +30,7 @@ import type * as notices from "./ns/notices";
 import type * as meet from "./ns/meet";
 import type * as history from "./ns/history";
 import type * as channels from "./ns/channels";
+import type * as assistant from "./ns/assistant";
 
 export { LANGUAGES, DEFAULT_LANG, LANG_COOKIE, parseLang, languageInfo, type Lang, type Direction } from "./languages";
 export type { Vars } from "./types";
@@ -55,6 +56,7 @@ type Catalogue = {
   meet: typeof meet.en;
   history: typeof history.en;
   channels: typeof channels.en;
+  assistant: typeof assistant.en;
 };
 
 export type Namespace = keyof Catalogue;

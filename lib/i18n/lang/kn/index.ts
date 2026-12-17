@@ -14,10 +14,12 @@ import { kn as notices } from "./notices";
 import { kn as settings } from "./settings";
 import { kn as setup } from "./setup";
 import { kn as status } from "./status";
+import { kn as assistant } from "./assistant";
 import { kn as thread } from "./thread";
 import { kn as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

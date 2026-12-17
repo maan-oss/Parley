@@ -14,10 +14,12 @@ import { fa as notices } from "./notices";
 import { fa as settings } from "./settings";
 import { fa as setup } from "./setup";
 import { fa as status } from "./status";
+import { fa as assistant } from "./assistant";
 import { fa as thread } from "./thread";
 import { fa as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,
