@@ -215,13 +215,14 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const wide = root.current?.getBoundingClientRect().width ?? window.innerWidth;
     // The letters start 6px into the column (its padding).
     if (b) geo.current = { boxTop: b.top + 6, boxEdge: dir === "rtl" ? b.left : b.right, slot: (b.height - 12) / Math.max(1, n) };
-    run.current.most = Math.max(CLEAR, wide * 0.32 - (b?.width ?? 22));
+    run.current.most = Math.max(CLEAR, wide * 0.32 - 22);
   };
   const follow = (clientX: number, clientY: number) => {
     const r = run.current;
     const { boxTop, boxEdge, slot } = geo.current;
     r.target = Math.min(n - 0.001, Math.max(0, (clientY - boxTop) / slot));
-    const inward = Math.max(0, dir === "rtl" ? clientX - boxEdge : boxEdge - clientX);
+    // From the letters' own column (the last 22px of the touch area), so a press anywhere on the area starts the same.
+    const inward = Math.max(0, (dir === "rtl" ? clientX - boxEdge : boxEdge - clientX) - 22);
     r.pullTo = Math.min(r.most, inward + CLEAR);
     const at = Math.floor(r.target);
     if (at !== r.picked) {
@@ -265,7 +266,7 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
         onPointerUp={release}
         onPointerCancel={release}
         onLostPointerCapture={release}
-        className="pointer-events-auto absolute end-1 top-1/2 flex -translate-y-1/2 touch-none flex-col items-center px-1 py-1.5 select-none"
+        className="pointer-events-auto absolute end-1 top-1/2 flex -translate-y-1/2 touch-none flex-col items-center ps-6 pe-1 py-1.5 select-none"
       >
         {letters.map((l, i) => (
           <span
@@ -286,7 +287,7 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
         <span
           ref={bubble}
           aria-hidden
-          className="pointer-events-none absolute top-0 left-1/2 -ms-[22px] grid size-11 place-items-center rounded-full bg-(--card) text-[20px] font-semibold text-foreground opacity-0 shadow-[0_6px_18px_-6px_rgb(0_0_0/0.35),inset_0_0_0_0.5px_var(--glass-line)]"
+          className="pointer-events-none absolute top-0 -end-[11px] grid size-11 place-items-center rounded-full bg-(--card) text-[20px] font-semibold text-foreground opacity-0 shadow-[0_6px_18px_-6px_rgb(0_0_0/0.35),inset_0_0_0_0.5px_var(--glass-line)]"
         >
           {letters[shown >= 0 ? shown : lastShown] ?? ""}
         </span>
