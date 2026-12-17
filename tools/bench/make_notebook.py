@@ -108,7 +108,7 @@ def train_pack(rows, out, rank=16, epochs=1, lr=2e-4, bs=8, micro=2):
     cfg = LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.05, task_type="CAUSAL_LM",
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(base, cfg); model.print_trainable_parameters()
-    data = [encode(r) for r in rows]
+    data = [d for d in (encode(r) for r in rows) if any(t != -100 for t in d[1])]  # drop rows whose answer was cut off by max_len
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr)
     steps = epochs * math.ceil(len(data) / bs); sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps, pct_start=0.05)
     model.train(); t0 = time.time(); s = 0
