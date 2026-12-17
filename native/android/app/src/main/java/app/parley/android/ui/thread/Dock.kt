@@ -185,13 +185,11 @@ fun TuckColumn(tuck: Tuck, row: @Composable () -> Unit, rowH: Dp = 44.dp, rest: 
                 .nestedScroll(tuck.connection),
         ) {
             Box(
+                // One piece going up as it fades: no shrink (a field shrinking as it is cut by the panel's top read as coming
+                // apart), its fade led by how far it has gone, all of it on the same curve as the slide.
                 Modifier.fillMaxWidth().height(rowH).graphicsLayer {
                     val v = tuck.k.value
-                    alpha = (1f - v * 1.6f).coerceIn(0f, 1f)
-                    val s = 1f - 0.06f * v
-                    scaleX = s
-                    scaleY = s
-                    transformOrigin = TransformOrigin(0.5f, 1f)
+                    alpha = (1f - v * 1.25f).coerceIn(0f, 1f)
                 },
             ) { row() }
             rest(rowH + 8.dp)

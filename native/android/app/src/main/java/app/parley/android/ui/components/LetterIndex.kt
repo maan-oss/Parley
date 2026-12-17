@@ -114,11 +114,11 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     val pos = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
-        androidx.compose.runtime.snapshotFlow { target }.collectLatest { pos.animateTo(it, spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = 900f)) }
+        androidx.compose.runtime.snapshotFlow { target }.collectLatest { pos.animateTo(it, spring(dampingRatio = 1f, stiffness = 1400f)) }
     }
     LaunchedEffect(Unit) {
         androidx.compose.runtime.snapshotFlow { pullTo to held }.collectLatest { (to, h) ->
-            pull.animateTo(to, spring(dampingRatio = if (h) 0.85f else 0.9f, stiffness = if (h) 700f else 300f))
+            pull.animateTo(to, spring(dampingRatio = 1f, stiffness = if (h) 520f else 380f))
         }
     }
     var room by remember { mutableFloatStateOf(0f) }
@@ -137,7 +137,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 fun reach(x: Float): Float {
                     // The finger's distance in from the column's own edge, plus the room the letter keeps from it.
                     val inward = if (rtl) x else size.width - x
-                    val most = (room * 2f / 3f - size.width).coerceAtLeast(clear)
+                    val most = (room * 0.32f - size.width).coerceAtLeast(clear)
                     return (inward + clear).coerceIn(clear, most)
                 }
                 awaitEachGesture {
@@ -173,34 +173,59 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     ) {
         Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
             letters.forEachIndexed { i, l ->
-                val on = held && i == shown
                 Box(
+                    // One size always: the letters are only moved and scaled as pictures, so nothing is laid out again (the
+                    // jump of a letter growing in its own place was the jolt in the pull).
                     Modifier.width(14.dp).height(15.dp).graphicsLayer {
-                        // The curve: a bell round the finger, wide enough to bend about eight letters each side.
+                        // The curve: one gentle arc round the finger, about nine letters each side, its far ends at the edge, the letters
+                        // staying close together all the way round it.
                         val d = pos.value - (i + 0.5f)
-                        val bend = exp(-(d * d) / 18f)
-                        translationX = out * pull.value * bend
-                        val k = 1f + 0.18f * bend * (pull.value / 120.dp.toPx()).coerceIn(0f, 1f)
+                        val bend = exp(-(d * d) / 26f)
+                        val p = pull.value
+                        translationX = out * p * bend
+                        val k = 1f + 0.28f * bend * (p / 70.dp.toPx()).coerceIn(0f, 1f)
                         scaleX = k; scaleY = k
+                        // Under the round that names the letter, the letters step back so the round reads alone.
+                        alpha = 1f - 0.85f * exp(-(d * d) / 0.5f) * (p / 40.dp.toPx()).coerceIn(0f, 1f)
                     },
                     contentAlignment = Alignment.Center,
                 ) {
-                    // The letter the finger is on: in a small round of its own, the only one with a face.
-                    val face by animateFloatAsState(if (on) 1f else 0f, spring(dampingRatio = 0.7f, stiffness = 700f), label = "face")
-                    if (face > 0.01f) Box(
-                        Modifier.requiredSize(30.dp).graphicsLayer { val s = 0.4f + 0.6f * face; scaleX = s; scaleY = s; alpha = face.coerceIn(0f, 1f) }
-                            .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 14.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.28f), spread = (-6).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 4.dp)))
-                            .background(c.card, CircleShape).border(0.5.dp, c.glassLine, CircleShape),
-                    )
                     Txt(
                         l,
-                        P.type.caption.copy(fontSize = if (on) 15.sp else 11.sp, lineHeight = 15.sp),
-                        color = if (on) c.foreground else if (l in have) c.freshInk else c.mutedForeground.copy(alpha = 0.55f),
+                        P.type.caption.copy(fontSize = 11.sp, lineHeight = 15.sp),
+                        color = if (l in have) c.freshInk else c.mutedForeground.copy(alpha = 0.55f),
                         weight = FontWeight.SemiBold,
                         align = TextAlign.Center,
                         modifier = Modifier.wrapContentSize(unbounded = true),
                     )
                 }
+            }
+        }
+        // The letter the finger is on, in one round that glides with the finger down the curve's peak (never one round
+        // popping out of each letter in turn): just clear of the thumb, so what is under it is always seen.
+        val show by animateFloatAsState(if (held) 1f else 0f, spring(dampingRatio = 1f, stiffness = if (held) 900f else 500f), label = "round")
+        if (show > 0.01f) {
+            val bubble = 44.dp
+            Box(
+                Modifier.align(Alignment.TopCenter).requiredSize(bubble)
+                    .graphicsLayer {
+                        val half = bubble.toPx() / 2f
+                        translationY = 6.dp.toPx() + pos.value * slot - half
+                        translationX = out * (pull.value + 10.dp.toPx())
+                        val k = 0.55f + 0.45f * show
+                        scaleX = k; scaleY = k
+                        alpha = show
+                        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+                    }
+                    .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 18.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.26f), spread = (-6).dp, offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
+                    .background(c.card, CircleShape).border(0.5.dp, c.glassLine, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                androidx.compose.animation.AnimatedContent(
+                    letters.getOrNull(shown.coerceIn(0, (n - 1).coerceAtLeast(0))) ?: "",
+                    transitionSpec = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(90)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(70)) },
+                    label = "letter",
+                ) { l -> Txt(l, P.type.body.copy(fontSize = 20.sp, lineHeight = 24.sp), weight = FontWeight.SemiBold, align = TextAlign.Center) }
             }
         }
     }

@@ -46,6 +46,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -239,8 +241,24 @@ object Sheets {
                         )
                     },
             ) {
-                Column(Modifier.fillMaxWidth().verticalScroll(scroll).navigationBarsPadding()) {
-                    val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
+                val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
+                // Scrolled, what goes up under the pill and the close fades out before it gets there (the pages' edgeTop), so a
+                // search field or a row never shows cut through behind them. Read while drawn: scrolling composes nothing.
+                val topFade = Modifier
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        val k = pillOn * (1f - fold.value)
+                        if (k > 0.001f && size.height > 0f) {
+                            val a = 46.dp.toPx() / size.height
+                            val b = 70.dp.toPx() / size.height
+                            drawRect(
+                                Brush.verticalGradient(0f to Color.Black.copy(alpha = 1f - k), a to Color.Black.copy(alpha = 1f - k), b to Color.Black, 1f to Color.Black),
+                                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+                            )
+                        }
+                    }
+                Column(Modifier.fillMaxWidth().then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
                     if (over) Column(Modifier.fillMaxWidth().foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(

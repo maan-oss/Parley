@@ -50,6 +50,7 @@ import app.parley.android.ui.components.softShadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.contentDescription
@@ -102,7 +103,7 @@ object PlusDrawers {
     fun open(key: String): Boolean {
         when (key) {
             "stickers" -> Sheets.show(t("settings.plus.row.stickers")) { _ -> StickersBody() }
-            "colours" -> Sheets.show(t("settings.section.plusColour")) { _ -> ColoursBody() }
+            "colours" -> { mixerOpen.value = false; Sheets.show(t("settings.section.plusColour")) { _ -> ColoursBody() } }
             "ringtones" -> Sheets.show(t("settings.ringtone.title")) { close -> RingtonesBody(close) }
             "lists" -> Sheets.show(null) { close -> FoldersBody(close) }
             "looks" -> Sheets.show(t("settings.plus.row.looks")) { _ -> LooksBody() }
@@ -170,12 +171,18 @@ object PlusDrawers {
         "cocoa" to 0xFF7A4A2E, "ember" to 0xFFB04A26, "coral" to 0xFFEF6A50, "crimson" to 0xFFD22F3C, "wine" to 0xFF7D1F3D, "rose" to 0xFFA43D78, "graphite" to 0xFF4B5059,
     )
 
+    private val mixerOpen = mutableStateOf(false)
+
     @Composable
     private fun ColoursBody() {
         val c = P.colors
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
         var chosen by remember { mutableStateOf(settings.optString("plusTheme").ifEmpty { "ink" }) }
-        var mixing by remember { mutableStateOf(false) }
+        // Kept outside the drawer's content, so a colour picked from the row (which recolours the whole app) never folds the
+        // mixer away under the finger: it stays open until Done or a second tap on the pipette.
+        var mixing by mixerOpen
+        // The colour under the finger in the mixer, shown at once on its own circle (the app takes it as the finger lifts).
+        var liveHex by remember { mutableStateOf<String?>(null) }
         val custom = chosen.takeIf { it.startsWith("c-") && it.length == 8 }
         DisposableEffect(Unit) { onDispose { PlusColours.live.value = null } }
         val tiles: List<String?> = DOTS.map { it.first } + listOf(null)
@@ -189,7 +196,7 @@ object PlusDrawers {
                         Box(
                             Modifier.size(68.dp).semantics { contentDescription = label }.press(scaleTo = 0.94f) {
                                 if (id == null) mixing = !mixing
-                                else if (id != chosen) { chosen = id; app.parley.android.ui.theme.ThemeReveal.run { PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) } }
+                                else if (id != chosen) { chosen = id; liveHex = null; app.parley.android.ui.theme.ThemeReveal.run { PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) } }
                             },
                             contentAlignment = Alignment.Center,
                         ) {
@@ -199,12 +206,20 @@ object PlusDrawers {
                                 val turn by animateFloatAsState(if (mixing) -24f else 0f, spring(dampingRatio = 0.55f, stiffness = 420f), label = "pipette")
                                 val grow by animateFloatAsState(if (mixing) 1.1f else 1f, spring(dampingRatio = 0.55f, stiffness = 420f), label = "pipetteSize")
                                 val rainbow = listOf(0xFFE8615A, 0xFFE8B35A, 0xFF8CCF6A, 0xFF4FC2C9, 0xFF6B7CF0, 0xFFC66BE0, 0xFFE8615A).map { Color(it) }
+                                // Its own colour drawn straight from the hex (not the app's metal, which only changes after the
+                                // reveal), so the circle is always exactly the colour picked, the moment it is picked.
+                                val own = (liveHex ?: custom?.let { "#" + it.substring(2) })?.let { Color(android.graphics.Color.parseColor(it)) }
+                                val ownShown by androidx.compose.animation.animateColorAsState(own ?: Color.Transparent, tween(120), label = "own")
                                 Box(
                                     Modifier.size(56.dp).clip(CircleShape)
-                                        .then(if (custom != null) Modifier.metal(c, CircleShape) else Modifier.background(Brush.sweepGradient(rainbow))),
+                                        .then(
+                                            if (own != null) Modifier.background(ownShown).background(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.22f), 0.35f to Color.Transparent, 0.7f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.2f)))
+                                            else Modifier.background(Brush.sweepGradient(rainbow)),
+                                        ),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Icon(Lucide.pipette, if (custom != null) c.metalText else Color.White, size = 20.dp, modifier = Modifier.graphicsLayer { rotationZ = turn; scaleX = grow; scaleY = grow })
+                                    val ink = if (own == null || own.luminance() < 0.55f) Color.White else Color(0xFF1A1A1A)
+                                    Icon(Lucide.pipette, ink, size = 20.dp, modifier = Modifier.graphicsLayer { rotationZ = turn; scaleX = grow; scaleY = grow })
                                 }
                             } else {
                                 val hex = DOTS.first { it.first == id }.second
@@ -225,8 +240,9 @@ object PlusDrawers {
                         start = custom?.let { "#" + it.substring(2) } ?: "#3a7bd5",
                         // The colour shows in the mixer as the finger moves; the whole app takes it once, as the finger lifts
                         // (recolouring every screen at each move of the finger is what froze the app).
-                        onLive = { },
+                        onLive = { liveHex = it },
                         onCommit = { hex ->
+                            liveHex = hex
                             val id = "c-" + hex.removePrefix("#").lowercase()
                             if (id != chosen) {
                                 chosen = id

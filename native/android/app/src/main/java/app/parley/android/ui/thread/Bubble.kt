@@ -235,19 +235,28 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
     val now = remember { arrayOf(look) }
     val over = remember { androidx.compose.animation.core.Animatable(1f) }
     val lastStyle = remember { arrayOf(style) }
-    // Keyed on the style alone: the shadow's colour eases with the bubble's, so a key on it restarted this every frame and left
-    // the old style's shadow half drawn once the bubble had settled.
-    androidx.compose.runtime.SideEffect { if (lastStyle[0] == style) now[0] = look }
-    androidx.compose.runtime.LaunchedEffect(style) {
-        if (lastStyle[0] == style) return@LaunchedEffect
+    // The change is noted as the new style is composed, not a frame later in an effect: waiting a frame drew the new style's
+    // shadow whole for one frame and then snapped back to the old one, the flicker between Sticker and Pop.
+    val switching = remember { booleanArrayOf(false) }
+    val gen = remember { intArrayOf(0) }
+    if (lastStyle[0] != style) {
         lastStyle[0] = style
         before[0] = now[0]
-        now[0] = look
+        switching[0] = true
+        gen[0]++
+    }
+    now[0] = look
+    // Keyed on the style alone: the shadow's colour eases with the bubble's, so a key on it restarted this every frame and left
+    // the old style's shadow half drawn once the bubble had settled.
+    androidx.compose.runtime.LaunchedEffect(style) {
+        if (!switching[0]) return@LaunchedEffect
+        val mine = gen[0]
         try {
             over.snapTo(0f)
+            switching[0] = false
             over.animateTo(1f, androidx.compose.animation.core.tween(520, easing = ease))
         } finally {
-            before[0] = null
+            if (gen[0] == mine) before[0] = null
         }
     }
     val shape = if (mine) RoundedCornerShape(topStart = radius, topEnd = corner, bottomEnd = radius, bottomStart = radius)
@@ -258,7 +267,7 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
         modifier
             .then(
                 if (field) Modifier else Modifier.drawBehind {
-                    val k = over.value
+                    val k = if (switching[0]) 0f else over.value
                     fun lay(l: BubbleLook, amount: Float, live: Boolean) {
                         if (amount <= 0.004f || l.shadow.alpha <= 0.004f) return
                         if (!softShadows && l.blur > 0.5.dp) return
@@ -270,7 +279,12 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
                         } else drawSoftShadow(if (live) shape else shapeOf(l), androidx.compose.ui.graphics.shadow.Shadow(radius = l.blur, color = color, offset = androidx.compose.ui.unit.DpOffset(l.dx, l.dy)))
                     }
                     val from = before[0]
-                    if (from != null && k < 1f) {
+                    if (from != null && k < 1f && from.blur <= 0.5.dp && look.blur <= 0.5.dp) {
+                        // Hard to hard (Sticker to Pop): one shadow that slides and turns, never two crossing each other.
+                        val o = shape.createOutline(size, layoutDirection, this)
+                        val col = androidx.compose.ui.graphics.lerp(from.shadow, look.shadow, k)
+                        if (col.alpha > 0.004f) translate(androidx.compose.ui.unit.lerp(from.dx, look.dx, k).toPx(), androidx.compose.ui.unit.lerp(from.dy, look.dy, k).toPx()) { drawOutline(o, col) }
+                    } else if (from != null && k < 1f) {
                         lay(from, 1f - k, live = false)
                         lay(look, k, live = false)
                     } else lay(look, 1f, live = true)

@@ -37,6 +37,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.spring
@@ -396,10 +398,14 @@ fun togglePicker(key: String) { OpenPicker.key = if (OpenPicker.key == key) null
 
 @Composable
 internal fun Pill(text: String, on: Boolean = false, onClick: () -> Unit) {
+    // Known to the popovers, so a press on this pill while another picker is open goes on to it.
+    val me = remember { Any() }
+    DisposableEffect(me) { onDispose { app.parley.android.ui.components.PickerPills.at.remove(me) } }
+    val pillAt = Modifier.onGloballyPositioned { app.parley.android.ui.components.PickerPills.at[me] = it.boundsInWindow() }
     val c = P.colors
     // schedule.tsx pillClass: lit in metal while its picker is open; the words change with a quick cross-fade.
     Box(
-        Modifier.height(36.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(11.dp)) else Modifier.clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.065f)))
+        pillAt.height(36.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(11.dp)) else Modifier.clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.065f)))
             .press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp).animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f)),
         contentAlignment = Alignment.Center,
     ) {

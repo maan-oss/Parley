@@ -178,6 +178,10 @@ class ScreenShots {
         repeat(30) { compose.mainClock.advanceTimeBy(32); Thread.sleep(10) }
         shot("124d-letters-landed")
         compose.mainClock.autoAdvance = true
+        // Scrolled, the header: just the pills (the name's and the close), nothing behind them.
+        compose.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.3f) }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("125-newchat-scrolled")
         check(root.width > 0)
     }
 
@@ -2167,6 +2171,54 @@ class ScreenShots {
         shot("05-chats-dark")
         compose.onNodeWithText("Zoe Adams").performClick()
         shot("06-thread-dark")
+    }
+
+    @Test
+    fun popoverFrames() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        compose.runOnUiThread { app.parley.android.ui.calls.scheduleSheet(null) }
+        settle(1500)
+        val time = compose.onAllNodesWithText(":", substring = true).onLast()
+        // The day's pill sits just before the time's.
+        time.performTouchInput { click(androidx.compose.ui.geometry.Offset(-60f * density, centerY)) }
+        compose.mainClock.advanceTimeBy(16); shot("220-cal-16")
+        compose.mainClock.advanceTimeBy(32); shot("221-cal-48")
+        compose.mainClock.advanceTimeBy(80); shot("222-cal-128")
+        settle(600); shot("223-cal-open")
+        // With the calendar open, the time's pill: the calendar goes and the time opens.
+        time.performClick()
+        settle(700); shot("224-time-after-cal")
+        check(compose.onAllNodesWithText("am").fetchSemanticsNodes().isNotEmpty() || compose.onAllNodesWithText("pm").fetchSemanticsNodes().isNotEmpty()) { "the time wheels opened" }
+    }
+
+    @Test
+    fun callsSearch() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Iris Chen", "iris" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Calls").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("210-calls")
+        compose.onAllNodesWithText("Search").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("211-calls-search-lifted")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextInput("Ra")
+        compose.mainClock.advanceTimeBy(900)
+        shot("212-calls-search-typed")
+        compose.onNodeWithText("Cancel").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("213-calls-search-down")
+        compose.onAllNodesWithText("Search").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("214-calls-search-again")
     }
 
     @Test

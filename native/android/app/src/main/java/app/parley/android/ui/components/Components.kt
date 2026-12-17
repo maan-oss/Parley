@@ -100,7 +100,7 @@ fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Bool
     }
 
 /** The give itself: scaled towards `scaleTo` and dimmed to 72% while pressed, on the press spring, back as it lets go. */
-private class PressLook private constructor(private val scaleTo: Float) : androidx.compose.foundation.IndicationNodeFactory {
+internal class PressLook private constructor(private val scaleTo: Float) : androidx.compose.foundation.IndicationNodeFactory {
     override fun create(interactionSource: androidx.compose.foundation.interaction.InteractionSource): androidx.compose.ui.node.DelegatableNode = Node(interactionSource, scaleTo)
     override fun equals(other: Any?) = other is PressLook && other.scaleTo == scaleTo
     override fun hashCode() = scaleTo.hashCode()

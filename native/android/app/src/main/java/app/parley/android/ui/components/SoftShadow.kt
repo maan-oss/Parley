@@ -69,7 +69,9 @@ internal fun DrawScope.drawSoftShadow(shape: Shape, shadow: Shadow) {
     val s = shadow.spread.toPx()
     val inner = Size(size.width + 2 * s, size.height + 2 * s)
     if (inner.width <= 0f || inner.height <= 0f) return
-    val pad = ceil(r).toInt() + 1
+    // Room for the whole blur: Skia's blur at radius r has a sigma of 0.577r + 0.5 and fades out over three of them, so a
+    // margin of only r cut the glow off in a hard edge round big, soft shadows (the Plus card's).
+    val pad = ceil(r * 1.75f + 2f).toInt()
     val key = MaskKey(shape, size.width.roundToInt(), size.height.roundToInt(), r, s, layoutDirection == LayoutDirection.Rtl, density)
     val mask = ShadowMasks.get(key) {
         val w = ceil(inner.width).toInt() + 2 * pad

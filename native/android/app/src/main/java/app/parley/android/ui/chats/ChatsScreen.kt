@@ -26,6 +26,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -559,13 +560,21 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
     val c = P.colors
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     val scope = rememberCoroutineScope()
+    val onLiftNow = androidx.compose.runtime.rememberUpdatedState(onLift)
     // search-fold.tsx SearchBar: Cancel slides in at the field's end as the field draws in to make room for it.
     val cancelW = remember { mutableStateOf(0) }
     // Put down from outside (Back, a tab changed), the field lets go of the keys too: a field left focused never told it was
     // pressed again, so a second press didn't lift the search.
     val fieldFocus = remember { androidx.compose.ui.focus.FocusRequester() }
     var focused by remember { mutableStateOf(false) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val ime = androidx.compose.foundation.layout.WindowInsets.ime
+    val keysUp = remember(density) { androidx.compose.runtime.derivedStateOf { ime.getBottom(density) > 0 } }
     androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted && focused) focus.clearFocus() }
+    // Focused with the keys up, the search is lifted, whatever got it there.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        androidx.compose.runtime.snapshotFlow { focused && keysUp.value }.collect { if (it) onLiftNow.value() }
+    }
     val room by androidx.compose.animation.core.animateDpAsState(if (lifted) with(androidx.compose.ui.platform.LocalDensity.current) { cancelW.value.toDp() } + 10.dp else 0.dp, tween(380, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "room")
     Box(modifier.fillMaxWidth()) {
     androidx.compose.animation.AnimatedVisibility(
@@ -585,7 +594,7 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
                     val up = waitForUpOrCancellation(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
-                    if (up != null) { onLift(); runCatching { fieldFocus.requestFocus() } }
+                    if (up != null) { onLiftNow.value(); runCatching { fieldFocus.requestFocus() } }
                 }
             }
             .padding(horizontal = 16.dp),
@@ -605,7 +614,9 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
                     // Focused, the search lifts; an empty field left puts it down again, one with words in it stays up.
                     val was = focused
                     focused = f.isFocused
-                    if (f.isFocused) onLift() else if (was && value.isEmpty()) scope.launch { delay(140); if (!focused) onDrop() }
+                    // Only a real letting go puts it down: the keys gone with the focus. Something of the phone's own coming up over
+                    // the app for a moment (voice typing, a writing helper) takes the focus but leaves the keys, and the search stays up.
+                    if (f.isFocused) onLift() else if (was && value.isEmpty()) scope.launch { delay(220); if (!focused && !keysUp.value) onDrop() }
                 },
             )
         }

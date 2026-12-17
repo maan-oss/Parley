@@ -9,7 +9,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { lazyPart } from "./lazy";
 import { AnimatePresence, motion } from "motion/react";
-import { Lock, Minus, Pause, Play, Plus as PlusIcon } from "lucide-react";
+import { ImagePlus, Lock, Minus, Pause, Play, Plus as PlusIcon, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DEFAULT_RINGTONE, PLUS_RINGTONES, type RingtoneId, type RingtoneName } from "@/lib/ringtones";
 import { MAX_SECONDS, MAX_SOUNDS, MIN_SECONDS, addSound, cut, deleteSound, peaksOf, serverSounds, soundsSnapshot, subscribeSounds, wavOf, type SoundListing } from "@/lib/custom-sounds";
@@ -30,6 +30,53 @@ function useSounds(): SoundListing[] {
   const { state } = useApp();
   const me = state.me.id;
   return useSyncExternalStore((l) => subscribeSounds(me, l), soundsSnapshot, serverSounds);
+}
+
+// A picture of one's own on any ring (Parley's, Plus's, or one made), kept on this device: its middle square, 320 across.
+const PICTURES_KEY = "parley.ringPictures";
+const pictureListeners = new Set<() => void>();
+let pictures: Record<string, string> | null = null;
+function readPictures(): Record<string, string> {
+  if (pictures) return pictures;
+  try {
+    pictures = JSON.parse(localStorage.getItem(PICTURES_KEY) ?? "{}") as Record<string, string>;
+  } catch {
+    pictures = {};
+  }
+  return pictures;
+}
+function setPicture(id: string, url: string | null) {
+  const next = { ...readPictures() };
+  if (url) next[id] = url;
+  else delete next[id];
+  pictures = next;
+  try {
+    localStorage.setItem(PICTURES_KEY, JSON.stringify(next));
+  } catch {
+    // Storage full or off: it still shows until the page reloads.
+  }
+  pictureListeners.forEach((l) => l());
+}
+function usePictures(): Record<string, string> {
+  return useSyncExternalStore(
+    (l) => (pictureListeners.add(l), () => void pictureListeners.delete(l)),
+    readPictures,
+    () => EMPTY_PICTURES,
+  );
+}
+const EMPTY_PICTURES: Record<string, string> = {};
+async function squareOf(file: File): Promise<string | null> {
+  try {
+    const bmp = await createImageBitmap(file);
+    const side = Math.min(bmp.width, bmp.height);
+    const c = document.createElement("canvas");
+    c.width = c.height = 320;
+    c.getContext("2d")?.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 320, 320);
+    bmp.close();
+    return c.toDataURL("image/jpeg", 0.84);
+  } catch {
+    return null;
+  }
 }
 
 // What plays, over its cover: one small glass pill at the foot, the pause sign and five bars that move with the sound's own
@@ -108,6 +155,8 @@ function Cover({
   art,
   editing,
   onRemove,
+  picture,
+  onPicture,
   group,
   own = false,
 }: {
@@ -120,6 +169,8 @@ function Cover({
   art: React.ReactNode;
   editing?: boolean;
   onRemove?: () => void;
+  picture?: string;
+  onPicture?: () => void;
   group: string;
   // One of your own: it grows in when made, shrinks away when deleted, and the others glide to close the gap.
   own?: boolean;
@@ -143,7 +194,15 @@ function Cover({
         aria-checked={on}
         aria-describedby={group}
         data-ringtone={id}
-        onClick={onTap}
+        onClick={editing && onPicture ? onPicture : onTap}
+        onContextMenu={
+          onPicture
+            ? (e) => {
+                e.preventDefault();
+                onPicture();
+              }
+            : undefined
+        }
         className={cn(
           "relative block aspect-square w-full overflow-hidden rounded-[22px] bg-foreground/[0.045] transition-[transform,box-shadow] duration-200 active:scale-[0.96]",
           // The same shadows in both, so the ring grows evenly as it comes.
@@ -153,6 +212,7 @@ function Cover({
         )}
       >
         {art}
+        {picture && <img src={picture} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />}
         <Listening on={playing} />
         {locked && (
           <span aria-hidden className="absolute end-2 top-2 grid size-6 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.2)]">
@@ -174,6 +234,40 @@ function Cover({
             className="absolute -start-1.5 -top-1.5 z-10 grid size-7 place-items-center rounded-full bg-(--danger) text-white shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
           >
             <Minus size={15} strokeWidth={3} />
+          </motion.button>
+        )}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {editing && onPicture && (
+          <motion.button
+            key="picture"
+            type="button"
+            aria-label={t("setup.name.changePhoto")}
+            onClick={onPicture}
+            initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduce ? undefined : { opacity: 0, scale: 0.4, transition: { duration: 0.14 } }}
+            transition={{ type: "spring", stiffness: 520, damping: 26 }}
+            className="metal absolute -end-1.5 top-[calc(100%-2.6rem)] z-10 grid size-[30px] place-items-center rounded-full"
+          >
+            <ImagePlus size={15} strokeWidth={2.2} />
+          </motion.button>
+        )}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {editing && picture && onPicture && (
+          <motion.button
+            key="unpicture"
+            type="button"
+            aria-label={t("settings.business.items.removePhoto")}
+            onClick={() => setPicture(id, null)}
+            initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduce ? undefined : { opacity: 0, scale: 0.4, transition: { duration: 0.14 } }}
+            transition={{ type: "spring", stiffness: 520, damping: 26 }}
+            className="absolute -start-1.5 top-[calc(100%-2.6rem)] z-10 grid size-[30px] place-items-center rounded-full bg-(--surface) text-foreground shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
+          >
+            <X size={14} strokeWidth={2.6} />
           </motion.button>
         )}
       </AnimatePresence>
@@ -225,8 +319,13 @@ export function RingtoneSheet({
       setPicked(null);
     }
   }
-  // The last one deleted, there is nothing left to edit.
-  if (editing && sounds.length === 0) setEditing(false);
+  const pics = usePictures();
+  const photoInput = useRef<HTMLInputElement>(null);
+  const [pictureFor, setPictureFor] = useState<string | null>(null);
+  const choosePicture = (id: string) => {
+    setPictureFor(id);
+    photoInput.current?.click();
+  };
   const [file, setFile] = useState<File | null>(null);
   const picker = useRef<HTMLInputElement>(null);
   const group = useId();
@@ -295,14 +394,14 @@ export function RingtoneSheet({
             </button>
           )}
           <ul role="radiogroup" aria-label={t("settings.ringtone.title")} className="grid grid-cols-3 gap-x-3 gap-y-4">
-            <Cover id={DEFAULT_RINGTONE} label={t(ringtoneKey(DEFAULT_RINGTONE))} on={current === DEFAULT_RINGTONE} playing={playing === DEFAULT_RINGTONE} onTap={() => tap(DEFAULT_RINGTONE)} art={<RenderedArt id={DEFAULT_RINGTONE} />} group={group} />
+            <Cover id={DEFAULT_RINGTONE} label={t(ringtoneKey(DEFAULT_RINGTONE))} on={current === DEFAULT_RINGTONE} playing={playing === DEFAULT_RINGTONE} onTap={() => tap(DEFAULT_RINGTONE)} art={<RenderedArt id={DEFAULT_RINGTONE} />} editing={editing} picture={pics[DEFAULT_RINGTONE]} onPicture={() => choosePicture(DEFAULT_RINGTONE)} group={group} />
           </ul>
           {showPlus && (
             <section className="flex flex-col gap-3" aria-labelledby={`${group}-plus`}>
               <PlusHeading id={`${group}-plus`} />
               <ul role="radiogroup" aria-labelledby={`${group}-plus`} className="grid grid-cols-3 gap-x-3 gap-y-4">
                 {PLUS_RINGTONES.map((id) => (
-                  <Cover key={id} id={id} label={t(ringtoneKey(id))} on={current === id} playing={playing === id} locked={!member} onTap={() => (member ? tap(id) : (setPlaying(id), void previewRingtone(id, () => setPlaying((p) => (p === id ? null : p)))))} art={<RenderedArt id={id} />} group={group} />
+                  <Cover key={id} id={id} label={t(ringtoneKey(id))} on={current === id} playing={playing === id} locked={!member} onTap={() => (member ? tap(id) : (setPlaying(id), void previewRingtone(id, () => setPlaying((p) => (p === id ? null : p)))))} art={<RenderedArt id={id} />} editing={editing} picture={pics[id]} onPicture={() => choosePicture(id)} group={group} />
                 ))}
               </ul>
             </section>
@@ -313,7 +412,7 @@ export function RingtoneSheet({
                 <h3 id={`${group}-own`} className="min-w-0 flex-1 text-[15.5px] font-semibold tracking-[-0.01em]">
                   {t("settings.ringtone.yours")}
                 </h3>
-                {member && sounds.length > 0 && (
+                {(
                   <button type="button" onClick={() => setEditing((e) => !e)} className="hit-area relative rounded-full px-2 py-1 text-[14px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">
                     {editing ? t("common.done") : t("settings.ringtone.edit")}
                   </button>
@@ -343,13 +442,27 @@ export function RingtoneSheet({
                   {sounds.map((s) => {
                     const ref = `sound:${s.id}`;
                     return (
-                      <Cover key={s.id} own id={ref} label={s.name || t("settings.ringtone.yourSound")} on={current === ref} playing={playing === ref} onTap={() => (editing ? undefined : tap(ref))} art={<SoundCover id={s.id} peaks={s.peaks} />} editing={editing} onRemove={() => remove(s)} group={group} />
+                      <Cover key={s.id} own id={ref} label={s.name || t("settings.ringtone.yourSound")} on={current === ref} playing={playing === ref} onTap={() => (editing ? undefined : tap(ref))} art={<SoundCover id={s.id} peaks={s.peaks} />} editing={editing} onRemove={() => remove(s)} picture={pics[ref]} onPicture={() => choosePicture(ref)} group={group} />
                     );
                   })}
                 </AnimatePresence>
               </ul>
             </section>
           )}
+          <input
+            ref={photoInput}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              const id = pictureFor;
+              setPictureFor(null);
+              if (!f || !id) return;
+              void squareOf(f).then((url) => (url ? setPicture(id, url) : toast(t("errors.media.photoUnreadableTry"))));
+            }}
+          />
           <input
             ref={picker}
             type="file"

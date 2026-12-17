@@ -277,6 +277,7 @@ object Menus {
                             scaleX = pop.value
                             scaleY = pop.value
                             alpha = fade.value
+                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             transformOrigin = TransformOrigin(originX, if (up) 1f else 0f)
                         }
                         .crisp(P.colors, RoundedCornerShape(20.dp))
@@ -336,6 +337,7 @@ object Menus {
                             scaleY = s
                             translationY = if (leaving) 0f else (1f - t) * 22.dp.toPx()
                             alpha = fade.value
+                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                         },
                     horizontalAlignment = Alignment.Start,
                 ) {
@@ -476,6 +478,7 @@ object Menus {
                             .offset { IntOffset(left.toInt(), (barTop - shift * (1f - up.value)).toInt()) }
                             .graphicsLayer {
                                 alpha = fade.value
+                                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                                 val sc = 0.7f + 0.3f * up.value.coerceIn(0f, 1.1f)
                                 scaleX = sc
                                 scaleY = sc
@@ -492,6 +495,7 @@ object Menus {
                             scaleX = pop.value
                             scaleY = pop.value
                             alpha = fade.value
+                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0f)
                         }
                         .crisp(c, RoundedCornerShape(20.dp))

@@ -147,6 +147,9 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
   const box = useRef<HTMLDivElement>(null);
   const marks = useRef<(HTMLSpanElement | null)[]>([]);
   const [shown, setShown] = useState(-1);
+  // The round keeps the last letter as it fades away.
+  const [lastShown, setLastShown] = useState(0);
+  if (shown >= 0 && shown !== lastShown) setLastShown(shown);
   // The finger (`target`, in letters down the column) and where the curve's peak is (`pos`), how far out it stands (`pull`,
   // following `pullTo`), with their speeds.
   const run = useRef({ target: 0, pos: 0, v: 0, pull: 0, pv: 0, pullTo: 0, held: false, raf: 0, last: 0, picked: -1, most: 0 });
@@ -154,28 +157,41 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
   const n = letters.length;
   const out = dir === "rtl" ? 1 : -1;
 
+  const bubble = useRef<HTMLSpanElement>(null);
   const draw = () => {
     const r = run.current;
-    const reach = Math.min(1, r.pull / 120);
+    const reach = Math.min(1, r.pull / 70);
+    const step = Math.min(1, r.pull / 40);
     for (let i = 0; i < n; i++) {
       const el = marks.current[i];
       if (!el) continue;
       const d = r.pos - (i + 0.5);
-      const bend = Math.exp(-(d * d) / 18);
+      const bend = Math.exp(-(d * d) / 26);
       const x = still ? 0 : out * r.pull * bend;
-      const k = still ? 1 : 1 + 0.18 * bend * reach;
+      const k = still ? 1 : 1 + 0.28 * bend * reach;
       el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) scale(${k.toFixed(3)})`;
+      // Under the round that names the letter, the letters step back so the round reads alone.
+      el.style.opacity = (1 - 0.85 * Math.exp(-(d * d) / 0.5) * step).toFixed(3);
+    }
+    // The one round, gliding with the finger down the curve's peak, just clear of the thumb.
+    const b = bubble.current;
+    if (b) {
+      const y = 6 + r.pos * geo.current.slot - 22;
+      const x = out * (r.pull + 10);
+      const show = Math.min(1, r.pull / 24);
+      b.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${(0.55 + 0.45 * show).toFixed(3)})`;
+      b.style.opacity = show.toFixed(3);
     }
   };
   const frame = (now: number) => {
     const r = run.current;
     const dt = Math.min(0.032, Math.max(0.001, (now - r.last) / 1000));
     r.last = now;
-    const k = 900;
+    const k = 1400;
     r.v += ((r.target - r.pos) * k - 2 * Math.sqrt(k) * r.v) * dt;
     r.pos += r.v * dt;
-    const kp = r.held ? 700 : 300;
-    const zp = r.held ? 0.85 : 0.9;
+    const kp = r.held ? 520 : 380;
+    const zp = 1;
     r.pv += ((r.pullTo - r.pull) * kp - 2 * zp * Math.sqrt(kp) * r.pv) * dt;
     r.pull += r.pv * dt;
     const done = Math.abs(r.target - r.pos) < 0.002 && Math.abs(r.v) < 0.01 && Math.abs(r.pullTo - r.pull) < 0.3 && Math.abs(r.pv) < 1;
@@ -199,7 +215,7 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const wide = root.current?.getBoundingClientRect().width ?? window.innerWidth;
     // The letters start 6px into the column (its padding).
     if (b) geo.current = { boxTop: b.top + 6, boxEdge: dir === "rtl" ? b.left : b.right, slot: (b.height - 12) / Math.max(1, n) };
-    run.current.most = Math.max(CLEAR, (wide * 2) / 3 - (b?.width ?? 22));
+    run.current.most = Math.max(CLEAR, wide * 0.32 - (b?.width ?? 22));
   };
   const follow = (clientX: number, clientY: number) => {
     const r = run.current;
@@ -260,20 +276,20 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
             data-letter-on={shown === i || undefined}
             className={cn(
               "relative grid h-[15px] w-3.5 place-items-center text-center text-[11px] leading-[15px] font-semibold",
-              shown === i ? "text-foreground" : have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55",
+              have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55",
             )}
           >
-            {/* The letter the finger is on: in a small round of its own, the only one with a face. */}
-            <span
-              aria-hidden
-              className={cn(
-                "absolute top-1/2 left-1/2 size-[30px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--card) shadow-[0_4px_14px_-6px_rgb(0_0_0/0.35),inset_0_0_0_0.5px_var(--glass-line)] transition-[opacity,scale] duration-200",
-                shown === i ? "scale-100 opacity-100" : "scale-40 opacity-0",
-              )}
-            />
-            <span className={cn("relative transition-[font-size] duration-150", shown === i && "text-[15px]")}>{l}</span>
+            {l}
           </span>
         ))}
+        {/* The letter the finger is on, in one round that glides with the finger (never one popping out of each letter). */}
+        <span
+          ref={bubble}
+          aria-hidden
+          className="pointer-events-none absolute top-0 left-1/2 -ms-[22px] grid size-11 place-items-center rounded-full bg-(--card) text-[20px] font-semibold text-foreground opacity-0 shadow-[0_6px_18px_-6px_rgb(0_0_0/0.35),inset_0_0_0_0.5px_var(--glass-line)]"
+        >
+          {letters[shown >= 0 ? shown : lastShown] ?? ""}
+        </span>
       </div>
     </div>
   );

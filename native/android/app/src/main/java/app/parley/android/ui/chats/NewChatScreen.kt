@@ -34,6 +34,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.draw.drawWithContent
 import app.parley.android.ui.components.foldAway
 import androidx.compose.ui.draw.clip
 import app.parley.android.ui.components.softShadow
@@ -230,16 +233,6 @@ fun NewChatScreen(nav: Navigator) {
         val listState = androidx.compose.foundation.lazy.rememberLazyListState()
         val tucked = app.parley.android.ui.components.rememberTitleMorph(listState)
         val tm = remember { app.parley.android.ui.components.TitleMorph() }
-        Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) {
-            Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) {
-                    Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.morphBig(tm, 15.5f / 26f) { if (lifted) 0f else tucked.value })
-                }
-                CircleButton(Lucide.x, t("common.close")) { nav.pop() }
-            }
-            app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 26f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
-        }
-        app.parley.android.ui.chats.SearchBar(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp), lifted = lifted || query.isNotEmpty(), onLift = { lifted = true }, onDrop = { lifted = false })
         // The A to Z down the edge (new-chat.tsx LetterIndex), while the list is longer than its room.
         val filed = remember(sections) { sections.map { it.first }.toSet() }
         val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
@@ -257,8 +250,23 @@ fun NewChatScreen(nav: Navigator) {
             }
             Unit
         }
+        // The list runs under the header (the name's pill, the close and the search float over it, with nothing behind
+        // them), fading out as it reaches the search, as the tabs' pages do.
+        var headH by remember { mutableStateOf(0) }
+        val density = androidx.compose.ui.platform.LocalDensity.current
         Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 4.dp, bottom = 28.dp, end = if (contacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
+        LazyColumn(
+            Modifier.fillMaxSize()
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    if (headH > 0 && size.height > 0f) {
+                        val a = (headH - 14.dp.toPx()).coerceAtLeast(0f) / size.height
+                        val b = (headH + 10.dp.toPx()) / size.height
+                        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, a to Color.Transparent, b to Color.Black, 1f to Color.Black), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+                    }
+                },
+            state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = with(density) { headH.toDp() } + 4.dp, bottom = 28.dp, end = if (contacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
             if (!typing) item(key = "start") {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
                     Triple(Lucide.users, t("chats.menu.newGroup")) { nav.push(Route.NewGroup) },
@@ -313,6 +321,18 @@ fun NewChatScreen(nav: Navigator) {
         }
         androidx.compose.animation.AnimatedVisibility(lettered, Modifier.matchParentSize(), enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve))) {
             Box(Modifier.fillMaxSize()) { LetterIndex(letters, filed, jump) }
+        }
+        Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
+            Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) {
+                Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) {
+                        Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.morphBig(tm, 15.5f / 26f) { if (lifted) 0f else tucked.value })
+                    }
+                    CircleButton(Lucide.x, t("common.close")) { nav.pop() }
+                }
+                app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 26f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
+            }
+            app.parley.android.ui.chats.SearchBar(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp), lifted = lifted || query.isNotEmpty(), onLift = { lifted = true }, onDrop = { lifted = false })
         }
         }
     }

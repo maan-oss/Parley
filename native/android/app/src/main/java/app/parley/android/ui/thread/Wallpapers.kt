@@ -544,7 +544,12 @@ object Wallpapers {
         var v by remember { mutableStateOf(hsv[2]) }
         var held by remember { mutableStateOf(false) }
         val current = String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)
-        val commit = { onLive(null); onCommit(current) }
+        // Read when called, never as it was when the gestures were first set up: the gestures are made once, and a commit that
+        // kept the first colour it saw handed back the starting colour, not the one picked.
+        val live = androidx.compose.runtime.rememberUpdatedState(onLive)
+        val kept = androidx.compose.runtime.rememberUpdatedState(onCommit)
+        fun now() = String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)
+        val commit = { kept.value(now()) }
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             // The square: its knob's middle reaches 14 in from every edge, so the whole knob always shows, even in a corner.
             val knob = 14.dp
@@ -552,7 +557,7 @@ object Wallpapers {
                 Modifier.fillMaxWidth().aspectRatio(2f)
                     .pointerInput(Unit) {
                         val m = knob.toPx()
-                        fun reach(p: Offset) { s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); onLive(String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)) }
+                        fun reach(p: Offset) { s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); live.value(now()) }
                         detectDragGestures(onDragStart = { held = true; reach(it) }, onDragEnd = { held = false; commit() }, onDragCancel = { held = false; commit() }) { ch, _ -> reach(ch.position) }
                     }
                     .pointerInput(Unit) { val m = knob.toPx(); detectTapGestures { p -> s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); commit() } },
@@ -575,7 +580,7 @@ object Wallpapers {
             androidx.compose.foundation.layout.BoxWithConstraints(
                 Modifier.fillMaxWidth().height(28.dp).pointerInput(Unit) {
                     val m = knob.toPx()
-                    detectDragGestures(onDragEnd = { commit() }, onDragCancel = { commit() }) { ch, _ -> h = ((ch.position.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; onLive(null) }
+                    detectDragGestures(onDragEnd = { commit() }, onDragCancel = { commit() }) { ch, _ -> h = ((ch.position.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; live.value(now()) }
                 }.pointerInput(Unit) { val m = knob.toPx(); detectTapGestures { p -> h = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; commit() } },
             ) {
                 Box(Modifier.align(Alignment.Center).fillMaxWidth().height(16.dp).clip(CircleShape).background(Brush.horizontalGradient(listOf(0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000).map { Color(it) })))

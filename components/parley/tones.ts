@@ -244,10 +244,16 @@ async function ringAlert(notice: { title: string; body: string }, on: boolean) {
 // Each ring is put on the audio clock a little ahead (never by a timer firing late), so the rhythm never drifts.
 // `notice`: a ring that can't sound (a page not tapped since it loaded, after an update, say: the browser's rule) is told by
 // the phone or computer itself, as an alert with its own sound, until it stops.
-export function startRing(kind: RingKind, notice?: { title: string; body: string }, ringtone: RingtoneId = DEFAULT_RINGTONE): () => void {
+export function startRing(kind: RingKind, notice?: { title: string; body: string }, ringtone: RingtoneId = DEFAULT_RINGTONE, waited = false): () => void {
   // A call in the first moments after the app opens, before the rings have loaded: it rings as soon as they have (or, if
   // they can't load, with the ringing tone a caller hears, so it is never silent).
   if (kind === "incoming" && waitsForSpecs()) return startWhenLoaded(loadSpecs(), () => (specs ? startRing(kind, notice, ringtone) : startRing("outgoing", notice)));
+  // The ring's own file, if it hasn't loaded yet: a moment's wait for it (never more than a second and a half), so the whole
+  // call rings with the real one rather than the stand-in.
+  if (kind === "incoming" && specs && !waited && !specs.ringReady(ringtone)) {
+    const m = specs;
+    return startWhenLoaded(Promise.race([m.warmRing(ringtone), new Promise<void>((r) => window.setTimeout(r, 1500))]), () => startRing(kind, notice, ringtone, true));
+  }
   let c: AudioContext | null = null;
   let out: GainNode | null = null;
   const ring = kind === "incoming" ? specOf(ringtone) : null;
@@ -341,7 +347,12 @@ export function startWhenLoaded<T>(load: Promise<T>, start: (loaded: T) => () =>
 }
 
 // What tone-preview.ts, which loads with the settings and the pickers, plays its previews with.
-export const previewKit = { context, specOf, schedule, ready: () => (waitsForSpecs() ? loadSpecs() : Promise.resolve()) };
+export const previewKit = {
+  context,
+  specOf,
+  schedule,
+  ready: (ringtone?: RingtoneId) => (waitsForSpecs() ? loadSpecs() : Promise.resolve()).then(() => (ringtone && specs ? specs.warmRing(ringtone) : undefined)),
+};
 
 // ----- Interface sounds: the app's own moments (a sheet opening, a send, a recording, a delete, an error) -----
 

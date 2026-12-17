@@ -1,4 +1,4 @@
-// The call ringtones (lib/ringtones.ts), made with the Web Audio API: no sound files. Each is one phrase that repeats every
+// The call ringtones (lib/ringtones.ts): rendered files (below, RENDERED), with this Web Audio synthesis standing in until they load. Each is one phrase that repeats every
 // `period` seconds while a call rings (tones.ts, startRing); `beats` are the moments in it the ring's picture pulses on
 // (call-screen.tsx, CallHalo), the first the strong one. "classic" is the ring Parley always had; the rest are Plus's ten,
 // each built from a different instrument so they are easy to tell apart, as WhatsApp's are.
@@ -353,6 +353,44 @@ export const RINGTONE_SPECS: Record<RingtoneName, RingSpec> = {
   },
 };
 
+// ----- The rendered rings -----
+// Each of the eleven as a phrase rendered offline (scripts/ringtones.c: real instruments, harmony, a bass and a room, so they
+// sound like ringtones rather than test tones), exactly one `period` long so it loops without a seam. The synthesis above
+// stays as the stand-in for the moment before a file has loaded, or where it can't.
+const RENDERED: Record<RingtoneName, { period: number; beats: readonly number[] }> = {
+  classic: { period: 4.285714, beats: [0, 2.142857] },
+  marimba: { period: 3.809524, beats: [0, 1.904762] },
+  harbour: { period: 5.0, beats: [0, 2.5] },
+  orbit: { period: 3.870968, beats: [0, 1.935484] },
+  pebbles: { period: 4.444444, beats: [0, 2.222222] },
+  lantern: { period: 6.923077, beats: [0, 3.461538] },
+  parade: { period: 4.0, beats: [0, 2.0] },
+  kite: { period: 5.0, beats: [0, 2.5] },
+  carnival: { period: 4.137931, beats: [0, 2.068966] },
+  murmur: { period: 5.0, beats: [0, 2.5] },
+  clockwork: { period: 4.0, beats: [0, 2.0] },
+};
+const rendered = new Map<RingtoneName, AudioBuffer>();
+const loading = new Map<RingtoneName, Promise<void>>();
+
+// Loads a ring's file once (a sound of one's own, or one that is loaded already, is ready at once). Never rejects.
+export function warmRing(ringtone: RingtoneId): Promise<void> {
+  if (isSoundRingtone(ringtone) || !(ringtone in RENDERED)) return Promise.resolve();
+  const name = ringtone as RingtoneName;
+  if (rendered.has(name)) return Promise.resolve();
+  let p = loading.get(name);
+  if (!p) {
+    p = fetch(`/ringtones/${name}.m4a`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((bytes) => new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes))
+      .then((buf) => void rendered.set(name, buf))
+      .catch(() => void loading.delete(name));
+    loading.set(name, p);
+  }
+  return p;
+}
+export const ringReady = (ringtone: RingtoneId) => isSoundRingtone(ringtone) || rendered.has(ringtone as RingtoneName) || !(ringtone in RENDERED);
+
 // A ring's sound: one of the list, or a sound of the person's own (lib/custom-sounds.ts) once it is ready here, played whole
 // with a short breath before it comes round again. One not ready rings with Parley's own.
 export function ringSpec(ringtone: RingtoneId): RingSpec {
@@ -369,5 +407,23 @@ export function ringSpec(ringtone: RingtoneId): RingSpec {
         src.start(t);
       },
     };
-  return RINGTONE_SPECS[ringtone as RingtoneName] ?? RINGTONE_SPECS.classic;
+  const name = (ringtone in RENDERED ? ringtone : "classic") as RingtoneName;
+  const file = rendered.get(name);
+  if (file) {
+    const { period, beats } = RENDERED[name];
+    return {
+      period,
+      beats,
+      level: 0.78,
+      play: (c, out, t) => {
+        const src = c.createBufferSource();
+        src.buffer = file;
+        src.connect(out);
+        // Exactly one phrase: what the encoder padded on at its end never overlaps the next.
+        src.start(t, 0, period);
+      },
+    };
+  }
+  void warmRing(name);
+  return RINGTONE_SPECS[name] ?? RINGTONE_SPECS.classic;
 }

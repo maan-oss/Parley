@@ -37,7 +37,7 @@ export async function previewRingtone(name: RingtoneId, onEnd?: () => void): Pro
   const c = previewKit.context();
   if (!c) return () => {};
   if (c.state !== "running") await c.resume().catch(() => {});
-  await previewKit.ready();
+  await previewKit.ready(name);
   if (c.state !== "running" || id !== previewSeq) return () => {};
   const spec = previewKit.specOf(name);
   const out = c.createGain();

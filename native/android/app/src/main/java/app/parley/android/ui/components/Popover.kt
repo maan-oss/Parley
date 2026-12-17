@@ -26,7 +26,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -68,6 +72,39 @@ object Popovers {
 
     val open: Boolean get() = shown.any { !it.second.leaving }
 
+    // Where the open card is, in the window.
+    private var cardAt = Rect.Zero
+    private var blocking = false
+    private var rootAt: androidx.compose.ui.layout.LayoutCoordinates? = null
+
+    /**
+     * On the app's root, watching every press before anything under it sees it: a press outside the open card closes it and is
+     * used up there (nothing under it is pressed), except a press on another picker's pill (the time, with the calendar open),
+     * which goes on to that pill, so one tap moves from one picker to the other.
+     */
+    val guard: Modifier = Modifier
+        .onGloballyPositioned { rootAt = it }
+        .pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) {
+                    val e = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                    if (e.type == androidx.compose.ui.input.pointer.PointerEventType.Press && e.changes.count { it.pressed } == 1) {
+                        blocking = false
+                        if (open) {
+                            val p = e.changes.first().position
+                            val at = rootAt?.takeIf { it.isAttached }?.localToWindow(p) ?: p
+                            if (!cardAt.contains(at)) {
+                                close()
+                                blocking = PickerPills.at.values.none { it.contains(at) }
+                            }
+                        }
+                    }
+                    if (blocking) e.changes.forEach { it.consume() }
+                    if (e.changes.none { it.pressed }) blocking = false
+                }
+            }
+        }
+
     @Composable
     fun Host() {
         if (shown.isEmpty()) return
@@ -99,28 +136,24 @@ object Popovers {
             val vw = with(density) { maxWidth.toPx() }
             val vh = with(density) { maxHeight.toPx() }
             val cw = with(density) { s.width.dp.toPx() }.coerceAtMost(vw - with(density) { 24.dp.toPx() })
-            val ch = with(density) { s.height.dp.toPx() }
-            val gap = with(density) { 8.dp.toPx() }
+            // Placed by the height it really has (a month of five weeks is shorter than one of six), so a card above its button
+            // sits right on it rather than its planned height above it.
+            var measured by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+            val ch = if (measured > 0) measured.toFloat() else with(density) { s.height.dp.toPx() }
+            val gap = with(density) { 6.dp.toPx() }
             val edge = with(density) { 12.dp.toPx() }
             val r = s.anchor
             val up = r.bottom + gap + ch > vh - edge && r.top - gap - ch > edge
             val left = (if (rtl) r.left else r.right - cw).coerceIn(edge, (vw - cw - edge).coerceAtLeast(edge))
             val top = if (up) r.top - gap - ch else minOf(vh - ch - edge, r.bottom + gap)
             val ox = ((r.left + r.width / 2 - left).coerceIn(16f, cw - 16f)) / cw
-            // A press outside closes it; while it goes it lets presses through.
-            if (!s.leaving) Box(
-                Modifier.fillMaxSize().pointerInput(Unit) {
-                    awaitEachGesture {
-                        awaitFirstDown(requireUnconsumed = false)
-                        close()
-                    }
-                },
-            )
             val shape = RoundedCornerShape(26.dp)
             Column(
                 Modifier
                     .offset { IntOffset(left.roundToInt(), top.roundToInt()) }
                     .width(with(density) { cw.toDp() })
+                    .onSizeChanged { measured = it.height }
+                    .onGloballyPositioned { if (!s.leaving) cardAt = it.boundsInWindow() }
                     .graphicsLayer {
                         val g = grow.value
                         // From 0.9 and 10 px towards the button, to its place.
@@ -128,6 +161,9 @@ object Popovers {
                         scaleX = k; scaleY = k
                         translationY = (if (up) 10.dp.toPx() else (-10).dp.toPx()) * (1f - g)
                         this.alpha = alpha.value
+                        // The fade laid on each thing drawn, not on a picture of the card: a picture is only the card's own
+                        // size, so its shadow was cut away while it faded in and then appeared all at once when it had.
+                        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                         transformOrigin = TransformOrigin(ox, if (up) 1f else 0f)
                     }
                     .softShadow(shape, Shadow(radius = 70.dp, spread = (-24).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 30.dp)))
@@ -138,4 +174,10 @@ object Popovers {
             ) { s.content(this) }
         }
     }
+}
+
+
+/** The picker pills on screen (schedule.tsx's day and time), by where they are in the window. */
+object PickerPills {
+    val at = androidx.compose.runtime.snapshots.SnapshotStateMap<Any, Rect>()
 }

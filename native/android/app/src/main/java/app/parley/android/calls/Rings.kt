@@ -26,8 +26,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
- * The call ringtones (components/parley/ringtone-sounds.ts): Parley's own and Plus's ten, each rendered once from the website's
- * own synthesis to a phrase exactly one `period` long (res/raw/ring_<name>.ogg), so it loops without a seam; and the person's own
+ * The call ringtones (components/parley/ringtone-sounds.ts): Parley's own and Plus's ten, each rendered offline (scripts/ringtones.c) to a
+ * phrase exactly one `period` long (res/raw/ring_<name>.wav, the website's public/ringtones/<name>.m4a), so it loops without a seam; and the person's own
  * sounds (lib/custom-sounds.ts, kept by the engine as WAVs). A picker plays one through once (tone-preview.ts previewRingtone,
  * a new one stopping the one before); an incoming call loops the chosen one until it is answered.
  */
@@ -36,8 +36,7 @@ object Rings {
 
     // ringtone-sounds.ts RINGTONE_SPECS: each phrase's length, in seconds.
     private val PERIOD = mapOf(
-        "classic" to 2.6, "marimba" to 2.4, "harbour" to 3.2, "orbit" to 2.2, "pebbles" to 2.6, "lantern" to 3.0,
-        "parade" to 2.0, "kite" to 3.0, "carnival" to 2.4, "murmur" to 3.0, "clockwork" to 2.4,
+        "classic" to 4.285714, "marimba" to 3.809524, "harbour" to 5.000000, "orbit" to 3.870968, "pebbles" to 4.444444, "lantern" to 6.923077, "parade" to 4.000000, "kite" to 5.000000, "carnival" to 4.137931, "murmur" to 5.000000, "clockwork" to 4.000000,
     )
     private val RAW = mapOf(
         "classic" to R.raw.ring_classic, "marimba" to R.raw.ring_marimba, "harbour" to R.raw.ring_harbour, "orbit" to R.raw.ring_orbit,
