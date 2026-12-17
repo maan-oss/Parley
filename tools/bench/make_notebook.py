@@ -95,10 +95,13 @@ tok = AutoTokenizer.from_pretrained(CORE)
 def encode(msgs, max_len=1024):
     text = tok.apply_chat_template(msgs, tokenize=False, enable_thinking=False)
     prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    ids = tok(text, truncation=True, max_length=max_len)["input_ids"]
-    n_prompt = len(tok(prompt)["input_ids"])
-    labels = [-100] * min(n_prompt, len(ids)) + ids[n_prompt:]
-    return ids, labels
+    p = tok(prompt)["input_ids"]; a = tok(text)["input_ids"][len(p):]
+    # Gujarati and Hindi take many tokens per word, so a long article would push the answer past max_len and leave
+    # nothing to learn: keep the answer (up to half the room) and cut the middle of the article instead.
+    a = a[:max_len // 2]
+    room = max_len - len(a)
+    if len(p) > room: p = p[:room - 24] + p[-24:]
+    return p + a, [-100] * len(p) + a
 
 def train_pack(rows, out, rank=16, epochs=1, lr=2e-4, bs=8, micro=2):
     # Qwen's vocabulary is about 250k words, so the logits of a full batch of 8 x 1024 tokens do not fit in a 24 GB GPU:
