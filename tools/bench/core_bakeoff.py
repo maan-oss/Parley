@@ -293,16 +293,35 @@ def gguf(name):
             files = [f for f in list_repo_files(repo) if f.endswith(".gguf") and "Q4_K_M" in f and "mmproj" not in f.lower()]
             if files: return hf_hub_download(repo, files[0]), f"published {repo}"
         raise
+BENCH = "llama.cpp/build/bin/llama-bench -t 4 -p 256 -n 64"
+def native_memory(f):
+    """Peak private (RssAnon) and file-backed (RssFile) memory of a native llama.cpp run that maps the model file
+    without copying it (no repacking). Private memory is what a phone app must really hold; the file-backed part
+    is the operating system's page cache, which Android can drop and re-read. wllama copies the whole file into
+    its WASM heap instead, so there the whole file counts as private memory."""
+    proc = subprocess.Popen(f"exec {BENCH} -m {f} --repack 0 -lm mmap -o csv", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    anon = filed = 0
+    while proc.poll() is None:
+        try:
+            st = open(f"/proc/{proc.pid}/status").read()
+            anon = max(anon, int(re.search(r"RssAnon:\s+(\d+)", st).group(1)))
+            filed = max(filed, int(re.search(r"RssFile:\s+(\d+)", st).group(1)))
+        except (OSError, AttributeError):
+            pass
+        time.sleep(0.2)
+    return {"native_private_mb": round(anon / 1024), "native_file_cache_mb": round(filed / 1024)}
+def bench(f):
+    out = subprocess.run(f"/usr/bin/time -v {BENCH} -m {f} -o json", shell=True, capture_output=True, text=True)
+    if out.returncode: raise RuntimeError(out.stderr[-600:])
+    rows = json.loads(out.stdout)
+    rss = int(re.search(r"Maximum resident set size \(kbytes\): (\d+)", out.stderr).group(1))
+    return {"file_mb": round(os.path.getsize(f) / 1e6), "peak_ram_mb": round(rss / 1024),
+            "prompt_tok_s": round(rows[0]["avg_ts"], 1), "reply_tok_s": round(rows[1]["avg_ts"], 1), **native_memory(f)}
 for label, name in MODELS.items():
-    if not name or "error" in results.get(label, {}) or "prompt_tok_s" in results.get(label, {}).get("speed", {}): continue
+    if not name or "error" in results.get(label, {}) or "native_private_mb" in results.get(label, {}).get("speed", {}): continue
     try:
         f, how = gguf(name)
-        out = subprocess.run(f"/usr/bin/time -v llama.cpp/build/bin/llama-bench -m {f} -t 4 -p 256 -n 64 -o json", shell=True, capture_output=True, text=True)
-        if out.returncode: raise RuntimeError(out.stderr[-600:])
-        rows = json.loads(out.stdout)
-        rss = int(re.search(r"Maximum resident set size \(kbytes\): (\d+)", out.stderr).group(1))
-        results[label]["speed"] = {"gguf": how, "file_mb": round(os.path.getsize(f) / 1e6), "peak_ram_mb": round(rss / 1024),
-                                   "prompt_tok_s": round(rows[0]["avg_ts"], 1), "reply_tok_s": round(rows[1]["avg_ts"], 1)}
+        results[label]["speed"] = {"gguf": how, **bench(f)}
     except Exception as e:
         results[label]["speed"] = {"error": repr(e)[-400:]}
     print(label, results[label]["speed"], flush=True)
@@ -313,16 +332,11 @@ for label, name in MODELS.items():
 EXTRA = {"Gemma 4 E2B QAT 4-bit": ("unsloth/gemma-4-e2b-it-qat-GGUF", "UD-Q4_K_XL"),
          "Gemma 4 E2B QAT mobile 2-bit": ("unsloth/gemma-4-e2b-it-qat-GGUF", "UD-Q2_K_XL")}
 for label, (repo, tag) in EXTRA.items():
-    if "prompt_tok_s" in results.get(label, {}).get("speed", {}): continue
+    if "native_private_mb" in results.get(label, {}).get("speed", {}): continue
     try:
         files = [f for f in list_repo_files(repo) if f.endswith(".gguf") and tag in f and "mmproj" not in f.lower()]
         f = hf_hub_download(repo, files[0])
-        out = subprocess.run(f"/usr/bin/time -v llama.cpp/build/bin/llama-bench -m {f} -t 4 -p 256 -n 64 -o json", shell=True, capture_output=True, text=True)
-        if out.returncode: raise RuntimeError(out.stderr[-600:])
-        rows = json.loads(out.stdout)
-        rss = int(re.search(r"Maximum resident set size \(kbytes\): (\d+)", out.stderr).group(1))
-        results[label] = {"repo": f"{repo}/{files[0]}", "speed_only": True, "speed": {"gguf": "published", "file_mb": round(os.path.getsize(f) / 1e6),
-                          "peak_ram_mb": round(rss / 1024), "prompt_tok_s": round(rows[0]["avg_ts"], 1), "reply_tok_s": round(rows[1]["avg_ts"], 1)}}
+        results[label] = {"repo": f"{repo}/{files[0]}", "speed_only": True, "speed": {"gguf": "published", **bench(f)}}
     except Exception as e:
         results[label] = {"repo": repo, "speed_only": True, "speed": {"error": repr(e)[-400:]}}
     print(label, results[label]["speed"], flush=True)
@@ -341,7 +355,7 @@ for k in TESTS:
 summary = {"quick": QUICK, "repos": MODELS, "bfcl_file": BFCL_FILE, "wins_within_1_point": wins, "scores": results}
 json.dump(summary, open(path, "w"), indent=1)
 print("\n" + "test".ljust(22) + "".join(l[:14].rjust(15) for l in ok))
-for k in TESTS + ["file_mb", "peak_ram_mb", "prompt_tok_s", "reply_tok_s"]:
+for k in TESTS + ["file_mb", "peak_ram_mb", "native_private_mb", "native_file_cache_mb", "prompt_tok_s", "reply_tok_s"]:
     row = [ok[l].get(k, ok[l].get("speed", {}).get(k)) for l in ok]
     print(k.ljust(22) + "".join(str(v).rjust(15) for v in row))
 print("wins (within 1 point of best):", wins)
