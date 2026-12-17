@@ -44,7 +44,7 @@ LANGS = {"english": ("english", "eng_Latn", None), "hindi": ("hindi", "hin_Deva"
 """)
 
 code("""
-!pip -q install -U transformers peft datasets accelerate rouge_score langdetect immutabledict nltk "lm_eval[ifeval]" 2>&1 | tail -1
+!pip -q install -U transformers peft datasets accelerate rouge_score langdetect immutabledict nltk "lm_eval[ifeval]" flash-linear-attention 2>&1 | tail -1
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 """)
 
@@ -66,9 +66,13 @@ for name in [CORE, *RIVALS.values()]:
 md("## 1. Training data for the packs\nAya (people writing to an assistant in their own language) and the XL-Sum *train* split (summaries). The benchmarks use only the *test* splits.")
 
 code("""
+# XL-Sum ships as a loading script, which datasets no longer runs: read Hugging Face's parquet copy of it instead.
+def xlsum_split(lang_name, split):
+    return load_dataset("csebuetnlp/xlsum", data_dir=lang_name, split=split, revision="refs/convert/parquet")
+
 def chat_rows(lang_name, lang_code, n):
     aya = load_dataset("CohereForAI/aya_dataset", split="train").filter(lambda r: r["language"] == lang_name.capitalize())
-    sums = load_dataset("csebuetnlp/xlsum", lang_name, split="train").shuffle(seed=0).select(range(n))
+    sums = xlsum_split(lang_name, "train").shuffle(seed=0).select(range(n))
     rows = [[{"role": "user", "content": r["inputs"]}, {"role": "assistant", "content": r["targets"]}] for r in aya]
     rows += [[{"role": "user", "content": SUM_ASK + r["text"][:3000]}, {"role": "assistant", "content": r["summary"]}] for r in sums]
     random.shuffle(rows)
@@ -93,8 +97,11 @@ def encode(msgs, max_len=1024):
     labels = [-100] * min(n_prompt, len(ids)) + ids[n_prompt:]
     return ids, labels
 
-def train_pack(rows, out, rank=16, epochs=1, lr=2e-4, bs=8):
+def train_pack(rows, out, rank=16, epochs=1, lr=2e-4, bs=8, micro=2):
+    # Qwen's vocabulary is about 250k words, so the logits of a full batch of 8 x 1024 tokens do not fit in a 24 GB GPU:
+    # run 2 rows at a time and add up the gradients (8 rows per step, as before), with gradient checkpointing.
     base = AutoModelForCausalLM.from_pretrained(CORE, torch_dtype=torch.bfloat16).to(dev)
+    base.gradient_checkpointing_enable(); base.enable_input_require_grads(); base.config.use_cache = False
     cfg = LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.05, task_type="CAUSAL_LM",
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(base, cfg); model.print_trainable_parameters()
@@ -105,12 +112,15 @@ def train_pack(rows, out, rank=16, epochs=1, lr=2e-4, bs=8):
     for _ in range(epochs):
         random.shuffle(data)
         for i in range(0, len(data), bs):
-            batch = data[i:i + bs]; L = max(len(x) for x, _ in batch)
-            ids = torch.tensor([x + [tok.pad_token_id] * (L - len(x)) for x, _ in batch], device=dev)
-            lab = torch.tensor([y + [-100] * (L - len(y)) for _, y in batch], device=dev)
-            loss = model(input_ids=ids, attention_mask=(ids != tok.pad_token_id), labels=lab).loss
-            loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad(); s += 1
-            if s % 50 == 0 or s == steps: print(f"{out}: step {s}/{steps} loss {loss.item():.3f} {time.time() - t0:.0f}s")
+            batch = data[i:i + bs]; total = 0.0
+            for j in range(0, len(batch), micro):
+                part = batch[j:j + micro]; L = max(len(x) for x, _ in part)
+                ids = torch.tensor([x + [tok.pad_token_id] * (L - len(x)) for x, _ in part], device=dev)
+                lab = torch.tensor([y + [-100] * (L - len(y)) for _, y in part], device=dev)
+                loss = model(input_ids=ids, attention_mask=(ids != tok.pad_token_id), labels=lab).loss * len(part) / len(batch)
+                loss.backward(); total += loss.item()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step(); opt.zero_grad(); s += 1
+            if s % 50 == 0 or s == steps: print(f"{out}: step {s}/{steps} loss {total:.3f} {time.time() - t0:.0f}s")
     model.save_pretrained(out); del model, base; gc.collect(); torch.cuda.empty_cache()
 
 for k in train_rows: train_pack(train_rows[k], f"pack-{k}")
@@ -138,7 +148,7 @@ class Spaces:
     def tokenize(self, text): return re.findall(r"[\\w\\u0900-\\u0aff]+", text.lower())
 rouge = rouge_scorer.RougeScorer(["rougeL"], tokenizer=Spaces())
 
-sum_test = {k: load_dataset("csebuetnlp/xlsum", v[0], split="test").shuffle(seed=1).select(range(N_SUM)) for k, v in LANGS.items()}
+sum_test = {k: xlsum_split(v[0], "test").shuffle(seed=1).select(range(N_SUM)) for k, v in LANGS.items()}
 read_test = {k: load_dataset("facebook/belebele", v[1], split="test").select(range(N_READ)) for k, v in LANGS.items()}
 
 def load(name, pack=None):
@@ -153,7 +163,7 @@ def prompt_of(t, text):
     return t.apply_chat_template([{"role": "user", "content": text}], tokenize=False, add_generation_prompt=True, **kw)
 
 @torch.no_grad()
-def generate(m, t, prompts, max_new=96, bs=8):
+def generate(m, t, prompts, max_new=96, bs=24):
     outs = []
     for i in range(0, len(prompts), bs):
         enc = t([prompt_of(t, p) for p in prompts[i:i + bs]], return_tensors="pt", padding=True, truncation=True, max_length=2048, add_special_tokens=False).to(dev)
@@ -201,7 +211,8 @@ import subprocess, glob
 def ifeval(name):
     lim = "--limit 100" if QUICK else ""
     tag = name.replace("/", "__")
-    subprocess.run(f"lm_eval --model hf --model_args pretrained={name},dtype=bfloat16 --tasks ifeval --apply_chat_template --batch_size 8 {lim} --output_path ifeval-out/{tag}", shell=True, check=True)
+    think = ",enable_thinking=False" if "Qwen3" in name else ""  # Qwen3.5 thinks by default, which would put its reasoning in the answer
+    subprocess.run(f"lm_eval --model hf --model_args pretrained={name},dtype=bfloat16{think} --tasks ifeval --apply_chat_template --batch_size 32 {lim} --output_path ifeval-out/{tag}", shell=True, check=True)
     newest = max(glob.glob(f"ifeval-out/{tag}/**/results_*.json", recursive=True), key=os.path.getmtime)
     return round(100 * json.load(open(newest))["results"]["ifeval"]["prompt_level_strict_acc,none"], 2)
 results["core alone"]["ifeval"] = results["core + packs"]["ifeval"] = ifeval(CORE)
@@ -270,7 +281,7 @@ from google.colab import files
 for f in ["results.json", *[p["file"] for p in packs_out.values()]]: files.download(f)
 """)
 
-nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []}, "kernelspec": {"name": "python3", "display_name": "Python 3"}}, "nbformat": 4, "nbformat_minor": 0}
+nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "L4"}, "kernelspec": {"name": "python3", "display_name": "Python 3"}}, "nbformat": 4, "nbformat_minor": 0}
 out = pathlib.Path(__file__).with_name("parley_ai_bench.ipynb")
 out.write_text(json.dumps(nb, indent=1, ensure_ascii=False))
 print("wrote", out)
