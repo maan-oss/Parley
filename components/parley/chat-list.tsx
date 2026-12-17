@@ -40,6 +40,7 @@ import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type M
 import { useLocalTranscripts } from "./voice-words";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { BroadcastSection } from "./broadcast-list";
+import { AssistantRow } from "./assistant-row";
 import { AddToFolderSheet, FolderSheet } from "./folders";
 import { LabelChatSheet, LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
 import { SelectBar, SelectHeaderActions } from "./chat-select";
@@ -865,6 +866,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
 
         {searching && chats.length > 0 && view !== "requests" && <ResultsHeading>{t("chats.title")}</ResultsHeading>}
         {/* The list is drawn fresh for each view and for search, so switching shows a new list rising in. */}
+        {/* Parley AI, on this device, above the chats (assistant-row.tsx). */}
+        {view === "chats" && activeFilter === "all" && <AssistantRow query={shownQuery} selectedId={selectedId} desktop={desktop} />}
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
         ) : (

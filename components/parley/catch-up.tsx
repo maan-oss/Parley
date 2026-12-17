@@ -11,7 +11,8 @@ import * as motion from "motion/react-m";
 import { ChevronRight, Download, MessageCircleQuestion, ShieldCheck, X } from "lucide-react";
 import { buildPrompt, groundRecap, parseAnswer, pickLines, quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
 import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
-import { MODELS, cancelDownload, download, generate, serverSnapshot, snapshot, subscribe, type EngineState } from "@/lib/assistant/engine";
+import { MODELS, cancelDownload, download, generate, installedPacks, packsUsed, serverSnapshot, snapshot, subscribe, type EngineState } from "@/lib/assistant/engine";
+import { packLabel, route, type Pack } from "@/lib/assistant/packs";
 import { languageInfo } from "@/lib/i18n";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { Chat, Id, Message } from "@/lib/types";
@@ -25,7 +26,7 @@ export function useEngine(): EngineState {
   return useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 }
 
-const DOWNLOADED = new Set<EngineState["phase"]>(["present", "loading", "ready", "writing"]);
+export const DOWNLOADED = new Set<EngineState["phase"]>(["present", "loading", "ready", "writing"]);
 
 export function CatchUpSheet({
   open,
@@ -53,12 +54,11 @@ export function CatchUpSheet({
     </Sheet>
   );
 }
-
-type Run = { key: string; points: Point[]; state: "running" | "done" | "failed" };
+type Run = { key: string; points: Point[]; state: "running" | "done" | "failed"; packs?: Pack[] };
 
 function CatchUpBody({ chat, messages, unreadFrom, onJump }: { chat: Chat; messages: Message[]; unreadFrom: Id | null; onJump: (id: Id) => void }) {
   const { state } = useApp();
-  const { t, lang, format } = useI18n();
+  const { t, lang, locale, format } = useI18n();
   const desktop = useIsDesktop();
   const phone = inPhoneApp() || !desktop;
   const engine = useEngine();
@@ -77,23 +77,26 @@ function CatchUpBody({ chat, messages, unreadFrom, onJump }: { chat: Chat; messa
     const stop = new AbortController();
     const picked = pickLines(lines, state.me.name);
     const prompt = buildPrompt(picked, { me: state.me.name.split(" ")[0] || state.me.name, language: languageInfo(lang).name, group: chat.kind !== "direct" });
-    setRun({ key, points: [], state: "running" });
+    // The router picks the expert packs this chat's language calls for (lib/assistant/packs.ts).
+    const packs = route(picked, installedPacks());
+    const used = packsUsed(packs);
+    setRun({ key, points: [], state: "running", packs: used });
     void (async () => {
       let answer = "";
       let shown = 0;
       try {
-        for await (const piece of generate(prompt, stop.signal)) {
+        for await (const piece of generate(prompt, stop.signal, packs)) {
           answer += piece;
           // A point is checked and shown as soon as its line is finished.
           const done = answer.slice(0, answer.lastIndexOf("\n") + 1);
           const points = groundRecap(parseAnswer(done, picked), picked, state.me.name);
           if (points.length !== shown) {
             shown = points.length;
-            setRun({ key, points, state: "running" });
+            setRun({ key, points, state: "running", packs: used });
           }
         }
         if (stop.signal.aborted) return;
-        setRun({ key, points: groundRecap(parseAnswer(answer, picked), picked, state.me.name), state: "done" });
+        setRun({ key, points: groundRecap(parseAnswer(answer, picked), picked, state.me.name), state: "done", packs: used });
       } catch {
         if (!stop.signal.aborted) setRun((r) => ({ key, points: r?.points ?? [], state: "failed" }));
       }
@@ -146,7 +149,11 @@ function CatchUpBody({ chat, messages, unreadFrom, onJump }: { chat: Chat; messa
         <section aria-label={t("assistant.points")} aria-busy={writing}>
           <div className="flex items-center gap-2 px-1 pb-1.5">
             <h3 className="flex-1 text-[12.5px] font-semibold tracking-wide text-muted-foreground uppercase">{t("assistant.points")}</h3>
-            <span className="text-[12px] text-muted-foreground">{fromModel ? t("assistant.byModel", { model: info.name }) : t("assistant.quick")}</span>
+            <span className="text-[12px] text-muted-foreground">{fromModel
+                ? run?.packs?.length
+                  ? t("assistant.byModelPacks", { model: info.name, packs: new Intl.ListFormat(locale, { type: "conjunction" }).format(run.packs.map((p) => packLabel(p, locale))) })
+                  : t("assistant.byModel", { model: info.name })
+                : t("assistant.quick")}</span>
           </div>
           <div className="glass divide-y divide-foreground/[0.06] overflow-hidden rounded-[22px]">
             <AnimatePresence initial={false} mode="popLayout">
@@ -202,8 +209,8 @@ function PointRow({ point, byId, onJump, icon = false }: { point: Point; byId: M
   );
 }
 
-// Under the recap: what the on-device model is doing, or the offer to download it.
-function EngineCard({ engine, phone, size }: { engine: EngineState; phone: boolean; size: string }) {
+// Under the recap (and atop the Parley AI chat): what the on-device model is doing, or the offer to download it.
+export function EngineCard({ engine, phone, size, body }: { engine: EngineState; phone: boolean; size: string; body?: string }) {
   const { t, format } = useI18n();
   if (engine.phase === "unknown" || DOWNLOADED.has(engine.phase)) {
     return engine.tight && engine.phase === "present" ? <p className="px-1 text-[13px] text-muted-foreground">{t("assistant.tightMemory")}</p> : null;
@@ -214,7 +221,7 @@ function EngineCard({ engine, phone, size }: { engine: EngineState; phone: boole
   return (
     <div className="glass rounded-[22px] p-4">
       <p className="text-[15px] font-semibold tracking-tight">{t("assistant.getTitle")}</p>
-      <p className="mt-1 text-[13.5px] leading-[1.45] text-muted-foreground">{phone ? t("assistant.getBody") : t("assistant.getBodyDevice")}</p>
+      <p className="mt-1 text-[13.5px] leading-[1.45] text-muted-foreground">{body ?? (phone ? t("assistant.getBody") : t("assistant.getBodyDevice"))}</p>
       {engine.tight && !downloading && <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground">{t("assistant.tightMemory")}</p>}
       {problem && <p className="mt-1.5 text-[13px] leading-snug text-(--danger)">{problem}</p>}
       <AnimatePresence initial={false} mode="popLayout">

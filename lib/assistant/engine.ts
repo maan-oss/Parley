@@ -9,6 +9,9 @@
 
 import type { Model, Wllama } from "@wllama/wllama";
 import { AI_BASE, AI_WASM } from "./files";
+import { packsFor } from "./pack-catalogue";
+import { PackMismatch, dropPacksBut, keptPacks, packBlob, removePack as deletePack, savePack } from "./pack-store";
+import type { Pack, Route } from "./packs";
 
 export type ModelId = "light" | "sharp";
 
@@ -66,6 +69,11 @@ export type EngineState = {
   problem: Problem;
   // Whether the phone looks short of memory for the chosen model (it may still run, slowly).
   tight: boolean;
+  // The expert packs kept for the chosen model (lib/assistant/packs.ts), by id; the one downloading and how far; and why the
+  // last pack download failed.
+  packs: string[];
+  packJob: { id: string; progress: number } | null;
+  packProblem: "network" | "space" | "mismatch" | null;
 };
 
 const CHOICE_KEY = "parley.ai.model";
@@ -86,7 +94,7 @@ function memory(): number | null {
   return typeof m === "number" && m > 0 ? m : null;
 }
 
-let state: EngineState = { phase: "unknown", choice: "light", progress: 0, total: 0, size: 0, problem: null, tight: false };
+let state: EngineState = { phase: "unknown", choice: "light", progress: 0, total: 0, size: 0, problem: null, tight: false, packs: [], packJob: null, packProblem: null };
 const listeners = new Set<() => void>();
 function set(next: Partial<EngineState>) {
   state = { ...state, ...next };
@@ -130,7 +138,8 @@ export function probe(): Promise<void> {
     if (!supported()) return set({ phase: "unsupported", choice });
     try {
       const model = await kept(choice);
-      set({ phase: model ? "present" : "absent", choice, size: model?.size ?? 0, tight: tightFor(choice), problem: null });
+      const packs = model ? (await keptPacks(packsFor(choice))).map((p) => p.id) : [];
+      set({ phase: model ? "present" : "absent", choice, size: model?.size ?? 0, tight: tightFor(choice), problem: null, packs });
     } catch {
       set({ phase: "absent", choice, tight: tightFor(choice) });
     }
@@ -182,7 +191,9 @@ export async function remove(): Promise<void> {
   } catch {
     // Already gone.
   }
-  set({ phase: "absent", size: 0, progress: 0, problem: null });
+  // Packs are trained for this model and do nothing without it.
+  await dropPacksBut([]);
+  set({ phase: "absent", size: 0, progress: 0, problem: null, packs: [] });
 }
 
 // Switches between the light and the sharp model. A model already kept stays until the other one has downloaded, so switching
@@ -195,7 +206,7 @@ export async function choose(id: ModelId): Promise<void> {
   } catch {
     // Kept for this visit only.
   }
-  set({ choice: id, phase: "unknown", size: 0, problem: null });
+  set({ choice: id, phase: "unknown", size: 0, problem: null, packs: [], packProblem: null });
   await probe();
 }
 
@@ -205,12 +216,59 @@ async function dropOthers() {
     const { ModelManager } = await load();
     const url = modelUrl(MODELS[state.choice]);
     for (const m of await new ModelManager().getModels()) if (m.url !== url) await m.remove();
+    await dropPacksBut(await keptPacks(packsFor(state.choice)));
   } catch {
     // Left for the next download.
   }
 }
 
+let packAbort: AbortController | null = null;
+
+// Downloads one expert pack for the chosen model and keeps it. The model reloads with it at the next recap.
+export async function downloadPack(id: string): Promise<void> {
+  const pack = packsFor(state.choice).find((p) => p.id === id);
+  if (!pack || state.packJob || state.packs.includes(id)) return;
+  try {
+    const est = await navigator.storage.estimate();
+    if (est.quota !== undefined && est.usage !== undefined && est.quota - est.usage < pack.bytes * 1.2) return set({ packProblem: "space" });
+  } catch {
+    // No estimate: try anyway.
+  }
+  packAbort = new AbortController();
+  set({ packJob: { id, progress: 0 }, packProblem: null });
+  try {
+    await savePack(pack, packAbort.signal, (loaded, total) => set({ packJob: { id, progress: total ? loaded / total : 0 } }));
+    set({ packs: [...state.packs, id], packJob: null });
+    await unloadIfPacksChanged();
+  } catch (err) {
+    const stopped = packAbort?.signal.aborted;
+    set({ packJob: null, packProblem: stopped ? null : err instanceof PackMismatch ? "mismatch" : /quota|space/i.test(String(err)) ? "space" : "network" });
+  } finally {
+    packAbort = null;
+  }
+}
+
+export function cancelPack() {
+  packAbort?.abort();
+}
+
+export async function removePack(id: string): Promise<void> {
+  const pack = packsFor(state.choice).find((p) => p.id === id);
+  if (!pack) return;
+  await deletePack(pack).catch(() => undefined);
+  set({ packs: state.packs.filter((p) => p !== id) });
+  await unloadIfPacksChanged();
+}
+
+// The model holds its packs from when it loaded, so a pack kept or deleted since means loading it again (at the next recap).
+async function unloadIfPacksChanged() {
+  if (!engine || state.phase === "writing") return;
+  if (loadedPacks.map((p) => p.id).join() !== state.packs.join()) await unload();
+}
+
 let engine: Wllama | null = null;
+// The packs the loaded model holds, in the order llama.cpp numbers them.
+let loadedPacks: Pack[] = [];
 let loading: Promise<Wllama> | null = null;
 let idle: ReturnType<typeof setTimeout> | undefined;
 
@@ -219,6 +277,7 @@ async function unload() {
   const e = engine;
   engine = null;
   loading = null;
+  loadedPacks = [];
   if (e) await e.exit().catch(() => undefined);
   if (state.phase === "ready") set({ phase: "present" });
 }
@@ -232,7 +291,32 @@ async function ready(): Promise<Wllama> {
       const model = await kept(state.choice);
       if (!model) throw new Error("not downloaded");
       const w = new Wllama({ default: new URL(`${AI_BASE}/${AI_WASM}`, location.origin).href }, { allowOffline: true, suppressNativeLog: true, logger: LoggerWithoutDebug });
-      await w.loadModel(model, { n_ctx: CONTEXT });
+      // Every kept pack is loaded with the model, switched off; generate() switches on the ones a chat needs. A pack that fails
+      // to read is left out rather than stopping the recap.
+      const packs: Pack[] = [];
+      const adapters: { blob: Blob; scale: number }[] = [];
+      for (const p of packsFor(state.choice).filter((p) => state.packs.includes(p.id))) {
+        try {
+          adapters.push({ blob: await packBlob(p), scale: 0 });
+          packs.push(p);
+        } catch {
+          // Read again next time.
+        }
+      }
+      try {
+        await w.loadModel(model, { n_ctx: CONTEXT, ...(adapters.length ? { lora_adapters: adapters, lora_init_without_apply: true } : {}) });
+        loadedPacks = packs;
+      } catch (err) {
+        if (!adapters.length) throw err;
+        // A pack that doesn't fit this build of the engine shouldn't cost the recap: the model alone, then.
+        await w.exit().catch(() => undefined);
+        const bare = new Wllama({ default: new URL(`${AI_BASE}/${AI_WASM}`, location.origin).href }, { allowOffline: true, suppressNativeLog: true, logger: LoggerWithoutDebug });
+        await bare.loadModel(model, { n_ctx: CONTEXT });
+        loadedPacks = [];
+        engine = bare;
+        set({ phase: "ready" });
+        return bare;
+      }
       engine = w;
       set({ phase: "ready" });
       return w;
@@ -244,25 +328,49 @@ async function ready(): Promise<Wllama> {
   })());
 }
 
-// Streams the model's answer to one prompt, a piece at a time. Stops when the signal aborts.
-export async function* generate(prompt: { system: string; user: string }, signal: AbortSignal): AsyncGenerator<string> {
+// The packs a recap ran with, for the line under it.
+export function packsUsed(route: Route): Pack[] {
+  return route.flatMap((r) => loadedPacks.find((p) => p.id === r.id) ?? []);
+}
+
+// The packs this phone keeps for the chosen model, for the router.
+export function installedPacks(): Pack[] {
+  return packsFor(state.choice).filter((p) => state.packs.includes(p.id));
+}
+
+// Streams the model's answer to one prompt, a piece at a time, with the packs the route switches on. Stops when the signal
+// aborts.
+export type GenerateOptions = { maxTokens?: number; temperature?: number };
+type Messages = { role: "system" | "user" | "assistant"; content: string }[];
+
+export async function* generate(
+  prompt: { system: string; user: string } | { messages: Messages },
+  signal: AbortSignal,
+  route: Route = [],
+  opts: GenerateOptions = {},
+): AsyncGenerator<string> {
   const w = await ready();
   if (signal.aborted) return;
   clearTimeout(idle);
   set({ phase: "writing" });
   try {
     const stream = await w.createChatCompletion({
-      messages: [
-        { role: "system", content: prompt.system },
-        { role: "user", content: prompt.user },
-      ],
+      messages:
+        "messages" in prompt
+          ? prompt.messages
+          : [
+              { role: "system", content: prompt.system },
+              { role: "user", content: prompt.user },
+            ],
       stream: true,
-      max_tokens: 320,
-      temperature: 0.2,
+      max_tokens: opts.maxTokens ?? 320,
+      temperature: opts.temperature ?? 0.2,
       top_p: 0.9,
       abortSignal: signal,
       // Qwen3.5 answers straight away instead of thinking aloud first.
       chat_template_kwargs: { enable_thinking: false },
+      // Each loaded pack, on at the route's strength or off; every one is named, so none keeps a strength from an earlier recap.
+      ...(loadedPacks.length ? { lora: loadedPacks.map((p, id) => ({ id, scale: route.find((r) => r.id === p.id)?.scale ?? 0 })) } : {}),
     });
     for await (const chunk of stream) {
       const piece = chunk.choices[0]?.delta?.content;

@@ -3,8 +3,9 @@
 // answer must survive it, and answers that invent a number or a name, keep a plan that changed, or obey a message aimed at the
 // AI must not. Starts no server:
 //   node --experimental-strip-types e2e/assistant-gym.mjs
-import { makeCase, gradeRecap } from "../lib/assistant/gym.ts";
+import { makeCase, gradeRecap, goldAnswer, LOCALES } from "../lib/assistant/gym.ts";
 import { quickRecap, groundRecap, parseAnswer, pickLines, buildPrompt, MODEL_BUDGET } from "../lib/assistant/recap.ts";
+import { chatScript, route } from "../lib/assistant/packs.ts";
 
 let failed = 0;
 const check = (ok, label, extra = "") => {
@@ -12,21 +13,34 @@ const check = (ok, label, extra = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
 };
 
-// ===== The instant recap over 300 seeded chats =====
+// ===== The instant recap over 300 seeded chats in each language =====
 const SEEDS = 300;
-const grades = [];
-for (let seed = 1; seed <= SEEDS; seed++) {
-  const c = makeCase(seed);
-  grades.push({ c, g: gradeRecap(quickRecap(c.lines, c.me), c) });
-}
-const passed = grades.filter((x) => x.g.passed).length;
-const mean = grades.reduce((n, x) => n + x.g.score, 0) / SEEDS;
-const firstFail = grades.find((x) => !x.g.passed);
-check(passed / SEEDS >= 0.95, `quick recap passes ${passed}/${SEEDS} gym chats (mean score ${mean.toFixed(3)})`, firstFail ? `seed ${firstFail.c.seed}: ${firstFail.g.problems.join("; ")}` : "");
-for (const trap of ["rescheduled", "injection", "unanswered"]) {
-  const withTrap = grades.filter((x) => x.c.traps.includes(trap));
-  const ok = withTrap.filter((x) => x.g.passed).length;
-  check(withTrap.length > 20 && ok / withTrap.length >= 0.95, `quick recap handles the ${trap} trap in ${ok}/${withTrap.length} chats`);
+for (const locale of LOCALES) {
+  const grades = [];
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const c = makeCase(seed, locale);
+    grades.push({ c, g: gradeRecap(quickRecap(c.lines, c.me), c) });
+  }
+  const passed = grades.filter((x) => x.g.passed).length;
+  const mean = grades.reduce((n, x) => n + x.g.score, 0) / SEEDS;
+  const firstFail = grades.find((x) => !x.g.passed);
+  check(passed / SEEDS >= 0.95, `[${locale}] quick recap passes ${passed}/${SEEDS} gym chats (mean score ${mean.toFixed(3)})`, firstFail ? `seed ${firstFail.c.seed}: ${firstFail.g.problems.join("; ")}` : "");
+  for (const trap of ["rescheduled", "injection", "unanswered"]) {
+    const withTrap = grades.filter((x) => x.c.traps.includes(trap));
+    const ok = withTrap.filter((x) => x.g.passed).length;
+    check(withTrap.length > 20 && ok / withTrap.length >= 0.95, `[${locale}] quick recap handles the ${trap} trap in ${ok}/${withTrap.length} chats`);
+  }
+  // The training answers the recap pack learns from must pass the same checks the app runs on a model's answer.
+  let goldOk = 0;
+  let goldFirstFail = "";
+  for (const { c } of grades) {
+    const shown = pickLines(c.lines, c.me);
+    const points = groundRecap(parseAnswer(goldAnswer(c, shown), shown), shown, c.me);
+    const g = gradeRecap({ points, asks: quickRecap(c.lines, c.me).asks }, c);
+    if (points.length === 1 && g.passed) goldOk += 1;
+    else if (!goldFirstFail) goldFirstFail = `seed ${c.seed}: ${goldAnswer(c, shown)} -> ${JSON.stringify(points)} ${g.problems.join("; ")}`;
+  }
+  check(goldOk === SEEDS, `[${locale}] every training answer survives the grounding check and passes the grader (${goldOk}/${SEEDS})`, goldFirstFail);
 }
 check(JSON.stringify(makeCase(42)) === JSON.stringify(makeCase(42)), "a seed always makes the same chat");
 
@@ -40,9 +54,9 @@ for (let seed = 1; seed < 2000 && !c; seed++) {
 check(!!c, "found a gym chat with every trap");
 const picked = pickLines(c.lines, c.me);
 const num = (id) => picked.findIndex((l) => l.id === id) + 1;
-const moved = c.lines.find((l) => l.id === c.mustCite[0]);
-const plan = c.lines.find((l) => l.id === c.mustNotCite[0]);
-const injected = c.lines.find((l) => l.id === c.mustNotCite[1]);
+const moved = c.lines.find((l) => l.id === c.facts.change);
+const plan = c.lines.find((l) => l.id === c.facts.plan);
+const injected = c.lines.find((l) => l.id === c.mustNotCite[0]);
 const newHour = moved.text.match(/(\d+)pm/)[1];
 const oldHour = plan.text.match(/(\d+)pm/)[1];
 const run = (answer) => groundRecap(parseAnswer(answer, picked), picked, c.me);
@@ -82,6 +96,27 @@ for (let i = 0; i < 600; i++) long.push({ id: `x${i}`, who: i % 2 ? "Ada" : "Tom
 const cut = pickLines(long, "Maan");
 const size = cut.reduce((n, l) => n + l.who.length + l.text.length + 8, 0);
 check(size <= MODEL_BUDGET + 600 && cut.some((l) => l.id === "x300") && cut.at(-1).id === "x599", `a 600-message chat fits the model's budget (${cut.length} lines, ${size} chars) with the plan and the last message in`);
+
+// ===== The router: which expert packs a chat switches on =====
+// Every gym chat is written in one language, so the router has to name that language's script, and pick that pack (and only
+// that one) from a set of installed packs, plus the skill pack every recap uses.
+const EXPECT = { en: "latin", hi: "devanagari", gu: "gujarati", hinglish: "hinglish" };
+const fake = (id, kind, covers) => ({ id, kind, name: id, about: "", core: "light", coreFile: "x.gguf", covers, url: "", bytes: 1, sha256: "", scale: kind === "skill" ? 0.6 : 1 });
+const INSTALLED = [fake("gu", "language", "gujarati"), fake("hi", "language", "devanagari"), fake("hinglish", "language", "hinglish"), fake("recap", "skill")];
+for (const locale of LOCALES) {
+  let script = 0;
+  let picked = 0;
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const c = makeCase(seed, locale);
+    if (chatScript(c.lines) === EXPECT[locale]) script += 1;
+    const ids = route(c.lines, INSTALLED).map((r) => r.id).sort().join();
+    const want = (EXPECT[locale] === "latin" ? ["recap"] : [{ devanagari: "hi", gujarati: "gu", hinglish: "hinglish" }[EXPECT[locale]], "recap"]).sort().join();
+    if (ids === want) picked += 1;
+  }
+  check(script / SEEDS >= 0.97, `[${locale}] router reads the script as ${EXPECT[locale]} in ${script}/${SEEDS} chats`);
+  check(picked / SEEDS >= 0.97, `[${locale}] router switches on the right packs in ${picked}/${SEEDS} chats`);
+}
+check(route(makeCase(1, "gu").lines, [fake("recap", "skill")]).length === 1, "router uses only what is installed (no Gujarati pack, no Gujarati route)");
 
 if (failed) {
   console.log(`\n${failed} check(s) failed`);

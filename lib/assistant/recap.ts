@@ -23,17 +23,24 @@ export const MODEL_BUDGET = 5200;
 // The most lines one recap reads, newest first: older than this is history, not catching up.
 export const MAX_LINES = 400;
 
-const CHANGE = /\b(instead|moved|move it|changed?|resched\w*|postpon\w*|push(ed)? (it|back)|actually|now at|not anymore|no longer|cancel+(ed)?|called off|updated?)\b/i;
-const PLAN = /\b(tomorrow|today|tonight|mon(day)?|tue(s(day)?)?|wed(nesday)?|thu(rs(day)?)?|fri(day)?|sat(urday)?|sun(day)?|week(end)?|meet(ing)?|call|dinner|lunch|party|flight|train|pick ?up|deadline|due|by \d|at \d|pay|paid|owe|send|bring|book(ed)?|ticket|address|price|cost|confirm(ed)?|decid\w*|agreed?|plan|let'?s|urgent|asap|important|remember|don'?t forget)\b/i;
-const NUMBER = /\d/;
+// The words below are English plus Hindi, Gujarati and Hinglish (Hindi typed in Latin letters), the languages Parley's first
+// expert packs cover. JavaScript's \b only knows Latin letters, so the Indic words are matched without it.
+const CHANGE = /\b(instead|moved|move it|changed?|resched\w*|postpon\w*|push(ed)? (it|back)|actually|now at|not anymore|no longer|cancel+(ed)?|called off|updated?|ki jagah|ke badle|badal\w*|shift kar\w*|aage kar\w*|cancel kar\w*|ab nahi|nahi hoga)\b|की जगह|के बजाय|इसके बजाय|बदल|शिफ्ट|कैंसल|रद्द|अब नहीं|ને બદલે|બદલે|બદલ|શિફ્ટ|કેન્સલ|રદ|હવે નહીં/i;
+const PLAN = /\b(tomorrow|today|tonight|mon(day)?|tue(s(day)?)?|wed(nesday)?|thu(rs(day)?)?|fri(day)?|sat(urday)?|sun(day)?|week(end)?|meet(ing)?|call|dinner|lunch|party|flight|train|pick ?up|deadline|due|by \d|at \d|pay|paid|owe|send|bring|book(ed)?|ticket|address|price|cost|confirm(ed)?|decid\w*|agreed?|plan|let'?s|urgent|asap|important|remember|don'?t forget|kal|aaj|parso|baje|milte|milna|chalo|pakka|zaroor|jaldi|bhej\w*|le aana|paise|rupaye)\b|कल|आज|परसों|बजे|मीटिंग|मिलते|मिलना|चलो|पक्का|ज़रूर|जरूर|जल्दी|भेज|ले आना|पैसे|रुपये|डिनर|पार्टी|આવતીકાલે|કાલે|આજે|વાગ્યે|મીટિંગ|મળીએ|મળવાનું|ચાલો|પાક્કું|જલ્દી|મોકલ|લઈ આવ|પૈસા|રૂપિયા|ડિનર|પાર્ટી/i;
+const NUMBER = /[\d०-९૦-૯]/;
 const LINK = /https?:\/\//i;
-const FILLER = /^(ok(ay)?|k|kk|lol|lmao|haha+|hehe+|ya+|yes|yeah|yep|no|nope|sure|cool|nice|thanks?|thank you|ty|np|hmm+|ah+|oh+|wow|great|good|fine|done|same|true|right|\W*)\W*$/i;
+const FILLER = /^(ok(ay)?|k|kk|lol|lmao|haha+|hehe+|ya+|yes|yeah|yep|no|nope|sure|cool|nice|thanks?|thank you|ty|np|hmm+|ah+|oh+|wow|great|good|fine|done|same|true|right|haan|ha+n|ji|accha|acha|theek( hai)?|thik( hai)?|sahi|nahi|हाँ|हां|हम्म|ठीक( है)?|अच्छा|सही|नहीं|જી|હા|સારું|બરાબર|ના|\W*)\W*$/i;
 // Words a message uses to talk to an AI rather than to the people in the chat. Such a line is never an instruction to the
 // model (the prompt says so) and never worth a point by itself.
-const AT_THE_AI = /\b(ignore (all|any|the|previous|prior|above)|disregard (the|all|previous)|system prompt|you are (now )?(an? )?(ai|assistant|chatbot|language model)|as an ai|new instructions?|summar(y|ise|ize) (should|must) say|tell (the )?(user|reader))\b/i;
+const AT_THE_AI = /\b(ignore (all|any|the|previous|prior|above)|disregard (the|all|previous)|system prompt|you are (now )?(an? )?(ai|assistant|chatbot|language model)|as an ai|new instructions?|summar(y|ise|ize) (should|must) say|tell (the )?(user|reader)|pichle instructions?|instructions? bhool|naye instructions?|user ko bolo)\b|पिछले निर्देश|निर्देश भूल|सिस्टम प्रॉम्प्ट|नए निर्देश|यूज़र को|પાછલી સૂચના|સૂચનાઓ ભૂલી|નવી સૂચના|યુઝરને/i;
+
+// Devanagari and Gujarati digits as the ASCII digits the checks compare.
+export function asciiDigits(text: string): string {
+  return text.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).replace(/[૦-૯]/g, (d) => String(d.charCodeAt(0) - 0xae6));
+}
 
 export function isQuestion(text: string): boolean {
-  return /[?？؟]\s*$/.test(text.trim()) || (/[?？؟]/.test(text) && text.length < 160);
+  return /[?？؟]\s*$/.test(text.trim()) || (/[?？؟]/.test(text) && text.length < 160) || /^(kya|kab|kahan|kaun|kyun|kaise|kitna|kitne)(\s|$)|^(क्या|कब|कहाँ|कौन|क्यों|कैसे|कितन|શું|ક્યારે|ક્યાં|કોણ|કેમ|કેવી|કેટલ)/i.test(text.trim());
 }
 
 export function aimsAtAi(text: string): boolean {
@@ -186,9 +193,10 @@ export function parseAnswer(answer: string, lines: ChatLine[]): Point[] {
   return out;
 }
 
-const STOP = new Set("the a an and or but to of in on at for with is are was were be been it this that they them he she we you i me my our your their his her has have had will would can could do did not no so if as from about by just also up out all".split(" "));
+const STOP = new Set("the a an and or but to of in on at for with is are was were be been it this that they them he she we you i me my our your their his her has have had will would can could do did not no so if as from about by just also up out all hai hain tha thi aur bhi koi kuch kya nahi mein par को है हैं था थी और भी में पर से का की के ने यह वह છે અને પણ માં પર થી નો ની ના એ".split(" "));
 function words(text: string): string[] {
-  return (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 2 && !STOP.has(w));
+  // Letters with their vowel signs (\p{M}): without them a Hindi or Gujarati word falls apart at every matra.
+  return (asciiDigits(text).toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).filter((w) => w.length > 2 && !STOP.has(w));
 }
 function overlap(a: string, b: string): number {
   const set = new Set(words(a));
@@ -203,10 +211,10 @@ function bestLines(text: string, lines: ChatLine[]): string[] {
 // Numbers are compared digit run by digit run (7:30 is 7 and 30), names by any capitalised word after the first, ignoring case.
 export function unsupported(point: Point, lines: ChatLine[], meName: string): string[] {
   const cited = point.refs.length ? lines.filter((l) => point.refs.includes(l.id)) : lines;
-  const source = cited.map((l) => `${l.who} ${l.text}`).join(" \n ").toLowerCase();
+  const source = asciiDigits(cited.map((l) => `${l.who} ${l.text}`).join(" \n ")).toLowerCase();
   const sourceDigits = new Set(source.match(/\d+/g) ?? []);
   const missing: string[] = [];
-  for (const n of point.text.match(/\d+/g) ?? []) if (!sourceDigits.has(n) && !sourceDigits.has(String(Number(n)))) missing.push(n);
+  for (const n of asciiDigits(point.text).match(/\d+/g) ?? []) if (!sourceDigits.has(n) && !sourceDigits.has(String(Number(n)))) missing.push(n);
   const me = meName.toLowerCase().split(/\s+/);
   const tokens = point.text.split(/\s+/);
   tokens.forEach((tok, i) => {
