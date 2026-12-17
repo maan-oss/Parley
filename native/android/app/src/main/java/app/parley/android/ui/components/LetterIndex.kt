@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.systemGestures
@@ -126,7 +127,9 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
 
     // The letters: each drawn where the curve puts it, nothing laid out again as the finger moves.
     Box(
-        Modifier.align(Alignment.CenterEnd).padding(end = inset)
+        // A thumb's width to land on (44), though the letters themselves are a narrow column at its end: a thumb that
+        // missed the 22 dp column used to scroll the list instead.
+        Modifier.align(Alignment.CenterEnd).padding(end = inset).widthIn(min = 44.dp)
             // Clear of the phone's back-swipe edge: Android gives up 200 dp of each edge, from the middle of the column.
             .systemGestureExclusion { coords -> val h = coords.size.height.toFloat(); val keep = minOf(h, 200f * density.density); androidx.compose.ui.geometry.Rect(0f, (h - keep) / 2f, coords.size.width.toFloat(), (h + keep) / 2f) }
             .pointerInput(letters) {
@@ -136,8 +139,11 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 fun tick() = view.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 34) android.view.HapticFeedbackConstants.SEGMENT_FREQUENT_TICK else android.view.HapticFeedbackConstants.CLOCK_TICK)
                 fun reach(x: Float): Float {
                     // The finger's distance in from the column's own edge, plus the room the letter keeps from it.
-                    val inward = if (rtl) x else size.width - x
-                    val most = (room * 0.32f - size.width).coerceAtLeast(clear)
+                    // Measured from the letters' own column (the last 22 of the touch area), so a press anywhere on the area
+                    // starts the same.
+                    val col = 22.dp.toPx()
+                    val inward = ((if (rtl) x else size.width - x) - col).coerceAtLeast(0f)
+                    val most = (room * 0.32f - col).coerceAtLeast(clear)
                     return (inward + clear).coerceIn(clear, most)
                 }
                 awaitEachGesture {
@@ -171,7 +177,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 }
             },
     ) {
-        Column(Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
+        Column(Modifier.align(Alignment.TopEnd).padding(horizontal = 4.dp, vertical = 6.dp)) {
             letters.forEachIndexed { i, l ->
                 Box(
                     // One size always: the letters are only moved and scaled as pictures, so nothing is laid out again (the
@@ -207,11 +213,12 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
         if (show > 0.01f) {
             val bubble = 44.dp
             Box(
-                Modifier.align(Alignment.TopCenter).requiredSize(bubble)
+                Modifier.align(Alignment.TopEnd).requiredSize(bubble)
                     .graphicsLayer {
                         val half = bubble.toPx() / 2f
                         translationY = 6.dp.toPx() + pos.value * slot - half
-                        translationX = out * (pull.value + 10.dp.toPx())
+                        // Its middle over the column's (11 in from the end), then out with the peak and a little past it.
+                        translationX = out * (pull.value + 10.dp.toPx()) - out * 11.dp.toPx()
                         val k = 0.55f + 0.45f * show
                         scaleX = k; scaleY = k
                         alpha = show
@@ -221,11 +228,8 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                     .background(c.card, CircleShape).border(0.5.dp, c.glassLine, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                androidx.compose.animation.AnimatedContent(
-                    letters.getOrNull(shown.coerceIn(0, (n - 1).coerceAtLeast(0))) ?: "",
-                    transitionSpec = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(90)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(70)) },
-                    label = "letter",
-                ) { l -> Txt(l, P.type.body.copy(fontSize = 20.sp, lineHeight = 24.sp), weight = FontWeight.SemiBold, align = TextAlign.Center) }
+                // The letter changes at once as the finger moves (a fade between them read as a flicker at speed).
+                Txt(letters.getOrNull(shown.coerceIn(0, (n - 1).coerceAtLeast(0))) ?: "", P.type.body.copy(fontSize = 20.sp, lineHeight = 24.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
             }
         }
     }

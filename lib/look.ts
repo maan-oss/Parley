@@ -446,7 +446,8 @@ function scatter(n: number, seed: number): { x: number; y: number; a: number; b:
 }
 const svgUrl = (svg: string) => `url("data:image/svg+xml,${svg.replace(/</g, "%3C").replace(/>/g, "%3E").replace(/#/g, "%23").replace(/"/g, "'")}")`;
 
-const MOTIFS: Record<PlusLookId, string> = {
+// The drawn motifs the looks wore before their painted pictures (kept for the scripts that render wallpapers).
+export const MOTIFS: Record<PlusLookId, string> = {
   // Light coming over the horizon from the top corner: long soft rays that fade as they reach across.
   dawn: (() => {
     const rays = Array.from({ length: 11 }, (_, i) => {
@@ -521,9 +522,10 @@ export const PLUS_WALLPAPERS: Wallpaper[] = PLUS_LOOKS.map(({ id, hue }) => {
   return {
     id: `plus-${id}`,
     label: id,
-    css: [MOTIFS[id], grain(0.05), ...base].join(", "),
-    // A tile is too small for the motif's detail to read: its tones and glow only, and the grain.
-    preview: [grain(0.05), ...base].join(", "),
+    // The look's own painted picture (public/wallpapers/plus-<id>.webp), deepened at night; the drawn tones stay under it
+    // for the moment before it has loaded.
+    css: [`linear-gradient(var(--wp-plus-shade), var(--wp-plus-shade))`, `url("/wallpapers/plus-${id}.webp") center / cover no-repeat`, ...base].join(", "),
+    preview: [`linear-gradient(var(--wp-plus-shade), var(--wp-plus-shade))`, `url("/wallpapers/thumbs/plus-${id}.webp") center / cover no-repeat`, ...base].join(", "),
     accent: tint(hue),
   };
 });

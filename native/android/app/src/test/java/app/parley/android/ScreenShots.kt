@@ -813,15 +813,11 @@ class ScreenShots {
         app.parley.android.ui.settings.SoundMaker.testSound = null
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         compose.mainClock.advanceTimeBy(600)
-        // The Looks drawer's "Use premium chat themes" opens the chat themes.
+        // The Looks drawer: the looks alone (no way off to the chat themes), each in its own painted wallpaper.
         compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
         compose.mainClock.advanceTimeBy(1500)
-        compose.onNodeWithText("Use premium chat themes").performScrollTo()
-        compose.mainClock.advanceTimeBy(600)
-        shot("112-looks-themes-button")
-        compose.onNodeWithText("Use premium chat themes").performClick()
-        compose.mainClock.advanceTimeBy(1500)
-        shot("112b-looks-themes-open")
+        shot("112-looks")
+        check(compose.onAllNodesWithText("Use premium chat themes").fetchSemanticsNodes().isEmpty()) { "no chat themes button in Looks" }
     }
 
     /**
@@ -2171,6 +2167,40 @@ class ScreenShots {
         shot("05-chats-dark")
         compose.onNodeWithText("Zoe Adams").performClick()
         shot("06-thread-dark")
+    }
+
+    @Test
+    fun meetSearchCancel() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Connect
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        settle(1200)
+        settle(1500)
+        shot("229-connect")
+        compose.runOnUiThread { app.parley.android.ui.connect.openMeetSetupForTest() }
+        settle(1500)
+        shot("230-meet-languages")
+        compose.onAllNodesWithText("Search languages").onLast().performClick()
+        settle()
+        shot("230b-meet-languages-tapped")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Fr")
+        settle()
+        shot("231-meet-languages-lifted")
+        compose.onAllNodesWithText("Cancel").onLast().performClick()
+        settle(1200)
+        shot("232-meet-languages-cancelled")
+        compose.onNodeWithText("Next").performClick()
+        settle(1200)
+        compose.onAllNodesWithText("Search interests").onLast().performClick()
+        settle()
+        shot("233-meet-interests-lifted")
+        compose.onAllNodesWithText("Cancel").onLast().performClick()
+        settle(1200)
+        shot("234-meet-interests-cancelled")
+        check(compose.onAllNodesWithText("Search interests").fetchSemanticsNodes().isNotEmpty() && compose.onAllNodesWithText("Cancel").fetchSemanticsNodes().isEmpty()) { "Cancel put the interests search down" }
     }
 
     @Test

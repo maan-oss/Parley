@@ -97,9 +97,8 @@ fun SettingsPage(nav: Navigator, title: String, content: @Composable () -> Unit)
     val scroll = rememberScrollState()
     // Scrolled, the page's name goes over onto a small pill in the middle of its row (morphTitle), as every tab's does.
     val morph = app.parley.android.ui.components.rememberTitleMorph(scroll)
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader(title, onBack = { nav.pop() }, morph = { morph.value })
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().imePadding().padding(top = 4.dp, bottom = 28.dp)) { content() }
+    app.parley.android.ui.components.PillPage(header = { BackHeader(title, onBack = { nav.pop() }, morph = { morph.value }) }) { top, fade ->
+        Column(Modifier.fillMaxSize().then(fade).verticalScroll(scroll).navigationBarsPadding().imePadding().padding(top = top + 4.dp, bottom = 28.dp)) { content() }
     }
 }
 

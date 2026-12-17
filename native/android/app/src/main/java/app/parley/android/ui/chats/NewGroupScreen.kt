@@ -33,6 +33,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import app.parley.android.ui.components.fadeUnder
+import app.parley.android.ui.components.reachUnder
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -119,15 +123,20 @@ fun NewGroupScreen(nav: Navigator) {
             if (s == 1) {
                 val listState = androidx.compose.foundation.lazy.rememberLazyListState()
                 val tucked = app.parley.android.ui.components.rememberTitleMorph(listState)
-                PickHeader(t("chats.menu.newGroup"), null, morph = { tucked.value }) { nav.pop() }
-                SearchField(q, { q = it }, t("chats.group.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
+                // The header floats: the list goes up under the name's pill and the search with nothing behind them.
+                var headH by remember { mutableStateOf(0) }
+                Column(Modifier.zIndex(1f).onSizeChanged { headH = it.height }) {
+                    PickHeader(t("chats.menu.newGroup"), null, morph = { tucked.value }) { nav.pop() }
+                    SearchField(q, { q = it }, t("chats.group.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
+                }
+                val headDp = with(androidx.compose.ui.platform.LocalDensity.current) { headH.toDp() }
                 // The A to Z down the edge, as New chat has it, while the list is longer than its room.
                 val groupScope = androidx.compose.runtime.rememberCoroutineScope()
                 val filed = remember(unpickedContacts) { unpickedContacts.map { app.parley.android.ui.components.letterOf(it.name) }.toSet() }
                 val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
                 val lettered = q.isBlank() && unpickedContacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
-                Box(Modifier.weight(1f).fillMaxWidth()) {
-                LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 16.dp, end = if (unpickedContacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
+                Box(Modifier.weight(1f).fillMaxWidth().reachUnder { headH }) {
+                LazyColumn(Modifier.fillMaxSize().fadeUnder { headH }, state = listState, contentPadding = PaddingValues(top = headDp, bottom = 16.dp, end = if (unpickedContacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
                     if (picked.isNotEmpty()) item(key = "h-picked") { ListLabel(t("chats.group.selected"), top = 0.dp) }
                     items(picked, key = { "p:" + it.id }) { u -> PickPerson(u, true) { toggle(u) } }
                     if (unpickedContacts.isNotEmpty()) item(key = "h-contacts") { ListLabel(t("chats.new.contacts"), top = 12.dp) }

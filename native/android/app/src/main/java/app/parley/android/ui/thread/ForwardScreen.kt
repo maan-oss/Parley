@@ -61,11 +61,15 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
     val shown = chats.filter { !it.archived || query.isNotBlank() }.filter { query.isBlank() || it.name.contains(query.trim(), ignoreCase = true) }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val morph = app.parley.android.ui.components.rememberTitleMorph(listState)
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader("Forward to", onBack = { nav.pop() }, morph = { morph.value })
-        SearchField(query, { query = it }, "Search", Modifier.padding(horizontal = 16.dp))
-        if (many) Txt("This message has been forwarded many times, so it can go to one chat at a time.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
-        LazyColumn(Modifier.weight(1f), state = listState) {
+    app.parley.android.ui.components.PillPage(header = {
+        Column {
+            BackHeader("Forward to", onBack = { nav.pop() }, morph = { morph.value })
+            SearchField(query, { query = it }, "Search", Modifier.padding(horizontal = 16.dp))
+            if (many) Txt("This message has been forwarded many times, so it can go to one chat at a time.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+        }
+    }) { top, fade ->
+    Column(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.weight(1f).then(fade), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = top)) {
             item(key = "label") { SectionLabel("Recent chats") }
             items(shown, key = { it.id }) { chat ->
                 val on = chat.id in picked
@@ -100,6 +104,7 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
                 ) { Icon(Lucide.arrowUp, P.colors.background, size = 22.dp, stroke = 2.2f) }
             }
         }
+    }
     }
 }
 

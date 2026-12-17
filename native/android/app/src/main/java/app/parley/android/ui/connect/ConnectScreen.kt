@@ -488,6 +488,9 @@ private fun blockSheet(card: JSONObject, onDone: () -> Unit) {
 // ----- Setting up (meet-setup.tsx) -----
 
 /** Four short steps in one sheet: the languages you speak, what you like, your area, and who can find you. Saved as made. */
+/** The screen tests open the set-up straight. */
+internal fun openMeetSetupForTest() = meetSetupSheet { }
+
 private fun meetSetupSheet(onChanged: () -> Unit) {
     Sheets.show(t("meet.people.setupButton")) { close ->
         var step by remember { mutableIntStateOf(0) }

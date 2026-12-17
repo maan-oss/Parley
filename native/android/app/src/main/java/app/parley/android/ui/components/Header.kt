@@ -117,7 +117,9 @@ fun Modifier.foldAway(fold: androidx.compose.runtime.State<Float>, rest: Dp = 0.
     val f = fold.value
     val r = rest.roundToPx()
     val h = (p.height + (r - p.height) * f).toInt().coerceAtLeast(0)
-    layout(p.width, h) { p.placeWithLayer(0, h - p.height) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
+    // Folded all the way, it isn't placed at all: drawn away but still there, it took presses meant for what had risen into
+    // its place (Cancel, over Connect's interest themes).
+    layout(p.width, h) { if (f < 0.999f) p.placeWithLayer(0, h - p.height) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
 }
 
 /** What scrolls up under the floating title is gone by the title row's middle (globals.css, data-over-page: 30 to 63). */
@@ -383,4 +385,46 @@ object When {
     }
 
     fun lastSeen(ms: Long?): String = app.parley.android.data.Fmt.lastSeenText(false, ms)
+}
+
+/**
+ * A page whose header floats: its name (and, scrolled, the name's pill), its keys and anything under them (a search) stand
+ * over the page with nothing behind them, and what scrolls goes up under them, fading out just before it reaches them, as
+ * the tabs' pages do. [body] gets the header's height to start below it, and the fade to put on its scrolling part.
+ */
+@Composable
+fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body: @Composable (top: Dp, fade: Modifier) -> Unit) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val fade = Modifier.fadeUnder { headH }
+    Box(modifier.fillMaxSize().background(P.colors.background)) {
+        body(with(density) { headH.toDp() }, fade)
+        Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { header() }
+    }
+}
+
+/** What scrolls fades out under a floating header [headPx] high: gone 14 above its foot, whole 10 below it. */
+fun Modifier.fadeUnder(headPx: () -> Int): Modifier = this
+    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        val h = headPx()
+        if (h > 0 && size.height > 0f) {
+            val a = (h - 14.dp.toPx()).coerceAtLeast(0f) / size.height
+            val b = ((h + 10.dp.toPx()) / size.height).coerceAtMost(1f)
+            drawRect(
+                androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, a to Color.Transparent, b to Color.Black, 1f to Color.Black),
+                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+            )
+        }
+    }
+
+/**
+ * For a list laid out in a column under its header: the list reaches up behind the header by [headPx] (give the header a
+ * higher zIndex), so it can scroll up under it; pad the list's top by as much.
+ */
+fun Modifier.reachUnder(headPx: () -> Int): Modifier = this.layout { m, c ->
+    val h = headPx()
+    val p = m.measure(if (c.hasBoundedHeight) c.copy(minHeight = c.minHeight + h, maxHeight = c.maxHeight + h) else c)
+    layout(p.width, (p.height - h).coerceAtLeast(0)) { p.place(0, -h) }
 }

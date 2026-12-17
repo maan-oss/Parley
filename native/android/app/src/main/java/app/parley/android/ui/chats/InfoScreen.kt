@@ -283,15 +283,16 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         add(Triple(Lucide.search, t("common.search")) { nav.toThread(chat.id, find = true) })
     }
 
-    Column(Modifier.fillMaxSize().background(c.background)) {
-        // The header as every step-in page's on a phone: back, the name big beside it, and More on its own face.
-        // Scrolled, the big name goes over onto a small pill in the middle of the bar, as every step-in page's does.
-        val pageScroll = rememberScrollState()
-        val tucked = app.parley.android.ui.components.rememberTitleMorph(pageScroll)
+    // The header as every step-in page's on a phone: back, the name big beside it, and More on its own face. Scrolled, the
+    // big name goes over onto a small pill in the middle of the bar, and the page goes up under them with nothing behind.
+    val pageScroll = rememberScrollState()
+    val tucked = app.parley.android.ui.components.rememberTitleMorph(pageScroll)
+    app.parley.android.ui.components.PillPage(header = {
         app.parley.android.ui.components.BackHeader(title, onBack = { nav.pop() }, morph = { tucked.value }) {
             CircleButton(Lucide.ellipsis, t("common.more")) { menu() }
         }
-        Column(Modifier.fillMaxSize().verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
+    }) { top, fade ->
+        Column(Modifier.fillMaxSize().then(fade).verticalScroll(pageScroll).navigationBarsPadding().padding(top = top, bottom = 40.dp)) {
             // The banner band across the top: the person's or the group's banner, or its colour.
             Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(24.dp)).bannerTone(bandHue, c.dark).border(1.dp, c.glassLine, RoundedCornerShape(24.dp))
                 .then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 0.99f) { pictureMenu("banner") } else Modifier)) {

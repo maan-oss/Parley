@@ -355,9 +355,6 @@ object PlusDrawers {
                     }
                 }
             }
-            Box(Modifier.padding(horizontal = 20.dp)) {
-                Button(t("settings.plus.row.wallpapers"), Modifier.fillMaxWidth(), kind = ButtonKind.Glass, icon = Lucide.wallpaper) { Wallpapers.open() }
-            }
         }
     }
 
