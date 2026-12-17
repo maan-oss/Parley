@@ -30,6 +30,9 @@ def sh(cmd, check=True):
 
 # No -U and no llama.cpp requirements file: both can swap Colab's GPU build of PyTorch for a CPU one.
 print(sh("pip -q install rouge_score sacrebleu langdetect immutabledict nltk 'lm_eval[ifeval]' sentencepiece protobuf 2>&1 | tail -2", check=False))
+# Qwen3.5 and Gemma 4 need transformers 5, which also works with the newer huggingface-hub Colab now ships.
+# Upgrade only these three, never torch.
+print(sh("pip -q install -U 'transformers>=5' tokenizers accelerate 2>&1 | tail -2", check=False))
 import torch
 assert torch.cuda.is_available(), f"PyTorch {torch.__version__} sees no GPU: reinstall the CUDA build of torch first"
 from datasets import load_dataset
@@ -145,7 +148,9 @@ def generate(m, t, prompts, max_new, bs=24, system=None, max_len=2048):
         gen = m.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=t.pad_token_id)
         for i, g in zip(idx, gen):
             res[i] = THINK.sub("", t.decode(g[enc["input_ids"].shape[1]:], skip_special_tokens=True)).strip()
+    SAMPLES.setdefault(CUR, [{"ask": prompts[i][-300:], "reply": res[i][:500]} for i in range(min(3, len(prompts)))])
     return res
+SAMPLES, CUR = {}, ""
 
 # ---------- tests ----------
 from rouge_score import rouge_scorer
@@ -164,7 +169,8 @@ def belebele(m, t, lang):
     right = 0; ids = None
     for r in read_test[lang]:
         q = f"{r['flores_passage']}\n\nQuestion: {r['question']}\nAnswer with the number of the right choice.\n" + "".join(f"{i}. {r[f'mc_answer{i}']}\n" for i in range(1, 5))
-        enc = t(prompt_of(t, q), return_tensors="pt", add_special_tokens=False).to(dev)
+        # "Answer: " starts the reply for the model, so the very next token is the choice for every model alike
+        enc = t(prompt_of(t, q) + "Answer: ", return_tensors="pt", add_special_tokens=False).to(dev)
         logits = m(**enc).logits[0, -1]
         ids = ids or [t(str(i), add_special_tokens=False)["input_ids"][-1] for i in range(1, 5)]
         right += int(torch.stack([logits[x] for x in ids]).argmax().item() + 1 == int(r["correct_answer_num"]))
@@ -234,9 +240,10 @@ def bfcl(m, t):
 # ---------- run ----------
 path = f"{OUT}/results{'-quick' if QUICK else ''}.json"
 results = json.load(open(path)) if os.path.exists(path) else {}
+results = results.get("scores", results)  # a finished run saves the scores inside its summary
 for label, name in MODELS.items():
     if not name: results[label] = {"error": "no public ungated repo found"}; continue
-    done = results.get(label, {})
+    done = {k: v for k, v in results.get(label, {}).items() if k != "error"}  # an old load failure must not stick
     need = [k for k in ["xlsum_english", "xlsum_hindi", "xlsum_gujarati", "belebele_english", "belebele_hindi", "belebele_gujarati",
                         "ifeval", "tr_english_hindi", "tr_english_gujarati", "tr_hindi_english", "tr_gujarati_english", "bfcl_simple"] if k not in done]
     if not need: print(label, "already scored"); continue
@@ -247,11 +254,14 @@ for label, name in MODELS.items():
         results[label] = {"repo": name, "error": f"load failed: {e}"[:500]}; json.dump(results, open(path, "w"), indent=1); print(label, "LOAD FAILED", e); continue
     res = {"repo": name, **done}
     def keep(k, fn):
+        global CUR
         if k in res: return
+        CUR = f"{label} {k}"
         try: res[k] = fn()
         except Exception as e: res[k] = None; res.setdefault("errors", {})[k] = repr(e)[:300]
         print(f"{label} {k} = {res[k]}  ({time.time() - t0:.0f}s)", flush=True)
         results[label] = res; json.dump(results, open(path, "w"), indent=1)
+        json.dump(SAMPLES, open(path.replace("results", "samples"), "w"), indent=1, ensure_ascii=False)  # replies to read by eye
     for lang in LANGS:
         keep(f"xlsum_{lang}", lambda: xlsum(m, t, lang)); keep(f"belebele_{lang}", lambda: belebele(m, t, lang))
     keep("ifeval", lambda: ifeval(m, t))
@@ -264,6 +274,8 @@ if not os.path.exists("llama.cpp"):
     sh("git clone -q --depth 1 https://github.com/ggml-org/llama.cpp")
 else:
     sh("cd llama.cpp && git pull -q", check=False)
+if not os.path.exists("/usr/bin/time"):  # peak memory comes from GNU time, which Colab does not ship
+    sh("apt-get -qq install -y time > /dev/null 2>&1", check=False)
 sh("cd llama.cpp && cmake -B build -DGGML_NATIVE=OFF > /dev/null && cmake --build build -j --target llama-bench llama-quantize > /dev/null")
 def gguf(name):
     stem = name.split("/")[-1]; q4 = f"{OUT}/{stem}-Q4_K_M.gguf"
@@ -282,10 +294,11 @@ def gguf(name):
             if files: return hf_hub_download(repo, files[0]), f"published {repo}"
         raise
 for label, name in MODELS.items():
-    if not name or "speed" in results.get(label, {}): continue
+    if not name or "error" in results.get(label, {}) or "prompt_tok_s" in results.get(label, {}).get("speed", {}): continue
     try:
         f, how = gguf(name)
         out = subprocess.run(f"/usr/bin/time -v llama.cpp/build/bin/llama-bench -m {f} -t 4 -p 256 -n 64 -o json", shell=True, capture_output=True, text=True)
+        if out.returncode: raise RuntimeError(out.stderr[-600:])
         rows = json.loads(out.stdout)
         rss = int(re.search(r"Maximum resident set size \(kbytes\): (\d+)", out.stderr).group(1))
         results[label]["speed"] = {"gguf": how, "file_mb": round(os.path.getsize(f) / 1e6), "peak_ram_mb": round(rss / 1024),
@@ -295,10 +308,30 @@ for label, name in MODELS.items():
     print(label, results[label]["speed"], flush=True)
     json.dump(results, open(path, "w"), indent=1)
 
+# Google's own quantization-trained Gemma 4 E2B files (June 2026), as Unsloth publishes them: same model, smaller file.
+# Their quality is Unsloth's published KL numbers against bf16; here only size, memory and speed are measured.
+EXTRA = {"Gemma 4 E2B QAT 4-bit": ("unsloth/gemma-4-e2b-it-qat-GGUF", "UD-Q4_K_XL"),
+         "Gemma 4 E2B QAT mobile 2-bit": ("unsloth/gemma-4-e2b-it-qat-GGUF", "UD-Q2_K_XL")}
+for label, (repo, tag) in EXTRA.items():
+    if "prompt_tok_s" in results.get(label, {}).get("speed", {}): continue
+    try:
+        files = [f for f in list_repo_files(repo) if f.endswith(".gguf") and tag in f and "mmproj" not in f.lower()]
+        f = hf_hub_download(repo, files[0])
+        out = subprocess.run(f"/usr/bin/time -v llama.cpp/build/bin/llama-bench -m {f} -t 4 -p 256 -n 64 -o json", shell=True, capture_output=True, text=True)
+        if out.returncode: raise RuntimeError(out.stderr[-600:])
+        rows = json.loads(out.stdout)
+        rss = int(re.search(r"Maximum resident set size \(kbytes\): (\d+)", out.stderr).group(1))
+        results[label] = {"repo": f"{repo}/{files[0]}", "speed_only": True, "speed": {"gguf": "published", "file_mb": round(os.path.getsize(f) / 1e6),
+                          "peak_ram_mb": round(rss / 1024), "prompt_tok_s": round(rows[0]["avg_ts"], 1), "reply_tok_s": round(rows[1]["avg_ts"], 1)}}
+    except Exception as e:
+        results[label] = {"repo": repo, "speed_only": True, "speed": {"error": repr(e)[-400:]}}
+    print(label, results[label]["speed"], flush=True)
+    json.dump(results, open(path, "w"), indent=1)
+
 # ---------- verdict ----------
 TESTS = ["xlsum_english", "xlsum_hindi", "xlsum_gujarati", "belebele_english", "belebele_hindi", "belebele_gujarati", "ifeval",
          "tr_english_hindi", "tr_english_gujarati", "tr_hindi_english", "tr_gujarati_english", "bfcl_simple"]
-ok = {l: r for l, r in results.items() if "error" not in r}
+ok = {l: r for l, r in results.items() if "error" not in r}  # speed-only rows show in the table but win no quality test
 wins = {l: 0 for l in ok}
 for k in TESTS:
     vals = {l: r.get(k) for l, r in ok.items() if r.get(k) is not None}
