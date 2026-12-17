@@ -1,0 +1,29 @@
+{
+  "run": "2026-12-17, Google Colab L4, full run (not quick)",
+  "core": "Qwen/Qwen3.5-0.8B",
+  "tests": {
+    "xlsum": "ROUGE-L, 300 test articles per language, greedy, 96 new tokens, rivals zero-shot",
+    "belebele": "accuracy, all 900 questions per language, scored by answer-letter logits",
+    "ifeval": "lm_eval 0.4.13, all 541 prompts, prompt-level strict accuracy, chat template, Qwen thinking off",
+    "speed": "llama.cpp llama-bench, Q4_K_M, 4 CPU threads, 256-token prompt, 64-token reply"
+  },
+  "scores": {
+    "core alone":   {"xlsum_english": 13.74, "belebele_english": 52.56, "xlsum_hindi": 17.20, "belebele_hindi": 34.33, "xlsum_gujarati": 9.70,  "belebele_gujarati": 30.11, "ifeval": 51.76},
+    "core + packs": {"xlsum_english": 13.74, "belebele_english": 52.56, "xlsum_hindi": 24.13, "belebele_hindi": 41.00, "xlsum_gujarati": 12.47, "belebele_gujarati": 36.33, "ifeval": 51.76},
+    "Gemma 3 1B":   {"xlsum_english": 14.45, "belebele_english": 43.56, "xlsum_hindi": 1.11,  "belebele_hindi": 35.78, "xlsum_gujarati": 0.97,  "belebele_gujarati": 30.89, "ifeval": 56.75},
+    "Llama 3.2 1B": {"xlsum_english": 14.53, "belebele_english": 36.89, "xlsum_hindi": 18.19, "belebele_hindi": 28.22, "xlsum_gujarati": 4.71,  "belebele_gujarati": 27.22, "ifeval": 52.50},
+    "SmolLM2 1.7B": {"xlsum_english": 13.69, "belebele_english": 52.67, "xlsum_hindi": 6.39,  "belebele_hindi": 29.56, "xlsum_gujarati": 4.14,  "belebele_gujarati": 27.78, "ifeval": 47.50}
+  },
+  "speed": {
+    "core + packs": {"file_mb": 547,  "prompt_tok_s": 185.7, "reply_tok_s": 39.8, "hindi_pack_mb": 25.6, "gujarati_pack_mb": 25.6},
+    "Gemma 3 1B":   {"file_mb": 806,  "prompt_tok_s": 92.8,  "reply_tok_s": 26.8},
+    "Llama 3.2 1B": {"file_mb": 808,  "prompt_tok_s": 122.8, "reply_tok_s": 32.2},
+    "SmolLM2 1.7B": {"file_mb": 1056, "prompt_tok_s": 72.9,  "reply_tok_s": 23.4}
+  },
+  "packs": {
+    "hindi":    {"file": "parley-pack-hindi.gguf",    "bytes": 25572736, "sha256": "46f0307a4e0e6e40f5ea55c443b8d995f1958cfdd9d57d30fbfa18fbe09ec1f6"},
+    "gujarati": {"file": "parley-pack-gujarati.gguf", "bytes": 25572736, "sha256": "c903a877f208523d7222915d8fbd8783e0448e246508735e5b4a5b5aa36d4715"}
+  },
+  "checks": {"hindi pack beats the core on XL-Sum by 3 points or more": true, "gujarati pack beats the core on XL-Sum by 3 points or more": true, "no regression in English (router picks no pack)": true},
+  "caveat": "The packs are LoRA-tuned on the XL-Sum training split (in-domain); the rivals are zero-shot. Belebele is not trained on. Gemma 3 1B is English-only per Google, which explains its Hindi and Gujarati XL-Sum scores."
+}
