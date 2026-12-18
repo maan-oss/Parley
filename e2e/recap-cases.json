@@ -334,16 +334,13 @@
     "m4",
     "m6"
    ],
-   "asks": [
-    "m1"
-   ],
+   "asks": [],
    "tidy": [
     "Lunch at 2pm at Nandos",
     "Bring your laptop"
    ],
-   "tidyAsks": [
-    "Team lunch tomorrow?"
-   ]
+   "tidyAsks": [],
+   "note": "Ravi's question went to the group and Kim answered it, so it isn't waiting on Ben"
   },
   {
    "lines": [

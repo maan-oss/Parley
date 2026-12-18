@@ -539,7 +539,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
                             is Item.Waiting -> WaitingCard(item.count)
-                            is Item.Unread -> UnreadLine(item.count, if (item.count >= SUMMARY_FROM) ({ showSummary(item.count, messages, unreadAnchor, meNow?.name ?: "", jumpTo) }) else null)
+                            is Item.Unread -> UnreadLine(item.count, if (item.count >= SUMMARY_FROM) ({ showSummary(item.count, messages, unreadAnchor, meNow?.name ?: "", chat?.kind != "direct", jumpTo) }) else null)
                             Item.Lock -> if (listMode) Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                                 app.parley.android.ui.chats.BroadcastNote(blist)
                                 if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)

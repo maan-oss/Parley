@@ -1,0 +1,236 @@
+package app.parley.android.ai
+
+import android.app.ActivityManager
+import android.content.Context
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Parley AI's on-device model in the app, as lib/assistant/engine.ts is on the website: downloaded once into the app's private
+ * storage (checked by size, and by SHA-256 where the publisher gives one), memory-mapped by llama.cpp (ParleyAiNative) so only
+ * a few hundred MB of the phone's own memory is used, loaded only to write, and let go of after a minute and a half without a
+ * request. Nothing about a chat leaves the phone: the only network use is the model file's download.
+ */
+object AiEngine {
+    enum class Phase { Unknown, Unsupported, Absent, Downloading, Present, Loading, Ready, Writing }
+    enum class Problem { Network, Space, Load, Run }
+
+    data class Model(val id: String, val name: String, val file: String, val repo: String, val bytes: Long, val exact: Boolean, val sha256: String? = null, val minMemoryGb: Int) {
+        val url get() = "https://huggingface.co/$repo/resolve/main/$file"
+    }
+
+    // The same two as the website's native set (engine.ts NATIVE_MODELS): light for any phone, sharp (Gemma 4 E2B, Google's
+    // quantization-aware 4-bit build) for a phone with memory to spare; tools/bench/RESULTS.md has the tests behind the pick.
+    // One model: Qwen3.5 2B, chosen on a real run of Parley's catch-up cases through this engine (AiHostTest). The 0.8B model
+    // copied the messages back line by line, and Gemma 4 E2B wrote about as well at twice the download.
+    val MODEL = Model("qwen2b", "Qwen3.5 2B", "Qwen3.5-2B-Q4_K_M.gguf", "unsloth/Qwen3.5-2B-GGUF", 1_280_835_840, exact = true, sha256 = "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", minMemoryGb = 4)
+
+    data class State(val phase: Phase = Phase.Unknown, val choice: Model = MODEL, val progress: Float = 0f, val total: Long = 0, val size: Long = 0, val problem: Problem? = null, val tight: Boolean = false)
+
+    private val _state = MutableStateFlow(State())
+    val state: StateFlow<State> = _state.asStateFlow()
+
+    // One worker thread for load, generate and unload, as the engine wants; downloads on the IO pool.
+    private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "parley-ai").apply { priority = Thread.NORM_PRIORITY - 1 } }.asCoroutineDispatcher()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private lateinit var app: Context
+    @Volatile private var handle = 0L
+    private var loadedFile: String? = null
+    private var backends = -1
+    private var idle: Job? = null
+    private var download: Job? = null
+    private val stopDownload = AtomicBoolean(false)
+    private const val IDLE_MS = 90_000L
+    // The model's weights stay in the system's file cache, so a longer context costs only the engine's own working memory.
+    private const val CONTEXT = 8192
+
+    val downloaded get() = state.value.phase in setOf(Phase.Present, Phase.Loading, Phase.Ready, Phase.Writing)
+
+    private fun folder() = File(app.filesDir, "ai").apply { mkdirs() }
+    private fun fileOf(m: Model) = File(folder(), m.file)
+
+    fun init(context: Context) {
+        if (::app.isInitialized) return
+        app = context.applicationContext
+        val choice = MODEL
+        // Files of models Parley AI no longer uses go.
+        scope.launch(Dispatchers.IO) { folder().listFiles()?.filter { it.name != MODEL.file && it.name != MODEL.file + ".part" }?.forEach { it.delete() } }
+        val memGb = (app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).let { am -> ActivityManager.MemoryInfo().also(am::getMemoryInfo).totalMem / 1_000_000_000.0 }
+        if (!ParleyAiNative.linked) {
+            _state.value = State(Phase.Unsupported, choice)
+            return
+        }
+        val kept = fileOf(choice)
+        _state.value = State(if (kept.exists()) Phase.Present else Phase.Absent, choice, size = if (kept.exists()) kept.length() else 0, tight = memGb < choice.minMemoryGb)
+    }
+
+    fun startDownload() {
+        if (!ParleyAiNative.linked || download?.isActive == true) return
+        val m = state.value.choice
+        stopDownload.set(false)
+        _state.value = _state.value.copy(phase = Phase.Downloading, progress = 0f, total = m.bytes, problem = null)
+        download = scope.launch {
+            try {
+                fetch(m)
+                _state.value = _state.value.copy(phase = Phase.Present, size = fileOf(m).length(), progress = 1f)
+            } catch (e: Exception) {
+                val cancelled = stopDownload.get()
+                val msg = e.message.orEmpty().lowercase()
+                _state.value = _state.value.copy(phase = Phase.Absent, problem = if (cancelled) null else if ("space" in msg) Problem.Space else Problem.Network)
+            }
+        }
+    }
+
+    fun cancelDownload() = stopDownload.set(true)
+
+    fun delete() {
+        scope.launch {
+            withContext(worker) { release() }
+            fileOf(MODEL).delete()
+            File(fileOf(MODEL).path + ".part").delete()
+            _state.value = _state.value.copy(phase = if (ParleyAiNative.linked) Phase.Absent else Phase.Unsupported, size = 0, progress = 0f)
+        }
+    }
+
+    // Resumes a part-downloaded file, then checks its size and (where known) its SHA-256 before keeping it.
+    private fun fetch(m: Model) {
+        val target = fileOf(m)
+        val part = File(target.path + ".part")
+        var have = if (part.exists()) part.length() else 0L
+        if (m.exact && have > m.bytes) { part.delete(); have = 0 }
+        if (folder().usableSpace < (m.bytes - have) + 64L * 1024 * 1024) throw IOException("no space")
+        val conn = URL(m.url).openConnection() as HttpURLConnection
+        conn.connectTimeout = 20_000
+        conn.readTimeout = 30_000
+        conn.instanceFollowRedirects = true
+        if (have > 0) conn.setRequestProperty("Range", "bytes=$have-")
+        val code = conn.responseCode
+        if (code == 200) have = 0 else if (code != 206) throw IOException("http $code")
+        val total = if (code == 206) have + conn.contentLengthLong else conn.contentLengthLong.takeIf { it > 0 } ?: m.bytes
+        var last = 0L
+        try {
+            conn.inputStream.use { input ->
+                FileOutputStream(part, have > 0).use { out ->
+                    val buf = ByteArray(1 shl 16)
+                    var loaded = have
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n <= 0) break
+                        if (stopDownload.get()) throw IOException("cancelled")
+                        out.write(buf, 0, n)
+                        loaded += n
+                        val now = System.currentTimeMillis()
+                        if (now - last > 250) {
+                            last = now
+                            _state.value = _state.value.copy(progress = (loaded.toFloat() / total).coerceIn(0f, 1f), total = total)
+                        }
+                    }
+                }
+            }
+        } finally {
+            conn.disconnect()
+        }
+        if (m.exact && part.length() != m.bytes) { part.delete(); throw IOException("size mismatch") }
+        if (m.sha256 != null && !m.sha256.equals(digest(part), ignoreCase = true)) { part.delete(); throw IOException("hash mismatch") }
+        target.delete()
+        if (!part.renameTo(target)) throw IOException("could not keep the file")
+    }
+
+    private fun digest(f: File): String {
+        val md = MessageDigest.getInstance("SHA-256")
+        FileInputStream(f).use { input ->
+            val buf = ByteArray(1 shl 20)
+            while (true) {
+                val n = input.read(buf)
+                if (n <= 0) break
+                md.update(buf, 0, n)
+            }
+        }
+        return md.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    // The phone's big cores: more threads than that only wait on each other.
+    private fun threads() = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
+
+    // On the worker thread only.
+    private fun ensureLoaded() {
+        val m = state.value.choice
+        if (handle != 0L && loadedFile == m.file) return
+        release()
+        if (backends < 0) backends = ParleyAiNative.loadBackends(app.applicationInfo.nativeLibraryDir.toByteArray())
+        if (backends <= 0) throw IOException("no backend")
+        _state.value = _state.value.copy(phase = Phase.Loading)
+        try {
+            handle = ParleyAiNative.load(fileOf(m).path.toByteArray(), emptyArray(), CONTEXT, threads(), arrayOfNulls(1))
+            loadedFile = m.file
+        } catch (e: Throwable) {
+            _state.value = _state.value.copy(phase = Phase.Present, problem = Problem.Load)
+            throw e
+        }
+        _state.value = _state.value.copy(phase = Phase.Ready, problem = null)
+    }
+
+    private fun release() {
+        if (handle != 0L) ParleyAiNative.unload(handle)
+        handle = 0L
+        loadedFile = null
+        if (downloaded) _state.value = _state.value.copy(phase = Phase.Present)
+    }
+
+    /**
+     * The model's reply to [system] and [user], in pieces of whole UTF-8 text as they are written. Collecting stops it when the
+     * collector stops (the person leaves or presses stop), keeping what was written.
+     */
+    fun generate(system: String, user: String, maxTokens: Int = 320, temperature: Float = 0.2f): Flow<String> = callbackFlow {
+        idle?.cancel()
+        val done = AtomicBoolean(false)
+        val job = launch(worker) {
+            try {
+                ensureLoaded()
+                _state.value = _state.value.copy(phase = Phase.Writing)
+                ParleyAiNative.generate(
+                    handle,
+                    arrayOf("system".toByteArray(), "user".toByteArray()),
+                    arrayOf(system.toByteArray(), user.toByteArray()),
+                    maxTokens, temperature, 0.9f, FloatArray(0),
+                ) { bytes -> trySend(String(bytes, Charsets.UTF_8)) }
+                close()
+            } catch (e: Throwable) {
+                if (!done.get()) _state.value = _state.value.copy(problem = Problem.Run)
+                close(e)
+            } finally {
+                if (handle != 0L) _state.value = _state.value.copy(phase = Phase.Ready)
+            }
+        }
+        awaitClose {
+            done.set(true)
+            if (handle != 0L && job.isActive) ParleyAiNative.cancel(handle)
+            idle = scope.launch {
+                delay(IDLE_MS)
+                withContext(worker) { release() }
+            }
+        }
+    }.flowOn(Dispatchers.Default)
+}

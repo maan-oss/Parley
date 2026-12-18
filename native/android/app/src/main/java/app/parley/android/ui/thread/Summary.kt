@@ -19,6 +19,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,7 +67,7 @@ fun SummarizeTile(count: Int, onClick: () -> Unit) {
     }
 }
 
-fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meName: String, onJump: (String) -> Unit) {
+fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meName: String, group: Boolean, onJump: (String) -> Unit) {
     // Read once as the sheet opens: a message arriving meanwhile doesn't change the summary under the reader's eyes.
     val lines = Recap.unread(Recap.lines(messages, meName), unreadFrom)
     val quick = Recap.quick(lines, meName)
@@ -75,13 +78,40 @@ fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meN
     fun named(ps: List<Recap.Point>) = ps.map { it.copy(where = if (many) it.where?.split(Regex("\\s+"))?.firstOrNull() else null) }
     val recap = Recap.Result(named(points), named(asks))
     Sheets.show(null) { close ->
+        // With the model on the phone, it writes the summary in its own words: typing dots, then each point as its line is
+        // finished and checked against the messages (Recap.groundRecap). The quick recap stays if the model can't.
+        var written by remember { mutableStateOf<List<Recap.Point>?>(null) }
+        var writing by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            if (!app.parley.android.ai.AiEngine.downloaded || lines.size < 3) return@LaunchedEffect
+            val first = meName.substringBefore(' ').ifEmpty { meName }
+            val (system, user) = Recap.buildPrompt(lines, first, app.parley.android.data.languageInfo(app.parley.android.data.Words.language).name, group)
+            var answer = ""
+            writing = true
+            written = emptyList()
+            try {
+                app.parley.android.ai.AiEngine.generate(system, user).collect { piece ->
+                    answer += piece
+                    val ps = Recap.groundRecap(Recap.parseAnswer(answer.substring(0, answer.lastIndexOf('\n') + 1), lines), lines, meName)
+                    if (ps.size != written?.size) written = ps
+                }
+                written = Recap.groundRecap(Recap.parseAnswer(answer, lines), lines, meName).ifEmpty { null }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                written = null
+            } finally {
+                writing = false
+            }
+        }
+        val shownRecap = written?.let { Recap.Result(it, recap.asks) } ?: recap
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // The bird says it: its face beside what this is, its words in the bubble under it.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 AssistantFace(46.dp, FaceMood.Happy)
                 Txt(t("thread.unreadDivider", "count" to count), P.type.title.copy(fontSize = 19.sp), weight = FontWeight.SemiBold)
             }
-            RecapBubble(recap) { id ->
+            RecapBubble(shownRecap, writing) { id ->
                 close()
                 onJump(id)
             }
@@ -90,13 +120,17 @@ fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meN
 }
 
 @Composable
-private fun RecapBubble(recap: Recap.Result, onJump: (String) -> Unit) {
+private fun RecapBubble(recap: Recap.Result, writing: Boolean, onJump: (String) -> Unit) {
     val c = P.colors
     run {
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.bubbleIn)
                 .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         ) {
+            if (writing && recap.points.isEmpty()) {
+                Box(Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) { app.parley.android.ui.chats.TypingDots(c.mutedForeground) }
+                return@Column
+            }
             if (recap.points.isEmpty() && recap.asks.isEmpty()) {
                 Txt(t("thread.ai.nothing"), P.type.body, color = c.mutedForeground, modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 2.dp))
                 return@Column

@@ -26,7 +26,7 @@ const OUTSIDE = new RegExp(
     "\\b(write me|write a|write an|draw|generate an? (image|picture|photo)|make an? (image|picture|logo|website|app)|build an? (app|website))\\b",
     "\\b(joke|riddle|quiz me|play a game|tell me a fact|translate|translation)\\b",
     "\\b(code likh|program likh|kahani|kavita|nibandh|gaana likh)",
-    "कोड|कहानी|कविता|निबंध|गाना लिख|कोડ|વાર્તા|કવિતા|નિબંધ",
+    "कोड|कहानी|कविता|निबंध|गाना लिख|કોડ|વાર્તા|કવિતા|નિબંધ",
   ].join("|"),
   "i",
 );

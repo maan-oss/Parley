@@ -652,6 +652,8 @@ fun ChatSettingsScreen(nav: Navigator) {
         ) { set(JSONObject().put("listFilter", it)) }
         // Chat backup has a page of its own, near the top, where it is found (settings.tsx ChatsSection).
         Group { ChatBackupRow(nav) }
+        // Parley AI's model, on this phone (assistant-settings.tsx).
+        app.parley.android.ai.AiSettings()
         app.parley.android.ui.components.GroupTitle(t("settings.chats.newChats"))
         Group {
             val v = s.optString("defaultDisappearing", "7d")

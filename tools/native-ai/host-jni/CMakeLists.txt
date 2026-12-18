@@ -1,0 +1,25 @@
+# The native app's engine (native/android/ai-engine) built for this computer, so a JVM test can load it through the very JNI
+# entry points the phone calls (ParleyAiNative) and run a real model on real words:
+#   cmake -B build -S tools/native-ai/host-jni -DLLAMA_SRC=/path/to/llama.cpp && cmake --build build -j2
+#   then the native app's AiHostTest with -Dparley.ai.lib=build and -Dparley.ai.model=<gguf>
+cmake_minimum_required(VERSION 3.22)
+project(parley_ai_host_jni CXX C)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(LLAMA_SRC "" CACHE PATH "llama.cpp checkout")
+set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_COMMON ON CACHE BOOL "" FORCE)
+set(LLAMA_OPENSSL OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+add_subdirectory(${LLAMA_SRC} llama)
+find_package(JNI REQUIRED)
+set(ENGINE ${CMAKE_CURRENT_LIST_DIR}/../../../native/android/ai-engine)
+add_library(parley_ai SHARED ${ENGINE}/parley_ai_jni.cpp ${ENGINE}/parley_ai_core.cpp)
+target_include_directories(parley_ai PRIVATE ${ENGINE} ${LLAMA_SRC}/common ${LLAMA_SRC}/include ${JNI_INCLUDE_DIRS})
+target_link_libraries(parley_ai PRIVATE llama llama-common)

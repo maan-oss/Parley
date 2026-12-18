@@ -1,0 +1,251 @@
+{
+ "chats": [
+  {
+   "id": "c1",
+   "kind": "chat",
+   "name": "Family"
+  },
+  {
+   "id": "c2",
+   "kind": "chat",
+   "name": "Ann Mehta"
+  },
+  {
+   "id": "c3",
+   "kind": "chat",
+   "name": "Cricket Club"
+  }
+ ],
+ "people": [
+  {
+   "id": "u1",
+   "kind": "person",
+   "name": "Ann Mehta"
+  },
+  {
+   "id": "u2",
+   "kind": "person",
+   "name": "Ravi Shah"
+  },
+  {
+   "id": "u3",
+   "kind": "person",
+   "name": "Neha"
+  }
+ ],
+ "intents": [
+  {
+   "text": "hi",
+   "kind": "hello",
+   "subject": null
+  },
+  {
+   "text": "Hey!!",
+   "kind": "hello",
+   "subject": null
+  },
+  {
+   "text": "thanks",
+   "kind": "hello",
+   "subject": null
+  },
+  {
+   "text": "what can you do",
+   "kind": "hello",
+   "subject": null
+  },
+  {
+   "text": "catch me up",
+   "kind": "catchup",
+   "subject": null
+  },
+  {
+   "text": "catch me up on Ann",
+   "kind": "catchup",
+   "subject": "u1"
+  },
+  {
+   "text": "Summarize Family",
+   "kind": "catchup",
+   "subject": "c1"
+  },
+  {
+   "text": "what did I miss in cricket club",
+   "kind": "catchup",
+   "subject": "c3"
+  },
+  {
+   "text": "kya hua",
+   "kind": "catchup",
+   "subject": null
+  },
+  {
+   "text": "क्या हुआ",
+   "kind": "catchup",
+   "subject": null
+  },
+  {
+   "text": "શું થયું?",
+   "kind": "catchup",
+   "subject": null
+  },
+  {
+   "text": "write me a python script",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "write a poem about rain",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "what is 23 * 19",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "capital of France?",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "tell me a joke",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "translate hello to hindi",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "kavita likh do",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "कोई कहानी सुनाओ",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "વાર્તા કહો",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "did Ravi send the code?",
+   "kind": "ask",
+   "subject": "u2"
+  },
+  {
+   "text": "when is dinner?",
+   "kind": "ask",
+   "subject": null
+  },
+  {
+   "text": "who is bringing the cake",
+   "kind": "ask",
+   "subject": null
+  },
+  {
+   "text": "what did Neha say about the match",
+   "kind": "ask",
+   "subject": "u3"
+  },
+  {
+   "text": "where are we meeting saturday",
+   "kind": "ask",
+   "subject": null
+  },
+  {
+   "text": "recap the family chat",
+   "kind": "catchup",
+   "subject": "c1"
+  },
+  {
+   "text": "Is the weather nice?",
+   "kind": "outside",
+   "subject": null
+  },
+  {
+   "text": "kab hai dinner?",
+   "kind": "ask",
+   "subject": null
+  },
+  {
+   "text": "",
+   "kind": "hello",
+   "subject": null
+  }
+ ],
+ "lines": [
+  [
+   "Ann Mehta",
+   false,
+   "Hey! Mum wants everyone over for dinner"
+  ],
+  [
+   "Ann Mehta",
+   false,
+   "Actually she moved it to Saturday at 8pm instead"
+  ],
+  [
+   "Ann Mehta",
+   false,
+   "Neha is bringing the cake"
+  ],
+  [
+   "Ravi Shah",
+   false,
+   "Match is at the oval, 9am Sunday"
+  ],
+  [
+   "Me",
+   true,
+   "I'll get the drinks"
+  ],
+  [
+   "Ravi Shah",
+   false,
+   "Pay me 900 for the gift by Thursday"
+  ]
+ ],
+ "finds": [
+  {
+   "question": "when is dinner?",
+   "ids": [
+    "m0"
+   ]
+  },
+  {
+   "question": "who is bringing the cake",
+   "ids": [
+    "m2"
+   ]
+  },
+  {
+   "question": "where is the match",
+   "ids": [
+    "m3"
+   ]
+  },
+  {
+   "question": "how much for the gift",
+   "ids": [
+    "m5"
+   ]
+  },
+  {
+   "question": "what about the drinks",
+   "ids": [
+    "m4"
+   ]
+  },
+  {
+   "question": "anything about holidays",
+   "ids": []
+  }
+ ]
+}

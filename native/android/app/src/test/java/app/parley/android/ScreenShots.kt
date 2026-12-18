@@ -2231,6 +2231,48 @@ class ScreenShots {
     }
 
     @Test
+    fun parleyAi() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ann = friend("Ann Mehta")
+        val chat = runBlocking { ann.openDirect(me) }
+        ann.sendText(chat, "hi", null)
+        waitFor("hi") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 10).any { !it.waiting } }
+        runBlocking { repo.read(chat) }
+        val sent = listOf("Hey! Mum wants everyone over for dinner", "Friday at 7 at her place", "Actually she moved it to Saturday at 8pm instead", "Neha is bringing the cake", "Gift is 900 each, send it to me by Thursday", "Can you pick up Dadi on the way?")
+        for (line in sent) ann.sendText(chat, line, null)
+        waitFor("six unread") { runBlocking { repo.refresh() }; (repo.engine.chats().firstOrNull { it.id == chat }?.unread ?: 0) >= 6 && repo.engine.messages(chat, null, 20).none { it.waiting } }
+        app.parley.android.ai.AiChatStore.clear()
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        shot("250-chats-with-ai")
+        compose.onNodeWithText("Parley AI").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("251-ai-welcome")
+        fun ask(words: String) {
+            compose.onNodeWithContentDescription("Ask about your chats").performTextInput(words)
+            compose.onNodeWithContentDescription("Send").performClick()
+            compose.mainClock.advanceTimeBy(1500)
+            compose.waitForIdle()
+        }
+        ask("hi")
+        org.junit.Assert.assertTrue(compose.onAllNodesWithText("Hi! Ask me about your chats, like when dinner is, or tap the star to catch up on a chat or a person.", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        ask("write me a python script")
+        org.junit.Assert.assertTrue(compose.onAllNodesWithText("That's a bit much for me. I keep to your chats: catching you up and finding what was said.", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        ask("when is dinner?")
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Mum wants everyone over for dinner on Saturday at 8pm", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        shot("252-ai-asked")
+        ask("catch me up on Ann")
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Waiting on you").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("253-ai-catch-up")
+        compose.onNodeWithContentDescription("Catch me up").performClick()
+        compose.mainClock.advanceTimeBy(1000)
+        shot("254-ai-pick")
+    }
+
+    @Test
     fun chipsInMessages() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }

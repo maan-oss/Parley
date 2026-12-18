@@ -100,6 +100,7 @@ private fun SignedIn() {
         when (route) {
             Route.Main -> MainScreen(nav)
             is Route.Thread -> ThreadScreen(nav, route.chatId)
+            Route.ParleyAi -> app.parley.android.ai.AiChatScreen(nav)
             is Route.Starred -> app.parley.android.ui.thread.StarredScreen(nav, route.chatId)
             Route.LockedChats -> app.parley.android.ui.chats.LockedChatsScreen(nav)
             is Route.NewEvent -> app.parley.android.ui.thread.EventComposer(nav, route.chatId, route.title, route.at)

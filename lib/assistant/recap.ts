@@ -25,7 +25,7 @@ export const MAX_LINES = 400;
 
 // The words below are English plus Hindi, Gujarati and Hinglish (Hindi typed in Latin letters), the languages Parley's first
 // expert packs cover. JavaScript's \b only knows Latin letters, so the Indic words are matched without it.
-const CHANGE = /\b(instead|moved|move it|changed?|resched\w*|postpon\w*|push(ed)? (it|back)|actually|now at|not anymore|no longer|cancel+(ed)?|called off|updated?|ki jagah|ke badle|badal\w*|shift kar\w*|aage kar\w*|cancel kar\w*|ab nahi|nahi hoga)\b|की जगह|के बजाय|इसके बजाय|बदल|शिफ्ट|कैंसल|रद्द|अब नहीं|ને બદલે|બદલે|બદલ|શિફ્ટ|કેન્સલ|રદ|હવે નહીં/i;
+const CHANGE = /\b(instead|moved|moving|move it|changed?|resched\w*|postpon\w*|push(ed)? (it|back)|actually|now at|not anymore|no longer|cancel+(ed)?|called off|updated?|ki jagah|ke badle|badal\w*|shift kar\w*|aage kar\w*|cancel kar\w*|ab nahi|nahi hoga)\b|की जगह|के बजाय|इसके बजाय|बदल|शिफ्ट|कैंसल|रद्द|अब नहीं|ને બદલે|બદલે|બદલ|શિફ્ટ|કેન્સલ|રદ|હવે નહીં/i;
 const PLAN = /\b(tomorrow|today|tonight|mon(day)?|tue(s(day)?)?|wed(nesday)?|thu(rs(day)?)?|fri(day)?|sat(urday)?|sun(day)?|week(end)?|meet(ing)?|call|dinner|lunch|party|flight|train|pick ?up|deadline|due|by \d|at \d|pay|paid|owe|send|bring\w*|brought|book(ed)?|ticket|address|price|cost|confirm(ed)?|decid\w*|agreed?|plan|let'?s|urgent|asap|important|remember|don'?t forget|kal|aaj|parso|baje|milte|milna|chalo|pakka|zaroor|jaldi|bhej\w*|le aana|paise|rupaye)\b|कल|आज|परसों|बजे|मीटिंग|मिलते|मिलना|चलो|पक्का|ज़रूर|जरूर|जल्दी|भेज|ले आना|पैसे|रुपये|डिनर|पार्टी|આવતીકાલે|કાલે|આજે|વાગ્યે|મીટિંગ|મળીએ|મળવાનું|ચાલો|પાક્કું|જલ્દી|મોકલ|લઈ આવ|પૈસા|રૂપિયા|ડિનર|પાર્ટી/i;
 const NUMBER = /[\d०-९૦-૯]/;
 // When something happens: a day or a time. Two lines that both say when, close together, are about the same plan, so a change
@@ -103,7 +103,7 @@ export function pickLines(lines: ChatLine[], meName: string, budget = MODEL_BUDG
 
 // Questions other people asked you after your last message: what's waiting on you. Worked out from the chat, never by the
 // model, so it is always right about who asked what.
-export function openAsks(lines: ChatLine[], max = 3): Point[] {
+export function openAsks(lines: ChatLine[], max = 3, meName = ""): Point[] {
   let lastMine = -1;
   lines.forEach((l, i) => {
     if (l.mine) lastMine = i;
@@ -112,9 +112,22 @@ export function openAsks(lines: ChatLine[], max = 3): Point[] {
   for (let i = lines.length - 1; i > lastMine && asks.length < max; i--) {
     const l = lines[i];
     if (l.mine || !isQuestion(l.text) || aimsAtAi(l.text) || FILLER.test(l.text)) continue;
+    if (!toYou(l.text, meName) && answered(lines, i)) continue;
     asks.unshift({ text: `${l.who}: ${clip(l.text, 140)}`, refs: [l.id] });
   }
   return asks;
+}
+
+// A question asked to the reader: it names them or says "you". Anything else is asked of the group, and isn't waiting on the
+// reader once someone else has answered it ("Who's got the scorebook?" "Sam has it").
+const YOU = /\b(you|your|yours|u|ur|aap|aapka|aapki|tum|tumhara|tumhari|tu|tera|teri)\b|आप|तुम|तेरा|तेरी|તમે|તું|તમારું|તારું/i;
+function toYou(text: string, meName: string): boolean {
+  const first = meName.trim().split(/\s+/)[0]?.toLowerCase() ?? "";
+  return YOU.test(text) || (first.length > 1 && ` ${text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")} `.includes(` ${first} `));
+}
+function answered(lines: ChatLine[], i: number): boolean {
+  const asker = lines[i].who;
+  return lines.slice(i + 1, i + 3).some((l) => !l.mine && l.who !== asker && (!isQuestion(l.text) || /^(yes|yeah|yep|no|nope|haan|nahi)\b|[.!]\s/i.test(l.text.trim())));
 }
 
 function clip(text: string, max: number): string {
@@ -126,7 +139,7 @@ function clip(text: string, max: number): string {
 // works on any phone; the model's recap replaces it when there is one.
 export function quickRecap(lines: ChatLine[], meName: string, max = 4): Recap {
   const usable = lines.filter((l) => l.text.trim());
-  const asks = openAsks(usable);
+  const asks = openAsks(usable, 3, meName);
   const asked = new Set(asks.flatMap((a) => a.refs));
   const ranked = usable
     .map((l, i) => ({ l, i, s: salience(l, i, usable.length, meName) }))
@@ -215,9 +228,12 @@ function overlap(a: string, b: string): number {
   const set = new Set(words(a));
   return words(b).filter((w, i, all) => set.has(w) && all.indexOf(w) === i).length;
 }
+// By the words of the message, not the sender's name: a point that names Ann shares that word with every line Ann sent.
+// The second-best line comes along only when it matches as well as the best.
 function bestLines(text: string, lines: ChatLine[]): string[] {
-  const scored = lines.map((l) => ({ id: l.id, n: overlap(`${l.who} ${l.text}`, text) })).filter((s) => s.n >= 2);
-  return scored.sort((a, b) => b.n - a.n).slice(0, 2).map((s) => s.id);
+  const scored = lines.map((l) => ({ id: l.id, n: overlap(l.text, text) })).filter((s) => s.n >= 2);
+  const top = scored.sort((a, b) => b.n - a.n).slice(0, 2);
+  return top.filter((s) => s.n === top[0].n).map((s) => s.id);
 }
 
 // The numbers and names in a point that the messages it cites never mention: what a small model is most likely to make up.
@@ -247,10 +263,12 @@ export function unsupported(point: Point, lines: ChatLine[], meName: string): st
 export function groundRecap(points: Point[], lines: ChatLine[], meName: string): Point[] {
   const ids = new Set(lines.map((l) => l.id));
   const aimed = new Set(lines.filter((l) => aimsAtAi(l.text)).map((l) => l.id));
+  // A question waiting on the reader is shown under its own heading (openAsks), so not again as a point.
+  const asked = new Set(openAsks(lines.filter((l) => l.text.trim()), 3, meName).flatMap((a) => a.refs));
   const kept: Point[] = [];
   for (const p of points) {
     const refs = p.refs.filter((r) => ids.has(r) && !aimed.has(r));
-    if (!refs.length) continue;
+    if (!refs.length || refs.every((r) => asked.has(r))) continue;
     if (aimsAtAi(p.text)) continue;
     const point = { text: p.text, refs };
     if (unsupported(point, lines, meName).length) continue;

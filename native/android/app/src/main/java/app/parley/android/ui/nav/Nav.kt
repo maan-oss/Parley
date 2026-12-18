@@ -56,6 +56,8 @@ sealed interface Route {
 
     data object Main : Route { override val key = "main" }
     data class Thread(val chatId: String) : Route { override val key = "thread:$chatId" }
+    // The Parley AI chat (ai/AiChatScreen.kt), as /chats/parley-ai on the website.
+    data object ParleyAi : Route { override val key = "parley-ai" }
     data object NewChat : Route { override val key = "newchat" }
     data class Person(val userId: String) : Route { override val key = "person:$userId" }
     data object Profile : Route { override val key = "profile" }

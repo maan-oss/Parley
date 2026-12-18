@@ -390,6 +390,8 @@ fun ChatsScreen(nav: Navigator) {
                 }
             }
             if (searching && chats.isNotEmpty() && view != "requests") item(key = "h-chats", contentType = "heading") { ResultsHeading(t("chats.title")) }
+            // Parley AI above the chats, as Meta AI sits in WhatsApp's list (assistant-row.tsx); found by its name in a search.
+            if (view == "chats" && activeFilter == "all" && (!searching || "parley ai".contains(q.trim().lowercase()) && q.isNotBlank())) item(key = "parley-ai", contentType = "ai") { app.parley.android.ai.AiRow(nav) }
             itemsIndexed(chats, key = { _, it -> it.id }, contentType = { _, _ -> "chat" }) { index, chat ->
                 // chat-list.tsx: the first time the list shows, its rows drop in one after another (rows-drop: from 14 above,
                 // 520 ms on the app's curve, 22 ms apart, the first screenful); after that a chat that moves slides to its

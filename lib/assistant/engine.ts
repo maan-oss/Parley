@@ -98,13 +98,11 @@ const CONTEXT = 4096;
 // The native engine keeps the model's weights out of the app's memory, so it can afford a longer chat.
 const NATIVE_CONTEXT = 8192;
 
+// One model: Qwen3.5 2B. The 0.8B model ("light") was dropped after a real run on Parley's catch-up cases: it copied the
+// messages back line by line instead of summing them up, which the quick recap without any model does better. A phone that
+// kept it has it deleted (dropOthers) the next time Parley AI looks.
 function storedChoice(): ModelId {
-  try {
-    const v = localStorage.getItem(CHOICE_KEY);
-    return v === "sharp" ? "sharp" : "light";
-  } catch {
-    return "light";
-  }
+  return "sharp";
 }
 
 function memory(): number | null {
@@ -112,7 +110,7 @@ function memory(): number | null {
   return typeof m === "number" && m > 0 ? m : null;
 }
 
-let state: EngineState = { phase: "unknown", choice: "light", progress: 0, total: 0, size: 0, problem: null, tight: false, packs: [], packJob: null, packProblem: null };
+let state: EngineState = { phase: "unknown", choice: "sharp", progress: 0, total: 0, size: 0, problem: null, tight: false, packs: [], packJob: null, packProblem: null };
 const listeners = new Set<() => void>();
 function set(next: Partial<EngineState>) {
   state = { ...state, ...next };
@@ -193,6 +191,7 @@ export function probe(): Promise<void> {
       const model = await kept(choice);
       const packs = model ? (await keptPacks(packsFor(choice))).map((p) => p.id) : [];
       set({ phase: model ? "present" : "absent", choice, size: model?.size ?? 0, tight: tightFor(choice), problem: null, packs });
+      void dropOthers();
     } catch {
       set({ phase: "absent", choice, tight: tightFor(choice) });
     }

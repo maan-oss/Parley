@@ -10,7 +10,7 @@
 import type { ChatLine, Point } from "./recap";
 
 // Words in front that say nothing: a greeting, a filler, a "so".
-const LEAD = /^\s*(hey+|hi+|hello|hiya|yo|ok(ay)?|so|actually|btw|by the way|also|guys|folks|everyone|all|arre|yaar|accha|acha|suno|oye)\b[\s!,.:;-]*/i;
+const LEAD = /^\s*(hey+|hi+|hello|hiya|yo|ok(ay)?|yep|yeah|yes|sure|so|actually|btw|by the way|also|guys|folks|everyone|all|arre|yaar|accha|acha|suno|oye)\b[\s!,.:;-]*/i;
 const TRAIL = /[\s,]*\b(instead|now|then|ok(ay)?|guys|yaar)\s*([.!]*)\s*$/i;
 // A change that points back at the plan it changes.
 const CHANGE_BACK = /\b(moved|move|changed?|resched\w*|postpon\w*|push(ed)?|shift(ed)?)\b.*\b(it|that|this|the plan)\b|\b(it|that|this|the plan)\b.*\b(moved|changed|postponed|pushed|shifted)\b/i;

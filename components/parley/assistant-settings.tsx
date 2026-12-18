@@ -5,12 +5,12 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Cpu, Languages, MessageCircle, Puzzle, Trash2, X } from "lucide-react";
-import { MODELS, cancelDownload, cancelPack, choose, download, downloadPack, remove, removePack, type ModelId } from "@/lib/assistant/engine";
+import { MODELS, cancelDownload, cancelPack, download, downloadPack, remove, removePack } from "@/lib/assistant/engine";
 import { packLabel, type Pack } from "@/lib/assistant/packs";
 import { packsFor } from "@/lib/assistant/pack-catalogue";
 import { inList } from "@/lib/assistant/conversation";
 import { inPhoneApp } from "@/lib/native/plugin";
-import { Button, ConfirmSheet, Group, IconButton, Row, Segmented, Spinner, Switch, useIsDesktop } from "./ui";
+import { Button, ConfirmSheet, Group, IconButton, Row, Spinner, Switch, useIsDesktop } from "./ui";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { useEngine } from "./catch-up";
@@ -36,11 +36,6 @@ export function AssistantSettings() {
         : kept
           ? t("assistant.modelKept", { size })
           : t("assistant.modelAbsent");
-  const options: { value: ModelId; label: string }[] = [
-    { value: "light", label: t("assistant.modelLight") },
-    { value: "sharp", label: t("assistant.modelSharp") },
-  ];
-  const choiceNote = engine.choice === "light" ? t("assistant.modelLightSub", { size: format.bytes(MODELS.light.bytes) }) : t("assistant.modelSharpSub", { size: format.bytes(MODELS.sharp.bytes), memory: MODELS.sharp.minMemory });
   const packs = engine.phase === "unsupported" ? [] : packsFor(engine.choice);
   const packProblem =
     engine.packProblem === "mismatch" ? t("assistant.packProblemMismatch") : engine.packProblem === "network" ? t("assistant.problemNetwork") : engine.packProblem === "space" ? t("assistant.problemSpace", { size }) : null;
@@ -48,7 +43,7 @@ export function AssistantSettings() {
 
   return (
     <>
-      <Group title={t("assistant.settingsTitle")} note={phone ? t("assistant.settingsNote") : t("assistant.settingsNoteDevice")}>
+      <Group title={t("assistant.settingsTitle")} note={`${phone ? t("assistant.settingsNote") : t("assistant.settingsNoteDevice")}${engine.tight && engine.phase === "absent" ? ` ${t("assistant.tightMemory")}` : ""}`}>
         <Row
           icon={Cpu}
           title={t("assistant.modelRow")}
@@ -110,11 +105,6 @@ export function AssistantSettings() {
               />
             );
           })}
-        </Group>
-      )}
-      {engine.phase !== "unsupported" && (
-        <Group title={t("assistant.modelChoice")} note={engine.tight ? `${choiceNote}. ${t("assistant.tightMemory")}` : choiceNote} plain>
-          <Segmented id="ai-model" label={t("assistant.modelChoice")} options={options} value={engine.choice} onChange={(v) => void choose(v)} />
         </Group>
       )}
       <ConfirmSheet
