@@ -137,7 +137,19 @@ impl Api {
         // it open, so a message sent after a quiet spell goes at once instead of opening a new connection first (three round
         // trips to the server, about half a second from Australia to Mumbai). Files go on a connection of their own, so a big
         // upload never holds a message up behind it. Small requests carry their own time limit (REQUEST_TIMEOUT).
-        Api { skew: std::sync::atomic::AtomicI64::new(0), base, http: build(), stream_http: build(), cookies }
+        // Files go over HTTP/1.1, so parts sent together each get a connection (HTTP/2 would put them all on one).
+        let files = reqwest::Client::builder()
+            .user_agent(USER_AGENT)
+            .default_headers(headers.clone())
+            .cookie_provider(cookies.clone())
+            .connect_timeout(Duration::from_secs(10))
+            .pool_idle_timeout(Duration::from_secs(90))
+            .tcp_keepalive(Duration::from_secs(30))
+            .http1_only()
+            .gzip(true)
+            .build()
+            .expect("an HTTP client");
+        Api { skew: std::sync::atomic::AtomicI64::new(0), base, http: build(), stream_http: files, cookies }
     }
 
     fn url(&self, path: &str) -> String {

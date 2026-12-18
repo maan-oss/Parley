@@ -650,9 +650,21 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     // ----- Pictures: opened by the engine, decoded once, kept in memory -----
 
-    private val pictures = object : LruCache<String, Bitmap>(48 * 1024 * 1024) {
+    // Sized to the phone: a sixteenth of its memory, between 48 and 160 MB (a bitmap's pixels live outside the app's Java
+    // heap). At a flat 48 MB only seven or eight photos fitted, so scrolling back through a chat of photos decoded them again.
+    private val pictures = object : LruCache<String, Bitmap>(pictureBudget()) {
         override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
     }
+    private fun pictureBudget(): Int {
+        val total = try {
+            val am = app.parley.android.ParleyApp.instance.getSystemService(android.app.ActivityManager::class.java)
+            android.app.ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.totalMem
+        } catch (e: Exception) { 0L }
+        return (total / 16).coerceIn(48L * 1024 * 1024, 160L * 1024 * 1024).toInt()
+    }
+    // Pictures being fetched and decoded, by address: a second ask for one already on its way (the same photo in a bubble and
+    // its reply quote, a face in two rows) waits for it instead of fetching and decoding it again.
+    private val picturesComing = java.util.concurrent.ConcurrentHashMap<String, kotlinx.coroutines.Deferred<Bitmap?>>()
     private val pictureLock = Mutex()
 
     fun cachedPicture(src: String): Bitmap? = pictures.get(src)
@@ -701,19 +713,52 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     /** Pictures kept at their full size, so no request for a bigger one need decode them again. */
     private val wholePictures = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
-    suspend fun picture(src: String, maxSide: Int = 1600): Bitmap? = withContext(Dispatchers.IO) {
+    suspend fun picture(src: String, maxSide: Int = 1600): Bitmap? {
         // One kept for a small place (an avatar, a tile) isn't stretched over a big one: that size is decoded again.
-        pictures.get(src)?.let { if (maxOf(it.width, it.height) >= maxSide || src in wholePictures) return@withContext it }
-        val bytes = try { engine.media(src) } catch (e: Exception) { return@withContext null }
+        pictures.get(src)?.let { if (maxOf(it.width, it.height) >= maxSide || src in wholePictures) return it }
+        val key = "$src|$maxSide"
+        val coming = picturesComing[key] ?: scope.async(Dispatchers.IO, start = kotlinx.coroutines.CoroutineStart.LAZY) { loadPicture(src, maxSide) }.let { mine ->
+            picturesComing.putIfAbsent(key, mine) ?: mine.also { it.invokeOnCompletion { picturesComing.remove(key, mine) } }
+        }
+        return try { coming.await() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null }
+    }
+
+    private suspend fun loadPicture(src: String, maxSide: Int): Bitmap? {
+        pictures.get(src)?.let { if (maxOf(it.width, it.height) >= maxSide || src in wholePictures) return it }
+        val bytes = try { engine.media(src) } catch (e: Exception) { return null }
         Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
+        val bmp = decodeAt(bytes, maxSide, src) ?: return null
+        pictureLock.withLock { val kept = pictures.get(src); if (kept == null || maxOf(kept.width, kept.height) < maxOf(bmp.width, bmp.height)) pictures.put(src, bmp) }
+        return bmp
+    }
+
+    /** Decoded straight to the size it is shown at (not the next power of two above it), so it takes no more memory than it needs. */
+    private fun decodeAt(bytes: ByteArray, maxSide: Int, src: String): Bitmap? {
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            try {
+                var whole = false
+                val bmp = android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes))) { d, info, _ ->
+                    val w = info.size.width
+                    val h = info.size.height
+                    val scale = minOf(1f, maxSide.toFloat() / maxOf(w, h, 1))
+                    whole = scale >= 1f
+                    if (!whole) d.setTargetSize(maxOf(1, (w * scale).toInt()), maxOf(1, (h * scale).toInt()))
+                    // Drawn into other pictures (wallpapers, stickers in the photo editor), so kept in ordinary memory.
+                    d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+                }
+                if (whole) wholePictures += src
+                return bmp
+            } catch (e: Exception) {
+                // An image ImageDecoder won't take: the older decoder below tries it.
+            }
+        }
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         var sample = 1
         while (bounds.outWidth / (sample * 2) >= maxSide || bounds.outHeight / (sample * 2) >= maxSide) sample *= 2
-        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@withContext null
+        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
         if (sample == 1) wholePictures += src
-        pictureLock.withLock { val kept = pictures.get(src); if (kept == null || maxOf(kept.width, kept.height) < maxOf(bmp.width, bmp.height)) pictures.put(src, bmp) }
-        bmp
+        return bmp
     }
 }
 

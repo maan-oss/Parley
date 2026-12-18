@@ -34,6 +34,21 @@ function room(el: HTMLElement, dx: number): boolean {
 
 let installed = false;
 
+// The row found for the last wheel turn, kept for a moment: a turn of the wheel sends many events at the same spot, and
+// finding the row reads the page's layout (each box's widths, its style), which, done for every event while a chat
+// scrolls, made the page work out its layout again and again.
+let lastWheel: { target: EventTarget | null; row: HTMLElement | null; at: number } | null = null;
+function wheelRow(target: EventTarget | null): HTMLElement | null {
+  const now = performance.now();
+  if (lastWheel && lastWheel.target === target && now - lastWheel.at < 250) {
+    lastWheel.at = now;
+    return lastWheel.row;
+  }
+  const row = rowAt(target);
+  lastWheel = { target, row, at: now };
+  return row;
+}
+
 // Called once by the app.
 export function installSideScroll(): void {
   if (installed || typeof document === "undefined") return;
@@ -44,7 +59,7 @@ export function installSideScroll(): void {
     (e) => {
       // A trackpad's sideways swipe, and a pinch, are left alone; only a wheel's turn up or down is turned sideways.
       if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const el = rowAt(e.target);
+      const el = wheelRow(e.target);
       if (!el) return;
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientWidth : 1;
       const rtl = getComputedStyle(el).direction === "rtl";
@@ -58,22 +73,31 @@ export function installSideScroll(): void {
   );
 
   let drag: { el: HTMLElement; id: number; x: number; left: number; moved: boolean; snap: string } | null = null;
+  // A press, until it moves far enough to be a drag: which row it is on is only worked out then. Working it out at every
+  // press read the layout of everything under the pointer, so every click paid for it before the page could answer it.
+  let pressed: { target: Element; id: number; x: number } | null = null;
   let swallow = false;
   document.addEventListener(
     "pointerdown",
     (e) => {
+      pressed = null;
       if (e.pointerType !== "mouse" || e.button !== 0) return;
       const t = e.target as Element | null;
-      if (t?.closest("input, textarea, select, [contenteditable=true], [role=slider], [draggable=true], [data-no-side-scroll]")) return;
-      const el = rowAt(t);
-      if (!el) return;
-      drag = { el, id: e.pointerId, x: e.clientX, left: el.scrollLeft, moved: false, snap: el.style.scrollSnapType };
+      if (!t || t.closest("input, textarea, select, [contenteditable=true], [role=slider], [draggable=true], [data-no-side-scroll]")) return;
+      pressed = { target: t, id: e.pointerId, x: e.clientX };
     },
     true,
   );
   document.addEventListener(
     "pointermove",
     (e) => {
+      if (!drag && pressed && e.pointerId === pressed.id && Math.abs(e.clientX - pressed.x) >= 6) {
+        const el = rowAt(pressed.target);
+        const x = pressed.x;
+        pressed = null;
+        // The row's place as it was at the press: the drag starts from there, so it doesn't jump by the first few pixels.
+        if (el) drag = { el, id: e.pointerId, x, left: el.scrollLeft, moved: false, snap: el.style.scrollSnapType };
+      }
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x;
       if (!drag.moved) {
@@ -89,6 +113,7 @@ export function installSideScroll(): void {
     true,
   );
   const end = (e: PointerEvent) => {
+    if (pressed?.id === e.pointerId) pressed = null;
     if (!drag || e.pointerId !== drag.id) return;
     const was = drag;
     drag = null;

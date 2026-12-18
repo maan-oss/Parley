@@ -22,6 +22,8 @@ const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "live", "notice"
 const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote"];
 /// The server refused a message because its keys must reach more devices: sealed again, fresh, and sent again.
 const RESEAL: &[&str] = &["e2e.groupDevices", "e2e.groupRotate", "e2e.directDevices"];
+/// How many parts of a large file go up at once (upload_parted).
+const PARTS_AT_ONCE: usize = 3;
 
 #[derive(Default)]
 struct Copy {
@@ -4112,23 +4114,40 @@ impl Inner {
         let missing: Vec<usize> = (0..big.parts).filter(|i| !have.contains(&(*i as u64))).collect();
         let mut sent: u64 = (0..big.parts).filter(|i| have.contains(&(*i as u64))).map(|i| big.plain_len(i) as u64).sum();
         progress(sent);
-        let mut file = std::fs::File::open(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'))).map_err(|_| "media.lost".to_string())?;
-        for (k, idx) in missing.iter().enumerate() {
-            let mut plain = vec![0u8; big.plain_len(*idx)];
-            file.seek(SeekFrom::Start((*idx * crate::media::PART_BYTES) as u64)).map_err(|_| "media.lost".to_string())?;
-            file.read_exact(&mut plain).map_err(|_| "media.lost".to_string())?;
-            let sealed = big.seal(*idx, &plain).ok_or("media.seal")?;
-            let last = k + 1 == missing.len();
-            let path = format!("/media/{id}/parts/{idx}{}", if last { "?finish=1" } else { "" });
-            let res = self.api.put_bytes(&path, sealed).await.map_err(net_code)?;
+        // Up to PARTS_AT_ONCE parts go up together, each on a connection of its own: one connection to a server far away
+        // (Australia to Mumbai) carries only so much at a time, and parts sent one after another also waited a round trip
+        // each between them. The server takes parts in any order, and whichever part completes the file finishes it.
+        let plain_path = format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'));
+        if std::fs::metadata(&plain_path).is_err() {
+            return Err("media.lost".into());
+        }
+        let big = &big;
+        let plain_path = &plain_path;
+        let id_ref = id;
+        let uploads = futures_util::stream::iter(missing.iter().copied().map(|idx| async move {
+            let mut plain = vec![0u8; big.plain_len(idx)];
+            {
+                let mut file = std::fs::File::open(plain_path).map_err(|_| "media.lost".to_string())?;
+                file.seek(SeekFrom::Start((idx * crate::media::PART_BYTES) as u64)).map_err(|_| "media.lost".to_string())?;
+                file.read_exact(&mut plain).map_err(|_| "media.lost".to_string())?;
+            }
+            let sealed = big.seal(idx, &plain).ok_or("media.seal")?;
+            let res = self.api.put_bytes(&format!("/media/{id_ref}/parts/{idx}?finish=1"), sealed).await.map_err(net_code)?;
             if let Some(code) = failure_code(&res) {
                 return Err(code);
             }
-            sent += plain.len() as u64;
+            Ok::<(usize, bool), String>((plain.len(), b(&res, "complete")))
+        }));
+        let mut uploads = futures_util::StreamExt::buffer_unordered(uploads, PARTS_AT_ONCE);
+        let mut complete = false;
+        while let Some(done) = futures_util::StreamExt::next(&mut uploads).await {
+            let (len, finished) = done?;
+            sent += len as u64;
             progress(sent);
-            if b(&res, "complete") {
-                return Ok(());
-            }
+            complete |= finished;
+        }
+        if complete {
+            return Ok(());
         }
         let res = self.api.send_json(reqwest::Method::POST, &format!("/media/{id}/parts"), &start(true)).await.map_err(net_code)?;
         if b(&res, "complete") { Ok(()) } else { Err(failure_code(&res).unwrap_or_else(|| "media.uploadFailed".into())) }

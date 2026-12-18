@@ -1,7 +1,7 @@
 "use client";
 
 import { withCards } from "@/lib/contact-cards";
-import { createContext, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
 import { setPageTextScale, setPageTheme } from "@/lib/theme";
@@ -1936,11 +1936,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           : made;
       noteOp(op);
       if (op.type === "insert") {
-        // A message starts on its way first, and is drawn as a transition: drawing it takes the page a few tens of
-        // milliseconds (more on a slow phone), done in short slices, so sealing it and sending it go on between them
-        // rather than waiting for the whole drawing. It still shows within a frame or two.
+        // A message starts on its way first: its sealing begins (asking for the store's lock and reading the session)
+        // before the page draws it, so the store's reads go on while the bubble is drawn instead of after. The drawing
+        // still happens at once, in this same turn. (Drawn as a transition instead, it was put off again and again by
+        // everything else going on at the moment of sending: up to two seconds late on a slow phone.)
         persist(op);
-        startTransition(() => dispatch(op));
+        dispatch(op);
         return;
       }
       if (OPTIMISTIC.has(op.type)) dispatch(op);
