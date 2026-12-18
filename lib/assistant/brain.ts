@@ -33,7 +33,7 @@ export function history(turns: { role: "user" | "assistant"; text?: string; subj
   });
 }
 
-export function catchUp(subject: string, lines: ChatLine[], unread: boolean): string {
+export function catchUp(subject: string, lines: ChatLine[], unread: boolean, asksShown = false): string {
   if (!lines.length) return `Catch me up on ${subject}. There are no messages there yet.`;
   const mine = lines.every((l) => l.mine);
   const head = mine
@@ -46,7 +46,8 @@ export function catchUp(subject: string, lines: ChatLine[], unread: boolean): st
     `<<<\n${numbered(lines)}\n>>>\n` +
     "Write 1 to 4 short lines, one for each thing that matters: plans (only the newest version of a plan), times, places, money, and what people want from me. " +
     "End each line with the numbers of the messages it comes from, like [3] or [2][5]. Skip greetings and small talk. " +
-    "If nothing in them matters, say so in one short sentence."
+    (asksShown ? "Leave out what people asked me to do or answer: that is shown on its own. " : "") +
+    "Never mention message numbers in words. If nothing in them matters, say so in one short sentence."
   );
 }
 
@@ -58,12 +59,15 @@ export function question(words: string, lines: ChatLine[], outside = false): str
   return (
     `My question: ${words.trim()}\n\nMessages from my chats that may answer it:\n<<<\n${numbered(lines)}\n>>>\n` +
     "Answer my question in one or two short sentences, using the newest version of any plan. End each sentence with the numbers of the messages it uses, like [2]. " +
-    "If they don't answer it, say you couldn't find that in my chats."
+    "Never mention message numbers in words. If they don't answer it, say you couldn't find that in my chats."
   );
 }
 
 const CITE = /\s*\[(\d+(?:\s*[,–-]\s*\d+)*)\](?:\s*\[(\d+(?:\s*[,–-]\s*\d+)*)\])*/g;
 const LEAD = /^\s*([-*•‣]|\d+[.)])\s+/;
+// What's left of "see message [4] and [6]." once the numbers go: the whole sentence goes.
+const POINTER = /[^.!?\n]*\b(?:in|see|from|check|at)\s+(?:the\s+)?messages?(?:\s*(?:and|,|&))*\s*(?:[.!?]|$)/gi;
+const unpoint = (line: string) => line.replace(POINTER, "").trim();
 
 // The answer as it is shown: citations, list marks, code, the model's thinking and markdown headings taken out.
 export function shown(answer: string): string {
@@ -71,7 +75,7 @@ export function shown(answer: string): string {
     .replace(/<think>[\s\S]*?(<\/think>|$)/g, "")
     .replace(/```[\s\S]*?(```|$)/g, "")
     .split("\n")
-    .map((l) => l.replace(LEAD, "").replace(/^#+\s*/, "").replace(CITE, "").trimEnd())
+    .map((l) => unpoint(l.replace(LEAD, "").replace(/^#+\s*/, "").replace(CITE, "")))
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -100,25 +104,29 @@ export function lines(answer: string, given: ChatLine[], meName: string): Point[
         }
       }
     }
-    const body = raw.replace(LEAD, "").replace(/^#+\s*/, "").replace(CITE, "").replace(/\*\*/g, "").trim();
+    const body = unpoint(raw.replace(LEAD, "").replace(/^#+\s*/, "").replace(CITE, "").replace(/\*\*/g, ""));
     if (body.length < 2) continue;
-    if (!refs.length) {
+    // A line the model didn't number opens the message it shares most words with, and is checked against all of them.
+    const cited = refs.length > 0;
+    if (!cited) {
       const b = best(body, given);
       if (b) refs.push(b);
     }
     const point = { text: body, refs };
-    if (refs.length && unsupported(point, given, meName).length) continue;
+    if (unsupported(cited ? point : { ...point, refs: [] }, given, meName).length) continue;
     out.push(point);
   }
   return out;
 }
 
-// The messages as the model reads them: "send it to me" from Ann reads as "send it to Ann", so it never takes Ann's "me" for the
-// reader.
-export function forModel(given: ChatLine[]): ChatLine[] {
+// The messages as the model reads them: Ann's "send it to me" reads as "send it to Ann", and in a one-to-one chat her "can you
+// pick up Dadi" reads as "can you (Ben) pick up Dadi", so the model never mixes up who is to do what.
+export function forModel(given: ChatLine[], meFirst = "", direct = false): ChatLine[] {
   return given.map((l) => {
     if (l.mine) return l;
     const first = l.who.split(/\s+/)[0];
-    return { ...l, text: l.text.replace(/\bme\b/g, first).replace(/\bmy\b/g, `${first}'s`) };
+    let text = l.text.replace(/\bme\b/g, first).replace(/\bmy\b/g, `${first}'s`);
+    if (direct && meFirst) text = text.replace(/\b([Yy]ou)\b/g, `$1 (${meFirst})`);
+    return { ...l, text };
   });
 }

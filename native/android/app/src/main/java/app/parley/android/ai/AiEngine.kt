@@ -180,7 +180,7 @@ object AiEngine {
         val m = state.value.choice
         if (handle != 0L && loadedFile == m.file) return
         release()
-        if (backends < 0) backends = ParleyAiNative.loadBackends(app.applicationInfo.nativeLibraryDir.toByteArray())
+        if (backends < 0) backends = ParleyAiNative.loadBackends((app.applicationInfo.nativeLibraryDir ?: "").toByteArray())
         if (backends <= 0) throw IOException("no backend")
         _state.value = _state.value.copy(phase = Phase.Loading)
         try {

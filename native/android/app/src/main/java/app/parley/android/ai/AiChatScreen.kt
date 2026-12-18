@@ -167,7 +167,8 @@ fun AiChatScreen(nav: Navigator) {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 AiChatStore.update(turn.id) { it.copy(stopped = true) }
                 throw e
-            } catch (_: Throwable) {
+            } catch (e: Throwable) {
+                android.util.Log.w("ParleyAI", "reply failed", e)
                 AiChatStore.update(turn.id) { t -> if (t.text.isEmpty()) t.copy(text = t("assistant.chatFailed")) else t }
             } finally {
                 busy = null
@@ -401,10 +402,9 @@ private fun Answer(turn: AiChatStore.Turn, live: Boolean, face: FaceMood, ctx: C
     val shownText = turn.text.take(typed)
     val typing = live || typed < turn.text.length
     val lines = shownText.split('\n').filter { it.isNotBlank() }
-    Row(Modifier.fillMaxWidth().padding(end = 36.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        AssistantFace(34.dp, face)
+    Row(Modifier.fillMaxWidth().padding(end = 36.dp), verticalAlignment = Alignment.Bottom) {
         Column(
-            Modifier.clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 6.dp)).background(c.bubbleIn)
+            Modifier.clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(c.bubbleIn)
                 .pointerInput(turn.id) { detectTapGestures(onLongPress = { copy(ctx, turn) }) }
                 .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 420f))
                 .padding(horizontal = if (waiting) 16.dp else 12.dp, vertical = if (waiting) 14.dp else 8.dp),
@@ -513,10 +513,16 @@ object AiWork {
 
     // The messages as the model reads them: "send it to me" from Ann reads as "send it to Ann", so it never takes Ann's "me"
     // for the reader.
-    private fun forModel(lines: List<Recap.Line>): List<Recap.Line> = lines.map { l ->
+    /**
+     * The messages as the model reads them: Ann's "send it to me" reads as "send it to Ann", and in a one-to-one chat her "can
+     * you pick up Dadi" reads as "can you (Ben) pick up Dadi", so the model never mixes up who is to do what.
+     */
+    private fun forModel(lines: List<Recap.Line>, meFirst: String = "", direct: Boolean = false): List<Recap.Line> = lines.map { l ->
         if (l.mine) l else {
             val first = l.who.substringBefore(' ')
-            l.copy(text = l.text.replace(Regex("\\bme\\b"), first).replace(Regex("\\bmy\\b"), "$first's"))
+            var text = l.text.replace(Regex("\\bme\\b"), first).replace(Regex("\\bmy\\b"), "$first's")
+            if (direct && meFirst.isNotBlank()) text = text.replace(Regex("\\b([Yy]ou)\\b(?!r)"), "$1 ($meFirst)")
+            l.copy(text = text)
         }
     }
 
@@ -540,7 +546,7 @@ object AiWork {
                             val unread = Recap.unread(lines, from).let { if (from != null) it else emptyList() }
                             given = (if (unread.isNotEmpty()) unread else lines.takeLast(AiBrain.RECENT_LINES)).takeLast(AiBrain.CATCH_UP_LINES)
                             if (unread.isNotEmpty()) asks = Recap.tidy(Recap.quick(given, meName).asks, given, meName)
-                            AiBrain.catchUp(subject.name, forModel(given), unread.isNotEmpty())
+                            AiBrain.catchUp(subject.name, forModel(given, meFirst, chat?.kind == "direct"), unread.isNotEmpty(), asksShown = asks.isNotEmpty())
                         }
                         "person" -> {
                             val repo = ParleyApp.instance.repo

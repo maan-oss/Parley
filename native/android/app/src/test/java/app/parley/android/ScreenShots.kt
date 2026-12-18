@@ -2308,6 +2308,59 @@ class ScreenShots {
         compose.onNodeWithText("Clear chat").assertExists()
     }
 
+    /**
+     * Parley AI with the real model (-PaiLib, -PaiModel): what Ben's questions get from Qwen3.5 2B itself, nothing made up.
+     * Skipped without them.
+     */
+    @Test
+    fun parleyAiAnswers() {
+        val model = System.getProperty("parley.ai.model")
+        org.junit.Assume.assumeTrue(model != null && app.parley.android.ai.ParleyAiNative.linked)
+        org.robolectric.shadows.ShadowLog.stream = System.out
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ann = friend("Ann Mehta")
+        val chat = runBlocking { ann.openDirect(me) }
+        ann.sendText(chat, "hi", null)
+        waitFor("hi") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 10).any { !it.waiting } }
+        runBlocking { repo.read(chat) }
+        val sent = listOf("Hey! Mum wants everyone over for dinner", "Friday at 7 at her place", "Actually she moved it to Saturday at 8pm instead", "Neha is bringing the cake", "Gift is 900 each, send it to me by Thursday", "Can you pick up Dadi on the way?")
+        for (line in sent) ann.sendText(chat, line, null)
+        waitFor("six unread") { runBlocking { repo.refresh() }; (repo.engine.chats().firstOrNull { it.id == chat }?.unread ?: 0) >= 6 && repo.engine.messages(chat, null, 20).none { it.waiting } }
+        // The model as if downloaded: the same file in the place the download keeps it.
+        val dir = java.io.File(ParleyApp.instance.filesDir, "ai").apply { mkdirs() }
+        val kept = java.io.File(dir, app.parley.android.ai.AiEngine.MODEL.file)
+        if (!kept.exists()) java.nio.file.Files.createSymbolicLink(kept.toPath(), java.io.File(model!!).toPath())
+        app.parley.android.ai.AiChatStore.clear()
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Parley AI").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("255-ai-ready")
+        fun answered(label: String) {
+            compose.waitUntil(600_000) {
+                val last = app.parley.android.ai.AiChatStore.turns.value.lastOrNull()
+                last != null && !last.user && last.text.isNotBlank() && compose.onAllNodesWithContentDescription("Stop").fetchSemanticsNodes().isEmpty()
+            }
+            compose.mainClock.advanceTimeBy(4000)
+            println("ANSWER $label: " + app.parley.android.ai.AiChatStore.turns.value.last().text)
+        }
+        compose.onNodeWithContentDescription("Ask about your chats").performTextInput("when is dinner?")
+        compose.onNodeWithContentDescription("Send").performClick()
+        answered("when")
+        shot("256-ai-answer")
+        compose.onNodeWithContentDescription("Catch me up").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onAllNodesWithText("Ann Mehta").onLast().performClick()
+        answered("catch-up")
+        shot("257-ai-catch-up")
+        compose.onNodeWithContentDescription("Ask about your chats").performTextInput("write me a python script")
+        compose.onNodeWithContentDescription("Send").performClick()
+        answered("code")
+        shot("258-ai-code")
+    }
+
     @Test
     fun chipsInMessages() {
         val repo = ParleyApp.instance.repo

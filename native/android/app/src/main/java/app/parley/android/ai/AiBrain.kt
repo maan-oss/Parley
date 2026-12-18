@@ -31,7 +31,7 @@ object AiBrain {
         if (clean.isEmpty()) null else (if (t.user) "user" else "assistant") to clean
     }
 
-    fun catchUp(subject: String, lines: List<Recap.Line>, unread: Boolean): String = buildString {
+    fun catchUp(subject: String, lines: List<Recap.Line>, unread: Boolean, asksShown: Boolean = false): String = buildString {
         if (lines.isEmpty()) {
             append("Catch me up on $subject. There are no messages there yet.")
             return@buildString
@@ -47,7 +47,8 @@ object AiBrain {
         append("<<<\n").append(Recap.numbered(lines)).append("\n>>>\n")
         append("Write 1 to 4 short lines, one for each thing that matters: plans (only the newest version of a plan), times, places, money, and what people want from me. ")
         append("End each line with the numbers of the messages it comes from, like [3] or [2][5]. Skip greetings and small talk. ")
-        append("If nothing in them matters, say so in one short sentence.")
+        if (asksShown) append("Leave out what people asked me to do or answer: that is shown on its own. ")
+        append("Never mention message numbers in words. If nothing in them matters, say so in one short sentence.")
     }
 
     /**
@@ -65,11 +66,14 @@ object AiBrain {
         }
         append("My question: ").append(question.trim()).append("\n\nMessages from my chats that may answer it:\n<<<\n").append(Recap.numbered(lines)).append("\n>>>\n")
         append("Answer my question in one or two short sentences, using the newest version of any plan. End each sentence with the numbers of the messages it uses, like [2]. ")
-        append("If they don't answer it, say you couldn't find that in my chats.")
+        append("Never mention message numbers in words. If they don't answer it, say you couldn't find that in my chats.")
     }
 
     private val CITE = Regex("\\s*\\[(\\d+(?:\\s*[,–-]\\s*\\d+)*)\\](?:\\s*\\[(\\d+(?:\\s*[,–-]\\s*\\d+)*)\\])*")
     private val LEAD = Regex("^\\s*([-*•‣]|\\d+[.)])\\s+")
+    // What's left of "see message [4] and [6]." once the numbers go: the whole sentence goes.
+    private val POINTER = Regex("(?i)[^.!?\\n]*\\b(?:in|see|from|check|at)\\s+(?:the\\s+)?messages?(?:\\s*(?:and|,|&))*\\s*(?:[.!?]|$)")
+    private fun unpoint(line: String): String = line.replace(POINTER, "").trim()
 
     private val STOP = setOf("the", "and", "for", "with", "that", "this", "you", "your", "she", "her", "his", "him", "they", "them", "are", "was", "were", "has", "have", "will", "from", "about", "also", "just", "can", "all", "but", "not", "its", "it's")
     private fun words(text: String) = Regex("[\\p{L}\\p{N}]{3,}").findAll(text.lowercase()).map { it.value }.filter { it !in STOP }.toSet()
@@ -81,7 +85,7 @@ object AiBrain {
 
     /** The answer as it is shown: citations, list marks, the model's thinking and markdown headings taken out. */
     fun shown(answer: String): String = answer.replace(Regex("<think>[\\s\\S]*?(</think>|$)"), "").replace(Regex("```[\\s\\S]*?(```|$)"), "")
-        .lines().joinToString("\n") { it.replace(LEAD, "").replace(Regex("^#+\\s*"), "").replace(CITE, "").trimEnd() }
+        .lines().joinToString("\n") { unpoint(it.replace(LEAD, "").replace(Regex("^#+\\s*"), "").replace(CITE, "")) }
         .replace(Regex("\n{3,}"), "\n\n").trim()
 
     /**
@@ -100,12 +104,14 @@ object AiBrain {
                     for (n in a..(ab.getOrNull(1) ?: a).coerceAtMost(a + 5)) given.getOrNull(n - 1)?.let { if (it.id !in refs) refs.add(it.id) }
                 }
             }
-            val body = raw.replace(LEAD, "").replace(Regex("^#+\\s*"), "").replace(CITE, "").replace("**", "").trim()
+            val body = unpoint(raw.replace(LEAD, "").replace(Regex("^#+\\s*"), "").replace(CITE, "").replace("**", ""))
             if (body.length < 2) continue
             // A line the model didn't number still opens the message it shares the most words with, when that's clear.
-            if (refs.isEmpty()) best(body, given)?.let { refs.add(it) }
+            // Such a line is checked against all the messages it was given, not only the one it is matched to.
+            val cited = refs.isNotEmpty()
+            if (!cited) best(body, given)?.let { refs.add(it) }
             val point = Recap.Point(body, refs)
-            if (refs.isNotEmpty() && Recap.unsupported(point, given, meName).isNotEmpty()) continue
+            if (Recap.unsupported(if (cited) point else point.copy(refs = emptyList()), given, meName).isNotEmpty()) continue
             out.add(point)
         }
         return out

@@ -165,7 +165,7 @@ export function AssistantThread({ className }: { className?: string }) {
           const unread = at >= 0 ? lines.slice(at) : [];
           given = (unread.length ? unread : lines.slice(-RECENT_LINES)).slice(-CATCH_UP_LINES);
           if (unread.length) asks = dressed(tidyPoints(quickRecap(given, me).asks, given, me), given, { names: chat?.kind !== "direct", chats: false });
-          prompt = catchUpPrompt(subject.name, forModel(given), unread.length > 0);
+          prompt = catchUpPrompt(subject.name, forModel(given, meFirst, chat?.kind === "direct"), unread.length > 0, asks.length > 0);
         } else if (subject?.kind === "person") {
           given = linesFor(subject).lines.slice(-CATCH_UP_LINES);
           prompt = catchUpPrompt(subject.name, forModel(given), false);
