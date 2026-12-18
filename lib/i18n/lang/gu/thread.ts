@@ -868,6 +868,7 @@ export const gu: Translation<typeof en> = {
   "earlier.note": "તમે અહીં સાઇન ઇન કર્યું તે પહેલાંના સંદેશા તમારા અન્ય ડિવાઇસ પર છે. તેમાંથી એક પર Parley ખોલો અને અહીં વાંચવા માટે શેર કરો પર ટૅપ કરો.",
   "earlier.asked": "વિનંતી કરી. તમારા બીજા ડિવાઇસ પર Parley ખોલો અને શેર કરો પર ટૅપ કરો.",
   "ai.hello": "નમસ્તે {name}",
+  "ai.summarize": "સારાંશ",
   "ai.catchUp": "મને અપડેટ આપો",
   "ai.catchMe": "{name} વિશે અપડેટ આપો",
   "ai.reading": "{name} વાંચી રહ્યું છે",

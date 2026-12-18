@@ -878,6 +878,7 @@ export const en = {
   // Parley AI's chat (ai-chat.tsx). "ask.*" are the things it offers to ask in an empty chat, by kind; "next.*" the chips
   // under an answer, and the words each one asks with.
   "ai.hello": "Hi {name}",
+  "ai.summarize": "Summarize",
   "ai.catchUp": "Catch me up",
   "ai.catchMe": "Catch me up on {name}",
   "ai.reading": "Reading {name}",

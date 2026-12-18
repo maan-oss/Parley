@@ -880,6 +880,7 @@ export const ca: Translation<typeof en> = {
   "earlier.note": "Els missatges d’abans que iniciessis la sessió aquí són als teus altres dispositius. Obre Parley en un d’ells i toca Compartir per llegir-los aquí.",
   "earlier.asked": "Demanat. Obre Parley a l’altre dispositiu i toca Compartir.",
   "ai.hello": "Hola, {name}",
+  "ai.summarize": "Resumeix",
   "ai.catchUp": "Posa'm al dia",
   "ai.catchMe": "Posa'm al dia de {name}",
   "ai.reading": "Llegint {name}",

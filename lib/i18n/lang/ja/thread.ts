@@ -868,6 +868,7 @@ export const ja: Translation<typeof en> = {
   "earlier.note": "ここでサインインする前のメッセージは、ほかのデバイスにあります。そのいずれかでParleyを開き、「共有」をタップすると、ここでも読めるようになります。",
   "earlier.asked": "リクエストしました。ほかのデバイスでParleyを開き、「共有」をタップしてください。",
   "ai.hello": "こんにちは、{name}さん",
+  "ai.summarize": "要約",
   "ai.catchUp": "要点を教えて",
   "ai.catchMe": "{name}の要点を教えて",
   "ai.reading": "{name}を読んでいます",

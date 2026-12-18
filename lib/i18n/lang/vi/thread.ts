@@ -868,6 +868,7 @@ export const vi: Translation<typeof en> = {
   "earlier.note": "Các tin nhắn từ trước khi bạn đăng nhập ở đây nằm trên những thiết bị khác của bạn. Hãy mở Parley trên một trong số đó và nhấn Chia sẻ để đọc chúng tại đây.",
   "earlier.asked": "Đã yêu cầu. Hãy mở Parley trên thiết bị khác của bạn và nhấn Chia sẻ.",
   "ai.hello": "Chào {name}",
+  "ai.summarize": "Tóm tắt",
   "ai.catchUp": "Tóm tắt cho mình",
   "ai.catchMe": "Tóm tắt {name} cho mình",
   "ai.reading": "Đang đọc {name}",

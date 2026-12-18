@@ -868,6 +868,7 @@ export const mr: Translation<typeof en> = {
   "earlier.note": "तुम्ही इथे साइन इन करण्यापूर्वीचे संदेश तुमच्या इतर डिव्हाइसवर आहेत. त्यापैकी एकावर Parley उघडा आणि इथे वाचण्यासाठी शेअर करा वर टॅप करा.",
   "earlier.asked": "विनंती केली. तुमच्या दुसऱ्या डिव्हाइसवर Parley उघडा आणि शेअर करा वर टॅप करा.",
   "ai.hello": "नमस्कार {name}",
+  "ai.summarize": "सारांश",
   "ai.catchUp": "मला अपडेट द्या",
   "ai.catchMe": "{name} चे अपडेट द्या",
   "ai.reading": "{name} वाचत आहे",

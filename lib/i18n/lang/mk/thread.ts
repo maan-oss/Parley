@@ -868,6 +868,7 @@ export const mk: Translation<typeof en> = {
   "earlier.note": "Пораките од пред да се најавите овде се на вашите други уреди. Отворете го Parley на еден од нив и допрете „Сподели“ за да ги читате овде.",
   "earlier.asked": "Побарано. Отворете го Parley на другиот уред и допрете „Сподели“.",
   "ai.hello": "Здраво, {name}",
+  "ai.summarize": "Сумирај",
   "ai.catchUp": "Кажи ми што е ново",
   "ai.catchMe": "Што е ново во {name}",
   "ai.reading": "Читам {name}",

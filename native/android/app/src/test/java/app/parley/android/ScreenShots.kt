@@ -2202,6 +2202,33 @@ class ScreenShots {
     }
 
     @Test
+    fun summary() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ann = friend("Ann Mehta")
+        val chat = runBlocking { ann.openDirect(me) }
+        ann.sendText(chat, "hi", null)
+        waitFor("hi") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 10).any { !it.waiting } }
+        runBlocking { repo.read(chat) }
+        val sent = listOf("Hey! Mum wants everyone over for dinner", "Friday at 7 at her place", "lol", "ok", "Actually she moved it to Saturday at 8pm instead", "Neha is bringing the cake", "haha", "Gift is 900 each, send it to me by Thursday", "Can you pick up Dadi on the way?")
+        for (line in sent) ann.sendText(chat, line, null)
+        waitFor("nine unread") { runBlocking { repo.refresh() }; (repo.engine.chats().firstOrNull { it.id == chat }?.unread ?: 0) >= 9 && repo.engine.messages(chat, null, 20).none { it.waiting } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.onNodeWithText("Ann Mehta").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("243-summarize-key")
+        compose.onNodeWithText("Summarize").performClick()
+        compose.mainClock.advanceTimeBy(2000)
+        shot("244-summary")
+        // In the chat behind and in the summary.
+        org.junit.Assert.assertEquals(2, compose.onAllNodesWithText("Actually she moved it to Saturday at 8pm instead", useUnmergedTree = true).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Waiting on you").assertExists()
+        org.junit.Assert.assertEquals(0, compose.onAllNodesWithText("Friday at 7 at her place", useUnmergedTree = true).fetchSemanticsNodes().size - 1)
+    }
+
+    @Test
     fun chipsInMessages() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }

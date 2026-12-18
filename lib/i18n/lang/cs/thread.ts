@@ -910,6 +910,7 @@ export const cs: Translation<typeof en> = {
   "earlier.note": "Zprávy z doby před přihlášením zde jsou na vašich dalších zařízeních. Otevřete Parley na jednom z nich a klepněte na Sdílet, abyste je mohli číst i tady.",
   "earlier.asked": "Požádáno. Otevřete Parley na svém druhém zařízení a klepněte na Sdílet.",
   "ai.hello": "Ahoj, {name}",
+  "ai.summarize": "Shrnout",
   "ai.catchUp": "Shrň mi to",
   "ai.catchMe": "Shrň mi {name}",
   "ai.reading": "Čtu {name}",

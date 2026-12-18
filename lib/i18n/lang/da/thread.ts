@@ -868,6 +868,7 @@ export const da: Translation<typeof en> = {
   "earlier.note": "Beskeder fra før du loggede ind her, ligger på dine andre enheder. Åbn Parley på en af dem, og tryk på Del for at læse dem her.",
   "earlier.asked": "Anmodet. Åbn Parley på din anden enhed, og tryk på Del.",
   "ai.hello": "Hej {name}",
+  "ai.summarize": "Opsummer",
   "ai.catchUp": "Opdater mig",
   "ai.catchMe": "Opdater mig om {name}",
   "ai.reading": "Læser {name}",

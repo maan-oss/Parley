@@ -868,6 +868,7 @@ export const nl: Translation<typeof en> = {
   "earlier.note": "Berichten van voordat je hier inlogde, staan op je andere apparaten. Open Parley op een daarvan en tik op Delen om ze hier te lezen.",
   "earlier.asked": "Gevraagd. Open Parley op je andere apparaat en tik op Delen.",
   "ai.hello": "Hoi {name}",
+  "ai.summarize": "Samenvatten",
   "ai.catchUp": "Praat me bij",
   "ai.catchMe": "Praat me bij over {name}",
   "ai.reading": "{name} lezen",

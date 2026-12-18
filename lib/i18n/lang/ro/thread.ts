@@ -898,6 +898,7 @@ export const ro: Translation<typeof en> = {
   "earlier.note": "Mesajele dinainte să te conectezi aici sunt pe celelalte dispozitive ale tale. Deschide Parley pe unul dintre ele și atinge „Partajați” ca să le citești aici.",
   "earlier.asked": "Solicitat. Deschide Parley pe celălalt dispozitiv și atinge „Partajați”.",
   "ai.hello": "Bună, {name}",
+  "ai.summarize": "Rezumă",
   "ai.catchUp": "Pune-mă la curent",
   "ai.catchMe": "Pune-mă la curent cu {name}",
   "ai.reading": "Citesc {name}",

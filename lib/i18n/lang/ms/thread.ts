@@ -868,6 +868,7 @@ export const ms: Translation<typeof en> = {
   "earlier.note": "Mesej sebelum anda log masuk di sini ada pada peranti anda yang lain. Buka Parley pada salah satu daripadanya dan ketik Kongsi untuk membacanya di sini.",
   "earlier.asked": "Telah diminta. Buka Parley pada peranti anda yang lain dan ketik Kongsi.",
   "ai.hello": "Hai {name}",
+  "ai.summarize": "Ringkas",
   "ai.catchUp": "Beri saya kemas kini",
   "ai.catchMe": "Kemas kini tentang {name}",
   "ai.reading": "Membaca {name}",

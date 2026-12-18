@@ -940,6 +940,7 @@ export const ga: Translation<typeof en> = {
   "earlier.note": "Tá na teachtaireachtaí ó sular shínigh tú isteach anseo ar do ghléasanna eile. Oscail Parley ar cheann acu agus tapáil Roinn chun iad a léamh anseo.",
   "earlier.asked": "Iarrtha. Oscail Parley ar do ghléas eile agus tapáil Roinn.",
   "ai.hello": "Dia duit, {name}",
+  "ai.summarize": "Achoimre",
   "ai.catchUp": "Cuir ar an eolas mé",
   "ai.catchMe": "Cuir ar an eolas mé faoi {name}",
   "ai.reading": "Ag léamh {name}",

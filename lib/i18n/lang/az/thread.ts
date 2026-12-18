@@ -868,6 +868,7 @@ export const az: Translation<typeof en> = {
   "earlier.note": "Burada daxil olmazdan əvvəlki mesajlar digər cihazlarınızdadır. Onlardan birində Parley-i açın və burada oxumaq üçün “Paylaşın” seçiminə toxunun.",
   "earlier.asked": "Soruşuldu. Digər cihazınızda Parley-i açın və “Paylaşın” seçiminə toxunun.",
   "ai.hello": "Salam, {name}",
+  "ai.summarize": "Xülasə",
   "ai.catchUp": "Məni məlumatlandır",
   "ai.catchMe": "{name} barədə məni məlumatlandır",
   "ai.reading": "{name} oxunur",

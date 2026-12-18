@@ -868,6 +868,7 @@ export const uz: Translation<typeof en> = {
   "earlier.note": "Bu yerga kirishingizdan oldingi xabarlar boshqa qurilmalaringizda. Ulardan birida Parley’ni oching va shu yerda o‘qish uchun Ulashish tugmasini bosing.",
   "earlier.asked": "So‘raldi. Boshqa qurilmangizda Parley’ni oching va Ulashish tugmasini bosing.",
   "ai.hello": "Salom, {name}",
+  "ai.summarize": "Qisqacha",
   "ai.catchUp": "Yangiliklarni ayt",
   "ai.catchMe": "{name} bo‘yicha yangiliklar",
   "ai.reading": "{name} o‘qilmoqda",

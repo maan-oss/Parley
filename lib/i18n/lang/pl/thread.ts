@@ -928,6 +928,7 @@ export const pl: Translation<typeof en> = {
   "earlier.note": "Wiadomości sprzed zalogowania się tutaj są na Twoich innych urządzeniach. Otwórz Parley na jednym z nich i stuknij Udostępnij, aby czytać je tutaj.",
   "earlier.asked": "Poproszono. Otwórz Parley na drugim urządzeniu i stuknij Udostępnij.",
   "ai.hello": "Cześć, {name}",
+  "ai.summarize": "Podsumuj",
   "ai.catchUp": "Co nowego?",
   "ai.catchMe": "Co nowego w {name}",
   "ai.reading": "Czytam {name}",

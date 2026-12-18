@@ -52,6 +52,8 @@ import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLi
 import { motionReduced, springCss } from "./spring-css";
 import { useSlidingPill } from "./sliding-pill";
 import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
+import { SummarySheet, SUMMARY_FROM } from "./summary";
+import { AssistantFace } from "./assistant-face";
 import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -309,6 +311,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     return list[Math.max(0, list.length - n)]?.id ?? null;
   });
   const [unreadAtOpen] = useState(() => openedUnread);
+  // Many unread: a summary of them is a tap away on the unread line (summary.tsx).
+  const [summaryOpen, setSummaryOpen] = useState(false);
   // A private chat opened from a group message ("Message privately") starts with that message quoted in the reply box.
   // The waiting message is read once, when this chat opens, and then cleared so it can't turn up again later.
   const [replyTo, setReplyTo] = useState<Message | null>(() => (chat ? peekPrivateReply({ id: chatId, kind: chat.kind }) : null));
@@ -1877,6 +1881,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                         <div data-unread-divider className="-mx-3 my-3 flex items-center gap-3 px-3 md:-mx-6 md:px-6" role="separator" aria-label={t("thread.unreadDivider", { count: unreadAtOpen })}>
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
                           <span className="metal rounded-full px-3.5 py-1 text-[12px] font-semibold">{t("thread.unreadDivider", { count: unreadAtOpen })}</span>
+                          {unreadAtOpen >= SUMMARY_FROM && (
+                            <button
+                              type="button"
+                              onClick={() => setSummaryOpen(true)}
+                              className="glass hit-area inline-flex items-center gap-1.5 rounded-full py-[3px] ps-[3px] pe-3 text-[12px] font-semibold transition-transform duration-fast active:scale-[0.96]"
+                            >
+                              <AssistantFace size={20} mood="idle" still />
+                              {t("thread.ai.summarize")}
+                            </button>
+                          )}
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
                         </div>
                       )}
@@ -2218,6 +2232,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         )}
       </AnimatePresence>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      {unreadAtOpen >= SUMMARY_FROM && <SummarySheet open={summaryOpen} onClose={() => setSummaryOpen(false)} count={unreadAtOpen} messages={messages} unreadFrom={unreadAnchor} onJump={(id) => jump(id)} />}
       {decisions.sheets}
       {requestActions.sheets}
       {mute.sheet}

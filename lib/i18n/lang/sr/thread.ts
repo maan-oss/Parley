@@ -898,6 +898,7 @@ export const sr: Translation<typeof en> = {
   "earlier.note": "Poruke od pre prijave ovde nalaze se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite „Podelite“ da biste ih čitali ovde.",
   "earlier.asked": "Zatraženo. Otvorite Parley na drugom uređaju i dodirnite „Podelite“.",
   "ai.hello": "Здраво, {name}",
+  "ai.summarize": "Сажми",
   "ai.catchUp": "Шта је ново?",
   "ai.catchMe": "Шта је ново у {name}",
   "ai.reading": "Читам {name}",

@@ -868,6 +868,7 @@ export const sw: Translation<typeof en> = {
   "earlier.note": "Ujumbe wa kabla hujaingia hapa uko kwenye vifaa vyako vingine. Fungua Parley kwenye kimojawapo kisha uguse Shiriki ili kuusoma hapa.",
   "earlier.asked": "Imeombwa. Fungua Parley kwenye kifaa chako kingine kisha uguse Shiriki.",
   "ai.hello": "Habari {name}",
+  "ai.summarize": "Fupisha",
   "ai.catchUp": "Nipe habari",
   "ai.catchMe": "Nipe habari za {name}",
   "ai.reading": "Inasoma {name}",

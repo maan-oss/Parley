@@ -868,6 +868,7 @@ export const ps: Translation<typeof en> = {
   "earlier.note": "دلته له ننوتلو مخکې پیغامونه ستاسو په نورو وسیلو کې دي. په یوه کې یې Parley پرانیزئ او د دلته لوستلو لپاره «شریک کړئ» ټک کړئ.",
   "earlier.asked": "غوښتنه وشوه. په خپله بله وسیله کې Parley پرانیزئ او «شریک کړئ» ټک کړئ.",
   "ai.hello": "سلام {name}",
+  "ai.summarize": "لنډیز",
   "ai.catchUp": "ما خبر کړه",
   "ai.catchMe": "د {name} خبر راکړه",
   "ai.reading": "{name} لوستل کېږي",

@@ -880,6 +880,7 @@ export const ptPT: Translation<typeof en> = {
   "earlier.note": "As mensagens anteriores ao início de sessão aqui estão nos seus outros dispositivos. Abra o Parley num deles e toque em Partilhar para as ler aqui.",
   "earlier.asked": "Pedido feito. Abra o Parley no seu outro dispositivo e toque em Partilhar.",
   "ai.hello": "Olá, {name}",
+  "ai.summarize": "Resumir",
   "ai.catchUp": "Põe-me a par",
   "ai.catchMe": "Põe-me a par de {name}",
   "ai.reading": "A ler {name}",

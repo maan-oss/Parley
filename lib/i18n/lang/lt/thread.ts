@@ -906,6 +906,7 @@ export const lt: Translation<typeof en> = {
   "earlier.note": "Žinutės, gautos iki prisijungiant čia, yra kituose jūsų įrenginiuose. Atidarykite Parley viename iš jų ir palieskite „Bendrinti“, kad galėtumėte jas skaityti čia.",
   "earlier.asked": "Paprašyta. Atidarykite Parley kitame įrenginyje ir palieskite „Bendrinti“.",
   "ai.hello": "Labas, {name}",
+  "ai.summarize": "Santrauka",
   "ai.catchUp": "Kas naujo?",
   "ai.catchMe": "Kas naujo: {name}",
   "ai.reading": "Skaitau: {name}",

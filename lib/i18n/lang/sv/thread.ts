@@ -868,6 +868,7 @@ export const sv: Translation<typeof en> = {
   "earlier.note": "Meddelanden från innan du loggade in här finns på dina andra enheter. Öppna Parley på en av dem och tryck på Dela för att läsa dem här.",
   "earlier.asked": "Begärt. Öppna Parley på din andra enhet och tryck på Dela.",
   "ai.hello": "Hej {name}",
+  "ai.summarize": "Sammanfatta",
   "ai.catchUp": "Uppdatera mig",
   "ai.catchMe": "Uppdatera mig om {name}",
   "ai.reading": "Läser {name}",

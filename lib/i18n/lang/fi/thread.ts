@@ -868,6 +868,7 @@ export const fi: Translation<typeof en> = {
   "earlier.note": "Viestit ajalta ennen kuin kirjauduit tänne ovat muilla laitteillasi. Avaa Parley jollakin niistä ja napauta Jaa, niin voit lukea ne täällä.",
   "earlier.asked": "Pyydetty. Avaa Parley toisella laitteellasi ja napauta Jaa.",
   "ai.hello": "Hei {name}",
+  "ai.summarize": "Tiivistä",
   "ai.catchUp": "Kerro mitä uutta",
   "ai.catchMe": "Mitä uutta: {name}",
   "ai.reading": "Luetaan: {name}",

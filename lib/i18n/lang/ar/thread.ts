@@ -967,6 +967,7 @@ export const ar: Translation<typeof en> = {
   "earlier.note": "الرسائل السابقة لتسجيل دخولك هنا موجودة على أجهزتك الأخرى. افتح Parley على أحدها واضغط «مشاركة» لقراءتها هنا.",
   "earlier.asked": "تم الطلب. افتح Parley على جهازك الآخر واضغط «مشاركة».",
   "ai.hello": "مرحبًا {name}",
+  "ai.summarize": "تلخيص",
   "ai.catchUp": "اطلعني على الجديد",
   "ai.catchMe": "اطلعني على جديد {name}",
   "ai.reading": "يقرأ {name}",

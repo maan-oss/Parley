@@ -868,6 +868,7 @@ export const af: Translation<typeof en> = {
   "earlier.note": "Boodskappe van voor jy hier aangemeld het, is op jou ander toestelle. Maak Parley op een van hulle oop en tik Deel om hulle hier te lees.",
   "earlier.asked": "Gevra. Maak Parley op jou ander toestel oop en tik Deel.",
   "ai.hello": "Hallo {name}",
+  "ai.summarize": "Som op",
   "ai.catchUp": "Bring my op hoogte",
   "ai.catchMe": "Bring my op hoogte oor {name}",
   "ai.reading": "Lees {name}",

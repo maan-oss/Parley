@@ -907,6 +907,7 @@ export const sk: Translation<typeof en> = {
   "earlier.note": "Správy spred prihlásenia sa tu sú na vašich ďalších zariadeniach. Otvorte Parley na jednom z nich a ťuknite na Zdieľať, aby ste ich mohli čítať aj tu.",
   "earlier.asked": "Vyžiadané. Otvorte Parley na svojom druhom zariadení a ťuknite na Zdieľať.",
   "ai.hello": "Ahoj, {name}",
+  "ai.summarize": "Zhrnúť",
   "ai.catchUp": "Čo je nové?",
   "ai.catchMe": "Čo je nové v {name}",
   "ai.reading": "Čítam {name}",

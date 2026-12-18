@@ -868,6 +868,7 @@ export const si: Translation<typeof en> = {
   "earlier.note": "ඔබ මෙහි පුරනය වීමට පෙර පණිවිඩ ඔබගේ අනෙක් උපාංගවල ඇත. ඒවායින් එකක Parley විවෘත කර, මෙහි කියවීමට බෙදාගන්න තට්ටු කරන්න.",
   "earlier.asked": "ඉල්ලා ඇත. ඔබගේ අනෙක් උපාංගයේ Parley විවෘත කර බෙදාගන්න තට්ටු කරන්න.",
   "ai.hello": "ආයුබෝවන් {name}",
+  "ai.summarize": "සාරාංශය",
   "ai.catchUp": "මට අලුත් දේ කියන්න",
   "ai.catchMe": "{name} ගැන අලුත් දේ කියන්න",
   "ai.reading": "{name} කියවමින්",

@@ -868,6 +868,7 @@ export const sq: Translation<typeof en> = {
   "earlier.note": "Mesazhet e para se të identifikoheshe këtu janë në pajisjet e tua të tjera. Hap Parley në njërën prej tyre dhe prek Ndaj për t’i lexuar këtu.",
   "earlier.asked": "U kërkua. Hap Parley në pajisjen tjetër dhe prek Ndaj.",
   "ai.hello": "Përshëndetje, {name}",
+  "ai.summarize": "Përmblidh",
   "ai.catchUp": "Më vër në dijeni",
   "ai.catchMe": "Më vër në dijeni për {name}",
   "ai.reading": "Po lexoj {name}",

@@ -302,6 +302,33 @@ function Recap({
   onJump: (ref: string) => void;
   onHold: (x: number, y: number) => void;
 }) {
+  return <RecapBubble points={turn.points} asks={turn.asks} stopped={turn.stopped} live={live} face={face} still={still} onJump={onJump} onHold={onHold} />;
+}
+
+// The bird's bubble with a recap in it: also the chat's own summary of its unread messages (summary.tsx).
+export function RecapBubble({
+  points,
+  asks,
+  stopped,
+  live,
+  face,
+  still,
+  onJump,
+  onHold,
+  enter = false,
+}: {
+  points: AiPoint[];
+  asks: AiPoint[];
+  stopped?: boolean;
+  live: boolean;
+  // Points that are all there at once still drop in one after another (a summary opened in a chat).
+  enter?: boolean;
+  face: FaceMood;
+  still: boolean;
+  onJump: (ref: string) => void;
+  onHold?: (x: number, y: number) => void;
+}) {
+  const turn = { points, asks, stopped };
   const { t } = useI18n();
   const timer = useRef<number | null>(null);
   const clear = () => {
@@ -318,16 +345,17 @@ function Recap({
         transition={spring}
         onContextMenu={(e) => {
           if (waiting) return;
+          if (!onHold) return;
           e.preventDefault();
           onHold(e.clientX, e.clientY);
         }}
         onPointerDown={(e) => {
-          if (e.pointerType === "mouse" || waiting) return;
+          if (e.pointerType === "mouse" || waiting || !onHold) return;
           const { clientX, clientY } = e;
           clear();
           timer.current = window.setTimeout(() => {
             timer.current = null;
-            onHold(clientX, clientY);
+            onHold?.(clientX, clientY);
           }, 420);
         }}
         onPointerUp={clear}
@@ -345,11 +373,11 @@ function Recap({
           <p className="text-muted-foreground">{t("thread.ai.nothing")}</p>
         ) : (
           <div className="flex flex-col gap-1">
-            <Points points={turn.points} live={live} onJump={onJump} />
+            <Points points={turn.points} live={live || enter} stagger={enter ? 0 : -1} onJump={onJump} />
             {turn.asks.length > 0 && (
               <div className="mt-1.5 flex flex-col gap-1 border-t border-foreground/[0.08] pt-2">
                 <p className="text-[12.5px] font-semibold text-(--badge)">{t("thread.ai.waiting")}</p>
-                <Points points={turn.asks} live={live} onJump={onJump} ask />
+                <Points points={turn.asks} live={live || enter} stagger={enter ? turn.points.length : -1} onJump={onJump} ask />
               </div>
             )}
             {turn.stopped && <p className="mt-0.5 text-[12px] text-muted-foreground">{t("thread.ai.stopped")}</p>}
@@ -360,7 +388,8 @@ function Recap({
   );
 }
 
-function Points({ points, live, onJump, ask = false }: { points: AiPoint[]; live: boolean; onJump: (ref: string) => void; ask?: boolean }) {
+function Points({ points, live, onJump, ask = false, stagger = -1 }: { points: AiPoint[]; live: boolean; onJump: (ref: string) => void; ask?: boolean; stagger?: number }) {
+  const wait = (i: number) => (stagger >= 0 ? 0.12 + (stagger + i) * 0.11 : 0);
   return (
     <ul className="flex flex-col">
       {points.map((p, i) => (
@@ -368,7 +397,7 @@ function Points({ points, live, onJump, ask = false }: { points: AiPoint[]; live
           key={`${i}-${p.refs[0] ?? ""}`}
           initial={live ? { opacity: 0, y: 6, filter: "blur(3px)" } : false}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ ...spring, opacity: { duration: 0.28 }, filter: { duration: 0.32 } }}
+          transition={{ ...spring, delay: wait(i), opacity: { duration: 0.28, delay: wait(i) }, filter: { duration: 0.32, delay: wait(i) } }}
         >
           <button
             type="button"

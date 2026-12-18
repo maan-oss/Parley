@@ -868,6 +868,7 @@ export const id: Translation<typeof en> = {
   "earlier.note": "Pesan dari sebelum Anda masuk di sini ada di perangkat Anda yang lain. Buka Parley di salah satunya dan ketuk Bagikan untuk membacanya di sini.",
   "earlier.asked": "Sudah diminta. Buka Parley di perangkat Anda yang lain dan ketuk Bagikan.",
   "ai.hello": "Hai {name}",
+  "ai.summarize": "Ringkas",
   "ai.catchUp": "Kabari aku",
   "ai.catchMe": "Kabari aku soal {name}",
   "ai.reading": "Membaca {name}",

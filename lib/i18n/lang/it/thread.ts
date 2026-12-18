@@ -879,6 +879,7 @@ export const it: Translation<typeof en> = {
   "earlier.note": "I messaggi precedenti al tuo accesso qui sono sugli altri tuoi dispositivi. Apri Parley su uno di essi e tocca Condividi per leggerli qui.",
   "earlier.asked": "Richiesto. Apri Parley sull’altro dispositivo e tocca Condividi.",
   "ai.hello": "Ciao {name}",
+  "ai.summarize": "Riassumi",
   "ai.catchUp": "Aggiornami",
   "ai.catchMe": "Aggiornami su {name}",
   "ai.reading": "Leggo {name}",

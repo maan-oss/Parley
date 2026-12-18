@@ -868,6 +868,7 @@ export const fil: Translation<typeof en> = {
   "earlier.note": "Nasa iba mong mga device ang mga mensahe bago ka nag-sign in dito. Buksan ang Parley sa isa sa mga iyon at i-tap ang Ibahagi para mabasa ang mga ito rito.",
   "earlier.asked": "Nahiling na. Buksan ang Parley sa iba mong device at i-tap ang Ibahagi.",
   "ai.hello": "Hi {name}",
+  "ai.summarize": "Ibuod",
   "ai.catchUp": "I-update mo ako",
   "ai.catchMe": "I-update mo ako sa {name}",
   "ai.reading": "Binabasa ang {name}",

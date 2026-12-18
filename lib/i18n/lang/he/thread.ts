@@ -880,6 +880,7 @@ export const he: Translation<typeof en> = {
   "earlier.note": "ההודעות שלפני שהתחברת כאן נמצאות במכשירים האחרים שלך. יש לפתוח את Parley באחד מהם ולהקיש על ״שיתוף״ כדי לקרוא אותן כאן.",
   "earlier.asked": "הבקשה נשלחה. יש לפתוח את Parley במכשיר האחר ולהקיש על ״שיתוף״.",
   "ai.hello": "היי {name}",
+  "ai.summarize": "סיכום",
   "ai.catchUp": "תעדכן אותי",
   "ai.catchMe": "מה חדש אצל {name}",
   "ai.reading": "קורא את {name}",

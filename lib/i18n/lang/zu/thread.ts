@@ -868,6 +868,7 @@ export const zu: Translation<typeof en> = {
   "earlier.note": "Imilayezo yangaphambi kokuthi ungene lapha isemadivayisini akho amanye. Vula i-Parley kwelinye lawo bese uthepha okuthi Yabelana ukuze uyifunde lapha.",
   "earlier.asked": "Kuceliwe. Vula i-Parley kwenye idivayisi yakho bese uthepha okuthi Yabelana.",
   "ai.hello": "Sawubona {name}",
+  "ai.summarize": "Fingqa",
   "ai.catchUp": "Ngitshele okusha",
   "ai.catchMe": "Ngitshele okusha ku-{name}",
   "ai.reading": "Ifunda u-{name}",

@@ -868,6 +868,7 @@ export const hu: Translation<typeof en> = {
   "earlier.note": "Az itteni bejelentkezésed előtti üzenetek a többi eszközödön vannak. Nyisd meg a Parley-t az egyiken, és koppints a Megosztás gombra, hogy itt is olvashasd őket.",
   "earlier.asked": "Elkérve. Nyisd meg a Parley-t a másik eszközödön, és koppints a Megosztás gombra.",
   "ai.hello": "Szia, {name}",
+  "ai.summarize": "Összefoglalás",
   "ai.catchUp": "Mi újság?",
   "ai.catchMe": "Mi újság itt: {name}",
   "ai.reading": "Olvasom: {name}",

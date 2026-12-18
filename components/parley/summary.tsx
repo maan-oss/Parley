@@ -1,0 +1,66 @@
+"use client";
+
+// A chat's unread messages, summed up: WhatsApp's Message Summaries, in Parley's way. Many unread messages put "Summarize" on
+// the unread line (thread.tsx); a tap opens this sheet with the bird's bubble, the points dropping in, and what people asked
+// you under "Waiting on you". A tap on a point opens the chat at that message. Written on this device from messages it has
+// already decrypted (lib/assistant/recap.ts); nothing leaves it, and no one in the chat sees that you looked.
+//
+// Today the points are the quick recap (the lines that say the most). The on-device model (on-device-ai's lib/assistant/engine.ts)
+// writes better ones from the same lines and hands them to the same bubble.
+
+import { useMemo, useState } from "react";
+import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
+import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
+import type { Id, Message } from "@/lib/types";
+import { Sheet } from "./ui";
+import { useApp } from "./provider";
+import { useI18n } from "./i18n";
+import { RecapBubble, type AiPoint } from "./ai-chat";
+
+// From this many unread messages, the unread line offers a summary.
+export const SUMMARY_FROM = 5;
+
+export function SummarySheet({ open, onClose, count, messages, unreadFrom, onJump }: { open: boolean; onClose: () => void; count: number; messages: Message[]; unreadFrom: Id | null; onJump: (id: Id) => void }) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("thread.unreadDivider", { count })}>
+      {open && (
+        <SummaryBody
+          messages={messages}
+          unreadFrom={unreadFrom}
+          onJump={(id) => {
+            onClose();
+            // After the sheet has gone, so the jump scrolls the chat and not the sheet.
+            window.setTimeout(() => onJump(id), 180);
+          }}
+        />
+      )}
+    </Sheet>
+  );
+}
+
+function SummaryBody({ messages, unreadFrom, onJump }: { messages: Message[]; unreadFrom: Id | null; onJump: (id: Id) => void }) {
+  const { state } = useApp();
+  const { lang } = useI18n();
+  // Read once as the sheet opens: a message arriving meanwhile doesn't change the summary under the reader's eyes.
+  const [lines] = useState(() => scopeLines(chatLines(messages, state, lang), unreadFrom).lines);
+  const recap = useMemo(() => quickRecap(lines, state.me.name), [lines, state.me.name]);
+  const byId = useMemo(() => new Map(lines.map((l) => [l.id, l])), [lines]);
+  // Names lead the points only when more than one person wrote them: in a chat with one person, theirs goes without saying.
+  const many = new Set([...recap.points, ...recap.asks].map((p) => byId.get(p.refs[0] ?? "")?.who)).size > 1;
+  return (
+    <div className="pt-1 pb-2">
+      <RecapBubble points={named(recap.points, byId, many)} asks={named(recap.asks, byId, many)} live={false} enter face="happy" still={false} onJump={onJump} />
+    </div>
+  );
+}
+
+// "Ravi: dinner moved to 8" as the bubble shows it: the first name in bold when it is needed, then the words.
+function named(points: Point[], byId: Map<string, ChatLine>, withNames: boolean): AiPoint[] {
+  return points.map((p) => {
+    const who = byId.get(p.refs[0] ?? "")?.who;
+    const prefix = who ? `${who}: ` : "";
+    const text = who && p.text.startsWith(prefix) ? p.text.slice(prefix.length) : p.text;
+    return withNames && who ? { text, refs: p.refs, where: who.split(/\s+/)[0] } : { text, refs: p.refs };
+  });
+}

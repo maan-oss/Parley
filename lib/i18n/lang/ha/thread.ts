@@ -868,6 +868,7 @@ export const ha: Translation<typeof en> = {
   "earlier.note": "Saƙonnin kafin ka shiga nan suna kan sauran na’urorinka. Buɗe Parley a ɗaya daga cikinsu ka taɓa Raba domin karanta su a nan.",
   "earlier.asked": "An nema. Buɗe Parley a ɗayan na’urarka ka taɓa Raba.",
   "ai.hello": "Sannu {name}",
+  "ai.summarize": "Taƙaita",
   "ai.catchUp": "Sanar da ni",
   "ai.catchMe": "Sanar da ni game da {name}",
   "ai.reading": "Ana karanta {name}",

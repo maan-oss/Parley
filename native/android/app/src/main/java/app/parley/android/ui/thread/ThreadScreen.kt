@@ -539,7 +539,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
                             is Item.Waiting -> WaitingCard(item.count)
-                            is Item.Unread -> UnreadLine(item.count)
+                            is Item.Unread -> UnreadLine(item.count, if (item.count >= SUMMARY_FROM) ({ showSummary(item.count, messages, unreadAnchor, meNow?.name ?: "", jumpTo) }) else null)
                             Item.Lock -> if (listMode) Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                                 app.parley.android.ui.chats.BroadcastNote(blist)
                                 if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)
@@ -2540,7 +2540,7 @@ internal object HeldAt {
 
 /** thread.tsx's unread divider: hairlines either side of a small metal pill with the count. */
 @Composable
-private fun UnreadLine(count: Int) {
+private fun UnreadLine(count: Int, onSummarize: (() -> Unit)? = null) {
     val c = P.colors
     val words = t("thread.unreadDivider", "count" to count)
     Row(
@@ -2551,6 +2551,8 @@ private fun UnreadLine(count: Int) {
         Box(Modifier.padding(horizontal = 12.dp).clip(CircleShape).metal(c, CircleShape).padding(horizontal = 14.dp, vertical = 4.dp)) {
             Txt(words, P.type.caption.copy(fontSize = 12.sp), color = c.metalText, weight = FontWeight.SemiBold)
         }
+        // Many unread: a summary is a tap away (Summary.kt).
+        if (onSummarize != null) Box(Modifier.padding(end = 12.dp)) { SummarizeKey(onSummarize) }
         Box(Modifier.weight(1f).height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
     }
 }

@@ -868,6 +868,7 @@ export const zhTW: Translation<typeof en> = {
   "earlier.note": "你在此登入之前的訊息保存在你的其他裝置上。在其中一部裝置上開啟 Parley 並點一下「分享」，即可在這裡閱讀。",
   "earlier.asked": "已要求。請在你的另一部裝置上開啟 Parley 並點一下「分享」。",
   "ai.hello": "你好，{name}",
+  "ai.summarize": "摘要",
   "ai.catchUp": "幫我跟上進度",
   "ai.catchMe": "幫我看看{name}有什麼新訊息",
   "ai.reading": "正在讀{name}",

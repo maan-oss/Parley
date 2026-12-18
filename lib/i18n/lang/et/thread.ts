@@ -868,6 +868,7 @@ export const et: Translation<typeof en> = {
   "earlier.note": "Sõnumid ajast enne siia sisselogimist on sinu teistes seadmetes. Ava Parley ühes neist ja puuduta „Jaga“, et neid siin lugeda.",
   "earlier.asked": "Küsitud. Ava Parley oma teises seadmes ja puuduta „Jaga“.",
   "ai.hello": "Tere, {name}",
+  "ai.summarize": "Kokkuvõte",
   "ai.catchUp": "Too mind kurssi",
   "ai.catchMe": "Too mind kurssi: {name}",
   "ai.reading": "Loen: {name}",

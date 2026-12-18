@@ -868,6 +868,7 @@ export const rw: Translation<typeof en> = {
   "earlier.note": "Ubutumwa bwa mbere y’uko winjira hano buri ku bindi bikoresho byawe. Fungura Parley kuri kimwe muri byo maze ukande Sangiza kugira ngo ubusome hano.",
   "earlier.asked": "Byasabwe. Fungura Parley ku kindi gikoresho cyawe maze ukande Sangiza.",
   "ai.hello": "Muraho {name}",
+  "ai.summarize": "Incamake",
   "ai.catchUp": "Mbwira ibishya",
   "ai.catchMe": "Mbwira ibishya kuri {name}",
   "ai.reading": "Ndasoma {name}",

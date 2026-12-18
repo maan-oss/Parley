@@ -868,6 +868,7 @@ export const zhCN: Translation<typeof en> = {
   "earlier.note": "你在此登录之前的消息保存在你的其他设备上。在其中一台设备上打开 Parley 并轻点“共享”，即可在这里阅读。",
   "earlier.asked": "已请求。请在你的另一台设备上打开 Parley 并轻点“共享”。",
   "ai.hello": "你好，{name}",
+  "ai.summarize": "总结",
   "ai.catchUp": "帮我跟上进度",
   "ai.catchMe": "帮我看看{name}有什么新消息",
   "ai.reading": "正在读{name}",
