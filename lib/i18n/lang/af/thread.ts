@@ -877,5 +877,9 @@ export const af: Translation<typeof en> = {
   "ai.nothing": "Niks nuuts hier nie",
   "ai.stop": "Stop",
   "ai.stopped": "Gestop",
+  "ai.placeholder": "Vra oor jou kletse",
+  "ai.tooMuch": "Dis 'n bietjie te veel vir my. Ek hou by jou kletse: om jou op hoogte te bring en te vind wat gesê is.",
+  "ai.notFound": "Ek kon dit nie in jou kletse kry nie.",
+  "ai.hi": "Hallo! Vra my oor jou kletse, soos wanneer aandete is, of tik die ster om op hoogte te kom van 'n klets of 'n persoon.",
   "ai.latest": "Gaan na die nuutste",
 };

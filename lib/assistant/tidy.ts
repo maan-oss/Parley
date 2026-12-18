@@ -22,6 +22,21 @@ const WHEN_PHRASE = new RegExp(`\\b(on\\s+)?${DAY}${PART}(\\s+(at|@)\\s+${TIME})
 // What a plan is about: an event, which a change of time carries over to.
 const EVENT = /\b(dinner|lunch|breakfast|party|meeting|meet ?up|call|movie|match|game|trip|wedding|puja|pooja|function|event|class|practice|drinks|coffee|catch ?up|get ?together|bbq|picnic)\b/i;
 
+// Lines found for a question, with any later change to them close after ("moved it to Saturday at 8"), so the answer can give
+// the plan as it stands (tidyPoints then makes the two one point). In the order they were sent.
+export function withChanges(found: ChatLine[], lines: ChatLine[]): ChatLine[] {
+  const order = new Map(lines.map((l, i) => [l.id, i]));
+  const out = new Map(found.map((l) => [l.id, l]));
+  for (const l of found) {
+    const i = order.get(l.id);
+    if (i === undefined || !EVENT.test(l.text)) continue;
+    for (let j = i + 1; j < Math.min(lines.length, i + 9); j++) {
+      if (CHANGE_BACK.test(lines[j].text) && WHEN_PHRASE.test(lines[j].text)) out.set(lines[j].id, lines[j]);
+    }
+  }
+  return [...out.values()].sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+}
+
 export function tidyPoints(points: Point[], lines: ChatLine[], meName: string): Point[] {
   const byId = new Map(lines.map((l) => [l.id, l]));
   const order = new Map(lines.map((l, i) => [l.id, i]));

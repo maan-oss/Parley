@@ -8,7 +8,21 @@ import type { ChatLine } from "./recap";
 export const ASSISTANT_ID = "parley-ai";
 export const isAssistantId = (id: string) => id === ASSISTANT_ID;
 
-export type Turn = { id: string; role: "user" | "assistant"; text: string; at: number; packs?: string[]; stopped?: boolean };
+// A turn of the Parley AI chat. What was asked: words, or a chat or person picked to be caught up on (subject). An answer:
+// words, points (a recap, or the lines an answer comes from, each naming its messages as "<chat id>/<message id>"), or both.
+export type TurnSubject = { id: string; kind: "chat" | "person"; name: string; hue: number; photo?: string };
+export type TurnPoint = { text: string; refs: string[]; where?: string };
+export type Turn = {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+  at: number;
+  packs?: string[];
+  stopped?: boolean;
+  subject?: TurnSubject | null;
+  points?: TurnPoint[];
+  asks?: TurnPoint[];
+};
 
 // A 4096-token window: the instructions, the conversation's newest turns up to this many characters, and room for the answer.
 // Indic scripts take more tokens per character, so their turns count for more.

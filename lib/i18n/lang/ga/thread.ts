@@ -949,5 +949,9 @@ export const ga: Translation<typeof en> = {
   "ai.nothing": "Níl aon rud nua anseo",
   "ai.stop": "Stop",
   "ai.stopped": "Stoptha",
+  "ai.placeholder": "Fiafraigh faoi do chomhráite",
+  "ai.tooMuch": "Tá sé sin beagán rómhór dom. Fanaim le do chomhráite: tú a chur ar an eolas agus an méid a dúradh a aimsiú.",
+  "ai.notFound": "Níor aimsigh mé é sin i do chomhráite.",
+  "ai.hi": "Haigh! Fiafraigh díom faoi do chomhráite, mar shampla cén uair atá an dinnéar, nó tapáil an réalta chun teacht suas le comhrá nó le duine.",
   "ai.latest": "Téigh go dtí an ceann is nuaí",
 };

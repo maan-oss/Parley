@@ -907,5 +907,9 @@ export const ro: Translation<typeof en> = {
   "ai.nothing": "Nimic nou aici",
   "ai.stop": "Oprește",
   "ai.stopped": "Oprit",
+  "ai.placeholder": "Întreabă despre conversațiile tale",
+  "ai.tooMuch": "E un pic prea mult pentru mine. Mă ocup de conversațiile tale: te pun la curent și găsesc ce s-a spus.",
+  "ai.notFound": "N-am găsit asta în conversațiile tale.",
+  "ai.hi": "Salut! Întreabă-mă despre conversațiile tale, de exemplu când e cina, sau atinge steaua ca să afli noutățile dintr-o conversație sau despre cineva.",
   "ai.latest": "La cele mai noi",
 };

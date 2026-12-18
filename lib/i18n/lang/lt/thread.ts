@@ -915,5 +915,9 @@ export const lt: Translation<typeof en> = {
   "ai.nothing": "Nieko naujo",
   "ai.stop": "Sustabdyti",
   "ai.stopped": "Sustabdyta",
+  "ai.placeholder": "Klausk apie savo pokalbius",
+  "ai.tooMuch": "Tai man kiek per daug. Laikausi tavo pokalbių: papasakoju, kas nauja, ir randu, kas buvo pasakyta.",
+  "ai.notFound": "Neradau to tavo pokalbiuose.",
+  "ai.hi": "Labas! Klausk manęs apie savo pokalbius, pvz., kada vakarienė, arba bakstelėk žvaigždutę, kad sužinotum naujienas apie pokalbį ar žmogų.",
   "ai.latest": "Į naujausią",
 };

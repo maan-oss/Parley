@@ -937,5 +937,9 @@ export const pl: Translation<typeof en> = {
   "ai.nothing": "Nic nowego",
   "ai.stop": "Zatrzymaj",
   "ai.stopped": "Zatrzymano",
+  "ai.placeholder": "Zapytaj o swoje czaty",
+  "ai.tooMuch": "To dla mnie trochę za dużo. Trzymam się twoich czatów: mówię, co nowego, i znajduję, co ktoś napisał.",
+  "ai.notFound": "Nie znalazłem tego w twoich czatach.",
+  "ai.hi": "Cześć! Zapytaj mnie o swoje czaty, np. kiedy jest kolacja, albo dotknij gwiazdki, żeby dowiedzieć się, co nowego w czacie lub u kogoś.",
   "ai.latest": "Do najnowszych",
 };

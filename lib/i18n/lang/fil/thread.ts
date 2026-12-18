@@ -877,5 +877,9 @@ export const fil: Translation<typeof en> = {
   "ai.nothing": "Walang bago rito",
   "ai.stop": "Ihinto",
   "ai.stopped": "Inihinto",
+  "ai.placeholder": "Magtanong tungkol sa mga chat mo",
+  "ai.tooMuch": "Medyo sobra na iyan para sa akin. Sa mga chat mo lang ako: i-update ka at hanapin ang sinabi.",
+  "ai.notFound": "Hindi ko iyan nakita sa mga chat mo.",
+  "ai.hi": "Hi! Tanungin mo ako tungkol sa mga chat mo, gaya ng kailan ang hapunan, o i-tap ang bituin para ma-update sa isang chat o tao.",
   "ai.latest": "Pumunta sa pinakabago",
 };

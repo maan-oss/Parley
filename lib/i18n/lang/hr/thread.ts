@@ -909,5 +909,9 @@ export const hr: Translation<typeof en> = {
   "ai.nothing": "Ništa novo",
   "ai.stop": "Zaustavi",
   "ai.stopped": "Zaustavljeno",
+  "ai.placeholder": "Pitaj o svojim chatovima",
+  "ai.tooMuch": "To mi je malo previše. Držim se tvojih chatova: da te izvijestim i nađem što je rečeno.",
+  "ai.notFound": "Nisam to našao u tvojim chatovima.",
+  "ai.hi": "Bok! Pitaj me o svojim chatovima, npr. kad je večera, ili dodirni zvjezdicu da saznaš što je novo u chatu ili kod osobe.",
   "ai.latest": "Na najnovije",
 };

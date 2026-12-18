@@ -877,5 +877,9 @@ export const rw: Translation<typeof en> = {
   "ai.nothing": "Nta gishya",
   "ai.stop": "Hagarika",
   "ai.stopped": "Byahagaritswe",
+  "ai.placeholder": "Baza ku biganiro byawe",
+  "ai.tooMuch": "Ibyo birandenze gato. Nkora ku biganiro byawe gusa: kukumenyesha no gushaka ibyavuzwe.",
+  "ai.notFound": "Ntabwo nabibonye mu biganiro byawe.",
+  "ai.hi": "Muraho! Mbaza ku biganiro byawe, nk'igihe ifunguro rizabera, cyangwa ukande ku nyenyeri umenye ibishya by'ikiganiro cyangwa umuntu.",
   "ai.latest": "Jya ku bishya",
 };

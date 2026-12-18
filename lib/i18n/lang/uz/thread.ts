@@ -877,5 +877,9 @@ export const uz: Translation<typeof en> = {
   "ai.nothing": "Yangilik yo‘q",
   "ai.stop": "To‘xtatish",
   "ai.stopped": "To‘xtatildi",
+  "ai.placeholder": "Chatlaringiz haqida so‘rang",
+  "ai.tooMuch": "Bu men uchun biroz ko‘plik qiladi. Men faqat chatlaringiz bilan shug‘ullanaman: yangiliklarni aytaman va nima deyilganini topaman.",
+  "ai.notFound": "Buni chatlaringizdan topa olmadim.",
+  "ai.hi": "Salom! Chatlaringiz haqida so‘rang, masalan kechki ovqat qachon, yoki chat yoki odam yangiliklari uchun yulduzchaga bosing.",
   "ai.latest": "Eng yangisiga o‘tish",
 };

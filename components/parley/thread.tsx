@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import { takeUnreadAtOpen } from "@/lib/unread-at-open";
 import { JUMP_EVENT, goBack, useAppRouter } from "./app-nav";
 import { EDIT_WINDOW_MS, MAX_PINS, UNSEND_WINDOW_MS, type PinFor } from "@/lib/message-policy";
@@ -52,7 +54,9 @@ import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLi
 import { motionReduced, springCss } from "./spring-css";
 import { useSlidingPill } from "./sliding-pill";
 import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
-import { SummarySheet, SUMMARY_FROM } from "./summary";
+import { SUMMARY_FROM } from "./summary-from";
+// The summary's sheet and what writes it are fetched the first time it is opened, not with the chat.
+const SummarySheet = dynamic(() => import("./summary").then((m) => m.SummarySheet));
 import { AssistantFace } from "./assistant-face";
 import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
@@ -313,6 +317,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [unreadAtOpen] = useState(() => openedUnread);
   // Many unread: a summary of them is a tap away on the unread line (summary.tsx).
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [summaryAsked, setSummaryAsked] = useState(false);
   // A private chat opened from a group message ("Message privately") starts with that message quoted in the reply box.
   // The waiting message is read once, when this chat opens, and then cleared so it can't turn up again later.
   const [replyTo, setReplyTo] = useState<Message | null>(() => (chat ? peekPrivateReply({ id: chatId, kind: chat.kind }) : null));
@@ -1884,7 +1889,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             // Many unread: the line itself is the key to their summary (summary.tsx), one tile with the bird.
                             <button
                               type="button"
-                              onClick={() => setSummaryOpen(true)}
+                              onClick={() => {
+                                setSummaryAsked(true);
+                                setSummaryOpen(true);
+                              }}
                               className="metal hit-area inline-flex h-[30px] items-center gap-2 rounded-full ps-[3px] pe-3.5 text-[12.5px] transition-transform duration-fast active:scale-[0.96]"
                             >
                               <AssistantFace size={24} mood="idle" still />
@@ -2235,7 +2243,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         )}
       </AnimatePresence>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
-      {unreadAtOpen >= SUMMARY_FROM && <SummarySheet open={summaryOpen} onClose={() => setSummaryOpen(false)} count={unreadAtOpen} messages={messages} unreadFrom={unreadAnchor} onJump={(id) => jump(id)} />}
+      {summaryAsked && <SummarySheet open={summaryOpen} onClose={() => setSummaryOpen(false)} count={unreadAtOpen} messages={messages} unreadFrom={unreadAnchor} group={isGroup} onJump={(id) => jump(id)} />}
       {decisions.sheets}
       {requestActions.sheets}
       {mute.sheet}

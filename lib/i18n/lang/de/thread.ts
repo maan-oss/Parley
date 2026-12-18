@@ -877,5 +877,9 @@ export const de: Translation<typeof en> = {
   "ai.nothing": "Hier gibt's nichts Neues",
   "ai.stop": "Stopp",
   "ai.stopped": "Gestoppt",
+  "ai.placeholder": "Frag zu deinen Chats",
+  "ai.tooMuch": "Das ist etwas zu viel für mich. Ich bleibe bei deinen Chats: dich auf den Stand bringen und finden, was gesagt wurde.",
+  "ai.notFound": "Das habe ich in deinen Chats nicht gefunden.",
+  "ai.hi": "Hi! Frag mich zu deinen Chats, zum Beispiel wann das Abendessen ist, oder tippe auf den Stern, um bei einem Chat oder einer Person auf den Stand zu kommen.",
   "ai.latest": "Zum Neuesten",
 };

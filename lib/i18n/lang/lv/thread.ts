@@ -904,5 +904,9 @@ export const lv: Translation<typeof en> = {
   "ai.nothing": "Nekā jauna",
   "ai.stop": "Apturēt",
   "ai.stopped": "Apturēts",
+  "ai.placeholder": "Jautā par savām tērzēšanām",
+  "ai.tooMuch": "Tas man ir mazliet par daudz. Es turos pie tavām tērzēšanām: pastāstu jaunumus un atrodu, kas teikts.",
+  "ai.notFound": "To neatradu tavās tērzēšanās.",
+  "ai.hi": "Sveiks! Jautā man par savām tērzēšanām, piemēram, kad ir vakariņas, vai pieskaries zvaigznei, lai uzzinātu jaunumus tērzēšanā vai par cilvēku.",
   "ai.latest": "Uz jaunāko",
 };

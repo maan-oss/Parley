@@ -941,5 +941,9 @@ export const sl: Translation<typeof en> = {
   "ai.nothing": "Nič novega",
   "ai.stop": "Ustavi",
   "ai.stopped": "Ustavljeno",
+  "ai.placeholder": "Vprašaj o svojih klepetih",
+  "ai.tooMuch": "To mi je malo preveč. Držim se tvojih klepetov: povem, kaj je novega, in najdem, kaj je bilo rečeno.",
+  "ai.notFound": "Tega nisem našel v tvojih klepetih.",
+  "ai.hi": "Živjo! Vprašaj me o svojih klepetih, na primer kdaj je večerja, ali tapni zvezdico za novice iz klepeta ali o osebi.",
   "ai.latest": "Na najnovejše",
 };

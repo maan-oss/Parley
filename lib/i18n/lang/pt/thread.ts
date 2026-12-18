@@ -888,5 +888,9 @@ export const pt: Translation<typeof en> = {
   "ai.nothing": "Nada de novo aqui",
   "ai.stop": "Parar",
   "ai.stopped": "Parado",
+  "ai.placeholder": "Pergunte sobre suas conversas",
+  "ai.tooMuch": "Isso é demais pra mim. Eu fico nas suas conversas: te atualizar e achar o que foi dito.",
+  "ai.notFound": "Não encontrei isso nas suas conversas.",
+  "ai.hi": "Oi! Pergunte sobre suas conversas, tipo quando é o jantar, ou toque na estrela para se atualizar de uma conversa ou pessoa.",
   "ai.latest": "Ir para o mais recente",
 };

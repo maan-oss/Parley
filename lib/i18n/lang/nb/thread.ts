@@ -877,5 +877,9 @@ export const nb: Translation<typeof en> = {
   "ai.nothing": "Ikke noe nytt her",
   "ai.stop": "Stopp",
   "ai.stopped": "Stoppet",
+  "ai.placeholder": "Spør om chattene dine",
+  "ai.tooMuch": "Det blir litt mye for meg. Jeg holder meg til chattene dine: oppdaterer deg og finner det som ble sagt.",
+  "ai.notFound": "Jeg fant ikke det i chattene dine.",
+  "ai.hi": "Hei! Spør meg om chattene dine, som når middagen er, eller trykk på stjernen for å bli oppdatert på en chat eller en person.",
   "ai.latest": "Gå til det nyeste",
 };

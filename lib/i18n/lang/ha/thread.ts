@@ -877,5 +877,9 @@ export const ha: Translation<typeof en> = {
   "ai.nothing": "Babu sabon abu a nan",
   "ai.stop": "Tsaya",
   "ai.stopped": "An tsaya",
+  "ai.placeholder": "Yi tambaya game da hirarka",
+  "ai.tooMuch": "Wannan ya ɗan yi mini yawa. Ina tsayawa kan hirarka: sanar da kai da kuma nemo abin da aka faɗa.",
+  "ai.notFound": "Ban same shi a cikin hirarka ba.",
+  "ai.hi": "Sannu! Tambaye ni game da hirarka, kamar yaushe ne abincin dare, ko taɓa tauraron don samun labarin hira ko mutum.",
   "ai.latest": "Je zuwa sabon",
 };

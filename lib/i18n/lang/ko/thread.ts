@@ -877,5 +877,9 @@ export const ko: Translation<typeof en> = {
   "ai.nothing": "새로운 소식이 없어요",
   "ai.stop": "중지",
   "ai.stopped": "중지됨",
+  "ai.placeholder": "채팅에 대해 물어보세요",
+  "ai.tooMuch": "그건 제가 하기엔 좀 벅차요. 저는 채팅만 도와요: 소식을 요약하고 누가 뭐라고 했는지 찾아드려요.",
+  "ai.notFound": "채팅에서 찾지 못했어요.",
+  "ai.hi": "안녕하세요! 저녁이 언제인지처럼 채팅에 대해 물어보거나, 별을 눌러 채팅이나 사람의 소식을 확인하세요.",
   "ai.latest": "최신으로 이동",
 };

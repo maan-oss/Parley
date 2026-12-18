@@ -877,5 +877,9 @@ export const vi: Translation<typeof en> = {
   "ai.nothing": "Không có gì mới",
   "ai.stop": "Dừng",
   "ai.stopped": "Đã dừng",
+  "ai.placeholder": "Hỏi về các cuộc trò chuyện của bạn",
+  "ai.tooMuch": "Việc này hơi quá sức mình. Mình chỉ lo các cuộc trò chuyện của bạn: tóm tắt và tìm xem ai đã nói gì.",
+  "ai.notFound": "Mình không tìm thấy điều đó trong các cuộc trò chuyện của bạn.",
+  "ai.hi": "Chào! Hỏi mình về các cuộc trò chuyện, như mấy giờ ăn tối, hoặc chạm vào ngôi sao để xem tóm tắt một cuộc trò chuyện hay một người.",
   "ai.latest": "Đến mới nhất",
 };

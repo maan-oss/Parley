@@ -877,5 +877,9 @@ export const zhCN: Translation<typeof en> = {
   "ai.nothing": "没有新消息",
   "ai.stop": "停止",
   "ai.stopped": "已停止",
+  "ai.placeholder": "问问你的聊天",
+  "ai.tooMuch": "这个对我来说有点难。我只管你的聊天：帮你了解最新动态，找到谁说了什么。",
+  "ai.notFound": "在你的聊天里没找到。",
+  "ai.hi": "你好！问我关于你的聊天的事，比如晚饭几点，或者点星星了解某个聊天或某个人的最新动态。",
   "ai.latest": "转到最新",
 };

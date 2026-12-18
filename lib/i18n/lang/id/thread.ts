@@ -877,5 +877,9 @@ export const id: Translation<typeof en> = {
   "ai.nothing": "Tidak ada yang baru",
   "ai.stop": "Berhenti",
   "ai.stopped": "Dihentikan",
+  "ai.placeholder": "Tanya tentang chatmu",
+  "ai.tooMuch": "Itu agak terlalu banyak untukku. Aku fokus ke chatmu: mengabarimu dan menemukan apa yang dikatakan.",
+  "ai.notFound": "Aku tidak menemukannya di chatmu.",
+  "ai.hi": "Hai! Tanya aku tentang chatmu, misalnya kapan makan malamnya, atau ketuk bintang untuk mengetahui kabar sebuah chat atau seseorang.",
   "ai.latest": "Ke yang terbaru",
 };

@@ -1241,6 +1241,18 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
     return () => window.clearTimeout(timer);
   }, [closesItself]);
 
+  // Left by the phone's back gesture (or the browser's back) while in the call: it folds into the call bar all the same.
+  const leaving = useRef({ inCall, reduceMotion });
+  useLayoutEffect(() => {
+    leaving.current = { inCall, reduceMotion };
+  });
+  useLayoutEffect(
+    () => () => {
+      if (leaving.current.inCall) foldIfLeft(stage.current, leaving.current.reduceMotion);
+    },
+    [],
+  );
+
   if (!chat) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
@@ -1289,17 +1301,6 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
     controller.reset();
     router.replace(`/chats/${chatId}`);
   };
-  // Left by the phone's back gesture (or the browser's back) while in the call: it folds into the call bar all the same.
-  const leaving = useRef({ inCall, reduceMotion });
-  useLayoutEffect(() => {
-    leaving.current = { inCall, reduceMotion };
-  });
-  useLayoutEffect(
-    () => () => {
-      if (leaving.current.inCall) foldIfLeft(stage.current, leaving.current.reduceMotion);
-    },
-    [],
-  );
   // Minimised, the call screen folds up into the call bar as the chat comes in under it (call-motion.ts).
   const back = () => {
     if (inCall) foldIntoBar(stage.current, reduceMotion);

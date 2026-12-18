@@ -8,7 +8,6 @@ import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
 import { ASSISTANT_ID } from "@/lib/assistant/ask";
 import { conversation, inList } from "@/lib/assistant/conversation";
-import { inPhoneApp } from "@/lib/native/plugin";
 import { spring } from "./ui";
 import { useI18n } from "./i18n";
 import { AssistantAvatar } from "./assistant-avatar";
@@ -21,8 +20,8 @@ export function AssistantRow({ query, selectedId, desktop }: { query: string; se
   const q = query.trim().toLowerCase();
   if (!shown || (q && !name.toLowerCase().includes(q) && !"parley ai".includes(q))) return null;
   const last = turns.at(-1);
-  const phone = inPhoneApp() || !desktop;
-  const preview = last?.text.replace(/\s+/g, " ").trim() || (phone ? t("assistant.chatPreview") : t("assistant.chatPreviewDevice"));
+  const said = last?.text || last?.points?.[0]?.text || last?.asks?.[0]?.text || (last?.subject ? t("thread.ai.catchMe", { name: last.subject.name }) : "");
+  const preview = said.replace(/\*\*/g, "").replace(/\s+/g, " ").trim() || t("thread.ai.placeholder");
   const selected = selectedId === ASSISTANT_ID;
   return (
     <div className="relative">

@@ -889,5 +889,9 @@ export const ptPT: Translation<typeof en> = {
   "ai.nothing": "Nada de novo aqui",
   "ai.stop": "Parar",
   "ai.stopped": "Parado",
+  "ai.placeholder": "Pergunta sobre as tuas conversas",
+  "ai.tooMuch": "Isso é um pouco demais para mim. Fico pelas tuas conversas: pôr-te a par e encontrar o que foi dito.",
+  "ai.notFound": "Não encontrei isso nas tuas conversas.",
+  "ai.hi": "Olá! Pergunta-me sobre as tuas conversas, como quando é o jantar, ou toca na estrela para ficares a par de uma conversa ou pessoa.",
   "ai.latest": "Ir para o mais recente",
 };

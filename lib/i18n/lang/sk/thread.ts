@@ -916,5 +916,9 @@ export const sk: Translation<typeof en> = {
   "ai.nothing": "Nič nové",
   "ai.stop": "Zastaviť",
   "ai.stopped": "Zastavené",
+  "ai.placeholder": "Spýtaj sa na svoje chaty",
+  "ai.tooMuch": "To je na mňa trochu priveľa. Držím sa tvojich chatov: poviem ti, čo je nové, a nájdem, čo kto napísal.",
+  "ai.notFound": "V tvojich chatoch som to nenašiel.",
+  "ai.hi": "Ahoj! Spýtaj sa ma na svoje chaty, napríklad kedy je večera, alebo ťukni na hviezdičku a dozvieš sa, čo je nové v chate alebo u človeka.",
   "ai.latest": "Na najnovšie",
 };

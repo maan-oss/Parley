@@ -877,5 +877,9 @@ export const nl: Translation<typeof en> = {
   "ai.nothing": "Niets nieuws hier",
   "ai.stop": "Stop",
   "ai.stopped": "Gestopt",
+  "ai.placeholder": "Vraag iets over je chats",
+  "ai.tooMuch": "Dat is me iets te veel. Ik hou het bij je chats: je bijpraten en vinden wat er gezegd is.",
+  "ai.notFound": "Dat heb ik niet in je chats gevonden.",
+  "ai.hi": "Hoi! Vraag me iets over je chats, zoals wanneer het eten is, of tik op de ster om bijgepraat te worden over een chat of iemand.",
   "ai.latest": "Naar het nieuwste",
 };

@@ -877,5 +877,9 @@ export const tr: Translation<typeof en> = {
   "ai.nothing": "Burada yeni bir şey yok",
   "ai.stop": "Durdur",
   "ai.stopped": "Durduruldu",
+  "ai.placeholder": "Sohbetlerin hakkında sor",
+  "ai.tooMuch": "Bu bana biraz fazla. Ben sohbetlerinle ilgileniyorum: seni güncellemek ve ne söylendiğini bulmak.",
+  "ai.notFound": "Bunu sohbetlerinde bulamadım.",
+  "ai.hi": "Merhaba! Bana sohbetlerin hakkında sor, mesela akşam yemeği ne zaman, ya da bir sohbet veya kişi hakkında güncel kalmak için yıldıza dokun.",
   "ai.latest": "En yeniye git",
 };

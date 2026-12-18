@@ -877,5 +877,9 @@ export const sw: Translation<typeof en> = {
   "ai.nothing": "Hakuna jipya",
   "ai.stop": "Simamisha",
   "ai.stopped": "Imesimamishwa",
+  "ai.placeholder": "Uliza kuhusu gumzo zako",
+  "ai.tooMuch": "Hilo ni zito kidogo kwangu. Nashughulika na gumzo zako tu: kukujulisha na kutafuta kilichosemwa.",
+  "ai.notFound": "Sikukipata hicho kwenye gumzo zako.",
+  "ai.hi": "Habari! Niulize kuhusu gumzo zako, kama chakula cha jioni ni lini, au gusa nyota upate habari za gumzo au mtu.",
   "ai.latest": "Nenda kwa mpya zaidi",
 };

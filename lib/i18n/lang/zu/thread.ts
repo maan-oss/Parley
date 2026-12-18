@@ -877,5 +877,9 @@ export const zu: Translation<typeof en> = {
   "ai.nothing": "Akukho okusha",
   "ai.stop": "Misa",
   "ai.stopped": "Kumisiwe",
+  "ai.placeholder": "Buza ngezingxoxo zakho",
+  "ai.tooMuch": "Lokho kungaphezu kwami kancane. Ngigxila ezingxoxweni zakho: ukukwazisa nokuthola okushiwo.",
+  "ai.notFound": "Angikutholanga lokho ezingxoxweni zakho.",
+  "ai.hi": "Sawubona! Ngibuze ngezingxoxo zakho, njengokuthi isidlo sakusihlwa nini, noma uthinte inkanyezi ukuze uthole okusha ngengxoxo noma ngomuntu.",
   "ai.latest": "Iya kokusha",
 };

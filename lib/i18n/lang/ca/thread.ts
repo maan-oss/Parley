@@ -889,5 +889,9 @@ export const ca: Translation<typeof en> = {
   "ai.nothing": "Res de nou aquí",
   "ai.stop": "Atura",
   "ai.stopped": "Aturat",
+  "ai.placeholder": "Pregunta sobre els teus xats",
+  "ai.tooMuch": "Això és una mica massa per a mi. Em centro en els teus xats: posar-te al dia i trobar què s'ha dit.",
+  "ai.notFound": "No ho he trobat als teus xats.",
+  "ai.hi": "Hola! Pregunta'm sobre els teus xats, com quan és el sopar, o toca l'estrella per posar-te al dia d'un xat o d'una persona.",
   "ai.latest": "Ves al més nou",
 };

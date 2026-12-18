@@ -877,5 +877,9 @@ export const sq: Translation<typeof en> = {
   "ai.nothing": "Asgjë e re këtu",
   "ai.stop": "Ndalo",
   "ai.stopped": "U ndal",
+  "ai.placeholder": "Pyet për bisedat e tua",
+  "ai.tooMuch": "Kjo është pak tepër për mua. Unë merrem me bisedat e tua: të vë në dijeni dhe gjej çfarë u tha.",
+  "ai.notFound": "Nuk e gjeta këtë në bisedat e tua.",
+  "ai.hi": "Përshëndetje! Më pyet për bisedat e tua, si p.sh. kur është darka, ose prek yllin për të marrë vesh të rejat e një bisede ose personi.",
   "ai.latest": "Te më të rejat",
 };

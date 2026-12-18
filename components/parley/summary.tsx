@@ -5,12 +5,15 @@
 // you under "Waiting on you". A tap on a point opens the chat at that message. Written on this device from messages it has
 // already decrypted (lib/assistant/recap.ts); nothing leaves it, and no one in the chat sees that you looked.
 //
-// Today the points are the quick recap (the lines that say the most). The on-device model (on-device-ai's lib/assistant/engine.ts)
-// writes better ones from the same lines and hands them to the same bubble.
+// With the on-device model (lib/assistant/engine.ts) the points are written in its own words; without it, the quick recap
+// (the lines that say the most, tidied) shows at once.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
-import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
+import { buildPrompt, groundRecap, parseAnswer, quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
+import { generate, installedPacks } from "@/lib/assistant/engine";
+import { route } from "@/lib/assistant/packs";
+import { languageInfo } from "@/lib/i18n";
 import { tidyPoints } from "@/lib/assistant/tidy";
 import type { Id, Message } from "@/lib/types";
 import { Sheet } from "./ui";
@@ -18,11 +21,11 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { RecapBubble, type AiPoint } from "./ai-chat";
 import { AssistantFace } from "./assistant-face";
+import { DOWNLOADED, useEngine } from "./catch-up";
 
-// From this many unread messages, the unread line offers a summary.
-export const SUMMARY_FROM = 5;
+export { SUMMARY_FROM } from "./summary-from";
 
-export function SummarySheet({ open, onClose, count, messages, unreadFrom, onJump }: { open: boolean; onClose: () => void; count: number; messages: Message[]; unreadFrom: Id | null; onJump: (id: Id) => void }) {
+export function SummarySheet({ open, onClose, count, messages, unreadFrom, group, onJump }: { open: boolean; onClose: () => void; count: number; messages: Message[]; unreadFrom: Id | null; group: boolean; onJump: (id: Id) => void }) {
   const { t } = useI18n();
   return (
     <Sheet open={open} onClose={onClose} bare>
@@ -35,6 +38,7 @@ export function SummarySheet({ open, onClose, count, messages, unreadFrom, onJum
           </div>
           <SummaryBody
             messages={messages}
+            group={group}
             unreadFrom={unreadFrom}
             onJump={(id) => {
               onClose();
@@ -48,9 +52,11 @@ export function SummarySheet({ open, onClose, count, messages, unreadFrom, onJum
   );
 }
 
-function SummaryBody({ messages, unreadFrom, onJump }: { messages: Message[]; unreadFrom: Id | null; onJump: (id: Id) => void }) {
+function SummaryBody({ messages, unreadFrom, group, onJump }: { messages: Message[]; unreadFrom: Id | null; group: boolean; onJump: (id: Id) => void }) {
   const { state } = useApp();
   const { lang } = useI18n();
+  const engine = useEngine();
+  const downloaded = DOWNLOADED.has(engine.phase);
   // Read once as the sheet opens: a message arriving meanwhile doesn't change the summary under the reader's eyes.
   const [lines] = useState(() => scopeLines(chatLines(messages, state, lang), unreadFrom).lines);
   const recap = useMemo(() => {
@@ -60,6 +66,44 @@ function SummaryBody({ messages, unreadFrom, onJump }: { messages: Message[]; un
   const byId = useMemo(() => new Map(lines.map((l) => [l.id, l])), [lines]);
   // Names lead the points only when more than one person wrote them: in a chat with one person, theirs goes without saying.
   const many = new Set([...recap.points, ...recap.asks].map((p) => byId.get(p.refs.at(-1) ?? "")?.who)).size > 1;
+
+  // With the model on this device, it writes the summary in its own words: typing dots, then each point as its line is
+  // finished and checked against the messages (groundRecap). The quick recap stays if the model can't.
+  const [written, setWritten] = useState<{ points: Point[]; done: boolean } | null>(null);
+  useEffect(() => {
+    if (!downloaded || lines.length < 3) return;
+    const stop = new AbortController();
+    const me = state.me.name;
+    const prompt = buildPrompt(lines, { me: me.split(" ")[0] || me, language: languageInfo(lang).name, group });
+    const packs = route(lines, installedPacks());
+    void (async () => {
+      let answer = "";
+      let count = 0;
+      setWritten({ points: [], done: false });
+      try {
+        for await (const piece of generate(prompt, stop.signal, packs)) {
+          answer += piece;
+          const points = groundRecap(parseAnswer(answer.slice(0, answer.lastIndexOf("\n") + 1), lines), lines, me);
+          if (points.length !== count) {
+            count = points.length;
+            setWritten({ points, done: false });
+          }
+        }
+        if (stop.signal.aborted) return;
+        const points = groundRecap(parseAnswer(answer, lines), lines, me);
+        setWritten(points.length ? { points, done: true } : null);
+      } catch {
+        if (!stop.signal.aborted) setWritten(null);
+      }
+    })();
+    return () => stop.abort();
+    // Once, as the sheet opens: the lines don't change after.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [downloaded]);
+
+  if (written) {
+    return <RecapBubble points={named(written.points, byId, false)} asks={named(recap.asks, byId, many)} live={!written.done} face={null} still onJump={onJump} />;
+  }
   return (
     <RecapBubble points={named(recap.points, byId, many)} asks={named(recap.asks, byId, many)} live={false} enter face={null} still onJump={onJump} />
   );

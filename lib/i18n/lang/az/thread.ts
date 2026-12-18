@@ -877,5 +877,9 @@ export const az: Translation<typeof en> = {
   "ai.nothing": "Burada yenilik yoxdur",
   "ai.stop": "Dayandır",
   "ai.stopped": "Dayandırıldı",
+  "ai.placeholder": "Söhbətlərin haqqında soruş",
+  "ai.tooMuch": "Bu mənim üçün bir az çoxdur. Mən söhbətlərinlə məşğulam: səni məlumatlandırmaq və deyilənləri tapmaq.",
+  "ai.notFound": "Bunu söhbətlərində tapa bilmədim.",
+  "ai.hi": "Salam! Söhbətlərin haqqında soruş, məsələn şam yeməyi nə vaxtdır, ya da söhbət və ya şəxs barədə məlumat üçün ulduza toxun.",
   "ai.latest": "Ən yeniyə keç",
 };

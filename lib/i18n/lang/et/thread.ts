@@ -877,5 +877,9 @@ export const et: Translation<typeof en> = {
   "ai.nothing": "Siin pole midagi uut",
   "ai.stop": "Peata",
   "ai.stopped": "Peatatud",
+  "ai.placeholder": "Küsi oma vestluste kohta",
+  "ai.tooMuch": "See on minu jaoks natuke liiga palju. Tegelen sinu vestlustega: toon sind kurssi ja leian, mida öeldi.",
+  "ai.notFound": "Ma ei leidnud seda sinu vestlustest.",
+  "ai.hi": "Tere! Küsi minult oma vestluste kohta, näiteks millal on õhtusöök, või puuduta tähte, et saada ülevaade vestlusest või inimesest.",
   "ai.latest": "Uusima juurde",
 };

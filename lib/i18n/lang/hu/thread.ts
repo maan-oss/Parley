@@ -877,5 +877,9 @@ export const hu: Translation<typeof en> = {
   "ai.nothing": "Nincs semmi új",
   "ai.stop": "Leállítás",
   "ai.stopped": "Leállítva",
+  "ai.placeholder": "Kérdezz a csevegéseidről",
+  "ai.tooMuch": "Ez nekem kicsit sok. A csevegéseidnél maradok: elmondom, mi történt, és megkeresem, mit írtak.",
+  "ai.notFound": "Ezt nem találtam a csevegéseidben.",
+  "ai.hi": "Szia! Kérdezz a csevegéseidről, például hogy mikor lesz a vacsora, vagy koppints a csillagra, hogy megtudd, mi újság egy csevegésben vagy valakinél.",
   "ai.latest": "A legújabbhoz",
 };

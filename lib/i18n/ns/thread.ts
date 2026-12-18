@@ -887,5 +887,9 @@ export const en = {
   "ai.nothing": "Nothing new here",
   "ai.stop": "Stop",
   "ai.stopped": "Stopped",
+  "ai.placeholder": "Ask about your chats",
+  "ai.tooMuch": "That's a bit much for me. I keep to your chats: catching you up and finding what was said.",
+  "ai.notFound": "I couldn't find that in your chats.",
+  "ai.hi": "Hi! Ask me about your chats, like when dinner is, or tap the star to catch up on a chat or a person.",
   "ai.latest": "Go to the newest",
 } satisfies Messages;

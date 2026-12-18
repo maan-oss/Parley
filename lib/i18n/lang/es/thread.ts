@@ -888,5 +888,9 @@ export const es: Translation<typeof en> = {
   "ai.nothing": "Nada nuevo por aquí",
   "ai.stop": "Detener",
   "ai.stopped": "Detenido",
+  "ai.placeholder": "Pregunta sobre tus chats",
+  "ai.tooMuch": "Eso es demasiado para mí. Me dedico a tus chats: ponerte al día y encontrar lo que se dijo.",
+  "ai.notFound": "No lo encontré en tus chats.",
+  "ai.hi": "¡Hola! Pregúntame sobre tus chats, como cuándo es la cena, o toca la estrella para ponerte al día con un chat o una persona.",
   "ai.latest": "Ir a lo más reciente",
 };
