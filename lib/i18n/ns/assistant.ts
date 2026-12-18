@@ -6,6 +6,8 @@ import type { Messages } from "../types";
 
 export const en = {
   name: "Parley AI",
+  // The mark beside Parley AI's name in the list and its chat: only Parley draws it, so a person named like it can't pass for it.
+  official: "Made by Parley",
   menu: "Catch up",
   catchUp: "Catch up",
   scopeUnread_one: "{count} unread message",

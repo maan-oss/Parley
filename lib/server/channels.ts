@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { reservedName } from "../reserved-names";
 import { all, one, run, tx } from "./pg";
 import { takeTurn } from "./security";
 import { failure, type Failure } from "../i18n/errors";
@@ -363,6 +364,7 @@ export async function createChannel(owner: string, input: { name: string; descri
   const name = cleanText(input.name, false);
   const description = cleanText(input.description, true);
   if (!name) return failure("channels.nameRequired");
+  if (reservedName(name)) return failure("auth.nameReserved");
   if (charCount(name) > CHANNEL_NAME_MAX) return failure("channels.nameTooLong", { max: CHANNEL_NAME_MAX });
   if (charCount(description) > CHANNEL_DESCRIPTION_MAX) return failure("channels.descriptionTooLong", { max: CHANNEL_DESCRIPTION_MAX });
   const visibility = input.visibility;

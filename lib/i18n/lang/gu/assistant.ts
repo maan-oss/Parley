@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const gu: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Parley દ્વારા બનાવેલ",
   menu: "સારાંશ જુઓ",
   catchUp: "સારાંશ જુઓ",
   scopeUnread_one: "{count} અવાંચ્યો મેસેજ",

@@ -68,6 +68,7 @@ export const ms: Translation<typeof en> = {
   "accounts.family": "Peraturan keluarga tidak membenarkan akaun lain pada peranti ini.",
   "accounts.notHere": "Akaun itu tidak lagi dilog masuk pada peranti ini.",
   "auth.nameMissing": "Tambah nama anda.",
+  "auth.nameReserved": "Nama dengan “Parley” dikhaskan untuk Parley. Pilih nama lain.",
   "auth.phoneRequired": "Tambah nombor telefon anda. Akaun yang dibuat di India memerlukannya.",
   "auth.linkFromApp": "Akaun ini hanya log masuk ke pelayar web dengan pautan daripada apl Parley pada telefon anda. Buka Parley di sana, kemudian pautkan pelayar web ini.",
   "auth.handleInvalid": "Nama pengguna menggunakan 3–24 huruf, nombor, titik atau garis bawah.",

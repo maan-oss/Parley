@@ -68,6 +68,7 @@ export const cs: Translation<typeof en> = {
   "accounts.family": "Rodinná pravidla nedovolují další účty v tomto zařízení.",
   "accounts.notHere": "Tento účet už v tomto zařízení není přihlášený.",
   "auth.nameMissing": "Zadejte své jméno.",
+  "auth.nameReserved": "Jména se slovem „Parley“ jsou vyhrazena pro Parley. Zvolte jiné jméno.",
   "auth.phoneRequired": "Přidejte telefonní číslo. Účty vytvořené v Indii ho potřebují.",
   "auth.linkFromApp": "Tento účet se v prohlížeči přihlašuje jen odkazem z aplikace Parley ve vašem telefonu. Otevřete tam Parley a propojte tento prohlížeč.",
   "auth.handleInvalid": "Uživatelská jména používají 3–24 písmen, číslic, teček nebo podtržítek.",

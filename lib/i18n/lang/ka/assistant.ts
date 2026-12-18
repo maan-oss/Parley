@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const ka: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Parley-ს მიერ",
   menu: "შეჯამება",
   catchUp: "შეჯამება",
   scopeUnread_one: "{count} წაუკითხავი შეტყობინება",

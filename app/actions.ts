@@ -1,5 +1,6 @@
 "use server";
 
+import { reservedName } from "@/lib/reserved-names";
 import { randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run, tx } from "@/lib/server/pg";
@@ -305,6 +306,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   const phone = storedFromTyped(input.phone, readingCountries(null, input.region));
   const language = parseLang(input.language);
   if (!name) return failure("auth.nameMissing");
+  if (reservedName(name)) return failure("auth.nameReserved");
   // Under the minimum age no account is made. The date is only checked here: it is not stored (lib/age.ts).
   const age = ageGate(input.birthDate);
   if (age === "missing") return failure("auth.birthDateNeeded");

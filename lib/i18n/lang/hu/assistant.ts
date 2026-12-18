@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const hu: Translation<typeof en> = {
   name: "Parley AI",
+  official: "A Parley készítette",
   menu: "Összefoglaló",
   catchUp: "Összefoglaló",
   scopeUnread_one: "{count} olvasatlan üzenet",

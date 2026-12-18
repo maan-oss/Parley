@@ -1,0 +1,5 @@
+{
+ "note": "lib/reserved-names.ts and native ReservedNames.kt: names that read as Parley are kept for Parley.",
+ "reserved": ["Parley AI", "parley", "P a r l e y", "PARLEY Support", "Parl3y AI", "Parïey", "ParIey", "Раrley", "Parley.AI", "the parley team", "PARL€Y", "Parley-free"],
+ "allowed": ["Pearl", "Party Lee", "Ben Carter", "Parle", "Ann Mehta", "Parliament"]
+}

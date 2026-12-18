@@ -68,6 +68,7 @@ export const id: Translation<typeof en> = {
   "accounts.family": "Aturan keluarga tidak mengizinkan akun lain di perangkat ini.",
   "accounts.notHere": "Akun itu sudah tidak masuk di perangkat ini.",
   "auth.nameMissing": "Isi nama Anda.",
+  "auth.nameReserved": "Nama dengan “Parley” disimpan untuk Parley. Pilih nama lain.",
   "auth.phoneRequired": "Tambahkan nomor telepon kamu. Akun yang dibuat di India memerlukannya.",
   "auth.linkFromApp": "Akun ini hanya masuk ke browser dengan tautan dari aplikasi Parley di ponsel kamu. Buka Parley di sana, lalu tautkan browser ini.",
   "auth.handleInvalid": "Nama pengguna memakai 3–24 huruf, angka, titik, atau garis bawah.",

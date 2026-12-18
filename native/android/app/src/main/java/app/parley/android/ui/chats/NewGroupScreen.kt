@@ -183,6 +183,8 @@ fun NewGroupScreen(nav: Navigator) {
                     )
                     problem?.let { Txt(it, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp)) }
                     Button(if (busy) t("chats.group.creating") else t("chats.group.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
+                        // lib/reserved-names.ts: the server can't read a sealed name, so a name kept for Parley is turned away here.
+                        if (app.parley.android.data.ReservedNames.reserved(name)) { problem = t("errors.auth.nameReserved"); return@Button }
                         busy = true
                         problem = null
                         scope.launch {

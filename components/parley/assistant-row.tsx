@@ -11,6 +11,7 @@ import { conversation, inList } from "@/lib/assistant/conversation";
 import { spring } from "./ui";
 import { useI18n } from "./i18n";
 import { AssistantAvatar } from "./assistant-avatar";
+import { AssistantBadge } from "./assistant-badge";
 
 export function AssistantRow({ query, selectedId, desktop }: { query: string; selectedId?: string; desktop: boolean }) {
   const { t, format } = useI18n();
@@ -40,7 +41,10 @@ export function AssistantRow({ query, selectedId, desktop }: { query: string; se
         <AssistantAvatar size={desktop ? 46 : 52} />
         <span className="-mt-1 min-w-0 flex-1 md:mt-0">
           <span className="flex items-baseline justify-between gap-2">
-            <span className="truncate text-[0.96875rem] leading-snug font-semibold tracking-[-0.01em]">{name}</span>
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="truncate text-[0.96875rem] leading-snug font-semibold tracking-[-0.01em]">{name}</span>
+              <AssistantBadge />
+            </span>
             {last && (
               <span suppressHydrationWarning className="shrink-0 text-[12px] leading-snug whitespace-nowrap text-muted-foreground tabular-nums">
                 {format.listTime(last.at)}

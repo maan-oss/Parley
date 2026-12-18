@@ -1,5 +1,6 @@
 "use client";
 
+import { reservedName } from "@/lib/reserved-names";
 import Link from "next/link";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
@@ -120,6 +121,8 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
   // A private community's name and description are sealed under a key of its own, kept here under its announcement channel
   // before the server hears of it (lib/e2e/group.ts), so the community opens here at once.
   const make = async (): Promise<Awaited<ReturnType<typeof newCommunity>>> => {
+    // The server can't read a sealed name, so a name kept for Parley is turned away here too (lib/reserved-names.ts).
+    if (reservedName(name)) return failure("auth.nameReserved");
     if (listed) return answered(() => newCommunity({ name, description, hue: hueFor(name) }));
     const sealed = await sealNewCommunity(name.trim(), description).catch(() => null);
     if (!sealed) return failure("e2e.badKeys");
@@ -646,6 +649,10 @@ function EditCommunity({ open, onClose, community }: { open: boolean; onClose: (
     setError(null);
     // A sealed community's name and description go sealed under its key; the server never reads them (lib/e2e/group.ts).
     let patch: Parameters<typeof updateCommunity>[1] = { name, description };
+    if (name.trim() !== community.name && reservedName(name)) {
+      setBusy(false);
+      return setError(failure("auth.nameReserved"));
+    }
     if (community.nameCipher !== undefined) {
       const sealedEdit = await sealCommunityEdit(state.chats.find((c) => c.id === community.announcementChatId), community.announcementChatId, name, description).catch(() => null);
       if (!sealedEdit) {

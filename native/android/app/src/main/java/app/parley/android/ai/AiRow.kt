@@ -42,7 +42,11 @@ fun AiRow(nav: Navigator) {
         AssistantFace(52.dp)
         Column(Modifier.weight(1f).offset(y = (-4).dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt("Parley AI", P.type.headline.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f), maxLines = 1)
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Txt("Parley AI", P.type.headline.copy(fontSize = 15.5.sp), maxLines = 1)
+                    Spacer(Modifier.width(6.dp))
+                    AiBadge()
+                }
                 if (last != null) {
                     Spacer(Modifier.width(8.dp))
                     Txt(Fmt.listTime(last.at), P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground)

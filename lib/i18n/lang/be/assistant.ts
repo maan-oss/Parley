@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const be: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Ад Parley",
   menu: "Зводка",
   catchUp: "Зводка",
   scopeUnread_one: "{count} непрачытанае паведамленне",

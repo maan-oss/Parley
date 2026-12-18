@@ -68,6 +68,7 @@ export const ha: Translation<typeof en> = {
   "accounts.family": "Dokokin iyali ba sa barin wasu asusu a wannan na'urar.",
   "accounts.notHere": "Wannan asusun ba a shiga a ciki a wannan na'urar kuma.",
   "auth.nameMissing": "Ku ƙara sunanku.",
+  "auth.nameReserved": "Sunayen da ke da “Parley” an keɓe su ga Parley. Zaɓi wani suna.",
   "auth.phoneRequired": "Ƙara lambar wayarka. Asusun da aka yi a Indiya suna buƙatarta.",
   "auth.linkFromApp": "Wannan asusun yana shiga cikin burauza ta hanyar hanyar haɗi daga app ɗin Parley a wayarka kawai. Buɗe Parley a can, sannan ka haɗa wannan burauzar.",
   "auth.handleInvalid": "Sunayen masu amfani suna amfani da haruffa 3–24, lambobi, digo ko alamar ƙasa.",

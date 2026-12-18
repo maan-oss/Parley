@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const ha: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Parley ne ya yi",
   menu: "Taƙaitawa",
   catchUp: "Taƙaitawa",
   scopeUnread_one: "Saƙo {count} da ba a karanta ba",

@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const ga: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Déanta ag Parley",
   menu: "Tar suas chun dáta",
   catchUp: "Tar suas chun dáta",
   scopeUnread_one: "{count} teachtaireacht gan léamh",

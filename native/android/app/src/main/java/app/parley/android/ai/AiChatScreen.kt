@@ -203,7 +203,11 @@ fun AiChatScreen(nav: Navigator) {
             AssistantFace(38.dp, mood)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Txt("Parley AI", P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Txt("Parley AI", P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
+                    Spacer(Modifier.width(6.dp))
+                    AiBadge()
+                }
                 val reading = turns.firstOrNull { it.id == busy }
                 if (reading != null) Txt(t("thread.ai.reading", "name" to (reading.subject?.name ?: t("chats.nav.chats"))), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
             }

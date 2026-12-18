@@ -1,5 +1,6 @@
 // Where encryption meets the operations: what the browser encrypts before it sends an operation, and what it opens
 // when one arrives. The rest of the app keeps working with plain text; only the wire format changes.
+import { reservedName } from "../reserved-names";
 import type { Op } from "../ops";
 import type { Chat, Community, LinkPreview, Message, Meta, ScheduledCall, Settings, State, Status, StatusMeta, User } from "../types";
 import { firstLink } from "../message-meta";
@@ -284,6 +285,8 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
     if (op.type === "groupInfo" && (op.patch.name !== undefined || op.patch.description !== undefined)) {
       // An encrypted group's name and description are sealed with the group's key (lib/e2e/group.ts). A legacy group keeps its plain text.
       const chat = state.chats.find((c) => c.id === op.chatId);
+      // A name kept for Parley is turned away here, as the server can't read a sealed one (lib/reserved-names.ts).
+      if (op.patch.name !== undefined && op.patch.name !== chat?.name && reservedName(op.patch.name)) return { ok: false, code: "auth.nameReserved" };
       if (!chat || !isEncryptedGroup(chat)) return op;
       const key = await groupKeyOf(chat);
       if (!key) return { ok: false, code: "e2e.badKeys" };

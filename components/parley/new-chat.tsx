@@ -1,5 +1,6 @@
 "use client";
 
+import { reservedName } from "@/lib/reserved-names";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -740,6 +741,11 @@ function NewGroup() {
     // The name and description are sealed under a new key, which goes to the members' devices. The server keeps neither in the clear
     // (lib/e2e/group.ts).
     const memberIds = pickedList.map((u) => u.id);
+    // The server can't read a sealed name, so a name kept for Parley is turned away here (lib/reserved-names.ts).
+    if (reservedName(name)) {
+      setBusy(false);
+      return setError(failure("auth.nameReserved"));
+    }
     const sealed = await sealNewGroup(name.trim(), about, [state.me.id, ...memberIds]).catch(() => null);
     if (!sealed) {
       setBusy(false);

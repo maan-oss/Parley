@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const ps: Translation<typeof en> = {
   name: "Parley AI",
+  official: "د Parley جوړ کړی",
   menu: "د چټ لنډیز",
   catchUp: "لنډیز",
   scopeUnread_one: "{count} نه لوستل شوی پیغام",

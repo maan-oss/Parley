@@ -144,6 +144,7 @@ fun EditGroupScreen(nav: Navigator, chatId: String) {
         SectionLabel("Description")
         Field(about, { if (it.length <= 500) about = it }, "What it's for", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
         PrimaryButton("Save", Modifier.fillMaxWidth().padding(16.dp), enabled = name.isNotBlank() && !busy, busy = busy) {
+            if (name.trim() != info?.name && app.parley.android.data.ReservedNames.reserved(name)) { Toasts.show(app.parley.android.data.t("errors.auth.nameReserved")); return@PrimaryButton }
             busy = true
             scope.launch {
                 val ok = try { repo.engine.editGroup(chatId, name, about); true } catch (e: Exception) { false }

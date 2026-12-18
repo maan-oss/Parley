@@ -68,6 +68,7 @@ export const et: Translation<typeof en> = {
   "accounts.family": "Pere reeglid ei luba sellel seadmel teisi kontosid.",
   "accounts.notHere": "See konto ei ole enam selles seadmes sisse logitud.",
   "auth.nameMissing": "Lisage oma nimi.",
+  "auth.nameReserved": "Nimed sõnaga „Parley“ on hoitud Parleyle. Vali teine nimi.",
   "auth.phoneRequired": "Lisa oma telefoninumber. Indias tehtud kontodel on see vaja.",
   "auth.linkFromApp": "See konto logib brauseris sisse ainult lingiga oma telefoni Parley rakendusest. Ava seal Parley ja seejärel seo see brauser.",
   "auth.handleInvalid": "Kasutajanimed koosnevad 3–24 tähest, numbrist, punktist või allkriipsust.",

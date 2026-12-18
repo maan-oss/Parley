@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const vi: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Do Parley tạo",
   menu: "Tóm tắt",
   catchUp: "Tóm tắt",
   scopeUnread_one: "{count} tin nhắn chưa đọc",

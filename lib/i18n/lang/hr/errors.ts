@@ -68,6 +68,7 @@ export const hr: Translation<typeof en> = {
   "accounts.family": "Obiteljska pravila ne dopuštaju druge račune na ovom uređaju.",
   "accounts.notHere": "Taj račun više nije prijavljen na ovom uređaju.",
   "auth.nameMissing": "Upišite svoje ime.",
+  "auth.nameReserved": "Imena s „Parley” rezervirana su za Parley. Odaberite drugo ime.",
   "auth.phoneRequired": "Dodajte broj mobitela. Računi napravljeni u Indiji ga trebaju.",
   "auth.linkFromApp": "Ovaj račun se u pregledniku prijavljuje samo poveznicom iz aplikacije Parley na vašem telefonu. Otvorite tamo Parley, a zatim povežite ovaj preglednik.",
   "auth.handleInvalid": "Korisnička imena smiju sadržavati 3–24 slova, brojeve, točke ili donje crte.",

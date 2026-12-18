@@ -68,6 +68,7 @@ export const ga: Translation<typeof en> = {
   "accounts.family": "Ní cheadaíonn rialacha an teaghlaigh cuntais eile ar an ngléas seo.",
   "accounts.notHere": "Níl an cuntas sin logáilte isteach ar an ngléas seo a thuilleadh.",
   "auth.nameMissing": "Cuir d’ainm leis.",
+  "auth.nameReserved": "Coinnítear ainmneacha ina bhfuil “Parley” do Parley. Roghnaigh ainm eile.",
   "auth.phoneRequired": "Cuir d'uimhir ghutháin leis. Teastaíonn sé ó chuntais a dhéantar san India.",
   "auth.linkFromApp": "Ní logálann an cuntas seo isteach i mbrabhsálaí ach le nasc ó aip Parley ar do ghuthán. Oscail Parley ansin, ansin nasc an brabhsálaí seo.",
   "auth.handleInvalid": "Úsáideann ainmneacha úsáideora 3–24 litir, uimhir, poncanna nó íoslínte.",

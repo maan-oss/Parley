@@ -68,6 +68,7 @@ export const he: Translation<typeof en> = {
   "accounts.family": "כללי המשפחה לא מאפשרים חשבונות אחרים במכשיר הזה.",
   "accounts.notHere": "החשבון הזה כבר לא מחובר במכשיר הזה.",
   "auth.nameMissing": "הוסף את השם שלך.",
+  "auth.nameReserved": "שמות עם ”Parley“ שמורים ל-Parley. בחרו שם אחר.",
   "auth.phoneRequired": "הוסיפו את מספר הטלפון שלכם. חשבונות שנוצרו בהודו צריכים אחד.",
   "auth.linkFromApp": "החשבון הזה נכנס לדפדפן רק באמצעות קישור מאפליקציית Parley בטלפון שלכם. פתחו שם את Parley, ואז קשרו את הדפדפן הזה.",
   "auth.handleInvalid": "שמות משתמש מכילים 3–24 אותיות, ספרות, נקודות או קווים תחתונים.",

@@ -68,6 +68,7 @@ export const ro: Translation<typeof en> = {
   "accounts.family": "Regulile familiei nu permit alte conturi pe acest dispozitiv.",
   "accounts.notHere": "Contul acela nu mai este conectat pe acest dispozitiv.",
   "auth.nameMissing": "Adăugați numele dumneavoastră.",
+  "auth.nameReserved": "Numele cu „Parley” sunt rezervate pentru Parley. Alege alt nume.",
   "auth.phoneRequired": "Adăugați numărul de telefon. Conturile create în India au nevoie de unul.",
   "auth.linkFromApp": "Acest cont se conectează într-un browser doar printr-un link din aplicația Parley de pe telefonul dvs. Deschideți Parley acolo, apoi conectați acest browser.",
   "auth.handleInvalid": "Numele de utilizator poate avea între 3 și 24 de litere, cifre, puncte sau liniuțe de subliniere.",

@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const zhCN: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Parley 官方",
   menu: "摘要",
   catchUp: "摘要",
   scopeUnread_one: "{count} 条未读消息",

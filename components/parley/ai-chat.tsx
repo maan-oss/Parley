@@ -1,5 +1,6 @@
 "use client";
 
+import { AssistantBadge } from "./assistant-badge";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -144,7 +145,10 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, menu, en
         <div className="flex min-w-0 flex-1 items-center gap-2.5 px-1.5">
           <AssistantFace size={desktop ? 40 : 38} mood={mood} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[15.5px] font-semibold tracking-[-0.01em]">Parley AI</span>
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="truncate text-[15.5px] font-semibold tracking-[-0.01em]">Parley AI</span>
+              <AssistantBadge />
+            </span>
             <AnimatePresence initial={false}>
               {busyTurn && (
                 <motion.span

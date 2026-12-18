@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const rw: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Byakozwe na Parley",
   menu: "Menya ibyabaye",
   catchUp: "Menya ibyabaye",
   scopeUnread_one: "Ubutumwa {count} butarasomwa",

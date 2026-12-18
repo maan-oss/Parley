@@ -68,6 +68,7 @@ export const zhTW: Translation<typeof en> = {
   "accounts.family": "家庭規則不允許在此裝置上使用其他帳號。",
   "accounts.notHere": "該帳號已不在此裝置上登入。",
   "auth.nameMissing": "請輸入你的名字。",
+  "auth.nameReserved": "含「Parley」的名稱保留給 Parley。請換一個名稱。",
   "auth.phoneRequired": "請填寫手機號碼。在印度建立的帳號需要填寫。",
   "auth.linkFromApp": "此帳號只能透過你手機上 Parley 應用程式的連結登入瀏覽器。請在手機上開啟 Parley，然後連結此瀏覽器。",
   "auth.handleInvalid": "使用者名稱須為 3 至 24 個字母、數字、句點或底線。",

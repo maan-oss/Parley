@@ -68,6 +68,7 @@ export const de: Translation<typeof en> = {
   "accounts.family": "Familienregeln erlauben keine weiteren Konten auf diesem Gerät.",
   "accounts.notHere": "Dieses Konto ist auf diesem Gerät nicht mehr angemeldet.",
   "auth.nameMissing": "Geben Sie Ihren Namen ein.",
+  "auth.nameReserved": "Namen mit „Parley“ sind Parley vorbehalten. Wählen Sie einen anderen Namen.",
   "auth.phoneRequired": "Gib deine Telefonnummer ein. Konten aus Indien brauchen eine.",
   "auth.linkFromApp": "Dieses Konto meldet sich nur über einen Link aus der Parley-App auf deinem Telefon in einem Browser an. Öffne dort Parley und verknüpfe dann diesen Browser.",
   "auth.handleInvalid": "Benutzernamen bestehen aus 3–24 Buchstaben, Zahlen, Punkten oder Unterstrichen.",

@@ -68,6 +68,7 @@ export const nl: Translation<typeof en> = {
   "accounts.family": "Gezinsregels staan geen andere accounts op dit apparaat toe.",
   "accounts.notHere": "Dat account is niet meer aangemeld op dit apparaat.",
   "auth.nameMissing": "Vul uw naam in.",
+  "auth.nameReserved": "Namen met ‘Parley’ zijn voorbehouden aan Parley. Kies een andere naam.",
   "auth.phoneRequired": "Voeg je telefoonnummer toe. Accounts die in India zijn gemaakt, hebben er een nodig.",
   "auth.linkFromApp": "Dit account logt alleen in een browser in met een link uit de Parley-app op je telefoon. Open Parley daar en koppel daarna deze browser.",
   "auth.handleInvalid": "Gebruikersnamen bestaan uit 3–24 letters, cijfers, punten of underscores.",

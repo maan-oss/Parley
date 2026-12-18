@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import { reservedName } from "../reserved-names";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
 import { t } from "../i18n";
@@ -1518,6 +1519,7 @@ async function commitGroupInfo(actor: string, op: Extract<Op, { type: "groupInfo
     const name = typeof patch.name === "string" ? patch.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX) : undefined;
     const description = typeof patch.description === "string" ? patch.description.trim().slice(0, GROUP_DESCRIPTION_MAX) : undefined;
     if (name === "") return failure("groups.nameMissing");
+    if (name !== undefined && name !== row.name && reservedName(name)) return failure("auth.nameReserved");
     if (name !== undefined && name !== row.name) {
       await run("UPDATE chats SET name = ? WHERE id = ?", [name, row.id]);
       changes.push({ patch: { name }, line: (you): Line => (you ? { key: "renamedYou", vars: { name } } : { key: "renamed", vars: { who, name } }) });
@@ -1939,6 +1941,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
     case "profile": {
       const name = op.name.trim().slice(0, 40);
       if (!name) return failure("settings.nameEmpty");
+      if (reservedName(name)) return failure("auth.nameReserved");
       // A sealed profile (lib/server/profile-keys.ts) takes its about line only sealed; the name stays plain, for search.
       if ((await userRow(actor))?.profile_epoch != null) {
         const aboutCipher = op.aboutCipher;
@@ -2598,6 +2601,7 @@ export async function createGroup(
   if (sealed && (!sealedTextOk(input.nameCipher) || (descriptionCipher !== "" && !sealedTextOk(descriptionCipher)))) return failure("e2e.badEnvelope");
   const name = sealed ? "" : input.name.replace(/\s+/g, " ").trim().slice(0, GROUP_NAME_MAX);
   if (!sealed && !name) return failure("groups.nameMissing");
+  if (!sealed && reservedName(name)) return failure("auth.nameReserved");
   const wanted: string[] = [];
   for (const id of Array.from(new Set(input.memberIds))) {
     if (id !== actor && (await userRow(id)) && !(await isBlocked(id, actor)) && !(await isBlocked(actor, id))) wanted.push(id);
@@ -3190,6 +3194,7 @@ export async function editCommunity(
   const name = typeof patch?.name === "string" ? patch.name.replace(/\s+/g, " ").trim().slice(0, COMMUNITY_NAME_MAX) : row.name;
   const description = typeof patch?.description === "string" ? patch.description.trim().slice(0, COMMUNITY_DESCRIPTION_MAX) : row.description;
   if (!name) return failure("community.nameMissing");
+  if (name !== row.name && reservedName(name)) return failure("auth.nameReserved");
   if (name === row.name && description === row.description) return { ok: true };
   await tx(async () => {
     await run("UPDATE communities SET name = ?, description = ? WHERE id = ?", [name, description, row.id]);
@@ -3301,6 +3306,7 @@ export async function createCommunity(
   }
   const name = sealed ? "" : input.name.trim().slice(0, 60);
   if (!sealed && !name) return failure("community.nameMissing");
+  if (!sealed && reservedName(name)) return failure("auth.nameReserved");
   const checked = sealed ? await keysFrom(actor, sealed.keyEnvelope, true) : ({ ok: true, keys: null } as const);
   if (!checked.ok) return checked;
   return tx(async (): Promise<Result & { communityId?: string; announcementChatId?: string }> => {

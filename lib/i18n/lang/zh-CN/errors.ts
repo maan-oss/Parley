@@ -68,6 +68,7 @@ export const zhCN: Translation<typeof en> = {
   "accounts.family": "家庭规则不允许在此设备上使用其他账号。",
   "accounts.notHere": "该账号已不在此设备上登录。",
   "auth.nameMissing": "请填写你的名字。",
+  "auth.nameReserved": "含“Parley”的名称为 Parley 保留。请换一个名称。",
   "auth.phoneRequired": "请填写手机号码。在印度注册的账号需要填写。",
   "auth.linkFromApp": "此账号只能通过你手机上的 Parley 应用中的链接登录浏览器。请在手机上打开 Parley，然后关联此浏览器。",
   "auth.handleInvalid": "用户名由 3–24 个字母、数字、点或下划线组成。",

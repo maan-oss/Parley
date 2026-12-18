@@ -68,6 +68,7 @@ export const vi: Translation<typeof en> = {
   "accounts.family": "Quy tắc gia đình không cho phép thêm tài khoản khác trên thiết bị này.",
   "accounts.notHere": "Tài khoản đó không còn đăng nhập trên thiết bị này.",
   "auth.nameMissing": "Hãy thêm tên của bạn.",
+  "auth.nameReserved": "Tên có “Parley” được dành riêng cho Parley. Hãy chọn tên khác.",
   "auth.phoneRequired": "Thêm số điện thoại của bạn. Tài khoản được tạo ở Ấn Độ cần số này.",
   "auth.linkFromApp": "Tài khoản này chỉ đăng nhập trên trình duyệt bằng liên kết từ ứng dụng Parley trên điện thoại của bạn. Hãy mở Parley trên đó, rồi liên kết trình duyệt này.",
   "auth.handleInvalid": "Tên người dùng dùng 3–24 chữ cái, số, dấu chấm hoặc dấu gạch dưới.",

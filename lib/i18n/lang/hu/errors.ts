@@ -68,6 +68,7 @@ export const hu: Translation<typeof en> = {
   "accounts.family": "A családi szabályok nem engedélyeznek további fiókokat ezen az eszközön.",
   "accounts.notHere": "Ez a fiók már nincs bejelentkezve ezen az eszközön.",
   "auth.nameMissing": "Adja meg a nevét.",
+  "auth.nameReserved": "A „Parley” szót tartalmazó nevek a Parley-nek vannak fenntartva. Válassz másik nevet.",
   "auth.phoneRequired": "Add meg a telefonszámodat. Indiában létrehozott fiókokhoz ez kell.",
   "auth.linkFromApp": "Ez a fiók böngészőben csak a telefonodon lévő Parley-alkalmazásból kapott hivatkozással jelentkezik be. Nyisd meg ott a Parley-t, majd kapcsold össze ezt a böngészőt.",
   "auth.handleInvalid": "A felhasználónév 3–24 betűből, számból, pontból vagy aláhúzásjelből állhat.",

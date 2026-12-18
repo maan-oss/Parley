@@ -68,6 +68,7 @@ export const es: Translation<typeof en> = {
   "accounts.family": "Las reglas familiares no permiten otras cuentas en este dispositivo.",
   "accounts.notHere": "Esa cuenta ya no tiene la sesión iniciada en este dispositivo.",
   "auth.nameMissing": "Escribe tu nombre.",
+  "auth.nameReserved": "Los nombres con «Parley» están reservados para Parley. Elige otro nombre.",
   "auth.phoneRequired": "Añade tu número de teléfono. Las cuentas creadas en India lo necesitan.",
   "auth.linkFromApp": "Esta cuenta inicia sesión en un navegador solo con un enlace desde la app Parley de tu teléfono. Abre Parley allí y luego vincula este navegador.",
   "auth.handleInvalid": "El nombre de usuario debe tener de 3 a 24 letras, números, puntos o guiones bajos.",

@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const ml: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Parley നിർമ്മിച്ചത്",
   menu: "ചാറ്റ് സംഗ്രഹം",
   catchUp: "സംഗ്രഹം",
   scopeUnread_one: "{count} വായിക്കാത്ത സന്ദേശം",

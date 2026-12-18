@@ -68,6 +68,7 @@ export const az: Translation<typeof en> = {
   "accounts.family": "Ailə qaydaları bu cihazda başqa hesablara icazə vermir.",
   "accounts.notHere": "Bu hesab artıq bu cihazda daxil olmuş deyil.",
   "auth.nameMissing": "Adınızı əlavə edin.",
+  "auth.nameReserved": "İçində “Parley” olan adlar Parley üçün saxlanılır. Başqa ad seç.",
   "auth.phoneRequired": "Telefon nömrənizi əlavə edin. Hindistanda yaradılan hesablar üçün tələb olunur.",
   "auth.linkFromApp": "Bu hesab brauzerə yalnız telefonunuzdakı Parley tətbiqindən keçid ilə daxil olur. Orada Parley-i açın, sonra bu brauzeri bağlayın.",
   "auth.handleInvalid": "İstifadəçi adlarında 3–24 hərf, rəqəm, nöqtə və ya alt xətt istifadə olunur.",

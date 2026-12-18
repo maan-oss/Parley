@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const si: Translation<typeof en> = {
   name: "Parley AI",
+  official: "Parley විසින් සාදන ලදී",
   menu: "සාරාංශය බලන්න",
   catchUp: "සාරාංශය",
   scopeUnread_one: "නොකියවූ පණිවිඩ {count}",

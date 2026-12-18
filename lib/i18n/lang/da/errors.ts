@@ -68,6 +68,7 @@ export const da: Translation<typeof en> = {
   "accounts.family": "Familiereglerne tillader ikke andre konti på denne enhed.",
   "accounts.notHere": "Den konto er ikke længere logget ind på denne enhed.",
   "auth.nameMissing": "Skriv dit navn.",
+  "auth.nameReserved": "Navne med “Parley” er forbeholdt Parley. Vælg et andet navn.",
   "auth.phoneRequired": "Tilføj dit telefonnummer. Konti oprettet i Indien skal have ét.",
   "auth.linkFromApp": "Denne konto logger kun ind i en browser med et link fra Parley-appen på din telefon. Åbn Parley dér, og forbind derefter denne browser.",
   "auth.handleInvalid": "Brugernavne bruger 3–24 bogstaver, tal, punktummer eller understregninger.",

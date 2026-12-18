@@ -3,6 +3,7 @@ import type { en } from "../../ns/assistant";
 
 export const lo: Translation<typeof en> = {
   name: "Parley AI",
+  official: "ສ້າງໂດຍ Parley",
   menu: "ສະຫຼຸບແຊັດ",
   catchUp: "ສະຫຼຸບແຊັດ",
   scopeUnread_one: "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານ {count} ຂໍ້ຄວາມ",
