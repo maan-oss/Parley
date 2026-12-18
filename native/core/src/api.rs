@@ -103,6 +103,9 @@ pub enum SyncAnswer {
     Failed,
 }
 
+/// How long a small request (not the live stream, not a file) may take before it counts as failed.
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(45);
+
 impl Api {
     pub fn new(base: &str, store: Arc<Store>) -> Api {
         let cookies = Arc::new(Cookies::new(store));
@@ -113,21 +116,28 @@ impl Api {
         if let Ok(v) = reqwest::header::HeaderValue::from_str(&base) {
             headers.insert(reqwest::header::ORIGIN, v);
         }
-        let build = |timeout: Option<Duration>| {
-            let mut b = reqwest::Client::builder()
+        let build = || {
+            reqwest::Client::builder()
                 .user_agent(USER_AGENT)
                 .default_headers(headers.clone())
                 .cookie_provider(cookies.clone())
                 .connect_timeout(Duration::from_secs(10))
                 .pool_idle_timeout(Duration::from_secs(90))
                 .tcp_keepalive(Duration::from_secs(30))
-                .gzip(true);
-            if let Some(t) = timeout {
-                b = b.timeout(t);
-            }
-            b.build().expect("an HTTP client")
+                // A ping every 25 seconds while the connection is open, so a phone's network keeps it and a dead one is
+                // noticed within seconds rather than on the next message.
+                .http2_keep_alive_interval(Duration::from_secs(25))
+                .http2_keep_alive_timeout(Duration::from_secs(10))
+                .http2_keep_alive_while_idle(true)
+                .gzip(true)
+                .build()
+                .expect("an HTTP client")
         };
-        Api { skew: std::sync::atomic::AtomicI64::new(0), base, http: build(Some(Duration::from_secs(45))), stream_http: build(None), cookies }
+        // The live stream and every small request (a message, a sync, a call's signal) share one connection: the stream keeps
+        // it open, so a message sent after a quiet spell goes at once instead of opening a new connection first (three round
+        // trips to the server, about half a second from Australia to Mumbai). Files go on a connection of their own, so a big
+        // upload never holds a message up behind it. Small requests carry their own time limit (REQUEST_TIMEOUT).
+        Api { skew: std::sync::atomic::AtomicI64::new(0), base, http: build(), stream_http: build(), cookies }
     }
 
     fn url(&self, path: &str) -> String {
@@ -146,6 +156,7 @@ impl Api {
             .post(self.url(&format!("/api/app/{name}")))
             .header("Content-Type", "application/json")
             .body(args.to_string())
+            .timeout(REQUEST_TIMEOUT)
             .send()
             .await
             .map_err(|_| ApiError::Network)?;
@@ -163,6 +174,7 @@ impl Api {
             .post(self.url("/api/commit"))
             .header("Content-Type", "application/json")
             .body(json!({ "op": op, "clientId": client_id }).to_string())
+            .timeout(REQUEST_TIMEOUT)
             .send()
             .await
             .map_err(|_| ApiError::Network)?;
@@ -181,6 +193,7 @@ impl Api {
             .header("Content-Type", "application/json")
             .header("X-Parley-Account", as_user)
             .body(body)
+            .timeout(REQUEST_TIMEOUT)
             .send()
             .await
         {
@@ -211,6 +224,7 @@ impl Api {
         let res = self
             .http
             .get(self.url(&format!("/api/events/alive?client={client}{}", if away { "&away=1" } else { "" })))
+            .timeout(REQUEST_TIMEOUT)
             .send()
             .await
             .map_err(|_| ApiError::Network)?;
@@ -228,6 +242,7 @@ impl Api {
             .post(self.url("/api/events/typing"))
             .header("Content-Type", "application/json")
             .body(json!({ "chatId": chat_id, "kind": kind, "seq": seq }).to_string())
+            .timeout(REQUEST_TIMEOUT)
             .send()
             .await;
     }
@@ -235,7 +250,7 @@ impl Api {
     /// The live stream of events (Server-Sent Events). Calls `each` with every event until the stream ends or fails.
     pub async fn events(&self, as_user: &str, client: &str, mut each: impl FnMut(Value)) -> Result<(), ApiError> {
         let res = self
-            .stream_http
+            .http
             .get(self.url(&format!("/api/events?as={as_user}&client={client}")))
             .header("Accept", "text/event-stream")
             .send()
@@ -304,7 +319,7 @@ impl Api {
 
     /// A JSON GET from one of the website's routes, answered with JSON (a refusal's body too, below 500).
     pub async fn get_json(&self, path: &str) -> Result<Value, ApiError> {
-        let res = self.http.get(self.url(path)).send().await.map_err(|_| ApiError::Network)?;
+        let res = self.http.get(self.url(path)).timeout(REQUEST_TIMEOUT).send().await.map_err(|_| ApiError::Network)?;
         let status = res.status().as_u16();
         if status == 401 {
             return Err(ApiError::SignedOut);
@@ -317,7 +332,7 @@ impl Api {
 
     /// A JSON request to one of the website's routes (POST, DELETE...), answered with JSON.
     pub async fn send_json(&self, method: reqwest::Method, path: &str, body: &Value) -> Result<Value, ApiError> {
-        let res = self.http.request(method, self.url(path)).json(body).send().await.map_err(|_| ApiError::Network)?;
+        let res = self.http.request(method, self.url(path)).json(body).timeout(REQUEST_TIMEOUT).send().await.map_err(|_| ApiError::Network)?;
         let status = res.status().as_u16();
         if status == 401 {
             return Err(ApiError::SignedOut);

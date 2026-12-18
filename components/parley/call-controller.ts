@@ -140,9 +140,10 @@ const isLineTrouble = (err: unknown) => err instanceof LineTrouble || err instan
 // Until then a call, made or answered, doesn't wait to ask.
 const ICE_FRESH_MS = 4 * 60 * 60_000;
 
-// How long the caller's offer, made while it rings, waits for its addresses before it goes to the other person's phone, and how
-// long an answer waits for this side's (most were found while it rang, so this is rarely reached).
-const EARLY_GATHER_MS = 1500;
+// How long the caller's offer, made while it rings, waits for its addresses before it goes to the other person's phone (most
+// networks find theirs well inside half a second; any found later follow it one at a time, so a slow one no longer holds the
+// offer back from someone quick to answer), and how long an answer waits for this side's (most were found while it rang).
+const EARLY_GATHER_MS = 500;
 const ANSWER_GATHER_MS = 300;
 
 // The line of an SDP that names it ("o="): the same offer sent twice has the same one; a fresh offer (an ICE restart) has a new version.

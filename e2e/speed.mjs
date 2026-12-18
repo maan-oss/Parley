@@ -150,8 +150,9 @@ try {
   for (const t of Object.values(got)) steps.push({ at: t, who: "ben", step: "on-screen" });
   steps.sort((a, b) => a.at - b.at);
   breakdown("message", Object.values(sent));
-  // 4. Calls: the tap to Ben's phone ringing, and Accept to both hearing each other.
-  const rings = [], connects = [], taps = [], yeses = [];
+  // 4. Calls: the tap to Ben's phone ringing, and Accept to both hearing each other. (SKIP_CALLS=1 leaves them out.)
+  const rings = [], connects = [], hears = [], taps = [], yeses = [];
+  if (!process.env.SKIP_CALLS) {
   for (let i = 0; i < ROUNDS; i++) {
     await A.goto(chatUrl);
     await B.goto(`${BASE}/chats`);
@@ -164,18 +165,24 @@ try {
     await ring.waitFor({ timeout: T });
     rings.push(Date.now() - tap);
     await B.waitForTimeout(1500);
+    await Promise.all([A, B].map((p) => p.evaluate(() => (window.__connAt = 0))));
     const yes = Date.now();
     yeses.push(yes);
     await ring.getByRole("button", { name: "Accept", exact: true }).click();
     const heard = await bothHearAt(A, B);
-    connects.push(heard ? heard - yes : 99999);
+    hears.push(heard ? heard - yes : 99999);
+    // Connected: both sides' connections up (the stand-in microphone only beeps now and then, so "heard" rounds up to it).
+    const [ca, cb] = await Promise.all([A, B].map((p) => p.evaluate(() => window.__connAt)));
+    connects.push(ca && cb ? Math.max(ca, cb) - yes : 99999);
     await A.getByRole("button", { name: "End call", exact: true }).click({ timeout: T });
     await A.waitForTimeout(2500);
   }
   out.callRings = { median: med(rings), worst: worst(rings) };
   out.callConnects = { median: med(connects), worst: worst(connects) };
+  out.callHeard = { median: med(hears), worst: worst(hears) };
   breakdown("call from the tap", taps);
   breakdown("call from Accept", yeses);
+  }
 } catch (e) {
   out.error = e.message.split("\n")[0];
 } finally {

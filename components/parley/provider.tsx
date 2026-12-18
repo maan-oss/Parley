@@ -1,7 +1,7 @@
 "use client";
 
 import { withCards } from "@/lib/contact-cards";
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
 import { setPageTextScale, setPageTheme } from "@/lib/theme";
@@ -689,7 +689,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }));
   const controller = calls.one.controller;
   const groupController = calls.group.controller;
-  useEffect(() => whenIdle(() => Promise.all([calls.one.preload(), calls.group.preload()]), 8000), [calls]);
+  useEffect(() => whenIdle(() => Promise.all([calls.one.preload(), calls.group.preload()]), 4000), [calls]);
   // The updates kept in this device's archive are read once the app has settled, so the Updates page has them from its first
   // frame rather than its rows moving down as they arrive (status-archive.ts keeps them for the visit).
   useEffect(() => (meId ? whenIdle(() => import("@/lib/status-archive").then((m) => void m.subscribeArchive(meId, () => {})), 1200) : undefined), [meId]);
@@ -1935,6 +1935,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           ? { ...made, message: { ...made.message, meta: { ...made.message.meta, rk: newReactionKey() } } }
           : made;
       noteOp(op);
+      if (op.type === "insert") {
+        // A message starts on its way first, and is drawn as a transition: drawing it takes the page a few tens of
+        // milliseconds (more on a slow phone), done in short slices, so sealing it and sending it go on between them
+        // rather than waiting for the whole drawing. It still shows within a frame or two.
+        persist(op);
+        startTransition(() => dispatch(op));
+        return;
+      }
       if (OPTIMISTIC.has(op.type)) dispatch(op);
       persist(op);
     },

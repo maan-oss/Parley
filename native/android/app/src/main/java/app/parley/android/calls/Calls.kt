@@ -70,6 +70,9 @@ object Calls {
         val note: String = "",
     )
 
+    // How long an answer waits for this side's first addresses before it goes.
+    private val ANSWER_GATHER_MS = 300L
+
     private val _view = MutableStateFlow<View?>(null)
     val view: StateFlow<View?> = _view
     // Everything about the call runs one step at a time, in the order it came: signals, taps and WebRTC's callbacks never race.
@@ -138,6 +141,9 @@ object Calls {
             signal(start.callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
             if (video) signal(start.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
         }
+        // WebRTC and the relay's addresses get ready while the call is being placed (after it has gone out, on this one line
+        // of work), so the offer follows the ring at once.
+        warmUp()
     }
 
     /** Takes a call that rings here. */
@@ -160,8 +166,10 @@ object Calls {
             attachToTransceivers(peer)
             val answer = peer.create(false, iceRestart = false) ?: return@launch end("The call couldn't connect")
             peer.setLocal(answer)
-            // A moment for this side's addresses to go inside the answer, so the caller can connect at once.
-            withTimeoutOrNull(1_200) { while (peer.iceGatheringState() != PeerConnection.IceGatheringState.COMPLETE) delay(40) }
+            // A moment for this side's first addresses to go inside the answer; the rest follow one at a time as they are found.
+            // (Gathering never reports itself complete here, since it goes on for the whole call: waiting for that held every
+            // answer back 1.2 seconds.)
+            withTimeoutOrNull(ANSWER_GATHER_MS) { while (peer.localDescription?.description?.contains("a=candidate") != true) delay(20) }
             val sdp = peer.localDescription?.description ?: answer.description
             val payload = JSONObject().put("kind", "answer").put("sdp", sdp).put("of", originOf(offer))
             try {
@@ -251,6 +259,7 @@ object Calls {
                     video = e.optString("media") == "video", incoming = true, phase = Phase.Incoming, cameraOn = e.optString("media") == "video",
                     speaker = e.optString("media") == "video", note = if (e.optString("media") == "video") "Video call" else "Voice call",
                 )
+                warmUp()
                 if (acceptOnRing == callId) {
                     acceptOnRing = null
                     kotlinx.coroutines.withContext(Dispatchers.Main) { CallPermissions.ask(e.optString("media") == "video") { ok -> if (ok) accept() else decline() } }
@@ -328,8 +337,32 @@ object Calls {
         return f
     }
 
-    private suspend fun makePeer(callId: String, offering: Boolean): PeerConnection? {
+    // The relay's addresses and credentials, kept for four hours (they last twelve), as the website keeps them (ICE_FRESH_MS).
+    private var iceKept: List<PeerConnection.IceServer>? = null
+    private var iceAt = 0L
+
+    private suspend fun freshIce(): List<PeerConnection.IceServer> {
+        iceKept?.let { if (System.currentTimeMillis() - iceAt < 4 * 60 * 60_000L) return it }
         val ice = iceServers()
+        if (ice.isNotEmpty()) {
+            iceKept = ice
+            iceAt = System.currentTimeMillis()
+        }
+        return ice
+    }
+
+    /** Starts WebRTC and fetches the relay's addresses ahead of need: while it rings, or while a call is being placed. */
+    private fun warmUp() {
+        scope.launch {
+            try {
+                factory()
+                freshIce()
+            } catch (e: Exception) {}
+        }
+    }
+
+    private suspend fun makePeer(callId: String, offering: Boolean): PeerConnection? {
+        val ice = freshIce()
         val config = PeerConnection.RTCConfiguration(ice).apply {
             sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY

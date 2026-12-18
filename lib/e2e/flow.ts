@@ -12,7 +12,7 @@ import { grantKeylessStatus } from "./status-grant";
 import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { newKey, openWith, sealWith } from "./secret";
 import { newReactionKey, openReaction, reactionKeyOf, sealReaction, withReactions } from "./reactions";
-import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect, thisDeviceId } from "./client";
+import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect, thisDeviceId, whenKept } from "./client";
 import { noteOpened } from "./opened";
 import { OwnSealError, openBroadcast, openBroadcasts, openFolders, openLabels, openSettings, sealBroadcast, sealFolders, sealLabels, sealQuickReplies, sealContacts } from "./own";
 import { cleanCards } from "../contact-cards";
@@ -469,8 +469,8 @@ export async function openMessage(m: Message): Promise<Message> {
   const group = isGroupCipher(cipher);
   const payload = group ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher) : await openEnvelope(m.id, m.senderId, cipher);
   if (!payload) return { ...rest, body: "", meta: { ...rest.meta, undecryptable: true } };
-  // Its text is kept here now, so the server can let go of this device's entry (lib/e2e/opened.ts).
-  if (!group) noteOpened(m.id, cipher, thisDeviceId);
+  // Once its text is kept here, the server can let go of this device's entry (lib/e2e/opened.ts).
+  if (!group) void whenKept(m.id).then((kept) => kept && noteOpened(m.id, cipher, thisDeviceId));
   const meta: Meta = trustedPictures({ ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined });
   return withReactions({ ...rest, body: payload.body, meta });
 }
@@ -484,7 +484,7 @@ export async function openEdited(m: Message): Promise<Message> {
   const group = isGroupCipher(cipher);
   const payload = group ? await openGroupMessage(m.id, m.chatId, m.senderId, cipher, true) : await openEnvelope(m.id, m.senderId, cipher, true);
   if (!payload) return openMessage(m);
-  if (!group) noteOpened(m.id, cipher, thisDeviceId);
+  if (!group) void whenKept(m.id).then((kept) => kept && noteOpened(m.id, cipher, thisDeviceId));
   return withReactions({ ...rest, body: payload.body, meta: trustedPictures({ ...(payload.meta as Meta), ...rest.meta, undecryptable: undefined }) });
 }
 

@@ -670,21 +670,57 @@ function openSealed(cipher: string, userId: string): Promise<Payload | null> {
 
 // Opens an envelope sent to this device. What is read is kept (rememberPlain), since a message key is used up once it
 // has been read. `fresh` opens an edit, which replaces what was kept. Returns null when this device can't read it.
+// Messages opened and shown while their text is still being written here, by id: whether the write went through. Only once it
+// has may the server let go of this device's copy (lib/e2e/opened.ts).
+const keeping = new Map<string, Promise<boolean>>();
+export function whenKept(messageId: string): Promise<boolean> {
+  return keeping.get(messageId) ?? Promise.resolve(true);
+}
+
 export function openEnvelope(messageId: string, senderId: string, cipher: string, fresh = false): Promise<Payload | null> {
-  return exclusive(async () => {
-    if (!fresh) {
-      const kept = await plainFor(messageId);
-      if (kept) return kept;
-    }
-    const envelope = parseEnvelope(cipher);
-    if (!envelope) return null;
-    // Kept with the session that opened it, in one write: a message key is used up once read.
-    const text = await decryptUnlocked(envelope, senderId, async (opened) => {
-      const p = parsePayload(opened);
-      return p ? plainWrites([{ id: messageId, p }]) : [];
+  return new Promise((resolve, reject) => {
+    // The message is shown the moment it is opened, not after its text and the session that opened it have been written
+    // here: the lock stays held until they have, so the next message still opens with the session as it is now. A page
+    // closed before the write is done keeps the session as it was, so the message opens again on its next delivery.
+    let told = false;
+    const tell = (p: Payload | null) => {
+      if (told) return;
+      told = true;
+      resolve(p);
+    };
+    exclusive(async () => {
+      if (!fresh) {
+        const kept = await plainFor(messageId);
+        ctime("open.plain");
+        if (kept) return kept;
+      }
+      const envelope = parseEnvelope(cipher);
+      if (!envelope) return null;
+      // Kept with the session that opened it, in one write: a message key is used up once read.
+      const text = await decryptUnlocked(
+        envelope,
+        senderId,
+        async (opened) => {
+          const p = parsePayload(opened);
+          return p ? plainWrites([{ id: messageId, p }]) : [];
+        },
+        (opened, saved) => {
+          const p = parsePayload(opened);
+          if (!p) return;
+          const ok = saved.then(
+            () => true,
+            () => false,
+          );
+          keeping.set(messageId, ok);
+          void ok.then(() => setTimeout(() => keeping.get(messageId) === ok && keeping.delete(messageId), 30_000));
+          tell(p);
+        },
+      );
+      if (text === null) return null;
+      return parsePayload(text);
+    }).then(tell, (err: unknown) => {
+      if (!told) reject(err);
     });
-    if (text === null) return null;
-    return parsePayload(text);
   });
 }
 
@@ -693,13 +729,15 @@ export function openEnvelope(messageId: string, senderId: string, cipher: string
 // `keep`: what to keep from the text, written in the same transaction as the session and account that opened it. Reading a
 // message uses up its key, so a page closed between the two (the app swiped away, a reload just as a message arrived) used to
 // leave the key spent and the text never kept: on its next delivery the message couldn't be read, and showed as waiting.
-async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (text: string) => Promise<StoreWrite[]>): Promise<string | null> {
+// `shown`: told the text as soon as it is read, with the write that keeps it, so it can be shown while that write finishes.
+async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (text: string) => Promise<StoreWrite[]>, shown?: (text: string, saved: Promise<void>) => void): Promise<string | null> {
   const Olm = await loadOlm();
   const self = await identityUnlocked();
   const mine = envelope.c[self.deviceId];
   if (!mine) return null;
   const sender = (await devicesUnlocked([senderId])).find((d) => d.deviceId === envelope.sd) ?? (await devicesUnlocked([senderId], true)).find((d) => d.deviceId === envelope.sd);
   if (!sender) return null;
+  ctime("open.device");
 
   // The post-quantum layer comes off first (lib/e2e/pq.ts). A device that has sent with it is never read without it again,
   // so a message can't be passed off as one from before the layer existed.
@@ -724,8 +762,10 @@ async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (tex
   let rest: string[] = [];
   // The account with the one-time key a new session used up, kept with that session (never one without the other).
   let spentAccount: string | null = null;
+  ctime("open.peer");
   try {
     const held = await sessionsWith(envelope.sd);
+    ctime("open.sessions");
     if (mine.t === 0) {
       // A pre-key message belongs to a session held already when one matches it (a repeat of the first message).
       // Otherwise it starts a new session. Sessions held are never replaced, since the other side may still be sending
@@ -772,12 +812,17 @@ async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (tex
     }
     // The session that read the message goes first, so it is the one used to send next. Olm has now shown the message is
     // from that device, so what the post-quantum layer learned from it is kept too.
+    ctime("open.decrypted");
     const kept = keep && text !== null ? await keep(text).catch(() => []) : [];
-    await setTogether([
+    ctime("open.sealed");
+    const saved = setTogether([
       ...(spentAccount ? [{ name: "kv", entries: [["account", spentAccount]] } satisfies StoreWrite] : []),
       { name: "sessions", entries: [[envelope.sd, [session.pickle(self.pickleKey), ...rest].slice(0, MAX_SESSIONS)], ...(peerNext ? [[pqKey(envelope.sd), peerNext] as [string, unknown]] : [])] },
       ...kept,
     ]);
+    if (text !== null && kept.length) shown?.(text, saved);
+    await saved;
+    ctime("open.saved");
   } catch {
     return null;
   } finally {
