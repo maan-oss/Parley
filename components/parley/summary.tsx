@@ -11,11 +11,13 @@
 import { useMemo, useState } from "react";
 import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
 import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
+import { tidyPoints } from "@/lib/assistant/tidy";
 import type { Id, Message } from "@/lib/types";
 import { Sheet } from "./ui";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { RecapBubble, type AiPoint } from "./ai-chat";
+import { AssistantFace } from "./assistant-face";
 
 // From this many unread messages, the unread line offers a summary.
 export const SUMMARY_FROM = 5;
@@ -23,17 +25,24 @@ export const SUMMARY_FROM = 5;
 export function SummarySheet({ open, onClose, count, messages, unreadFrom, onJump }: { open: boolean; onClose: () => void; count: number; messages: Message[]; unreadFrom: Id | null; onJump: (id: Id) => void }) {
   const { t } = useI18n();
   return (
-    <Sheet open={open} onClose={onClose} title={t("thread.unreadDivider", { count })}>
+    <Sheet open={open} onClose={onClose} bare>
       {open && (
-        <SummaryBody
-          messages={messages}
-          unreadFrom={unreadFrom}
-          onJump={(id) => {
-            onClose();
-            // After the sheet has gone, so the jump scrolls the chat and not the sheet.
-            window.setTimeout(() => onJump(id), 180);
-          }}
-        />
+        <div className="flex flex-col gap-4 px-3 pt-2 pb-5">
+          {/* The bird says it: its face beside what this is, its words in the bubble under it. */}
+          <div className="flex items-center gap-3">
+            <AssistantFace size={46} mood="happy" />
+            <h2 className="text-[19px] font-semibold tracking-[-0.015em]">{t("thread.unreadDivider", { count })}</h2>
+          </div>
+          <SummaryBody
+            messages={messages}
+            unreadFrom={unreadFrom}
+            onJump={(id) => {
+              onClose();
+              // After the sheet has gone, so the jump scrolls the chat and not the sheet.
+              window.setTimeout(() => onJump(id), 180);
+            }}
+          />
+        </div>
       )}
     </Sheet>
   );
@@ -44,23 +53,22 @@ function SummaryBody({ messages, unreadFrom, onJump }: { messages: Message[]; un
   const { lang } = useI18n();
   // Read once as the sheet opens: a message arriving meanwhile doesn't change the summary under the reader's eyes.
   const [lines] = useState(() => scopeLines(chatLines(messages, state, lang), unreadFrom).lines);
-  const recap = useMemo(() => quickRecap(lines, state.me.name), [lines, state.me.name]);
+  const recap = useMemo(() => {
+    const quick = quickRecap(lines, state.me.name);
+    return { points: tidyPoints(quick.points, lines, state.me.name), asks: tidyPoints(quick.asks, lines, state.me.name) };
+  }, [lines, state.me.name]);
   const byId = useMemo(() => new Map(lines.map((l) => [l.id, l])), [lines]);
   // Names lead the points only when more than one person wrote them: in a chat with one person, theirs goes without saying.
-  const many = new Set([...recap.points, ...recap.asks].map((p) => byId.get(p.refs[0] ?? "")?.who)).size > 1;
+  const many = new Set([...recap.points, ...recap.asks].map((p) => byId.get(p.refs.at(-1) ?? "")?.who)).size > 1;
   return (
-    <div className="pt-1 pb-2">
-      <RecapBubble points={named(recap.points, byId, many)} asks={named(recap.asks, byId, many)} live={false} enter face="happy" still={false} onJump={onJump} />
-    </div>
+    <RecapBubble points={named(recap.points, byId, many)} asks={named(recap.asks, byId, many)} live={false} enter face={null} still onJump={onJump} />
   );
 }
 
-// "Ravi: dinner moved to 8" as the bubble shows it: the first name in bold when it is needed, then the words.
+// A point as the bubble shows it: the first name in bold when it is needed, then the words.
 function named(points: Point[], byId: Map<string, ChatLine>, withNames: boolean): AiPoint[] {
   return points.map((p) => {
-    const who = byId.get(p.refs[0] ?? "")?.who;
-    const prefix = who ? `${who}: ` : "";
-    const text = who && p.text.startsWith(prefix) ? p.text.slice(prefix.length) : p.text;
-    return withNames && who ? { text, refs: p.refs, where: who.split(/\s+/)[0] } : { text, refs: p.refs };
+    const who = byId.get(p.refs.at(-1) ?? "")?.who;
+    return withNames && who ? { text: p.text, refs: p.refs, where: who.split(/\s+/)[0] } : { text: p.text, refs: p.refs };
   });
 }

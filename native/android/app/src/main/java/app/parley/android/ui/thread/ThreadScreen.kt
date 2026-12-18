@@ -2548,11 +2548,11 @@ private fun UnreadLine(count: Int, onSummarize: (() -> Unit)? = null) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.weight(1f).height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
-        Box(Modifier.padding(horizontal = 12.dp).clip(CircleShape).metal(c, CircleShape).padding(horizontal = 14.dp, vertical = 4.dp)) {
+        // Many unread: the line itself is the key to their summary, one tile with the bird (Summary.kt).
+        if (onSummarize != null) Box(Modifier.padding(horizontal = 12.dp)) { SummarizeTile(count, onSummarize) }
+        else Box(Modifier.padding(horizontal = 12.dp).clip(CircleShape).metal(c, CircleShape).padding(horizontal = 14.dp, vertical = 4.dp)) {
             Txt(words, P.type.caption.copy(fontSize = 12.sp), color = c.metalText, weight = FontWeight.SemiBold)
         }
-        // Many unread: a summary is a tap away (Summary.kt).
-        if (onSummarize != null) Box(Modifier.padding(end = 12.dp)) { SummarizeKey(onSummarize) }
         Box(Modifier.weight(1f).height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
     }
 }

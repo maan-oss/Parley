@@ -1880,16 +1880,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       {showUnread && (
                         <div data-unread-divider className="-mx-3 my-3 flex items-center gap-3 px-3 md:-mx-6 md:px-6" role="separator" aria-label={t("thread.unreadDivider", { count: unreadAtOpen })}>
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
-                          <span className="metal rounded-full px-3.5 py-1 text-[12px] font-semibold">{t("thread.unreadDivider", { count: unreadAtOpen })}</span>
-                          {unreadAtOpen >= SUMMARY_FROM && (
+                          {unreadAtOpen >= SUMMARY_FROM ? (
+                            // Many unread: the line itself is the key to their summary (summary.tsx), one tile with the bird.
                             <button
                               type="button"
                               onClick={() => setSummaryOpen(true)}
-                              className="glass hit-area inline-flex items-center gap-1.5 rounded-full py-[3px] ps-[3px] pe-3 text-[12px] font-semibold transition-transform duration-fast active:scale-[0.96]"
+                              className="metal hit-area inline-flex h-[30px] items-center gap-2 rounded-full ps-[3px] pe-3.5 text-[12.5px] transition-transform duration-fast active:scale-[0.96]"
                             >
-                              <AssistantFace size={20} mood="idle" still />
-                              {t("thread.ai.summarize")}
+                              <AssistantFace size={24} mood="idle" still />
+                              <span className="font-semibold">{t("thread.ai.summarize")}</span>
+                              <span className="-ms-0.5 font-medium opacity-70">{t("thread.unreadDivider", { count: unreadAtOpen })}</span>
                             </button>
+                          ) : (
+                            <span className="metal rounded-full px-3.5 py-1 text-[12px] font-semibold">{t("thread.unreadDivider", { count: unreadAtOpen })}</span>
                           )}
                           <span className="h-px flex-1 bg-foreground/[0.1]" />
                         </div>

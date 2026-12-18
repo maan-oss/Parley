@@ -2222,8 +2222,10 @@ class ScreenShots {
         compose.onNodeWithText("Summarize").performClick()
         compose.mainClock.advanceTimeBy(2000)
         shot("244-summary")
-        // In the chat behind and in the summary.
-        org.junit.Assert.assertEquals(2, compose.onAllNodesWithText("Actually she moved it to Saturday at 8pm instead", useUnmergedTree = true).fetchSemanticsNodes().size)
+        // The plan and its change as one point, said once; the message itself only in the chat behind.
+        compose.onNodeWithText("Mum wants everyone over for dinner on Saturday at 8pm", useUnmergedTree = true).assertExists()
+        org.junit.Assert.assertEquals(1, compose.onAllNodesWithText("Actually she moved it to Saturday at 8pm instead", useUnmergedTree = true).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Gift is 900 each, send it to Ann by Thursday", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Waiting on you").assertExists()
         org.junit.Assert.assertEquals(0, compose.onAllNodesWithText("Friday at 7 at her place", useUnmergedTree = true).fetchSemanticsNodes().size - 1)
     }

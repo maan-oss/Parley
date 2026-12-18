@@ -323,7 +323,8 @@ export function RecapBubble({
   live: boolean;
   // Points that are all there at once still drop in one after another (a summary opened in a chat).
   enter?: boolean;
-  face: FaceMood;
+  // The bird beside the bubble; none where the bird is already shown above it (the summary sheet).
+  face: FaceMood | null;
   still: boolean;
   onJump: (ref: string) => void;
   onHold?: (x: number, y: number) => void;
@@ -338,8 +339,9 @@ export function RecapBubble({
   const waiting = live && turn.points.length === 0 && turn.asks.length === 0;
   const nothing = !live && turn.points.length === 0 && turn.asks.length === 0;
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="flex items-end gap-2 pe-[10%]">
-      <AssistantFace size={30} mood={face} still={still} />
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className={cn("flex items-end gap-2", face && "pe-[10%]")}>
+      {/* The bird beside its bubble as a person's picture sits beside theirs in a group: at the foot, the bubble's tail at it. */}
+      {face && <AssistantFace size={34} mood={face} still={still} className="mb-px" />}
       <motion.div
         layout="size"
         transition={spring}
@@ -362,11 +364,12 @@ export function RecapBubble({
         onPointerLeave={clear}
         onPointerCancel={clear}
         className={cn(
-          "relative min-w-0 rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) text-[0.96875rem] leading-[1.45] [box-shadow:var(--bubble-in-shadow)] select-none",
+          "relative min-w-0 rounded-(--bubble-radius) bg-(--bubble-in) text-[0.96875rem] leading-[1.45] [box-shadow:var(--bubble-in-shadow)] select-none",
+          face ? "rounded-es-(--bubble-corner)" : "flex-1",
           waiting ? "px-4 py-3.5" : "px-3.5 pt-2.5 pb-2",
         )}
       >
-        <Tail mine={false} />
+        {face && <Tail mine={false} />}
         {waiting ? (
           <TypingDots />
         ) : nothing ? (

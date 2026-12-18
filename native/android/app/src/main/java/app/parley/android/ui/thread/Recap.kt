@@ -133,4 +133,72 @@ object Recap {
         val at = if (from == null) -1 else lines.indexOfFirst { it.id == from }
         return if (at >= 0 && lines.size - at >= 3) lines.drop(maxOf(0, at - 6)) else lines.takeLast(80)
     }
+
+    // ---- Tidy (lib/assistant/tidy.ts): points that read as a summary, not as quoted messages ----
+    private val LEAD = Pattern.compile("^\\s*(hey+|hi+|hello|hiya|yo|ok(ay)?|so|actually|btw|by the way|also|guys|folks|everyone|all|arre|yaar|accha|acha|suno|oye)\\b[\\s!,.:;-]*", F)
+    private val TRAIL = Pattern.compile("[\\s,]*\\b(instead|now|then|ok(ay)?|guys|yaar)\\s*([.!]*)\\s*$", F)
+    private val CHANGE_BACK = Pattern.compile("\\b(moved|move|changed?|resched\\w*|postpon\\w*|push(ed)?|shift(ed)?)\\b.*\\b(it|that|this|the plan)\\b|\\b(it|that|this|the plan)\\b.*\\b(moved|changed|postponed|pushed|shifted)\\b", F)
+    private const val DAY = "(today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thurs|fri|sat|sun|next week|this weekend|the weekend)"
+    private const val TIME = "(\\d{1,2}(:\\d{2})? ?(am|pm)|\\d{1,2}(:\\d{2})?|noon|midnight)"
+    private const val PART = "(\\s+(morning|afternoon|evening|night))?"
+    private val WHEN_PHRASE = Pattern.compile("\\b(on\\s+)?$DAY$PART(\\s+(at|@)\\s+$TIME)?\\b|\\b(at|@|to)\\s+$TIME\\b", F)
+    private val EVENT = Pattern.compile("\\b(dinner|lunch|breakfast|party|meeting|meet ?up|call|movie|match|game|trip|wedding|puja|pooja|function|event|class|practice|drinks|coffee|catch ?up|get ?together|bbq|picnic)\\b", F)
+
+    /** A plan and the change to it as one point, greetings and fillers trimmed, "me" and "my" as the sender's name. */
+    fun tidy(points: List<Point>, lines: List<Line>, meName: String): List<Point> {
+        val byId = lines.associateBy { it.id }
+        val order = lines.withIndex().associate { it.value.id to it.index }
+        val out = points.map { it.copy() }.toMutableList()
+        var i = out.size - 1
+        while (i >= 0) {
+            val change = byId[out[i].refs.firstOrNull()]
+            val m = change?.let { WHEN_PHRASE.matcher(it.text) }
+            if (change != null && CHANGE_BACK.hit(change.text) && m!!.find()) {
+                val whenSaid = m.group().replace(Regex("^on\\s+", RegexOption.IGNORE_CASE), "")
+                val ci = order[change.id] ?: -1
+                var event: Line? = null
+                var j = ci - 1
+                while (j >= maxOf(0, ci - 8)) {
+                    if (EVENT.hit(lines[j].text)) { event = lines[j]; break }
+                    j--
+                }
+                if (event != null) {
+                    val plan = bare(event.text)
+                    val said = if (Regex("^(at|@|to)\\s", RegexOption.IGNORE_CASE).containsMatchIn(whenSaid) || Regex("^(today|tonight|tomorrow)", RegexOption.IGNORE_CASE).containsMatchIn(whenSaid)) whenSaid.replace(Regex("^(@|to)\\s*", RegexOption.IGNORE_CASE), "at ") else "on $whenSaid"
+                    val pm = WHEN_PHRASE.matcher(plan)
+                    val joined = if (pm.find()) plan.substring(0, pm.start()) + said + plan.substring(pm.end()) else "$plan $said"
+                    val merged = Point(joined, listOf(change.id, event.id), out[i].where)
+                    val e = out.indexOfFirst { it.refs.firstOrNull() == event.id }
+                    if (e >= 0) { out[e] = merged; out.removeAt(i) } else out[i] = merged
+                }
+            }
+            i = minOf(i - 1, out.size - 1)
+        }
+        return out.map { p ->
+            val line = byId[p.refs.lastOrNull()]
+            val text = if (p.refs.size > 1) p.text else if (line != null) bare(line.text, meName) else p.text
+            p.copy(text = if (line != null && !line.mine) theirs(text, line.who, meName) else text)
+        }
+    }
+
+    private fun bare(text: String, meName: String = ""): String {
+        var t = text.replace(Regex("\\s+"), " ").trim()
+        val me = meName.split(Regex("\\s+")).firstOrNull().orEmpty()
+        if (me.length > 1 && t.lowercase().startsWith(me.lowercase()) && t.length > me.length && t[me.length] in " ,:!-") t = t.substring(me.length).trimStart(' ', ',', ':', '!', '-')
+        var n = 0
+        while (n < 3) {
+            val m = LEAD.matcher(t)
+            if (!m.find() || t.length - m.end() <= 3) break
+            t = t.substring(m.end()); n++
+        }
+        t = TRAIL.matcher(t).replaceFirst("$2").trimEnd('.').trim()
+        if (t.length > 160) t = t.take(159).trimEnd() + "…"
+        return if (t.isNotEmpty() && !t.startsWith("http", ignoreCase = true)) t.replaceFirstChar { it.uppercase() } else t
+    }
+
+    private fun theirs(text: String, who: String, meName: String): String {
+        val first = who.split(Regex("\\s+")).firstOrNull().orEmpty().ifEmpty { who }
+        if (first.isEmpty() || first == meName.split(Regex("\\s+")).firstOrNull()) return text
+        return text.replace(Regex("\\bme\\b"), first).replace(Regex("\\bmy\\b"), "$first's")
+    }
 }

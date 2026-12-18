@@ -35,7 +35,7 @@ import app.parley.android.ui.components.AssistantFace
 import app.parley.android.ui.components.FaceMood
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Txt
-import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.P
@@ -48,29 +48,39 @@ import uniffi.parley_core.MessageRow
  */
 const val SUMMARY_FROM = 5
 
-/** The key on the unread line: the bird and "Summarize". */
+/** The unread line's one tile when there are many: the bird, "Summarize", and how many are unread. */
 @Composable
-fun SummarizeKey(onClick: () -> Unit) {
+fun SummarizeTile(count: Int, onClick: () -> Unit) {
     val c = P.colors
     Row(
-        Modifier.clip(CircleShape).glass(c, CircleShape, shadow = false).press(onClick = onClick).padding(start = 3.dp, end = 12.dp, top = 3.dp, bottom = 3.dp),
+        Modifier.height(30.dp).clip(CircleShape).metal(c, CircleShape).press(onClick = onClick).padding(start = 3.dp, end = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        AssistantFace(20.dp)
-        Txt(t("thread.ai.summarize"), P.type.caption.copy(fontSize = 12.sp), weight = FontWeight.SemiBold)
+        AssistantFace(24.dp)
+        Spacer(Modifier.width(8.dp))
+        Txt(t("thread.ai.summarize"), P.type.caption.copy(fontSize = 12.5.sp), color = c.metalText, weight = FontWeight.SemiBold)
+        Spacer(Modifier.width(4.dp))
+        Txt(t("thread.unreadDivider", "count" to count), P.type.caption.copy(fontSize = 12.5.sp), color = c.metalText.copy(alpha = 0.7f), weight = FontWeight.Medium)
     }
 }
 
 fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meName: String, onJump: (String) -> Unit) {
     // Read once as the sheet opens: a message arriving meanwhile doesn't change the summary under the reader's eyes.
-    val full = Recap.quick(Recap.unread(Recap.lines(messages, meName), unreadFrom), meName)
+    val lines = Recap.unread(Recap.lines(messages, meName), unreadFrom)
+    val quick = Recap.quick(lines, meName)
+    val points = Recap.tidy(quick.points, lines, meName)
+    val asks = Recap.tidy(quick.asks, lines, meName)
     // Names lead the points only when more than one person wrote them, and then just the first name.
-    val many = (full.points + full.asks).mapNotNull { it.where }.toSet().size > 1
+    val many = (points + asks).mapNotNull { it.where }.toSet().size > 1
     fun named(ps: List<Recap.Point>) = ps.map { it.copy(where = if (many) it.where?.split(Regex("\\s+"))?.firstOrNull() else null) }
-    val recap = Recap.Result(named(full.points), named(full.asks))
-    Sheets.show(t("thread.unreadDivider", "count" to count)) { close ->
-        Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp)) {
+    val recap = Recap.Result(named(points), named(asks))
+    Sheets.show(null) { close ->
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            // The bird says it: its face beside what this is, its words in the bubble under it.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                AssistantFace(46.dp, FaceMood.Happy)
+                Txt(t("thread.unreadDivider", "count" to count), P.type.title.copy(fontSize = 19.sp), weight = FontWeight.SemiBold)
+            }
             RecapBubble(recap) { id ->
                 close()
                 onJump(id)
@@ -82,10 +92,9 @@ fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meN
 @Composable
 private fun RecapBubble(recap: Recap.Result, onJump: (String) -> Unit) {
     val c = P.colors
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        AssistantFace(30.dp, FaceMood.Happy)
+    run {
         Column(
-            Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 6.dp)).background(c.bubbleIn)
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.bubbleIn)
                 .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         ) {
             if (recap.points.isEmpty() && recap.asks.isEmpty()) {

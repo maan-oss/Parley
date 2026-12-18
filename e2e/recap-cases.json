@@ -62,6 +62,14 @@
    ],
    "asks": [
     "m9"
+   ],
+   "tidy": [
+    "Mum wants everyone over for dinner on Saturday at 8pm",
+    "Neha is bringing the cake",
+    "Gift is 900 each, send it to Ann by Thursday"
+   ],
+   "tidyAsks": [
+    "Can you pick up Dadi on the way?"
    ]
   },
   {
@@ -109,6 +117,14 @@
    ],
    "asks": [
     "m6"
+   ],
+   "tidy": [
+    "Flight is Monday 6am from Mumbai",
+    "Dinner moved to Friday",
+    "Bring the passports"
+   ],
+   "tidyAsks": [
+    "Are you coming to the airport?"
    ]
   },
   {
@@ -156,6 +172,14 @@
    ],
    "asks": [
     "m6"
+   ],
+   "tidy": [
+    "Kal 7 baje milte hain",
+    "Nahi yaar, ise parso 8 baje kar dete hain",
+    "Paise bhej dena 500"
+   ],
+   "tidyAsks": [
+    "Tum aaoge kya?"
    ]
   },
   {
@@ -198,6 +222,14 @@
    ],
    "asks": [
     "m5"
+   ],
+   "tidy": [
+    "કાલે સવારે 9 વાગ્યે મંદિર જવાનું છે",
+    "ગાડી 8:30 એ નીકળશે",
+    "પૈસા 200 લઈ આવજે"
+   ],
+   "tidyAsks": [
+    "તું આવીશ?"
    ]
   },
   {
@@ -250,6 +282,115 @@
    ],
    "asks": [
     "m6"
+   ],
+   "tidy": [
+    "Report is due by 5pm today",
+    "https://docs.example.com/q4 has the numbers",
+    "Meeting pushed back to 3:30 tomorrow"
+   ],
+   "tidyAsks": [
+    "Can you check slide 4 before then?"
+   ]
+  },
+  {
+   "lines": [
+    [
+     "Ben",
+     true,
+     "yo"
+    ],
+    [
+     "Ravi",
+     false,
+     "Team lunch tomorrow?"
+    ],
+    [
+     "Kim",
+     false,
+     "yes"
+    ],
+    [
+     "Ravi",
+     false,
+     "ok lunch at 1pm at Nandos"
+    ],
+    [
+     "Ravi",
+     false,
+     "Actually push it to 2pm, my meeting runs late"
+    ],
+    [
+     "Kim",
+     false,
+     "fine"
+    ],
+    [
+     "Ravi",
+     false,
+     "Ben bring your laptop"
+    ]
+   ],
+   "points": [
+    "m4",
+    "m6"
+   ],
+   "asks": [
+    "m1"
+   ],
+   "tidy": [
+    "Lunch at 2pm at Nandos",
+    "Bring your laptop"
+   ],
+   "tidyAsks": [
+    "Team lunch tomorrow?"
+   ]
+  },
+  {
+   "lines": [
+    [
+     "Ben",
+     true,
+     "hi"
+    ],
+    [
+     "Mum",
+     false,
+     "Puja is on Sunday morning"
+    ],
+    [
+     "Mum",
+     false,
+     "hmm"
+    ],
+    [
+     "Mum",
+     false,
+     "Pandit ji changed it to Monday at 7am"
+    ],
+    [
+     "Mum",
+     false,
+     "Wear the kurta I gave you"
+    ],
+    [
+     "Mum",
+     false,
+     "Are you coming home tonight?"
+    ]
+   ],
+   "points": [
+    "m3",
+    "m4"
+   ],
+   "asks": [
+    "m5"
+   ],
+   "tidy": [
+    "Puja is on Monday at 7am",
+    "Wear the kurta I gave you"
+   ],
+   "tidyAsks": [
+    "Are you coming home tonight?"
    ]
   }
  ]
