@@ -64,7 +64,26 @@ and costs about 3.5 points of reading. Two changes follow:
   language. Checked in `e2e/assistant-gym.mjs`.
 - `packs.py` checks translation both ways as well as reading, and takes `PACK_SCALE` to test a lighter pack.
 
-Lighter packs (scale 0.5 and 0.25) are being scored next.
+The same pack files, switched on more lightly (llama.cpp `--lora-scaled`, which is the catalogue's `scale` on the phone):
+
+| Test | Hindi core | Hindi 1.0 | Hindi 0.5 | Hindi 0.25 | Gujarati core | Gujarati 1.0 | Gujarati 0.5 | Gujarati 0.25 |
+|---|---|---|---|---|---|---|---|---|
+| XL-Sum | 17.06 | 22.99 | 22.31 | **20.43** (+20%) | 10.49 | 13.69 | 11.94 | **11.47** (+9%) |
+| Belebele | 40.67 | 37.11 | 41.11 | **42.0** | 35.22 | 31.78 | 33.44 | **34.22** |
+| English to the language | 18.81 | 11.27 | 17.4 | **18.64** | 3.42 | 1.57 | 1.93 | **2.14** |
+| The language to English | 47.59 | 0.57 | 10.02 | **47.32** | 38.36 | 1.14 | 10.79 | **33.56** |
+
+**The pick: both packs at scale 0.25.**
+- Hindi at 0.25 passes every check: summaries up 20%, reading up 1.3 points, translation unchanged both ways.
+- Gujarati at 0.25 lifts summaries 9% and holds reading within a point, but Gujarati to English drops 4.8 chrF++. The router
+  keeps the pack off for translations and asks for English, so that drop doesn't reach people; without that it would fail.
+
+Ready to publish once there is a public download address (catalogue entries need `url`):
+- `parley-pack-hindi.gguf`, 25,572,736 bytes, SHA-256 `8445c3e0c23ee3845e6231022f37cef2a2628339e8db868fbc58fd6e080009f3`, scale 0.25
+- `parley-pack-gujarati.gguf`, 25,572,736 bytes, SHA-256 `e0231f63d8e2a8d4c8f6d162e795e776aef9fec4edbd9d9e711113027e78d326`, scale 0.25
+
+Both are for core `light`, file `Qwen3.5-0.8B-Q4_K_M.gguf`. The next pack round should mix in translation and
+reading-question rows, so a pack can run stronger without pulling everything into its own language.
 
 ## Native engine (Colab x86, mmap, lazy, no repack)
 
