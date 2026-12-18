@@ -35,7 +35,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object AiEngine {
     enum class Phase { Unknown, Unsupported, Absent, Downloading, Present, Loading, Ready, Writing }
-    enum class Problem { Network, Space, Load, Run }
+    enum class Problem { Network, Space, Load, Run, Wifi }
 
     data class Model(val id: String, val name: String, val file: String, val repo: String, val bytes: Long, val exact: Boolean, val sha256: String? = null, val minMemoryGb: Int) {
         val url get() = "https://huggingface.co/$repo/resolve/main/$file"
@@ -69,12 +69,54 @@ object AiEngine {
 
     val downloaded get() = state.value.phase in setOf(Phase.Present, Phase.Loading, Phase.Ready, Phase.Writing)
 
+    // Settings → Parley AI: the model comes down only on Wi-Fi (an unmetered network) unless this is turned off. On by default:
+    // 1.2 GB is a lot of mobile data. Asked on mobile data, the download waits and starts by itself once Wi-Fi is there.
+    private val _wifiOnly = MutableStateFlow(true)
+    val wifiOnly: StateFlow<Boolean> = _wifiOnly.asStateFlow()
+    private var waitingFor: android.net.ConnectivityManager.NetworkCallback? = null
+
+    fun setWifiOnly(on: Boolean) {
+        _wifiOnly.value = on
+        app.getSharedPreferences("parley-ai", Context.MODE_PRIVATE).edit().putBoolean("wifiOnly", on).apply()
+        if (!on && state.value.problem == Problem.Wifi) startDownload()
+        if (!on) stopWaiting()
+    }
+
+    private fun connectivity() = app.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+
+    private fun onWifi(): Boolean = runCatching {
+        val cm = connectivity()
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return@runCatching false
+        caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+    }.getOrDefault(true)
+
+    private fun waitForWifi() {
+        if (waitingFor != null) return
+        val cb = object : android.net.ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: android.net.Network) {
+                stopWaiting()
+                if (state.value.problem == Problem.Wifi) startDownload()
+            }
+        }
+        val req = android.net.NetworkRequest.Builder()
+            .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            .addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+            .build()
+        runCatching { connectivity().registerNetworkCallback(req, cb); waitingFor = cb }
+    }
+
+    private fun stopWaiting() {
+        waitingFor?.let { runCatching { connectivity().unregisterNetworkCallback(it) } }
+        waitingFor = null
+    }
+
     private fun folder() = File(app.filesDir, "ai").apply { mkdirs() }
     private fun fileOf(m: Model) = File(folder(), m.file)
 
     fun init(context: Context) {
         if (::app.isInitialized) return
         app = context.applicationContext
+        _wifiOnly.value = app.getSharedPreferences("parley-ai", Context.MODE_PRIVATE).getBoolean("wifiOnly", true)
         val choice = MODEL
         // Files of models Parley AI no longer uses go.
         scope.launch(Dispatchers.IO) { folder().listFiles()?.filter { it.name != MODEL.file && it.name != MODEL.file + ".part" }?.forEach { it.delete() } }
@@ -90,6 +132,11 @@ object AiEngine {
     fun startDownload() {
         if (!ParleyAiNative.linked || download?.isActive == true) return
         val m = state.value.choice
+        if (_wifiOnly.value && !onWifi()) {
+            _state.value = _state.value.copy(phase = Phase.Absent, problem = Problem.Wifi)
+            waitForWifi()
+            return
+        }
         stopDownload.set(false)
         _state.value = _state.value.copy(phase = Phase.Downloading, progress = 0f, total = m.bytes, problem = null)
         download = scope.launch {
@@ -104,7 +151,11 @@ object AiEngine {
         }
     }
 
-    fun cancelDownload() = stopDownload.set(true)
+    fun cancelDownload() {
+        stopDownload.set(true)
+        stopWaiting()
+        if (state.value.problem == Problem.Wifi) _state.value = _state.value.copy(problem = null)
+    }
 
     fun delete() {
         scope.launch {

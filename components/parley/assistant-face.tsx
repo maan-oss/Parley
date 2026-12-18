@@ -18,7 +18,10 @@ import { DOTS, DOT_FILL, DOT_LINE, LASH, RIGS, motion, type Mood, type Move } fr
 export type FaceMood = Mood;
 
 const MOODS: Mood[] = ["idle", "thinking", "happy"];
-const FADE_MS = 320;
+// A change of mood: the old pose sinks a touch and fades as the new one rises into its place (each pose fades as one picture, so
+// no layer shows through another), and a mood is held a moment before the next, so quick changes never flicker.
+const FADE_MS = 460;
+const HOLD_MS = 650;
 const src = (mood: Mood, layer: string) => `/assistant/${mood}-${layer}.webp`;
 
 // Every pose's pictures fetched once, so the first change of mood doesn't wait on them.
@@ -125,7 +128,7 @@ function Stage({ mood, size, plate, on, still: held = false }: { mood: Mood; siz
       ref={root}
       className="assistant-face-stage absolute left-0 top-0"
       data-on={on || undefined}
-      style={{ width: rig.w, height: rig.h, transformOrigin: "0 0", transform: `translate(${ox}px,${oy}px) scale(${k})`, transition: `opacity ${FADE_MS}ms ease` }}
+      style={{ width: rig.w, height: rig.h, transformOrigin: "0 0", transform: `translate(${ox}px,${oy}px) scale(${k})` }}
     >
       <div ref={(n) => void (parts.current.body = n)} className="absolute inset-0" style={{ transformOrigin: `${rig.w / 2}px ${rig.h}px` }}>
         <img src={src(mood, "base")} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full max-w-none select-none" />
@@ -194,19 +197,35 @@ function Stage({ mood, size, plate, on, still: held = false }: { mood: Mood; siz
 // `still`: drawn at rest, without moving (a face repeated down a list, beside answers already given).
 export function AssistantFace({ size, mood = "idle", plate = true, still = false, className, label }: { size: number; mood?: FaceMood; plate?: boolean; still?: boolean; className?: string; label?: string }) {
   // The mood shown and, for a moment after a change, the one fading out under it.
+  // Changes wait for the one under way to finish and for the hold, and only the latest is kept.
   const [shown, setShown] = useState<{ now: Mood; was: Mood | null }>({ now: mood, was: null });
-  if (shown.now !== mood) setShown({ now: mood, was: shown.now });
+  const lastAt = useRef(0);
   useEffect(() => {
     preload();
-    if (!shown.was) return;
-    const t = setTimeout(() => setShown((s) => ({ now: s.now, was: null })), FADE_MS);
+    if (mood === shown.now || shown.was) return;
+    const wait = still ? 0 : Math.max(0, HOLD_MS - (Date.now() - lastAt.current));
+    const t = setTimeout(() => {
+      lastAt.current = Date.now();
+      setShown((s) => ({ now: mood, was: s.now }));
+    }, wait);
     return () => clearTimeout(t);
-  }, [shown]);
+  }, [mood, shown, still]);
+  useEffect(() => {
+    if (!shown.was) return;
+    const t = setTimeout(() => setShown((s) => ({ now: s.now, was: null })), still ? 0 : FADE_MS);
+    return () => clearTimeout(t);
+  }, [shown, still]);
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true as const };
   const stages = (
     <span data-assistant-face={mood} className="relative block overflow-visible" style={{ width: size, height: size }}>
-      {shown.was && <Stage key={shown.was} mood={shown.was} size={size} plate={plate} on={false} still={still} />}
-      <Stage key={shown.now} mood={shown.now} size={size} plate={plate} on still={still} />
+      {shown.was && (
+        <span key={shown.was} className="assistant-face-pose">
+          <Stage mood={shown.was} size={size} plate={plate} on={false} still={still} />
+        </span>
+      )}
+      <span key={shown.now} className="assistant-face-pose" data-on="">
+        <Stage mood={shown.now} size={size} plate={plate} on still={still} />
+      </span>
     </span>
   );
   if (!plate) return <span {...a11y} className={cn("inline-grid shrink-0", className)}>{stages}</span>;

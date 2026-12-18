@@ -222,7 +222,7 @@ fun AiChatScreen(nav: Navigator) {
                     Txt(t("thread.ai.reading", "name" to (reading?.subject?.name ?: "")), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
                 }
             }
-            CircleButton(Lucide.settings2, t("assistant.chatSettings")) { nav.push(Route.AiSettings) }
+            CircleButton(Lucide.settings, t("assistant.chatSettings")) { nav.push(Route.AiSettings) }
         }
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -326,39 +326,28 @@ private fun DownloadBar(engine: AiEngine.State) {
         return
     }
     val downloading = engine.phase == AiEngine.Phase.Downloading
+    val waiting = engine.problem == AiEngine.Problem.Wifi
     val size = Fmt.bytes(engine.choice.bytes)
-    val progress by animateFloatAsState(if (downloading) engine.progress.coerceIn(0f, 1f) else 0f, spring(dampingRatio = 1f, stiffness = 120f), label = "progress")
-    val sub = when {
-        engine.problem == AiEngine.Problem.Network -> t("assistant.problemNetwork")
-        engine.problem == AiEngine.Problem.Space -> t("assistant.problemSpace", "size" to size)
-        downloading -> t("assistant.downloading", "done" to Fmt.bytes((engine.progress * engine.total).toLong()), "size" to Fmt.bytes(engine.total))
-        else -> t("assistant.chatGetBody")
-    }
+    // The title, and under it only what's happening: how much has come in, Wi-Fi awaited, or what went wrong.
+    val sub = modelLine(engine)
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(c.surface)
-            .press(enabled = !downloading, scaleTo = 0.985f) { AiEngine.startDownload() }
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(RoundedCornerShape(30.dp)).background(c.surface)
+            .press(enabled = !downloading && !waiting, scaleTo = 0.985f) { AiEngine.startDownload() }
             .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 380f))
             .padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // The key's face: the download arrow, then a ring that fills as it comes in.
-        Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) {
-            AnimatedContent(downloading, transitionSpec = { (scaleIn(initialScale = 0.6f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.6f) + fadeOut()) }, label = "key") { on ->
-                if (on) Box(Modifier.size(26.dp).drawBehind {
-                    val w = 2.6.dp.toPx()
-                    drawArc(c.metalText.copy(alpha = 0.25f), 0f, 360f, false, style = Stroke(w))
-                    drawArc(c.metalText, -90f, 360f * progress.coerceAtLeast(0.02f), false, style = Stroke(w, cap = StrokeCap.Round))
-                }) else Icon(Lucide.download, c.metalText, size = 19.dp, stroke = 2f)
-            }
-        }
+        ModelKey(engine)
         Column(Modifier.weight(1f)) {
-            Txt(if (downloading) t("assistant.getTitle") else t("assistant.download", "size" to size), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
-            AnimatedContent(sub, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "sub") { words ->
-                Txt(words, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = if (engine.problem != null) c.danger else c.mutedForeground, maxLines = 2)
+            Txt(if (downloading || waiting) t("assistant.getTitle") else "${t("assistant.getTitle")} · $size", P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
+            AnimatedVisibility(sub != null, enter = fadeIn(tween(180)) + androidx.compose.animation.expandVertically(), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically()) {
+                AnimatedContent(sub ?: "", transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "sub") { words ->
+                    Txt(words, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = if (engine.problem != null && !waiting) c.danger else c.mutedForeground, maxLines = 2)
+                }
             }
         }
-        AnimatedVisibility(downloading, enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
+        AnimatedVisibility(downloading || waiting, enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
             CircleButton(Lucide.x, t("assistant.cancel"), size = 34.dp, iconSize = 16.dp) { AiEngine.cancelDownload() }
         }
     }

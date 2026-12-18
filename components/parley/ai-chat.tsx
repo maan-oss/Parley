@@ -4,7 +4,7 @@ import { AssistantBadge } from "./assistant-badge";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowDown, ArrowLeft, Copy, Download, Lock, Send, Settings2, Sparkles, Square, WifiOff, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, Check, Copy, Download, Lock, Send, Settings, Sparkles, Square, WifiOff, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { ActionMenu, Avatar, IconButton, Segmented, Sheet, useIsDesktop } from "./ui";
@@ -164,7 +164,7 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, download
             </AnimatePresence>
           </span>
         </div>
-        <IconButton label={t("assistant.chatSettings")} icon={Settings2} tone="bar" onClick={onSettings} />
+        <IconButton label={t("assistant.chatSettings")} icon={Settings} tone="bar" onClick={onSettings} />
       </header>
 
       <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 md:px-[6%]" aria-live="polite" aria-busy={busy}>
@@ -339,11 +339,54 @@ function Welcome({ name }: { name: string }) {
 
 // ----- The model's download, where the box goes until it is on this device -----
 
+// The model's key: a metal disc with the download arrow, which turns into a ring that fills as the model comes in, then into a
+// tick once it's here. One shape all the way through, so each state grows out of the last (AiSettings.kt ModelKey).
+export function ModelKey({ state, progress, size = 48 }: { state: "get" | "downloading" | "done"; progress: number; size?: number }) {
+  const r = 19;
+  const round = 2 * Math.PI * r;
+  const pop = { initial: { opacity: 0, scale: 0.5 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.5 }, transition: spring };
+  return (
+    <span className="metal relative grid shrink-0 place-items-center rounded-full" style={{ width: size, height: size }}>
+      <AnimatePresence initial={false} mode="popLayout">
+        {state === "downloading" ? (
+          <motion.svg key="ring" viewBox="0 0 44 44" className="-rotate-90" style={{ width: size * 0.92, height: size * 0.92 }} {...pop} aria-hidden>
+            <circle cx="22" cy="22" r={r} fill="none" stroke="currentColor" strokeOpacity={0.18} strokeWidth={3} />
+            <motion.circle
+              cx="22"
+              cy="22"
+              r={r}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3}
+              strokeLinecap="round"
+              strokeDasharray={round}
+              initial={false}
+              animate={{ strokeDashoffset: round * (1 - Math.max(0.02, progress)) }}
+              transition={{ type: "tween", duration: 0.45, ease: "easeOut" }}
+            />
+          </motion.svg>
+        ) : state === "done" ? (
+          <motion.span key="done" className="grid place-items-center" {...pop}>
+            <Check size={size * 0.42} strokeWidth={2.4} aria-hidden />
+          </motion.span>
+        ) : (
+          <motion.span key="get" className="grid place-items-center" {...pop}>
+            <Download size={size * 0.4} strokeWidth={2.1} aria-hidden />
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
+
+// ----- The model's download, where the box goes until it is on this device -----
+
+// The title, and under it only what's happening: how much has come in, or what went wrong.
 export function DownloadBar({
   state,
   progress,
   title,
-  body,
+  line,
   problem,
   onGet,
   onCancel,
@@ -351,63 +394,36 @@ export function DownloadBar({
   state: "absent" | "downloading" | "unsupported" | "unknown";
   progress: number;
   title: string;
-  body: string;
-  problem?: string | null;
+  line?: string | null;
+  problem?: boolean;
   onGet: () => void;
   onCancel: () => void;
 }) {
   const { t } = useI18n();
   const downloading = state === "downloading";
   const off = state === "unsupported" || state === "unknown";
-  const r = 19;
-  const round = 2 * Math.PI * r;
   return (
     <div className="flex min-h-[64px] items-center gap-3 rounded-[32px] bg-surface p-2 pe-3 shadow-[inset_0_0_0_1px_rgb(127_127_127/0.14),0_10px_28px_-18px_rgb(0_0_0/0.5)]">
-      <button
-        type="button"
-        disabled={off || downloading}
-        onClick={onGet}
-        aria-label={title}
-        className="metal hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90 disabled:active:scale-100"
-      >
-        <AnimatePresence initial={false} mode="popLayout">
-          {downloading ? (
-            <motion.svg key="ring" viewBox="0 0 44 44" className="size-11 -rotate-90" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} aria-hidden>
-              <circle cx="22" cy="22" r={r} fill="none" stroke="currentColor" strokeOpacity={0.18} strokeWidth={3} />
-              <motion.circle
-                cx="22"
-                cy="22"
-                r={r}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeDasharray={round}
-                initial={false}
-                animate={{ strokeDashoffset: round * (1 - Math.max(0.02, progress)) }}
-                transition={{ type: "tween", duration: 0.45, ease: "easeOut" }}
-              />
-            </motion.svg>
-          ) : (
-            <motion.span key="get" initial={{ opacity: 0, scale: 0.6, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6, y: 6 }} transition={spring} className="grid place-items-center">
-              <Download size={19} strokeWidth={2.1} aria-hidden />
+      {!off && (
+        <button type="button" disabled={downloading} onClick={onGet} aria-label={title} className="hit-area relative rounded-full transition-transform duration-150 active:scale-90 disabled:active:scale-100">
+          <ModelKey state={downloading ? "downloading" : "get"} progress={progress} />
+        </button>
+      )}
+      <button type="button" disabled={off || downloading} onClick={onGet} className={cn("min-w-0 flex-1 text-start", off && "ps-2")}>
+        <span className={cn("block truncate", off ? "text-[14.5px] text-muted-foreground" : "text-[15px] font-semibold tracking-[-0.01em]")}>{title}</span>
+        <AnimatePresence initial={false}>
+          {line && (
+            <motion.span
+              key="line"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className={cn("block truncate text-[13px] tabular-nums", problem ? "text-(--danger)" : "text-muted-foreground")}
+            >
+              {line}
             </motion.span>
           )}
-        </AnimatePresence>
-      </button>
-      <button type="button" disabled={off || downloading} onClick={onGet} className="min-w-0 flex-1 text-start">
-        <span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">{title}</span>
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.span
-            key={problem ?? body}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
-            className={cn("block truncate text-[13px] tabular-nums", problem ? "text-(--danger)" : "text-muted-foreground")}
-          >
-            {problem ?? body}
-          </motion.span>
         </AnimatePresence>
       </button>
       <AnimatePresence initial={false}>

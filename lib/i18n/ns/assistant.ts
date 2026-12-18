@@ -67,6 +67,10 @@ export const en = {
   // The Parley AI chat in the chat list (components/parley/assistant-chat.tsx): ask it anything, answered on the device.
   inListRow: "Show in chats",
   inListSub: "Keep the Parley AI chat at the top of your chat list",
+  // Settings → Parley AI (the phone app): the model's 1.2 GB comes down only on Wi-Fi unless this is off.
+  wifiOnly: "Download on Wi-Fi only",
+  needWifi: "Waiting for Wi-Fi",
+  ready: "Ready",
   chatSubtitle: "On this phone · works offline",
   chatSubtitleDevice: "On this device · works offline",
   chatPreview: "Ask anything. Answered on your phone.",

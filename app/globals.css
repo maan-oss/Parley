@@ -5808,14 +5808,21 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 }
 
 /* Parley AI, the messenger bird (components/parley/assistant-face.tsx; it moves by lib/assistant-motion.ts): a new mood's
-   painting fades in over the last one, which fades out under it. */
-@keyframes assistant-in {
-  from { opacity: 0; }
+   pose rises into place over the last one, which sinks a touch and fades out under it. Each pose fades as one picture. */
+@keyframes assistant-pose-in {
+  from { opacity: 0; transform: scale(0.95); }
 }
-.assistant-face-stage { opacity: 0; }
-.assistant-face-stage[data-on] { opacity: 1; animation: assistant-in 0.32s ease; }
+.assistant-face-pose {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: 50% 100%;
+  transition: opacity 460ms cubic-bezier(0.4, 0, 0.2, 1), transform 460ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.assistant-face-pose[data-on] { opacity: 1; transform: none; animation: assistant-pose-in 460ms cubic-bezier(0.4, 0, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) {
-  .assistant-face-stage, .assistant-face-stage[data-on] { animation: none; transition: none !important; }
+  .assistant-face-pose, .assistant-face-pose[data-on] { animation: none; transition: none !important; transform: none; }
 }
 
 

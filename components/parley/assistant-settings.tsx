@@ -4,14 +4,19 @@
 // writes every answer (lib/assistant/engine.ts), downloading and deleting it, whether the chat shows in the chat list, its
 // add-on packs, and clearing the conversation.
 
-import { useState, useSyncExternalStore } from "react";
-import { Cpu, Eraser, Languages, MessageCircle, Puzzle, Sparkles, Trash2, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { Eraser, Languages, MessageCircle, Puzzle, Sparkles, Trash2, X } from "lucide-react";
 import { MODELS, cancelDownload, cancelPack, download, downloadPack, remove, removePack } from "@/lib/assistant/engine";
 import { packLabel, type Pack } from "@/lib/assistant/packs";
 import { packsFor } from "@/lib/assistant/pack-catalogue";
 import { conversation, inList } from "@/lib/assistant/conversation";
-import { inPhoneApp } from "@/lib/native/plugin";
-import { Button, ConfirmSheet, Group, IconButton, Row, Spinner, Switch, useIsDesktop } from "./ui";
+import { Button, ConfirmSheet, Group, IconButton, Row, Spinner, Switch } from "./ui";
+import { cn } from "@/lib/cn";
+import { spring } from "./motion";
+import { AssistantFace } from "./assistant-face";
+import { ModelKey } from "./ai-chat";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { useEngine } from "./catch-up";
@@ -42,8 +47,6 @@ export function AssistantSettings() {
   const shownInList = useSyncExternalStore(inList.subscribe, inList.snapshot, inList.server);
   const [dropPack, setDropPack] = useState<Pack | null>(null);
   const engine = useEngine();
-  const desktop = useIsDesktop();
-  const phone = inPhoneApp() || !desktop;
   const [confirm, setConfirm] = useState(false);
   const [clearing, setClearing] = useState(false);
   const said = useSyncExternalStore(conversation.subscribe, conversation.snapshot, conversation.server).length > 0;
@@ -51,53 +54,86 @@ export function AssistantSettings() {
   const size = format.bytes(engine.size || info.bytes);
   const kept = engine.phase === "present" || engine.phase === "loading" || engine.phase === "ready" || engine.phase === "writing";
   const downloading = engine.phase === "downloading";
-  const subtitle =
-    engine.phase === "unsupported"
-      ? t("assistant.modelUnsupported")
-      : downloading
-        ? t("assistant.downloading", { done: format.bytes(engine.progress * engine.total), size: format.bytes(engine.total) })
-        : kept
-          ? t("assistant.modelKept", { size })
-          : t("assistant.modelAbsent");
   const packs = engine.phase === "unsupported" ? [] : packsFor(engine.choice);
   const packProblem =
     engine.packProblem === "mismatch" ? t("assistant.packProblemMismatch") : engine.packProblem === "network" ? t("assistant.problemNetwork") : engine.packProblem === "space" ? t("assistant.problemSpace", { size }) : null;
   const problem = engine.problem === "network" ? t("assistant.problemNetwork") : engine.problem === "space" ? t("assistant.problemSpace", { size }) : null;
+  // The bird works while its model comes in, and is pleased for a moment once it's here.
+  const [pleased, setPleased] = useState(false);
+  const was = useRef(engine.phase);
+  useEffect(() => {
+    const from = was.current;
+    was.current = engine.phase;
+    if (from !== "downloading" || engine.phase !== "present") return;
+    setPleased(true);
+    const id = window.setTimeout(() => setPleased(false), 2400);
+    return () => window.clearTimeout(id);
+  }, [engine.phase]);
+  const mood = downloading ? "thinking" : pleased ? "happy" : "idle";
+  const line =
+    engine.phase === "unsupported"
+      ? t("assistant.modelUnsupported")
+      : downloading
+        ? t("assistant.downloading", { done: format.bytes(engine.progress * engine.total), size: format.bytes(engine.total) })
+        : problem
+          ? problem
+          : kept
+            ? `${t("assistant.ready")} · ${size}`
+            : t("assistant.download", { size });
+  const canGet = engine.phase === "absent";
 
   return (
     <>
-      <Group note={`${phone ? t("assistant.settingsNote") : t("assistant.settingsNoteDevice")}${engine.tight && engine.phase === "absent" ? ` ${t("assistant.tightMemory")}` : ""}`}>
-        <Row
-          icon={Cpu}
-          title={t("assistant.modelRow")}
-          subtitle={problem ?? subtitle}
-          chevron={false}
-          trailing={
-            engine.phase === "unknown" ? (
-              <Spinner size={16} />
-            ) : downloading ? (
-              <IconButton label={t("assistant.cancel")} icon={X} size="sm" onClick={cancelDownload} />
-            ) : engine.phase === "absent" ? (
-              <Button variant="metal" size="sm" onClick={() => void download()}>
-                {t("assistant.download", { size })}
-              </Button>
-            ) : undefined
-          }
-        />
-        {kept && <Row icon={Trash2} title={t("assistant.delete")} danger chevron={false} onClick={() => setConfirm(true)} />}
-      </Group>
+      {/* The model, as one card: the bird, its name, a word on where the model is, and the key. */}
+      <div className="mx-4 mb-6 md:mx-5">
+        <div
+          role={canGet ? "button" : undefined}
+          tabIndex={canGet ? 0 : undefined}
+          onClick={canGet ? () => void download() : undefined}
+          onKeyDown={canGet ? (e) => (e.key === "Enter" || e.key === " ") && void download() : undefined}
+          className={cn("glass flex items-center gap-3 rounded-[24px] p-3.5 ps-3 transition-transform duration-150", canGet && "cursor-pointer active:scale-[0.985]")}
+        >
+          <AssistantFace size={64} mood={mood} plate={false} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[17px] font-semibold tracking-[-0.01em]">{t("assistant.name")}</p>
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.p
+                key={line}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className={cn("text-[13px] leading-snug tabular-nums", problem && !downloading ? "text-(--danger)" : "text-muted-foreground")}
+              >
+                {line}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+          <AnimatePresence initial={false}>
+            {downloading && (
+              <motion.span key="x" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} transition={spring}>
+                <IconButton label={t("assistant.cancel")} icon={X} size="sm" onClick={cancelDownload} />
+              </motion.span>
+            )}
+          </AnimatePresence>
+          {engine.phase === "unknown" ? (
+            <Spinner size={16} />
+          ) : engine.phase !== "unsupported" ? (
+            <ModelKey state={downloading ? "downloading" : kept ? "done" : "get"} progress={engine.progress} size={44} />
+          ) : null}
+        </div>
+      </div>
       <Group>
-        <Row
-          icon={MessageCircle}
-          title={t("assistant.inListRow")}
-          subtitle={t("assistant.inListSub")}
-          chevron={false}
-          trailing={<Switch checked={shownInList} onChange={(v) => inList.set(v)} label={t("assistant.inListRow")} />}
-        />
-        {said && <Row icon={Eraser} title={t("assistant.chatClear")} danger chevron={false} onClick={() => setClearing(true)} />}
+        <Row icon={MessageCircle} title={t("assistant.inListRow")} chevron={false} trailing={<Switch checked={shownInList} onChange={(v) => inList.set(v)} label={t("assistant.inListRow")} />} />
       </Group>
+      {(said || kept) && (
+        <Group>
+          {said && <Row icon={Eraser} title={t("assistant.chatClear")} danger chevron={false} onClick={() => setClearing(true)} />}
+          {kept && <Row icon={Trash2} title={t("assistant.delete")} danger chevron={false} onClick={() => setConfirm(true)} />}
+        </Group>
+      )}
       {packs.length > 0 && (
-        <Group title={t("assistant.packsTitle")} note={packProblem ?? t("assistant.packsNote")}>
+        <Group title={t("assistant.packsTitle")} note={packProblem ?? undefined}>
           {packs.map((p) => {
             const have = engine.packs.includes(p.id);
             const job = engine.packJob?.id === p.id ? engine.packJob : null;
@@ -111,7 +147,7 @@ export function AssistantSettings() {
                     ? t("assistant.downloading", { done: format.bytes(job.progress * p.bytes), size: format.bytes(p.bytes) })
                     : have
                       ? t("assistant.packKept", { size: format.bytes(p.bytes) })
-                      : p.about
+                      : format.bytes(p.bytes)
                 }
                 chevron={false}
                 trailing={

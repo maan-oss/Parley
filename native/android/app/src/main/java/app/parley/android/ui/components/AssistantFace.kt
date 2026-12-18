@@ -1,6 +1,9 @@
 package app.parley.android.ui.components
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
@@ -46,7 +49,10 @@ import kotlin.math.min
  * scarf), the whole bird when it stands on its own.
  */
 private val INK = Color(0xFF1F1D1A)
-private const val FADE_MS = 320
+// A change of mood: the old pose sinks a touch and fades as the new one rises into its place, each painting composited whole (so
+// no layer shows through another halfway), and a mood is held a moment before the next, so quick changes never flicker.
+private const val FADE_MS = 460
+private const val HOLD_MS = 650L
 
 // One clock for every face on screen (the frame clock's), so two of them move together.
 private fun now() = System.nanoTime() / 1e9
@@ -63,17 +69,27 @@ fun AssistantFace(size: Dp, mood: FaceMood = FaceMood.Idle, plate: Boolean = tru
         // An endless animation: paused where the system asks for none (and in tests, so the screen can settle).
         while (true) withInfiniteAnimationFrameNanos { t = it / 1e9 }
     }
-    // The mood shown and, for a moment after a change, the one fading out under it.
+    // The mood shown and, for a moment after a change, the one fading out under it. Changes queue behind the one under way and
+    // only the latest is kept, so the bird never jumps mid-change.
     var shown by remember { mutableStateOf(mood) }
     var was by remember { mutableStateOf<FaceMood?>(null) }
     val fade = remember { Animatable(1f) }
-    LaunchedEffect(mood) {
-        if (mood == shown) return@LaunchedEffect
-        was = shown
-        shown = mood
-        fade.snapTo(0f)
-        fade.animateTo(1f, tween(if (still) 0 else FADE_MS))
-        was = null
+    val target by androidx.compose.runtime.rememberUpdatedState(mood)
+    LaunchedEffect(still) {
+        var lastAt = 0L
+        androidx.compose.runtime.snapshotFlow { target }.conflate().collect {
+            if (target == shown) return@collect
+            val wait = HOLD_MS - (System.currentTimeMillis() - lastAt)
+            if (!still && wait > 0) delay(wait)
+            val next = target
+            if (next == shown) return@collect
+            was = shown
+            shown = next
+            fade.snapTo(0f)
+            fade.animateTo(1f, tween(if (still) 0 else FADE_MS, easing = FastOutSlowInEasing))
+            was = null
+            lastAt = System.currentTimeMillis()
+        }
     }
     val pictures = FaceMood.entries.associateWith { m -> RIGS.getValue(m).layers.mapValues { ImageBitmap.imageResource(it.value) } }
     val box = if (plate) {
@@ -83,9 +99,25 @@ fun AssistantFace(size: Dp, mood: FaceMood = FaceMood.Idle, plate: Boolean = tru
     } else Modifier.size(size)
     Box(modifier.then(box)) {
         Canvas(Modifier.size(size)) {
-            was?.let { drawStage(it, pictures.getValue(it), plate, motion(it, t), 1f - fade.value) }
-            drawStage(shown, pictures.getValue(shown), plate, motion(shown, t), fade.value)
+            val f = fade.value
+            was?.let { m -> settled(1f - 0.05f * f, 1f - f) { drawStage(m, pictures.getValue(m), plate, motion(m, t), 1f) } }
+            settled(0.95f + 0.05f * f, f) { drawStage(shown, pictures.getValue(shown), plate, motion(shown, t), 1f) }
         }
+    }
+}
+
+// One pose drawn whole at [alpha], scaled about the bird's feet.
+private fun DrawScope.settled(scale: Float, alpha: Float, block: DrawScope.() -> Unit) {
+    if (alpha <= 0f) return
+    withTransform({ scale(scale, scale, Offset(size.width / 2, size.height)) }) {
+        if (alpha >= 0.999f) {
+            block()
+            return@withTransform
+        }
+        val paint = androidx.compose.ui.graphics.Paint().apply { this.alpha = alpha }
+        drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(Offset.Zero, size), paint)
+        block()
+        drawContext.canvas.restore()
     }
 }
 

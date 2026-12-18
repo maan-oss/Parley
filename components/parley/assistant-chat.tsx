@@ -16,9 +16,7 @@ import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
 import { findLines, intent, type Intent, type Subject } from "@/lib/assistant/scope";
 import { tidyPoints, withChanges } from "@/lib/assistant/tidy";
 import { languageInfo } from "@/lib/i18n";
-import { inPhoneApp } from "@/lib/native/plugin";
 import type { Chat, Id, State } from "@/lib/types";
-import { useIsDesktop } from "./ui";
 import { useApp, uid } from "./provider";
 import { useI18n } from "./i18n";
 import { useAppRouter } from "./app-nav";
@@ -54,8 +52,6 @@ export function AssistantThread({ className }: { className?: string }) {
   const { state, toast } = useApp();
   const { t, lang, format } = useI18n();
   const router = useAppRouter();
-  const desktop = useIsDesktop();
-  const phone = inPhoneApp() || !desktop;
   const engine = useEngine();
   const turns = useConversation();
   const [busy, setBusy] = useState<string | null>(null);
@@ -242,16 +238,8 @@ export function AssistantThread({ className }: { className?: string }) {
         state={engine.phase}
         progress={engine.progress}
         title={engine.phase === "unsupported" ? t("thread.ai.unsupportedPhone") : getting ? t("assistant.getTitle") : `${t("assistant.getTitle")} · ${size}`}
-        body={
-          engine.phase === "unsupported"
-            ? t("assistant.unsupported")
-            : getting
-              ? t("assistant.downloading", { done: format.bytes(engine.progress * engine.total), size: format.bytes(engine.total) })
-              : phone
-                ? t("assistant.getBody")
-                : t("assistant.getBodyDevice")
-        }
-        problem={getting ? null : problem}
+        line={getting ? t("assistant.downloading", { done: format.bytes(engine.progress * engine.total), size: format.bytes(engine.total) }) : engine.phase === "absent" ? problem : null}
+        problem={!getting && !!problem}
         onGet={() => void download()}
         onCancel={cancelDownload}
       />

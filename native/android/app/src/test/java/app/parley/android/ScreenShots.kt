@@ -2299,13 +2299,15 @@ class ScreenShots {
         compose.onNodeWithText("Your chats never leave your phone", useUnmergedTree = true).assertExists()
         org.junit.Assert.assertEquals(0, compose.onAllNodesWithContentDescription("Ask about your chats").fetchSemanticsNodes().size)
         // With the engine's host build (-PaiLib) the bar offers the download; without it this "phone" can't run the model.
-        val foot = if (app.parley.android.ai.ParleyAiNative.linked) "Download · 1.2 GB" else "Parley AI can't run on this phone."
+        val foot = if (app.parley.android.ai.ParleyAiNative.linked) "Get Parley AI · 1.2 GB" else "Parley AI can't run on this phone."
         org.junit.Assert.assertTrue(compose.onAllNodesWithText(foot, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithContentDescription("Parley AI settings").performClick()
         compose.mainClock.advanceTimeBy(1200)
         shot("252-ai-settings")
         compose.onNodeWithText("Show in chats").assertExists()
-        compose.onNodeWithText("Clear chat").assertExists()
+        // No paragraphs on the page: no footnote, and no line under the switches.
+        org.junit.Assert.assertEquals(0, compose.onAllNodesWithText("Recaps are written", substring = true).fetchSemanticsNodes().size)
+        org.junit.Assert.assertEquals(0, compose.onAllNodesWithText("Keep the Parley AI chat", substring = true).fetchSemanticsNodes().size)
     }
 
     /**
@@ -2359,6 +2361,11 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Send").performClick()
         answered("code")
         shot("258-ai-code")
+        compose.onNodeWithContentDescription("Parley AI settings").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("259-ai-settings-ready")
+        compose.onNodeWithText("Delete model").assertExists()
+        compose.onNodeWithText("Clear chat").assertExists()
     }
 
     @Test
