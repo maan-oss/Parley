@@ -42,7 +42,7 @@ export const zhCN: Translation<typeof en> = {
   modelLight: "轻量",
   modelLightSub: "{size}，在大多数手机上运行很快",
   modelSharp: "更精准",
-  modelSharpSub: "{size}，适合内存 6 GB 及以上的手机",
+  modelSharpSub: "{size}，适合内存 {memory} GB 及以上的手机",
   delete: "删除模型",
   deleteTitle: "删除 Parley AI 的模型？",
   deleteBody: "重新下载之前，只能显示快速摘要。",

@@ -42,7 +42,7 @@ export const si: Translation<typeof en> = {
   modelLight: "සැහැල්ලු",
   modelLightSub: "{size}, බොහෝ දුරකථනවල ඉක්මන්",
   modelSharp: "වඩා නිවැරදි",
-  modelSharpSub: "{size}, 6 GB හෝ ඊට වැඩි මතකයක් ඇති දුරකථන සඳහා",
+  modelSharpSub: "{size}, {memory} GB හෝ ඊට වැඩි මතකයක් ඇති දුරකථන සඳහා",
   delete: "මාදිලිය මකන්න",
   deleteTitle: "Parley AI හි මාදිලිය මකන්නද?",
   deleteBody: "ඔබ එය නැවත බාගන්නා තෙක් සාරාංශ ඉක්මන් ඒවා බවට පත් වේ.",

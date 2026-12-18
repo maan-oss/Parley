@@ -44,7 +44,7 @@ export const lv: Translation<typeof en> = {
   modelLight: "Vieglais",
   modelLightSub: "{size}, ātrs lielākajā daļā tālruņu",
   modelSharp: "Precīzākais",
-  modelSharpSub: "{size}, tālruņiem ar 6 GB atmiņas vai vairāk",
+  modelSharpSub: "{size}, tālruņiem ar {memory} GB atmiņas vai vairāk",
   delete: "Dzēst modeli",
   deleteTitle: "Dzēst Parley AI modeli?",
   deleteBody: "Kopsavilkumi atkal būs ātrie, līdz jūs to lejupielādēsiet vēlreiz.",

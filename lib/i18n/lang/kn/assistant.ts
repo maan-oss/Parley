@@ -42,7 +42,7 @@ export const kn: Translation<typeof en> = {
   modelLight: "ಹಗುರ",
   modelLightSub: "{size}, ಹೆಚ್ಚಿನ ಫೋನ್‌ಗಳಲ್ಲಿ ವೇಗ",
   modelSharp: "ಹೆಚ್ಚು ನಿಖರ",
-  modelSharpSub: "{size}, 6 GB ಅಥವಾ ಹೆಚ್ಚು ಮೆಮೊರಿ ಇರುವ ಫೋನ್‌ಗಳಿಗೆ",
+  modelSharpSub: "{size}, {memory} GB ಅಥವಾ ಹೆಚ್ಚು ಮೆಮೊರಿ ಇರುವ ಫೋನ್‌ಗಳಿಗೆ",
   delete: "ಮಾದರಿ ಅಳಿಸಿ",
   deleteTitle: "Parley AI ಮಾದರಿಯನ್ನು ಅಳಿಸಬೇಕೇ?",
   deleteBody: "ನೀವು ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡುವವರೆಗೆ ತ್ವರಿತ ಸಾರಾಂಶಗಳೇ ಸಿಗುತ್ತವೆ.",

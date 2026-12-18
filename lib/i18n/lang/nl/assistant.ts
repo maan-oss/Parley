@@ -42,7 +42,7 @@ export const nl: Translation<typeof en> = {
   modelLight: "Licht",
   modelLightSub: "{size}, snel op de meeste telefoons",
   modelSharp: "Scherper",
-  modelSharpSub: "{size}, voor telefoons met 6 GB geheugen of meer",
+  modelSharpSub: "{size}, voor telefoons met {memory} GB geheugen of meer",
   delete: "Model verwijderen",
   deleteTitle: "Model van Parley AI verwijderen?",
   deleteBody: "U krijgt weer snelle samenvattingen tot u het opnieuw downloadt.",

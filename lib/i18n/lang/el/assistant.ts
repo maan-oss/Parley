@@ -42,7 +42,7 @@ export const el: Translation<typeof en> = {
   modelLight: "Ελαφρύ",
   modelLightSub: "{size}, γρήγορο στα περισσότερα τηλέφωνα",
   modelSharp: "Πιο ακριβές",
-  modelSharpSub: "{size}, για τηλέφωνα με 6 GB μνήμης ή περισσότερο",
+  modelSharpSub: "{size}, για τηλέφωνα με {memory} GB μνήμης ή περισσότερο",
   delete: "Διαγραφή μοντέλου",
   deleteTitle: "Διαγραφή του μοντέλου του Parley AI;",
   deleteBody: "Οι συνόψεις θα είναι ξανά γρήγορες μέχρι να κάνετε ξανά λήψη του μοντέλου.",

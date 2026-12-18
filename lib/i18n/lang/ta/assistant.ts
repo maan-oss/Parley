@@ -42,7 +42,7 @@ export const ta: Translation<typeof en> = {
   modelLight: "இலகுவானது",
   modelLightSub: "{size}, பெரும்பாலான தொலைபேசிகளில் விரைவானது",
   modelSharp: "துல்லியமானது",
-  modelSharpSub: "{size}, 6 GB அல்லது அதற்கு மேல் நினைவகம் உள்ள தொலைபேசிகளுக்கு",
+  modelSharpSub: "{size}, {memory} GB அல்லது அதற்கு மேல் நினைவகம் உள்ள தொலைபேசிகளுக்கு",
   delete: "மாடலை நீக்கு",
   deleteTitle: "Parley AI இன் மாடலை நீக்கவா?",
   deleteBody: "நீங்கள் மீண்டும் பதிவிறக்கும் வரை விரைவுச் சுருக்கங்கள் மட்டுமே கிடைக்கும்.",

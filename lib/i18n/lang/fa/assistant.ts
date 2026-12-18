@@ -42,7 +42,7 @@ export const fa: Translation<typeof en> = {
   modelLight: "سبک",
   modelLightSub: "{size}، سریع روی بیشتر گوشی‌ها",
   modelSharp: "دقیق‌تر",
-  modelSharpSub: "{size}، برای گوشی‌هایی با ۶ GB حافظه یا بیشتر",
+  modelSharpSub: "{size}، برای گوشی‌هایی با {memory} GB حافظه یا بیشتر",
   delete: "حذف مدل",
   deleteTitle: "مدل Parley AI حذف شود؟",
   deleteBody: "تا وقتی دوباره آن را دانلود نکنید، فقط خلاصه سریع نشان داده می‌شود.",

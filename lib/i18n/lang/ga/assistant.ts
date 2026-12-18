@@ -48,7 +48,7 @@ export const ga: Translation<typeof en> = {
   modelLight: "Éadrom",
   modelLightSub: "{size}, tapa ar fhormhór na bhfón",
   modelSharp: "Níos géire",
-  modelSharpSub: "{size}, d’fhóin a bhfuil 6 GB cuimhne nó níos mó acu",
+  modelSharpSub: "{size}, d’fhóin a bhfuil {memory} GB cuimhne nó níos mó acu",
   delete: "Scrios an tsamhail",
   deleteTitle: "Scrios samhail Parley AI?",
   deleteBody: "Is achoimrí tapa a bheidh ann arís go dtí go n-íoslódálfaidh tú arís í.",

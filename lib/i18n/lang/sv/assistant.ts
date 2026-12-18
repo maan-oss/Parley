@@ -42,7 +42,7 @@ export const sv: Translation<typeof en> = {
   modelLight: "Lätt",
   modelLightSub: "{size}, snabb på de flesta telefoner",
   modelSharp: "Skarpare",
-  modelSharpSub: "{size}, för telefoner med 6 GB minne eller mer",
+  modelSharpSub: "{size}, för telefoner med {memory} GB minne eller mer",
   delete: "Ta bort modellen",
   deleteTitle: "Ta bort Parley AI:s modell?",
   deleteBody: "Sammanfattningarna blir snabba igen tills ni laddar ner den på nytt.",

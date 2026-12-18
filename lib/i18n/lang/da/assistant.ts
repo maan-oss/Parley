@@ -42,7 +42,7 @@ export const da: Translation<typeof en> = {
   modelLight: "Let",
   modelLightSub: "{size}, hurtig på de fleste telefoner",
   modelSharp: "Skarpere",
-  modelSharpSub: "{size}, til telefoner med 6 GB hukommelse eller mere",
+  modelSharpSub: "{size}, til telefoner med {memory} GB hukommelse eller mere",
   delete: "Slet model",
   deleteTitle: "Slet Parley AI's model?",
   deleteBody: "Du får kun hurtige resuméer igen, indtil du henter den igen.",

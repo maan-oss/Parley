@@ -26,14 +26,27 @@ export type ModelInfo = {
   bytes: number;
   // The least memory a phone should have to run it well, in GB (navigator.deviceMemory rounds down).
   minMemory: number;
+  // The file's SHA-256, checked after a native download, where the publisher gives one.
+  sha256?: string;
 };
 
-export const MODELS: Record<ModelId, ModelInfo> = {
+const WASM_MODELS: Record<ModelId, ModelInfo> = {
   // The default: small enough for a mid-range phone, multilingual, quick at a few hundred messages.
   light: { id: "light", name: "Qwen3.5 0.8B", file: "Qwen3.5-0.8B-Q4_K_M.gguf", repo: "unsloth/Qwen3.5-0.8B-GGUF", bytes: 533_000_000, minMemory: 3 },
   // Sharper recaps for a phone with memory to spare.
   sharp: { id: "sharp", name: "Qwen3.5 2B", file: "Qwen3.5-2B-Q4_K_M.gguf", repo: "unsloth/Qwen3.5-2B-GGUF", bytes: 1_280_000_000, minMemory: 6 },
 };
+
+// With the native engine the model file is mapped from storage, not copied into memory, so the sharp choice can be Gemma 4 E2B
+// (Apache 2.0), which beat Qwen3.5 2B on reading, translation, instructions and function calls in Parley's core test while
+// keeping only a few hundred MB of the phone's own memory.
+const NATIVE_MODELS: Record<ModelId, ModelInfo> = {
+  light: WASM_MODELS.light,
+  sharp: { id: "sharp", name: "Gemma 4 E2B", file: "gemma-4-E2B-it-Q4_K_M.gguf", repo: "unsloth/gemma-4-E2B-it-GGUF", bytes: 3_110_000_000, minMemory: 4, sha256: "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8" },
+};
+
+// The models this phone runs: the web set until the native engine answers, then its own. A live binding, so readers see the switch.
+export let MODELS: Record<ModelId, ModelInfo> = WASM_MODELS;
 
 // Where the model files come from. PARLEY_AI_MODELS (at build time, NEXT_PUBLIC_PARLEY_AI_MODELS) can point at a copy Parley's
 // own server or storage keeps, with the files under their names; without it, the publisher's copy on Hugging Face.
@@ -136,7 +149,11 @@ function pickBackend(): Promise<Backend> {
     } catch {
       return "wasm";
     }
-  })().then((b) => (backend = b)));
+  })().then((b) => {
+    backend = b;
+    if (b === "native") MODELS = NATIVE_MODELS;
+    return b;
+  }));
 }
 
 // The native engine's kept files, by name.
@@ -218,7 +235,7 @@ async function downloadNative(info: ModelInfo): Promise<void> {
   set({ phase: "downloading", progress: 0, total: info.bytes, problem: null });
   try {
     const file = await nativeDownload(
-      { url: modelUrl(info), file: info.file },
+      { url: modelUrl(info), file: info.file, sha256: info.sha256 },
       (loaded, total) => set({ progress: total ? loaded / total : 0, total: total || info.bytes }),
       downloadAbort.signal,
     );

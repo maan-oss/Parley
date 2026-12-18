@@ -46,7 +46,7 @@ export const lt: Translation<typeof en> = {
   modelLight: "Lengvas",
   modelLightSub: "{size}, greitas daugumoje telefonų",
   modelSharp: "Tikslesnis",
-  modelSharpSub: "{size}, telefonams su 6 GB ar daugiau atminties",
+  modelSharpSub: "{size}, telefonams su {memory} GB ar daugiau atminties",
   delete: "Ištrinti modelį",
   deleteTitle: "Ištrinti Parley AI modelį?",
   deleteBody: "Santraukos vėl bus greitos, kol modelį atsisiųsite iš naujo.",

@@ -42,7 +42,7 @@ export const ka: Translation<typeof en> = {
   modelLight: "მსუბუქი",
   modelLightSub: "{size}, სწრაფია ტელეფონების უმეტესობაზე",
   modelSharp: "უფრო ზუსტი",
-  modelSharpSub: "{size}, ტელეფონებისთვის 6 GB ან მეტი მეხსიერებით",
+  modelSharpSub: "{size}, ტელეფონებისთვის {memory} GB ან მეტი მეხსიერებით",
   delete: "მოდელის წაშლა",
   deleteTitle: "წავშალოთ Parley AI-ის მოდელი?",
   deleteBody: "სანამ ხელახლა არ ჩამოტვირთავთ, შეჯამებები ისევ სწრაფი ვერსიის იქნება.",

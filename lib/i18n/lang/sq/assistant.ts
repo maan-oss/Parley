@@ -42,7 +42,7 @@ export const sq: Translation<typeof en> = {
   modelLight: "I lehtë",
   modelLightSub: "{size}, i shpejtë në shumicën e telefonave",
   modelSharp: "Më i saktë",
-  modelSharpSub: "{size}, për telefona me 6 GB memorie ose më shumë",
+  modelSharpSub: "{size}, për telefona me {memory} GB memorie ose më shumë",
   delete: "Fshi modelin",
   deleteTitle: "Të fshihet modeli i Parley AI?",
   deleteBody: "Përmbledhjet kthehen në të shpejta derisa ta shkarkoni përsëri.",

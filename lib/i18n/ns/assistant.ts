@@ -47,7 +47,7 @@ export const en = {
   modelLight: "Light",
   modelLightSub: "{size}, quick on most phones",
   modelSharp: "Sharper",
-  modelSharpSub: "{size}, for phones with 6 GB of memory or more",
+  modelSharpSub: "{size}, for phones with {memory} GB of memory or more",
   delete: "Delete model",
   deleteTitle: "Delete Parley AI's model?",
   deleteBody: "Recaps go back to quick ones until you download it again.",

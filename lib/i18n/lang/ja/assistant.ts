@@ -42,7 +42,7 @@ export const ja: Translation<typeof en> = {
   modelLight: "軽量",
   modelLightSub: "{size}、ほとんどのスマートフォンで高速",
   modelSharp: "高精度",
-  modelSharpSub: "{size}、メモリ 6 GB 以上のスマートフォン向け",
+  modelSharpSub: "{size}、メモリ {memory} GB 以上のスマートフォン向け",
   delete: "モデルを削除",
   deleteTitle: "Parley AI のモデルを削除しますか？",
   deleteBody: "もう一度ダウンロードするまで、簡易まとめになります。",

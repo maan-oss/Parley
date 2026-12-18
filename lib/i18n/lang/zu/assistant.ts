@@ -42,7 +42,7 @@ export const zu: Translation<typeof en> = {
   modelLight: "Elula",
   modelLightSub: "{size}, iyashesha kumafoni amaningi",
   modelSharp: "Enembe kakhudlwana",
-  modelSharpSub: "{size}, yamafoni anenkumbulo engu-6 GB noma ngaphezulu",
+  modelSharpSub: "{size}, yamafoni anenkumbulo engu-{memory} GB noma ngaphezulu",
   delete: "Susa imodeli",
   deleteTitle: "Susa imodeli ye-Parley AI?",
   deleteBody: "Izifinyezo zibuyela kwezisheshayo uze uyilande futhi.",

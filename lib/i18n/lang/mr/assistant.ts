@@ -42,7 +42,7 @@ export const mr: Translation<typeof en> = {
   modelLight: "हलके",
   modelLightSub: "{size}, बहुतेक फोनवर जलद",
   modelSharp: "अधिक अचूक",
-  modelSharpSub: "{size}, 6 GB किंवा जास्त मेमरी असलेल्या फोनसाठी",
+  modelSharpSub: "{size}, {memory} GB किंवा जास्त मेमरी असलेल्या फोनसाठी",
   delete: "मॉडेल हटवा",
   deleteTitle: "Parley AI चे मॉडेल हटवायचे?",
   deleteBody: "तुम्ही ते पुन्हा डाउनलोड करेपर्यंत झटपट सारांशच मिळतील.",

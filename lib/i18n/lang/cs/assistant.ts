@@ -46,7 +46,7 @@ export const cs: Translation<typeof en> = {
   modelLight: "Lehký",
   modelLightSub: "{size}, rychlý na většině telefonů",
   modelSharp: "Přesnější",
-  modelSharpSub: "{size}, pro telefony se 6 GB paměti a více",
+  modelSharpSub: "{size}, pro telefony se {memory} GB paměti a více",
   delete: "Smazat model",
   deleteTitle: "Smazat model Parley AI?",
   deleteBody: "Shrnutí budou zase jen rychlá, dokud model znovu nestáhnete.",

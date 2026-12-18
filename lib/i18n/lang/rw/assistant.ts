@@ -42,7 +42,7 @@ export const rw: Translation<typeof en> = {
   modelLight: "Yoroheje",
   modelLightSub: "{size}, yihuta kuri telefoni nyinshi",
   modelSharp: "Inoze kurushaho",
-  modelSharpSub: "{size}, ku materefoni afite ububiko bwa GB 6 cyangwa burenga",
+  modelSharpSub: "{size}, ku materefoni afite ububiko bwa GB {memory} cyangwa burenga",
   delete: "Siba moderi",
   deleteTitle: "Siba moderi ya Parley AI?",
   deleteBody: "Incamake zisubira kuba izihuse kugeza wongeye kuyimanura.",

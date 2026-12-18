@@ -42,7 +42,7 @@ export const kk: Translation<typeof en> = {
   modelLight: "Жеңіл",
   modelLightSub: "{size}, көп телефонда жылдам",
   modelSharp: "Дәлірек",
-  modelSharpSub: "{size}, жады 6 GB не одан көп телефондар үшін",
+  modelSharpSub: "{size}, жады {memory} GB не одан көп телефондар үшін",
   delete: "Модельді жою",
   deleteTitle: "Parley AI моделін жою керек пе?",
   deleteBody: "Қайта жүктегенше тек жылдам шолулар болады.",

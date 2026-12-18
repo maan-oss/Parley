@@ -42,7 +42,7 @@ export const th: Translation<typeof en> = {
   modelLight: "เบา",
   modelLightSub: "{size} เร็วบนโทรศัพท์ส่วนใหญ่",
   modelSharp: "แม่นยำกว่า",
-  modelSharpSub: "{size} สำหรับโทรศัพท์ที่มีหน่วยความจำ 6 GB ขึ้นไป",
+  modelSharpSub: "{size} สำหรับโทรศัพท์ที่มีหน่วยความจำ {memory} GB ขึ้นไป",
   delete: "ลบโมเดล",
   deleteTitle: "ลบโมเดลของ Parley AI ไหม?",
   deleteBody: "สรุปจะกลับเป็นแบบเร็วจนกว่าคุณจะดาวน์โหลดอีกครั้ง",

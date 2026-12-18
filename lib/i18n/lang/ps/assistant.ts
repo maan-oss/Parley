@@ -42,7 +42,7 @@ export const ps: Translation<typeof en> = {
   modelLight: "سپک",
   modelLightSub: "{size}، په ډېرو تلیفونونو کې چټک",
   modelSharp: "ډېر دقیق",
-  modelSharpSub: "{size}، د هغو تلیفونونو لپاره چې 6 GB یا ډېره حافظه لري",
+  modelSharpSub: "{size}، د هغو تلیفونونو لپاره چې {memory} GB یا ډېره حافظه لري",
   delete: "ماډل حذف کړئ",
   deleteTitle: "د Parley AI ماډل حذف کړئ؟",
   deleteBody: "تر هغه چې یې بیا ډاونلوډ کړئ، لنډیزونه به بېرته چټک وي.",

@@ -42,7 +42,7 @@ export const fil: Translation<typeof en> = {
   modelLight: "Magaan",
   modelLightSub: "{size}, mabilis sa karamihan ng phone",
   modelSharp: "Mas matalas",
-  modelSharpSub: "{size}, para sa mga phone na may 6 GB na memory o higit pa",
+  modelSharpSub: "{size}, para sa mga phone na may {memory} GB na memory o higit pa",
   delete: "Burahin ang model",
   deleteTitle: "Burahin ang model ng Parley AI?",
   deleteBody: "Mabilis na recap lang ulit hanggang i-download mo ulit ang model.",

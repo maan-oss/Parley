@@ -44,7 +44,7 @@ export const he: Translation<typeof en> = {
   modelLight: "קל",
   modelLightSub: "{size}, מהיר ברוב הטלפונים",
   modelSharp: "מדויק יותר",
-  modelSharpSub: "{size}, לטלפונים עם 6 GB זיכרון ומעלה",
+  modelSharpSub: "{size}, לטלפונים עם {memory} GB זיכרון ומעלה",
   delete: "מחק מודל",
   deleteTitle: "למחוק את המודל של Parley AI?",
   deleteBody: "הסיכומים יחזרו להיות מהירים עד שתוריד אותו שוב.",

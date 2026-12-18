@@ -42,7 +42,7 @@ export const bg: Translation<typeof en> = {
   modelLight: "Лек",
   modelLightSub: "{size}, бърз на повечето телефони",
   modelSharp: "По-точен",
-  modelSharpSub: "{size}, за телефони с 6 ГБ памет или повече",
+  modelSharpSub: "{size}, за телефони с {memory} ГБ памет или повече",
   delete: "Изтрий модела",
   deleteTitle: "Да се изтрие ли моделът на Parley AI?",
   deleteBody: "Обобщенията отново ще са бързи, докато не го изтеглите пак.",

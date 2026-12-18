@@ -42,7 +42,7 @@ export const vi: Translation<typeof en> = {
   modelLight: "Nhẹ",
   modelLightSub: "{size}, nhanh trên hầu hết điện thoại",
   modelSharp: "Chính xác hơn",
-  modelSharpSub: "{size}, cho điện thoại có từ 6 GB bộ nhớ trở lên",
+  modelSharpSub: "{size}, cho điện thoại có từ {memory} GB bộ nhớ trở lên",
   delete: "Xóa mô hình",
   deleteTitle: "Xóa mô hình của Parley AI?",
   deleteBody: "Chỉ có bản tóm tắt nhanh cho đến khi bạn tải lại mô hình.",

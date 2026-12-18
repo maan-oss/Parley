@@ -42,7 +42,7 @@ export const ha: Translation<typeof en> = {
   modelLight: "Mai sauƙi",
   modelLightSub: "{size}, mai sauri a yawancin wayoyi",
   modelSharp: "Mafi inganci",
-  modelSharpSub: "{size}, don wayoyi masu ƙwaƙwalwa ta 6 GB ko fiye",
+  modelSharpSub: "{size}, don wayoyi masu ƙwaƙwalwa ta {memory} GB ko fiye",
   delete: "Goge samfurin",
   deleteTitle: "Goge samfurin Parley AI?",
   deleteBody: "Taƙaitawa za ta koma cikin sauri har sai kun sake sauke shi.",

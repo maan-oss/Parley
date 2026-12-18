@@ -42,7 +42,7 @@ export const pa: Translation<typeof en> = {
   modelLight: "ਹਲਕਾ",
   modelLightSub: "{size}, ਜ਼ਿਆਦਾਤਰ ਫ਼ੋਨਾਂ ਉੱਤੇ ਤੇਜ਼",
   modelSharp: "ਵੱਧ ਸਟੀਕ",
-  modelSharpSub: "{size}, 6 GB ਜਾਂ ਵੱਧ ਮੈਮਰੀ ਵਾਲੇ ਫ਼ੋਨਾਂ ਲਈ",
+  modelSharpSub: "{size}, {memory} GB ਜਾਂ ਵੱਧ ਮੈਮਰੀ ਵਾਲੇ ਫ਼ੋਨਾਂ ਲਈ",
   delete: "ਮਾਡਲ ਮਿਟਾਓ",
   deleteTitle: "ਕੀ Parley AI ਦਾ ਮਾਡਲ ਮਿਟਾਉਣਾ ਹੈ?",
   deleteBody: "ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕਰਦੇ, ਸਿਰਫ਼ ਝਟਪਟ ਸਾਰ ਮਿਲਣਗੇ।",

@@ -46,7 +46,7 @@ export const sl: Translation<typeof en> = {
   modelLight: "Lahek",
   modelLightSub: "{size}, hiter v večini telefonov",
   modelSharp: "Natančnejši",
-  modelSharpSub: "{size}, za telefone s 6 GB pomnilnika ali več",
+  modelSharpSub: "{size}, za telefone s {memory} GB pomnilnika ali več",
   delete: "Izbrisati model",
   deleteTitle: "Ali želite izbrisati model Parley AI?",
   deleteBody: "Povzetki bodo spet le hitri, dokler ga znova ne prenesete.",

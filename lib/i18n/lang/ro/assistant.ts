@@ -44,7 +44,7 @@ export const ro: Translation<typeof en> = {
   modelLight: "Ușor",
   modelLightSub: "{size}, rapid pe majoritatea telefoanelor",
   modelSharp: "Mai precis",
-  modelSharpSub: "{size}, pentru telefoane cu cel puțin 6 GB de memorie",
+  modelSharpSub: "{size}, pentru telefoane cu cel puțin {memory} GB de memorie",
   delete: "Ștergeți modelul",
   deleteTitle: "Ștergeți modelul Parley AI?",
   deleteBody: "Rezumatele vor fi din nou rapide până când îl descărcați iar.",

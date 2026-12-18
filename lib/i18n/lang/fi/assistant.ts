@@ -42,7 +42,7 @@ export const fi: Translation<typeof en> = {
   modelLight: "Kevyt",
   modelLightSub: "{size}, nopea useimmilla puhelimilla",
   modelSharp: "Tarkempi",
-  modelSharpSub: "{size}, puhelimille, joissa on vähintään 6 GB muistia",
+  modelSharpSub: "{size}, puhelimille, joissa on vähintään {memory} GB muistia",
   delete: "Poista malli",
   deleteTitle: "Poistetaanko Parley AI:n malli?",
   deleteBody: "Yhteenvedot ovat taas pikayhteenvetoja, kunnes lataatte mallin uudelleen.",

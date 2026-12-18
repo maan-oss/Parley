@@ -42,7 +42,7 @@ export const sw: Translation<typeof en> = {
   modelLight: "Nyepesi",
   modelLightSub: "{size}, ya haraka kwenye simu nyingi",
   modelSharp: "Bora zaidi",
-  modelSharpSub: "{size}, kwa simu zenye kumbukumbu ya GB 6 au zaidi",
+  modelSharpSub: "{size}, kwa simu zenye kumbukumbu ya GB {memory} au zaidi",
   delete: "Futa modeli",
   deleteTitle: "Ufute modeli ya Parley AI?",
   deleteBody: "Muhtasari utarudi kuwa wa haraka hadi utakapoipakua tena.",

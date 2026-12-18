@@ -42,7 +42,7 @@ export const et: Translation<typeof en> = {
   modelLight: "Kerge",
   modelLightSub: "{size}, kiire enamikus telefonides",
   modelSharp: "Täpsem",
-  modelSharpSub: "{size}, telefonidele, millel on vähemalt 6 GB mälu",
+  modelSharpSub: "{size}, telefonidele, millel on vähemalt {memory} GB mälu",
   delete: "Kustuta mudel",
   deleteTitle: "Kas kustutada Parley AI mudel?",
   deleteBody: "Kokkuvõtted on taas kiired, kuni laadite mudeli uuesti alla.",

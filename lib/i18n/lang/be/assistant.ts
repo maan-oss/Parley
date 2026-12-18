@@ -46,7 +46,7 @@ export const be: Translation<typeof en> = {
   modelLight: "Лёгкая",
   modelLightSub: "{size}, хутка працуе на большасці тэлефонаў",
   modelSharp: "Больш дакладная",
-  modelSharpSub: "{size}, для тэлефонаў з памяццю 6 ГБ і больш",
+  modelSharpSub: "{size}, для тэлефонаў з памяццю {memory} ГБ і больш",
   delete: "Выдаліць мадэль",
   deleteTitle: "Выдаліць мадэль Parley AI?",
   deleteBody: "Зводкі зноў будуць хуткія, пакуль вы не спампуеце мадэль зноў.",

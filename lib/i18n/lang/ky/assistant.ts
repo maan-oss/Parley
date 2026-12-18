@@ -42,7 +42,7 @@ export const ky: Translation<typeof en> = {
   modelLight: "Жеңил",
   modelLightSub: "{size}, көпчүлүк телефондордо тез",
   modelSharp: "Тагыраак",
-  modelSharpSub: "{size}, эс тутуму 6 GB же андан көп телефондор үчүн",
+  modelSharpSub: "{size}, эс тутуму {memory} GB же андан көп телефондор үчүн",
   delete: "Моделди өчүрүү",
   deleteTitle: "Parley AI моделин өчүрөсүзбү?",
   deleteBody: "Кайра жүктөмөйүнчө тез серептер гана болот.",

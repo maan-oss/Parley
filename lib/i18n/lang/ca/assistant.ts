@@ -44,7 +44,7 @@ export const ca: Translation<typeof en> = {
   modelLight: "Lleuger",
   modelLightSub: "{size}, ràpid a la majoria de telèfons",
   modelSharp: "Més precís",
-  modelSharpSub: "{size}, per a telèfons amb 6 GB de memòria o més",
+  modelSharpSub: "{size}, per a telèfons amb {memory} GB de memòria o més",
   delete: "Eliminar el model",
   deleteTitle: "Vol eliminar el model de Parley AI?",
   deleteBody: "Els resums tornaran a ser ràpids fins que el torni a descarregar.",

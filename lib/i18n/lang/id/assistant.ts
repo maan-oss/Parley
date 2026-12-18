@@ -42,7 +42,7 @@ export const id: Translation<typeof en> = {
   modelLight: "Ringan",
   modelLightSub: "{size}, cepat di sebagian besar ponsel",
   modelSharp: "Lebih tajam",
-  modelSharpSub: "{size}, untuk ponsel dengan memori 6 GB atau lebih",
+  modelSharpSub: "{size}, untuk ponsel dengan memori {memory} GB atau lebih",
   delete: "Hapus model",
   deleteTitle: "Hapus model Parley AI?",
   deleteBody: "Ringkasan kembali ke versi cepat sampai Anda mengunduhnya lagi.",

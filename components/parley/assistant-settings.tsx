@@ -40,7 +40,7 @@ export function AssistantSettings() {
     { value: "light", label: t("assistant.modelLight") },
     { value: "sharp", label: t("assistant.modelSharp") },
   ];
-  const choiceNote = engine.choice === "light" ? t("assistant.modelLightSub", { size: format.bytes(MODELS.light.bytes) }) : t("assistant.modelSharpSub", { size: format.bytes(MODELS.sharp.bytes) });
+  const choiceNote = engine.choice === "light" ? t("assistant.modelLightSub", { size: format.bytes(MODELS.light.bytes) }) : t("assistant.modelSharpSub", { size: format.bytes(MODELS.sharp.bytes), memory: MODELS.sharp.minMemory });
   const packs = engine.phase === "unsupported" ? [] : packsFor(engine.choice);
   const packProblem =
     engine.packProblem === "mismatch" ? t("assistant.packProblemMismatch") : engine.packProblem === "network" ? t("assistant.problemNetwork") : engine.packProblem === "space" ? t("assistant.problemSpace", { size }) : null;

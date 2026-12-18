@@ -42,7 +42,7 @@ export const bn: Translation<typeof en> = {
   modelLight: "হালকা",
   modelLightSub: "{size}, বেশিরভাগ ফোনে দ্রুত চলে",
   modelSharp: "আরও নিখুঁত",
-  modelSharpSub: "{size}, 6 GB বা তার বেশি মেমরির ফোনের জন্য",
+  modelSharpSub: "{size}, {memory} GB বা তার বেশি মেমরির ফোনের জন্য",
   delete: "মডেল মুছুন",
   deleteTitle: "Parley AI-এর মডেল মুছবেন?",
   deleteBody: "আবার ডাউনলোড না করা পর্যন্ত শুধু দ্রুত সারাংশ দেখানো হবে।",

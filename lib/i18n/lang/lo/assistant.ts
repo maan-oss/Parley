@@ -42,7 +42,7 @@ export const lo: Translation<typeof en> = {
   modelLight: "ເບົາ",
   modelLightSub: "{size}, ໄວໃນໂທລະສັບສ່ວນໃຫຍ່",
   modelSharp: "ລະອຽດກວ່າ",
-  modelSharpSub: "{size}, ສຳລັບໂທລະສັບທີ່ມີໜ່ວຍຄວາມຈຳ 6 GB ຂຶ້ນໄປ",
+  modelSharpSub: "{size}, ສຳລັບໂທລະສັບທີ່ມີໜ່ວຍຄວາມຈຳ {memory} GB ຂຶ້ນໄປ",
   delete: "ລຶບໂມເດວ",
   deleteTitle: "ລຶບໂມເດວຂອງ Parley AI ບໍ?",
   deleteBody: "ການສະຫຼຸບຈະກັບໄປເປັນແບບດ່ວນ ຈົນກວ່າທ່ານຈະດາວໂຫຼດມັນອີກຄັ້ງ.",

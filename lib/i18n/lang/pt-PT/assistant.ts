@@ -44,7 +44,7 @@ export const ptPT: Translation<typeof en> = {
   modelLight: "Leve",
   modelLightSub: "{size}, rápido na maioria dos telemóveis",
   modelSharp: "Mais preciso",
-  modelSharpSub: "{size}, para telemóveis com 6 GB de memória ou mais",
+  modelSharpSub: "{size}, para telemóveis com {memory} GB de memória ou mais",
   delete: "Eliminar modelo",
   deleteTitle: "Eliminar o modelo do Parley AI?",
   deleteBody: "Os resumos voltam a ser rápidos até o transferir novamente.",

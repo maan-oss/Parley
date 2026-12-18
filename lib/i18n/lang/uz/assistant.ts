@@ -42,7 +42,7 @@ export const uz: Translation<typeof en> = {
   modelLight: "Yengil",
   modelLightSub: "{size}, ko‘pchilik telefonlarda tez",
   modelSharp: "Aniqroq",
-  modelSharpSub: "{size}, 6 GB yoki undan ko‘p xotirali telefonlar uchun",
+  modelSharpSub: "{size}, {memory} GB yoki undan ko‘p xotirali telefonlar uchun",
   delete: "Modelni o‘chirish",
   deleteTitle: "Parley AI modeli o‘chirilsinmi?",
   deleteBody: "Uni qayta yuklab olmaguningizcha faqat tezkor xulosalar bo‘ladi.",

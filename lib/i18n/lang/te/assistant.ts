@@ -42,7 +42,7 @@ export const te: Translation<typeof en> = {
   modelLight: "తేలికైనది",
   modelLightSub: "{size}, చాలా ఫోన్‌లలో వేగంగా పనిచేస్తుంది",
   modelSharp: "మరింత ఖచ్చితమైనది",
-  modelSharpSub: "{size}, 6 GB లేదా అంతకంటే ఎక్కువ మెమరీ ఉన్న ఫోన్‌ల కోసం",
+  modelSharpSub: "{size}, {memory} GB లేదా అంతకంటే ఎక్కువ మెమరీ ఉన్న ఫోన్‌ల కోసం",
   delete: "మోడల్‌ను తొలగించండి",
   deleteTitle: "Parley AI మోడల్‌ను తొలగించాలా?",
   deleteBody: "మీరు మళ్ళీ డౌన్‌లోడ్ చేసే వరకు త్వరిత సారాంశాలు మాత్రమే వస్తాయి.",

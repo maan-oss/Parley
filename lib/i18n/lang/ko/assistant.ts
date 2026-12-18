@@ -42,7 +42,7 @@ export const ko: Translation<typeof en> = {
   modelLight: "가벼운 모델",
   modelLightSub: "{size}, 대부분의 휴대폰에서 빠름",
   modelSharp: "더 정확한 모델",
-  modelSharpSub: "{size}, 메모리 6GB 이상 휴대폰용",
+  modelSharpSub: "{size}, 메모리 {memory}GB 이상 휴대폰용",
   delete: "모델 삭제",
   deleteTitle: "Parley AI 모델을 삭제할까요?",
   deleteBody: "다시 다운로드할 때까지 빠른 요약으로 돌아가요.",

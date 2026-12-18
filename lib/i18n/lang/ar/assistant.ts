@@ -50,7 +50,7 @@ export const ar: Translation<typeof en> = {
   modelLight: "خفيف",
   modelLightSub: "{size}، سريع على معظم الهواتف",
   modelSharp: "أدق",
-  modelSharpSub: "{size}، للهواتف ذات ذاكرة 6 GB أو أكثر",
+  modelSharpSub: "{size}، للهواتف ذات ذاكرة {memory} GB أو أكثر",
   delete: "حذف النموذج",
   deleteTitle: "هل تريد حذف نموذج Parley AI؟",
   deleteBody: "ستعود الملخصات سريعة إلى أن تنزّله مرة أخرى.",

@@ -42,7 +42,7 @@ export const hu: Translation<typeof en> = {
   modelLight: "Könnyű",
   modelLightSub: "{size}, a legtöbb telefonon gyors",
   modelSharp: "Pontosabb",
-  modelSharpSub: "{size}, legalább 6 GB memóriával rendelkező telefonokhoz",
+  modelSharpSub: "{size}, legalább {memory} GB memóriával rendelkező telefonokhoz",
   delete: "Modell törlése",
   deleteTitle: "Törli a Parley AI modelljét?",
   deleteBody: "Amíg újra le nem tölti, csak gyors összefoglalókat kap.",
