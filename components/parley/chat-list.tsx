@@ -51,6 +51,7 @@ import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type M
 import { useLocalTranscripts } from "./voice-words";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
+import { AssistantRow } from "./assistant-row";
 import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
 import { lazyPart, useLatch, whenIdle } from "./lazy";
@@ -1030,6 +1031,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           <ResultsHeading>{t("chats.title")}</ResultsHeading>
         </Folding>
         {/* The list is drawn fresh for each view and for search, so switching shows a new list rising in. */}
+        {/* Parley AI, on this device, above the chats (assistant-row.tsx). */}
+        {view === "chats" && activeFilter === "all" && <AssistantRow query={shownQuery} selectedId={selectedId} desktop={desktop} />}
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
         ) : (

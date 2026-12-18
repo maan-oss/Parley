@@ -14,10 +14,12 @@ import { ga as notices } from "./notices";
 import { ga as settings } from "./settings";
 import { ga as setup } from "./setup";
 import { ga as status } from "./status";
+import { ga as assistant } from "./assistant";
 import { ga as thread } from "./thread";
 import { ga as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

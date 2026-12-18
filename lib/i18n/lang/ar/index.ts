@@ -15,9 +15,11 @@ import { ar as notices } from "./notices";
 import { ar as settings } from "./settings";
 import { ar as setup } from "./setup";
 import { ar as status } from "./status";
+import { ar as assistant } from "./assistant";
 import { ar as thread } from "./thread";
 
 const dictionary = {
+  assistant,
   auth,
   calls,
   channels,

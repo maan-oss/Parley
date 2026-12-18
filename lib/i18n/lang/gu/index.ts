@@ -15,9 +15,11 @@ import { gu as notices } from "./notices";
 import { gu as settings } from "./settings";
 import { gu as setup } from "./setup";
 import { gu as status } from "./status";
+import { gu as assistant } from "./assistant";
 import { gu as thread } from "./thread";
 
 const dictionary = {
+  assistant,
   auth,
   calls,
   channels,

@@ -10,6 +10,7 @@ import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { setPageVar } from "@/lib/page-vars";
 import { isBroadcastId } from "@/lib/groups";
+import { isAssistantId } from "@/lib/assistant/ask";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
@@ -462,6 +463,7 @@ function SheetPages({ path, children }: { path: string; children: ReactNode }) {
 // (components/parley/app-nav.ts). Their code loads the first time a chat opens (the list fetches it once it has settled).
 const ThreadScreen = dynamic(() => import("./thread").then((m) => m.ThreadScreen));
 const BroadcastThread = dynamic(() => import("./broadcast").then((m) => m.BroadcastThread));
+const AssistantThread = dynamic(() => import("./assistant-chat").then((m) => m.AssistantThread));
 // The import stays inside dynamic() itself, so the server draws the info and the page hydrates it at once (next/dynamic
 // only sees an import written there); the prefetch below asks for the same chunk.
 const InfoScreen = dynamic(() => import("./info").then((m) => m.InfoScreen));
@@ -473,12 +475,14 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
   const { dir } = useI18n();
   // A broadcast list opens its own thread: what was sent to it, and a composer that sends to everyone on it.
   const list = isBroadcastId(chatId);
+  // Parley AI opens its own chat with the model on this device, which has no info page.
+  const ai = isAssistantId(chatId);
   // On a phone the chat's info is pushed over the conversation, as the chat is over the list (ChatsFrame).
   const threadRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
   const shadeRef = useRef<HTMLDivElement>(null);
-  const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info, enabled: !split, rtl: dir === "rtl", still, onBack: () => goBack(chatsRouter, `/chats/${chatId}`) });
-  const showInfo = (info || push.both) && !covered;
+  const push = usePush({ under: threadRef, over: infoRef, shade: shadeRef }, { top: info && !ai, enabled: !split && !ai, rtl: dir === "rtl", still, onBack: () => goBack(chatsRouter, `/chats/${chatId}`) });
+  const showInfo = !ai && (info || push.both) && !covered;
   // Beside the chat, the info closes as it opened: it narrows away to the end side as the conversation widens into its room.
   const trio = useWide("(min-width: 78.75rem)");
   // The info's code comes once the chat has settled, so it slides in drawn rather than filling in after.
@@ -524,7 +528,7 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
         className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both && !covered && !split ? "hidden" : "flex")}
       >
-        {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" covered={covered} />}
+        {ai ? <AssistantThread key={chatId} className="flex-1" /> : list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" covered={covered} />}
       </motion.div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
       <AnimatePresence initial={false}>

@@ -14,10 +14,12 @@ import { lv as notices } from "./notices";
 import { lv as settings } from "./settings";
 import { lv as setup } from "./setup";
 import { lv as status } from "./status";
+import { lv as assistant } from "./assistant";
 import { lv as thread } from "./thread";
 import { lv as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

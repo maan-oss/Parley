@@ -1,0 +1,106 @@
+{
+  "setup": {
+    "d": 160,
+    "layers": 4,
+    "heads": 5,
+    "context": 128,
+    "core_steps": 2000,
+    "pack_steps": 600,
+    "rank": 8,
+    "quick": false
+  },
+  "sizes": {
+    "core_weights": 1291680,
+    "pack_weights": {
+      "gujarati": 81920,
+      "hindi": 81920,
+      "python": 81920
+    },
+    "one_model_weights": 1291680
+  },
+  "bits_per_byte": {
+    "core": {
+      "english": 1.9446387901829325,
+      "gujarati": 1.5222954910143058,
+      "hindi": 9.723094888907767,
+      "python": 3.779601492188238
+    },
+    "system": {
+      "english": 1.9446387901829325,
+      "gujarati": 1.0126196597115211,
+      "hindi": 1.1888256025402424,
+      "python": 2.1817866993535646
+    },
+    "every_pack_everywhere": {
+      "gujarati": {
+        "english": 2.2254248892528903,
+        "gujarati": 1.0126196597115211,
+        "hindi": 9.410896158657716,
+        "python": 3.9206031883246206
+      },
+      "hindi": {
+        "english": 2.366868924767292,
+        "gujarati": 7.440914692974244,
+        "hindi": 1.1888256025402424,
+        "python": 4.000246290147377
+      },
+      "python": {
+        "english": 2.2948400108461846,
+        "gujarati": 2.596603521772482,
+        "hindi": 10.756421001809192,
+        "python": 2.1817866993535646
+      }
+    },
+    "full_fine_tune": {
+      "english": 4.049695429854055,
+      "gujarati": 0.9076573580200675,
+      "hindi": 10.55308522576349,
+      "python": 5.516449467737519
+    },
+    "one_model": {
+      "english": 1.9846976771525013,
+      "gujarati": 0.902652318914658,
+      "hindi": 0.8807721701239389,
+      "python": 2.033525615524263
+    }
+  },
+  "points_better_than_core": {
+    "english": 0.0,
+    "gujarati": 33.5,
+    "hindi": 87.8,
+    "python": 42.3
+  },
+  "router": {
+    "right": 382,
+    "of": 400,
+    "by_domain": {
+      "english": {
+        "None": 100
+      },
+      "gujarati": {
+        "gujarati": 100
+      },
+      "hindi": {
+        "hindi": 100
+      },
+      "python": {
+        "python": 82,
+        "None": 18
+      }
+    }
+  },
+  "checks": {
+    "each pack beats the core on its domain by 3 points or more": true,
+    "no regression with the router (every domain at or below the core)": true,
+    "a pack is under 10% of the core's size": true,
+    "fine-tuning the core instead makes English worse by 3 points or more": true,
+    "the router is right 95% of the time or more": true,
+    "a wrong pack makes things worse (so routing matters)": true
+  },
+  "vs_one_model": {
+    "english": -0.04,
+    "gujarati": 0.11,
+    "hindi": 0.308,
+    "python": 0.148
+  }
+}

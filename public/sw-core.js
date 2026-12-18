@@ -307,6 +307,17 @@ async function publicFile(request) {
   return (await fresh) ?? Response.error();
 }
 
+// Parley AI's engine (app/ai/[tag]/[file], its version in the address, about 10 MB): kept for good once fetched and served from
+// here, never fetched again, so summarizing works with no network and a new build doesn't download it again.
+async function keptFile(request) {
+  const cache = await caches.open(PUBLIC_CACHE);
+  const hit = await cache.match(request, { ignoreVary: true });
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res.ok) void cache.put(request, res.clone()).catch(() => undefined);
+  return res;
+}
+
 // A file that isn't end to end encrypted (a profile photo, a link's picture): from the network, and kept so it shows without
 // one. Only whole images are kept.
 async function plainMedia(request) {
@@ -1121,6 +1132,10 @@ self.addEventListener("fetch", (event) => {
   // fetched and served from here from then on, so a screen's picture is there with its words from the first frame, with no
   // trip to the server to ask whether it changed. A new set has a new address.
   if (url.pathname.startsWith("/empty/") && url.searchParams.has("v")) {
+    event.respondWith(keptFile(request));
+    return;
+  }
+  if (url.pathname.startsWith("/ai/wllama-")) {
     event.respondWith(keptFile(request));
     return;
   }

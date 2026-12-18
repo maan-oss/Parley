@@ -1,0 +1,7 @@
+{
+ "core alone": {"xlsum_hindi": 17.06, "tr_english_hindi": 18.81, "tr_hindi_english": 47.59, "belebele_hindi": 40.67, "xlsum_gujarati": 10.49, "tr_english_gujarati": 3.42, "tr_gujarati_english": 38.36, "belebele_gujarati": 35.22},
+ "core + Hindi pack at 0.5": {"xlsum_hindi": 22.31, "tr_english_hindi": 17.4, "tr_hindi_english": 10.02, "belebele_hindi": 41.11},
+ "core + Gujarati pack at 0.5": {"xlsum_gujarati": 11.94, "tr_english_gujarati": 1.93, "tr_gujarati_english": 10.79, "belebele_gujarati": 33.44},
+ "core + Hindi pack at 0.25": {"xlsum_hindi": 20.43, "tr_english_hindi": 18.64, "tr_hindi_english": 47.32, "belebele_hindi": 42.0},
+ "core + Gujarati pack at 0.25": {"xlsum_gujarati": 11.47, "tr_english_gujarati": 2.14, "tr_gujarati_english": 33.56, "belebele_gujarati": 34.22}
+}

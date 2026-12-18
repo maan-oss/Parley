@@ -14,10 +14,12 @@ import { ro as notices } from "./notices";
 import { ro as settings } from "./settings";
 import { ro as setup } from "./setup";
 import { ro as status } from "./status";
+import { ro as assistant } from "./assistant";
 import { ro as thread } from "./thread";
 import { ro as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

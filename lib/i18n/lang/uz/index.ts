@@ -14,10 +14,12 @@ import { uz as notices } from "./notices";
 import { uz as settings } from "./settings";
 import { uz as setup } from "./setup";
 import { uz as status } from "./status";
+import { uz as assistant } from "./assistant";
 import { uz as thread } from "./thread";
 import { uz as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,

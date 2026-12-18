@@ -14,10 +14,12 @@ import { ja as notices } from "./notices";
 import { ja as settings } from "./settings";
 import { ja as setup } from "./setup";
 import { ja as status } from "./status";
+import { ja as assistant } from "./assistant";
 import { ja as thread } from "./thread";
 import { ja as channels } from "./channels";
 
 const dictionary = {
+  assistant,
   channels,
   auth,
   calls,
