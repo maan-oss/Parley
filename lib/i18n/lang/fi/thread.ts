@@ -881,5 +881,9 @@ export const fi: Translation<typeof en> = {
   "ai.tooMuch": "Tämä on minulle vähän liikaa. Pysyn keskusteluissasi: kerron mitä on tapahtunut ja etsin mitä sanottiin.",
   "ai.notFound": "En löytänyt sitä keskusteluistasi.",
   "ai.hi": "Hei! Kysy minulta keskusteluistasi, esimerkiksi milloin on illallinen, tai napauta tähteä nähdäksesi mitä keskustelussa tai henkilöllä on uutta.",
+  "ai.offline": "Toimii ilman nettiä",
+  "ai.private": "Keskustelusi eivät koskaan lähde puhelimestasi",
+  "ai.helps": "Kertoo mitä on tapahtunut ja löytää mitä sanottiin",
+  "ai.unsupportedPhone": "Parley AI ei toimi tällä puhelimella.",
   "ai.latest": "Uusimpaan",
 };

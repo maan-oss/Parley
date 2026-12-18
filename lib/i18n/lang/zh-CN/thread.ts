@@ -881,5 +881,9 @@ export const zhCN: Translation<typeof en> = {
   "ai.tooMuch": "这个对我来说有点难。我只管你的聊天：帮你了解最新动态，找到谁说了什么。",
   "ai.notFound": "在你的聊天里没找到。",
   "ai.hi": "你好！问我关于你的聊天的事，比如晚饭几点，或者点星星了解某个聊天或某个人的最新动态。",
+  "ai.offline": "无需联网即可使用",
+  "ai.private": "你的聊天从不离开手机",
+  "ai.helps": "帮你了解错过的内容，找到说过的话",
+  "ai.unsupportedPhone": "Parley AI 无法在这台手机上运行。",
   "ai.latest": "转到最新",
 };

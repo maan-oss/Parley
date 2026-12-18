@@ -881,5 +881,9 @@ export const zhTW: Translation<typeof en> = {
   "ai.tooMuch": "這對我來說有點難。我只管你的聊天：幫你了解最新動態，找到誰說了什麼。",
   "ai.notFound": "在你的聊天裡沒找到。",
   "ai.hi": "你好！問我關於你的聊天的事，例如晚餐幾點，或點星星了解某個聊天或某個人的最新動態。",
+  "ai.offline": "不需連網即可使用",
+  "ai.private": "你的聊天從不離開手機",
+  "ai.helps": "幫你掌握錯過的內容，找到說過的話",
+  "ai.unsupportedPhone": "Parley AI 無法在這支手機上執行。",
   "ai.latest": "前往最新",
 };

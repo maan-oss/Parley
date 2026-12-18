@@ -62,9 +62,10 @@ object AiEngine {
     private var idle: Job? = null
     private var download: Job? = null
     private val stopDownload = AtomicBoolean(false)
-    private const val IDLE_MS = 90_000L
+    // Kept loaded a while after the last answer, so the next one starts at once.
+    private const val IDLE_MS = 300_000L
     // The model's weights stay in the system's file cache, so a longer context costs only the engine's own working memory.
-    private const val CONTEXT = 8192
+    private const val CONTEXT = 4096
 
     val downloaded get() = state.value.phase in setOf(Phase.Present, Phase.Loading, Phase.Ready, Phase.Writing)
 
@@ -203,7 +204,23 @@ object AiEngine {
      * The model's reply to [system] and [user], in pieces of whole UTF-8 text as they are written. Collecting stops it when the
      * collector stops (the person leaves or presses stop), keeping what was written.
      */
-    fun generate(system: String, user: String, maxTokens: Int = 320, temperature: Float = 0.2f): Flow<String> = callbackFlow {
+    fun generate(system: String, user: String, maxTokens: Int = 320, temperature: Float = 0.2f): Flow<String> = generate(listOf("system" to system, "user" to user), maxTokens, temperature)
+
+    /** Loads the model ahead of the first question (the Parley AI chat opening), so the answer starts at once. */
+    fun warm() {
+        if (!downloaded) return
+        idle?.cancel()
+        scope.launch(worker) {
+            runCatching { ensureLoaded() }
+            idle = scope.launch {
+                delay(IDLE_MS)
+                withContext(worker) { release() }
+            }
+        }
+    }
+
+    /** The model's reply to a conversation (system, then user and assistant turns), in pieces as they are written. */
+    fun generate(messages: List<Pair<String, String>>, maxTokens: Int = 320, temperature: Float = 0.2f): Flow<String> = callbackFlow {
         idle?.cancel()
         val done = AtomicBoolean(false)
         val job = launch(worker) {
@@ -212,8 +229,8 @@ object AiEngine {
                 _state.value = _state.value.copy(phase = Phase.Writing)
                 ParleyAiNative.generate(
                     handle,
-                    arrayOf("system".toByteArray(), "user".toByteArray()),
-                    arrayOf(system.toByteArray(), user.toByteArray()),
+                    messages.map { it.first.toByteArray() }.toTypedArray(),
+                    messages.map { it.second.toByteArray() }.toTypedArray(),
                     maxTokens, temperature, 0.9f, FloatArray(0),
                 ) { bytes -> trySend(String(bytes, Charsets.UTF_8)) }
                 close()

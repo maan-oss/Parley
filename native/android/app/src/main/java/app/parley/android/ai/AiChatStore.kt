@@ -36,12 +36,22 @@ object AiChatStore {
 
     fun add(turn: Turn) = write(_turns.value + turn)
     fun update(id: String, change: (Turn) -> Turn) = write(_turns.value.map { if (it.id == id) change(it) else it })
+    /** While an answer is being written: shown at once, kept on the phone only when it's done (update), not at every word. */
+    fun live(id: String, change: (Turn) -> Turn) = write(_turns.value.map { if (it.id == id) change(it) else it }, keep = false)
     fun clear() = write(emptyList())
 
-    @Synchronized private fun write(next: List<Turn>) {
+    @Synchronized private fun write(next: List<Turn>, keep: Boolean = true) {
         val kept = next.takeLast(MAX)
         _turns.value = kept
-        runCatching { prefs().edit().putString(KEY, JSONArray(kept.map(::json)).toString()).apply() }
+        if (keep) runCatching { prefs().edit().putString(KEY, JSONArray(kept.map(::json)).toString()).apply() }
+    }
+
+    /** Settings > Parley AI: whether its chat sits at the top of Chats (assistant-settings.tsx inList). */
+    private val _inList = MutableStateFlow(runCatching { prefs().getBoolean("parley.ai.inList", true) }.getOrDefault(true))
+    val inList: StateFlow<Boolean> = _inList.asStateFlow()
+    fun setInList(on: Boolean) {
+        _inList.value = on
+        runCatching { prefs().edit().putBoolean("parley.ai.inList", on).apply() }
     }
 
     private fun read(): List<Turn> = runCatching {

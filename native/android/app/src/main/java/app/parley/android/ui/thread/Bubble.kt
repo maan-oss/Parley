@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.layout.boundsInWindow
 import app.parley.android.ui.components.drawSoftShadow
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.translate
@@ -730,6 +731,8 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
         Modifier
             .width(maxWidth - 6.dp)
             .aspectRatio(ratio)
+            // Where it is, so the viewer grows out of it (ViewerFrom).
+            .onGloballyPositioned { if (it.isAttached) ViewerFrom.rects[media.src] = it.boundsInWindow() }
             .clip(RoundedCornerShape(15.dp))
             .background(P.colors.muted)
             .then(if (bmp != null || m.kind == "video") Modifier.pointerInput(media.src) { detectTapGestures(onTap = { onOpen(if (m.kind == "video") "video:${m.id}:${media.src}" else media.src) }) } else Modifier),

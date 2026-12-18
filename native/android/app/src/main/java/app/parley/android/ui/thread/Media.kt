@@ -1,5 +1,9 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import app.parley.android.ui.remembered
 import androidx.compose.foundation.border
 import app.parley.android.data.code
@@ -67,34 +71,144 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
-/** A photo full screen: pinch or double-tap to zoom, drag down to put it away. */
+/** Where each photo in the chat is on the screen, so the viewer can grow out of the one tapped and go back into it. */
+object ViewerFrom {
+    val rects = HashMap<String, androidx.compose.ui.geometry.Rect>()
+}
+
+/** Who sent the photo being looked at, and when: shown along the viewer's top. */
+class ViewerWho(val name: String, val hue: Int, val photo: String, val at: Long)
+
+/**
+ * The viewer's top: back, the sender's picture, their name and when it was sent. Its ink follows what's under it, dark on a light
+ * photo and white on a dark one or on the black around a photo.
+ */
 @Composable
-fun PhotoViewer(src: String, onClose: () -> Unit) {
+fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, title: String? = null, onBack: () -> Unit) {
+    val back = if (ink == Color.White) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.08f)
+    Row(modifier.statusBarsPadding().padding(start = 10.dp, end = 12.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(40.dp).clip(CircleShape).background(back).semantics { contentDescription = app.parley.android.data.t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.arrowLeft, ink, size = 20.dp, stroke = 2f) }
+        if (who != null) {
+            Spacer(Modifier.width(10.dp))
+            app.parley.android.ui.components.Avatar(who.name, who.hue, who.photo, 36.dp)
+            Spacer(Modifier.width(10.dp))
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                Txt(who.name, P.type.body.copy(fontSize = 15.5.sp), color = ink, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
+                Txt("${app.parley.android.ui.components.When.day(who.at)}, ${app.parley.android.ui.components.When.clock(who.at)}", P.type.caption.copy(fontSize = 12.5.sp), color = ink.copy(alpha = 0.75f), maxLines = 1)
+            }
+        } else Spacer(Modifier.weight(1f))
+        if (title != null) Txt(title, P.type.subhead, color = ink)
+    }
+}
+
+/** How light the top of a picture is (0 dark, 1 light), read from a small copy of its top band. */
+internal fun topLightness(b: Bitmap, band: Float): Float = runCatching {
+    val h = (b.height * band.coerceIn(0.02f, 1f)).toInt().coerceAtLeast(1)
+    val small = Bitmap.createScaledBitmap(Bitmap.createBitmap(b, 0, 0, b.width, h), 24, 6, true)
+    var sum = 0f
+    for (y in 0 until small.height) for (x in 0 until small.width) {
+        val px = small.getPixel(x, y)
+        sum += (0.2126f * android.graphics.Color.red(px) + 0.7152f * android.graphics.Color.green(px) + 0.0722f * android.graphics.Color.blue(px)) / 255f
+    }
+    sum / (small.width * small.height)
+}.getOrDefault(0f)
+
+/**
+ * A photo full screen. It grows out of where it was in the chat, its corners squaring off, and goes back into it when put away.
+ * Pinch or double-tap to zoom, drag down to put it away, a tap to hide or show the top.
+ */
+@Composable
+fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
     val repo = ParleyApp.instance.repo
     var bmp by remember(src) { mutableStateOf<Bitmap?>(repo.cachedPicture(src)) }
     LaunchedEffect(src) { if (bmp == null) bmp = repo.picture(src, maxSide = 4096) }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     val drop = remember { Animatable(0f) }
-    val appear = remember { Animatable(0f) }
+    val grow = remember { Animatable(0f) }
+    var chrome by remember { mutableStateOf(true) }
+    var leaving by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(Unit) { appear.animateTo(1f, spring(dampingRatio = 0.9f, stiffness = 500f)) }
-    val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * appear.value
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = fade))) {
-        bmp?.let { b ->
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val from = remember(src) { ViewerFrom.rects[src] }
+    LaunchedEffect(Unit) { if (still) grow.snapTo(1f) else grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 380f)) }
+    val close: () -> Unit = {
+        if (!leaving) {
+            leaving = true
+            scope.launch {
+                scale = 1f
+                offset = Offset.Zero
+                if (still) onClose() else {
+                    kotlinx.coroutines.coroutineScope {
+                        launch { drop.animateTo(0f, spring(dampingRatio = 1f, stiffness = 500f)) }
+                        launch { grow.animateTo(0f, spring(dampingRatio = 1f, stiffness = 420f)) }
+                    }
+                    onClose()
+                }
+            }
+        }
+    }
+    androidx.activity.compose.BackHandler(onBack = close)
+    val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * grow.value.coerceIn(0f, 1f)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black.copy(alpha = fade))) {
+        val w = constraints.maxWidth.toFloat()
+        val h = constraints.maxHeight.toFloat()
+        var here by remember { mutableStateOf(Offset.Zero) }
+        val b = bmp
+        // Where the photo stands when open: fitted to the screen.
+        val fit = remember(b, w, h) {
+            if (b == null) androidx.compose.ui.geometry.Rect(0f, 0f, w, h) else {
+                val k = minOf(w / b.width, h / b.height)
+                val fw = b.width * k
+                val fh = b.height * k
+                androidx.compose.ui.geometry.Rect((w - fw) / 2f, (h - fh) / 2f, (w + fw) / 2f, (h + fh) / 2f)
+            }
+        }
+        val start = from?.translate(-here.x, -here.y) ?: androidx.compose.ui.geometry.Rect(fit.center.x - fit.width * 0.42f, fit.center.y - fit.height * 0.42f, fit.center.x + fit.width * 0.42f, fit.center.y + fit.height * 0.42f)
+        // The header's ink: dark on a light photo under it, white on a dark one or on the black around the photo.
+        val bars = androidx.compose.foundation.layout.WindowInsets.statusBars
+        val headerBottom = with(density) { (bars.getTop(this) + 56.dp.roundToPx()).toFloat() }
+        val ink = remember(b, fit, headerBottom) {
+            if (b == null || fit.top > headerBottom) Color.White
+            else if (topLightness(b, ((headerBottom - fit.top) / fit.height).coerceIn(0.02f, 1f)) > 0.62f) Color(0xFF111111) else Color.White
+        }
+        Box(Modifier.fillMaxSize().onGloballyPositioned { here = it.positionInWindow() })
+        if (b != null) {
+            val k = grow.value
+            val r = androidx.compose.ui.geometry.Rect(
+                androidx.compose.ui.util.lerp(start.left, fit.left, k), androidx.compose.ui.util.lerp(start.top, fit.top, k),
+                androidx.compose.ui.util.lerp(start.right, fit.right, k), androidx.compose.ui.util.lerp(start.bottom, fit.bottom, k),
+            )
+            val corner = with(density) { androidx.compose.ui.util.lerp(15.dp.toPx(), 0f, k.coerceIn(0f, 1f)) }
             Image(
                 b.asImageBitmap(),
                 null,
-                contentScale = ContentScale.Fit,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .fillMaxSize()
+                    .offset { androidx.compose.ui.unit.IntOffset(r.left.toInt(), r.top.toInt()) }
+                    .size(with(density) { r.width.coerceAtLeast(1f).toDp() }, with(density) { r.height.coerceAtLeast(1f).toDp() })
+                    .graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = offset.x
+                        translationY = offset.y + drop.value
+                        shape = RoundedCornerShape(corner)
+                        clip = true
+                    }
                     .pointerInput(src) {
-                        detectTapGestures(onDoubleTap = {
-                            if (scale > 1f) {
-                                scale = 1f
-                                offset = Offset.Zero
-                            } else scale = 2.5f
-                        })
+                        detectTapGestures(
+                            onTap = { chrome = !chrome },
+                            onDoubleTap = {
+                                if (scale > 1f) {
+                                    scale = 1f
+                                    offset = Offset.Zero
+                                } else scale = 2.5f
+                            },
+                        )
                     }
                     .pointerInput(src) {
                         detectTransformGestures { _, pan, zoom, _ ->
@@ -106,10 +220,7 @@ fun PhotoViewer(src: String, onClose: () -> Unit) {
                         detectVerticalDragGestures(
                             onDragEnd = {
                                 scope.launch {
-                                    if (abs(drop.value) > 180f) {
-                                        drop.animateTo(drop.value * 4f)
-                                        onClose()
-                                    } else drop.animateTo(0f, spring(dampingRatio = 0.75f, stiffness = 500f))
+                                    if (abs(drop.value) > 180f) close() else drop.animateTo(0f, spring(dampingRatio = 0.75f, stiffness = 500f))
                                 }
                             },
                         ) { change, dy ->
@@ -118,19 +229,12 @@ fun PhotoViewer(src: String, onClose: () -> Unit) {
                                 scope.launch { drop.snapTo(drop.value + dy) }
                             }
                         }
-                    }
-                    .graphicsLayer {
-                        scaleX = scale * (0.92f + 0.08f * appear.value)
-                        scaleY = scale * (0.92f + 0.08f * appear.value)
-                        translationX = offset.x
-                        translationY = offset.y + drop.value
                     },
             )
-        } ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
-        Box(
-            Modifier.statusBarsPadding().padding(12.dp).size(42.dp).graphicsLayer { alpha = fade }.clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose),
-            contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f) }
+        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
+        val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome && !leaving) 1f else 0f, androidx.compose.animation.core.tween(180), label = "chrome")
+        val inkNow by androidx.compose.animation.animateColorAsState(ink, androidx.compose.animation.core.tween(220), label = "ink")
+        ViewerHeader(who, inkNow, Modifier.graphicsLayer { alpha = fade * chromeShown }, onBack = close)
     }
 }
 

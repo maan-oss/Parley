@@ -953,5 +953,9 @@ export const ga: Translation<typeof en> = {
   "ai.tooMuch": "Tá sé sin beagán rómhór dom. Fanaim le do chomhráite: tú a chur ar an eolas agus an méid a dúradh a aimsiú.",
   "ai.notFound": "Níor aimsigh mé é sin i do chomhráite.",
   "ai.hi": "Haigh! Fiafraigh díom faoi do chomhráite, mar shampla cén uair atá an dinnéar, nó tapáil an réalta chun teacht suas le comhrá nó le duine.",
+  "ai.offline": "Oibríonn sé gan idirlíon",
+  "ai.private": "Ní fhágann do chomhráite do ghuthán riamh",
+  "ai.helps": "Cuireann sé ar an eolas thú agus aimsíonn sé an méid a dúradh",
+  "ai.unsupportedPhone": "Ní féidir le Parley AI oibriú ar an nguthán seo.",
   "ai.latest": "Téigh go dtí an ceann is nuaí",
 };

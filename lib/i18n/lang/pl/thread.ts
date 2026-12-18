@@ -941,5 +941,9 @@ export const pl: Translation<typeof en> = {
   "ai.tooMuch": "To dla mnie trochę za dużo. Trzymam się twoich czatów: mówię, co nowego, i znajduję, co ktoś napisał.",
   "ai.notFound": "Nie znalazłem tego w twoich czatach.",
   "ai.hi": "Cześć! Zapytaj mnie o swoje czaty, np. kiedy jest kolacja, albo dotknij gwiazdki, żeby dowiedzieć się, co nowego w czacie lub u kogoś.",
+  "ai.offline": "Działa bez internetu",
+  "ai.private": "Twoje czaty nigdy nie opuszczają telefonu",
+  "ai.helps": "Mówi, co nowego, i znajduje, co kto napisał",
+  "ai.unsupportedPhone": "Parley AI nie może działać na tym telefonie.",
   "ai.latest": "Do najnowszych",
 };

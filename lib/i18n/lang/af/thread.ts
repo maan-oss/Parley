@@ -881,5 +881,9 @@ export const af: Translation<typeof en> = {
   "ai.tooMuch": "Dis 'n bietjie te veel vir my. Ek hou by jou kletse: om jou op hoogte te bring en te vind wat gesê is.",
   "ai.notFound": "Ek kon dit nie in jou kletse kry nie.",
   "ai.hi": "Hallo! Vra my oor jou kletse, soos wanneer aandete is, of tik die ster om op hoogte te kom van 'n klets of 'n persoon.",
+  "ai.offline": "Werk sonder internet",
+  "ai.private": "Jou kletse verlaat nooit jou foon",
+  "ai.helps": "Bring jou op hoogte en vind wat gesê is",
+  "ai.unsupportedPhone": "Parley AI kan nie op hierdie foon werk nie.",
   "ai.latest": "Gaan na die nuutste",
 };

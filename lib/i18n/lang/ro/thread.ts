@@ -911,5 +911,9 @@ export const ro: Translation<typeof en> = {
   "ai.tooMuch": "E un pic prea mult pentru mine. Mă ocup de conversațiile tale: te pun la curent și găsesc ce s-a spus.",
   "ai.notFound": "N-am găsit asta în conversațiile tale.",
   "ai.hi": "Salut! Întreabă-mă despre conversațiile tale, de exemplu când e cina, sau atinge steaua ca să afli noutățile dintr-o conversație sau despre cineva.",
+  "ai.offline": "Funcționează fără internet",
+  "ai.private": "Conversațiile tale nu părăsesc niciodată telefonul",
+  "ai.helps": "Te pune la curent și găsește ce s-a spus",
+  "ai.unsupportedPhone": "Parley AI nu poate rula pe acest telefon.",
   "ai.latest": "La cele mai noi",
 };

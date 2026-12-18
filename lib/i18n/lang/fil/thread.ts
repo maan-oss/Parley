@@ -881,5 +881,9 @@ export const fil: Translation<typeof en> = {
   "ai.tooMuch": "Medyo sobra na iyan para sa akin. Sa mga chat mo lang ako: i-update ka at hanapin ang sinabi.",
   "ai.notFound": "Hindi ko iyan nakita sa mga chat mo.",
   "ai.hi": "Hi! Tanungin mo ako tungkol sa mga chat mo, gaya ng kailan ang hapunan, o i-tap ang bituin para ma-update sa isang chat o tao.",
+  "ai.offline": "Gumagana kahit walang internet",
+  "ai.private": "Hindi kailanman lumalabas sa phone mo ang mga chat mo",
+  "ai.helps": "Ina-update ka at hinahanap ang sinabi",
+  "ai.unsupportedPhone": "Hindi gumagana ang Parley AI sa phone na ito.",
   "ai.latest": "Pumunta sa pinakabago",
 };

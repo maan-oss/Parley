@@ -111,9 +111,10 @@ function build(lang: Lang, timeZone?: string): Formatters {
       return h ? `${whole.format(h)}:${twoDigits.format(m)}:${twoDigits.format(s)}` : `${whole.format(m)}:${twoDigits.format(s)}`;
     },
     bytes(n) {
-      if (n < 1024) return t(lang, "common.size.bytes", { n: whole.format(n) });
-      if (n < 1024 * 1024) return t(lang, "common.size.kilobytes", { n: whole.format(n / 1024) });
-      if (n < 1024 * 1024 * 1024) return t(lang, "common.size.megabytes", { n: tenths.format(n / 1024 / 1024) });
+      // A unit moves up at 1,000 of it, not 1,024: never "1,021 MB", which reads as a gigabyte that forgot to say so.
+      if (n < 1000) return t(lang, "common.size.bytes", { n: whole.format(n) });
+      if (n < 1000 * 1024) return t(lang, "common.size.kilobytes", { n: whole.format(n / 1024) });
+      if (n < 1000 * 1024 * 1024) return t(lang, "common.size.megabytes", { n: tenths.format(n / 1024 / 1024) });
       return t(lang, "common.size.gigabytes", { n: tenths.format(n / 1024 / 1024 / 1024) });
     },
     date: (ts) => fullDate.format(ts),

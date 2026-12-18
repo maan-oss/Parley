@@ -881,5 +881,9 @@ export const az: Translation<typeof en> = {
   "ai.tooMuch": "Bu mənim üçün bir az çoxdur. Mən söhbətlərinlə məşğulam: səni məlumatlandırmaq və deyilənləri tapmaq.",
   "ai.notFound": "Bunu söhbətlərində tapa bilmədim.",
   "ai.hi": "Salam! Söhbətlərin haqqında soruş, məsələn şam yeməyi nə vaxtdır, ya da söhbət və ya şəxs barədə məlumat üçün ulduza toxun.",
+  "ai.offline": "İnternetsiz işləyir",
+  "ai.private": "Söhbətlərin heç vaxt telefonundan çıxmır",
+  "ai.helps": "Səni məlumatlandırır və deyilənləri tapır",
+  "ai.unsupportedPhone": "Parley AI bu telefonda işləyə bilmir.",
   "ai.latest": "Ən yeniyə keç",
 };

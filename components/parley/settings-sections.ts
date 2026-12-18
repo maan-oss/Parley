@@ -25,6 +25,8 @@ export const SECTION_TITLES: Record<string, Key> = {
   "manage-storage": "settings.section.manageStorage",
   // Opened from Chats (SECTION_PARENTS).
   "chat-backup": "settings.section.chatBackup",
+  // Opened from Chats and from the Parley AI chat's own header (assistant-settings.tsx).
+  "parley-ai": "assistant.settingsTitle",
   help: "settings.section.help",
 };
 
@@ -34,5 +36,6 @@ export const SECTION_PARENTS: Record<string, string> = {
   "plus-colour": "plus",
   "plus-icon": "plus",
   "chat-backup": "chats",
+  "parley-ai": "chats",
   accessibility: "appearance",
 };

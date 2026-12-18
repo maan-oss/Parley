@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import app.parley.android.data.t
 import app.parley.android.ui.remembered
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
@@ -295,8 +296,35 @@ fun Field(
 /** The search field at the top of a list. */
 @Composable
 fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
-    Field(value, onChange, placeholder, modifier.fillMaxWidth(), lead = Lucide.search, ime = ImeAction.Search, height = 44.dp)
+    val c = P.colors
+    Row(
+        modifier.fillMaxWidth().height(SEARCH_H).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(start = 14.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Lucide.search, c.mutedForeground, size = 16.dp, stroke = 2f)
+        Spacer(Modifier.width(9.dp))
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            if (value.isEmpty()) Txt(placeholder, SEARCH_TYPE, color = c.mutedForeground, maxLines = 1)
+            BasicTextField(
+                value = value,
+                onValueChange = onChange,
+                singleLine = true,
+                textStyle = SEARCH_TYPE.copy(color = c.foreground),
+                cursorBrush = SolidColor(c.foreground),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder },
+            )
+        }
+        if (value.isNotEmpty()) Box(Modifier.size(24.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f)).semantics { contentDescription = t("chats.search.clear") }.clickable(interactionSource = null, indication = null) { onChange("") }, contentAlignment = Alignment.Center) {
+            Icon(Lucide.x, c.mutedForeground, size = 13.dp, stroke = 2f)
+        }
+    }
 }
+
+/** Every search field in the app is one size and one look (chats, sheets, panels): 40 high, the words at 15. */
+val SEARCH_H = 40.dp
+val SEARCH_TYPE: androidx.compose.ui.text.TextStyle
+    @Composable get() = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
 
 /** A filter chip: dark when chosen, card otherwise. */
 @Composable

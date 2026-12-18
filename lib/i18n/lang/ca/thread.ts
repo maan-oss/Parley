@@ -893,5 +893,9 @@ export const ca: Translation<typeof en> = {
   "ai.tooMuch": "Això és una mica massa per a mi. Em centro en els teus xats: posar-te al dia i trobar què s'ha dit.",
   "ai.notFound": "No ho he trobat als teus xats.",
   "ai.hi": "Hola! Pregunta'm sobre els teus xats, com quan és el sopar, o toca l'estrella per posar-te al dia d'un xat o d'una persona.",
+  "ai.offline": "Funciona sense internet",
+  "ai.private": "Els teus xats no surten mai del telèfon",
+  "ai.helps": "Et posa al dia i troba què s'ha dit",
+  "ai.unsupportedPhone": "Parley AI no pot funcionar en aquest telèfon.",
   "ai.latest": "Ves al més nou",
 };

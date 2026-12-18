@@ -881,5 +881,9 @@ export const da: Translation<typeof en> = {
   "ai.tooMuch": "Det er lidt for meget for mig. Jeg holder mig til dine chats: at opdatere dig og finde det, der blev sagt.",
   "ai.notFound": "Jeg kunne ikke finde det i dine chats.",
   "ai.hi": "Hej! Spørg mig om dine chats, fx hvornår middagen er, eller tryk på stjernen for at blive opdateret om en chat eller en person.",
+  "ai.offline": "Virker uden internet",
+  "ai.private": "Dine chats forlader aldrig din telefon",
+  "ai.helps": "Opdaterer dig og finder det, der blev sagt",
+  "ai.unsupportedPhone": "Parley AI kan ikke køre på denne telefon.",
   "ai.latest": "Gå til det nyeste",
 };

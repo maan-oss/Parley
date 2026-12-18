@@ -881,5 +881,9 @@ export const ha: Translation<typeof en> = {
   "ai.tooMuch": "Wannan ya ɗan yi mini yawa. Ina tsayawa kan hirarka: sanar da kai da kuma nemo abin da aka faɗa.",
   "ai.notFound": "Ban same shi a cikin hirarka ba.",
   "ai.hi": "Sannu! Tambaye ni game da hirarka, kamar yaushe ne abincin dare, ko taɓa tauraron don samun labarin hira ko mutum.",
+  "ai.offline": "Yana aiki ba tare da intanet ba",
+  "ai.private": "Hirarka ba ta taɓa barin wayarka",
+  "ai.helps": "Yana sanar da kai kuma yana nemo abin da aka faɗa",
+  "ai.unsupportedPhone": "Parley AI ba zai iya aiki a wannan wayar ba.",
   "ai.latest": "Je zuwa sabon",
 };

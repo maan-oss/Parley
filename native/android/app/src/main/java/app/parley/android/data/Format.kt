@@ -105,9 +105,10 @@ object Fmt {
     fun bytes(n: Long): String {
         ready()
         return when {
-            n < 1024 -> t("common.size.bytes", "n" to whole.format(n))
-            n < 1024 * 1024 -> t("common.size.kilobytes", "n" to whole.format(n / 1024.0))
-            n < 1024L * 1024 * 1024 -> t("common.size.megabytes", "n" to tenths.format(n / 1024.0 / 1024.0))
+            // format.ts: a unit moves up at 1,000 of it, never "1,021 MB".
+            n < 1000 -> t("common.size.bytes", "n" to whole.format(n))
+            n < 1000L * 1024 -> t("common.size.kilobytes", "n" to whole.format(n / 1024.0))
+            n < 1000L * 1024 * 1024 -> t("common.size.megabytes", "n" to tenths.format(n / 1024.0 / 1024.0))
             else -> t("common.size.gigabytes", "n" to tenths.format(n / 1024.0 / 1024.0 / 1024.0))
         }
     }

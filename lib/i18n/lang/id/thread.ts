@@ -881,5 +881,9 @@ export const id: Translation<typeof en> = {
   "ai.tooMuch": "Itu agak terlalu banyak untukku. Aku fokus ke chatmu: mengabarimu dan menemukan apa yang dikatakan.",
   "ai.notFound": "Aku tidak menemukannya di chatmu.",
   "ai.hi": "Hai! Tanya aku tentang chatmu, misalnya kapan makan malamnya, atau ketuk bintang untuk mengetahui kabar sebuah chat atau seseorang.",
+  "ai.offline": "Bekerja tanpa internet",
+  "ai.private": "Chatmu tidak pernah keluar dari ponselmu",
+  "ai.helps": "Mengabarimu dan menemukan apa yang dikatakan",
+  "ai.unsupportedPhone": "Parley AI tidak bisa berjalan di ponsel ini.",
   "ai.latest": "Ke yang terbaru",
 };

@@ -881,5 +881,9 @@ export const ms: Translation<typeof en> = {
   "ai.tooMuch": "Itu agak terlalu banyak untuk saya. Saya fokus pada sembang anda: memberi kemas kini dan mencari apa yang dikatakan.",
   "ai.notFound": "Saya tidak menemuinya dalam sembang anda.",
   "ai.hi": "Hai! Tanya saya tentang sembang anda, seperti bila makan malam, atau ketik bintang untuk kemas kini tentang sesuatu sembang atau seseorang.",
+  "ai.offline": "Berfungsi tanpa internet",
+  "ai.private": "Sembang anda tidak pernah meninggalkan telefon",
+  "ai.helps": "Memaklumkan anda dan mencari apa yang dikatakan",
+  "ai.unsupportedPhone": "Parley AI tidak boleh berjalan pada telefon ini.",
   "ai.latest": "Ke yang terbaharu",
 };

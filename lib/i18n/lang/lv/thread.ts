@@ -908,5 +908,9 @@ export const lv: Translation<typeof en> = {
   "ai.tooMuch": "Tas man ir mazliet par daudz. Es turos pie tavām tērzēšanām: pastāstu jaunumus un atrodu, kas teikts.",
   "ai.notFound": "To neatradu tavās tērzēšanās.",
   "ai.hi": "Sveiks! Jautā man par savām tērzēšanām, piemēram, kad ir vakariņas, vai pieskaries zvaigznei, lai uzzinātu jaunumus tērzēšanā vai par cilvēku.",
+  "ai.offline": "Darbojas bez interneta",
+  "ai.private": "Tavas sarunas nekad neatstāj tālruni",
+  "ai.helps": "Pastāsta jaunumus un atrod, kas teikts",
+  "ai.unsupportedPhone": "Parley AI šajā tālrunī nevar darboties.",
   "ai.latest": "Uz jaunāko",
 };

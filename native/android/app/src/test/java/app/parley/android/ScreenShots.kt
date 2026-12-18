@@ -2293,26 +2293,19 @@ class ScreenShots {
         compose.onNodeWithText("Parley AI").performClick()
         compose.mainClock.advanceTimeBy(1500)
         shot("251-ai-welcome")
-        fun ask(words: String) {
-            compose.onNodeWithContentDescription("Ask about your chats").performTextInput(words)
-            compose.onNodeWithContentDescription("Send").performClick()
-            compose.mainClock.advanceTimeBy(1500)
-            compose.waitForIdle()
-        }
-        ask("hi")
-        org.junit.Assert.assertTrue(compose.onAllNodesWithText("Hi! Ask me about your chats, like when dinner is, or tap the star to catch up on a chat or a person.", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        ask("write me a python script")
-        org.junit.Assert.assertTrue(compose.onAllNodesWithText("That's a bit much for me. I keep to your chats: catching you up and finding what was said.", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        ask("when is dinner?")
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("Mum wants everyone over for dinner on Saturday at 8pm", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-        shot("252-ai-asked")
-        ask("catch me up on Ann")
-        compose.waitUntil(10_000) { compose.onAllNodesWithText("Waiting on you").fetchSemanticsNodes().isNotEmpty() }
-        compose.mainClock.advanceTimeBy(800)
-        shot("253-ai-catch-up")
-        compose.onNodeWithContentDescription("Catch me up").performClick()
-        compose.mainClock.advanceTimeBy(1000)
-        shot("254-ai-pick")
+        // Every reply comes from the model on the phone, so until it's here the foot of the chat is its download (no box, no
+        // ready-made answers), and the first look says what Parley AI is.
+        compose.onNodeWithText("Works offline", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Your chats never leave your phone", useUnmergedTree = true).assertExists()
+        org.junit.Assert.assertEquals(0, compose.onAllNodesWithContentDescription("Ask about your chats").fetchSemanticsNodes().size)
+        // With the engine's host build (-PaiLib) the bar offers the download; without it this "phone" can't run the model.
+        val foot = if (app.parley.android.ai.ParleyAiNative.linked) "Download · 1.2 GB" else "Parley AI can't run on this phone."
+        org.junit.Assert.assertTrue(compose.onAllNodesWithText(foot, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithContentDescription("Parley AI settings").performClick()
+        compose.mainClock.advanceTimeBy(1200)
+        shot("252-ai-settings")
+        compose.onNodeWithText("Show in chats").assertExists()
+        compose.onNodeWithText("Clear chat").assertExists()
     }
 
     @Test

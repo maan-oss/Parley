@@ -881,5 +881,9 @@ export const vi: Translation<typeof en> = {
   "ai.tooMuch": "Việc này hơi quá sức mình. Mình chỉ lo các cuộc trò chuyện của bạn: tóm tắt và tìm xem ai đã nói gì.",
   "ai.notFound": "Mình không tìm thấy điều đó trong các cuộc trò chuyện của bạn.",
   "ai.hi": "Chào! Hỏi mình về các cuộc trò chuyện, như mấy giờ ăn tối, hoặc chạm vào ngôi sao để xem tóm tắt một cuộc trò chuyện hay một người.",
+  "ai.offline": "Hoạt động không cần internet",
+  "ai.private": "Trò chuyện của bạn không bao giờ rời điện thoại",
+  "ai.helps": "Cập nhật cho bạn và tìm những gì đã nói",
+  "ai.unsupportedPhone": "Parley AI không chạy được trên điện thoại này.",
   "ai.latest": "Đến mới nhất",
 };

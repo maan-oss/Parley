@@ -104,13 +104,26 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.runtime.mutableIntStateOf
+import kotlinx.coroutines.delay
+import app.parley.android.data.Fmt
 
 /**
- * The Parley AI chat, as the website's (ai-chat.tsx drawn by assistant-chat.tsx): kept to the person's chats (Scope.kt). The box
- * takes a question; the bird's key beside it opens a sheet of chats and people to catch up on. The bird answers in a bubble:
- * typing dots, then its words or each point as it comes. A tap on a point opens the chat at that message; a hold copies.
- * With the on-device model (AiEngine) it writes in its own words; without it, the quick recap and the lines that answer.
+ * The Parley AI chat, as the website's (ai-chat.tsx drawn by assistant-chat.tsx). Every reply is written by the model on the
+ * phone (AiEngine, asked by AiBrain): until it is downloaded, the foot of the chat is its download. The box takes a question;
+ * the bird's key beside it opens a sheet of chats and people to catch up on. The bird answers in a bubble: typing dots, then its
+ * words typed out as they come. A tap on a line opens the chat at the message it comes from; a hold copies.
  */
+
 @Composable
 fun AiChatScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
@@ -118,6 +131,9 @@ fun AiChatScreen(nav: Navigator) {
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { AiEngine.init(ctx) }
     val engine by AiEngine.state.collectAsStateWithLifecycle()
+    val ready = engine.phase in setOf(AiEngine.Phase.Present, AiEngine.Phase.Loading, AiEngine.Phase.Ready, AiEngine.Phase.Writing)
+    // The model loads as the chat opens, so the first answer starts at once.
+    LaunchedEffect(ready) { if (ready) AiEngine.warm() }
     val turns by AiChatStore.turns.collectAsStateWithLifecycle()
     val chats by repo.chats.collectAsStateWithLifecycle()
     val me by repo.me.collectAsStateWithLifecycle()
@@ -143,16 +159,16 @@ fun AiChatScreen(nav: Navigator) {
         if (turns.isNotEmpty()) list.animateScrollToItem(turns.size - 1 + 1)
     }
 
-    fun work(turnId: String, block: suspend () -> Unit) {
-        busy = turnId
+    fun run(turn: AiChatStore.Turn, block: suspend () -> Unit) {
+        busy = turn.id
         job = scope.launch {
             try {
                 block()
             } catch (e: kotlinx.coroutines.CancellationException) {
-                AiChatStore.update(turnId) { it.copy(stopped = true) }
+                AiChatStore.update(turn.id) { it.copy(stopped = true) }
                 throw e
             } catch (_: Throwable) {
-                AiChatStore.update(turnId) { t -> if (t.text.isEmpty() && t.points.isEmpty()) t.copy(text = t("thread.ai.notFound")) else t }
+                AiChatStore.update(turn.id) { t -> if (t.text.isEmpty()) t.copy(text = t("assistant.chatFailed")) else t }
             } finally {
                 busy = null
                 pleased = true
@@ -161,32 +177,24 @@ fun AiChatScreen(nav: Navigator) {
     }
 
     fun ask(words: String) {
-        if (busy != null) return
+        if (busy != null || !ready) return
+        val history = AiBrain.history(turns)
         AiChatStore.add(AiChatStore.Turn(user = true, text = words))
         val asked = Scope.intent(words, chatSubjects.map { Scope.Subject(it.id, it.kind, it.name) }, peopleSubjects.map { Scope.Subject(it.id, it.kind, it.name) })
         val subjectOf = { s: Scope.Subject? -> s?.let { x -> (chatSubjects + peopleSubjects).firstOrNull { it.id == x.id && it.kind == x.kind } } }
-        when (asked) {
-            Scope.Intent.Hello -> AiChatStore.add(AiChatStore.Turn(user = false, text = t("thread.ai.hi")))
-            Scope.Intent.Outside -> AiChatStore.add(AiChatStore.Turn(user = false, text = t("thread.ai.tooMuch")))
-            is Scope.Intent.CatchUp -> {
-                val turn = AiChatStore.Turn(user = false, subject = subjectOf(asked.subject))
-                AiChatStore.add(turn)
-                work(turn.id) { AiWork.catchUp(turn.id, turn.subject, shown, meName, meFirst) }
-            }
-            is Scope.Intent.Ask -> {
-                val turn = AiChatStore.Turn(user = false, subject = subjectOf(asked.subject))
-                AiChatStore.add(turn)
-                work(turn.id) { AiWork.answer(turn.id, asked.question, turn.subject, shown, meName, meFirst) }
-            }
-        }
+        val subject = when (asked) { is Scope.Intent.CatchUp -> subjectOf(asked.subject); is Scope.Intent.Ask -> subjectOf(asked.subject); else -> null }
+        val turn = AiChatStore.Turn(user = false, subject = subject)
+        AiChatStore.add(turn)
+        run(turn) { AiWork.reply(turn.id, words, asked, subject, history, shown, meName, meFirst) }
     }
 
     fun pick(s: AiChatStore.Subject) {
-        if (busy != null) return
+        if (busy != null || !ready) return
+        val history = AiBrain.history(turns)
         AiChatStore.add(AiChatStore.Turn(user = true, subject = s))
         val turn = AiChatStore.Turn(user = false, subject = s)
         AiChatStore.add(turn)
-        work(turn.id) { AiWork.catchUp(turn.id, s, shown, meName, meFirst) }
+        run(turn) { AiWork.reply(turn.id, "", Scope.Intent.CatchUp(Scope.Subject(s.id, s.kind, s.name)), s, history, shown, meName, meFirst) }
     }
 
     LaunchedEffect(pleased) {
@@ -196,7 +204,7 @@ fun AiChatScreen(nav: Navigator) {
     val lastAnswer = turns.lastOrNull { !it.user }?.id
 
     Column(Modifier.fillMaxSize().background(c.background).windowInsetsPadding(WindowInsets.statusBars).imePadding()) {
-        // Header: back, the bird, its name, and what it's reading while it works.
+        // Header: back, the bird, its name and mark, and what it's reading while it works.
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             CircleButton(Lucide.arrowLeft, t("chats.backToChats")) { nav.pop() }
             Spacer(Modifier.width(8.dp))
@@ -209,19 +217,15 @@ fun AiChatScreen(nav: Navigator) {
                     AiBadge()
                 }
                 val reading = turns.firstOrNull { it.id == busy }
-                if (reading != null) Txt(t("thread.ai.reading", "name" to (reading.subject?.name ?: t("chats.nav.chats"))), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
+                AnimatedVisibility(reading?.subject != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                    Txt(t("thread.ai.reading", "name" to (reading?.subject?.name ?: "")), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
+                }
             }
-            var box by remember { mutableStateOf<Rect?>(null) }
-            CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { box = it.boundsInWindow() }) {
-                Menus.show(MenuSpec(buildList {
-                    add(MenuItem("settings", t("assistant.chatSettings"), Lucide.settings2) { nav.push(Route.ChatSettings) })
-                    if (turns.isNotEmpty()) add(MenuItem("clear", t("assistant.chatClear"), Lucide.trash, danger = true, divider = true) { job?.cancel(); AiChatStore.clear() })
-                }, anchor = box))
-            }
+            CircleButton(Lucide.settings2, t("assistant.chatSettings")) { nav.push(Route.AiSettings) }
         }
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (turns.isEmpty()) item(key = "welcome") { Welcome(meFirst, engine) }
+            if (turns.isEmpty()) item(key = "welcome") { Welcome(meFirst) }
             items(turns, key = { it.id }) { turn ->
                 if (turn.user) Asked(turn) else Answer(turn, live = turn.id == busy, face = if (turn.id == lastAnswer) mood else FaceMood.Idle, ctx = ctx) { r ->
                     val chatId = r.substringBefore('/')
@@ -232,50 +236,54 @@ fun AiChatScreen(nav: Navigator) {
             item(key = "foot") { Spacer(Modifier.height(4.dp)) }
         }
 
-        // The foot: the bird's catch-up key, the box, and send (stop while it writes).
-        Row(
-            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Box(
-                Modifier.size(52.dp).semantics { contentDescription = t("thread.ai.catchUp"); role = Role.Button }
-                    .press(enabled = busy == null) { showPicker(chatSubjects, peopleSubjects, ::pick) }.metal(c, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.sparkles, c.metalText, size = 20.dp, stroke = 2f) }
-            Row(
-                Modifier.weight(1f).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(c.surface).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-                verticalAlignment = Alignment.Bottom,
-            ) {
-                Box(Modifier.weight(1f).heightIn(min = 40.dp).padding(vertical = 9.dp), contentAlignment = Alignment.CenterStart) {
-                    if (text.isEmpty()) Txt(t("thread.ai.placeholder"), P.type.body, color = c.mutedForeground, maxLines = 1)
-                    BasicTextField(
-                        value = text,
-                        onValueChange = { text = it },
-                        textStyle = P.type.body.copy(color = c.foreground),
-                        cursorBrush = SolidColor(c.foreground),
-                        maxLines = 5,
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("thread.ai.placeholder") },
-                    )
-                }
-                AnimatedContent(busy != null, transitionSpec = { (scaleIn(initialScale = 0.5f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.5f) + fadeOut()) }, label = "send") { writing ->
-                    if (writing) {
-                        Box(Modifier.size(40.dp).clip(CircleShape).background(c.foreground).semantics { contentDescription = t("thread.ai.stop"); role = Role.Button }.press { job?.cancel() }, contentAlignment = Alignment.Center) {
-                            Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(c.background))
+        // The foot: until the model is here, its download; then the bird's catch-up key, the box, and send (stop while it writes).
+        AnimatedContent(
+            ready,
+            transitionSpec = { (fadeIn(tween(260, delayMillis = 80)) + scaleIn(initialScale = 0.96f)) togetherWith fadeOut(tween(160)) using SizeTransform(clip = false) },
+            label = "foot",
+            modifier = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
+        ) { here ->
+            if (!here) DownloadBar(engine)
+            else Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(
+                    Modifier.size(52.dp).semantics { contentDescription = t("thread.ai.catchUp"); role = Role.Button }
+                        .press(enabled = busy == null) { showPicker(chatSubjects, peopleSubjects, ::pick) }.metal(c, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Lucide.sparkles, c.metalText, size = 20.dp, stroke = 2f) }
+                Row(
+                    Modifier.weight(1f).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(c.surface).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    Box(Modifier.weight(1f).heightIn(min = 40.dp).padding(vertical = 9.dp), contentAlignment = Alignment.CenterStart) {
+                        if (text.isEmpty()) Txt(t("thread.ai.placeholder"), P.type.body, color = c.mutedForeground, maxLines = 1)
+                        BasicTextField(
+                            value = text,
+                            onValueChange = { text = it },
+                            textStyle = P.type.body.copy(color = c.foreground),
+                            cursorBrush = SolidColor(c.foreground),
+                            maxLines = 5,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
+                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("thread.ai.placeholder") },
+                        )
+                    }
+                    AnimatedContent(busy != null, transitionSpec = { (scaleIn(initialScale = 0.5f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.5f) + fadeOut()) }, label = "send") { writing ->
+                        if (writing) {
+                            Box(Modifier.size(40.dp).clip(CircleShape).background(c.foreground).semantics { contentDescription = t("thread.ai.stop"); role = Role.Button }.press { job?.cancel() }, contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(c.background))
+                            }
+                        } else {
+                            val ok = text.isNotBlank()
+                            Box(
+                                Modifier.size(40.dp).semantics { contentDescription = t("thread.composer.send"); role = Role.Button }
+                                    .press(enabled = ok) {
+                                        val q = text.trim()
+                                        text = ""
+                                        focus.clearFocus()
+                                        ask(q)
+                                    }.then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
+                                contentAlignment = Alignment.Center,
+                            ) { Icon(Lucide.send, if (ok) c.metalText else c.mutedForeground, size = 17.dp, stroke = 2f) }
                         }
-                    } else {
-                        val ok = text.isNotBlank()
-                        Box(
-                            Modifier.size(40.dp).semantics { contentDescription = t("thread.composer.send"); role = Role.Button }
-                                .press(enabled = ok) {
-                                    val q = text.trim()
-                                    text = ""
-                                    focus.clearFocus()
-                                    ask(q)
-                                }.then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(Lucide.send, if (ok) c.metalText else c.mutedForeground, size = 17.dp, stroke = 2f) }
                     }
                 }
             }
@@ -283,58 +291,74 @@ fun AiChatScreen(nav: Navigator) {
     }
 }
 
+/** The first look: the bird, hello, and what it is in three short lines. */
 @Composable
-private fun Welcome(name: String, engine: AiEngine.State) {
-    Column(Modifier.fillMaxWidth().padding(top = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+private fun Welcome(name: String) {
+    val c = P.colors
+    Column(Modifier.fillMaxWidth().padding(top = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         AssistantFace(152.dp, FaceMood.Idle, plate = false)
         Spacer(Modifier.height(8.dp))
         Txt(t("thread.ai.hello", "name" to name), P.type.title.copy(fontSize = 28.sp), weight = FontWeight.SemiBold)
-        // A phone that can't run the model (the website's line speaks of a browser) just gets quick recaps, with no notice.
-        if (engine.phase != AiEngine.Phase.Unknown && engine.phase != AiEngine.Phase.Unsupported && !AiEngine.downloaded) {
-            Spacer(Modifier.height(24.dp))
-            EngineCard(engine, Modifier.widthIn(max = 420.dp).fillMaxWidth())
+        Spacer(Modifier.height(18.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            for ((icon, words) in listOf(Lucide.wifiOff to t("thread.ai.offline"), Lucide.lock to t("thread.ai.private"), Lucide.sparkles to t("thread.ai.helps"))) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(icon, c.mutedForeground, size = 17.dp, stroke = 1.8f)
+                    Txt(words, P.type.callout.copy(fontSize = 15.sp), color = c.mutedForeground)
+                }
+            }
         }
     }
 }
 
-/** catch-up.tsx EngineCard: the model's download, with its size and progress; a line where this phone can't run it. */
+/**
+ * The model's download, where the box will be (catch-up.tsx EngineCard): one bar that turns from Download into its progress and
+ * on into the box once it's here, each change a morph rather than a swap.
+ */
 @Composable
-fun EngineCard(engine: AiEngine.State, modifier: Modifier = Modifier) {
+private fun DownloadBar(engine: AiEngine.State) {
     val c = P.colors
-    if (engine.phase == AiEngine.Phase.Unsupported) {
-        Txt(t("assistant.unsupported"), P.type.footnote, color = c.mutedForeground, modifier = modifier)
+    if (engine.phase == AiEngine.Phase.Unsupported || engine.phase == AiEngine.Phase.Unknown) {
+        if (engine.phase == AiEngine.Phase.Unsupported) Box(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(c.surface).padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) {
+            Txt(t("thread.ai.unsupportedPhone"), P.type.callout, color = c.mutedForeground)
+        }
         return
     }
-    val size = app.parley.android.data.Fmt.bytes(engine.choice.bytes)
-    Column(modifier.clip(RoundedCornerShape(22.dp)).glass(c, RoundedCornerShape(22.dp)).padding(16.dp)) {
-        Txt(t("assistant.getTitle"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold)
-        Spacer(Modifier.height(4.dp))
-        Txt(t("assistant.getBody"), P.type.footnote, color = c.mutedForeground)
-        if (engine.problem == AiEngine.Problem.Network) Txt(t("assistant.problemNetwork"), P.type.footnote, color = c.danger, modifier = Modifier.padding(top = 6.dp))
-        if (engine.problem == AiEngine.Problem.Space) Txt(t("assistant.problemSpace", "size" to size), P.type.footnote, color = c.danger, modifier = Modifier.padding(top = 6.dp))
-        Spacer(Modifier.height(14.dp))
-        if (engine.phase == AiEngine.Phase.Downloading) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f))) {
-                        Box(Modifier.fillMaxWidth(engine.progress.coerceAtLeast(0.02f)).height(6.dp).clip(CircleShape).metal(c, CircleShape))
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    val done = app.parley.android.data.Fmt.bytes((engine.progress * engine.total).toLong())
-                    Txt(t("assistant.downloading", "done" to done, "size" to app.parley.android.data.Fmt.bytes(engine.total)), P.type.caption, color = c.mutedForeground)
-                }
-                Spacer(Modifier.width(10.dp))
-                CircleButton(Lucide.x, t("assistant.cancel"), size = 32.dp, iconSize = 16.dp) { AiEngine.cancelDownload() }
+    val downloading = engine.phase == AiEngine.Phase.Downloading
+    val size = Fmt.bytes(engine.choice.bytes)
+    val progress by animateFloatAsState(if (downloading) engine.progress.coerceIn(0f, 1f) else 0f, spring(dampingRatio = 1f, stiffness = 120f), label = "progress")
+    val sub = when {
+        engine.problem == AiEngine.Problem.Network -> t("assistant.problemNetwork")
+        engine.problem == AiEngine.Problem.Space -> t("assistant.problemSpace", "size" to size)
+        downloading -> t("assistant.downloading", "done" to Fmt.bytes((engine.progress * engine.total).toLong()), "size" to Fmt.bytes(engine.total))
+        else -> t("assistant.chatGetBody")
+    }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(c.surface)
+            .press(enabled = !downloading, scaleTo = 0.985f) { AiEngine.startDownload() }
+            .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 380f))
+            .padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        // The key's face: the download arrow, then a ring that fills as it comes in.
+        Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) {
+            AnimatedContent(downloading, transitionSpec = { (scaleIn(initialScale = 0.6f) + fadeIn()) togetherWith (scaleOut(targetScale = 0.6f) + fadeOut()) }, label = "key") { on ->
+                if (on) Box(Modifier.size(26.dp).drawBehind {
+                    val w = 2.6.dp.toPx()
+                    drawArc(c.metalText.copy(alpha = 0.25f), 0f, 360f, false, style = Stroke(w))
+                    drawArc(c.metalText, -90f, 360f * progress.coerceAtLeast(0.02f), false, style = Stroke(w, cap = StrokeCap.Round))
+                }) else Icon(Lucide.download, c.metalText, size = 19.dp, stroke = 2f)
             }
-        } else {
-            Row(
-                Modifier.height(40.dp).clip(CircleShape).press { AiEngine.startDownload() }.metal(c, CircleShape).padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(Lucide.download, c.metalText, size = 16.dp, stroke = 2f)
-                Txt(t("assistant.download", "size" to size), P.type.footnote, color = c.metalText, weight = FontWeight.SemiBold)
+        }
+        Column(Modifier.weight(1f)) {
+            Txt(if (downloading) t("assistant.getTitle") else t("assistant.download", "size" to size), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
+            AnimatedContent(sub, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "sub") { words ->
+                Txt(words, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = if (engine.problem != null) c.danger else c.mutedForeground, maxLines = 2)
             }
+        }
+        AnimatedVisibility(downloading, enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
+            CircleButton(Lucide.x, t("assistant.cancel"), size = 34.dp, iconSize = 16.dp) { AiEngine.cancelDownload() }
         }
     }
 }
@@ -356,56 +380,72 @@ private fun Asked(turn: AiChatStore.Turn) {
     }
 }
 
+/**
+ * A reply: typing dots until the first words, then the words typed out at an even pace however they arrive, a line at a time.
+ * Done, each line that comes from messages opens the first of them; what's waiting on the person follows under its heading.
+ */
 @Composable
 private fun Answer(turn: AiChatStore.Turn, live: Boolean, face: FaceMood, ctx: Context, onJump: (String) -> Unit) {
     val c = P.colors
-    val waiting = live && turn.text.isEmpty() && turn.points.isEmpty() && turn.asks.isEmpty()
-    val nothing = !live && turn.text.isEmpty() && turn.points.isEmpty() && turn.asks.isEmpty()
+    val still = LocalReduceMotion.current
+    val waiting = live && turn.text.isEmpty()
+    // How much of the answer shows: all of it at once for an answer from before, typed out for one being written now.
+    var typed by remember(turn.id) { mutableIntStateOf(if (live && !still) 0 else Int.MAX_VALUE) }
+    LaunchedEffect(turn.id, turn.text) {
+        while (typed < turn.text.length) {
+            val left = turn.text.length - typed
+            typed = (typed + maxOf(1, left / 18)).coerceAtMost(turn.text.length)
+            delay(16)
+        }
+    }
+    val shownText = turn.text.take(typed)
+    val typing = live || typed < turn.text.length
+    val lines = shownText.split('\n').filter { it.isNotBlank() }
     Row(Modifier.fillMaxWidth().padding(end = 36.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         AssistantFace(34.dp, face)
         Column(
             Modifier.clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 6.dp)).background(c.bubbleIn)
                 .pointerInput(turn.id) { detectTapGestures(onLongPress = { copy(ctx, turn) }) }
-                .animateContentSize()
+                .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 420f))
                 .padding(horizontal = if (waiting) 16.dp else 12.dp, vertical = if (waiting) 14.dp else 8.dp),
         ) {
-            when {
-                waiting -> TypingDots(c.mutedForeground)
-                nothing -> Txt(t("thread.ai.nothing"), P.type.body, color = c.mutedForeground)
-                else -> {
-                    if (turn.text.isNotEmpty()) BasicText(bold(turn.text), style = P.type.body.copy(color = c.foreground, lineHeight = 22.sp), modifier = Modifier.padding(horizontal = 2.dp, vertical = 2.dp))
-                    if (turn.text.isNotEmpty() && turn.points.isNotEmpty()) Box(Modifier.padding(vertical = 6.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
-                    turn.points.forEachIndexed { i, p -> PointRow(p, i, ask = false, onJump) }
-                    if (turn.asks.isNotEmpty()) {
-                        if (turn.points.isNotEmpty() || turn.text.isNotEmpty()) Box(Modifier.padding(top = 6.dp, bottom = 8.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
-                        Txt(t("thread.ai.waiting"), P.type.caption.copy(fontSize = 12.5.sp), color = c.badge, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp, bottom = 2.dp))
-                        turn.asks.forEachIndexed { i, p -> PointRow(p, turn.points.size + i, ask = true, onJump) }
+            if (waiting) TypingDots(c.mutedForeground)
+            else {
+                lines.forEachIndexed { i, line ->
+                    val point = if (!typing) turn.points.firstOrNull { it.text == line.replace("**", "").trim() } else null
+                    val ref = point?.refs?.firstOrNull()
+                    val last = i == lines.lastIndex
+                    val words = buildAnnotatedString {
+                        append(bold(line))
+                        // The pen: a soft mark at the end of what's typed while it writes.
+                        if (typing && last) withStyle(SpanStyle(color = c.mutedForeground)) { append(" ▍") }
                     }
-                    if (turn.stopped) Txt(t("thread.ai.stopped"), P.type.caption, color = c.mutedForeground, modifier = Modifier.padding(start = 6.dp, top = 2.dp))
+                    BasicText(
+                        words,
+                        style = P.type.body.copy(color = c.foreground, fontSize = 15.5.sp, lineHeight = 22.sp),
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                            .then(if (ref != null) Modifier.press(scaleTo = 0.98f) { onJump(ref) } else Modifier)
+                            .padding(horizontal = 4.dp, vertical = 3.dp),
+                    )
                 }
+                if (!typing && turn.asks.isNotEmpty()) {
+                    Box(Modifier.padding(top = 6.dp, bottom = 8.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
+                    Txt(t("thread.ai.waiting"), P.type.caption.copy(fontSize = 12.5.sp), color = c.badge, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp))
+                    turn.asks.forEach { p ->
+                        val words = buildAnnotatedString {
+                            p.where?.let { withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(it); append(" ") } }
+                            append(bold(p.text))
+                        }
+                        BasicText(
+                            words,
+                            style = P.type.body.copy(color = c.foreground, fontSize = 15.5.sp, lineHeight = 22.sp),
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).press(scaleTo = 0.98f) { p.refs.firstOrNull()?.let(onJump) }.padding(horizontal = 4.dp, vertical = 3.dp),
+                        )
+                    }
+                }
+                if (turn.stopped) Txt(t("thread.ai.stopped"), P.type.caption, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 2.dp))
             }
         }
-    }
-}
-
-@Composable
-private fun PointRow(p: Recap.Point, index: Int, ask: Boolean, onJump: (String) -> Unit) {
-    val c = P.colors
-    val still = LocalReduceMotion.current
-    val shown = remember(p.text) { Animatable(if (still) 1f else 0f) }
-    LaunchedEffect(p.text) { if (!still) shown.animateTo(1f, spring(dampingRatio = 0.85f, stiffness = 420f)) }
-    val words = buildAnnotatedString {
-        p.where?.let { withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(it); append(" ") } }
-        append(bold(p.text))
-    }
-    Row(
-        Modifier.fillMaxWidth().graphicsLayer { alpha = shown.value.coerceIn(0f, 1f); translationY = (1f - shown.value) * 6.dp.toPx() }
-            .clip(RoundedCornerShape(10.dp)).press(scaleTo = 0.98f) { p.refs.firstOrNull()?.let(onJump) }.padding(horizontal = 6.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.Top,
-    ) {
-        Box(Modifier.padding(top = 8.dp).size(6.dp).clip(CircleShape).background(if (ask) c.badge else c.foreground.copy(alpha = 0.3f)))
-        Spacer(Modifier.width(10.dp))
-        BasicText(words, style = P.type.body.copy(color = c.foreground, fontSize = 15.5.sp, lineHeight = 22.sp))
     }
 }
 
@@ -415,7 +455,7 @@ private fun bold(text: String): AnnotatedString = buildAnnotatedString {
     while (true) {
         val a = rest.indexOf("**")
         val b = if (a >= 0) rest.indexOf("**", a + 2) else -1
-        if (a < 0 || b < 0) { append(rest); break }
+        if (a < 0 || b < 0) { append(rest.replace("**", "")); break }
         append(rest.substring(0, a))
         withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(rest.substring(a + 2, b)) }
         rest = rest.substring(b + 2)
@@ -423,8 +463,8 @@ private fun bold(text: String): AnnotatedString = buildAnnotatedString {
 }
 
 private fun copy(ctx: Context, turn: AiChatStore.Turn) {
-    val lines = (turn.points + turn.asks).map { "• " + (it.where?.let { w -> "$w: " } ?: "") + it.text.replace("**", "") }
-    val text = listOfNotNull(turn.subject?.name, turn.text.replace("**", "").ifEmpty { null }).plus(lines).joinToString("\n")
+    val asks = turn.asks.map { (it.where?.let { w -> "$w: " } ?: "") + it.text.replace("**", "") }
+    val text = listOf(turn.text.replace("**", "")).plus(asks).filter { it.isNotBlank() }.joinToString("\n")
     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Parley AI", text))
 }
 
@@ -455,9 +495,9 @@ private fun showPicker(chats: List<AiChatStore.Subject>, people: List<AiChatStor
     }
 }
 
-/** The work behind the chat: catching up and finding what was said, on the device. */
+/** The work behind the chat: which messages the model reads, and its answer read back, on the device. */
 object AiWork {
-    private const val PERSON_LINES = 120
+    private const val PERSON_LINES = 40
     private const val SEARCH_PER_CHAT = 150
 
     private fun ref(chatId: String, id: String) = "$chatId/$id"
@@ -471,111 +511,91 @@ object AiWork {
         return lines to first?.let { ref(chat.id, it.id) }
     }
 
-    private fun linesFor(subject: AiChatStore.Subject?, chats: List<uniffi.parley_core.ChatRow>, meName: String): Pair<List<Recap.Line>, Boolean> {
-        if (subject?.kind == "chat") {
-            val chat = chats.firstOrNull { it.id == subject.id } ?: return emptyList<Recap.Line>() to false
-            val (lines, from) = linesOf(chat, meName)
-            return Recap.unread(lines, from) to (chat.kind != "direct")
+    // The messages as the model reads them: "send it to me" from Ann reads as "send it to Ann", so it never takes Ann's "me"
+    // for the reader.
+    private fun forModel(lines: List<Recap.Line>): List<Recap.Line> = lines.map { l ->
+        if (l.mine) l else {
+            val first = l.who.substringBefore(' ')
+            l.copy(text = l.text.replace(Regex("\\bme\\b"), first).replace(Regex("\\bmy\\b"), "$first's"))
         }
-        if (subject?.kind == "person") {
-            val all = ArrayList<Recap.Line>()
-            val repo = ParleyApp.instance.repo
-            for (chat in chats) {
-                val direct = chat.kind == "direct" && subject.id in chat.memberIds
-                if (!direct && subject.id !in chat.memberIds) continue
-                val messages = repo.engine.messages(chat.id, null, 400L)
-                val byId = messages.associateBy { ref(chat.id, it.id) }
-                for (l in Recap.lines(messages, meName).map { it.copy(id = ref(chat.id, it.id)) }) if (direct || byId[l.id]?.senderId == subject.id) all.add(l)
-            }
-            return all.takeLast(PERSON_LINES) to false
-        }
-        val all = ArrayList<Recap.Line>()
-        for (chat in chats) all.addAll(linesOf(chat, meName).first.takeLast(SEARCH_PER_CHAT))
-        return all to true
     }
 
     private fun language() = languageInfo(Words.language).name
 
-    suspend fun catchUp(turnId: String, subject: AiChatStore.Subject?, chats: List<uniffi.parley_core.ChatRow>, meName: String, meFirst: String) {
-        if (subject == null) {
-            val points = ArrayList<Recap.Point>()
-            val asks = ArrayList<Recap.Point>()
-            for (chat in chats.filter { it.unread > 0 }.sortedByDescending { it.unread }.take(5)) {
-                val (lines, from) = withContext(Dispatchers.IO) { linesOf(chat, meName) }
-                val scoped = Recap.unread(lines, from)
-                val q = Recap.quick(scoped, meName, 2)
-                Recap.tidy(q.points, scoped, meName).forEach { points.add(it.copy(where = chat.name)) }
-                Recap.tidy(q.asks, scoped, meName).forEach { asks.add(it.copy(where = chat.name)) }
-                AiChatStore.update(turnId) { it.copy(points = points.toList(), asks = asks.toList()) }
+    suspend fun reply(
+        turnId: String, words: String, intent: Scope.Intent, subject: AiChatStore.Subject?, history: List<Pair<String, String>>,
+        chats: List<uniffi.parley_core.ChatRow>, meName: String, meFirst: String,
+    ) {
+        var given = emptyList<Recap.Line>()
+        var asks = emptyList<Recap.Point>()
+        var maxTokens = 160
+        val prompt: String = withContext(Dispatchers.IO) {
+            when (intent) {
+                is Scope.Intent.CatchUp -> {
+                    maxTokens = 220
+                    when (subject?.kind) {
+                        "chat" -> {
+                            val chat = chats.firstOrNull { it.id == subject.id }
+                            val (lines, from) = chat?.let { linesOf(it, meName) } ?: (emptyList<Recap.Line>() to null)
+                            val unread = Recap.unread(lines, from).let { if (from != null) it else emptyList() }
+                            given = (if (unread.isNotEmpty()) unread else lines.takeLast(AiBrain.RECENT_LINES)).takeLast(AiBrain.CATCH_UP_LINES)
+                            if (unread.isNotEmpty()) asks = Recap.tidy(Recap.quick(given, meName).asks, given, meName)
+                            AiBrain.catchUp(subject.name, forModel(given), unread.isNotEmpty())
+                        }
+                        "person" -> {
+                            val repo = ParleyApp.instance.repo
+                            val all = ArrayList<Recap.Line>()
+                            for (chat in chats) {
+                                val direct = chat.kind == "direct" && subject.id in chat.memberIds
+                                if (!direct && subject.id !in chat.memberIds) continue
+                                val messages = repo.engine.messages(chat.id, null, 400L)
+                                val byId = messages.associateBy { ref(chat.id, it.id) }
+                                for (l in Recap.lines(messages, meName).map { it.copy(id = ref(chat.id, it.id)) }) if (direct || byId[l.id]?.senderId == subject.id) all.add(l)
+                            }
+                            given = all.takeLast(PERSON_LINES)
+                            AiBrain.catchUp(subject.name, forModel(given), unread = false)
+                        }
+                        else -> {
+                            val all = ArrayList<Recap.Line>()
+                            for (chat in chats.filter { it.unread > 0 }.sortedByDescending { it.unread }.take(5)) {
+                                val (lines, from) = linesOf(chat, meName)
+                                all.addAll(Recap.unread(lines, from).takeLast(10).map { it.copy(who = if (chat.kind == "direct") it.who else "${it.who} (in ${chat.name})") })
+                            }
+                            given = all.takeLast(AiBrain.CATCH_UP_LINES)
+                            AiBrain.catchUp("everything I haven't read", forModel(given), unread = true)
+                        }
+                    }
+                }
+                is Scope.Intent.Ask -> {
+                    val pool = ArrayList<Recap.Line>()
+                    val scoped = if (subject == null) chats else chats.filter { it.id == subject.id || (subject.kind == "person" && subject.id in it.memberIds) }
+                    for (chat in scoped) pool.addAll(linesOf(chat, meName).first.takeLast(SEARCH_PER_CHAT).map { l -> if (subject == null && chat.kind != "direct") l.copy(who = "${l.who} (in ${chat.name})") else l })
+                    val found = Scope.findLines(intent.question, pool, 4, listOfNotNull(subject?.name))
+                    val asked = Recap.withChanges(found, pool)
+                    val index = pool.withIndex().associate { it.value.id to it.index }
+                    val near = sortedSetOf<Int>()
+                    for (l in asked) {
+                        val i = index[l.id] ?: 0
+                        for (j in (i - 2).coerceAtLeast(0)..(i + 2).coerceAtMost(pool.size - 1)) near.add(j)
+                    }
+                    given = near.map { pool[it] }
+                    AiBrain.question(words, forModel(given))
+                }
+                Scope.Intent.Outside -> { maxTokens = 90; AiBrain.question(words, emptyList(), outside = true) }
+                Scope.Intent.Hello -> { maxTokens = 110; AiBrain.question(words, emptyList()) }
             }
-            return
         }
-        val (lines, many) = withContext(Dispatchers.IO) { linesFor(subject, chats, meName) }
-        val quick = Recap.quick(lines, meName)
-        val names = { ps: List<Recap.Point> -> ps.map { it.copy(where = if (many) it.where?.substringBefore(' ') else null) } }
-        val asks = names(Recap.tidy(quick.asks, lines, meName))
-        val quickPoints = names(Recap.tidy(quick.points, lines, meName))
-        if (!AiEngine.downloaded || lines.size < 3) {
-            AiChatStore.update(turnId) { it.copy(points = quickPoints, asks = asks) }
-            return
+        val messages = listOf("system" to AiBrain.system(meFirst, language())) + history + listOf("user" to prompt)
+        var raw = ""
+        AiEngine.generate(messages, maxTokens = maxTokens, temperature = 0.3f).collect { piece ->
+            raw += piece
+            val shown = AiBrain.shown(raw)
+            AiChatStore.live(turnId) { it.copy(text = shown) }
         }
-        val (system, user) = Recap.buildPrompt(lines, meFirst, language(), many || subject.kind == "person")
-        var answer = ""
-        var count = 0
-        AiEngine.generate(system, user).collect { piece ->
-            answer += piece
-            val done = answer.substring(0, answer.lastIndexOf('\n') + 1)
-            val points = Recap.groundRecap(Recap.parseAnswer(done, lines), lines, meName)
-            if (points.size != count) {
-                count = points.size
-                AiChatStore.update(turnId) { it.copy(points = points) }
-            }
-        }
-        val points = Recap.groundRecap(Recap.parseAnswer(answer, lines), lines, meName)
-        AiChatStore.update(turnId) { it.copy(points = points.ifEmpty { quickPoints }, asks = asks) }
-    }
-
-    suspend fun answer(turnId: String, question: String, subject: AiChatStore.Subject?, chats: List<uniffi.parley_core.ChatRow>, meName: String, meFirst: String) {
-        val (lines, _) = withContext(Dispatchers.IO) { linesFor(subject, chats, meName) }
-        val found = Scope.findLines(question, lines, 4, listOfNotNull(subject?.name))
-        if (found.isEmpty()) {
-            AiChatStore.update(turnId) { it.copy(text = t("thread.ai.notFound")) }
-            return
-        }
-        val chatOf = { id: String -> chats.firstOrNull { it.id == id.substringBefore('/') } }
-        val withChats = subject == null || subject.kind == "person"
-        // As the plan stands: a line found with the change to it after, as one point (Recap.withChanges, Recap.tidy).
-        val asked = Recap.withChanges(found, lines)
-        val tidied = Recap.tidy(asked.map { Recap.Point(it.text, listOf(it.id)) }, lines, meName)
-        val byId = lines.associateBy { it.id }
-        val sources = tidied.map { p ->
-            val l = byId[p.refs.last()]
-            val chat = l?.let { chatOf(it.id) }
-            // A one-to-one chat's name is the person: their name once, not twice.
-            val who = if (l != null && !l.mine && chat?.kind != "direct") l.who.substringBefore(' ') else ""
-            p.copy(where = listOf(if (withChats) chat?.name.orEmpty() else "", who).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null })
-        }
-        if (!AiEngine.downloaded) {
-            AiChatStore.update(turnId) { it.copy(points = sources.take(3)) }
-            return
-        }
-        val index = lines.withIndex().associate { it.value.id to it.index }
-        val near = sortedSetOf<Int>()
-        for (l in asked) {
-            val i = index[l.id] ?: 0
-            for (j in (i - 2).coerceAtLeast(0)..(i + 2).coerceAtMost(lines.size - 1)) near.add(j)
-        }
-        val context = near.map { lines[it] }
-        val (system, user) = Scope.askPrompt(question, context, meFirst, language())
-        var text = ""
-        val cite = Regex("\\s*\\[\\d+(?:\\]\\[\\d+)*\\]")
-        AiEngine.generate(system, user, maxTokens = 160).collect { piece ->
-            text += piece
-            val shown = text.replace(cite, "").trim()
-            if (!shown.startsWith("NOT")) AiChatStore.update(turnId) { it.copy(text = shown) }
-        }
-        val clean = text.replace(Regex("<think>[\\s\\S]*?</think>"), "").replace(cite, "").trim()
-        if (clean.isEmpty() || clean.contains("NOT FOUND", ignoreCase = true)) AiChatStore.update(turnId) { it.copy(text = "", points = sources.take(3)) }
-        else AiChatStore.update(turnId) { it.copy(text = clean, points = sources.take(2)) }
+        // What's waiting on the person shows under its own heading, so a line that only says it again goes.
+        val asked = asks.flatMap { it.refs }.toSet()
+        val points = AiBrain.lines(raw, given, meName).filter { p -> p.refs.isEmpty() || !p.refs.all { it in asked } }
+        val text = points.joinToString("\n") { it.text }.ifBlank { AiBrain.shown(raw) }
+        AiChatStore.update(turnId) { it.copy(text = text, points = points, asks = asks) }
     }
 }

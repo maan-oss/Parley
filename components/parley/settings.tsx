@@ -69,7 +69,7 @@ import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
 import { deviceName } from "./device-name";
 import { useI18n, useT } from "./i18n";
 import { LanguageSetting } from "./language-picker";
-import { AssistantSettings } from "./assistant-settings";
+import { AssistantRow, AssistantSettings } from "./assistant-settings";
 import type { MeetProfile } from "@/lib/meet";
 import { goBack } from "./app-nav";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
@@ -507,6 +507,8 @@ function SectionBody({ section }: { section: string }) {
       return <BusinessSettings />;
     case "help":
       return <HelpSection />;
+    case "parley-ai":
+      return <AssistantSettings />;
     default:
       return null;
   }
@@ -1635,7 +1637,7 @@ function ChatsSection() {
       <Group note={speechNote}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
       </Group>
-      <AssistantSettings />
+      <AssistantRow />
       <Group title={t("settings.chats.links")}>
         <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.strictMode ? t("settings.strict.heldShort") : undefined} chevron={false} trailing={<Switch checked={s.linkPreviews} disabled={s.strictMode === true} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
       </Group>

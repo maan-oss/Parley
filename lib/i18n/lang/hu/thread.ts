@@ -881,5 +881,9 @@ export const hu: Translation<typeof en> = {
   "ai.tooMuch": "Ez nekem kicsit sok. A csevegéseidnél maradok: elmondom, mi történt, és megkeresem, mit írtak.",
   "ai.notFound": "Ezt nem találtam a csevegéseidben.",
   "ai.hi": "Szia! Kérdezz a csevegéseidről, például hogy mikor lesz a vacsora, vagy koppints a csillagra, hogy megtudd, mi újság egy csevegésben vagy valakinél.",
+  "ai.offline": "Internet nélkül is működik",
+  "ai.private": "A csevegéseid sosem hagyják el a telefonod",
+  "ai.helps": "Elmondja, mi történt, és megkeresi, mit írtak",
+  "ai.unsupportedPhone": "A Parley AI nem fut ezen a telefonon.",
   "ai.latest": "A legújabbhoz",
 };

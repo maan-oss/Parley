@@ -919,5 +919,9 @@ export const lt: Translation<typeof en> = {
   "ai.tooMuch": "Tai man kiek per daug. Laikausi tavo pokalbių: papasakoju, kas nauja, ir randu, kas buvo pasakyta.",
   "ai.notFound": "Neradau to tavo pokalbiuose.",
   "ai.hi": "Labas! Klausk manęs apie savo pokalbius, pvz., kada vakarienė, arba bakstelėk žvaigždutę, kad sužinotum naujienas apie pokalbį ar žmogų.",
+  "ai.offline": "Veikia be interneto",
+  "ai.private": "Tavo pokalbiai niekada nepalieka telefono",
+  "ai.helps": "Papasakoja, kas nauja, ir randa, kas pasakyta",
+  "ai.unsupportedPhone": "Parley AI šiame telefone veikti negali.",
   "ai.latest": "Į naujausią",
 };

@@ -285,8 +285,13 @@ internal fun ComposerDock(
     var gallery by remember { mutableStateOf(false) }
     if (kind != "attach" && gallery) gallery = false
     val galleryK = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    // A grown dock goes back to the keys' height for the + menu (composer.tsx shrinkDock); the gallery grows it.
-    if (kind == "attach" && tall && !gallery) tall = false
+    // With the photo picker in it, the + menu opens straight onto the photos at their own height and keeps it, so the dock
+    // never grows or shrinks under them. Otherwise a grown dock goes back to the keys' height for the + menu (composer.tsx
+    // shrinkDock), and the gallery grows it.
+    var panelFailed by remember { mutableStateOf(false) }
+    val photosFirst = kind == "attach" && EmbeddedGallery.available && !panelFailed && attachItems.any { it.key == "gallery" && it.onPicked != null } && android.os.Build.VERSION.SDK_INT >= 34
+    if (photosFirst) tall = true
+    else if (kind == "attach" && tall && !gallery) tall = false
     val tallH = maxOf(base, (win.height * 0.55f).toInt())
     // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
     // sits on it, or on the keys when they are higher.
@@ -426,7 +431,14 @@ internal fun ComposerDock(
                 }
                 if (!emojiOn) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - fade.value }) {
                     val galleryItem = attachItems.firstOrNull { it.key == "gallery" }
-                    if (attachItems.isNotEmpty()) Box(
+                    if (photosFirst && galleryItem != null && android.os.Build.VERSION.SDK_INT >= 34) {
+                        AttachPanel(
+                            attachItems, TONES,
+                            onRun = { item -> onRunAttach(item) },
+                            onSend = { uris -> onClose(); galleryItem.onPicked?.invoke(uris) },
+                            onFail = { panelFailed = true },
+                        )
+                    } else if (attachItems.isNotEmpty()) Box(
                         Modifier.fillMaxSize().graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
                     ) {
                         AttachGrid(attachItems) { item ->

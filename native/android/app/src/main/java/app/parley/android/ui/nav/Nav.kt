@@ -73,6 +73,7 @@ sealed interface Route {
     data class Visibility(val setting: String, val title: String) : Route { override val key = "visibility:$setting" }
     data object Notifications : Route { override val key = "notifications" }
     data object ChatSettings : Route { override val key = "chat-settings" }
+    data object AiSettings : Route { override val key = "ai-settings" }
     data object ChatBackup : Route { override val key = "chat-backup" }
     data object Imports : Route { override val key = "imports" }
     data class ImportedChat(val id: String) : Route { override val key = "imported:$id" }

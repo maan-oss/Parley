@@ -881,5 +881,9 @@ export const tr: Translation<typeof en> = {
   "ai.tooMuch": "Bu bana biraz fazla. Ben sohbetlerinle ilgileniyorum: seni güncellemek ve ne söylendiğini bulmak.",
   "ai.notFound": "Bunu sohbetlerinde bulamadım.",
   "ai.hi": "Merhaba! Bana sohbetlerin hakkında sor, mesela akşam yemeği ne zaman, ya da bir sohbet veya kişi hakkında güncel kalmak için yıldıza dokun.",
+  "ai.offline": "İnternetsiz çalışır",
+  "ai.private": "Sohbetlerin telefonundan asla çıkmaz",
+  "ai.helps": "Seni bilgilendirir ve söyleneni bulur",
+  "ai.unsupportedPhone": "Parley AI bu telefonda çalışamaz.",
   "ai.latest": "En yeniye git",
 };

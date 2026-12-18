@@ -913,5 +913,9 @@ export const hr: Translation<typeof en> = {
   "ai.tooMuch": "To mi je malo previše. Držim se tvojih chatova: da te izvijestim i nađem što je rečeno.",
   "ai.notFound": "Nisam to našao u tvojim chatovima.",
   "ai.hi": "Bok! Pitaj me o svojim chatovima, npr. kad je večera, ili dodirni zvjezdicu da saznaš što je novo u chatu ili kod osobe.",
+  "ai.offline": "Radi bez interneta",
+  "ai.private": "Tvoji chatovi nikad ne napuštaju telefon",
+  "ai.helps": "Izvijesti te i nađe što je rečeno",
+  "ai.unsupportedPhone": "Parley AI ne može raditi na ovom telefonu.",
   "ai.latest": "Na najnovije",
 };

@@ -453,13 +453,13 @@ private fun OwnGifTile(o: GifShelf.Own, onPick: (GifSend) -> Unit) {
 internal fun PanelSearch(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier) {
     val c = P.colors
     Row(
-        modifier.fillMaxWidth().height(36.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(horizontal = 12.dp),
+        modifier.fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(start = 14.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Lucide.search, c.mutedForeground, size = 15.dp, stroke = 2f)
-        Spacer(Modifier.width(8.dp))
+        Icon(Lucide.search, c.mutedForeground, size = 16.dp, stroke = 2f)
+        Spacer(Modifier.width(9.dp))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            val style = P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp)
+            val style = app.parley.android.ui.components.SEARCH_TYPE
             if (value.isEmpty()) Txt(placeholder, style, color = c.mutedForeground, maxLines = 1)
             androidx.compose.foundation.text.BasicTextField(
                 value, onChange, singleLine = true, textStyle = style.copy(color = c.foreground), cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),

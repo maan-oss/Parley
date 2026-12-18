@@ -366,6 +366,7 @@ fun ChatsScreen(nav: Navigator) {
         )
     }
 
+    val aiInList by app.parley.android.ai.AiChatStore.inList.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) swiped = null }
     Box(Modifier.fillMaxSize()) {
@@ -405,7 +406,7 @@ fun ChatsScreen(nav: Navigator) {
             }
             if (searching && chats.isNotEmpty() && view != "requests") item(key = "h-chats", contentType = "heading") { ResultsHeading(t("chats.title")) }
             // Parley AI above the chats, as Meta AI sits in WhatsApp's list (assistant-row.tsx); found by its name in a search.
-            if (view == "chats" && activeFilter == "all" && (!searching || "parley ai".contains(q.trim().lowercase()) && q.isNotBlank())) item(key = "parley-ai", contentType = "ai") { app.parley.android.ai.AiRow(nav) }
+            if (view == "chats" && activeFilter == "all" && aiInList && (!searching || "parley ai".contains(q.trim().lowercase()) && q.isNotBlank())) item(key = "parley-ai", contentType = "ai") { app.parley.android.ai.AiRow(nav) }
             itemsIndexed(chats, key = { _, it -> it.id }, contentType = { _, _ -> "chat" }) { index, chat ->
                 // chat-list.tsx: the first time the list shows, its rows drop in one after another (rows-drop: from 14 above,
                 // 520 ms on the app's curve, 22 ms apart, the first screenful); after that a chat that moves slides to its
@@ -598,7 +599,7 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
         }
     }
     Row(
-        Modifier.padding(end = room).fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
+        Modifier.padding(end = room).fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
             // Any press on the field lifts the search, focused or not.
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -611,13 +612,13 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(Lucide.search, c.mutedForeground, size = 17.dp, stroke = 2f)
+        Icon(Lucide.search, c.mutedForeground, size = 16.dp, stroke = 2f)
         Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) Txt(placeholder, P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, maxLines = 1)
+            if (value.isEmpty()) Txt(placeholder, app.parley.android.ui.components.SEARCH_TYPE, color = c.mutedForeground, maxLines = 1)
             androidx.compose.foundation.text.BasicTextField(
                 value, onValue,
                 singleLine = true,
-                textStyle = P.type.body.copy(fontSize = 15.sp, color = c.foreground),
+                textStyle = app.parley.android.ui.components.SEARCH_TYPE.copy(color = c.foreground),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
                 modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus).semantics { contentDescription = t("chats.search.label") }.onFocusChanged { f ->

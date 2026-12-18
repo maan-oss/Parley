@@ -892,5 +892,9 @@ export const pt: Translation<typeof en> = {
   "ai.tooMuch": "Isso é demais pra mim. Eu fico nas suas conversas: te atualizar e achar o que foi dito.",
   "ai.notFound": "Não encontrei isso nas suas conversas.",
   "ai.hi": "Oi! Pergunte sobre suas conversas, tipo quando é o jantar, ou toque na estrela para se atualizar de uma conversa ou pessoa.",
+  "ai.offline": "Funciona sem internet",
+  "ai.private": "Suas conversas nunca saem do seu celular",
+  "ai.helps": "Te atualiza e encontra o que foi dito",
+  "ai.unsupportedPhone": "O Parley AI não funciona neste celular.",
   "ai.latest": "Ir para o mais recente",
 };

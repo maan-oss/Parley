@@ -945,5 +945,9 @@ export const sl: Translation<typeof en> = {
   "ai.tooMuch": "To mi je malo preveč. Držim se tvojih klepetov: povem, kaj je novega, in najdem, kaj je bilo rečeno.",
   "ai.notFound": "Tega nisem našel v tvojih klepetih.",
   "ai.hi": "Živjo! Vprašaj me o svojih klepetih, na primer kdaj je večerja, ali tapni zvezdico za novice iz klepeta ali o osebi.",
+  "ai.offline": "Deluje brez interneta",
+  "ai.private": "Tvoji klepeti nikoli ne zapustijo telefona",
+  "ai.helps": "Te obvesti in najde, kaj je bilo rečeno",
+  "ai.unsupportedPhone": "Parley AI na tem telefonu ne more delovati.",
   "ai.latest": "Na najnovejše",
 };

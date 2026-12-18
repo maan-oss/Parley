@@ -881,5 +881,9 @@ export const nb: Translation<typeof en> = {
   "ai.tooMuch": "Det blir litt mye for meg. Jeg holder meg til chattene dine: oppdaterer deg og finner det som ble sagt.",
   "ai.notFound": "Jeg fant ikke det i chattene dine.",
   "ai.hi": "Hei! Spør meg om chattene dine, som når middagen er, eller trykk på stjernen for å bli oppdatert på en chat eller en person.",
+  "ai.offline": "Virker uten internett",
+  "ai.private": "Chattene dine forlater aldri telefonen",
+  "ai.helps": "Oppdaterer deg og finner det som ble sagt",
+  "ai.unsupportedPhone": "Parley AI kan ikke kjøre på denne telefonen.",
   "ai.latest": "Gå til det nyeste",
 };

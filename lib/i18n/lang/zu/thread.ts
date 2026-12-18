@@ -881,5 +881,9 @@ export const zu: Translation<typeof en> = {
   "ai.tooMuch": "Lokho kungaphezu kwami kancane. Ngigxila ezingxoxweni zakho: ukukwazisa nokuthola okushiwo.",
   "ai.notFound": "Angikutholanga lokho ezingxoxweni zakho.",
   "ai.hi": "Sawubona! Ngibuze ngezingxoxo zakho, njengokuthi isidlo sakusihlwa nini, noma uthinte inkanyezi ukuze uthole okusha ngengxoxo noma ngomuntu.",
+  "ai.offline": "Isebenza ngaphandle kwe-inthanethi",
+  "ai.private": "Izingxoxo zakho azilokothi zishiye ifoni yakho",
+  "ai.helps": "Ikwazisa okusha futhi ithole okushiwo",
+  "ai.unsupportedPhone": "I-Parley AI ayikwazi ukusebenza kule foni.",
   "ai.latest": "Iya kokusha",
 };

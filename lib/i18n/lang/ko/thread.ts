@@ -881,5 +881,9 @@ export const ko: Translation<typeof en> = {
   "ai.tooMuch": "그건 제가 하기엔 좀 벅차요. 저는 채팅만 도와요: 소식을 요약하고 누가 뭐라고 했는지 찾아드려요.",
   "ai.notFound": "채팅에서 찾지 못했어요.",
   "ai.hi": "안녕하세요! 저녁이 언제인지처럼 채팅에 대해 물어보거나, 별을 눌러 채팅이나 사람의 소식을 확인하세요.",
+  "ai.offline": "인터넷 없이 작동",
+  "ai.private": "대화는 휴대폰 밖으로 나가지 않아요",
+  "ai.helps": "놓친 내용을 알려 주고 누가 뭐라 했는지 찾아요",
+  "ai.unsupportedPhone": "이 휴대폰에서는 Parley AI를 쓸 수 없어요.",
   "ai.latest": "최신으로 이동",
 };

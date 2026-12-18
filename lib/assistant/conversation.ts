@@ -22,12 +22,14 @@ function read(): Turn[] {
   return turns;
 }
 
-function write(next: Turn[]) {
+function write(next: Turn[], keep = true) {
   turns = next.slice(-MAX_TURNS);
-  try {
-    localStorage.setItem(KEY, JSON.stringify(turns));
-  } catch {
-    // Kept for this visit only.
+  if (keep) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(turns));
+    } catch {
+      // Kept for this visit only.
+    }
   }
   for (const l of listeners) l();
 }
@@ -55,6 +57,10 @@ export const conversation = {
   },
   update(id: string, change: Partial<Turn>) {
     write(read().map((t) => (t.id === id ? { ...t, ...change } : t)));
+  },
+  // While an answer is being written: shown at once, kept on this device when it's done (update), not at every word.
+  live(id: string, change: Partial<Turn>) {
+    write(read().map((t) => (t.id === id ? { ...t, ...change } : t)), false);
   },
   remove(id: string) {
     write(read().filter((t) => t.id !== id));

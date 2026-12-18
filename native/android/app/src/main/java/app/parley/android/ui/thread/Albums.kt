@@ -132,7 +132,7 @@ fun AlbumBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
 
 /** An album full screen: swipe between its photos, double-tap to zoom, drag down to put it away. */
 @Composable
-fun AlbumViewer(items: List<MediaRef>, start: Int, onClose: () -> Unit) {
+fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClose: () -> Unit) {
     val pager = rememberPagerState(initialPage = start.coerceIn(0, (items.size - 1).coerceAtLeast(0))) { items.size }
     val drop = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
@@ -167,13 +167,7 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, onClose: () -> Unit) {
                 )
             }
         }
-        Row(Modifier.statusBarsPadding().padding(12.dp).fillMaxWidth().graphicsLayer { alpha = fade }, verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose), contentAlignment = Alignment.Center) { Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f) }
-            Spacer(Modifier.weight(1f))
-            Txt("${pager.currentPage + 1} of ${items.size}", P.type.subhead, color = Color.White)
-            Spacer(Modifier.weight(1f))
-            Spacer(Modifier.size(42.dp))
-        }
+        ViewerHeader(who, Color.White, Modifier.graphicsLayer { alpha = fade }, title = "${app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong())} / ${app.parley.android.data.Fmt.number(items.size.toLong())}", onBack = onClose)
     }
 }
 

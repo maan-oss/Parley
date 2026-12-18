@@ -613,11 +613,31 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }
             }
 
+            // Photos and videos sent straight from the dock's gallery: photos as one picture or an album, each video on its own.
+            val sendPicked: (List<android.net.Uri>) -> Unit = { uris ->
+                val reply = replyTo?.id
+                replyTo = null
+                val kinds = uris.associateWith { context.contentResolver.getType(it)?.startsWith("video/") == true }
+                val photos = uris.filter { kinds[it] != true }
+                val videos = uris.filter { kinds[it] == true }
+                if (videos.isNotEmpty() && listMode) app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds"))
+                repo.scope.launch {
+                    val ok = when {
+                        photos.size == 1 -> repo.sendPhoto(context, chatId, photos[0], "", reply)
+                        photos.size > 1 -> repo.sendAlbum(context, chatId, photos, "", reply)
+                        else -> true
+                    }
+                    if (!ok) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
+                }
+                if (!listMode) videos.forEach { repo.startVideo(context, chatId, it, "", reply) }
+                if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
+            }
             // What the + offers (composer.tsx allItems): a broadcast list sends photos and videos only.
             val meId = meNow?.id
             val payable = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != meId)
             val attachItems = buildList {
-                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images, onPicked = { uris -> if (uris.size == 1) picked = uris[0] else if (uris.size > 1) pickedMany = uris }) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
+                // Picked in the dock and sent with its Send: they go as they are, with no editor in between.
+                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images, onPicked = { uris -> sendPicked(uris) }) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
                 add(AttachItem("camera", t("media.attach.camera"), Lucide.camera) {
                     if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
                     else askCamera.launch(android.Manifest.permission.CAMERA)
@@ -779,14 +799,27 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 val album by androidx.compose.runtime.produceState(here, src) {
                     if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == parts[1] }?.media.orEmpty() }.getOrDefault(emptyList()) }
                 }
-                album?.let { a -> if (a.isEmpty()) viewing = null else AlbumViewer(a, parts[2].toIntOrNull() ?: 0) { viewing = null } }
+                val sent = remember(src) { messages.firstOrNull { it.id == parts[1] } }
+                val who = sent?.let { msg ->
+                    if (msg.mine) meNow?.let { me -> ViewerWho(t("common.you"), me.hue, me.photo, msg.createdAt) }
+                    else ViewerWho(msg.senderName, msg.senderHue, repo.person(msg.senderId)?.photo.orEmpty(), msg.createdAt)
+                }
+                album?.let { a -> if (a.isEmpty()) viewing = null else AlbumViewer(a, parts[2].toIntOrNull() ?: 0, who) { viewing = null } }
             } else if (src.startsWith("once:")) {
                 val parts = src.split(":", limit = 3)
                 OnceViewer(parts[1], parts[2] == "video") { viewing = null }
             } else if (src.startsWith("video:")) {
                 val parts = src.split(":", limit = 3)
                 VideoViewer(parts[1], parts[2]) { viewing = null }
-            } else PhotoViewer(src) { viewing = null }
+            } else {
+                // Who sent it and when, along the viewer's top.
+                val m = remember(src) { messages.firstOrNull { msg -> msg.media.any { it.src == src } } }
+                val who = m?.let { msg ->
+                    if (msg.mine) meNow?.let { me -> ViewerWho(t("common.you"), me.hue, me.photo, msg.createdAt) }
+                    else ViewerWho(msg.senderName, msg.senderHue, repo.person(msg.senderId)?.photo.orEmpty(), msg.createdAt)
+                }
+                PhotoViewer(src, who) { viewing = null }
+            }
         }
     }
     }

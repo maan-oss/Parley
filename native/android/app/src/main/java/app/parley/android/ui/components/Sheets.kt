@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.animation.togetherWith
 
 import androidx.activity.compose.BackHandler
@@ -186,15 +187,15 @@ object Sheets {
         }
         val over = entry.spec.title != null
         val statusTop = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
-        // With the keys up the drawer stands on them: it rides up with them frame by frame (a move of its layer only, nothing
-        // laid out again while they move) and, if it is tall, gives up the room they take once, so its field sits right above
-        // them. It comes back down with them the same way.
+        // With the keys up the drawer stands on them, its top never higher than the drawer's own limit: the room it has is the
+        // screen less the keys, frame by frame as they move, so a field in it is never covered and the drawer never jumps to a
+        // height the keys haven't reached yet. While they move, what's in it doesn't spring to its new height: it follows them.
         val imeNow = WindowInsets.ime
         val navNow = WindowInsets.navigationBars
         val keysAt = WindowInsets.imeAnimationTarget.getBottom(density)
-        val navPx = navNow.getBottom(density)
-        val keysRoom = with(density) { (keysAt - navPx).coerceAtLeast(0).toDp() }
-        val maxH = with(density) { window.height.toDp() } - maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp) - keysRoom
+        val keysMoving = imeNow.getBottom(density) != keysAt
+        val keysUp = keysAt > 0 || imeNow.getBottom(density) > 0
+        val topRoom = maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
         val drop = { if (tall > 0) tall.toFloat() else 3000f }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             // Pulled down, the screen behind brightens as the sheet goes.
@@ -205,6 +206,8 @@ object Sheets {
                     .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
                     .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held) entry.leaving = true } },
             )
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.BottomCenter) {
+            val maxH = maxHeight - topRoom
             val scroll = rememberScrollState()
             val bigGone by remember { derivedStateOf { scroll.value > 30 } }
             // Scrolled, the drawer's name goes over onto its small pill (morphTitle: 440 ms on iOS's curve), and back at the top.
@@ -215,10 +218,10 @@ object Sheets {
                     .fillMaxWidth()
                     .heightIn(max = maxH)
                     // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring
-                    // rather than jumping to its new height.
-                    .animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f))
+                    // rather than jumping to its new height; while the keys move it follows them instead.
+                    .then(if (keysMoving || keysUp) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
-                    .graphicsLayer { translationY = rise.value * drop() + pull.value - (imeNow.getBottom(this) - navNow.getBottom(this)).coerceAtLeast(0) }
+                    .graphicsLayer { translationY = rise.value * drop() + pull.value }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     .background(if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
                     // Only the top of the sheet starts a drag, so its own lists still scroll with a finger.
@@ -286,6 +289,7 @@ object Sheets {
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }
                 }
+            }
             }
         }
     }

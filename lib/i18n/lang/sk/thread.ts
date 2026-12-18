@@ -920,5 +920,9 @@ export const sk: Translation<typeof en> = {
   "ai.tooMuch": "To je na mňa trochu priveľa. Držím sa tvojich chatov: poviem ti, čo je nové, a nájdem, čo kto napísal.",
   "ai.notFound": "V tvojich chatoch som to nenašiel.",
   "ai.hi": "Ahoj! Spýtaj sa ma na svoje chaty, napríklad kedy je večera, alebo ťukni na hviezdičku a dozvieš sa, čo je nové v chate alebo u človeka.",
+  "ai.offline": "Funguje bez internetu",
+  "ai.private": "Tvoje chaty nikdy neopustia telefón",
+  "ai.helps": "Povie ti, čo je nové, a nájde, čo kto napísal",
+  "ai.unsupportedPhone": "Parley AI na tomto telefóne nemôže bežať.",
   "ai.latest": "Na najnovšie",
 };

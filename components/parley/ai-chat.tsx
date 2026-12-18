@@ -4,10 +4,10 @@ import { AssistantBadge } from "./assistant-badge";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowDown, ArrowLeft, Copy, EllipsisVertical, Send, Sparkles, Square } from "lucide-react";
+import { ArrowDown, ArrowLeft, Copy, Download, Lock, Send, Settings2, Sparkles, Square, WifiOff, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
-import { ActionMenu, Avatar, IconButton, Segmented, Sheet, useIsDesktop, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, IconButton, Segmented, Sheet, useIsDesktop } from "./ui";
 import { spring } from "./motion";
 import { useI18n } from "./i18n";
 import { AssistantFace, type FaceMood } from "./assistant-face";
@@ -47,9 +47,10 @@ type Props = {
   // What can be caught up on, in the order to show them (unread first).
   chats: AiSubject[];
   people: AiSubject[];
-  menu: MenuItem[];
-  // Drawn under the greeting while the model isn't on this device (its download card).
-  engineCard?: ReactNode;
+  // Where the box is while the model isn't on this device: its download bar (DownloadBar).
+  download?: ReactNode;
+  // The header's settings key: the Parley AI settings page.
+  onSettings: () => void;
   onCatchUp: (subject: AiSubject) => void;
   // Words typed and sent.
   onAsk: (text: string) => void;
@@ -63,10 +64,9 @@ type Props = {
 // How long the bird stays pleased after a recap lands.
 const PLEASED_MS = 2400;
 
-export function AiChatView({ turns, busyId, ready, name, chats, people, menu, engineCard, onCatchUp, onAsk, onStop, onJump, onBack, className }: Props) {
-  const { t, dir } = useI18n();
+export function AiChatView({ turns, busyId, ready, name, chats, people, download, onSettings, onCatchUp, onAsk, onStop, onJump, onBack, className }: Props) {
+  const { t } = useI18n();
   const desktop = useIsDesktop();
-  const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
   const [held, setHeld] = useState<{ turn: AiTurn; x: number; y: number } | null>(null);
   const [picking, setPicking] = useState(false);
   const [pleased, setPleased] = useState(false);
@@ -131,12 +131,11 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, menu, en
 
   const copy = (turn: AiTurn) => {
     if (turn.role !== "assistant") return;
-    const lines = [...turn.points, ...turn.asks].map((p) => `• ${p.where ? `${p.where}: ` : ""}${plain(p.text)}`);
-    void copyToClipboard([turn.subject?.name, turn.text && plain(turn.text), ...lines].filter(Boolean).join("\n"));
+    const words = turn.text ? plain(turn.text) : turn.points.map((p) => plain(p.text)).join("\n");
+    void copyToClipboard([words, ...turn.asks.map((p) => plain(p.text))].filter(Boolean).join("\n"));
   };
 
   const empty = turns.length === 0;
-  const lastAnswer = [...turns].reverse().find((x) => x.role === "assistant");
 
   return (
     <section className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col bg-background", className)} aria-label="Parley AI" data-ai-busy={busy ? "" : undefined}>
@@ -165,38 +164,20 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, menu, en
             </AnimatePresence>
           </span>
         </div>
-        {menu.length > 0 && (
-          <IconButton
-            label={t("common.more")}
-            icon={EllipsisVertical}
-            tone="bar"
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setMenuAt({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
-            }}
-          />
-        )}
+        <IconButton label={t("assistant.chatSettings")} icon={Settings2} tone="bar" onClick={onSettings} />
       </header>
 
       <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 md:px-[6%]" aria-live="polite" aria-busy={busy}>
         <div className="mx-auto flex min-h-full max-w-[680px] flex-col pb-4">
           {empty ? (
-            <Welcome name={name} engineCard={engineCard} />
+            <Welcome name={name} />
           ) : (
             <div className="mt-auto flex flex-col gap-3 pt-4">
               {turns.map((turn) =>
                 turn.role === "user" ? (
                   <Asked key={turn.id} subject={turn.subject} text={turn.text} />
                 ) : (
-                  <Recap
-                    key={turn.id}
-                    turn={turn}
-                    live={turn.id === busyId}
-                    face={turn.id === lastAnswer?.id ? mood : "idle"}
-                    still={turn.id !== lastAnswer?.id}
-                    onJump={onJump}
-                    onHold={(x, y) => setHeld({ turn, x, y })}
-                  />
+                  <Answer key={turn.id} turn={turn} live={turn.id === busyId} onJump={onJump} onHold={(x, y) => setHeld({ turn, x, y })} />
                 ),
               )}
             </div>
@@ -223,6 +204,13 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, menu, en
       </AnimatePresence>
 
       <div className="relative z-10 px-3 pt-1.5 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-6 md:pb-4">
+        <AnimatePresence initial={false} mode="popLayout">
+          {!ready && download ? (
+            <motion.div key="get" initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.97 }} transition={spring} className="mx-auto max-w-[680px]">
+              {download}
+            </motion.div>
+          ) : (
+            <motion.div key="box" initial={{ opacity: 0, y: 14, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }} transition={spring}>
         <form
           className="mx-auto flex max-w-[680px] items-end gap-2"
           onSubmit={(e) => {
@@ -296,10 +284,12 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, menu, en
             </AnimatePresence>
           </div>
         </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <PickSheet open={picking} onClose={() => setPicking(false)} chats={chats} people={people} onPick={pick} />
-      <ActionMenu open={!!menuAt} onClose={() => setMenuAt(null)} items={menu} anchor={menuAt} />
       <ActionMenu
         open={!!held}
         onClose={() => setHeld(null)}
@@ -312,8 +302,13 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, menu, en
 
 // ----- The empty chat: the bird and a hello -----
 
-function Welcome({ name, engineCard }: { name: string; engineCard?: ReactNode }) {
+function Welcome({ name }: { name: string }) {
   const { t } = useI18n();
+  const lines = [
+    { icon: WifiOff, text: t("thread.ai.offline") },
+    { icon: Lock, text: t("thread.ai.private") },
+    { icon: Sparkles, text: t("thread.ai.helps") },
+  ];
   return (
     <div className="my-auto flex flex-col items-center pt-4 pb-6 text-center">
       <motion.div initial={{ opacity: 0, y: 18, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ ...spring, delay: 0.05 }}>
@@ -322,7 +317,106 @@ function Welcome({ name, engineCard }: { name: string; engineCard?: ReactNode })
       <motion.h2 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.12 }} className="mt-2 text-[28px] font-semibold tracking-[-0.025em]">
         {t("thread.ai.hello", { name })}
       </motion.h2>
-      {engineCard && <div className="mt-6 w-full max-w-[420px] text-start">{engineCard}</div>}
+      <ul className="mt-5 flex flex-col gap-2.5 text-start">
+        {lines.map(({ icon: Icon, text }, i) => (
+          <motion.li
+            key={text}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: 0.2 + i * 0.07 }}
+            className="flex items-center gap-3 text-[14.5px] text-foreground/80"
+          >
+            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-foreground/75">
+              <Icon size={16} strokeWidth={2} />
+            </span>
+            {text}
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// ----- The model's download, where the box goes until it is on this device -----
+
+export function DownloadBar({
+  state,
+  progress,
+  title,
+  body,
+  problem,
+  onGet,
+  onCancel,
+}: {
+  state: "absent" | "downloading" | "unsupported" | "unknown";
+  progress: number;
+  title: string;
+  body: string;
+  problem?: string | null;
+  onGet: () => void;
+  onCancel: () => void;
+}) {
+  const { t } = useI18n();
+  const downloading = state === "downloading";
+  const off = state === "unsupported" || state === "unknown";
+  const r = 19;
+  const round = 2 * Math.PI * r;
+  return (
+    <div className="flex min-h-[64px] items-center gap-3 rounded-[32px] bg-surface p-2 pe-3 shadow-[inset_0_0_0_1px_rgb(127_127_127/0.14),0_10px_28px_-18px_rgb(0_0_0/0.5)]">
+      <button
+        type="button"
+        disabled={off || downloading}
+        onClick={onGet}
+        aria-label={title}
+        className="metal hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90 disabled:active:scale-100"
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          {downloading ? (
+            <motion.svg key="ring" viewBox="0 0 44 44" className="size-11 -rotate-90" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} aria-hidden>
+              <circle cx="22" cy="22" r={r} fill="none" stroke="currentColor" strokeOpacity={0.18} strokeWidth={3} />
+              <motion.circle
+                cx="22"
+                cy="22"
+                r={r}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={3}
+                strokeLinecap="round"
+                strokeDasharray={round}
+                initial={false}
+                animate={{ strokeDashoffset: round * (1 - Math.max(0.02, progress)) }}
+                transition={{ type: "tween", duration: 0.45, ease: "easeOut" }}
+              />
+            </motion.svg>
+          ) : (
+            <motion.span key="get" initial={{ opacity: 0, scale: 0.6, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6, y: 6 }} transition={spring} className="grid place-items-center">
+              <Download size={19} strokeWidth={2.1} aria-hidden />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
+      <button type="button" disabled={off || downloading} onClick={onGet} className="min-w-0 flex-1 text-start">
+        <span className="block truncate text-[15px] font-semibold tracking-[-0.01em]">{title}</span>
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span
+            key={problem ?? body}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className={cn("block truncate text-[13px] tabular-nums", problem ? "text-(--danger)" : "text-muted-foreground")}
+          >
+            {problem ?? body}
+          </motion.span>
+        </AnimatePresence>
+      </button>
+      <AnimatePresence initial={false}>
+        {downloading && (
+          <motion.span key="x" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} transition={spring}>
+            <IconButton label={t("assistant.cancel")} icon={X} size="sm" onClick={onCancel} />
+          </motion.span>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -349,24 +443,116 @@ function Asked({ subject, text }: { subject?: AiSubject; text?: string }) {
   );
 }
 
-// ----- The recap: the bird's bubble -----
+// ----- The answer: the model's own words, written out as they come -----
 
-function Recap({
-  turn,
-  live,
-  face,
-  still,
-  onJump,
-  onHold,
-}: {
-  turn: Extract<AiTurn, { role: "assistant" }>;
-  live: boolean;
-  face: FaceMood;
-  still: boolean;
-  onJump: (ref: string) => void;
-  onHold: (x: number, y: number) => void;
-}) {
-  return <RecapBubble text={turn.text} points={turn.points} asks={turn.asks} stopped={turn.stopped} live={live} face={face} still={still} onJump={onJump} onHold={onHold} />;
+// The words shown so far: they catch up with what the model has written a few letters a frame, so an answer reads as typed
+// rather than landing in lumps. An answer already there when the chat opens shows whole.
+function useTyped(text: string, live: boolean): string {
+  const [count, setCount] = useState(() => (live ? 0 : text.length));
+  const target = text.length;
+  useEffect(() => {
+    if (count >= target) return;
+    const id = window.setTimeout(() => setCount((c) => Math.min(target, c + Math.max(1, Math.ceil((target - c) / 18)))), 16);
+    return () => window.clearTimeout(id);
+  }, [count, target]);
+  return text.slice(0, Math.min(count, target));
+}
+
+function Answer({ turn, live, onJump, onHold }: { turn: Extract<AiTurn, { role: "assistant" }>; live: boolean; onJump: (ref: string) => void; onHold: (x: number, y: number) => void }) {
+  const { t } = useI18n();
+  const full = turn.text ?? turn.points.map((p) => p.text).join("\n");
+  const typed = useTyped(full, live);
+  const typing = live || typed.length < full.length;
+  const waiting = live && !full;
+  const nothing = !live && !full && turn.asks.length === 0;
+  const timer = useRef<number | null>(null);
+  const clear = () => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = null;
+  };
+  // Each line that is one of the answer's points opens the message it comes from, once the answer is written.
+  const refOf = useMemo(() => new Map(turn.points.filter((p) => p.refs[0]).map((p) => [plain(p.text).trim(), p.refs[0]])), [turn.points]);
+  const lines = typed.split("\n").filter((l) => l.trim());
+  return (
+    <motion.div data-ai-answer="" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="flex pe-[10%]">
+      <motion.div
+        layout="size"
+        transition={spring}
+        onContextMenu={(e) => {
+          if (waiting) return;
+          e.preventDefault();
+          onHold(e.clientX, e.clientY);
+        }}
+        onPointerDown={(e) => {
+          if (e.pointerType === "mouse" || waiting) return;
+          const { clientX, clientY } = e;
+          clear();
+          timer.current = window.setTimeout(() => {
+            timer.current = null;
+            onHold(clientX, clientY);
+          }, 420);
+        }}
+        onPointerUp={clear}
+        onPointerLeave={clear}
+        onPointerCancel={clear}
+        className={cn(
+          "relative min-w-0 rounded-(--bubble-radius) rounded-ss-(--bubble-corner) bg-(--bubble-in) text-[0.96875rem] leading-[1.45] [box-shadow:var(--bubble-in-shadow)] select-none",
+          waiting ? "px-4 py-3.5" : "px-3.5 py-2",
+        )}
+      >
+        {waiting ? (
+          <TypingDots />
+        ) : nothing ? (
+          <p className="text-muted-foreground">{t("thread.ai.nothing")}</p>
+        ) : (
+          <div className="flex flex-col gap-1" dir="auto">
+            {lines.map((line, i) => {
+              const at = !typing ? refOf.get(plain(line).trim()) : undefined;
+              const pen = typing && i === lines.length - 1;
+              const words = (
+                <>
+                  <Inline text={line} />
+                  {pen && <span aria-hidden className="ai-pen ms-px text-foreground/60">▍</span>}
+                </>
+              );
+              return at ? (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => onJump(at)}
+                  className="-mx-1.5 rounded-[10px] px-1.5 py-0.5 text-start transition-colors duration-150 [overflow-wrap:anywhere] hover:bg-foreground/[0.045] active:bg-foreground/[0.07]"
+                >
+                  {words}
+                </button>
+              ) : (
+                <p key={i} className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+                  {words}
+                </p>
+              );
+            })}
+            {!typing && turn.asks.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="mt-1 flex flex-col gap-0.5 border-t border-foreground/[0.08] pt-2">
+                <p className="text-[12.5px] font-semibold text-(--badge)">{t("thread.ai.waiting")}</p>
+                {turn.asks.map((p, i) => (
+                  <button
+                    key={`${i}-${p.refs[0] ?? ""}`}
+                    type="button"
+                    disabled={!p.refs[0]}
+                    onClick={() => p.refs[0] && onJump(p.refs[0])}
+                    className="-mx-1.5 rounded-[10px] px-1.5 py-0.5 text-start transition-colors duration-150 [overflow-wrap:anywhere] hover:bg-foreground/[0.045] active:bg-foreground/[0.07] disabled:hover:bg-transparent"
+                  >
+                    {p.where && <span className="font-semibold">{p.where} </span>}
+                    <Inline text={p.text} />
+                  </button>
+                ))}
+              </motion.div>
+            )}
+            {turn.stopped && !typing && <p className="mt-0.5 text-[12px] text-muted-foreground">{t("thread.ai.stopped")}</p>}
+          </div>
+        )}
+      </motion.div>
+    </motion.div>
+  );
 }
 
 // The bird's bubble with a recap in it: also the chat's own summary of its unread messages (summary.tsx).

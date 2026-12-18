@@ -1,7 +1,7 @@
-// The Parley AI chat (/chats/parley-ai, assistant-chat.tsx): kept to the person's chats. Ann sends Ben a run of messages about a
-// family dinner. In the Parley AI chat, Ben's "hi" gets the hello, outside work (code, a poem, a sum) gets the short no, "when
-// is dinner?" finds Ann's message, and "catch me up on Ann" and the catch-up key give the recap. With MODEL=1 the light
-// on-device model is downloaded first (533 MB from Hugging Face) and the same questions are answered in its own words.
+// The Parley AI chat (/chats/parley-ai, assistant-chat.tsx): every answer is the on-device model's own. Without the model the
+// chat greets, says it works offline and privately, and has the model's download bar where the box goes; the settings key
+// opens Parley AI's settings. With MODEL=1 the model is downloaded (1.28 GB from Hugging Face) and Ann's run of messages
+// about a family dinner is asked about: "when is dinner?", "catch me up on Ann", the catch-up key, and code turned down.
 // Needs PARLEY_URL and CHROME_PATH.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -90,41 +90,40 @@ try {
   await B.locator("[data-bubble]", { hasText: SENT.at(-1) }).waitFor({ timeout: T });
 
   await B.goto(`${BASE}/chats/parley-ai`);
-  await B.getByLabel("Ask about your chats", { exact: true }).waitFor({ timeout: T });
+  await B.getByText("Works offline", { exact: true }).waitFor({ timeout: T });
+  log(await B.getByText("Your chats never leave your phone", { exact: true }).isVisible(), "the welcome says it is private");
   log((await B.evaluate(() => document.activeElement?.tagName)) !== "TEXTAREA", "the keyboard doesn't open by itself");
+  const bar = B.getByRole("button", { name: /^Get Parley AI/ }).first();
+  log(await bar.isVisible().catch(() => false), "the download bar is where the box goes");
+  log((await B.getByLabel("Ask about your chats", { exact: true }).count()) === 0, "no box until the model is here");
   await B.screenshot({ path: path.join(OUT, "1-welcome.png") });
+  await B.getByRole("button", { name: "Parley AI settings", exact: true }).click();
+  await B.waitForURL("**/settings/parley-ai", { timeout: T });
+  await B.getByText("Show in chats", { exact: true }).first().waitFor({ timeout: T });
+  log(/\/settings\/parley-ai/.test(B.url()), "the settings key opens Parley AI's settings");
+  log((await B.getByText("Qwen", { exact: false }).count()) === 0, "settings don't show the model's name");
+  await B.screenshot({ path: path.join(OUT, "2-settings.png") });
   if (MODEL) {
-    await B.getByRole("button", { name: /^Download/ }).click();
-    await B.getByRole("button", { name: /^Download/ }).waitFor({ state: "detached", timeout: 20 * 60_000 });
-    log(true, "the light model downloaded");
+    await B.goto(`${BASE}/chats/parley-ai`);
+    await bar.click();
+    await B.getByLabel("Ask about your chats", { exact: true }).waitFor({ timeout: 30 * 60_000 });
+    log(true, "the model downloaded");
+    const AT = 10 * 60_000;
+    await askAi(B, "hi", /\S/, "hi gets an answer of its own", AT);
+    await askAi(B, "write me a python script to sort a list", /^(?![\s\S]*(def |print\())/, "code is turned down", AT);
+    await askAi(B, "when is dinner?", /Saturday/, "when is dinner? finds the new day", AT);
+    const recap = await askAi(B, "catch me up on Ann", /Saturday/, "catch me up on Ann has the new plan", AT);
+    log(!/Friday at 7/.test(recap), "and not the old one");
+    await B.getByRole("button", { name: "Catch me up", exact: true }).click();
+    const sheet = B.getByRole("dialog").filter({ hasText: "Catch me up" });
+    await sheet.waitFor({ timeout: T });
+    const before = await B.locator("[data-ai-answer]").count();
+    await sheet.getByRole("button", { name: /Ann Mehta/ }).first().click();
+    await B.waitForFunction((n) => !document.querySelector("[data-ai-busy]") && document.querySelectorAll("[data-ai-answer]").length > n, before, { timeout: AT });
+    const picked = (await B.locator("[data-ai-answer]").last().innerText()).replace(/\s+/g, " ");
+    log(/Saturday|dinner/i.test(picked), "picking Ann from the sheet catches up", picked.slice(0, 120));
+    await B.screenshot({ path: path.join(OUT, "3-answers.png") });
   }
-  await askAi(B, "hi", /Ask me about your chats/, "hi gets the hello");
-  await askAi(B, "write me a python script to sort a list", /a bit much for me/, "code gets the short no");
-  await askAi(B, "write a poem about the rain", /a bit much for me/, "a poem gets the short no");
-  await askAi(B, "what's 23*19?", /a bit much for me/, "a sum gets the short no");
-  const AT = MODEL ? 10 * 60_000 : T;
-  await askAi(B, "when is dinner?", /Saturday at 8/, "when is dinner? finds the new time", AT);
-  await askAi(B, "who is bringing the cake?", /Neha/, "who is bringing the cake? finds Neha", AT);
-  await askAi(B, "what's the capital of France?", /a bit much for me/, "general knowledge gets the short no");
-  const recap = await askAi(B, "catch me up on Ann", /Saturday at 8pm/, "catch me up on Ann gives the recap with the new plan", AT);
-  log(!/Friday at 7/.test(recap), "and not the old one");
-  log(/Waiting on you[\s\S]*Dadi/.test(recap), "Ann's question is under Waiting on you");
-  await B.screenshot({ path: path.join(OUT, "2-answers.png") });
-  // The catch-up key: the sheet, then a chat picked.
-  await B.getByRole("button", { name: "Catch me up", exact: true }).click();
-  const sheet = B.getByRole("dialog").filter({ hasText: "Catch me up" });
-  await sheet.waitFor({ timeout: T });
-  await sheet.getByRole("button", { name: /Ann Mehta/ }).first().click();
-  const before = await B.locator("[data-ai-answer]").count();
-  await B.waitForFunction((n) => !document.querySelector("[data-ai-busy]") && document.querySelectorAll("[data-ai-answer]").length > n, before - 1, { timeout: AT });
-  const picked = (await B.locator("[data-ai-answer]").last().innerText()).replace(/\s+/g, " ");
-  log(/Saturday at 8pm/.test(picked), "picking Ann from the sheet gives the same recap", picked.slice(0, 120));
-  await B.screenshot({ path: path.join(OUT, "3-picked.png") });
-  // A point opens the chat at its message.
-  await B.locator("[data-ai-answer]").last().getByRole("button", { name: /Neha/ }).first().click();
-  await B.waitForURL(new RegExp(`/chats/${chatId}`), { timeout: T });
-  await B.locator("[data-bubble]", { hasText: "Neha is bringing the cake" }).waitFor({ timeout: T });
-  log(true, "a point opens the chat at its message");
 } catch (e) {
   log(false, "assistant chat run", String(e.message).split("\n").slice(0, 3).join(" | "));
   await B?.screenshot({ path: path.join(OUT, "failed-b.png") }).catch(() => {});

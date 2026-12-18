@@ -881,5 +881,9 @@ export const uz: Translation<typeof en> = {
   "ai.tooMuch": "Bu men uchun biroz ko‘plik qiladi. Men faqat chatlaringiz bilan shug‘ullanaman: yangiliklarni aytaman va nima deyilganini topaman.",
   "ai.notFound": "Buni chatlaringizdan topa olmadim.",
   "ai.hi": "Salom! Chatlaringiz haqida so‘rang, masalan kechki ovqat qachon, yoki chat yoki odam yangiliklari uchun yulduzchaga bosing.",
+  "ai.offline": "Internetsiz ishlaydi",
+  "ai.private": "Suhbatlaringiz hech qachon telefondan chiqmaydi",
+  "ai.helps": "Yangiliklarni aytadi va aytilganini topadi",
+  "ai.unsupportedPhone": "Parley AI bu telefonda ishlay olmaydi.",
   "ai.latest": "Eng yangisiga o‘tish",
 };

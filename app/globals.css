@@ -5837,3 +5837,12 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 @media (prefers-reduced-motion: reduce) {
   .ai-shimmer { animation: none; -webkit-text-fill-color: currentColor; background: none; }
 }
+/* The pen at the end of an answer being written (ai-chat.tsx Answer). */
+.ai-pen { animation: ai-pen 0.9s steps(2, jump-none) infinite; }
+@keyframes ai-pen {
+  from { opacity: 1; }
+  to { opacity: 0.15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-pen { animation: none; }
+}
