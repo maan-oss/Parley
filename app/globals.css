@@ -3675,6 +3675,15 @@ html[data-reduce-motion="true"] [role="alert"] {
   .sub-header > :is(h1, div:has(> h1), div:has(> div > h1)) + * {
     margin-inline-start: auto;
   }
+  /* Picking chats, the count sits by the back arrow and the actions take the rest of the bar, as WhatsApp's does. */
+  .sub-header > h1[data-select-count] {
+    position: static;
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+    text-align: start;
+  }
 }
 
 /* The Parley browser's loading bar (components/parley/link-browser.tsx): a short stroke running along the header's foot. */

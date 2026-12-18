@@ -1,18 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { changeBars } from "./select-bars";
-import * as motion from "motion/react-m";
-import { Archive, Bell, BellOff, Eye, Ellipsis, Heart, HeartOff, Trash2, type LucideIcon } from "lucide-react";
-import { cn } from "@/lib/cn";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Archive, Ban, Bell, BellOff, EllipsisVertical, Eye, EyeOff, FolderPlus, Heart, HeartOff, ListChecks, Lock, Pin, PinOff, SquarePlus, Trash2, UserRound, type LucideIcon } from "lucide-react";
+import { chatLockStatus, lockChat } from "@/app/actions";
 import { MAX_FAVORITES, canFavorite, isFavorite, withFavorite } from "@/lib/favorites";
 import { isMuted } from "@/lib/mute";
 import type { Chat } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { ActionMenu, IconButton, spring, type MenuItem } from "./ui";
-
-// How many select bars are up lives in select-bars.ts, so the tab bar (shell.tsx) can watch it without loading this file.
+import { PinSheet } from "./chat-controls";
+import { ActionMenu, IconButton, type MenuItem } from "./ui";
 
 interface SelectProps {
   chats: Chat[];
@@ -99,63 +97,94 @@ function useSelectActions({ chats, onExit, onDelete }: SelectProps): SelectActio
   ];
 }
 
-// Phone: the bar takes the foot of the screen, where the tab bar sits. The tab bar drops out as this one rises (shell.tsx).
-export function SelectBar(props: SelectProps) {
-  const { t } = useI18n();
-  const items = useSelectActions(props);
-
-  useEffect(() => {
-    document.body.setAttribute("data-select-bar", "");
-    changeBars(1);
-    return () => {
-      document.body.removeAttribute("data-select-bar");
-      changeBars(-1);
-    };
-  }, []);
-
-  return (
-    <motion.div
-      role="toolbar"
-      aria-label={t("chats.select.bar")}
-      initial={{ opacity: 0, transform: "translateY(96px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-      exit={{ opacity: 0, transform: "translateY(96px)" }}
-      transition={spring}
-      className="glass-strong absolute inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-30 mx-auto grid max-w-[400px] grid-cols-5 gap-0.5 rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]"
-    >
-      {items.map((item) => (
-        <button
-          key={item.key}
-          type="button"
-          disabled={item.disabled}
-          onClick={item.run}
-          className={cn(
-            "hit-area relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-[20px] px-1 py-2 text-[11px] leading-tight font-medium transition-colors duration-150 hover:bg-foreground/[0.06] disabled:pointer-events-none disabled:opacity-40",
-            item.danger ? "text-(--danger)" : "text-foreground",
-          )}
-        >
-          <item.icon size={19} strokeWidth={1.8} aria-hidden />
-          <span className="line-clamp-2 max-w-full text-center [overflow-wrap:anywhere]">{item.label}</span>
-        </button>
-      ))}
-    </motion.div>
-  );
+// The actions in the list's header, beside the count, on a phone as on a computer, as WhatsApp's selection does: Pin, Delete,
+// Mute and Archive as icons, the rest in the More menu. Nothing is at the foot, so the tab bar stays where it is.
+export interface SelectExtras {
+  // Pins the picked chats (or unpins them when every one is pinned), through the list's pin limit (pin-limit.tsx).
+  onPin: (chats: Chat[]) => void;
+  onSelectAll: () => void;
+  // One chat picked: the list's own sheets and actions for it.
+  onFolder: (chat: Chat) => void;
+  onShortcut: (chat: Chat) => void;
+  onConfirm: (ask: { title: string; body: string; label: string; danger?: boolean; run: () => void }) => void;
+  allPicked: boolean;
 }
 
-// Desktop: the actions sit in the list's header beside the count, as WhatsApp's selection does. Archive, Mute and Delete show;
-// Mark as read and Favourite sit in the More menu, so the count keeps its room. Nothing is at the foot.
-export function SelectHeaderActions(props: SelectProps) {
-  const { t, dir } = useI18n();
+export function SelectHeaderActions(props: SelectProps & SelectExtras) {
+  const { chats, onExit, onPin, onSelectAll, onFolder, onShortcut, onConfirm, allPicked } = props;
+  const { t, dir, errorText } = useI18n();
+  const { state, act, toast, sync } = useApp();
+  const router = useRouter();
   const items = useSelectActions(props);
   const [more, setMore] = useState<{ x: number; y: number } | null>(null);
+  const [pinFor, setPinFor] = useState<Chat[] | null>(null);
   const find = (key: string) => items.find((item) => item.key === key)!;
-  const shown = ["archive", "mute", "delete"].map(find);
-  const menu: MenuItem[] = ["read", "favourite"].map((key) => {
-    const item = find(key);
-    return { key, label: item.label, icon: item.icon, onSelect: item.run };
-  });
+  const none = chats.length === 0;
+  const pinnable = chats.filter((c) => !c.locked && !c.exited);
+  const allPinned = pinnable.length > 0 && pinnable.every((c) => c.pinned);
+  const one = chats.length === 1 ? chats[0] : null;
+  const partner = one && one.kind === "direct" ? state.users[one.memberIds.find((id) => id !== state.me.id) ?? ""] : undefined;
+  const blocked = !!partner && state.blocked.includes(partner.id);
+  const toLock = chats.filter((c) => !c.locked && !c.exited);
+  const unread = chats.filter((c) => c.unread > 0);
+
+  // Locking needs the PIN set once; after that the picked chats lock straight away and go behind Locked chats.
+  const lockAll = async (list: Chat[], pin?: string) => {
+    let done = 0;
+    for (const c of list) {
+      const res = await lockChat(c.id, done === 0 ? pin : undefined);
+      if (!res.ok) {
+        toast(errorText(res));
+        break;
+      }
+      done += 1;
+    }
+    if (done) {
+      await sync();
+      toast(t("info.lock.done"));
+      onExit();
+    }
+    return done;
+  };
+  const lock = async () => {
+    const list = toLock;
+    if (!list.length) return;
+    const status = await chatLockStatus();
+    if (!status.hasPin) return setPinFor(list);
+    await lockAll(list);
+  };
+
+  const shown: SelectAction[] = [
+    { key: "pin", label: allPinned ? t("chats.swipe.unpin") : t("chats.swipe.pin"), icon: allPinned ? PinOff : Pin, run: () => onPin(pinnable), disabled: none || !pinnable.length },
+    find("delete"),
+    find("mute"),
+    find("archive"),
+  ];
+  const favourite = find("favourite");
+  const menu: MenuItem[] = [
+    ...(one ? [{ key: "shortcut", label: state.shortcuts.includes(one.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: SquarePlus, onSelect: () => onShortcut(one) }] : []),
+    ...(one && partner ? [{ key: "contact", label: t("info.contactInfo"), icon: UserRound, onSelect: () => router.push(`/chats/${one.id}/info`) }] : []),
+    unread.length
+      ? { key: "read", label: t("chats.row.markRead"), icon: Eye, onSelect: () => { unread.forEach((c) => act({ type: "read", chatId: c.id })); onExit(); } }
+      : { key: "unread", label: t("chats.row.markUnread"), icon: EyeOff, onSelect: () => { chats.forEach((c) => act({ type: "chat", chatId: c.id, patch: { unread: 1 } })); onExit(); } },
+    ...(allPicked ? [] : [{ key: "all", label: t("settings.manage.selectAll"), icon: ListChecks, onSelect: onSelectAll }]),
+    ...(toLock.length ? [{ key: "lock", label: t("info.lock.lockAction"), icon: Lock, onSelect: () => void lock() }] : []),
+    ...(favourite.disabled ? [] : [{ key: "favourite", label: favourite.icon === HeartOff ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favourite.icon, onSelect: favourite.run }]),
+    ...(one && !one.locked && !one.exited ? [{ key: "folder", label: t("chats.folders.addTo"), icon: FolderPlus, onSelect: () => onFolder(one) }] : []),
+    ...(partner && !blocked
+      ? [{
+          key: "block",
+          label: t("info.block.action"),
+          icon: Ban,
+          danger: true,
+          divider: true,
+          onSelect: () =>
+            onConfirm({ title: t("info.block.title", { name: partner.name }), body: t("info.block.body"), label: t("info.block.action"), danger: true, run: () => { act({ type: "block", userId: partner.id, value: true }); onExit(); } }),
+        }]
+      : []),
+  ];
   return (
-    <div className="flex shrink-0 items-center gap-0.5">
+    <div role="toolbar" aria-label={t("chats.select.bar")} className="flex shrink-0 items-center gap-0.5">
       {shown.map((item) => (
         <IconButton
           key={item.key}
@@ -166,15 +195,15 @@ export function SelectHeaderActions(props: SelectProps) {
           tip="bottom"
           disabled={item.disabled}
           onClick={item.run}
-          className={item.danger ? "!text-(--danger)" : undefined}
         />
       ))}
       <IconButton
         label={t("common.more")}
-        icon={Ellipsis}
+        icon={EllipsisVertical}
         size="sm"
         tone="ghost"
         tip="bottom"
+        disabled={none}
         aria-haspopup="menu"
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
@@ -183,6 +212,28 @@ export function SelectHeaderActions(props: SelectProps) {
         }}
       />
       <ActionMenu open={!!more} onClose={() => setMore(null)} items={menu} anchor={more} />
+      <PinSheet
+        open={!!pinFor}
+        onClose={() => setPinFor(null)}
+        title={t("info.lock.createTitle")}
+        steps={[
+          { key: "pin", title: t("info.lock.choose") },
+          { key: "again", title: t("info.lock.again"), confirms: "pin" },
+        ]}
+        submitLabel={t("info.lock.lockAction")}
+        onSubmit={async ({ pin }) => {
+          const list = pinFor ?? [];
+          const res = await lockChat(list[0].id, pin);
+          if (!res.ok) return res;
+          if (list.length > 1) await lockAll(list.slice(1));
+          else {
+            await sync();
+            toast(t("info.lock.done"));
+            onExit();
+          }
+          return res;
+        }}
+      />
     </div>
   );
 }

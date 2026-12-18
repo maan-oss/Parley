@@ -2231,6 +2231,49 @@ class ScreenShots {
     }
 
     @Test
+    fun listRowsAndSelecting() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ann = friend("Ann Mehta")
+        val ravi = friend("Ravi Shah")
+        val cara = friend("Cara Lim")
+        val annChat = runBlocking { ann.openDirect(me) }
+        val raviChat = runBlocking { ravi.openDirect(me) }
+        val caraChat = runBlocking { cara.openDirect(me) }
+        ann.sendText(annChat, "hi", null)
+        ravi.sendText(raviChat, "nets on friday?", null)
+        cara.sendText(caraChat, "hello there", null)
+        waitFor("three chats") { runBlocking { repo.refresh() }; listOf(annChat, raviChat, caraChat).all { id -> repo.engine.messages(id, null, 5).any { !it.waiting } } }
+        // Ann and Ravi are people Ben talks to; Cara stays a request. Ann's chat is archived.
+        runBlocking {
+            for (id in listOf(annChat, raviChat)) { repo.engine.sendText(id, "hey", null); repo.read(id) }
+            repo.engine.act(org.json.JSONObject().put("type", "chat").put("chatId", annChat).put("patch", org.json.JSONObject().put("archived", true)).toString())
+        }
+        waitFor("archived") { runBlocking { repo.refresh() }; repo.engine.chats().firstOrNull { it.id == annChat }?.archived == true }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("260-chats-rows")
+        compose.onNodeWithContentDescription("Archived").assertExists()
+        org.junit.Assert.assertEquals(0, compose.onAllNodesWithContentDescription("Channels").fetchSemanticsNodes().size)
+        compose.onAllNodesWithContentDescription("More").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithText("Select chats").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithText("Ravi Shah").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("261-selecting")
+        for (key in listOf("Pin", "Delete", "Mute", "Archive")) compose.onNodeWithContentDescription(key).assertExists()
+        // The list's own More is still in the tree under the selection's header; the selection's is the last one.
+        compose.onAllNodesWithContentDescription("More").onLast().performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("262-selecting-more")
+        compose.onNodeWithText("Lock chat").assertExists()
+        compose.onNodeWithText("Contact info").assertExists()
+    }
+
+    @Test
     fun parleyAi() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }

@@ -70,11 +70,11 @@ try {
   await signUp(A, ADA);
   await A.waitForTimeout(1200);
 
-  // ----- Chats' shortcuts at 320 -----
-  const tile = '[data-shortcut="communities"] span.line-clamp-2';
+  // ----- Chats' rows at 320 -----
+  const tile = '[data-shortcut="communities"] span.truncate';
   await A.locator(tile).waitFor({ timeout: T });
   const commLines = await lines(A, tile);
-  log(commLines === 1, "Communities' shortcut keeps its name on one line at 320 wide (no word broken)", `${commLines} lines`);
+  log(commLines === 1, "Communities' row keeps its name on one line at 320 wide", `${commLines} lines`);
   await A.screenshot({ path: path.join(OUT, "1-chats-320.png") });
 
   // ----- A contact's buttons -----

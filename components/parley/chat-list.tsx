@@ -13,9 +13,9 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
+import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
-import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
+import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
 import type { strangerWarning } from "@/lib/scam";
 import type { copiedName } from "@/lib/identity-guard";
@@ -42,7 +42,7 @@ import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./pr
 import { usePinChat } from "./pin-limit";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -175,7 +175,7 @@ const loadFolders = () => import("./folders");
 const FolderSheet = lazyPart(() => loadFolders().then((m) => m.FolderSheet));
 const AddToFolderSheet = lazyPart(() => loadFolders().then((m) => m.AddToFolderSheet));
 const LabelChatSheet = lazyPart(() => import("./label-sheets").then((m) => m.LabelChatSheet));
-// The selection bar and its header actions load with the first selection (or once idle, below).
+// The selection's header actions load with the first selection (or once idle, below).
 const loadSelect = () => import("./chat-select");
 // The long-press preview, and broadcast lists for the few who keep any.
 const BroadcastSection = lazyPart(() => import("./broadcast-list").then((m) => m.BroadcastSection));
@@ -188,7 +188,6 @@ const loadPeek = () =>
     Peek = m.ChatPeek;
     return m;
   });
-const SelectBar = lazyPart(() => loadSelect().then((m) => m.SelectBar));
 const SelectHeaderActions = lazyPart(() => loadSelect().then((m) => m.SelectHeaderActions));
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
   return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
@@ -245,16 +244,6 @@ const NO_MESSAGES: Message[] = [];
 const SWIPE_W = 76;
 const START_ACTIONS = 2;
 const END_ACTIONS = 3;
-
-// How many of the six columns a shortcut tile takes, so rows are always full: three to a row (2), two to a row (3) or the
-// whole row (6). Five are three and then two.
-function tileSpan(count: number, index: number): 2 | 3 | 6 {
-  if (count === 1) return 6;
-  if (count === 2 || count === 4) return 3;
-  if (count % 3 === 2 && index >= count - 2) return 3;
-  if (count % 3 === 1 && index >= count - 4) return 3;
-  return 2;
-}
 
 // Drawn again only for its own reasons (the chats, the open one), not each time the frame around it is.
 export const ChatList = memo(function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
@@ -365,31 +354,23 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const picked = selecting ? selection.picked : NONE;
   const showLockedRow = lockedChats.length > 0 && state.settings.lockedChatsInList && view === "chats" && !searching;
   const showRequestsRow = requests.length > 0 && view === "chats" && !searching;
-  // The shortcuts over the list (rendered as tiles further down): what's waiting for you first, then the places to go.
-  // The shortcuts stay while a filter is picked, so the filter pressed doesn't slide away from under the pointer; a search
-  // folds them away, as it takes the list over.
-  // On a phone the search lifting takes them away in its own move (search-fold.tsx, data-search-aside): they stay in the
-  // page, hidden, until it is put down.
-  const shelfOpen = view === "chats" && (fold.on || !searching);
-  const shelfRef = useRef<HTMLDivElement>(null);
+  // The rows over the chats (drawn under the filters): Archived, Locked chats, Requests, then the places to go.
   const count = (n: number, loud = false) => (
     <span className={cn("grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums", loud ? "bg-(--badge) text-(--badge-text)" : "bg-foreground/[0.07] text-muted-foreground")}>
       {format.number(n)}
     </span>
   );
-  const shortcuts: { key: string; icon: Glyph | LucideIcon; label: string; short?: string; ariaLabel?: string; onClick: () => void; badge?: ReactNode; urgent?: boolean }[] = [
-    ...(showRequestsRow
-      ? [{ key: "requests", icon: RequestsGlyph, label: t("chats.requests.title"), short: t("meet.people.requests"), ariaLabel: t("chats.requests.row", { count: requests.length }), onClick: () => setListView("requests"), urgent: true, badge: <span data-requests-count className="contents">{count(requests.length, true)}</span> }]
-      : []),
-    ...(showLockedRow
-      ? [{ key: "locked", icon: Lock, label: t("chats.locked"), ariaLabel: lockedUnread ? t("chats.lockedNew") : t("chats.locked"), onClick: () => (lockedOpen ? setListView("locked") : openLocked.ask()), urgent: lockedUnread, badge: lockedUnread ? <span className="size-2.5 shrink-0 rounded-full bg-(--fresh)" aria-hidden /> : undefined }]
-      : []),
+  const shortcuts: { key: string; icon: Glyph | LucideIcon; label: string; ariaLabel?: string; onClick: () => void; badge?: ReactNode }[] = [
     ...(archivedCount > 0 ? [{ key: "archived", icon: Archive, label: t("chats.archived"), onClick: () => setListView("archived"), badge: archivedUnread > 0 ? count(archivedUnread, true) : count(archivedCount) }] : []),
-    // On a computer Communities and Channels are on the rail, so the list has no tile for them.
-    ...(desktop ? [] : [{ key: "communities", icon: CommunitiesGlyph, label: t("groups.community.title"), onClick: () => router.push("/communities") }]),
-    // On a computer Channels is in the rail, so the list doesn't repeat it.
-    ...(desktop ? [] : [{ key: "channels", icon: ChannelsGlyph, label: t("channels.navLabel"), onClick: () => router.push("/channels") }]),
+    ...(showLockedRow
+      ? [{ key: "locked", icon: Lock, label: t("chats.locked"), ariaLabel: lockedUnread ? t("chats.lockedNew") : t("chats.locked"), onClick: () => (lockedOpen ? setListView("locked") : openLocked.ask()), badge: lockedUnread ? <span className="size-2.5 shrink-0 rounded-full bg-(--fresh)" aria-hidden /> : undefined }]
+      : []),
+    ...(showRequestsRow
+      ? [{ key: "requests", icon: RequestsGlyph, label: t("chats.requests.title"), ariaLabel: t("chats.requests.row", { count: requests.length }), onClick: () => setListView("requests"), badge: <span data-requests-count className="contents">{count(requests.length, true)}</span> }]
+      : []),
     ...(importedCount > 0 ? [{ key: "imported", icon: FileUp, label: t("chats.imported"), onClick: () => router.push("/imports"), badge: count(importedCount) }] : []),
+    // On a phone Communities is reached from here; a computer has it on the rail. Channels are under Updates.
+    ...(desktop ? [] : [{ key: "communities", icon: CommunitiesGlyph, label: t("groups.community.title"), onClick: () => router.push("/communities") }]),
   ];
   const hasChats = state.chats.some((c) => !c.locked && !isRequest(c));
   // The filter tabs: the built-in filters, then the person's folders, each with how many of its chats are unread.
@@ -776,12 +757,33 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     <aside className={cn("relative flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
       <FoldTitle fold={fold}>
       {selecting ? (
+        // As WhatsApp's: back, how many are picked, and their actions across the top (chat-select.tsx).
         <header className={SUB_HEADER}>
-          <IconButton label={t("chats.select.cancel")} icon={X} tone="ghost" onClick={exitSelect} />
-          <h1 className={SUB_TITLE} aria-live="polite">
-            {t("chats.select.count", { count: pickedChats.length })}
+          <IconButton label={t("chats.select.cancel")} icon={BackChevron} mirror tone="ghost" onClick={exitSelect} />
+          <h1 data-select-count className={cn(SUB_TITLE, "ps-1 tabular-nums")} aria-live="polite">
+            {format.number(pickedChats.length)}
           </h1>
-          {desktop && <SelectHeaderActions chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}
+          <SelectHeaderActions
+            chats={pickedChats}
+            onExit={exitSelect}
+            onDelete={askDeleteSelected}
+            onPin={(list) => {
+              const unpin = list.every((c) => c.pinned);
+              for (const c of list) if (c.pinned === unpin) pinChat.toggle(c);
+              exitSelect();
+            }}
+            allPicked={chats.length > 0 && chats.every((c) => picked.has(c.id))}
+            onSelectAll={() => setSelection({ key: selectKey, picked: new Set(chats.map((c) => c.id)) })}
+            onFolder={(c) => {
+              setFolderFor(c.id);
+              exitSelect();
+            }}
+            onShortcut={(c) => {
+              toggleShortcut(c.id);
+              exitSelect();
+            }}
+            onConfirm={setConfirm}
+          />
         </header>
       ) : view === "chats" ? (
         <PageTitle
@@ -860,55 +862,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         data-page-scroll
         className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
       >
-        {/* Shortcuts: message requests, locked chats, imported chats, Communities, Channels (on a phone; a computer has them in
-            the rail) and Archived, as tiles two to a row under the search rather than a stack of rows, so however many there
-            are the chats still start near the top. The ones that need you come first. They fold away while a search is on
-            (a filter leaves them, so the filters don't move under the pointer), and a tile that comes or goes slides the
-            others into place. */}
-        <AnimatePresence initial={false}>
-          {shelfOpen && shortcuts.length > 0 && (
-            <Unfold key="shelf" className="overflow-clip [overflow-clip-margin:28px]" data-search-aside="" data-aside-away={fold.on ? "" : undefined}>
-              {/* Clipped while it folds open or shut, but not so tight that the tiles' shadows are cut flat under them. */}
-              {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
-                  to a row when there are two or four, and five as three and two. */}
-              <div ref={shelfRef} data-shortcuts className={cn("grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6", headDrop && "list-drop")}>
-                <FlipList box={shelfRef} order={shortcuts.map((s) => s.key).join(",")}>
-                  <AnimatePresence initial={false} mode="popLayout">
-                    {shortcuts.map((s, i) => (
-                      <motion.button
-                        key={s.key}
-                        data-flip={s.key}
-                        type="button"
-                        initial={{ opacity: 0, transform: "scale(0.92)" }}
-                        animate={{ opacity: 1, transform: "scale(1)" }}
-                        exit={{ opacity: 0, transform: "scale(0.92)" }}
-                        transition={spring}
-                        onClick={s.onClick}
-                        aria-label={s.ariaLabel}
-                        data-shortcut={s.key}
-                        className={cn(
-                          "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.96]",
-                          tileSpan(shortcuts.length, i) === 2
-                            ? "col-span-2 flex h-[76px] flex-col items-center justify-center gap-1.5 px-1.5 text-center"
-                            : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
-                        )}
-                      >
-                        {/* Every tile's icon sits on the same soft square; what needs you is told by its count, not a black chip. */}
-                        <span className="grid size-8 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.06] text-foreground/75">
-                          <s.icon size={18} strokeWidth={1.8} />
-                        </span>
-                        {/* A long name takes a second line rather than losing its end; a word is only broken where it could never fit. */}
-                        <span className={cn("min-w-0 font-medium tracking-[-0.01em] wrap-break-word hyphens-auto", tileSpan(shortcuts.length, i) === 2 ? "line-clamp-1 w-full text-[12.5px] leading-[1.2]" : "line-clamp-2 flex-1 text-[14px] leading-[1.2] max-[380px]:text-[13.5px] max-[340px]:text-[12.5px]")}>{tileSpan(shortcuts.length, i) === 2 ? (s.short ?? s.label) : s.label}</span>
-                        {tileSpan(shortcuts.length, i) === 2 ? s.badge && <span className="absolute end-2 top-2">{s.badge}</span> : s.badge}
-                      </motion.button>
-                    ))}
-                  </AnimatePresence>
-                </FlipList>
-              </div>
-            </Unfold>
-          )}
-        </AnimatePresence>
-
         {view === "chats" ? (
           <div className="group/chips relative">
           <div
@@ -1000,6 +953,30 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         ) : (
           <div className="h-3" />
         )}
+
+        {/* Archived, Locked chats and Requests as rows over the chats, as WhatsApp's Archived row is: the icon where a picture
+            would be, the name, and how many on the far side. Only under All, and folded away while a search is on. */}
+        <Folding show={view === "chats" && !searching && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
+          <div data-list-rows className={cn("-mt-1.5 pb-1", headDrop && "list-drop")}>
+            {shortcuts.map((s) => (
+              <button
+                key={s.key}
+                type="button"
+                onClick={s.onClick}
+                aria-label={s.ariaLabel}
+                data-shortcut={s.key}
+                className="focus-inset flex w-full items-center gap-3 px-4 py-2 text-start transition-colors duration-150 hover:bg-foreground/[0.05] active:bg-foreground/[0.1] md:gap-3.5 md:px-6"
+              >
+                <span className="flex w-[52px] shrink-0 justify-center text-foreground/70 md:w-[46px]">
+                  <s.icon size={22} strokeWidth={1.8} aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-[-0.01em]">{s.label}</span>
+                {s.badge}
+              </button>
+            ))}
+            <div aria-hidden className="ms-[80px] h-px bg-foreground/[0.07] md:ms-[84px]" />
+          </div>
+        </Folding>
 
         {/* The pinned people fold away as a search starts and back as it ends, rather than vanishing. */}
         <Folding show={shortcutChats.length > 0 && view === "chats" && !searching} id="shortcut-people">
@@ -1149,7 +1126,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         ) : (
           !searching &&
           chats.length === 0 &&
-          (hasChats || view === "requests" || (view === "chats" && activeFilter !== "all")) && (
+          // Under All with every chat archived, the Archived row over the list says where they are; nothing more is drawn.
+          (view === "chats" && activeFilter === "all" ? false : hasChats || view === "requests" || view === "chats") && (
             <Empty
               compact
               icon={view === "locked" ? Lock : view === "requests" ? MessageCircleQuestion : view === "archived" ? Archive : ListFilter}
@@ -1174,7 +1152,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       <AddToFolderSheet chatId={folderFor} onClose={() => setFolderFor(null)} />
       {pinChat.sheet}
       <LabelChatSheet chatId={labelFor} onClose={() => setLabelFor(null)} />
-      <AnimatePresence>{selecting && !desktop && <SelectBar key="select" chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}</AnimatePresence>
       <EditFavoritesSheet open={favoritesOpen} onClose={() => setFavoritesOpen(false)} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {decisions.sheets}
