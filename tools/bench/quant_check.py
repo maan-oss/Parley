@@ -133,6 +133,7 @@ print("data ready:", {"xlsum": N_SUM, "belebele": N_READ, "ifeval": len(ife), "f
 # ---------- server ----------
 PORT = int(os.environ.get("PORT", 8091))
 LOCKS = os.environ.get("FC_LOCKS", "/content/fc_locks"); os.makedirs(LOCKS, exist_ok=True)
+OVERFLOW = [0]
 def chat(text, max_tokens, system=None):
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": text}]
     body = {"messages": msgs, "max_tokens": max_tokens, "temperature": 0,
@@ -144,6 +145,12 @@ def chat(text, max_tokens, system=None):
             with urllib.request.urlopen(req, timeout=600) as r:
                 out = json.loads(r.read())["choices"][0]["message"]["content"] or ""
                 return re.sub(r"<think>.*?</think>", "", out, flags=re.S).strip()
+        except urllib.error.HTTPError as e:
+            # 400 means the prompt does not fit this file's per-slot context (its tokenizer splits the script into many
+            # tokens): count it as a wrong answer and say how many there were.
+            if e.code == 400: OVERFLOW[0] += 1; return ""
+            if attempt == 2: raise
+            time.sleep(2)
         except Exception:
             if attempt == 2: raise
             time.sleep(2)
@@ -189,8 +196,9 @@ for label, (repo, tag) in order:
     if not got: results[label] = {"error": f"no {tag} file in {repo}"}; print(label, "no file"); continue
     repo, name = got
     f = hf_hub_download(repo, name)
-    res = {"repo": f"{repo}/{name}", "file_mb": round(os.path.getsize(f) / 1e6)}
-    srv = subprocess.Popen(f"exec {SRC}/build/bin/llama-server -m {f} -ngl 99 -c 32768 --parallel 8 --jinja --port {PORT} --no-webui",
+    res = {k: v for k, v in results.get(label, {}).items() if k != "error"}
+    res.update({"repo": f"{repo}/{name}", "file_mb": round(os.path.getsize(f) / 1e6), "ctx_per_slot": int(os.environ.get("CTX", 32768)) // 8})
+    srv = subprocess.Popen(f"exec {SRC}/build/bin/llama-server -m {f} -ngl 99 -c {os.environ.get('CTX', 32768)} --parallel 8 --jinja --port {PORT} --no-webui",
                            shell=True, stdout=open(f"{OUT}/server.log", "w"), stderr=subprocess.STDOUT)
     try:
         for _ in range(300):
@@ -203,7 +211,12 @@ for label, (repo, tag) in order:
         jobs = [(f"xlsum_{l}", lambda l=l: xlsum(l)) for l in LANGS] + [(f"belebele_{l}", lambda l=l: belebele(l)) for l in LANGS] \
              + [("ifeval", ifeval)] + [(f"tr_{a}_{b}", lambda a=a, b=b: translate(a, b)) for a, b in TR_DIRS] + [("bfcl_simple", bfcl)]
         for k, fn in jobs:
-            res[k] = fn(); print(label, k, "=", res[k], f"({time.time() - t0:.0f}s)", flush=True)
+            if k in res: continue
+            OVERFLOW[0] = 0
+            try: res[k] = fn()
+            except Exception as e: res[f"{k}_error"] = repr(e)[-300:]; print(label, k, "ERROR", res[f"{k}_error"], flush=True); continue
+            if OVERFLOW[0]: res[f"{k}_overflow"] = OVERFLOW[0]
+            print(label, k, "=", res[k], f"overflow {OVERFLOW[0]}" if OVERFLOW[0] else "", f"({time.time() - t0:.0f}s)", flush=True)
             results[label] = res; json.dump(results, open(path, "w"), indent=1, ensure_ascii=False)
     except Exception as e:
         res["error"] = repr(e)[-500:]; print(label, "ERROR", res["error"], flush=True)

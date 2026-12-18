@@ -1,0 +1,11 @@
+{
+ "core": "Qwen/Qwen3.5-0.8B", "core_gguf": "unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf", "pack_scale": 1,
+ "packs": {"hindi": {"file": "parley-pack-hindi.gguf", "bytes": 25572736, "sha256": "8445c3e0c23ee3845e6231022f37cef2a2628339e8db868fbc58fd6e080009f3"},
+           "gujarati": {"file": "parley-pack-gujarati.gguf", "bytes": 25572736, "sha256": "e0231f63d8e2a8d4c8f6d162e795e776aef9fec4edbd9d9e711113027e78d326"}},
+ "scores": {
+  "core alone": {"xlsum_hindi": 17.06, "tr_english_hindi": 18.81, "tr_hindi_english": 47.59, "belebele_hindi": 40.67, "xlsum_gujarati": 10.49, "tr_english_gujarati": 3.42, "tr_gujarati_english": 38.36, "belebele_gujarati": 35.22},
+  "core + Hindi pack": {"xlsum_hindi": 22.99, "tr_english_hindi": 11.27, "tr_hindi_english": 0.57, "belebele_hindi": 37.11},
+  "core + Gujarati pack": {"xlsum_gujarati": 13.69, "tr_english_gujarati": 1.57, "tr_gujarati_english": 1.14, "belebele_gujarati": 31.78}},
+ "checks": {"hindi pack beats the core on XL-Sum by 3% or more": true, "hindi pack costs no more than 1 point on Belebele": false,
+            "gujarati pack beats the core on XL-Sum by 3% or more": true, "gujarati pack costs no more than 1 point on Belebele": false}
+}

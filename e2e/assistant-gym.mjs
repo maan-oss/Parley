@@ -117,6 +117,15 @@ for (const locale of LOCALES) {
   check(picked / SEEDS >= 0.97, `[${locale}] router switches on the right packs in ${picked}/${SEEDS} chats`);
 }
 check(route(makeCase(1, "gu").lines, [fake("recap", "skill")]).length === 1, "router uses only what is installed (no Gujarati pack, no Gujarati route)");
+// An answer that should come out in another language keeps the language pack off: a Hindi question asking for English, or a
+// translation, gets the core alone; a plain Hindi question still gets the Hindi pack.
+const hiLines = makeCase(1, "hi").lines;
+const ids = (ask) => route(hiLines, INSTALLED, ask).map((r) => r.id).join();
+check(!ids("इसका अंग्रेज़ी में अनुवाद करो: कल मिलते हैं").includes("hi"), "a Hindi ask to translate into English keeps the Hindi pack off");
+check(!ids("isko english mein likho").includes("hi"), "a Hinglish ask for English keeps the Hindi pack off");
+check(!ids("ગુજરાતીમાં લખો").includes("hi") && !ids("write this in Gujarati").includes("hi"), "an ask for Gujarati keeps the Hindi pack off");
+check(ids("कल की मीटिंग के लिए एक छोटा संदेश लिखो").includes("hi"), "a plain Hindi ask keeps the Hindi pack on");
+check(ids("हिंदी में जवाब दो").includes("hi"), "an ask for Hindi itself keeps the Hindi pack on");
 
 if (failed) {
   console.log(`\n${failed} check(s) failed`);

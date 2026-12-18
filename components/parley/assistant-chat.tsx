@@ -77,7 +77,7 @@ export function AssistantThread({ className }: { className?: string }) {
     conversation.add(reply);
     setBusy(reply.id);
     const ctrl = startWriting();
-    const packs = route(routeLines(history), installedPacks());
+    const packs = route(routeLines(history), installedPacks(), history.filter((t) => t.role === "user").at(-1)?.text ?? "");
     const prompt = chatPrompt(history, {
       me: state.me.name.split(" ")[0] || state.me.name,
       language: languageInfo(lang).name,

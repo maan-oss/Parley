@@ -39,10 +39,12 @@ const WASM_MODELS: Record<ModelId, ModelInfo> = {
 
 // With the native engine the model file is mapped from storage, not copied into memory, so the sharp choice can be Gemma 4 E2B
 // (Apache 2.0), which beat Qwen3.5 2B on reading, translation, instructions and function calls in Parley's core test while
-// keeping only a few hundred MB of the phone's own memory.
+// keeping only a few hundred MB of the phone's own memory. The file is Google's quantization-aware 4-bit build: in
+// tools/bench/RESULTS.md it was within a point of the plain Q4_K_M file on every test and 1 to 3 points better on Hindi and
+// Gujarati reading and summaries, at 490 MB less.
 const NATIVE_MODELS: Record<ModelId, ModelInfo> = {
   light: WASM_MODELS.light,
-  sharp: { id: "sharp", name: "Gemma 4 E2B", file: "gemma-4-E2B-it-Q4_K_M.gguf", repo: "unsloth/gemma-4-E2B-it-GGUF", bytes: 3_110_000_000, minMemory: 4, sha256: "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8" },
+  sharp: { id: "sharp", name: "Gemma 4 E2B", file: "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf", repo: "unsloth/gemma-4-e2b-it-qat-GGUF", bytes: 2_620_370_976, minMemory: 4, sha256: "e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889" },
 };
 
 // The models this phone runs: the web set until the native engine answers, then its own. A live binding, so readers see the switch.

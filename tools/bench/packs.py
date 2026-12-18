@@ -16,9 +16,10 @@ CORE_GGUF = {"Qwen/Qwen3.5-0.8B": ("unsloth/Qwen3.5-0.8B-GGUF", "Qwen3.5-0.8B-Q4
 LLAMA = os.environ.get("LLAMA", "/content/run3/llama-cuda")
 OUT = "packs"; os.makedirs(OUT, exist_ok=True)
 N_TRAIN, N_SUM, N_READ, N_TR = 6000, 300, 900, 200
-PORT = 8093
+PORT = int(os.environ.get("PORT", 8093))
+SCALE = float(os.environ.get("PACK_SCALE", 1))  # how strongly the pack is applied, as the catalogue's scale field sets it on the phone
 random.seed(0); torch.manual_seed(0)
-torch.cuda.set_per_process_memory_fraction(0.45)  # leave room for the phone-file test's llama servers on the same GPU
+if torch.cuda.is_available(): torch.cuda.set_per_process_memory_fraction(0.45)  # leave room for the phone-file test's llama servers on the same GPU
 dev = "cuda"
 
 def sh(cmd):
@@ -28,9 +29,7 @@ def sh(cmd):
 
 from datasets import load_dataset
 from huggingface_hub import hf_hub_download, snapshot_download
-from transformers import AutoTokenizer, AutoModelForCausalLM
-from peft import LoraConfig, get_peft_model
-from safetensors.torch import load_file
+from safetensors.torch import load_file  # transformers and peft are imported only when a pack has to be trained
 
 LANGS = {"english": "eng_Latn", "hindi": "hin_Deva", "gujarati": "guj_Gujr"}
 SUM_ASK = "Summarise this in one or two sentences, in the language it is written in.\n\n"
@@ -46,11 +45,10 @@ def chat_rows(lang, n):
     rows += [[{"role": "user", "content": SUM_ASK + r["text"][:3000]}, {"role": "assistant", "content": r["summary"]}] for r in sums]
     random.shuffle(rows)
     return rows[:n]
-train_rows = {k: chat_rows(k, N_TRAIN) for k in ["hindi", "gujarati"]}
-print("training rows:", {k: len(v) for k, v in train_rows.items()}, flush=True)
+PACK_LANGS = ["hindi", "gujarati"]
 
 # ---------- 2. train ----------
-tok = AutoTokenizer.from_pretrained(CORE)
+tok = None
 def encode(msgs, max_len=1024):
     text = tok.apply_chat_template(msgs, tokenize=False, enable_thinking=False)
     prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True, enable_thinking=False)
@@ -60,6 +58,10 @@ def encode(msgs, max_len=1024):
     return p + a, [-100] * len(p) + a
 
 def train_pack(rows, out, rank=16, lr=2e-4, bs=8, micro=2):
+    global tok
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    from peft import LoraConfig, get_peft_model
+    tok = AutoTokenizer.from_pretrained(CORE)
     base = AutoModelForCausalLM.from_pretrained(CORE, dtype=torch.bfloat16).to(dev)
     base.gradient_checkpointing_enable(); base.enable_input_require_grads(); base.config.use_cache = False
     cfg = LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.05, task_type="CAUSAL_LM",
@@ -86,19 +88,21 @@ def train_pack(rows, out, rank=16, lr=2e-4, bs=8, micro=2):
 def pack_ok(path):  # one NaN weight would wreck every answer
     try: return all(torch.isfinite(t).all().item() for t in load_file(f"{path}/adapter_model.safetensors").values())
     except FileNotFoundError: return False
-for k in train_rows:
+for k in PACK_LANGS:
     d = f"{OUT}/pack-{k}"
-    if not pack_ok(d): train_pack(train_rows[k], d)
+    if not pack_ok(d):
+        rows = chat_rows(k, N_TRAIN); print(k, "training rows:", len(rows), flush=True)
+        train_pack(rows, d)
     assert pack_ok(d), f"{d} has broken weights"
     print(d, "weights checked", flush=True)
 torch.cuda.empty_cache()
 
 # ---------- 3. packs as GGUF LoRA, as the app downloads them ----------
-sh(f"pip -q install -r {LLAMA}/requirements/requirements-convert_lora_to_gguf.txt 2>/dev/null || pip -q install gguf")
 packs_out = {}
-for k in train_rows:
+for k in PACK_LANGS:
     f = f"{OUT}/parley-pack-{k}.gguf"
-    if not os.path.exists(f):
+    if not os.path.exists(f):  # the converter's requirements swap torch for a CPU build, so this runs after training
+        sh(f"pip -q install -r {LLAMA}/requirements/requirements-convert_lora_to_gguf.txt 2>/dev/null || pip -q install gguf")
         sh(f"python {LLAMA}/convert_lora_to_gguf.py {OUT}/pack-{k} --base {snapshot_download(CORE)} --outfile {f}")
     data = open(f, "rb").read()
     packs_out[k] = {"file": os.path.basename(f), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
@@ -148,7 +152,7 @@ def translate(src, tgt):
 core_file = hf_hub_download(*CORE_GGUF)
 def serve(lora=None):
     cmd = f"exec {LLAMA}/build/bin/llama-server -m {core_file} -ngl 99 -c 32768 --parallel 8 --jinja --port {PORT} --no-webui"
-    if lora: cmd += f" --lora {lora}"
+    if lora: cmd += f" --lora-scaled {lora}:{SCALE}"
     srv = subprocess.Popen(cmd, shell=True, stdout=open(f"{OUT}/server.log", "w"), stderr=subprocess.STDOUT)
     for _ in range(300):
         try:
@@ -159,10 +163,12 @@ def serve(lora=None):
     raise RuntimeError("server did not start")
 
 path = f"{OUT}/results.json"
-results = json.load(open(path)) if os.path.exists(path) else {}
+saved = json.load(open(path)) if os.path.exists(path) else {}
+results, old = saved.get("scores", saved), saved.get("checks", {})  # a finished run saves its scores under "scores"
+AT = "" if SCALE == 1 else f" at {SCALE:g}"
 for setup, lang, lora in [("core alone", "hindi", None), ("core alone", "gujarati", None),
-                          ("core + Hindi pack", "hindi", f"{OUT}/parley-pack-hindi.gguf"),
-                          ("core + Gujarati pack", "gujarati", f"{OUT}/parley-pack-gujarati.gguf")]:
+                          ("core + Hindi pack" + AT, "hindi", f"{OUT}/parley-pack-hindi.gguf"),
+                          ("core + Gujarati pack" + AT, "gujarati", f"{OUT}/parley-pack-gujarati.gguf")]:
     res = results.setdefault(setup, {})
     if f"belebele_{lang}" in res: continue
     srv = serve(lora)
@@ -178,9 +184,12 @@ for setup, lang, lora in [("core alone", "hindi", None), ("core alone", "gujarat
 
 core = results["core alone"]
 checks = {}
-for lang, setup in [("hindi", "core + Hindi pack"), ("gujarati", "core + Gujarati pack")]:
+for lang, setup in [("hindi", "core + Hindi pack" + AT), ("gujarati", "core + Gujarati pack" + AT)]:
     p = results[setup]
     checks[f"{lang} pack beats the core on XL-Sum by 3% or more"] = p[f"xlsum_{lang}"] >= core[f"xlsum_{lang}"] * 1.03
     checks[f"{lang} pack costs no more than 1 point on Belebele"] = p[f"belebele_{lang}"] >= core[f"belebele_{lang}"] - 1
-json.dump({"core": CORE, "core_gguf": "/".join(CORE_GGUF), "scores": results, "packs": packs_out, "checks": checks}, open(path, "w"), indent=1)
+    for d in [f"tr_english_{lang}", f"tr_{lang}_english"]:  # a pack must not break translation, which also runs with it on
+        checks[f"{lang} pack costs no more than 2 points on {d}"] = p[d] >= core[d] - 2
+checks = {k + AT: v for k, v in checks.items()}
+json.dump({"core": CORE, "core_gguf": "/".join(CORE_GGUF), "scores": results, "packs": packs_out, "checks": {**old, **checks}}, open(path, "w"), indent=1)
 print(json.dumps(checks, indent=1)); print(json.dumps(results, indent=1)); print("saved", path)

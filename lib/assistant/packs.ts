@@ -80,13 +80,32 @@ export function chatScript(lines: Pick<ChatLine, "text">[]): Script {
 
 export type Route = { id: string; scale: number }[];
 
-// The packs switched on for one recap: the language pack for the script the chat is in, and the recap skill pack, from the
-// packs this phone keeps for this core. One language at most: two at once pull against each other.
-export function route(lines: Pick<ChatLine, "text">[], installed: Pack[]): Route {
+// The language each script's pack writes in, and the words people use to ask for a reply in a language or for a translation.
+const SCRIPT_LANGUAGE: Partial<Record<Script, string>> = { devanagari: "hindi", hinglish: "hindi", gujarati: "gujarati" };
+const LANGUAGE_WORDS: [string, RegExp][] = [
+  ["english", /\b(english|angrezi|angreji|inglish)\b|अंग्रेज़ी|अंग्रेजी|इंग्लिश|અંગ્રેજી|ઇંગ્લિશ/i],
+  ["hindi", /\bhindi\b|हिंदी|हिन्दी|હિન્દી|હિંદી/i],
+  ["gujarati", /\bgujarati\b|गुजराती|ગુજરાતી/i],
+];
+const TRANSLATE = /\b(translate|translation|translator|anuvad|anuvaad|tarjuma)\b|अनुवाद|तर्जुमा|ભાષાંતર|અનુવાદ|તરજુમો/i;
+
+// Whether an ask wants its answer in a language other than the pack's: a translation, or a language named that isn't the
+// pack's. A language pack pulls every answer into its own language, so it stays off for these: in the phone-file test
+// (tools/bench/RESULTS.md) the Hindi pack took Hindi to English translation from 47.6 to 0.6 chrF++.
+export function wantsOtherLanguage(ask: string, packLanguage: string): boolean {
+  if (TRANSLATE.test(ask)) return true;
+  return LANGUAGE_WORDS.some(([name, words]) => name !== packLanguage && words.test(ask));
+}
+
+// The packs switched on for one recap or one answer: the language pack for the script the chat is in, and the recap skill
+// pack, from the packs this phone keeps for this core. One language at most: two at once pull against each other. For an
+// answer in the assistant chat, ask is the newest question: the language pack stays off when it wants another language.
+export function route(lines: Pick<ChatLine, "text">[], installed: Pack[], ask?: string): Route {
   const out: Route = [];
   const script = chatScript(lines);
   const language = installed.find((p) => p.kind === "language" && p.covers === script);
-  if (language) out.push({ id: language.id, scale: language.scale });
+  const offForAsk = language && ask !== undefined && wantsOtherLanguage(ask, SCRIPT_LANGUAGE[script] ?? "");
+  if (language && !offForAsk) out.push({ id: language.id, scale: language.scale });
   const skill = installed.find((p) => p.kind === "skill");
   if (skill) out.push({ id: skill.id, scale: skill.scale });
   return out;
