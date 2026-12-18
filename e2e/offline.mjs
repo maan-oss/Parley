@@ -336,11 +336,16 @@ try {
     await row(A, BEN.name).waitFor({ timeout: T });
     await ctxA.setOffline(false);
     await A.goto(`${BASE}/settings/privacy`);
+    // On a computer, a page opened again soon after Parley was unlocked here doesn't ask again (lib/app-lock.ts seenWithin).
     const unlock = A.getByRole("dialog", { name: "Parley is locked", exact: true });
-    await unlock.getByLabel("Enter your PIN", { exact: true }).fill("1234");
-    await unlock.getByRole("button", { name: "Unlock", exact: true }).click();
-    await unlock.waitFor({ state: "detached", timeout: T });
-    await A.getByRole("switch", { name: "App lock", exact: true }).click();
+    const lockSwitch = A.getByRole("switch", { name: "App lock", exact: true });
+    await unlock.or(lockSwitch).first().waitFor({ timeout: T });
+    if (await unlock.isVisible().catch(() => false)) {
+      await unlock.getByLabel("Enter your PIN", { exact: true }).fill("1234");
+      await unlock.getByRole("button", { name: "Unlock", exact: true }).click();
+      await unlock.waitFor({ state: "detached", timeout: T });
+    }
+    await lockSwitch.click();
     const off = A.getByRole("dialog", { name: "Turn off app lock", exact: true });
     await off.getByLabel("Enter your PIN", { exact: true }).fill("1234");
     await off.getByRole("button", { name: "Turn off app lock", exact: true }).click();

@@ -33,7 +33,7 @@ const move = (m: Move) => `translate(${m.tx.toFixed(2)}px,${m.ty.toFixed(2)}px) 
 const origin = (p: [number, number] | undefined) => (p ? `${p[0]}px ${p[1]}px` : "50% 50%");
 const reduceMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-function Stage({ mood, size, plate, on }: { mood: Mood; size: number; plate: boolean; on: boolean }) {
+function Stage({ mood, size, plate, on, still: held = false }: { mood: Mood; size: number; plate: boolean; on: boolean; still?: boolean }) {
   const rig = RIGS[mood];
   const uid = useId().replace(/:/g, "");
   const root = useRef<HTMLDivElement>(null);
@@ -72,7 +72,7 @@ function Stage({ mood, size, plate, on }: { mood: Mood; size: number; plate: boo
         dot.style.transform = `translateY(${d.dy.toFixed(2)}px) scale(${d.s.toFixed(3)})`;
       });
     };
-    if (reduceMotion()) {
+    if (held || reduceMotion()) {
       draw(0);
       return;
     }
@@ -101,7 +101,7 @@ function Stage({ mood, size, plate, on }: { mood: Mood; size: number; plate: boo
       watch?.disconnect();
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [mood, rig]);
+  }, [mood, rig, held]);
 
   // The painting's pixels, scaled into the face's square: its head and scarf on a plate, otherwise the whole bird centred.
   const [x0, y0, x1] = rig.plate;
@@ -191,7 +191,8 @@ function Stage({ mood, size, plate, on }: { mood: Mood; size: number; plate: boo
   );
 }
 
-export function AssistantFace({ size, mood = "idle", plate = true, className, label }: { size: number; mood?: FaceMood; plate?: boolean; className?: string; label?: string }) {
+// `still`: drawn at rest, without moving (a face repeated down a list, beside answers already given).
+export function AssistantFace({ size, mood = "idle", plate = true, still = false, className, label }: { size: number; mood?: FaceMood; plate?: boolean; still?: boolean; className?: string; label?: string }) {
   // The mood shown and, for a moment after a change, the one fading out under it.
   const [shown, setShown] = useState<{ now: Mood; was: Mood | null }>({ now: mood, was: null });
   if (shown.now !== mood) setShown({ now: mood, was: shown.now });
@@ -204,8 +205,8 @@ export function AssistantFace({ size, mood = "idle", plate = true, className, la
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true as const };
   const stages = (
     <span data-assistant-face={mood} className="relative block overflow-visible" style={{ width: size, height: size }}>
-      {shown.was && <Stage key={shown.was} mood={shown.was} size={size} plate={plate} on={false} />}
-      <Stage key={shown.now} mood={shown.now} size={size} plate={plate} on />
+      {shown.was && <Stage key={shown.was} mood={shown.was} size={size} plate={plate} on={false} still={still} />}
+      <Stage key={shown.now} mood={shown.now} size={size} plate={plate} on still={still} />
     </span>
   );
   if (!plate) return <span {...a11y} className={cn("inline-grid shrink-0", className)}>{stages}</span>;
