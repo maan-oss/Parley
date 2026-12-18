@@ -1,95 +1,221 @@
 "use client";
 
-import { useId, type CSSProperties } from "react";
+/* eslint-disable @next/next/no-img-element -- the painted layers are stacked pixel for pixel and already small webp files */
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { DOTS, DOT_FILL, DOT_LINE, LASH, RIGS, motion, type Mood, type Move } from "@/lib/assistant-motion";
 
-// Parley AI's face: the hand-drawn chat bubble from Parley's empty screens, come alive. Ink lines on paper with a curl of hair,
-// two eyes that blink now and then, and a little colour in its cheeks. Thinking, its face turns into the three dots of someone
-// typing; pleased (a recap written), its eyes smile. The lines carry a hand-drawn wobble baked into their shapes
-// (scripts/assistant-face.py), so the app's copy (AssistantFace.kt) draws exactly the same picture.
+// Parley AI is a little messenger bird: blue feathers, a cream scarf and a satchel of sealed letters, painted in a storybook
+// style. Each of its three moods (idle; thinking, a wing at its chin; happy, holding up a letter when a recap is written) is a
+// painting cut into layers that move on their own (public/assistant/, lib/assistant-motion.ts): it breathes, blinks, tilts its
+// head, its scarf flutters and its crest bobs; it taps its chin while thinking, with thought dots rising; it hops and waves its
+// letter when pleased. A change of mood dissolves from one painting to the next. Still for anyone who asks for less motion.
+// The app's copy (AssistantFace.kt) uses the same paintings and the same motion.
 //
-// As a picture beside a name (the chat list, a chat's header) it sits on a round paper plate, light in the dark theme too, as
-// the empty screens' drawings do; larger, in a chat's empty state, it stands on its own.
+// Beside a name (the chat list, a chat's header) it is its head and scarf on a round paper plate, light in the dark theme too,
+// as the empty screens' drawings are. Larger, in a chat's empty state, the whole bird stands on its own.
 
-export type FaceMood = "idle" | "thinking" | "happy";
+export type FaceMood = Mood;
 
-const P = {
-  "bubble": "M49.27 17.17Q50.01 17.13 50.75 17.1Q51.49 17.06 52.22 17.05Q52.96 17.03 53.68 17.04Q54.4 17.04 55.1 17.07Q55.81 17.1 56.51 17.15Q57.21 17.2 57.89 17.27Q58.58 17.34 59.25 17.43Q59.92 17.52 60.58 17.63Q61.24 17.73 61.89 17.86Q62.53 17.99 63.17 18.14Q63.8 18.29 64.42 18.46Q65.04 18.62 65.65 18.81Q66.25 18.99 66.84 19.2Q67.44 19.4 68.01 19.62Q68.59 19.84 69.16 20.08Q69.72 20.32 70.27 20.58Q70.81 20.84 71.35 21.11Q71.88 21.38 72.4 21.67Q72.92 21.97 73.42 22.27Q73.92 22.58 74.4 22.9Q74.89 23.23 75.35 23.57Q75.82 23.9 76.27 24.26Q76.72 24.61 77.16 24.98Q77.59 25.36 78.01 25.74Q78.42 26.13 78.82 26.53Q79.21 26.93 79.59 27.34Q79.97 27.75 80.33 28.18Q80.69 28.61 81.02 29.05Q81.36 29.49 81.68 29.95Q82 30.41 82.3 30.87Q82.59 31.34 82.87 31.82Q83.15 32.3 83.4 32.79Q83.65 33.29 83.89 33.79Q84.12 34.29 84.33 34.81Q84.54 35.32 84.73 35.85Q84.91 36.37 85.08 36.91Q85.24 37.45 85.38 37.99Q85.52 38.53 85.63 39.09Q85.75 39.64 85.84 40.2Q85.93 40.77 86 41.34Q86.06 41.91 86.1 42.48Q86.15 43.06 86.16 43.65Q86.18 44.23 86.16 44.82Q86.15 45.41 86.12 46.01Q86.08 46.62 86.02 47.21Q85.95 47.8 85.87 48.39Q85.78 48.97 85.67 49.54Q85.56 50.12 85.42 50.68Q85.29 51.25 85.13 51.8Q84.97 52.35 84.79 52.89Q84.6 53.43 84.4 53.96Q84.2 54.49 83.97 55.01Q83.74 55.52 83.5 56.03Q83.25 56.53 82.98 57.03Q82.71 57.52 82.42 58Q82.14 58.47 81.83 58.94Q81.52 59.41 81.19 59.86Q80.86 60.31 80.51 60.75Q80.17 61.18 79.8 61.61Q79.44 62.03 79.05 62.44Q78.67 62.85 78.27 63.24Q77.87 63.64 77.45 64.02Q77.03 64.4 76.6 64.76Q76.16 65.13 75.71 65.48Q75.26 65.82 74.8 66.16Q74.33 66.49 73.85 66.81Q73.37 67.13 72.87 67.43Q72.37 67.74 71.86 68.03Q71.35 68.31 70.82 68.58Q70.3 68.86 69.76 69.11Q69.22 69.37 68.66 69.61Q68.11 69.85 67.54 70.07Q66.97 70.29 66.39 70.5Q65.81 70.7 65.21 70.89Q64.62 71.08 64.01 71.26Q63.41 71.43 62.79 71.58Q62.17 71.74 61.54 71.88Q60.9 72.01 60.26 72.13Q59.62 72.25 58.96 72.35Q58.3 72.46 57.64 72.54Q56.97 72.62 56.29 72.69Q55.61 72.75 54.92 72.8Q54.23 72.84 53.53 72.87Q52.83 72.9 52.12 72.9Q51.41 72.91 50.75 72.9Q50.09 72.88 49.43 72.86Q48.78 72.83 48.14 72.79Q47.49 72.75 46.85 72.69Q46.21 72.64 45.58 72.57Q44.96 72.49 44.33 72.41Q43.71 72.32 43.1 72.22Q42.48 72.12 41.88 72Q41.27 71.88 40.68 71.74Q40.08 71.6 39.49 71.44Q38.9 71.29 38.32 71.11Q37.74 70.94 37.17 70.74Q36.6 70.55 35.99 70.32Q35.38 70.1 34.84 70.47Q34.29 70.84 33.79 71.19Q33.3 71.55 32.8 71.9Q32.3 72.25 31.8 72.61Q31.31 72.96 30.81 73.31Q30.31 73.67 29.81 74.02Q29.32 74.37 28.82 74.73Q28.32 75.08 27.82 75.43Q27.33 75.79 26.83 76.14Q26.33 76.49 25.83 76.85Q25.33 77.2 24.84 77.55Q24.34 77.91 23.84 78.26Q23.34 78.61 22.84 78.96Q22.34 79.31 21.81 79.68Q21.28 80.05 20.35 80.11Q19.42 80.17 19.26 79.31Q19.09 78.46 19.35 77.82Q19.61 77.18 19.87 76.58Q20.12 75.98 20.37 75.38Q20.62 74.78 20.87 74.18Q21.12 73.58 21.37 72.99Q21.63 72.39 21.88 71.79Q22.14 71.19 22.39 70.6Q22.65 70 22.9 69.4Q23.16 68.8 23.42 68.21Q23.67 67.61 23.92 67.16Q24.16 66.71 23.72 66.38Q23.28 66.05 22.79 65.6Q22.3 65.14 21.83 64.67Q21.37 64.2 20.93 63.72Q20.5 63.23 20.09 62.74Q19.69 62.25 19.31 61.74Q18.93 61.24 18.58 60.72Q18.23 60.21 17.91 59.68Q17.58 59.16 17.29 58.62Q17 58.09 16.73 57.54Q16.47 57 16.23 56.44Q15.99 55.89 15.78 55.32Q15.58 54.76 15.4 54.19Q15.22 53.62 15.06 53.04Q14.91 52.46 14.79 51.87Q14.67 51.28 14.57 50.69Q14.47 50.09 14.41 49.49Q14.34 48.89 14.3 48.28Q14.26 47.67 14.24 47.06Q14.23 46.44 14.25 45.82Q14.26 45.2 14.3 44.6Q14.34 44 14.41 43.42Q14.47 42.83 14.56 42.25Q14.65 41.68 14.77 41.12Q14.88 40.55 15.02 40Q15.16 39.45 15.32 38.91Q15.49 38.37 15.67 37.84Q15.86 37.31 16.06 36.79Q16.27 36.27 16.5 35.77Q16.73 35.27 16.98 34.77Q17.23 34.28 17.5 33.8Q17.77 33.32 18.06 32.85Q18.35 32.38 18.66 31.93Q18.97 31.47 19.3 31.03Q19.64 30.59 19.99 30.15Q20.34 29.72 20.7 29.31Q21.07 28.89 21.46 28.48Q21.85 28.08 22.26 27.68Q22.66 27.29 23.09 26.91Q23.51 26.53 23.95 26.16Q24.39 25.8 24.85 25.44Q25.31 25.09 25.79 24.75Q26.26 24.41 26.76 24.08Q27.25 23.76 27.76 23.44Q28.27 23.13 28.79 22.83Q29.32 22.53 29.86 22.25Q30.4 21.96 30.96 21.69Q31.52 21.42 32.09 21.16Q32.66 20.91 33.25 20.67Q33.83 20.42 34.44 20.2Q35.04 19.97 35.65 19.76Q36.27 19.55 36.9 19.35Q37.53 19.16 38.17 18.98Q38.82 18.8 39.47 18.64Q40.13 18.47 40.8 18.32Q41.47 18.18 42.15 18.05Q42.83 17.92 43.53 17.8Q44.22 17.69 44.93 17.59Q45.63 17.49 46.35 17.42Q47.07 17.34 47.8 17.27Q48.53 17.21 49.27 17.17Z",
-  "curl": "M48.45 17.03Q48.25 15.93 48.21 15.4Q48.17 14.87 48.18 14.37Q48.2 13.87 48.25 13.41Q48.31 12.95 48.4 12.52Q48.49 12.1 48.62 11.7Q48.74 11.31 48.9 10.95Q49.06 10.6 49.26 10.28Q49.45 9.96 49.69 9.68Q49.92 9.4 50.19 9.16Q50.45 8.92 50.75 8.73Q51.05 8.54 51.38 8.39Q51.71 8.24 52.06 8.13Q52.42 8.01 52.8 7.95Q53.18 7.88 53.59 7.86Q54.01 7.83 54.52 7.9Q55.03 7.98 55.47 8.14Q55.91 8.31 56.26 8.57Q56.61 8.82 56.86 9.14Q57.11 9.46 57.24 9.82Q57.38 10.18 57.41 10.54Q57.44 10.91 57.38 11.26Q57.32 11.6 57.18 11.93Q57.05 12.26 56.85 12.57Q56.65 12.87 56.38 13.17Q56.11 13.46 55.65 13.73Q55.2 14 54.73 14.07Q54.26 14.13 53.82 13.99Q53.39 13.85 53.11 13.53L52.83 13.21",
-  "smile": "M42.35 57.26Q43.04 57.75 43.39 57.97Q43.74 58.19 44.08 58.43Q44.42 58.66 44.76 58.89Q45.1 59.13 45.47 59.33Q45.83 59.53 46.22 59.65Q46.61 59.77 47.02 59.81Q47.43 59.85 47.83 59.87Q48.23 59.88 48.63 59.91Q49.02 59.95 49.41 60.02Q49.8 60.1 50.2 60.17Q50.6 60.25 51.01 60.26Q51.41 60.28 51.81 60.2Q52.21 60.13 52.59 59.99Q52.97 59.85 53.35 59.69Q53.72 59.54 54.1 59.41Q54.48 59.28 54.87 59.17Q55.26 59.06 55.65 58.92Q56.04 58.77 56.4 58.56Q56.75 58.34 57.07 58.06L57.38 57.78",
-  "happyL": "M35.74 47.67Q36.08 46.74 36.29 46.33Q36.5 45.91 36.84 45.65Q37.17 45.38 37.51 45.18Q37.84 44.97 38.11 44.7Q38.38 44.43 38.7 44.21Q39.01 44 39.38 44.02Q39.75 44.04 40.09 44.14Q40.43 44.23 40.78 44.24Q41.12 44.25 41.48 44.32Q41.84 44.39 42.13 44.63Q42.42 44.87 42.69 45.16Q42.95 45.45 43.29 45.72Q43.62 45.98 43.94 46.31L44.26 46.65",
-  "happyR": "M55.39 47.6Q55.74 46.66 56.05 46.31Q56.35 45.96 56.68 45.69Q57.01 45.41 57.29 45.15Q57.58 44.88 57.88 44.65Q58.17 44.41 58.51 44.29Q58.85 44.16 59.21 44.13Q59.56 44.11 59.9 44.13Q60.24 44.15 60.58 44.2Q60.92 44.24 61.27 44.33Q61.62 44.42 61.95 44.61Q62.28 44.79 62.56 45.08Q62.84 45.37 63.1 45.7Q63.36 46.03 63.66 46.37L63.95 46.72"
-} as const;
+const MOODS: Mood[] = ["idle", "thinking", "happy"];
+const FADE_MS = 320;
+const src = (mood: Mood, layer: string) => `/assistant/${mood}-${layer}.webp`;
 
-const INK = "#1f1d1a";
-const PAPER = "#FBF8F1";
-const BLUSH = "#E8A598";
+// Every pose's pictures fetched once, so the first change of mood doesn't wait on them.
+let preloaded = false;
+function preload() {
+  if (preloaded || typeof window === "undefined") return;
+  preloaded = true;
+  for (const m of MOODS) for (const l of RIGS[m].layers) new Image().src = src(m, l);
+}
+
+const move = (m: Move) => `translate(${m.tx.toFixed(2)}px,${m.ty.toFixed(2)}px) rotate(${m.rot.toFixed(2)}deg) scale(${m.sx.toFixed(4)},${m.sy.toFixed(4)})`;
+const origin = (p: [number, number] | undefined) => (p ? `${p[0]}px ${p[1]}px` : "50% 50%");
+const reduceMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+function Stage({ mood, size, plate, on }: { mood: Mood; size: number; plate: boolean; on: boolean }) {
+  const rig = RIGS[mood];
+  const uid = useId().replace(/:/g, "");
+  const root = useRef<HTMLDivElement>(null);
+  const parts = useRef<Partial<Record<"body" | "head" | "crest" | "tail" | "arm" | "sparkle", HTMLElement | null>>>({});
+  const lids = useRef<(SVGRectElement | null)[]>([]);
+  const lashes = useRef<(SVGPathElement | null)[]>([]);
+  const dots = useRef<(SVGCircleElement | null)[]>([]);
+
+  useEffect(() => {
+    const draw = (t: number) => {
+      const p = motion(mood, t);
+      const el = parts.current;
+      if (el.body) el.body.style.transform = move(p.body);
+      if (el.head) el.head.style.transform = move(p.head);
+      if (el.crest) el.crest.style.transform = move(p.crest);
+      if (el.tail) el.tail.style.transform = move(p.tail);
+      if (el.arm) el.arm.style.transform = move(p.arm);
+      if (el.sparkle) {
+        el.sparkle.style.transform = move(p.sparkle);
+        el.sparkle.style.opacity = String(p.sparkle.o);
+      }
+      rig.eyes.forEach((e, i) => {
+        const c = p.lids[i] ?? 0;
+        const top = e.cy - e.ry * 1.15;
+        lids.current[i]?.setAttribute("height", String(c * e.ry * 2.3));
+        const lash = lashes.current[i];
+        if (lash) {
+          lash.setAttribute("transform", `translate(0 ${(top + c * e.ry * 2.3).toFixed(2)})`);
+          lash.style.opacity = String(Math.max(0, Math.min(1, (c - 0.55) / 0.3)));
+        }
+      });
+      p.dots.forEach((d, i) => {
+        const dot = dots.current[i];
+        if (!dot) return;
+        dot.style.opacity = String(d.o);
+        dot.style.transform = `translateY(${d.dy.toFixed(2)}px) scale(${d.s.toFixed(3)})`;
+      });
+    };
+    if (reduceMotion()) {
+      draw(0);
+      return;
+    }
+    // One clock for every face on the page, so two of them on screen move together.
+    let frame = 0;
+    let seen = true;
+    const tick = () => {
+      draw(performance.now() / 1000);
+      frame = seen && document.visibilityState === "visible" ? requestAnimationFrame(tick) : 0;
+    };
+    const wake = () => {
+      if (!frame && seen && document.visibilityState === "visible") frame = requestAnimationFrame(tick);
+    };
+    const watch = typeof IntersectionObserver !== "undefined" && root.current
+      ? new IntersectionObserver(([entry]) => {
+          seen = entry?.isIntersecting ?? true;
+          wake();
+        })
+      : null;
+    if (root.current) watch?.observe(root.current);
+    document.addEventListener("visibilitychange", wake);
+    draw(performance.now() / 1000);
+    wake();
+    return () => {
+      cancelAnimationFrame(frame);
+      watch?.disconnect();
+      document.removeEventListener("visibilitychange", wake);
+    };
+  }, [mood, rig]);
+
+  // The painting's pixels, scaled into the face's square: its head and scarf on a plate, otherwise the whole bird centred.
+  const [x0, y0, x1] = rig.plate;
+  const k = plate ? size / (x1 - x0) : size / Math.max(rig.w, rig.h);
+  const ox = plate ? -x0 * k : (size - rig.w * k) / 2;
+  const oy = plate ? -y0 * k : (size - rig.h * k) / 2;
+  const layer = (name: "tail" | "crest" | "sparkle") =>
+    rig.layers.includes(name) && (
+      <img
+        ref={(n) => void (parts.current[name] = n)}
+        src={src(mood, name)}
+        alt=""
+        draggable={false}
+        decoding="async"
+        className="absolute inset-0 size-full max-w-none select-none"
+        style={{ transformOrigin: origin(rig.pivots[name]) }}
+      />
+    );
+  return (
+    <div
+      ref={root}
+      className="assistant-face-stage absolute left-0 top-0"
+      data-on={on || undefined}
+      style={{ width: rig.w, height: rig.h, transformOrigin: "0 0", transform: `translate(${ox}px,${oy}px) scale(${k})`, transition: `opacity ${FADE_MS}ms ease` }}
+    >
+      <div ref={(n) => void (parts.current.body = n)} className="absolute inset-0" style={{ transformOrigin: `${rig.w / 2}px ${rig.h}px` }}>
+        <img src={src(mood, "base")} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full max-w-none select-none" />
+        {layer("tail")}
+        <div ref={(n) => void (parts.current.head = n)} className="absolute inset-0" style={{ transformOrigin: origin(rig.pivots.head) }}>
+          <img src={src(mood, "head")} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full max-w-none select-none" />
+          {rig.eyes.length > 0 && (
+            <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${rig.w} ${rig.h}`} aria-hidden>
+              <defs>
+                {rig.eyes.map((e, i) => (
+                  <clipPath key={i} id={`${uid}-eye${i}`}>
+                    <ellipse cx={e.cx} cy={e.cy} rx={e.rx * 1.2} ry={e.ry * 1.15} />
+                  </clipPath>
+                ))}
+              </defs>
+              {rig.eyes.map((e, i) => (
+                <g key={i} clipPath={`url(#${uid}-eye${i})`}>
+                  <rect ref={(n) => void (lids.current[i] = n)} x={e.cx - e.rx * 1.3} y={e.cy - e.ry * 1.15} width={e.rx * 2.6} height={0} fill={e.lid} />
+                </g>
+              ))}
+              {rig.eyes.map((e, i) => (
+                <path
+                  key={i}
+                  ref={(n) => void (lashes.current[i] = n)}
+                  d={`M${e.cx - e.rx * 1.05} 0Q${e.cx} ${e.ry * 0.45} ${e.cx + e.rx * 1.05} 0`}
+                  fill="none"
+                  stroke={LASH}
+                  strokeWidth={Math.max(3, e.rx * 0.26)}
+                  strokeLinecap="round"
+                  style={{ opacity: 0 }}
+                />
+              ))}
+            </svg>
+          )}
+          {layer("crest")}
+          {/* The wing at its chin or holding up the letter goes where the head goes, as a hand on a chin does. */}
+          {rig.layers.includes("arm") && (
+            <div ref={(n) => void (parts.current.arm = n)} className="absolute inset-0" style={{ transformOrigin: origin(rig.pivots.arm) }}>
+              <img src={src(mood, "arm")} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full max-w-none select-none" />
+              {layer("sparkle")}
+            </div>
+          )}
+        </div>
+        {mood === "thinking" && (
+          <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${rig.w} ${rig.h}`} aria-hidden>
+            {DOTS.map(([cx, cy, r], i) => (
+              <circle
+                key={i}
+                ref={(n) => void (dots.current[i] = n)}
+                cx={cx}
+                cy={cy}
+                r={r}
+                fill={DOT_FILL}
+                stroke={DOT_LINE}
+                strokeWidth={2.6}
+                style={{ transformBox: "fill-box", transformOrigin: "center", opacity: 0 }}
+              />
+            ))}
+          </svg>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function AssistantFace({ size, mood = "idle", plate = true, className, label }: { size: number; mood?: FaceMood; plate?: boolean; className?: string; label?: string }) {
-  const id = useId();
-  // Thicker lines when small, so the face holds together at the size of a chat-list picture.
-  const stroke = size < 36 ? 6.2 : size < 64 ? 5.2 : 4.4;
-  const detail = size >= 40;
-  const svg = (
-    <svg
-      data-assistant-face={mood}
-      width={size}
-      height={size}
-      viewBox={plate ? "2 -4 96 96" : "9 4 82 82"}
-      fill="none"
-      stroke={INK}
-      strokeWidth={stroke}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      role={label ? "img" : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
-      className="assistant-face overflow-visible"
-    >
-      {label && <title id={id}>{label}</title>}
-      <g className="assistant-face-body">
-        <path d={P.bubble} fill={PAPER} />
-        <path className="assistant-face-curl" d={P.curl} />
-        {mood === "thinking" ? (
-          [37, 50, 63].map((x, i) => <circle key={x} className="assistant-face-dot" style={{ animationDelay: `${i * 160}ms` } as CSSProperties} cx={x} cy={46} r={4.2} fill={INK} stroke="none" />)
-        ) : (
-          <>
-            {detail && (
-              <g fill={BLUSH} opacity={0.55} stroke="none">
-                <ellipse cx={31.5} cy={53.5} rx={4.6} ry={2.6} />
-                <ellipse cx={68.5} cy={53.5} rx={4.6} ry={2.6} />
-              </g>
-            )}
-            {mood === "happy" ? (
-              <>
-                <path d={P.happyL} />
-                <path d={P.happyR} />
-              </>
-            ) : (
-              <g className="assistant-face-eyes">
-                <ellipse cx={40} cy={43.6} rx={4.3} ry={6.1} fill={INK} stroke="none" />
-                <ellipse cx={60} cy={43.6} rx={4.3} ry={6.1} fill={INK} stroke="none" />
-                {detail && (
-                  <g fill={PAPER} stroke="none">
-                    <circle cx={41.4} cy={41.4} r={1.35} />
-                    <circle cx={61.4} cy={41.4} r={1.35} />
-                  </g>
-                )}
-              </g>
-            )}
-            <path d={P.smile} />
-          </>
-        )}
-      </g>
-    </svg>
+  // The mood shown and, for a moment after a change, the one fading out under it.
+  const [shown, setShown] = useState<{ now: Mood; was: Mood | null }>({ now: mood, was: null });
+  if (shown.now !== mood) setShown({ now: mood, was: shown.now });
+  useEffect(() => {
+    preload();
+    if (!shown.was) return;
+    const t = setTimeout(() => setShown((s) => ({ now: s.now, was: null })), FADE_MS);
+    return () => clearTimeout(t);
+  }, [shown]);
+  const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true as const };
+  const stages = (
+    <span data-assistant-face={mood} className="relative block overflow-visible" style={{ width: size, height: size }}>
+      {shown.was && <Stage key={shown.was} mood={shown.was} size={size} plate={plate} on={false} />}
+      <Stage key={shown.now} mood={shown.now} size={size} plate={plate} on />
+    </span>
   );
-  if (!plate) return <span className={cn("inline-grid shrink-0", className)}>{svg}</span>;
+  if (!plate) return <span {...a11y} className={cn("inline-grid shrink-0", className)}>{stages}</span>;
   return (
     <span
-      className={cn("inline-grid shrink-0 place-items-center overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(31_29_26/0.08),0_10px_24px_-14px_rgb(0_0_0/0.45)]", className)}
-      style={{ width: size, height: size, background: "radial-gradient(circle at 50% 28%, #FFFDF8, #EFE9DC)" }}
+      {...a11y}
+      className={cn("inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_28%,#FFFDF8,#EFE9DC)] shadow-[inset_0_0_0_1px_rgb(31_29_26/0.08),0_10px_24px_-14px_rgb(0_0_0/0.45)]", className)}
+      style={{ width: size, height: size }}
     >
-      {svg}
+      {stages}
     </span>
   );
 }
