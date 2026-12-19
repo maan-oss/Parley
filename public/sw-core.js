@@ -1112,6 +1112,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (!BUILD) return;
+  // Turbopack's worker bootstrap reads its settings from the "#params=" on its own address, and a response made here never
+  // carries an address's # part: the worker would start without them and die, so a video would be made smaller on the page
+  // instead (and hold it up). The browser fetches it itself, as it fetches any address with a #.
+  if (url.pathname.startsWith("/_next/static/chunks/turbopack-worker-")) return;
   if (request.mode === "navigate") {
     if (APP_PATH.test(url.pathname) || url.pathname === "/") event.respondWith(navigate(request, url));
     return;

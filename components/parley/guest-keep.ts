@@ -44,10 +44,12 @@ export async function adoptGuestChat(ownerId: string): Promise<void> {
   }
   if (!kept || kept.ownerId !== ownerId || !kept.messages.length) return;
   const { putChat } = await import("@/lib/import/store");
+  const { vaultIdFor } = await import("@/lib/import/vault");
   const ats = kept.messages.map((m) => m.at);
   await putChat(
     {
-      id: `guest-${kept.chatId}`,
+      // A UUID, as the vault keeps chats by (lib/server/vault.ts), and the same one each time: adopting again writes the same chat.
+      id: await vaultIdFor(`guest-${kept.chatId}`),
       source: "parley",
       title: kept.title,
       me: kept.me,

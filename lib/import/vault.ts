@@ -287,6 +287,28 @@ async function fetchFiles(chatId: string): Promise<void> {
 
 // ---- the run ----
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// The same UUID for the same text every time (SHA-256, laid out as a version 5 UUID), so a chat kept twice is the same chat.
+export async function vaultIdFor(text: string): Promise<string> {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`parley.vault:${text}`))).slice(0, 16);
+  h[6] = (h[6] & 0x0f) | 0x50;
+  h[8] = (h[8] & 0x3f) | 0x80;
+  const hex = [...h].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+// A pending chat stored under an id the vault won't take, moved to its UUID. Only a chat with no files of its own moves
+// (its files are kept under its old id); null when it can't.
+async function moveToVaultId(chat: ChatDetails): Promise<string | null> {
+  if (chat.mediaCount > 0) return null;
+  const id = await vaultIdFor(chat.id);
+  const messages = await loadMessages(chat.id);
+  await putChat({ ...chat, id }, messages);
+  await deleteChat(chat.id);
+  return id;
+}
+
 async function runSync(): Promise<void> {
   if (signingOut() || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
   let state = await readState();
@@ -311,7 +333,23 @@ async function runSync(): Promise<void> {
 
   if (state.grant.length > 0) await sendKey(key, state.grant);
   await sendDrops();
-  for (const c of pending) await pushChat(c.id, key);
+  for (const c of pending) {
+    // The vault keeps chats by a UUID. A guest chat kept before its id was one ("guest-…", guest-keep.ts) moves to its UUID
+    // first; the server would refuse it, and the refusal used to stop every chat after it from syncing.
+    const id = UUID.test(c.id) ? c.id : await moveToVaultId(c);
+    if (!id) continue;
+    try {
+      await pushChat(id, key);
+    } catch (err) {
+      // One chat the server turns down (too big, a bad file) waits for the next run; the others still go. Anything else
+      // (signed out, offline) ends the run as before.
+      if (err instanceof VaultError && err.status >= 400 && err.status < 500 && err.status !== 401) {
+        console.error("[vault] chat not stored", id, err.code);
+        continue;
+      }
+      throw err;
+    }
+  }
   await sendDrops();
 
   state = await readState();
