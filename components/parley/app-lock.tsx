@@ -206,7 +206,9 @@ async function deviceFaceOn(t: (key: Key) => string): Promise<boolean> {
 // `onChange`: the lock was turned on or off, or changed (the security check-up on Settings → Safety ticks its step from it).
 // `offAsk`: a count that, each time it goes up, asks to turn the lock off (the Safety check-up's switch), the same way this
 // group's own switch does.
-export function AppLockSettings({ onChange, offAsk = 0 }: { onChange?: () => void; offAsk?: number } = {}) {
+// `optionsOnly`: Safety's, under its check-up, which already has the lock's on and off switch: only what the lock offers once
+// it is on (the face, a new PIN, when it locks), and nothing at all while it is off.
+export function AppLockSettings({ onChange, offAsk = 0, optionsOnly = false }: { onChange?: () => void; offAsk?: number; optionsOnly?: boolean } = {}) {
   const t = useT();
   const { toast } = useApp();
   const [lock, setLock] = useState<AppLock | null>(null);
@@ -266,13 +268,15 @@ export function AppLockSettings({ onChange, offAsk = 0 }: { onChange?: () => voi
     setAsk("toPin");
   };
   return (
-    <Group title={t("settings.appLock.title")}>
-      <Row
-        icon={ShieldCheck}
-        title={t("settings.appLock.title")}
-        chevron={false}
-        trailing={<Switch checked={lock !== null} onChange={(v) => (v ? turnOn() : void turnOff())} label={t("settings.appLock.title")} />}
-      />
+    <Group title={t("settings.appLock.title")} className={optionsOnly && !lock ? "hidden" : undefined}>
+      {!optionsOnly && (
+        <Row
+          icon={ShieldCheck}
+          title={t("settings.appLock.title")}
+          chevron={false}
+          trailing={<Switch checked={lock !== null} onChange={(v) => (v ? turnOn() : void turnOff())} label={t("settings.appLock.title")} />}
+        />
+      )}
       {lock && (
         <Reveal eased>
           <Row

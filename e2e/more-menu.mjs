@@ -1,7 +1,8 @@
 // The "..." menu in the top bar of the chats list, on a computer and on a phone. The computer's sidebar (the rail)
-// already shows Report a bug, so the computer's menu never repeats an item the rail shows. A phone has no rail, so
-// its menu holds Report a bug, and leaves out what a phone reaches another way: New group and New broadcast list
-// (the compose screen), Archived chats (its row in the list) and Keyboard shortcuts (a computer only).
+// already shows Report a bug, so the computer's menu never repeats an item the rail shows. A phone has no rail; its
+// Report a bug is in Settings, Help and about, so its menu leaves it out, with what a phone reaches another way: New
+// group and New broadcast list (the compose screen), Archived chats (its row in the list) and Keyboard shortcuts (a
+// computer only).
 // The menus are read as the screen shows them and compared with those lists. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -18,8 +19,8 @@ const T = 20000;
 
 // What the menu holds on a computer: every item except the one the rail shows (Report a bug).
 const COMPUTER_MENU = ["New group", "New broadcast list", "New folder", "Mark all as read", "Archived chats", "Starred messages", "Keyboard shortcuts"];
-// What it holds on a phone: Report a bug, and the items a phone can't reach another way.
-const PHONE_MENU = ["New folder", "Mark all as read", "Starred messages", "Report a bug"];
+// What it holds on a phone: the items a phone can't reach another way.
+const PHONE_MENU = ["New folder", "Mark all as read", "Starred messages"];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;
@@ -84,13 +85,13 @@ try {
   await D.keyboard.press("Escape");
   await deskMenu.waitFor({ state: "hidden", timeout: T });
 
-  // A phone: no rail, and the menu holds Report a bug.
+  // A phone: no rail, and Report a bug is in Help and about, not the menu.
   await signUp(P, PHONE);
   log((await railNames(P)).length === 0, "a phone has no rail");
   const phoneMenu = await openMenu(P);
   const phoneItems = await itemNames(phoneMenu);
   await shot(P, "02-phone-menu.png");
-  log(phoneItems.includes("Report a bug"), "on a phone the menu holds Report a bug", phoneItems.join(" · "));
+  log(!phoneItems.includes("Report a bug"), "on a phone Report a bug is in Help and about, not the menu", phoneItems.join(" · "));
   log(same(phoneItems, PHONE_MENU), "on a phone the menu holds only what a phone can't reach another way", phoneItems.join(" · "));
   await P.keyboard.press("Escape");
   await phoneMenu.waitFor({ state: "hidden", timeout: T });

@@ -641,7 +641,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               gallery as the row does, so the block never shows half lit. */}
           <div className={cn("transition-colors duration-fast", strip.length > 0 && "hover:bg-foreground/[0.065] has-[button:active]:bg-foreground/[0.07]")} data-media-block>
             {/* The row opens the gallery, whose tabs split media, links, documents and audio; under it, the latest photos.
-                With nothing shared yet, the row says so, as Starred messages does. */}
+                Its count shows once something is shared; with nothing yet the row is the name alone. */}
             <Row
               icon={Images}
               title={t("info.media.title")}

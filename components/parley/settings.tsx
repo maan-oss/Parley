@@ -700,7 +700,7 @@ function SafetySection() {
       />
       {/* The app lock's own switches, here as on Privacy: turning it off, the face, a new PIN, Face ID or fingerprint. Read
           again when the check-up above has just set it up. */}
-      <AppLockSettings key={lockSetUp} offAsk={lockOff} onChange={() => setLockTick((n) => n + 1)} />
+      <AppLockSettings key={lockSetUp} offAsk={lockOff} optionsOnly onChange={() => setLockTick((n) => n + 1)} />
       <Group title={t("settings.safety.protection")}>
         <Row
           icon={ShieldCheck}

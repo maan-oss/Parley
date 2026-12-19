@@ -1023,7 +1023,7 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
     val c = P.colors
     val repo = app.parley.android.ParleyApp.instance.repo
     val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
-    val src = info.optString("sticker").takeIf { it.isNotBlank() }?.let { "/stickers/$it.webp?r=16" } ?: m.media.firstOrNull()?.src ?: info.optString("src")
+    val src = info.optString("sticker").takeIf { it.isNotBlank() }?.let { "/stickers/$it.webp?r=17" } ?: m.media.firstOrNull()?.src ?: info.optString("src")
     val sprite = info.optString("sticker").isNotBlank()
     // One of Parley's: its frames read at the size shown and kept (StickerArt), so scrolling back to it reads nothing again.
     val px = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.roundToPx() }

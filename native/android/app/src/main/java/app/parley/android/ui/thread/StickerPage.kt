@@ -150,7 +150,7 @@ object StickerArt {
 
     /** The frames, each about `px` square (never larger than they were drawn). */
     suspend fun sheet(id: String, px: Int): ImageBitmap? = sheets.get("$id@$px") ?: withContext(Dispatchers.IO) {
-        val bytes = try { ParleyApp.instance.repo.engine.media("/stickers/$id.webp?r=16") } catch (e: Exception) { return@withContext null }
+        val bytes = try { ParleyApp.instance.repo.engine.media("/stickers/$id.webp?r=17") } catch (e: Exception) { return@withContext null }
         decodeScaled(bytes, px)?.also { sheets.put("$id@$px", it) }
     }
 

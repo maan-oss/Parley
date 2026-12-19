@@ -188,17 +188,20 @@ private fun setLock(context: android.content.Context, on: Boolean) {
 }
 
 /** app-lock.tsx AppLockSettings: the switch, then how long Parley may be away before it asks again (tapping it moves on). */
+// Under the check-up, which already has the lock's on and off switch: only what the lock offers once it is on, and nothing
+// at all while it is off (app-lock.tsx optionsOnly).
 @Composable
 private fun AppLockGroup() {
     val context = LocalContext.current
     val on = AppLock.enabled
-    app.parley.android.ui.components.GroupTitle(t("settings.appLock.title"))
-    Group {
-        ToggleRow(t("settings.appLock.title"), on = on, icon = Lucide.shieldCheck, last = !on) { setLock(context, it) }
-        AnimatedVisibility(on, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            SettingRow(Lucide.timer, t("settings.appLock.after"), AppLock.label(AppLock.after), chevron = false, last = true) {
-                val list = AppLock.AFTER
-                AppLock.set(context, true, list[(list.indexOf(AppLock.after).coerceAtLeast(0) + 1) % list.size])
+    AnimatedVisibility(on, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        Column {
+            app.parley.android.ui.components.GroupTitle(t("settings.appLock.title"))
+            Group {
+                SettingRow(Lucide.timer, t("settings.appLock.after"), AppLock.label(AppLock.after), chevron = false, last = true) {
+                    val list = AppLock.AFTER
+                    AppLock.set(context, true, list[(list.indexOf(AppLock.after).coerceAtLeast(0) + 1) % list.size])
+                }
             }
         }
     }

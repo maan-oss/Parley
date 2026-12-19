@@ -244,7 +244,7 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
                     EventKey(Lucide.video, t("thread.event.joinCall"), fg, false) { openLink(context, call) }
                 }
                 val before = reminder?.optJSONObject("content")?.optInt("before")
-                EventKey(Lucide.alarmClock, if (reminder != null) t("thread.event.remind.on", "when" to beforeLabel(before ?: 0)) else t("thread.event.remind.off"), fg, reminder != null) {
+                EventKey(Lucide.alarmClock, if (reminder != null) t("thread.event.remind.on", "when" to beforeLabel(before ?: 0)) else t("thread.event.remind.off"), fg, reminder != null, words = if (reminder != null) beforeLabel(before ?: 0) else null) {
                     eventReminderSheet(m, ev.title, times)
                 }
                 EventKey(Lucide.calendarPlus, t("thread.event.calendar.action"), fg, false) {
@@ -258,13 +258,19 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
 
 /** A round key on an event card: its icon only (its name is read out), filled while it is on (a reminder set). */
 @Composable
-private fun EventKey(icon: LineIcon, label: String, fg: Color, on: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.size(32.dp).clip(CircleShape).background(fg.copy(alpha = if (on) 0.2f else 0.08f))
-            .semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }
-            .press(scaleTo = 0.92f, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Icon(icon, fg, size = 15.dp, stroke = 2f) }
+// `words`: said beside the icon (a reminder that is set says when, so one Going set on its own is seen).
+private fun EventKey(icon: LineIcon, label: String, fg: Color, on: Boolean, words: String? = null, onClick: () -> Unit) {
+    Row(
+        Modifier.height(32.dp).then(if (words == null) Modifier.width(32.dp) else Modifier).clip(CircleShape).background(fg.copy(alpha = if (on) 0.2f else 0.08f))
+            .semantics(mergeDescendants = true) { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }
+            .press(scaleTo = 0.92f, onClick = onClick)
+            .then(if (words != null) Modifier.padding(start = 10.dp, end = 12.dp) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+    ) {
+        Icon(icon, fg, size = 15.dp, stroke = 2f)
+        if (words != null) Txt(words, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = fg, weight = FontWeight.Medium, maxLines = 1)
+    }
 }
 
 @Composable

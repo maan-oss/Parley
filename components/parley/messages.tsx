@@ -2468,9 +2468,14 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
               aria-label={reminder ? t("thread.event.remind.on", { when: beforeLabel(reminder.content.before ?? 0, t) }) : t("thread.event.remind.off")}
               title={reminder ? t("thread.event.remind.on", { when: beforeLabel(reminder.content.before ?? 0, t) }) : t("thread.event.remind.off")}
               onClick={() => setRemindOpen(true)}
-              className={cn("grid size-8 place-items-center rounded-full transition-colors", reminder ? "bg-current/20" : "bg-current/[0.08] hover:bg-current/[0.14]")}
+              // Set, it says when, so a reminder Going set on its own is seen: "1 hour before", beside the clock.
+              className={cn(
+                "h-8 items-center justify-center rounded-full transition-colors",
+                reminder ? "inline-flex gap-1.5 bg-current/20 ps-2.5 pe-3 text-[12.5px] font-medium" : "grid w-8 bg-current/[0.08] hover:bg-current/[0.14]",
+              )}
             >
               <AlarmClock size={15} aria-hidden />
+              {reminder && <span aria-hidden>{beforeLabel(reminder.content.before ?? 0, t)}</span>}
             </button>
             <button type="button" data-event-calendar aria-label={t("thread.event.calendar.action")} title={t("thread.event.calendar.action")} onClick={() => setCalendarOpen(true)} className="grid size-8 place-items-center rounded-full bg-current/[0.08] transition-colors hover:bg-current/[0.14]">
               <CalendarPlus size={15} aria-hidden />

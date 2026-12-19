@@ -3,6 +3,6 @@
 export const LEGAL = {
   operator: "Mahesh Ghori",
   grievanceOfficer: "Mahesh Ghori",
-  // Where a grievance is sent by email. Empty until it is set; the grievance page says so until then.
-  grievanceEmail: "",
+  // Where a grievance is sent by email: Parley's support address, the same one the Play listing and the privacy page give.
+  grievanceEmail: "support.parley@gmail.com",
 } as const;

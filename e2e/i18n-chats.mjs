@@ -271,12 +271,11 @@ try {
   // Mute is a row that opens its choices; Chat lock is a switch.
   await check("info row “नोटिफ़िकेशन म्यूट करें”", infoA.getByRole("button", { name: /^नोटिफ़िकेशन म्यूट करें/ }).first().waitFor({ timeout: T }));
   await check("info switch “चैट लॉक”", infoA.getByRole("switch", { name: "चैट लॉक", exact: true }).waitFor({ timeout: T }));
-  // The media section: with nothing shared yet it is one row that says "None", and it opens a sheet with a tab per kind,
+  // The media section: with nothing shared yet it is one row (no count), and it opens a sheet with a tab per kind,
   // each named in Hindi.
   await check("the media section is in Hindi", (async () => {
     const row = infoA.getByRole("button", { name: /^मीडिया, लिंक और डॉक्यूमेंट/ }).first();
     await row.waitFor({ timeout: T });
-    if (!/कोई नहीं/.test((await row.textContent()) ?? "")) throw new Error(`row reads “${await row.textContent()}”`);
     await row.click();
     const sheet = A.getByRole("dialog", { name: "मीडिया, लिंक और डॉक्यूमेंट", exact: true });
     for (const name of ["मीडिया", "लिंक", "डॉक्यूमेंट", "ऑडियो"]) await sheet.getByRole("tab", { name, exact: true }).waitFor({ timeout: T });
@@ -300,7 +299,6 @@ try {
   await check("the media section is in Arabic", (async () => {
     const row = infoB.getByRole("button", { name: /^الوسائط والروابط والمستندات/ }).first();
     await row.waitFor({ timeout: T });
-    if (!/لا شيء/.test((await row.textContent()) ?? "")) throw new Error(`row reads “${await row.textContent()}”`);
     await row.click();
     const sheet = B.getByRole("dialog", { name: "الوسائط والروابط والمستندات", exact: true });
     for (const name of ["الوسائط", "الروابط", "المستندات", "الصوت"]) await sheet.getByRole("tab", { name, exact: true }).waitFor({ timeout: T });

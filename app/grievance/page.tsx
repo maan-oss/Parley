@@ -41,7 +41,7 @@ export default function GrievanceRoute() {
             <h2 className={heading}>How to report</h2>
             <ul className={list}>
               <li>In the app, use Report where it is offered, on a message, a channel, a community or a comment.</li>
-              <li>By email, to the grievance officer address above, once it is published.</li>
+              <li>By email, to the grievance officer address above.</li>
             </ul>
             <p className={body}>Include what you can: who or what you are reporting, where it is, why it is a problem, and what you want us to do.</p>
           </section>
