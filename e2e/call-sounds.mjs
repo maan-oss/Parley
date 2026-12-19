@@ -47,7 +47,19 @@ const SPY = () => {
     };
     return osc;
   };
+  // A ringtone is a recording now (ringtone-sounds.ts), played from a buffer, not notes: each one started counts as RING.
+  const buffer = AC.prototype.createBufferSource;
+  AC.prototype.createBufferSource = function () {
+    const src = buffer.call(this);
+    const start = src.start.bind(src);
+    src.start = (...args) => {
+      window.__tones.push({ f: 1, at: performance.now(), on: window.__audio.indexOf(this) });
+      return start(...args);
+    };
+    return src;
+  };
 };
+const RING = 1;
 const mark = (page) => page.evaluate(() => window.__tones.length);
 const since = (page, from) => page.evaluate((n) => window.__tones.slice(n).map((t) => t.f), from);
 // Waits until the page has made every one of these pitches since `from`.
@@ -144,7 +156,7 @@ try {
   log(placed.indexOf(392) >= 0 ? placed.indexOf(392) < placed.indexOf(400) : true, "a pulse sounds first if the call takes a moment to place", placed.includes(392) ? "pulse heard" : "the call was placed at once");
   const ring = B.getByRole("dialog", { name: "Incoming call", exact: true });
   await ring.waitFor({ timeout: T });
-  check("the one being called hears the ring", await hears(B, b0, [659, 831, 988]));
+  check("the one being called hears the ring", await hears(B, b0, [RING]));
 
   // 2. Ben accepts: both hear the call connect (two notes up).
   a0 = await mark(A);

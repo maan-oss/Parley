@@ -125,7 +125,8 @@ async function shows(page, emoji) {
   const until = Date.now() + T;
   let got = "";
   while (Date.now() < until) {
-    got = (await chip(page).count()) ? (await chip(page).innerText()).replace(/\s+/g, "") : "";
+    // The chip can go between being counted and being read (its exit): read briefly, and a chip that went reads as none.
+    got = (await chip(page).count()) ? (await chip(page).innerText({ timeout: 1000 }).catch(() => "")).replace(/\s+/g, "") : "";
     if (emoji ? got.includes(emoji) && (await chip(page).count()) === 1 : got === "") return;
     await page.waitForTimeout(300);
   }

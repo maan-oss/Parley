@@ -20,8 +20,11 @@ fs.mkdirSync(OUT, { recursive: true });
 // features since took it to 388; keeping the motion engine off the first load (ui.tsx's springs go through motion-lazy.ts)
 // brought it back to 375. The budget is that, with a little room, so anything that adds to the first load is seen. It sat at
 // 380.0 when Chats' blank-screen guard, the tab bar's no-slide rule and the back step's kept scroll place went in (380.4, with
-// the theme's circle reveal moved off the first load to make room): 381 since.
-const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 381);
+// the theme's circle reveal moved off the first load to make room): 381 since. On 19 Dec it was found at 893: the app's
+// layout named the guest chat directly, which brought the whole chat screen into every page's first load. With it loaded
+// only for a guest it is 388, the rest being the features added since (event cards, request cards, the call bar's words):
+// 390 since.
+const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 390);
 // A three-frame GIF, 96 by 64.
 const MOVING_GIF = "R0lGODlhYABAAIEAANw8PAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAFAAAACwAAAAAYABAAAAIgAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bkwEBACH5BAEUAAEALAAAAABgAEAAgTxa3AAAAAAAAAAAAAiAAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWLGDNq3Mixo8ePIEOKHEmypMmTKFOqXMmypcuXMGPKnEmzps2bOHPq3Mmzp8+fQIMKHUq0qNGjSJMqXcq0qdOnUKNKnUq1qtWrWLNq3cq1q9evYMOKHUu2rNmzaNOqXcu2rduTAQEAIfkEARQAAQAsAAAAAGAAQACBPLRaAAAAAAAAAAAACIAAAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYsYM2rcyLGjx48gQ4ocSbKkyZMoU6pcybKly5cwY8qcSbOmzZs4c+rcybOnz59AgwodSrSo0aNIkypdyrSp06dQo0qdSrWq1atYs2rdyrWr169gw4odS7as2bNo06pdy7at25MBAQA7";
 const R = Date.now().toString(36).slice(-5);

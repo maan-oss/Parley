@@ -1,7 +1,6 @@
-// Earlier messages for a new device that goes away while it waits. Ben has a note on his first device. He signs in on a
-// second device (a phone), which asks for the earlier messages. The phone's tab then goes away for longer than the wait, so
-// the first device stops being asked. When the phone is back it asks again, the first device is asked once more, and
-// approving it gives the phone the note. Needs PARLEY_URL only.
+// Earlier messages for a new device that goes away and comes back. Ben has a note on his first device. He signs in on a
+// second device (a phone), which asks for the earlier messages by itself; the first device shares them without a question
+// (history-share.tsx). The phone's tab then goes away and comes back, and the note is still there. Needs PARLEY_URL only.
 import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
@@ -104,27 +103,20 @@ try {
   await C.locator("form button[type=submit]").click();
   await C.waitForURL("**/chats", { timeout: T });
   await waitRegistered(C, "the phone");
-  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
-  // the first device is asked.
-  await C.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
-  await check("the first device is asked to share earlier messages", asked(B).waitFor({ timeout: T }));
-
-  // The phone's tab goes away (closed, or the phone suspended it) and stays away for longer than the wait. The server
-  // sees the connection end, so the question leaves the first device.
-  await C.close();
-  await check("while the phone is away, the question leaves the first device", asked(B).waitFor({ state: "detached", timeout: 45_000 }));
-
-  // The phone is back: a new tab in the same browser. It asks again, and the question returns to the first device.
-  C = await ctxC.newPage();
-  C.on("pageerror", (e) => errors.push(`C: ${e.message}`));
-  await C.goto(`${BASE}/chats`);
-  await check("when the phone is back, the first device is asked again", asked(B).waitFor({ timeout: 30_000 }));
-
-  // The first device shares, and the phone gets the note.
-  await B.getByRole("button", { name: "Share", exact: true }).click();
+  // The phone asks for the earlier messages by itself, and the first device shares them without a question.
   await C.goto(`${BASE}/chats/${chatId}`);
   await composer(C).waitFor({ timeout: T });
-  await check("the phone receives the earlier note once the first device shares", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));
+  await check("the phone gets the earlier note by itself", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));
+  log((await asked(B).count()) === 0, "the first device isn't asked: its own new device is given the note");
+
+  // The phone's tab goes away (closed, or the phone suspended it) and comes back: the note is kept.
+  await C.close();
+  await B.waitForTimeout(3000);
+  C = await ctxC.newPage();
+  C.on("pageerror", (e) => errors.push(`C: ${e.message}`));
+  await C.goto(`${BASE}/chats/${chatId}`);
+  await composer(C).waitFor({ timeout: T });
+  await check("back again, the phone still has the earlier note", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: T }));
   log(errors.length === 0, "no page errors", errors.slice(0, 3).join(" | ").slice(0, 300));
 } catch (err) {
   log(false, "stopped", String(err.message).split("\n")[0].slice(0, 300));

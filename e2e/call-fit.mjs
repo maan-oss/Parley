@@ -81,7 +81,8 @@ try {
     if (onB.some((p) => p.theirs) && onB.some((p) => !p.theirs) && onA.some((p) => p.theirs)) break;
     await B.waitForTimeout(250);
   }
-  await B.waitForTimeout(600);
+  // The phone's own picture shrinks from the whole screen into its corner once Ada's comes: measured once it has landed.
+  await B.waitForTimeout(1600);
   onB = await pictures(B);
   onA = await pictures(A);
   await B.screenshot({ path: path.join(OUT, "1-phone.png") });

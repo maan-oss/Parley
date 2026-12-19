@@ -1,8 +1,9 @@
 // A device whose network drops without its connection closing. Ben has a note on his first device. He signs in on a phone,
-// which asks for the earlier messages. The phone stops checking in while its stream stays open (what a dropped network
-// looks like from the server). The server lets the phone go, so the question leaves the first device. The phone reloads
-// once it is back, the first device is asked again, and sharing gives the phone the note. The server's stale window comes
-// from PARLEY_STREAM_STALE_MS (the test run sets it to 60 seconds). Needs PARLEY_URL only.
+// which gets the earlier note by itself (the first device shares it without a question, history-share.tsx). The phone
+// then stops checking in while its stream stays open (what a dropped network looks like from the server), past the
+// server's stale window, and a second note is written on the first device meanwhile. Once the phone is back and reloads, it
+// has both. The server's stale window comes from PARLEY_STREAM_STALE_MS (the test run sets it to 60 seconds). Needs
+// PARLEY_URL only.
 import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
@@ -106,26 +107,27 @@ try {
   await C.locator("form button[type=submit]").click();
   await C.waitForURL("**/chats", { timeout: T });
   await waitRegistered(C, "the phone");
-  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
-  // the first device is asked.
-  await C.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
-  await check("the first device is asked to share earlier messages", asked(B).waitFor({ timeout: T }));
-
-  // The phone's network drops without the connection closing. The server stops hearing from the phone, lets its stream go,
-  // and the phone cannot reconnect while the network is down.
-  await C.route(NETWORK, (route) => route.abort());
-  await check("the phone that stops checking in is let go, so the question leaves the first device", asked(B).waitFor({ state: "detached", timeout: 200_000 }));
-
-  // The phone is back: it checks in again, and it reloads. The first device is asked once more.
-  await C.unroute(NETWORK);
-  await C.reload();
-  await check("when the phone is back, the first device is asked again", asked(B).waitFor({ timeout: 30_000 }));
-
-  // The first device shares, and the phone gets the note.
-  await B.getByRole("button", { name: "Share", exact: true }).click();
+  // The phone asks for the earlier messages by itself, and the first device shares them without a question.
   await C.goto(`${BASE}/chats/${chatId}`);
   await composer(C).waitFor({ timeout: T });
-  await check("the phone receives the earlier note once the first device shares", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));
+  await check("the phone gets the earlier note by itself", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));
+  log((await asked(B).count()) === 0, "the first device isn't asked: its own new device is given the note");
+
+  // The phone's network drops without the connection closing, for longer than the server's stale window, and a second
+  // note is written on the first device meanwhile.
+  const LATER = `${NOTE}-later`;
+  await C.route(NETWORK, (route) => route.abort());
+  await composer(B).fill(LATER);
+  await B.getByRole("button", { name: "Send", exact: true }).click();
+  await thread(B).getByText(LATER, { exact: false }).first().waitFor({ timeout: T });
+  await C.waitForTimeout(75_000);
+
+  // The phone is back: it checks in again and reloads, and it has both notes.
+  await C.unroute(NETWORK);
+  await C.reload();
+  await composer(C).waitFor({ timeout: T });
+  await check("back on the network, the phone has the note written while it was away", thread(C).getByText(LATER, { exact: false }).first().waitFor({ timeout: 60_000 }));
+  await check("and still the earlier one", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: T }));
   log(errors.length === 0, "no page errors", errors.slice(0, 3).join(" | ").slice(0, 300));
 } catch (err) {
   log(false, "stopped", String(err.message).split("\n")[0].slice(0, 300));

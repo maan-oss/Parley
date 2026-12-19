@@ -153,14 +153,10 @@ try {
   log(true, "the new browser is signed in as Ada");
   await A.getByText("Chrome on Linux is signed in", { exact: true }).waitFor({ timeout: T });
   log(true, "Ada's sheet says the new browser is signed in");
-  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
-  // the first device is asked.
-  await D.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
-  // The new browser also asks to see earlier messages. Ada's first browser asks her; this test declines.
-  const earlier = A.getByRole("dialog", { name: "Share earlier messages with this device?" });
-  await earlier.waitFor({ state: "visible", timeout: T });
-  log(true, "Ada's browser asks whether to share earlier messages with the new one");
-  await earlier.getByRole("button", { name: "Not now", exact: true }).click();
+  // The new browser asks for the earlier messages by itself, and Ada's first browser shares them without a question
+  // (history-share.tsx): nothing is asked of her, and nothing is left on her screen.
+  await A.waitForTimeout(2500);
+  log((await A.getByRole("dialog", { name: "Share earlier messages with this device?" }).count()) === 0, "Ada isn't asked: her own new browser gets the earlier messages by itself");
   await A.waitForTimeout(300);
   await A.screenshot({ path: path.join(OUT, "5-linked.png") });
   await A.getByRole("button", { name: "Done", exact: true }).click();

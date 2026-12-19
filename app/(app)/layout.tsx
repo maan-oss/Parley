@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { currentUserId } from "@/lib/server/accounts";
 import { chatGuestOf, guestLinkOf, isGuestId } from "@/lib/server/guests";
-import { GuestChat } from "@/components/parley/guest-chat";
+import { GuestChatLazy } from "@/components/parley/guest-chat-lazy";
 import { projectState } from "@/lib/server/projection";
 import { buildId } from "@/lib/server/build-id";
 import { COPY_COOKIE, COPY_SEP } from "@/lib/device-store";
@@ -47,7 +47,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     return (
       <AppProvider initial={state} expect={userId} keep={false}>
         <FeaturesProvider value={{ giphy: false }}>
-          <GuestChat chatId={guestChat.chatId} ownerId={guestChat.ownerId} />
+          <GuestChatLazy chatId={guestChat.chatId} ownerId={guestChat.ownerId} />
         </FeaturesProvider>
       </AppProvider>
     );

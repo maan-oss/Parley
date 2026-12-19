@@ -234,13 +234,10 @@ try {
     await signIn(B, ANN);
     await waitForDevices(ANN, 2, B);
   })());
-  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
-  // the first device is asked.
-  await B.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
-  await check("the first device is asked to share earlier messages, and declines", (async () => {
-    await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ timeout: T });
-    await A.getByRole("button", { name: "Not now", exact: true }).click();
-  })());
+  // The new device asks for the earlier messages by itself, and the first shares them without a question
+  // (history-share.tsx): nothing is asked of Ann.
+  await A.waitForTimeout(2500);
+  log((await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).count()) === 0, "the first device isn't asked: Ann's own new device gets the earlier messages by itself");
 
   // ===== 4. Ann sends Ben a photo and a document, and a line of text =====
   const directUrl = await openChatWith(A, BEN);

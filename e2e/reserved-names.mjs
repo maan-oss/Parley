@@ -51,9 +51,16 @@ if (process.env.PARLEY_URL) {
     await p.waitForURL("**/setup", { timeout: T });
     await p.getByRole("button", { name: "Skip setup", exact: true }).click();
     await p.waitForURL("**/chats", { timeout: T });
-    const mark = p.locator(`a[href="/chats/parley-ai"] [data-official]`);
-    await mark.waitFor({ timeout: T });
-    log((await mark.getAttribute("aria-label")) === "Made by Parley", "Parley AI's row has the mark only the app draws");
+    // The Parley AI chat is held back from this release (lib/release.ts): while it is, there is no row, and nothing to mark.
+    const aiOn = /aiChat:\s*true/.test(fs.readFileSync(new URL("../lib/release.ts", import.meta.url), "utf8"));
+    if (aiOn) {
+      const mark = p.locator(`a[href="/chats/parley-ai"] [data-official]`);
+      await mark.waitFor({ timeout: T });
+      log((await mark.getAttribute("aria-label")) === "Made by Parley", "Parley AI's row has the mark only the app draws");
+    } else {
+      await p.waitForTimeout(1500);
+      log((await p.locator(`a[href="/chats/parley-ai"]`).count()) === 0, "with the AI chat held back, its row isn't in the list");
+    }
     await p.screenshot({ path: path.join(process.env.OUT ?? tmp, "ai-row.png") });
   } catch (e) {
     failed += 1;

@@ -105,16 +105,10 @@ try {
     await B.waitForURL("**/chats", { timeout: T });
   })());
   await waitRegistered(B, "Ann's second device");
-  // The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
-  // the first device is asked.
-  await B.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
-  // The first device is asked to share earlier messages with the new one. Ann declines: there are none yet.
-  await check("the first device is asked to share earlier messages", A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ timeout: T }));
-  await A.getByRole("button", { name: "Not now", exact: true }).click();
-  await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ state: "detached", timeout: T }).then(
-    () => log(true, "declining closes the question"),
-    () => log(false, "declining closes the question", "still open"),
-  );
+  // The new device asks for the earlier messages by itself, and the first shares them without a question
+  // (history-share.tsx): nothing is left open on the first device.
+  await A.waitForTimeout(2500);
+  log((await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).count()) === 0, "the first device isn't asked: its own new device gets the earlier messages by itself");
   await B.goto(`${BASE}/chats/${chatId}`);
   await composer(B).waitFor({ timeout: T });
 

@@ -1,6 +1,6 @@
 // Earlier messages for a new device, across browsers. Ada and Ben talk in a direct chat: Ada sends two texts and Ben
 // replies once, all on Ben's first device. Ben then signs in again in a second browser. That device asks for the messages
-// from before it; the first device is asked to share them, and approves. The second device then shows the three earlier
+// from before it, and the first device shares them by itself, without a question. The second device then shows the three earlier
 // texts, none still waiting, and a text Ada sends after that reaches both of Ben's devices.
 //
 // Needs no environment variables beyond PARLEY_URL (and CHROME_PATH, optional).
@@ -138,12 +138,9 @@ await check("Ben signs in on a second device, and it registers its keys", (async
   await waitRegistered(C, BEN);
 })());
 
-// The new device offers to bring the earlier messages here first (history-share.tsx, EarlierOffer); once it is told to,
-// the first device is asked.
-await C.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
-// ===== 2b. The first device is asked, and approves =====
-await check("Ben's first device asks whether to share the earlier messages", B.getByRole("dialog", { name: ASK }).waitFor({ state: "visible", timeout: T }));
-await check("Ben approves on his first device: Share", B.getByRole("dialog", { name: ASK }).getByRole("button", { name: "Share", exact: true }).click());
+// ===== 2b. The new device asks by itself, and the first shares without a question (history-share.tsx) =====
+await B.waitForTimeout(2500);
+log((await B.getByRole("dialog", { name: ASK }).count()) === 0, "Ben isn't asked on his first device: his own new device is given the earlier messages");
 
 // ===== 3. The second device has the earlier messages =====
 await check("the second device shows the three earlier texts within 40 seconds, none still waiting", (async () => {
