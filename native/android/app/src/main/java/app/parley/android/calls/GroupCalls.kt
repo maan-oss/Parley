@@ -105,7 +105,7 @@ object GroupCalls {
         scope.launch {
             open(video)
             val res = try { JSONObject(engine.startGroupCall(chatId, if (video) "video" else "voice", emptyList(), tab)) } catch (e: Exception) { null }
-            if (res == null || !res.optBoolean("ok")) return@launch end(res?.optString("error")?.ifBlank { null } ?: "Couldn't start the call. Check your connection.")
+            if (res == null || !res.optBoolean("ok")) return@launch end(res?.optString("error")?.ifBlank { null } ?: app.parley.android.data.t("calls.native.cantStart"))
             val callId = res.optString("callId")
             update { it.copy(callId = callId, phase = Phase.Live) }
             if (res.optString("status") == "joined") seatAndConnect(callId, res)
@@ -148,7 +148,7 @@ object GroupCalls {
         val callId = _view.value?.callId.orEmpty()
         scope.launch {
             if (callId.isNotEmpty()) try { engine.leaveGroupCall(callId) } catch (e: Exception) {}
-            end("Call ended", quiet = true)
+            end(app.parley.android.data.t("calls.status.ended"), quiet = true)
         }
     }
 
@@ -231,9 +231,9 @@ object GroupCalls {
             }
             "signal" -> if (callId == mine) onSignal(e.optString("from"), e.optJSONObject("payload") ?: return)
             "ended" -> if (callId == mine) {
-                if (_view.value?.phase == Phase.Incoming) decline() else end("Call ended")
+                if (_view.value?.phase == Phase.Incoming) decline() else end(app.parley.android.data.t("calls.status.ended"))
             }
-            "removed" -> if (callId == mine) end("You were taken out of the call")
+            "removed" -> if (callId == mine) end(app.parley.android.data.t("calls.native.removed"))
             "moved" -> if (callId == mine && e.optString("tab") != tab) end("The call moved to another device", quiet = true)
         }
     }

@@ -124,8 +124,8 @@ object Calls {
                     when (start?.status) {
                         "busy" -> app.parley.android.data.t("calls.end.busy")
                         "unavailable" -> app.parley.android.data.t("calls.end.unavailable")
-                        "screen" -> "Can't be reached right now"
-                        else -> "Couldn't call. Check your connection."
+                        "screen" -> app.parley.android.data.t("calls.native.unreachable")
+                        else -> app.parley.android.data.t("calls.native.cantCall")
                     },
                 )
                 return@launch
@@ -135,8 +135,8 @@ object Calls {
             audio(true)
             ringback(true)
             offerer = true
-            val peer = makePeer(start.callId, offering = true) ?: return@launch end("Couldn't start the call")
-            val offer = peer.create(true, iceRestart = false) ?: return@launch end("Couldn't start the call")
+            val peer = makePeer(start.callId, offering = true) ?: return@launch end(app.parley.android.data.t("calls.native.cantStart"))
+            val offer = peer.create(true, iceRestart = false) ?: return@launch end(app.parley.android.data.t("calls.native.cantStart"))
             peer.setLocal(offer)
             signal(start.callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
             if (video) signal(start.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
@@ -158,13 +158,13 @@ object Calls {
             val offer = withTimeoutOrNull(8_000) {
                 while (heldOffer == null) delay(50)
                 heldOffer
-            } ?: return@launch end("The call couldn't connect")
+            } ?: return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
             offerer = false
-            val peer = makePeer(v.callId, offering = false) ?: return@launch end("Couldn't start the call")
-            if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, offer))) return@launch end("The call couldn't connect")
+            val peer = makePeer(v.callId, offering = false) ?: return@launch end(app.parley.android.data.t("calls.native.cantStart"))
+            if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, offer))) return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
             afterRemote(peer)
             attachToTransceivers(peer)
-            val answer = peer.create(false, iceRestart = false) ?: return@launch end("The call couldn't connect")
+            val answer = peer.create(false, iceRestart = false) ?: return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
             peer.setLocal(answer)
             // A moment for this side's first addresses to go inside the answer; the rest follow one at a time as they are found.
             // (Gathering never reports itself complete here, since it goes on for the whole call: waiting for that held every
@@ -175,7 +175,7 @@ object Calls {
             try {
                 engine.answerCall(v.callId, true, payload.toString())
             } catch (e: Exception) {
-                return@launch end("The call couldn't connect")
+                return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
             }
             if (v.video) signal(v.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
         }
@@ -257,7 +257,7 @@ object Calls {
                 _view.value = View(
                     callId, from.optString("id"), from.optString("name"), from.optInt("hue"), from.optString("photo"),
                     video = e.optString("media") == "video", incoming = true, phase = Phase.Incoming, cameraOn = e.optString("media") == "video",
-                    speaker = e.optString("media") == "video", note = if (e.optString("media") == "video") "Video call" else "Voice call",
+                    speaker = e.optString("media") == "video", note = app.parley.android.data.t(if (e.optString("media") == "video") "calls.videoCall" else "calls.voiceCall"),
                 )
                 warmUp()
                 if (acceptOnRing == callId) {
@@ -273,7 +273,7 @@ object Calls {
             "ended" -> if (v != null && v.callId == callId) {
                 end(
                     when (e.optString("reason")) {
-                        "missed", "timeout" -> if (v.incoming) "Missed call" else app.parley.android.data.t("calls.end.noAnswer")
+                        "missed", "timeout" -> if (v.incoming) app.parley.android.data.t("calls.native.missed") else app.parley.android.data.t("calls.end.noAnswer")
                         "busy" -> app.parley.android.data.t("calls.end.busy")
                         "unavailable" -> app.parley.android.data.t("calls.end.unavailable")
                         else -> app.parley.android.data.t("calls.status.ended")

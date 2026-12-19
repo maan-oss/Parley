@@ -1579,26 +1579,48 @@ class ScreenShots {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Omar Haddad", "omar" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
-        val base = app.parley.android.calls.Calls.View("c1", "u1", "Ana Silva", 280, "", video = false, incoming = true, phase = app.parley.android.calls.Calls.Phase.Incoming, note = "Voice call")
-        app.parley.android.calls.Calls.preview(base)
-        compose.mainClock.advanceTimeBy(600)
+        val C = app.parley.android.calls.Calls
+        val base = app.parley.android.calls.Calls.View("c1", "u1", "Ana Silva", 280, "", video = false, incoming = true, phase = app.parley.android.calls.Calls.Phase.Incoming)
+        C.preview(base)
+        compose.mainClock.advanceTimeBy(900)
         shot("23-call-incoming")
-        app.parley.android.calls.Calls.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Live, since = System.currentTimeMillis() - 83_000, note = "", muted = true, speaker = true))
+        C.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Outgoing, note = app.parley.android.data.t("calls.status.calling")))
+        compose.mainClock.advanceTimeBy(700)
+        shot("23b-call-placing")
+        C.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Outgoing, note = app.parley.android.data.t("calls.status.ringing")))
+        compose.mainClock.advanceTimeBy(500)
+        shot("23c-call-ringing")
+        C.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Live, since = System.currentTimeMillis() - 83_000, muted = true, speaker = true, remoteMuted = true))
         compose.mainClock.advanceTimeBy(600)
         shot("24-call-live")
-        app.parley.android.calls.Calls.preview(null)
+        compose.runOnUiThread { app.parley.android.calls.CallUi.minimised = true }
+        compose.mainClock.advanceTimeBy(800)
+        shot("24b-call-bar")
+        compose.onNodeWithText("Ana Silva").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        C.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Ended, since = System.currentTimeMillis() - 4_000))
+        compose.mainClock.advanceTimeBy(800)
+        shot("24c-call-ended")
+        C.preview(null)
         val G = app.parley.android.calls.GroupCalls
         val ring = app.parley.android.calls.GroupCalls.View("g1", "chat1", "Weekend trip", 200, video = false, phase = app.parley.android.calls.GroupCalls.Phase.Incoming, from = "Ana Silva")
         G.preview(ring)
-        compose.mainClock.advanceTimeBy(600)
+        compose.mainClock.advanceTimeBy(900)
         shot("47-group-call-incoming")
-        G.preview(ring.copy(phase = app.parley.android.calls.GroupCalls.Phase.Live, since = System.currentTimeMillis() - 125_000, members = listOf(
+        val people = listOf(
             app.parley.android.calls.GroupCalls.Member("u1", "Ana Silva", 280, "", muted = false, connected = true),
             app.parley.android.calls.GroupCalls.Member("u2", "Ravi Kumar", 30, "", muted = true, connected = true),
             app.parley.android.calls.GroupCalls.Member("u3", "Tom Becker", 140, "", connected = true),
-        )))
-        compose.mainClock.advanceTimeBy(600)
+        )
+        G.preview(ring.copy(phase = app.parley.android.calls.GroupCalls.Phase.Live, since = System.currentTimeMillis() - 125_000, members = people))
+        compose.mainClock.advanceTimeBy(700)
         shot("48-group-call-live")
+        G.preview(ring.copy(phase = app.parley.android.calls.GroupCalls.Phase.Live, since = System.currentTimeMillis() - 125_000, members = people.take(2)))
+        compose.mainClock.advanceTimeBy(700)
+        shot("48b-group-call-three")
+        G.preview(ring.copy(phase = app.parley.android.calls.GroupCalls.Phase.Live, since = System.currentTimeMillis() - 5_000, members = people.take(1)))
+        compose.mainClock.advanceTimeBy(700)
+        shot("48c-group-call-two")
         G.preview(null)
     }
 
