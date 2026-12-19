@@ -150,30 +150,36 @@ object Bump {
                 phase = "matched"
             }
         }
+        // The phone feels for a knock from the first moment, not once the server has answered: a knock while it is still
+        // being asked is kept and told the instant the server is listening, so a quick touch is never lost.
+        // 0: the server isn't listening yet; 1: a knock is waiting for it; 2: it is listening.
+        val ready = java.util.concurrent.atomic.AtomicInteger(0)
+        val tell = { repo.scope.launch { repo.action("bumpKnock", "[]") }; Unit }
+        var last = 0f
+        var quietUntil = 0L
+        val listener = object : SensorEventListener {
+            override fun onSensorChanged(e: SensorEvent) {
+                val (x, y, z) = Triple(e.values[0], e.values[1], e.values[2])
+                val size = if (linear != null) Math.sqrt((x * x + y * y + z * z).toDouble()).toFloat() else Math.abs(Math.sqrt((x * x + y * y + z * z).toDouble()).toFloat() - 9.81f)
+                val jolt = Math.abs(size - last)
+                last = size
+                val now = System.currentTimeMillis()
+                if (now < quietUntil || size < KNOCK || jolt < JOLT) return
+                quietUntil = now + SETTLE_MS
+                if (phase != "listening") return
+                buzz(18, true)
+                knocks++
+                if (!ready.compareAndSet(0, 1) && ready.get() == 2) tell()
+            }
+            override fun onAccuracyChanged(s: Sensor?, a: Int) {}
+        }
+        sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
+        stopFeel = { sm.unregisterListener(listener) }
         repo.scope.launch {
             val res = repo.action("bumpListen", "[]")
             if (mine != run) return@launch
             if (res?.optBoolean("ok") != true) { halt(); phase = "error"; problem = failText(res); return@launch }
-            var last = 0f
-            var quietUntil = 0L
-            val listener = object : SensorEventListener {
-                override fun onSensorChanged(e: SensorEvent) {
-                    val (x, y, z) = Triple(e.values[0], e.values[1], e.values[2])
-                    val size = if (linear != null) Math.sqrt((x * x + y * y + z * z).toDouble()).toFloat() else Math.abs(Math.sqrt((x * x + y * y + z * z).toDouble()).toFloat() - 9.81f)
-                    val jolt = Math.abs(size - last)
-                    last = size
-                    val now = System.currentTimeMillis()
-                    if (now < quietUntil || size < KNOCK || jolt < JOLT) return
-                    quietUntil = now + SETTLE_MS
-                    if (phase != "listening") return
-                    buzz(18, true)
-                    knocks++
-                    repo.scope.launch { repo.action("bumpKnock", "[]") }
-                }
-                override fun onAccuracyChanged(s: Sensor?, a: Int) {}
-            }
-            sm.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
-            stopFeel = { sm.unregisterListener(listener) }
+            if (ready.getAndSet(2) == 1) tell()
             timer = repo.scope.launch {
                 delay(LISTEN_MS)
                 if (mine != run) return@launch

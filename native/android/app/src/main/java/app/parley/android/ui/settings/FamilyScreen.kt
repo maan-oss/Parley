@@ -280,7 +280,7 @@ private fun codeSheet() {
                         val url = "${app.parley.android.BuildConfig.SERVER.trimEnd('/')}/settings/family?join=$code"
                         Box(Modifier.align(Alignment.CenterHorizontally).width(232.dp).clip(RoundedCornerShape(22.dp)).padding(6.dp)
                             .semantics { contentDescription = t("settings.family.code.qr", "name" to (me?.name ?: "")) }) {
-                            QrPlate(url) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 40.dp) }
+                            QrPlate(url) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", app.parley.android.ui.components.LocalQrHole.current) }
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Txt(t("settings.family.code.orType"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())

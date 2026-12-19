@@ -245,20 +245,7 @@ fun FloatField(
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
                     translationY = -up * (if (multi) 16.dp.toPx() + size.height / 2f else size.height / 2f + (height.toPx() - size.height) / 2f)
                 }
-                // Risen, the name sits on a little pill of the field's own colour, grown in as it rises: it reads the same over
-                // the field and over whatever is behind it, in a page or a drawer.
-                .drawBehind {
-                    if (up > 0.01f) {
-                        val padX = 7.dp.toPx(); val padY = 1.5.dp.toPx()
-                        val w = size.width + padX * 2; val h = size.height + padY * 2
-                        val k = 0.82f + 0.18f * up
-                        val tl = androidx.compose.ui.geometry.Offset(-padX + (1 - k) * w / 2, -padY + (1 - k) * h / 2)
-                        val sz = androidx.compose.ui.geometry.Size(w * k, h * k)
-                        val cr = androidx.compose.ui.geometry.CornerRadius(sz.height / 2)
-                        // On the field's own colour only: no ring of its own round it, the outline's gap is its frame.
-                        drawRoundRect(c.field, tl, sz, cr, alpha = up)
-                    }
-                },
+                // Risen, it is the name alone, sitting in the gap the outline opens for it: no pill or ground of its own.
         )
         Row(
             Modifier.align(if (multi) Alignment.TopStart else Alignment.CenterStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (multi) 16.dp else 0.dp, bottom = if (multi) 14.dp else 0.dp),

@@ -122,15 +122,15 @@ object Calls {
             if (start == null || start.callId.isEmpty() || (start.status != "ringing" && start.status != "waiting")) {
                 end(
                     when (start?.status) {
-                        "busy" -> "On another call"
-                        "unavailable" -> "Not available"
+                        "busy" -> app.parley.android.data.t("calls.end.busy")
+                        "unavailable" -> app.parley.android.data.t("calls.end.unavailable")
                         "screen" -> "Can't be reached right now"
                         else -> "Couldn't call. Check your connection."
                     },
                 )
                 return@launch
             }
-            update { it.copy(callId = start.callId, note = if (start.status == "waiting") "Calling" else "Ringing") }
+            update { it.copy(callId = start.callId, note = if (start.status == "waiting") app.parley.android.data.t("calls.status.calling") else app.parley.android.data.t("calls.status.ringing")) }
             CallService.start(context)
             audio(true)
             ringback(true)
@@ -151,7 +151,7 @@ object Calls {
         val v = _view.value ?: return
         if (v.phase != Phase.Incoming) return
         stopRinging()
-        update { it.copy(phase = Phase.Connecting, note = "Connecting") }
+        update { it.copy(phase = Phase.Connecting, note = app.parley.android.data.t("calls.status.connecting")) }
         CallService.start(context)
         audio(true)
         scope.launch {
@@ -185,7 +185,7 @@ object Calls {
         val v = _view.value ?: return
         stopRinging()
         scope.launch {
-            end("Declined", quiet = true)
+            end(app.parley.android.data.t("calls.end.declined"), quiet = true)
             try { engine.answerCall(v.callId, false, null) } catch (e: Exception) {}
         }
     }
@@ -193,7 +193,7 @@ object Calls {
     fun hangUp() {
         val v = _view.value ?: return
         if (v.callId.isNotEmpty()) engine.hangUp(v.callId)
-        scope.launch { end("Call ended") }
+        scope.launch { end(app.parley.android.data.t("calls.status.ended")) }
     }
 
     fun toggleMute() {
@@ -267,16 +267,16 @@ object Calls {
             }
             "accepted" -> if (v != null && v.callId == callId) {
                 ringback(false)
-                update { it.copy(phase = Phase.Connecting, note = "Connecting") }
+                update { it.copy(phase = Phase.Connecting, note = app.parley.android.data.t("calls.status.connecting")) }
             }
-            "declined" -> if (v != null && v.callId == callId) end("Declined")
+            "declined" -> if (v != null && v.callId == callId) end(app.parley.android.data.t("calls.end.declined"))
             "ended" -> if (v != null && v.callId == callId) {
                 end(
                     when (e.optString("reason")) {
-                        "missed", "timeout" -> if (v.incoming) "Missed call" else "No answer"
-                        "busy" -> "On another call"
-                        "unavailable" -> "Not available"
-                        else -> "Call ended"
+                        "missed", "timeout" -> if (v.incoming) "Missed call" else app.parley.android.data.t("calls.end.noAnswer")
+                        "busy" -> app.parley.android.data.t("calls.end.busy")
+                        "unavailable" -> app.parley.android.data.t("calls.end.unavailable")
+                        else -> app.parley.android.data.t("calls.status.ended")
                     },
                 )
             }
@@ -379,9 +379,9 @@ object Calls {
             override fun onConnectionChange(state: PeerConnection.PeerConnectionState) {
                 when (state) {
                     PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(phase = Phase.Live, since = if (it.since > 0) it.since else System.currentTimeMillis(), note = "") }
-                    PeerConnection.PeerConnectionState.DISCONNECTED -> update { if (it.phase == Phase.Live) it.copy(note = "Reconnecting") else it }
+                    PeerConnection.PeerConnectionState.DISCONNECTED -> update { if (it.phase == Phase.Live) it.copy(note = app.parley.android.data.t("calls.status.reconnecting")) else it }
                     PeerConnection.PeerConnectionState.FAILED -> scope.launch {
-                        update { it.copy(note = "Reconnecting") }
+                        update { it.copy(note = app.parley.android.data.t("calls.status.reconnecting")) }
                         if (offerer) {
                             val p = pc ?: return@launch
                             val offer = p.create(true, iceRestart = true) ?: return@launch

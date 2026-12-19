@@ -87,12 +87,15 @@ fun TitledList(
     }
     val morph by animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "morph")
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val composedHeadH = headH
     Box(modifier.fillMaxSize()) {
         LazyColumn(
             state = state,
             // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
             // screen, under the title, before its padding was known, and showed as a flash of something else.
-            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (headH > 0) 1f else 0f }.edgeTop(statusTop),
+            // The height as this composition laid the padding out with (not as measured since): the header is measured in
+            // the same frame, after the list was composed with no room for it.
+            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
             contentPadding = PaddingValues(top = with(density) { headH.toDp() }, bottom = bottom),
             content = content,
         )
@@ -425,7 +428,8 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val fade = Modifier.fadeUnder { headH }
     Box(modifier.fillMaxSize().background(P.colors.background)) {
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (headH > 0) 1f else 0f }) { body(with(density) { headH.toDp() }, fade) }
+        val composedHeadH = headH
+        Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
         Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { header() }
     }
 }

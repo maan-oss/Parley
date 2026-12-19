@@ -88,6 +88,8 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
      * curve, and come back when it is put down.
      */
     var folded by mutableStateOf(false)
+    /** How much height folding the name away gives back (px), so a drawer of a set height can take it and keep its top still. */
+    var foldGives by mutableStateOf(0)
 }
 
 /** The drawer a piece of content is drawn in, so it can fold the drawer's name away for a lifted search. */
@@ -200,6 +202,7 @@ object Sheets {
         val keysUp = keysAt > 0 || imeNow.getBottom(density) > 0
         val topRoom = maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
         val drop = { if (tall > 0) tall.toFloat() else 3000f }
+        val sheetFold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "sheetFold")
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             // Pulled down, the screen behind brightens as the sheet goes.
             val brighten = if (tall > 0) 1f - (pull.value / tall).coerceIn(0f, 1f) * 0.85f else 1f
@@ -222,7 +225,9 @@ object Sheets {
                     .heightIn(max = maxH)
                     // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring
                     // rather than jumping to its new height; while the keys move it follows them instead.
-                    .then(if (keysMoving || keysUp) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
+                    // Folding for a lifted search, it follows the fold itself (already eased): a spring on top of it overshot,
+                    // and the drawer's top went up and came back.
+                    .then(if (keysMoving || keysUp || entry.spec.folded || sheetFold.value > 0f) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
                     // Where its top rests, read from where it is laid out (before it is slid by the layer below), so a message held
                     // over it sits right on it whatever the window or the keys are doing.
@@ -296,7 +301,7 @@ object Sheets {
                         }
                     }
                 Column(Modifier.fillMaxWidth().then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
-                    if (over) Column(Modifier.fillMaxWidth().foldAway(fold, 10.dp)) {
+                    if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
                                 name,

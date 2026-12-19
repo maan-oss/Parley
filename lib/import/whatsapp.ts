@@ -77,7 +77,9 @@ function attachedFile(text: string): string | null {
 }
 
 export function parseWhatsAppText(source: string, title = "WhatsApp chat"): ParsedChat {
-  const raw = source.replace(/\r\n?/g, "\n").replace(INVISIBLE, "");
+  // An iPhone export marks WhatsApp's own notices (the encryption notice, "changed the group name"…) with an invisible
+  // left-to-right mark straight after the name; it is kept as a sign (\u0001) while the other invisible marks go.
+  const raw = source.replace(/\r\n?/g, "\n").replace(/: \u200e/g, ": \u0001").replace(INVISIBLE, "");
   const lines: { line: string; start: RawLine | null }[] = raw.split("\n").map((line) => ({ line, start: startOf(line) }));
   const starts = lines.flatMap((x) => (x.start ? [x.start] : []));
   const first = dayFirst(starts);
@@ -90,13 +92,18 @@ export function parseWhatsAppText(source: string, title = "WhatsApp chat"): Pars
       const [h, min, s] = timeOf(start.time, start.meridiem);
       const at = new Date(fullYear, month - 1, day, h, min, s).getTime();
       const sender = splitSender(start.rest);
-      const body = sender ? sender.text : start.rest;
+      const notice = sender ? sender.text.startsWith("\u0001") : false;
+      const body = sender ? sender.text.replace(/\u0001/g, "") : start.rest;
       const from = sender ? sender.from : "";
       if (!sender) {
         messages.push({ at, from, kind: "system", text: body });
         continue;
       }
       const media = attachedFile(body);
+      if (notice && !media && !OMITTED.test(body.trim())) {
+        messages.push({ at, from: "", kind: "system", text: body });
+        continue;
+      }
       if (media) messages.push({ at, from, kind: "media", text: "", media });
       else if (OMITTED.test(body.trim())) messages.push({ at, from, kind: "media", text: "" });
       else messages.push({ at, from, kind: "text", text: body });

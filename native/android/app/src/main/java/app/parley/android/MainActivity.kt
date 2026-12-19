@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.ime
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -122,6 +123,17 @@ class MainActivity : ComponentActivity() {
                     androidx.compose.ui.platform.LocalHapticFeedback provides if (settings.optBoolean("haptics", true)) feel else quiet,
                     app.parley.android.ui.theme.LocalReduceMotion provides settings.optBoolean("reduceMotion"),
                 ) {
+                    // The keyboard put away with the phone's Back: the box it was typing into lets go too, so no cursor or lit
+                    // outline is left behind waiting for a tap somewhere else.
+                    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+                    val imeInsets = androidx.compose.foundation.layout.WindowInsets.ime
+                    val dens = androidx.compose.ui.platform.LocalDensity.current
+                    val keysUp by androidx.compose.runtime.remember(dens) { androidx.compose.runtime.derivedStateOf { imeInsets.getBottom(dens) > 0 } }
+                    val wasUp = androidx.compose.runtime.remember { booleanArrayOf(false) }
+                    LaunchedEffect(keysUp) {
+                        if (wasUp[0] && !keysUp) focusManager.clearFocus()
+                        wasUp[0] = keysUp
+                    }
                     ParleyTheme(dark, black, settings.optBoolean("highContrast"), app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
                 }
             }

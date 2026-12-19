@@ -2130,6 +2130,25 @@ class ScreenShots {
     }
 
     @Test
+    fun connectSearchFrames() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Connect").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Set up Connect").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Hindi").performClick()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText(app.parley.android.data.t("meet.speak.search")).performClick()
+        for (i in 0..10) { shot("cs-%02d".format(i)); compose.mainClock.advanceTimeBy(48) }
+        compose.mainClock.advanceTimeBy(600)
+        shot("cs-end")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
     fun connect() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

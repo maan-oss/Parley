@@ -1,5 +1,7 @@
 package app.parley.android.ui.updates
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import app.parley.android.ui.remembered
 import androidx.compose.ui.unit.sp
 import app.parley.android.ui.components.metal
@@ -178,7 +180,7 @@ private fun FollowButton(following: Boolean, onClick: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (!following) { Icon(Lucide.plus, c.foreground, size = 14.dp, stroke = 2f); Spacer(Modifier.width(4.dp)) }
-            Txt(if (following) "Following" else "Follow", P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.foreground, weight = FontWeight.Medium)
+            Txt(app.parley.android.data.t(if (following) "channels.following" else "channels.follow"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.foreground, weight = FontWeight.Medium)
         }
     }
 }
@@ -285,8 +287,13 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             }
         }
         when {
-            failed -> Txt("This channel couldn't be opened.", P.type.callout, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(40.dp))
+            failed -> Txt(app.parley.android.data.t("channels.feed.missingTitle"), P.type.callout, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(40.dp))
             view == null -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 6)
+            // Nothing posted yet: the channel's picture, name and followers in the middle of the page, a little above it,
+            // rather than sunk to the foot where the newest post would be.
+            posts.isEmpty() -> Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().padding(bottom = 72.dp)) { ChannelHead(ch!!, following, true) }
+            }
             else -> LazyColumn(Modifier.weight(1f).fillMaxWidth(), reverseLayout = true, contentPadding = PaddingValues(vertical = 10.dp)) {
                 items(posts.reversed(), key = { it.optString("id") }) { p -> PostCard(p, nav) }
                 item(key = "head") { ChannelHead(ch!!, following, posts.isEmpty()) }
@@ -305,13 +312,15 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
 private fun ChannelHead(ch: JSONObject, following: Boolean, empty: Boolean) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Avatar(ch.optString("name"), ch.optInt("hue"), "", 84.dp)
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         Txt(ch.optString("name"), P.type.title, align = TextAlign.Center)
-        Txt("Channel, ${ch.optInt("followers")} followers", P.type.subhead, color = P.colors.mutedForeground)
+        Spacer(Modifier.height(2.dp))
+        Txt(app.parley.android.data.t("channels.info.summary", "followers" to app.parley.android.data.t("channels.followers", "count" to ch.optInt("followers"))), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center)
         val about = ch.optString("description")
-        if (about.isNotBlank()) Txt(about, P.type.body, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-        if (!following && ch.optString("role") != "owner") Txt("Follow it to see its posts.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(top = 14.dp))
-        else if (empty) Txt("No posts yet.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(top = 14.dp))
+        if (about.isNotBlank()) Txt(about, P.type.body, align = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
+        val owner = ch.optString("role") == "owner"
+        if (!following && !owner) Txt(app.parley.android.data.t("channels.feed.followHint"), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 16.dp))
+        else if (empty) Txt(app.parley.android.data.t(if (owner) "channels.feed.emptyOwner" else "channels.feed.emptyFollower"), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 16.dp).widthIn(max = 300.dp))
     }
 }
 

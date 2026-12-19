@@ -167,7 +167,17 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClo
                 )
             }
         }
-        ViewerHeader(who, Color.White, Modifier.graphicsLayer { alpha = fade }, title = "${app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong())} / ${app.parley.android.data.Fmt.number(items.size.toLong())}", onBack = onClose)
+        val context = androidx.compose.ui.platform.LocalContext.current
+        ViewerHeader(who, Color.White, Modifier.graphicsLayer { alpha = fade }, title = app.parley.android.data.t("media.viewer.position", "index" to app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong()), "count" to app.parley.android.data.Fmt.number(items.size.toLong())), actions = {
+            // The photo showing: shared on, or kept in the phone's gallery, as with a single photo.
+            val src = items.getOrNull(pager.currentPage)?.src
+            if (src != null) {
+                ViewerKey(app.parley.android.ui.icons.Lucide.share2, app.parley.android.data.t("common.share"), Color.White) { scope.launch { sharePhoto(context, src) } }
+                ViewerKey(app.parley.android.ui.icons.Lucide.download, app.parley.android.data.t("media.viewer.save"), Color.White) {
+                    scope.launch { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
+                }
+            }
+        }, onBack = onClose)
     }
 }
 

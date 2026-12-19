@@ -1,5 +1,6 @@
 package app.parley.android.ui.connect
 
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import app.parley.android.ui.components.foldAway
@@ -508,7 +509,15 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
         androidx.compose.runtime.SideEffect { sheet?.folded = lifted }
         androidx.activity.compose.BackHandler(lifted) { lifted = false }
         val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "fold")
-        Column(Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.78f).dp)) {
+        // Its height takes back what the drawer's name gives up as it folds, so the drawer's top stays where it is while the
+        // search rises: one movement from the press to the end, nothing settling after.
+        val dens = androidx.compose.ui.platform.LocalDensity.current
+        val baseH = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.78f).dp
+        Column(Modifier.fillMaxWidth().layout { m, cons ->
+            val h = (with(dens) { baseH.roundToPx() } + (sheet?.foldGives ?: 0) * fold.value).toInt().coerceAtMost(cons.maxHeight)
+            val p = m.measure(cons.copy(minHeight = h, maxHeight = h))
+            layout(p.width, h) { p.place(0, 0) }
+        }) {
             Box(Modifier.fillMaxWidth().foldAway(fold).padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.auth.StepDots(step, 4) }
             AnimatedContent(step, Modifier.weight(1f), transitionSpec = {
                 val way = if (targetState > initialState) 1 else -1

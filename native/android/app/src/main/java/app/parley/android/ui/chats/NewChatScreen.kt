@@ -418,7 +418,7 @@ object QrCodeSheet {
                 contentAlignment = Alignment.Center,
             ) {
                 when {
-                    url != null -> QrPlate(url, Modifier.semantics { contentDescription = t("settings.qr.codeLabel", "name" to (me?.name ?: "")) }) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 40.dp, Modifier.fillMaxSize()) }
+                    url != null -> QrPlate(url, Modifier.semantics { contentDescription = t("settings.qr.codeLabel", "name" to (me?.name ?: "")) }) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", app.parley.android.ui.components.LocalQrHole.current) }
                     problem != null -> Txt(app.parley.android.ui.settings.failText(problem), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.danger, align = TextAlign.Center, modifier = Modifier.padding(16.dp))
                     else -> Spinner(c.mutedForeground)
                 }

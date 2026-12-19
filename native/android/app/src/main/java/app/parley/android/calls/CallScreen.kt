@@ -134,7 +134,7 @@ private fun Status(v: Calls.View) {
             if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
         }
         v.note.isNotEmpty() -> v.note
-        v.phase == Calls.Phase.Outgoing -> "Calling"
+        v.phase == Calls.Phase.Outgoing -> app.parley.android.data.t("calls.status.calling")
         else -> ""
     }
     Row(verticalAlignment = Alignment.CenterVertically) {

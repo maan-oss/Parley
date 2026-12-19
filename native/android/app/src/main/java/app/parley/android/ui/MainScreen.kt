@@ -116,7 +116,10 @@ fun MainScreen(nav: Navigator) {
     }
     val holder = rememberSaveableStateHolder()
     Box(Modifier.fillMaxSize()) {
-        for (t in opened) {
+        // The tab showing is always among those drawn, even one never opened in this run (a tab restored, or set before
+        // the screen came up): it was left out, and the page was blank under its tab bar.
+        androidx.compose.runtime.LaunchedEffect(tab) { if (tab !in opened) opened.add(tab) }
+        for (t in if (tab in opened) opened.toList() else opened.toList() + tab) {
             key(t) {
                 val on = t == tab
                 Box(

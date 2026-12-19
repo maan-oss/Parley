@@ -88,7 +88,9 @@ object ImportReader {
         Calendar.getInstance().apply { clear(); set(y, mo - 1, d, h, mi, s) }.timeInMillis
 
     fun parseWhatsApp(source: String, title: String = "WhatsApp chat"): Parsed {
-        val raw = source.replace("\r\n", "\n").replace('\r', '\n').replace(INVISIBLE, "")
+        // An iPhone export marks WhatsApp's own notices (the encryption notice, "changed the group name"…) with an invisible
+        // left-to-right mark straight after the name; it is kept as a sign (\u0001) while the other invisible marks go.
+        val raw = source.replace("\r\n", "\n").replace('\r', '\n').replace(": \u200e", ": \u0001").replace(INVISIBLE, "")
         val lines = raw.split('\n').map { it to startOf(it) }
         val first = dayFirst(lines.mapNotNull { it.second })
         val out = ArrayList<Msg>()
@@ -100,8 +102,11 @@ object ImportReader {
                 val at = local(full, month, day, h, mi, s)
                 val sender = splitSender(start.rest)
                 if (sender == null) { out += Msg(at, "", "system", start.rest); continue }
-                val (from, body) = sender
+                val (from, marked) = sender
+                val notice = marked.startsWith('\u0001')
+                val body = marked.removePrefix("\u0001").replace("\u0001", "")
                 val media = attachedFile(body)
+                if (notice && media == null && !OMITTED.matches(body.trim())) { out += Msg(at, "", "system", body); continue }
                 out += when {
                     media != null -> Msg(at, from, "media", "", media)
                     OMITTED.matches(body.trim()) -> Msg(at, from, "media", "")

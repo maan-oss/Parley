@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.zIndex
 import app.parley.android.ui.remembered
 import android.content.Context
 import android.net.Uri
@@ -665,14 +666,23 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
 
     Column(Modifier.fillMaxSize().background(c.background)) {
         // The header: back, the chat's picture and name, where it came from and how long it is, and its menu.
-        Row(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 62.dp).padding(start = 6.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("common.back") }.clickable(interactionSource = null, indication = null) { nav.pop() }, contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronLeft, c.foreground, size = 27.dp, stroke = 2.1f)
+        // The same bar as a chat's own (ThreadScreen ThreadHeader): the card colour with its soft shadow, 62 high, the chevron
+        // at 29, the picture at 38 and the name at 15.5 with its line under it, so an imported chat reads as a chat.
+        Box(
+            Modifier.fillMaxWidth().zIndex(1f)
+                .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
+                .background(c.card)
+                .statusBarsPadding(),
+        ) {
+        Row(Modifier.fillMaxWidth().height(62.dp).padding(start = 2.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).semantics { contentDescription = t("common.back") }.press { nav.pop() }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.chevronLeft, c.foreground, size = 29.dp, stroke = 2.1f)
             }
-            if (chat != null) Avatar(chat.optString("title"), hueForName(chat.optString("title")), "", 38.dp, Modifier.padding(end = 10.dp))
+            if (chat != null) { Avatar(chat.optString("title"), hueForName(chat.optString("title")), "", 38.dp); Spacer(Modifier.width(10.dp)) }
             Column(Modifier.weight(1f)) {
-                Txt(chat?.optString("title") ?: t("settings.import.title"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), maxLines = 1)
-                if (chat != null) Txt(listOf(Imported.SOURCE[chat.optString("source")].orEmpty(), t("settings.import.count", "count" to chat.optInt("messageCount"))).joinToString(" · "), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
+                Txt(chat?.optString("title") ?: t("settings.import.title"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1)
+                if (chat != null) Txt(listOf(Imported.SOURCE[chat.optString("source")].orEmpty(), t("settings.import.count", "count" to chat.optInt("messageCount"))).joinToString(" · "), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
             }
             if (chat != null) Box(
                 Modifier.size(40.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("common.more") }
@@ -700,6 +710,7 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
                     },
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 2f) }
+        }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Wallpapers.Layer(wallId)

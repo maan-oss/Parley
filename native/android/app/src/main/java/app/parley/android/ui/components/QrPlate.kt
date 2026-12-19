@@ -28,6 +28,9 @@ import com.google.zxing.qrcode.encoder.Encoder
  * cameras read best), its finders drawn as rounded squares. `center` (an avatar) sits in a clear square in the middle, which
  * the error correction restores; a long address (45 modules or more) keeps its middle clear of pictures.
  */
+/** How big the round hole in the middle of a code is, for the picture drawn in it. */
+val LocalQrHole = androidx.compose.runtime.staticCompositionLocalOf { 40.dp }
+
 @Composable
 fun QrPlate(value: String, modifier: Modifier = Modifier, center: (@Composable () -> Unit)? = null) {
     val matrix = remember(value) {
@@ -62,7 +65,13 @@ fun QrPlate(value: String, modifier: Modifier = Modifier, center: (@Composable (
             }
         }
         if (hole > 0 && center != null) {
-            Box(Modifier.fillMaxWidth((hole - 0.4f) / dim).aspectRatio(1f).align(Alignment.Center).clip(CircleShape).background(plate).padding(3.dp)) { center() }
+            // The picture fills its round hole exactly (whatever size the code is drawn at), so it is a whole circle, never
+            // cut off at one side by a picture drawn at a fixed size.
+            Box(Modifier.fillMaxWidth((hole - 0.4f) / dim).aspectRatio(1f).align(Alignment.Center).clip(CircleShape).background(plate).padding(3.dp)) {
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalQrHole provides minOf(maxWidth, maxHeight)) { center() }
+                }
+            }
         }
     }
 }

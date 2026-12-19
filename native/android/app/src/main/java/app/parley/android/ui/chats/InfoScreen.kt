@@ -752,7 +752,7 @@ object InviteLink {
                 Txt(chat.name, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = 8.dp))
                 Txt(t("info.subtitle.group", "count" to chat.memberIds.size), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
                 Box(Modifier.padding(top = 14.dp).widthIn(max = 200.dp).fillMaxWidth(0.54f).clip(RoundedCornerShape(22.dp)).border(1.dp, c.foreground.copy(alpha = 0.1f), RoundedCornerShape(22.dp)).padding(6.dp)) {
-                    QrPlate(link) { Avatar(chat.name, chat.hue, chat.photo, 40.dp, Modifier.fillMaxSize()) }
+                    QrPlate(link) { Avatar(chat.name, chat.hue, chat.photo, app.parley.android.ui.components.LocalQrHole.current) }
                 }
             }
             LinkField(link) {

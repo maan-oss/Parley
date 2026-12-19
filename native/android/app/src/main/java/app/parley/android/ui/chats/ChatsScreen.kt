@@ -653,7 +653,9 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
 private fun ListRows(tiles: List<Tile>) {
     val c = P.colors
     Column(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
-        tiles.forEach { tile ->
+        tiles.forEachIndexed { i, tile ->
+            // A hairline between rows (Archived, Locked chats, Requests, Communities), as between chats: from the label's edge.
+            if (i > 0) Box(Modifier.padding(start = 80.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
             Row(
                 Modifier.fillMaxWidth()
                     .semantics { contentDescription = if (tile.key == "requests" && tile.badge != null) t("chats.requests.row", "count" to tile.badge.first) else tile.label; role = Role.Button }
@@ -861,7 +863,7 @@ private fun ChatRowView(
                         val down = awaitFirstDown(requireUnconsumed = false)
                         if (select != null) return@awaitEachGesture
                         val sinking = scope.launch { sink.animateTo(0.985f, tween(420, easing = androidx.compose.animation.core.FastOutSlowInEasing)) }
-                        val lifted = withTimeoutOrNullUp(460, down.position)
+                        val lifted = withTimeoutOrNullUp(460, down.position, down.uptimeMillis)
                         sinking.cancel()
                         scope.launch { sink.animateTo(1f, tween(180)) }
                         if (!lifted && x.value == 0f) {
@@ -937,11 +939,13 @@ private fun Color.compositeOverBg(bg: Color) = this.compositeOver(bg)
 // True when the finger lifts, moves past the touch slop (the list is being scrolled, or the row swiped) or the touch is taken by
 // something else before [ms]; false when it is still held there. The row sees a move before the list does, so the move itself
 // is what tells a scroll from a hold.
-private suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.withTimeoutOrNullUp(ms: Long, from: Offset = Offset.Unspecified): Boolean =
+private suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.withTimeoutOrNullUp(ms: Long, from: Offset = Offset.Unspecified, downAt: Long = -1L): Boolean =
     withTimeoutOrNull(ms) {
         val slop = viewConfiguration.touchSlop
         while (true) {
             val e = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Final)
+            // The press itself, met again on its last pass (the row's tap has taken it by then): not a sign of anything.
+            if (downAt >= 0 && e.changes.all { it.uptimeMillis <= downAt }) continue
             if (e.changes.all { !it.pressed }) return@withTimeoutOrNull true
             if (e.changes.any { it.isConsumed }) return@withTimeoutOrNull true
             if (from != Offset.Unspecified && e.changes.any { (it.position - from).getDistance() > slop }) return@withTimeoutOrNull true
