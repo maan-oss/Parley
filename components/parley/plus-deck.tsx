@@ -303,31 +303,55 @@ function BubbleCard({ on }: { on: boolean }) {
   );
 }
 
-// The icons, one after another, large, on a dark ground lit by the one in front.
-const ICON_TURNS = ["default", "gloss", "neon", "nebula", "candy", "clay", "sunset", "glitter", "velvet", "mono"];
+// The app icons as the picker shows them: the one in turn large in the middle, named under it, its neighbours either side
+// peeking in from the edges, sliding along one place at a time. The card's light takes the colour of the one in front.
+const ICON_TURNS = [
+  ["gloss", "#478cdc"],
+  ["nebula", "#7761b3"],
+  ["candy", "#eaade1"],
+  ["sunset", "#e08d80"],
+  ["neon", "#2a52c9"],
+  ["clay", "#abb092"],
+  ["velvet", "#a04452"],
+  ["glitter", "#8a5aa0"],
+  ["outline", "#d8cbbb"],
+  ["mono", "#bcbcbc"],
+] as const;
 function IconCard({ on }: { on: boolean }) {
-  const at = useCycle(ICON_TURNS.length, 1100, on);
+  const t = useT();
+  const at = useCycle(ICON_TURNS.length, 1500, on);
+  const n = ICON_TURNS.length;
+  const tint = ICON_TURNS[at][1];
   return (
-    <span className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_42%,#3a2f63,#15121f_72%)]">
-      <span className="absolute inset-0 bg-[radial-gradient(40%_32%_at_50%_44%,rgb(255_255_255/0.16),transparent_70%)]" />
-      {ICON_TURNS.map((id, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={id}
-          src={iconSrc(id)}
-          alt=""
-          draggable={false}
-          className={cn(
-            "absolute top-[44%] left-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2 rounded-[24%] shadow-[0_22px_40px_-18px_rgb(0_0_0/0.8)] transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            i === at ? "scale-100 opacity-100 blur-0" : "scale-[0.86] opacity-0 blur-[6px]",
-          )}
-        />
-      ))}
-      {/* The home screen's row the icon sits in. */}
-      <span className="absolute inset-x-[16%] bottom-[11%] flex justify-between">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="aspect-square w-[13%] rounded-[24%] bg-white/12" />
-        ))}
+    <span className="absolute inset-0 overflow-hidden bg-[#f4efe7] dark:bg-[#1a1816]">
+      <span className="absolute inset-0 transition-[background] duration-700" style={{ background: `radial-gradient(75% 55% at 50% 44%, color-mix(in oklab, ${tint} 46%, transparent), transparent 78%)` }} />
+      {ICON_TURNS.map(([id], i) => {
+        // Where this icon sits relative to the one in front: -1 to the left, 1 to the right, further ones hidden off the card.
+        let rel = (i - at + n) % n;
+        if (rel > n / 2) rel -= n;
+        const near = Math.abs(rel) <= 1;
+        return (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={id}
+            src={iconSrc(id)}
+            alt=""
+            draggable={false}
+            className="absolute top-[44%] size-[44%] rounded-[24%] shadow-[0_24px_40px_-18px_rgb(0_0_0/0.55)] transition-[left,transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              left: `${50 + Math.max(-2, Math.min(2, rel)) * 46}%`,
+              transform: `translate(-50%, -50%) scale(${rel === 0 ? 1 : 0.62})`,
+              opacity: rel === 0 ? 1 : near ? 0.7 : 0,
+              zIndex: rel === 0 ? 2 : 1,
+            }}
+          />
+        );
+      })}
+      {/* The icon's name, as the picker labels it. */}
+      <span className="absolute inset-x-0 bottom-[13%] flex justify-center">
+        <span key={at} className="perk-name rounded-full bg-white/80 px-3.5 py-1 text-[13px] font-semibold text-neutral-900 shadow-[0_6px_16px_-8px_rgb(0_0_0/0.35)] dark:bg-white/14 dark:text-white">
+          {t(`settings.plus.icon.${ICON_TURNS[at][0]}`)}
+        </span>
       </span>
     </span>
   );

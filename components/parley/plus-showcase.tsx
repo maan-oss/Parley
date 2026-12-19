@@ -5,6 +5,7 @@ import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
+import { Mic, Phone } from "lucide-react";
 import { livingSceneOf } from "./living-scene";
 import { useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
@@ -30,12 +31,16 @@ const COLOURS = ["ink", "tide", "ember", "fern", "dusk", "rose"];
 export const BUBBLE_STYLES = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
 
 // The chat on the phone: who sent each line (true: you), and how long it is, as a share of the room.
-const LINES: [boolean, number][] = [
-  [false, 0.62],
-  [true, 0.5],
-  [false, 0.74],
-  [true, 0.4],
+// The chat in the phone: real lines, received and sent in turn (the app's own sample lines, without their emoji).
+const LINES: [boolean, Key][] = [
+  [false, "settings.appearance.previewIn"],
+  [true, "settings.appearance.previewOut"],
+  [false, "settings.plus.previewIn"],
+  [true, "settings.plus.previewOut"],
 ];
+// The person the phone is talking to. A name, not a word to translate.
+const PREVIEW_NAME = "Maya Chen";
+const plain = (s: string) => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
 const LOOP_S = 7.2;
 const CSS = `
 .pls[data-on] .pls-msg{animation:pls-msg ${LOOP_S}s cubic-bezier(.2,.8,.2,1) infinite both}
@@ -83,7 +88,8 @@ export function useCycle(count: number, ms: number, on: boolean): number {
 }
 
 const PHOTO = "radial-gradient(circle at 35% 30%, #ffe2b8 0 18%, transparent 19%), radial-gradient(circle at 50% 95%, #3b5a3a 0 42%, transparent 43%), linear-gradient(160deg, #9cc58a, #4f7d4a 55%, #213a22)";
-const PLAIN_PHOTO = "linear-gradient(150deg, color-mix(in oklab, var(--metal-top) 70%, white), var(--metal-mid))";
+// Maya without a photo: her initials on her colour, as the app draws anyone without one.
+const PLAIN_PHOTO = "linear-gradient(150deg, #e7a3d6, #a8479a)";
 
 // A phone with a chat on it, in a look: its wallpaper (living, while it moves), the look's colours on the bubbles and the
 // header, its header (the portrait one or the bar), its bubble style, and a picture that moves where the look has one.
@@ -94,6 +100,7 @@ export function LookPhone({ look, on, big = false }: { look: Look; on: boolean; 
   const [walls, setWalls] = useState<string[]>([look.wallpaper]);
   if (walls[walls.length - 1] !== look.wallpaper) setWalls((w) => [...w.slice(-1), look.wallpaper]);
   const avatar = big ? 64 : 52;
+  const t = useT();
   return (
     <div className={cn("pls relative shrink-0 rounded-[38px] bg-[#16151a] p-[6px] shadow-[0_30px_60px_-28px_rgb(20_16_40/0.55),0_0_0_1px_rgb(255_255_255/0.06)_inset]", big ? "w-[224px]" : "w-[204px]")} data-on={moving ? "" : undefined} data-plus-theme={look.colour} aria-hidden>
       <style>{CSS}</style>
@@ -109,47 +116,58 @@ export function LookPhone({ look, on, big = false }: { look: Look; on: boolean; 
           );
         })}
         {/* The phone's own top: the time and the island. */}
-        <div className="absolute inset-x-0 top-0 flex h-7 items-center justify-between px-5 text-[10px] font-semibold text-foreground/70">
-          <span className="h-[5px] w-6 rounded-full bg-foreground/45" />
+        <div className="absolute inset-x-0 top-0 flex h-7 items-center justify-between px-5 text-[10px] font-semibold text-foreground/75 tabular-nums">
+          <span className="w-7">9:41</span>
           <span className="h-[14px] w-16 rounded-full bg-[#16151a]" />
-          <span className="h-[5px] w-7 rounded-full bg-foreground/35" />
+          {/* The battery. */}
+          <span className="flex w-7 items-center justify-end gap-[1px]">
+            <span className="relative h-[8px] w-[15px] rounded-[2.5px] border border-current p-[1px]">
+              <span className="block h-full w-[70%] rounded-[1px] bg-current" />
+            </span>
+            <span className="h-[3px] w-[1.5px] rounded-r-full bg-current" />
+          </span>
         </div>
         {look.head === "portrait" ? (
           <div className="absolute inset-x-0 top-9 flex flex-col items-center">
             <span className="pls-ring relative grid place-items-center overflow-hidden rounded-full shadow-[0_0_0_2.5px_var(--metal-mid)] transition-[box-shadow] duration-700" style={{ width: avatar, height: avatar }}>
               <span className={cn("absolute inset-[-6px] rounded-full", look.moving && "pls-face")} style={{ backgroundImage: look.moving ? PHOTO : PLAIN_PHOTO, backgroundSize: "160% 160%" }} />
+              {!look.moving && <span className="relative text-[18px] font-semibold text-white">MC</span>}
             </span>
-            <span className="mt-2 flex flex-col items-center gap-[4px] rounded-[10px] bg-(--field) px-3 pt-[7px] pb-[6px] shadow-[0_2px_8px_-4px_rgb(0_0_0/0.5)]">
-              <span className="h-[7px] w-16 rounded-full bg-foreground/45" />
-              <span className="h-[5px] w-9 rounded-full bg-(--fresh)" />
+            <span className="mt-2 flex flex-col items-center rounded-[10px] bg-(--field) px-3 pt-[5px] pb-[5px] leading-none shadow-[0_2px_8px_-4px_rgb(0_0_0/0.5)]">
+              <span className="text-[11px] font-semibold text-foreground">{PREVIEW_NAME}</span>
+              <span className="mt-[3px] text-[9px] font-medium text-(--fresh)">{t("common.presence.online")}</span>
             </span>
           </div>
         ) : (
           <div className="absolute inset-x-2 top-8 flex h-12 items-center gap-2 rounded-[16px] bg-(--surface)/85 px-3 shadow-[0_1px_0_var(--glass-line)] backdrop-blur-md">
-            <span className="size-7 shrink-0 overflow-hidden rounded-full" style={{ backgroundImage: look.moving ? PHOTO : PLAIN_PHOTO, backgroundSize: "160% 160%" }} />
-            <span className="flex flex-col gap-1">
-              <span className="h-[7px] w-16 rounded-full bg-foreground/45" />
-              <span className="h-[5px] w-10 rounded-full bg-foreground/20" />
+            <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-full text-[10px] font-semibold text-white" style={{ backgroundImage: look.moving ? PHOTO : PLAIN_PHOTO, backgroundSize: "160% 160%" }}>
+              {!look.moving && "MC"}
             </span>
-            <span className="metal ms-auto h-6 w-10 rounded-full transition-[background] duration-700" />
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="truncate text-[11px] font-semibold text-foreground">{PREVIEW_NAME}</span>
+              <span className="mt-[3px] text-[9px] text-muted-foreground">{t("common.presence.online")}</span>
+            </span>
+            <span className="metal ms-auto grid h-6 w-10 place-items-center rounded-full transition-[background] duration-700">
+              <Phone size={11} strokeWidth={2.4} aria-hidden />
+            </span>
           </div>
         )}
         {/* The chat: lines come in one after another, rest, and go, over and over. */}
         <div className="absolute inset-x-3 bottom-16 flex flex-col gap-1.5">
-          {LINES.map(([mine, share], i) => (
+          {LINES.map(([mine, line], i) => (
             <span
               key={i}
               data-bubble-face
               data-mine={mine ? "" : undefined}
               className={cn(
-                "pls-msg flex h-8 items-center px-3 [backdrop-filter:var(--bubble-backdrop)]",
+                "pls-msg flex max-w-[82%] items-center px-2.5 py-[6px] text-[10.5px] leading-[1.25] [backdrop-filter:var(--bubble-backdrop)]",
                 mine
                   ? "self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)]"
                   : "self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)]",
               )}
-              style={{ width: `${Math.round(share * 100)}%`, animationDelay: `${0.25 + i * 0.75}s` }}
+              style={{ animationDelay: `${0.25 + i * 0.75}s`, color: mine ? "var(--bubble-out-text)" : undefined }}
             >
-              <span className="h-[6px] w-[72%] rounded-full" style={{ background: mine ? "color-mix(in oklab, var(--bubble-out-text) 55%, transparent)" : "rgb(0 0 0 / 0.2)" }} />
+              <span className="line-clamp-2 min-w-0">{plain(t(line))}</span>
             </span>
           ))}
           <span className="pls-dots flex h-6 w-11 items-center justify-center gap-[3px] self-start rounded-full bg-(--bubble-in)" style={{ animationDelay: "0.25s" }}>
@@ -160,8 +178,10 @@ export function LookPhone({ look, on, big = false }: { look: Look; on: boolean; 
         </div>
         {/* The message bar. */}
         <div className="absolute inset-x-3 bottom-4 flex items-center gap-2">
-          <span className="h-9 flex-1 rounded-full bg-(--field) shadow-[0_2px_8px_-4px_rgb(0_0_0/0.4)]" />
-          <span className="metal size-9 shrink-0 rounded-full transition-[background] duration-700" />
+          <span className="flex h-9 flex-1 items-center rounded-full bg-(--field) px-3.5 text-[11px] text-muted-foreground shadow-[0_2px_8px_-4px_rgb(0_0_0/0.4)]">{t("thread.composer.placeholder")}</span>
+          <span className="metal grid size-9 shrink-0 place-items-center rounded-full transition-[background] duration-700">
+            <Mic size={14} strokeWidth={2.2} aria-hidden />
+          </span>
         </div>
       </div>
     </div>

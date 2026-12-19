@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.togetherWith
@@ -376,28 +377,31 @@ object PlusDrawers {
             ) {
                 Row(Modifier.fillMaxWidth().background(c.chrome).padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SiteArt(if (look.icon == "default") "/icon-192.png" else "/plus-icons/${look.icon}-192.png", Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)))
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Box(Modifier.width(56.dp).height(6.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.65f)))
-                        Box(Modifier.width(36.dp).height(5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.25f)))
+                    Column {
+                        Txt(PREVIEW_NAME, P.type.caption.copy(fontSize = 11.sp, lineHeight = 13.sp), color = c.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+                        Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 9.sp, lineHeight = 11.sp), color = c.mutedForeground, maxLines = 1)
                     }
                 }
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     Wallpapers.Layer(look.wallpaper, maxSide = 640)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(false to 0.7f, true to 0.56f, false to 0.46f, true to 0.66f).forEach { (mine, share) ->
+                        PREVIEW_LINES.forEach { (mine, key) ->
                             Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
                                 Box(
-                                    Modifier.fillMaxWidth(share).height(22.dp)
+                                    Modifier.fillMaxWidth(0.86f).wrapContentWidth(if (mine) Alignment.End else Alignment.Start)
                                         .clip(if (mine) RoundedCornerShape(10.dp, 3.dp, 10.dp, 10.dp) else RoundedCornerShape(3.dp, 10.dp, 10.dp, 10.dp))
-                                        .then(if (mine) Modifier.background(Brush.linearGradient(listOf(c.metalTop, c.metalMid))) else Modifier.background(c.bubbleIn)),
-                                )
+                                        .then(if (mine) Modifier.background(Brush.linearGradient(listOf(c.metalTop, c.metalMid))) else Modifier.background(c.bubbleIn))
+                                        .padding(horizontal = 8.dp, vertical = 5.dp),
+                                ) { Txt(plainLine(t(key)), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 12.sp), color = if (mine) c.metalText else c.foreground, maxLines = 2) }
                             }
                         }
                     }
                 }
                 Row(Modifier.fillMaxWidth().background(c.chrome).padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.weight(1f).height(28.dp).clip(CircleShape).background(c.field).border(1.dp, c.border, CircleShape))
-                    Box(Modifier.size(28.dp).metal(c, CircleShape, lifted = false))
+                    Box(Modifier.weight(1f).height(28.dp).clip(CircleShape).background(c.field).border(1.dp, c.border, CircleShape).padding(horizontal = 10.dp), contentAlignment = Alignment.CenterStart) {
+                        Txt(t("thread.composer.placeholder"), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 12.sp), color = c.mutedForeground, maxLines = 1)
+                    }
+                    Box(Modifier.size(28.dp).metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) { Icon(Lucide.mic, c.metalText, size = 12.dp, stroke = 2.2f) }
                 }
             }
         }
@@ -481,8 +485,10 @@ object PlusDrawers {
                         }
                     }
                 } else {
-                    BubbleFace(false, true, Modifier.align(Alignment.Start).fillMaxWidth(0.54f)) { Spacer(Modifier.height(15.dp)) }
-                    BubbleFace(true, true, Modifier.align(Alignment.End).fillMaxWidth(0.68f)) { Spacer(Modifier.height(18.dp)) }
+                    // The swatch's own two short lines, so each style is seen with words in it.
+                    val tiny = P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 11.sp)
+                    BubbleFace(false, true, Modifier.align(Alignment.Start)) { Txt(plainLine(t("settings.plus.previewIn")), tiny, color = c.foreground, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)) }
+                    BubbleFace(true, true, Modifier.align(Alignment.End)) { Txt(plainLine(t("settings.plus.previewOut")), tiny, color = c.bubbleOutText, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) }
                 }
             }
         }
@@ -513,8 +519,14 @@ object PlusDrawers {
                         Wallpapers.Layer("plus-lagoon", maxSide = 900)
                         if (id == "classic") MiniClassic(icon) else MiniPortrait(icon, play = on)
                         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Box(Modifier.fillMaxWidth(0.62f).height(24.dp).clip(RoundedCornerShape(3.dp, 12.dp, 12.dp, 12.dp)).background(Color.White.copy(alpha = 0.9f)))
-                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { Box(Modifier.fillMaxWidth(0.52f).height(24.dp).clip(RoundedCornerShape(12.dp, 3.dp, 12.dp, 12.dp)).background(c.bubbleOut)) }
+                            Box(Modifier.fillMaxWidth(0.88f).wrapContentWidth(Alignment.Start).clip(RoundedCornerShape(3.dp, 12.dp, 12.dp, 12.dp)).background(Color.White.copy(alpha = 0.92f)).padding(horizontal = 9.dp, vertical = 5.dp)) {
+                                Txt(plainLine(t("settings.appearance.previewIn")), P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 13.sp), color = Color(0xFF1F1D1A), maxLines = 2)
+                            }
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                                Box(Modifier.fillMaxWidth(0.88f).wrapContentWidth(Alignment.End).clip(RoundedCornerShape(12.dp, 3.dp, 12.dp, 12.dp)).background(c.bubbleOut).padding(horizontal = 9.dp, vertical = 5.dp)) {
+                                    Txt(plainLine(t("settings.appearance.previewOut")), P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 13.sp), color = c.bubbleOutText, maxLines = 2)
+                                }
+                            }
                         }
                     }
                     val ink by androidx.compose.animation.animateColorAsState(if (on) c.foreground else c.mutedForeground, tween(200), label = "styleInk")
@@ -630,3 +642,10 @@ internal fun PreviewWords(words: String, time: String, style: androidx.compose.u
         }
     }
 }
+
+/** The little phones' chat (plus-showcase.tsx LINES): the app's own sample lines, received and sent in turn. */
+private val PREVIEW_LINES = listOf(false to "settings.appearance.previewIn", true to "settings.appearance.previewOut", false to "settings.plus.previewIn", true to "settings.plus.previewOut")
+/** The person a little phone is talking to. A name, not a word to translate. */
+private const val PREVIEW_NAME = "Maya Chen"
+private val PICTOGRAPHS = Regex("\\p{So}\uFE0F?")
+private fun plainLine(s: String) = s.replace(PICTOGRAPHS, "").trim()

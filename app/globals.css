@@ -5862,3 +5862,19 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 .event-rsvp-on > span {
   filter: invert(1) grayscale(1) contrast(9);
 }
+
+/* The Plus deck's icon card: the name of the icon in front settles in as it comes. */
+@keyframes perk-name {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.perk-name {
+  animation: perk-name 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .perk-name {
+    animation: none;
+  }
+}

@@ -1672,10 +1672,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           title={name}
           status={
             call.phase === "connecting" ? (
-              <>
-                <Lock size={12} strokeWidth={2.5} className="shrink-0" aria-hidden />
-                <CallStatusLine className="truncate tabular-nums" text={answer.at ? clock : t("calls.screen.encrypted")} running={!!answer.at} />
-              </>
+              <CallStatusLine className="truncate tabular-nums" text={answer.at ? clock : t("calls.status.connecting")} running={!!answer.at} />
             ) : (
               <>
                 <CallStatusLine className="truncate tabular-nums" text={call.remoteScreen && pictured ? t("calls.status.sharing", { status: statusText }) : statusText} running={timerShown} />

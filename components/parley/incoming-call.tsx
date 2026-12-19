@@ -9,13 +9,13 @@ import { vibrate as vibrateNow } from "@/lib/haptics";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { Lock, MessageSquare, Pencil } from "lucide-react";
+import { MessageSquare, Pencil } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { openDirect } from "@/app/actions";
 import type { Key } from "@/lib/i18n";
 import { answered } from "@/lib/i18n/errors";
 import type { Id } from "@/lib/types";
-import { AnswerButtons, answerWhenShown, CallHalo, CallHeader, CallSheet, EncryptedLine, SheetAction, useRingBeats, VideoOffPill } from "./call-screen";
+import { AnswerButtons, answerWhenShown, CallHalo, CallHeader, CallSheet, SheetAction, useRingBeats, VideoOffPill } from "./call-screen";
 import { callGlow } from "./call-light";
 import { ScreenedWords } from "./call-screening";
 import { useI18n, useT } from "./i18n";
@@ -259,15 +259,11 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
         title={name}
         status={
           answered ? (
-            <>
-              <Lock size={12} strokeWidth={2.5} className="shrink-0" aria-hidden />
-              <span className="truncate">{t("calls.screen.encrypted")}</span>
-            </>
+            <span className="truncate">{t("calls.status.connecting")}</span>
           ) : (
             <span className="flex min-w-0 flex-col items-center gap-1.5">
               <span className="max-w-full truncate">{kind}</span>
               {from && <span className="max-w-full truncate text-[14px]">{from}</span>}
-              <EncryptedLine />
             </span>
           )
         }

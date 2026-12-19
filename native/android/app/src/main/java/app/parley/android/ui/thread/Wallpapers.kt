@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.wrapContentWidth
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -423,13 +424,15 @@ object Wallpapers {
                         val shown = if (wall == "default" && chatId != null) settings.optString("wallpaperDefault", "default") else wall
                         if (PHOTO.matches(shown)) PhotoFill(shown) else TileFill(shown, cover = true)
                         Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-                            Column(Modifier.fillMaxWidth(0.58f).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(c.bubbleIn).padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Box(Modifier.fillMaxWidth(0.85f).height(8.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.25f)))
-                                Box(Modifier.fillMaxWidth(0.55f).height(8.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.25f)))
+                            // Their line and yours, in real words with their times (plus-deck.tsx BubbleChat), yours in the colour picked.
+                            val words = P.type.body.copy(fontSize = 14.sp, lineHeight = 18.sp)
+                            val small = P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 15.sp)
+                            val nine = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 41) }.timeInMillis
+                            Box(Modifier.fillMaxWidth(0.86f).wrapContentWidth(Alignment.Start).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(c.bubbleIn)) {
+                                app.parley.android.ui.settings.PreviewWords(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), app.parley.android.data.Fmt.clock(nine), words, small, c.foreground, c.mutedForeground, Modifier.padding(start = 13.dp, end = 11.dp, top = 8.dp, bottom = 7.dp))
                             }
-                            Column(Modifier.align(Alignment.End).fillMaxWidth(0.5f).clip(RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(preview.bubbleOut).padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.End) {
-                                Box(Modifier.fillMaxWidth(0.8f).height(8.dp).clip(CircleShape).background(preview.bubbleOutText.copy(alpha = 0.6f)))
-                                Box(Modifier.fillMaxWidth(0.45f).height(8.dp).clip(CircleShape).background(preview.bubbleOutText.copy(alpha = 0.6f)))
+                            Box(Modifier.align(Alignment.End).fillMaxWidth(0.86f).wrapContentWidth(Alignment.End).clip(RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(preview.bubbleOut)) {
+                                app.parley.android.ui.settings.PreviewWords(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), app.parley.android.data.Fmt.clock(nine + 60_000), words, small, preview.bubbleOutText, preview.bubbleOutText.copy(alpha = 0.65f), Modifier.padding(start = 13.dp, end = 11.dp, top = 8.dp, bottom = 7.dp))
                             }
                         }
                     }

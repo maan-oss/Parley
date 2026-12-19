@@ -180,6 +180,7 @@ export const iconSrc = (id: string, png = false) => (id === DEFAULT_APP_ICON ? (
 // Where the icon shows, drawn as it looks there: Parley's tab in the browser (with the unread count on it), an alert, and Parley
 // on a phone's home screen. The icon picked drops into each. Pictures only: the note under it says the same in words.
 function IconPlaces({ id }: { id: string }) {
+  const t = useT();
   const src = iconSrc(id, true);
   return (
     <div aria-hidden data-icon-places className="relative mx-auto mt-2 h-[214px] w-full max-w-[340px] overflow-hidden rounded-[30px] bg-[linear-gradient(165deg,color-mix(in_oklab,var(--metal-top)_42%,var(--background)),color-mix(in_oklab,var(--metal-bottom)_62%,var(--background)))] shadow-[0_0_0_1px_var(--border),0_18px_36px_-24px_rgb(0_0_0/0.5)]">
@@ -194,25 +195,21 @@ function IconPlaces({ id }: { id: string }) {
           <span className="truncate">Parley</span>
           <span className="ms-auto h-[2px] w-2 rotate-45 rounded-full bg-foreground/40" />
         </span>
-        <span className="mb-2 h-[5px] w-14 rounded-full bg-foreground/15" />
       </div>
       {/* An alert, as the phone shows it. */}
       <div className="absolute inset-x-3 top-12 flex items-center gap-2.5 rounded-[18px] bg-white/75 px-3 py-2.5 shadow-[0_8px_20px_-12px_rgb(0_0_0/0.45)] backdrop-blur-xl dark:bg-black/45">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={`n-${id}`} src={src} alt="" width={34} height={34} className="icon-pop size-[34px] shrink-0 rounded-[9px]" />
         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <span className="flex items-center justify-between">
+          <span className="flex items-center justify-between leading-none">
             <span className="text-[12.5px] font-semibold text-foreground">Parley</span>
-            <span className="h-[5px] w-5 rounded-full bg-foreground/25" />
+            <span className="text-[10.5px] text-muted-foreground">{t("status.time.justNow")}</span>
           </span>
-          <span className="h-[6px] w-[80%] rounded-full bg-foreground/35" />
+          <span className="truncate text-[11.5px] leading-none text-foreground/80">Maya Chen: {t("settings.appearance.previewIn")}</span>
         </span>
       </div>
       {/* The home screen's row, Parley in it with its count. */}
       <div className="absolute inset-x-0 bottom-4 flex items-end justify-center gap-5">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="size-[50px] rounded-[14px] bg-white/35 dark:bg-white/10" />
-        ))}
         <span className="relative">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={`h-${id}`} src={src} alt="" width={50} height={50} className="icon-pop size-[50px] rounded-[14px] shadow-[0_6px_14px_-8px_rgb(0_0_0/0.55)]" />

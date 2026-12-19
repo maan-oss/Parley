@@ -1,5 +1,9 @@
 package app.parley.android.calls
 
+import app.parley.android.ui.icons.Glyphs
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.offset
+import androidx.compose.animation.togetherWith
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -45,7 +49,12 @@ import app.parley.android.ui.theme.nameInk
 @Composable
 fun GroupCallScreen(v: GroupCalls.View) {
     Box(Modifier.fillMaxSize().background(Stage)) {
-        if (v.phase == GroupCalls.Phase.Incoming) Incoming(v) else Live(v)
+        // Answering, the ring fades into the call rather than cutting to it.
+        androidx.compose.animation.AnimatedContent(
+            v.phase == GroupCalls.Phase.Incoming,
+            transitionSpec = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(260, delayMillis = 60)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(180)) },
+            label = "groupRing",
+        ) { ringing -> Box(Modifier.fillMaxSize()) { if (ringing) Incoming(v) else Live(v) } }
     }
 }
 
@@ -60,20 +69,20 @@ private fun Incoming(v: GroupCalls.View) {
                 else t(if (v.video) "calls.bubble.groupVideo" else "calls.bubble.groupVoice"),
                 large = true,
             )
-            Spacer(Modifier.height(6.dp))
-            StatusLine(t("calls.screen.encrypted"), large = false, icon = Lucide.lock)
         }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             CallHalo(v.chatName, v.chatHue, "", 156.dp, Beat.Incoming)
         }
-        AnswerKeys(
-            video = v.video,
-            declineLabel = t("calls.incoming.ignore"),
-            acceptLabel = t("calls.incoming.join"),
-            onDecline = { GroupCalls.decline() },
-            onAccept = { GroupCalls.accept() },
-            onMessage = null,
-        )
+        CallFoot(Foot.Ring) {
+            AnswerKeys(
+                video = v.video,
+                declineLabel = t("calls.incoming.ignore"),
+                acceptLabel = t("calls.incoming.join"),
+                onDecline = { GroupCalls.decline() },
+                onAccept = { GroupCalls.accept() },
+                onMessage = null,
+            )
+        }
     }
 }
 
@@ -113,13 +122,15 @@ private fun Live(v: GroupCalls.View) {
         val tiles = v.members.map { m -> Tile(m.userId, m.name.substringBefore(' '), m.name, m.hue, m.photo, videos[m.userId].takeIf { m.video }, m.muted, mirror = false) } +
             Tile("me", t("common.you"), me?.name ?: t("common.you"), me?.hue ?: 0, me?.photo ?: "", if (v.cameraOn) local else null, v.muted, mirror = true)
         Grid(tiles, Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 4.dp))
-        Island {
-            IslandKey(Lucide.volume2, if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker, enabled = !ended) { GroupCalls.toggleSpeaker() }
-            IslandKey(if (v.cameraOn) Lucide.video else Lucide.videoOff, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn, enabled = !ended) {
-                if (v.cameraOn) GroupCalls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) GroupCalls.toggleCamera() }
+        CallFoot(Foot.Live) {
+            Island {
+                IslandKey(Lucide.volume2, if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker, enabled = !ended) { GroupCalls.toggleSpeaker() }
+                IslandKey(Glyphs.video, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn, enabled = !ended) {
+                    if (v.cameraOn) GroupCalls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) GroupCalls.toggleCamera() }
+                }
+                IslandKey(Lucide.micOff, if (v.muted) t("calls.control.unmute") else t("calls.control.mute"), on = v.muted, enabled = !ended) { GroupCalls.toggleMute() }
+                EndKey(t("calls.control.leave"), enabled = !ended) { GroupCalls.leave() }
             }
-            IslandKey(if (v.muted) Lucide.micOff else Lucide.mic, if (v.muted) t("calls.control.unmute") else t("calls.control.mute"), on = v.muted, enabled = !ended) { GroupCalls.toggleMute() }
-            EndKey(t("calls.control.leave"), enabled = !ended) { GroupCalls.leave() }
         }
     }
 }
@@ -135,7 +146,7 @@ private data class Tile(val key: String, val label: String, val name: String, va
 private fun Grid(tiles: List<Tile>, modifier: Modifier) {
     val n = tiles.size
     val cols = if (n <= 2) 1 else 2
-    val avatar = when { n == 1 -> 96.dp; n == 2 -> 72.dp; n <= 4 -> 60.dp; else -> 48.dp }
+    val avatar = when { n == 1 -> 112.dp; n == 2 -> 88.dp; n <= 4 -> 72.dp; else -> 56.dp }
     val rows = mutableListOf<List<Tile>>()
     var i = 0
     if (cols == 2 && n % 2 == 1) { rows += listOf(tiles[0]); i = 1 }
@@ -160,21 +171,26 @@ private fun Grid(tiles: List<Tile>, modifier: Modifier) {
     }
 }
 
-/** A tile's voice line (VoiceLine): a dotted line beside the picture, with a crossed-out microphone before it while muted. */
+/**
+ * A tile's voice line (VoiceLine): a dotted line across the foot of the tile, drawn edge to edge, that rises into bars
+ * while the person talks.
+ */
 @Composable
-private fun VoiceDots(muted: Boolean, modifier: Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        if (muted) { Icon(Lucide.micOff, Dim, size = 16.dp, stroke = 2f); Spacer(Modifier.width(8.dp)) }
-        Canvas(Modifier.weight(1f).height(28.dp)) {
-            val d = 3.dp.toPx()
-            val step = d * 2f
-            var x = d / 2f
-            while (x < size.width) { drawCircle(Dim.copy(alpha = 0.6f), radius = d / 2f, center = Offset(x, size.height / 2f)); x += step }
-        }
+private fun VoiceDots(modifier: Modifier) {
+    Canvas(modifier.height(28.dp)) {
+        val d = 3.dp.toPx()
+        val step = d * 2.2f
+        val n = ((size.width + step - d) / step).toInt().coerceAtLeast(1)
+        val start = (size.width - (n - 1) * step) / 2f
+        for (k in 0 until n) drawCircle(Dim.copy(alpha = 0.55f), radius = d / 2f, center = Offset(start + k * step, size.height / 2f))
     }
 }
 
-/** One person in the call (GroupTile): their picture filling the tile, or a slate card in their colour with their picture at its foot. */
+/**
+ * One person in the call (GroupTile). With their camera on, their picture fills the tile with their name over its top.
+ * Without it, a slate card in their colour: their name at the top, their picture in the middle (with a crossed-out
+ * microphone on its corner while they're muted), and their voice as a dotted line across the foot.
+ */
 @Composable
 private fun TileView(tile: Tile, avatar: Dp, modifier: Modifier) {
     Box(modifier.clip(RoundedCornerShape(20.dp)).background(CallCard)) {
@@ -188,24 +204,30 @@ private fun TileView(tile: Tile, avatar: Dp, modifier: Modifier) {
                 if (tile.muted) { Spacer(Modifier.width(6.dp)); Icon(Lucide.micOff, Color.White, size = 14.dp, stroke = 2f) }
             }
         } else {
-            // A soft light in the person's colour from the foot of the tile, behind their picture.
+            // A soft light in the person's colour behind their picture.
             Canvas(Modifier.fillMaxSize()) {
-                val c = Offset(size.width * 0.1f, size.height * 0.92f)
-                val r = maxOf(size.width, size.height) * 0.6f
-                drawCircle(Brush.radialGradient(0f to hsl(tile.hue, .45f, .40f, .24f), .55f to hsl(tile.hue, .40f, .30f, .08f), .8f to Color.Transparent, center = c, radius = r), radius = r, center = c)
+                val c = Offset(size.width / 2f, size.height * 0.48f)
+                val r = maxOf(size.width, size.height) * 0.62f
+                drawCircle(Brush.radialGradient(0f to hsl(tile.hue, .45f, .40f, .26f), .55f to hsl(tile.hue, .40f, .30f, .08f), .85f to Color.Transparent, center = c, radius = r), radius = r, center = c)
             }
             Txt(
                 tile.label,
-                P.type.title.copy(fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
+                P.type.title.copy(fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold),
                 color = nameInk(tile.hue, dark = true),
                 maxLines = 1,
                 modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, end = 14.dp, top = 12.dp),
             )
-            Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 12.dp, end = 14.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.align(Alignment.Center)) {
                 Avatar(tile.name, tile.hue, tile.photo, avatar)
-                Spacer(Modifier.width(12.dp))
-                VoiceDots(tile.muted, Modifier.weight(1f))
+                if (tile.muted) {
+                    val badge = (avatar * 0.34f).coerceIn(24.dp, 32.dp)
+                    Box(
+                        Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(badge).clip(CircleShape).background(CallCard).padding(2.dp).clip(CircleShape).background(Key),
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(Lucide.micOff, Ink, size = badge * 0.52f, stroke = 2.2f) }
+                }
             }
+            VoiceDots(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 10.dp))
         }
     }
 }

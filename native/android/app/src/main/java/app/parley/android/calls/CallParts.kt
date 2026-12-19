@@ -10,6 +10,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -232,8 +234,12 @@ internal fun CallHalo(name: String, hue: Int, photo: String, size: Dp, beat: Bea
                 }
             }
             Box(Modifier.graphicsLayer { scaleX = push.value; scaleY = push.value }) { Avatar(name, hue, photo, size) }
+            // What hangs under the picture (their mute) takes no room, so the picture holds its place when it comes and goes.
+            Box(Modifier.align(Alignment.BottomCenter).layout { m, c ->
+                val p = m.measure(androidx.compose.ui.unit.Constraints())
+                layout(0, 0) { p.place(-p.width / 2, 0) }
+            }) { under() }
         }
-        under()
     }
 }
 
@@ -250,7 +256,7 @@ internal fun MutedPill(text: String) {
 /** The controls' island: a black rounded bar floating over the foot of the screen (ControlBar). */
 @Composable
 internal fun Island(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Box(modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 16.dp), contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(26.dp)
         Row(
             Modifier.shadow(28.dp, shape, ambientColor = Color.Black, spotColor = Color.Black).clip(shape).background(IslandFill).border(1.dp, Color.White.copy(alpha = 0.06f), shape).padding(horizontal = 14.dp, vertical = 12.dp),
@@ -319,7 +325,7 @@ internal fun AnswerKeys(
     messageLabel: String = "",
 ) {
     Row(
-        Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 26.dp),
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 22.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
         Row(Modifier.width(if (onMessage != null) 360.dp else 300.dp), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -333,7 +339,7 @@ internal fun AnswerKeys(
 /** The ended call's one key: Done, white with a cross. */
 @Composable
 internal fun DoneKey(label: String, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 26.dp), horizontalArrangement = Arrangement.Center) {
+    Row(Modifier.fillMaxWidth().padding(bottom = 22.dp), horizontalArrangement = Arrangement.Center) {
         LabelledKey(label, Tone.Light, onClick = onClick) { Icon(Lucide.x, Stage, size = 26.dp, stroke = 2.2f) }
     }
 }
@@ -379,6 +385,26 @@ internal fun CallBar(name: String, hue: Int, photo: String, status: String, mute
             contentAlignment = Alignment.Center,
         ) { HangUp(19.dp) }
     }
+}
+
+enum class Foot { Ring, Live, Ended }
+
+/**
+ * The foot of a call screen: the ring's keys, the island, or Done. One fixed height for all three, so the picture above
+ * holds its place, and one changes into the next in place: the old keys shrink a little as they fade, the new grow in.
+ */
+@Composable
+internal fun CallFoot(foot: Foot, modifier: Modifier = Modifier, content: @Composable (Foot) -> Unit) {
+    androidx.compose.animation.AnimatedContent(
+        foot,
+        modifier.fillMaxWidth().navigationBarsPadding().height(128.dp),
+        transitionSpec = {
+            (androidx.compose.animation.fadeIn(tween(220, delayMillis = 80)) + androidx.compose.animation.scaleIn(androidx.compose.animation.core.spring(dampingRatio = 0.82f, stiffness = 420f), initialScale = 0.9f)) togetherWith
+                (androidx.compose.animation.fadeOut(tween(150)) + androidx.compose.animation.scaleOut(tween(180), targetScale = 0.92f)) using androidx.compose.animation.SizeTransform(clip = false)
+        },
+        contentAlignment = Alignment.BottomCenter,
+        label = "foot",
+    ) { f -> Box(Modifier.fillMaxWidth().height(128.dp), contentAlignment = Alignment.BottomCenter) { content(f) } }
 }
 
 /** How much room the call bar takes at the top of the app, under the status bar. */

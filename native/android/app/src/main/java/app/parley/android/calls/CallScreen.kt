@@ -42,6 +42,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.parley.android.ParleyApp
 import app.parley.android.data.t
 import app.parley.android.ui.components.press
+import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import kotlinx.coroutines.launch
@@ -154,16 +155,12 @@ private fun CallScreen(v: Calls.View) {
                     },
                 ) {
                     when {
-                        incoming -> {
-                            StatusLine(t(if (v.video) "calls.incoming.video" else "calls.incoming.voice"), large = true)
-                            Spacer(Modifier.height(6.dp))
-                            StatusLine(t("calls.screen.encrypted"), large = false, icon = Lucide.lock)
-                        }
+                        incoming -> StatusLine(t(if (v.video) "calls.incoming.video" else "calls.incoming.voice"), large = true)
                         ended -> {
                             val lasted = if (v.since > 0 && endedAt > 0) "  ·  " + clock(endedAt - v.since) else ""
                             StatusLine((v.note.ifEmpty { t("calls.status.ended") }) + lasted, large = true)
                         }
-                        v.phase == Calls.Phase.Connecting -> StatusLine(t("calls.screen.encrypted"), large = true, icon = Lucide.lock)
+                        v.phase == Calls.Phase.Connecting -> StatusLine(t("calls.status.connecting"), large = true)
                         v.phase == Calls.Phase.Live && v.note.isEmpty() -> StatusLine(clock(now - v.since), large = !showRemote, overVideo = showRemote, icon = if (v.remoteMuted && showRemote) Lucide.micOff else null)
                         v.note.isNotEmpty() -> StatusLine(v.note, large = !showRemote, overVideo = showRemote)
                         else -> StatusLine(t("calls.status.calling"), large = true)
@@ -183,24 +180,26 @@ private fun CallScreen(v: Calls.View) {
                     }
                 }
             }
-            when {
-                incoming -> AnswerKeys(
-                    video = v.video,
-                    declineLabel = t("calls.decline"),
-                    acceptLabel = t("calls.accept"),
-                    onDecline = { Calls.decline() },
-                    onAccept = { CallPermissions.ask(v.video) { ok -> if (ok) Calls.accept() else Calls.decline() } },
-                    onMessage = { Calls.decline(); message() },
-                    messageLabel = t("calls.incoming.message"),
-                )
-                ended -> DoneKey(t("common.done")) { Calls.dismiss() }
-                else -> Island(Modifier.graphicsLayer { alpha = chromeA }) {
-                    IslandKey(Lucide.volume2, if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker) { Calls.toggleSpeaker() }
-                    IslandKey(if (v.cameraOn) Lucide.video else Lucide.videoOff, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn) {
-                        if (v.cameraOn) Calls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) Calls.toggleCamera() }
+            CallFoot(if (incoming) Foot.Ring else if (ended) Foot.Ended else Foot.Live, Modifier.graphicsLayer { alpha = chromeA }) { f ->
+                when (f) {
+                    Foot.Ring -> AnswerKeys(
+                        video = v.video,
+                        declineLabel = t("calls.decline"),
+                        acceptLabel = t("calls.accept"),
+                        onDecline = { Calls.decline() },
+                        onAccept = { CallPermissions.ask(v.video) { ok -> if (ok) Calls.accept() else Calls.decline() } },
+                        onMessage = { Calls.decline(); message() },
+                        messageLabel = t("calls.incoming.message"),
+                    )
+                    Foot.Ended -> DoneKey(t("common.done")) { Calls.dismiss() }
+                    Foot.Live -> Island {
+                        IslandKey(Lucide.volume2, if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker) { Calls.toggleSpeaker() }
+                        IslandKey(Glyphs.video, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn) {
+                            if (v.cameraOn) Calls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) Calls.toggleCamera() }
+                        }
+                        IslandKey(Lucide.micOff, if (v.muted) t("calls.control.unmute") else t("calls.control.mute"), on = v.muted) { Calls.toggleMute() }
+                        EndKey(t("calls.control.end")) { Calls.hangUp() }
                     }
-                    IslandKey(if (v.muted) Lucide.micOff else Lucide.mic, if (v.muted) t("calls.control.unmute") else t("calls.control.mute"), on = v.muted) { Calls.toggleMute() }
-                    EndKey(t("calls.control.end")) { Calls.hangUp() }
                 }
             }
         }

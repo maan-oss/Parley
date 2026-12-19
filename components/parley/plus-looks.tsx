@@ -8,7 +8,7 @@
 
 import { startTransition, useEffect, useRef, useState } from "react";
 import { lazyPart } from "./lazy";
-import { Lock, Music2 } from "lucide-react";
+import { Lock, Mic, Music2 } from "lucide-react";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, NO_LOOK, isPlusLook, type PlusLook } from "@/lib/billing-rules";
 import { DEFAULT_BUBBLE } from "@/lib/bubbles";
 import { DEFAULT_RINGTONE } from "@/lib/ringtones";
@@ -42,12 +42,14 @@ const LOOKS: LookDef[] = [
 const lookRingtone = (id: string) => id === DEFAULT_RINGTONE || LOOKS.some((l) => l.ringtone === id);
 
 // The chat on each little phone: who sent each line (true: you) and how much of the width it takes.
-const LINES: [boolean, number][] = [
-  [false, 0.7],
-  [true, 0.56],
-  [false, 0.46],
-  [true, 0.66],
+// The little phone's chat: the app's own sample lines, without their emoji, received and sent in turn.
+const LINES: [boolean, Key][] = [
+  [false, "settings.appearance.previewIn"],
+  [true, "settings.appearance.previewOut"],
+  [false, "settings.plus.previewIn"],
+  [true, "settings.plus.previewOut"],
 ];
+const plainLine = (s: string) => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
 
 // The new look taken on at once, every colour in the same frame (lib/plus-look.ts). It used to open out in a circle from the
 // card (a View Transition): on a phone that showed the new look, then a picture of the old one over it, then the new again,
@@ -146,6 +148,7 @@ function shapeOf(bubble: string, mine: boolean): React.CSSProperties {
 // One look on a small phone: its page colour on the header and the message bar, its icon, its wallpaper, its bubbles, and its
 // metal on the send button. Drawn in the look itself (data-plus-look on the phone), so it shows true inside any other look.
 function LookScreen({ look, on }: { look: LookDef; on: boolean }) {
+  const t = useT();
   const wall = findWallpaper(look.wallpaper);
   return (
     <span
@@ -164,26 +167,30 @@ function LookScreen({ look, on }: { look: LookDef; on: boolean }) {
       <span className="relative z-[1] flex items-center gap-2 bg-(--chrome-fill) px-3 pt-3.5 pb-2.5 shadow-[0_1px_0_var(--glass-line)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={iconSrc(look.icon)} alt="" width={28} height={28} draggable={false} className="size-7 shrink-0 rounded-[8px] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.4)]" />
-        <span className="flex min-w-0 flex-col gap-1">
-          <span className="h-[6px] w-14 rounded-full bg-foreground/65" />
-          <span className="h-[5px] w-9 rounded-full bg-foreground/25" />
+        <span className="flex min-w-0 flex-col leading-none">
+          <span className="truncate text-[11px] font-semibold">Maya Chen</span>
+          <span className="mt-[3px] truncate text-[9px] text-muted-foreground">{t("common.presence.online")}</span>
         </span>
       </span>
       <span className={cn("relative flex-1 overflow-hidden", look.wallpaper === "default" && "chat-paper")} style={wall && wall.css !== "none" ? { background: wall.css } : undefined}>
         {look.wallpaper !== "default" && <LivingStill id={look.wallpaper} className="absolute inset-0 size-full object-cover" />}
         <span className="absolute inset-x-2.5 bottom-2.5 flex flex-col gap-1.5">
-          {LINES.map(([mine, share], i) => (
+          {LINES.map(([mine, line], i) => (
             <span
               key={i}
-              className={cn("block h-[22px]", mine ? "self-end" : "self-start shadow-[0_1px_1px_rgb(0_0_0/0.06)]")}
-              style={{ width: `${Math.round(share * 100)}%`, background: mine ? "var(--look-sheen)" : "var(--look-in)", ...shapeOf(look.bubble, mine) }}
-            />
+              className={cn("block max-w-[86%] truncate px-2 py-[5px] text-[9.5px] leading-[1.2]", mine ? "self-end text-(--metal-text)" : "self-start text-foreground shadow-[0_1px_1px_rgb(0_0_0/0.06)]")}
+              style={{ background: mine ? "var(--look-sheen)" : "var(--look-in)", ...shapeOf(look.bubble, mine) }}
+            >
+              {plainLine(t(line))}
+            </span>
           ))}
         </span>
       </span>
       <span className="flex items-center gap-1.5 bg-(--chrome-fill) px-2.5 py-2.5 shadow-[0_-1px_0_var(--glass-line)]">
-        <span className="h-7 flex-1 rounded-full bg-(--field) shadow-[inset_0_0_0_1px_var(--border)]" />
-        <span className="metal size-7 shrink-0 rounded-full" />
+        <span className="flex h-7 min-w-0 flex-1 items-center truncate rounded-full bg-(--field) px-2.5 text-[9.5px] text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)]">{t("thread.composer.placeholder")}</span>
+        <span className="metal grid size-7 shrink-0 place-items-center rounded-full">
+          <Mic size={12} strokeWidth={2.3} aria-hidden />
+        </span>
       </span>
     </span>
   );

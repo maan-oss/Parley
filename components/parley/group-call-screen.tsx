@@ -102,12 +102,12 @@ function useSpeaking(stream: MediaStream | null, off: boolean) {
 // is in the dark theme), so someone is the same colour in the call as in the chat.
 const nameInk = (hue: number) => `oklch(0.79 0.11 ${hue + 25})`;
 
-// A tile with no picture takes a soft light in the person's colour, from behind their picture (at the foot of a large
-// tile, in the middle of a small one), as the one-to-one stage does: the card is theirs, not an empty slate.
+// A tile with no picture takes a soft light in the person's colour from behind their picture, in the middle of the tile,
+// as the one-to-one stage does: the card is theirs, not an empty slate.
 const tileWash = (hue: number, compact: boolean) =>
   compact
     ? `radial-gradient(75% 70% at 50% 42%, hsl(${hue} 45% 40% / 0.26) 0%, transparent 78%)`
-    : `radial-gradient(60% 58% at 10% 92%, hsl(${hue} 45% 40% / 0.24) 0%, hsl(${hue} 40% 30% / 0.08) 55%, transparent 80%)`;
+    : `radial-gradient(62% 60% at 50% 48%, hsl(${hue} 45% 40% / 0.26) 0%, hsl(${hue} 40% 30% / 0.08) 55%, transparent 82%)`;
 
 // How high each dot of a voice line rises while the person talks. Uneven, so the line moves like a voice.
 const WAVE = [1.8, 2.6, 3.8, 2.4, 4.6, 3.2, 2, 4, 2.8, 1.8, 3.4, 2.2, 1.6, 2.8, 3.6, 2.2, 4.2, 2.6, 1.8, 3, 2.4, 1.6];
@@ -120,7 +120,7 @@ function VoiceLine({ on, muted }: { on: boolean; muted: boolean }) {
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2">
       {muted && <MicOff size={16} className="shrink-0 text-(--call-dim)" role="img" aria-label={t("calls.tile.muted")} />}
-      <span aria-hidden data-on={live || undefined} className="call-wave flex h-7 min-w-0 flex-1 items-center gap-[3px] overflow-hidden">
+      <span aria-hidden data-on={live || undefined} className="call-wave flex h-7 min-w-0 flex-1 items-center justify-between gap-[3px] overflow-hidden">
         {WAVE.map((h, i) => (
           <span key={i} className={cn("size-[3px] shrink-0 rounded-full transition-colors", live ? "bg-(--call-ink)" : "bg-(--call-dim)/60")} style={{ "--wave": h, animationDelay: `${(i * 0.13) % 0.8}s` } as CSSProperties} />
         ))}
@@ -247,14 +247,25 @@ function GroupTile({
       ) : (
         <>
           <motion.div layout="position" layoutDependency={moves} className="absolute start-3.5 end-3.5 top-3 min-w-0">
-            <p className="truncate text-[20px] leading-tight font-semibold md:text-[22px]" style={{ color: ink }}>
+            <p className="truncate text-[17px] leading-tight font-semibold md:text-[19px]" style={{ color: ink }}>
               {name}
             </p>
             {tile.status && <p className="mt-0.5 truncate text-[13px] text-(--call-dim)">{tile.status}</p>}
           </motion.div>
-          <motion.div layout="position" layoutDependency={moves} className="absolute start-3 end-3.5 bottom-3 flex items-center gap-3">
-            <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />
-            <VoiceLine on={speaking} muted={!!tile.muted} />
+          {/* Their picture in the middle, with a crossed-out microphone on its corner while they're muted, and their voice
+              as a dotted line across the foot of the tile. */}
+          <motion.div layout="position" layoutDependency={moves} className="absolute inset-0 grid place-items-center">
+            <span className="relative">
+              <Avatar name={tile.full} hue={tile.hue} photo={tile.photo} size={avatar} />
+              {tile.muted && (
+                <span role="img" aria-label={t("calls.tile.muted")} className="absolute -end-0.5 -bottom-0.5 grid place-items-center rounded-full bg-(--call-key) text-(--call-ink) ring-2 ring-(--call-card)" style={{ width: Math.max(24, Math.min(32, avatar * 0.34)), height: Math.max(24, Math.min(32, avatar * 0.34)) }}>
+                  <MicOff size={Math.round(Math.max(24, Math.min(32, avatar * 0.34)) * 0.52)} strokeWidth={2.2} aria-hidden />
+                </span>
+              )}
+            </span>
+          </motion.div>
+          <motion.div layout="position" layoutDependency={moves} className="absolute inset-x-3.5 bottom-2.5 flex">
+            <VoiceLine on={speaking} muted={false} />
           </motion.div>
         </>
       )}
@@ -394,7 +405,7 @@ function CallGrid({
   }
   const plan = gridPlan(tiles.length, desktop);
   // The picture at the foot of a tile with no video: larger while the tiles are few and large.
-  const avatar = tiles.length === 1 ? (desktop ? 112 : 96) : tiles.length === 2 ? (desktop ? 88 : 72) : tiles.length <= 4 ? (desktop ? 72 : 60) : desktop ? 56 : 48;
+  const avatar = tiles.length === 1 ? (desktop ? 128 : 112) : tiles.length === 2 ? (desktop ? 104 : 88) : tiles.length <= 4 ? (desktop ? 84 : 72) : desktop ? 64 : 56;
   // On a phone, nine people or more would make every tile too small to see: the grid keeps about the size it has for eight
   // (two across, four down) and scrolls, with the top of the next row showing so it's plain there are more. It scrolls below
   // the call's title, never under it. A tile scrolled out of view receives no video until it's back (useTileReport).
