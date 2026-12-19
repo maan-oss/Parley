@@ -63,9 +63,10 @@ JNIEXPORT jint JNICALL Java_app_parley_android_ai_ParleyAiNative_loadBackends(JN
 // load, one path per line.
 JNIEXPORT jlong JNICALL Java_app_parley_android_ai_ParleyAiNative_load(JNIEnv * env, jclass, jbyteArray model_path,
                                                                      jobjectArray pack_paths, jint n_ctx, jint n_threads,
-                                                                     jobjectArray skipped_out) {
+                                                                     jboolean repack, jobjectArray skipped_out) {
     auto * e = new Engine();
     parley_ai::LoadOptions opts;
+    opts.repack = repack == JNI_TRUE;
     opts.n_ctx = n_ctx > 0 ? n_ctx : opts.n_ctx;
     opts.n_threads = n_threads > 0 ? n_threads : opts.n_threads;
     std::string error;

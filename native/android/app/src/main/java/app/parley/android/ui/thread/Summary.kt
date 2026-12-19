@@ -85,17 +85,23 @@ fun showSummary(count: Int, messages: List<MessageRow>, unreadFrom: String?, meN
         LaunchedEffect(Unit) {
             if (!app.parley.android.ai.AiEngine.downloaded || lines.size < 3) return@LaunchedEffect
             val first = meName.substringBefore(' ').ifEmpty { meName }
-            val (system, user) = Recap.buildPrompt(lines, first, app.parley.android.data.languageInfo(app.parley.android.data.Words.language).name, group)
+            val language = app.parley.android.data.languageInfo(app.parley.android.data.Words.language).name
+            // The same instructions and the same reading as Parley AI's own chat (AiBrain), so a summary here is as good as one
+            // there, and the engine's kept state for its instructions is used by both.
+            val given = app.parley.android.ai.AiBrain.worthReading(lines)
+            val user = app.parley.android.ai.AiBrain.catchUp("this chat", app.parley.android.ai.AiBrain.forModel(given, first, !group), unread = true, asksShown = asks.isNotEmpty(), me = first)
+            val asked = asks.flatMap { it.refs }.toSet()
+            fun read(text: String) = app.parley.android.ai.AiBrain.lines(text, given, meName).filter { p -> p.refs.isEmpty() || !p.refs.all { it in asked } }
             var answer = ""
             writing = true
             written = emptyList()
             try {
-                app.parley.android.ai.AiEngine.generate(system, user).collect { piece ->
+                app.parley.android.ai.AiEngine.generate(listOf("system" to app.parley.android.ai.AiBrain.system(first, language), "user" to user), maxTokens = 170, temperature = 0.2f).collect { piece ->
                     answer += piece
-                    val ps = Recap.groundRecap(Recap.parseAnswer(answer.substring(0, answer.lastIndexOf('\n') + 1), lines), lines, meName)
+                    val ps = read(answer.substring(0, answer.lastIndexOf('\n') + 1))
                     if (ps.size != written?.size) written = ps
                 }
-                written = Recap.groundRecap(Recap.parseAnswer(answer, lines), lines, meName).ifEmpty { null }
+                written = read(answer).ifEmpty { null }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (_: Throwable) {

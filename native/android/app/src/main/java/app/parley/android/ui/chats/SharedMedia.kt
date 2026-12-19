@@ -74,6 +74,7 @@ import app.parley.android.ui.theme.P
 import app.parley.android.ui.thread.LinkCardInfo
 import app.parley.android.ui.thread.PhotoViewer
 import app.parley.android.ui.thread.VideoViewer
+import app.parley.android.ui.thread.viewerSource
 import app.parley.android.ui.thread.linkCardOf
 import app.parley.android.ui.thread.linkRanges
 import kotlinx.coroutines.launch
@@ -132,7 +133,10 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
             }
         }
         viewing?.let { (m, r) ->
-            if (m.kind == "video") VideoViewer(m.id, r.src) { viewing = null } else PhotoViewer(r.src) { viewing = null }
+            // Who sent it and when, along the viewer's top, as in the chat.
+            val who = if (m.mine) repo.me.value?.let { me -> app.parley.android.ui.thread.ViewerWho(t("common.you"), me.hue, me.photo, m.createdAt) }
+            else app.parley.android.ui.thread.ViewerWho(m.senderName, m.senderHue, repo.person(m.senderId)?.photo.orEmpty(), m.createdAt)
+            if (m.kind == "video") VideoViewer(m.id, r.src) { viewing = null } else PhotoViewer(r.src, who) { viewing = null }
         }
     }
 }
@@ -209,7 +213,7 @@ private fun Tile(m: MessageRow, r: MediaRef, onOpen: () -> Unit, onHold: () -> U
         if (value == null) value = if (video) poster.takeIf { it.isNotEmpty() }?.let { repo.picture(it, 480) } else repo.picture(r.src, 480)
     }
     Box(
-        Modifier.aspectRatio(1f).background(P.colors.muted)
+        Modifier.aspectRatio(1f).viewerSource(r.src, 0.dp).background(P.colors.muted)
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onHold, onClick = onOpen),
         contentAlignment = Alignment.Center,
     ) {

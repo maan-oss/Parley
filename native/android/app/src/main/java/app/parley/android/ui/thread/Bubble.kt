@@ -732,7 +732,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
             .width(maxWidth - 6.dp)
             .aspectRatio(ratio)
             // Where it is, so the viewer grows out of it (ViewerFrom).
-            .onGloballyPositioned { if (it.isAttached) ViewerFrom.rects[media.src] = it.boundsInWindow() }
+            .viewerSource(media.src, 15.dp)
             .clip(RoundedCornerShape(15.dp))
             .background(P.colors.muted)
             .then(if (bmp != null || m.kind == "video") Modifier.pointerInput(media.src) { detectTapGestures(onTap = { onOpen(if (m.kind == "video") "video:${m.id}:${media.src}" else media.src) }) } else Modifier),

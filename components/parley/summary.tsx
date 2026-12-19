@@ -10,7 +10,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
-import { buildPrompt, groundRecap, parseAnswer, quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
+import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
+import { catchUp as catchUpPrompt, forModel, lines as answerLines, system as brainSystem, worthReading } from "@/lib/assistant/brain";
 import { generate, installedPacks } from "@/lib/assistant/engine";
 import { route } from "@/lib/assistant/packs";
 import { languageInfo } from "@/lib/i18n";
@@ -74,23 +75,34 @@ function SummaryBody({ messages, unreadFrom, group, onJump }: { messages: Messag
     if (!downloaded || lines.length < 3) return;
     const stop = new AbortController();
     const me = state.me.name;
-    const prompt = buildPrompt(lines, { me: me.split(" ")[0] || me, language: languageInfo(lang).name, group });
+    const first = me.split(" ")[0] || me;
+    // The same instructions and reading as Parley AI's own chat (lib/assistant/brain.ts), so a summary here is as good as one
+    // there; what's waiting on the person shows under its own heading, so the model leaves it out.
+    const given = worthReading(lines);
+    const asked = new Set(recap.asks.flatMap((a) => a.refs));
+    const read = (text: string) => answerLines(text, given, me).filter((p) => !p.refs.length || !p.refs.every((r) => asked.has(r)));
+    const prompt = {
+      messages: [
+        { role: "system" as const, content: brainSystem(first, languageInfo(lang).name) },
+        { role: "user" as const, content: catchUpPrompt("this chat", forModel(given, first, !group), true, recap.asks.length > 0, first) },
+      ],
+    };
     const packs = route(lines, installedPacks());
     void (async () => {
       let answer = "";
       let count = 0;
       setWritten({ points: [], done: false });
       try {
-        for await (const piece of generate(prompt, stop.signal, packs)) {
+        for await (const piece of generate(prompt, stop.signal, packs, { maxTokens: 170, temperature: 0.15 })) {
           answer += piece;
-          const points = groundRecap(parseAnswer(answer.slice(0, answer.lastIndexOf("\n") + 1), lines), lines, me);
+          const points = read(answer.slice(0, answer.lastIndexOf("\n") + 1));
           if (points.length !== count) {
             count = points.length;
             setWritten({ points, done: false });
           }
         }
         if (stop.signal.aborted) return;
-        const points = groundRecap(parseAnswer(answer, lines), lines, me);
+        const points = read(answer);
         setWritten(points.length ? { points, done: true } : null);
       } catch {
         if (!stop.signal.aborted) setWritten(null);

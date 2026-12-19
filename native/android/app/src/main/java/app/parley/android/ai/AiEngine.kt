@@ -41,11 +41,11 @@ object AiEngine {
         val url get() = "https://huggingface.co/$repo/resolve/main/$file"
     }
 
-    // The same two as the website's native set (engine.ts NATIVE_MODELS): light for any phone, sharp (Gemma 4 E2B, Google's
-    // quantization-aware 4-bit build) for a phone with memory to spare; tools/bench/RESULTS.md has the tests behind the pick.
-    // One model: Qwen3.5 2B, chosen on a real run of Parley's catch-up cases through this engine (AiHostTest). The 0.8B model
-    // copied the messages back line by line, and Gemma 4 E2B wrote about as well at twice the download.
-    val MODEL = Model("qwen2b", "Qwen3.5 2B", "Qwen3.5-2B-Q4_K_M.gguf", "unsloth/Qwen3.5-2B-GGUF", 1_280_835_840, exact = true, sha256 = "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", minMemoryGb = 4)
+    // One model: Gemma 4 E2B (Google's quantization-aware 4-bit build), chosen on graded runs of real chats through this engine
+    // (AiEvalHostTest): it caught up on busy group chats without handing one person's task to another, and answered questions
+    // from the right message, where Qwen3.5 2B, half the download and a little quicker to write, mixed people up. Its per-layer
+    // embeddings are read from the file as they are needed, so it keeps little of the phone's memory.
+    val MODEL = Model("gemma4e2b", "Gemma 4 E2B", "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf", "unsloth/gemma-4-e2b-it-qat-GGUF", 2_620_370_976, exact = true, sha256 = "e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889", minMemoryGb = 4)
 
     data class State(val phase: Phase = Phase.Unknown, val choice: Model = MODEL, val progress: Float = 0f, val total: Long = 0, val size: Long = 0, val problem: Problem? = null, val tight: Boolean = false)
 
@@ -223,6 +223,14 @@ object AiEngine {
         return md.digest().joinToString("") { "%02x".format(it) }
     }
 
+    // On a phone with memory to spare, the weights are laid out for its processor's matrix instructions as they load: reading a
+    // chat's messages then takes about half the time, for a copy of the weights in the app's memory while Parley AI is open.
+    private fun repack(): Boolean = runCatching {
+        val am = app.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val mem = ActivityManager.MemoryInfo().also(am::getMemoryInfo)
+        mem.totalMem >= 7_000_000_000L && !am.isLowRamDevice
+    }.getOrDefault(false)
+
     // The phone's big cores: more threads than that only wait on each other.
     private fun threads() = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
 
@@ -235,7 +243,7 @@ object AiEngine {
         if (backends <= 0) throw IOException("no backend")
         _state.value = _state.value.copy(phase = Phase.Loading)
         try {
-            handle = ParleyAiNative.load(fileOf(m).path.toByteArray(), emptyArray(), CONTEXT, threads(), arrayOfNulls(1))
+            handle = ParleyAiNative.load(fileOf(m).path.toByteArray(), emptyArray(), CONTEXT, threads(), repack(), arrayOfNulls(1))
             loadedFile = m.file
         } catch (e: Throwable) {
             _state.value = _state.value.copy(phase = Phase.Present, problem = Problem.Load)

@@ -19,7 +19,7 @@ object ParleyAiNative {
     }
 
     @JvmStatic external fun loadBackends(dir: ByteArray): Int
-    @JvmStatic external fun load(modelPath: ByteArray, packPaths: Array<ByteArray>, nCtx: Int, nThreads: Int, skippedOut: Array<ByteArray?>): Long
+    @JvmStatic external fun load(modelPath: ByteArray, packPaths: Array<ByteArray>, nCtx: Int, nThreads: Int, repack: Boolean, skippedOut: Array<ByteArray?>): Long
     @JvmStatic external fun packCount(handle: Long): Int
     @JvmStatic external fun generate(handle: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, maxTokens: Int, temperature: Float, topP: Float, packScales: FloatArray, sink: Sink): DoubleArray?
     @JvmStatic external fun cancel(handle: Long)

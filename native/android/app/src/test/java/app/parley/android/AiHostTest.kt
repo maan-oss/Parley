@@ -39,7 +39,7 @@ class AiHostTest {
     fun summarisesForReal() {
         assumeTrue(model != null && ParleyAiNative.linked)
         assertTrue(ParleyAiNative.loadBackends(ByteArray(0)) > 0)
-        val handle = ParleyAiNative.load(model!!.toByteArray(), emptyArray(), 8192, 2, arrayOfNulls(1))
+        val handle = ParleyAiNative.load(model!!.toByteArray(), emptyArray(), 8192, 2, false, arrayOfNulls(1))
         assertTrue(handle != 0L)
         try {
             val (system, user) = Recap.buildPrompt(lines, "Ben Okafor", "English", false)

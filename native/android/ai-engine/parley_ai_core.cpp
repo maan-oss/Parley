@@ -98,6 +98,9 @@ void Engine::unload() {
     packs_.clear();
     pack_paths_.clear();
     if (model_) { llama_model_free(model_); model_ = nullptr; }
+    prefix_tokens_.clear();
+    prefix_state_.clear();
+    prefix_scales_.clear();
 }
 
 bool Engine::load(const std::string & model_path, const std::vector<std::string> & pack_paths, const LoadOptions & opts,
@@ -148,6 +151,7 @@ bool Engine::generate(const std::vector<Message> & messages, const GenerateOptio
     // The prompt, through the model's own template. Text from people (the chat being summed up) is tokenized as plain
     // text, so a message that happens to contain a special token like "<end_of_turn>" cannot end the turn early.
     std::vector<llama_token> tokens;
+    size_t n_system = 0;
     try {
         common_chat_templates_inputs in;
         for (const auto & m : messages) {
@@ -164,6 +168,33 @@ bool Engine::generate(const std::vector<Message> & messages, const GenerateOptio
         for (const auto & part : params.prompt.parts) {
             auto t = common_tokenize(vocab, part.text, /* add_special */ false, /* parse_special */ !part.is_input());
             tokens.insert(tokens.end(), t.begin(), t.end());
+        }
+        // The system message as the template writes it, up to where this reply's own words start: where the saved state can
+        // be picked up from.
+        if (!messages.empty() && messages.front().role == "system") {
+            common_chat_templates_inputs sys;
+            common_chat_msg cm;
+            cm.role = "system";
+            cm.content = messages.front().content;
+            sys.messages.push_back(std::move(cm));
+            // Templates want a question after a system message; any one does, as only the part both share is kept.
+            common_chat_msg q;
+            q.role = "user";
+            q.content = ".";
+            sys.messages.push_back(std::move(q));
+            sys.add_generation_prompt = false;
+            sys.use_jinja = true;
+            sys.enable_thinking = false;
+            const auto sp = common_chat_templates_apply(tmpls_, sys);
+            std::vector<llama_token> st;
+            if (llama_vocab_get_add_bos(vocab)) st.push_back(llama_vocab_bos(vocab));
+            for (const auto & part : sp.prompt.parts) {
+                auto t = common_tokenize(vocab, part.text, false, !part.is_input());
+                st.insert(st.end(), t.begin(), t.end());
+            }
+            size_t same = 0;
+            while (same < st.size() && same + 1 < tokens.size() && st[same] == tokens[same]) ++same;
+            if (same >= 16) n_system = same;
         }
     } catch (const std::exception & e) {
         error = std::string("the prompt could not be formatted: ") + e.what();
@@ -182,7 +213,16 @@ bool Engine::generate(const std::vector<Message> & messages, const GenerateOptio
     }
     llama_set_adapters_lora(ctx_, on.empty() ? nullptr : on.data(), on.size(), scales.empty() ? nullptr : scales.data());
 
+    // Pick up after the system message when it is the one read last time (with the same packs on); otherwise read it and keep
+    // the state it leaves.
     llama_memory_clear(llama_get_memory(ctx_), true);
+    size_t from = 0;
+    const bool same_scales = scales == prefix_scales_;
+    if (n_system > 0 && same_scales && !prefix_state_.empty() && prefix_tokens_.size() == n_system &&
+        std::equal(prefix_tokens_.begin(), prefix_tokens_.end(), tokens.begin())) {
+        if (llama_state_seq_set_data(ctx_, prefix_state_.data(), prefix_state_.size(), 0) > 0) from = n_system;
+        else llama_memory_clear(llama_get_memory(ctx_), true);
+    }
 
     llama_sampler * smpl = llama_sampler_chain_init(llama_sampler_chain_default_params());
     if (opts.temperature <= 0.0f) {
@@ -197,11 +237,14 @@ bool Engine::generate(const std::vector<Message> & messages, const GenerateOptio
 
     bool ok = true;
     stats = Stats{};
-    stats.prompt_tokens = static_cast<int>(tokens.size());
     double t0 = now_ms();
-    // Prompt, a batch at a time; logits only for its very last token.
-    for (int start = 0; start < static_cast<int>(tokens.size()) && ok; start += n_batch) {
-        const int n = std::min(n_batch, static_cast<int>(tokens.size()) - start);
+    // Prompt, a batch at a time; logits only for its very last token. A fresh system message is read on its own first, so the
+    // state after it can be kept.
+    stats.prompt_tokens = static_cast<int>(tokens.size() - from);
+    const bool save_system = n_system > 0 && from == 0;
+    for (int start = static_cast<int>(from); start < static_cast<int>(tokens.size()) && ok;) {
+        const int end_at = save_system && start < static_cast<int>(n_system) ? static_cast<int>(n_system) : static_cast<int>(tokens.size());
+        const int n = std::min(n_batch, end_at - start);
         llama_batch_ext_clear(batch);
         for (int i = 0; i < n; ++i) {
             const int idx = llama_batch_ext_add_token(batch, 0, tokens[start + i]);
@@ -213,6 +256,19 @@ bool Engine::generate(const std::vector<Message> & messages, const GenerateOptio
         if (ret != 0) {
             if (!cancel_.load()) { error = "the model stopped while reading the prompt (" + std::to_string(ret) + ")"; ok = false; }
             else ok = false;
+        }
+        start += n;
+        if (ok && save_system && start == static_cast<int>(n_system)) {
+            prefix_state_.resize(llama_state_seq_get_size(ctx_, 0));
+            const size_t got = llama_state_seq_get_data(ctx_, prefix_state_.data(), prefix_state_.size(), 0);
+            if (got > 0) {
+                prefix_state_.resize(got);
+                prefix_tokens_.assign(tokens.begin(), tokens.begin() + n_system);
+                prefix_scales_ = scales;
+            } else {
+                prefix_state_.clear();
+                prefix_tokens_.clear();
+            }
         }
     }
     stats.prompt_ms = now_ms() - t0;

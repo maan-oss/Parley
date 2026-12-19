@@ -7,6 +7,7 @@
 #pragma once
 
 #include <atomic>
+#include <cstdint>
 #include <functional>
 #include <string>
 #include <vector>
@@ -79,6 +80,12 @@ private:
     std::vector<llama_adapter_lora *> packs_;
     std::vector<std::string> pack_paths_;
     std::atomic<bool> cancel_{false};
+    // The model's state just after the system message (its tokens and the sequence's saved state), so the next reply with the
+    // same system message picks up from there instead of reading it again. Parley AI's system message is the same for every
+    // reply, so each reply only reads its own question and messages.
+    std::vector<int32_t> prefix_tokens_;  // llama_token
+    std::vector<uint8_t> prefix_state_;
+    std::vector<float> prefix_scales_;
 };
 
 // Loads the engine's CPU backends from a folder (the Android app's native library folder), and returns how many devices

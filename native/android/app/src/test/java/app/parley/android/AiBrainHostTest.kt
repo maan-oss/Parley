@@ -35,7 +35,7 @@ class AiBrainHostTest {
     fun replies() {
         assumeTrue(model != null && ParleyAiNative.linked)
         ParleyAiNative.loadBackends(ByteArray(0))
-        val h = ParleyAiNative.load(model!!.toByteArray(), emptyArray(), 4096, 2, arrayOfNulls(1))
+        val h = ParleyAiNative.load(model!!.toByteArray(), emptyArray(), 4096, 2, System.getProperty("parley.ai.repack") == "1", arrayOfNulls(1))
         sys0 = AiBrain.system("Ben", "English")
         var raw = ""
         fun ask(label: String, user: String, max: Int = 160, sys: String = this.sys0): String {
@@ -50,10 +50,10 @@ class AiBrainHostTest {
             val hi = ask("hi", "hi")
             val name = ask("name", "whats ur name")
             val code = ask("code", AiBrain.question("write me a python script to sort a list", emptyList(), outside = true))
-            val catch = ask("catch up Ann", AiBrain.catchUp("Ann Mehta", dinner, unread = true), 200)
+            val catch = ask("catch up Ann", AiBrain.catchUp("Ann Mehta", dinner, unread = true, me = "Ben"), 200)
             val lines = AiBrain.lines(raw, dinner, "Ben Okafor")
             println("-- lines: " + lines.joinToString(" | ") { "${it.text} ${it.refs}" })
-            val notesUp = ask("catch up notes", AiBrain.catchUp("Maan Ghori", notes, unread = false), 200, AiBrain.system("Maan", "English"))
+            val notesUp = ask("catch up notes", AiBrain.catchUp("Maan Ghori", notes, unread = false, me = "Maan"), 200, AiBrain.system("Maan", "English"))
             val when_ = ask("when is dinner", AiBrain.question("when is dinner?", dinner.subList(0, 4)))
             val none = ask("drinks", AiBrain.question("who is bringing the drinks?", emptyList()))
             assertTrue("hi: $hi", hi.isNotBlank())

@@ -502,18 +502,7 @@ object AiWork {
 
     // The messages as the model reads them: "send it to me" from Ann reads as "send it to Ann", so it never takes Ann's "me"
     // for the reader.
-    /**
-     * The messages as the model reads them: Ann's "send it to me" reads as "send it to Ann", and in a one-to-one chat her "can
-     * you pick up Dadi" reads as "can you (Ben) pick up Dadi", so the model never mixes up who is to do what.
-     */
-    private fun forModel(lines: List<Recap.Line>, meFirst: String = "", direct: Boolean = false): List<Recap.Line> = lines.map { l ->
-        if (l.mine) l else {
-            val first = l.who.substringBefore(' ')
-            var text = l.text.replace(Regex("\\bme\\b"), first).replace(Regex("\\bmy\\b"), "$first's")
-            if (direct && meFirst.isNotBlank()) text = text.replace(Regex("\\b([Yy]ou)\\b(?!r)"), "$1 ($meFirst)")
-            l.copy(text = text)
-        }
-    }
+    private fun forModel(lines: List<Recap.Line>, meFirst: String = "", direct: Boolean = false) = AiBrain.forModel(lines, meFirst, direct)
 
     private fun language() = languageInfo(Words.language).name
 
@@ -527,15 +516,15 @@ object AiWork {
         val prompt: String = withContext(Dispatchers.IO) {
             when (intent) {
                 is Scope.Intent.CatchUp -> {
-                    maxTokens = 220
+                    maxTokens = 170
                     when (subject?.kind) {
                         "chat" -> {
                             val chat = chats.firstOrNull { it.id == subject.id }
                             val (lines, from) = chat?.let { linesOf(it, meName) } ?: (emptyList<Recap.Line>() to null)
                             val unread = Recap.unread(lines, from).let { if (from != null) it else emptyList() }
-                            given = (if (unread.isNotEmpty()) unread else lines.takeLast(AiBrain.RECENT_LINES)).takeLast(AiBrain.CATCH_UP_LINES)
+                            given = AiBrain.worthReading(if (unread.isNotEmpty()) unread else lines.takeLast(AiBrain.RECENT_LINES))
                             if (unread.isNotEmpty()) asks = Recap.tidy(Recap.quick(given, meName).asks, given, meName)
-                            AiBrain.catchUp(subject.name, forModel(given, meFirst, chat?.kind == "direct"), unread.isNotEmpty(), asksShown = asks.isNotEmpty())
+                            AiBrain.catchUp(subject.name, forModel(given, meFirst, chat?.kind == "direct"), unread.isNotEmpty(), asksShown = asks.isNotEmpty(), me = meFirst)
                         }
                         "person" -> {
                             val repo = ParleyApp.instance.repo
@@ -547,8 +536,8 @@ object AiWork {
                                 val byId = messages.associateBy { ref(chat.id, it.id) }
                                 for (l in Recap.lines(messages, meName).map { it.copy(id = ref(chat.id, it.id)) }) if (direct || byId[l.id]?.senderId == subject.id) all.add(l)
                             }
-                            given = all.takeLast(PERSON_LINES)
-                            AiBrain.catchUp(subject.name, forModel(given), unread = false)
+                            given = AiBrain.worthReading(all.takeLast(PERSON_LINES))
+                            AiBrain.catchUp(subject.name, forModel(given), unread = false, me = meFirst)
                         }
                         else -> {
                             val all = ArrayList<Recap.Line>()
@@ -556,8 +545,8 @@ object AiWork {
                                 val (lines, from) = linesOf(chat, meName)
                                 all.addAll(Recap.unread(lines, from).takeLast(10).map { it.copy(who = if (chat.kind == "direct") it.who else "${it.who} (in ${chat.name})") })
                             }
-                            given = all.takeLast(AiBrain.CATCH_UP_LINES)
-                            AiBrain.catchUp("everything I haven't read", forModel(given), unread = true)
+                            given = AiBrain.worthReading(all)
+                            AiBrain.catchUp("everything I haven't read", forModel(given), unread = true, me = meFirst)
                         }
                     }
                 }
@@ -577,12 +566,12 @@ object AiWork {
                     AiBrain.question(words, forModel(given))
                 }
                 Scope.Intent.Outside -> { maxTokens = 90; AiBrain.question(words, emptyList(), outside = true) }
-                Scope.Intent.Hello -> { maxTokens = 110; AiBrain.question(words, emptyList()) }
+                Scope.Intent.Hello -> { maxTokens = 110; AiBrain.question(words, emptyList(), wasSearched = false) }
             }
         }
         val messages = listOf("system" to AiBrain.system(meFirst, language())) + history + listOf("user" to prompt)
         var raw = ""
-        AiEngine.generate(messages, maxTokens = maxTokens, temperature = 0.3f).collect { piece ->
+        AiEngine.generate(messages, maxTokens = maxTokens, temperature = 0.15f).collect { piece ->
             raw += piece
             val shown = AiBrain.shown(raw)
             AiChatStore.live(turnId) { it.copy(text = shown) }

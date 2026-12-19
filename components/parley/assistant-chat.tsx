@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Turn, TurnPoint, TurnSubject } from "@/lib/assistant/ask";
 import { conversation } from "@/lib/assistant/conversation";
 import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
-import { CATCH_UP_LINES, RECENT_LINES, catchUp as catchUpPrompt, forModel, history as brainHistory, lines as answerLines, question as questionPrompt, shown as shownText, system as brainSystem } from "@/lib/assistant/brain";
+import { RECENT_LINES, catchUp as catchUpPrompt, forModel, history as brainHistory, lines as answerLines, question as questionPrompt, shown as shownText, system as brainSystem, worthReading } from "@/lib/assistant/brain";
 import { MODELS, cancelDownload, download, generate } from "@/lib/assistant/engine";
 import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
 import { findLines, intent, type Intent, type Subject } from "@/lib/assistant/scope";
@@ -153,18 +153,18 @@ export function AssistantThread({ className }: { className?: string }) {
       let maxTokens = 160;
       let prompt = "";
       if (asked.kind === "catchup") {
-        maxTokens = 220;
+        maxTokens = 170;
         if (subject?.kind === "chat") {
           const chat = shown.find((c) => c.id === subject.id);
           const { lines, unreadFrom } = chat ? linesOf(state, chat, lang) : { lines: [], unreadFrom: null };
           const at = unreadFrom ? lines.findIndex((l) => l.id === unreadFrom) : -1;
           const unread = at >= 0 ? lines.slice(at) : [];
-          given = (unread.length ? unread : lines.slice(-RECENT_LINES)).slice(-CATCH_UP_LINES);
+          given = worthReading(unread.length ? unread : lines.slice(-RECENT_LINES));
           if (unread.length) asks = dressed(tidyPoints(quickRecap(given, me).asks, given, me), given, { names: chat?.kind !== "direct", chats: false });
-          prompt = catchUpPrompt(subject.name, forModel(given, meFirst, chat?.kind === "direct"), unread.length > 0, asks.length > 0);
+          prompt = catchUpPrompt(subject.name, forModel(given, meFirst, chat?.kind === "direct"), unread.length > 0, asks.length > 0, meFirst);
         } else if (subject?.kind === "person") {
-          given = linesFor(subject).lines.slice(-CATCH_UP_LINES);
-          prompt = catchUpPrompt(subject.name, forModel(given), false);
+          given = worthReading(linesFor(subject).lines);
+          prompt = catchUpPrompt(subject.name, forModel(given), false, false, meFirst);
         } else {
           const all: ChatLine[] = [];
           for (const chat of shown.filter((c) => c.unread > 0).sort((a, b) => b.unread - a.unread).slice(0, 5)) {
@@ -172,8 +172,8 @@ export function AssistantThread({ className }: { className?: string }) {
             const at = unreadFrom ? lines.findIndex((l) => l.id === unreadFrom) : -1;
             for (const l of (at >= 0 ? lines.slice(at) : []).slice(-10)) all.push(chat.kind === "direct" ? l : { ...l, who: `${l.who} (in ${chat.name})` });
           }
-          given = all.slice(-CATCH_UP_LINES);
-          prompt = catchUpPrompt("everything I haven't read", forModel(given), true);
+          given = worthReading(all);
+          prompt = catchUpPrompt("everything I haven't read", forModel(given), true, false, meFirst);
         }
       } else if (asked.kind === "ask") {
         const { lines } = linesFor(subject);
@@ -189,11 +189,11 @@ export function AssistantThread({ className }: { className?: string }) {
         prompt = questionPrompt(words, forModel(given));
       } else {
         maxTokens = asked.kind === "outside" ? 90 : 110;
-        prompt = questionPrompt(words, [], asked.kind === "outside");
+        prompt = questionPrompt(words, [], asked.kind === "outside", false);
       }
       const messages = [{ role: "system" as const, content: brainSystem(meFirst, language) }, ...said, { role: "user" as const, content: prompt }];
       let raw = "";
-      for await (const piece of generate({ messages }, signal, [], { maxTokens, temperature: 0.3 })) {
+      for await (const piece of generate({ messages }, signal, [], { maxTokens, temperature: 0.15 })) {
         raw += piece;
         conversation.live(turn.id, { text: shownText(raw) });
       }

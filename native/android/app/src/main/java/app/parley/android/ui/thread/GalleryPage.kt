@@ -172,10 +172,10 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                 ) { adding ->
                     if (!adding) Txt(t("media.attach.gallery"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, maxLines = 1)
                     else Row(
-                        Modifier.height(38.dp).metal(c, CircleShape).semantics { contentDescription = t("thread.tray.add") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 14.dp, end = 6.dp),
+                        Modifier.height(38.dp).metal(c, CircleShape).semantics { contentDescription = t("thread.composer.send") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 14.dp, end = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Txt(t("thread.tray.add"), P.type.callout.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
+                        Txt(t("thread.composer.send"), P.type.callout.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
                         Spacer(Modifier.width(8.dp))
                         Box(Modifier.size(26.dp).clip(CircleShape).background(c.metalText.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                             AnimatedContent(
@@ -258,107 +258,3 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     }
 }
 
-/**
- * The + menu on a phone with the photo picker in it (like Claude's and WhatsApp's): the dock opens straight onto the photos,
- * with the other ways to add something as a row of small keys over them. Picking puts a number on each photo, in the order
- * picked, and Send with the count comes in at the top; it sends them as they are, with no editor in between. The dock opens at
- * this height and keeps it, so nothing in it jumps.
- */
-@OptIn(ExperimentalPhotoPickerComposeApi::class)
-@RequiresApi(34)
-@Composable
-internal fun AttachPanel(items: List<AttachItem>, tones: Map<String, Color>, onRun: (AttachItem) -> Unit, onSend: (List<Uri>) -> Unit, onFail: () -> Unit) {
-    val c = P.colors
-    val scope = rememberCoroutineScope()
-    var picked by remember { mutableStateOf<List<Uri>>(emptyList()) }
-    val state = rememberEmbeddedPhotoPickerState(
-        onSessionError = { onFail() },
-        onUriPermissionGranted = { uris -> picked = (picked + uris).distinct() },
-        onUriPermissionRevoked = { uris -> picked = picked - uris.toSet() },
-        onSelectionComplete = { if (picked.isNotEmpty()) onSend(picked) },
-    )
-    LaunchedEffect(Unit) { state.isExpanded = true }
-    // The picker is drawn by the phone over the app, so it can't move with the dock: it shows once the dock has risen.
-    var ready by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { kotlinx.coroutines.delay(330); ready = true }
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 16.dp)) {
-            Txt(t("media.attach.gallery"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.align(Alignment.CenterStart))
-            androidx.compose.animation.AnimatedVisibility(
-                picked.isNotEmpty(),
-                Modifier.align(Alignment.CenterEnd),
-                enter = fadeIn(tween(160)) + scaleIn(spring(dampingRatio = 0.72f, stiffness = 520f), initialScale = 0.7f),
-                exit = fadeOut(tween(120)) + scaleOut(tween(160), targetScale = 0.8f),
-            ) {
-                Row(
-                    Modifier.height(36.dp).metal(c, CircleShape).semantics { contentDescription = t("thread.composer.send") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 14.dp, end = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Txt(t("thread.composer.send"), P.type.callout.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
-                    Spacer(Modifier.width(8.dp))
-                    Box(Modifier.size(26.dp).clip(CircleShape).background(c.metalText.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-                        AnimatedContent(
-                            picked.size,
-                            transitionSpec = {
-                                val up = targetState > initialState
-                                (slideInVertically(spring(dampingRatio = 0.8f, stiffness = 600f)) { if (up) it else -it } + fadeIn(tween(120))) togetherWith
-                                    (slideOutVertically(tween(160)) { if (up) -it else it } + fadeOut(tween(100)))
-                            },
-                            label = "count",
-                        ) { n -> Txt("$n", P.type.caption.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.metalText, weight = FontWeight.SemiBold) }
-                    }
-                }
-            }
-        }
-        // The other ways: Camera, Document, Location and the rest, each a small key with its own colour.
-        LazyRow(
-            Modifier.fillMaxWidth().semantics { contentDescription = t("thread.composer.attach") },
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(items.filter { it.key != "gallery" }, key = { it.key }) { item ->
-                val tone = tones[item.key] ?: c.foreground
-                Row(
-                    Modifier.height(38.dp).clip(CircleShape).background(lerp(c.surface, tone, 0.12f))
-                        .semantics(mergeDescendants = true) { contentDescription = item.label }
-                        .press(scaleTo = 0.94f) { onRun(item) }.padding(start = 10.dp, end = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
-                ) {
-                    Icon(item.icon, lerp(c.foreground, tone, 0.92f), size = 18.dp, stroke = 1.9f)
-                    Txt(item.label, P.type.callout.copy(fontSize = 14.sp), weight = FontWeight.Medium, maxLines = 1)
-                }
-            }
-        }
-        Box(Modifier.fillMaxWidth().weight(1f)) {
-            if (ready) {
-                val accent = c.primary.toArgb()
-                EmbeddedPhotoPicker(
-                    state,
-                    Modifier.fillMaxSize(),
-                    embeddedPhotoPickerFeatureInfo = remember(accent, c.dark) {
-                        val night = if (c.dark) android.content.res.Configuration.UI_MODE_NIGHT_YES else android.content.res.Configuration.UI_MODE_NIGHT_NO
-                        runCatching {
-                            android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night)
-                                .setAccentColor(android.graphics.Color.pack(accent)).build()
-                        }.getOrElse {
-                            android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).build()
-                        }
-                    },
-                )
-            } else {
-                // Where the photos will be, while the dock rises: the picker's own grid, quietly.
-                Column(Modifier.fillMaxSize().padding(horizontal = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    repeat(4) {
-                        Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                            repeat(3) { Box(Modifier.weight(1f).fillMaxSize().background(c.foreground.copy(alpha = 0.05f))) }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    @Suppress("UNUSED_VARIABLE") val keep = scope
-}

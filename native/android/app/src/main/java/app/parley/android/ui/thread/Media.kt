@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import app.parley.android.ui.remembered
 import androidx.compose.foundation.border
 import app.parley.android.data.code
@@ -58,6 +59,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.composed
 import app.parley.android.ParleyApp
 import app.parley.android.data.Photos
 import app.parley.android.ui.components.Spinner
@@ -71,10 +73,33 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
-/** Where each photo in the chat is on the screen, so the viewer can grow out of the one tapped and go back into it. */
+/**
+ * Where each photo on screen is (a bubble in a chat, a tile on a chat's media page), so the viewer grows out of the one tapped
+ * and goes back into it. A place is forgotten as soon as what drew it leaves the screen, so the viewer never flies in from where
+ * a photo used to be.
+ */
 object ViewerFrom {
     val rects = HashMap<String, androidx.compose.ui.geometry.Rect>()
+    val corners = HashMap<String, androidx.compose.ui.unit.Dp>()
 }
+
+/** Marks this as where [src] is shown, with its corners' radius, for the viewer (ViewerFrom). */
+fun Modifier.viewerSource(src: String, corner: androidx.compose.ui.unit.Dp): Modifier = this.then(
+    Modifier.composed {
+        val mine = remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+        androidx.compose.runtime.DisposableEffect(src) {
+            onDispose { if (ViewerFrom.rects[src] == mine.value) { ViewerFrom.rects.remove(src); ViewerFrom.corners.remove(src) } }
+        }
+        Modifier.onGloballyPositioned {
+            if (it.isAttached) {
+                val r = it.boundsInWindow()
+                mine.value = r
+                ViewerFrom.rects[src] = r
+                ViewerFrom.corners[src] = corner
+            }
+        }
+    },
+)
 
 /** Who sent the photo being looked at, and when: shown along the viewer's top. */
 class ViewerWho(val name: String, val hue: Int, val photo: String, val at: Long)
@@ -134,6 +159,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
     val scope = rememberCoroutineScope()
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     val from = remember(src) { ViewerFrom.rects[src] }
+    val fromCorner = remember(src) { ViewerFrom.corners[src] ?: 15.dp }
     LaunchedEffect(Unit) { if (still) grow.snapTo(1f) else grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 380f)) }
     val close: () -> Unit = {
         if (!leaving) {
@@ -168,7 +194,9 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
                 androidx.compose.ui.geometry.Rect((w - fw) / 2f, (h - fh) / 2f, (w + fw) / 2f, (h + fh) / 2f)
             }
         }
-        val start = from?.translate(-here.x, -here.y) ?: androidx.compose.ui.geometry.Rect(fit.center.x - fit.width * 0.42f, fit.center.y - fit.height * 0.42f, fit.center.x + fit.width * 0.42f, fit.center.y + fit.height * 0.42f)
+        // Out of the photo tapped; where that isn't on screen (a photo opened from a search, say), out of the middle.
+        val seen = from?.translate(-here.x, -here.y)?.takeIf { it.width > 4f && it.height > 4f && it.overlaps(androidx.compose.ui.geometry.Rect(0f, 0f, w, h)) }
+        val start = seen ?: androidx.compose.ui.geometry.Rect(fit.center.x - fit.width * 0.42f, fit.center.y - fit.height * 0.42f, fit.center.x + fit.width * 0.42f, fit.center.y + fit.height * 0.42f)
         // The header's ink: dark on a light photo under it, white on a dark one or on the black around the photo.
         val bars = androidx.compose.foundation.layout.WindowInsets.statusBars
         val headerBottom = with(density) { (bars.getTop(this) + 56.dp.roundToPx()).toFloat() }
@@ -183,7 +211,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
                 androidx.compose.ui.util.lerp(start.left, fit.left, k), androidx.compose.ui.util.lerp(start.top, fit.top, k),
                 androidx.compose.ui.util.lerp(start.right, fit.right, k), androidx.compose.ui.util.lerp(start.bottom, fit.bottom, k),
             )
-            val corner = with(density) { androidx.compose.ui.util.lerp(15.dp.toPx(), 0f, k.coerceIn(0f, 1f)) }
+            val corner = with(density) { androidx.compose.ui.util.lerp((if (seen != null) fromCorner else 24.dp).toPx(), 0f, k.coerceIn(0f, 1f)) }
             Image(
                 b.asImageBitmap(),
                 null,
