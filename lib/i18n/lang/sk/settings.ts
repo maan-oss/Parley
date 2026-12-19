@@ -425,6 +425,7 @@ export const sk: Translation<typeof en> = {
   "privacy.filterAsk": "Opýtať sa, prečo volajú",
   "privacy.silenceCalls": "Stíšiť neznámych volajúcich",
   "privacy.protectIp": "Chrániť IP adresu v hovoroch",
+  "privacy.blockScreenshots": "Blokovať snímky obrazovky",
   "privacy.cameraEffects": "Povoliť efekty kamery",
   "privacy.messages": "Správy",
   "privacy.readReceipts": "Potvrdenia o prečítaní",

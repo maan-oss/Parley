@@ -102,6 +102,8 @@ export const lo: Translation<typeof en> = {
   "viewer.close": "ປິດຮູບ",
   "viewer.backToMedia": "ກັບໄປທີ່ຮູບ",
   "viewer.save": "ບັນທຶກຮູບ",
+  "viewer.savedPhoto": "ບັນທຶກໃສ່ຮູບຂອງທ່ານແລ້ວ",
+  "viewer.saveFailed": "ບໍ່ສາມາດບັນທຶກຮູບໄດ້",
   "viewer.photo": "ຮູບທີ {index}",
   "viewer.previous": "ຮູບກ່ອນໜ້າ",
   "viewer.next": "ຮູບຕໍ່ໄປ",

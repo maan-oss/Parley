@@ -352,7 +352,9 @@ fun PrivacyScreen(nav: Navigator) {
                 }()
             }
             ToggleRow(t("settings.privacy.protectIp"), on = s.optBoolean("protectCallIp"), icon = Lucide.shieldCheck, enabled = !strict) { set(JSONObject().put("protectCallIp", it)) }
-            ToggleRow(t("settings.privacy.cameraEffects"), on = s.optBoolean("allowCameraEffects", true), icon = Lucide.wandSparkles, last = true) { set(JSONObject().put("allowCameraEffects", it)) }
+            ToggleRow(t("settings.privacy.cameraEffects"), on = s.optBoolean("allowCameraEffects", true), icon = Lucide.wandSparkles) { set(JSONObject().put("allowCameraEffects", it)) }
+            // Signal's screen security: no screenshots or screen recordings of Parley, and a blank card in recent apps.
+            ToggleRow(t("settings.privacy.blockScreenshots"), on = s.optBoolean("blockScreenshots"), icon = Lucide.cameraOff, last = true) { set(JSONObject().put("blockScreenshots", it)) }
         }
         val blockedIds = remember(s) { repo.engine.blocked() }
         app.parley.android.ui.components.GroupTitle(if (blockedIds.isNotEmpty()) t("settings.privacy.blocked", "count" to blockedIds.size) else t("settings.privacy.blockedTitle"))
@@ -681,7 +683,10 @@ fun ChatSettingsScreen(nav: Navigator) {
         app.parley.android.ui.components.GroupTitle(t("settings.chats.archive"))
         Group { ToggleRow(t("settings.chats.keepArchived"), on = s.optBoolean("keepArchived", true), icon = Lucide.archive, last = true) { set(JSONObject().put("keepArchived", it)) } }
         Group { ToggleRow(t("settings.chats.showUpdates"), on = s.optBoolean("showUpdates", true), icon = Lucide.circleDashed, last = true) { set(JSONObject().put("showUpdates", it)) } }
-        Group { ToggleRow(t("settings.chats.voiceTranscripts"), on = s.optBoolean("voiceTranscripts", true), icon = Lucide.mic, last = true) { set(JSONObject().put("voiceTranscripts", it)) } }
+        Group {
+            ToggleRow(t("settings.chats.enterSends"), on = s.optBoolean("enterToSend"), icon = Lucide.cornerDownLeft) { set(JSONObject().put("enterToSend", it)) }
+            ToggleRow(t("settings.chats.voiceTranscripts"), on = s.optBoolean("voiceTranscripts", true), icon = Lucide.mic, last = true) { set(JSONObject().put("voiceTranscripts", it)) }
+        }
         app.parley.android.ui.components.GroupTitle(t("settings.chats.links"))
         Group {
             val strict = s.optBoolean("strictMode")

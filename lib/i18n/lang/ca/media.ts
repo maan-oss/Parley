@@ -102,6 +102,8 @@ export const ca: Translation<typeof en> = {
   "viewer.close": "Tancar la foto",
   "viewer.backToMedia": "Tornar a la foto",
   "viewer.save": "Desar la foto",
+  "viewer.savedPhoto": "S'ha desat a les teves fotos",
+  "viewer.saveFailed": "No s'ha pogut desar la foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Foto anterior",
   "viewer.next": "Foto següent",

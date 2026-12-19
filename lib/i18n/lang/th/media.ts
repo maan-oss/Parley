@@ -102,6 +102,8 @@ export const th: Translation<typeof en> = {
   "viewer.close": "ปิดรูปภาพ",
   "viewer.backToMedia": "กลับไปที่รูปภาพ",
   "viewer.save": "บันทึกรูปภาพ",
+  "viewer.savedPhoto": "บันทึกลงในรูปภาพของคุณแล้ว",
+  "viewer.saveFailed": "บันทึกรูปภาพไม่ได้",
   "viewer.photo": "รูปภาพที่ {index}",
   "viewer.previous": "รูปภาพก่อนหน้า",
   "viewer.next": "รูปภาพถัดไป",

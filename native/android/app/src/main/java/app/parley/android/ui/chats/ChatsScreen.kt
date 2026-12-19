@@ -62,6 +62,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.zIndex
 import app.parley.android.ui.components.softShadow
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.layout.onSizeChanged
@@ -233,6 +234,9 @@ fun ChatsScreen(nav: Navigator) {
     if (selectKeySeen != selectKey) { selectKeySeen = selectKey; selection = null }
     val selecting = selection != null
     BackHandler(selecting) { selection = null }
+    // Choosing chats, the tab bar steps down out of the way so more of them show; it comes back when choosing ends.
+    LaunchedEffect(selecting) { app.parley.android.ui.TabBarAway.choosing = selecting }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { app.parley.android.ui.TabBarAway.choosing = false } }
 
     fun matches(chat: ChatRow, f: String): Boolean = when (f) {
         "all" -> true
@@ -345,12 +349,16 @@ fun ChatsScreen(nav: Navigator) {
     }
 
     // chat-select.tsx SelectHeaderActions: the picked chats' actions across the top, beside the count, as WhatsApp's.
+    // What the choosing header shows: the choice as it was while it goes away, so its count and keys leave as they were instead of
+    // turning to 0 and reshuffling on the way out.
+    var lastSelection by remember { mutableStateOf<Set<String>>(emptySet()) }
+    selection?.let { if (it != lastSelection) lastSelection = it }
     val selectActions: @Composable () -> Unit = {
-        val picked = all.filter { it.id in selection.orEmpty() }
+        val picked = all.filter { it.id in lastSelection }
         val visible = chats
         SelectActions(
             picked, meId,
-            allPicked = visible.isNotEmpty() && visible.all { it.id in selection.orEmpty() },
+            allPicked = visible.isNotEmpty() && visible.all { it.id in lastSelection },
             onExit = { selection = null },
             onPin = { list ->
                 val unpin = list.all { it.pinned }
@@ -406,7 +414,7 @@ fun ChatsScreen(nav: Navigator) {
             }
             if (searching && chats.isNotEmpty() && view != "requests") item(key = "h-chats", contentType = "heading") { ResultsHeading(t("chats.title")) }
             // Parley AI above the chats, as Meta AI sits in WhatsApp's list (assistant-row.tsx); found by its name in a search.
-            if (view == "chats" && activeFilter == "all" && aiInList && (!searching || "parley ai".contains(q.trim().lowercase()) && q.isNotBlank())) item(key = "parley-ai", contentType = "ai") { app.parley.android.ai.AiRow(nav) }
+            if (app.parley.android.data.Release.AI_CHAT && view == "chats" && activeFilter == "all" && aiInList && (!searching || "parley ai".contains(q.trim().lowercase()) && q.isNotBlank())) item(key = "parley-ai", contentType = "ai") { app.parley.android.ai.AiRow(nav) }
             itemsIndexed(chats, key = { _, it -> it.id }, contentType = { _, _ -> "chat" }) { index, chat ->
                 // chat-list.tsx: the first time the list shows, its rows drop in one after another (rows-drop: from 14 above,
                 // 520 ms on the app's curve, 22 ms apart, the first screenful); after that a chat that moves slides to its
@@ -528,7 +536,7 @@ fun ChatsScreen(nav: Navigator) {
             ) {
                 Box(Modifier.fillMaxWidth().background(c.background).pointerInput(Unit) { detectTapGestures { } }) {
                     SubHeader(
-                        Fmt.number(selection?.size ?: 0),
+                        Fmt.number(lastSelection.size),
                         leadLabel = t("chats.select.cancel"),
                         onLead = { selection = null },
                     ) { selectActions() }
@@ -681,25 +689,30 @@ private fun FilterRow(tabs: List<Triple<String, String, Int>>, picked: String, c
     val c = P.colors
     val density = LocalDensity.current
     val state = rememberLazyListState()
-    // The pill follows the picked chip where the row has it (its place in the row, as the row scrolls), gliding on the spring.
+    // The pill is drawn under the picked chip from the row's own layout of this frame, so it stays on the chip however fast the
+    // row is flung. Picking another chip glides it across: the gap between where it was and where the new chip is closes on the
+    // spring, while the chip's place itself is always read live.
     val pickedAt = tabs.indexOfFirst { it.first == picked }
-    val info = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == pickedAt }
-    val x = remember { Animatable(Float.NaN) }
-    val w = remember { Animatable(0f) }
-    val scroll = state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset
-    LaunchedEffect(picked, info?.offset, info?.size) {
-        val i = info ?: return@LaunchedEffect
-        if (x.value.isNaN() || state.isScrollInProgress) { x.snapTo(i.offset.toFloat()); w.snapTo(i.size.toFloat()) }
-        else { launch { x.animateTo(i.offset.toFloat(), Motion.springOf(0.28f)) }; w.animateTo(i.size.toFloat(), Motion.springOf(0.28f)) }
+    val dx = remember { Animatable(0f) }
+    val dw = remember { Animatable(0f) }
+    var was by remember { mutableStateOf(picked) }
+    LaunchedEffect(picked) {
+        if (was == picked) return@LaunchedEffect
+        val items = state.layoutInfo.visibleItemsInfo
+        val from = items.firstOrNull { it.key == was }
+        val to = items.firstOrNull { it.index == pickedAt }
+        was = picked
+        if (from == null || to == null) { dx.snapTo(0f); dw.snapTo(0f); return@LaunchedEffect }
+        dx.snapTo(from.offset.toFloat() - to.offset + dx.value)
+        dw.snapTo(from.size.toFloat() - to.size + dw.value)
+        launch { dx.animateTo(0f, Motion.springOf(0.28f)) }
+        dw.animateTo(0f, Motion.springOf(0.28f))
     }
     LaunchedEffect(picked) {
         if (pickedAt >= 0 && state.layoutInfo.visibleItemsInfo.none { it.index == pickedAt && it.offset >= 0 && it.offset + it.size <= state.layoutInfo.viewportEndOffset - with(density) { 16.dp.roundToPx() } }) state.animateScrollToItem(pickedAt)
     }
     // pt-3 pb-7 -mb-2: room above and under the chips for their shadows, inside the row's own clip, and the list under it 8 closer.
     Box(Modifier.fillMaxWidth().layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height - 8.dp.roundToPx()) { p.place(0, 0) } }) {
-        if (!x.value.isNaN() && w.value > 0f) Box(
-            Modifier.padding(top = 12.dp).offset { IntOffset(x.value.roundToInt() + state.layoutInfo.beforeContentPadding, 0) }.width(with(density) { w.value.toDp() }).height(32.dp).metal(c, CircleShape),
-        )
         LazyRow(state = state, contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 12.dp, bottom = 28.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             items(tabs, key = { it.first }) { (value, label, unread) ->
                 val on = value == picked
@@ -728,6 +741,19 @@ private fun FilterRow(tabs: List<Triple<String, String, Int>>, picked: String, c
                 ) { Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2.2f) }
             }
         }
+        // Measured and placed after the row (so it reads this frame's layout), drawn under it.
+        Box(
+            Modifier.zIndex(-1f).padding(top = 12.dp)
+                .layout { m, _ ->
+                    val i = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == pickedAt }
+                    val width = if (i == null) 0 else (i.size + dw.value).roundToInt().coerceAtLeast(1)
+                    val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(width.coerceAtLeast(1), 32.dp.roundToPx()))
+                    layout(p.width, p.height) {
+                        if (i != null) p.place((i.offset + dx.value + state.layoutInfo.beforeContentPadding).roundToInt(), 0)
+                    }
+                }
+                .metal(c, CircleShape),
+        )
     }
 }
 
@@ -832,10 +858,10 @@ private fun ChatRowView(
                 .pointerInput(select) {
                     // A held touch sinks the row a touch, and at 460 ms opens its menu with the lifted chat.
                     awaitEachGesture {
-                        awaitFirstDown(requireUnconsumed = false)
+                        val down = awaitFirstDown(requireUnconsumed = false)
                         if (select != null) return@awaitEachGesture
                         val sinking = scope.launch { sink.animateTo(0.985f, tween(420, easing = androidx.compose.animation.core.FastOutSlowInEasing)) }
-                        val lifted = withTimeoutOrNullUp(460)
+                        val lifted = withTimeoutOrNullUp(460, down.position)
                         sinking.cancel()
                         scope.launch { sink.animateTo(1f, tween(180)) }
                         if (!lifted && x.value == 0f) {
@@ -908,12 +934,17 @@ private fun ChatRowView(
 
 private fun Color.compositeOverBg(bg: Color) = this.compositeOver(bg)
 
-private suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.withTimeoutOrNullUp(ms: Long): Boolean =
+// True when the finger lifts, moves past the touch slop (the list is being scrolled, or the row swiped) or the touch is taken by
+// something else before [ms]; false when it is still held there. The row sees a move before the list does, so the move itself
+// is what tells a scroll from a hold.
+private suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.withTimeoutOrNullUp(ms: Long, from: Offset = Offset.Unspecified): Boolean =
     withTimeoutOrNull(ms) {
+        val slop = viewConfiguration.touchSlop
         while (true) {
-            val e = awaitPointerEvent()
+            val e = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Final)
             if (e.changes.all { !it.pressed }) return@withTimeoutOrNull true
             if (e.changes.any { it.isConsumed }) return@withTimeoutOrNull true
+            if (from != Offset.Unspecified && e.changes.any { (it.position - from).getDistance() > slop }) return@withTimeoutOrNull true
         }
         @Suppress("UNREACHABLE_CODE") true
     } ?: false

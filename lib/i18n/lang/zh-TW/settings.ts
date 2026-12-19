@@ -412,6 +412,7 @@ export const zhTW: Translation<typeof en> = {
   "privacy.filterAsk": "詢問來電原因",
   "privacy.silenceCalls": "靜音未知來電",
   "privacy.protectIp": "在通話中保護 IP 位址",
+  "privacy.blockScreenshots": "封鎖螢幕截圖",
   "privacy.cameraEffects": "允許相機特效",
   "privacy.messages": "訊息",
   "privacy.readReceipts": "已讀回條",

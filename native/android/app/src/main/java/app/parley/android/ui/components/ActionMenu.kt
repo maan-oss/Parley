@@ -448,7 +448,9 @@ object Menus {
                     shift += (heldTop - r.top - shift) * k
                     shownH += (heldH - shownH) * k
                 }
-                val cut = shownH < r.height - 0.5f
+                // A message taller than its room is shown whole, made smaller to fit (scaled from its top), never cut off: it
+                // shrinks as it lifts and grows back as it settles, so the whole of it is always seen.
+                val fit = (shownH / r.height).coerceIn(0.3f, 1f)
                 val barW = 304.dp.toPx()
                 val barH = 52.dp.toPx()
                 val left = (if (lift.atRight) r.right - barW else r.left).coerceIn(12.dp.toPx(), maxOf(12.dp.toPx(), window.width - barW - 12.dp.toPx()))
@@ -462,13 +464,13 @@ object Menus {
                     Modifier
                         .offset { IntOffset(r.left.toInt(), (r.top + shift * up.value).toInt()) }
                         .width(r.width.toDp())
-                        .then(if (cut) Modifier.height((shownH + lift.below).toDp()).clip(androidx.compose.ui.graphics.RectangleShape) else Modifier)
                         .graphicsLayer {
-                            val sc = (1f + 0.03f * up.value) * (1f - 0.12f * away.value)
+                            val k = up.value.coerceIn(0f, 1f)
+                            val sc = (1f + 0.03f * up.value) * (1f + (fit - 1f) * k) * (1f - 0.12f * away.value)
                             scaleX = sc
                             scaleY = sc
                             alpha = 1f - away.value
-                            transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0.5f)
+                            transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, if (fit < 1f) 0f else 0.5f)
                         },
                 ) { lift.copy() }
                 // The reactions row rides up with the message from over where it starts, and sinks back into it.

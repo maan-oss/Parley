@@ -422,6 +422,7 @@ export const ro: Translation<typeof en> = {
   "privacy.filterAsk": "Întrebați de ce sună",
   "privacy.silenceCalls": "Dezactivați sunetul apelurilor necunoscute",
   "privacy.protectIp": "Protejați adresa IP în apeluri",
+  "privacy.blockScreenshots": "Blochează capturile de ecran",
   "privacy.cameraEffects": "Permiteți efectele camerei",
   "privacy.messages": "Mesaje",
   "privacy.readReceipts": "Confirmări de citire",

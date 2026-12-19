@@ -432,6 +432,7 @@ export const be: Translation<typeof en> = {
   "privacy.filterAsk": "Пытацца, чаму тэлефануюць",
   "privacy.silenceCalls": "Ігнараваць невядомых абанентаў",
   "privacy.protectIp": "Абараняць IP-адрас у выкліках",
+  "privacy.blockScreenshots": "Блакаваць здымкі экрана",
   "privacy.cameraEffects": "Дазволіць эфекты камеры",
   "privacy.messages": "Паведамленні",
   "privacy.readReceipts": "Адзнакі прачытання",

@@ -412,6 +412,7 @@ export const tr: Translation<typeof en> = {
   "privacy.filterAsk": "Neden aradıklarını sor",
   "privacy.silenceCalls": "Bilinmeyen arayanları sessize al",
   "privacy.protectIp": "Aramalarda IP adresini koru",
+  "privacy.blockScreenshots": "Ekran görüntülerini engelle",
   "privacy.cameraEffects": "Kamera efektlerine izin ver",
   "privacy.messages": "Mesajlar",
   "privacy.readReceipts": "Okundu bilgisi",

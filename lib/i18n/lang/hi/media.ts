@@ -102,6 +102,8 @@ export const hi: Translation<typeof en> = {
   "viewer.close": "फ़ोटो बंद करें",
   "viewer.backToMedia": "फ़ोटो पर वापस",
   "viewer.save": "फ़ोटो सेव करें",
+  "viewer.savedPhoto": "आपकी फ़ोटो में सेव हो गई",
+  "viewer.saveFailed": "फ़ोटो सेव नहीं हो सकी",
   "viewer.photo": "फ़ोटो {index}",
   "viewer.previous": "पिछली फ़ोटो",
   "viewer.next": "अगली फ़ोटो",

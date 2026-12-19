@@ -102,6 +102,8 @@ export const ka: Translation<typeof en> = {
   "viewer.close": "ფოტოს დახურვა",
   "viewer.backToMedia": "ფოტოზე დაბრუნება",
   "viewer.save": "ფოტოს შენახვა",
+  "viewer.savedPhoto": "შენახულია თქვენს ფოტოებში",
+  "viewer.saveFailed": "ფოტოს შენახვა ვერ მოხერხდა",
   "viewer.photo": "ფოტო {index}",
   "viewer.previous": "წინა ფოტო",
   "viewer.next": "შემდეგი ფოტო",

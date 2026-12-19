@@ -412,6 +412,7 @@ export const rw: Translation<typeof en> = {
   "privacy.filterAsk": "Babaze impamvu bahamagaye",
   "privacy.silenceCalls": "Hagarika guhamagarwa n’abatazi",
   "privacy.protectIp": "Rinda aderesi ya IP mu mahamagarwa",
+  "privacy.blockScreenshots": "Hagarika amafoto ya ekarani",
   "privacy.cameraEffects": "Emerera imitako ya kamera",
   "privacy.messages": "Ubutumwa",
   "privacy.readReceipts": "Kwemeza gusoma",

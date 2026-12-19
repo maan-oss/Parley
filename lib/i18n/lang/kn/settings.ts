@@ -412,6 +412,7 @@ export const kn: Translation<typeof en> = {
   "privacy.filterAsk": "ಅವರು ಏಕೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದಾರೆ ಎಂದು ಕೇಳಿ",
   "privacy.silenceCalls": "ಅಪರಿಚಿತ ಕರೆ ಮಾಡುವವರನ್ನು ಮೌನಗೊಳಿಸಿ",
   "privacy.protectIp": "ಕರೆಗಳಲ್ಲಿ IP ವಿಳಾಸವನ್ನು ರಕ್ಷಿಸಿ",
+  "privacy.blockScreenshots": "ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸಿ",
   "privacy.cameraEffects": "ಕ್ಯಾಮೆರಾ ಎಫೆಕ್ಟ್‌ಗಳನ್ನು ಅನುಮತಿಸಿ",
   "privacy.messages": "ಸಂದೇಶಗಳು",
   "privacy.readReceipts": "ಓದಿದ ರಶೀದಿಗಳು",

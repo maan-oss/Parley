@@ -412,6 +412,7 @@ export const sw: Translation<typeof en> = {
   "privacy.filterAsk": "Uliza kwa nini wanapiga simu",
   "privacy.silenceCalls": "Zima simu za watu wasiojulikana",
   "privacy.protectIp": "Linda anwani ya IP kwenye simu",
+  "privacy.blockScreenshots": "Zuia picha za skrini",
   "privacy.cameraEffects": "Ruhusu madoido ya kamera",
   "privacy.messages": "Ujumbe",
   "privacy.readReceipts": "Risiti za kusoma",

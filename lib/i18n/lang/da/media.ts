@@ -102,6 +102,8 @@ export const da: Translation<typeof en> = {
   "viewer.close": "Luk foto",
   "viewer.backToMedia": "Tilbage til foto",
   "viewer.save": "Gem foto",
+  "viewer.savedPhoto": "Gemt i dine billeder",
+  "viewer.saveFailed": "Billedet kunne ikke gemmes",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Forrige foto",
   "viewer.next": "Næste foto",

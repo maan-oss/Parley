@@ -102,6 +102,8 @@ export const kk: Translation<typeof en> = {
   "viewer.close": "Суретті жабу",
   "viewer.backToMedia": "Суретке оралу",
   "viewer.save": "Суретті сақтау",
+  "viewer.savedPhoto": "Фотоларыңызға сақталды",
+  "viewer.saveFailed": "Фотоны сақтау мүмкін болмады",
   "viewer.photo": "Сурет {index}",
   "viewer.previous": "Алдыңғы сурет",
   "viewer.next": "Келесі сурет",

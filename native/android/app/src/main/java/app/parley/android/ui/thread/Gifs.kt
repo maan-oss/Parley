@@ -110,7 +110,7 @@ fun GifBlock(m: uniffi.parley_core.MessageRow, maxWidth: androidx.compose.ui.uni
     val repo = ParleyApp.instance.repo
     val context = androidx.compose.ui.platform.LocalContext.current
     val ratio = if (media.width > 0 && media.height > 0) (media.width.toFloat() / media.height).coerceIn(0.56f, 1.8f) else 1.3f
-    Box(Modifier.width(maxWidth - 6.dp).aspectRatio(ratio).clip(RoundedCornerShape(15.dp)).background(P.colors.muted), contentAlignment = Alignment.Center) {
+    Box(Modifier.width(maxWidth - 6.dp).aspectRatio(ratio).clip(app.parley.android.ui.thread.LocalMediaShape.current).background(P.colors.muted), contentAlignment = Alignment.Center) {
         if (m.kind == "video") {
             var file by remember(media.src) { mutableStateOf<java.io.File?>(null) }
             LaunchedEffect(media.src) {

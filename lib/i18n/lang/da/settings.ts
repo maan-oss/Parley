@@ -412,6 +412,7 @@ export const da: Translation<typeof en> = {
   "privacy.filterAsk": "Spørg, hvorfor de ringer",
   "privacy.silenceCalls": "Gør ukendte opkaldere lydløse",
   "privacy.protectIp": "Beskyt IP-adresse i opkald",
+  "privacy.blockScreenshots": "Bloker skærmbilleder",
   "privacy.cameraEffects": "Tillad kameraeffekter",
   "privacy.messages": "Beskeder",
   "privacy.readReceipts": "Læsekvitteringer",

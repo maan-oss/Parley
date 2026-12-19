@@ -102,6 +102,8 @@ export const tr: Translation<typeof en> = {
   "viewer.close": "Fotoğrafı kapat",
   "viewer.backToMedia": "Fotoğrafa dön",
   "viewer.save": "Fotoğrafı kaydet",
+  "viewer.savedPhoto": "Fotoğraflarınıza kaydedildi",
+  "viewer.saveFailed": "Fotoğraf kaydedilemedi",
   "viewer.photo": "Fotoğraf {index}",
   "viewer.previous": "Önceki fotoğraf",
   "viewer.next": "Sonraki fotoğraf",

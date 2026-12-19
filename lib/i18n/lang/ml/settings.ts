@@ -412,6 +412,7 @@ export const ml: Translation<typeof en> = {
   "privacy.filterAsk": "എന്തിനാണ് വിളിക്കുന്നതെന്ന് ചോദിക്കുക",
   "privacy.silenceCalls": "അറിയാത്ത വിളിക്കുന്നവരെ നിശ്ശബ്ദമാക്കുക",
   "privacy.protectIp": "കോളുകളിൽ IP വിലാസം സംരക്ഷിക്കുക",
+  "privacy.blockScreenshots": "സ്ക്രീൻഷോട്ടുകൾ തടയുക",
   "privacy.cameraEffects": "ക്യാമറ ഇഫക്റ്റുകൾ അനുവദിക്കുക",
   "privacy.messages": "സന്ദേശങ്ങൾ",
   "privacy.readReceipts": "റീഡ് റസീപ്റ്റുകൾ",

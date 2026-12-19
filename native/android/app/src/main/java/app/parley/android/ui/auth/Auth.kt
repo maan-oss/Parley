@@ -199,10 +199,12 @@ fun FloatField(
     onDone: () -> Unit = {},
     lines: Int = 1,
     capitalize: Boolean = false,
+    grows: Boolean = false,
 ) {
     val c = P.colors
-    // More than one line (a note): the field grows with its words, and its name sits by the first line rather than the middle.
-    val multi = lines > 1
+    // More than one line (a note), or [grows] (an address: one line's height to start with, more as it is written): the field
+    // grows with its words, and its name sits by the first line rather than the middle.
+    val multi = lines > 1 || grows
     var focused by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf(false) }
     val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
@@ -243,8 +245,8 @@ fun FloatField(
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
                     translationY = -up * (if (multi) 16.dp.toPx() + size.height / 2f else size.height / 2f + (height.toPx() - size.height) / 2f)
                 }
-                // Risen, the name sits on a little pill of the field's own colour, ringed like the field, grown in as it
-                // rises: it reads the same over the field and over whatever is behind it, in a page or a drawer.
+                // Risen, the name sits on a little pill of the field's own colour, grown in as it rises: it reads the same over
+                // the field and over whatever is behind it, in a page or a drawer.
                 .drawBehind {
                     if (up > 0.01f) {
                         val padX = 7.dp.toPx(); val padY = 1.5.dp.toPx()
@@ -253,8 +255,8 @@ fun FloatField(
                         val tl = androidx.compose.ui.geometry.Offset(-padX + (1 - k) * w / 2, -padY + (1 - k) * h / 2)
                         val sz = androidx.compose.ui.geometry.Size(w * k, h * k)
                         val cr = androidx.compose.ui.geometry.CornerRadius(sz.height / 2)
+                        // On the field's own colour only: no ring of its own round it, the outline's gap is its frame.
                         drawRoundRect(c.field, tl, sz, cr, alpha = up)
-                        drawRoundRect(line, tl, sz, cr, alpha = up, style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx() / (1f - 0.25f * up)))
                     }
                 },
         )

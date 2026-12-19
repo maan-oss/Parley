@@ -102,6 +102,8 @@ export const et: Translation<typeof en> = {
   "viewer.close": "Sulge foto",
   "viewer.backToMedia": "Tagasi foto juurde",
   "viewer.save": "Salvesta foto",
+  "viewer.savedPhoto": "Salvestatud sinu fotodesse",
+  "viewer.saveFailed": "Fotot ei õnnestunud salvestada",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Eelmine foto",
   "viewer.next": "Järgmine foto",

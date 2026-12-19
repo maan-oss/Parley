@@ -102,6 +102,8 @@ export const nb: Translation<typeof en> = {
   "viewer.close": "Lukk bildet",
   "viewer.backToMedia": "Tilbake til bildet",
   "viewer.save": "Lagre bildet",
+  "viewer.savedPhoto": "Lagret i bildene dine",
+  "viewer.saveFailed": "Bildet kunne ikke lagres",
   "viewer.photo": "Bilde {index}",
   "viewer.previous": "Forrige bilde",
   "viewer.next": "Neste bilde",

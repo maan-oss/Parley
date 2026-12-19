@@ -105,6 +105,8 @@ export const sk: Translation<typeof en> = {
   "viewer.close": "Zavrieť fotografiu",
   "viewer.backToMedia": "Späť na fotografiu",
   "viewer.save": "Uložiť fotografiu",
+  "viewer.savedPhoto": "Uložené do vašich fotiek",
+  "viewer.saveFailed": "Fotku sa nepodarilo uložiť",
   "viewer.photo": "Fotografia {index}",
   "viewer.previous": "Predchádzajúca fotografia",
   "viewer.next": "Ďalšia fotografia",

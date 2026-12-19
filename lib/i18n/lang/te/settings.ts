@@ -412,6 +412,7 @@ export const te: Translation<typeof en> = {
   "privacy.filterAsk": "ఎందుకు కాల్ చేస్తున్నారో అడగండి",
   "privacy.silenceCalls": "తెలియని కాలర్లను సైలెన్స్ చేయండి",
   "privacy.protectIp": "కాల్స్‌లో IP అడ్రస్‌ను రక్షించండి",
+  "privacy.blockScreenshots": "స్క్రీన్‌షాట్‌లను బ్లాక్ చేయండి",
   "privacy.cameraEffects": "కెమెరా ఎఫెక్ట్‌లను అనుమతించండి",
   "privacy.messages": "మెసేజ్‌లు",
   "privacy.readReceipts": "రీడ్ రసీదులు",

@@ -145,7 +145,7 @@ fun MainScreen(nav: Navigator) {
         // Read as a yes or no, so the keyboard sliding up doesn't compose the tabs again on each of its frames.
         val typing by remember(d) { androidx.compose.runtime.derivedStateOf { ime.getBottom(d) > 0 } }
         // Choosing chats, it steps down too: the choosing bar comes up in its place.
-        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || TabBarAway.choosing) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
+        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || (TabBarAway.choosing && tab == Tab.Chats)) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
         TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }) {
             if (it !in opened) opened.add(it)
             tab = it
@@ -225,7 +225,8 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                 .height(66.dp)
                 .softShadow(RoundedCornerShape(28.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 18.dp)))
                 // Not clipped: the lens lifted into glass reaches out past the bar's edges.
-                .background(if (c.dark) Color(0xE624221E) else Color(0xE0FBF8F2), RoundedCornerShape(28.dp))
+                // Solid: what scrolls under it doesn't show through.
+                .background(if (c.dark) Color(0xFF24221E) else Color(0xFFFBF8F2), RoundedCornerShape(28.dp))
                 .border(1.dp, c.glassLine, RoundedCornerShape(28.dp))
                 .onSizeChanged { width = it.width }
                 .pointerInput(cellPx) {
@@ -327,8 +328,7 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                         .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 30.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (c.dark) 0.6f else 0.38f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
                         .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 6.dp, spread = (-2).dp, color = Color.Black.copy(alpha = if (c.dark) 0.3f else 0.16f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp)))
                         .clip(CircleShape)
-                        .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(glassTop, glassFoot)))
-                        .border(0.5.dp, Color.Black.copy(alpha = if (c.dark) 0.3f else 0.07f), CircleShape),
+                        .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(glassTop, glassFoot))),
                 )
                 // The open look, seen only through the lens: whatever of a tab it covers reads dark and solid.
                 val path = remember { androidx.compose.ui.graphics.Path() }

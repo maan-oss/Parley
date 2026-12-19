@@ -412,6 +412,7 @@ export const ps: Translation<typeof en> = {
   "privacy.filterAsk": "وپوښتئ چې ولې زنګ وهي",
   "privacy.silenceCalls": "ناپیژندل شوي زنګ وهونکي خاموش کړئ",
   "privacy.protectIp": "په زنګونو کې IP پته خوندي کړئ",
+  "privacy.blockScreenshots": "د سکرین عکسونه بند کړئ",
   "privacy.cameraEffects": "د کامرې اغېزو ته اجازه ورکړئ",
   "privacy.messages": "پیغامونه",
   "privacy.readReceipts": "د لوستلو نښې",

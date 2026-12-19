@@ -412,6 +412,7 @@ export const nl: Translation<typeof en> = {
   "privacy.filterAsk": "Vragen waarom ze bellen",
   "privacy.silenceCalls": "Onbekende bellers stilzetten",
   "privacy.protectIp": "IP-adres beschermen in oproepen",
+  "privacy.blockScreenshots": "Screenshots blokkeren",
   "privacy.cameraEffects": "Camera-effecten toestaan",
   "privacy.messages": "Berichten",
   "privacy.readReceipts": "Leesbevestigingen",

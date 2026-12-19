@@ -102,6 +102,8 @@ export const sv: Translation<typeof en> = {
   "viewer.close": "Stäng foto",
   "viewer.backToMedia": "Tillbaka till fotot",
   "viewer.save": "Spara foto",
+  "viewer.savedPhoto": "Sparad i dina bilder",
+  "viewer.saveFailed": "Bilden kunde inte sparas",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Föregående foto",
   "viewer.next": "Nästa foto",

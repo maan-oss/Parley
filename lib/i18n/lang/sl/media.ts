@@ -108,6 +108,8 @@ export const sl: Translation<typeof en> = {
   "viewer.close": "Zapri fotografijo",
   "viewer.backToMedia": "Nazaj na fotografijo",
   "viewer.save": "Shrani fotografijo",
+  "viewer.savedPhoto": "Shranjeno med vaše fotografije",
+  "viewer.saveFailed": "Fotografije ni bilo mogoče shraniti",
   "viewer.photo": "Fotografija {index}",
   "viewer.previous": "Prejšnja fotografija",
   "viewer.next": "Naslednja fotografija",

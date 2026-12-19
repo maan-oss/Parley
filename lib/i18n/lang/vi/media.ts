@@ -102,6 +102,8 @@ export const vi: Translation<typeof en> = {
   "viewer.close": "Đóng ảnh",
   "viewer.backToMedia": "Quay lại ảnh",
   "viewer.save": "Lưu ảnh",
+  "viewer.savedPhoto": "Đã lưu vào ảnh của bạn",
+  "viewer.saveFailed": "Không thể lưu ảnh",
   "viewer.photo": "Ảnh {index}",
   "viewer.previous": "Ảnh trước",
   "viewer.next": "Ảnh tiếp theo",

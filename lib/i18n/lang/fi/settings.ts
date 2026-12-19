@@ -412,6 +412,7 @@ export const fi: Translation<typeof en> = {
   "privacy.filterAsk": "Kysy, miksi he soittavat",
   "privacy.silenceCalls": "Hiljennä tuntemattomat soittajat",
   "privacy.protectIp": "Suojaa IP-osoite puheluissa",
+  "privacy.blockScreenshots": "Estä kuvakaappaukset",
   "privacy.cameraEffects": "Salli kameratehosteet",
   "privacy.messages": "Viestit",
   "privacy.readReceipts": "Lukukuittaukset",

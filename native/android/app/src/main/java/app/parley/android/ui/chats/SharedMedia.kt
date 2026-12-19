@@ -97,8 +97,16 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
     val repo = ParleyApp.instance.repo
     val versions by repo.versionsFlow.collectAsStateWithLifecycle()
     var tab by remember { mutableStateOf("media") }
-    val loaded by produceState<List<MessageRow>?>(null, tab, versions[chatId]) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.shared(chatId, tab) } }
+    // Every tab read at once and kept: switching shows its own rows at once, never the last tab's for a frame.
+    val all by produceState<Map<String, List<MessageRow>>?>(null, versions[chatId]) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TABS.associate { (k, _) -> k to runCatching { repo.engine.shared(chatId, k) }.getOrDefault(emptyList()) } }
+    }
+    val loaded = all?.get(tab)
     val rows = loaded.orEmpty()
+    // Once an empty page has come in, another tab's empty page is just there: the switch doesn't replay the picture.
+    var emptySeen by remember { mutableStateOf(false) }
+    val settledEmpty = emptySeen
+    if (loaded != null && loaded.isEmpty()) LaunchedEffect(Unit) { emptySeen = true }
     var viewing by remember { mutableStateOf<Pair<MessageRow, MediaRef>?>(null) }
     val show = { m: MessageRow -> nav.toThread(chatId, focus = m.id) }
     Box(Modifier.fillMaxSize().background(P.colors.background)) {
@@ -111,7 +119,7 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
                 app.parley.android.ui.components.EmptyState(
                     when (tab) { "media" -> app.parley.android.ui.components.Art.Photos; "links" -> app.parley.android.ui.components.Art.Links; "docs" -> app.parley.android.ui.components.Art.Docs; else -> app.parley.android.ui.components.Art.Audio },
                     t(when (tab) { "media" -> "info.media.emptyMedia"; "links" -> "info.media.emptyLinks"; "docs" -> "info.media.emptyDocs"; else -> "info.media.emptyAudio" }),
-                    null, Modifier.fillMaxWidth().padding(top = 24.dp), compact = true,
+                    null, Modifier.fillMaxWidth().padding(top = 24.dp), compact = true, settled = settledEmpty,
                 )
             } else when (tab) {
                 "media" -> MediaGrid(rows, onOpen = { m, r -> viewing = m to r }, onHold = show)

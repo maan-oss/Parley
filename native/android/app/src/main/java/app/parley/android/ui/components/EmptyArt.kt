@@ -40,9 +40,10 @@ enum class Art(val res: Int) {
 
 /** The picture coming into focus as it appears (a little small and faint, then settled), as on the website. */
 @Composable
-fun EmptyArt(art: Art, size: Dp = 216.dp, modifier: Modifier = Modifier) {
+fun EmptyArt(art: Art, size: Dp = 216.dp, modifier: Modifier = Modifier, settled: Boolean = false) {
     val c = P.colors
-    val shown = remember(art) { Animatable(0f) }
+    // [settled]: already seen on this page (a tab switched to another empty one): drawn at rest, not brought in again.
+    val shown = remember(art) { Animatable(if (settled) 1f else 0f) }
     LaunchedEffect(art) { shown.animateTo(1f, tween(500, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
     Image(
         painterResource(art.res),
@@ -57,12 +58,12 @@ fun EmptyArt(art: Art, size: Dp = 216.dp, modifier: Modifier = Modifier) {
  * (a filter with nothing in it) is smaller and closer; tight sits closer to the top.
  */
 @Composable
-fun EmptyState(art: Art, title: String, text: String?, modifier: Modifier = Modifier, artSize: Dp? = null, compact: Boolean = false, tight: Boolean = false, actions: @Composable () -> Unit = {}) {
+fun EmptyState(art: Art, title: String, text: String?, modifier: Modifier = Modifier, artSize: Dp? = null, compact: Boolean = false, tight: Boolean = false, settled: Boolean = false, actions: @Composable () -> Unit = {}) {
     val c = P.colors
     val conf = androidx.compose.ui.platform.LocalConfiguration.current
     val size = artSize ?: if (compact) 152.dp else (conf.screenWidthDp * 0.48f).coerceIn(168f, 208f).dp
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = if (compact) 40.dp else if (tight) 32.dp else 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        EmptyArt(art, size)
+        EmptyArt(art, size, settled = settled)
         Spacer(Modifier.height(if (compact) 14.dp else 20.dp))
         Txt(title, P.type.headline.copy(fontSize = if (compact) 16.sp else 17.sp, lineHeight = if (compact) 22.sp else 23.sp, letterSpacing = (if (compact) -0.16f else -0.17f).sp), align = TextAlign.Center)
         if (text != null) {

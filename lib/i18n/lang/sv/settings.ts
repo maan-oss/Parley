@@ -412,6 +412,7 @@ export const sv: Translation<typeof en> = {
   "privacy.filterAsk": "Fråga varför de ringer",
   "privacy.silenceCalls": "Tysta okända samtalare",
   "privacy.protectIp": "Skydda IP-adress i samtal",
+  "privacy.blockScreenshots": "Blockera skärmdumpar",
   "privacy.cameraEffects": "Tillåt kameraeffekter",
   "privacy.messages": "Meddelanden",
   "privacy.readReceipts": "Läskvitton",

@@ -111,6 +111,8 @@ export const ar: Translation<typeof en> = {
   "viewer.close": "إغلاق الصورة",
   "viewer.backToMedia": "العودة إلى الصورة",
   "viewer.save": "حفظ الصورة",
+  "viewer.savedPhoto": "تم الحفظ في صورك",
+  "viewer.saveFailed": "تعذّر حفظ الصورة",
   "viewer.photo": "الصورة {index}",
   "viewer.previous": "الصورة السابقة",
   "viewer.next": "الصورة التالية",

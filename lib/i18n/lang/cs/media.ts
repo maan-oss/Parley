@@ -105,6 +105,8 @@ export const cs: Translation<typeof en> = {
   "viewer.close": "Zavřít fotografii",
   "viewer.backToMedia": "Zpět na fotografii",
   "viewer.save": "Uložit fotografii",
+  "viewer.savedPhoto": "Uloženo do vašich fotek",
+  "viewer.saveFailed": "Fotku se nepodařilo uložit",
   "viewer.photo": "Fotografie {index}",
   "viewer.previous": "Předchozí fotografie",
   "viewer.next": "Další fotografie",

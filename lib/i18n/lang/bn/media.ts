@@ -102,6 +102,8 @@ export const bn: Translation<typeof en> = {
   "viewer.close": "ছবি বন্ধ করুন",
   "viewer.backToMedia": "ছবিতে ফিরুন",
   "viewer.save": "ছবি সেভ করুন",
+  "viewer.savedPhoto": "আপনার ফটোতে সেভ হয়েছে",
+  "viewer.saveFailed": "ফটোটি সেভ করা যায়নি",
   "viewer.photo": "ছবি {index}",
   "viewer.previous": "আগের ছবি",
   "viewer.next": "পরের ছবি",

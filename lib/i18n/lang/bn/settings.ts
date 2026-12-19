@@ -412,6 +412,7 @@ export const bn: Translation<typeof en> = {
   "privacy.filterAsk": "কেন কল করছেন তা জিজ্ঞেস করুন",
   "privacy.silenceCalls": "অচেনা কলারদের নীরব রাখুন",
   "privacy.protectIp": "কলে IP ঠিকানা সুরক্ষিত রাখুন",
+  "privacy.blockScreenshots": "স্ক্রিনশট ব্লক করুন",
   "privacy.cameraEffects": "ক্যামেরা ইফেক্টের অনুমতি দিন",
   "privacy.messages": "মেসেজ",
   "privacy.readReceipts": "রিড রিসিট",

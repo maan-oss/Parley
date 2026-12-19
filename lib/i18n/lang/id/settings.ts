@@ -412,6 +412,7 @@ export const id: Translation<typeof en> = {
   "privacy.filterAsk": "Tanyakan alasan mereka menelepon",
   "privacy.silenceCalls": "Senyapkan penelepon tak dikenal",
   "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
+  "privacy.blockScreenshots": "Blokir tangkapan layar",
   "privacy.cameraEffects": "Izinkan efek kamera",
   "privacy.messages": "Pesan",
   "privacy.readReceipts": "Tanda baca",

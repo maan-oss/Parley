@@ -412,6 +412,7 @@ export const lo: Translation<typeof en> = {
   "privacy.filterAsk": "ຖາມວ່າເຂົາເຈົ້າໂທມາເພື່ອຫຍັງ",
   "privacy.silenceCalls": "ປິດສຽງຜູ້ໂທທີ່ບໍ່ຮູ້ຈັກ",
   "privacy.protectIp": "ປົກປ້ອງທີ່ຢູ່ IP ໃນການໂທ",
+  "privacy.blockScreenshots": "ບລັອກການຖ່າຍພາບໜ້າຈໍ",
   "privacy.cameraEffects": "ອະນຸຍາດເອັບເຟັກກ້ອງ",
   "privacy.messages": "ຂໍ້ຄວາມ",
   "privacy.readReceipts": "ການຢືນຢັນການອ່ານ",

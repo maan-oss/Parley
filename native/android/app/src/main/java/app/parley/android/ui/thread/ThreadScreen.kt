@@ -1,5 +1,9 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import app.parley.android.ui.components.softShadow
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -35,6 +39,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -472,7 +477,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             val live = latest.value[m.id] ?: m
                             // The copy is drawn over the whole app, outside the chat: it wears the chat's own colours and bubble
                             // style, so the held message looks exactly as it does in the chat.
-                            androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides themed, LocalBubbleStyle provides bubbleStyle) {
+                            androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle, LocalNoTicks provides selfThread) {
                                 MessageColumn(live, item.run, group, bubbleMax, pins.any { it.id == m.id }, quoteHue, quoted, {}, {}, {}, {}, Modifier, item.time)
                             }
                         },
@@ -489,6 +494,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && !searching
         val headH = status + if (searching) 112.dp else if (portrait) 154.dp else 63.dp
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
+        val keysInsets = androidx.compose.foundation.layout.WindowInsets.Companion.ime
+        val keysPx: () -> Int = remember(keysInsets, density) { { keysInsets.getBottom(density) } }
         Box(Modifier.fillMaxSize().imePadding()) {
             val myId = repo.me.value?.id
             val canEvent = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != myId)
@@ -505,8 +512,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     reverseLayout = true,
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
-                    modifier = Modifier.fillMaxSize().dockFade(dockH).then(if (portrait) Modifier.portraitFade(headH) else Modifier),
-                    contentPadding = remember(headH, bands, density) { FootPadding(headH + bands, dockH, density, 12.dp) },
+                    modifier = Modifier.fillMaxSize().underKeys(keysPx).dockFade(dockH, keysPx).then(if (portrait) Modifier.portraitFade(headH) else Modifier),
+                    contentPadding = remember(headH, bands, density) { FootPadding(headH + bands, dockH, density, 12.dp, keysPx) },
                 ) {
                     if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") {
                         val who = typing.keys.firstOrNull()?.let { repo.person(it) }
@@ -544,7 +551,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 app.parley.android.ui.chats.BroadcastNote(blist)
                                 if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)
                             } else Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                                IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
+                                // Searching the chat, only messages show: the card about the chat steps aside.
+                                androidx.compose.animation.AnimatedVisibility(!searching, enter = fadeIn(androidx.compose.animation.core.tween(180)) + androidx.compose.animation.expandVertically(Motion.springOf(0.3f)), exit = fadeOut(androidx.compose.animation.core.tween(140)) + androidx.compose.animation.shrinkVertically(Motion.springOf(0.3f))) {
+                                    IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
+                                }
                                 // The history with this person brought in from another app (imported-earlier.tsx).
                                 other?.let { o -> app.parley.android.ui.settings.ImportedEarlier(o) { id -> nav.push(Route.ImportedChat(id)) } }
                                 // A group moved here from another app (the group-move kit): its chat from before.
@@ -715,6 +725,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
         }
         Box(Modifier.fillMaxWidth()) {
+            // Searching: frosted glass behind the search and its filters, so the messages scrolling under stay seen but soft.
+            if (searching) {
+                val headPx = with(density) { headH.roundToPx() }
+                app.parley.android.ui.components.GlassBehind(headPx, { 1f })
+            }
             if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onClose = { searching = false; query = ""; searchKind = "all" })
             else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
             else if (portrait) PortraitHeader(nav, chat, typing, group)
@@ -865,14 +880,15 @@ private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = empt
 }
 
 /** The website's DOCK_FADE: the messages fade out as they reach the floating composer (opaque to 2 above it, gone 35% into it). */
-private fun Modifier.dockFade(dock: androidx.compose.runtime.IntState): Modifier = this
+private fun Modifier.dockFade(dock: androidx.compose.runtime.IntState, keys: () -> Int = { 0 }): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
         val dockPx = dock.intValue
         if (dockPx <= 0) return@drawWithContent
-        val a = size.height - dockPx - 2.dp.toPx()
-        val b = size.height - dockPx * 0.35f
+        val foot = size.height - keys()
+        val a = foot - dockPx - 2.dp.toPx()
+        val b = foot - dockPx * 0.35f
         drawRect(
             androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = a, endY = b),
             blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
@@ -881,11 +897,23 @@ private fun Modifier.dockFade(dock: androidx.compose.runtime.IntState): Modifier
 
 /** The list's padding: under the header at the top, and the foot's height (read as the list is laid out) at the bottom. */
 @Stable
-private class FootPadding(private val top: Dp, private val foot: androidx.compose.runtime.IntState, private val density: androidx.compose.ui.unit.Density, private val extra: Dp) : PaddingValues {
+private class FootPadding(private val top: Dp, private val foot: androidx.compose.runtime.IntState, private val density: androidx.compose.ui.unit.Density, private val extra: Dp, private val keys: () -> Int = { 0 }) : PaddingValues {
     override fun calculateLeftPadding(layoutDirection: androidx.compose.ui.unit.LayoutDirection) = 0.dp
     override fun calculateTopPadding() = top
     override fun calculateRightPadding(layoutDirection: androidx.compose.ui.unit.LayoutDirection) = 0.dp
-    override fun calculateBottomPadding() = with(density) { foot.intValue.toDp() } + extra
+    override fun calculateBottomPadding() = with(density) { (foot.intValue + keys()).toDp() } + extra
+}
+
+/**
+ * The list keeps its full height while the keyboard comes and goes: it reaches down behind the keys, and the keys' height is
+ * added to its foot padding instead. A short chat therefore never moves at all, and a long one rides up and down with the keys
+ * frame by frame, with nothing laid out twice in different places on the way.
+ */
+private fun Modifier.underKeys(keys: () -> Int): Modifier = this.layout { m, c ->
+    val k = keys()
+    val h = if (c.hasBoundedHeight) c.maxHeight + k else c.maxHeight
+    val p = m.measure(c.copy(minHeight = h, maxHeight = h))
+    layout(c.maxWidth, c.maxHeight) { p.place(0, 0) }
 }
 
 /**
@@ -935,6 +963,7 @@ private fun MessageLine(
     val inert = m.deleted || picking
     // A wash across the whole row for a moment when it's jumped to: in, held, out over 1.5 s.
     val wash = remember { Animatable(0f) }
+    var pressing by remember(m.id) { mutableStateOf(false) }
     LaunchedEffect(flashing) {
         if (!flashing) return@LaunchedEffect
         wash.snapTo(0f)
@@ -976,8 +1005,9 @@ private fun MessageLine(
             .fillMaxWidth()
             .padding(top = if (item.run.first) 12.dp else 3.dp, bottom = if (m.reactions.isNotEmpty()) 30.dp else 0.dp),
     ) {
-        // Selected: the same wash across the whole row, edge to edge, while it stays picked.
-        val pickWash by animateFloatAsState(if (picking && isPicked) 1f else 0f, androidx.compose.animation.core.tween(150), label = "pickWash")
+        // Selected: the same wash across the whole row, edge to edge, while it stays picked; and while a finger holds it and it is
+        // lifted, so the row held is plain to see under the frost.
+        val pickWash by animateFloatAsState(if ((picking && isPicked) || pressing || lifted) 1f else 0f, androidx.compose.animation.core.tween(if (pressing || lifted) 220 else 180), label = "pickWash")
         if (wash.value > 0f || pickWash > 0f) Box(
             // As the website's wash: from halfway into the gap over the row to halfway into the gap under it (its reactions
             // included), so two picked rows meet without a seam and the wash sits squarely on the message.
@@ -1020,7 +1050,7 @@ private fun MessageLine(
                     // Held anywhere on it, a photo, a video, a contact or a document as much as words: the hold is seen before
                     // what is inside it (a photo opening on a tap), and once it fires, the press is the hold's alone, so the
                     // photo doesn't open as the finger lifts.
-                    .holdOver(m.id, onTap = { if (m.ticks == "failed") retryNow.value() }) {
+                    .holdOver(m.id, onTap = { if (m.ticks == "failed") retryNow.value() }, onPress = { pressing = it }) {
                         if (!inert) {
                             feel.performHapticFeedback(HapticFeedbackType.LongPress)
                             at[0]?.takeIf { it.isAttached }?.let { holdNow.value(it.boundsInWindow()) }
@@ -1114,13 +1144,17 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOve
  * past the slop is a swipe or a scroll and lets go. Once the hold fires, the rest of the press is consumed, so nothing under
  * it opens and the list doesn't scroll under the menu.
  */
-private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onLong: () -> Unit): Modifier = composed {
+private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onPress: (Boolean) -> Unit = {}, onLong: () -> Unit): Modifier = composed {
     val tapNow = androidx.compose.runtime.rememberUpdatedState(onTap)
     val longNow = androidx.compose.runtime.rememberUpdatedState(onLong)
-    pointerInput(key) {
+    val pressNow = androidx.compose.runtime.rememberUpdatedState(onPress)
+    pointerInput(key) { kotlinx.coroutines.coroutineScope {
+        val outer = this
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
             val slop = viewConfiguration.touchSlop
+            // A finger resting on it a moment (not one passing over it in a scroll) washes the row grey as the hold builds.
+            val pressing = outer.launch { delay(110); pressNow.value(true) }
             // 0: lifted in time (a tap), 1: moved off or taken by something else, null: held long enough.
             val outcome = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
                 var r = 1
@@ -1133,6 +1167,8 @@ private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onLong: () -> Unit): 
                 }
                 r
             }
+            pressing.cancel()
+            if (outcome != null) pressNow.value(false)
             when (outcome) {
                 null -> {
                     longNow.value()
@@ -1146,8 +1182,9 @@ private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onLong: () -> Unit): 
                 0 -> tapNow.value()
                 else -> {}
             }
+            pressNow.value(false)
         }
-    }
+    } }
 }
 
 /** A message as the chat draws it: the quote it answers, its bubble (with a group sender's photo), Not sent, and its reactions. */
@@ -1592,9 +1629,10 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             Column(
                 Modifier.padding(top = 8.dp)
                     .softShadow(RoundedCornerShape(18.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
-                    .clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(18.dp))
+                    // Glass rather than a solid banner: the wallpaper shows through it, a thin light edge holds its shape.
+                    .clip(RoundedCornerShape(16.dp)).background(c.field.copy(alpha = if (c.dark) 0.5f else 0.58f)).border(0.75.dp, Color.White.copy(alpha = if (c.dark) 0.14f else 0.5f), RoundedCornerShape(16.dp))
                     .then(Modifier.animateContentSize())
-                    .padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 7.dp),
+                    .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1979,6 +2017,23 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         fontSize = 15.5.sp, lineHeight = 22.sp,
                         lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None),
                     )
+                    // Sending the words (the send key, or Enter when Enter sends is on in Chats).
+                    val sendWords: () -> Unit = sendWords@{
+                        if (text.isBlank()) return@sendWords
+                        val e = editing
+                        if (e != null) onEdit(e.id, text.trim()) else {
+                            // The words leave from where their first line sits in the box.
+                            val f = fieldAt[0]?.takeIf { it.isAttached }
+                            if (f != null) {
+                                val p = f.localToWindow(androidx.compose.ui.geometry.Offset.Zero)
+                                SendFlight.armNext(chatId, SendFlight.Words(p.x, p.y + with(density) { words.lineHeight.toPx() } / 2f, with(density) { words.fontSize.toPx() }, text.trim()))
+                            }
+                            onSend(text.trim())
+                        }
+                        setText("")
+                        focus.clearFocus()
+                    }
+                    val enterSends = repo.settings.collectAsStateWithLifecycle().value.optBoolean("enterToSend")
                     Box(Modifier.weight(1f).heightIn(min = 40.dp, max = 168.dp).padding(horizontal = 4.dp, vertical = 9.dp)) {
                         // Words just sent stay where they were until their copy lifts them out (SendFlight), so they never blink
                         // out; the placeholder keeps away until they're clear, then fades back in.
@@ -1993,8 +2048,17 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                             onValueChange = { field = it },
                             textStyle = words.copy(color = c.foreground),
                             cursorBrush = SolidColor(c.foreground),
-                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                            modifier = Modifier.fillMaxWidth().onGloballyPositioned { fieldAt[0] = it }.semantics { contentDescription = t("thread.composer.placeholder") }.focusRequester(typeHere).onFocusChanged { if (it.isFocused) { if (panel || attachOpen) toKeys[0] = true; panel = false; if (attachOpen) onCloseAttach() } },
+                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = if (enterSends) androidx.compose.ui.text.input.ImeAction.Send else androidx.compose.ui.text.input.ImeAction.Default),
+                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSend = { sendWords() }),
+                            modifier = Modifier.fillMaxWidth()
+                                // A keyboard plugged in: Enter sends (Shift+Enter a new line) when Enter sends is on.
+                                .onPreviewKeyEvent { ev ->
+                                    if (enterSends && ev.key == androidx.compose.ui.input.key.Key.Enter && !ev.isShiftPressed) {
+                                        if (ev.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) sendWords()
+                                        true
+                                    } else false
+                                }
+                                .onGloballyPositioned { fieldAt[0] = it }.semantics { contentDescription = t("thread.composer.placeholder") }.focusRequester(typeHere).onFocusChanged { if (it.isFocused) { if (panel || attachOpen) toKeys[0] = true; panel = false; if (attachOpen) onCloseAttach() } },
                         )
                     }
                     val canSend = text.isNotBlank()
@@ -2010,20 +2074,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                             Modifier.size(40.dp).metal(c, CircleShape)
                                 .semantics { contentDescription = when (face) { 2 -> t("thread.composer.saveEdit"); 1 -> t("thread.composer.send"); else -> t("thread.voice.record") }; role = androidx.compose.ui.semantics.Role.Button }
                                 .press(scaleTo = 0.92f, haptic = face != 0) {
-                                    if (face != 0) {
-                                        val e = editing
-                                        if (e != null) onEdit(e.id, text.trim()) else {
-                                            // The words leave from where their first line sits in the box.
-                                            val f = fieldAt[0]?.takeIf { it.isAttached }
-                                            if (f != null) {
-                                                val p = f.localToWindow(androidx.compose.ui.geometry.Offset.Zero)
-                                                SendFlight.armNext(chatId, SendFlight.Words(p.x, p.y + with(density) { words.lineHeight.toPx() } / 2f, with(density) { words.fontSize.toPx() }, text.trim()))
-                                            }
-                                            onSend(text.trim())
-                                        }
-                                        setText("")
-                                        focus.clearFocus()
-                                    } else if (editing == null) {
+                                    if (face != 0) sendWords()
+                                    else if (editing == null) {
                                         if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) startRecording()
                                         else askMic.launch(android.Manifest.permission.RECORD_AUDIO)
                                     }

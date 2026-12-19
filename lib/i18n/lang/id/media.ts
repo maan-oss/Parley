@@ -102,6 +102,8 @@ export const id: Translation<typeof en> = {
   "viewer.close": "Tutup foto",
   "viewer.backToMedia": "Kembali ke foto",
   "viewer.save": "Simpan foto",
+  "viewer.savedPhoto": "Disimpan ke foto Anda",
+  "viewer.saveFailed": "Foto tidak dapat disimpan",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Foto sebelumnya",
   "viewer.next": "Foto berikutnya",

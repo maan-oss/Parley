@@ -104,7 +104,7 @@ fun AlbumBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     val gap = 3.dp
     val width = maxWidth - 6.dp
     val open = { k: Int -> onOpen("album:${m.id}:$k") }
-    Box(Modifier.width(width).clip(RoundedCornerShape(15.dp))) {
+    Box(Modifier.width(width).clip(LocalMediaShape.current)) {
         when (items.size) {
             2 -> Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 AlbumTile(items[0], Modifier.weight(1f).aspectRatio(0.8f), 0) { open(0) }

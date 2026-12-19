@@ -412,6 +412,7 @@ export const uz: Translation<typeof en> = {
   "privacy.filterAsk": "Nega qo‘ng‘iroq qilayotganini so‘rash",
   "privacy.silenceCalls": "Noma’lum qo‘ng‘iroqlarni jim qilish",
   "privacy.protectIp": "Qo‘ng‘iroqlarda IP manzilni himoyalash",
+  "privacy.blockScreenshots": "Skrinshotlarni bloklash",
   "privacy.cameraEffects": "Kamera effektlariga ruxsat berish",
   "privacy.messages": "Xabarlar",
   "privacy.readReceipts": "O‘qilganlik belgilari",

@@ -102,6 +102,8 @@ export const kn: Translation<typeof en> = {
   "viewer.close": "ಫೋಟೋ ಮುಚ್ಚಿ",
   "viewer.backToMedia": "ಫೋಟೋಗೆ ಹಿಂತಿರುಗಿ",
   "viewer.save": "ಫೋಟೋ ಉಳಿಸಿ",
+  "viewer.savedPhoto": "ನಿಮ್ಮ ಫೋಟೋಗಳಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ",
+  "viewer.saveFailed": "ಫೋಟೋ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ",
   "viewer.photo": "ಫೋಟೋ {index}",
   "viewer.previous": "ಹಿಂದಿನ ಫೋಟೋ",
   "viewer.next": "ಮುಂದಿನ ಫೋಟೋ",

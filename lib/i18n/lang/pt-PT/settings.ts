@@ -415,6 +415,7 @@ export const ptPT: Translation<typeof en> = {
   "privacy.filterAsk": "Perguntar porque estão a ligar",
   "privacy.silenceCalls": "Silenciar chamadas de desconhecidos",
   "privacy.protectIp": "Proteger endereço IP nas chamadas",
+  "privacy.blockScreenshots": "Bloquear capturas de ecrã",
   "privacy.cameraEffects": "Permitir efeitos da câmara",
   "privacy.messages": "Mensagens",
   "privacy.readReceipts": "Confirmações de leitura",

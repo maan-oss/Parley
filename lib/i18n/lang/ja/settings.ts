@@ -412,6 +412,7 @@ export const ja: Translation<typeof en> = {
   "privacy.filterAsk": "通話の用件を尋ねる",
   "privacy.silenceCalls": "不明な発信者を通知しない",
   "privacy.protectIp": "通話で IP アドレスを保護",
+  "privacy.blockScreenshots": "スクリーンショットをブロック",
   "privacy.cameraEffects": "カメラエフェクトを許可",
   "privacy.messages": "メッセージ",
   "privacy.readReceipts": "既読通知",

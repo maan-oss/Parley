@@ -46,6 +46,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.drawWithContent
@@ -221,9 +224,40 @@ object Sheets {
                     // rather than jumping to its new height; while the keys move it follows them instead.
                     .then(if (keysMoving || keysUp) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
+                    // Where its top rests, read from where it is laid out (before it is slid by the layer below), so a message held
+                    // over it sits right on it whatever the window or the keys are doing.
+                    .onGloballyPositioned { if (stack.lastOrNull() === entry && it.isAttached) restTop = it.positionInWindow().y }
                     .graphicsLayer { translationY = rise.value * drop() + pull.value }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     .background(if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
+                    // A list inside it pulled down past its top pulls the drawer down with it; let go far enough (or flicked) it
+                    // closes, otherwise it springs back. A short pull never closes it.
+                    .nestedScroll(remember(entry) {
+                        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+                            override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                                if (available.y < 0f && pull.value > 0f) {
+                                    val use = maxOf(available.y, -pull.value)
+                                    scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { pull.snapTo(pull.value + use) }
+                                    return androidx.compose.ui.geometry.Offset(0f, use)
+                                }
+                                return androidx.compose.ui.geometry.Offset.Zero
+                            }
+                            override fun onPostScroll(consumed: androidx.compose.ui.geometry.Offset, available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                                if (available.y > 0f && source == androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput && !entry.spec.held && !entry.leaving) {
+                                    scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { pull.snapTo(pull.value + available.y) }
+                                    return androidx.compose.ui.geometry.Offset(0f, available.y)
+                                }
+                                return androidx.compose.ui.geometry.Offset.Zero
+                            }
+                            override suspend fun onPreFling(available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+                                if (pull.value <= 0f) return androidx.compose.ui.unit.Velocity.Zero
+                                val dp = with(density) { pull.value.toDp().value }
+                                if (!entry.spec.held && (dp > 100 || (available.y > 600 * density.density && dp > 36))) entry.leaving = true
+                                else pull.animateTo(0f, Motion.springOf(0.3f, 0f))
+                                return available
+                            }
+                        }
+                    })
                     // Only the top of the sheet starts a drag, so its own lists still scroll with a finger.
                     .pointerInput(Unit) {
                         val tracker = VelocityTracker()

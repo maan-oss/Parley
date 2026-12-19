@@ -412,6 +412,7 @@ export const ur: Translation<typeof en> = {
   "privacy.filterAsk": "پوچھیں کہ وہ کال کیوں کر رہے ہیں",
   "privacy.silenceCalls": "نامعلوم کالرز کو خاموش کریں",
   "privacy.protectIp": "کالز میں IP ایڈریس محفوظ رکھیں",
+  "privacy.blockScreenshots": "اسکرین شاٹس بلاک کریں",
   "privacy.cameraEffects": "کیمرا ایفیکٹس کی اجازت دیں",
   "privacy.messages": "پیغامات",
   "privacy.readReceipts": "پڑھنے کی رسیدیں",

@@ -412,6 +412,7 @@ export const si: Translation<typeof en> = {
   "privacy.filterAsk": "ඇයි අමතන්නේ කියා අහන්න",
   "privacy.silenceCalls": "නොදන්නා අමතන්නන් නිහඬ කරන්න",
   "privacy.protectIp": "ඇමතුම් වලදී IP ලිපිනය ආරක්ෂා කරන්න",
+  "privacy.blockScreenshots": "තිර රූ අවහිර කරන්න",
   "privacy.cameraEffects": "කැමරා ප්‍රයෝගවලට ඉඩ දෙන්න",
   "privacy.messages": "පණිවිඩ",
   "privacy.readReceipts": "කියවීමේ ලකුණු",

@@ -105,6 +105,8 @@ export const ro: Translation<typeof en> = {
   "viewer.close": "Închideți fotografia",
   "viewer.backToMedia": "Înapoi la fotografie",
   "viewer.save": "Salvați fotografia",
+  "viewer.savedPhoto": "Salvată în fotografiile tale",
+  "viewer.saveFailed": "Fotografia nu a putut fi salvată",
   "viewer.photo": "Fotografia {index}",
   "viewer.previous": "Fotografia anterioară",
   "viewer.next": "Fotografia următoare",

@@ -102,6 +102,8 @@ export const uz: Translation<typeof en> = {
   "viewer.close": "Rasmni yopish",
   "viewer.backToMedia": "Rasmga qaytish",
   "viewer.save": "Rasmni saqlash",
+  "viewer.savedPhoto": "Rasmlaringizga saqlandi",
+  "viewer.saveFailed": "Rasmni saqlab bo‘lmadi",
   "viewer.photo": "{index}-rasm",
   "viewer.previous": "Oldingi rasm",
   "viewer.next": "Keyingi rasm",

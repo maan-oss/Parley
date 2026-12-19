@@ -412,6 +412,7 @@ export const kk: Translation<typeof en> = {
   "privacy.filterAsk": "Неге қоңырау шалып жатқанын сұрау",
   "privacy.silenceCalls": "Белгісіз қоңырау шалушыларды дыбыссыз ету",
   "privacy.protectIp": "Қоңырауларда IP мекенжайын қорғау",
+  "privacy.blockScreenshots": "Скриншоттарды бұғаттау",
   "privacy.cameraEffects": "Камера әсерлеріне рұқсат беру",
   "privacy.messages": "Хабарлар",
   "privacy.readReceipts": "Оқылғанын белгілеу",

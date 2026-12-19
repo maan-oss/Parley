@@ -412,6 +412,7 @@ export const bg: Translation<typeof en> = {
   "privacy.filterAsk": "Питай защо се обаждат",
   "privacy.silenceCalls": "Заглушавай непознатите обаждащи се",
   "privacy.protectIp": "Защита на IP адреса при обаждания",
+  "privacy.blockScreenshots": "Блокиране на екранни снимки",
   "privacy.cameraEffects": "Разрешавай ефекти за камерата",
   "privacy.messages": "Съобщения",
   "privacy.readReceipts": "Потвърждения за прочитане",

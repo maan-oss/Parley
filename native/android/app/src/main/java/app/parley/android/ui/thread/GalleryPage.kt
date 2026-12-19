@@ -115,7 +115,9 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
         onSelectionComplete = { if (picked.isNotEmpty()) onSend(picked) },
     )
     LaunchedEffect(Unit) {
-        state.isExpanded = true
+        // Collapsed, the phone's picker is a plain grid of recent photos and videos: no Photos and Collections tabs, no search
+        // (as Google Messages shows it). Picking is all the drawer is for.
+        state.isExpanded = false
         grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 340f)) { progress.floatValue = value.coerceIn(0f, 1f) }
     }
     // Shown once it has grown into place, and kept until it leaves: the picker is drawn by the phone over the app, so it can't

@@ -412,6 +412,7 @@ export const et: Translation<typeof en> = {
   "privacy.filterAsk": "Küsi, miks nad helistavad",
   "privacy.silenceCalls": "Vaigista tundmatud helistajad",
   "privacy.protectIp": "Kaitse kõnedes IP-aadressi",
+  "privacy.blockScreenshots": "Blokeeri ekraanipildid",
   "privacy.cameraEffects": "Luba kaameraefektid",
   "privacy.messages": "Sõnumid",
   "privacy.readReceipts": "Lugemiskviitungid",

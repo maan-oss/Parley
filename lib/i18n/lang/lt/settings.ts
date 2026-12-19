@@ -425,6 +425,7 @@ export const lt: Translation<typeof en> = {
   "privacy.filterAsk": "Klausti, kodėl skambina",
   "privacy.silenceCalls": "Nutildyti nežinomus skambinančiuosius",
   "privacy.protectIp": "Apsaugoti IP adresą skambučiuose",
+  "privacy.blockScreenshots": "Blokuoti ekrano kopijas",
   "privacy.cameraEffects": "Leisti kameros efektus",
   "privacy.messages": "Žinutės",
   "privacy.readReceipts": "Perskaitymo patvirtinimai",

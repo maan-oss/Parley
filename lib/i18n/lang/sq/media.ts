@@ -102,6 +102,8 @@ export const sq: Translation<typeof en> = {
   "viewer.close": "Mbyll foton",
   "viewer.backToMedia": "Kthehu te fotoja",
   "viewer.save": "Ruaj foton",
+  "viewer.savedPhoto": "U ruajt në fotot e tua",
+  "viewer.saveFailed": "Fotoja nuk mund të ruhej",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Foto e mëparshme",
   "viewer.next": "Foto e radhës",

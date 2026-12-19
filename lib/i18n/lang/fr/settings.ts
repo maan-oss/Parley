@@ -415,6 +415,7 @@ export const fr: Translation<typeof en> = {
   "privacy.filterAsk": "Demander la raison de l’appel",
   "privacy.silenceCalls": "Mettre en sourdine les appels inconnus",
   "privacy.protectIp": "Protéger l’adresse IP dans les appels",
+  "privacy.blockScreenshots": "Bloquer les captures d’écran",
   "privacy.cameraEffects": "Autoriser les effets de caméra",
   "privacy.messages": "Messages", // en
   "privacy.readReceipts": "Confirmations de lecture",

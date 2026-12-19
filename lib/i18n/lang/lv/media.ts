@@ -105,6 +105,8 @@ export const lv: Translation<typeof en> = {
   "viewer.close": "Aizvērt fotoattēlu",
   "viewer.backToMedia": "Atpakaļ uz fotoattēlu",
   "viewer.save": "Saglabāt fotoattēlu",
+  "viewer.savedPhoto": "Saglabāts jūsu fotoattēlos",
+  "viewer.saveFailed": "Fotoattēlu nevarēja saglabāt",
   "viewer.photo": "Fotoattēls {index}",
   "viewer.previous": "Iepriekšējais fotoattēls",
   "viewer.next": "Nākamais fotoattēls",

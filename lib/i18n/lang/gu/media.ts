@@ -102,6 +102,8 @@ export const gu: Translation<typeof en> = {
   "viewer.close": "ફોટો બંધ કરો",
   "viewer.backToMedia": "ફોટો પર પાછા",
   "viewer.save": "ફોટો સેવ કરો",
+  "viewer.savedPhoto": "તમારા ફોટામાં સેવ થયો",
+  "viewer.saveFailed": "ફોટો સેવ થઈ શક્યો નહીં",
   "viewer.photo": "ફોટો {index}",
   "viewer.previous": "પાછલો ફોટો",
   "viewer.next": "આગળનો ફોટો",

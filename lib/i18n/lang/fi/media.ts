@@ -102,6 +102,8 @@ export const fi: Translation<typeof en> = {
   "viewer.close": "Sulje kuva",
   "viewer.backToMedia": "Takaisin kuvaan",
   "viewer.save": "Tallenna kuva",
+  "viewer.savedPhoto": "Tallennettu kuviisi",
+  "viewer.saveFailed": "Kuvaa ei voitu tallentaa",
   "viewer.photo": "Kuva {index}",
   "viewer.previous": "Edellinen kuva",
   "viewer.next": "Seuraava kuva",

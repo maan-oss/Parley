@@ -102,6 +102,8 @@ export const pa: Translation<typeof en> = {
   "viewer.close": "ਫ਼ੋਟੋ ਬੰਦ ਕਰੋ",
   "viewer.backToMedia": "ਫ਼ੋਟੋ 'ਤੇ ਵਾਪਸ",
   "viewer.save": "ਫ਼ੋਟੋ ਸੇਵ ਕਰੋ",
+  "viewer.savedPhoto": "ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਸੇਵ ਹੋ ਗਈ",
+  "viewer.saveFailed": "ਫ਼ੋਟੋ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ",
   "viewer.photo": "ਫ਼ੋਟੋ {index}",
   "viewer.previous": "ਪਿਛਲੀ ਫ਼ੋਟੋ",
   "viewer.next": "ਅਗਲੀ ਫ਼ੋਟੋ",

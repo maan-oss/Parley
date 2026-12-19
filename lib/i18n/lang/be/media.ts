@@ -111,6 +111,8 @@ export const be: Translation<typeof en> = {
   "viewer.close": "Закрыць фота",
   "viewer.backToMedia": "Назад да фота",
   "viewer.save": "Захаваць фота",
+  "viewer.savedPhoto": "Захавана ў вашы фота",
+  "viewer.saveFailed": "Не ўдалося захаваць фота",
   "viewer.photo": "Фота {index}",
   "viewer.previous": "Папярэдняе фота",
   "viewer.next": "Наступнае фота",

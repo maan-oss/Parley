@@ -419,6 +419,7 @@ export const ka: Translation<typeof en> = {
   "privacy.filterAsk": "ზარის მიზეზის კითხვა",
   "privacy.silenceCalls": "უცნობი დამრეკავების დადუმება",
   "privacy.protectIp": "IP მისამართის დაცვა ზარებში",
+  "privacy.blockScreenshots": "ეკრანის ანაბეჭდების დაბლოკვა",
   "privacy.cameraEffects": "კამერის ეფექტების დაშვება",
   "privacy.messages": "შეტყობინებები",
   "privacy.readReceipts": "წაკითხვის ნიშნები",

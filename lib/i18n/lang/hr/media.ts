@@ -105,6 +105,8 @@ export const hr: Translation<typeof en> = {
   "viewer.close": "Zatvori fotografiju",
   "viewer.backToMedia": "Natrag na fotografiju",
   "viewer.save": "Spremi fotografiju",
+  "viewer.savedPhoto": "Spremljeno u vaše fotografije",
+  "viewer.saveFailed": "Fotografija se nije mogla spremiti",
   "viewer.photo": "Fotografija {index}",
   "viewer.previous": "Prethodna fotografija",
   "viewer.next": "Sljedeća fotografija",

@@ -412,6 +412,7 @@ export const az: Translation<typeof en> = {
   "privacy.filterAsk": "Niyə zəng etdiklərini soruş",
   "privacy.silenceCalls": "Naməlum zəng edənləri səssiz et",
   "privacy.protectIp": "Zənglərdə IP ünvanını qoru",
+  "privacy.blockScreenshots": "Ekran şəkillərini blokla",
   "privacy.cameraEffects": "Kamera effektlərinə icazə ver",
   "privacy.messages": "Mesajlar",
   "privacy.readReceipts": "Oxunma bildirişləri",

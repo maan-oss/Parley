@@ -412,6 +412,7 @@ export const zhCN: Translation<typeof en> = {
   "privacy.filterAsk": "询问来电原因",
   "privacy.silenceCalls": "静音陌生来电",
   "privacy.protectIp": "在通话中保护 IP 地址",
+  "privacy.blockScreenshots": "阻止截屏",
   "privacy.cameraEffects": "允许摄像头特效",
   "privacy.messages": "消息",
   "privacy.readReceipts": "已读回执",

@@ -412,6 +412,7 @@ export const ha: Translation<typeof en> = {
   "privacy.filterAsk": "Tambayi dalilin kiransu",
   "privacy.silenceCalls": "Yi shiru ga masu kira da ba a sani ba",
   "privacy.protectIp": "Kare adireshin IP a kira",
+  "privacy.blockScreenshots": "Toshe hotunan allo",
   "privacy.cameraEffects": "Ba da izinin tasirin kyamara",
   "privacy.messages": "Saƙonni",
   "privacy.readReceipts": "Tabbatar karanta saƙo",

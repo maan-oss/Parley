@@ -102,6 +102,8 @@ export const ps: Translation<typeof en> = {
   "viewer.close": "عکس بند کړئ",
   "viewer.backToMedia": "عکس ته بیرته",
   "viewer.save": "عکس خوندي کړئ",
+  "viewer.savedPhoto": "ستاسو په انځورونو کې خوندي شو",
+  "viewer.saveFailed": "انځور خوندي نشو",
   "viewer.photo": "عکس {index}",
   "viewer.previous": "پخوانی عکس",
   "viewer.next": "بل عکس",

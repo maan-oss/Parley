@@ -102,6 +102,8 @@ export const rw: Translation<typeof en> = {
   "viewer.close": "Funga ifoto",
   "viewer.backToMedia": "Subira ku ifoto",
   "viewer.save": "Bika ifoto",
+  "viewer.savedPhoto": "Yabitswe mu mafoto yawe",
+  "viewer.saveFailed": "Ifoto ntiyashoboye kubikwa",
   "viewer.photo": "Ifoto {index}",
   "viewer.previous": "Ifoto ibanza",
   "viewer.next": "Ifoto ikurikira",

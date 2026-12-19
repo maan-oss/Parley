@@ -412,6 +412,7 @@ export const ky: Translation<typeof en> = {
   "privacy.filterAsk": "Эмне үчүн чалып жатканын суроо",
   "privacy.silenceCalls": "Белгисиз чалуучуларды үнсүз кылуу",
   "privacy.protectIp": "Чалууларда IP дарегин коргоо",
+  "privacy.blockScreenshots": "Скриншотторду бөгөттөө",
   "privacy.cameraEffects": "Камера эффекттерине уруксат берүү",
   "privacy.messages": "Билдирүүлөр",
   "privacy.readReceipts": "Окулду белгилери",

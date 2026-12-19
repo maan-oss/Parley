@@ -81,7 +81,7 @@ object ContactEdit {
             }
             FloatField(phone, { phone = it.take(ContactCards.PHONE_MAX) }, t("settings.phone.title"), keyboard = KeyboardType.Phone)
             FloatField(email, { email = it.take(ContactCards.EMAIL_MAX) }, t("info.business.email"), keyboard = KeyboardType.Email)
-            FloatField(address, { address = it.take(ContactCards.ADDRESS_MAX) }, t("info.business.address"), lines = 2, capitalize = true)
+            FloatField(address, { address = it.take(ContactCards.ADDRESS_MAX) }, t("info.business.address"), grows = true, capitalize = true)
             FloatField(note, { note = it.take(ContactCards.NOTE_MAX) }, t("calls.schedule.note"), lines = 3, ime = ImeAction.Default, capitalize = true)
             if (!valid) Txt(t("info.contact.invalid"), P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp))
             if (removed && !added) Row(

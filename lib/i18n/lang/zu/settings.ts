@@ -412,6 +412,7 @@ export const zu: Translation<typeof en> = {
   "privacy.filterAsk": "Buza ukuthi kungani beshayela",
   "privacy.silenceCalls": "Thulisa abashayeli abangaziwa",
   "privacy.protectIp": "Vikela ikheli le-IP kumakholi",
+  "privacy.blockScreenshots": "Vimba izithombe-skrini",
   "privacy.cameraEffects": "Vumela imiphumela yekhamera",
   "privacy.messages": "Imilayezo",
   "privacy.readReceipts": "Izinkomba zokufunda",

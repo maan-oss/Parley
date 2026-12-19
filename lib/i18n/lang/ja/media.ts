@@ -102,6 +102,8 @@ export const ja: Translation<typeof en> = {
   "viewer.close": "写真を閉じる",
   "viewer.backToMedia": "写真に戻る",
   "viewer.save": "写真を保存",
+  "viewer.savedPhoto": "写真に保存しました",
+  "viewer.saveFailed": "写真を保存できませんでした",
   "viewer.photo": "写真 {index}",
   "viewer.previous": "前の写真",
   "viewer.next": "次の写真",

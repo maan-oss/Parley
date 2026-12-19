@@ -179,12 +179,15 @@ fun AiSettingsScreen(nav: app.parley.android.ui.nav.Navigator) {
             }
             if (engine.phase != AiEngine.Phase.Unsupported) ModelKey(engine)
         }
-        Group {
-            if (engine.phase != AiEngine.Phase.Unsupported && !AiEngine.downloaded) ToggleRow(t("assistant.wifiOnly"), null, wifiOnly, icon = Lucide.wifi) { AiEngine.setWifiOnly(it) }
-            ToggleRow(t("assistant.inListRow"), null, inList, last = true, icon = Lucide.messageCircle) { AiChatStore.setInList(it) }
+        val showWifi = engine.phase != AiEngine.Phase.Unsupported && !AiEngine.downloaded
+        val chatOn = app.parley.android.data.Release.AI_CHAT
+        if (showWifi || chatOn) Group {
+            if (showWifi) ToggleRow(t("assistant.wifiOnly"), null, wifiOnly, last = !chatOn, icon = Lucide.wifi) { AiEngine.setWifiOnly(it) }
+            if (chatOn) ToggleRow(t("assistant.inListRow"), null, inList, last = true, icon = Lucide.messageCircle) { AiChatStore.setInList(it) }
         }
-        if (turns.isNotEmpty() || AiEngine.downloaded) Group {
-            if (turns.isNotEmpty()) SettingRow(Lucide.eraser, t("assistant.chatClear"), danger = true, chevron = false, last = !AiEngine.downloaded) {
+        val clearable = chatOn && turns.isNotEmpty()
+        if (clearable || AiEngine.downloaded) Group {
+            if (clearable) SettingRow(Lucide.eraser, t("assistant.chatClear"), danger = true, chevron = false, last = !AiEngine.downloaded) {
                 Confirm.show(t("assistant.chatClearTitle"), t("assistant.chatClearBody"), t("assistant.chatClear"), danger = true) {
                     AiChatStore.clear()
                     Toasts.show(t("assistant.chatCleared"))

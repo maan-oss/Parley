@@ -90,10 +90,17 @@ fun TitledList(
     Box(modifier.fillMaxSize()) {
         LazyColumn(
             state = state,
-            modifier = Modifier.fillMaxSize().edgeTop(statusTop),
+            // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
+            // screen, under the title, before its padding was known, and showed as a flash of something else.
+            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (headH > 0) 1f else 0f }.edgeTop(statusTop),
             contentPadding = PaddingValues(top = with(density) { headH.toDp() }, bottom = bottom),
             content = content,
         )
+        // Scrolled, a pane of frosted glass rises behind the title, the pills and the search: what passes under them is still
+        // seen, softened, and they stay easy to read. It thins out below them rather than ending on a line.
+        val scrolled by androidx.compose.runtime.remember(state) { androidx.compose.runtime.derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 2 } }
+        val glass by animateFloatAsState(if (scrolled) 1f else 0f, androidx.compose.animation.core.tween(260, easing = Motion.Ease), label = "glass")
+        GlassBehind(headH, { glass })
         androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
             // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes, so the two stay
             // one above the other the whole way; the field takes its place under the status bar and the list rises with it. One
@@ -103,6 +110,26 @@ fun TitledList(
             under?.invoke()
         }
     }
+}
+
+/**
+ * Frosted glass behind a floating header [headPx] high, seen by [shown] (0 to 1): the page's own colour, see-through, thinning
+ * out over 22 under the header so it never ends on an edge.
+ */
+@Composable
+fun GlassBehind(headPx: Int, shown: () -> Float) {
+    if (headPx <= 0) return
+    val c = P.colors
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val tail = with(density) { 22.dp.toPx() }
+    val total = headPx + tail
+    val top = c.background.copy(alpha = if (c.dark) 0.86f else 0.8f)
+    val mid = c.background.copy(alpha = if (c.dark) 0.74f else 0.66f)
+    Box(
+        Modifier.fillMaxWidth().height(with(density) { total.toDp() })
+            .graphicsLayer { alpha = shown() }
+            .background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to top, (headPx / total) to mid, 1f to Color.Transparent)),
+    )
 }
 
 /** search-fold.tsx LIFT: the curve a search lifts and comes back down on, the field drawing in for Cancel with it. */
@@ -398,7 +425,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val fade = Modifier.fadeUnder { headH }
     Box(modifier.fillMaxSize().background(P.colors.background)) {
-        body(with(density) { headH.toDp() }, fade)
+        Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (headH > 0) 1f else 0f }) { body(with(density) { headH.toDp() }, fade) }
         Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { header() }
     }
 }

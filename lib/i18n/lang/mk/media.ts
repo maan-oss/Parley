@@ -102,6 +102,8 @@ export const mk: Translation<typeof en> = {
   "viewer.close": "Затвори фотографија",
   "viewer.backToMedia": "Назад до фотографијата",
   "viewer.save": "Зачувај фотографија",
+  "viewer.savedPhoto": "Зачувано во вашите фотографии",
+  "viewer.saveFailed": "Фотографијата не можеше да се зачува",
   "viewer.photo": "Фотографија {index}",
   "viewer.previous": "Претходна фотографија",
   "viewer.next": "Следна фотографија",

@@ -412,6 +412,7 @@ export const hu: Translation<typeof en> = {
   "privacy.filterAsk": "A hívás okának megkérdezése",
   "privacy.silenceCalls": "Ismeretlen hívók elnémítása",
   "privacy.protectIp": "IP-cím védelme hívásokban",
+  "privacy.blockScreenshots": "Képernyőképek tiltása",
   "privacy.cameraEffects": "Kameraeffektusok engedélyezése",
   "privacy.messages": "Üzenetek",
   "privacy.readReceipts": "Olvasási visszajelzés",

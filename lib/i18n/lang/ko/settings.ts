@@ -412,6 +412,7 @@ export const ko: Translation<typeof en> = {
   "privacy.filterAsk": "전화한 이유 묻기",
   "privacy.silenceCalls": "모르는 발신자 알림 끄기",
   "privacy.protectIp": "통화 시 IP 주소 보호",
+  "privacy.blockScreenshots": "스크린샷 차단",
   "privacy.cameraEffects": "카메라 효과 허용",
   "privacy.messages": "메시지",
   "privacy.readReceipts": "읽음 표시",

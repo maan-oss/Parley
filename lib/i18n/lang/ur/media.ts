@@ -102,6 +102,8 @@ export const ur: Translation<typeof en> = {
   "viewer.close": "تصویر بند کریں",
   "viewer.backToMedia": "تصویر پر واپس جائیں",
   "viewer.save": "تصویر محفوظ کریں",
+  "viewer.savedPhoto": "آپ کی تصاویر میں محفوظ ہو گئی",
+  "viewer.saveFailed": "تصویر محفوظ نہیں ہو سکی",
   "viewer.photo": "تصویر {index}",
   "viewer.previous": "پچھلی تصویر",
   "viewer.next": "اگلی تصویر",

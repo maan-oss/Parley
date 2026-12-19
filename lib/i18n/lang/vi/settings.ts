@@ -412,6 +412,7 @@ export const vi: Translation<typeof en> = {
   "privacy.filterAsk": "Hỏi lý do họ gọi",
   "privacy.silenceCalls": "Tắt chuông cuộc gọi từ người lạ",
   "privacy.protectIp": "Bảo vệ địa chỉ IP trong cuộc gọi",
+  "privacy.blockScreenshots": "Chặn chụp màn hình",
   "privacy.cameraEffects": "Cho phép hiệu ứng camera",
   "privacy.messages": "Tin nhắn",
   "privacy.readReceipts": "Xác nhận đã đọc",

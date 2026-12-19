@@ -5,6 +5,7 @@ import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -144,11 +145,19 @@ private fun setGlow(set: String): Color = when (set) { "bao" -> Color(0xFFFFE0B8
 @Composable
 private fun cycle(n: Int, ms: Long, on: Boolean): Int {
     var at by remember { mutableIntStateOf(0) }
-    LaunchedEffect(on, n) { while (on && n > 1) { delay(ms); at = (at + 1) % n } }
+    // Off the front (dealt away), it goes back to its first turn once out of sight, so it shows every turn from the start
+    // the next time it comes round, all of them inside the time a card stays at the front (DWELL).
+    LaunchedEffect(on, n) {
+        if (!on) { delay(700); at = 0; return@LaunchedEffect }
+        while (n > 1) { delay(ms); at = (at + 1) % n }
+    }
     return at
 }
 
 /** The stack: the front card a benefit, two more showing a little at its foot; it deals itself while it is left alone. */
+/** How long a card stays at the front: long enough for every card's own turns to go all the way round once. */
+private const val DWELL = 5600L
+
 @Composable
 internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
     val n = keys.size
@@ -163,7 +172,7 @@ internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
     LaunchedEffect(n) {
         if (n < 2) return@LaunchedEffect
         while (true) {
-            delay(4200)
+            delay(DWELL)
             if (pager.isScrollInProgress || System.currentTimeMillis() - touched < 6000) continue
             val to = pager.settledPage + 1
             // plus-deck.tsx deal: one card on, an ease in and out.
@@ -218,7 +227,7 @@ private fun DeckCard(perk: String, on: Boolean) {
         "looks" -> ArtCard("looks")
         "bubbles" -> BubbleCard(on)
         "colours" -> ColoursCard(on)
-        "ringtones" -> RingtonesCard()
+        "ringtones" -> RingtonesCard(on)
         "wallpapers" -> WallpapersCard(on)
         else -> ArtCard(perk)
     }
@@ -228,7 +237,7 @@ private val STICKER_TURNS = listOf("plus-hi", "plus-bao-laughing", "plus-kiko-in
 
 @Composable
 private fun StickersCard(on: Boolean) {
-    val at = cycle(STICKER_TURNS.size, 1250, on)
+    val at = cycle(STICKER_TURNS.size, 880, on)
     val id = STICKER_TURNS[at]
     val set = setOf(id)
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -292,7 +301,7 @@ private fun BubbleChat(big: Boolean, glass: Boolean = false) {
 private fun BubbleCard(on: Boolean) {
     // plus-deck.tsx BubbleCard: a chat turning through the bubble styles on a Plus wallpaper, each style's shape and finish
     // easing into the next (BubbleFace), and a dot for each style at the foot, the one showing drawn out long.
-    val at = cycle(app.parley.android.ui.thread.PLUS_BUBBLES.size, 1400, on)
+    val at = cycle(app.parley.android.ui.thread.PLUS_BUBBLES.size, 880, on)
     val style = app.parley.android.ui.thread.PLUS_BUBBLES[at]
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Wallpapers.Layer("plus-dawn", Modifier.fillMaxSize(), maxSide = 720)
@@ -312,7 +321,7 @@ private val COLOUR_TURNS = listOf("ocean" to 0xFF2563EB, "lavender" to 0xFF8A6EE
 
 @Composable
 private fun ColoursCard(on: Boolean) {
-    val at = cycle(COLOUR_TURNS.size, 1000, on)
+    val at = cycle(COLOUR_TURNS.size, 660, on)
     val c = P.colors
     val colour by androidx.compose.animation.animateColorAsState(Color(COLOUR_TURNS[at].second), tween(700), label = "colour")
     BoxWithConstraints(Modifier.fillMaxSize().background(c.surface)) {
@@ -352,23 +361,36 @@ internal fun CoverTile(id: String, light: Long, deep: Long, modifier: Modifier =
 }
 
 @Composable
-private fun RingtonesCard() {
+private fun RingtonesCard(on: Boolean) {
     val dark = P.colors.dark
+    // The covers turn round like a carousel, each coming to the front in its turn, and the sound's bars play under them.
+    val at = cycle(COVERS.size, 1700, on)
+    val beat = androidx.compose.animation.core.rememberInfiniteTransition(label = "beat")
+    val t by beat.animateFloat(0f, (Math.PI * 2).toFloat(), androidx.compose.animation.core.infiniteRepeatable(tween(1300, easing = androidx.compose.animation.core.LinearEasing)), label = "t")
+    val live by animateFloatAsState(if (on) 1f else 0f, tween(400), label = "live")
     BoxWithConstraints(Modifier.fillMaxSize().background(Brush.linearGradient(if (dark) listOf(Color(0xFF3A2A25), Color(0xFF2A1D1A), Color(0xFF1B1311)) else listOf(Color(0xFFFFF3E0), Color(0xFFFFD9C2), Color(0xFFF4B3A1)), end = androidx.compose.ui.geometry.Offset(400f, 1200f)))) {
         val side = maxWidth * 0.44f
-        listOf(0, 2, 1).forEach { i ->
-            val k = i - 1
+        val w = maxWidth; val h = maxHeight
+        // Each cover's place: -1 left, 0 front, 1 right. The front one is drawn last, so it comes over the other two.
+        val slots = COVERS.indices.map { i -> ((i - at - 1 + COVERS.size * 2) % COVERS.size) - 1 }
+        COVERS.indices.sortedBy { if (slots[it] == 0) 1 else 0 }.forEach { i ->
             val (id, cols) = COVERS[i]
+            val k by animateFloatAsState(slots[i].toFloat(), spring(dampingRatio = 0.82f, stiffness = 260f), label = "slot")
+            val front = 1f - abs(k).coerceAtMost(1f)
             Box(
-                Modifier.offset(x = maxWidth / 2 - side / 2 + side * 0.62f * k, y = maxHeight * 0.46f - side / 2 + side * 0.10f * abs(k))
-                    .size(side).graphicsLayer { rotationZ = k * 9f; val s = if (k == 0) 1.12f else 0.86f; scaleX = s; scaleY = s }
+                Modifier.offset(x = w / 2 - side / 2 + side * 0.62f * k, y = h * 0.46f - side / 2 + side * 0.10f * abs(k))
+                    .size(side).graphicsLayer { rotationZ = k * 9f; val s = 0.86f + 0.26f * front; scaleX = s; scaleY = s }
                     .softShadow(RoundedCornerShape(side * 0.26f), Shadow(radius = 30.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = DpOffset(0.dp, 18.dp)))
                     .clip(RoundedCornerShape(side * 0.26f)),
             ) { CoverTile(id, cols.first, cols.second, Modifier.fillMaxSize()) }
         }
-        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.11f), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf(0.5f, 0.9f, 0.65f, 1f, 0.75f, 0.45f, 0.8f).forEach { h ->
-                Box(Modifier.width(6.dp).height((h * 26).dp).clip(CircleShape).background((if (dark) Color(0xFFFFB59E) else Color(0xFFB0503A)).copy(alpha = 0.7f)))
+        val ink = (if (dark) Color(0xFFFFB59E) else Color(0xFFB0503A)).copy(alpha = 0.7f)
+        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = h * 0.11f).height(26.dp), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+            listOf(0.5f, 0.9f, 0.65f, 1f, 0.75f, 0.45f, 0.8f).forEachIndexed { j, base ->
+                Box(Modifier.width(6.dp).fillMaxHeight().graphicsLayer {
+                    val wave = 0.55f + 0.45f * kotlin.math.sin(t + j * 0.9f)
+                    scaleY = (base * (1f - live) + base * wave * live).coerceIn(0.2f, 1f)
+                }.clip(CircleShape).background(ink))
             }
         }
     }
@@ -378,7 +400,7 @@ private val WALL_TURNS = listOf("plus-moss", "plus-dawn", "plus-lagoon", "plus-n
 
 @Composable
 private fun WallpapersCard(on: Boolean) {
-    val at = cycle(WALL_TURNS.size, 2600, on)
+    val at = cycle(WALL_TURNS.size, 1320, on)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Crossfade(WALL_TURNS[at], Modifier.fillMaxSize(), animationSpec = tween(700), label = "wall") { w -> Wallpapers.Layer(w, Modifier.fillMaxSize(), maxSide = 720) }
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, bottom = maxHeight * 0.11f)) { BubbleChat(big = false, glass = true) }

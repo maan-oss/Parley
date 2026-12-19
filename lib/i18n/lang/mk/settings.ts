@@ -412,6 +412,7 @@ export const mk: Translation<typeof en> = {
   "privacy.filterAsk": "Прашај зошто се јавуваат",
   "privacy.silenceCalls": "Утишај непознати повикувачи",
   "privacy.protectIp": "Заштити ја IP-адресата во повиците",
+  "privacy.blockScreenshots": "Блокирај слики од екранот",
   "privacy.cameraEffects": "Дозволи ефекти на камерата",
   "privacy.messages": "Пораки",
   "privacy.readReceipts": "Потврди за прочитано",

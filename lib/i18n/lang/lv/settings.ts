@@ -418,6 +418,7 @@ export const lv: Translation<typeof en> = {
   "privacy.filterAsk": "Jautāt, kāpēc zvana",
   "privacy.silenceCalls": "Klusēt nepazīstamu zvanītāju zvanus",
   "privacy.protectIp": "Aizsargāt IP adresi zvanos",
+  "privacy.blockScreenshots": "Bloķēt ekrānuzņēmumus",
   "privacy.cameraEffects": "Atļaut kameras efektus",
   "privacy.messages": "Ziņas",
   "privacy.readReceipts": "Lasīšanas apliecinājumi",

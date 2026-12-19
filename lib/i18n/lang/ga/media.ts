@@ -111,6 +111,8 @@ export const ga: Translation<typeof en> = {
   "viewer.close": "Dún an grianghraf",
   "viewer.backToMedia": "Ar ais chuig an ngrianghraf",
   "viewer.save": "Sábháil an grianghraf",
+  "viewer.savedPhoto": "Sábháilte i do ghrianghraif",
+  "viewer.saveFailed": "Níorbh fhéidir an grianghraf a shábháil",
   "viewer.photo": "Grianghraf {index}",
   "viewer.previous": "An grianghraf roimhe",
   "viewer.next": "An grianghraf eile",

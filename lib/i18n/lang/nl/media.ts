@@ -102,6 +102,8 @@ export const nl: Translation<typeof en> = {
   "viewer.close": "Foto sluiten",
   "viewer.backToMedia": "Terug naar foto",
   "viewer.save": "Foto opslaan",
+  "viewer.savedPhoto": "Opgeslagen in je foto's",
+  "viewer.saveFailed": "De foto kon niet worden opgeslagen",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Vorige foto",
   "viewer.next": "Volgende foto",

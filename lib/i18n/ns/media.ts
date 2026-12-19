@@ -113,6 +113,8 @@ export const en = {
   "viewer.close": "Close photo",
   "viewer.backToMedia": "Back to photo",
   "viewer.save": "Save photo",
+  "viewer.savedPhoto": "Saved to your photos",
+  "viewer.saveFailed": "The photo couldn’t be saved",
   "viewer.photo": "Photo {index}",
   "viewer.previous": "Previous photo",
   "viewer.next": "Next photo",

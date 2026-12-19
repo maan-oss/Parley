@@ -102,6 +102,8 @@ export const zhTW: Translation<typeof en> = {
   "viewer.close": "關閉照片",
   "viewer.backToMedia": "返回照片",
   "viewer.save": "儲存照片",
+  "viewer.savedPhoto": "已儲存到你的相片",
+  "viewer.saveFailed": "無法儲存相片",
   "viewer.photo": "照片 {index}",
   "viewer.previous": "上一張照片",
   "viewer.next": "下一張照片",

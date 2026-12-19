@@ -412,6 +412,7 @@ export const pa: Translation<typeof en> = {
   "privacy.filterAsk": "ਪੁੱਛੋ ਕਿ ਉਹ ਕਿਉਂ ਕਾਲ ਕਰ ਰਹੇ ਹਨ",
   "privacy.silenceCalls": "ਅਣਜਾਣ ਕਾਲ ਕਰਨ ਵਾਲਿਆਂ ਨੂੰ ਚੁੱਪ ਕਰੋ",
   "privacy.protectIp": "ਕਾਲਾਂ ਵਿੱਚ IP ਪਤਾ ਸੁਰੱਖਿਅਤ ਰੱਖੋ",
+  "privacy.blockScreenshots": "ਸਕ੍ਰੀਨਸ਼ਾਟ ਬਲੌਕ ਕਰੋ",
   "privacy.cameraEffects": "ਕੈਮਰਾ ਇਫ਼ੈਕਟਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
   "privacy.messages": "ਸੁਨੇਹੇ",
   "privacy.readReceipts": "ਪੜ੍ਹੀ ਰਸੀਦਾਂ",

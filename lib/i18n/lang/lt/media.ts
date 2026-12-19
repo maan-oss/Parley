@@ -104,6 +104,8 @@ export const lt: Translation<typeof en> = {
   "viewer.close": "Uždaryti nuotrauką",
   "viewer.backToMedia": "Atgal į nuotrauką",
   "viewer.save": "Išsaugoti nuotrauką",
+  "viewer.savedPhoto": "Išsaugota jūsų nuotraukose",
+  "viewer.saveFailed": "Nuotraukos išsaugoti nepavyko",
   "viewer.photo": "Nuotrauka {index}",
   "viewer.previous": "Ankstesnė nuotrauka",
   "viewer.next": "Kita nuotrauka",

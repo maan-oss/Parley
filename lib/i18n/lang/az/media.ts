@@ -102,6 +102,8 @@ export const az: Translation<typeof en> = {
   "viewer.close": "Şəkli bağlayın",
   "viewer.backToMedia": "Şəklə qayıdın",
   "viewer.save": "Şəkli yadda saxlayın",
+  "viewer.savedPhoto": "Fotolarınıza saxlanıldı",
+  "viewer.saveFailed": "Foto saxlanıla bilmədi",
   "viewer.photo": "Şəkil {index}",
   "viewer.previous": "Əvvəlki şəkil",
   "viewer.next": "Növbəti şəkil",

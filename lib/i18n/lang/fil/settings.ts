@@ -412,6 +412,7 @@ export const fil: Translation<typeof en> = {
   "privacy.filterAsk": "Itanong kung bakit sila tumatawag",
   "privacy.silenceCalls": "Patahimikin ang hindi kilalang tumatawag",
   "privacy.protectIp": "Protektahan ang IP address sa mga tawag",
+  "privacy.blockScreenshots": "I-block ang mga screenshot",
   "privacy.cameraEffects": "Payagan ang mga effect ng camera",
   "privacy.messages": "Mga mensahe",
   "privacy.readReceipts": "Read receipt",

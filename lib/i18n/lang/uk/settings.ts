@@ -432,6 +432,7 @@ export const uk: Translation<typeof en> = {
   "privacy.filterAsk": "Питати, чому дзвонять",
   "privacy.silenceCalls": "Беззвучні дзвінки від невідомих",
   "privacy.protectIp": "Захищати IP-адресу під час дзвінків",
+  "privacy.blockScreenshots": "Блокувати знімки екрана",
   "privacy.cameraEffects": "Дозволити ефекти камери",
   "privacy.messages": "Повідомлення",
   "privacy.readReceipts": "Підтвердження прочитання",

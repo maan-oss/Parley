@@ -102,6 +102,8 @@ export const te: Translation<typeof en> = {
   "viewer.close": "ఫోటో మూసివేయండి",
   "viewer.backToMedia": "ఫోటోకి తిరిగి వెళ్లండి",
   "viewer.save": "ఫోటో సేవ్ చేయండి",
+  "viewer.savedPhoto": "మీ ఫోటోలలో సేవ్ అయ్యింది",
+  "viewer.saveFailed": "ఫోటో సేవ్ కాలేదు",
   "viewer.photo": "ఫోటో {index}",
   "viewer.previous": "మునుపటి ఫోటో",
   "viewer.next": "తదుపరి ఫోటో",

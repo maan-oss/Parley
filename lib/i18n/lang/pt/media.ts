@@ -102,6 +102,8 @@ export const pt: Translation<typeof en> = {
   "viewer.close": "Fechar foto",
   "viewer.backToMedia": "Voltar para a foto",
   "viewer.save": "Salvar foto",
+  "viewer.savedPhoto": "Salva nas suas fotos",
+  "viewer.saveFailed": "Não foi possível salvar a foto",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Foto anterior",
   "viewer.next": "Próxima foto",

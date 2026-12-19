@@ -102,6 +102,8 @@ export const he: Translation<typeof en> = {
   "viewer.close": "סגור תמונה",
   "viewer.backToMedia": "חזרה לתמונה",
   "viewer.save": "שמור תמונה",
+  "viewer.savedPhoto": "נשמרה בתמונות שלך",
+  "viewer.saveFailed": "לא ניתן היה לשמור את התמונה",
   "viewer.photo": "תמונה {index}",
   "viewer.previous": "התמונה הקודמת",
   "viewer.next": "התמונה הבאה",

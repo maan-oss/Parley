@@ -102,6 +102,8 @@ export const ko: Translation<typeof en> = {
   "viewer.close": "사진 닫기",
   "viewer.backToMedia": "사진으로 돌아가기",
   "viewer.save": "사진 저장",
+  "viewer.savedPhoto": "사진에 저장됨",
+  "viewer.saveFailed": "사진을 저장할 수 없습니다",
   "viewer.photo": "사진 {index}",
   "viewer.previous": "이전 사진",
   "viewer.next": "다음 사진",

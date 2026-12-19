@@ -102,6 +102,8 @@ export const ha: Translation<typeof en> = {
   "viewer.close": "Rufe hoto",
   "viewer.backToMedia": "Koma ga hoto",
   "viewer.save": "Ajiye hoto",
+  "viewer.savedPhoto": "An adana a hotunanka",
+  "viewer.saveFailed": "Ba a iya adana hoton ba",
   "viewer.photo": "Hoto {index}",
   "viewer.previous": "Hoton da ya gabata",
   "viewer.next": "Hoto na gaba",

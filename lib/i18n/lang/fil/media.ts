@@ -102,6 +102,8 @@ export const fil: Translation<typeof en> = {
   "viewer.close": "Isara ang larawan",
   "viewer.backToMedia": "Bumalik sa larawan",
   "viewer.save": "I-save ang larawan",
+  "viewer.savedPhoto": "Na-save sa iyong mga larawan",
+  "viewer.saveFailed": "Hindi ma-save ang larawan",
   "viewer.photo": "Larawan {index}",
   "viewer.previous": "Nakaraang larawan",
   "viewer.next": "Susunod na larawan",

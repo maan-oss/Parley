@@ -109,7 +109,7 @@ class ViewerWho(val name: String, val hue: Int, val photo: String, val at: Long)
  * photo and white on a dark one or on the black around a photo.
  */
 @Composable
-fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, title: String? = null, onBack: () -> Unit) {
+fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, title: String? = null, actions: @Composable () -> Unit = {}, onBack: () -> Unit) {
     val back = if (ink == Color.White) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.08f)
     Row(modifier.statusBarsPadding().padding(start = 10.dp, end = 12.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(
@@ -126,8 +126,66 @@ fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, tit
             }
         } else Spacer(Modifier.weight(1f))
         if (title != null) Txt(title, P.type.subhead, color = ink)
+        actions()
     }
 }
+
+/** A round key in the viewer's top bar (back, share, save), on a light wash that reads over the photo. */
+@Composable
+internal fun ViewerKey(icon: app.parley.android.ui.icons.LineIcon, label: String, ink: Color, onClick: () -> Unit) {
+    val back = if (ink == Color.White) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.08f)
+    Box(
+        Modifier.padding(start = 8.dp).size(40.dp).clip(CircleShape).background(back).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, ink, size = 19.dp, stroke = 2f) }
+}
+
+/** What kind of picture these bytes are, for the file a save or a share makes. */
+private fun pictureType(b: ByteArray): Pair<String, String> = when {
+    b.size > 3 && b[0] == 0x89.toByte() && b[1] == 'P'.code.toByte() -> "image/png" to "png"
+    b.size > 11 && b[0] == 'R'.code.toByte() && b[8] == 'W'.code.toByte() && b[9] == 'E'.code.toByte() -> "image/webp" to "webp"
+    b.size > 3 && b[0] == 'G'.code.toByte() && b[1] == 'I'.code.toByte() -> "image/gif" to "gif"
+    else -> "image/jpeg" to "jpg"
+}
+
+/** Save photo (WhatsApp's Save): the photo as it was sent, into the phone's Pictures/Parley, where the gallery finds it. */
+internal suspend fun savePhoto(context: android.content.Context, src: String): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+    runCatching {
+        val bytes = ParleyApp.instance.repo.engine.media(src)
+        val (mime, ext) = pictureType(bytes)
+        val name = "Parley_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ROOT).format(java.util.Date()) + "." + ext
+        val values = android.content.ContentValues().apply {
+            put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, name)
+            put(android.provider.MediaStore.Images.Media.MIME_TYPE, mime)
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Parley")
+                put(android.provider.MediaStore.Images.Media.IS_PENDING, 1)
+            }
+        }
+        val resolver = context.contentResolver
+        val uri = resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return@runCatching false
+        resolver.openOutputStream(uri)?.use { it.write(bytes) } ?: return@runCatching false
+        if (android.os.Build.VERSION.SDK_INT >= 29) resolver.update(uri, android.content.ContentValues().apply { put(android.provider.MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+        true
+    }.getOrDefault(false)
+}
+
+/** Share: the photo as it was sent, to another app, through the phone's share sheet. */
+internal suspend fun sharePhoto(context: android.content.Context, src: String) {
+    val file = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val bytes = ParleyApp.instance.repo.engine.media(src)
+            val dir = java.io.File(context.cacheDir, "docs/share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+            java.io.File(dir, "Parley photo." + pictureType(bytes).second).apply { writeBytes(bytes) }
+        }.getOrNull()
+    } ?: return app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("media.viewer.saveFailed"))
+    val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType(pictureType(file.readBytes()).first).putExtra(android.content.Intent.EXTRA_STREAM, uri).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** Block screenshots (Privacy) as last set: a view once photo leaves the window secure when it closes if this is on. */
+object ScreenSecurity { @Volatile var on = false }
 
 /** How light the top of a picture is (0 dark, 1 light), read from a small copy of its top band. */
 internal fun topLightness(b: Bitmap, band: Float): Float = runCatching {
@@ -262,7 +320,16 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
         } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome && !leaving) 1f else 0f, androidx.compose.animation.core.tween(180), label = "chrome")
         val inkNow by androidx.compose.animation.animateColorAsState(ink, androidx.compose.animation.core.tween(220), label = "ink")
-        ViewerHeader(who, inkNow, Modifier.graphicsLayer { alpha = fade * chromeShown }, onBack = close)
+        val context = LocalContext.current
+        ViewerHeader(who, inkNow, Modifier.graphicsLayer { alpha = fade * chromeShown }, actions = {
+            // Share it on, or keep it in the phone's gallery.
+            if (b != null) {
+                ViewerKey(Lucide.share2, app.parley.android.data.t("common.share"), inkNow) { scope.launch { sharePhoto(context, src) } }
+                ViewerKey(Lucide.download, app.parley.android.data.t("media.viewer.save"), inkNow) {
+                    scope.launch { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
+                }
+            }
+        }, onBack = close)
     }
 }
 
@@ -342,7 +409,7 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
         val window = (context as? android.app.Activity)?.window
         window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         onDispose {
-            window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+            if (!ScreenSecurity.on) window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
             file?.delete()
         }
     }

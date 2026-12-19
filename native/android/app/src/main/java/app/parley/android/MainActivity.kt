@@ -98,6 +98,13 @@ class MainActivity : ComponentActivity() {
                 "schedule" -> settings.optJSONObject("darkHours")?.let { h -> val minute = minuteState.intValue; val from = h.optInt("from", 21 * 60); val to = h.optInt("to", 7 * 60); if (from < to) minute in from until to else minute >= from || minute < to } ?: system
                 else -> false
             }
+            // Block screenshots (Privacy): the window is secure, so nothing of Parley shows in a screenshot, a recording or
+            // recent apps. A view once photo makes it secure for itself, and leaves it so when this is on.
+            val secure = settings.optBoolean("blockScreenshots")
+            LaunchedEffect(secure) {
+                app.parley.android.ui.thread.ScreenSecurity.on = secure
+                if (secure) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+            }
             val black = dark && settings.optBoolean("darkBlack")
             val scale = settings.optDouble("textScale", 1.0).toFloat().coerceIn(1f, 1.25f)
             val base = androidx.compose.ui.platform.LocalDensity.current

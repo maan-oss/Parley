@@ -102,6 +102,8 @@ export const ta: Translation<typeof en> = {
   "viewer.close": "படத்தை மூடு",
   "viewer.backToMedia": "படத்துக்குத் திரும்பு",
   "viewer.save": "படத்தைச் சேமி",
+  "viewer.savedPhoto": "உங்கள் படங்களில் சேமிக்கப்பட்டது",
+  "viewer.saveFailed": "படத்தைச் சேமிக்க முடியவில்லை",
   "viewer.photo": "படம் {index}",
   "viewer.previous": "முந்தைய படம்",
   "viewer.next": "அடுத்த படம்",

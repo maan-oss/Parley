@@ -102,6 +102,8 @@ export const si: Translation<typeof en> = {
   "viewer.close": "ඡායාරූපය වසන්න",
   "viewer.backToMedia": "ඡායාරූපයට ආපසු",
   "viewer.save": "ඡායාරූපය සුරකින්න",
+  "viewer.savedPhoto": "ඔබේ ඡායාරූපවලට සුරැකිණි",
+  "viewer.saveFailed": "ඡායාරූපය සුරැකිය නොහැකි විය",
   "viewer.photo": "ඡායාරූපය {index}",
   "viewer.previous": "පෙර ඡායාරූපය",
   "viewer.next": "ඊළඟ ඡායාරූපය",

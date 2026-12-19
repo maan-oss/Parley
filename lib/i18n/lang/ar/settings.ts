@@ -439,6 +439,7 @@ export const ar: Translation<typeof en> = {
   "privacy.filterAsk": "السؤال عن سبب الاتصال",
   "privacy.silenceCalls": "كتم المكالمات من غير المعروفين",
   "privacy.protectIp": "حماية عنوان IP في المكالمات",
+  "privacy.blockScreenshots": "حظر لقطات الشاشة",
   "privacy.cameraEffects": "السماح بتأثيرات الكاميرا",
   "privacy.messages": "الرسائل",
   "privacy.readReceipts": "إيصالات القراءة",

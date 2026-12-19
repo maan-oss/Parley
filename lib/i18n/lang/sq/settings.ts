@@ -412,6 +412,7 @@ export const sq: Translation<typeof en> = {
   "privacy.filterAsk": "Pyet pse po telefonojnë",
   "privacy.silenceCalls": "Heshtni telefonuesit e panjohur",
   "privacy.protectIp": "Mbro adresën IP në telefonata",
+  "privacy.blockScreenshots": "Blloko pamjet e ekranit",
   "privacy.cameraEffects": "Lejo efektet e kamerës",
   "privacy.messages": "Mesazhet",
   "privacy.readReceipts": "Konfirmimet e leximit",

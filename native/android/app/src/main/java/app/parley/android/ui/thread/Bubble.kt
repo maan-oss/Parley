@@ -296,8 +296,10 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
             .clip(shape)
             .background(look.fill)
             .then(if (ring.alpha > 0.004f && ringW > 0.05.dp) Modifier.border(ringW, ring, shape) else Modifier),
-        content = content,
-    )
+    ) {
+        val corners = if (mine) BubbleCorners(radius, corner, radius, radius) else BubbleCorners(corner, radius, radius, radius)
+        androidx.compose.runtime.CompositionLocalProvider(LocalBubbleCorners provides corners) { content() }
+    }
 }
 
 /**
@@ -381,6 +383,19 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 return@BubbleFace
             }
             if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
+            // The photo's corners follow the bubble's, less the 3 round it: an even frame, the tail corner included. Where words
+            // sit over or under it, those corners are its own small ones.
+            val outer = LocalBubbleCorners.current
+            val mediaShape = if (outer == null) RoundedCornerShape(15.dp) else {
+                fun inner(d: Dp) = (d - 3.dp).coerceAtLeast(4.dp)
+                val top = header == null
+                val foot = m.body.isEmpty() || m.kind == "sticker"
+                RoundedCornerShape(
+                    topStart = if (top) inner(outer.topStart) else 8.dp, topEnd = if (top) inner(outer.topEnd) else 8.dp,
+                    bottomEnd = if (foot) inner(outer.bottomEnd) else 8.dp, bottomStart = if (foot) inner(outer.bottomStart) else 8.dp,
+                )
+            }
+            androidx.compose.runtime.CompositionLocalProvider(LocalMediaShape provides mediaShape) {
             Column(Modifier.padding(if (hasMedia) 3.dp else 0.dp)) {
                 // A photo, clip, album or GIF without words carries its time on a pill over its own corner (messages.tsx
                 // MediaFrame); with a caption, the time ends the caption's last line as in any bubble.
@@ -401,6 +416,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                     m.body.isNotEmpty() -> BodyWithMeta(m.body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 5.dp, end = 5.dp, top = 3.dp, bottom = 1.dp), mine = mine)
                     !overMedia -> Box(Modifier.align(Alignment.End).padding(end = 5.dp, bottom = 3.dp, top = 5.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }
+            }
             }
         }
     }
@@ -475,6 +491,13 @@ fun SoftStamp(time: String, ticks: String?, edited: Boolean) {
 
 /** In Message yourself there is no one to deliver to or be read by: its messages carry no ticks. */
 val LocalNoTicks = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+/** The bubble's own corners (the round one and the one at its tail), so a photo inside it can follow them evenly. */
+class BubbleCorners(val topStart: Dp, val topEnd: Dp, val bottomEnd: Dp, val bottomStart: Dp)
+val LocalBubbleCorners = androidx.compose.runtime.compositionLocalOf<BubbleCorners?> { null }
+
+/** The shape a photo takes inside the bubble: its corners the bubble's less the gap round it, so the frame is even all round. */
+val LocalMediaShape = androidx.compose.runtime.compositionLocalOf<androidx.compose.ui.graphics.Shape> { RoundedCornerShape(15.dp) }
 
 /** messages.tsx Stamp: pinned, starred, "Edited", the time and the ticks, 11 px on a 14 px line, 4 apart. */
 @Composable
@@ -733,7 +756,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
             .aspectRatio(ratio)
             // Where it is, so the viewer grows out of it (ViewerFrom).
             .viewerSource(media.src, 15.dp)
-            .clip(RoundedCornerShape(15.dp))
+            .clip(LocalMediaShape.current)
             .background(P.colors.muted)
             .then(if (bmp != null || m.kind == "video") Modifier.pointerInput(media.src) { detectTapGestures(onTap = { onOpen(if (m.kind == "video") "video:${m.id}:${media.src}" else media.src) }) } else Modifier),
         contentAlignment = Alignment.Center,

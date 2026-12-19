@@ -413,6 +413,7 @@ export const gu: Translation<typeof en> = {
   "privacy.filterAsk": "તેઓ શા માટે કૉલ કરે છે તે પૂછો",
   "privacy.silenceCalls": "અજાણ્યા કૉલર્સને શાંત કરો",
   "privacy.protectIp": "કૉલમાં IP સરનામું સુરક્ષિત રાખો",
+  "privacy.blockScreenshots": "સ્ક્રીનશૉટ બ્લૉક કરો",
   "privacy.cameraEffects": "કૅમેરા ઇફેક્ટ્સની મંજૂરી આપો",
   "privacy.messages": "મેસેજ",
   "privacy.readReceipts": "વાંચ્યાની રસીદ",

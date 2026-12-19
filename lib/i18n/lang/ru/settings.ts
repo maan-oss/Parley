@@ -432,6 +432,7 @@ export const ru: Translation<typeof en> = {
   "privacy.filterAsk": "Спрашивать, зачем звонят",
   "privacy.silenceCalls": "Отключать звонки от неизвестных",
   "privacy.protectIp": "Защищать IP-адрес в звонках",
+  "privacy.blockScreenshots": "Блокировать скриншоты",
   "privacy.cameraEffects": "Разрешить эффекты камеры",
   "privacy.messages": "Сообщения",
   "privacy.readReceipts": "Отчёты о прочтении",

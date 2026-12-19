@@ -430,6 +430,7 @@ export const ga: Translation<typeof en> = {
   "privacy.filterAsk": "Fiafraigh cén fáth a bhfuil siad ag glaoch",
   "privacy.silenceCalls": "Ciúnaigh glaonna ó dhaoine anaithnide",
   "privacy.protectIp": "Cosain an seoladh IP i nglaonna",
+  "privacy.blockScreenshots": "Cuir bac ar ghabhálacha scáileáin",
   "privacy.cameraEffects": "Ceadaigh éifeachtaí ceamara",
   "privacy.messages": "Teachtaireachtaí",
   "privacy.readReceipts": "Admhálacha léite",

@@ -102,6 +102,8 @@ export const hu: Translation<typeof en> = {
   "viewer.close": "Fénykép bezárása",
   "viewer.backToMedia": "Vissza a fényképhez",
   "viewer.save": "Fénykép mentése",
+  "viewer.savedPhoto": "Mentve a fotóid közé",
+  "viewer.saveFailed": "A fotót nem sikerült menteni",
   "viewer.photo": "{index}. fénykép",
   "viewer.previous": "Előző fénykép",
   "viewer.next": "Következő fénykép",

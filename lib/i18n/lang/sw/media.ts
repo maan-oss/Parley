@@ -102,6 +102,8 @@ export const sw: Translation<typeof en> = {
   "viewer.close": "Funga picha",
   "viewer.backToMedia": "Rudi kwenye picha",
   "viewer.save": "Hifadhi picha",
+  "viewer.savedPhoto": "Imehifadhiwa kwenye picha zako",
+  "viewer.saveFailed": "Picha haikuweza kuhifadhiwa",
   "viewer.photo": "Picha {index}",
   "viewer.previous": "Picha iliyotangulia",
   "viewer.next": "Picha inayofuata",

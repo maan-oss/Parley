@@ -412,6 +412,7 @@ export const mr: Translation<typeof en> = {
   "privacy.filterAsk": "ते का कॉल करत आहेत ते विचारा",
   "privacy.silenceCalls": "अनोळखी कॉलर शांत करा",
   "privacy.protectIp": "कॉलमध्ये IP पत्ता सुरक्षित ठेवा",
+  "privacy.blockScreenshots": "स्क्रीनशॉट ब्लॉक करा",
   "privacy.cameraEffects": "कॅमेरा इफेक्टना परवानगी द्या",
   "privacy.messages": "संदेश",
   "privacy.readReceipts": "वाचल्याच्या पावत्या",

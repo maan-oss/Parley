@@ -102,6 +102,8 @@ export const ml: Translation<typeof en> = {
   "viewer.close": "ഫോട്ടോ അടയ്ക്കുക",
   "viewer.backToMedia": "ഫോട്ടോയിലേക്ക് മടങ്ങുക",
   "viewer.save": "ഫോട്ടോ സേവ് ചെയ്യുക",
+  "viewer.savedPhoto": "നിങ്ങളുടെ ഫോട്ടോകളിൽ സേവ് ചെയ്തു",
+  "viewer.saveFailed": "ഫോട്ടോ സേവ് ചെയ്യാനായില്ല",
   "viewer.photo": "ഫോട്ടോ {index}",
   "viewer.previous": "മുമ്പത്തെ ഫോട്ടോ",
   "viewer.next": "അടുത്ത ഫോട്ടോ",

@@ -412,6 +412,7 @@ export const ta: Translation<typeof en> = {
   "privacy.filterAsk": "ஏன் அழைக்கிறார்கள் எனக் கேள்",
   "privacy.silenceCalls": "அறியாத அழைப்பாளர்களை அமைதிப்படுத்து",
   "privacy.protectIp": "அழைப்புகளில் IP முகவரியைப் பாதுகா",
+  "privacy.blockScreenshots": "ஸ்கிரீன்ஷாட்களைத் தடு",
   "privacy.cameraEffects": "கேமரா எஃபெக்ட்களை அனுமதி",
   "privacy.messages": "செய்திகள்",
   "privacy.readReceipts": "படித்த உறுதி",

@@ -319,7 +319,7 @@ fun NewChatScreen(nav: Navigator) {
                 }
             }
         }
-        androidx.compose.animation.AnimatedVisibility(lettered, Modifier.matchParentSize(), enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve))) {
+        androidx.compose.animation.AnimatedVisibility(lettered && app.parley.android.data.Release.LETTER_INDEX, Modifier.matchParentSize(), enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve))) {
             Box(Modifier.fillMaxSize()) { LetterIndex(letters, filed, jump) }
         }
         Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {

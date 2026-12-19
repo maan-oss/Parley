@@ -412,6 +412,7 @@ export const ms: Translation<typeof en> = {
   "privacy.filterAsk": "Tanya sebab mereka memanggil",
   "privacy.silenceCalls": "Senyapkan pemanggil tidak dikenali",
   "privacy.protectIp": "Lindungi alamat IP dalam panggilan",
+  "privacy.blockScreenshots": "Sekat tangkapan skrin",
   "privacy.cameraEffects": "Benarkan kesan kamera",
   "privacy.messages": "Mesej",
   "privacy.readReceipts": "Resit baca",

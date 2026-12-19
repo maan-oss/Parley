@@ -102,6 +102,8 @@ export const af: Translation<typeof en> = {
   "viewer.close": "Sluit foto",
   "viewer.backToMedia": "Terug na foto",
   "viewer.save": "Stoor foto",
+  "viewer.savedPhoto": "In jou foto's gestoor",
+  "viewer.saveFailed": "Die foto kon nie gestoor word nie",
   "viewer.photo": "Foto {index}",
   "viewer.previous": "Vorige foto",
   "viewer.next": "Volgende foto",

@@ -102,6 +102,8 @@ export const fa: Translation<typeof en> = {
   "viewer.close": "بستن عکس",
   "viewer.backToMedia": "بازگشت به عکس",
   "viewer.save": "ذخیره عکس",
+  "viewer.savedPhoto": "در عکس‌های شما ذخیره شد",
+  "viewer.saveFailed": "عکس ذخیره نشد",
   "viewer.photo": "عکس {index}",
   "viewer.previous": "عکس قبلی",
   "viewer.next": "عکس بعدی",

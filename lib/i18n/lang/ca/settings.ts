@@ -415,6 +415,7 @@ export const ca: Translation<typeof en> = {
   "privacy.filterAsk": "Pregunta per què truquen",
   "privacy.silenceCalls": "Silencia les trucades de desconeguts",
   "privacy.protectIp": "Protegeix l’adreça IP a les trucades",
+  "privacy.blockScreenshots": "Bloqueja les captures de pantalla",
   "privacy.cameraEffects": "Permet els efectes de càmera",
   "privacy.messages": "Missatges",
   "privacy.readReceipts": "Confirmacions de lectura",

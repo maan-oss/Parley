@@ -102,6 +102,8 @@ export const mr: Translation<typeof en> = {
   "viewer.close": "फोटो बंद करा",
   "viewer.backToMedia": "फोटोवर परत जा",
   "viewer.save": "फोटो सेव्ह करा",
+  "viewer.savedPhoto": "तुमच्या फोटोंमध्ये सेव्ह झाला",
+  "viewer.saveFailed": "फोटो सेव्ह होऊ शकला नाही",
   "viewer.photo": "फोटो {index}",
   "viewer.previous": "मागील फोटो",
   "viewer.next": "पुढील फोटो",

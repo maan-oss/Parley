@@ -412,6 +412,7 @@ export const fa: Translation<typeof en> = {
   "privacy.filterAsk": "پرسیدن دلیل تماس",
   "privacy.silenceCalls": "بی‌صدا کردن تماس‌های ناشناس",
   "privacy.protectIp": "محافظت از نشانی IP در تماس‌ها",
+  "privacy.blockScreenshots": "مسدود کردن اسکرین‌شات",
   "privacy.cameraEffects": "اجازه دادن به جلوه‌های دوربین",
   "privacy.messages": "پیام‌ها",
   "privacy.readReceipts": "تأیید خوانده‌شدن",

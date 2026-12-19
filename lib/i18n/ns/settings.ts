@@ -427,6 +427,7 @@ export const en = {
   "privacy.filterAsk": "Ask why they’re calling",
   "privacy.silenceCalls": "Silence unknown callers",
   "privacy.protectIp": "Protect IP address in calls",
+  "privacy.blockScreenshots": "Block screenshots",
   "privacy.cameraEffects": "Allow camera effects",
   "privacy.messages": "Messages",
   "privacy.readReceipts": "Read receipts",

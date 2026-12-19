@@ -412,6 +412,7 @@ export const th: Translation<typeof en> = {
   "privacy.filterAsk": "ถามว่าโทรมาเรื่องอะไร",
   "privacy.silenceCalls": "ปิดเสียงสายจากผู้ที่ไม่รู้จัก",
   "privacy.protectIp": "ปกป้องที่อยู่ IP ในการโทร",
+  "privacy.blockScreenshots": "บล็อกการจับภาพหน้าจอ",
   "privacy.cameraEffects": "อนุญาตเอฟเฟกต์กล้อง",
   "privacy.messages": "ข้อความ",
   "privacy.readReceipts": "การอ่านแล้ว",

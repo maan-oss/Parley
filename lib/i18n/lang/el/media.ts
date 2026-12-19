@@ -102,6 +102,8 @@ export const el: Translation<typeof en> = {
   "viewer.close": "Κλείσιμο φωτογραφίας",
   "viewer.backToMedia": "Πίσω στη φωτογραφία",
   "viewer.save": "Αποθήκευση φωτογραφίας",
+  "viewer.savedPhoto": "Αποθηκεύτηκε στις φωτογραφίες σας",
+  "viewer.saveFailed": "Δεν ήταν δυνατή η αποθήκευση της φωτογραφίας",
   "viewer.photo": "Φωτογραφία {index}",
   "viewer.previous": "Προηγούμενη φωτογραφία",
   "viewer.next": "Επόμενη φωτογραφία",

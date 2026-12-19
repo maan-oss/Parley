@@ -102,6 +102,8 @@ export const zu: Translation<typeof en> = {
   "viewer.close": "Vala isithombe",
   "viewer.backToMedia": "Buyela esithombeni",
   "viewer.save": "Gcina isithombe",
+  "viewer.savedPhoto": "Kulondolozwe ezithombeni zakho",
+  "viewer.saveFailed": "Isithombe asikwazanga ukulondolozwa",
   "viewer.photo": "Isithombe {index}",
   "viewer.previous": "Isithombe esedlule",
   "viewer.next": "Isithombe esilandelayo",

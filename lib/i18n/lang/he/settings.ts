@@ -415,6 +415,7 @@ export const he: Translation<typeof en> = {
   "privacy.filterAsk": "שאל למה הם מתקשרים",
   "privacy.silenceCalls": "השתק שיחות ממתקשרים לא מוכרים",
   "privacy.protectIp": "הגנה על כתובת ה-IP בשיחות",
+  "privacy.blockScreenshots": "חסימת צילומי מסך",
   "privacy.cameraEffects": "אפשר אפקטים למצלמה",
   "privacy.messages": "הודעות",
   "privacy.readReceipts": "אישורי קריאה",

@@ -412,6 +412,7 @@ export const el: Translation<typeof en> = {
   "privacy.filterAsk": "Ερώτηση για τον λόγο της κλήσης",
   "privacy.silenceCalls": "Σίγαση άγνωστων καλούντων",
   "privacy.protectIp": "Προστασία διεύθυνσης IP στις κλήσεις",
+  "privacy.blockScreenshots": "Αποκλεισμός στιγμιότυπων οθόνης",
   "privacy.cameraEffects": "Να επιτρέπονται τα εφέ κάμερας",
   "privacy.messages": "Μηνύματα",
   "privacy.readReceipts": "Αποδείξεις ανάγνωσης",
