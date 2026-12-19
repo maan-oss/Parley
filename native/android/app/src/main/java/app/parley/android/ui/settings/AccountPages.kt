@@ -824,7 +824,7 @@ private fun CopyKey(text: String) {
     Row(
         Modifier.height(36.dp).press(scaleTo = 0.96f) {
             val cm = context.getSystemService(android.content.ClipboardManager::class.java)
-            cm?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", text))
+            cm?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
             ticked = true
         }.glass(c, CircleShape).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),

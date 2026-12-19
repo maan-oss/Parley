@@ -18,4 +18,6 @@ export const sv: Translation<typeof en> = {
   "offerFrom": "Be {device} att skicka dina tidigare meddelanden. Inget flyttas förrän du godkänner det där.",
   "offerAny": "Be din andra enhet att skicka dina tidigare meddelanden. Inget flyttas förrän du godkänner det där.",
   "offerYes": "Hämta hit",
+  "native.onOther_one": "{count} tidigare meddelande finns på dina andra enheter. Öppna Parley på en av dem och tryck på Dela för att läsa det här.",
+  "native.onOther_other": "{count} tidigare meddelanden finns på dina andra enheter. Öppna Parley på en av dem och tryck på Dela för att läsa dem här.",
 };

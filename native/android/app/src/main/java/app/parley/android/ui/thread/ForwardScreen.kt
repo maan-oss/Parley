@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -63,21 +64,21 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
     val morph = app.parley.android.ui.components.rememberTitleMorph(listState)
     app.parley.android.ui.components.PillPage(header = {
         Column {
-            BackHeader("Forward to", onBack = { nav.pop() }, morph = { morph.value })
-            SearchField(query, { query = it }, "Search", Modifier.padding(horizontal = 16.dp))
-            if (many) Txt("This message has been forwarded many times, so it can go to one chat at a time.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+            BackHeader(t("thread.forward.title"), onBack = { nav.pop() }, morph = { morph.value })
+            SearchField(query, { query = it }, t("thread.location.mode.search"), Modifier.padding(horizontal = 16.dp))
+            if (many) Txt(t("thread.forward.manyNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
         }
     }) { top, fade ->
     Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f).then(fade), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = top)) {
-            item(key = "label") { SectionLabel("Recent chats") }
+            item(key = "label") { SectionLabel(t("chats.palette.recent")) }
             items(shown, key = { it.id }) { chat ->
                 val on = chat.id in picked
                 Row(
                     Modifier.fillMaxWidth().press(scaleTo = 0.99f) {
                         if (on) picked.remove(chat.id)
                         else if (picked.size < limit) picked.add(chat.id)
-                        else Toasts.show(if (limit == 1) "One chat at a time for this message." else "You can forward to up to 5 chats at once.")
+                        else Toasts.show(if (limit == 1) t("thread.forward.manyNote") else t("thread.forward.limitChats", "count" to 5))
                     }.padding(horizontal = 16.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -97,8 +98,8 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
                 Box(
                     Modifier.size(48.dp).clip(CircleShape).background(P.colors.foreground).press(haptic = true) {
                         val ok = ids.map { id -> try { repo.engine.forward(id, picked.toList()) > 0u } catch (e: Exception) { false } }.all { it }
-                        if (ok) { Toasts.show(if (picked.size == 1) "Forwarded" else "Forwarded to ${picked.size} chats"); nav.pop() }
-                        else Toasts.show("That message couldn't be forwarded.")
+                        if (ok) { Toasts.show(t("thread.forward.doneChats", "count" to picked.size)); nav.pop() }
+                        else Toasts.show(t("thread.native.forwardFailed"))
                     },
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.arrowUp, P.colors.background, size = 22.dp, stroke = 2.2f) }

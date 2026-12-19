@@ -119,4 +119,6 @@ export const da: Translation<typeof en> = {
   "error.reload": "Genindlæs siden",
   "error.home": "Gå til chats",
   "error.code": "Fejlkode: {code}",
+  "native.checked": "Markeret",
+  "native.notChecked": "Ikke markeret",
 };

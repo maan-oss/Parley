@@ -119,4 +119,6 @@ export const kk: Translation<typeof en> = {
   "error.reload": "Бетті жаңарту",
   "error.home": "Чаттарға өту",
   "error.code": "Қате коды: {code}",
+  "native.checked": "Белгіленген",
+  "native.notChecked": "Белгіленбеген",
 };

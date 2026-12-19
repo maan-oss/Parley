@@ -65,4 +65,6 @@ export const fr: Translation<typeof en> = {
   "session.signedOut": "Ce navigateur se déconnecte toutes les six heures. Pour vous reconnecter, associez-le depuis l’application Parley sur votre téléphone.",
   "invited": "Vous êtes invité. Créez un compte, ou connectez-vous si vous en avez un, et vous y irez directement.",
   "invitedShort": "Vous êtes invité.",
+  "native.linkFromApp": "Ce compte se connecte depuis son propre téléphone.",
+  "native.copyCode": "Copier le code",
 };

@@ -119,4 +119,6 @@ export const th: Translation<typeof en> = {
   "error.reload": "โหลดหน้าใหม่",
   "error.home": "ไปที่แชท",
   "error.code": "รหัสข้อผิดพลาด: {code}",
+  "native.checked": "ทำเครื่องหมายแล้ว",
+  "native.notChecked": "ยังไม่ได้ทำเครื่องหมาย",
 };

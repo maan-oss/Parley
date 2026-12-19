@@ -119,4 +119,6 @@ export const sv: Translation<typeof en> = {
   "error.reload": "Ladda om sidan",
   "error.home": "Gå till chattarna",
   "error.code": "Felkod: {code}",
+  "native.checked": "Markerad",
+  "native.notChecked": "Inte markerad",
 };

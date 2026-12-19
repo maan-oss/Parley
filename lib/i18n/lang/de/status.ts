@@ -311,4 +311,7 @@ export const de: Translation<typeof en> = {
   "place.music": "Musik: {title}",
   "place.question": "Frage: {prompt}",
   "place.poll": "Umfrage: {question}",
+  "native.tooLong": "Updates dürfen höchstens eine Minute lang sein. Wähle einen kürzeren Clip.",
+  "native.tooBig": "Dieser Clip ist zu groß für ein Update. Versuch einen kürzeren.",
+  "native.ownSticker": "Deine eigenen Sticker bleiben auf diesem Handy, deshalb können sie nicht in ein Update.",
 };

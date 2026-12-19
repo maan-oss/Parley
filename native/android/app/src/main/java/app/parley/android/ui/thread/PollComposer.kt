@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,10 +42,10 @@ fun PollComposer(nav: Navigator, chatId: String) {
     var multi by remember { mutableStateOf(false) }
     val filled = options.map { it.trim() }.filter { it.isNotEmpty() }
     val ready = question.isNotBlank() && filled.size >= 2 && filled.size == filled.toSet().size
-    SettingsPage(nav, "New poll") {
-        SectionLabel("Question")
-        Field(question, { if (it.length <= 255) question = it }, "Ask a question", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
-        SectionLabel("Options")
+    SettingsPage(nav, t("thread.poll.new")) {
+        SectionLabel(t("status.sticker.question"))
+        Field(question, { if (it.length <= 255) question = it }, t("thread.poll.question"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
+        SectionLabel(t("thread.native.pollOptions"))
         options.forEachIndexed { k, text ->
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Field(
@@ -53,7 +54,7 @@ fun PollComposer(nav: Navigator, chatId: String) {
                         options[k] = v.take(100)
                         if (k == options.lastIndex && v.isNotBlank() && options.size < 12) options.add("")
                     },
-                    "Option ${k + 1}",
+                    t("thread.poll.option", "n" to k + 1),
                     Modifier.weight(1f),
                     ime = ImeAction.Next,
                 )
@@ -64,11 +65,11 @@ fun PollComposer(nav: Navigator, chatId: String) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        Group { ToggleRow("Let people choose more than one", on = multi, last = true) { multi = it } }
-        Txt("The poll and every vote are encrypted: only the people in this chat can see them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp))
-        PrimaryButton("Send poll", Modifier.fillMaxWidth().padding(16.dp), enabled = ready) {
+        Group { ToggleRow(t("thread.native.pollMulti"), on = multi, last = true) { multi = it } }
+        Txt(t("thread.native.pollPrivate"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp))
+        PrimaryButton(t("thread.poll.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = ready) {
             val ok = try { repo.engine.sendPoll(chatId, question, filled, multi); true } catch (e: Exception) { false }
-            if (ok) nav.pop() else Toasts.show("The poll couldn't be sent.")
+            if (ok) nav.pop() else Toasts.show(t("thread.native.pollFailed"))
         }
     }
 }

@@ -18,4 +18,6 @@ export const sl: Translation<typeof en> = {
   "offerFrom": "Prosite {device}, naj pošlje vaša prejšnja sporočila. Nič se ne prenese, dokler tega tam ne odobrite.",
   "offerAny": "Prosite svojo drugo napravo, naj pošlje vaša prejšnja sporočila. Nič se ne prenese, dokler tega tam ne odobrite.",
   "offerYes": "Prenesi sem",
+  "native.onOther_one": "Na vaših drugih napravah je {count} prejšnje sporočilo. Odprite Parley na eni od njih in tapnite Deli, da ga preberete tukaj.",
+  "native.onOther_other": "Na vaših drugih napravah je {count} prejšnjih sporočil. Odprite Parley na eni od njih in tapnite Deli, da jih preberete tukaj.",
 };

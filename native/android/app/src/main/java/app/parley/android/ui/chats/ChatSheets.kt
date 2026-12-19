@@ -89,7 +89,7 @@ private suspend fun saveFolders(list: JSONArray): Boolean = try {
     FolderEditor.saved++
     true
 } catch (e: Exception) {
-    Toasts.show(t("errors.generic"))
+    Toasts.show(t("errors.network"))
     false
 }
 
@@ -431,10 +431,10 @@ object InviteSheet {
                 res.optString("token").ifEmpty { res.optJSONObject("data")?.optString("token") }?.takeIf { it.isNotEmpty() }?.let { "${app.parley.android.BuildConfig.SERVER}/add/$it" }
             } catch (e: Exception) { null }
         }
-        val message = custom ?: { u: String -> t("settings.invite.message", "url" to u) }
+        val message = custom ?: { u: String -> t("settings.invite.text", "url" to u) }
         fun copy(text: String, note: String) {
             val cb = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-            cb.setPrimaryClip(android.content.ClipData.newPlainText("Parley", text))
+            cb.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
             Toasts.show(note)
         }
         fun openUri(uri: String) = try { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { }
@@ -503,7 +503,7 @@ object EditFavorites {
         val fav = chats.filter { it.favorite }
         val q = query.trim().lowercase()
         val found = chats.filter { !it.favorite && (q.isEmpty() || it.name.lowercase().contains(q)) }.take(40)
-        fun set(chat: uniffi.parley_core.ChatRow, on: Boolean) = scope.launch { try { repo.engine.setFavorite(chat.id, on) } catch (e: Exception) { Toasts.show(t("errors.generic")) } }
+        fun set(chat: uniffi.parley_core.ChatRow, on: Boolean) = scope.launch { try { repo.engine.setFavorite(chat.id, on) } catch (e: Exception) { Toasts.show(t("errors.network")) } }
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (fav.isNotEmpty()) Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
                 fav.forEachIndexed { i, chat ->

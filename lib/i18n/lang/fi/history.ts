@@ -18,4 +18,6 @@ export const fi: Translation<typeof en> = {
   "offerFrom": "Pyydä laitetta {device} lähettämään aiemmat viestisi. Mitään ei siirry, ennen kuin hyväksyt sen siellä.",
   "offerAny": "Pyydä toista laitettasi lähettämään aiemmat viestisi. Mitään ei siirry, ennen kuin hyväksyt sen siellä.",
   "offerYes": "Tuo ne tänne",
+  "native.onOther_one": "{count} aiempi viesti on muilla laitteillasi. Avaa Parley jollakin niistä ja lue se täällä napauttamalla Jaa.",
+  "native.onOther_other": "{count} aiempaa viestiä on muilla laitteillasi. Avaa Parley jollakin niistä ja lue ne täällä napauttamalla Jaa.",
 };

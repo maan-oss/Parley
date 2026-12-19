@@ -109,4 +109,6 @@ export const ps: Translation<typeof en> = {
   "family.endedTeen": "د {parent} څارنه پای ته ورسېده. ستاسو تنظیمات بیا ستاسو د بدلولو دي.",
   boardAdded: "{who} تختې ته یو څه ورزیات کړل",
   boardAddedYou: "تاسې تختې ته یو څه ورزیات کړل",
+  "native.callsChannel": "راتلونکي زنګونه",
+  "native.callsChannelNote": "زنګونه کله چې Parley تړلی وي",
 };

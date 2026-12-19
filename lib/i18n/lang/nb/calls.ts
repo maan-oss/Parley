@@ -614,4 +614,8 @@ export const nb: Translation<typeof en> = {
   "native.removed": "Du ble fjernet fra anropet",
   "mini.elsewhere": "På en annen enhet",
   "mini.elsewhereLabel": "Samtale med {name} på en annen enhet",
+  "native.needMic": "Parley trenger mikrofonen for en samtale.",
+  "native.moved": "Samtalen flyttet til en annen enhet",
+  "native.someone": "Noen",
+  "native.cantJoin": "Kunne ikke bli med i samtalen.",
 };

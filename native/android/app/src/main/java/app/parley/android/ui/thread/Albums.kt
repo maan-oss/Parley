@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import android.net.Uri
@@ -226,7 +227,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                         if (kinds[u] == true) Icon(Lucide.video, Color.White, size = 14.dp, stroke = 2f, modifier = Modifier.align(Alignment.BottomStart).padding(4.dp))
                         Box(
                             Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.6f))
-                                .semantics { contentDescription = "Leave out" }.press { picked = picked.filterIndexed { i, _ -> i != k } },
+                                .semantics { contentDescription = t("chats.folders.leaveOut") }.press { picked = picked.filterIndexed { i, _ -> i != k } },
                             contentAlignment = Alignment.Center,
                         ) { Icon(Lucide.x, Color.White, size = 11.dp, stroke = 2.4f) }
                     }
@@ -236,13 +237,13 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.Bottom) {
                 Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
-                        if (caption.isEmpty()) Txt("Add a caption", P.type.body, color = Color.White.copy(alpha = 0.6f))
+                        if (caption.isEmpty()) Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f))
                         BasicTextField(caption, { caption = it }, textStyle = P.type.body.copy(color = Color.White), cursorBrush = SolidColor(Color.White), maxLines = 4, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.fillMaxWidth())
                     }
                 }
                 Spacer(Modifier.width(10.dp))
                 Box(
-                    Modifier.size(48.dp).clip(CircleShape).background(Color.White).semantics { contentDescription = "Send" }.press(enabled = !sending && picked.isNotEmpty(), haptic = true) {
+                    Modifier.size(48.dp).clip(CircleShape).background(Color.White).semantics { contentDescription = t("thread.composer.send") }.press(enabled = !sending && picked.isNotEmpty(), haptic = true) {
                         sending = true
                         val photos = picked.filter { kinds[it] != true }
                         val videos = picked.filter { kinds[it] == true }
@@ -251,7 +252,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                             if (photos.isNotEmpty()) ok = repo.sendAlbum(context, chatId, photos, caption.trim(), replyTo)
                             // Each video goes on its own, the caption with the first when there are no photos to carry it.
                             videos.forEachIndexed { k, v -> ok = repo.sendVideo(context, chatId, v, if (photos.isEmpty() && k == 0) caption.trim() else "", if (photos.isEmpty() && k == 0) replyTo else null) && ok }
-                            if (!ok) Toasts.show("Some of these couldn't be sent.")
+                            if (!ok) Toasts.show(t("thread.native.someNotSent"))
                             onDone()
                         }
                     },

@@ -115,6 +115,8 @@ private val QUICK_LANGUAGES = listOf("en", "hi", "bn", "ta", "te", "mr", "gu", "
 private val LANGUAGE_ORDER = QUICK_LANGUAGES + WORLD_LANGUAGES.map { it.first }.filter { it !in QUICK_LANGUAGES }
 private fun nativeName(code: String) = WORLD_LANGUAGES.firstOrNull { it.first == code }?.third ?: code
 private fun englishName(code: String) = WORLD_LANGUAGES.firstOrNull { it.first == code }?.second ?: code
+/** The name shown under a language: in the language Parley is in, as the website shows it. */
+private fun hereName(code: String) = app.parley.android.data.languageHere(if (code == "tl") "fil" else code, englishName(code))
 
 /** meet-editors.tsx INTEREST_THEMES: each theme's interests, with the emoji each wears. */
 private val INTEREST_THEMES: List<Pair<String, List<Pair<String, String>>>> = listOf(
@@ -591,7 +593,7 @@ private fun LanguagesEditor(value: List<String>, lifted: Boolean, onLift: (Boole
     if (value.isNotEmpty()) FlowRow(Modifier.foldAway(fold).padding(bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         value.forEach { code ->
             Row(
-                Modifier.height(40.dp).metal(c, CircleShape).semantics { contentDescription = t("meet.speak.remove", "language" to englishName(code)); role = Role.Button }
+                Modifier.height(40.dp).metal(c, CircleShape).semantics { contentDescription = t("meet.speak.remove", "language" to hereName(code)); role = Role.Button }
                     .press(scaleTo = 0.96f) { onChange(value - code) }.padding(start = 14.dp, end = 12.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -604,7 +606,7 @@ private fun LanguagesEditor(value: List<String>, lifted: Boolean, onLift: (Boole
     app.parley.android.ui.chats.SearchBar(query, { query = it }, t("meet.speak.search"), lifted = lifted, onLift = { onLift(true) }, onDrop = { onLift(false) })
     androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted) query = "" }
     val q = query.trim().lowercase()
-    val rows = LANGUAGE_ORDER.filter { lifted || it !in value }.filter { q.isEmpty() || englishName(it).lowercase().contains(q) || nativeName(it).lowercase().contains(q) || it == q }
+    val rows = LANGUAGE_ORDER.filter { lifted || it !in value }.filter { q.isEmpty() || englishName(it).lowercase().contains(q) || hereName(it).lowercase().contains(q) || nativeName(it).lowercase().contains(q) || it == q }
         .sortedBy { if (q.isEmpty()) 0 else if (englishName(it).lowercase().startsWith(q) || nativeName(it).lowercase().startsWith(q)) 0 else 1 }
     Spacer(Modifier.height(16.dp))
     if (rows.isEmpty()) Txt(t("meet.speak.noMatch", "query" to query.trim()), P.type.body.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
@@ -616,7 +618,7 @@ private fun LanguagesEditor(value: List<String>, lifted: Boolean, onLift: (Boole
                 Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Icon(Lucide.languages, c.mutedForeground, size = 16.dp, stroke = 1.9f) }
                 Column(Modifier.weight(1f)) {
                     Txt(nativeName(code), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1)
-                    if (englishName(code) != nativeName(code)) Txt(englishName(code), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1)
+                    if (hereName(code) != nativeName(code)) Txt(hereName(code), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1)
                 }
                 PickedMark(on)
             }

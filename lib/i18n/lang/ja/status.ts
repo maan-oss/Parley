@@ -311,4 +311,7 @@ export const ja: Translation<typeof en> = {
   "place.music": "音楽：{title}",
   "place.question": "質問：{prompt}",
   "place.poll": "投票：{question}",
+  "native.tooLong": "ステータスは最長1分です。もっと短いクリップを選んでください。",
+  "native.tooBig": "このクリップはステータスには大きすぎます。もっと短いものをお試しください。",
+  "native.ownSticker": "自分のステッカーはこのスマートフォンにだけ保存されるため、ステータスには使えません。",
 };

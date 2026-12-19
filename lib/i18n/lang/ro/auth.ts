@@ -65,4 +65,6 @@ export const ro: Translation<typeof en> = {
   "session.signedOut": "Acest browser vă deconectează la fiecare șase ore. Ca să intrați din nou, conectați-l din aplicația Parley de pe telefon.",
   "invited": "Ești invitat. Creează un cont sau conectează-te dacă ai unul și vei ajunge direct acolo.",
   "invitedShort": "Ești invitat.",
+  "native.linkFromApp": "Acest cont se conectează de pe propriul telefon.",
+  "native.copyCode": "Copiază codul",
 };

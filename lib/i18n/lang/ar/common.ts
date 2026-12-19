@@ -119,4 +119,6 @@ export const ar: Translation<typeof en> = {
   "error.reload": "إعادة تحميل الصفحة",
   "error.home": "الذهاب إلى الدردشات",
   "error.code": "رمز الخطأ: {code}",
+  "native.checked": "محدَّد",
+  "native.notChecked": "غير محدَّد",
 };

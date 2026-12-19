@@ -125,4 +125,6 @@ export const ru: Translation<typeof en> = {
   "family.endedTeen": "Контроль со стороны {parent} закончился. Свои настройки вы снова можете менять сами.",
   boardAdded: "{who} добавил(а) кое-что на доску",
   boardAddedYou: "Вы добавили кое-что на доску",
+  "native.callsChannel": "Входящие звонки",
+  "native.callsChannelNote": "Звонки, когда Parley закрыт",
 };

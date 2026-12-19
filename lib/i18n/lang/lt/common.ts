@@ -119,4 +119,6 @@ export const lt: Translation<typeof en> = {
   "error.reload": "Perkrauti puslapį",
   "error.home": "Eiti į pokalbius",
   "error.code": "Klaidos kodas: {code}",
+  "native.checked": "Pažymėta",
+  "native.notChecked": "Nepažymėta",
 };

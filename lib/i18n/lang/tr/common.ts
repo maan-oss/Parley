@@ -119,4 +119,6 @@ export const tr: Translation<typeof en> = {
   "error.reload": "Sayfayı yenile",
   "error.home": "Sohbetlere git",
   "error.code": "Hata kodu: {code}",
+  "native.checked": "İşaretli",
+  "native.notChecked": "İşaretsiz",
 };

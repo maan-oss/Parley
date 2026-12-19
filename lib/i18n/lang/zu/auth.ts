@@ -65,4 +65,6 @@ export const zu: Translation<typeof en> = {
   "session.signedOut": "Leli bhrawuza liphuma ngemuva kwamahora ayisithupha ngalinye. Ukuze ungene futhi, lixhume ku-app ye-Parley efonini lakho.",
   "invited": "Umenyiwe. Yenza i-akhawunti, noma ungene uma unayo, futhi uzoya khona ngqo.",
   "invitedShort": "Umenyiwe.",
+  "native.linkFromApp": "Le akhawunti ingena isebenzisa ifoni yayo.",
+  "native.copyCode": "Kopisha ikhodi",
 };

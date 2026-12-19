@@ -119,4 +119,6 @@ export const uk: Translation<typeof en> = {
   "error.reload": "Перезавантажити сторінку",
   "error.home": "Перейти до чатів",
   "error.code": "Код помилки: {code}",
+  "native.checked": "Позначено",
+  "native.notChecked": "Не позначено",
 };

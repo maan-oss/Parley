@@ -120,19 +120,19 @@ fun FoundMessageRow(m: MessageRow, needle: String?, showChat: Boolean = true, on
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                val who = if (m.mine) "You" else m.senderName.ifBlank { "Someone" }
+                val who = if (m.mine) t("common.you") else m.senderName.ifBlank { t("thread.someone") }
                 val title = when {
                     !showChat -> who
                     chat == null -> who
-                    chat.kind == "direct" -> if (m.mine) "You to ${chat.name}" else who
-                    else -> "$who in ${chat.name}"
+                    chat.kind == "direct" -> if (m.mine) t("thread.native.youTo", "name" to chat.name) else who
+                    else -> "$who · ${chat.name}"
                 }
                 Txt(title, P.type.headline, modifier = Modifier.weight(1f), maxLines = 1)
                 Spacer(Modifier.width(8.dp))
                 Txt(When.short(m.createdAt), P.type.footnote, color = c.mutedForeground)
             }
             Spacer(Modifier.height(3.dp))
-            val words = if (m.deleted) "This message was deleted" else previewText(m.kind, m.body)
+            val words = if (m.deleted) t("thread.preview.deleted") else previewText(m.kind, m.body)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (m.starred && needle != null) {
                     Icon(Lucide.star, c.mutedForeground, size = 13.dp)

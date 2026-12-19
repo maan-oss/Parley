@@ -109,4 +109,6 @@ export const uz: Translation<typeof en> = {
   "family.endedTeen": "{parent} tomonidan nazorat tugadi. Sozlamalaringizni endi o‘zingiz o‘zgartira olasiz.",
   boardAdded: "{who} doskaga nimadir qo‘shdi",
   boardAddedYou: "Siz doskaga nimadir qo‘shdingiz",
+  "native.callsChannel": "Kiruvchi qo‘ng‘iroqlar",
+  "native.callsChannelNote": "Parley yopiq paytdagi qo‘ng‘iroqlar",
 };

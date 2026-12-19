@@ -614,4 +614,8 @@ export const ml: Translation<typeof en> = {
   "native.removed": "നിങ്ങളെ കോളിൽ നിന്ന് നീക്കി",
   "mini.elsewhere": "മറ്റൊരു ഉപകരണത്തിൽ",
   "mini.elsewhereLabel": "മറ്റൊരു ഉപകരണത്തിൽ {name}-നൊപ്പം കോൾ",
+  "native.needMic": "കോളിന് Parley-ക്ക് മൈക്രോഫോൺ ആവശ്യമാണ്.",
+  "native.moved": "കോൾ മറ്റൊരു ഉപകരണത്തിലേക്ക് മാറി",
+  "native.someone": "ആരോ",
+  "native.cantJoin": "കോളിൽ ചേരാനായില്ല.",
 };

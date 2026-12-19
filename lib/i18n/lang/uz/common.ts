@@ -119,4 +119,6 @@ export const uz: Translation<typeof en> = {
   "error.reload": "Sahifani qayta yuklash",
   "error.home": "Suhbatlarga o‘tish",
   "error.code": "Xato kodi: {code}",
+  "native.checked": "Belgilangan",
+  "native.notChecked": "Belgilanmagan",
 };

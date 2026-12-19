@@ -327,4 +327,7 @@ export const ro: Translation<typeof en> = {
   "place.music": "Muzică: {title}",
   "place.question": "Întrebare: {prompt}",
   "place.poll": "Sondaj: {question}",
+  "native.tooLong": "Actualizările pot dura cel mult un minut. Alege un clip mai scurt.",
+  "native.tooBig": "Acest clip este prea mare pentru o actualizare. Încearcă unul mai scurt.",
+  "native.ownSticker": "Autocolantele tale rămân pe acest telefon, așa că nu pot fi puse într-o actualizare.",
 };

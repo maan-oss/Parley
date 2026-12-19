@@ -311,4 +311,7 @@ export const sw: Translation<typeof en> = {
   "place.music": "Muziki: {title}",
   "place.question": "Swali: {prompt}",
   "place.poll": "Kura: {question}",
+  "native.tooLong": "Masasisho yanaweza kuwa ya dakika moja zaidi. Chagua klipu fupi zaidi.",
+  "native.tooBig": "Klipu hii ni kubwa mno kwa sasisho. Jaribu fupi zaidi.",
+  "native.ownSticker": "Stika zako mwenyewe hubaki kwenye simu hii, kwa hivyo haziwezi kuwekwa kwenye sasisho.",
 };

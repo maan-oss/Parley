@@ -131,4 +131,6 @@ export const be: Translation<typeof en> = {
   "family.endedTeen": "Кантроль з боку {parent} скончыўся. Свае налады вы зноў можаце змяняць самі.",
   boardAdded: "{who} дадаў(-ла) на дошку",
   boardAddedYou: "Вы дадалі на дошку",
+  "native.callsChannel": "Уваходныя званкі",
+  "native.callsChannelNote": "Званкі, калі Parley закрыты",
 };

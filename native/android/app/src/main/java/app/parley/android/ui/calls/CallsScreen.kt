@@ -234,7 +234,7 @@ private fun act(op: JSONObject) {
 private fun dial(userId: String, video: Boolean) {
     app.parley.android.calls.CallPermissions.ask(video) { ok ->
         if (ok) app.parley.android.calls.Calls.start(userId, video)
-        else Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+        else Toasts.show(if (video) t("calls.end.permission") else t("calls.native.needMic"))
     }
 }
 

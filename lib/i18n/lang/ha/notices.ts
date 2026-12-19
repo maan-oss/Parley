@@ -109,4 +109,6 @@ export const ha: Translation<typeof en> = {
   "family.endedTeen": "Sa ido daga {parent} ya ƙare. Saitunanku naku ne ku sake canzawa.",
   boardAdded: "{who} ya ƙara wani abu a allo",
   boardAddedYou: "Ka ƙara wani abu a allo",
+  "native.callsChannel": "Kiran da ke shigowa",
+  "native.callsChannelNote": "Kira yayin da Parley take rufe",
 };

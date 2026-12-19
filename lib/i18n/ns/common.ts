@@ -121,4 +121,6 @@ export const en = {
   "error.reload": "Reload the page",
   "error.home": "Go to chats",
   "error.code": "Error code: {code}",
+  "native.checked": "Checked",
+  "native.notChecked": "Not checked",
 } satisfies Messages;

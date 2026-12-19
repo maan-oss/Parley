@@ -119,4 +119,6 @@ export const lo: Translation<typeof en> = {
   "error.reload": "ໂຫຼດໜ້າໃໝ່",
   "error.home": "ໄປທີ່ແຊັດ",
   "error.code": "ລະຫັດຜິດພາດ: {code}",
+  "native.checked": "ໝາຍແລ້ວ",
+  "native.notChecked": "ບໍ່ໄດ້ໝາຍ",
 };

@@ -18,4 +18,6 @@ export const et: Translation<typeof en> = {
   "offerFrom": "Palu seadmel {device} saata sinu varasemad sõnumid. Midagi ei liigu enne, kui sa selle seal kinnitad.",
   "offerAny": "Palu oma teisel seadmel saata sinu varasemad sõnumid. Midagi ei liigu enne, kui sa selle seal kinnitad.",
   "offerYes": "Too need siia",
+  "native.onOther_one": "{count} varasem sõnum on sinu teistes seadmetes. Ava Parley ühes neist ja puuduta Jaga, et seda siin lugeda.",
+  "native.onOther_other": "{count} varasemat sõnumit on sinu teistes seadmetes. Ava Parley ühes neist ja puuduta Jaga, et neid siin lugeda.",
 };

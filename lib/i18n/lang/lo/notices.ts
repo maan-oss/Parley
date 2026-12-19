@@ -109,4 +109,6 @@ export const lo: Translation<typeof en> = {
   "family.endedTeen": "ການກຳກັບດູແລໂດຍ {parent} ສິ້ນສຸດແລ້ວ. ທ່ານປ່ຽນການຕັ້ງຄ່າຂອງຕົນເອງໄດ້ອີກຄັ້ງ.",
   boardAdded: "{who} ໄດ້ເພີ່ມໃສ່ກະດານ",
   boardAddedYou: "ທ່ານໄດ້ເພີ່ມໃສ່ກະດານ",
+  "native.callsChannel": "ສາຍໂທເຂົ້າ",
+  "native.callsChannelNote": "ການໂທຂະນະທີ່ Parley ປິດຢູ່",
 };

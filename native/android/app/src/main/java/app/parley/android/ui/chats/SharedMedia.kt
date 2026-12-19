@@ -86,7 +86,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
-private val TABS = listOf("media" to "Media", "links" to "Links", "docs" to "Docs", "audio" to "Audio")
+private val TABS get() = listOf("media" to t("info.media.tabMedia"), "links" to t("info.media.tabLinks"), "docs" to t("info.media.tabDocs"), "audio" to t("info.action.audio"))
 
 /**
  * A chat's photos and videos, links, documents and voice messages, each on a tab of its own (the website's chat info gallery).
@@ -173,7 +173,7 @@ private fun Segmented(options: List<Pair<String, String>>, chosen: String, modif
 private fun monthOf(ms: Long): String {
     val now = Calendar.getInstance()
     val at = Calendar.getInstance().apply { timeInMillis = ms }
-    if (now.get(Calendar.YEAR) == at.get(Calendar.YEAR) && now.get(Calendar.MONTH) == at.get(Calendar.MONTH)) return "This month"
+    if (now.get(Calendar.YEAR) == at.get(Calendar.YEAR) && now.get(Calendar.MONTH) == at.get(Calendar.MONTH)) return t("info.native.thisMonth")
     return SimpleDateFormat(if (now.get(Calendar.YEAR) == at.get(Calendar.YEAR)) "MMMM" else "MMMM yyyy", Locale.getDefault()).format(Date(ms))
 }
 
@@ -281,7 +281,7 @@ private fun LinkRow(m: MessageRow, onHold: () -> Unit) {
             else IconSquare(Lucide.link)
         },
         title = card?.title?.ifEmpty { null } ?: url,
-        sub = listOf(host, (if (m.mine) "You" else m.senderName).ifEmpty { null }, When.short(m.createdAt)).filterNotNull().filter { it.isNotEmpty() }.joinToString(", "),
+        sub = listOf(host, (if (m.mine) t("common.you") else m.senderName).ifEmpty { null }, When.short(m.createdAt)).filterNotNull().filter { it.isNotEmpty() }.joinToString(", "),
         onClick = { try { uri.openUri(url) } catch (e: Exception) {} },
         onHold = onHold,
     )
@@ -309,8 +309,8 @@ private fun DocRow(m: MessageRow, onHold: () -> Unit) {
                 val file = Documents.fileFor(context, m.id, name)
                 val ok = file.exists() || try { repo.engine.saveMedia(media.src, file.absolutePath); true } catch (e: Exception) { false }
                 opening = false
-                if (!ok) Toasts.show("This document couldn't be opened. Check your connection.")
-                else if (!Documents.open(context, file, media.mime)) Toasts.show("There's no app on this phone that opens this kind of file.")
+                if (!ok) Toasts.show(t("thread.native.docFailed"))
+                else if (!Documents.open(context, file, media.mime)) Toasts.show(t("thread.native.noApp"))
             }
         },
         onHold = onHold,
@@ -322,7 +322,7 @@ private fun VoiceRow(m: MessageRow, onOpen: () -> Unit) {
     val seconds = ((m.media.firstOrNull()?.durationMs ?: 0L) / 1000).toInt()
     ListRow(
         icon = { Box(Modifier.size(42.dp).clip(CircleShape).background(P.colors.muted), contentAlignment = Alignment.Center) { Icon(Lucide.mic, P.colors.foreground, size = 20.dp) } },
-        title = if (m.mine) "You" else m.senderName.ifEmpty { "Voice message" },
+        title = if (m.mine) t("common.you") else m.senderName.ifEmpty { t("thread.preview.voice") },
         sub = listOfNotNull("%d:%02d".format(seconds / 60, seconds % 60).takeIf { seconds > 0 }, When.short(m.createdAt)).joinToString(", "),
         onClick = onOpen,
         onHold = null,

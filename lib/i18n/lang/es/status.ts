@@ -313,4 +313,7 @@ export const es: Translation<typeof en> = {
   "place.music": "Música: {title}",
   "place.question": "Pregunta: {prompt}",
   "place.poll": "Encuesta: {question}",
+  "native.tooLong": "Los estados pueden durar como máximo un minuto. Elige un clip más corto.",
+  "native.tooBig": "Este clip es demasiado grande para un estado. Prueba con uno más corto.",
+  "native.ownSticker": "Tus propios stickers se quedan en este teléfono, así que no pueden ir en un estado.",
 };

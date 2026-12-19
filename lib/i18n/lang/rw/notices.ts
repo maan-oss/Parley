@@ -109,4 +109,6 @@ export const rw: Translation<typeof en> = {
   "family.endedTeen": "Ubugenzuzi bwa {parent} bwararangiye. Igenamiterere ryawe ni ryo wongera guhindura.",
   boardAdded: "{who} yongeye ikintu ku kibaho",
   boardAddedYou: "Wongeye ikintu ku kibaho",
+  "native.callsChannel": "Amahamagara yinjira",
+  "native.callsChannelNote": "Amahamagara igihe Parley ifunze",
 };

@@ -119,4 +119,6 @@ export const si: Translation<typeof en> = {
   "error.reload": "පිටුව නැවත පූරණය කරන්න",
   "error.home": "චැට් වෙත යන්න",
   "error.code": "දෝෂ කේතය: {code}",
+  "native.checked": "සලකුණු කළා",
+  "native.notChecked": "සලකුණු කර නැත",
 };

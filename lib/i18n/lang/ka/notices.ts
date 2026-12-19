@@ -109,4 +109,6 @@ export const ka: Translation<typeof en> = {
   "family.endedTeen": "{parent}-ის ზედამხედველობა დასრულდა. თქვენი პარამეტრების შეცვლა ისევ თქვენ შეგიძლიათ.",
   boardAdded: "{who}-მ დაფაზე რაღაც დაამატა",
   boardAddedYou: "თქვენ დაფაზე რაღაც დაამატეთ",
+  "native.callsChannel": "შემომავალი ზარები",
+  "native.callsChannelNote": "ზარები, როცა Parley დახურულია",
 };

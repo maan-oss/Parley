@@ -125,4 +125,6 @@ export const sk: Translation<typeof en> = {
   "family.endedTeen": "Dohľad používateľa {parent} sa skončil. Svoje nastavenia si môžete opäť meniť samostatne.",
   boardAdded: "{who} pridal(a) niečo na nástenku",
   boardAddedYou: "Pridali ste niečo na nástenku",
+  "native.callsChannel": "Prichádzajúce hovory",
+  "native.callsChannelNote": "Hovory, keď je Parley zatvorený",
 };

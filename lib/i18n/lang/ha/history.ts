@@ -18,4 +18,6 @@ export const ha: Translation<typeof en> = {
   "offerFrom": "Nemi {device} ya aiko tsoffin saƙonninka. Babu abin da zai motsa sai ka amince a can.",
   "offerAny": "Nemi ɗayan na'urarka ta aiko tsoffin saƙonninka. Babu abin da zai motsa sai ka amince a can.",
   "offerYes": "Kawo su nan",
+  "native.onOther_one": "Akwai saƙo {count} na baya a sauran na'urorinka. Buɗe Parley a ɗaya daga cikinsu ka taɓa Raba don karanta shi a nan.",
+  "native.onOther_other": "Akwai saƙonni {count} na baya a sauran na'urorinka. Buɗe Parley a ɗaya daga cikinsu ka taɓa Raba don karanta su a nan.",
 };

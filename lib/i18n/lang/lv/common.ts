@@ -119,4 +119,6 @@ export const lv: Translation<typeof en> = {
   "error.reload": "Pārlādēt lapu",
   "error.home": "Iet uz tērzēšanām",
   "error.code": "Kļūdas kods: {code}",
+  "native.checked": "Atzīmēts",
+  "native.notChecked": "Nav atzīmēts",
 };

@@ -614,4 +614,8 @@ export const ka: Translation<typeof en> = {
   "native.removed": "ზარიდან ამოგიყვანეს",
   "mini.elsewhere": "სხვა მოწყობილობაზე",
   "mini.elsewhereLabel": "ზარი {name}-თან სხვა მოწყობილობაზე",
+  "native.needMic": "ზარისთვის Parley-ს მიკროფონი სჭირდება.",
+  "native.moved": "ზარი სხვა მოწყობილობაზე გადავიდა",
+  "native.someone": "ვიღაც",
+  "native.cantJoin": "ზარს ვერ შეუერთდით.",
 };

@@ -109,4 +109,6 @@ export const kk: Translation<typeof en> = {
   "family.endedTeen": "{parent} қолданушысының бақылауы аяқталды. Баптауларыңызды енді өзіңіз өзгерте аласыз.",
   boardAdded: "{who} тақтаға бірдеңе қосты",
   boardAddedYou: "Сіз тақтаға бірдеңе қостыңыз",
+  "native.callsChannel": "Кіріс қоңыраулар",
+  "native.callsChannelNote": "Parley жабық кездегі қоңыраулар",
 };

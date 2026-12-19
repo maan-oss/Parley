@@ -632,4 +632,8 @@ export const sk: Translation<typeof en> = {
   "native.removed": "Boli ste odstránení z hovoru",
   "mini.elsewhere": "Na inom zariadení",
   "mini.elsewhereLabel": "Hovor s {name} na inom zariadení",
+  "native.needMic": "Parley potrebuje na hovor mikrofón.",
+  "native.moved": "Hovor sa presunul na iné zariadenie",
+  "native.someone": "Niekto",
+  "native.cantJoin": "K hovoru sa nepodarilo pripojiť.",
 };

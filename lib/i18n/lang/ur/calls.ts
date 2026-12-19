@@ -614,4 +614,8 @@ export const ur: Translation<typeof en> = {
   "native.removed": "آپ کو کال سے نکال دیا گیا",
   "mini.elsewhere": "دوسری ڈیوائس پر",
   "mini.elsewhereLabel": "دوسری ڈیوائس پر {name} کے ساتھ کال",
+  "native.needMic": "کال کے لیے Parley کو مائیکروفون چاہیے۔",
+  "native.moved": "کال دوسرے آلے پر چلی گئی",
+  "native.someone": "کوئی",
+  "native.cantJoin": "کال میں شامل نہیں ہو سکے۔",
 };

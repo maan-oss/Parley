@@ -614,4 +614,8 @@ export const te: Translation<typeof en> = {
   "native.removed": "మిమ్మల్ని కాల్ నుండి తొలగించారు",
   "mini.elsewhere": "వేరే పరికరంలో",
   "mini.elsewhereLabel": "వేరే పరికరంలో {name}తో కాల్",
+  "native.needMic": "కాల్ కోసం Parleyకి మైక్రోఫోన్ కావాలి.",
+  "native.moved": "కాల్ మరొక పరికరానికి మారింది",
+  "native.someone": "ఎవరో",
+  "native.cantJoin": "కాల్‌లో చేరలేకపోయాం.",
 };

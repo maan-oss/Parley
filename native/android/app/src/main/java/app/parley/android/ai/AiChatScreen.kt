@@ -213,7 +213,7 @@ fun AiChatScreen(nav: Navigator) {
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Txt("Parley AI", P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
+                    Txt(t("assistant.name"), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
                     Spacer(Modifier.width(6.dp))
                     AiBadge()
                 }
@@ -454,7 +454,7 @@ private fun bold(text: String): AnnotatedString = buildAnnotatedString {
 private fun copy(ctx: Context, turn: AiChatStore.Turn) {
     val asks = turn.asks.map { (it.where?.let { w -> "$w: " } ?: "") + it.text.replace("**", "") }
     val text = listOf(turn.text.replace("**", "")).plus(asks).filter { it.isNotBlank() }.joinToString("\n")
-    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Parley AI", text))
+    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(t("assistant.name"), text))
 }
 
 /** ai-chat.tsx PickSheet: your chats and your people, unread first, with a search. */

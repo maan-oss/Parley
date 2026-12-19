@@ -127,7 +127,7 @@ fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = f
     Row(
         Modifier.fillMaxWidth().semantics {
             role = Role.Switch
-            stateDescription = if (on) "On" else "Off"
+            stateDescription = if (on) "On" else t("settings.chatBackup.rowOff")
         }.heightIn(min = 60.dp)
             .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(start.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
             .press(scaleTo = 0.99f, enabled = enabled) { onChange(!on) }.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -151,7 +151,7 @@ fun ChoiceRows(options: List<Pair<String, String>>, chosen: String, onChoose: (S
     options.forEachIndexed { k, (value, label) ->
         Column {
             Row(
-                Modifier.fillMaxWidth().semantics { role = Role.RadioButton; stateDescription = if (value == chosen) "Selected" else "" }
+                Modifier.fillMaxWidth().semantics { role = Role.RadioButton; stateDescription = if (value == chosen) t("chats.group.selected") else "" }
                     .press(scaleTo = 0.99f) { if (value != chosen) onChoose(value) }.padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -163,8 +163,8 @@ fun ChoiceRows(options: List<Pair<String, String>>, chosen: String, onChoose: (S
     }
 }
 
-private val VISIBILITY = listOf("everyone" to "Everyone", "contacts" to "My contacts", "nobody" to "Nobody")
-private fun visibilityLabel(v: String) = VISIBILITY.firstOrNull { it.first == v }?.second ?: "My contacts"
+private val VISIBILITY get() = listOf("everyone" to t("settings.visibility.everyone"), "contacts" to t("settings.visibility.contacts"), "nobody" to t("settings.visibility.nobody"))
+private fun visibilityLabel(v: String) = VISIBILITY.firstOrNull { it.first == v }?.second ?: t("settings.visibility.contacts")
 
 // ----- Profile -----
 
@@ -185,26 +185,26 @@ fun ProfileScreen(nav: Navigator) {
         scope.launch {
             val ok = repo.setPhoto(bytes)
             photoBusy = false
-            if (!ok) Toasts.show("Your photo couldn't be changed. Check your connection and try again.")
+            if (!ok) Toasts.show(t("settings.native.photoFailed"))
         }
         Unit
     }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch {
             val jpeg = withContext(Dispatchers.Default) { squarePhoto(context, uri) }
-            if (jpeg == null) Toasts.show("That photo couldn't be opened.") else setPhoto(jpeg)
+            if (jpeg == null) Toasts.show(t("errors.qr.photoUnreadable")) else setPhoto(jpeg)
         }
     }
-    SettingsPage(nav, "Profile") {
+    SettingsPage(nav, t("settings.family.parent.profileGroup")) {
         Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
-                Modifier.size(128.dp).semantics { contentDescription = "Change profile photo"; role = Role.Button }.press(scaleTo = 0.96f) {
+                Modifier.size(128.dp).semantics { contentDescription = t("media.photo.changeProfile"); role = Role.Button }.press(scaleTo = 0.96f) {
                     Overlays.show {
                         ActionSheet(
                             null,
                             listOfNotNull(
-                                SheetAction("Choose a photo", Lucide.image) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                                if (!me?.photo.isNullOrEmpty()) SheetAction("Remove photo", Lucide.trash, danger = true) { setPhoto(ByteArray(0)) } else null,
+                                SheetAction(t("settings.native.choosePhoto"), Lucide.image) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                                if (!me?.photo.isNullOrEmpty()) SheetAction(t("settings.wallpaper.remove"), Lucide.trash, danger = true) { setPhoto(ByteArray(0)) } else null,
                             ),
                         ) { Overlays.close() }
                     }
@@ -218,23 +218,23 @@ fun ProfileScreen(nav: Navigator) {
             Spacer(Modifier.height(8.dp))
             Txt("@" + (me?.handle ?: ""), P.type.subhead, color = P.colors.mutedForeground)
         }
-        app.parley.android.ui.components.GroupTitle("Name")
-        Field(name, { if (it.length <= 40) name = it }, "Your name", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
-        app.parley.android.ui.components.GroupTitle("About")
+        app.parley.android.ui.components.GroupTitle(t("settings.account.name"))
+        Field(name, { if (it.length <= 40) name = it }, t("auth.field.name"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
+        app.parley.android.ui.components.GroupTitle(t("settings.account.about"))
         Field(about, { if (it.length <= 140) about = it }, "A line about you", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
-        Txt("Your photo and about line are encrypted. Only the people your privacy choices let in can see them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
+        Txt(t("settings.profile.sealedNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
         if (changed) {
-            PrimaryButton("Save", Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), enabled = name.isNotBlank() && !saving, busy = saving) {
+            PrimaryButton(t("common.save"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), enabled = name.isNotBlank() && !saving, busy = saving) {
                 saving = true
                 scope.launch {
                     val ok = repo.setProfile(name.trim(), about.trim())
                     saving = false
-                    if (!ok) Toasts.show("Your profile couldn't be saved. Check your connection and try again.")
+                    if (!ok) Toasts.show(t("settings.native.profileFailed"))
                 }
             }
         }
         Group {
-            SettingRow(Lucide.atSign, "Username", "@" + (me?.handle ?: ""), last = true) { nav.push(Route.Username) }
+            SettingRow(Lucide.atSign, t("settings.username.title"), "@" + (me?.handle ?: ""), last = true) { nav.push(Route.Username) }
         }
     }
 }
@@ -287,20 +287,20 @@ fun UsernameScreen(nav: Navigator) {
         delay(300)
         val taken = repo.engine.handleTaken(h)
         free = !taken
-        note = if (taken) "That username is taken." else "That username is free."
+        note = if (taken) t("errors.auth.handleTaken") else t("settings.native.handleFree")
     }
-    SettingsPage(nav, "Username") {
-        app.parley.android.ui.components.GroupTitle("Username")
+    SettingsPage(nav, t("settings.username.title")) {
+        app.parley.android.ui.components.GroupTitle(t("settings.username.title"))
         Field(handle, { handle = it.lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '_' || ch == '.' }.take(30) }, "username", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done, lead = Lucide.atSign)
         note?.let { Txt(it, P.type.footnote, color = if (free) P.colors.foreground else P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp)) }
-        next?.let { Txt("You can change it again ${When.lastSeen(it).removePrefix("last seen ")}.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
-        Txt("People find you by your name or username. Changing it doesn't change your chats.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
-        PrimaryButton("Change username", Modifier.fillMaxWidth().padding(16.dp), enabled = free && !saving, busy = saving) {
+        next?.let { Txt(t("settings.username.wait", "date" to app.parley.android.data.Fmt.date(it)), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
+        Txt(t("settings.native.handleNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+        PrimaryButton(t("settings.username.change"), Modifier.fillMaxWidth().padding(16.dp), enabled = free && !saving, busy = saving) {
             saving = true
             scope.launch {
                 val res = repo.action("changeUsername", JSONArray().put(handle.trim().lowercase()).toString())
                 saving = false
-                if (res?.optBoolean("ok") == true) nav.pop() else Toasts.show("That username couldn't be set. Try another.")
+                if (res?.optBoolean("ok") == true) nav.pop() else Toasts.show(app.parley.android.ui.settings.failText(res))
             }
         }
     }
@@ -511,9 +511,9 @@ fun VisibilityScreen(nav: Navigator, key: String, title: String) {
     val repo = ParleyApp.instance.repo
     val s by repo.settings.collectAsStateWithLifecycle()
     SettingsPage(nav, title) {
-        app.parley.android.ui.components.GroupTitle("Who can see it")
+        app.parley.android.ui.components.GroupTitle(t("settings.native.whoSees"))
         Group { ChoiceRows(VISIBILITY, s.optString(key, "contacts")) { repo.changeSettings(JSONObject().put(key, it)) } }
-        if (key == "lastSeen") Txt("If you don't share your last seen, you won't see other people's.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp))
+        if (key == "lastSeen") Txt(t("settings.native.lastSeenNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp))
     }
 }
 
@@ -611,7 +611,7 @@ object RingtoneSheet {
             val ring = settings.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
             // Plus's ringtones are Plus's: the others show, chosen only with it.
             val plus = remember { app.parley.android.ui.settings.hasPlus() }
-            RingtoneWall(ring, plus, onLocked = { close(); PlusDrawers.open("ringtones") }, reopen = { open(repo) }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
+            RingtoneWall(ring, plus, onLocked = { close(); PlusOffer.open("ringtones", plusNow = false) }, reopen = { open(repo) }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
         }
     }
 }
@@ -774,9 +774,9 @@ private fun turnOffLock(done: () -> Unit) {
 
 // ----- Disappearing messages -----
 
-val TIMERS = listOf("off" to "Off", "24h" to "24 hours", "7d" to "7 days", "90d" to "90 days")
+val TIMERS get() = listOf("off" to t("settings.chatBackup.rowOff"), "24h" to t("settings.timer.24h"), "7d" to t("settings.timer.7d"), "90d" to t("settings.timer.90d"))
 
-fun timerLabel(timer: String): String = TIMERS.firstOrNull { it.first == timer }?.second ?: "Off"
+fun timerLabel(timer: String): String = TIMERS.firstOrNull { it.first == timer }?.second ?: t("settings.chatBackup.rowOff")
 
 /**
  * How long messages last: in one chat (the person's own side of it, as on the website), or for chats started from now on.
@@ -791,13 +791,13 @@ fun TimerScreen(nav: Navigator, chatId: String?) {
     var chosen by remember(chats, s, chatId) {
         mutableStateOf(if (chatId == null) s.optString("defaultDisappearing", "7d").ifEmpty { "7d" } else chats.firstOrNull { it.id == chatId }?.disappearing ?: "off")
     }
-    SettingsPage(nav, if (chatId == null) "Default message timer" else "Disappearing messages") {
+    SettingsPage(nav, if (chatId == null) t("settings.native.defaultTimer") else t("thread.disappearing.title")) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(Lucide.clock, P.colors.foreground, size = 40.dp, stroke = 1.6f)
             Spacer(Modifier.height(12.dp))
             Txt(
-                if (chatId == null) "Chats you start from now on begin with this timer. Each chat can still have its own."
-                else "Messages in this chat go once they're older than the time you choose. Starred messages stay. It changes what this phone and your other devices keep, not what the other person keeps.",
+                if (chatId == null) t("settings.native.defaultTimerNote")
+                else t("settings.native.timerNote"),
                 P.type.subhead,
                 color = P.colors.mutedForeground,
                 align = androidx.compose.ui.text.style.TextAlign.Center,
@@ -810,14 +810,13 @@ fun TimerScreen(nav: Navigator, chatId: String?) {
                 if (chatId == null) repo.changeSettings(JSONObject().put("defaultDisappearing", value))
                 else scope.launch {
                     val ok = try { repo.engine.setChatTimer(chatId, value); true } catch (e: Exception) { false }
-                    if (!ok) { chosen = was; app.parley.android.ui.components.Toasts.show("The timer couldn't be changed. Check your connection.") }
+                    if (!ok) { chosen = was; app.parley.android.ui.components.Toasts.show(t("info.native.changeFailed")) }
                 }
             }
         }
     }
 }
 
-const val ENCRYPTION_TEXT = "Every message, reaction and call key is sealed on this phone before it leaves, with Olm and Megolm (the double ratchet), and sealed again with ML-KEM-1024, so it stays closed even to a future quantum computer. Your photo and about line are sealed too, under a key only the people you let in hold. Parley's servers carry only sealed copies."
 
 /** Appearance (the website's): light, dark or automatic, and the size of the words. */
 @Composable
@@ -904,7 +903,7 @@ private fun pickLanguage() {
     app.parley.android.ui.components.Sheets.show(t("common.language")) { close ->
         var q by remember { mutableStateOf("") }
         val current = repo.language.value
-        val shown = app.parley.android.data.LANGUAGES.filter { q.isBlank() || it.name.contains(q, true) || it.native.contains(q, true) }
+        val shown = app.parley.android.data.LANGUAGES.filter { q.isBlank() || it.name.contains(q, true) || it.native.contains(q, true) || app.parley.android.data.languageHere(it.code, it.name).contains(q, true) }
         app.parley.android.ui.components.SearchField(q, { q = it }, t("common.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
         androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
             items(shown.size, key = { shown[it].code }) { i ->
@@ -918,7 +917,7 @@ private fun pickLanguage() {
                 }.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Txt(l.native, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
-                        Txt(l.name, P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
+                        Txt(app.parley.android.data.languageHere(l.code, l.name), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
                     }
                     app.parley.android.ui.components.PickMark(l.code == current)
                 }

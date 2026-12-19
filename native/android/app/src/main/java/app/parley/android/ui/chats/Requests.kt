@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,9 +80,9 @@ private fun RowScope.TopCard(icon: LineIcon, label: String, count: Int, onClick:
 @Composable
 fun TopCards(requests: Int, onRequests: () -> Unit, onCommunities: () -> Unit, onChannels: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (requests > 0) TopCard(Lucide.inbox, "Requests", requests, onRequests)
-        TopCard(Lucide.users, "Communities", 0, onCommunities)
-        TopCard(Lucide.radio, "Channels", 0, onChannels)
+        if (requests > 0) TopCard(Lucide.inbox, t("meet.people.requests"), requests, onRequests)
+        TopCard(Lucide.users, t("groups.community.title"), 0, onCommunities)
+        TopCard(Lucide.radio, t("channels.navLabel"), 0, onChannels)
     }
 }
 
@@ -92,11 +93,11 @@ fun RequestsScreen(nav: Navigator) {
     val chats by repo.chats.collectAsStateWithLifecycle()
     val typing by repo.typing.collectAsStateWithLifecycle()
     val list = remember(chats) { requestsOf(chats) }
-    SettingsPage(nav, "Message requests") {
-        if (list.isEmpty()) EmptyState(Art.Requests, "No message requests", "Messages from people you don’t know wait here until you accept them.")
+    SettingsPage(nav, t("chats.requests.title")) {
+        if (list.isEmpty()) EmptyState(Art.Requests, t("chats.requests.empty"), t("chats.requests.emptyText"))
         list.forEach { chat -> ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = {}) { nav.push(Route.Thread(chat.id)) } }
         if (list.isNotEmpty()) Txt(
-            "Messages from people you don’t know wait here until you accept them.",
+            t("chats.requests.emptyText"),
             P.type.footnote.copy(lineHeight = 21.sp), color = P.colors.mutedForeground, align = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp, vertical = 16.dp),
         )
@@ -109,8 +110,8 @@ fun CommunitiesScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
     val list = app.parley.android.ui.rememberRead(chats) { repo.engine.communities() }
-    SettingsPage(nav, "Communities") {
-        if (list.isEmpty()) EmptyState(Art.Communities, "No communities yet", "A community brings related groups together, with announcements for everyone in it.")
+    SettingsPage(nav, t("groups.community.title")) {
+        if (list.isEmpty()) EmptyState(Art.Communities, t("groups.community.empty"), null)
         list.forEach { cm ->
             app.parley.android.ui.settings.Group {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -127,7 +128,7 @@ fun CommunitiesScreen(nav: Navigator) {
                     Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { nav.push(Route.Thread(id)) }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(if (id == cm.announcementChatId) Lucide.megaphone else Lucide.users, P.colors.foreground, size = 20.dp, stroke = 1.8f)
                         Spacer(Modifier.width(14.dp))
-                        Txt(if (id == cm.announcementChatId) "Announcements" else chat.name, P.type.bodyMedium, modifier = Modifier.weight(1f), maxLines = 1)
+                        Txt(if (id == cm.announcementChatId) t("groups.community.announcementsShort") else chat.name, P.type.bodyMedium, modifier = Modifier.weight(1f), maxLines = 1)
                         if (chat.unread > 0) app.parley.android.ui.components.Badge(chat.unread, chat.muted)
                     }
                 }

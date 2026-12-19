@@ -170,4 +170,7 @@ export const bg: Translation<typeof en> = {
   "insights.spanViews_other": "{count} прегледа",
   "insights.top": "Най-гледани публикации, последните 30 дни",
   "insights.noPosts": "През последните 30 дни не е публикувано нищо.",
+  "native.createSub": "Публикувайте за всички, които го следват",
+  "native.createNote": "Всеки в Parley може да го намери и последва. Последователите виждат публикациите ви, а не номера или профила ви.",
+  "native.making": "Създава се…",
 };

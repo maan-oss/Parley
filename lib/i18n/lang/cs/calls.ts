@@ -636,4 +636,8 @@ export const cs: Translation<typeof en> = {
   "native.removed": "Byli jste z hovoru odebráni",
   "mini.elsewhere": "Na jiném zařízení",
   "mini.elsewhereLabel": "Hovor s {name} na jiném zařízení",
+  "native.needMic": "Parley potřebuje k hovoru mikrofon.",
+  "native.moved": "Hovor se přesunul na jiné zařízení",
+  "native.someone": "Někdo",
+  "native.cantJoin": "K hovoru se nepodařilo připojit.",
 };

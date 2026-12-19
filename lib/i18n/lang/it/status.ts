@@ -317,4 +317,7 @@ export const it: Translation<typeof en> = {
   "place.music": "Musica: {title}",
   "place.question": "Domanda: {prompt}",
   "place.poll": "Sondaggio: {question}",
+  "native.tooLong": "Gli aggiornamenti possono durare al massimo un minuto. Scegli una clip più breve.",
+  "native.tooBig": "Questa clip è troppo grande per un aggiornamento. Provane una più breve.",
+  "native.ownSticker": "I tuoi sticker restano su questo telefono, quindi non possono andare in un aggiornamento.",
 };

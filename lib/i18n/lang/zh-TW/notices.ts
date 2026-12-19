@@ -109,4 +109,6 @@ export const zhTW: Translation<typeof en> = {
   "family.endedTeen": "{parent}的監護已結束。你可以重新自行變更設定。",
   boardAdded: "{who}在看板上新增了內容",
   boardAddedYou: "你在看板上新增了內容",
+  "native.callsChannel": "來電",
+  "native.callsChannelNote": "Parley 關閉時的來電",
 };

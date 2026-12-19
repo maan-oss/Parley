@@ -109,4 +109,6 @@ export const sq: Translation<typeof en> = {
   "family.endedTeen": "Mbikëqyrja nga {parent} ka mbaruar. Cilësimet tuaja mund t’i ndryshoni sërish vetë.",
   boardAdded: "{who} shtoi diçka në tabelë",
   boardAddedYou: "Ti shtove diçka në tabelë",
+  "native.callsChannel": "Telefonata hyrëse",
+  "native.callsChannelNote": "Telefonata kur Parley është i mbyllur",
 };

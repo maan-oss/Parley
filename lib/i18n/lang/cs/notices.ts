@@ -125,4 +125,6 @@ export const cs: Translation<typeof en> = {
   "family.endedTeen": "Dohled uživatele {parent} skončil. Své nastavení si můžete zase měnit sami.",
   boardAdded: "{who} přidal(a) něco na nástěnku",
   boardAddedYou: "Přidali jste něco na nástěnku",
+  "native.callsChannel": "Příchozí hovory",
+  "native.callsChannelNote": "Hovory, když je Parley zavřený",
 };

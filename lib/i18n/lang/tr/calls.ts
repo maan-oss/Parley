@@ -614,4 +614,8 @@ export const tr: Translation<typeof en> = {
   "native.removed": "Aramadan çıkarıldın",
   "mini.elsewhere": "Başka bir cihazda",
   "mini.elsewhereLabel": "{name} ile arama başka bir cihazda",
+  "native.needMic": "Parley’nin arama için mikrofona ihtiyacı var.",
+  "native.moved": "Arama başka bir cihaza geçti",
+  "native.someone": "Biri",
+  "native.cantJoin": "Aramaya katılınamadı.",
 };

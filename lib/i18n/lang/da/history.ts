@@ -18,4 +18,6 @@ export const da: Translation<typeof en> = {
   "offerFrom": "Bed {device} om at sende dine tidligere beskeder. Intet flyttes, før du godkender det der.",
   "offerAny": "Bed din anden enhed om at sende dine tidligere beskeder. Intet flyttes, før du godkender det der.",
   "offerYes": "Hent dem hertil",
+  "native.onOther_one": "{count} tidligere besked er på dine andre enheder. Åbn Parley på en af dem, og tryk på Del for at læse den her.",
+  "native.onOther_other": "{count} tidligere beskeder er på dine andre enheder. Åbn Parley på en af dem, og tryk på Del for at læse dem her.",
 };

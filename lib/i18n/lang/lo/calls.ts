@@ -614,4 +614,8 @@ export const lo: Translation<typeof en> = {
   "native.removed": "ທ່ານຖືກເອົາອອກຈາກການໂທ",
   "mini.elsewhere": "ໃນອຸປະກອນອື່ນ",
   "mini.elsewhereLabel": "ໂທກັບ {name} ໃນອຸປະກອນອື່ນ",
+  "native.needMic": "Parley ຕ້ອງການໄມໂຄຣໂຟນສຳລັບການໂທ.",
+  "native.moved": "ການໂທຍ້າຍໄປອຸປະກອນອື່ນແລ້ວ",
+  "native.someone": "ບາງຄົນ",
+  "native.cantJoin": "ບໍ່ສາມາດເຂົ້າຮ່ວມການໂທໄດ້.",
 };

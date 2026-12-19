@@ -109,4 +109,6 @@ export const si: Translation<typeof en> = {
   "family.endedTeen": "{parent} ගේ අධීක්ෂණය අවසන් වී ඇත. ඔබේ සැකසීම් නැවත ඔබට වෙනස් කළ හැක.",
   boardAdded: "{who} පුවරුවට එක් කළා",
   boardAddedYou: "ඔබ පුවරුවට එක් කළා",
+  "native.callsChannel": "එන ඇමතුම්",
+  "native.callsChannelNote": "Parley වසා ඇති විට ඇමතුම්",
 };

@@ -125,4 +125,6 @@ export const lt: Translation<typeof en> = {
   "family.endedTeen": "Vartotojo {parent} vykdyta priežiūra baigėsi. Nustatymus vėl galite keisti patys.",
   boardAdded: "{who} kai ką pridėjo į lentą",
   boardAddedYou: "Jūs kai ką pridėjote į lentą",
+  "native.callsChannel": "Gaunami skambučiai",
+  "native.callsChannelNote": "Skambučiai, kai „Parley“ uždaryta",
 };

@@ -170,4 +170,7 @@ export const ja: Translation<typeof en> = {
   "insights.spanViews_other": "閲覧 {count} 回",
   "insights.top": "よく見られた投稿（過去 30 日間）",
   "insights.noPosts": "過去 30 日間に投稿はありません。",
+  "native.createSub": "フォローしている全員に投稿",
+  "native.createNote": "Parley の誰でも見つけてフォローできます。フォロワーに見えるのはあなたの投稿で、電話番号やプロフィールは見えません。",
+  "native.making": "作成中…",
 };

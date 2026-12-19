@@ -119,4 +119,6 @@ export const nl: Translation<typeof en> = {
   "error.reload": "Pagina opnieuw laden",
   "error.home": "Naar chats",
   "error.code": "Foutcode: {code}",
+  "native.checked": "Aangevinkt",
+  "native.notChecked": "Niet aangevinkt",
 };

@@ -18,4 +18,6 @@ export const fil: Translation<typeof en> = {
   "offerFrom": "Hilingin sa {device} na ipadala ang mga dati mong mensahe. Walang lilipat hangga't hindi mo ito inaaprubahan doon.",
   "offerAny": "Hilingin sa iba mong device na ipadala ang mga dati mong mensahe. Walang lilipat hangga't hindi mo ito inaaprubahan doon.",
   "offerYes": "Dalhin dito",
+  "native.onOther_one": "May {count} naunang mensahe sa iyong ibang mga device. Buksan ang Parley sa isa sa mga ito at i-tap ang Ibahagi para mabasa ito rito.",
+  "native.onOther_other": "May {count} naunang mensahe sa iyong ibang mga device. Buksan ang Parley sa isa sa mga ito at i-tap ang Ibahagi para mabasa ang mga ito rito.",
 };

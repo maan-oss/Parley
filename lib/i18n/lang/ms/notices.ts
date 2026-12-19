@@ -109,4 +109,6 @@ export const ms: Translation<typeof en> = {
   "family.endedTeen": "Penyeliaan oleh {parent} telah tamat. Tetapan anda boleh anda ubah sendiri semula.",
   boardAdded: "{who} menambah sesuatu ke papan",
   boardAddedYou: "Anda menambah sesuatu ke papan",
+  "native.callsChannel": "Panggilan masuk",
+  "native.callsChannelNote": "Panggilan semasa Parley ditutup",
 };

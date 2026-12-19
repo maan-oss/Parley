@@ -119,4 +119,6 @@ export const bg: Translation<typeof en> = {
   "error.reload": "Презареди страницата",
   "error.home": "Към чатовете",
   "error.code": "Код на грешката: {code}",
+  "native.checked": "Отметнато",
+  "native.notChecked": "Не е отметнато",
 };

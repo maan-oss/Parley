@@ -43,7 +43,7 @@ fun AiRow(nav: Navigator) {
         Column(Modifier.weight(1f).offset(y = (-4).dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    Txt("Parley AI", P.type.headline.copy(fontSize = 15.5.sp), maxLines = 1)
+                    Txt(t("assistant.name"), P.type.headline.copy(fontSize = 15.5.sp), maxLines = 1)
                     Spacer(Modifier.width(6.dp))
                     AiBadge()
                 }

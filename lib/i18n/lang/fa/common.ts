@@ -119,4 +119,6 @@ export const fa: Translation<typeof en> = {
   "error.reload": "بارگذاری دوباره صفحه",
   "error.home": "رفتن به گفتگوها",
   "error.code": "کد خطا: {code}",
+  "native.checked": "علامت‌خورده",
+  "native.notChecked": "بدون علامت",
 };

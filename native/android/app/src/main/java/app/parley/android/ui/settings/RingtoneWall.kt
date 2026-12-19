@@ -380,7 +380,7 @@ private fun RingCover(
                             drawRoundRect(ink.copy(alpha = ring), topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = CornerRadius(24.dp.toPx() - w / 2), style = Stroke(w))
                         }
                     }
-                    .semantics { role = Role.RadioButton; stateDescription = if (on) "Selected" else "" }
+                    .semantics { role = Role.RadioButton; stateDescription = if (on) t("chats.group.selected") else "" }
                     .then(
                         if (onPicture == null) Modifier.press(scaleTo = 0.96f, onClick = onTap)
                         // Held, it offers a picture of one's own for it.

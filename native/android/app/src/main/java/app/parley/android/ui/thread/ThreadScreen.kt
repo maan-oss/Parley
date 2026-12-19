@@ -254,7 +254,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // Location: the phone's permission first, then the choice of now or live.
     var locationNext by remember { mutableStateOf(false) }
     val askWhere = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()) { got ->
-        if (got.values.any { it }) locationNext = true else app.parley.android.ui.components.Toasts.show("Parley needs your location to share it.")
+        if (got.values.any { it }) locationNext = true else app.parley.android.ui.components.Toasts.show(t("thread.native.needLocation"))
     }
     LaunchedEffect(locationNext) {
         if (!locationNext) return@LaunchedEffect
@@ -331,7 +331,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     var flash by remember { mutableStateOf<String?>(null) }
     val jumpTo = { id: String ->
         val pos = repo.engine.position(chatId, id)
-        if (pos == null) app.parley.android.ui.components.Toasts.show("That message isn't on this phone.")
+        if (pos == null) app.parley.android.ui.components.Toasts.show(t("thread.native.notHere"))
         else {
             if (pos + 40 > limit) limit = pos + 120
             target = id
@@ -713,9 +713,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         if (ask != null) {
                             // The item asked about goes with these words (meta.product), sealed with them.
                             BusinessAsk.asks.remove(chatId)
-                            try { repo.engine.sendKind(chatId, "text", text, org.json.JSONObject().put("product", ask).toString(), replyTo?.id) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That message couldn't be sent.") }
+                            try { repo.engine.sendKind(chatId, "text", text, org.json.JSONObject().put("product", ask).toString(), replyTo?.id) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")) }
                         } else if (ids.isNotEmpty() || all) {
-                            try { repo.engine.sendTextMentioning(chatId, text, replyTo?.id, ids, all) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That message couldn't be sent.") }
+                            try { repo.engine.sendTextMentioning(chatId, text, replyTo?.id, ids, all) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")) }
                         } else repo.send(chatId, text, replyTo?.id)
                         replyTo = null
                         if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
@@ -791,7 +791,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             ) {
                 Icon(if (l.video) Lucide.video else Lucide.phone, Color.White, size = 17.dp, stroke = 2f)
                 Spacer(Modifier.width(8.dp))
-                Txt((if (l.video) "Video call" else "Voice call") + ", ${l.count} in it. Tap to join", P.type.subhead, color = Color.White, weight = FontWeight.SemiBold)
+                Txt((if (l.video) t("thread.call.video") else t("thread.call.voice")) + ", ${l.count} in it. Tap to join", P.type.subhead, color = Color.White, weight = FontWeight.SemiBold)
             }
         }
         // Messages you've just sent, flying from where they left into the chat, over everything in it.
@@ -1301,7 +1301,7 @@ private fun PreparingRow(count: Int) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
                 app.parley.android.ui.components.Spinner(c.bubbleOutText, 16.dp)
                 Spacer(Modifier.width(10.dp))
-                Txt(if (count == 1) "Preparing video" else "Preparing $count videos", P.type.subhead, color = c.bubbleOutText)
+                Txt(t("thread.native.preparingVideos", "count" to count), P.type.subhead, color = c.bubbleOutText)
             }
         }
     }
@@ -1463,14 +1463,14 @@ private fun WaitingCard(count: Int) {
     Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
         Column(Modifier.clip(RoundedCornerShape(18.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(18.dp)).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Txt(
-                "$count earlier messages are on your other devices. Open Parley on one of them and tap Share to read them here.",
+                t("history.native.onOther", "count" to count),
                 P.type.subhead,
                 color = c.mutedForeground,
                 align = androidx.compose.ui.text.style.TextAlign.Center,
             )
             Spacer(Modifier.height(10.dp))
             Box(Modifier.clip(CircleShape).background(c.muted).press(enabled = !asked) { asked = true; scope.launch { repo.engine.askForEarlier() } }.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                Txt(if (asked) "Asked" else "Ask again", P.type.subhead, weight = FontWeight.SemiBold)
+                Txt(if (asked) t("thread.native.asked") else t("thread.askAgain"), P.type.subhead, weight = FontWeight.SemiBold)
             }
         }
     }
@@ -1553,13 +1553,13 @@ private fun headerCall(chat: uniffi.parley_core.ChatRow?): (Boolean) -> Unit = {
     if (chat?.kind != "direct" || other == null) {
         val id = chat?.id
         if (id != null) app.parley.android.calls.CallPermissions.ask(video) { ok ->
-            if (!ok) return@ask app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+            if (!ok) return@ask app.parley.android.ui.components.Toasts.show(if (video) t("calls.end.permission") else t("calls.native.needMic"))
             if (app.parley.android.calls.GroupCalls.live.value.containsKey(id)) app.parley.android.calls.GroupCalls.join(id) else app.parley.android.calls.GroupCalls.start(id, video)
         }
     }
     else app.parley.android.calls.CallPermissions.ask(video) { ok ->
         if (ok) app.parley.android.calls.Calls.start(other, video)
-        else app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+        else app.parley.android.ui.components.Toasts.show(if (video) t("calls.end.permission") else t("calls.native.needMic"))
     }
 }
 

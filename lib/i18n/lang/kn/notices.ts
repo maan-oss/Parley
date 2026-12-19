@@ -109,4 +109,6 @@ export const kn: Translation<typeof en> = {
   "family.endedTeen": "{parent} ಅವರ ಮೇಲ್ವಿಚಾರಣೆ ಮುಗಿದಿದೆ. ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮತ್ತೆ ನೀವೇ ಬದಲಾಯಿಸಬಹುದು.",
   boardAdded: "{who} ಬೋರ್ಡ್‌ಗೆ ಸೇರಿಸಿದ್ದಾರೆ",
   boardAddedYou: "ನೀವು ಬೋರ್ಡ್‌ಗೆ ಸೇರಿಸಿದ್ದೀರಿ",
+  "native.callsChannel": "ಒಳಬರುವ ಕರೆಗಳು",
+  "native.callsChannelNote": "Parley ಮುಚ್ಚಿರುವಾಗ ಕರೆಗಳು",
 };

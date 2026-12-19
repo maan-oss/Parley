@@ -311,4 +311,7 @@ export const kk: Translation<typeof en> = {
   "place.music": "Музыка: {title}",
   "place.question": "Сұрақ: {prompt}",
   "place.poll": "Сауалнама: {question}",
+  "native.tooLong": "Жаңартулар ең көбі бір минут бола алады. Қысқарақ клип таңдаңыз.",
+  "native.tooBig": "Бұл клип жаңарту үшін тым үлкен. Қысқарағын көріңіз.",
+  "native.ownSticker": "Өз стикерлеріңіз осы телефонда қалады, сондықтан оларды жаңартуға қосу мүмкін емес.",
 };

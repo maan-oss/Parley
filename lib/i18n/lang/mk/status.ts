@@ -311,4 +311,7 @@ export const mk: Translation<typeof en> = {
   "place.music": "Музика: {title}",
   "place.question": "Прашање: {prompt}",
   "place.poll": "Анкета: {question}",
+  "native.tooLong": "Новостите можат да траат најмногу една минута. Изберете пократок клип.",
+  "native.tooBig": "Овој клип е преголем за новост. Обидете се со пократок.",
+  "native.ownSticker": "Вашите налепници остануваат на овој телефон, па не можат да одат во новост.",
 };

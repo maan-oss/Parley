@@ -311,4 +311,7 @@ export const zhCN: Translation<typeof en> = {
   "place.music": "音乐：{title}",
   "place.question": "问题：{prompt}",
   "place.poll": "投票：{question}",
+  "native.tooLong": "动态最长一分钟。请选择更短的片段。",
+  "native.tooBig": "此片段对动态来说太大了。请换一个更短的。",
+  "native.ownSticker": "你自己的贴纸只保存在这部手机上，因此无法用在动态中。",
 };

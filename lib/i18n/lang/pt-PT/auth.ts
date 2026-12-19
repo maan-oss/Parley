@@ -65,4 +65,6 @@ export const ptPT: Translation<typeof en> = {
   "session.signedOut": "Este navegador termina a sessão de seis em seis horas. Para iniciar sessão novamente, associe-o a partir da aplicação Parley no seu telefone.",
   "invited": "Foi convidado. Crie uma conta, ou inicie sessão se já tiver uma, e irá diretamente para lá.",
   "invitedShort": "Foi convidado.",
+  "native.linkFromApp": "Esta conta inicia sessão a partir do próprio telemóvel.",
+  "native.copyCode": "Copiar código",
 };

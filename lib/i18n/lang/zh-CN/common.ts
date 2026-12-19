@@ -119,4 +119,6 @@ export const zhCN: Translation<typeof en> = {
   "error.reload": "刷新页面",
   "error.home": "前往聊天",
   "error.code": "错误代码：{code}",
+  "native.checked": "已勾选",
+  "native.notChecked": "未勾选",
 };

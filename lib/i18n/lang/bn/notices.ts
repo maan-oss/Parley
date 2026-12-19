@@ -109,4 +109,6 @@ export const bn: Translation<typeof en> = {
   "family.endedTeen": "{parent}-এর তত্ত্বাবধান শেষ হয়েছে। এখন থেকে আপনার সেটিংস আপনি নিজেই বদলাতে পারবেন।",
   boardAdded: "{who} বোর্ডে যোগ করেছেন",
   boardAddedYou: "আপনি বোর্ডে যোগ করেছেন",
+  "native.callsChannel": "ইনকামিং কল",
+  "native.callsChannelNote": "Parley বন্ধ থাকাকালীন কল",
 };

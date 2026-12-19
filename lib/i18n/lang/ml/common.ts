@@ -119,4 +119,6 @@ export const ml: Translation<typeof en> = {
   "error.reload": "പേജ് റീലോഡ് ചെയ്യുക",
   "error.home": "ചാറ്റുകളിലേക്ക് പോകുക",
   "error.code": "പിശക് കോഡ്: {code}",
+  "native.checked": "അടയാളപ്പെടുത്തി",
+  "native.notChecked": "അടയാളപ്പെടുത്തിയിട്ടില്ല",
 };

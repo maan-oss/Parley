@@ -619,4 +619,8 @@ export const he: Translation<typeof en> = {
   "native.removed": "הוצאת מהשיחה",
   "mini.elsewhere": "במכשיר אחר",
   "mini.elsewhereLabel": "שיחה עם {name} במכשיר אחר",
+  "native.needMic": "Parley צריך את המיקרופון לשיחה.",
+  "native.moved": "השיחה עברה למכשיר אחר",
+  "native.someone": "מישהו",
+  "native.cantJoin": "לא ניתן היה להצטרף לשיחה.",
 };

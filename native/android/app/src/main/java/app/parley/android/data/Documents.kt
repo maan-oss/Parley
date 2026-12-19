@@ -17,7 +17,7 @@ object Documents {
     suspend fun copy(context: Context, uri: Uri, named: String? = null): Picked? = withContext(Dispatchers.IO) {
         try {
             val r = context.contentResolver
-            var name = "Document"
+            var name = t("thread.preview.document")
             var size = -1L
             r.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
                 if (c.moveToFirst()) {

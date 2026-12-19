@@ -18,4 +18,6 @@ export const sq: Translation<typeof en> = {
   "offerFrom": "Kërkoji {device} të dërgojë mesazhet e tua të mëparshme. Asgjë nuk lëviz derisa ta miratosh atje.",
   "offerAny": "Kërkoji pajisjes tënde tjetër të dërgojë mesazhet e tua të mëparshme. Asgjë nuk lëviz derisa ta miratosh atje.",
   "offerYes": "Sill këtu",
+  "native.onOther_one": "{count} mesazh i mëparshëm është në pajisjet e tua të tjera. Hap Parley në njërën prej tyre dhe trokit Ndaj për ta lexuar këtu.",
+  "native.onOther_other": "{count} mesazhe të mëparshme janë në pajisjet e tua të tjera. Hap Parley në njërën prej tyre dhe trokit Ndaj për t’i lexuar këtu.",
 };

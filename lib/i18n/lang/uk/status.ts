@@ -343,4 +343,7 @@ export const uk: Translation<typeof en> = {
   "place.music": "Музика: {title}",
   "place.question": "Запитання: {prompt}",
   "place.poll": "Опитування: {question}",
+  "native.tooLong": "Статуси можуть тривати щонайбільше хвилину. Виберіть коротший кліп.",
+  "native.tooBig": "Цей кліп завеликий для статусу. Спробуйте коротший.",
+  "native.ownSticker": "Ваші власні стікери зберігаються на цьому телефоні, тож їх не можна додати до статусу.",
 };

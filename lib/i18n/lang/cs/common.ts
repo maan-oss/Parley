@@ -119,4 +119,6 @@ export const cs: Translation<typeof en> = {
   "error.reload": "Načíst stránku znovu",
   "error.home": "Přejít do chatů",
   "error.code": "Kód chyby: {code}",
+  "native.checked": "Zaškrtnuto",
+  "native.notChecked": "Nezaškrtnuto",
 };

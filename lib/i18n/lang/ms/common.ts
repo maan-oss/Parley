@@ -119,4 +119,6 @@ export const ms: Translation<typeof en> = {
   "error.reload": "Muat semula halaman",
   "error.home": "Pergi ke sembang",
   "error.code": "Kod ralat: {code}",
+  "native.checked": "Ditanda",
+  "native.notChecked": "Tidak ditanda",
 };

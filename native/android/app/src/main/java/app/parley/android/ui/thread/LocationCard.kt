@@ -302,8 +302,8 @@ private fun BoxScope.AvatarPin(name: String, hue: Int, photo: String, running: B
 
 private fun placeLabel(place: String): String = when (place) {
     "" -> t("thread.preview.location")
-    "My current location" -> t("thread.location.current")
-    "Live location" -> t("thread.preview.live")
+    t("thread.location.current") -> t("thread.location.current")
+    t("thread.preview.live") -> t("thread.preview.live")
     else -> place
 }
 

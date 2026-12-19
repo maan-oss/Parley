@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,10 +52,10 @@ fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
     val chats by repo.chats.collectAsStateWithLifecycle()
     val chat = chats.firstOrNull { it.id == chatId }
     val partner = if (chat?.kind == "direct") chat.name else null
-    SettingsPage(nav, "Message info") {
+    SettingsPage(nav, t("thread.msg.info")) {
         if (m == null) {
             if (!found.first) return@SettingsPage
-            Txt("This message is no longer here.", P.type.callout, color = P.colors.mutedForeground, modifier = Modifier.padding(24.dp))
+            Txt(t("chats.reminder.gone"), P.type.callout, color = P.colors.mutedForeground, modifier = Modifier.padding(24.dp))
             return@SettingsPage
         }
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), contentAlignment = Alignment.CenterEnd) {
@@ -64,9 +65,9 @@ fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
         val read = m.ticks == "read" || m.readAt > 0
         val delivered = read || m.ticks == "delivered" || m.deliveredAt > 0
         val steps = listOf(
-            Step(if (sending) "Sending" else "Sent", if (sending) Lucide.clock else Glyphs.tick, !sending, if (sending) 0 else m.createdAt, "Sending", null),
-            Step("Delivered", Glyphs.ticks, delivered, if (m.deliveredAt > 0) m.deliveredAt else if (read) m.readAt else 0, "Not delivered yet", partner),
-            Step("Read", Glyphs.ticks, read, m.readAt, "Not read yet", partner, read = true),
+            Step(if (sending) t("thread.info.sending") else t("thread.info.sent"), if (sending) Lucide.clock else Glyphs.tick, !sending, if (sending) 0 else m.createdAt, t("thread.info.sending"), null),
+            Step(t("thread.info.delivered"), Glyphs.ticks, delivered, if (m.deliveredAt > 0) m.deliveredAt else if (read) m.readAt else 0, t("thread.info.notDelivered"), partner),
+            Step(t("thread.info.read"), Glyphs.ticks, read, m.readAt, t("thread.info.notRead"), partner, read = true),
         )
         Group {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
@@ -74,7 +75,7 @@ fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
             }
         }
         if (chat?.kind != "direct") {
-            Txt("In a group, Delivered and Read show once the message has reached and been read by everyone.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
+            Txt(t("thread.native.infoGroupNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
         }
     }
 }
@@ -101,7 +102,7 @@ private fun StepRow(s: Step, next: Step?) {
                     Txt(When.clock(s.at), P.type.subhead, weight = FontWeight.Medium)
                     Txt(When.day(s.at), P.type.footnote, color = c.mutedForeground)
                 }
-            } else if (s.done) Txt("Earlier", P.type.footnote, color = c.mutedForeground)
+            } else if (s.done) Txt(t("thread.native.earlier"), P.type.footnote, color = c.mutedForeground)
         }
     }
 }

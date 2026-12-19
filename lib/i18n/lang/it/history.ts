@@ -18,4 +18,6 @@ export const it: Translation<typeof en> = {
   "offerFrom": "Chiedi a {device} di inviare i tuoi messaggi precedenti. Non si sposta nulla finché non lo approvi lì.",
   "offerAny": "Chiedi all’altro dispositivo di inviare i tuoi messaggi precedenti. Non si sposta nulla finché non lo approvi lì.",
   "offerYes": "Portali qui",
+  "native.onOther_one": "{count} messaggio precedente è sui tuoi altri dispositivi. Apri Parley su uno di essi e tocca Condividi per leggerlo qui.",
+  "native.onOther_other": "{count} messaggi precedenti sono sui tuoi altri dispositivi. Apri Parley su uno di essi e tocca Condividi per leggerli qui.",
 };

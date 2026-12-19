@@ -119,4 +119,6 @@ export const mr: Translation<typeof en> = {
   "error.reload": "पान रीलोड करा",
   "error.home": "चॅटवर जा",
   "error.code": "त्रुटी कोड: {code}",
+  "native.checked": "खूण केली",
+  "native.notChecked": "खूण केलेली नाही",
 };

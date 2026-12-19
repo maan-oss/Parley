@@ -109,4 +109,6 @@ export const zhCN: Translation<typeof en> = {
   "family.endedTeen": "{parent} 的监护已结束。你可以重新自行更改设置。",
   boardAdded: "{who}在看板上添加了内容",
   boardAddedYou: "你在看板上添加了内容",
+  "native.callsChannel": "来电",
+  "native.callsChannelNote": "Parley 关闭时的来电",
 };

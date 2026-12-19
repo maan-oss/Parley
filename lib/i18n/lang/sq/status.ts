@@ -311,4 +311,7 @@ export const sq: Translation<typeof en> = {
   "place.music": "Muzika: {title}",
   "place.question": "Pyetje: {prompt}",
   "place.poll": "Anketë: {question}",
+  "native.tooLong": "Përditësimet mund të zgjasin të shumtën një minutë. Zgjidh një klip më të shkurtër.",
+  "native.tooBig": "Ky klip është shumë i madh për një përditësim. Provo një më të shkurtër.",
+  "native.ownSticker": "Ngjitëset e tua qëndrojnë në këtë telefon, ndaj nuk mund të vendosen në një përditësim.",
 };

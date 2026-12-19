@@ -311,4 +311,7 @@ export const fa: Translation<typeof en> = {
   "place.music": "موسیقی: {title}",
   "place.question": "پرسش: {prompt}",
   "place.poll": "نظرسنجی: {question}",
+  "native.tooLong": "به‌روزرسانی‌ها حداکثر یک دقیقه می‌توانند باشند. کلیپ کوتاه‌تری انتخاب کنید.",
+  "native.tooBig": "این کلیپ برای به‌روزرسانی خیلی بزرگ است. یکی کوتاه‌تر را امتحان کنید.",
+  "native.ownSticker": "استیکرهای خودتان روی این گوشی می‌مانند، پس نمی‌توانند در به‌روزرسانی قرار بگیرند.",
 };

@@ -311,4 +311,7 @@ export const lo: Translation<typeof en> = {
   "place.music": "ເພງ: {title}",
   "place.question": "ຄຳຖາມ: {prompt}",
   "place.poll": "ແບບສຳຫຼວດ: {question}",
+  "native.tooLong": "ອັບເດດຍາວໄດ້ສູງສຸດໜຶ່ງນາທີ. ເລືອກຄລິບທີ່ສັ້ນກວ່າ.",
+  "native.tooBig": "ຄລິບນີ້ໃຫຍ່ເກີນໄປສຳລັບອັບເດດ. ລອງອັນທີ່ສັ້ນກວ່າ.",
+  "native.ownSticker": "ສະຕິກເກີຂອງທ່ານເອງຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ, ສະນັ້ນໃສ່ໃນອັບເດດບໍ່ໄດ້.",
 };

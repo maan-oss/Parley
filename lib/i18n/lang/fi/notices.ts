@@ -109,4 +109,6 @@ export const fi: Translation<typeof en> = {
   "family.endedTeen": "{parent} ei enää valvo tiliänne. Voitte taas itse muuttaa asetuksianne.",
   boardAdded: "{who} lisäsi jotain tauluun",
   boardAddedYou: "Lisäsit jotain tauluun",
+  "native.callsChannel": "Saapuvat puhelut",
+  "native.callsChannelNote": "Puhelut, kun Parley on suljettu",
 };

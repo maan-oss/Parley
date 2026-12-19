@@ -331,4 +331,7 @@ export const lt: Translation<typeof en> = {
   "place.music": "Muzika: {title}",
   "place.question": "Klausimas: {prompt}",
   "place.poll": "Apklausa: {question}",
+  "native.tooLong": "Naujienos gali trukti ne ilgiau nei minutę. Pasirinkite trumpesnį klipą.",
+  "native.tooBig": "Šis klipas per didelis naujienai. Bandykite trumpesnį.",
+  "native.ownSticker": "Jūsų lipdukai lieka šiame telefone, todėl jų negalima įdėti į naujieną.",
 };

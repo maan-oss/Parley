@@ -119,4 +119,6 @@ export const te: Translation<typeof en> = {
   "error.reload": "పేజీని రీలోడ్ చేయండి",
   "error.home": "చాట్‌లకు వెళ్ళండి",
   "error.code": "ఎర్రర్ కోడ్: {code}",
+  "native.checked": "టిక్ చేయబడింది",
+  "native.notChecked": "టిక్ చేయలేదు",
 };

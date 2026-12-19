@@ -614,4 +614,8 @@ export const hu: Translation<typeof en> = {
   "native.removed": "Eltávolítottak a hívásból",
   "mini.elsewhere": "Másik eszközön",
   "mini.elsewhereLabel": "Hívás vele: {name}, másik eszközön",
+  "native.needMic": "A Parley-nek mikrofonra van szüksége a híváshoz.",
+  "native.moved": "A hívás átkerült egy másik eszközre",
+  "native.someone": "Valaki",
+  "native.cantJoin": "Nem sikerült csatlakozni a híváshoz.",
 };

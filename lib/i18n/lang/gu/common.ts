@@ -119,4 +119,6 @@ export const gu: Translation<typeof en> = {
   "error.reload": "પેજ રીલોડ કરો",
   "error.home": "ચૅટ પર જાઓ",
   "error.code": "ભૂલ કોડ: {code}",
+  "native.checked": "ટિક કરેલું",
+  "native.notChecked": "ટિક નથી",
 };

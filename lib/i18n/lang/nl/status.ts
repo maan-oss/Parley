@@ -311,4 +311,7 @@ export const nl: Translation<typeof en> = {
   "place.music": "Muziek: {title}",
   "place.question": "Vraag: {prompt}",
   "place.poll": "Peiling: {question}",
+  "native.tooLong": "Updates mogen maximaal een minuut lang zijn. Kies een kortere clip.",
+  "native.tooBig": "Deze clip is te groot voor een update. Probeer een kortere.",
+  "native.ownSticker": "Je eigen stickers blijven op deze telefoon, dus ze kunnen niet in een update.",
 };

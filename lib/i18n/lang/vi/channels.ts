@@ -170,4 +170,7 @@ export const vi: Translation<typeof en> = {
   "insights.spanViews_other": "{count} lượt xem",
   "insights.top": "Bài đăng được xem nhiều nhất, 30 ngày qua",
   "insights.noPosts": "Chưa có bài nào được đăng trong 30 ngày qua.",
+  "native.createSub": "Đăng cho mọi người đang theo dõi",
+  "native.createNote": "Bất kỳ ai trên Parley cũng có thể tìm và theo dõi. Người theo dõi thấy bài đăng của bạn, không thấy số điện thoại hay hồ sơ của bạn.",
+  "native.making": "Đang tạo…",
 };

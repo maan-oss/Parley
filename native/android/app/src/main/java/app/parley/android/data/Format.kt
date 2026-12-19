@@ -25,7 +25,7 @@ object Fmt {
     private lateinit var whole: NumberFormat
     private lateinit var tenths: NumberFormat
     private lateinit var locale: ULocale
-    private var today = "Today"
+    private var today = t("calls.schedule.today")
     private var yesterday = "Yesterday"
 
     private fun ready() {

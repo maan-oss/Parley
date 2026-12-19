@@ -311,4 +311,7 @@ export const zu: Translation<typeof en> = {
   "place.music": "Umculo: {title}",
   "place.question": "Umbuzo: {prompt}",
   "place.poll": "Inhlolovo: {question}",
+  "native.tooLong": "Izibuyekezo zingaba yiminithi elilodwa kuphela. Khetha isiqeshana esifushane.",
+  "native.tooBig": "Lesi siqeshana sikhulu kakhulu kusibuyekezo. Zama esifushane.",
+  "native.ownSticker": "Izitikha zakho zihlala kule foni, ngakho azikwazi ukufakwa esibuyekezweni.",
 };

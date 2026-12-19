@@ -65,4 +65,6 @@ export const rw: Translation<typeof en> = {
   "session.signedOut": "Iyi browser ikuvana muri konti buri masaha atandatu. Kugira ngo wongere kwinjira, uyihuze ukoresheje porogaramu ya Parley iri kuri telefoni yawe.",
   "invited": "Watumiwe. Fungura konti, cyangwa winjire niba uyifite, uhite ujyayo.",
   "invitedShort": "Watumiwe.",
+  "native.linkFromApp": "Iyi konti yinjira iturutse kuri telefoni yayo.",
+  "native.copyCode": "Koporora kode",
 };

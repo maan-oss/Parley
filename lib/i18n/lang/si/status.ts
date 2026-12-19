@@ -311,4 +311,7 @@ export const si: Translation<typeof en> = {
   "place.music": "සංගීතය: {title}",
   "place.question": "ප්‍රශ්නය: {prompt}",
   "place.poll": "ඡන්ද විමසීම: {question}",
+  "native.tooLong": "යාවත්කාලීන කිරීම් උපරිම විනාඩියක් දිග විය හැක. කෙටි ක්ලිප් එකක් තෝරන්න.",
+  "native.tooBig": "මෙම ක්ලිප් එක යාවත්කාලීනයකට ඉතා විශාලයි. කෙටි එකක් උත්සාහ කරන්න.",
+  "native.ownSticker": "ඔබේම ස්ටිකර් මෙම දුරකථනයේ පමණක් රැඳෙන නිසා ඒවා යාවත්කාලීනයකට දැමිය නොහැක.",
 };

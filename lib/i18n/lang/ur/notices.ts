@@ -109,4 +109,6 @@ export const ur: Translation<typeof en> = {
   "family.endedTeen": "{parent} کی نگرانی ختم ہو گئی۔ آپ کی ترتیبات اب دوبارہ آپ کے اختیار میں ہیں۔",
   boardAdded: "{who} نے بورڈ میں کچھ شامل کیا",
   boardAddedYou: "آپ نے بورڈ میں کچھ شامل کیا",
+  "native.callsChannel": "آنے والی کالز",
+  "native.callsChannelNote": "Parley بند ہونے پر کالز",
 };

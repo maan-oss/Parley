@@ -119,4 +119,6 @@ export const ro: Translation<typeof en> = {
   "error.reload": "Reîncărcați pagina",
   "error.home": "Mergeți la conversații",
   "error.code": "Cod de eroare: {code}",
+  "native.checked": "Bifat",
+  "native.notChecked": "Nebifat",
 };

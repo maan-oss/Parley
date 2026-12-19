@@ -117,4 +117,6 @@ export const hr: Translation<typeof en> = {
   "family.endedTeen": "Nadzor osobe {parent} je završio. Svoje postavke opet možete mijenjati sami.",
   boardAdded: "{who} je nešto dodao/la na ploču",
   boardAddedYou: "Dodali ste nešto na ploču",
+  "native.callsChannel": "Dolazni pozivi",
+  "native.callsChannelNote": "Pozivi dok je Parley zatvoren",
 };

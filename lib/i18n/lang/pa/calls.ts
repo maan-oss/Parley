@@ -614,4 +614,8 @@ export const pa: Translation<typeof en> = {
   "native.removed": "ਤੁਹਾਨੂੰ ਕਾਲ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ",
   "mini.elsewhere": "ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ",
   "mini.elsewhereLabel": "ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ {name} ਨਾਲ ਕਾਲ",
+  "native.needMic": "ਕਾਲ ਲਈ Parley ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਲੋੜ ਹੈ।",
+  "native.moved": "ਕਾਲ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਚਲੀ ਗਈ",
+  "native.someone": "ਕੋਈ",
+  "native.cantJoin": "ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕੇ।",
 };

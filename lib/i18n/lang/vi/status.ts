@@ -311,4 +311,7 @@ export const vi: Translation<typeof en> = {
   "place.music": "Nhạc: {title}",
   "place.question": "Câu hỏi: {prompt}",
   "place.poll": "Bình chọn: {question}",
+  "native.tooLong": "Trạng thái dài tối đa một phút. Hãy chọn đoạn ngắn hơn.",
+  "native.tooBig": "Đoạn này quá lớn cho trạng thái. Hãy thử đoạn ngắn hơn.",
+  "native.ownSticker": "Nhãn dán của riêng bạn chỉ ở trên điện thoại này, nên không thể đưa vào trạng thái.",
 };

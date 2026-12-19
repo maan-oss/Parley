@@ -18,4 +18,6 @@ export const sw: Translation<typeof en> = {
   "offerFrom": "Omba {device} itume ujumbe wako wa awali. Hakuna kitakachohamishwa hadi uidhinishe huko.",
   "offerAny": "Omba kifaa chako kingine kitume ujumbe wako wa awali. Hakuna kitakachohamishwa hadi uidhinishe huko.",
   "offerYes": "Zilete hapa",
+  "native.onOther_one": "Ujumbe {count} wa awali uko kwenye vifaa vyako vingine. Fungua Parley kwenye kimoja wapo na uguse Shiriki ili kuusoma hapa.",
+  "native.onOther_other": "Jumbe {count} za awali ziko kwenye vifaa vyako vingine. Fungua Parley kwenye kimoja wapo na uguse Shiriki ili kuzisoma hapa.",
 };

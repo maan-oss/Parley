@@ -123,4 +123,6 @@ export const it: Translation<typeof en> = {
   "family.endedTeen": "La supervisione da parte di {parent} è terminata. Le Sue impostazioni sono di nuovo nelle Sue mani.",
   boardAdded: "{who} ha aggiunto qualcosa alla bacheca",
   boardAddedYou: "Hai aggiunto qualcosa alla bacheca",
+  "native.callsChannel": "Chiamate in arrivo",
+  "native.callsChannelNote": "Chiamate con Parley chiuso",
 };

@@ -65,4 +65,6 @@ export const af: Translation<typeof en> = {
   "session.signedOut": "Hierdie blaaier meld elke ses uur af. Om weer aan te meld, koppel dit vanaf die Parley-app op u foon.",
   "invited": "Jy is genooi. Maak ’n rekening, of meld aan as jy een het, en jy gaan reguit soontoe.",
   "invitedShort": "Jy is genooi.",
+  "native.linkFromApp": "Hierdie rekening meld aan vanaf sy eie foon.",
+  "native.copyCode": "Kopieer kode",
 };

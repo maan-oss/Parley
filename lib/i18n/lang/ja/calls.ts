@@ -614,4 +614,8 @@ export const ja: Translation<typeof en> = {
   "native.removed": "通話から外されました",
   "mini.elsewhere": "別のデバイスで通話中",
   "mini.elsewhereLabel": "別のデバイスで {name} と通話中",
+  "native.needMic": "通話には Parley のマイクへのアクセスが必要です。",
+  "native.moved": "通話は別のデバイスに移りました",
+  "native.someone": "誰か",
+  "native.cantJoin": "通話に参加できませんでした。",
 };

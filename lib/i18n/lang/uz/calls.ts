@@ -614,4 +614,8 @@ export const uz: Translation<typeof en> = {
   "native.removed": "Siz qo‘ng‘iroqdan chiqarildingiz",
   "mini.elsewhere": "Boshqa qurilmada",
   "mini.elsewhereLabel": "{name} bilan qo‘ng‘iroq boshqa qurilmada",
+  "native.needMic": "Qo‘ng‘iroq uchun Parley’ga mikrofon kerak.",
+  "native.moved": "Qo‘ng‘iroq boshqa qurilmaga o‘tdi",
+  "native.someone": "Kimdir",
+  "native.cantJoin": "Qo‘ng‘iroqqa qo‘shilib bo‘lmadi.",
 };

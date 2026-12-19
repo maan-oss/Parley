@@ -113,7 +113,7 @@ class MainActivity : ComponentActivity() {
                 // The bars stay transparent: the app draws behind them, and their icons follow the theme.
                 val bar = if (dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, Light.foreground.toArgb())
                 enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = if (dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, Dark.background.toArgb()))
-                window.isNavigationBarContrastEnforced = false
+                if (android.os.Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
             }
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density, base.fontScale * scale)) {
                 // Haptics (Appearance): off means no taps you can feel anywhere, so the whole app gets a quiet one.

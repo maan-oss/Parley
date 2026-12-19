@@ -614,4 +614,8 @@ export const az: Translation<typeof en> = {
   "native.removed": "Siz zəngdən çıxarıldınız",
   "mini.elsewhere": "Başqa cihazda",
   "mini.elsewhereLabel": "{name} ilə zəng başqa cihazda",
+  "native.needMic": "Parley-in zəng üçün mikrofona ehtiyacı var.",
+  "native.moved": "Zəng başqa cihaza keçdi",
+  "native.someone": "Kimsə",
+  "native.cantJoin": "Zəngə qoşulmaq olmadı.",
 };

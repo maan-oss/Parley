@@ -614,4 +614,8 @@ export const ps: Translation<typeof en> = {
   "native.removed": "تاسو له زنګ څخه وایستل شوئ",
   "mini.elsewhere": "په بله وسیله",
   "mini.elsewhereLabel": "له {name} سره زنګ په بله وسیله",
+  "native.needMic": "Parley د زنګ لپاره مایکروفون ته اړتیا لري.",
+  "native.moved": "زنګ بل وسیلې ته ولېږدول شو",
+  "native.someone": "څوک",
+  "native.cantJoin": "زنګ سره یوځای نه شو.",
 };

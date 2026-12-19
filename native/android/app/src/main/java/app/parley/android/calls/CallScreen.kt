@@ -27,7 +27,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -115,7 +114,6 @@ fun CallBarHost() {
 private fun CallScreen(v: Calls.View) {
     val remote by Calls.remoteVideo.collectAsStateWithLifecycle()
     val local by Calls.localVideo.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
     val showRemote = remote != null && v.remoteVideo && v.phase == Calls.Phase.Live
     val ended = v.phase == Calls.Phase.Ended
     val incoming = v.phase == Calls.Phase.Incoming
@@ -129,10 +127,13 @@ private fun CallScreen(v: Calls.View) {
     LaunchedEffect(ended) { if (ended && endedAt == 0L) endedAt = System.currentTimeMillis() }
     BackHandler(enabled = going) { CallUi.minimised = true }
     val now = rememberNow(v.phase == Calls.Phase.Live)
+    // On the app's own scope, not this screen's: declining or folding the call takes this screen away at once, and the chat
+    // must still open after it.
     val message: () -> Unit = {
-        scope.launch {
-            val chat = ParleyApp.instance.repo.openDirect(v.otherId) ?: return@launch
-            ParleyApp.instance.repo.openRequest.value = chat
+        val repo = ParleyApp.instance.repo
+        repo.scope.launch {
+            val chat = repo.openDirect(v.otherId) ?: return@launch
+            repo.openRequest.value = chat
         }
     }
 

@@ -119,4 +119,6 @@ export const hu: Translation<typeof en> = {
   "error.reload": "Oldal újratöltése",
   "error.home": "Ugrás a csevegésekhez",
   "error.code": "Hibakód: {code}",
+  "native.checked": "Bejelölve",
+  "native.notChecked": "Nincs bejelölve",
 };

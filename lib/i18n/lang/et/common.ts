@@ -119,4 +119,6 @@ export const et: Translation<typeof en> = {
   "error.reload": "Laadi lehekülg uuesti",
   "error.home": "Mine vestlustesse",
   "error.code": "Veakood: {code}",
+  "native.checked": "Märgitud",
+  "native.notChecked": "Märkimata",
 };

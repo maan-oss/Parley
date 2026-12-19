@@ -125,4 +125,6 @@ export const pl: Translation<typeof en> = {
   "family.endedTeen": "Nadzór ze strony {parent} się zakończył. Możesz znów samodzielnie zmieniać swoje ustawienia.",
   boardAdded: "{who} dodał(a) coś do tablicy",
   boardAddedYou: "Dodałeś(-aś) coś do tablicy",
+  "native.callsChannel": "Połączenia przychodzące",
+  "native.callsChannelNote": "Połączenia, gdy Parley jest zamknięty",
 };

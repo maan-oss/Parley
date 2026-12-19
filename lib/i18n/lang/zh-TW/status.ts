@@ -311,4 +311,7 @@ export const zhTW: Translation<typeof en> = {
   "place.music": "音樂：{title}",
   "place.question": "問題：{prompt}",
   "place.poll": "投票：{question}",
+  "native.tooLong": "動態最長一分鐘。請選擇較短的片段。",
+  "native.tooBig": "此片段對動態來說太大了。請換一個較短的。",
+  "native.ownSticker": "你自己的貼圖只儲存在這支手機上，因此無法用在動態中。",
 };

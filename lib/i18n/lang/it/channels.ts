@@ -175,4 +175,7 @@ export const it: Translation<typeof en> = {
   "insights.spanViews_many": "{count} visualizzazioni",
   "insights.top": "Post più visti, ultimi 30 giorni",
   "insights.noPosts": "Negli ultimi 30 giorni non è stato pubblicato nulla.",
+  "native.createSub": "Pubblica per tutti quelli che lo seguono",
+  "native.createNote": "Chiunque su Parley può trovarlo e seguirlo. I follower vedono i tuoi post, non il tuo numero né il tuo profilo.",
+  "native.making": "Creazione…",
 };

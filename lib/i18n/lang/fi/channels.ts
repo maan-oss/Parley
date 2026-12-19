@@ -170,4 +170,7 @@ export const fi: Translation<typeof en> = {
   "insights.spanViews_other": "{count} katselukertaa",
   "insights.top": "Katsotuimmat julkaisut, viimeiset 30 päivää",
   "insights.noPosts": "Viimeisten 30 päivän aikana ei ole julkaistu mitään.",
+  "native.createSub": "Julkaise kaikille, jotka seuraavat sitä",
+  "native.createNote": "Kuka tahansa Parleyssa voi löytää sen ja seurata sitä. Seuraajat näkevät julkaisusi, eivät numeroasi tai profiiliasi.",
+  "native.making": "Luodaan…",
 };

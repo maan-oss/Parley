@@ -18,4 +18,6 @@ export const hr: Translation<typeof en> = {
   "offerFrom": "Zamolite {device} da pošalje vaše ranije poruke. Ništa se ne prenosi dok to ondje ne odobrite.",
   "offerAny": "Zamolite svoj drugi uređaj da pošalje vaše ranije poruke. Ništa se ne prenosi dok to ondje ne odobrite.",
   "offerYes": "Prenesi ovamo",
+  "native.onOther_one": "{count} ranija poruka nalazi se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podijeli da biste je pročitali ovdje.",
+  "native.onOther_other": "{count} ranijih poruka nalazi se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podijeli da biste ih pročitali ovdje.",
 };

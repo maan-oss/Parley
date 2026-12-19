@@ -109,4 +109,6 @@ export const de: Translation<typeof en> = {
   "family.endedTeen": "Die Beaufsichtigung durch {parent} ist beendet. Sie können Ihre Einstellungen wieder selbst ändern.",
   boardAdded: "{who} hat etwas an die Pinnwand geheftet",
   boardAddedYou: "Du hast etwas an die Pinnwand geheftet",
+  "native.callsChannel": "Eingehende Anrufe",
+  "native.callsChannelNote": "Anrufe, während Parley geschlossen ist",
 };

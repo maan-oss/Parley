@@ -109,4 +109,6 @@ export const ml: Translation<typeof en> = {
   "family.endedTeen": "{parent} ന്റെ മേൽനോട്ടം അവസാനിച്ചു. നിങ്ങളുടെ സെറ്റിംഗ്സ് വീണ്ടും നിങ്ങൾക്ക് തന്നെ മാറ്റാം.",
   boardAdded: "{who} ബോർഡിൽ ചേർത്തു",
   boardAddedYou: "നിങ്ങൾ ബോർഡിൽ ചേർത്തു",
+  "native.callsChannel": "ഇൻകമിംഗ് കോളുകൾ",
+  "native.callsChannelNote": "Parley അടച്ചിരിക്കുമ്പോഴുള്ള കോളുകൾ",
 };

@@ -352,4 +352,7 @@ export const ar: Translation<typeof en> = {
   "place.music": "موسيقى: {title}",
   "place.question": "سؤال: {prompt}",
   "place.poll": "استطلاع: {question}",
+  "native.tooLong": "يمكن أن تكون التحديثات دقيقة واحدة على الأكثر. اختر مقطعًا أقصر.",
+  "native.tooBig": "هذا المقطع كبير جدًا على التحديث. جرّب مقطعًا أقصر.",
+  "native.ownSticker": "تبقى ملصقاتك الخاصة على هذا الهاتف، لذا لا يمكن وضعها في تحديث.",
 };

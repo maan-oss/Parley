@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -64,7 +65,7 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
     val change = { kind: String, userId: String, value: Boolean, done: String ->
         scope.launch {
             val ok = try { repo.engine.groupChange(chatId, kind, userId, value); true } catch (e: Exception) { false }
-            if (!ok) Toasts.show("That couldn't be changed. Check your connection.") else if (done.isNotEmpty()) Toasts.show(done)
+            if (!ok) Toasts.show(t("info.native.changeFailed")) else if (done.isNotEmpty()) Toasts.show(done)
             if (ok && kind == "exit") nav.reset(Route.Main)
         }
         Unit
@@ -74,22 +75,22 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
             Avatar(info?.name ?: chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 112.dp)
             Spacer(Modifier.height(12.dp))
             Txt(info?.name ?: "", P.type.title, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 24.dp))
-            Txt("Group, ${info?.members?.size ?: 0} members", P.type.subhead, color = P.colors.mutedForeground)
+            Txt(t("info.subtitle.group", "count" to (info?.members?.size ?: 0)), P.type.subhead, color = P.colors.mutedForeground)
             if (!info?.description.isNullOrEmpty()) Txt(info!!.description, P.type.body, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp, vertical = 10.dp))
         }
         val shared by androidx.compose.runtime.produceState(0, chatId, chat?.lastAt) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sharedCount(chatId) } }
         Group {
-            SettingRow(Lucide.image, "Media, links and docs", if (shared > 0) shared.toString() else "None yet") { nav.push(Route.SharedMedia(chatId)) }
-            SettingRow(Lucide.search, "Search in this group") { nav.toThread(chatId, find = true) }
-            SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chatId)) }
-            SettingRow(Lucide.clock, "Disappearing messages", app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off")) { nav.push(Route.Timer(chatId)) }
-            SettingRow(Lucide.lockKeyhole, if (chat?.locked == true) "Unlock chat" else "Lock chat", if (chat?.locked == true) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chatId, chat?.locked != true)) }
+            SettingRow(Lucide.image, t("info.media.title"), if (shared > 0) shared.toString() else t("status.audience.noOne")) { nav.push(Route.SharedMedia(chatId)) }
+            SettingRow(Lucide.search, t("thread.search.inChat")) { nav.toThread(chatId, find = true) }
+            SettingRow(Lucide.star, t("chats.starred")) { nav.push(Route.Starred(chatId)) }
+            SettingRow(Lucide.clock, t("thread.disappearing.title"), app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off")) { nav.push(Route.Timer(chatId)) }
+            SettingRow(Lucide.lockKeyhole, if (chat?.locked == true) t("info.lock.unlockAction") else t("info.lock.lockAction"), if (chat?.locked == true) null else t("info.native.lockHint"), last = true) { nav.push(Route.LockChat(chatId, chat?.locked != true)) }
         }
         if (info?.iAmAdmin == true && chat?.exited != true) Group {
-            SettingRow(Lucide.pencil, "Name and description") { nav.push(Route.EditGroup(chatId)) }
-            SettingRow(Lucide.userPlus, "Add people", last = true) { nav.push(Route.AddMembers(chatId)) }
+            SettingRow(Lucide.pencil, t("groups.admin.editInfo")) { nav.push(Route.EditGroup(chatId)) }
+            SettingRow(Lucide.userPlus, t("info.action.addPeople"), last = true) { nav.push(Route.AddMembers(chatId)) }
         }
-        GroupTitle("${info?.members?.size ?: 0} members")
+        GroupTitle(t("groups.join.members", "count" to (info?.members?.size ?: 0)))
         Group {
             info?.members?.forEachIndexed { k, m ->
                 Column {
@@ -100,9 +101,9 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
                                 ActionSheet(
                                     m.person.name,
                                     listOfNotNull(
-                                        SheetAction("View profile", Lucide.user) { nav.push(Route.Person(m.person.id)) },
-                                        if (info.iAmAdmin && !m.maker) SheetAction(if (m.admin) "Dismiss as admin" else "Make admin", Lucide.shieldCheck) { change("admin", m.person.id, !m.admin, "") } else null,
-                                        if (info.iAmAdmin && !m.maker) SheetAction("Remove from group", Lucide.userMinus, danger = true) { change("removeMember", m.person.id, false, "Removed") } else null,
+                                        SheetAction(t("info.native.viewProfile"), Lucide.user) { nav.push(Route.Person(m.person.id)) },
+                                        if (info.iAmAdmin && !m.maker) SheetAction(if (m.admin) t("info.member.dismiss") else t("info.member.promoteAction"), Lucide.shieldCheck) { change("admin", m.person.id, !m.admin, "") } else null,
+                                        if (info.iAmAdmin && !m.maker) SheetAction(t("info.native.removeMember"), Lucide.userMinus, danger = true) { change("removeMember", m.person.id, false, t("info.native.removed")) } else null,
                                     ),
                                 ) { Overlays.close() }
                             }
@@ -112,20 +113,20 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
                         Avatar(m.person.name, m.person.hue, m.person.photo, 42.dp)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Txt(if (m.person.isMe) "You" else m.person.name, P.type.bodyMedium, maxLines = 1)
+                            Txt(if (m.person.isMe) t("common.you") else m.person.name, P.type.bodyMedium, maxLines = 1)
                             if (m.person.about.isNotEmpty()) Txt(m.person.about, P.type.footnote, color = P.colors.mutedForeground, maxLines = 1)
                         }
-                        if (m.admin) Box(Modifier.clip(RoundedCornerShape(8.dp)).background(P.colors.muted).padding(horizontal = 8.dp, vertical = 3.dp)) { Txt("Admin", P.type.caption, color = P.colors.mutedForeground) }
+                        if (m.admin) Box(Modifier.clip(RoundedCornerShape(8.dp)).background(P.colors.muted).padding(horizontal = 8.dp, vertical = 3.dp)) { Txt(t("info.admin"), P.type.caption, color = P.colors.mutedForeground) }
                     }
                     if (k < info.members.lastIndex) Divider(start = 70.dp)
                 }
             }
         }
         Group {
-            SettingRow(Lucide.eraser, "Clear chat", danger = true) { askClear(chatId) }
-            if (chat?.exited != true) SettingRow(Lucide.logOut, "Exit group", danger = true) { askExit(chatId) }
-            SettingRow(Lucide.flag, "Report group", danger = true) { nav.push(Route.Report(chatId)) }
-            if (chat != null) SettingRow(Lucide.trash, if (chat.exited) "Delete group" else "Leave and delete", danger = true, last = true) { askDelete(chat, nav) }
+            SettingRow(Lucide.eraser, t("info.clear.action"), danger = true) { askClear(chatId) }
+            if (chat?.exited != true) SettingRow(Lucide.logOut, t("info.exit.action"), danger = true) { askExit(chatId) }
+            SettingRow(Lucide.flag, t("info.report.group"), danger = true) { nav.push(Route.Report(chatId)) }
+            if (chat != null) SettingRow(Lucide.trash, if (chat.exited) t("info.native.deleteGroup") else t("info.delete.groupAction"), danger = true, last = true) { askDelete(chat, nav) }
         }
     }
 }
@@ -138,18 +139,18 @@ fun EditGroupScreen(nav: Navigator, chatId: String) {
     var name by remember { mutableStateOf(info?.name ?: "") }
     var about by remember { mutableStateOf(info?.description ?: "") }
     var busy by remember { mutableStateOf(false) }
-    SettingsPage(nav, "Edit group") {
-        SectionLabel("Name")
-        Field(name, { if (it.length <= 100) name = it }, "Group name", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
-        SectionLabel("Description")
-        Field(about, { if (it.length <= 500) about = it }, "What it's for", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
-        PrimaryButton("Save", Modifier.fillMaxWidth().padding(16.dp), enabled = name.isNotBlank() && !busy, busy = busy) {
+    SettingsPage(nav, t("groups.admin.editInfo")) {
+        SectionLabel(t("settings.account.name"))
+        Field(name, { if (it.length <= 100) name = it }, t("info.groupName"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
+        SectionLabel(t("info.descriptionLabel"))
+        Field(about, { if (it.length <= 500) about = it }, t("groups.community.about"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
+        PrimaryButton(t("common.save"), Modifier.fillMaxWidth().padding(16.dp), enabled = name.isNotBlank() && !busy, busy = busy) {
             if (name.trim() != info?.name && app.parley.android.data.ReservedNames.reserved(name)) { Toasts.show(app.parley.android.data.t("errors.auth.nameReserved")); return@PrimaryButton }
             busy = true
             scope.launch {
                 val ok = try { repo.engine.editGroup(chatId, name, about); true } catch (e: Exception) { false }
                 busy = false
-                if (ok) nav.pop() else Toasts.show("The group couldn't be changed.")
+                if (ok) nav.pop() else Toasts.show(t("info.native.changeFailed"))
             }
         }
     }
@@ -174,11 +175,11 @@ fun AddMembersScreen(nav: Navigator, chatId: String) {
     }
     val known = remember(chats) { chats.filter { it.kind == "direct" && it.otherId != null }.map { Triple(it.otherId!!, it.name, it.hue to it.photo) } }
     val list = (if (query.trim().length >= 2) found else known).filter { it.first !in inGroup }
-    SettingsPage(nav, "Add people") {
-        SearchField(query, { query = it }, "Name or username", Modifier.padding(horizontal = 16.dp))
+    SettingsPage(nav, t("info.action.addPeople")) {
+        SearchField(query, { query = it }, t("chats.new.search"), Modifier.padding(horizontal = 16.dp))
         Spacer(Modifier.height(6.dp))
         Group {
-            if (list.isEmpty()) Txt("No one to add here yet.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(18.dp))
+            if (list.isEmpty()) Txt(t("info.native.noOneToAdd"), P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(18.dp))
             list.forEachIndexed { k, (id, name, look) ->
                 Column {
                     Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { if (id in picked) picked.remove(id) else picked.add(id) }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -193,14 +194,14 @@ fun AddMembersScreen(nav: Navigator, chatId: String) {
                 }
             }
         }
-        if (picked.isNotEmpty()) PrimaryButton(if (picked.size == 1) "Add 1 person" else "Add ${picked.size} people", Modifier.fillMaxWidth().padding(16.dp), enabled = !busy, busy = busy) {
+        if (picked.isNotEmpty()) PrimaryButton(t("info.native.addCount", "count" to picked.size), Modifier.fillMaxWidth().padding(16.dp), enabled = !busy, busy = busy) {
             busy = true
             scope.launch {
                 val added = try { repo.engine.addMembers(chatId, picked.toList()) } catch (e: Exception) { null }
                 busy = false
                 when {
-                    added == null -> Toasts.show("They couldn't be added. Check your connection.")
-                    added.size < picked.size -> { Toasts.show("Some people's settings don't let them be added to groups."); nav.pop() }
+                    added == null -> Toasts.show(t("info.native.changeFailed"))
+                    added.size < picked.size -> { Toasts.show(t("info.native.someRefused")); nav.pop() }
                     else -> nav.pop()
                 }
             }

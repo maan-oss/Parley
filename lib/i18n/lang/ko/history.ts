@@ -18,4 +18,6 @@ export const ko: Translation<typeof en> = {
   "offerFrom": "{device}에 이전 메시지를 보내 달라고 요청하세요. 그곳에서 승인하기 전에는 아무것도 옮겨지지 않습니다.",
   "offerAny": "다른 기기에 이전 메시지를 보내 달라고 요청하세요. 그곳에서 승인하기 전에는 아무것도 옮겨지지 않습니다.",
   "offerYes": "여기로 가져오기",
+  "native.onOther_one": "이전 메시지 {count}개가 다른 기기에 있습니다. 그중 한 기기에서 Parley를 열고 공유를 탭하면 여기에서 읽을 수 있습니다.",
+  "native.onOther_other": "이전 메시지 {count}개가 다른 기기에 있습니다. 그중 한 기기에서 Parley를 열고 공유를 탭하면 여기에서 읽을 수 있습니다.",
 };

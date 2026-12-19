@@ -109,4 +109,6 @@ export const bg: Translation<typeof en> = {
   "family.endedTeen": "Контролът от {parent} приключи. Можете отново сами да променяте настройките си.",
   boardAdded: "{who} добави в таблото",
   boardAddedYou: "Добавихте в таблото",
+  "native.callsChannel": "Входящи обаждания",
+  "native.callsChannelNote": "Обаждания, докато Parley е затворен",
 };

@@ -170,4 +170,7 @@ export const ps: Translation<typeof en> = {
   "insights.spanViews_other": "{count} لیدنې",
   "insights.top": "ډېر لیدل شوي پوسټونه، تېرې ۳۰ ورځې",
   "insights.noPosts": "په تېرو ۳۰ ورځو کې هیڅ پوسټ نه دی شوی.",
+  "native.createSub": "د هغو ټولو لپاره پوسټ کړئ چې یې تعقیبوي",
+  "native.createNote": "په Parley کې هر څوک یې موندلی او تعقیبولی شي. تعقیبوونکي ستاسو پوسټونه ویني، نه ستاسو شمېره یا پروفایل.",
+  "native.making": "جوړېږي…",
 };

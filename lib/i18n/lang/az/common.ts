@@ -119,4 +119,6 @@ export const az: Translation<typeof en> = {
   "error.reload": "Səhifəni yenidən yükləyin",
   "error.home": "Söhbətlərə keçin",
   "error.code": "Xəta kodu: {code}",
+  "native.checked": "Seçilib",
+  "native.notChecked": "Seçilməyib",
 };

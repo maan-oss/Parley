@@ -119,4 +119,6 @@ export const he: Translation<typeof en> = {
   "error.reload": "טען מחדש את הדף",
   "error.home": "מעבר לצ'אטים",
   "error.code": "קוד שגיאה: {code}",
+  "native.checked": "מסומן",
+  "native.notChecked": "לא מסומן",
 };

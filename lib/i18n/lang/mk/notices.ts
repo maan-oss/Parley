@@ -109,4 +109,6 @@ export const mk: Translation<typeof en> = {
   "family.endedTeen": "Контролата од {parent} заврши. Повторно сами ги менувате вашите поставки.",
   boardAdded: "{who} додаде нешто на таблата",
   boardAddedYou: "Додадовте нешто на таблата",
+  "native.callsChannel": "Дојдовни повици",
+  "native.callsChannelNote": "Повици додека Parley е затворен",
 };

@@ -1,5 +1,6 @@
 package app.parley.android.calls
 
+import app.parley.android.data.t
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -26,7 +27,7 @@ class CallService : Service() {
         val view = Calls.view.value
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(view?.name?.ifBlank { null } ?: "Parley")
+            .setContentTitle(view?.name?.ifBlank { null } ?: t("settings.plus.iconDefault"))
             .setContentText(app.parley.android.data.t(if (view?.video == true) "calls.native.ongoingVideo" else "calls.native.ongoingVoice"))
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_CALL)

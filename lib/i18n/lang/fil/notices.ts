@@ -109,4 +109,6 @@ export const fil: Translation<typeof en> = {
   "family.endedTeen": "Tapos na ang supervision ni {parent}. Ikaw na ulit ang makakapagbago ng mga setting mo.",
   boardAdded: "May idinagdag si {who} sa board",
   boardAddedYou: "May idinagdag ka sa board",
+  "native.callsChannel": "Mga papasok na tawag",
+  "native.callsChannelNote": "Mga tawag habang nakasara ang Parley",
 };

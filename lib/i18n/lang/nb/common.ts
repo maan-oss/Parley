@@ -119,4 +119,6 @@ export const nb: Translation<typeof en> = {
   "error.reload": "Last siden på nytt",
   "error.home": "Gå til chatter",
   "error.code": "Feilkode: {code}",
+  "native.checked": "Avkrysset",
+  "native.notChecked": "Ikke avkrysset",
 };

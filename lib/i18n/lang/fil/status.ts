@@ -311,4 +311,7 @@ export const fil: Translation<typeof en> = {
   "place.music": "Musika: {title}",
   "place.question": "Tanong: {prompt}",
   "place.poll": "Poll: {question}",
+  "native.tooLong": "Hanggang isang minuto lang ang haba ng mga update. Pumili ng mas maikling clip.",
+  "native.tooBig": "Masyadong malaki ang clip na ito para sa update. Subukan ang mas maikli.",
+  "native.ownSticker": "Nananatili sa teleponong ito ang sarili mong mga sticker, kaya hindi sila mailalagay sa update.",
 };

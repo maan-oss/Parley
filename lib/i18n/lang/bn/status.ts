@@ -311,4 +311,7 @@ export const bn: Translation<typeof en> = {
   "place.music": "গান: {title}",
   "place.question": "প্রশ্ন: {prompt}",
   "place.poll": "পোল: {question}",
+  "native.tooLong": "আপডেট সর্বোচ্চ এক মিনিট লম্বা হতে পারে। একটি ছোট ক্লিপ বেছে নিন।",
+  "native.tooBig": "এই ক্লিপটি আপডেটের জন্য খুব বড়। একটি ছোট ক্লিপ চেষ্টা করুন।",
+  "native.ownSticker": "আপনার নিজের স্টিকার এই ফোনেই থাকে, তাই সেগুলো আপডেটে দেওয়া যায় না।",
 };

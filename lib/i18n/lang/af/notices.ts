@@ -109,4 +109,6 @@ export const af: Translation<typeof en> = {
   "family.endedTeen": "Toesig deur {parent} het geëindig. U instellings is weer u s’n om te verander.",
   boardAdded: "{who} het iets by die bord gevoeg",
   boardAddedYou: "Jy het iets by die bord gevoeg",
+  "native.callsChannel": "Inkomende oproepe",
+  "native.callsChannelNote": "Oproepe terwyl Parley toe is",
 };

@@ -132,8 +132,8 @@ fun VideoStatusComposer(nav: Navigator, uri: Uri) {
         val i = withContext(Dispatchers.IO) { app.parley.android.data.Videos.info(context, uri) }
         info = i
         failed = when {
-            i == null -> "This video couldn't be opened."
-            i.durationS > 60.5 -> "Updates can be a minute long at most. Choose a shorter clip."
+            i == null -> t("errors.media.videoNotLoaded")
+            i.durationS > 60.5 -> t("status.native.tooLong")
             else -> null
         }
     }

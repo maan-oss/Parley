@@ -316,4 +316,7 @@ export const ca: Translation<typeof en> = {
   "place.music": "Música: {title}",
   "place.question": "Pregunta: {prompt}",
   "place.poll": "Enquesta: {question}",
+  "native.tooLong": "Les actualitzacions poden durar com a màxim un minut. Tria un clip més curt.",
+  "native.tooBig": "Aquest clip és massa gran per a una actualització. Prova’n un de més curt.",
+  "native.ownSticker": "Els teus adhesius propis es queden en aquest telèfon, així que no poden anar en una actualització.",
 };

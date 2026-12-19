@@ -119,4 +119,6 @@ export const de: Translation<typeof en> = {
   "error.reload": "Seite neu laden",
   "error.home": "Zu den Chats",
   "error.code": "Fehlercode: {code}",
+  "native.checked": "Abgehakt",
+  "native.notChecked": "Nicht abgehakt",
 };

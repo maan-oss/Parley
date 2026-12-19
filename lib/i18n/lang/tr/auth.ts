@@ -65,4 +65,6 @@ export const tr: Translation<typeof en> = {
   "session.signedOut": "Bu tarayıcıdaki oturum altı saatte bir kapanır. Tekrar giriş yapmak için tarayıcıyı telefonunuzdaki Parley uygulamasından bağlayın.",
   "invited": "Davet edildin. Hesap oluştur ya da varsa giriş yap, doğrudan oraya gideceksin.",
   "invitedShort": "Davet edildin.",
+  "native.linkFromApp": "Bu hesap kendi telefonundan giriş yapar.",
+  "native.copyCode": "Kodu kopyala",
 };

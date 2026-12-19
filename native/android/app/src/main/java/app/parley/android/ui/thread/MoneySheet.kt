@@ -43,7 +43,7 @@ internal fun rupees(n: Double): String = NumberFormat.getCurrencyInstance(Locale
 private fun upiLink(id: String, name: String, amount: Double): String =
     Uri.Builder().scheme("upi").authority("pay")
         .appendQueryParameter("pa", id).appendQueryParameter("pn", name.take(40))
-        .appendQueryParameter("am", String.format(Locale.ROOT, "%.2f", amount)).appendQueryParameter("cu", "INR").appendQueryParameter("tn", "Parley")
+        .appendQueryParameter("am", String.format(Locale.ROOT, "%.2f", amount)).appendQueryParameter("cu", "INR").appendQueryParameter("tn", t("settings.plus.iconDefault"))
         .build().toString()
 
 internal fun moneySheet(chip: Chip.Money, who: String, name: String) {

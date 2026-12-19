@@ -322,4 +322,7 @@ export const en = {
   "place.music": "Music: {title}",
   "place.question": "Question: {prompt}",
   "place.poll": "Poll: {question}",
+  "native.tooLong": "Updates can be a minute long at most. Choose a shorter clip.",
+  "native.tooBig": "This clip is too big for an update. Try a shorter one.",
+  "native.ownSticker": "Your own stickers stay on this phone, so they can’t go on an update.",
 } satisfies Messages;

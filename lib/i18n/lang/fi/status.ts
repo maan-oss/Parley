@@ -311,4 +311,7 @@ export const fi: Translation<typeof en> = {
   "place.music": "Musiikki: {title}",
   "place.question": "Kysymys: {prompt}",
   "place.poll": "Kysely: {question}",
+  "native.tooLong": "Päivitykset voivat olla enintään minuutin pituisia. Valitse lyhyempi leike.",
+  "native.tooBig": "Leike on liian suuri päivitykseen. Kokeile lyhyempää.",
+  "native.ownSticker": "Omat tarrasi pysyvät tässä puhelimessa, joten niitä ei voi lisätä päivitykseen.",
 };

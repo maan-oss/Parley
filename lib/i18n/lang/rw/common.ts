@@ -119,4 +119,6 @@ export const rw: Translation<typeof en> = {
   "error.reload": "Ongera upakire paje",
   "error.home": "Jya ku biganiro",
   "error.code": "Kode y’ikosa: {code}",
+  "native.checked": "Byatoranyijwe",
+  "native.notChecked": "Ntibyatoranyijwe",
 };

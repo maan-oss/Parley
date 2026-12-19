@@ -109,4 +109,6 @@ export const et: Translation<typeof en> = {
   "family.endedTeen": "Kasutaja {parent} järelevalve on lõppenud. Teie seaded on taas teie enda muuta.",
   boardAdded: "{who} lisas tahvlile midagi",
   boardAddedYou: "Sa lisasid tahvlile midagi",
+  "native.callsChannel": "Sissetulevad kõned",
+  "native.callsChannelNote": "Kõned, kui Parley on suletud",
 };

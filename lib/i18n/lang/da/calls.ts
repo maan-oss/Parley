@@ -614,4 +614,8 @@ export const da: Translation<typeof en> = {
   "native.removed": "Du blev fjernet fra opkaldet",
   "mini.elsewhere": "På en anden enhed",
   "mini.elsewhereLabel": "Opkald med {name} på en anden enhed",
+  "native.needMic": "Parley skal bruge mikrofonen til et opkald.",
+  "native.moved": "Opkaldet er flyttet til en anden enhed",
+  "native.someone": "Nogen",
+  "native.cantJoin": "Kunne ikke deltage i opkaldet.",
 };

@@ -327,4 +327,7 @@ export const hr: Translation<typeof en> = {
   "place.music": "Glazba: {title}",
   "place.question": "Pitanje: {prompt}",
   "place.poll": "Anketa: {question}",
+  "native.tooLong": "Novosti mogu trajati najviše minutu. Odaberite kraći isječak.",
+  "native.tooBig": "Ovaj je isječak prevelik za novost. Pokušajte s kraćim.",
+  "native.ownSticker": "Vaše vlastite naljepnice ostaju na ovom telefonu, pa ne mogu ići u novost.",
 };

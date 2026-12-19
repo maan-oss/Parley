@@ -119,4 +119,6 @@ export const af: Translation<typeof en> = {
   "error.reload": "Laai die bladsy weer",
   "error.home": "Gaan na klets",
   "error.code": "Foutkode: {code}",
+  "native.checked": "Gemerk",
+  "native.notChecked": "Nie gemerk nie",
 };

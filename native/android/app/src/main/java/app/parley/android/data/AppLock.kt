@@ -169,7 +169,9 @@ object AppLock {
             asking = false
             then(ok)
         }
-        if (Build.VERSION.SDK_INT >= 28) {
+        // BiometricPrompt from Android 10: before it, the prompt can't fall back to the phone's own PIN, so Android 8 and 9
+        // ask through the keyguard below.
+        if (Build.VERSION.SDK_INT >= 29) {
             val b = BiometricPrompt.Builder(activity).setTitle(t("settings.appLock.biometricReason"))
             if (Build.VERSION.SDK_INT >= 30) b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
             else @Suppress("DEPRECATION") b.setDeviceCredentialAllowed(true)

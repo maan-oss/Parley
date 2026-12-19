@@ -1,5 +1,6 @@
 package app.parley.android.calls
 
+import app.parley.android.data.t
 import android.content.Context
 import android.media.AudioManager
 import android.os.Build
@@ -76,6 +77,9 @@ object GroupCalls {
     val videos: StateFlow<Map<String, VideoTrack>> = _videos
     private val _localVideo = MutableStateFlow<VideoTrack?>(null)
     val localVideo: StateFlow<VideoTrack?> = _localVideo
+    /** Who is talking right now, by user id ("me" for this phone), for each tile's voice line (group-call-screen.tsx useSpeaking). */
+    private val _speaking = MutableStateFlow<Set<String>>(emptySet())
+    val speaking: StateFlow<Set<String>> = _speaking
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
@@ -92,6 +96,7 @@ object GroupCalls {
     private var capturer: CameraVideoCapturer? = null
     private var textures: SurfaceTextureHelper? = null
     private var ringJob: Job? = null
+    private var listenJob: Job? = null
     /** A group call taken from the ring while Parley was closed: joined as soon as its call shows as live. */
     private var joinOnLive: String? = null
 
@@ -101,13 +106,14 @@ object GroupCalls {
     fun start(chatId: String, video: Boolean) {
         if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
         val chat = ParleyApp.instance.repo.chat(chatId)
-        _view.value = View("", chatId, chat?.name ?: "Group", chat?.hue ?: 0, video, Phase.Joining, cameraOn = video, since = System.currentTimeMillis())
+        _view.value = View("", chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, video, Phase.Joining, cameraOn = video, since = System.currentTimeMillis())
         scope.launch {
             open(video)
             val res = try { JSONObject(engine.startGroupCall(chatId, if (video) "video" else "voice", emptyList(), tab)) } catch (e: Exception) { null }
-            if (res == null || !res.optBoolean("ok")) return@launch end(res?.optString("error")?.ifBlank { null } ?: app.parley.android.data.t("calls.native.cantStart"))
+            if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantStart"))
             val callId = res.optString("callId")
             update { it.copy(callId = callId, phase = Phase.Live) }
+            listen()
             if (res.optString("status") == "joined") seatAndConnect(callId, res)
             CallService.start(context)
         }
@@ -118,7 +124,7 @@ object GroupCalls {
         val live = _live.value[chatId] ?: return
         if (_view.value.let { it != null && it.phase != Phase.Ended && it.phase != Phase.Incoming }) return
         val chat = ParleyApp.instance.repo.chat(chatId)
-        _view.value = View(live.callId, chatId, chat?.name ?: "Group", chat?.hue ?: 0, live.video, Phase.Joining, cameraOn = live.video)
+        _view.value = View(live.callId, chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, live.video, Phase.Joining, cameraOn = live.video)
         joinNow(live.callId, live.video)
     }
 
@@ -206,7 +212,7 @@ object GroupCalls {
             "invite" -> {
                 if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
                 val from = e.optJSONObject("from")
-                _view.value = View(callId, e.optString("chatId"), e.optString("chatName").ifBlank { "Group" }, e.optInt("chatHue"), e.optString("media") == "video", Phase.Incoming, from = from?.optString("name").orEmpty())
+                _view.value = View(callId, e.optString("chatId"), e.optString("chatName").ifBlank { app.parley.android.data.t("calls.log.groupCall") }, e.optInt("chatHue"), e.optString("media") == "video", Phase.Incoming, from = from?.optString("name").orEmpty())
                 ring()
                 ringJob = scope.launch {
                     delay(45_000)
@@ -234,7 +240,7 @@ object GroupCalls {
                 if (_view.value?.phase == Phase.Incoming) decline() else end(app.parley.android.data.t("calls.status.ended"))
             }
             "removed" -> if (callId == mine) end(app.parley.android.data.t("calls.native.removed"))
-            "moved" -> if (callId == mine && e.optString("tab") != tab) end("The call moved to another device", quiet = true)
+            "moved" -> if (callId == mine && e.optString("tab") != tab) end(app.parley.android.data.t("calls.native.moved"), quiet = true)
         }
     }
 
@@ -244,8 +250,9 @@ object GroupCalls {
         scope.launch {
             open(_view.value?.cameraOn ?: video)
             val res = try { JSONObject(engine.joinGroupCall(callId, tab)) } catch (e: Exception) { null }
-            if (res == null || !res.optBoolean("ok")) return@launch end(res?.optString("error")?.ifBlank { null } ?: "Couldn't join the call.")
+            if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantJoin"))
             update { it.copy(phase = Phase.Live, since = System.currentTimeMillis()) }
+            listen()
             CallService.start(context)
             seatAndConnect(res.optString("callId").ifBlank { callId }, res)
         }
@@ -270,7 +277,7 @@ object GroupCalls {
         val p = ParleyApp.instance.repo.person(userId)
         update { v ->
             if (v.members.any { it.userId == userId }) v.copy(members = v.members.map { if (it.userId == userId) it.copy(video = video, muted = muted) else it })
-            else v.copy(members = v.members + Member(userId, p?.name ?: "Someone", p?.hue ?: 0, p?.photo ?: "", video, muted))
+            else v.copy(members = v.members + Member(userId, p?.name ?: t("common.someone"), p?.hue ?: 0, p?.photo ?: "", video, muted))
         }
     }
 
@@ -450,6 +457,54 @@ object GroupCalls {
         videoTrack?.setEnabled(false)
     }
 
+    // ----- Who is talking -----
+
+    /**
+     * Reads each connection's voice levels five times a second while the call is live: the level of the voice coming in from
+     * that person, and this phone's own microphone. Someone counts as talking from a level the website's meter also takes as
+     * a voice (0.035) until half a second after it falls away, so the line doesn't flicker between words.
+     */
+    private fun listen() {
+        if (listenJob?.isActive == true) return
+        listenJob = scope.launch {
+            val heard = HashMap<String, Long>()
+            while (_view.value?.phase == Phase.Live) {
+                val now = android.os.SystemClock.uptimeMillis()
+                for ((userId, link) in links.toList()) {
+                    // Still this person's link: one dropped while the last read was waiting is closed, and never asked.
+                    if (links[userId] !== link) continue
+                    val (them, me) = levels(link.pc) ?: continue
+                    if (them > SPEAKING) heard[userId] = now
+                    if (me > SPEAKING && _view.value?.muted == false) heard["me"] = now
+                }
+                val on = heard.filterValues { now - it < 500 }.keys
+                if (on != _speaking.value) _speaking.value = on
+                delay(200)
+            }
+            _speaking.value = emptySet()
+        }
+    }
+
+    private const val SPEAKING = 0.035
+
+    private suspend fun levels(pc: PeerConnection): Pair<Double, Double>? = withTimeoutOrNull(400) {
+        suspendCancellableCoroutine { cont ->
+            pc.getStats { report ->
+                var them = 0.0
+                var me = 0.0
+                for (s in report.statsMap.values) {
+                    if ((s.members["kind"] ?: s.members["mediaType"]) != "audio") continue
+                    val level = (s.members["audioLevel"] as? Number)?.toDouble() ?: continue
+                    when (s.type) {
+                        "inbound-rtp" -> them = maxOf(them, level)
+                        "media-source" -> me = maxOf(me, level)
+                    }
+                }
+                if (cont.isActive) cont.resume(them to me)
+            }
+        }
+    }
+
     // ----- Ending -----
 
     private fun update(change: (View) -> View) {
@@ -458,6 +513,9 @@ object GroupCalls {
 
     private fun end(note: String, quiet: Boolean = false) {
         stopRinging()
+        listenJob?.cancel()
+        listenJob = null
+        _speaking.value = emptySet()
         for (l in links.values) { l.pc.close(); l.pc.dispose() }
         links.clear()
         _videos.value = emptyMap()

@@ -642,4 +642,8 @@ export const sl: Translation<typeof en> = {
   "native.removed": "Odstranjeni ste bili iz klica",
   "mini.elsewhere": "V drugi napravi",
   "mini.elsewhereLabel": "Klic z osebo {name} v drugi napravi",
+  "native.needMic": "Parley za klic potrebuje mikrofon.",
+  "native.moved": "Klic se je preselil na drugo napravo",
+  "native.someone": "Nekdo",
+  "native.cantJoin": "Klicu se ni bilo mogoče pridružiti.",
 };

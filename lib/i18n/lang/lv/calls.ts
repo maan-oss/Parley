@@ -620,4 +620,8 @@ export const lv: Translation<typeof en> = {
   "native.removed": "Jūs tikāt noņemts no zvana",
   "mini.elsewhere": "Citā ierīcē",
   "mini.elsewhereLabel": "Zvans ar {name} citā ierīcē",
+  "native.needMic": "Parley zvanam ir nepieciešams mikrofons.",
+  "native.moved": "Zvans pārcēlās uz citu ierīci",
+  "native.someone": "Kāds",
+  "native.cantJoin": "Nevarēja pievienoties zvanam.",
 };

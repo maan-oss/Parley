@@ -109,4 +109,6 @@ export const sv: Translation<typeof en> = {
   "family.endedTeen": "Tillsynen från {parent} har avslutats. Era inställningar kan ni själva ändra igen.",
   boardAdded: "{who} lade till något på tavlan",
   boardAddedYou: "Du lade till något på tavlan",
+  "native.callsChannel": "Inkommande samtal",
+  "native.callsChannelNote": "Samtal när Parley är stängt",
 };

@@ -94,22 +94,7 @@ fun PlusScreen(nav: Navigator) {
         else -> t("settings.plus.renewsOn", "date" to dateText(status.optLong("endsAt")))
     }
     // What each benefit opens, where the app has it: themes and bubbles, the app's look, its sounds.
-    fun openPerk(key: String) {
-        val words = PERKS.firstOrNull { it.first == key }?.third ?: return
-        // With Plus, each thing itself, in its drawer.
-        if (plusNow && PlusDrawers.open(key)) return
-        Sheets.show(null) { close ->
-            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                PerkArt(key)
-                Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
-                Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-                // plus-perks.tsx PerkSheet: someone with Plus already knows what it is (the picture, the name, Done); before it's
-                // bought, what it does and the way in. The button only closes the drawer: it never takes you to another page.
-                if (!plusNow) Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
-                Button(t(if (plusNow) "settings.plus.done" else "settings.plus.getPlus"), Modifier.fillMaxWidth().padding(top = 24.dp), icon = Lucide.gem) { close() }
-            }
-        }
-    }
+    fun openPerk(key: String) = PlusOffer.open(key, plusNow)
     SettingsPage(nav, t("settings.section.plus")) {
         // As WhatsApp Plus opens: the stack of what Plus gives, its name, and how long it runs.
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -168,6 +153,30 @@ fun PlusScreen(nav: Navigator) {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * A Plus benefit's drawer (plus-perks.tsx PerkSheet), from the Plus page or from anywhere a Plus thing is tapped without Plus
+ * (a locked ringtone): with Plus, the thing itself in its own drawer; before it's bought, what it does and the way in.
+ */
+object PlusOffer {
+    fun open(key: String, plusNow: Boolean = hasPlus()) {
+        val words = PERKS.firstOrNull { it.first == key }?.third ?: return
+        // With Plus, each thing itself, in its drawer.
+        if (plusNow && PlusDrawers.open(key)) return
+        Sheets.show(null) { close ->
+            val c = P.colors
+            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                PerkArt(key)
+                Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
+                Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                // plus-perks.tsx PerkSheet: someone with Plus already knows what it is (the picture, the name, Done); before it's
+                // bought, what it does and the way in. The button only closes the drawer: it never takes you to another page.
+                if (!plusNow) Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
+                Button(t(if (plusNow) "settings.plus.done" else "settings.plus.getPlus"), Modifier.fillMaxWidth().padding(top = 24.dp), icon = Lucide.gem) { close() }
             }
         }
     }

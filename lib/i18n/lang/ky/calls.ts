@@ -614,4 +614,8 @@ export const ky: Translation<typeof en> = {
   "native.removed": "Сизди чалуудан чыгарышты",
   "mini.elsewhere": "Башка түзмөктө",
   "mini.elsewhereLabel": "{name} менен чалуу башка түзмөктө",
+  "native.needMic": "Чалуу үчүн Parley'ге микрофон керек.",
+  "native.moved": "Чалуу башка түзмөккө өттү",
+  "native.someone": "Бирөө",
+  "native.cantJoin": "Чалууга кошулуу мүмкүн болбоду.",
 };

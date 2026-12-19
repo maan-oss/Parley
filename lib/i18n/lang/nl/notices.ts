@@ -109,4 +109,6 @@ export const nl: Translation<typeof en> = {
   "family.endedTeen": "Het toezicht door {parent} is beëindigd. U kunt uw instellingen weer zelf wijzigen.",
   boardAdded: "{who} heeft iets op het prikbord gezet",
   boardAddedYou: "Je hebt iets op het prikbord gezet",
+  "native.callsChannel": "Inkomende gesprekken",
+  "native.callsChannelNote": "Gesprekken terwijl Parley gesloten is",
 };

@@ -311,4 +311,7 @@ export const te: Translation<typeof en> = {
   "place.music": "మ్యూజిక్: {title}",
   "place.question": "ప్రశ్న: {prompt}",
   "place.poll": "పోల్: {question}",
+  "native.tooLong": "అప్‌డేట్‌లు గరిష్టంగా ఒక నిమిషం నిడివి ఉండవచ్చు. చిన్న క్లిప్ ఎంచుకోండి.",
+  "native.tooBig": "ఈ క్లిప్ అప్‌డేట్‌కు చాలా పెద్దది. చిన్నది ప్రయత్నించండి.",
+  "native.ownSticker": "మీ సొంత స్టిక్కర్‌లు ఈ ఫోన్‌లోనే ఉంటాయి, కాబట్టి వాటిని అప్‌డేట్‌లో పెట్టలేరు.",
 };

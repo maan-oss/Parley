@@ -170,4 +170,7 @@ export const ur: Translation<typeof en> = {
   "insights.spanViews_other": "{count} ویوز",
   "insights.top": "سب سے زیادہ دیکھی گئی پوسٹس، پچھلے 30 دن",
   "insights.noPosts": "پچھلے 30 دن میں کوئی پوسٹ نہیں کی گئی۔",
+  "native.createSub": "اسے فالو کرنے والے سب کے لیے پوسٹ کریں",
+  "native.createNote": "Parley پر کوئی بھی اسے ڈھونڈ کر فالو کر سکتا ہے۔ فالورز آپ کی پوسٹس دیکھتے ہیں، آپ کا نمبر یا پروفائل نہیں۔",
+  "native.making": "بنایا جا رہا ہے…",
 };

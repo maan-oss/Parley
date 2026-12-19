@@ -311,4 +311,7 @@ export const ms: Translation<typeof en> = {
   "place.music": "Muzik: {title}",
   "place.question": "Soalan: {prompt}",
   "place.poll": "Undian: {question}",
+  "native.tooLong": "Kemas kini paling lama seminit. Pilih klip yang lebih pendek.",
+  "native.tooBig": "Klip ini terlalu besar untuk kemas kini. Cuba yang lebih pendek.",
+  "native.ownSticker": "Pelekat anda sendiri kekal pada telefon ini, jadi ia tidak boleh dimasukkan ke dalam kemas kini.",
 };

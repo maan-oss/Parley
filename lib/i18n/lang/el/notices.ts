@@ -109,4 +109,6 @@ export const el: Translation<typeof en> = {
   "family.endedTeen": "Η επίβλεψη από τον/την {parent} τερματίστηκε. Οι ρυθμίσεις σας είναι πάλι δικές σας να τις αλλάζετε.",
   boardAdded: "Ο χρήστης {who} πρόσθεσε κάτι στον πίνακα",
   boardAddedYou: "Πρόσθεσες κάτι στον πίνακα",
+  "native.callsChannel": "Εισερχόμενες κλήσεις",
+  "native.callsChannelNote": "Κλήσεις ενώ το Parley είναι κλειστό",
 };

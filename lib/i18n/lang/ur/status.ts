@@ -311,4 +311,7 @@ export const ur: Translation<typeof en> = {
   "place.music": "موسیقی: {title}",
   "place.question": "سوال: {prompt}",
   "place.poll": "پول: {question}",
+  "native.tooLong": "اپ ڈیٹس زیادہ سے زیادہ ایک منٹ کی ہو سکتی ہیں۔ چھوٹی کلپ چنیں۔",
+  "native.tooBig": "یہ کلپ اپ ڈیٹ کے لیے بہت بڑی ہے۔ چھوٹی آزمائیں۔",
+  "native.ownSticker": "آپ کے اپنے اسٹیکرز اسی فون پر رہتے ہیں، اس لیے انہیں اپ ڈیٹ میں نہیں لگایا جا سکتا۔",
 };

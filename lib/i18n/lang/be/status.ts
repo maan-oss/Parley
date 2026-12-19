@@ -345,4 +345,7 @@ export const be: Translation<typeof en> = {
   "place.music": "Музыка: {title}",
   "place.question": "Пытанне: {prompt}",
   "place.poll": "Апытанне: {question}",
+  "native.tooLong": "Абнаўленні могуць доўжыцца не больш за хвіліну. Выберыце карацейшы кліп.",
+  "native.tooBig": "Гэты кліп завялікі для абнаўлення. Паспрабуйце карацейшы.",
+  "native.ownSticker": "Вашы ўласныя стыкеры застаюцца на гэтым тэлефоне, таму іх нельга дадаць у абнаўленне.",
 };

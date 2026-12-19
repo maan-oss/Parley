@@ -341,4 +341,7 @@ export const ru: Translation<typeof en> = {
   "place.music": "Музыка: {title}",
   "place.question": "Вопрос: {prompt}",
   "place.poll": "Опрос: {question}",
+  "native.tooLong": "Статусы могут длиться не больше минуты. Выберите клип покороче.",
+  "native.tooBig": "Этот клип слишком большой для статуса. Попробуйте покороче.",
+  "native.ownSticker": "Ваши собственные стикеры хранятся на этом телефоне, поэтому их нельзя добавить в статус.",
 };

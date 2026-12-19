@@ -311,4 +311,7 @@ export const da: Translation<typeof en> = {
   "place.music": "Musik: {title}",
   "place.question": "Spørgsmål: {prompt}",
   "place.poll": "Afstemning: {question}",
+  "native.tooLong": "Opdateringer må højst vare et minut. Vælg et kortere klip.",
+  "native.tooBig": "Klippet er for stort til en opdatering. Prøv et kortere.",
+  "native.ownSticker": "Dine egne klistermærker bliver på denne telefon, så de kan ikke komme med i en opdatering.",
 };

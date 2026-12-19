@@ -91,16 +91,16 @@ class LiveLocationService : Service(), LocationListener {
             return START_NOT_STICKY
         }
         val nm = getSystemService(NotificationManager::class.java)
-        if (nm.getNotificationChannel(CHANNEL) == null) nm.createNotificationChannel(NotificationChannel(CHANNEL, "Live location", NotificationManager.IMPORTANCE_LOW))
+        if (nm.getNotificationChannel(CHANNEL) == null) nm.createNotificationChannel(NotificationChannel(CHANNEL, t("thread.preview.live"), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
         val stop = PendingIntent.getService(this, 1, Intent(this, LiveLocationService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
-            .setContentTitle("Sharing your live location")
-            .setContentText("Parley sends where you are to the chat until you stop or the time runs out.")
+            .setContentTitle(t("thread.location.notify.hidden"))
+            .setContentText(t("thread.native.liveNote"))
             .setOngoing(true)
             .setContentIntent(open)
-            .addAction(0, "Stop sharing", stop)
+            .addAction(0, t("thread.location.stop"), stop)
             .build()
         try {
             if (Build.VERSION.SDK_INT >= 30) startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION) else startForeground(ID, n)

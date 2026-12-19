@@ -18,4 +18,6 @@ export const zhTW: Translation<typeof en> = {
   "offerFrom": "請 {device} 傳送你先前的訊息。在那裡核准之前，什麼都不會轉移。",
   "offerAny": "請你的另一部裝置傳送你先前的訊息。在那裡核准之前，什麼都不會轉移。",
   "offerYes": "帶到這裡",
+  "native.onOther_one": "你的其他裝置上有 {count} 則較早的訊息。在其中一部裝置上開啟 Parley，點一下「分享」即可在這裡閱讀。",
+  "native.onOther_other": "你的其他裝置上有 {count} 則較早的訊息。在其中一部裝置上開啟 Parley，點一下「分享」即可在這裡閱讀。",
 };

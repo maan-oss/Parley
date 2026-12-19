@@ -120,4 +120,6 @@ export const en = {
   // Someone added to the group's board (lib/server/boards.ts); the line opens it.
   boardAdded: "{who} added to the board",
   boardAddedYou: "You added to the board",
+  "native.callsChannel": "Incoming calls",
+  "native.callsChannelNote": "Calls while Parley is closed",
 } satisfies Messages;

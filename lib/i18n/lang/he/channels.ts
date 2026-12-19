@@ -177,4 +177,7 @@ export const he: Translation<typeof en> = {
   "insights.spanViews_two": "{count} צפיות",
   "insights.top": "הפוסטים שנצפו הכי הרבה, 30 הימים האחרונים",
   "insights.noPosts": "לא פורסם דבר ב-30 הימים האחרונים.",
+  "native.createSub": "פרסום לכל מי שעוקב אחריו",
+  "native.createNote": "כל אחד ב-Parley יכול למצוא אותו ולעקוב אחריו. העוקבים רואים את הפוסטים שלך, לא את המספר או הפרופיל שלך.",
+  "native.making": "יוצרים…",
 };

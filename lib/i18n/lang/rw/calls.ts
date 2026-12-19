@@ -614,4 +614,8 @@ export const rw: Translation<typeof en> = {
   "native.removed": "Wakuwe mu ihamagara",
   "mini.elsewhere": "Ku kindi gikoresho",
   "mini.elsewhereLabel": "Guhamagara {name} ku kindi gikoresho",
+  "native.needMic": "Parley ikeneye mikoro kugira ngo uhamagare.",
+  "native.moved": "Ihamagara ryimukiye ku kindi gikoresho",
+  "native.someone": "Umuntu",
+  "native.cantJoin": "Ntiwashoboye kwinjira mu ihamagara.",
 };

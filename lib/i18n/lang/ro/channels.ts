@@ -177,4 +177,7 @@ export const ro: Translation<typeof en> = {
   "insights.spanViews_few": "{count} vizualizări",
   "insights.top": "Cele mai văzute postări, ultimele 30 de zile",
   "insights.noPosts": "Nu s-a publicat nimic în ultimele 30 de zile.",
+  "native.createSub": "Postează pentru toți cei care îl urmăresc",
+  "native.createNote": "Oricine pe Parley îl poate găsi și urmări. Urmăritorii văd postările tale, nu numărul sau profilul tău.",
+  "native.making": "Se creează…",
 };

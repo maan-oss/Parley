@@ -815,8 +815,8 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
                         false
                     }
                     opening = false
-                    if (!ok) app.parley.android.ui.components.Toasts.show("This document couldn't be opened. Check your connection.")
-                    else if (!app.parley.android.data.Documents.open(context, file, m.media.first().mime)) app.parley.android.ui.components.Toasts.show("There's no app on this phone that opens this kind of file.")
+                    if (!ok) app.parley.android.ui.components.Toasts.show(t("thread.native.docFailed"))
+                    else if (!app.parley.android.data.Documents.open(context, file, m.media.first().mime)) app.parley.android.ui.components.Toasts.show(t("thread.native.noApp"))
                 }
             }.padding(10.dp).widthIn(min = 200.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1099,7 +1099,7 @@ fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Mod
 @Composable
 private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?, onOpenMedia: (String) -> Unit) {
     val video = m.kind == "video"
-    val what = if (video) "Video" else "Photo"
+    val what = if (video) t("thread.preview.video") else t("thread.preview.photo")
     val canOpen = !m.mine && !m.onceOpened
     Row(
         Modifier
@@ -1114,7 +1114,7 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
         ) { OnceMark(if (m.onceOpened) ring else if (m.mine) P.colors.bubbleOut else P.colors.bubbleIn, 12.sp) }
         Spacer(Modifier.width(8.dp))
         Txt(
-            if (m.onceOpened) "Opened" else what,
+            if (m.onceOpened) t("media.viewOnce.opened") else what,
             P.type.callout,
             color = if (m.onceOpened) meta else fg,
             weight = if (m.onceOpened) null else FontWeight.SemiBold,

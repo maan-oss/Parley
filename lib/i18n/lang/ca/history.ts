@@ -18,4 +18,6 @@ export const ca: Translation<typeof en> = {
   "offerFrom": "Demana a {device} que enviï els teus missatges anteriors. No es mou res fins que ho aprovis allà.",
   "offerAny": "Demana a l'altre dispositiu que enviï els teus missatges anteriors. No es mou res fins que ho aprovis allà.",
   "offerYes": "Porta'ls aquí",
+  "native.onOther_one": "Hi ha {count} missatge anterior als teus altres dispositius. Obre Parley en un d’ells i toca Comparteix per llegir-lo aquí.",
+  "native.onOther_other": "Hi ha {count} missatges anteriors als teus altres dispositius. Obre Parley en un d’ells i toca Comparteix per llegir-los aquí.",
 };

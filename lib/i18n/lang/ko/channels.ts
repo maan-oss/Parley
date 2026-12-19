@@ -170,4 +170,7 @@ export const ko: Translation<typeof en> = {
   "insights.spanViews_other": "조회 {count}회",
   "insights.top": "가장 많이 본 게시물, 최근 30일",
   "insights.noPosts": "최근 30일 동안 올라온 게시물이 없어요.",
+  "native.createSub": "팔로우하는 모든 사람에게 게시",
+  "native.createNote": "Parley의 누구나 찾아서 팔로우할 수 있습니다. 팔로워에게는 게시물만 보이고 전화번호나 프로필은 보이지 않습니다.",
+  "native.making": "만드는 중…",
 };

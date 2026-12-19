@@ -119,14 +119,14 @@ fun ClosedBar(chat: ChatRow) {
 
 private class Reason(val value: String, val icon: LineIcon, val title: String, val text: String)
 
-private val REASONS = listOf(
-    Reason("spam", Lucide.ban, "Spam", "Unwanted ads, links, or the same message over and over"),
-    Reason("scam", Lucide.badgeAlert, "Scam or fraud", "Asks for money, codes or passwords, or pretends to be someone else"),
-    Reason("harassment", Lucide.messageSquareWarning, "Harassment or bullying", "Insults, unwanted contact, or someone who won't leave you alone"),
-    Reason("violence", Lucide.shieldAlert, "Violence or threats", "Threatens to hurt someone, or shows violence"),
-    Reason("hate", Lucide.heartCrack, "Hate speech", "Attacks people for who they are"),
-    Reason("sexual", Lucide.flag, "Sexual content", "Nudity or sexual messages you didn't ask for"),
-    Reason("other", Lucide.ellipsis, "Something else", "Tell us in your own words on the next step"),
+private val REASONS get() = listOf(
+    Reason("spam", Lucide.ban, t("info.report.reason.spam"), t("info.report.reason.spamText")),
+    Reason("scam", Lucide.badgeAlert, t("info.report.reason.scam"), t("info.report.reason.scamText")),
+    Reason("harassment", Lucide.messageSquareWarning, t("info.report.reason.harassment"), t("info.report.reason.harassmentText")),
+    Reason("violence", Lucide.shieldAlert, t("info.report.reason.violence"), t("info.report.reason.violenceText")),
+    Reason("hate", Lucide.heartCrack, t("info.report.reason.hate"), t("info.report.reason.hateText")),
+    Reason("sexual", Lucide.flag, t("info.report.reason.sexual"), t("info.report.reason.sexualText")),
+    Reason("other", Lucide.ellipsis, t("info.report.reason.other"), t("info.report.reason.otherText")),
 )
 
 /**
@@ -153,18 +153,18 @@ fun ReportScreen(nav: Navigator, chatId: String) {
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     BackHandler(enabled = reason != null) { reason = null }
-    SettingsPage(nav, if (direct) "Report $name" else "Report group") {
+    SettingsPage(nav, if (direct) t("info.report.titleName", "name" to name) else t("info.report.group")) {
         val picked = reason
         if (picked == null) {
             Txt(
-                if (direct) "What's wrong? Pick the closest reason. $name isn't told that you reported them." else "What's wrong? Pick the closest reason. The group isn't told that you reported it.",
+                if (direct) t("info.report.introContact", "name" to name) else t("info.report.introGroup"),
                 P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp),
             )
             Group { REASONS.forEachIndexed { k, r -> SettingRow(r.icon, r.title, r.text, last = k == REASONS.lastIndex) { reason = r } } }
             Row(Modifier.padding(horizontal = 22.dp, vertical = 6.dp)) {
                 Icon(Lucide.shieldCheck, P.colors.mutedForeground, size = 14.dp, modifier = Modifier.padding(top = 2.dp))
                 Spacer(Modifier.width(8.dp))
-                Txt("Parley can't read your messages. The report includes the chat's name, its members and the reason you give.", P.type.footnote, color = P.colors.mutedForeground)
+                Txt(t("info.report.privacyNote"), P.type.footnote, color = P.colors.mutedForeground)
             }
         } else {
             Group {
@@ -172,16 +172,16 @@ fun ReportScreen(nav: Navigator, chatId: String) {
                     Icon(picked.icon, P.colors.foreground, size = 22.dp)
                     Spacer(Modifier.width(14.dp))
                     Txt(picked.title, P.type.bodyMedium, modifier = Modifier.weight(1f))
-                    Txt("Change", P.type.subhead, color = P.colors.mutedForeground)
+                    Txt(t("info.report.change"), P.type.subhead, color = P.colors.mutedForeground)
                 }
             }
-            SectionLabel("Anything else we should know? (optional)")
-            Field(note, { if (it.length <= 1000) note = it }, "What happened, and when", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
+            SectionLabel(t("info.report.noteLabel"))
+            Field(note, { if (it.length <= 1000) note = it }, t("info.report.notePlaceholder"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
             if (also != null) Group {
-                if (also == "block") ToggleRow("Also block $name", "They can't message or call you.", alsoOn, last = true) { alsoOn = it }
-                else ToggleRow("Also exit the group", "You stop getting its messages.", alsoOn, last = true) { alsoOn = it }
+                if (also == "block") ToggleRow(t("info.report.alsoBlock", "name" to name), t("info.report.alsoBlockText"), alsoOn, last = true) { alsoOn = it }
+                else ToggleRow(t("info.report.alsoExit"), t("info.report.alsoExitText"), alsoOn, last = true) { alsoOn = it }
             }
-            PrimaryButton("Send report", Modifier.fillMaxWidth().padding(16.dp), enabled = !busy, busy = busy) {
+            PrimaryButton(t("info.report.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = !busy, busy = busy) {
                 busy = true
                 val then = if (alsoOn && also != null) also else null
                 scope.launch {
@@ -192,12 +192,12 @@ fun ReportScreen(nav: Navigator, chatId: String) {
                         try {
                             if (then == "block") repo.engine.block(chat!!.otherId!!, true)
                             if (then == "exit") repo.engine.groupChange(chatId, "exit", "", false)
-                        } catch (e: Exception) { Toasts.show(if (then == "block") "$name couldn't be blocked. Try again from their profile." else "You couldn't leave the group. Try again from its page.") }
+                        } catch (e: Exception) { Toasts.show(if (then == "block") t("info.native.blockFailed", "name" to name) else t("info.native.exitFailed")) }
                     }
                     busy = false
-                    if (!ok) Toasts.show("The report couldn't be sent. Check your connection.")
+                    if (!ok) Toasts.show(t("info.native.reportFailed"))
                     else {
-                        Toasts.show(when (then) { "block" -> "Report sent, and $name is blocked."; "exit" -> "Report sent, and you left the group."; else -> "Report sent. Thanks for keeping Parley safe." })
+                        Toasts.show(when (then) { "block" -> t("info.report.sentTitle") + ". " + t("info.report.didBlock", "name" to name); "exit" -> t("info.report.sentTitle") + ". " + t("info.report.didExit"); else -> t("info.report.done") })
                         nav.pop()
                     }
                 }
@@ -212,10 +212,10 @@ fun BlockedScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
     val ids = app.parley.android.ui.rememberRead(chats, blockedVersion) { repo.engine.blocked() }
-    SettingsPage(nav, "Blocked") {
-        Txt("Blocked people can't message or call you, and you won't see each other's updates. They aren't told.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+    SettingsPage(nav, t("settings.privacy.blockedTitle")) {
+        Txt(t("info.block.body"), P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
         Group {
-            if (ids.isEmpty()) Txt("No one is blocked.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(18.dp))
+            if (ids.isEmpty()) Txt(t("settings.privacy.noneBlocked"), P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(18.dp))
             ids.forEachIndexed { k, id ->
                 val p = remember(id, chats) { repo.person(id) }
                 Column {
@@ -223,10 +223,10 @@ fun BlockedScreen(nav: Navigator) {
                         Avatar(p?.name ?: "", p?.hue ?: 0, p?.photo ?: "", 42.dp)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Txt(p?.name ?: "Someone", P.type.bodyMedium, maxLines = 1)
+                            Txt(p?.name ?: t("common.someone"), P.type.bodyMedium, maxLines = 1)
                             if (!p?.handle.isNullOrEmpty()) Txt("@" + p!!.handle, P.type.footnote, color = P.colors.mutedForeground, maxLines = 1)
                         }
-                        Txt("Unblock", P.type.subhead, color = P.colors.foreground)
+                        Txt(t("settings.privacy.unblock"), P.type.subhead, color = P.colors.foreground)
                     }
                     if (k < ids.lastIndex) Divider(start = 70.dp)
                 }

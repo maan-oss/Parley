@@ -1126,7 +1126,8 @@ export function PhotoEditor({
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [textWheelOn, rotation]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sizeLimits only reads box's size, listed here
+  }, [textWheelOn, rotation, box.width, box.height]);
 
   // ----- Draw -----
 

@@ -543,7 +543,7 @@ object PlusDrawers {
             Icon(Lucide.arrowLeft, c.foreground, size = 14.dp, stroke = 2.2f)
             SiteArt(icon, Modifier.size(26.dp).clip(CircleShape))
             Column(Modifier.weight(1f)) {
-                Txt("Parley", P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(t("settings.plus.iconDefault"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), weight = FontWeight.SemiBold, maxLines = 1)
                 Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 11.sp), color = c.liveInk, weight = FontWeight.Medium, maxLines = 1)
             }
             Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 14.dp, stroke = 1.8f)
@@ -570,7 +570,7 @@ object PlusDrawers {
             Column(Modifier.align(Alignment.TopCenter).offset(x = (-10).dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 SiteArt(icon, Modifier.size(44.dp).clip(CircleShape))
                 Column(Modifier.padding(top = 6.dp).clip(RoundedCornerShape(10.dp)).background(c.field).padding(horizontal = 8.dp, vertical = 3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Txt("Parley", P.type.caption.copy(fontSize = 11.sp, lineHeight = 12.sp), weight = FontWeight.SemiBold)
+                    Txt(t("settings.plus.iconDefault"), P.type.caption.copy(fontSize = 11.sp, lineHeight = 12.sp), weight = FontWeight.SemiBold)
                 }
             }
             Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(4.dp)) {

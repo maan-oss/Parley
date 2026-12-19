@@ -343,4 +343,7 @@ export const sl: Translation<typeof en> = {
   "place.music": "Glasba: {title}",
   "place.question": "Vprašanje: {prompt}",
   "place.poll": "Anketa: {question}",
+  "native.tooLong": "Posodobitve lahko trajajo največ minuto. Izberite krajši posnetek.",
+  "native.tooBig": "Ta posnetek je prevelik za posodobitev. Poskusite krajšega.",
+  "native.ownSticker": "Vaše nalepke ostanejo v tem telefonu, zato jih ni mogoče dodati v posodobitev.",
 };

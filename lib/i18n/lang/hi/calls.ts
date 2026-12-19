@@ -614,4 +614,8 @@ export const hi: Translation<typeof en> = {
   "native.removed": "आपको कॉल से हटा दिया गया",
   "mini.elsewhere": "दूसरे डिवाइस पर",
   "mini.elsewhereLabel": "दूसरे डिवाइस पर {name} के साथ कॉल",
+  "native.needMic": "कॉल के लिए Parley को माइक्रोफ़ोन चाहिए।",
+  "native.moved": "कॉल दूसरे डिवाइस पर चली गई",
+  "native.someone": "कोई",
+  "native.cantJoin": "कॉल में शामिल नहीं हो सके।",
 };

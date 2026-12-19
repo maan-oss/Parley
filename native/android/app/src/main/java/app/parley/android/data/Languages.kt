@@ -76,3 +76,10 @@ val LANGUAGES = listOf(
 )
 
 fun languageInfo(code: String): Language = LANGUAGES.firstOrNull { it.code == code } ?: LANGUAGES.first()
+
+/** A language's name in the language Parley is shown in (language-picker.tsx: t(`common.languageName.${code}`)), else English. */
+fun languageHere(code: String, english: String): String {
+    val key = "common.languageName.$code"
+    val here = t(key)
+    return if (here == key) english else here
+}

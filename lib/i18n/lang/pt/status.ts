@@ -313,4 +313,7 @@ export const pt: Translation<typeof en> = {
   "place.music": "Música: {title}",
   "place.question": "Pergunta: {prompt}",
   "place.poll": "Enquete: {question}",
+  "native.tooLong": "Os status podem ter no máximo um minuto. Escolha um clipe mais curto.",
+  "native.tooBig": "Este clipe é grande demais para um status. Tente um mais curto.",
+  "native.ownSticker": "Suas figurinhas ficam neste celular, por isso não podem ir para um status.",
 };

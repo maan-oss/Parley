@@ -65,4 +65,6 @@ export const it: Translation<typeof en> = {
   "session.signedOut": "Questo browser esce dall’account ogni sei ore. Per accedere di nuovo, lo colleghi dall’app Parley sul suo telefono.",
   "invited": "Sei invitato. Crea un account, o accedi se ne hai uno, e ci andrai direttamente.",
   "invitedShort": "Sei invitato.",
+  "native.linkFromApp": "Questo account accede dal proprio telefono.",
+  "native.copyCode": "Copia codice",
 };

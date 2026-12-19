@@ -614,4 +614,8 @@ export const zhCN: Translation<typeof en> = {
   "native.removed": "你已被移出通话",
   "mini.elsewhere": "在另一台设备上",
   "mini.elsewhereLabel": "在另一台设备上与 {name} 通话",
+  "native.needMic": "Parley 需要麦克风才能通话。",
+  "native.moved": "通话已转到另一台设备",
+  "native.someone": "某人",
+  "native.cantJoin": "无法加入通话。",
 };

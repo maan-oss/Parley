@@ -311,4 +311,7 @@ export const nb: Translation<typeof en> = {
   "place.music": "Musikk: {title}",
   "place.question": "Spørsmål: {prompt}",
   "place.poll": "Avstemning: {question}",
+  "native.tooLong": "Oppdateringer kan vare høyst ett minutt. Velg et kortere klipp.",
+  "native.tooBig": "Dette klippet er for stort for en oppdatering. Prøv et kortere.",
+  "native.ownSticker": "Dine egne klistremerker blir på denne telefonen, så de kan ikke brukes i en oppdatering.",
 };

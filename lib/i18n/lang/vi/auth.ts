@@ -65,4 +65,6 @@ export const vi: Translation<typeof en> = {
   "session.signedOut": "Trình duyệt này tự đăng xuất sau mỗi sáu giờ. Để đăng nhập lại, hãy liên kết nó từ ứng dụng Parley trên điện thoại của bạn.",
   "invited": "Bạn được mời. Tạo tài khoản, hoặc đăng nhập nếu đã có, và bạn sẽ đến thẳng đó.",
   "invitedShort": "Bạn được mời.",
+  "native.linkFromApp": "Tài khoản này đăng nhập từ điện thoại của chính nó.",
+  "native.copyCode": "Sao chép mã",
 };

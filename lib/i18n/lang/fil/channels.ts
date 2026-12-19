@@ -170,4 +170,7 @@ export const fil: Translation<typeof en> = {
   "insights.spanViews_other": "{count} view",
   "insights.top": "Mga pinakanakitang post, nakaraang 30 araw",
   "insights.noPosts": "Wala pang na-post sa nakaraang 30 araw.",
+  "native.createSub": "Mag-post para sa lahat ng sumusubaybay dito",
+  "native.createNote": "Mahahanap at masusundan ito ng sinuman sa Parley. Nakikita ng mga follower ang iyong mga post, hindi ang iyong numero o profile.",
+  "native.making": "Ginagawa…",
 };

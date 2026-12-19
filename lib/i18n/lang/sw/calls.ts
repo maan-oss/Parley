@@ -614,4 +614,8 @@ export const sw: Translation<typeof en> = {
   "native.removed": "Umeondolewa kwenye simu",
   "mini.elsewhere": "Kwenye kifaa kingine",
   "mini.elsewhereLabel": "Simu na {name} kwenye kifaa kingine",
+  "native.needMic": "Parley inahitaji maikrofoni kwa simu.",
+  "native.moved": "Simu imehamia kifaa kingine",
+  "native.someone": "Mtu fulani",
+  "native.cantJoin": "Haikuweza kujiunga na simu.",
 };

@@ -119,4 +119,6 @@ export const ko: Translation<typeof en> = {
   "error.reload": "페이지 새로고침",
   "error.home": "채팅으로 가기",
   "error.code": "오류 코드: {code}",
+  "native.checked": "선택됨",
+  "native.notChecked": "선택 안 됨",
 };

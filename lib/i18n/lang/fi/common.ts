@@ -119,4 +119,6 @@ export const fi: Translation<typeof en> = {
   "error.reload": "Lataa sivu uudelleen",
   "error.home": "Siirry keskusteluihin",
   "error.code": "Virhekoodi: {code}",
+  "native.checked": "Valittu",
+  "native.notChecked": "Ei valittu",
 };

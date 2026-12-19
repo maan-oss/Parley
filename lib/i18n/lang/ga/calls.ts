@@ -647,4 +647,8 @@ export const ga: Translation<typeof en> = {
   "native.removed": "Baineadh thú den ghlao",
   "mini.elsewhere": "Ar ghléas eile",
   "mini.elsewhereLabel": "Glao le {name} ar ghléas eile",
+  "native.needMic": "Teastaíonn an micreafón ó Parley le haghaidh glao.",
+  "native.moved": "Bhog an glao go gléas eile",
+  "native.someone": "Duine éigin",
+  "native.cantJoin": "Níorbh fhéidir dul isteach sa ghlao.",
 };

@@ -119,4 +119,6 @@ export const ga: Translation<typeof en> = {
   "error.reload": "Athlódáil an leathanach",
   "error.home": "Téigh go dtí na comhráite",
   "error.code": "Cód earráide: {code}",
+  "native.checked": "Ticeáilte",
+  "native.notChecked": "Gan ticeáil",
 };

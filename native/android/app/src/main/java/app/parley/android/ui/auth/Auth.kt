@@ -132,7 +132,7 @@ private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
     Column(Modifier.fillMaxSize().background(NIGHT).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-12).dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = "Close" }.press(scaleTo = 0.92f) { (context as? android.app.Activity)?.let { app.parley.android.data.Accounts.cancelAdd(it) } },
+                Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.92f) { (context as? android.app.Activity)?.let { app.parley.android.data.Accounts.cancelAdd(it) } },
                 contentAlignment = Alignment.Center,
             ) { app.parley.android.ui.icons.Icon(Lucide.x, IVORY, size = 22.dp, stroke = 2f) }
             Txt(app.parley.android.data.t("settings.accounts.addTitle"), P.type.headline.copy(fontSize = 17.sp), color = IVORY, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
@@ -144,41 +144,41 @@ private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
         ) {
             LogoMark(IVORY, 120.dp)
             Spacer(Modifier.height(28.dp))
-            Txt("Parley", P.type.largeTitle.copy(fontSize = 52.sp, lineHeight = 52.sp, letterSpacing = (-1.82).sp), color = IVORY)
+            Txt(t("settings.plus.iconDefault"), P.type.largeTitle.copy(fontSize = 52.sp, lineHeight = 52.sp, letterSpacing = (-1.82).sp), color = IVORY)
             Spacer(Modifier.height(16.dp))
-            Txt("Messages, calls and updates, in one calm place.", P.type.body.copy(fontSize = 16.sp, lineHeight = 23.2.sp), color = IVORY.copy(alpha = 0.55f), align = TextAlign.Center, modifier = Modifier.width(273.dp))
+            Txt(t("auth.welcome.tagline"), P.type.body.copy(fontSize = 16.sp, lineHeight = 23.2.sp), color = IVORY.copy(alpha = 0.55f), align = TextAlign.Center, modifier = Modifier.width(273.dp))
         }
         Spacer(Modifier.weight(1f))
         Box(
             Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(IVORY),
             contentAlignment = Alignment.Center,
-        ) { Txt("Create account", P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = NIGHT) }
+        ) { Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = NIGHT) }
         Box(Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn), contentAlignment = Alignment.Center) {
-            Txt("Sign in", P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY.copy(alpha = 0.7f))
+            Txt(t("auth.mode.signIn"), P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY.copy(alpha = 0.7f))
         }
         Spacer(Modifier.height(8.dp))
     }
 }
 
-private val ERRORS = mapOf(
-    "auth.mismatch" to "That username and password don't match.",
-    "auth.codeWrong" to "That code isn't right. Try the newest one.",
-    "auth.botCheck" to "The check that you're a person didn't pass. Try again.",
-    "auth.tooManyAttempts" to "Too many tries. Wait a few minutes and try again.",
-    "auth.linkFromApp" to "This account signs in from its own phone.",
-    "auth.handleTaken" to "That username is taken.",
-    "auth.handleInvalid" to "Usernames use 3 to 30 letters, numbers, dots or underscores.",
-    "auth.passwordShort" to "Use at least 8 characters.",
-    "auth.nameMissing" to "Add your name.",
-    "auth.birthDateNeeded" to "Add your date of birth.",
-    "auth.tooYoung" to "You're too young for an account.",
-    "auth.phoneRequired" to "Add your mobile number.",
-    "auth.phoneInvalid" to "That number doesn't look right.",
-    "auth.recoveryWrong" to "That recovery code doesn't match this username.",
-    "network" to "No connection. Check your internet and try again.",
+private val ERRORS get() = mapOf(
+    "auth.mismatch" to t("errors.auth.mismatch"),
+    "auth.codeWrong" to t("errors.auth.codeWrong"),
+    "auth.botCheck" to t("errors.auth.botCheck"),
+    "auth.tooManyAttempts" to t("errors.auth.tooManyAttempts", "count" to 15),
+    "auth.linkFromApp" to t("auth.native.linkFromApp"),
+    "auth.handleTaken" to t("errors.auth.handleTaken"),
+    "auth.handleInvalid" to t("errors.auth.handleInvalid"),
+    "auth.passwordShort" to t("errors.auth.passwordShort", "min" to 8),
+    "auth.nameMissing" to t("errors.auth.nameMissing"),
+    "auth.birthDateNeeded" to t("errors.auth.birthDateNeeded"),
+    "auth.tooYoung" to t("errors.auth.tooYoung"),
+    "auth.phoneRequired" to t("errors.auth.phoneRequired"),
+    "auth.phoneInvalid" to t("errors.auth.phoneInvalid"),
+    "auth.recoveryWrong" to t("errors.auth.recoveryMismatch"),
+    "network" to t("errors.network"),
 )
 
-private fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: "Something went wrong ($code). Try again."
+private fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: t("errors.network")
 
 /**
  * The website's field (ui.tsx FloatField, globals.css .notched): an outline (ink at 22%, at 70% while typed in) with the field's
@@ -317,17 +317,17 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
             Spacer(Modifier.height(112.dp))
             LogoMark(c.foreground, 96.dp)
             Spacer(Modifier.height(24.dp))
-            Txt("Parley", P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 34.sp, letterSpacing = (-1.02).sp))
+            Txt(t("settings.plus.iconDefault"), P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 34.sp, letterSpacing = (-1.02).sp))
             Spacer(Modifier.height(34.dp))
-            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, "Username")
+            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, t("auth.field.username"))
             Spacer(Modifier.height(6.dp))
-            FloatField(password, { password = it }, "Password", password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
+            FloatField(password, { password = it }, t("auth.field.password"), password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
             if (needsCode) {
                 Spacer(Modifier.height(6.dp))
                 FloatField(code, { code = it.filter(Char::isDigit).take(6) }, "6-digit code from your app", keyboard = KeyboardType.Number, ime = ImeAction.Go, onDone = go)
             }
             Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.CenterEnd) {
-                Txt("Forgot your password?", P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.press(onClick = onForgot).padding(vertical = 4.dp))
+                Txt(t("auth.link.forgot"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.press(onClick = onForgot).padding(vertical = 4.dp))
             }
             BotCheckView(bot)
             ErrorLine(error)
@@ -336,22 +336,22 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
             Box(
                 Modifier.fillMaxWidth().height(48.dp).press(enabled = !busy, scaleTo = 0.97f) {
                     when {
-                        handle.length < 3 -> error = "Enter your username."
-                        password.isEmpty() -> error = "Enter your password."
-                        needsCode && code.length < 6 -> error = "Enter the code from your authenticator app."
+                        handle.length < 3 -> error = t("auth.check.username")
+                        password.isEmpty() -> error = t("auth.check.password")
+                        needsCode && code.length < 6 -> error = t("auth.check.twoStep")
                         else -> go()
                     }
                 }.metal(c, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-                else Txt("Sign in", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp), color = c.metalText)
+                else Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp), color = c.metalText)
             }
         }
         Box(
             Modifier.fillMaxWidth().padding(bottom = 16.dp).height(48.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(c.foreground.copy(alpha = 0.055f)),
             contentAlignment = Alignment.Center,
-        ) { Txt("Create account", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp)) }
+        ) { Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp)) }
     }
 }
 
@@ -422,30 +422,30 @@ private fun SignUp(onBack: () -> Unit) {
     }
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Box(Modifier.fillMaxWidth().height(56.dp)) {
-            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = "Back" }.press { back() }, contentAlignment = Alignment.Center) {
+            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press { back() }, contentAlignment = Alignment.Center) {
                 app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
             }
             Box(Modifier.align(Alignment.Center)) { StepDots(at, 4) }
         }
         Spacer(Modifier.height(34.dp))
         Txt(
-            when (at) { 0 -> "What’s your name?"; 1 -> "Choose a username"; 2 -> "Create a password"; else -> "When were you born?" },
+            when (at) { 0 -> t("auth.step.name"); 1 -> t("auth.step.username"); 2 -> t("auth.step.password"); else -> t("auth.step.birthDate") },
             P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp),
         )
         Spacer(Modifier.height(20.dp))
         when (at) {
-            0 -> FloatField(name, { name = it.take(40) }, "Your name", height = 64.dp, big = true, ime = ImeAction.Next, onDone = next)
+            0 -> FloatField(name, { name = it.take(40) }, t("auth.field.name"), height = 64.dp, big = true, ime = ImeAction.Next, onDone = next)
             1 -> {
-                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, "Username", height = 64.dp, big = true, onDone = next)
-                Txt(if (taken) "That username is taken." else "3–24 letters, numbers, dots or underscores", P.type.footnote, color = if (taken) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, t("auth.field.username"), height = 64.dp, big = true, onDone = next)
+                Txt(if (taken) t("errors.auth.handleTaken") else "3–24 letters, numbers, dots or underscores", P.type.footnote, color = if (taken) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
             }
             2 -> {
-                FloatField(password, { password = it }, "Password", height = 64.dp, big = true, password = true, onDone = next)
-                Txt("At least 8 characters", P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                FloatField(password, { password = it }, t("auth.field.password"), height = 64.dp, big = true, password = true, onDone = next)
+                Txt(t("auth.field.passwordRule", "min" to 8), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
             }
             else -> {
-                FloatField(birth, { v -> birth = formatDate(v) }, "Date of birth (YYYY-MM-DD)", height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
-                Txt("Parley is for people aged 13 and over. We check your age and don’t keep your date of birth.", P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                FloatField(birth, { v -> birth = formatDate(v) }, t("auth.field.birthDate") + " (YYYY-MM-DD)", height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
+                Txt(t("auth.field.birthDateHint"), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
                 BotCheckView(bot)
             }
         }
@@ -458,7 +458,7 @@ private fun SignUp(onBack: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-            else Txt(if (at < 3) "Next" else "Create account", P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
+            else Txt(if (at < 3) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
         }
     }
 }
@@ -481,20 +481,20 @@ private fun Recover(onBack: () -> Unit) {
     val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8 && bot.ready
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Box(Modifier.fillMaxWidth().height(56.dp)) {
-            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = "Back" }.press(onClick = onBack), contentAlignment = Alignment.Center) {
+            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press(onClick = onBack), contentAlignment = Alignment.Center) {
                 app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
             }
         }
         Spacer(Modifier.height(20.dp))
-        Txt("Reset your password", P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp))
+        Txt(t("auth.recover.title"), P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp))
         Spacer(Modifier.height(8.dp))
-        Txt("Type your username first. A recovery code only works with the username it belongs to.", P.type.subhead, color = c.mutedForeground)
+        Txt(t("auth.recover.nameFirst"), P.type.subhead, color = c.mutedForeground)
         Spacer(Modifier.height(20.dp))
-        FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, "Username")
+        FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, t("auth.field.username"))
         Spacer(Modifier.height(6.dp))
-        FloatField(code, { code = it.trim() }, "Recovery code")
+        FloatField(code, { code = it.trim() }, t("auth.field.recoveryCode"))
         Spacer(Modifier.height(6.dp))
-        FloatField(password, { password = it }, "New password (8+ characters)", password = true, ime = ImeAction.Done)
+        FloatField(password, { password = it }, t("auth.field.newPasswordHint", "min" to 8), password = true, ime = ImeAction.Done)
         BotCheckView(bot)
         Spacer(Modifier.height(8.dp))
         ErrorLine(error)
@@ -512,7 +512,7 @@ private fun Recover(onBack: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-            else Txt("Reset password", P.type.headline.copy(fontSize = 17.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
+            else Txt(t("auth.submit.reset"), P.type.headline.copy(fontSize = 17.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
         }
     }
 }
@@ -533,17 +533,17 @@ private fun RecoveryCode(code: String, onDone: () -> Unit) {
     val clip = LocalClipboardManager.current
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(24.dp)) {
         Spacer(Modifier.height(24.dp))
-        Txt("Your recovery code", P.type.largeTitle.copy(fontSize = 30.sp))
+        Txt(t("auth.recovery.title"), P.type.largeTitle.copy(fontSize = 30.sp))
         Spacer(Modifier.height(10.dp))
-        Txt("If you forget your password, this code gets you back in. Keep it somewhere safe. It's shown only once.", P.type.callout, color = c.mutedForeground)
+        Txt(t("auth.recovery.body"), P.type.callout, color = c.mutedForeground)
         Spacer(Modifier.height(28.dp))
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(20.dp)).padding(vertical = 26.dp), contentAlignment = Alignment.Center) {
             Txt(code, P.type.title.copy(fontFamily = FontFamily.Monospace, fontSize = 24.sp, letterSpacing = 1.sp), weight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(12.dp))
-        SecondaryButton("Copy code", Modifier.fillMaxWidth()) { clip.setText(AnnotatedString(code)) }
+        SecondaryButton(t("auth.native.copyCode"), Modifier.fillMaxWidth()) { clip.setText(AnnotatedString(code)) }
         Spacer(Modifier.weight(1f))
-        PrimaryButton("I've saved it", Modifier.fillMaxWidth(), onClick = onDone)
+        PrimaryButton(t("auth.recovery.continue"), Modifier.fillMaxWidth(), onClick = onDone)
     }
 }
 
@@ -591,7 +591,7 @@ private fun BotCheckView(check: BotCheck) {
                         fun token(t: String) {
                             post { check.token = t }
                         }
-                    }, "Parley")
+                    }, t("settings.plus.iconDefault"))
                 }
             },
             update = { web ->

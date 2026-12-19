@@ -672,4 +672,8 @@ export const ar: Translation<typeof en> = {
   "native.removed": "تمت إزالتك من المكالمة",
   "mini.elsewhere": "على جهاز آخر",
   "mini.elsewhereLabel": "مكالمة مع {name} على جهاز آخر",
+  "native.needMic": "يحتاج Parley إلى الميكروفون لإجراء مكالمة.",
+  "native.moved": "انتقلت المكالمة إلى جهاز آخر",
+  "native.someone": "شخص ما",
+  "native.cantJoin": "تعذّر الانضمام إلى المكالمة.",
 };

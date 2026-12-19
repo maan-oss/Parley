@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import app.parley.android.data.t
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -365,7 +366,7 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
             // grown in with it, so they read over what scrolls under them.
             val c = P.colors
             Box(
-                Modifier.size(40.dp).semantics { contentDescription = "Back"; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
+                Modifier.size(40.dp).semantics { contentDescription = t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
                 contentAlignment = Alignment.Center,
             ) {
                 if (morph != null) Box(Modifier.matchParentSize().graphicsLayer { val k = morph(); alpha = k; scaleX = 0.8f + 0.2f * k; scaleY = 0.8f + 0.2f * k }.glass(c, CircleShape))

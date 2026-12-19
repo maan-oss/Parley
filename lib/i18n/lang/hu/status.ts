@@ -311,4 +311,7 @@ export const hu: Translation<typeof en> = {
   "place.music": "Zene: {title}",
   "place.question": "Kérdés: {prompt}",
   "place.poll": "Szavazás: {question}",
+  "native.tooLong": "Egy frissítés legfeljebb egy perc hosszú lehet. Válassz rövidebb klipet.",
+  "native.tooBig": "Ez a klip túl nagy egy frissítéshez. Próbálj rövidebbet.",
+  "native.ownSticker": "A saját matricáid ezen a telefonon maradnak, ezért nem kerülhetnek frissítésbe.",
 };

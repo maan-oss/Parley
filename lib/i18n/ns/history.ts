@@ -25,4 +25,6 @@ export const en = {
   offerFrom: "Ask {device} to send your earlier messages. Nothing moves until you approve it there.",
   offerAny: "Ask your other device to send your earlier messages. Nothing moves until you approve it there.",
   offerYes: "Bring them here",
+  "native.onOther_one": "{count} earlier message is on your other devices. Open Parley on one of them and tap Share to read it here.",
+  "native.onOther_other": "{count} earlier messages are on your other devices. Open Parley on one of them and tap Share to read them here.",
 } satisfies Messages;

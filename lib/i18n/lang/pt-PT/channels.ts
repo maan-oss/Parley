@@ -177,4 +177,7 @@ export const ptPT: Translation<typeof en> = {
   "insights.spanViews_many": "{count} visualizações",
   "insights.top": "Publicações mais vistas, últimos 30 dias",
   "insights.noPosts": "Não foi publicado nada nos últimos 30 dias.",
+  "native.createSub": "Publique para todos os que o seguem",
+  "native.createNote": "Qualquer pessoa no Parley o pode encontrar e seguir. Os seguidores veem as suas publicações, não o seu número nem o seu perfil.",
+  "native.making": "A criar…",
 };

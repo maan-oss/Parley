@@ -170,4 +170,7 @@ export const fa: Translation<typeof en> = {
   "insights.spanViews_other": "{count} بازدید",
   "insights.top": "پربازدیدترین پست‌ها، ۳۰ روز گذشته",
   "insights.noPosts": "در ۳۰ روز گذشته چیزی منتشر نشده است.",
+  "native.createSub": "برای همهٔ دنبال‌کنندگانش پست بگذارید",
+  "native.createNote": "هر کسی در Parley می‌تواند آن را پیدا و دنبال کند. دنبال‌کنندگان پست‌های شما را می‌بینند، نه شماره یا نمایه‌تان را.",
+  "native.making": "در حال ساخت…",
 };

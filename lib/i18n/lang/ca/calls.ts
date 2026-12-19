@@ -618,4 +618,8 @@ export const ca: Translation<typeof en> = {
   "native.removed": "T’han tret de la trucada",
   "mini.elsewhere": "En un altre dispositiu",
   "mini.elsewhereLabel": "Trucada amb {name} en un altre dispositiu",
+  "native.needMic": "Parley necessita el micròfon per a una trucada.",
+  "native.moved": "La trucada s’ha passat a un altre dispositiu",
+  "native.someone": "Algú",
+  "native.cantJoin": "No s’ha pogut entrar a la trucada.",
 };

@@ -18,4 +18,6 @@ export const zu: Translation<typeof en> = {
   "offerFrom": "Cela i-{device} ithumele imilayezo yakho yangaphambili. Akukho okudluliswayo uze ukuvume lapho.",
   "offerAny": "Cela enye idivayisi yakho ithumele imilayezo yakho yangaphambili. Akukho okudluliswayo uze ukuvume lapho.",
   "offerYes": "Kulethe lapha",
+  "native.onOther_one": "Umlayezo wangaphambili ongu-{count} usemadivayisini akho amanye. Vula i-Parley kwenye yawo bese uthepha u-Yabelana ukuze uwufunde lapha.",
+  "native.onOther_other": "Imilayezo yangaphambili engu-{count} isemadivayisini akho amanye. Vula i-Parley kwenye yawo bese uthepha u-Yabelana ukuze uyifunde lapha.",
 };

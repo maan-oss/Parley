@@ -311,4 +311,7 @@ export const ha: Translation<typeof en> = {
   "place.music": "Kiɗa: {title}",
   "place.question": "Tambaya: {prompt}",
   "place.poll": "Zaɓe: {question}",
+  "native.tooLong": "Sabuntawa za ta iya kai minti ɗaya kawai. Zaɓi gajeren bidiyo.",
+  "native.tooBig": "Wannan bidiyon ya yi girma da yawa don sabuntawa. Gwada gajere.",
+  "native.ownSticker": "Lambobinka na kanka suna kan wannan wayar, don haka ba za a iya saka su a sabuntawa ba.",
 };

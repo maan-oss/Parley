@@ -119,4 +119,6 @@ export const fil: Translation<typeof en> = {
   "error.reload": "I-reload ang pahina",
   "error.home": "Pumunta sa mga chat",
   "error.code": "Code ng error: {code}",
+  "native.checked": "May check",
+  "native.notChecked": "Walang check",
 };

@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -87,7 +88,7 @@ fun MentionList(query: String, members: List<Person>, canEveryone: Boolean, onPi
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Txt("@everyone", P.type.bodyMedium)
-                    Txt("Notify everyone in this group", P.type.footnote, color = c.mutedForeground)
+                    Txt(t("thread.mention.everyone"), P.type.footnote, color = c.mutedForeground)
                 }
             }
             if (fits.isNotEmpty()) Divider(start = 56.dp)

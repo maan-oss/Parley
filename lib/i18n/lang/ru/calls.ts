@@ -650,4 +650,8 @@ export const ru: Translation<typeof en> = {
   "native.removed": "Вас удалили из звонка",
   "mini.elsewhere": "На другом устройстве",
   "mini.elsewhereLabel": "Звонок с {name} на другом устройстве",
+  "native.needMic": "Parley нужен микрофон для звонка.",
+  "native.moved": "Звонок перешёл на другое устройство",
+  "native.someone": "Кто-то",
+  "native.cantJoin": "Не удалось присоединиться к звонку.",
 };

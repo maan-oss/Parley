@@ -119,4 +119,6 @@ export const kn: Translation<typeof en> = {
   "error.reload": "ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ",
   "error.home": "ಚಾಟ್‌ಗಳಿಗೆ ಹೋಗಿ",
   "error.code": "ದೋಷ ಕೋಡ್: {code}",
+  "native.checked": "ಗುರುತಿಸಲಾಗಿದೆ",
+  "native.notChecked": "ಗುರುತಿಸಿಲ್ಲ",
 };

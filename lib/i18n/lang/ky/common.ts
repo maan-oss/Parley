@@ -119,4 +119,6 @@ export const ky: Translation<typeof en> = {
   "error.reload": "Баракты кайра жүктөө",
   "error.home": "Чаттарга өтүү",
   "error.code": "Ката коду: {code}",
+  "native.checked": "Белгиленген",
+  "native.notChecked": "Белгиленген эмес",
 };

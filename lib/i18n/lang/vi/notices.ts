@@ -109,4 +109,6 @@ export const vi: Translation<typeof en> = {
   "family.endedTeen": "Việc giám sát bởi {parent} đã kết thúc. Bạn có thể tự đổi lại cài đặt của mình.",
   boardAdded: "{who} đã thêm vào bảng",
   boardAddedYou: "Bạn đã thêm vào bảng",
+  "native.callsChannel": "Cuộc gọi đến",
+  "native.callsChannelNote": "Cuộc gọi khi Parley đang đóng",
 };

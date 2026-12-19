@@ -614,4 +614,8 @@ export const bn: Translation<typeof en> = {
   "native.removed": "আপনাকে কল থেকে সরিয়ে দেওয়া হয়েছে",
   "mini.elsewhere": "অন্য ডিভাইসে",
   "mini.elsewhereLabel": "অন্য ডিভাইসে {name}-এর সাথে কল",
+  "native.needMic": "কল করতে Parley-এর মাইক্রোফোন দরকার।",
+  "native.moved": "কলটি অন্য ডিভাইসে চলে গেছে",
+  "native.someone": "কেউ একজন",
+  "native.cantJoin": "কলে যোগ দেওয়া যায়নি।",
 };

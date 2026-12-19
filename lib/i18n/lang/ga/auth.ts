@@ -65,4 +65,6 @@ export const ga: Translation<typeof en> = {
   "session.signedOut": "Logálann an brabhsálaí seo amach gach sé huaire an chloig. Chun logáil isteach arís, nasc é ón aip Parley ar do ghuthán.",
   "invited": "Tá cuireadh agat. Déan cuntas, nó sínigh isteach má tá ceann agat, agus rachaidh tú díreach ann.",
   "invitedShort": "Tá cuireadh agat.",
+  "native.linkFromApp": "Síníonn an cuntas seo isteach óna fhón féin.",
+  "native.copyCode": "Cóipeáil an cód",
 };

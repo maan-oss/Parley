@@ -119,4 +119,6 @@ export const ps: Translation<typeof en> = {
   "error.reload": "پاڼه بیا پورته کړئ",
   "error.home": "چټونو ته لاړ شئ",
   "error.code": "د تېروتنې کوډ: {code}",
+  "native.checked": "نښه شوی",
+  "native.notChecked": "نښه نه دی",
 };

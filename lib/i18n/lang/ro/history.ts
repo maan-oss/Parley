@@ -18,4 +18,6 @@ export const ro: Translation<typeof en> = {
   "offerFrom": "Cere-i lui {device} să trimită mesajele tale anterioare. Nimic nu se mută până nu aprobi acolo.",
   "offerAny": "Cere-i celuilalt dispozitiv să trimită mesajele tale anterioare. Nimic nu se mută până nu aprobi acolo.",
   "offerYes": "Adu-le aici",
+  "native.onOther_one": "{count} mesaj anterior este pe celelalte dispozitive ale tale. Deschide Parley pe unul dintre ele și atinge Distribuie ca să-l citești aici.",
+  "native.onOther_other": "{count} mesaje anterioare sunt pe celelalte dispozitive ale tale. Deschide Parley pe unul dintre ele și atinge Distribuie ca să le citești aici.",
 };

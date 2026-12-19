@@ -109,4 +109,6 @@ export const mr: Translation<typeof en> = {
   "family.endedTeen": "{parent} यांची देखरेख संपली आहे. तुमच्या सेटिंग्ज आता तुम्ही पुन्हा स्वतः बदलू शकता.",
   boardAdded: "{who} यांनी बोर्डवर जोडले",
   boardAddedYou: "तुम्ही बोर्डवर जोडले",
+  "native.callsChannel": "येणारे कॉल",
+  "native.callsChannelNote": "Parley बंद असताना कॉल",
 };

@@ -18,4 +18,6 @@ export const uz: Translation<typeof en> = {
   "offerFrom": "{device} qurilmasidan avvalgi xabarlaringizni yuborishni so‘rang. U yerda tasdiqlamaguningizcha hech narsa ko‘chmaydi.",
   "offerAny": "Boshqa qurilmangizdan avvalgi xabarlaringizni yuborishni so‘rang. U yerda tasdiqlamaguningizcha hech narsa ko‘chmaydi.",
   "offerYes": "Shu yerga olib kelish",
+  "native.onOther_one": "Boshqa qurilmalaringizda {count} ta oldingi xabar bor. Ulardan birida Parley’ni oching va bu yerda o‘qish uchun Ulashish tugmasini bosing.",
+  "native.onOther_other": "Boshqa qurilmalaringizda {count} ta oldingi xabar bor. Ulardan birida Parley’ni oching va bu yerda o‘qish uchun Ulashish tugmasini bosing.",
 };

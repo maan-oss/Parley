@@ -170,4 +170,7 @@ export const hi: Translation<typeof en> = {
   "insights.spanViews_other": "{count} व्यू",
   "insights.top": "सबसे ज़्यादा देखी गई पोस्ट, पिछले 30 दिन",
   "insights.noPosts": "पिछले 30 दिन में कुछ भी पोस्ट नहीं किया गया।",
+  "native.createSub": "इसे फ़ॉलो करने वाले सभी लोगों के लिए पोस्ट करें",
+  "native.createNote": "Parley पर कोई भी इसे ढूँढकर फ़ॉलो कर सकता है। फ़ॉलोअर आपकी पोस्ट देखते हैं, आपका नंबर या प्रोफ़ाइल नहीं।",
+  "native.making": "बनाया जा रहा है…",
 };

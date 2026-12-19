@@ -119,4 +119,6 @@ export const ja: Translation<typeof en> = {
   "error.reload": "ページを再読み込み",
   "error.home": "チャットへ移動",
   "error.code": "エラーコード：{code}",
+  "native.checked": "チェック済み",
+  "native.notChecked": "未チェック",
 };

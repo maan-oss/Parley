@@ -170,4 +170,7 @@ export const af: Translation<typeof en> = {
   "insights.spanViews_other": "{count} kyke",
   "insights.top": "Mees gesiene plasings, laaste 30 dae",
   "insights.noPosts": "Niks is die afgelope 30 dae geplaas nie.",
+  "native.createSub": "Plaas vir almal wat dit volg",
+  "native.createNote": "Enigiemand op Parley kan dit vind en volg. Volgers sien jou plasings, nie jou nommer of profiel nie.",
+  "native.making": "Maak dit…",
 };

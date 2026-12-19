@@ -109,4 +109,6 @@ export const sw: Translation<typeof en> = {
   "family.endedTeen": "Usimamizi wa {parent} umeisha. Mipangilio yako ni yako kubadilisha tena.",
   boardAdded: "{who} ameongeza kitu kwenye ubao",
   boardAddedYou: "Umeongeza kitu kwenye ubao",
+  "native.callsChannel": "Simu zinazoingia",
+  "native.callsChannelNote": "Simu Parley ikiwa imefungwa",
 };

@@ -65,4 +65,6 @@ export const ko: Translation<typeof en> = {
   "session.signedOut": "이 브라우저는 6시간마다 로그아웃돼요. 다시 로그인하려면 휴대폰의 Parley 앱에서 연결해 주세요.",
   "invited": "초대받았습니다. 계정을 만들거나 계정이 있으면 로그인하세요. 바로 이동합니다.",
   "invitedShort": "초대받았습니다.",
+  "native.linkFromApp": "이 계정은 자신의 휴대전화에서 로그인합니다.",
+  "native.copyCode": "코드 복사",
 };

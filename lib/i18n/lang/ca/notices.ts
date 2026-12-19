@@ -117,4 +117,6 @@ export const ca: Translation<typeof en> = {
   "family.endedTeen": "La supervisió de {parent} ha acabat. Ara pot tornar a canviar la seva configuració.",
   boardAdded: "{who} ha afegit alguna cosa al tauler",
   boardAddedYou: "Has afegit alguna cosa al tauler",
+  "native.callsChannel": "Trucades entrants",
+  "native.callsChannelNote": "Trucades mentre Parley està tancat",
 };

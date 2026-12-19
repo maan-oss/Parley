@@ -119,4 +119,6 @@ export const ca: Translation<typeof en> = {
   "error.reload": "Recarregar la pàgina",
   "error.home": "Anar als xats",
   "error.code": "Codi d’error: {code}",
+  "native.checked": "Marcat",
+  "native.notChecked": "Sense marcar",
 };

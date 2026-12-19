@@ -119,4 +119,6 @@ export const id: Translation<typeof en> = {
   "error.reload": "Muat ulang halaman",
   "error.home": "Buka chat",
   "error.code": "Kode galat: {code}",
+  "native.checked": "Dicentang",
+  "native.notChecked": "Tidak dicentang",
 };

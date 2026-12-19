@@ -614,4 +614,8 @@ export const ko: Translation<typeof en> = {
   "native.removed": "통화에서 내보내졌습니다",
   "mini.elsewhere": "다른 기기에서 통화 중",
   "mini.elsewhereLabel": "다른 기기에서 {name}님과 통화 중",
+  "native.needMic": "통화하려면 Parley에 마이크 권한이 필요합니다.",
+  "native.moved": "통화가 다른 기기로 옮겨졌습니다",
+  "native.someone": "누군가",
+  "native.cantJoin": "통화에 참여하지 못했습니다.",
 };

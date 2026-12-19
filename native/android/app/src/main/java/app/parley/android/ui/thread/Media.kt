@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.layout.positionInWindow
@@ -361,9 +362,9 @@ fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
 fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(start = 18.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).padding(vertical = 6.dp)) {
-            if (once) Txt("Opens once. No caption.", P.type.body, color = Color.White.copy(alpha = 0.6f), maxLines = 1)
+            if (once) Txt(t("media.editor.noCaption"), P.type.body, color = Color.White.copy(alpha = 0.6f), maxLines = 1)
             else {
-                if (caption.isEmpty()) Txt("Add a caption", P.type.body, color = Color.White.copy(alpha = 0.6f))
+                if (caption.isEmpty()) Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f))
                 BasicTextField(
                     caption,
                     onCaption,
@@ -382,7 +383,7 @@ fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onT
                 .clip(CircleShape)
                 .background(if (once) Color.White else Color.Transparent)
                 .then(if (once) Modifier else Modifier.border(1.6.dp, Color.White.copy(alpha = 0.85f), CircleShape))
-                .semantics { contentDescription = if (once) "View once on" else "View once off"; role = androidx.compose.ui.semantics.Role.Switch }
+                .semantics { contentDescription = if (once) t("media.editor.viewOnceOn") else t("media.viewOnce.title"); role = androidx.compose.ui.semantics.Role.Switch }
                 .press(haptic = true, onClick = onToggle),
             contentAlignment = Alignment.Center,
         ) { OnceMark(if (once) Color.Black else Color.White, 15.sp) }
@@ -415,7 +416,7 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
     }
     LaunchedEffect(messageId) {
         val bytes = try { repo.engine.openViewOnce(messageId) } catch (e: uniffi.parley_core.EngineException) {
-            app.parley.android.ui.components.Toasts.show(if (e.code() == "media.viewOnceOpened") "This has been opened already." else "This couldn't be opened. Check your connection.")
+            app.parley.android.ui.components.Toasts.show(if (e.code() == "media.viewOnceOpened") t("errors.media.viewOnceOpened") else t("thread.native.docFailed"))
             onClose()
             return@LaunchedEffect
         }
@@ -441,11 +442,11 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }
         Row(Modifier.statusBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose).semantics { contentDescription = "Close" }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose).semantics { contentDescription = t("common.close") }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
             }
             Spacer(Modifier.width(12.dp))
-            Txt(if (video) "View once video" else "View once photo", P.type.headline, color = Color.White)
+            Txt(if (video) t("media.viewOnce.videoTitle") else t("media.viewOnce.photoTitle"), P.type.headline, color = Color.White)
         }
     }
 }

@@ -614,4 +614,8 @@ export const th: Translation<typeof en> = {
   "native.removed": "คุณถูกนำออกจากการโทร",
   "mini.elsewhere": "บนอุปกรณ์อื่น",
   "mini.elsewhereLabel": "สายกับ {name} บนอุปกรณ์อื่น",
+  "native.needMic": "Parley ต้องใช้ไมโครโฟนสำหรับการโทร",
+  "native.moved": "สายย้ายไปที่อุปกรณ์อื่นแล้ว",
+  "native.someone": "ใครบางคน",
+  "native.cantJoin": "เข้าร่วมสายไม่ได้",
 };

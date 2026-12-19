@@ -117,4 +117,6 @@ export const he: Translation<typeof en> = {
   "family.endedTeen": "הפיקוח של {parent} הסתיים. ההגדרות שלך שוב בשליטתך.",
   boardAdded: "{who} הוסיף/ה ללוח",
   boardAddedYou: "הוספת ללוח",
+  "native.callsChannel": "שיחות נכנסות",
+  "native.callsChannelNote": "שיחות כש-Parley סגור",
 };

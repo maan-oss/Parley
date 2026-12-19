@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.data.t
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -73,7 +74,7 @@ fun PinnedBar(m: MessageRow, index: Int, count: Int, onTap: () -> Unit, onHold: 
         Modifier.padding(horizontal = 12.dp).fillMaxWidth()
             .shadow(8.dp, RoundedCornerShape(18.dp), ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
             .clip(RoundedCornerShape(18.dp)).background(c.card)
-            .semantics { contentDescription = "Pinned message" + if (count > 1) ", ${index + 1} of $count" else "" }
+            .semantics { contentDescription = t("thread.pinned.one") + if (count > 1) ", ${index + 1} of $count" else "" }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onHold, onClick = onTap)
             .padding(start = 12.dp, end = 14.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -90,8 +91,8 @@ fun PinnedBar(m: MessageRow, index: Int, count: Int, onTap: () -> Unit, onHold: 
         Icon(Lucide.pin, c.foreground, size = 16.dp, stroke = 2f)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Txt(if (m.mine) "You" else m.senderName.ifEmpty { "Pinned message" }, P.type.caption, color = c.mutedForeground, maxLines = 1)
-            Txt(words.ifEmpty { "Message" }, P.type.subhead, maxLines = 1)
+            Txt(if (m.mine) t("common.you") else m.senderName.ifEmpty { t("thread.pinned.one") }, P.type.caption, color = c.mutedForeground, maxLines = 1)
+            Txt(words.ifEmpty { t("thread.preview.message") }, P.type.subhead, maxLines = 1)
         }
     }
 }

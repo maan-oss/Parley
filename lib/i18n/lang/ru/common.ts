@@ -119,4 +119,6 @@ export const ru: Translation<typeof en> = {
   "error.reload": "Перезагрузить страницу",
   "error.home": "Перейти к чатам",
   "error.code": "Код ошибки: {code}",
+  "native.checked": "Отмечено",
+  "native.notChecked": "Не отмечено",
 };

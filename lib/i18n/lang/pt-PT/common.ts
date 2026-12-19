@@ -119,4 +119,6 @@ export const ptPT: Translation<typeof en> = {
   "error.reload": "Recarregar a página",
   "error.home": "Ir para as conversas",
   "error.code": "Código de erro: {code}",
+  "native.checked": "Marcado",
+  "native.notChecked": "Não marcado",
 };

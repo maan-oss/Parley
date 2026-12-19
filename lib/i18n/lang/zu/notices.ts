@@ -109,4 +109,6 @@ export const zu: Translation<typeof en> = {
   "family.endedTeen": "Ukwengamela kuka-{parent} kuphelile. Izilungiselelo zakho ziphinde ziba ngezakho ukuzishintsha.",
   boardAdded: "U-{who} wengeze okuthile ebhodini",
   boardAddedYou: "Wengeze okuthile ebhodini",
+  "native.callsChannel": "Amakholi angenayo",
+  "native.callsChannelNote": "Amakholi lapho i-Parley ivaliwe",
 };

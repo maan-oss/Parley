@@ -316,4 +316,7 @@ export const he: Translation<typeof en> = {
   "place.music": "מוזיקה: {title}",
   "place.question": "שאלה: {prompt}",
   "place.poll": "סקר: {question}",
+  "native.tooLong": "עדכון יכול להיות באורך דקה לכל היותר. כדאי לבחור קטע קצר יותר.",
+  "native.tooBig": "הקטע הזה גדול מדי לעדכון. אפשר לנסות קטע קצר יותר.",
+  "native.ownSticker": "המדבקות שלך נשארות בטלפון הזה, ולכן אי אפשר לשים אותן בעדכון.",
 };

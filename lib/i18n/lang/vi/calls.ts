@@ -614,4 +614,8 @@ export const vi: Translation<typeof en> = {
   "native.removed": "Bạn đã bị đưa ra khỏi cuộc gọi",
   "mini.elsewhere": "Trên thiết bị khác",
   "mini.elsewhereLabel": "Cuộc gọi với {name} trên thiết bị khác",
+  "native.needMic": "Parley cần micrô để gọi.",
+  "native.moved": "Cuộc gọi đã chuyển sang thiết bị khác",
+  "native.someone": "Ai đó",
+  "native.cantJoin": "Không thể tham gia cuộc gọi.",
 };

@@ -614,4 +614,8 @@ export const fil: Translation<typeof en> = {
   "native.removed": "Inalis ka sa tawag",
   "mini.elsewhere": "Sa ibang device",
   "mini.elsewhereLabel": "Tawag kay {name} sa ibang device",
+  "native.needMic": "Kailangan ng Parley ang mikropono para sa tawag.",
+  "native.moved": "Lumipat ang tawag sa ibang device",
+  "native.someone": "May isang tao",
+  "native.cantJoin": "Hindi makasali sa tawag.",
 };

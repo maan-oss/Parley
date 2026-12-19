@@ -153,9 +153,7 @@ fun SettingsScreen(nav: Navigator) {
     }
 }
 
-private const val ENCRYPTION = "Every message, reaction and call key is sealed on this phone before it leaves, with Olm and Megolm (the double ratchet), and sealed again with ML-KEM-1024, so it stays closed even to a future quantum computer. Parley's servers carry only sealed copies. This app's encryption is the same Rust code the website uses, compiled for the phone."
 
-private fun deviceText(id: String?) = "This phone is a device of its own on your account, with its own keys.\n\nDevice: ${id ?: "setting up"}\n\nMessages sent before this device existed are sealed to your other devices. Open Parley on one of them to share them here."
 
 @Composable
 fun Group(content: @Composable () -> Unit) {
@@ -203,7 +201,7 @@ fun PersonScreen(nav: Navigator, userId: String) {
     // The website's Contact info: a banner in the person's colours with their picture over its edge, their name and handle,
     // four keys, then the chat's things in cards.
     Column(Modifier.fillMaxSize().background(c.background)) {
-        app.parley.android.ui.components.BackHeader("Contact info", onBack = { nav.pop() })
+        app.parley.android.ui.components.BackHeader(t("info.contactInfo"), onBack = { nav.pop() })
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(172.dp)) {
                 val (a, b) = app.parley.android.ui.theme.hueColors(person?.hue ?: 0)
@@ -222,35 +220,35 @@ fun PersonScreen(nav: Navigator, userId: String) {
             Txt(if (person?.online == true) "online" else When.lastSeen(person?.lastSeen), P.type.caption.copy(fontSize = 12.5.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = c.mutedForeground)
             Spacer(Modifier.height(26.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Action(Lucide.phone, "Audio") { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }
-                Action(Lucide.video, "Video") { app.parley.android.calls.CallPermissions.ask(true) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, true) } }
-                Action(Lucide.messageCircle, "Message") { chat?.let { nav.toThread(it.id) } ?: scopeOpen(nav, userId) }
-                Action(Lucide.search, "Search") { chat?.let { nav.toThread(it.id, find = true) } }
+                Action(Lucide.phone, t("settings.autoDownload.audio")) { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }
+                Action(Lucide.video, t("calls.video")) { app.parley.android.calls.CallPermissions.ask(true) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, true) } }
+                Action(Lucide.messageCircle, t("calls.incoming.message")) { chat?.let { nav.toThread(it.id) } ?: scopeOpen(nav, userId) }
+                Action(Lucide.search, t("common.search")) { chat?.let { nav.toThread(it.id, find = true) } }
             }
             Spacer(Modifier.height(8.dp))
             if (chat != null) {
                 Group {
-                    SettingRow(Lucide.image, "Media, links and docs", value = if (shared > 0) shared.toString() else "None") { nav.push(Route.SharedMedia(chat.id)) }
-                    SettingRow(Lucide.star, "Starred messages", value = if (starred > 0) starred.toString() else "None", last = true) { nav.push(Route.Starred(chat.id)) }
+                    SettingRow(Lucide.image, t("info.media.title"), value = if (shared > 0) shared.toString() else t("settings.storage.none")) { nav.push(Route.SharedMedia(chat.id)) }
+                    SettingRow(Lucide.star, t("chats.starred"), value = if (starred > 0) starred.toString() else t("settings.storage.none"), last = true) { nav.push(Route.Starred(chat.id)) }
                 }
-                GroupTitle("Chat settings", Modifier.fillMaxWidth())
+                GroupTitle(t("chats.menu.settings"), Modifier.fillMaxWidth())
                 Group {
-                    app.parley.android.ui.settings.ToggleRow("Favourite", null, chat.favorite, icon = Lucide.heart) { on -> repo.scope.launch { try { repo.engine.setFavorite(chat.id, on) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be changed.") } } }
-                    app.parley.android.ui.settings.ToggleRow("Mute notifications", null, chat.muted, icon = Lucide.bell) { on -> repo.engine.setChat(chat.id, null, null, on) }
-                    SettingRow(Lucide.clock, "Disappearing messages", if (chat.disappearing == "off") "Off" else "Messages go after ${timerLabel(chat.disappearing).lowercase()}", last = true) { nav.push(Route.Timer(chat.id)) }
+                    app.parley.android.ui.settings.ToggleRow(t("chats.favorites.rowTitle"), null, chat.favorite, icon = Lucide.heart) { on -> repo.scope.launch { try { repo.engine.setFavorite(chat.id, on) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("info.native.changeFailed")) } } }
+                    app.parley.android.ui.settings.ToggleRow(t("info.mute.title"), null, chat.muted, icon = Lucide.bell) { on -> repo.engine.setChat(chat.id, null, null, on) }
+                    SettingRow(Lucide.clock, t("thread.disappearing.title"), if (chat.disappearing == "off") t("settings.chatBackup.rowOff") else t("info.disappearing.rowOn", "length" to timerLabel(chat.disappearing).lowercase()), last = true) { nav.push(Route.Timer(chat.id)) }
                 }
-                GroupTitle("Privacy and security", Modifier.fillMaxWidth())
+                GroupTitle(t("info.section.privacy"), Modifier.fillMaxWidth())
                 Group {
-                    SettingRow(Lucide.lock, "Encryption", "Messages and calls are end-to-end encrypted. Tap to check.") { nav.push(Route.SafetyNumber(userId)) }
-                    SettingRow(Lucide.lockKeyhole, if (chat.locked) "Unlock chat" else "Chat lock", if (chat.locked) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
+                    SettingRow(Lucide.lock, t("info.encryption.title"), t("thread.intro.sealed")) { nav.push(Route.SafetyNumber(userId)) }
+                    SettingRow(Lucide.lockKeyhole, if (chat.locked) t("info.lock.unlockAction") else t("info.lock.title"), if (chat.locked) null else t("info.native.lockHint"), last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                 }
             }
             if (person != null && !person.isMe) {
                 Group {
-                    SettingRow(Lucide.ban, if (blocked) "Unblock $first" else "Block $first", danger = !blocked) { app.parley.android.ui.chats.askBlock(userId, person.name, !blocked) }
-                    if (chat != null) SettingRow(Lucide.flag, "Report contact", danger = true) { nav.push(Route.Report(chat.id)) }
-                    if (chat != null) SettingRow(Lucide.eraser, "Clear chat", danger = true) { app.parley.android.ui.chats.askClear(chat.id) }
-                    if (chat != null) SettingRow(Lucide.trash, "Delete chat", danger = true, last = true) { app.parley.android.ui.chats.askDelete(chat, nav) }
+                    SettingRow(Lucide.ban, if (blocked) t("info.block.unblockName", "name" to first) else t("info.block.blockName", "name" to first), danger = !blocked) { app.parley.android.ui.chats.askBlock(userId, person.name, !blocked) }
+                    if (chat != null) SettingRow(Lucide.flag, t("info.report.contact"), danger = true) { nav.push(Route.Report(chat.id)) }
+                    if (chat != null) SettingRow(Lucide.eraser, t("assistant.chatClear"), danger = true) { app.parley.android.ui.chats.askClear(chat.id) }
+                    if (chat != null) SettingRow(Lucide.trash, t("chats.row.delete"), danger = true, last = true) { app.parley.android.ui.chats.askDelete(chat, nav) }
                 }
             }
         }
@@ -274,18 +272,18 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
     val person = remember(userId) { repo.person(userId) }
     var safety by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(userId) { safety = try { repo.engine.safetyNumber(listOf(userId)) } catch (e: Exception) { null } }
-    SettingsPage(nav, "Encryption") {
+    SettingsPage(nav, t("info.encryption.title")) {
         Group {
             Column(Modifier.padding(18.dp)) {
-                Txt("Safety number", P.type.headline)
+                Txt(t("info.encryption.sheet"), P.type.headline)
                 Spacer(Modifier.height(10.dp))
                 val s = safety
                 Txt(
-                    if (s == null) "Working out the number…" else s.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") },
+                    if (s == null) t("info.encryption.working") else s.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") },
                     P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 16.sp, lineHeight = 26.sp),
                 )
                 Spacer(Modifier.height(10.dp))
-                Txt("Compare these numbers with ${person?.name?.substringBefore(' ') ?: "them"} on their phone. If they match, only the two of you can read this chat.", P.type.subhead, color = P.colors.mutedForeground)
+                Txt(t("info.encryption.explain", "name" to (person?.name?.substringBefore(' ') ?: "")), P.type.subhead, color = P.colors.mutedForeground)
             }
         }
     }

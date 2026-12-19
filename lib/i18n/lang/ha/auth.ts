@@ -65,4 +65,6 @@ export const ha: Translation<typeof en> = {
   "session.signedOut": "Wannan browser yana fita daga asusu duk bayan awa shida. Don sake shiga, ku haɗa shi daga app ɗin Parley a wayarku.",
   "invited": "An gayyace ka. Ƙirƙiri asusu, ko shiga idan kana da shi, za ka tafi can kai tsaye.",
   "invitedShort": "An gayyace ka.",
+  "native.linkFromApp": "Wannan asusun yana shiga daga wayarsa.",
+  "native.copyCode": "Kwafi lambar",
 };

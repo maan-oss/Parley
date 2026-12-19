@@ -311,4 +311,7 @@ export const af: Translation<typeof en> = {
   "place.music": "Musiek: {title}",
   "place.question": "Vraag: {prompt}",
   "place.poll": "Peiling: {question}",
+  "native.tooLong": "Opdaterings kan hoogstens ’n minuut lank wees. Kies ’n korter snit.",
+  "native.tooBig": "Hierdie snit is te groot vir ’n opdatering. Probeer ’n korter een.",
+  "native.ownSticker": "Jou eie plakkers bly op hierdie foon, so hulle kan nie op ’n opdatering gaan nie.",
 };

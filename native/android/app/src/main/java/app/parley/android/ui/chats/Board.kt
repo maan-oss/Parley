@@ -821,7 +821,7 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
                             val on = i in e.done
                             Row(
                                 Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                                    .semantics { role = Role.Checkbox; stateDescription = if (on) "Checked" else "Not checked" }
+                                    .semantics { role = Role.Checkbox; stateDescription = if (on) t("common.native.checked") else t("common.native.notChecked") }
                                     .press(enabled = canTick, scaleTo = 0.98f) { onTick(e, i) }.padding(vertical = 6.dp),
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
@@ -930,7 +930,7 @@ internal fun composeSheet(chatId: String, firstKind: String, entry: BoardEntry?)
                     val on = k == kind
                     Column(
                         Modifier.weight(1f).height(64.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(18.dp)) else Modifier.glass(c, RoundedCornerShape(18.dp)))
-                            .semantics { role = Role.RadioButton; stateDescription = if (on) "Selected" else "" }.press(scaleTo = 0.95f) { kind = k },
+                            .semantics { role = Role.RadioButton; stateDescription = if (on) t("chats.group.selected") else "" }.press(scaleTo = 0.95f) { kind = k },
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                     ) {
                         Icon(KIND_ICONS[k] ?: Lucide.stickyNote, if (on) c.metalText else c.mutedForeground, size = 19.dp, stroke = if (on) 2.2f else 1.9f)

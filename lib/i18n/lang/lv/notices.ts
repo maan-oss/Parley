@@ -117,4 +117,6 @@ export const lv: Translation<typeof en> = {
   "family.endedTeen": "Uzraudzība, ko veica {parent}, ir beigusies. Iestatījumus atkal varat mainīt paši.",
   boardAdded: "{who} kaut ko pievienoja dēlim",
   boardAddedYou: "Jūs kaut ko pievienojāt dēlim",
+  "native.callsChannel": "Ienākošie zvani",
+  "native.callsChannelNote": "Zvani, kad Parley ir aizvērts",
 };

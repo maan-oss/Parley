@@ -630,4 +630,8 @@ export const lt: Translation<typeof en> = {
   "native.removed": "Jus pašalino iš skambučio",
   "mini.elsewhere": "Kitame įrenginyje",
   "mini.elsewhereLabel": "Skambutis su {name} kitame įrenginyje",
+  "native.needMic": "Skambučiui „Parley“ reikia mikrofono.",
+  "native.moved": "Skambutis perkeltas į kitą įrenginį",
+  "native.someone": "Kažkas",
+  "native.cantJoin": "Nepavyko prisijungti prie skambučio.",
 };

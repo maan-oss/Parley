@@ -311,4 +311,7 @@ export const ka: Translation<typeof en> = {
   "place.music": "მუსიკა: {title}",
   "place.question": "კითხვა: {prompt}",
   "place.poll": "გამოკითხვა: {question}",
+  "native.tooLong": "განახლება შეიძლება მაქსიმუმ ერთი წუთი იყოს. აირჩიეთ უფრო მოკლე კლიპი.",
+  "native.tooBig": "ეს კლიპი განახლებისთვის ძალიან დიდია. სცადეთ უფრო მოკლე.",
+  "native.ownSticker": "თქვენი სტიკერები ამ ტელეფონზე რჩება, ამიტომ განახლებაში ვერ ჩაისმება.",
 };

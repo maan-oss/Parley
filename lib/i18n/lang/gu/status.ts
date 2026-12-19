@@ -311,4 +311,7 @@ export const gu: Translation<typeof en> = {
   "place.music": "મ્યુઝિક: {title}",
   "place.question": "સવાલ: {prompt}",
   "place.poll": "પોલ: {question}",
+  "native.tooLong": "અપડેટ વધુમાં વધુ એક મિનિટ લાંબું હોઈ શકે. નાની ક્લિપ પસંદ કરો.",
+  "native.tooBig": "આ ક્લિપ અપડેટ માટે બહુ મોટી છે. નાની અજમાવો.",
+  "native.ownSticker": "તમારા પોતાના સ્ટિકર આ ફોન પર જ રહે છે, તેથી તે અપડેટમાં મૂકી શકાતા નથી.",
 };

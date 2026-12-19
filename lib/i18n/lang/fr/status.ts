@@ -315,4 +315,7 @@ export const fr: Translation<typeof en> = {
   "place.music": "Musique : {title}",
   "place.question": "Question : {prompt}",
   "place.poll": "Sondage : {question}",
+  "native.tooLong": "Un statut dure une minute au maximum. Choisissez un extrait plus court.",
+  "native.tooBig": "Cet extrait est trop lourd pour un statut. Essayez-en un plus court.",
+  "native.ownSticker": "Vos propres stickers restent sur ce téléphone, ils ne peuvent donc pas aller dans un statut.",
 };

@@ -618,4 +618,8 @@ export const it: Translation<typeof en> = {
   "native.removed": "Sei stato rimosso dalla chiamata",
   "mini.elsewhere": "Su un altro dispositivo",
   "mini.elsewhereLabel": "Chiamata con {name} su un altro dispositivo",
+  "native.needMic": "Parley ha bisogno del microfono per una chiamata.",
+  "native.moved": "La chiamata è passata a un altro dispositivo",
+  "native.someone": "Qualcuno",
+  "native.cantJoin": "Impossibile partecipare alla chiamata.",
 };

@@ -18,4 +18,6 @@ export const ga: Translation<typeof en> = {
   "offerFrom": "Iarr ar {device} do theachtaireachtaí níos luaithe a sheoladh. Ní bhogfaidh aon rud go dtí go gceadóidh tú é ansin.",
   "offerAny": "Iarr ar do ghléas eile do theachtaireachtaí níos luaithe a sheoladh. Ní bhogfaidh aon rud go dtí go gceadóidh tú é ansin.",
   "offerYes": "Tabhair anseo iad",
+  "native.onOther_one": "Tá {count} teachtaireacht níos luaithe ar do ghléasanna eile. Oscail Parley ar cheann acu agus tapáil Roinn chun í a léamh anseo.",
+  "native.onOther_other": "Tá {count} teachtaireacht níos luaithe ar do ghléasanna eile. Oscail Parley ar cheann acu agus tapáil Roinn chun iad a léamh anseo.",
 };

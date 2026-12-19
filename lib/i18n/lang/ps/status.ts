@@ -311,4 +311,7 @@ export const ps: Translation<typeof en> = {
   "place.music": "موسیقي: {title}",
   "place.question": "پوښتنه: {prompt}",
   "place.poll": "رایه ګیري: {question}",
+  "native.tooLong": "تازه معلومات تر ټولو زیات یوه دقیقه کېدای شي. لنډه کلیپ وټاکئ.",
+  "native.tooBig": "دا کلیپ د تازه معلوماتو لپاره ډېره لویه ده. لنډه وازمویئ.",
+  "native.ownSticker": "ستاسو خپل سټیکرونه په دې تلیفون کې پاتې کېږي، نو تازه معلوماتو ته نه شي ورتلای.",
 };

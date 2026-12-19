@@ -65,4 +65,6 @@ export const zhTW: Translation<typeof en> = {
   "session.signedOut": "此瀏覽器每六小時會登出一次。若要重新登入，請在手機上的 Parley 應用程式中連結此瀏覽器。",
   "invited": "你收到了邀請。建立帳號，或已有帳號就登入，即可直接前往。",
   "invitedShort": "你收到了邀請。",
+  "native.linkFromApp": "此帳號從自己的手機登入。",
+  "native.copyCode": "複製代碼",
 };

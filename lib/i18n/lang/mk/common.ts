@@ -119,4 +119,6 @@ export const mk: Translation<typeof en> = {
   "error.reload": "Вчитај ја страницата одново",
   "error.home": "Одете на разговори",
   "error.code": "Код на грешка: {code}",
+  "native.checked": "Штиклирано",
+  "native.notChecked": "Не е штиклирано",
 };

@@ -311,4 +311,7 @@ export const kn: Translation<typeof en> = {
   "place.music": "ಸಂಗೀತ: {title}",
   "place.question": "ಪ್ರಶ್ನೆ: {prompt}",
   "place.poll": "ಪೋಲ್: {question}",
+  "native.tooLong": "ಅಪ್‌ಡೇಟ್‌ಗಳು ಗರಿಷ್ಠ ಒಂದು ನಿಮಿಷ ಉದ್ದ ಇರಬಹುದು. ಚಿಕ್ಕ ಕ್ಲಿಪ್ ಆಯ್ಕೆಮಾಡಿ.",
+  "native.tooBig": "ಈ ಕ್ಲಿಪ್ ಅಪ್‌ಡೇಟ್‌ಗೆ ತುಂಬಾ ದೊಡ್ಡದು. ಚಿಕ್ಕದನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+  "native.ownSticker": "ನಿಮ್ಮ ಸ್ವಂತ ಸ್ಟಿಕರ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ, ಆದ್ದರಿಂದ ಅವನ್ನು ಅಪ್‌ಡೇಟ್‌ಗೆ ಹಾಕಲಾಗುವುದಿಲ್ಲ.",
 };

@@ -311,4 +311,7 @@ export const rw: Translation<typeof en> = {
   "place.music": "Umuziki: {title}",
   "place.question": "Ikibazo: {prompt}",
   "place.poll": "Ubushakashatsi: {question}",
+  "native.tooLong": "Amakuru mashya ashobora kumara umunota umwe gusa. Hitamo agace gato.",
+  "native.tooBig": "Aka gace ni kanini cyane ku makuru mashya. Gerageza akagufi.",
+  "native.ownSticker": "Utumenyetso twawe tuguma kuri iyi telefoni, bityo ntidushobora kujya mu makuru mashya.",
 };

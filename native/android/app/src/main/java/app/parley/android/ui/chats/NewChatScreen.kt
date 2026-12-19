@@ -399,7 +399,7 @@ object QrCodeSheet {
         val url = token?.let { "${app.parley.android.BuildConfig.SERVER}/add/$it" }
         var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
         fun copy() = url?.let {
-            (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("Parley", it))
+            (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), it))
             Toasts.show(t("settings.qr.copied"))
         }
         fun reset() {

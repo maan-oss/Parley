@@ -119,4 +119,6 @@ export const el: Translation<typeof en> = {
   "error.reload": "Φόρτωση ξανά της σελίδας",
   "error.home": "Μετάβαση στις συνομιλίες",
   "error.code": "Κωδικός σφάλματος: {code}",
+  "native.checked": "Επιλεγμένο",
+  "native.notChecked": "Μη επιλεγμένο",
 };

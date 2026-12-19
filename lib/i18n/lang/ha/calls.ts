@@ -614,4 +614,8 @@ export const ha: Translation<typeof en> = {
   "native.removed": "An cire ka daga kiran",
   "mini.elsewhere": "A wata na’ura",
   "mini.elsewhereLabel": "Kira da {name} a wata na’ura",
+  "native.needMic": "Parley na buƙatar makirufo don kira.",
+  "native.moved": "Kiran ya koma wata na'ura",
+  "native.someone": "Wani",
+  "native.cantJoin": "Ba a iya shiga kiran ba.",
 };

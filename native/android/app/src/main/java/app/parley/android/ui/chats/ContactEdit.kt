@@ -72,7 +72,7 @@ object ContactEdit {
             scope.launch {
                 val ok = ContactCards.save(userId, ContactCards.Card(if (nickname.trim() == own) "" else nickname, phone, email, address, note))
                 busy = false
-                if (ok) { Toasts.show(t("info.contact.saved")); close() } else Toasts.show(t("errors.generic"))
+                if (ok) { Toasts.show(t("info.contact.saved")); close() } else Toasts.show(t("errors.network"))
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {

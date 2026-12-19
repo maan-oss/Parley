@@ -18,4 +18,6 @@ export const hu: Translation<typeof en> = {
   "offerFrom": "Kérd meg ezt: {device}, hogy küldje el a korábbi üzeneteidet. Semmi sem kerül át, amíg ott jóvá nem hagyod.",
   "offerAny": "Kérd meg a másik eszközödet, hogy küldje el a korábbi üzeneteidet. Semmi sem kerül át, amíg ott jóvá nem hagyod.",
   "offerYes": "Áthozás ide",
+  "native.onOther_one": "{count} korábbi üzenet a többi eszközödön van. Nyisd meg a Parley-t az egyiken, és koppints a Megosztásra, hogy itt is elolvashasd.",
+  "native.onOther_other": "{count} korábbi üzenet a többi eszközödön van. Nyisd meg a Parley-t az egyiken, és koppints a Megosztásra, hogy itt is elolvashasd őket.",
 };

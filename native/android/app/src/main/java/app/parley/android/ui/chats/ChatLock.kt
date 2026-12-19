@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.data.t
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -58,9 +59,9 @@ import kotlin.math.roundToInt
 
 /** What the server said to a PIN: null when it was right, otherwise the words to show (wrong, wait, not set). */
 private fun pinError(res: JSONObject?): String? = when {
-    res == null -> "Couldn't check that. Check your connection."
+    res == null -> t("info.native.changeFailed")
     res.optBoolean("ok") -> null
-    else -> res.optString("error").ifBlank { "That PIN didn't work." }
+    else -> app.parley.android.ui.settings.failText(res)
 }
 
 /**
@@ -88,7 +89,7 @@ fun PinPad(title: String, sub: String, error: String?, busy: Boolean, onSubmit: 
         Spacer(Modifier.height(6.dp))
         Txt(error ?: sub, P.type.subhead, color = if (error != null) c.destructive else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.height(44.dp))
         Spacer(Modifier.height(10.dp))
-        Row(Modifier.offset { IntOffset(shake.value.roundToInt(), 0) }.semantics { contentDescription = "${pin.length} digits" }, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.offset { IntOffset(shake.value.roundToInt(), 0) }.semantics { contentDescription = t("info.native.digits", "count" to pin.length) }, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             repeat(maxOf(4, pin.length)) { k ->
                 Box(Modifier.size(14.dp).clip(CircleShape).then(if (k < pin.length) Modifier.background(c.foreground) else Modifier.border(1.5.dp, c.mutedForeground, CircleShape)))
             }
@@ -145,9 +146,9 @@ fun LockedChatsScreen(nav: Navigator) {
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader(if (open) "Locked chats" else "", onBack = { nav.pop() })
+        BackHeader(if (open) t("chats.locked") else "", onBack = { nav.pop() })
         if (!open) {
-            PinPad("Locked chats", "Enter your chat lock PIN.", error, busy) { pin ->
+            PinPad(t("chats.locked"), t("info.pin.enter"), error, busy) { pin ->
                 busy = true
                 error = null
                 scope.launch {
@@ -163,7 +164,7 @@ fun LockedChatsScreen(nav: Navigator) {
                 items(locked, key = { it.id }) { chat -> ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = {}) { nav.push(Route.Thread(chat.id)) } }
                 item(key = "foot") {
                     Txt(
-                        "Locked chats stay off your chat list, and their alerts don't say who wrote or what. Unlock one from its info.",
+                        t("info.native.lockedAbout"),
                         P.type.footnote,
                         color = P.colors.mutedForeground,
                         align = TextAlign.Center,
@@ -198,7 +199,7 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
             busy = true
             val res = repo.action("lockChat", JSONArray().put(chatId).toString())
             busy = false
-            if (res?.optBoolean("ok") == true) done("Chat locked. Find it in Locked chats.") else error = pinError(res)
+            if (res?.optBoolean("ok") == true) done(t("info.lock.done")) else error = pinError(res)
         }
     }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
@@ -207,31 +208,31 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
             hasPin == null || (lock && hasPin == true) -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (error != null) Txt(error!!, P.type.callout, color = P.colors.destructive, align = TextAlign.Center, modifier = Modifier.padding(32.dp)) else Spinner(P.colors.foreground)
             }
-            lock && first == null -> PinPad("Choose a PIN", "4 to 6 digits. One PIN opens every locked chat.", error, busy) { pin ->
+            lock && first == null -> PinPad(t("info.lock.choose"), "4 to 6 digits. One PIN opens every locked chat.", error, busy) { pin ->
                 error = null
                 first = pin
             }
-            lock -> PinPad("Enter it again", "The same PIN, once more.", error, busy) { pin ->
+            lock -> PinPad(t("settings.appLock.again"), t("info.lock.chooseHint"), error, busy) { pin ->
                 if (pin != first) {
                     first = null
-                    error = "Those PINs don't match. Choose your PIN again."
+                    error = t("errors.pin.mismatch")
                     return@PinPad
                 }
                 busy = true
                 scope.launch {
                     val res = repo.action("lockChat", JSONArray().put(chatId).put(pin).toString())
                     busy = false
-                    if (res?.optBoolean("ok") == true) done("Chat locked. Find it in Locked chats.") else error = pinError(res)
+                    if (res?.optBoolean("ok") == true) done(t("info.lock.done")) else error = pinError(res)
                 }
             }
-            else -> PinPad("Unlock chat", "Enter your chat lock PIN.", error, busy) { pin ->
+            else -> PinPad(t("info.lock.unlockAction"), t("info.pin.enter"), error, busy) { pin ->
                 busy = true
                 error = null
                 scope.launch {
                     val res = repo.action("unlockChat", JSONArray().put(chatId).put(pin).toString())
                     busy = false
                     val e = pinError(res)
-                    if (e == null) done("Chat unlocked.") else error = e
+                    if (e == null) done(t("info.lock.unlocked")) else error = e
                 }
             }
         }

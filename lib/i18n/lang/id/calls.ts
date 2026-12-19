@@ -614,4 +614,8 @@ export const id: Translation<typeof en> = {
   "native.removed": "Anda dikeluarkan dari panggilan",
   "mini.elsewhere": "Di perangkat lain",
   "mini.elsewhereLabel": "Panggilan dengan {name} di perangkat lain",
+  "native.needMic": "Parley memerlukan mikrofon untuk panggilan.",
+  "native.moved": "Panggilan pindah ke perangkat lain",
+  "native.someone": "Seseorang",
+  "native.cantJoin": "Tidak dapat bergabung ke panggilan.",
 };

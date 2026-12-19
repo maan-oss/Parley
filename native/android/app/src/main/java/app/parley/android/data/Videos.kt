@@ -38,7 +38,7 @@ object Videos {
 
     /** Size, length and a still frame, read without decoding the clip. Width and height as it is shown (rotation applied). */
     fun info(context: Context, uri: Uri): Info? = try {
-        MediaMetadataRetriever().use { r ->
+        MediaMetadataRetriever().using { r ->
             r.setDataSource(context, uri)
             val w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
             val h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
@@ -167,7 +167,7 @@ object Videos {
         // The still frame: the first of the stretch, turned, mirrored and cropped as the clip is.
         val still = withContext(Dispatchers.IO) {
             runCatching {
-                MediaMetadataRetriever().use { r ->
+                MediaMetadataRetriever().using { r ->
                     r.setDataSource(context, uri)
                     val us = (edit.start * 1_000_000).toLong()
                     if (Build.VERSION.SDK_INT >= 27) r.getScaledFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, info.width.coerceAtLeast(1), info.height.coerceAtLeast(1)) else r.getFrameAtTime(us)
@@ -228,3 +228,10 @@ object Videos {
         }
     }
 }
+
+/**
+ * A retriever used and then let go. MediaMetadataRetriever only became AutoCloseable on Android 10, so Kotlin's use {} on it
+ * throws on Android 8 and 9; this releases it the old way on every version.
+ */
+inline fun <T> android.media.MediaMetadataRetriever.using(block: (android.media.MediaMetadataRetriever) -> T): T =
+    try { block(this) } finally { runCatching { release() } }

@@ -170,4 +170,7 @@ export const zhTW: Translation<typeof en> = {
   "insights.spanViews_other": "{count} 次瀏覽",
   "insights.top": "瀏覽最多的貼文（過去 30 天）",
   "insights.noPosts": "過去 30 天內沒有發佈任何內容。",
+  "native.createSub": "向所有追蹤者發文",
+  "native.createNote": "Parley 上的任何人都可以找到並追蹤它。追蹤者看到的是你的貼文，而不是你的號碼或個人檔案。",
+  "native.making": "正在建立…",
 };

@@ -614,4 +614,8 @@ export const et: Translation<typeof en> = {
   "native.removed": "Sind eemaldati kõnest",
   "mini.elsewhere": "Teises seadmes",
   "mini.elsewhereLabel": "Kõne kasutajaga {name} teises seadmes",
+  "native.needMic": "Parley vajab kõneks mikrofoni.",
+  "native.moved": "Kõne liikus teise seadmesse",
+  "native.someone": "Keegi",
+  "native.cantJoin": "Kõnega ei saanud liituda.",
 };

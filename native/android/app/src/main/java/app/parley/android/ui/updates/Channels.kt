@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.data.t
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import app.parley.android.ui.remembered
@@ -87,8 +88,8 @@ fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
     // Discover, a card of channels to follow.
     item(key = "channels-label") {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 18.dp, top = 22.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt("Channels", P.type.title.copy(fontSize = 19.sp, lineHeight = 28.5.sp, letterSpacing = 0.sp), modifier = Modifier.weight(1f))
-            app.parley.android.ui.components.CircleButton(Lucide.plus, "Make a channel") { nav.push(Route.NewChannel) }
+            Txt(t("channels.navLabel"), P.type.title.copy(fontSize = 19.sp, lineHeight = 28.5.sp, letterSpacing = 0.sp), modifier = Modifier.weight(1f))
+            app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { nav.push(Route.NewChannel) }
         }
     }
     val following = overview?.list("following").orEmpty()
@@ -102,7 +103,7 @@ fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(46.dp).metal(P.colors, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.megaphone, P.colors.metalText, size = 20.dp, stroke = 1.8f) }
                     Spacer(Modifier.width(12.dp))
-                    Txt("Channels you follow will show up here.", P.type.subhead, color = P.colors.mutedForeground)
+                    Txt(t("channels.followingEmpty"), P.type.subhead, color = P.colors.mutedForeground)
                 }
             }
         }
@@ -117,7 +118,7 @@ fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
     if (discover.isNotEmpty()) {
         item(key = "discover-label") {
             Row(Modifier.fillMaxWidth().press { nav.push(Route.ChannelsDirectory) }.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt("Discover", P.type.footnote, color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Txt(t("channels.discover"), P.type.footnote, color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 Icon(Lucide.chevronRight, P.colors.mutedForeground, size = 16.dp)
             }
         }
@@ -160,7 +161,7 @@ private fun ChannelRow(c: JSONObject, nav: Navigator, showFollow: Boolean) {
                 following = !following
                 scope.launch {
                     val res = repo.action("followChannelAction", JSONArray().put(id).put(following).toString())
-                    if (res?.optBoolean("ok") != true) { following = !following; Toasts.show("That didn't work. Check your connection.") }
+                    if (res?.optBoolean("ok") != true) { following = !following; Toasts.show(t("errors.network")) }
                 }
             }
         } else if (unread > 0) {
@@ -192,7 +193,7 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
     var overview by remember { mutableStateOf<JSONObject?>(null) }
     LaunchedEffect(Unit) { overview = repo.action("channelOverview", "[]")?.optJSONObject("overview") }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader("Channels", onBack = { nav.pop() })
+        BackHeader(t("channels.navLabel"), onBack = { nav.pop() })
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
             item(key = "new") {
                 Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
@@ -200,8 +201,8 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
                         Box(Modifier.size(44.dp).clip(CircleShape).background(P.colors.foreground), contentAlignment = Alignment.Center) { Icon(Lucide.plus, P.colors.background, size = 22.dp) }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Txt("Make a channel", P.type.headline)
-                            Txt("Post to everyone who follows it", P.type.subhead, color = P.colors.mutedForeground)
+                            Txt(t("channels.create.title"), P.type.headline)
+                            Txt(t("channels.native.createSub"), P.type.subhead, color = P.colors.mutedForeground)
                         }
                     }
                 }
@@ -214,9 +215,9 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
                     item(key = "f-label") { SectionLabel("Following") }
                     items(following, key = { "f:" + it.optString("id") }) { c -> ChannelRow(c, nav, showFollow = false) }
                 }
-                item(key = "d-label") { SectionLabel("Find channels") }
+                item(key = "d-label") { SectionLabel(t("channels.discover")) }
                 val discover = o.list("discover")
-                if (discover.isEmpty()) item(key = "d-none") { Txt("No other channels to follow yet.", P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
+                if (discover.isEmpty()) item(key = "d-none") { Txt(t("channels.discoverEmpty"), P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
                 items(discover, key = { "d:" + it.optString("id") }) { c -> ChannelRow(c, nav, showFollow = true) }
             }
         }
@@ -232,13 +233,13 @@ fun NewChannelScreen(nav: Navigator) {
     var about by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
-        BackHeader("New channel", onBack = { nav.pop() })
+        BackHeader(t("channels.create.title"), onBack = { nav.pop() })
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Field(name, { if (it.length <= 100) name = it }, "Channel name")
-            Field(about, { if (it.length <= 500) about = it }, "What it's about (optional)")
-            Txt("Anyone on Parley can find and follow it. Followers see your posts, not your number or profile.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 6.dp))
+            Field(name, { if (it.length <= 100) name = it }, t("channels.create.name"))
+            Field(about, { if (it.length <= 500) about = it }, t("groups.community.about"))
+            Txt(t("channels.native.createNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 6.dp))
             Spacer(Modifier.height(6.dp))
-            PrimaryButton(if (busy) "Making it…" else "Make channel", Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
+            PrimaryButton(if (busy) t("channels.native.making") else t("channels.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
                 busy = true
                 scope.launch {
                     val res = repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", name.trim()).put("description", about.trim()).put("visibility", "discoverable")).toString())
@@ -247,7 +248,7 @@ fun NewChannelScreen(nav: Navigator) {
                     if (res?.optBoolean("ok") == true && id.isNotEmpty()) {
                         nav.pop()
                         nav.push(Route.Channel(id))
-                    } else Toasts.show(res?.optString("error")?.ifBlank { null } ?: "The channel couldn't be made. Check your connection.")
+                    } else Toasts.show(app.parley.android.ui.settings.failText(res))
                 }
             }
         }
@@ -282,7 +283,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             if (ch != null && role != "owner") FollowButton(following) {
                 scope.launch {
                     val res = repo.action("followChannelAction", JSONArray().put(channelId).put(!following).toString())
-                    if (res?.optBoolean("ok") == true) tick++ else Toasts.show("That didn't work. Check your connection.")
+                    if (res?.optBoolean("ok") == true) tick++ else Toasts.show(t("errors.network"))
                 }
             }
         }
@@ -302,7 +303,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
         if (canPost) PostBox { text ->
             scope.launch {
                 val res = repo.action("postToChannel", JSONArray().put(channelId).put(text).toString())
-                if (res?.optBoolean("ok") == true) tick++ else Toasts.show(res?.optString("error")?.ifBlank { null } ?: "The post couldn't be sent.")
+                if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
             }
         }
     }
@@ -347,11 +348,11 @@ private fun PostCard(p: JSONObject, nav: Navigator) {
             poll?.let { pl -> ChannelPoll(pl) { choices ->
                 scope.launch {
                     val res = repo.action("voteInPoll", JSONArray().put(id).put(JSONArray(choices)).toString())
-                    if (res?.optBoolean("ok") == true) poll = res.optJSONObject("poll") else Toasts.show("Your vote couldn't be sent.")
+                    if (res?.optBoolean("ok") == true) poll = res.optJSONObject("poll") else Toasts.show(t("thread.native.voteFailed"))
                 }
             } }
             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (p.has("editedAt")) Txt("Edited ", P.type.caption, color = c.mutedForeground)
+                if (p.has("editedAt")) Txt(t("thread.edited") + " ", P.type.caption, color = c.mutedForeground)
                 val at = p.optLong("at")
                 val day = When.short(at)
                 Txt(if (day == When.clock(at)) day else "$day, ${When.clock(at)}", P.type.caption, color = c.mutedForeground)
@@ -418,7 +419,7 @@ private fun ChannelPoll(poll: JSONObject, onVote: (List<Int>) -> Unit) {
 
 /** The box at the bottom of a channel for its owner and admins. */
 @Composable
-private fun PostBox(placeholder: String = "Write a post", onPost: (String) -> Unit) {
+private fun PostBox(placeholder: String = t("channels.composer.placeholder"), onPost: (String) -> Unit) {
     val c = P.colors
     var text by remember { mutableStateOf("") }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
@@ -446,10 +447,10 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     LaunchedEffect(tick) { thread = repo.action("channelComments", JSONArray().put(postId).toString())?.optJSONObject("thread") }
     val comments = thread?.list("comments").orEmpty()
     Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
-        BackHeader("Comments", onBack = { nav.pop() })
+        BackHeader(t("channels.comments.title"), onBack = { nav.pop() })
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp)) {
             if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 4) }
-            else if (comments.isEmpty()) item(key = "none") { Txt("No comments yet. Be the first.", P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
+            else if (comments.isEmpty()) item(key = "none") { Txt(t("channels.comments.emptyTitle") + "\n" + t("channels.comments.emptyText"), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
             items(comments, key = { it.optString("id") }) { cm ->
                 val who = cm.optJSONObject("author") ?: JSONObject()
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -459,7 +460,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Txt(if (cm.optBoolean("mine")) "You" else who.optString("name"), P.type.subhead, weight = FontWeight.SemiBold)
                             val role = cm.optString("role")
-                            if (role == "owner" || role == "admin") { Spacer(Modifier.width(6.dp)); Txt(if (role == "owner") "Owner" else "Admin", P.type.caption, color = P.colors.mutedForeground) }
+                            if (role == "owner" || role == "admin") { Spacer(Modifier.width(6.dp)); Txt(if (role == "owner") t("channels.comments.ownerTag") else t("channels.comments.adminTag"), P.type.caption, color = P.colors.mutedForeground) }
                             Spacer(Modifier.weight(1f))
                             Txt(When.short(cm.optLong("at")), P.type.caption, color = P.colors.mutedForeground)
                         }
@@ -468,10 +469,10 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
                 }
             }
         }
-        PostBox("Write a comment") { text ->
+        PostBox(t("channels.comments.placeholder")) { text ->
             scope.launch {
                 val res = repo.action("commentOnPost", JSONArray().put(postId).put(text).toString())
-                if (res?.optBoolean("ok") == true) tick++ else Toasts.show(res?.optString("error")?.ifBlank { null } ?: "Your comment couldn't be sent.")
+                if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
             }
         }
     }

@@ -650,4 +650,8 @@ export const uk: Translation<typeof en> = {
   "native.removed": "Вас вилучили з дзвінка",
   "mini.elsewhere": "На іншому пристрої",
   "mini.elsewhereLabel": "Дзвінок з {name} на іншому пристрої",
+  "native.needMic": "Parley потрібен мікрофон для дзвінка.",
+  "native.moved": "Дзвінок перейшов на інший пристрій",
+  "native.someone": "Хтось",
+  "native.cantJoin": "Не вдалося приєднатися до дзвінка.",
 };

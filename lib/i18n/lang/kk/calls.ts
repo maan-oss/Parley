@@ -614,4 +614,8 @@ export const kk: Translation<typeof en> = {
   "native.removed": "Сізді қоңыраудан шығарды",
   "mini.elsewhere": "Басқа құрылғыда",
   "mini.elsewhereLabel": "{name} қоңырауы басқа құрылғыда",
+  "native.needMic": "Қоңырау үшін Parley-ге микрофон керек.",
+  "native.moved": "Қоңырау басқа құрылғыға ауысты",
+  "native.someone": "Біреу",
+  "native.cantJoin": "Қоңырауға қосылу мүмкін болмады.",
 };

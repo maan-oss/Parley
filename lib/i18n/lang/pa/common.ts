@@ -119,4 +119,6 @@ export const pa: Translation<typeof en> = {
   "error.reload": "ਪੰਨਾ ਰੀਲੋਡ ਕਰੋ",
   "error.home": "ਚੈਟਾਂ 'ਤੇ ਜਾਓ",
   "error.code": "ਗ਼ਲਤੀ ਕੋਡ: {code}",
+  "native.checked": "ਨਿਸ਼ਾਨ ਲਾਇਆ",
+  "native.notChecked": "ਨਿਸ਼ਾਨ ਨਹੀਂ ਲਾਇਆ",
 };

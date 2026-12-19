@@ -109,4 +109,6 @@ export const th: Translation<typeof en> = {
   "family.endedTeen": "การกำกับดูแลโดย {parent} สิ้นสุดแล้ว คุณเปลี่ยนการตั้งค่าของตัวเองได้อีกครั้ง",
   boardAdded: "{who} เพิ่มบางอย่างลงบอร์ด",
   boardAddedYou: "คุณเพิ่มบางอย่างลงบอร์ด",
+  "native.callsChannel": "สายเรียกเข้า",
+  "native.callsChannelNote": "สายเข้าขณะที่ Parley ปิดอยู่",
 };

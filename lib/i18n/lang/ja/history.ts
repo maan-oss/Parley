@@ -18,4 +18,6 @@ export const ja: Translation<typeof en> = {
   "offerFrom": "{device} に以前のメッセージを送るよう頼みます。そちらで承認するまで何も移りません。",
   "offerAny": "もう一方のデバイスに以前のメッセージを送るよう頼みます。そちらで承認するまで何も移りません。",
   "offerYes": "ここに移す",
+  "native.onOther_one": "以前のメッセージ{count}件がほかのデバイスにあります。いずれかで Parley を開き、［共有］をタップすると、ここで読めます。",
+  "native.onOther_other": "以前のメッセージ{count}件がほかのデバイスにあります。いずれかで Parley を開き、［共有］をタップすると、ここで読めます。",
 };

@@ -311,4 +311,7 @@ export const th: Translation<typeof en> = {
   "place.music": "เพลง: {title}",
   "place.question": "คำถาม: {prompt}",
   "place.poll": "โพล: {question}",
+  "native.tooLong": "สถานะยาวได้ไม่เกินหนึ่งนาที เลือกคลิปที่สั้นกว่านี้",
+  "native.tooBig": "คลิปนี้ใหญ่เกินไปสำหรับสถานะ ลองคลิปที่สั้นกว่านี้",
+  "native.ownSticker": "สติกเกอร์ของคุณเองอยู่ในโทรศัพท์นี้เท่านั้น จึงใส่ในสถานะไม่ได้",
 };

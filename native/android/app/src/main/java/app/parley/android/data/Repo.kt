@@ -261,7 +261,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo, once, hd, gif) } finally {
                 preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
             }
-            if (!ok) app.parley.android.ui.components.Toasts.show("That video couldn't be sent. Try another one.")
+            if (!ok) app.parley.android.ui.components.Toasts.show(t("thread.native.videoFailed"))
         }
     }
 
@@ -312,7 +312,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                     d.file.delete()
                 }
             }
-            if (!ok) app.parley.android.ui.components.Toasts.show("That document couldn't be sent.")
+            if (!ok) app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent"))
         }
     }
 
@@ -532,7 +532,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     fun vote(messageId: String, choices: List<Int>) {
         scope.launch {
             try { engine.vote(messageId, choices.map { it.toUInt() }) } catch (e: EngineException) {
-                app.parley.android.ui.components.Toasts.show("Your vote couldn't be sent. Check your connection.")
+                app.parley.android.ui.components.Toasts.show(t("thread.native.voteFailed"))
             }
         }
     }
@@ -588,17 +588,17 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     /** Shares a video update: made smaller on the phone to fit (a minute, 16 MB), then sealed with its still frame. */
     suspend fun postVideoStatus(context: android.content.Context, uri: android.net.Uri, caption: String, share: org.json.JSONObject? = null): String? {
-        val v = Videos.prepare(context, uri, Videos.STATUS_BITRATE) ?: return "This video couldn't be made ready."
+        val v = Videos.prepare(context, uri, Videos.STATUS_BITRATE) ?: return t("errors.media.videoUnreadable")
         return withContext(Dispatchers.IO) {
             try {
-                if (v.file.length() > 16L * 1024 * 1024) return@withContext "This clip is too big for an update. Try a shorter one."
+                if (v.file.length() > 16L * 1024 * 1024) return@withContext t("status.native.tooBig")
                 val meta = org.json.JSONObject().put("w", v.width).put("h", v.height).put("duration", Math.round(v.durationS * 10) / 10.0).put("thumb", v.thumb)
                 if (caption.isNotEmpty()) meta.put("caption", caption)
                 share?.keys()?.forEach { meta.put(it, share.get(it)) }
                 engine.postVideoStatus(v.file.absolutePath, v.poster ?: ByteArray(0), if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg", meta.toString())
                 null
             } catch (e: EngineException) {
-                if (e.code() == "status.videoTooBig") "This clip is too big for an update. Try a shorter one." else "The update couldn't be shared. Check your connection."
+                if (e.code() == "status.videoTooBig") t("status.native.tooBig") else t("errors.status.cantShare")
             } finally {
                 v.file.delete()
             }

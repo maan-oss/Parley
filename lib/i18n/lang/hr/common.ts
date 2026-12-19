@@ -119,4 +119,6 @@ export const hr: Translation<typeof en> = {
   "error.reload": "Ponovo učitaj stranicu",
   "error.home": "Idi na razgovore",
   "error.code": "Kod pogreške: {code}",
+  "native.checked": "Označeno",
+  "native.notChecked": "Nije označeno",
 };

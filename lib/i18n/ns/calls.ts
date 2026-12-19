@@ -627,4 +627,8 @@ export const en = {
   "native.removed": "You were taken out of the call",
   "mini.elsewhere": "On another device",
   "mini.elsewhereLabel": "Call with {name} on another device",
+  "native.needMic": "Parley needs the microphone for a call.",
+  "native.moved": "The call moved to another device",
+  "native.someone": "Someone",
+  "native.cantJoin": "Couldn’t join the call.",
 } satisfies Messages;

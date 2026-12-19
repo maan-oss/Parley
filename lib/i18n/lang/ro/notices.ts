@@ -117,4 +117,6 @@ export const ro: Translation<typeof en> = {
   "family.endedTeen": "Supravegherea de către {parent} s-a încheiat. Setările dumneavoastră pot fi din nou schimbate de dumneavoastră.",
   boardAdded: "{who} a adăugat ceva pe panou",
   boardAddedYou: "Ai adăugat ceva pe panou",
+  "native.callsChannel": "Apeluri primite",
+  "native.callsChannelNote": "Apeluri când Parley este închis",
 };

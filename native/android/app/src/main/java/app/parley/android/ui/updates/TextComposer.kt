@@ -495,7 +495,7 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
                 Box(Modifier.matchParentSize().border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(if (st != null) 28.dp else 14.dp)))
                 Box(
                     Modifier.align(Alignment.TopStart).offset((-13).dp, (-13).dp).size(26.dp).softShadow(CircleShape, Shadow(radius = 8.dp, color = Color.Black.copy(alpha = 0.35f)))
-                        .clip(CircleShape).background(Color.White).semantics { contentDescription = t("status.place.remove"); role = Role.Button }.press(scaleTo = 0.9f, onClick = onRemove),
+                        .clip(CircleShape).background(Color.White).semantics { contentDescription = t("media.photo.removeAction"); role = Role.Button }.press(scaleTo = 0.9f, onClick = onRemove),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.x, INK_DARK, size = 13.dp, stroke = 2.4f) }
             }
@@ -662,7 +662,7 @@ internal fun CloseMark(size: Dp) {
 /** useScheduleWhen: "Today at 9:00 pm", "Tomorrow at 9:00 am", "Fri at 8:00 am"; short: the time, or the day and the time. */
 internal fun scheduleWhen(at: Long, short: Boolean = false): String {
     val day = app.parley.android.ui.calls.scheduleDay(at, System.currentTimeMillis())
-    return if (short && Fmt.dayLabel(at) == Fmt.dayLabel(System.currentTimeMillis())) Fmt.clock(at) else t("time.dayAt", "day" to day, "time" to Fmt.clock(at))
+    return if (short && Fmt.dayLabel(at) == Fmt.dayLabel(System.currentTimeMillis())) Fmt.clock(at) else t("status.time.dayAt", "day" to day, "time" to Fmt.clock(at))
 }
 
 /** AudienceSheet: the status privacy as it stands, close friends, the groups one is in and the channels one runs. */
@@ -898,7 +898,7 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
                 is app.parley.android.ui.thread.StickerPick.Pack -> { close(); onPick("#" + pick.id) }
                 is app.parley.android.ui.thread.StickerPick.Plus -> { close(); onPick("#" + pick.id) }
                 // One's own stickers live only on this phone, so they can't be drawn on others' screens.
-                is app.parley.android.ui.thread.StickerPick.Picture -> app.parley.android.ui.components.Toasts.show(t("errors.sticker.ownOnly").let { if (it == "errors.sticker.ownOnly") t("thread.emoji.stickers") else it })
+                is app.parley.android.ui.thread.StickerPick.Picture -> app.parley.android.ui.components.Toasts.show(t("status.native.ownSticker").let { it })
             }
         } else null, height = 380.dp)
     }

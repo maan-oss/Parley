@@ -119,4 +119,6 @@ export const sq: Translation<typeof en> = {
   "error.reload": "Rifresko faqen",
   "error.home": "Shko te bisedat",
   "error.code": "Kodi i gabimit: {code}",
+  "native.checked": "I shënuar",
+  "native.notChecked": "I pashënuar",
 };

@@ -109,4 +109,6 @@ export const fa: Translation<typeof en> = {
   "family.endedTeen": "نظارت {parent} پایان یافت. اکنون دوباره تنظیمات شما دست خودتان است.",
   boardAdded: "{who} چیزی به تابلو افزود",
   boardAddedYou: "شما چیزی به تابلو افزودید",
+  "native.callsChannel": "تماس‌های ورودی",
+  "native.callsChannelNote": "تماس‌ها وقتی Parley بسته است",
 };

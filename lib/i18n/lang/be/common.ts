@@ -119,4 +119,6 @@ export const be: Translation<typeof en> = {
   "error.reload": "Перазагрузіць старонку",
   "error.home": "Перайсці да чатаў",
   "error.code": "Код памылкі: {code}",
+  "native.checked": "Адзначана",
+  "native.notChecked": "Не адзначана",
 };

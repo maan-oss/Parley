@@ -614,4 +614,8 @@ export const kn: Translation<typeof en> = {
   "native.removed": "ನಿಮ್ಮನ್ನು ಕರೆಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
   "mini.elsewhere": "ಬೇರೆ ಸಾಧನದಲ್ಲಿ",
   "mini.elsewhereLabel": "ಬೇರೆ ಸಾಧನದಲ್ಲಿ {name} ಜೊತೆ ಕರೆ",
+  "native.needMic": "ಕರೆಗಾಗಿ Parley ಗೆ ಮೈಕ್ರೋಫೋನ್ ಬೇಕು.",
+  "native.moved": "ಕರೆ ಬೇರೆ ಸಾಧನಕ್ಕೆ ಸರಿಯಿತು",
+  "native.someone": "ಯಾರೋ",
+  "native.cantJoin": "ಕರೆಗೆ ಸೇರಲಾಗಲಿಲ್ಲ.",
 };

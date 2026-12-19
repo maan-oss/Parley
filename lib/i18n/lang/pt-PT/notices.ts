@@ -117,4 +117,6 @@ export const ptPT: Translation<typeof en> = {
   "family.endedTeen": "A supervisão de {parent} terminou. Agora só você altera as suas definições.",
   boardAdded: "{who} adicionou algo ao mural",
   boardAddedYou: "Adicionou algo ao mural",
+  "native.callsChannel": "Chamadas recebidas",
+  "native.callsChannelNote": "Chamadas com o Parley fechado",
 };

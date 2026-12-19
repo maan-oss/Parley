@@ -119,4 +119,6 @@ export const sw: Translation<typeof en> = {
   "error.reload": "Pakia upya ukurasa",
   "error.home": "Nenda kwenye mazungumzo",
   "error.code": "Msimbo wa hitilafu: {code}",
+  "native.checked": "Imewekwa alama",
+  "native.notChecked": "Haijawekwa alama",
 };

@@ -109,4 +109,6 @@ export const tr: Translation<typeof en> = {
   "family.endedTeen": "{parent} tarafından yapılan denetim sona erdi. Ayarlarınızı yeniden siz değiştirebilirsiniz.",
   boardAdded: "{who} panoya bir şey ekledi",
   boardAddedYou: "Panoya bir şey eklediniz",
+  "native.callsChannel": "Gelen aramalar",
+  "native.callsChannelNote": "Parley kapalıyken aramalar",
 };

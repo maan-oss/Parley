@@ -109,4 +109,6 @@ export const pa: Translation<typeof en> = {
   "family.endedTeen": "{parent} ਦੀ ਨਿਗਰਾਨੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਹੁਣ ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਤੁਸੀਂ ਆਪ ਦੁਬਾਰਾ ਬਦਲ ਸਕਦੇ ਹੋ।",
   boardAdded: "{who} ਨੇ ਬੋਰਡ ’ਤੇ ਕੁਝ ਜੋੜਿਆ",
   boardAddedYou: "ਤੁਸੀਂ ਬੋਰਡ ’ਤੇ ਕੁਝ ਜੋੜਿਆ",
+  "native.callsChannel": "ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ",
+  "native.callsChannelNote": "Parley ਬੰਦ ਹੋਣ 'ਤੇ ਕਾਲਾਂ",
 };

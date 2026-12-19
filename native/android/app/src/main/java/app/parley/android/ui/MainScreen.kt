@@ -362,7 +362,7 @@ private fun TabRow(unread: Int, tint: Color, open: Boolean, onPick: (Tab) -> Uni
         for (t in Tab.entries) {
             Column(
                 Modifier.weight(1f).height(54.dp)
-                    .then(if (open) Modifier.clearAndSetSemantics { } else Modifier.semantics { role = androidx.compose.ui.semantics.Role.Tab; onClick { onPick(t); true }; contentDescription = if (t == Tab.Chats && unread > 0) app.parley.android.data.t("chats.nav.badgeChats", "count" to unread).let { w -> if (w.startsWith("chats.")) t.label else w } else t.label }),
+                    .then(if (open) Modifier.clearAndSetSemantics { } else Modifier.semantics { role = androidx.compose.ui.semantics.Role.Tab; onClick { onPick(t); true }; contentDescription = if (t == Tab.Chats && unread > 0) app.parley.android.data.t("chats.nav.unread", "label" to t.label, "count" to unread) else t.label }),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
             ) {

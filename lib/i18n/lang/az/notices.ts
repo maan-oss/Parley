@@ -109,4 +109,6 @@ export const az: Translation<typeof en> = {
   "family.endedTeen": "{parent} tərəfindən nəzarət başa çatdı. Parametrlərinizi yenidən siz dəyişə bilərsiniz.",
   boardAdded: "{who} lövhəyə əlavə etdi",
   boardAddedYou: "Siz lövhəyə əlavə etdiniz",
+  "native.callsChannel": "Gələn zənglər",
+  "native.callsChannelNote": "Parley bağlı olanda zənglər",
 };

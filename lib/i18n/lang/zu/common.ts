@@ -119,4 +119,6 @@ export const zu: Translation<typeof en> = {
   "error.reload": "Layisha kabusha ikhasi",
   "error.home": "Yiya ezingxoxweni",
   "error.code": "Ikhodi yephutha: {code}",
+  "native.checked": "Kumakiwe",
+  "native.notChecked": "Akumakiwe",
 };

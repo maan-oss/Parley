@@ -614,4 +614,8 @@ export const el: Translation<typeof en> = {
   "native.removed": "Αφαιρεθήκατε από την κλήση",
   "mini.elsewhere": "Σε άλλη συσκευή",
   "mini.elsewhereLabel": "Κλήση με {name} σε άλλη συσκευή",
+  "native.needMic": "Το Parley χρειάζεται το μικρόφωνο για μια κλήση.",
+  "native.moved": "Η κλήση μεταφέρθηκε σε άλλη συσκευή",
+  "native.someone": "Κάποιος",
+  "native.cantJoin": "Δεν ήταν δυνατή η συμμετοχή στην κλήση.",
 };

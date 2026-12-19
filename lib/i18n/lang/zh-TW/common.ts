@@ -119,4 +119,6 @@ export const zhTW: Translation<typeof en> = {
   "error.reload": "重新載入頁面",
   "error.home": "前往聊天",
   "error.code": "錯誤代碼：{code}",
+  "native.checked": "已勾選",
+  "native.notChecked": "未勾選",
 };

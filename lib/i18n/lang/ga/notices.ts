@@ -133,4 +133,6 @@ export const ga: Translation<typeof en> = {
   "family.endedTeen": "Tá deireadh leis an maoirseacht ag {parent}. Is fút féin do shocruithe a athrú arís.",
   boardAdded: "Chuir {who} rud leis an gclár",
   boardAddedYou: "Chuir tú rud leis an gclár",
+  "native.callsChannel": "Glaonna isteach",
+  "native.callsChannelNote": "Glaonna nuair atá Parley dúnta",
 };

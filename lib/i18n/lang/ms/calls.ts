@@ -614,4 +614,8 @@ export const ms: Translation<typeof en> = {
   "native.removed": "Anda telah dikeluarkan daripada panggilan",
   "mini.elsewhere": "Pada peranti lain",
   "mini.elsewhereLabel": "Panggilan dengan {name} pada peranti lain",
+  "native.needMic": "Parley memerlukan mikrofon untuk panggilan.",
+  "native.moved": "Panggilan berpindah ke peranti lain",
+  "native.someone": "Seseorang",
+  "native.cantJoin": "Tidak dapat menyertai panggilan.",
 };

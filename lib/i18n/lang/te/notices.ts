@@ -109,4 +109,6 @@ export const te: Translation<typeof en> = {
   "family.endedTeen": "{parent} పర్యవేక్షణ ముగిసింది. మీ సెట్టింగ్‌లను మళ్ళీ మీరే మార్చుకోవచ్చు.",
   boardAdded: "{who} బోర్డ్‌కు జోడించారు",
   boardAddedYou: "మీరు బోర్డ్‌కు జోడించారు",
+  "native.callsChannel": "ఇన్‌కమింగ్ కాల్‌లు",
+  "native.callsChannelNote": "Parley మూసి ఉన్నప్పుడు కాల్‌లు",
 };

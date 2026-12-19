@@ -311,4 +311,7 @@ export const id: Translation<typeof en> = {
   "place.music": "Musik: {title}",
   "place.question": "Pertanyaan: {prompt}",
   "place.poll": "Jajak pendapat: {question}",
+  "native.tooLong": "Pembaruan paling lama satu menit. Pilih klip yang lebih pendek.",
+  "native.tooBig": "Klip ini terlalu besar untuk pembaruan. Coba yang lebih pendek.",
+  "native.ownSticker": "Stiker milik Anda tetap di ponsel ini, jadi tidak bisa dimasukkan ke pembaruan.",
 };

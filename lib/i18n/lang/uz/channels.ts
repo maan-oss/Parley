@@ -170,4 +170,7 @@ export const uz: Translation<typeof en> = {
   "insights.spanViews_other": "{count} ta ko‘rish",
   "insights.top": "Eng ko‘p ko‘rilgan postlar, so‘nggi 30 kun",
   "insights.noPosts": "So‘nggi 30 kunda hech narsa joylanmagan.",
+  "native.createSub": "Uni kuzatayotgan hammaga joylang",
+  "native.createNote": "Parley’dagi istalgan kishi uni topib, kuzatishi mumkin. Kuzatuvchilar raqamingiz yoki profilingizni emas, postlaringizni ko‘radi.",
+  "native.making": "Yaratilmoqda…",
 };

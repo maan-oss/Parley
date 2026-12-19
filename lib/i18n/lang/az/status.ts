@@ -311,4 +311,7 @@ export const az: Translation<typeof en> = {
   "place.music": "Musiqi: {title}",
   "place.question": "Sual: {prompt}",
   "place.poll": "Sorğu: {question}",
+  "native.tooLong": "Yeniliklər ən çoxu bir dəqiqə ola bilər. Daha qısa klip seçin.",
+  "native.tooBig": "Bu klip yenilik üçün çox böyükdür. Daha qısasını sınayın.",
+  "native.ownSticker": "Öz stikerləriniz bu telefonda qalır, ona görə yeniliyə əlavə edilə bilməz.",
 };

@@ -119,4 +119,6 @@ export const ur: Translation<typeof en> = {
   "error.reload": "صفحہ دوبارہ لوڈ کریں",
   "error.home": "چیٹس پر جائیں",
   "error.code": "خرابی کا کوڈ: {code}",
+  "native.checked": "نشان لگا ہوا",
+  "native.notChecked": "نشان نہیں لگا",
 };

@@ -632,4 +632,8 @@ export const ro: Translation<typeof en> = {
   "native.removed": "Ai fost scos din apel",
   "mini.elsewhere": "Pe alt dispozitiv",
   "mini.elsewhereLabel": "Apel cu {name} pe alt dispozitiv",
+  "native.needMic": "Parley are nevoie de microfon pentru un apel.",
+  "native.moved": "Apelul s-a mutat pe alt dispozitiv",
+  "native.someone": "Cineva",
+  "native.cantJoin": "Nu te-ai putut alătura apelului.",
 };

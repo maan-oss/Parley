@@ -636,4 +636,8 @@ export const be: Translation<typeof en> = {
   "native.removed": "Вас выдалілі са званка",
   "mini.elsewhere": "На іншай прыладзе",
   "mini.elsewhereLabel": "Выклік з {name} на іншай прыладзе",
+  "native.needMic": "Parley патрэбны мікрафон для званка.",
+  "native.moved": "Званок перайшоў на іншую прыладу",
+  "native.someone": "Нехта",
+  "native.cantJoin": "Не ўдалося далучыцца да званка.",
 };

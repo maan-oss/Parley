@@ -119,4 +119,6 @@ export const bn: Translation<typeof en> = {
   "error.reload": "পেজ রিলোড করুন",
   "error.home": "চ্যাটে যান",
   "error.code": "ত্রুটি কোড: {code}",
+  "native.checked": "চিহ্নিত",
+  "native.notChecked": "চিহ্নিত নয়",
 };

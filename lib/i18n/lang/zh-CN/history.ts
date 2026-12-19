@@ -18,4 +18,6 @@ export const zhCN: Translation<typeof en> = {
   "offerFrom": "请 {device} 发送你之前的消息。在那里批准之前，什么都不会转移。",
   "offerAny": "请你的另一台设备发送你之前的消息。在那里批准之前，什么都不会转移。",
   "offerYes": "带到这里",
+  "native.onOther_one": "你的其他设备上有 {count} 条较早的消息。在其中一台设备上打开 Parley，点按“分享”即可在这里阅读。",
+  "native.onOther_other": "你的其他设备上有 {count} 条较早的消息。在其中一台设备上打开 Parley，点按“分享”即可在这里阅读。",
 };

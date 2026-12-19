@@ -65,4 +65,6 @@ export const sl: Translation<typeof en> = {
   "session.signedOut": "Ta brskalnik se odjavi vsakih šest ur. Za ponovno prijavo ga povežite iz aplikacije Parley v telefonu.",
   "invited": "Povabljeni ste. Ustvarite račun ali se prijavite, če ga imate, in šli boste naravnost tja.",
   "invitedShort": "Povabljeni ste.",
+  "native.linkFromApp": "Ta račun se prijavlja s svojega telefona.",
+  "native.copyCode": "Kopiraj kodo",
 };

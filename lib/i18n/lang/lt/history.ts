@@ -18,4 +18,6 @@ export const lt: Translation<typeof en> = {
   "offerFrom": "Paprašykite {device} atsiųsti ankstesnes jūsų žinutes. Niekas nepersikels, kol to nepatvirtinsite ten.",
   "offerAny": "Paprašykite kito savo įrenginio atsiųsti ankstesnes jūsų žinutes. Niekas nepersikels, kol to nepatvirtinsite ten.",
   "offerYes": "Perkelti čia",
+  "native.onOther_one": "Kituose jūsų įrenginiuose yra {count} ankstesnė žinutė. Atidarykite „Parley“ viename iš jų ir bakstelėkite „Bendrinti“, kad perskaitytumėte ją čia.",
+  "native.onOther_other": "Kituose jūsų įrenginiuose yra {count} ankstesnės žinutės. Atidarykite „Parley“ viename iš jų ir bakstelėkite „Bendrinti“, kad perskaitytumėte jas čia.",
 };

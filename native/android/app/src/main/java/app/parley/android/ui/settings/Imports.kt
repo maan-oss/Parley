@@ -128,7 +128,7 @@ import java.io.File
  */
 object Imported {
     var list by mutableStateOf<List<JSONObject>?>(null)
-    val SOURCE = mapOf("whatsapp" to "WhatsApp", "telegram" to "Telegram", "messenger" to "Messenger", "instagram" to "Instagram", "imessage" to "iMessage", "parley" to "Parley")
+    val SOURCE = mapOf("whatsapp" to "WhatsApp", "telegram" to "Telegram", "messenger" to "Messenger", "instagram" to "Instagram", "imessage" to "iMessage", "parley" to t("settings.plus.iconDefault"))
     val ORDER = listOf("whatsapp", "telegram", "messenger", "instagram", "imessage")
 
     suspend fun refresh() {
@@ -1037,7 +1037,7 @@ private fun GroupMoveBar(nav: Navigator, chat: JSONObject) {
                         close()
                     }
                     Button(t("groups.invite.copy"), Modifier.fillMaxWidth().height(48.dp), ButtonKind.Ghost, icon = Lucide.copy) {
-                        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", text))
+                        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
                         Toasts.show(t("groups.invite.copied"))
                     }
                 }

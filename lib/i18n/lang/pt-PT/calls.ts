@@ -618,4 +618,8 @@ export const ptPT: Translation<typeof en> = {
   "native.removed": "Foi removido da chamada",
   "mini.elsewhere": "Noutro dispositivo",
   "mini.elsewhereLabel": "Chamada com {name} noutro dispositivo",
+  "native.needMic": "O Parley precisa do microfone para uma chamada.",
+  "native.moved": "A chamada passou para outro dispositivo",
+  "native.someone": "Alguém",
+  "native.cantJoin": "Não foi possível entrar na chamada.",
 };

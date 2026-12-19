@@ -117,4 +117,6 @@ export const fr: Translation<typeof en> = {
   "family.endedTeen": "La supervision par {parent} est terminée. Vos paramètres vous appartiennent de nouveau.",
   boardAdded: "{who} a ajouté quelque chose au tableau",
   boardAddedYou: "Vous avez ajouté quelque chose au tableau",
+  "native.callsChannel": "Appels entrants",
+  "native.callsChannelNote": "Appels quand Parley est fermé",
 };

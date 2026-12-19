@@ -614,4 +614,8 @@ export const sq: Translation<typeof en> = {
   "native.removed": "U hoqe nga thirrja",
   "mini.elsewhere": "Në një pajisje tjetër",
   "mini.elsewhereLabel": "Thirrje me {name} në një pajisje tjetër",
+  "native.needMic": "Parley ka nevojë për mikrofonin për një telefonatë.",
+  "native.moved": "Telefonata kaloi në një pajisje tjetër",
+  "native.someone": "Dikush",
+  "native.cantJoin": "Nuk mund t’i bashkoheshe telefonatës.",
 };

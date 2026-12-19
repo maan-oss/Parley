@@ -290,10 +290,10 @@ fun ChatsScreen(nav: Navigator) {
             try {
                 repo.engine.act(JSONObject().put("type", "shortcut").put("chatId", chat.id).put("value", !on).toString())
                 Toasts.show(if (on) t("chats.shortcut.removed") else t("chats.shortcut.added"))
-            } catch (e: Exception) { Toasts.show(t("errors.generic")) }
+            } catch (e: Exception) { Toasts.show(t("errors.network")) }
         }
     }
-    fun patch(chat: ChatRow, patch: JSONObject) = scope.launch { try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", patch).toString()) } catch (e: Exception) { Toasts.show(t("errors.generic")) } }
+    fun patch(chat: ChatRow, patch: JSONObject) = scope.launch { try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", patch).toString()) } catch (e: Exception) { Toasts.show(t("errors.network")) } }
     val actions = RowActions(
         pin = { chat ->
             // pin-limit.tsx: three pinned chats (twenty with Plus); at the limit the pin isn't made and a drawer says so.
@@ -315,7 +315,7 @@ fun ChatsScreen(nav: Navigator) {
         add(MenuItem("read", if (chat.unread > 0) t("chats.swipe.read") else t("chats.swipe.unread"), if (chat.unread > 0) Lucide.eye else Lucide.eyeOff, strip = true) { actions.read(chat) })
         val selfChat = chat.kind == "direct" && chat.otherId == meId
         if (chat.screen.isEmpty() && !chat.exited && !selfChat) add(MenuItem("favorite", if (chat.favorite) t("chats.favorites.remove") else t("chats.favorites.add"), if (chat.favorite) Lucide.heartOff else Lucide.heart) {
-            scope.launch { try { repo.engine.setFavorite(chat.id, !chat.favorite) } catch (e: Exception) { Toasts.show(t("errors.generic")) } }
+            scope.launch { try { repo.engine.setFavorite(chat.id, !chat.favorite) } catch (e: Exception) { Toasts.show(t("errors.network")) } }
         })
         if (!chat.locked && !chat.exited) add(MenuItem("folder", t("chats.folders.addTo"), Lucide.folderInput) { addToFolder(chat, folders, scope) })
         add(MenuItem("shortcut", if (chat.id in shortcutIds) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut(chat) })
@@ -1340,9 +1340,9 @@ fun askMute(chat: ChatRow) {
         app.parley.android.ui.components.RadioCard(
             listOf(
                 Triple("off", t("info.mute.summaryOff"), null),
-                Triple("8h", t("info.mute.choice.8h"), null),
-                Triple("1w", t("info.mute.choice.1w"), null),
-                Triple("always", t("info.mute.choice.always"), null),
+                Triple("8h", muteLength(8, android.icu.util.MeasureUnit.HOUR), null),
+                Triple("1w", muteLength(1, android.icu.util.MeasureUnit.WEEK), null),
+                Triple("always", t("info.mute.always"), null),
             ),
             picked,
         ) { key ->
@@ -1487,7 +1487,7 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
                     val full = !on && (l.optJSONArray("chatIds")?.length() ?: 0) >= 2000
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 44.dp).glass(c, RoundedCornerShape(18.dp)).graphicsLayer { alpha = if (full) 0.45f else 1f }
-                            .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.StateDescription] = if (on) "On" else "Off" }.clickable(enabled = !full) { picked = if (on) picked - id else picked + id }.padding(horizontal = 16.dp, vertical = 12.dp),
+                            .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.StateDescription] = if (on) "On" else t("info.mute.summaryOff") }.clickable(enabled = !full) { picked = if (on) picked - id else picked + id }.padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Box(Modifier.size(12.dp).clip(CircleShape).background(app.parley.android.ui.settings.labelColor(l.optInt("color"))))
@@ -1521,3 +1521,9 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
 
 /** Whether the Chats list has dropped in once this session (it doesn't again, coming back to it). */
 internal object ChatsDrop { var played = false }
+
+/** lib/mute.ts muteChoiceLabel: "8 hours", "1 week", in the language's own words (Intl's long unit, here ICU's). */
+private fun muteLength(n: Int, unit: android.icu.util.MeasureUnit): String {
+    val locale = android.icu.util.ULocale.forLanguageTag(app.parley.android.data.languageInfo(app.parley.android.data.Words.language).locale)
+    return android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))
+}

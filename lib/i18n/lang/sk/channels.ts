@@ -184,4 +184,7 @@ export const sk: Translation<typeof en> = {
   "insights.spanViews_many": "{count} zobrazenia",
   "insights.top": "Najsledovanejšie príspevky za posledných 30 dní",
   "insights.noPosts": "Za posledných 30 dní nebolo nič zverejnené.",
+  "native.createSub": "Uverejňujte pre všetkých, ktorí ho sledujú",
+  "native.createNote": "Ktokoľvek na Parley ho môže nájsť a sledovať. Sledovatelia vidia vaše príspevky, nie vaše číslo ani profil.",
+  "native.making": "Vytvára sa…",
 };

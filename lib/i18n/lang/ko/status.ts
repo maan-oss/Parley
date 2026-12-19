@@ -311,4 +311,7 @@ export const ko: Translation<typeof en> = {
   "place.music": "음악: {title}",
   "place.question": "질문: {prompt}",
   "place.poll": "투표: {question}",
+  "native.tooLong": "업데이트는 최대 1분 길이입니다. 더 짧은 클립을 선택하세요.",
+  "native.tooBig": "이 클립은 업데이트에 비해 너무 큽니다. 더 짧은 클립을 시도하세요.",
+  "native.ownSticker": "내 스티커는 이 휴대전화에만 저장되므로 업데이트에 넣을 수 없습니다.",
 };

@@ -170,4 +170,7 @@ export const id: Translation<typeof en> = {
   "insights.spanViews_other": "{count} tayangan",
   "insights.top": "Postingan paling banyak dilihat, 30 hari terakhir",
   "insights.noPosts": "Tidak ada postingan dalam 30 hari terakhir.",
+  "native.createSub": "Posting untuk semua yang mengikutinya",
+  "native.createNote": "Siapa pun di Parley dapat menemukan dan mengikutinya. Pengikut melihat postingan Anda, bukan nomor atau profil Anda.",
+  "native.making": "Membuat…",
 };

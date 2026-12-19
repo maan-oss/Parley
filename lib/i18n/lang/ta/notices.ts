@@ -109,4 +109,6 @@ export const ta: Translation<typeof en> = {
   "family.endedTeen": "{parent} இன் மேற்பார்வை முடிந்தது. உங்கள் அமைப்புகளை மீண்டும் நீங்களே மாற்றலாம்.",
   boardAdded: "{who} பலகையில் சேர்த்தார்",
   boardAddedYou: "நீங்கள் பலகையில் சேர்த்தீர்கள்",
+  "native.callsChannel": "உள்வரும் அழைப்புகள்",
+  "native.callsChannelNote": "Parley மூடியிருக்கும்போது அழைப்புகள்",
 };

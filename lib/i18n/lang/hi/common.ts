@@ -119,4 +119,6 @@ export const hi: Translation<typeof en> = {
   "error.reload": "पेज रीलोड करें",
   "error.home": "चैट पर जाएँ",
   "error.code": "एरर कोड: {code}",
+  "native.checked": "टिक किया गया",
+  "native.notChecked": "टिक नहीं किया गया",
 };

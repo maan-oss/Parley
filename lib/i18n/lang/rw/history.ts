@@ -18,4 +18,6 @@ export const rw: Translation<typeof en> = {
   "offerFrom": "Saba {device} kohereza ubutumwa bwawe bwa mbere. Nta kintu kimuka kugeza ubyemeje aho.",
   "offerAny": "Saba ikindi gikoresho cyawe kohereza ubutumwa bwawe bwa mbere. Nta kintu kimuka kugeza ubyemeje aho.",
   "offerYes": "Bizane hano",
+  "native.onOther_one": "Ubutumwa {count} bwa mbere buri ku bindi bikoresho byawe. Fungura Parley kuri kimwe muri byo maze ukande Sangiza kugira ngo ubusome hano.",
+  "native.onOther_other": "Ubutumwa {count} bwa mbere buri ku bindi bikoresho byawe. Fungura Parley kuri kimwe muri byo maze ukande Sangiza kugira ngo ubusome hano.",
 };

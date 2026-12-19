@@ -170,4 +170,7 @@ export const gu: Translation<typeof en> = {
   "insights.spanViews_other": "{count} વ્યૂ",
   "insights.top": "સૌથી વધુ જોવાયેલી પોસ્ટ, છેલ્લા 30 દિવસ",
   "insights.noPosts": "છેલ્લા 30 દિવસમાં કંઈ પોસ્ટ કરાયું નથી.",
+  "native.createSub": "તેને ફૉલો કરતા દરેક માટે પોસ્ટ કરો",
+  "native.createNote": "Parley પર કોઈપણ તેને શોધીને ફૉલો કરી શકે છે. ફૉલોઅર્સ તમારી પોસ્ટ જુએ છે, તમારો નંબર કે પ્રોફાઇલ નહીં.",
+  "native.making": "બનાવી રહ્યા છીએ…",
 };

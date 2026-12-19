@@ -614,4 +614,8 @@ export const si: Translation<typeof en> = {
   "native.removed": "ඔබව ඇමතුමෙන් ඉවත් කරන ලදී",
   "mini.elsewhere": "වෙනත් උපාංගයක",
   "mini.elsewhereLabel": "වෙනත් උපාංගයක {name} සමඟ ඇමතුම",
+  "native.needMic": "ඇමතුමක් සඳහා Parley හට මයික්‍රෆෝනය අවශ්‍යයි.",
+  "native.moved": "ඇමතුම වෙනත් උපාංගයකට ගියා",
+  "native.someone": "කවුරුහරි",
+  "native.cantJoin": "ඇමතුමට එක් විය නොහැකි විය.",
 };

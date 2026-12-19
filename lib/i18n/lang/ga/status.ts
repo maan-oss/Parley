@@ -350,4 +350,7 @@ export const ga: Translation<typeof en> = {
   "place.music": "Ceol: {title}",
   "place.question": "Ceist: {prompt}",
   "place.poll": "Suirbhé: {question}",
+  "native.tooLong": "Is féidir le nuashonruithe a bheith nóiméad ar a mhéad. Roghnaigh gearrthóg níos giorra.",
+  "native.tooBig": "Tá an ghearrthóg seo rómhór do nuashonrú. Bain triail as ceann níos giorra.",
+  "native.ownSticker": "Fanann do ghreamáin féin ar an bhfón seo, mar sin ní féidir iad a chur ar nuashonrú.",
 };

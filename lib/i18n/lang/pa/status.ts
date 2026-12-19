@@ -311,4 +311,7 @@ export const pa: Translation<typeof en> = {
   "place.music": "ਸੰਗੀਤ: {title}",
   "place.question": "ਸਵਾਲ: {prompt}",
   "place.poll": "ਪੋਲ: {question}",
+  "native.tooLong": "ਅਪਡੇਟ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਮਿੰਟ ਲੰਬੇ ਹੋ ਸਕਦੇ ਹਨ। ਛੋਟੀ ਕਲਿੱਪ ਚੁਣੋ।",
+  "native.tooBig": "ਇਹ ਕਲਿੱਪ ਅਪਡੇਟ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ। ਛੋਟੀ ਅਜ਼ਮਾਓ।",
+  "native.ownSticker": "ਤੁਹਾਡੇ ਆਪਣੇ ਸਟਿੱਕਰ ਇਸੇ ਫ਼ੋਨ 'ਤੇ ਰਹਿੰਦੇ ਹਨ, ਇਸ ਲਈ ਉਹ ਅਪਡੇਟ ਵਿੱਚ ਨਹੀਂ ਲੱਗ ਸਕਦੇ।",
 };

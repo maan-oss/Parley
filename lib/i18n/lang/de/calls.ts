@@ -614,4 +614,8 @@ export const de: Translation<typeof en> = {
   "native.removed": "Du wurdest aus dem Anruf entfernt",
   "mini.elsewhere": "Auf einem anderen Gerät",
   "mini.elsewhereLabel": "Anruf mit {name} auf einem anderen Gerät",
+  "native.needMic": "Parley braucht für einen Anruf das Mikrofon.",
+  "native.moved": "Der Anruf ist auf ein anderes Gerät gewechselt",
+  "native.someone": "Jemand",
+  "native.cantJoin": "Du konntest dem Anruf nicht beitreten.",
 };

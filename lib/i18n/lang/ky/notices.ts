@@ -109,4 +109,6 @@ export const ky: Translation<typeof en> = {
   "family.endedTeen": "{parent} тарабынан көзөмөл аяктады. Жөндөөлөрүңүздү эми өзүңүз өзгөртө аласыз.",
   boardAdded: "{who} тактага бир нерсе кошту",
   boardAddedYou: "Сиз тактага бир нерсе коштуңуз",
+  "native.callsChannel": "Кирүүчү чалуулар",
+  "native.callsChannelNote": "Parley жабык кездеги чалуулар",
 };

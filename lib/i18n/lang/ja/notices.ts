@@ -109,4 +109,6 @@ export const ja: Translation<typeof en> = {
   "family.endedTeen": "{parent}による見守りが終了しました。設定は、あなたが再び変更できます。",
   boardAdded: "{who}さんがボードに追加しました",
   boardAddedYou: "ボードに追加しました",
+  "native.callsChannel": "着信",
+  "native.callsChannelNote": "Parley を閉じているときの通話",
 };

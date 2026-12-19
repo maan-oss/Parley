@@ -18,4 +18,6 @@ export const vi: Translation<typeof en> = {
   "offerFrom": "Yêu cầu {device} gửi các tin nhắn trước đây của bạn. Không có gì được chuyển cho đến khi bạn chấp thuận ở đó.",
   "offerAny": "Yêu cầu thiết bị khác của bạn gửi các tin nhắn trước đây của bạn. Không có gì được chuyển cho đến khi bạn chấp thuận ở đó.",
   "offerYes": "Đưa về đây",
+  "native.onOther_one": "{count} tin nhắn trước đó đang ở trên các thiết bị khác của bạn. Mở Parley trên một thiết bị và nhấn Chia sẻ để đọc ở đây.",
+  "native.onOther_other": "{count} tin nhắn trước đó đang ở trên các thiết bị khác của bạn. Mở Parley trên một thiết bị và nhấn Chia sẻ để đọc ở đây.",
 };

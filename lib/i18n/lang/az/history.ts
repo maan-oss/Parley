@@ -18,4 +18,6 @@ export const az: Translation<typeof en> = {
   "offerFrom": "{device} cihazından əvvəlki mesajlarınızı göndərməsini istəyin. Siz orada təsdiqləyənə qədər heç nə köçmür.",
   "offerAny": "Digər cihazınızdan əvvəlki mesajlarınızı göndərməsini istəyin. Siz orada təsdiqləyənə qədər heç nə köçmür.",
   "offerYes": "Bura gətir",
+  "native.onOther_one": "{count} əvvəlki mesaj digər cihazlarınızdadır. Onlardan birində Parley-i açın və burada oxumaq üçün Paylaş düyməsinə toxunun.",
+  "native.onOther_other": "{count} əvvəlki mesaj digər cihazlarınızdadır. Onlardan birində Parley-i açın və burada oxumaq üçün Paylaş düyməsinə toxunun.",
 };

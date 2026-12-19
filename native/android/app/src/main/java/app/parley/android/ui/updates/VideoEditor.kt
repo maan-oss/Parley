@@ -94,6 +94,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
 import app.parley.android.data.Videos
+import app.parley.android.data.using
 import app.parley.android.data.t
 import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Toasts
@@ -177,7 +178,7 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         // The filmstrip: frames read along the whole clip, small.
         withContext(Dispatchers.IO) {
             runCatching {
-                MediaMetadataRetriever().use { r ->
+                MediaMetadataRetriever().using { r ->
                     r.setDataSource(context, uri)
                     repeat(FRAMES) { k ->
                         val us = ((k + 0.5) / FRAMES * i.durationS * 1_000_000).toLong()

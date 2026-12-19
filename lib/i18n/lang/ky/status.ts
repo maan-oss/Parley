@@ -311,4 +311,7 @@ export const ky: Translation<typeof en> = {
   "place.music": "Музыка: {title}",
   "place.question": "Суроо: {prompt}",
   "place.poll": "Сурамжылоо: {question}",
+  "native.tooLong": "Жаңылыктар эң көп дегенде бир мүнөт болот. Кыскараак клип тандаңыз.",
+  "native.tooBig": "Бул клип жаңылык үчүн өтө чоң. Кыскараагын байкап көрүңүз.",
+  "native.ownSticker": "Өз стикерлериңиз ушул телефондо калат, ошондуктан аларды жаңылыкка кошууга болбойт.",
 };

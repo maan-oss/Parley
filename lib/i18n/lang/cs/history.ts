@@ -18,4 +18,6 @@ export const cs: Translation<typeof en> = {
   "offerFrom": "Požádejte {device} o odeslání vašich dřívějších zpráv. Nic se nepřesune, dokud to tam neschválíte.",
   "offerAny": "Požádejte své druhé zařízení o odeslání vašich dřívějších zpráv. Nic se nepřesune, dokud to tam neschválíte.",
   "offerYes": "Přenést sem",
+  "native.onOther_one": "Na vašich ostatních zařízeních je {count} starší zpráva. Otevřete Parley na jednom z nich a klepnutím na Sdílet si ji přečtěte zde.",
+  "native.onOther_other": "Na vašich ostatních zařízeních je {count} starších zpráv. Otevřete Parley na jednom z nich a klepnutím na Sdílet si je přečtěte zde.",
 };

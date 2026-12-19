@@ -614,4 +614,8 @@ export const zu: Translation<typeof en> = {
   "native.removed": "Ukhishwe ekholini",
   "mini.elsewhere": "Kwenye idivayisi",
   "mini.elsewhereLabel": "Ikholi no-{name} kwenye idivayisi",
+  "native.needMic": "I-Parley idinga imakrofoni ukuze ushaye ucingo.",
+  "native.moved": "Ikholi ithuthelwe kwenye idivayisi",
+  "native.someone": "Othile",
+  "native.cantJoin": "Akukwazekanga ukujoyina ikholi.",
 };

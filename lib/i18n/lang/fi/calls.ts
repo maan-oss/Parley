@@ -614,4 +614,8 @@ export const fi: Translation<typeof en> = {
   "native.removed": "Sinut poistettiin puhelusta",
   "mini.elsewhere": "Toisella laitteella",
   "mini.elsewhereLabel": "Puhelu: {name} toisella laitteella",
+  "native.needMic": "Parley tarvitsee mikrofonin puhelua varten.",
+  "native.moved": "Puhelu siirtyi toiselle laitteelle",
+  "native.someone": "Joku",
+  "native.cantJoin": "Puheluun ei voitu liittyä.",
 };

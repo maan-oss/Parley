@@ -69,4 +69,6 @@ export const en = {
   // Over sign in when someone came from an invite link (a group's, or a person's).
   "invited": "You’re invited. Make an account, or sign in if you have one, and you’ll go straight there.",
   "invitedShort": "You’re invited.",
+  "native.linkFromApp": "This account signs in from its own phone.",
+  "native.copyCode": "Copy code",
 } satisfies Messages;

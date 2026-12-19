@@ -311,4 +311,7 @@ export const sv: Translation<typeof en> = {
   "place.music": "Musik: {title}",
   "place.question": "Fråga: {prompt}",
   "place.poll": "Omröstning: {question}",
+  "native.tooLong": "Statusar får vara högst en minut långa. Välj ett kortare klipp.",
+  "native.tooBig": "Klippet är för stort för en status. Prova ett kortare.",
+  "native.ownSticker": "Dina egna klistermärken stannar på den här telefonen, så de kan inte läggas i en status.",
 };

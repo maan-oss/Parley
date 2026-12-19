@@ -650,4 +650,8 @@ export const pl: Translation<typeof en> = {
   "native.removed": "Usunięto cię z połączenia",
   "mini.elsewhere": "Na innym urządzeniu",
   "mini.elsewhereLabel": "Połączenie z: {name} na innym urządzeniu",
+  "native.needMic": "Parley potrzebuje mikrofonu do rozmowy.",
+  "native.moved": "Rozmowa przeniosła się na inne urządzenie",
+  "native.someone": "Ktoś",
+  "native.cantJoin": "Nie udało się dołączyć do rozmowy.",
 };

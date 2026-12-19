@@ -109,4 +109,6 @@ export const hu: Translation<typeof en> = {
   "family.endedTeen": "{parent} felügyelete véget ért. A beállításait újra Ön módosíthatja.",
   boardAdded: "{who} hozzáadott valamit a táblához",
   boardAddedYou: "Hozzáadtál valamit a táblához",
+  "native.callsChannel": "Bejövő hívások",
+  "native.callsChannelNote": "Hívások, amikor a Parley be van zárva",
 };

@@ -614,4 +614,8 @@ export const af: Translation<typeof en> = {
   "native.removed": "Jy is uit die oproep gehaal",
   "mini.elsewhere": "Op ’n ander toestel",
   "mini.elsewhereLabel": "Oproep met {name} op ’n ander toestel",
+  "native.needMic": "Parley het die mikrofoon nodig vir ’n oproep.",
+  "native.moved": "Die oproep het na ’n ander toestel geskuif",
+  "native.someone": "Iemand",
+  "native.cantJoin": "Kon nie by die oproep aansluit nie.",
 };

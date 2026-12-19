@@ -614,4 +614,8 @@ export const ta: Translation<typeof en> = {
   "native.removed": "நீங்கள் அழைப்பிலிருந்து நீக்கப்பட்டீர்கள்",
   "mini.elsewhere": "வேறொரு சாதனத்தில்",
   "mini.elsewhereLabel": "வேறொரு சாதனத்தில் {name} உடன் அழைப்பு",
+  "native.needMic": "அழைப்புக்கு Parley-க்கு மைக்ரோஃபோன் தேவை.",
+  "native.moved": "அழைப்பு வேறு சாதனத்துக்கு மாறியது",
+  "native.someone": "யாரோ",
+  "native.cantJoin": "அழைப்பில் சேர முடியவில்லை.",
 };

@@ -184,4 +184,7 @@ export const sl: Translation<typeof en> = {
   "insights.spanViews_few": "{count} ogledi",
   "insights.top": "Najbolj ogledane objave v zadnjih 30 dneh",
   "insights.noPosts": "V zadnjih 30 dneh ni bilo nič objavljeno.",
+  "native.createSub": "Objavljajte za vse, ki ga spremljajo",
+  "native.createNote": "Vsak na Parleyju ga lahko najde in spremlja. Sledilci vidijo vaše objave, ne vaše številke ali profila.",
+  "native.making": "Ustvarjanje …",
 };

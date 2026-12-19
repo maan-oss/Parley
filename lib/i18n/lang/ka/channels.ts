@@ -170,4 +170,7 @@ export const ka: Translation<typeof en> = {
   "insights.spanViews_other": "{count} ნახვა",
   "insights.top": "ყველაზე ნანახი პოსტები, ბოლო 30 დღე",
   "insights.noPosts": "ბოლო 30 დღეში არაფერი გამოქვეყნებულა.",
+  "native.createSub": "გამოაქვეყნეთ ყველასთვის, ვინც მას მიჰყვება",
+  "native.createNote": "Parley-ზე ნებისმიერს შეუძლია მისი პოვნა და გამოწერა. გამომწერები თქვენს პოსტებს ხედავენ და არა თქვენს ნომერს ან პროფილს.",
+  "native.making": "იქმნება…",
 };

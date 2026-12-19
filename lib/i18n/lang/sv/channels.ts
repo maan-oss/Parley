@@ -170,4 +170,7 @@ export const sv: Translation<typeof en> = {
   "insights.spanViews_other": "{count} visningar",
   "insights.top": "Mest sedda inlägg, senaste 30 dagarna",
   "insights.noPosts": "Inget har publicerats de senaste 30 dagarna.",
+  "native.createSub": "Publicera för alla som följer den",
+  "native.createNote": "Vem som helst på Parley kan hitta och följa den. Följare ser dina inlägg, inte ditt nummer eller din profil.",
+  "native.making": "Skapar …",
 };

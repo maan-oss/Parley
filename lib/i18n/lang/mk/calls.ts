@@ -614,4 +614,8 @@ export const mk: Translation<typeof en> = {
   "native.removed": "Отстранети сте од повикот",
   "mini.elsewhere": "На друг уред",
   "mini.elsewhereLabel": "Повик со {name} на друг уред",
+  "native.needMic": "На Parley му е потребен микрофонот за повик.",
+  "native.moved": "Повикот се префрли на друг уред",
+  "native.someone": "Некој",
+  "native.cantJoin": "Не можевте да се приклучите на повикот.",
 };

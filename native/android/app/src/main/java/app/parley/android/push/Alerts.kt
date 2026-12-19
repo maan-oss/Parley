@@ -1,5 +1,6 @@
 package app.parley.android.push
 
+import app.parley.android.data.t
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -74,7 +75,7 @@ object Alerts {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = context.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, "Messages", NotificationManager.IMPORTANCE_HIGH).apply { description = "New messages" })
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, t("chats.search.messages"), NotificationManager.IMPORTANCE_HIGH).apply { description = t("setup.alerts.messages") })
         }
     }
 
@@ -91,7 +92,7 @@ object Alerts {
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
             .setContentTitle(fields.optString("title", "Parley"))
-            .setContentText(fields.optString("body", "New message"))
+            .setContentText(fields.optString("body", app.parley.android.data.t("chats.alert.newMessage")))
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -113,8 +114,8 @@ object Ring {
         if (Build.VERSION.SDK_INT < 26) return id
         if (nm.getNotificationChannel(id) == null) {
             val sound = android.net.Uri.parse("android.resource://${context.packageName}/${app.parley.android.calls.Rings.rawId(ring)}")
-            nm.createNotificationChannel(NotificationChannel(id, "Incoming calls", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Calls while Parley is closed"
+            nm.createNotificationChannel(NotificationChannel(id, t("notices.native.callsChannel"), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = t("notices.native.callsChannelNote")
                 setSound(sound, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_RINGTONE).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
                 enableVibration(true)
                 vibrationPattern = longArrayOf(0, 700, 900, 700, 900)
@@ -160,7 +161,7 @@ object Ring {
         val n = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
             .setContentTitle(caller)
-            .setContentText(fields.optString("body", if (video) "Incoming video call" else "Incoming voice call"))
+            .setContentText(fields.optString("body", app.parley.android.data.t(if (video) "calls.push.incomingVideo" else "calls.push.incomingVoice")))
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setOngoing(true)

@@ -188,4 +188,7 @@ export const en = {
   "insights.spanViews_other": "{count} views",
   "insights.top": "Most seen posts, last 30 days",
   "insights.noPosts": "Nothing has been posted in the last 30 days.",
+  "native.createSub": "Post to everyone who follows it",
+  "native.createNote": "Anyone on Parley can find and follow it. Followers see your posts, not your number or profile.",
+  "native.making": "Making it…",
 } satisfies Messages;

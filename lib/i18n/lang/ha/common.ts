@@ -119,4 +119,6 @@ export const ha: Translation<typeof en> = {
   "error.reload": "Sake loda shafin",
   "error.home": "Je zuwa hirori",
   "error.code": "Lambar kuskure: {code}",
+  "native.checked": "An zaɓa",
+  "native.notChecked": "Ba a zaɓa ba",
 };

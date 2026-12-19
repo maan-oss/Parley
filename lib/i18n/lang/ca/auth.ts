@@ -65,4 +65,6 @@ export const ca: Translation<typeof en> = {
   "session.signedOut": "Aquest navegador tanca la sessió cada sis hores. Per tornar a iniciar sessió, enllaci’l des de l’aplicació Parley del seu telèfon.",
   "invited": "Estàs convidat. Crea un compte, o inicia la sessió si en tens un, i hi aniràs directament.",
   "invitedShort": "Estàs convidat.",
+  "native.linkFromApp": "Aquest compte inicia la sessió des del seu propi telèfon.",
+  "native.copyCode": "Copia el codi",
 };

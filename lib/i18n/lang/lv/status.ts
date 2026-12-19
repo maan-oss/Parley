@@ -327,4 +327,7 @@ export const lv: Translation<typeof en> = {
   "place.music": "Mūzika: {title}",
   "place.question": "Jautājums: {prompt}",
   "place.poll": "Aptauja: {question}",
+  "native.tooLong": "Jaunumi var būt ne garāki par minūti. Izvēlieties īsāku klipu.",
+  "native.tooBig": "Šis klips ir pārāk liels jaunumiem. Mēģiniet īsāku.",
+  "native.ownSticker": "Jūsu uzlīmes paliek šajā tālrunī, tāpēc tās nevar pievienot jaunumiem.",
 };

@@ -65,4 +65,6 @@ export const zhCN: Translation<typeof en> = {
   "session.signedOut": "此浏览器每六小时会退出登录一次。要重新登录，请在手机上的 Parley 应用中关联此浏览器。",
   "invited": "你收到了邀请。创建账号，或者已有账号就登录，即可直接前往。",
   "invitedShort": "你收到了邀请。",
+  "native.linkFromApp": "此账号从自己的手机登录。",
+  "native.copyCode": "复制代码",
 };

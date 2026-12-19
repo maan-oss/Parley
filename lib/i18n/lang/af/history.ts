@@ -18,4 +18,6 @@ export const af: Translation<typeof en> = {
   "offerFrom": "Vra {device} om jou vroeëre boodskappe te stuur. Niks skuif voordat jy dit daar goedkeur nie.",
   "offerAny": "Vra jou ander toestel om jou vroeëre boodskappe te stuur. Niks skuif voordat jy dit daar goedkeur nie.",
   "offerYes": "Bring hulle hierheen",
+  "native.onOther_one": "{count} vroeëre boodskap is op jou ander toestelle. Maak Parley op een daarvan oop en tik Deel om dit hier te lees.",
+  "native.onOther_other": "{count} vroeëre boodskappe is op jou ander toestelle. Maak Parley op een daarvan oop en tik Deel om hulle hier te lees.",
 };

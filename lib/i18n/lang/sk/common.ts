@@ -119,4 +119,6 @@ export const sk: Translation<typeof en> = {
   "error.reload": "Obnoviť stránku",
   "error.home": "Prejsť na chaty",
   "error.code": "Kód chyby: {code}",
+  "native.checked": "Začiarknuté",
+  "native.notChecked": "Nezačiarknuté",
 };

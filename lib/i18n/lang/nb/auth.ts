@@ -65,4 +65,6 @@ export const nb: Translation<typeof en> = {
   "session.signedOut": "Denne nettleseren logger deg ut hver sjette time. For å logge inn igjen, koble den til fra Parley-appen på telefonen din.",
   "invited": "Du er invitert. Opprett en konto, eller logg på hvis du har en, så kommer du rett dit.",
   "invitedShort": "Du er invitert.",
+  "native.linkFromApp": "Denne kontoen logger på fra sin egen telefon.",
+  "native.copyCode": "Kopier koden",
 };

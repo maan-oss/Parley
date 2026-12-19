@@ -109,4 +109,6 @@ export const gu: Translation<typeof en> = {
   "family.endedTeen": "{parent}ની દેખરેખ પૂરી થઈ ગઈ છે. હવે તમારી સેટિંગ્સ તમે પોતે ફરી બદલી શકો છો.",
   boardAdded: "{who}એ બોર્ડમાં ઉમેર્યું",
   boardAddedYou: "તમે બોર્ડમાં ઉમેર્યું",
+  "native.callsChannel": "આવતા કૉલ",
+  "native.callsChannelNote": "Parley બંધ હોય ત્યારે કૉલ",
 };

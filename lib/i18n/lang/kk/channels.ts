@@ -170,4 +170,7 @@ export const kk: Translation<typeof en> = {
   "insights.spanViews_other": "{count} көру",
   "insights.top": "Ең көп қаралған жазбалар, соңғы 30 күн",
   "insights.noPosts": "Соңғы 30 күнде ештеңе жарияланбаған.",
+  "native.createSub": "Оны бақылайтындардың бәріне жариялаңыз",
+  "native.createNote": "Parley-дегі кез келген адам оны тауып, бақылай алады. Бақылаушылар нөміріңізді не профиліңізді емес, жазбаларыңызды көреді.",
+  "native.making": "Жасалуда…",
 };

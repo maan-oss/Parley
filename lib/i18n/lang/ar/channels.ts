@@ -193,4 +193,7 @@ export const ar: Translation<typeof en> = {
   "insights.spanViews_many": "{count} مشاهدة",
   "insights.top": "المنشورات الأكثر مشاهدة، آخر 30 يومًا",
   "insights.noPosts": "لم يُنشر شيء خلال آخر 30 يومًا.",
+  "native.createSub": "انشر لكل من يتابعها",
+  "native.createNote": "يمكن لأي شخص على Parley العثور عليها ومتابعتها. يرى المتابعون منشوراتك، لا رقمك ولا ملفك الشخصي.",
+  "native.making": "جارٍ إنشاؤها…",
 };

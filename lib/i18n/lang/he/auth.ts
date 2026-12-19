@@ -65,4 +65,6 @@ export const he: Translation<typeof en> = {
   "session.signedOut": "הדפדפן הזה מתנתק כל שש שעות. כדי להיכנס שוב, קשר אותו מאפליקציית Parley בטלפון שלך.",
   "invited": "הוזמנתם. צרו חשבון, או התחברו אם יש לכם, ותגיעו ישר לשם.",
   "invitedShort": "הוזמנתם.",
+  "native.linkFromApp": "החשבון הזה מתחבר מהטלפון שלו.",
+  "native.copyCode": "העתקת הקוד",
 };

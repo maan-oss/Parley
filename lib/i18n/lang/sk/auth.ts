@@ -65,4 +65,6 @@ export const sk: Translation<typeof en> = {
   "session.signedOut": "Tento prehliadač sa odhlási každých šesť hodín. Ak sa chcete prihlásiť znova, prepojte ho v aplikácii Parley vo svojom telefóne.",
   "invited": "Ste pozvaní. Vytvorte si účet alebo sa prihláste, ak ho máte, a dostanete sa priamo tam.",
   "invitedShort": "Ste pozvaní.",
+  "native.linkFromApp": "Tento účet sa prihlasuje zo svojho vlastného telefónu.",
+  "native.copyCode": "Kopírovať kód",
 };

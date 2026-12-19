@@ -1,5 +1,15 @@
 package app.parley.android.calls
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import kotlin.math.PI
+import kotlin.math.cos
 import app.parley.android.ui.icons.Glyphs
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.offset
@@ -90,6 +100,7 @@ private fun Incoming(v: GroupCalls.View) {
 private fun Live(v: GroupCalls.View) {
     val videos by GroupCalls.videos.collectAsStateWithLifecycle()
     val local by GroupCalls.localVideo.collectAsStateWithLifecycle()
+    val speaking by GroupCalls.speaking.collectAsStateWithLifecycle()
     val ended = v.phase == GroupCalls.Phase.Ended
     val now = rememberNow(v.phase == GroupCalls.Phase.Live)
     val me = ParleyApp.instance.repo.me.value
@@ -119,8 +130,8 @@ private fun Live(v: GroupCalls.View) {
             )
         }
         // Everyone's tile, this phone's last (callTiles).
-        val tiles = v.members.map { m -> Tile(m.userId, m.name.substringBefore(' '), m.name, m.hue, m.photo, videos[m.userId].takeIf { m.video }, m.muted, mirror = false) } +
-            Tile("me", t("common.you"), me?.name ?: t("common.you"), me?.hue ?: 0, me?.photo ?: "", if (v.cameraOn) local else null, v.muted, mirror = true)
+        val tiles = v.members.map { m -> Tile(m.userId, m.name.substringBefore(' '), m.name, m.hue, m.photo, videos[m.userId].takeIf { m.video }, m.muted, mirror = false, talking = m.userId in speaking && !m.muted) } +
+            Tile("me", t("common.you"), me?.name ?: t("common.you"), me?.hue ?: 0, me?.photo ?: "", if (v.cameraOn) local else null, v.muted, mirror = true, talking = "me" in speaking && !v.muted)
         Grid(tiles, Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 4.dp))
         CallFoot(Foot.Live) {
             Island {
@@ -135,7 +146,7 @@ private fun Live(v: GroupCalls.View) {
     }
 }
 
-private data class Tile(val key: String, val label: String, val name: String, val hue: Int, val photo: String, val track: org.webrtc.VideoTrack?, val muted: Boolean, val mirror: Boolean)
+private data class Tile(val key: String, val label: String, val name: String, val hue: Int, val photo: String, val track: org.webrtc.VideoTrack?, val muted: Boolean, val mirror: Boolean, val talking: Boolean = false)
 
 /**
  * gridPlan on a phone: one column for one or two people, then two, with the first person across the top when the count is
@@ -171,18 +182,35 @@ private fun Grid(tiles: List<Tile>, modifier: Modifier) {
     }
 }
 
+/** How high each dot of a voice line rises while the person talks (group-call-screen.tsx WAVE): uneven, so it moves like a voice. */
+private val WAVE = floatArrayOf(1.8f, 2.6f, 3.8f, 2.4f, 4.6f, 3.2f, 2f, 4f, 2.8f, 1.8f, 3.4f, 2.2f, 1.6f, 2.8f, 3.6f, 2.2f, 4.2f, 2.6f, 1.8f, 3f, 2.4f, 1.6f)
+
 /**
- * A tile's voice line (VoiceLine): a dotted line across the foot of the tile, drawn edge to edge, that rises into bars
- * while the person talks.
+ * A tile's voice line (VoiceLine): a dotted line across the foot of the tile, drawn edge to edge. While the person talks the
+ * dots light up and rise into bars, each to its own height and in its own time, as the website's call-wave does; when they
+ * stop, the bars settle back into dots.
  */
 @Composable
-private fun VoiceDots(modifier: Modifier) {
+private fun VoiceDots(talking: Boolean, modifier: Modifier) {
+    val lift by animateFloatAsState(if (talking) 1f else 0f, tween(if (talking) 160 else 260), label = "voice")
+    // The wave only runs while someone is talking or settling, so a quiet call draws nothing frame by frame.
+    val phase = if (talking || lift > 0f) {
+        val wave = rememberInfiniteTransition(label = "wave")
+        wave.animateFloat(0f, (2 * PI).toFloat(), infiniteRepeatable(tween(800, easing = LinearEasing)), label = "phase").value
+    } else 0f
     Canvas(modifier.height(28.dp)) {
         val d = 3.dp.toPx()
         val step = d * 2.2f
         val n = ((size.width + step - d) / step).toInt().coerceAtLeast(1)
         val start = (size.width - (n - 1) * step) / 2f
-        for (k in 0 until n) drawCircle(Dim.copy(alpha = 0.55f), radius = d / 2f, center = Offset(start + k * step, size.height / 2f))
+        val cy = size.height / 2f
+        val ink = androidx.compose.ui.graphics.lerp(Dim.copy(alpha = 0.55f), Ink, lift)
+        for (k in 0 until n) {
+            // call-wave: each dot swings between its own size and WAVE times it, 0.13 s apart, over 0.8 s.
+            val swing = 0.5f - 0.5f * cos(phase - k * 0.13f / 0.8f * 2f * PI.toFloat())
+            val h = d * (1f + lift * (WAVE[k % WAVE.size] - 1f) * swing)
+            drawRoundRect(ink, topLeft = Offset(start + k * step - d / 2f, cy - h / 2f), size = Size(d, h), cornerRadius = CornerRadius(d / 2f))
+        }
     }
 }
 
@@ -227,7 +255,7 @@ private fun TileView(tile: Tile, avatar: Dp, modifier: Modifier) {
                     ) { Icon(Lucide.micOff, Ink, size = badge * 0.52f, stroke = 2.2f) }
                 }
             }
-            VoiceDots(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 10.dp))
+            VoiceDots(tile.talking, Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 10.dp))
         }
     }
 }

@@ -170,4 +170,7 @@ export const sq: Translation<typeof en> = {
   "insights.spanViews_other": "{count} shikime",
   "insights.top": "Postimet më të shikuara, 30 ditët e fundit",
   "insights.noPosts": "Asgjë nuk është postuar në 30 ditët e fundit.",
+  "native.createSub": "Posto për të gjithë ata që e ndjekin",
+  "native.createNote": "Kushdo në Parley mund ta gjejë dhe ta ndjekë. Ndjekësit shohin postimet e tua, jo numrin apo profilin tënd.",
+  "native.making": "Po krijohet…",
 };

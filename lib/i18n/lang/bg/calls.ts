@@ -614,4 +614,8 @@ export const bg: Translation<typeof en> = {
   "native.removed": "Бяхте премахнати от обаждането",
   "mini.elsewhere": "На друго устройство",
   "mini.elsewhereLabel": "Обаждане с {name} на друго устройство",
+  "native.needMic": "Parley се нуждае от микрофона за обаждане.",
+  "native.moved": "Обаждането се премести на друго устройство",
+  "native.someone": "Някой",
+  "native.cantJoin": "Не успяхте да се присъедините към обаждането.",
 };

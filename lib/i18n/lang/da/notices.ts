@@ -109,4 +109,6 @@ export const da: Translation<typeof en> = {
   "family.endedTeen": "Tilsynet fra {parent} er afsluttet. Dine indstillinger kan du nu selv ændre igen.",
   boardAdded: "{who} føjede noget til tavlen",
   boardAddedYou: "Du føjede noget til tavlen",
+  "native.callsChannel": "Indgående opkald",
+  "native.callsChannelNote": "Opkald, mens Parley er lukket",
 };

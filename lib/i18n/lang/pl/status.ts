@@ -343,4 +343,7 @@ export const pl: Translation<typeof en> = {
   "place.music": "Muzyka: {title}",
   "place.question": "Pytanie: {prompt}",
   "place.poll": "Ankieta: {question}",
+  "native.tooLong": "Aktualizacje mogą trwać najwyżej minutę. Wybierz krótszy klip.",
+  "native.tooBig": "Ten klip jest za duży na aktualizację. Spróbuj krótszego.",
+  "native.ownSticker": "Twoje własne naklejki zostają na tym telefonie, więc nie można ich dodać do aktualizacji.",
 };

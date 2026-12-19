@@ -316,4 +316,7 @@ export const ptPT: Translation<typeof en> = {
   "place.music": "Música: {title}",
   "place.question": "Pergunta: {prompt}",
   "place.poll": "Sondagem: {question}",
+  "native.tooLong": "Os estados podem ter no máximo um minuto. Escolha um clipe mais curto.",
+  "native.tooBig": "Este clipe é demasiado grande para um estado. Experimente um mais curto.",
+  "native.ownSticker": "Os seus autocolantes ficam neste telemóvel, por isso não podem ir para um estado.",
 };

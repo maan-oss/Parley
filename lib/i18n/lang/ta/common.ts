@@ -119,4 +119,6 @@ export const ta: Translation<typeof en> = {
   "error.reload": "பக்கத்தை மீண்டும் ஏற்று",
   "error.home": "உரையாடல்களுக்குச் செல்",
   "error.code": "பிழைக் குறியீடு: {code}",
+  "native.checked": "குறிக்கப்பட்டது",
+  "native.notChecked": "குறிக்கப்படவில்லை",
 };

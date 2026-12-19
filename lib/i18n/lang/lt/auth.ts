@@ -65,4 +65,6 @@ export const lt: Translation<typeof en> = {
   "session.signedOut": "Ši naršyklė atsijungia kas šešias valandas. Norėdami vėl prisijungti, susiekite ją per Parley programėlę savo telefone.",
   "invited": "Esate pakviesti. Susikurkite paskyrą arba prisijunkite, jei ją turite, ir pateksite tiesiai ten.",
   "invitedShort": "Esate pakviesti.",
+  "native.linkFromApp": "Ši paskyra prisijungia iš savo telefono.",
+  "native.copyCode": "Kopijuoti kodą",
 };

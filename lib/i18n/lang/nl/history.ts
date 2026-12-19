@@ -18,4 +18,6 @@ export const nl: Translation<typeof en> = {
   "offerFrom": "Vraag {device} om je eerdere berichten te sturen. Er wordt niets verplaatst tot je het daar goedkeurt.",
   "offerAny": "Vraag je andere apparaat om je eerdere berichten te sturen. Er wordt niets verplaatst tot je het daar goedkeurt.",
   "offerYes": "Hierheen halen",
+  "native.onOther_one": "{count} eerder bericht staat op je andere apparaten. Open Parley op een daarvan en tik op Delen om het hier te lezen.",
+  "native.onOther_other": "{count} eerdere berichten staan op je andere apparaten. Open Parley op een daarvan en tik op Delen om ze hier te lezen.",
 };

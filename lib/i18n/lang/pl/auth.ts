@@ -65,4 +65,6 @@ export const pl: Translation<typeof en> = {
   "session.signedOut": "Ta przeglądarka wylogowuje się co sześć godzin. Aby zalogować się ponownie, połącz ją w aplikacji Parley na telefonie.",
   "invited": "Masz zaproszenie. Załóż konto lub zaloguj się, jeśli je masz, a trafisz prosto tam.",
   "invitedShort": "Masz zaproszenie.",
+  "native.linkFromApp": "To konto loguje się ze swojego telefonu.",
+  "native.copyCode": "Kopiuj kod",
 };

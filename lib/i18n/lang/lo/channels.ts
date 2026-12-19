@@ -170,4 +170,7 @@ export const lo: Translation<typeof en> = {
   "insights.spanViews_other": "ເບິ່ງ {count} ເທື່ອ",
   "insights.top": "ໂພສທີ່ມີຄົນເບິ່ງຫຼາຍທີ່ສຸດ, 30 ມື້ທີ່ຜ່ານມາ",
   "insights.noPosts": "ບໍ່ມີການໂພສໃນ 30 ມື້ທີ່ຜ່ານມາ.",
+  "native.createSub": "ໂພສໃຫ້ທຸກຄົນທີ່ຕິດຕາມມັນ",
+  "native.createNote": "ທຸກຄົນໃນ Parley ສາມາດຊອກຫາ ແລະ ຕິດຕາມມັນໄດ້. ຜູ້ຕິດຕາມເຫັນໂພສຂອງທ່ານ, ບໍ່ແມ່ນເບີ ຫຼື ໂປຣໄຟລ໌ຂອງທ່ານ.",
+  "native.making": "ກຳລັງສ້າງ…",
 };

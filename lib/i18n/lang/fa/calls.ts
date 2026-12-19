@@ -614,4 +614,8 @@ export const fa: Translation<typeof en> = {
   "native.removed": "شما از تماس بیرون گذاشته شدید",
   "mini.elsewhere": "در دستگاه دیگر",
   "mini.elsewhereLabel": "تماس با {name} در دستگاه دیگر",
+  "native.needMic": "Parley برای تماس به میکروفون نیاز دارد.",
+  "native.moved": "تماس به دستگاه دیگری منتقل شد",
+  "native.someone": "کسی",
+  "native.cantJoin": "به تماس نپیوستید.",
 };

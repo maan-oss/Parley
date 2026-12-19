@@ -141,4 +141,6 @@ export const ar: Translation<typeof en> = {
   "family.endedTeen": "انتهى إشراف {parent}. أصبح بإمكانك تغيير إعداداتك من جديد.",
   boardAdded: "أضاف {who} إلى اللوحة",
   boardAddedYou: "أضفت إلى اللوحة",
+  "native.callsChannel": "المكالمات الواردة",
+  "native.callsChannelNote": "المكالمات أثناء إغلاق Parley",
 };

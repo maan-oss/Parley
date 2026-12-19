@@ -119,4 +119,6 @@ export const ka: Translation<typeof en> = {
   "error.reload": "გვერდის განახლება",
   "error.home": "ჩატებზე გადასვლა",
   "error.code": "შეცდომის კოდი: {code}",
+  "native.checked": "მონიშნული",
+  "native.notChecked": "მოუნიშნავი",
 };

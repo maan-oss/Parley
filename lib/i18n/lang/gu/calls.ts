@@ -614,4 +614,8 @@ export const gu: Translation<typeof en> = {
   "native.removed": "તમને કૉલમાંથી કાઢી નાખવામાં આવ્યા",
   "mini.elsewhere": "બીજા ડિવાઇસ પર",
   "mini.elsewhereLabel": "બીજા ડિવાઇસ પર {name} સાથે કૉલ",
+  "native.needMic": "કૉલ માટે Parleyને માઇક્રોફોનની જરૂર છે.",
+  "native.moved": "કૉલ બીજા ડિવાઇસ પર ગયો",
+  "native.someone": "કોઈક",
+  "native.cantJoin": "કૉલમાં જોડાઈ શકાયું નહીં.",
 };

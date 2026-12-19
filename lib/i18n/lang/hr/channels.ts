@@ -177,4 +177,7 @@ export const hr: Translation<typeof en> = {
   "insights.spanViews_few": "{count} pregleda",
   "insights.top": "Najviše viđene objave, zadnjih 30 dana",
   "insights.noPosts": "U zadnjih 30 dana ništa nije objavljeno.",
+  "native.createSub": "Objavljujte za sve koji ga prate",
+  "native.createNote": "Svatko na Parleyju može ga pronaći i pratiti. Pratitelji vide vaše objave, a ne vaš broj ili profil.",
+  "native.making": "Stvaranje…",
 };

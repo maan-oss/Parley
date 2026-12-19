@@ -332,4 +332,7 @@ export const cs: Translation<typeof en> = {
   "place.music": "Hudba: {title}",
   "place.question": "Otázka: {prompt}",
   "place.poll": "Anketa: {question}",
+  "native.tooLong": "Aktualizace může mít nejvýše jednu minutu. Vyberte kratší klip.",
+  "native.tooBig": "Tento klip je na aktualizaci příliš velký. Zkuste kratší.",
+  "native.ownSticker": "Vaše vlastní nálepky zůstávají v tomto telefonu, takže je nelze dát do aktualizace.",
 };

@@ -681,7 +681,7 @@ object ShareContact {
         val context = LocalContext.current
         val url = "https://parleymessenger.com/new/chat?q=" + java.net.URLEncoder.encode(user.handle, "UTF-8")
         val copy = { text: String, done: String ->
-            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", text))
+            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
             Toasts.show(done)
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -756,7 +756,7 @@ object InviteLink {
                 }
             }
             LinkField(link) {
-                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", link))
+                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), link))
                 Toasts.show(t("info.share.copied"))
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

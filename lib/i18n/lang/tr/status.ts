@@ -311,4 +311,7 @@ export const tr: Translation<typeof en> = {
   "place.music": "Müzik: {title}",
   "place.question": "Soru: {prompt}",
   "place.poll": "Anket: {question}",
+  "native.tooLong": "Durumlar en fazla bir dakika olabilir. Daha kısa bir klip seç.",
+  "native.tooBig": "Bu klip durum için çok büyük. Daha kısa birini dene.",
+  "native.ownSticker": "Kendi çıkartmaların bu telefonda kalır, bu yüzden duruma eklenemez.",
 };

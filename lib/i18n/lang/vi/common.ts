@@ -119,4 +119,6 @@ export const vi: Translation<typeof en> = {
   "error.reload": "Tải lại trang",
   "error.home": "Đến Trò chuyện",
   "error.code": "Mã lỗi: {code}",
+  "native.checked": "Đã đánh dấu",
+  "native.notChecked": "Chưa đánh dấu",
 };

@@ -1155,6 +1155,10 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(600)
         shot("150-ringtones-picked")
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
+        // The ringtone picks' "That needs Parley Plus." arrives whenever the server answers; gone, so the sheet's own Close is
+        // the one tapped below and not the toast's.
+        run { val until = System.currentTimeMillis() + 5_000; while (System.currentTimeMillis() < until && app.parley.android.ui.components.Toasts.list.isEmpty()) Thread.sleep(50) }
+        compose.runOnUiThread { app.parley.android.ui.components.Toasts.list.clear() }
         compose.mainClock.advanceTimeBy(400)
         // Held, then More reactions: the message stays up, just above the emoji sheet.
         repo.openRequest.value = chat
