@@ -180,7 +180,7 @@ function IconsArt() {
   return (
     <div className="relative flex h-full w-full items-center justify-center">
       <Glow />
-      <div className="perk-float relative h-[150px] w-[300px]">
+      <div className="perk-float relative h-[150px] w-[260px]">
         {ids.map((id, i) => {
           const k = i - 2;
           return (
@@ -189,11 +189,11 @@ function IconsArt() {
               key={id}
               src={iconSrc(id)}
               alt=""
-              width={112}
-              height={112}
+              width={100}
+              height={100}
               draggable={false}
-              className="absolute top-1/2 left-1/2 size-[112px] drop-shadow-[0_16px_22px_rgb(0_0_0/0.28)]"
-              style={{ transform: `translate(-50%, -50%) translate(${k * 58}px, ${Math.abs(k) * 12}px) rotate(${k * 9}deg) scale(${1 - Math.abs(k) * 0.1})`, zIndex: 10 - Math.abs(k) }}
+              className="absolute top-1/2 left-1/2 size-[100px] drop-shadow-[0_14px_20px_rgb(0_0_0/0.26)]"
+              style={{ transform: `translate(-50%, -50%) translate(${k * 46}px, ${Math.abs(k) * 10}px) rotate(${k * 8}deg) scale(${1 - Math.abs(k) * 0.1})`, zIndex: 10 - Math.abs(k) }}
             />
           );
         })}
