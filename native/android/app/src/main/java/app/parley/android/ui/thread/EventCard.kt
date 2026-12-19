@@ -1,5 +1,10 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -152,16 +157,32 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
     val sending = m.waiting
     val line = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Normal)
 
-    Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 6.dp).width(268.dp)) {
-        Txt(ev.title, P.type.headline.copy(fontSize = 15.sp, lineHeight = 20.sp), color = fg, weight = FontWeight.SemiBold)
-        Row(Modifier.padding(top = 6.dp).alpha(0.8f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Lucide.calendarDays, fg, size = 13.dp, stroke = 2f)
-            val end = when {
-                ev.endsAt <= 0 -> ""
-                sameDay(startsAt, endsAt) -> " – " + Fmt.clock(endsAt)
-                else -> " – " + Fmt.date(endsAt) + " " + Fmt.clock(endsAt)
+    val loc = java.util.Locale.forLanguageTag(app.parley.android.data.Words.language)
+    val day = Calendar.getInstance().apply { timeInMillis = startsAt }
+    Column(Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 7.dp).width(272.dp)) {
+        // The day as a calendar's own tile beside its name, when and where: read at a glance, as a phone's calendar shows it.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(
+                Modifier.size(width = 52.dp, height = 56.dp).clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = 0.08f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Txt(java.text.SimpleDateFormat("MMM", loc).format(day.time), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 13.sp), color = if (past) fg.copy(alpha = 0.6f) else P.colors.danger, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(day.get(Calendar.DAY_OF_MONTH).toString(), P.type.title.copy(fontSize = 22.sp, lineHeight = 25.sp, letterSpacing = (-0.4).sp), color = fg, weight = FontWeight.SemiBold)
             }
-            Txt(Fmt.date(startsAt) + "  " + Fmt.clock(startsAt) + end, line, color = fg)
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                Txt(ev.title, P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 20.sp, letterSpacing = (-0.15).sp), color = fg, weight = FontWeight.SemiBold, maxLines = 2)
+                val end = when {
+                    ev.endsAt <= 0 -> ""
+                    sameDay(startsAt, endsAt) -> " – " + Fmt.clock(endsAt)
+                    else -> " – " + Fmt.date(endsAt) + " " + Fmt.clock(endsAt)
+                }
+                Txt(java.text.SimpleDateFormat("EEE", loc).format(day.time) + ", " + Fmt.clock(startsAt) + end, line, color = fg.copy(alpha = 0.72f), maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+                if (ev.place.isNotBlank()) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Icon(Lucide.mapPin, fg.copy(alpha = 0.72f), size = 12.dp, stroke = 2f)
+                    Txt(ev.place, line, color = fg.copy(alpha = 0.72f), maxLines = 1)
+                }
+            }
         }
         if (times.repeat.isNotEmpty()) EventLine(Lucide.repeat2, t(if (times.repeat == "weekly") "thread.event.repeat.weekly" else "thread.event.repeat.monthly"), fg)
         // The time where its maker is, when that shows a different time from here.
@@ -171,23 +192,22 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
             val theirs = runCatching { java.time.ZoneId.of(zone) }.getOrNull()
             val at = java.time.Instant.ofEpochMilli(startsAt)
             if (theirs != null && theirs.rules.getOffset(at) != here.toZoneId().rules.getOffset(at)) {
-                val text = java.time.format.DateTimeFormatter.ofPattern(if (android.text.format.DateFormat.is24HourFormat(ParleyApp.instance)) "EEE H:mm" else "EEE h:mm a", java.util.Locale.forLanguageTag(app.parley.android.data.Words.language)).format(at.atZone(theirs))
+                val text = java.time.format.DateTimeFormatter.ofPattern(if (android.text.format.DateFormat.is24HourFormat(ParleyApp.instance)) "EEE H:mm" else "EEE h:mm a", loc).format(at.atZone(theirs))
                 val city = zone.substringAfterLast('/').replace('_', ' ')
                 val maker = if (m.mine) null else m.senderName.split(" ").firstOrNull()?.takeIf { it.isNotBlank() }
                 EventLine(Lucide.globe, if (maker != null) t("thread.event.theirTime", "time" to text, "place" to city, "name" to maker) else t("thread.event.yourZoneTime", "time" to text, "place" to city), fg, alpha = 0.7f, size = 12.5f)
             }
         }
-        if (ev.place.isNotBlank()) EventLine(Lucide.mapPin, ev.place, fg)
-        if (ev.details.isNotBlank()) Txt(ev.details, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = fg.copy(alpha = 0.9f), modifier = Modifier.padding(top = 8.dp))
+        if (ev.details.isNotBlank()) Txt(ev.details, P.type.body.copy(fontSize = 14.sp, lineHeight = 19.sp), color = fg.copy(alpha = 0.92f), modifier = Modifier.padding(top = 10.dp, start = 2.dp))
 
-        // Going, Maybe, Can't go: tapping the answer already given takes it back.
-        Row(Modifier.padding(top = 12.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Going, Maybe, Can't go as one control: the answer given is the filled part; tapping it again takes it back.
+        if (!past) Row(Modifier.padding(top = 12.dp).fillMaxWidth().height(38.dp).clip(CircleShape).background(fg.copy(alpha = 0.07f)).padding(3.dp)) {
             listOf(Triple("yes", "thread.event.going", ev.going.size), Triple("maybe", "thread.event.maybe", ev.maybe.size), Triple("no", "thread.event.cantGo", ev.notGoing.size)).forEach { (choice, label, count) ->
                 val on = ev.mine == choice
-                val wash by animateColorAsState(fg.copy(alpha = if (on) 0.2f else 0.07f), label = "rsvp")
-                Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(wash)
-                        .then(if (on) Modifier.border(1.dp, fg.copy(alpha = 0.4f), RoundedCornerShape(16.dp)) else Modifier)
+                val face by animateColorAsState(if (on) fg else Color.Transparent, label = "rsvp")
+                val ink by animateColorAsState(if (on) (if (fg.luminance() > 0.5f) Color(0xFF1B1A18) else Color.White) else fg, label = "rsvpInk")
+                Row(
+                    Modifier.weight(1f).fillMaxWidth().height(32.dp).clip(CircleShape).background(face)
                         .press(enabled = !sending, scaleTo = 0.96f, haptic = true) {
                             val next = if (on) null else choice
                             scope.launch {
@@ -201,40 +221,50 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
                                     repo.unremind(reminder.optString("id"))
                                 }
                             }
-                        }
-                        .padding(horizontal = 4.dp, vertical = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                        },
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Txt(t(label), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
-                    Txt(Fmt.number(count), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Normal, fontFeatureSettings = "tnum"), color = fg.copy(alpha = 0.75f))
+                    Txt(t(label), P.type.caption.copy(fontSize = 13.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
+                    if (count > 0) Txt(" " + Fmt.number(count), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal, fontFeatureSettings = "tnum"), color = ink.copy(alpha = 0.7f))
                 }
             }
         }
         if (ev.going.isNotEmpty()) {
-            val names = ev.going.map { id -> if (id == me) t("common.you") else repo.person(id)?.name ?: t("common.unknown") }
-            Txt(t("thread.event.goingNames", "names" to names.joinToString(", ")), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.8f), modifier = Modifier.padding(top = 8.dp))
+            val names = ev.going.map { id -> if (id == me) t("common.you") else repo.person(id)?.name?.substringBefore(' ') ?: t("common.unknown") }
+            Txt(t("thread.event.goingNames", "names" to names.joinToString(", ")), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), maxLines = 2, modifier = Modifier.padding(top = 8.dp, start = 4.dp))
         }
-        if (past) {
-            Txt(t("thread.event.past.card"), P.type.caption.copy(fontSize = 12.5.sp, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), modifier = Modifier.padding(top = 10.dp))
-        } else if (!sending) {
-            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Its ways out (join the call, a reminder, the calendar) as small round keys, on the same line as the time it was sent.
+        Row(Modifier.padding(top = 10.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (past) Txt(t("thread.event.past.card"), P.type.caption.copy(fontSize = 12.5.sp, fontStyle = FontStyle.Italic, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), modifier = Modifier.weight(1f))
+            else if (!sending) Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val call = info.optString("callUrl")
                 if (call.startsWith("https://") || call.startsWith("http://")) {
                     val context = androidx.compose.ui.platform.LocalContext.current
-                    EventChip(Lucide.video, t("thread.event.joinCall"), fg, false) { openLink(context, call) }
+                    EventKey(Lucide.video, t("thread.event.joinCall"), fg, false) { openLink(context, call) }
                 }
                 val before = reminder?.optJSONObject("content")?.optInt("before")
-                EventChip(Lucide.alarmClock, if (reminder != null) t("thread.event.remind.on", "when" to beforeLabel(before ?: 0)) else t("thread.event.remind.off"), fg, reminder != null) {
+                EventKey(Lucide.alarmClock, if (reminder != null) t("thread.event.remind.on", "when" to beforeLabel(before ?: 0)) else t("thread.event.remind.off"), fg, reminder != null) {
                     eventReminderSheet(m, ev.title, times)
                 }
-                EventChip(Lucide.calendarPlus, t("thread.event.calendar.action"), fg, false) {
+                EventKey(Lucide.calendarPlus, t("thread.event.calendar.action"), fg, false) {
                     calendarSheet(m.id, ev.title, ev.startsAt, ev.startsAt + times.length, times.repeat, ev.place, ev.details, call, before)
                 }
-            }
+            } else Spacer(Modifier.weight(1f))
+            MetaRow(time, meta, ticks, m.edited)
         }
-        Box(Modifier.align(Alignment.End).padding(top = 10.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }
+}
+
+/** A round key on an event card: its icon only (its name is read out), filled while it is on (a reminder set). */
+@Composable
+private fun EventKey(icon: LineIcon, label: String, fg: Color, on: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.size(32.dp).clip(CircleShape).background(fg.copy(alpha = if (on) 0.2f else 0.08f))
+            .semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }
+            .press(scaleTo = 0.92f, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, fg, size = 15.dp, stroke = 2f) }
 }
 
 @Composable

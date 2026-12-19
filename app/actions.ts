@@ -240,8 +240,12 @@ function countAttempt(key: string): Promise<boolean> {
 // what a household or a phone network needs. The bot check is the main defence; these stop one source opening accounts
 // in bulk. The PARLEY_LIMIT_* settings change them.
 const HOUR = 60 * 60_000;
-const SIGNUP_PER_ADDRESS = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_ADDRESS_HOUR", 20);
-const SIGNUP_PER_NETWORK = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_NETWORK_HOUR", 80);
+const SIGNUP_PER_ADDRESS = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_ADDRESS_HOUR", 6);
+const SIGNUP_PER_ADDRESS_DAY = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_ADDRESS_DAY", 12);
+const SIGNUP_PER_NETWORK = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_PER_NETWORK_HOUR", 40);
+// New accounts across the whole service in an hour: far above a busy launch day, low enough that accounts made in bulk from
+// many addresses at once can't fill the server's disk or queues before anyone notices.
+const SIGNUP_ALL = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_ALL_HOUR", 1500);
 // Sign-in tries from one network, across every username, in the same fifteen-minute window as one username's limit.
 const SIGNIN_PER_NETWORK = () => limitFromEnv("PARLEY_LIMIT_SIGNIN_PER_NETWORK_15MIN", 300);
 
@@ -251,7 +255,9 @@ async function admitSignUp(address: string): Promise<boolean> {
   const net = networkOf(address);
   if (net === null) return true;
   if (!(await takeAttempt(`signup:${address}`, SIGNUP_PER_ADDRESS(), HOUR))) return false;
-  return takeAttempt(`signup-net:${net}`, SIGNUP_PER_NETWORK(), HOUR);
+  if (!(await takeAttempt(`signup-day:${address}`, SIGNUP_PER_ADDRESS_DAY(), 24 * HOUR))) return false;
+  if (!(await takeAttempt(`signup-net:${net}`, SIGNUP_PER_NETWORK(), HOUR))) return false;
+  return takeAttempt("signup-all", SIGNUP_ALL(), HOUR);
 }
 
 // The checks before a password is looked at, on sign-in and on account recovery: the network's limit, then the bot check.

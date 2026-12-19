@@ -319,6 +319,11 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
         val sheetY = (statusTop + 8 * density.density)
         val sheetShape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
         val sheetBg = if (c.dark) Color(0xFF211F1C) else c.background
+        // A small drawer opened from this one takes its shape (Sheets): it needs the height, and this one hides under it.
+        val routeHNow = if (sheetTop) (height - sheetY).toInt() else 0
+        androidx.compose.runtime.SideEffect { app.parley.android.ui.components.Sheets.routeH = routeHNow }
+        val covered = app.parley.android.ui.components.Sheets.coversRoute
+        val coverSeen by androidx.compose.animation.core.animateFloatAsState(if (covered) 0f else 1f, if (covered) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(220, 40), label = "coverSeen")
         // How far the drawer is up: it rises and falls with the move when it opens over (or closes to) the screen below.
         val rising = sheetTop && !sheetBelow
         for (r in drawn) {
@@ -334,7 +339,8 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
                             drawContent()
                             // The dim under the drawer: full while a drawer is up, following the drawer as it rises or falls.
                             val k = if (rising) nav.shown.value else 1f
-                            drawRect(Color.Black.copy(alpha = (if (c.dark) 0.55f else 0.35f) * k))
+                            // Under a small drawer that took the page drawer's place, that drawer's own shade is the dim.
+                            if (!covered) drawRect(Color.Black.copy(alpha = (if (c.dark) 0.55f else 0.35f) * k))
                         }
                     inSheet && isTop && rising -> Modifier
                         .fillMaxSize()
@@ -382,8 +388,8 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
                         .drawWithContent { if (nav.shown.value < 1f || !top.isSheet) { drawContent(); drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value)) } }.background(sheetBg)
                     else -> Modifier.fillMaxSize()
                 }
-                Box(mod) {
-                    Box(inner) {
+                Box(if (inSheet && covered) mod.graphicsLayer { alpha = 0f } else mod) {
+                    Box(if (inSheet) inner.graphicsLayer { alpha = coverSeen } else inner) {
                         val idx = stack.indexOfFirst { it.key == r.key }
                         val sheetRoot = inSheet && (idx <= 0 || !stack[idx - 1].isSheet)
                         androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot) {

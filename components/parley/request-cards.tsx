@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import * as motion from "motion/react-m";
-import { Building2, CalendarDays, Check, Flag, LogOut, MessageCircleOff, ShieldAlert, ShieldQuestion, Trash2, UserRoundPlus, UserX, Users } from "lucide-react";
+import { Building2, CalendarDays, Check, Flag, LogOut, MessageCircleOff, ShieldAlert, Trash2, UserRoundPlus, UserX, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { answered } from "@/lib/i18n/errors";
 import type { Chat } from "@/lib/types";
@@ -68,22 +68,15 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
       data-request-panel
       className="menu-surface pointer-events-auto @container/req mx-auto mb-2 w-[calc(100%-24px)] max-w-[720px] origin-bottom overflow-hidden rounded-[26px]"
     >
-      <div className="flex items-center gap-3 px-4 pt-4">
-        {/* Their picture, marked as someone you haven't added. */}
-        <span className="relative shrink-0">
-          <Avatar name={person?.name ?? chat.name} hue={chat.hue} photo={chat.photo} size={42} />
-          <span aria-hidden className="absolute -end-1 -bottom-1 grid size-[19px] place-items-center rounded-full bg-(--surface) text-muted-foreground ring-[1.5px] ring-(--surface)">
-            <ShieldQuestion size={13} strokeWidth={2.1} />
-          </span>
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="truncate text-[15px] leading-snug font-semibold tracking-[-0.005em]" dir="auto">
-            {t("chats.requests.notContact", { name: first })}
-          </h2>
-          <p className="mt-px truncate text-[13px] leading-snug text-muted-foreground" dir="auto">
-            {together}
-          </p>
-        </div>
+      {/* One card on every screen, the phone app's: who this is (centred), what Parley knows of them, and the four answers as
+          one row of equal pills, Accept the filled one. */}
+      <div className="flex flex-col items-center px-4 pt-4 text-center">
+        <h2 className="max-w-full truncate text-[15px] leading-snug font-semibold tracking-[-0.005em]" dir="auto">
+          {t("chats.requests.notContact", { name: first })}
+        </h2>
+        <p className="mt-0.5 max-w-full truncate text-[13px] leading-snug text-muted-foreground" dir="auto">
+          {together}
+        </p>
       </div>
       {/* What Parley has seen them do (lib/server/outreach.ts): facts with a number, never a guess from who they are. */}
       {facts.length > 0 && (
@@ -96,8 +89,7 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
           ))}
         </ul>
       )}
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.75fr)] gap-1.5 p-3 pt-3.5 @md/req:flex @md/req:items-center @md/req:gap-1"
-      >
+      <div className="grid grid-cols-4 gap-2 p-3.5 pt-3">
         {quiet.map((a) => (
           <button
             key={a.key}
@@ -107,18 +99,15 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
             data-haptic={a.tone === "danger" ? "warning" : undefined}
             onClick={a.run}
             className={cn(
-              "flex h-[54px] min-w-0 flex-col items-center justify-center gap-1 rounded-[16px] bg-foreground/[0.045] px-1 text-[12px] leading-none font-semibold transition-[background-color,transform] duration-150 select-none hover:bg-foreground/[0.08] active:scale-[0.92]",
-              "@md/req:h-10 @md/req:flex-row @md/req:gap-1.5 @md/req:rounded-full @md/req:bg-transparent @md/req:px-3.5 @md/req:text-[14px] @md/req:font-medium",
-              a.tone === "danger" ? "text-(--danger) @md/req:hover:bg-(--danger)/[0.08]" : "text-foreground/75 @md/req:hover:bg-foreground/[0.06]",
+              "glass flex h-[42px] min-w-0 items-center justify-center rounded-full px-2 text-[14px] leading-none font-semibold transition-transform duration-150 select-none active:scale-[0.96]",
+              a.key === "block" ? "text-(--danger)" : "text-foreground",
             )}
           >
-            <a.icon size={17} strokeWidth={1.9} aria-hidden className="shrink-0" />
             <span className="max-w-full truncate">{a.label}</span>
           </button>
         ))}
-        <Button className="h-[54px] min-w-0 rounded-[16px] px-3 text-[15px] font-semibold @md/req:ms-auto @md/req:h-10 @md/req:min-w-[132px] @md/req:rounded-full @md/req:px-5" disabled={busy} onClick={() => void actions.accept(chat)}>
-          {busy ? <Spinner size={16} /> : <Check size={17} strokeWidth={2.4} aria-hidden className="shrink-0" />}
-          <span className="truncate">{t("chats.requests.accept")}</span>
+        <Button className="h-[42px] min-w-0 rounded-full px-2 text-[14px] font-semibold" disabled={busy} onClick={() => void actions.accept(chat)}>
+          {busy ? <Spinner size={16} /> : <span className="truncate">{t("chats.requests.accept")}</span>}
         </Button>
       </div>
     </motion.section>

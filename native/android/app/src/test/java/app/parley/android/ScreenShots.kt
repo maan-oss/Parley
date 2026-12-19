@@ -2080,12 +2080,12 @@ class ScreenShots {
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Going: ", substring = true).fetchSemanticsNodes().any { n -> n.config.toString().contains("You") } }
         shot("46-event")
         // Its Remind me and Add to calendar drawers.
-        compose.onNodeWithText("Remind me").performClick()
+        compose.onNodeWithContentDescription("Remind me").performClick()
         repeat(12) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("46b-event-remind")
         app.parley.android.ui.components.Sheets.clear()
         compose.waitForIdle()
-        compose.onNodeWithText("Add to calendar").performClick()
+        compose.onNodeWithContentDescription("Add to calendar").performClick()
         repeat(12) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("46c-event-calendar")
     }
@@ -2145,6 +2145,21 @@ class ScreenShots {
         for (i in 0..10) { shot("cs-%02d".format(i)); compose.mainClock.advanceTimeBy(48) }
         compose.mainClock.advanceTimeBy(600)
         shot("cs-end")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun sheetMorphFrames() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithContentDescription("New chat").performClick()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText("Scan QR code").performClick()
+        for (i in 0..9) { shot("sm-%02d".format(i)); compose.mainClock.advanceTimeBy(48) }
+        compose.mainClock.advanceTimeBy(600)
+        shot("sm-end")
         compose.mainClock.autoAdvance = true
     }
 

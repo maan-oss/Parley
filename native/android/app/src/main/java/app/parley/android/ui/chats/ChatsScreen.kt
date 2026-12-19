@@ -394,7 +394,8 @@ fun ChatsScreen(nav: Navigator) {
                     if (own != null) editFolder(own, folders, scope) else { filter = value; swiped = null }
                 }, onNewFolder = { editFolder(null, folders, scope) })
             } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
-            if (shelfOpen && !lifted && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
+            // Choosing chats, the rows above them (Archived, Requests, Communities…) step away: they can't be chosen, and the chats move up.
+            if (shelfOpen && !lifted && !selecting && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
                 Box(Modifier.animateItem(fadeInSpec = tween(300, easing = app.parley.android.ui.components.LiftCurve), placementSpec = null, fadeOutSpec = tween(260, easing = app.parley.android.ui.components.LiftCurve))) { ListRows(tiles) }
             }
             if (shortcutChats.isNotEmpty() && view == "chats" && !searching && !lifted) item(key = "people", contentType = "people") {

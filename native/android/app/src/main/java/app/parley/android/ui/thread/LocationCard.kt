@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -440,23 +441,23 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
         MapArt(m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(100.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
             AvatarPin(who.first, who.second, who.third, running, 30.dp)
         }
-        Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp)) {
+        // Two lines and no more: where it stands (live until, or how far to go) with its live dot, then when it last moved beside
+        // the time; the map itself opens Maps. The sharer's own has a small Stop pill.
+        Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 7.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (running) Box(Modifier.size(14.dp).background(c.fresh.copy(alpha = 0.22f), CircleShape).padding(3.dp).background(c.fresh, CircleShape))
-                Txt(headline, title, color = fg, weight = FontWeight.Medium, maxLines = 1)
+                if (running) Box(Modifier.size(12.dp).background(Color(0xFF30C35A).copy(alpha = 0.25f), CircleShape).padding(2.5.dp).background(Color(0xFF30C35A), CircleShape))
+                Txt(headline, title, color = fg, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             }
-            Txt(subline, small, color = fg.copy(alpha = 0.7f), modifier = Modifier.padding(top = 2.dp))
-            if (running && dest != null) Txt(t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)), small, color = fg.copy(alpha = 0.7f), modifier = Modifier.padding(top = 2.dp))
-            Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (point) OpenInMaps(fg, open)
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { MetaRow(time, meta, ticks, m.edited) }
+            Row(Modifier.fillMaxWidth().padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                Txt(if (running && dest != null) t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)) else subline, small, color = fg.copy(alpha = 0.65f), maxLines = 1, modifier = Modifier.weight(1f))
+                MetaRow(time, meta, ticks, m.edited)
             }
             if (m.mine && running) {
                 Box(
-                    Modifier.padding(top = 8.dp).fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.12f))
-                        .press(scaleTo = 0.98f) { app.parley.android.data.LiveLocationService.stop(context, m.id) },
+                    Modifier.padding(top = 8.dp).height(30.dp).clip(CircleShape).background(fg.copy(alpha = 0.1f))
+                        .press(scaleTo = 0.96f) { app.parley.android.data.LiveLocationService.stop(context, m.id) }.padding(horizontal = 14.dp),
                     contentAlignment = Alignment.Center,
-                ) { Txt(t("thread.location.stop"), P.type.subhead.copy(fontSize = 13.5.sp), color = Color(0xFFFFB59E), weight = FontWeight.SemiBold) }
+                ) { Txt(t("thread.location.stop"), P.type.subhead.copy(fontSize = 13.sp), color = if (fg.luminance() > 0.5f) Color(0xFFFF8A75) else c.destructive, weight = FontWeight.SemiBold) }
             }
         }
     }

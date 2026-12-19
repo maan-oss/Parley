@@ -52,6 +52,7 @@ import { useLocalTranscripts } from "./voice-words";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
 import { AssistantRow } from "./assistant-row";
+import { RELEASE } from "@/lib/release";
 import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
 import { lazyPart, useLatch, whenIdle } from "./lazy";
@@ -955,8 +956,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         )}
 
         {/* Archived, Locked chats and Requests as rows over the chats, as WhatsApp's Archived row is: the icon where a picture
-            would be, the name, and how many on the far side. Only under All, and folded away while a search is on. */}
-        <Folding show={view === "chats" && !searching && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
+            would be, the name, and how many on the far side. Only under All, and folded away while a search is on or chats are
+            being chosen (they can't be chosen). */}
+        <Folding show={view === "chats" && !searching && !selecting && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
           <div data-list-rows className={cn("-mt-1.5 pb-1", headDrop && "list-drop")}>
             {shortcuts.map((s) => (
               <button
@@ -1009,7 +1011,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         </Folding>
         {/* The list is drawn fresh for each view and for search, so switching shows a new list rising in. */}
         {/* Parley AI, on this device, above the chats (assistant-row.tsx). */}
-        {view === "chats" && activeFilter === "all" && <AssistantRow query={shownQuery} selectedId={selectedId} desktop={desktop} />}
+        {RELEASE.aiChat && view === "chats" && activeFilter === "all" && <AssistantRow query={shownQuery} selectedId={selectedId} desktop={desktop} />}
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
         ) : (

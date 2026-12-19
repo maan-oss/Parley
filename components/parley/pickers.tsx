@@ -1344,9 +1344,10 @@ function ThemeTile({
       </AnimatePresence>
       <span
         className={cn(
-          "relative block w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.92]",
+          // No outline round a picture: its own edge is the tile's (a line round a photo drew dark corners where it curved).
+          "relative block w-full overflow-hidden rounded-[16px] transition-transform duration-base group-active:scale-[0.92]",
           bubble ? "aspect-square" : "aspect-[3/4]",
-          dashed ? "border-dashed border-foreground/25 bg-foreground/[0.025]" : "border-foreground/10",
+          dashed ? "border border-dashed border-foreground/25 bg-foreground/[0.025]" : "shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]",
         )}
         style={background ? { background } : undefined}
       >

@@ -1,5 +1,7 @@
 package app.parley.android.ui.components
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.animation.togetherWith
 
@@ -97,14 +99,36 @@ val LocalSheet = androidx.compose.runtime.compositionLocalOf<SheetSpec?> { null 
 
 object Sheets {
     /** `parked`: stepped down out of view under a drawer opened over it (push), kept alive, and back up when that one goes. */
-    private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false); var parked by mutableStateOf(false) }
+    /**
+     * `morphFrom`: the height (px) of the drawer it takes the place of, so it opens by reshaping that one rather than rising as
+     * a second drawer over it. `morphOut`: it is being taken over that way: no shade or ground of its own, its content fading
+     * on top of the one replacing it. `tall`: its height as last laid out.
+     */
+    private class Entry(val spec: SheetSpec, val id: Int) {
+        var leaving by mutableStateOf(false); var parked by mutableStateOf(false)
+        var morphFrom by mutableStateOf(-1); var morphOut by mutableStateOf(false); var tall = 0
+        /** Up over a page drawer (New chat and its pages), which it took the shape of: that drawer is hidden under it. */
+        var coverRoute by mutableStateOf(false)
+    }
     private val stack = mutableStateListOf<Entry>()
     private var seq = 0
 
+    /** The page drawer's height (px) while one is the top screen (New chat, New group…), else 0. Set by the navigator. */
+    var routeH by mutableStateOf(0)
+    /** A drawer here has taken the page drawer's place: the navigator hides that one (and its dim) until it goes. */
+    val coversRoute: Boolean get() = stack.any { it.coverRoute }
+
     fun show(spec: SheetSpec) {
+        val next = Entry(spec, ++seq)
+        // One drawer at a time: a drawer opened while one is up reshapes that one into itself (its height and content
+        // morphing), never a second drawer stacked over the first.
+        val up = stack.lastOrNull { !it.leaving && !it.parked }
+        if (up != null && up.tall > 0) { next.morphFrom = up.tall; up.morphOut = true; next.coverRoute = up.coverRoute }
+        // Opened from a page drawer (Scan QR code from New chat): it takes that drawer's shape too.
+        else if (up == null && routeH > 0) { next.morphFrom = routeH; next.coverRoute = true }
         stack.lastOrNull()?.leaving = true
         stack.forEach { if (it.parked) it.leaving = true }
-        stack.add(Entry(spec, ++seq))
+        stack.add(next)
     }
 
     /**
@@ -114,8 +138,12 @@ object Sheets {
     fun push(spec: SheetSpec) {
         val under = stack.lastOrNull { !it.leaving }
         if (under == null) return show(spec)
+        val next = Entry(spec, ++seq)
+        // The form reshapes into the picker (and back when it closes), kept alive under it the while.
+        if (under.tall > 0) { next.morphFrom = under.tall; under.morphOut = true }
+        next.coverRoute = under.coverRoute
         under.parked = true
-        stack.add(Entry(spec, ++seq))
+        stack.add(next)
     }
 
     fun push(title: String?, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = push(SheetSpec(title, null, content = content))
@@ -150,13 +178,32 @@ object Sheets {
         val c = P.colors
         val density = LocalDensity.current
         val window = LocalWindowInfo.current.containerSize
-        val rise = remember { Animatable(1f) }
-        val shade = remember { Animatable(0f) }
+        // Taking another drawer's place, it is up and shaded from its first frame (no frame without a shade between them).
+        val morphing = remember { entry.morphFrom >= 0 }
+        val rise = remember { Animatable(if (morphing) 0f else 1f) }
+        val shade = remember { Animatable(if (morphing) 1f else 0f) }
         val pull = remember { Animatable(0f) }
+        // The morph: `grow` runs 0 to 1 as the drawer's height goes from `fromH` to its own; `seen` is its content's opacity.
+        val grow = remember { Animatable(if (morphing) 0f else 1f) }
+        val seen = remember { Animatable(if (morphing) 0f else 1f) }
+        var fromH by remember { mutableStateOf(entry.morphFrom) }
+        suspend fun morphIn() {
+            fromH = entry.morphFrom
+            entry.morphFrom = -1
+            seen.snapTo(0f); grow.snapTo(0f)
+            shade.snapTo(1f); rise.snapTo(0f)
+            coroutineScope {
+                launch { seen.animateTo(1f, tween(200, easing = Motion.Ease)) }
+                grow.animateTo(1f, Motion.springOf(0.34f, 0f))
+            }
+            fromH = -1
+        }
         var tall by remember { mutableStateOf(0) }
         var footH by remember { mutableStateOf(0) }
         val scope = rememberCoroutineScope()
         LaunchedEffect(Unit) {
+            // Taking another drawer's place: it is that drawer, reshaped.
+            if (entry.morphFrom >= 0) { morphIn(); return@LaunchedEffect }
             // What's in the sheet is composed and laid out (below the screen) before the clock starts, so its first frame
             // costs the rise nothing.
             androidx.compose.runtime.withFrameNanos { }
@@ -167,11 +214,30 @@ object Sheets {
             if (!entry.leaving) return@LaunchedEffect
             // A card opened over it (a date, a time) goes as it starts to go.
             Popovers.close()
-            coroutineScope {
+            val i = stack.indexOf(entry)
+            // Closing over a drawer it was opened from: it reshapes back into that one (not pulled far down by a finger, which
+            // takes it away the ordinary way).
+            val under = stack.getOrNull(i - 1)?.takeIf { it.parked && !it.leaving }
+            if (under != null && !entry.morphOut && entry.tall > 0 && pull.value < 40f) {
+                under.morphFrom = entry.tall
+                entry.morphOut = true
+                under.parked = false
+            }
+            // The last drawer over a page drawer it took the shape of: it reshapes back into that one, which then shows again.
+            val toRoute = !entry.morphOut && entry.coverRoute && routeH > 0 && pull.value < 40f && stack.none { it !== entry && !it.leaving }
+            if (entry.morphOut) {
+                shade.snapTo(0f)
+                seen.animateTo(0f, tween(150, easing = Motion.Ease))
+            } else if (toRoute) {
+                fromH = routeH
+                coroutineScope {
+                    launch { seen.animateTo(0f, tween(140, easing = Motion.Ease)) }
+                    grow.animateTo(0f, tween(300, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
+                }
+            } else coroutineScope {
                 launch { shade.animateTo(0f, tween(220)) }
                 rise.animateTo(1f, tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
             }
-            val i = stack.indexOf(entry)
             stack.remove(entry)
             // The drawer under it, if it stepped down for this one, comes back up.
             if (i > 0) stack.getOrNull(i - 1)?.takeIf { it.parked && !it.leaving }?.parked = false
@@ -180,6 +246,17 @@ object Sheets {
         LaunchedEffect(entry.parked) {
             if (entry.leaving || (!entry.parked && !wasParked[0])) return@LaunchedEffect
             wasParked[0] = entry.parked
+            // Reshaped into the drawer opened from it: its content fades on top of that one, then it waits out of sight.
+            if (entry.parked && entry.morphOut) {
+                shade.snapTo(0f)
+                seen.animateTo(0f, tween(150, easing = Motion.Ease))
+                rise.snapTo(1f)
+                entry.morphOut = false
+                seen.snapTo(1f)
+                return@LaunchedEffect
+            }
+            // Back from it the same way.
+            if (!entry.parked && entry.morphFrom >= 0) { morphIn(); return@LaunchedEffect }
             coroutineScope {
                 if (entry.parked) {
                     launch { shade.animateTo(0f, tween(200)) }
@@ -203,14 +280,14 @@ object Sheets {
         val topRoom = maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
         val drop = { if (tall > 0) tall.toFloat() else 3000f }
         val sheetFold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "sheetFold")
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        Box(Modifier.fillMaxSize().zIndex(if (entry.morphOut) 1f else 0f), contentAlignment = Alignment.BottomCenter) {
             // Pulled down, the screen behind brightens as the sheet goes.
             val brighten = if (tall > 0) 1f - (pull.value / tall).coerceIn(0f, 1f) * 0.85f else 1f
             Box(
                 Modifier.fillMaxSize()
                     .graphicsLayer { alpha = shade.value * brighten }
                     .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
-                    .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held) entry.leaving = true } },
+                    .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held && !entry.parked && !entry.morphOut) entry.leaving = true } },
             )
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.BottomCenter) {
             val maxH = maxHeight - topRoom
@@ -227,14 +304,22 @@ object Sheets {
                     // rather than jumping to its new height; while the keys move it follows them instead.
                     // Folding for a lifted search, it follows the fold itself (already eased): a spring on top of it overshot,
                     // and the drawer's top went up and came back.
-                    .then(if (keysMoving || keysUp || entry.spec.folded || sheetFold.value > 0f) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
-                    .onSizeChanged { tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
+                    .then(if (keysMoving || keysUp || entry.spec.folded || sheetFold.value > 0f || grow.value < 1f || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
+                    .onSizeChanged { tall = it.height; entry.tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
                     // Where its top rests, read from where it is laid out (before it is slid by the layer below), so a message held
                     // over it sits right on it whatever the window or the keys are doing.
                     .onGloballyPositioned { if (stack.lastOrNull() === entry && it.isAttached) restTop = it.positionInWindow().y }
                     .graphicsLayer { translationY = rise.value * drop() + pull.value }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                    .background(if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
+                    // Being reshaped into another drawer, it has no ground of its own: only its content, fading over that one.
+                    .background(if (entry.morphOut) Color.Transparent else if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
+                    // Reshaping: as tall as the drawer it came from at first, then its own height, on the spring.
+                    .layout { m, cons ->
+                        val p = m.measure(cons)
+                        val k = grow.value
+                        val h = if (fromH < 0 || k >= 1f) p.height else (fromH + (p.height - fromH) * k).toInt().coerceIn(0, cons.maxHeight)
+                        layout(p.width, h) { p.place(0, 0) }
+                    }
                     // A list inside it pulled down past its top pulls the drawer down with it; let go far enough (or flicked) it
                     // closes, otherwise it springs back. A short pull never closes it.
                     .nestedScroll(remember(entry) {
@@ -300,7 +385,7 @@ object Sheets {
                             )
                         }
                     }
-                Column(Modifier.fillMaxWidth().then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
+                Column(Modifier.fillMaxWidth().graphicsLayer { alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
                     if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
@@ -317,13 +402,13 @@ object Sheets {
                     if (entry.spec.footer != null) Spacer(Modifier.height(with(density) { footH.toDp() }))
                 }
                 entry.spec.footer?.let { foot ->
-                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 16.dp)) {
+                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = seen.value }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 16.dp)) {
                         foot { if (!entry.leaving) entry.leaving = true }
                     }
                 }
                 if (over) {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
-                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - gone; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
+                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
                         MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 48.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }

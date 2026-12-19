@@ -5853,3 +5853,12 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 @media (prefers-reduced-motion: reduce) {
   .ai-pen { animation: none; }
 }
+
+/* An event's answer given (messages.tsx EventCard): the part filled with the bubble's own ink, its words in the opposite
+   (inverted from the ink, so it reads on any bubble colour, light or dark). */
+.event-rsvp-on {
+  background: currentColor;
+}
+.event-rsvp-on > span {
+  filter: invert(1) grayscale(1) contrast(9);
+}

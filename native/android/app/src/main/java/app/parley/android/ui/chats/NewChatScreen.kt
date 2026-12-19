@@ -163,19 +163,14 @@ fun NewChatScreen(nav: Navigator) {
     var found by remember { mutableStateOf<List<Person>>(emptyList()) }
     var opening by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
-    // new-chat.tsx importFromContacts: a contact picked from the phone's own picker (which needs no access to the address
-    // book), its numbers checked once on the server, and whoever is on Parley listed. Nothing else is kept.
+    // From your phone's contacts: with access to the contacts, all of them checked at once and whoever is on Parley listed;
+    // without it (declined), one contact picked from the phone's own picker. Nothing is kept.
     var imported by remember { mutableStateOf<List<org.json.JSONObject>?>(null) }
     var importing by remember { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { res ->
-        val uri = res.data?.data ?: return@rememberLauncherForActivityResult
-        val numbers = runCatching {
-            context.contentResolver.query(uri, arrayOf(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use { cur ->
-                buildList { while (cur.moveToNext()) cur.getString(0)?.takeIf { it.isNotBlank() }?.let { add(it) } }
-            }.orEmpty()
-        }.getOrDefault(emptyList())
-        if (numbers.isEmpty()) return@rememberLauncherForActivityResult Toasts.show(t("chats.new.noNumbers"))
+    // Who among these numbers is on Parley. The numbers are checked and dropped by the server (findByNumbers); none is kept.
+    fun match(numbers: List<String>) {
+        if (numbers.isEmpty()) return Toasts.show(t("chats.new.noNumbers"))
         importing = true
         scope.launch {
             val region = java.util.Locale.getDefault().country.ifEmpty { null }
@@ -185,6 +180,29 @@ fun NewChatScreen(nav: Navigator) {
             if (people == null) Toasts.show(t(res?.optString("code")?.takeIf { it.contains('.') }?.let { "errors.$it" } ?: "errors.network"))
             else imported = List(people.length()) { people.getJSONObject(it) }.filter { it.optString("id") != me?.id }
         }
+    }
+    // One contact picked by hand (access to the contacts declined): just that one's numbers.
+    val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { res ->
+        val uri = res.data?.data ?: return@rememberLauncherForActivityResult
+        match(runCatching {
+            context.contentResolver.query(uri, arrayOf(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use { cur ->
+                buildList { while (cur.moveToNext()) cur.getString(0)?.takeIf { it.isNotBlank() }?.let { add(it) } }
+            }.orEmpty()
+        }.getOrDefault(emptyList()))
+    }
+    // Every contact at once, as WhatsApp finds them: the phone's numbers (up to the 500 one check takes), matched in one go.
+    fun matchAll() {
+        val numbers = runCatching {
+            context.contentResolver.query(android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI, arrayOf(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER), null, null, null)?.use { cur ->
+                val seen = LinkedHashSet<String>()
+                while (cur.moveToNext() && seen.size < 500) cur.getString(0)?.trim()?.takeIf { it.isNotBlank() }?.let { seen.add(it) }
+                seen.toList()
+            }.orEmpty()
+        }.getOrDefault(emptyList())
+        match(numbers)
+    }
+    val askContacts = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) matchAll() else runCatching { picker.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }
     }
     val typing = query.trim().isNotEmpty()
     val asking = query.trim().length >= 2
@@ -274,7 +292,10 @@ fun NewChatScreen(nav: Navigator) {
                     Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { PlanSheet.open(nav) },
                     Triple(Lucide.scanQrCode, t("chats.new.scanQr")) { QrCodeSheet.open(nav, "scan") },
                     Triple(Lucide.contactRound, t("chats.new.fromContacts")) {
-                        if (!importing) runCatching { picker.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }
+                        if (!importing) {
+                            if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.READ_CONTACTS) == android.content.pm.PackageManager.PERMISSION_GRANTED) matchAll()
+                            else askContacts.launch(android.Manifest.permission.READ_CONTACTS)
+                        }
                     },
                     Triple(Lucide.userPlus, t("settings.invite.someone")) { InviteSheet.open() },
                 )

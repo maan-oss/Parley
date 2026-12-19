@@ -21,7 +21,8 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Button, FitText, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Button, FitText, SectionLabel, Spinner, Sheet, useIsDesktop, useMounted, usePrefersReducedMotion } from "./ui";
+import { useRouter } from "next/navigation";
 import { spring } from "./motion";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
@@ -269,8 +270,14 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const [buyRef, buyInView] = useSeen<HTMLDivElement>();
   // Each thing Plus gives opens a drawer: what it is before it's bought, and the thing itself with Plus.
   const [open, setOpen] = useState<PerkKey | null>(null);
+  const router = useRouter();
+  const desktop = useIsDesktop();
   const openPerk = (key: PerkKey) => {
     if (!plusNow) return setPerk(key);
+    // On a computer the Plus page is Settings' own pane: a thing with a page of its own opens in that pane, in its place, rather
+    // than as a dialog stacked over the page it was opened from.
+    const page = desktop ? ({ icon: "/settings/plus-icon", colours: "/settings/plus-colour" } as Partial<Record<PerkKey, string>>)[key] : undefined;
+    if (page) return router.push(page);
     setOpen(key);
   };
   const closeOpen = () => setOpen(null);

@@ -89,9 +89,9 @@ fun landingLetter(letter: String, letters: List<String>, filed: Set<String>): St
  * The letters down the list's edge, as a launcher's A to Z does it. At rest a plain column of small letters at the edge, with
  * no backing. Held, the column bends out towards the finger in one smooth curve: the letter under the finger furthest out,
  * stood in a small round of its own just clear of the finger (so the spot under the thumb stays empty), its neighbours
- * following less and less, the far ones staying at the edge. Sliding up and down moves the curve with the finger; sliding in
- * pulls it further out, up to two thirds of the way across. The list goes to each letter as it is reached, with a tick, and
- * let go, the curve eases back into the column.
+ * following less and less, the far ones staying at the edge. The peak goes out at once to two sixths of the way across and
+ * stays that far out (a pull further in does nothing); sliding up and down moves the curve with the finger, so the column
+ * waves along. The list goes to each letter as it is reached, with a tick, and let go, the curve eases back into the column.
  *
  * Placed in a Box over the list (it aligns itself to the end, in the middle).
  */
@@ -119,7 +119,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
     }
     LaunchedEffect(Unit) {
         androidx.compose.runtime.snapshotFlow { pullTo to held }.collectLatest { (to, h) ->
-            pull.animateTo(to, spring(dampingRatio = 1f, stiffness = if (h) 520f else 380f))
+            pull.animateTo(to, if (h) spring(dampingRatio = 0.82f, stiffness = 650f) else spring(dampingRatio = 1f, stiffness = 420f))
         }
     }
     var room by remember { mutableFloatStateOf(0f) }
@@ -137,15 +137,9 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                 val clear = 52.dp.toPx()
                 fun letterAt(y: Float) = ((y - 6.dp.toPx()) / slot).coerceIn(0f, n - 0.001f)
                 fun tick() = view.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 34) android.view.HapticFeedbackConstants.SEGMENT_FREQUENT_TICK else android.view.HapticFeedbackConstants.CLOCK_TICK)
-                fun reach(x: Float): Float {
-                    // The finger's distance in from the column's own edge, plus the room the letter keeps from it.
-                    // Measured from the letters' own column (the last 22 of the touch area), so a press anywhere on the area
-                    // starts the same.
-                    val col = 22.dp.toPx()
-                    val inward = ((if (rtl) x else size.width - x) - col).coerceAtLeast(0f)
-                    val most = (room * 0.32f - col).coerceAtLeast(clear)
-                    return (inward + clear).coerceIn(clear, most)
-                }
+                // Held, the curve's peak goes straight out to a set place, two sixths of the way across, and stays there however far
+                // the finger moves in: only sliding up and down moves it, so the column waves along under the finger.
+                fun reach(@Suppress("UNUSED_PARAMETER") x: Float): Float = (room * 2f / 6f).coerceAtLeast(clear)
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     down.consume()
@@ -186,7 +180,7 @@ fun BoxScope.LetterIndex(letters: List<String>, have: Set<String>, onPick: (Stri
                         // The curve: one gentle arc round the finger, about nine letters each side, its far ends at the edge, the letters
                         // staying close together all the way round it.
                         val d = pos.value - (i + 0.5f)
-                        val bend = exp(-(d * d) / 26f)
+                        val bend = exp(-(d * d) / 20f)
                         val p = pull.value
                         translationX = out * p * bend
                         val k = 1f + 0.28f * bend * (p / 70.dp.toPx()).coerceIn(0f, 1f)

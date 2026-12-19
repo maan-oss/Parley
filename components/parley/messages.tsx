@@ -2368,20 +2368,33 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
   };
   const allowsGuests = m.meta.guests === true && key !== undefined;
   return (
-    <div className="flex w-[268px] max-w-full flex-col">
-      <p dir="auto" className="text-start text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]">{m.meta.title}</p>
-      {startsAt !== undefined && (
-        <p suppressHydrationWarning className="mt-1.5 flex flex-wrap items-center gap-x-1.5 text-[13px] opacity-80">
-          <CalendarDays size={13} className="shrink-0" />
-          <span>{format.date(startsAt)}</span>
-          <span>
-            {format.clock(startsAt)}
-            {hasEnd && endsAt !== undefined && (sameDay ? ` – ${format.clock(endsAt)}` : ` – ${format.date(endsAt)} ${format.clock(endsAt)}`)}
+    <div className="flex w-[272px] max-w-full flex-col">
+      {/* The day as a calendar's own tile beside its name, when and where: read at a glance, as a phone's calendar shows it. */}
+      <div className="flex items-center gap-3">
+        {startsAt !== undefined && (
+          <span suppressHydrationWarning aria-hidden className="flex h-14 w-[52px] shrink-0 flex-col items-center justify-center rounded-[14px] bg-current/[0.08]">
+            <span className={cn("text-[11.5px] leading-[13px] font-semibold", past ? "opacity-60" : "text-(--danger)")}>{new Intl.DateTimeFormat(locale, { month: "short" }).format(startsAt)}</span>
+            <span className="text-[22px] leading-[25px] font-semibold tracking-[-0.02em] tabular-nums">{new Date(startsAt).getDate()}</span>
           </span>
-        </p>
-      )}
+        )}
+        <div className="min-w-0 flex-1">
+          <p dir="auto" className="line-clamp-2 text-start text-[15.5px] leading-5 font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">{m.meta.title}</p>
+          {startsAt !== undefined && (
+            <p suppressHydrationWarning className="mt-0.5 truncate text-[13px] opacity-70">
+              {new Intl.DateTimeFormat(locale, { weekday: "short" }).format(startsAt)}, {format.clock(startsAt)}
+              {hasEnd && endsAt !== undefined && (sameDay ? ` – ${format.clock(endsAt)}` : ` – ${format.date(endsAt)} ${format.clock(endsAt)}`)}
+            </p>
+          )}
+          {m.meta.place && (
+            <p dir="auto" className="mt-0.5 flex items-center gap-1 text-start text-[13px] opacity-70">
+              <MapPin size={12} className="shrink-0" />
+              <span className="min-w-0 truncate">{m.meta.place}</span>
+            </p>
+          )}
+        </div>
+      </div>
       {m.meta.repeat && (
-        <p className="mt-1 flex items-center gap-1.5 text-[13px] opacity-80">
+        <p className="mt-2 flex items-center gap-1.5 text-[13px] opacity-80">
           <Repeat2 size={13} className="shrink-0" />
           <span>{t(m.meta.repeat === "weekly" ? "thread.event.repeat.weekly" : "thread.event.repeat.monthly")}</span>
         </p>
@@ -2392,36 +2405,31 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
           <span className="min-w-0">{maker ? t("thread.event.theirTime", { time: theirTime, place: zoneCity(theirZone!), name: maker }) : t("thread.event.yourZoneTime", { time: theirTime, place: zoneCity(theirZone!) })}</span>
         </p>
       )}
-      {m.meta.place && (
-        <p dir="auto" className="mt-1 flex items-start gap-1.5 text-start text-[13px] opacity-80">
-          <MapPin size={13} className="mt-[2px] shrink-0" />
-          <span className="min-w-0 [overflow-wrap:anywhere]">{m.meta.place}</span>
-        </p>
-      )}
       {m.meta.details && (
-        <p dir="auto" className="mt-2 text-start text-[13.5px] leading-snug whitespace-pre-line opacity-90 [overflow-wrap:anywhere]">{m.meta.details}</p>
+        <p dir="auto" className="mt-2.5 ps-0.5 text-start text-[14px] leading-snug whitespace-pre-line opacity-90 [overflow-wrap:anywhere]">{m.meta.details}</p>
       )}
-      <div className="mt-3 grid grid-cols-3 gap-1.5" role="group" aria-label={m.meta.title}>
-        {RSVP_OPTIONS.map(({ choice, label }) => {
-          const on = mineChoice === choice;
-          return (
-            <button
-              key={choice}
-              type="button"
-              aria-pressed={on}
-              disabled={sending || (key !== undefined && answers === null)}
-              onClick={() => answer(on ? null : choice)}
-              className={cn(
-                "flex flex-col items-center gap-0.5 rounded-2xl px-1 py-2 text-center text-[12.5px] font-semibold transition-colors disabled:opacity-60",
-                on ? "bg-current/20 ring-1 ring-current/40" : "bg-current/[0.07] hover:bg-current/[0.12]",
-              )}
-            >
-              <span>{t(label)}</span>
-              <span className="text-[12px] font-normal tabular-nums opacity-75">{choice === "yes" && guestCount > 0 ? `${format.number(counts.yes)} +${format.number(guestCount)}` : format.number(counts[choice])}</span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Going, Maybe, Can't go as one control: the answer given is the filled part; pressing it again takes it back. */}
+      {!past && (
+        <div className="mt-3 grid h-[38px] grid-cols-3 rounded-full bg-current/[0.07] p-[3px]" role="group" aria-label={m.meta.title}>
+          {RSVP_OPTIONS.map(({ choice, label }) => {
+            const on = mineChoice === choice;
+            const n = choice === "yes" && guestCount > 0 ? `${format.number(counts.yes)} +${format.number(guestCount)}` : counts[choice] > 0 ? format.number(counts[choice]) : "";
+            return (
+              <button
+                key={choice}
+                type="button"
+                aria-pressed={on}
+                disabled={sending || (key !== undefined && answers === null)}
+                onClick={() => answer(on ? null : choice)}
+                className={cn("relative flex min-w-0 items-center justify-center gap-1 rounded-full px-1 text-[13px] font-semibold transition-colors duration-200 disabled:opacity-60", on ? "event-rsvp-on" : "hover:bg-current/[0.06]")}
+              >
+                <span className="truncate">{t(label)}</span>
+                {n && <span className="text-[12.5px] font-normal tabular-nums opacity-70">{n}</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
       {/* Guests, for someone going to an event that allows them: how many they bring. */}
       <AnimatePresence initial={false}>
         {allowsGuests && mineChoice === "yes" && (
@@ -2441,38 +2449,38 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
         )}
       </AnimatePresence>
       {going.length > 0 && (
-        <p dir="auto" className="mt-2 text-start text-[12.5px] opacity-80 [overflow-wrap:anywhere]">{t("thread.event.goingNames", { names: going.join(", ") })}</p>
+        <p dir="auto" className="mt-2 line-clamp-2 ps-1 text-start text-[12.5px] opacity-70 [overflow-wrap:anywhere]">{t("thread.event.goingNames", { names: going.join(", ") })}</p>
       )}
-      {/* This person's reminder, the call, and the event into their calendar. */}
-      {past ? (
-        <p data-event-past className="mt-2.5 text-[12.5px] italic opacity-70">{t("thread.event.past.card")}</p>
-      ) : (
-        startsAt !== undefined &&
-        !sending && (
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
+      {/* Its ways out (the call, a reminder, the calendar) as small round keys, on the same line as the time it was sent. */}
+      <div className="mt-2.5 flex items-center gap-1.5">
+        {past ? (
+          <p data-event-past className="flex-1 text-[12.5px] italic opacity-70">{t("thread.event.past.card")}</p>
+        ) : startsAt !== undefined && !sending ? (
+          <div className="flex flex-1 items-center gap-1.5">
             {m.meta.callUrl && /^https?:\/\//.test(m.meta.callUrl) && (
-              <a href={m.meta.callUrl} data-event-call className="inline-flex h-8 items-center gap-1.5 rounded-full bg-current/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-current/[0.12]">
-                <Video size={14} aria-hidden className="shrink-0" />
-                {t("thread.event.joinCall")}
+              <a href={m.meta.callUrl} data-event-call aria-label={t("thread.event.joinCall")} title={t("thread.event.joinCall")} className="grid size-8 place-items-center rounded-full bg-current/[0.08] transition-colors hover:bg-current/[0.14]">
+                <Video size={15} aria-hidden />
               </a>
             )}
             <button
               type="button"
               data-event-remind
+              aria-label={reminder ? t("thread.event.remind.on", { when: beforeLabel(reminder.content.before ?? 0, t) }) : t("thread.event.remind.off")}
+              title={reminder ? t("thread.event.remind.on", { when: beforeLabel(reminder.content.before ?? 0, t) }) : t("thread.event.remind.off")}
               onClick={() => setRemindOpen(true)}
-              className={cn("inline-flex h-8 min-w-0 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors", reminder ? "bg-current/20 ring-1 ring-current/30" : "bg-current/[0.07] hover:bg-current/[0.12]")}
+              className={cn("grid size-8 place-items-center rounded-full transition-colors", reminder ? "bg-current/20" : "bg-current/[0.08] hover:bg-current/[0.14]")}
             >
-              <AlarmClock size={14} aria-hidden className="shrink-0" />
-              <span className="truncate">{reminder ? t("thread.event.remind.on", { when: beforeLabel(reminder.content.before ?? 0, t) }) : t("thread.event.remind.off")}</span>
+              <AlarmClock size={15} aria-hidden />
             </button>
-            <button type="button" data-event-calendar onClick={() => setCalendarOpen(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-current/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-current/[0.12]">
-              <CalendarPlus size={14} aria-hidden className="shrink-0" />
-              {t("thread.event.calendar.action")}
+            <button type="button" data-event-calendar aria-label={t("thread.event.calendar.action")} title={t("thread.event.calendar.action")} onClick={() => setCalendarOpen(true)} className="grid size-8 place-items-center rounded-full bg-current/[0.08] transition-colors hover:bg-current/[0.14]">
+              <CalendarPlus size={15} aria-hidden />
             </button>
           </div>
-        )
-      )}
-      <div className="mt-2.5 flex items-center justify-end">{stamp}</div>
+        ) : (
+          <span className="flex-1" />
+        )}
+        {stamp}
+      </div>
       <EventReminderSheet message={remindOpen ? m : null} onClose={() => setRemindOpen(false)} />
       <CalendarSheet message={calendarOpen ? m : null} before={reminder?.content.before} onClose={() => setCalendarOpen(false)} />
     </div>
@@ -4056,35 +4064,35 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
         data-live-left={left !== null ? Math.round(left) : undefined}
         data-live-arrived={arrival ? "true" : undefined}
       >
-        {mapsEnabled && point ? (
-          <GoogleMap center={point} to={dest ?? null} dim={!running} className="h-[132px] w-full rounded-none" />
-        ) : dest ? (
-          <DrawnTrail id={m.id} from={point} to={dest} user={sender} running={running} className="rounded-none" />
-        ) : (
-          <MapArt id={m.id} dim={!running} className="rounded-none">
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              <AvatarPin user={sender} running={running} size={38} />
-            </span>
-          </MapArt>
-        )}
-        <div className="px-3 pt-2.5 pb-2.5">
+        {(() => {
+          const map = mapsEnabled && point ? (
+            <GoogleMap center={point} to={dest ?? null} dim={!running} className="h-[132px] w-full rounded-none" />
+          ) : dest ? (
+            <DrawnTrail id={m.id} from={point} to={dest} user={sender} running={running} className="rounded-none" />
+          ) : (
+            <MapArt id={m.id} dim={!running} className="rounded-none">
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                <AvatarPin user={sender} running={running} size={38} />
+              </span>
+            </MapArt>
+          );
+          // The map is the way into Maps.
+          return point ? <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} label={t("thread.location.openMaps")} className="block overflow-hidden">{map}</MapsAnchor> : map;
+        })()}
+        {/* Two lines and no more: where it stands (live until, how far to go) with its live dot, then when it last moved beside
+            the time. The map opens Maps (on a phone the map is the way in); the sharer's own has a small Stop pill. */}
+        <div className="px-3 pt-2 pb-2">
           <p className="flex items-center gap-1.5 text-[14.5px] font-medium">
-            {running && <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--fresh) shadow-[0_0_0_3px_rgb(52_199_123/0.22)]" />}
+            {running && <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#30c35a] shadow-[0_0_0_3px_rgb(48_195_90/0.25)]" />}
             {!running && arrival && <MapPinCheck aria-hidden size={15} strokeWidth={2} className="shrink-0" />}
             <span dir="auto" suppressHydrationWarning className="min-w-0 truncate">{headline}</span>
           </p>
-          <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{subline}</p>
-          {running && dest && <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{t("thread.location.stopsAtOrUntil", { time: format.clock(live.until) })}</p>}
-          <div className="mt-1.5 flex items-center gap-3">
-            {point && (
-              <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-                {t("thread.location.openMaps")} <ExternalLink size={11} className="rtl:-scale-x-100" />
-              </MapsAnchor>
-            )}
-            <span className="ms-auto"><Stamp m={m} mine={mine} /></span>
+          <div className="mt-0.5 flex items-center gap-2">
+            <p suppressHydrationWarning className="min-w-0 flex-1 truncate text-[12.5px] opacity-65">{running && dest ? t("thread.location.stopsAtOrUntil", { time: format.clock(live.until) }) : subline}</p>
+            <Stamp m={m} mine={mine} />
           </div>
           {mine && running && (
-            <button type="button" onClick={stop} className="mt-2 h-9 w-full rounded-[12px] bg-white/12 text-[13.5px] font-semibold text-[#ffb59e] transition-colors hover:bg-white/18 focus-light">
+            <button type="button" onClick={stop} className="mt-2 h-[30px] rounded-full bg-current/10 px-3.5 text-[13px] font-semibold text-[#ff8a75] transition-colors hover:bg-current/[0.16] focus-light">
               {t("thread.location.stop")}
             </button>
           )}
