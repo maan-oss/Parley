@@ -8,5 +8,5 @@ object Release {
     const val AI_CHAT = false
 
     /** The A to Z down the edge of New chat and New group. */
-    const val LETTER_INDEX = true
+    const val LETTER_INDEX = false
 }
