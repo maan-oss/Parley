@@ -76,6 +76,7 @@ export const te: Translation<typeof en> = {
   "auth.phoneInvalid": "ఆ ఫోన్ నంబర్ సరిగా కనిపించడం లేదు.",
   "auth.handleTaken": "ఆ యూజర్‌నేమ్ ఇప్పటికే ఉంది.",
   "auth.phoneTaken": "ఆ నంబర్‌తో ఇప్పటికే ఖాతా ఉంది.",
+  "auth.phoneUnproved": "మీ ఫోన్ నంబర్ జోడించి మేము పంపే కోడ్‌ను నమోదు చేయండి.",
   "auth.createFailed": "ఆ ఖాతాను సృష్టించలేకపోయాం.",
   "auth.tooManyAttempts_one": "చాలా ప్రయత్నాలు జరిగాయి. {count} నిమిషం ఆగి మళ్ళీ ప్రయత్నించండి.",
   "auth.tooManyAttempts_other": "చాలా ప్రయత్నాలు జరిగాయి. {count} నిమిషాలు ఆగి మళ్ళీ ప్రయత్నించండి.",

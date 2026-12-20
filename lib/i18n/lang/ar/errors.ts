@@ -76,6 +76,7 @@ export const ar: Translation<typeof en> = {
   "auth.phoneInvalid": "يبدو أن رقم الهاتف هذا غير صحيح.",
   "auth.handleTaken": "اسم المستخدم هذا مستخدَم بالفعل.",
   "auth.phoneTaken": "يوجد حساب بهذا الرقم بالفعل.",
+  "auth.phoneUnproved": "أضف رقم هاتفك وأدخل الرمز الذي نرسله إليك.",
   "auth.createFailed": "تعذّر إنشاء الحساب.",
   "auth.tooManyAttempts_one": "محاولات كثيرة جدًا. انتظر دقيقة واحدة ثم حاول مرة أخرى.",
   "auth.tooManyAttempts_other": "محاولات كثيرة جدًا. انتظر {count} دقيقة ثم حاول مرة أخرى.",

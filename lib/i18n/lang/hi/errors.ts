@@ -76,6 +76,7 @@ export const hi: Translation<typeof en> = {
   "auth.phoneInvalid": "यह फ़ोन नंबर सही नहीं लग रहा।",
   "auth.handleTaken": "यह यूज़रनेम पहले से किसी ने ले रखा है।",
   "auth.phoneTaken": "इस नंबर से पहले ही एक खाता बना हुआ है।",
+  "auth.phoneUnproved": "अपना फ़ोन नंबर जोड़ें और हमारा भेजा कोड डालें।",
   "auth.createFailed": "यह खाता नहीं बन सका।",
   "auth.tooManyAttempts_one": "बहुत ज़्यादा कोशिशें हो गईं। {count} मिनट रुककर फिर से कोशिश करें।",
   "auth.tooManyAttempts_other": "बहुत ज़्यादा कोशिशें हो गईं। {count} मिनट रुककर फिर से कोशिश करें।",

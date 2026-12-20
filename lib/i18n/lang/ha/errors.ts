@@ -76,6 +76,7 @@ export const ha: Translation<typeof en> = {
   "auth.phoneInvalid": "Wannan lambar waya ba ta yi kama da daidai ba.",
   "auth.handleTaken": "An riga an ɗauki wannan sunan mai amfani.",
   "auth.phoneTaken": "Wannan lambar tana da asusu.",
+  "auth.phoneUnproved": "Ƙara lambar wayarka ka shigar da lambar da muka tura maka.",
   "auth.createFailed": "Ba a iya ƙirƙirar wannan asusun ba.",
   "auth.tooManyAttempts_one": "An yi yunƙuri da yawa. Ku jira minti {count}, sannan ku sake gwadawa.",
   "auth.tooManyAttempts_other": "An yi yunƙuri da yawa. Ku jira minti {count}, sannan ku sake gwadawa.",

@@ -125,7 +125,7 @@ private fun ActionRow(icon: LineIcon, title: String, subtitle: String? = null, o
 }
 
 @Composable
-private fun PersonLine(name: String, hue: Int, photo: String, online: Boolean, sub: String, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
+internal fun PersonLine(name: String, hue: Int, photo: String, online: Boolean, sub: String, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
     val c = P.colors
     Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).semantics { role = Role.Button }.press(scaleTo = 1f, onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Avatar(name, hue, photo, 42.dp, online = online)

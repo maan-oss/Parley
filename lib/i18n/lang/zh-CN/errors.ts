@@ -76,6 +76,7 @@ export const zhCN: Translation<typeof en> = {
   "auth.phoneInvalid": "这个电话号码似乎不正确。",
   "auth.handleTaken": "该用户名已被使用。",
   "auth.phoneTaken": "该号码已注册过账户。",
+  "auth.phoneUnproved": "请添加手机号，并输入我们发送的验证码。",
   "auth.createFailed": "无法创建该账户。",
   "auth.tooManyAttempts_one": "尝试次数过多。请等待 {count} 分钟后再试。",
   "auth.tooManyAttempts_other": "尝试次数过多。请等待 {count} 分钟后再试。",

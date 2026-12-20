@@ -76,6 +76,7 @@ export const ur: Translation<typeof en> = {
   "auth.phoneInvalid": "یہ فون نمبر درست نہیں لگ رہا۔",
   "auth.handleTaken": "یہ صارف نام پہلے سے استعمال میں ہے۔",
   "auth.phoneTaken": "اس نمبر کا پہلے سے اکاؤنٹ موجود ہے۔",
+  "auth.phoneUnproved": "اپنا فون نمبر شامل کریں اور ہمارا بھیجا ہوا کوڈ درج کریں۔",
   "auth.createFailed": "یہ اکاؤنٹ نہیں بن سکا۔",
   "auth.tooManyAttempts_one": "بہت زیادہ کوششیں ہو گئیں۔ {count} منٹ انتظار کریں اور دوبارہ کوشش کریں۔",
   "auth.tooManyAttempts_other": "بہت زیادہ کوششیں ہو گئیں۔ {count} منٹ انتظار کریں اور دوبارہ کوشش کریں۔",

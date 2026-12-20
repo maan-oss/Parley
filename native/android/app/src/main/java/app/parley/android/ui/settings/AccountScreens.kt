@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import app.parley.android.data.t
@@ -327,6 +328,8 @@ fun PrivacyScreen(nav: Navigator) {
             SettingRow(Lucide.clock, t("settings.privacy.lastSeen"), shown[s.optString("lastSeen", "contacts")]) { held { pickVisibility(t("settings.privacy.lastSeen"), "lastSeen", s) }() }
             SettingRow(Lucide.circleUserRound, t("settings.privacy.photo"), shown[s.optString("photoVisibility", "contacts")]) { held { pickVisibility(t("settings.privacy.photo"), "photoVisibility", s) }() }
             SettingRow(Lucide.info, t("settings.privacy.about"), shown[s.optString("aboutVisibility", "contacts")]) { held { pickVisibility(t("settings.privacy.about"), "aboutVisibility", s) }() }
+            // As Signal keeps it: the number proved at sign-up is never shown, and finds this account only when this is on.
+            ToggleRow(t("settings.privacy.findByNumber"), t("settings.privacy.findByNumberSub"), on = s.optBoolean("findByNumber"), icon = Lucide.smartphone) { set(JSONObject().put("findByNumber", it)) }
             SettingRow(Lucide.circleDashed, t("status.privacy.title"), statusAudienceLabel(s), last = true) { pickStatusAudience(s) }
         }
         app.parley.android.ui.components.GroupTitle(t("settings.privacy.messages"))
@@ -830,6 +833,9 @@ fun AppearanceScreen(nav: Navigator) {
     val clockOf = { m: Int -> app.parley.android.data.Fmt.clock(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, m / 60); set(java.util.Calendar.MINUTE, m % 60) }.timeInMillis) }
     // settings.tsx AppearanceSection: the theme, pure black and a dark schedule, text size, motion and contrast, haptics, language.
     SettingsPage(nav, t("settings.section.appearance")) {
+        // What the choices below look like, as WhatsApp, Telegram and Signal show it: two messages on the chat theme, in the
+        // chat colour and at the text size picked, changing as they're picked.
+        AppearancePreview(s)
         app.parley.android.ui.components.GroupTitle(t("settings.appearance.theme"))
         app.parley.android.ui.components.Segmented(
             listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
@@ -856,11 +862,27 @@ fun AppearanceScreen(nav: Navigator) {
                 }
             }
         }
+        app.parley.android.ui.components.GroupTitle(t("settings.section.chats"))
+        Group {
+            val plus = hasPlus()
+            val bubble = s.optString("bubbleDefault", app.parley.android.ui.thread.Wallpapers.DEFAULT_BUBBLE)
+            val colour = bubble.substringAfter('@', "").takeIf { it.length == 7 }
+            SettingRow(Lucide.messageCircle, t("settings.appearance.chatColour"), if (bubble == "auto") t("thread.wallpaper.bubble.auto") else if (colour == null) t("thread.wallpaper.default") else colour.uppercase(), last = !plus) {
+                app.parley.android.ui.thread.Wallpapers.open(startTab = "chat")
+            }
+            // Parley Plus's own looks, for an account that has it (the phone app never sells Plus).
+            if (plus) {
+                SettingRow(Lucide.sparkles, t("settings.plus.row.looks")) { PlusDrawers.open("looks") }
+                SettingRow(Lucide.palette, t("settings.section.plusColour")) { PlusDrawers.open("colours") }
+                SettingRow(Lucide.messageSquare, t("settings.plus.row.bubbles")) { PlusDrawers.open("bubbles") }
+                SettingRow(Lucide.panelTop, t("settings.plus.chatStyle"), last = true) { PlusDrawers.open("portrait") }
+            }
+        }
         app.parley.android.ui.components.GroupTitle(t("settings.a11y.textSize"))
         val scale = s.optDouble("textScale", 1.0)
         app.parley.android.ui.components.Segmented(
-            listOf("1" to t("settings.a11y.sizeDefault"), "1.12" to t("settings.a11y.sizeLarger"), "1.25" to t("settings.a11y.sizeLargest")),
-            if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            listOf("0.9" to t("settings.a11y.sizeSmall"), "1" to t("settings.a11y.sizeDefault"), "1.12" to t("settings.a11y.sizeLarger"), "1.25" to t("settings.a11y.sizeLargest")),
+            if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else if (scale < 0.95) "0.9" else "1", Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         ) { set(JSONObject().put("textScale", it.toDouble())) }
         app.parley.android.ui.components.GroupTitle(t("settings.a11y.motion"))
         Group {
@@ -872,6 +894,43 @@ fun AppearanceScreen(nav: Navigator) {
             val lang by repo.language.collectAsStateWithLifecycle()
             val info = app.parley.android.data.languageInfo(lang)
             SettingRow(Lucide.globe, t("common.language"), info.native, last = true) { pickLanguage() }
+        }
+    }
+}
+
+/** settings.tsx AppearancePreview: a message in and one out on the chat theme, in the chat colour and the text size picked. */
+@Composable
+private fun AppearancePreview(s: JSONObject) {
+    val c = P.colors
+    val wall = s.optString("wallpaperDefault", "default").ifEmpty { "default" }
+    val choice = s.optString("bubbleDefault", app.parley.android.ui.thread.Wallpapers.DEFAULT_BUBBLE).ifEmpty { app.parley.android.ui.thread.Wallpapers.DEFAULT_BUBBLE }
+    val pal = app.parley.android.ui.thread.Wallpapers.bubblePalette(c, choice, wall, null)
+    val text = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
+    val stamp = P.type.footnote.copy(fontSize = 11.sp, lineHeight = 13.sp)
+    val now = remember { System.currentTimeMillis() }
+    Box(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.background)
+            .border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(22.dp)).semantics(mergeDescendants = true) {},
+    ) {
+        app.parley.android.ui.thread.Wallpapers.Layer(wall, Modifier.matchParentSize(), maxSide = 720)
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(Modifier.fillMaxWidth(0.82f).wrapContentWidth(Alignment.Start)) {
+                Column(Modifier.clip(RoundedCornerShape(18.dp, 18.dp, 18.dp, 6.dp)).background(pal.bubbleIn).padding(horizontal = 12.dp, vertical = 7.dp)) {
+                    Txt(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), text, color = c.foreground)
+                    Txt(app.parley.android.data.Fmt.clock(now - 60_000), stamp, color = c.mutedForeground, modifier = Modifier.align(Alignment.End))
+                }
+            }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                Box(Modifier.fillMaxWidth(0.82f), contentAlignment = Alignment.CenterEnd) {
+                    Column(Modifier.clip(RoundedCornerShape(18.dp, 18.dp, 6.dp, 18.dp)).background(pal.bubbleOut).padding(horizontal = 12.dp, vertical = 7.dp)) {
+                        Txt(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), text, color = pal.bubbleOutText)
+                        Row(Modifier.align(Alignment.End), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Txt(app.parley.android.data.Fmt.clock(now), stamp, color = pal.bubbleOutText.copy(alpha = 0.7f))
+                            Icon(Lucide.checkCheck, pal.readOnOut, size = 14.dp, stroke = 2.2f)
+                        }
+                    }
+                }
+            }
         }
     }
 }

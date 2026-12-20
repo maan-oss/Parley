@@ -76,6 +76,7 @@ export const af: Translation<typeof en> = {
   "auth.phoneInvalid": "Daardie foonnommer lyk nie reg nie.",
   "auth.handleTaken": "Daardie gebruikersnaam is reeds in gebruik.",
   "auth.phoneTaken": "Daardie nommer het reeds ’n rekening.",
+  "auth.phoneUnproved": "Voeg jou foonnommer by en voer die kode in wat ons vir jou stuur.",
   "auth.createFailed": "Kon nie daardie rekening skep nie.",
   "auth.tooManyAttempts_one": "Te veel pogings. Wag {count} minuut en probeer weer.",
   "auth.tooManyAttempts_other": "Te veel pogings. Wag {count} minute en probeer weer.",

@@ -780,7 +780,10 @@ export interface Settings {
   readReceipts: boolean;
   typingIndicator: boolean;
   enterToSend: boolean;
-  textScale: 1 | 1.12 | 1.25;
+  // Someone who has this account's phone number can find it by that number (contacts, search). Off unless turned on: the
+  // number is proved at sign-up and otherwise kept hidden (lib/server/phone-proof.ts).
+  findByNumber?: boolean;
+  textScale: 0.9 | 1 | 1.12 | 1.25;
   reduceMotion: boolean;
   highContrast: boolean;
   notifications: {

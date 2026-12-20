@@ -135,8 +135,9 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     /** Opens an account. With `holdUntilSaved`, the app stays on the sign-up screens (to show the recovery code) until finishSignUp. */
-    suspend fun signUp(name: String, handle: String, password: String, birthDate: String, region: String?, language: String?, botToken: String?, holdUntilSaved: Boolean = false): Result<String> = try {
-        val code = engine.signUp(name, handle, password, "", birthDate, region, language, botToken)
+    suspend fun signUp(name: String, handle: String, password: String, birthDate: String, region: String?, language: String?, botToken: String?, holdUntilSaved: Boolean = false, phone: String = ""): Result<String> = try {
+        // `phone`: the number's proof from PhoneProof, when sign-up proves one (the server reads a token there as the proof).
+        val code = engine.signUp(name, handle, password, phone, birthDate, region, language, botToken)
         if (!holdUntilSaved) afterSignIn()
         Result.success(code)
     } catch (e: EngineException) {

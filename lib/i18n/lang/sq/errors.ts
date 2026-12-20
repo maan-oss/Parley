@@ -76,6 +76,7 @@ export const sq: Translation<typeof en> = {
   "auth.phoneInvalid": "Ky numër telefoni nuk duket i saktë.",
   "auth.handleTaken": "Ky emër përdoruesi është i zënë.",
   "auth.phoneTaken": "Ky numër ka tashmë një llogari.",
+  "auth.phoneUnproved": "Shto numrin e telefonit dhe fut kodin që të dërgojmë.",
   "auth.createFailed": "Nuk u krijua dot kjo llogari.",
   "auth.tooManyAttempts_one": "Shumë përpjekje. Prisni {count} minutë dhe provoni përsëri.",
   "auth.tooManyAttempts_other": "Shumë përpjekje. Prisni {count} minuta dhe provoni përsëri.",

@@ -76,6 +76,7 @@ export const fr: Translation<typeof en> = {
   "auth.phoneInvalid": "Ce numéro de téléphone ne semble pas valide.",
   "auth.handleTaken": "Ce nom d’utilisateur est déjà pris.",
   "auth.phoneTaken": "Un compte existe déjà avec ce numéro.",
+  "auth.phoneUnproved": "Ajoutez votre numéro de téléphone et saisissez le code que nous vous envoyons.",
   "auth.createFailed": "Impossible de créer ce compte.",
   "auth.tooManyAttempts_one": "Trop de tentatives. Patientez {count} minute, puis réessayez.",
   "auth.tooManyAttempts_other": "Trop de tentatives. Patientez {count} minutes, puis réessayez.",

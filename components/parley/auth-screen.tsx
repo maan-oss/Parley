@@ -1,11 +1,13 @@
 "use client";
 
+import type { PhoneProofConfig } from "@/lib/server/phone-proof";
+import { e164Of, sendCode, smsTrouble, type SentCode } from "@/lib/phone-sms";
 import { noteSignedIn } from "@/lib/app-lock";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen, QrCode } from "lucide-react";
-import { recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
+import { phoneProof, recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
 import { DatePicker, isoOf } from "./date-picker";
@@ -73,6 +75,7 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.phoneInvalid": "phone",
   "auth.phoneTaken": "phone",
   "auth.phoneRequired": "phone",
+  "auth.phoneUnproved": "phone",
   "auth.passwordShort": "password",
   "auth.birthDateNeeded": "birthDate",
   "auth.tooYoung": "birthDate",
@@ -154,7 +157,15 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
   // Came from someone's link or a group's invite: sign in says so, and that it goes straight there after.
   const invited = useSyncExternalStore(noSubscribe, () => /^\/(join|add)\//.test(inviteNext() ?? ""), () => false);
-  const STEPS: readonly Step[] = inBrowser ? ALL_STEPS : NO_PHONE_STEPS;
+  // Proving a number by text message (lib/server/phone-proof.ts): when the server asks for it, every sign-up ends on its
+  // number, which is then texted a code and kept hidden, as Signal does.
+  const [proving, setProving] = useState<PhoneProofConfig | null>(null);
+  useEffect(() => {
+    if (mode !== "up" || proving) return;
+    void phoneProof().then(setProving, () => {});
+  }, [mode, proving]);
+  const proveOn = !!proving?.required && !!proving.web;
+  const STEPS: readonly Step[] = inBrowser || proveOn ? ALL_STEPS : NO_PHONE_STEPS;
   const stepping = mode === "up";
   const asked: FieldName | null = stepping ? (STEPS[step] ?? null) : null;
   // A browser that has never opened Parley is shown the opening film first (HelloFilm, components/parley/first-run.tsx), which
@@ -214,6 +225,16 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // asked for, so a name typed on since is not shown as taken.
   const [takenNow, setTakenNow] = useState<string | null>(null);
   const [phone, setPhone] = useState("");
+  // The code texted to the number, once sent: the number it went to, when (for Send a new code), and how to check it.
+  const [sent, setSent] = useState<{ to: string; at: number; code: SentCode } | null>(null);
+  const [smsCode, setSmsCode] = useState("");
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!sent) return;
+    const id = window.setInterval(() => tick((n) => n + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [sent]);
+  const resendIn = sent ? Math.max(0, 30 - Math.floor((Date.now() - sent.at) / 1000)) : 0;
   // On the Android app an Indian number is tied to a SIM (lib/session-policy.ts), so sign-up asks which SIM has it, before
   // the account is made. Where the phone can't list its SIMs, nothing is asked here.
   const [simRead, setSimRead] = useState<SimStatus | null>(null);
@@ -287,6 +308,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Back, on a create-account screen: the one before it, or sign in from the first.
   const stepBack = () => {
     setProblems({});
+    // From the code, back to the number (to change it).
+    if (sent) {
+      setSent(null);
+      return;
+    }
     if (step > 0) {
       setMoved(-1);
       setStep(step - 1);
@@ -381,6 +407,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return age === "ok" ? undefined : { check: age === "tooYoung" ? "errors.auth.tooYoung" : "errors.auth.birthDateNeeded" };
       }
       case "phone":
+        if (mode === "up" && proveOn) return !value.trim() ? { failure: failure("auth.phoneUnproved") } : !e164Of(value, browserRegion()) ? { failure: failure("auth.phoneInvalid") } : undefined;
         // An account made from India needs its number (auth.phoneRequired): it is what ties the account to a SIM.
         return mode === "up" && !value.trim() && browserRegion() === "IN" ? { failure: failure("auth.phoneRequired") } : undefined;
     }
@@ -509,6 +536,41 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       return;
     }
     if (!check(vals)) return;
+    // Proving the number: the first press texts the code; the next checks it, and the account is made with Firebase's proof.
+    let phoneProofToken: string | undefined;
+    if (mode === "up" && proveOn && proving?.web) {
+      const to = e164Of(phone, browserRegion())!;
+      if (!sent || sent.to !== to) {
+        setBusy(true);
+        try {
+          const code = await sendCode(proving.web, to, "auth-sms-anchor", lang);
+          setSent({ to, at: Date.now(), code });
+          setSmsCode("");
+          setProblems({});
+        } catch {
+          setProblems({ phone: { check: "auth.code.sendFailed" } });
+          bump(["phone"]);
+        } finally {
+          setBusy(false);
+        }
+        return;
+      }
+      if (smsCode.replace(/\D/g, "").length < 6) {
+        setProblems({ code: { check: "auth.code.wrong" } });
+        bump(["code"]);
+        return;
+      }
+      setBusy(true);
+      try {
+        phoneProofToken = await sent.code.confirm(smsCode);
+      } catch (e) {
+        setBusy(false);
+        setProblems({ code: { check: smsTrouble(e) === "wrong" ? "auth.code.wrong" : "auth.code.sendFailed" } });
+        bump(["code"]);
+        return;
+      }
+      setBusy(false);
+    }
     setBusy(true);
     // Adding an account: the server makes the new one active the moment it answers, so this page holds from before it asks
     // (lib/account-space.ts, holdForAdding) and lets go only if nobody was signed in.
@@ -532,7 +594,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return done();
       }
       if (mode === "up") {
-        const upInput = { name: vals.name, handle: vals.handle, password: vals.password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
+        const upInput = { name: vals.name, handle: vals.handle, password: vals.password, phone: phoneProofToken ? "" : phone, phoneProof: phoneProofToken, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
@@ -629,7 +691,18 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   }
 
   // The line under a create-account question: why it is asked, or its rule.
-  const stepReason = asked === "birthDate" ? t("auth.field.birthDateHint") : asked === "phone" ? (inBrowser ? t("auth.field.phoneHintIndia") : t("auth.field.phoneHint")) : null;
+  const stepReason =
+    asked === "birthDate"
+      ? t("auth.field.birthDateHint")
+      : asked === "phone"
+        ? proveOn
+          ? sent
+            ? t("auth.code.sentTo", { number: sent.to })
+            : t("auth.field.phoneProofHint")
+          : inBrowser
+            ? t("auth.field.phoneHintIndia")
+            : t("auth.field.phoneHint")
+        : null;
   const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
   // A recovery code belongs to one username, so the code can't be pasted or sent until the username is typed.
   const needsName = mode === "recover" && !handle.trim();
@@ -746,7 +819,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       >
         {asked && (
           <div className="mb-7 text-start md:mb-9">
-            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t(STEP_TITLE[asked])}</h1>
+            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t(asked === "phone" && proveOn ? (sent ? "auth.step.code" : "auth.step.phoneProof") : STEP_TITLE[asked])}</h1>
             {stepReason && <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{stepReason}</p>}
           </div>
         )}
@@ -875,7 +948,37 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         <AnimatePresence initial={false}>
           {asked === "phone" && (
             <Reveal eased key="phone">
-              <TextField id="auth-phone" big label={inBrowser ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
+              {proveOn && sent ? (
+                <>
+                  <TextField
+                    id="auth-code"
+                    big
+                    label={t("auth.field.smsCode")}
+                    value={smsCode}
+                    onChange={edit("code", setSmsCode, (v) => v.replace(/\D/g, "").slice(0, 6))}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    autoFocus
+                    maxLength={6}
+                    inputClassName="tracking-[0.3em]"
+                    error={words(problems.code)}
+                    shake={tries.code}
+                  />
+                  <div className="mt-3 flex flex-wrap gap-x-1 gap-y-1">
+                    <button type="button" className={textLink} disabled={busy || resendIn > 0} onClick={() => {
+                        // A new code to the same number: back to sending, and sent again at once.
+                        setSent(null);
+                        window.setTimeout(() => formRef.current?.requestSubmit(), 30);
+                      }}>
+                      {resendIn > 0 ? `${t("auth.code.resend")} (0:${String(resendIn).padStart(2, "0")})` : t("auth.code.resend")}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <TextField id="auth-phone" big label={inBrowser || proveOn ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
+              )}
+              {/* Firebase's invisible check that a person is asking for the code sits here. */}
+              {proveOn && <div id="auth-sms-anchor" />}
               {simAsked && simRead && (
                 <div className="mt-3 rounded-2xl border border-border p-4">
                   {simRead.permission !== "granted" ? (
@@ -944,7 +1047,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                   ? t("common.confirm")
                   : t("auth.submit.signIn")
                 : mode === "up"
-                  ? step < STEPS.length - 1
+                  ? step < STEPS.length - 1 || (proveOn && !sent)
                     ? t("common.next")
                     : t("auth.submit.signUp")
                   : t("auth.submit.reset")}

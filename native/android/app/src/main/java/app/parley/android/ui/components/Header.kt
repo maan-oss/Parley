@@ -23,7 +23,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -97,7 +99,9 @@ fun TitledList(
             // The height as this composition laid the padding out with (not as measured since): the header is measured in
             // the same frame, after the list was composed with no room for it.
             modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
-            contentPadding = PaddingValues(top = with(density) { headH.toDp() }, bottom = bottom),
+            // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
+            // one), with room to spare, so the last row (Sign out) scrolls fully into view.
+            contentPadding = PaddingValues(top = with(density) { headH.toDp() }, bottom = if (bottom > 0.dp) bottom + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp else bottom),
             content = content,
         )
         // Scrolled, a pane of frosted glass rises behind the title, the pills and the search: what passes under them is still

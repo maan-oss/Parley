@@ -76,6 +76,7 @@ export const ky: Translation<typeof en> = {
   "auth.phoneInvalid": "Бул телефон номери туура эмес окшойт.",
   "auth.handleTaken": "Бул колдонуучу аты алынган.",
   "auth.phoneTaken": "Бул номерге аккаунт мурунтан эле бар.",
+  "auth.phoneUnproved": "Телефон номериңизди кошуп, биз жөнөткөн кодду киргизиңиз.",
   "auth.createFailed": "Бул аккаунтту түзүү мүмкүн болгон жок.",
   "auth.tooManyAttempts_one": "Аракеттер өтө көп болду. {count} мүнөт күтүп, кайра аракет кылыңыз.",
   "auth.tooManyAttempts_other": "Аракеттер өтө көп болду. {count} мүнөт күтүп, кайра аракет кылыңыз.",

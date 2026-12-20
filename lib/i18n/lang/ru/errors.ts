@@ -76,6 +76,7 @@ export const ru: Translation<typeof en> = {
   "auth.phoneInvalid": "Этот номер телефона выглядит неправильно.",
   "auth.handleTaken": "Это имя пользователя уже занято.",
   "auth.phoneTaken": "У этого номера уже есть аккаунт.",
+  "auth.phoneUnproved": "Добавьте номер телефона и введите код из SMS.",
   "auth.createFailed": "Не удалось создать этот аккаунт.",
   "auth.tooManyAttempts_one": "Слишком много попыток. Подождите {count} минуту и попробуйте снова.",
   "auth.tooManyAttempts_other": "Слишком много попыток. Подождите {count} минуты и попробуйте снова.",

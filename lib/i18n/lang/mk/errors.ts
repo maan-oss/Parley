@@ -76,6 +76,7 @@ export const mk: Translation<typeof en> = {
   "auth.phoneInvalid": "Тој телефонски број не изгледа исправно.",
   "auth.handleTaken": "Тоа корисничко име е зафатено.",
   "auth.phoneTaken": "Тој број веќе има сметка.",
+  "auth.phoneUnproved": "Додајте го телефонскиот број и внесете го кодот што ви го праќаме.",
   "auth.createFailed": "Не можеше да се создаде таа сметка.",
   "auth.tooManyAttempts_one": "Премногу обиди. Почекајте {count} минута и обидете се повторно.",
   "auth.tooManyAttempts_other": "Премногу обиди. Почекајте {count} минути и обидете се повторно.",

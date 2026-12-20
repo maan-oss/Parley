@@ -76,6 +76,7 @@ export const gu: Translation<typeof en> = {
   "auth.phoneInvalid": "એ ફોન નંબર સાચો લાગતો નથી.",
   "auth.handleTaken": "એ યુઝરનેમ પહેલેથી લેવાઈ ગયું છે.",
   "auth.phoneTaken": "એ નંબર સાથે પહેલેથી એક એકાઉન્ટ છે.",
+  "auth.phoneUnproved": "તમારો ફોન નંબર ઉમેરો અને અમે મોકલેલો કોડ લખો.",
   "auth.createFailed": "એ એકાઉન્ટ બનાવી શકાયું નહીં.",
   "auth.tooManyAttempts_one": "ઘણા પ્રયાસો થઈ ગયા. {count} મિનિટ રાહ જોઈને ફરી પ્રયાસ કરો.",
   "auth.tooManyAttempts_other": "ઘણા પ્રયાસો થઈ ગયા. {count} મિનિટ રાહ જોઈને ફરી પ્રયાસ કરો.",

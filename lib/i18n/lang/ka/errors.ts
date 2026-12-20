@@ -80,6 +80,7 @@ export const ka: Translation<typeof en> = {
   "auth.phoneInvalid": "ეს ტელეფონის ნომერი სწორი არ ჩანს.",
   "auth.handleTaken": "ეს მომხმარებლის სახელი დაკავებულია.",
   "auth.phoneTaken": "ამ ნომერზე უკვე არის ანგარიში.",
+  "auth.phoneUnproved": "დაამატეთ ტელეფონის ნომერი და შეიყვანეთ გამოგზავნილი კოდი.",
   "auth.createFailed": "ამ ანგარიშის შექმნა ვერ მოხერხდა.",
   "auth.tooManyAttempts_one": "ზედმეტად ბევრი მცდელობა. დაელოდეთ {count} წუთს და სცადეთ ხელახლა.",
   "auth.tooManyAttempts_other": "ზედმეტად ბევრი მცდელობა. დაელოდეთ {count} წუთს და სცადეთ ხელახლა.",

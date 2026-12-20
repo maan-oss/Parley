@@ -76,6 +76,7 @@ export const vi: Translation<typeof en> = {
   "auth.phoneInvalid": "Số điện thoại đó có vẻ không đúng.",
   "auth.handleTaken": "Tên người dùng này đã có người sử dụng.",
   "auth.phoneTaken": "Số điện thoại này đã có tài khoản.",
+  "auth.phoneUnproved": "Thêm số điện thoại và nhập mã chúng tôi gửi cho bạn.",
   "auth.createFailed": "Không thể tạo tài khoản đó.",
   "auth.tooManyAttempts_one": "Quá nhiều lần thử. Hãy đợi {count} phút rồi thử lại.",
   "auth.tooManyAttempts_other": "Quá nhiều lần thử. Hãy đợi {count} phút rồi thử lại.",

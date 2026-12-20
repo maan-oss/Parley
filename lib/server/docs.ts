@@ -429,6 +429,18 @@ export async function docPrivacy(userId: string): Promise<Privacy> {
   return (await docPrivacies([userId])).get(userId) ?? PRIVACY_DEFAULTS;
 }
 
+// Of these people, the ones who let others find them by their phone number (Settings → Privacy, findByNumber). Off unless
+// turned on, as Signal keeps it: a number proves an account is a person, and is otherwise never used to reach them.
+export async function findableByNumber(userIds: string[]): Promise<Set<string>> {
+  const ids = [...new Set(userIds)];
+  if (ids.length === 0) return new Set();
+  const rows = await all<{ user_id: string }>(
+    `SELECT user_id FROM (SELECT user_id, json::json->'settings' AS s FROM docs WHERE user_id = ANY(?::text[]) OFFSET 0) d WHERE s->>'findByNumber' = 'true'`,
+    [ids],
+  );
+  return new Set(rows.map((r) => r.user_id));
+}
+
 export const PRIVACY_DEFAULTS: Privacy = { lastSeen: "everyone", photo: "everyone", about: "everyone" };
 
 // docPrivacy for many people in one query. Postgres picks the three choices out of each saved copy, so the copies themselves

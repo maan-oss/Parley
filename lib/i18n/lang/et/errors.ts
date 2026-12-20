@@ -76,6 +76,7 @@ export const et: Translation<typeof en> = {
   "auth.phoneInvalid": "See telefoninumber ei tundu õige.",
   "auth.handleTaken": "See kasutajanimi on juba võetud.",
   "auth.phoneTaken": "Sellel numbril on juba konto.",
+  "auth.phoneUnproved": "Lisa oma telefoninumber ja sisesta kood, mille sulle saadame.",
   "auth.createFailed": "Seda kontot ei õnnestunud luua.",
   "auth.tooManyAttempts_one": "Liiga palju katseid. Oodake {count} minut ja proovige uuesti.",
   "auth.tooManyAttempts_other": "Liiga palju katseid. Oodake {count} minutit ja proovige uuesti.",

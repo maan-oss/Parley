@@ -76,6 +76,7 @@ export const ml: Translation<typeof en> = {
   "auth.phoneInvalid": "ആ ഫോൺ നമ്പർ ശരിയായി തോന്നുന്നില്ല.",
   "auth.handleTaken": "ആ യൂസർനെയിം ഇതിനകം ഉപയോഗത്തിലുണ്ട്.",
   "auth.phoneTaken": "ആ നമ്പറിൽ ഇതിനകം ഒരു അക്കൗണ്ടുണ്ട്.",
+  "auth.phoneUnproved": "ഫോൺ നമ്പർ ചേർത്ത് ഞങ്ങൾ അയയ്ക്കുന്ന കോഡ് നൽകുക.",
   "auth.createFailed": "ആ അക്കൗണ്ട് ഉണ്ടാക്കാനായില്ല.",
   "auth.tooManyAttempts_one": "വളരെയധികം ശ്രമങ്ങൾ. {count} മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.",
   "auth.tooManyAttempts_other": "വളരെയധികം ശ്രമങ്ങൾ. {count} മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.",

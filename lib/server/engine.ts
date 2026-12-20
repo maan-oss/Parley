@@ -1350,7 +1350,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   }
   if (patch.mediaCleanup !== undefined && !CLEANUPS.includes(patch.mediaCleanup)) return "settings.unavailable";
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "statusArchive", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "statusArchive", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard", "findByNumber"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";

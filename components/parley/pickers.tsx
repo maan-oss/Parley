@@ -1,5 +1,8 @@
 "use client";
 
+import { useDirectory } from "./directory";
+export { useDirectory };
+
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { startTransition, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
@@ -11,7 +14,6 @@ import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle,
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
-import { findPeople } from "@/app/actions";
 import { useApp } from "./provider";
 import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
 
@@ -159,39 +161,6 @@ export function PickerSheet({ open, onClose, title, children, footer, layer, tal
       {footer && <div className="sheet-bar">{footer}</div>}
     </Sheet>
   );
-}
-
-// Search the whole directory by name, username or phone. Results come from the server and are shown only for the current query.
-export function useDirectory(query: string) {
-  const { state } = useApp();
-  const me = state.me.id;
-  const trimmed = query.trim();
-  const active = trimmed.length >= 2 || trimmed.replace(/\D/g, "").length >= 4;
-  const [found, setFound] = useState<{ key: string; results: User[] }>({ key: "", results: [] });
-  useEffect(() => {
-    if (!active) return;
-    let alive = true;
-    const timer = window.setTimeout(() => {
-      // A search that can't reach the server finds nobody, rather than leaving the list waiting. A sealed profile shows as this
-      // browser can open it (lib/e2e/profile.ts): people who sent it their key show their photo, anyone else their initials.
-      void findPeople(trimmed)
-        .then((list) => (list.some((u) => u.sealed) ? import("@/lib/e2e/profile").then((m) => m.openUsers(list, me)) : list))
-        .then(
-          (list) => {
-            if (alive) setFound({ key: trimmed, results: list });
-          },
-          () => {
-            if (alive) setFound({ key: trimmed, results: [] });
-          },
-        );
-    }, 220);
-    return () => {
-      alive = false;
-      window.clearTimeout(timer);
-    };
-  }, [active, trimmed, me]);
-  const current = active && found.key === trimmed;
-  return { results: current ? found.results : [], searching: active && !current };
 }
 
 // Pick one person: from contacts first, then anyone on Parley who matches the search.
@@ -918,6 +887,7 @@ export function WallpaperSheet({
   onPick,
   backgroundOnly = false,
   layer,
+  startTab = "background",
 }: {
   open: boolean;
   onClose: () => void;
@@ -927,11 +897,13 @@ export function WallpaperSheet({
   // Only the backgrounds, with no bubble tab (a list's theme sets the background alone).
   backgroundOnly?: boolean;
   layer?: string;
+  // The tab it opens on: Settings' Chat colour row opens it at the bubble colours.
+  startTab?: "background" | "chat";
 }) {
   const { state, act, toast } = useApp();
   const { t, format, errorText } = useI18n();
   const reduce = useReduceMotion();
-  const [tab, setTab] = useState<"background" | "chat">("background");
+  const [tab, setTab] = useState<"background" | "chat">(startTab);
   // The colour mixer under the bubble colours, and the colour a finger is moving through in it.
   const [mixing, setMixing] = useState(false);
   const [mixLive, setMixLive] = useState<string | null>(null);

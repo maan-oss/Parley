@@ -139,7 +139,7 @@ fun SettingsScreen(nav: Navigator) {
         }
         item(key = "out") {
             Group {
-                SettingRow(Lucide.logOut, t("settings.home.signOut"), danger = true, last = true) {
+                SettingRow(Lucide.logOut, t("settings.home.signOut"), danger = true) {
                     app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) {
                         scope.launch {
                             repo.signOut()
@@ -148,6 +148,9 @@ fun SettingsScreen(nav: Navigator) {
                         }
                     }
                 }
+                // Where people look for it (WhatsApp keeps it in Account; Settings' foot is where it's found first): the same sheet as
+                // Account's own row, which asks for the password and says what goes.
+                SettingRow(Lucide.trash, t("settings.deleteAccount.row"), danger = true, chevron = false, last = true) { askDeleteAccount() }
             }
         }
     }

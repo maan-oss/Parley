@@ -83,6 +83,7 @@ export const en = {
   "auth.phoneInvalid": "That phone number doesn't look right.",
   "auth.handleTaken": "That username is taken.",
   "auth.phoneTaken": "That number already has an account.",
+  "auth.phoneUnproved": "Add your phone number and enter the code we text you.",
   "auth.createFailed": "Could not create that account.",
   "auth.tooManyAttempts_one": "Too many attempts. Wait {count} minute and try again.",
   "auth.tooManyAttempts_other": "Too many attempts. Wait {count} minutes and try again.",

@@ -76,6 +76,7 @@ export const kk: Translation<typeof en> = {
   "auth.phoneInvalid": "Бұл телефон нөмірі дұрыс емес сияқты.",
   "auth.handleTaken": "Бұл пайдаланушы аты бос емес.",
   "auth.phoneTaken": "Бұл нөмірдің аккаунты бар.",
+  "auth.phoneUnproved": "Телефон нөміріңізді қосып, біз жіберген кодты енгізіңіз.",
   "auth.createFailed": "Бұл аккаунтты ашу мүмкін болмады.",
   "auth.tooManyAttempts_one": "Тым көп әрекет. {count} минут күтіп, қайта көріңіз.",
   "auth.tooManyAttempts_other": "Тым көп әрекет. {count} минут күтіп, қайта көріңіз.",

@@ -76,6 +76,7 @@ export const fil: Translation<typeof en> = {
   "auth.phoneInvalid": "Mukhang mali ang numero ng telepono na iyan.",
   "auth.handleTaken": "Kinuha na ang username na iyon.",
   "auth.phoneTaken": "May account na ang numerong iyon.",
+  "auth.phoneUnproved": "Idagdag ang phone number mo at ilagay ang code na ite-text namin.",
   "auth.createFailed": "Hindi magawa ang account na iyon.",
   "auth.tooManyAttempts_one": "Napakaraming pagtatangka. Maghintay ng {count} minuto at subukang muli.",
   "auth.tooManyAttempts_other": "Napakaraming pagtatangka. Maghintay ng {count} minuto at subukang muli.",

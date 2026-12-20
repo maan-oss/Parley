@@ -76,6 +76,7 @@ export const kn: Translation<typeof en> = {
   "auth.phoneInvalid": "ಆ ಫೋನ್ ಸಂಖ್ಯೆ ಸರಿಯಾಗಿ ಕಾಣುತ್ತಿಲ್ಲ.",
   "auth.handleTaken": "ಆ ಬಳಕೆದಾರ ಹೆಸರು ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ.",
   "auth.phoneTaken": "ಆ ಸಂಖ್ಯೆಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ.",
+  "auth.phoneUnproved": "ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ ಸೇರಿಸಿ ಮತ್ತು ನಾವು ಕಳುಹಿಸುವ ಕೋಡ್ ನಮೂದಿಸಿ.",
   "auth.createFailed": "ಆ ಖಾತೆಯನ್ನು ರಚಿಸಲಾಗಲಿಲ್ಲ.",
   "auth.tooManyAttempts_one": "ಹಲವು ಪ್ರಯತ್ನಗಳು. {count} ನಿಮಿಷ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "auth.tooManyAttempts_other": "ಹಲವು ಪ್ರಯತ್ನಗಳು. {count} ನಿಮಿಷಗಳು ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",

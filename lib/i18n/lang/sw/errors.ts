@@ -76,6 +76,7 @@ export const sw: Translation<typeof en> = {
   "auth.phoneInvalid": "Namba hiyo ya simu haionekani sahihi.",
   "auth.handleTaken": "Jina hilo la mtumiaji tayari limechukuliwa.",
   "auth.phoneTaken": "Namba hiyo tayari ina akaunti.",
+  "auth.phoneUnproved": "Ongeza namba yako ya simu kisha uweke msimbo tutakaokutumia.",
   "auth.createFailed": "Haikuweza kutengeneza akaunti hiyo.",
   "auth.tooManyAttempts_one": "Majaribio mengi mno. Subiri dakika {count} kisha ujaribu tena.",
   "auth.tooManyAttempts_other": "Majaribio mengi mno. Subiri dakika {count} kisha ujaribu tena.",

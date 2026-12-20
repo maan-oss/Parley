@@ -76,6 +76,7 @@ export const ptPT: Translation<typeof en> = {
   "auth.phoneInvalid": "Este número de telefone não parece estar certo.",
   "auth.handleTaken": "Esse nome de utilizador já está em uso.",
   "auth.phoneTaken": "Esse número já tem uma conta.",
+  "auth.phoneUnproved": "Adicione o seu número de telemóvel e introduza o código que lhe enviamos.",
   "auth.createFailed": "Não foi possível criar a conta.",
   "auth.tooManyAttempts_one": "Demasiadas tentativas. Aguarde {count} minuto e tente novamente.",
   "auth.tooManyAttempts_other": "Demasiadas tentativas. Aguarde {count} minutos e tente novamente.",

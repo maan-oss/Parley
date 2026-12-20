@@ -76,6 +76,7 @@ export const zu: Translation<typeof en> = {
   "auth.phoneInvalid": "Leyo nombolo yefoni ayibonakali ilungile.",
   "auth.handleTaken": "Leli gama lomsebenzisi selithathiwe.",
   "auth.phoneTaken": "Le nombolo sekunembe i-akhawunti.",
+  "auth.phoneUnproved": "Engeza inombolo yakho yocingo bese ufaka ikhodi esikuthumelela yona.",
   "auth.createFailed": "Ayikwazanga ukudala le akhawunti.",
   "auth.tooManyAttempts_one": "Imizamo eminingi kakhulu. Linda umzuzu ongu-{count} bese uzama futhi.",
   "auth.tooManyAttempts_other": "Imizamo eminingi kakhulu. Linda imizuzu engu-{count} bese uzama futhi.",

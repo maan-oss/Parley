@@ -76,6 +76,7 @@ export const id: Translation<typeof en> = {
   "auth.phoneInvalid": "Nomor telepon itu sepertinya tidak benar.",
   "auth.handleTaken": "Nama pengguna itu sudah dipakai.",
   "auth.phoneTaken": "Nomor itu sudah punya akun.",
+  "auth.phoneUnproved": "Tambahkan nomor teleponmu dan masukkan kode yang kami kirim.",
   "auth.createFailed": "Akun itu tidak dapat dibuat.",
   "auth.tooManyAttempts_one": "Terlalu banyak percobaan. Tunggu {count} menit lalu coba lagi.",
   "auth.tooManyAttempts_other": "Terlalu banyak percobaan. Tunggu {count} menit lalu coba lagi.",

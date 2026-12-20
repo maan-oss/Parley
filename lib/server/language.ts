@@ -20,7 +20,7 @@ export async function accountLanguage(userId: string): Promise<Lang> {
 }
 
 // The text sizes Settings → Appearance offers (Settings["textScale"]).
-const TEXT_SCALES: readonly number[] = [1, 1.12, 1.25];
+const TEXT_SCALES: readonly number[] = [0.9, 1, 1.12, 1.25];
 
 // The language, theme and text size this request is drawn in: the signed-in account's settings, else the choices this browser made
 // before (the cookies: the language picked on the welcome screen, the theme the app last drew in), else English and light.

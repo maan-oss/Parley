@@ -76,6 +76,7 @@ export const be: Translation<typeof en> = {
   "auth.phoneInvalid": "Гэты нумар тэлефона выглядае няправільна.",
   "auth.handleTaken": "Гэта імя карыстальніка ўжо занята.",
   "auth.phoneTaken": "Для гэтага нумара ўжо ёсць уліковы запіс.",
+  "auth.phoneUnproved": "Дадайце нумар тэлефона і ўвядзіце код з SMS.",
   "auth.createFailed": "Не ўдалося стварыць гэты ўліковы запіс.",
   "auth.tooManyAttempts_one": "Занадта шмат спроб. Пачакайце {count} хвіліну і паспрабуйце яшчэ раз.",
   "auth.tooManyAttempts_other": "Занадта шмат спроб. Пачакайце {count} хвілін і паспрабуйце яшчэ раз.",

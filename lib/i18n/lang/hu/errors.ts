@@ -76,6 +76,7 @@ export const hu: Translation<typeof en> = {
   "auth.phoneInvalid": "Ez a telefonszám nem tűnik helyesnek.",
   "auth.handleTaken": "Ez a felhasználónév foglalt.",
   "auth.phoneTaken": "Ehhez a számhoz már tartozik fiók.",
+  "auth.phoneUnproved": "Add meg a telefonszámod, és írd be a kódot, amit küldünk.",
   "auth.createFailed": "Ezt a fiókot nem sikerült létrehozni.",
   "auth.tooManyAttempts_one": "Túl sok próbálkozás. Várjon {count} percet, és próbálja újra.",
   "auth.tooManyAttempts_other": "Túl sok próbálkozás. Várjon {count} percet, és próbálja újra.",

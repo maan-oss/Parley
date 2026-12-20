@@ -150,6 +150,7 @@ import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import { iceServersFor } from "@/lib/server/ice";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
+import { looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
 import { contactLinkCard, contactLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
 
@@ -300,7 +301,21 @@ export async function handleTaken(handle: string): Promise<boolean> {
   return !!(await userRowByHandle(handle));
 }
 
-export async function signUp(input: { name: string; handle: string; password: string; phone: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ recoveryCode: string }>> {
+// Whether sign-up asks for a number proved by a text message (lib/server/phone-proof.ts), and how the browser sends it.
+export async function phoneProof(): Promise<PhoneProofConfig> {
+  return phoneProofConfig();
+}
+
+// The number a sign-up or a change of number gives: with proving on, only the one the text message proved (`proof`, or the
+// phone field when the Android app sends the proof there); otherwise what was typed, read as before.
+async function givenPhone(typed: string, proof: string | undefined, countries: Parameters<typeof storedFromTyped>[1]): Promise<string | null | "invalid" | "unproved"> {
+  if (!phoneProofProject()) return storedFromTyped(looksLikeProof(typed) ? "" : typed, countries);
+  const token = proof ?? (looksLikeProof(typed) ? typed : "");
+  if (!token) return "unproved";
+  return (await phoneFromProof(token)) ?? "unproved";
+}
+
+export async function signUp(input: { name: string; handle: string; password: string; phone: string; phoneProof?: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
   if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
@@ -309,7 +324,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (bot === "failed" || bot === "unreachable") return failure("auth.botCheck");
   const name = input.name.trim().slice(0, 40);
   const handle = input.handle.trim().toLowerCase();
-  const phone = storedFromTyped(input.phone, readingCountries(null, input.region));
+  const phone = await givenPhone(input.phone ?? "", input.phoneProof, readingCountries(null, input.region));
   const language = parseLang(input.language);
   if (!name) return failure("auth.nameMissing");
   if (reservedName(name)) return failure("auth.nameReserved");
@@ -320,6 +335,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (!HANDLE.test(handle)) return failure("auth.handleInvalid");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
   if (phone === "invalid") return failure("auth.phoneInvalid");
+  if (phone === "unproved") return failure("auth.phoneUnproved");
   // An account made from India needs its number: it is tied to a SIM (lib/session-policy.ts), and that is checked by the number.
   if (phone === null && input.region === "IN") return failure("auth.phoneRequired");
   if (await userRowByHandle(handle)) return failure("auth.handleTaken");
@@ -533,13 +549,15 @@ export async function disableTwoStep(password: string): Promise<Result> {
   return { ok: true };
 }
 
-export async function setPhone(raw: string, region?: string): Promise<Result> {
+export async function setPhone(raw: string, region?: string, proof?: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   const currentRow = await one<{ id: string; phone: string | null; phone_cipher: string | null }>("SELECT id, phone, phone_cipher FROM users WHERE id = ?", [userId]);
   const current = currentRow ? phoneOf(currentRow) : null;
-  const phone = storedFromTyped(raw, readingCountries(current, region));
+  // With proving on, a new number is proved by a text message like the first; an account keeps one once it has one.
+  const phone = await givenPhone(raw, proof, readingCountries(current, region));
   if (phone === "invalid") return failure("auth.phoneInvalid");
+  if (phone === "unproved") return failure("auth.phoneUnproved");
   // As at sign-up: from India an account keeps a number, so removing it in Settings can't step around the SIM rule. A new
   // number applies the rule afresh: a browser's password sign-in reads it (browserSignInRefused), and the app's SIM check
   // asks for the binding again when it next opens or comes to the front (sim-cover.tsx).

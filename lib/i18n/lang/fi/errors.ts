@@ -76,6 +76,7 @@ export const fi: Translation<typeof en> = {
   "auth.phoneInvalid": "Puhelinnumero ei näytä oikealta.",
   "auth.handleTaken": "Tämä käyttäjätunnus on jo käytössä.",
   "auth.phoneTaken": "Tällä numerolla on jo tili.",
+  "auth.phoneUnproved": "Lisää puhelinnumerosi ja anna koodi, jonka lähetämme.",
   "auth.createFailed": "Tiliä ei voitu luoda.",
   "auth.tooManyAttempts_one": "Liian monta yritystä. Odota {count} minuutti ja yritä uudelleen.",
   "auth.tooManyAttempts_other": "Liian monta yritystä. Odota {count} minuuttia ja yritä uudelleen.",

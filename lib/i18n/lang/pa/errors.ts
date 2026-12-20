@@ -76,6 +76,7 @@ export const pa: Translation<typeof en> = {
   "auth.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਠੀਕ ਨਹੀਂ ਲੱਗਦਾ।",
   "auth.handleTaken": "ਇਹ ਯੂਜ਼ਰਨੇਮ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।",
   "auth.phoneTaken": "ਇਸ ਨੰਬਰ ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ।",
+  "auth.phoneUnproved": "ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਜੋੜੋ ਅਤੇ ਸਾਡਾ ਭੇਜਿਆ ਕੋਡ ਪਾਓ।",
   "auth.createFailed": "ਇਹ ਖਾਤਾ ਨਹੀਂ ਬਣ ਸਕਿਆ।",
   "auth.tooManyAttempts_one": "ਬਹੁਤ ਸਾਰੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ। {count} ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "auth.tooManyAttempts_other": "ਬਹੁਤ ਸਾਰੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ। {count} ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",

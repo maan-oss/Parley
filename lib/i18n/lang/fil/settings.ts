@@ -403,6 +403,8 @@ export const fil: Translation<typeof en> = {
   "privacy.photo": "Larawan sa profile",
   "privacy.photoQuestion": "Sino ang makakakita ng iyong larawan sa profile",
   "privacy.about": "Tungkol",
+  "privacy.findByNumber": "Hanapin ako gamit ang number ko",
+  "privacy.findByNumberSub": "Mahahanap ka ng mga may number mo. Hindi ito kailanman ipinapakita.",
   "privacy.aboutQuestion": "Sino ang makakakita ng iyong linyang tungkol",
   "privacy.groups": "Mga grupo",
   "privacy.groupsQuestion": "Sino ang makakapagdagdag sa iyo sa mga grupo",
@@ -616,6 +618,7 @@ export const fil: Translation<typeof en> = {
   "a11y.highContrast": "Mataas na contrast",
   "a11y.haptics": "Haptics", // en
   "a11y.textSize": "Laki ng teksto",
+  "a11y.sizeSmall": "Maliit",
   "a11y.sizeDefault": "Default", // en
   "a11y.sizeLarger": "Mas malaki",
   "a11y.sizeLargest": "Pinakamalaki",
@@ -785,6 +788,7 @@ export const fil: Translation<typeof en> = {
   "appearance.darkFrom": "Mula",
   "appearance.darkTo": "Hanggang",
   "appearance.black": "Purong itim",
+  "appearance.chatColour": "Kulay ng chat",
   "security.hold": "Hawakan ang mga mensahe kapag may bagong safety number",
   "security.alertTitle": "Bagong pag-sign in sa account mo",
   "security.alertBody": "{device}. Kung hindi ikaw ito, i-sign out ito sa Mga setting → Mga naka-link na device.",

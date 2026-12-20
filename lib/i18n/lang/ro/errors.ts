@@ -76,6 +76,7 @@ export const ro: Translation<typeof en> = {
   "auth.phoneInvalid": "Acest număr de telefon nu pare corect.",
   "auth.handleTaken": "Acest nume de utilizator este deja folosit.",
   "auth.phoneTaken": "Acest număr are deja un cont.",
+  "auth.phoneUnproved": "Adaugă numărul de telefon și introdu codul pe care ți-l trimitem.",
   "auth.createFailed": "Contul nu a putut fi creat.",
   "auth.tooManyAttempts_one": "Prea multe încercări. Așteptați {count} minut și încercați din nou.",
   "auth.tooManyAttempts_other": "Prea multe încercări. Așteptați {count} de minute și încercați din nou.",

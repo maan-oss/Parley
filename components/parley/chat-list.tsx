@@ -13,7 +13,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
+import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -49,6 +49,10 @@ import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
 import { useLocalTranscripts } from "./voice-words";
+import { useDirectory } from "./directory";
+import { openDirect } from "@/app/actions";
+import { answered } from "@/lib/i18n/errors";
+import { startedChat } from "./app-nav";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
 import { LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
 import { AssistantRow } from "./assistant-row";
@@ -752,7 +756,12 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     };
   };
 
-  const noMatch = searching && chats.length === 0 && messageHits.length === 0 && commonHits.length === 0;
+  // "Search or start a new chat" finds people on Parley too, as WhatsApp's and Telegram's search do: by name, username or a
+  // whole phone number, less anyone already in a one-to-one chat listed above.
+  const directory = useDirectory(view === "chats" ? q : "");
+  // Anyone with a one-to-one chat already, shown or not (a locked or archived chat stays out of sight here too), is left out.
+  const newPeople = directory.results.filter((u) => u.id !== state.me.id && !state.chats.some((c) => c.kind === "direct" && c.memberIds.includes(u.id))).slice(0, 12);
+  const noMatch = searching && chats.length === 0 && messageHits.length === 0 && commonHits.length === 0 && newPeople.length === 0 && !directory.searching;
 
   return (
     <aside className={cn("relative flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
@@ -1061,6 +1070,21 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
               {messageHits.map((hit) => (
                 <li key={hit.message.id}>
                   <MessageHitRow hit={hit} query={q} desktop={desktop} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Folding>
+
+        <Folding show={searching && newPeople.length > 0} id="results-people">
+          <section aria-labelledby="chat-search-people" data-search-people>
+            <ResultsHeading id="chat-search-people" className="pt-4">
+              {t("chats.new.onParley")}
+            </ResultsHeading>
+            <ul role="list" className="flex flex-col">
+              {newPeople.map((u) => (
+                <li key={u.id}>
+                  <PersonHitRow user={u} query={q} desktop={desktop} />
                 </li>
               ))}
             </ul>
@@ -1444,6 +1468,42 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
 
 
 // One message found by the search: the chat it's in, who said it, and the words around the match.
+// Someone on Parley you have no chat with yet: tap to open one, as New chat's "On Parley" rows do.
+function PersonHitRow({ user, query, desktop }: { user: User; query: string; desktop: boolean }) {
+  const { sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const router = useAppRouter();
+  const [opening, setOpening] = useState(false);
+  const open = async () => {
+    if (opening) return;
+    setOpening(true);
+    const res = await answered(() => openDirect(user.id));
+    setOpening(false);
+    if (!res.ok) return toast(errorText(res));
+    await sync();
+    startedChat(router, `/chats/${res.chatId}`);
+  };
+  return (
+    <button
+      type="button"
+      onClick={() => void open()}
+      data-row=""
+      className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start outline-none transition-colors duration-150 hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:mx-3 md:w-[calc(100%-1.5rem)] md:rounded-2xl md:px-3 md:py-2.5"
+    >
+      <Avatar name={user.name} hue={user.hue} photo={user.photo} size={desktop ? 46 : 52} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[0.96875rem] font-semibold tracking-[-0.01em]">
+          <Highlight text={user.name} query={query} />
+        </span>
+        <span className="mt-0.5 block truncate text-[0.875rem] text-muted-foreground">
+          {opening ? t("chats.new.opening") : <Highlight text={"@" + user.handle} query={query} />}
+        </span>
+      </span>
+      <MessageCirclePlus size={19} aria-hidden className="shrink-0 text-muted-foreground" />
+    </button>
+  );
+}
+
 function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string; desktop: boolean }) {
   const { state } = useApp();
   const { format } = useI18n();

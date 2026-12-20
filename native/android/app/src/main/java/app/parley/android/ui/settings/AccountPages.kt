@@ -644,7 +644,7 @@ fun saveToDownloads(context: android.content.Context, name: String, mime: String
 }
 
 /** settings.tsx DeleteAccountRow's sheet: what it does, the password, Keep account or Delete. */
-private fun askDeleteAccount() {
+internal fun askDeleteAccount() {
     val repo = ParleyApp.instance.repo
     Sheets.show(t("settings.deleteAccount.title")) { close ->
         val scope = rememberCoroutineScope()

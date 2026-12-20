@@ -76,6 +76,7 @@ export const sl: Translation<typeof en> = {
   "auth.phoneInvalid": "Ta telefonska številka ni videti pravilna.",
   "auth.handleTaken": "To uporabniško ime je zasedeno.",
   "auth.phoneTaken": "Ta številka že ima račun.",
+  "auth.phoneUnproved": "Dodajte telefonsko številko in vnesite kodo, ki vam jo pošljemo.",
   "auth.createFailed": "Računa ni bilo mogoče ustvariti.",
   "auth.tooManyAttempts_one": "Preveč poskusov. Počakajte {count} minuto in poskusite znova.",
   "auth.tooManyAttempts_other": "Preveč poskusov. Počakajte {count} minut in poskusite znova.",

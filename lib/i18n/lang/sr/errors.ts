@@ -76,6 +76,7 @@ export const sr: Translation<typeof en> = {
   "auth.phoneInvalid": "Taj broj telefona izgleda pogrešno.",
   "auth.handleTaken": "To korisničko ime je zauzeto.",
   "auth.phoneTaken": "Za taj broj već postoji nalog.",
+  "auth.phoneUnproved": "Додајте број телефона и унесите код који вам шаљемо.",
   "auth.createFailed": "Nije moguće napraviti taj nalog.",
   "auth.tooManyAttempts_one": "Previše pokušaja. Sačekajte {count} minut i pokušajte ponovo.",
   "auth.tooManyAttempts_other": "Previše pokušaja. Sačekajte {count} minuta i pokušajte ponovo.",

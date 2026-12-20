@@ -76,6 +76,7 @@ export const ga: Translation<typeof en> = {
   "auth.phoneInvalid": "Ní cosúil go bhfuil an uimhir fóin sin ceart.",
   "auth.handleTaken": "Tá an t-ainm úsáideora sin in úsáid cheana.",
   "auth.phoneTaken": "Tá cuntas ag an uimhir sin cheana.",
+  "auth.phoneUnproved": "Cuir d'uimhir fóin leis agus cuir isteach an cód a sheolaimid chugat.",
   "auth.createFailed": "Níorbh fhéidir an cuntas sin a chruthú.",
   "auth.tooManyAttempts_one": "An iomarca iarrachtaí. Fan {count} nóiméad agus bain triail eile as.",
   "auth.tooManyAttempts_other": "An iomarca iarrachtaí. Fan {count} nóiméad agus bain triail eile as.",

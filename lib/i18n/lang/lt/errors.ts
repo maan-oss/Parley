@@ -76,6 +76,7 @@ export const lt: Translation<typeof en> = {
   "auth.phoneInvalid": "Atrodo, kad šis telefono numeris neteisingas.",
   "auth.handleTaken": "Šis naudotojo vardas jau užimtas.",
   "auth.phoneTaken": "Su šiuo numeriu jau yra paskyra.",
+  "auth.phoneUnproved": "Pridėkite telefono numerį ir įveskite atsiųstą kodą.",
   "auth.createFailed": "Nepavyko sukurti šios paskyros.",
   "auth.tooManyAttempts_one": "Per daug bandymų. Palaukite {count} minutę ir bandykite dar kartą.",
   "auth.tooManyAttempts_other": "Per daug bandymų. Palaukite {count} minučių ir bandykite dar kartą.",

@@ -76,6 +76,7 @@ export const uk: Translation<typeof en> = {
   "auth.phoneInvalid": "Схоже, цей номер телефону введено неправильно.",
   "auth.handleTaken": "Це ім’я користувача вже зайняте.",
   "auth.phoneTaken": "Для цього номера вже є обліковий запис.",
+  "auth.phoneUnproved": "Додайте номер телефону та введіть код із SMS.",
   "auth.createFailed": "Не вдалося створити обліковий запис.",
   "auth.tooManyAttempts_one": "Забагато спроб. Зачекайте {count} хвилину й спробуйте знову.",
   "auth.tooManyAttempts_other": "Забагато спроб. Зачекайте {count} хвилин і спробуйте знову.",

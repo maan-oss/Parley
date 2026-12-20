@@ -8,7 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
+import { Bell, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, CheckCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusBackdrop, PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
@@ -53,6 +53,9 @@ import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
+import { AUTO_BUBBLE, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
+import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
+import { usePhotoAccent } from "./photo-accent";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings, AppLockSetup } from "./app-lock";
 import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus } from "./account-security";
@@ -276,6 +279,8 @@ function SettingsHome({ selected }: { selected?: string }) {
                 });
               }}
             />
+            {/* Where people look for it first: the same password sheet as Account's own row. */}
+            <DeleteAccountRow />
           </Group>
         </div>
         <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
@@ -1271,6 +1276,14 @@ function PrivacySection() {
         <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={family(() => choose("lastSeen"))} trailing={lockEnd} />
         <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={family(() => choose("photo"))} trailing={lockEnd} />
         <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={family(() => choose("about"))} trailing={lockEnd} />
+        {/* As Signal keeps it: the number proved at sign-up is never shown, and finds this account only when this is on. */}
+        <Row
+          icon={Smartphone}
+          title={t("settings.privacy.findByNumber")}
+          subtitle={t("settings.privacy.findByNumberSub")}
+          chevron={false}
+          trailing={<Switch checked={s.findByNumber === true} onChange={(v) => set({ findByNumber: v })} label={t("settings.privacy.findByNumber")} />}
+        />
         <div id="status" className="scroll-mt-4">
           {statusHeld ? (
             <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={t("settings.family.teen.profileNobody")} onClick={family(() => choose("status"))} trailing={lockEnd} />
@@ -2227,8 +2240,14 @@ function AppearanceSection() {
   const hours = s.darkHours ?? DEFAULT_DARK_HOURS;
   // A time of day as this device writes it (9:00 pm, 21:00).
   const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
+  const [chatColour, setChatColour] = useState(false);
+  const plus = usePlusPlace();
+  const bubbleNow = s.bubbleDefault || DEFAULT_BUBBLE;
   return (
     <Pad>
+      {/* What the choices below look like, as WhatsApp, Telegram and Signal show it: a message in and one out, on the chat
+          theme, in the chat colour and at the text size picked, changing as they're picked. */}
+      <AppearancePreview />
       <Group title={t("settings.appearance.theme")} plain>
         <Segmented
           id="app-theme"
@@ -2269,6 +2288,17 @@ function AppearanceSection() {
         {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
       </Group>
       <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
+      <Group title={t("settings.section.chats")}>
+        <Row
+          icon={MessageCircle}
+          title={t("settings.appearance.chatColour")}
+          subtitle={bubbleNow === "auto" ? t("thread.wallpaper.bubble.auto") : (bubbleColour(bubbleNow)?.toUpperCase() ?? t("thread.wallpaper.default"))}
+          onClick={() => setChatColour(true)}
+        />
+        {/* Parley Plus's looks, app colours, bubbles and chat header live on its own page. */}
+        {plus.shown && <Row icon={Gem} title={t("settings.section.plus")} subtitle={plus.has ? t("settings.plus.rowActive") : undefined} href="/settings/plus" />}
+      </Group>
+      <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} startTab="chat" />
       <Group title={t("settings.a11y.textSize")} plain>
         <Segmented
           id="text-scale"
@@ -2310,10 +2340,45 @@ function AppearanceSection() {
 // The text sizes Appearance preferences offers. The setup's Look step has the same three.
 function textSizeOptions(t: Translate): { value: string; label: string }[] {
   return [
+    { value: "0.9", label: t("settings.a11y.sizeSmall") },
     { value: "1", label: t("settings.a11y.sizeDefault") },
     { value: "1.12", label: t("settings.a11y.sizeLarger") },
     { value: "1.25", label: t("settings.a11y.sizeLargest") },
   ];
+}
+
+// What Appearance's choices look like (settings' own preview, as WhatsApp, Telegram and Signal have): a message in and one
+// out on the chat theme, in the chat colour, at the text size picked (the page's own --text-scale), with the read ticks.
+function AppearancePreview() {
+  const { state } = useApp();
+  const { t, format } = useI18n();
+  const wall = usePhotoAccent(findWallpaper(state.settings.wallpaperDefault));
+  const choice = chatBubble(undefined, state.settings.bubbleDefault);
+  const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
+  const [now] = useState(() => Date.now());
+  const bubble = "max-w-[78%] rounded-[18px] px-3 pt-1.5 pb-1 text-[0.9375rem] leading-snug";
+  return (
+    <div aria-hidden data-appearance-preview className="relative mb-6 overflow-hidden rounded-[22px] bg-background ring-1 ring-foreground/[0.08]">
+      {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}
+      <div data-chat-bubble={bubbleShape(choice)} style={look} className="relative flex flex-col gap-1.5 px-3 py-4">
+        <div className="flex justify-start">
+          <p className={cn(bubble, "rounded-es-[6px] bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]")}>
+            {t("settings.appearance.previewIn").replace(/\p{So}/gu, "").trim()}
+            <span suppressHydrationWarning className="ms-2 inline-block translate-y-[3px] text-[0.6875rem] text-muted-foreground tabular-nums">{format.clock(now - 60_000)}</span>
+          </p>
+        </div>
+        <div className="flex justify-end">
+          <p className={cn(bubble, "rounded-ee-[6px] bg-(--bubble-out) text-(--bubble-out-text)")}>
+            {t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim()}
+            <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[0.6875rem] tabular-nums opacity-80">
+              {format.clock(now)}
+              <CheckCheck size={14} strokeWidth={2.2} className="text-(--read-on-out)" />
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 // ----- Help -----

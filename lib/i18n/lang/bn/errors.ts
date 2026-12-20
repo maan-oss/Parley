@@ -76,6 +76,7 @@ export const bn: Translation<typeof en> = {
   "auth.phoneInvalid": "ফোন নম্বরটি সঠিক মনে হচ্ছে না।",
   "auth.handleTaken": "এই ইউজারনেমটি আগেই নেওয়া হয়েছে।",
   "auth.phoneTaken": "এই নম্বরে আগে থেকেই একটি অ্যাকাউন্ট আছে।",
+  "auth.phoneUnproved": "আপনার ফোন নম্বর দিন এবং আমাদের পাঠানো কোডটি লিখুন।",
   "auth.createFailed": "এই অ্যাকাউন্টটি তৈরি করা যায়নি।",
   "auth.tooManyAttempts_one": "অনেকবার চেষ্টা হয়েছে। {count} মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
   "auth.tooManyAttempts_other": "অনেকবার চেষ্টা হয়েছে। {count} মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",

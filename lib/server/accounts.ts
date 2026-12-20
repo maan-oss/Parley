@@ -2,7 +2,7 @@ import { cookies, headers } from "next/headers";
 import { ipBind, markOf, openAtRest, phoneOf, sealAtRest } from "./at-rest";
 import { all, one, run } from "./pg";
 import { photoPath } from "@/lib/photo-path";
-import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
+import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy, findableByNumber } from "./docs";
 import { listedBy, listedByAmong, visibleTo } from "./contacts";
 import { randomToken, sha256 } from "./security";
 import { dropSessions, isAttentive } from "./bus";
@@ -383,9 +383,11 @@ export async function usersByPhones(viewerId: string, phones: string[]): Promise
          AND id NOT IN (SELECT user_id FROM blocks WHERE blocked_id = ?)`,
     [viewerId, ...forms, viewerId, viewerId],
   );
+  // Only those who let people find them by number (findableByNumber).
+  const open = await findableByNumber(rows.map((r) => r.id));
   return usersFor(
     viewerId,
-    rows.map((r) => r.id),
+    rows.map((r) => r.id).filter((id) => open.has(id)),
   );
 }
 
@@ -401,13 +403,17 @@ export async function searchDirectory(viewerId: string, query: string): Promise<
   if (q.length < 2) return [];
   const digits = q.replace(/\D/g, "");
   const phone = digits.length >= 6 && digits.length <= 15 ? digits : "";
-  const rows = await all<{ id: string }>(
-      `SELECT id FROM users
+  const rows = await all<{ id: string; by_name: boolean }>(
+      `SELECT id, (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\') AS by_name FROM users
        WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone IN (?, ?)))
        ORDER BY name LIMIT 30`,
-    [viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone ? markOf(phone, "phone") : "", phone],
+    [`%${likeText(q)}%`, `${likeText(q)}%`, viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone ? markOf(phone, "phone") : "", phone],
   );
-  const users = await Promise.all(rows.map((r) => userFor(viewerId, r.id)));
+  // Found by the number alone: only someone who lets people find them by it (findableByNumber).
+  const byNumber = rows.filter((r) => !r.by_name).map((r) => r.id);
+  const open = byNumber.length ? await findableByNumber(byNumber) : new Set<string>();
+  const shown = rows.filter((r) => r.by_name || open.has(r.id));
+  const users = await Promise.all(shown.map((r) => userFor(viewerId, r.id)));
   return users.filter((u): u is User => !!u);
 }
 

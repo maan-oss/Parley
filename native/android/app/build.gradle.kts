@@ -28,8 +28,8 @@ android {
         applicationId = if (play) "app.parley.messenger" else "app.parley.messenger.beta"
         minSdk = 26
         targetSdk = 37
-        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 58
-        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.30.2"
+        versionCode = if (play) project.property("playVersionCode").toString().toInt() else 59
+        versionName = if (play) (project.findProperty("playVersionName") ?: "2.0.0").toString() else "0.31.0"
         resValue("string", "app_name", if (play) "Parley" else "Parley Native")
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SERVER", "\"" + (project.findProperty("parleyServer") ?: "https://parleymessenger.com") + "\"")
@@ -120,6 +120,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("net.java.dev.jna:jna:5.19.1@aar")
     implementation("com.google.firebase:firebase-messaging:26.0.3")
+    // Proving the number at sign-up by text message (lib/server/phone-proof.ts), as the website does.
+    implementation("com.google.firebase:firebase-auth:24.0.1")
     // Scan in the + menu: Google's document scanner (Play services), which hands back the pages as one PDF.
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
     // The phone's own photo picker drawn inside the dock (Android 14 and later with its update); no permission to read photos.

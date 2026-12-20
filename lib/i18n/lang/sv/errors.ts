@@ -76,6 +76,7 @@ export const sv: Translation<typeof en> = {
   "auth.phoneInvalid": "Det telefonnumret ser inte rätt ut.",
   "auth.handleTaken": "Det användarnamnet är upptaget.",
   "auth.phoneTaken": "Det numret har redan ett konto.",
+  "auth.phoneUnproved": "Lägg till ditt telefonnummer och ange koden vi skickar.",
   "auth.createFailed": "Kontot kunde inte skapas.",
   "auth.tooManyAttempts_one": "För många försök. Vänta {count} minut och försök igen.",
   "auth.tooManyAttempts_other": "För många försök. Vänta {count} minuter och försök igen.",

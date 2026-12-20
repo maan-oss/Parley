@@ -76,6 +76,7 @@ export const ko: Translation<typeof en> = {
   "auth.phoneInvalid": "전화번호가 올바르지 않아요.",
   "auth.handleTaken": "이미 사용 중인 사용자 이름이에요.",
   "auth.phoneTaken": "이 번호로 이미 가입된 계정이 있어요.",
+  "auth.phoneUnproved": "전화번호를 추가하고 문자로 받은 코드를 입력하세요.",
   "auth.createFailed": "계정을 만들 수 없었어요.",
   "auth.tooManyAttempts_one": "시도가 너무 많아요. {count}분 기다린 뒤 다시 시도하세요.",
   "auth.tooManyAttempts_other": "시도가 너무 많아요. {count}분 기다린 뒤 다시 시도하세요.",

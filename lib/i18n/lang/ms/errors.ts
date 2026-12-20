@@ -76,6 +76,7 @@ export const ms: Translation<typeof en> = {
   "auth.phoneInvalid": "Nombor telefon itu nampaknya tidak betul.",
   "auth.handleTaken": "Nama pengguna itu sudah diambil.",
   "auth.phoneTaken": "Nombor itu sudah mempunyai akaun.",
+  "auth.phoneUnproved": "Tambah nombor telefon anda dan masukkan kod yang kami hantar.",
   "auth.createFailed": "Akaun itu tidak dapat dicipta.",
   "auth.tooManyAttempts_one": "Terlalu banyak percubaan. Tunggu {count} minit dan cuba lagi.",
   "auth.tooManyAttempts_other": "Terlalu banyak percubaan. Tunggu {count} minit dan cuba lagi.",

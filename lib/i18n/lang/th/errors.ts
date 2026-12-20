@@ -76,6 +76,7 @@ export const th: Translation<typeof en> = {
   "auth.phoneInvalid": "หมายเลขโทรศัพท์นี้ดูไม่ถูกต้อง",
   "auth.handleTaken": "ชื่อผู้ใช้นี้ถูกใช้ไปแล้ว",
   "auth.phoneTaken": "หมายเลขนี้มีบัญชีอยู่แล้ว",
+  "auth.phoneUnproved": "เพิ่มเบอร์โทรศัพท์และป้อนรหัสที่เราส่งให้",
   "auth.createFailed": "ไม่สามารถสร้างบัญชีนี้ได้",
   "auth.tooManyAttempts_one": "พยายามหลายครั้งเกินไป กรุณารอ {count} นาทีแล้วลองอีกครั้ง",
   "auth.tooManyAttempts_other": "พยายามหลายครั้งเกินไป กรุณารอ {count} นาทีแล้วลองอีกครั้ง",

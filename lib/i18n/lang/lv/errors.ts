@@ -76,6 +76,7 @@ export const lv: Translation<typeof en> = {
   "auth.phoneInvalid": "Šis tālruņa numurs izskatās nepareizs.",
   "auth.handleTaken": "Šis lietotājvārds jau ir aizņemts.",
   "auth.phoneTaken": "Ar šo numuru jau ir konts.",
+  "auth.phoneUnproved": "Pievieno tālruņa numuru un ievadi kodu, ko nosūtām.",
   "auth.createFailed": "Šo kontu nevarēja izveidot.",
   "auth.tooManyAttempts_one": "Pārāk daudz mēģinājumu. Uzgaidiet {count} minūti un mēģiniet vēlreiz.",
   "auth.tooManyAttempts_other": "Pārāk daudz mēģinājumu. Uzgaidiet {count} minūtes un mēģiniet vēlreiz.",

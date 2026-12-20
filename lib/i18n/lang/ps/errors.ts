@@ -76,6 +76,7 @@ export const ps: Translation<typeof en> = {
   "auth.phoneInvalid": "دا تلیفون شمېره سمه نه بریښي.",
   "auth.handleTaken": "دا کارن نوم نیول شوی دی.",
   "auth.phoneTaken": "دې شمېرې لپاره دمخه حساب شتون لري.",
+  "auth.phoneUnproved": "خپله د تلیفون شمېره ورزیاته کړئ او هغه کوډ دننه کړئ چې موږ یې لېږو.",
   "auth.createFailed": "دا حساب جوړ نشو.",
   "auth.tooManyAttempts_one": "ډیرې هڅې شوې. {count} دقیقه انتظار وکړئ او بیا هڅه وکړئ.",
   "auth.tooManyAttempts_other": "ډیرې هڅې شوې. {count} دقیقې انتظار وکړئ او بیا هڅه وکړئ.",

@@ -76,6 +76,7 @@ export const nb: Translation<typeof en> = {
   "auth.phoneInvalid": "Det telefonnummeret ser ikke riktig ut.",
   "auth.handleTaken": "Det brukernavnet er tatt.",
   "auth.phoneTaken": "Det nummeret har allerede en konto.",
+  "auth.phoneUnproved": "Legg til telefonnummeret ditt og skriv inn koden vi sender deg.",
   "auth.createFailed": "Kunne ikke opprette den kontoen.",
   "auth.tooManyAttempts_one": "For mange forsøk. Vent {count} minutt og prøv igjen.",
   "auth.tooManyAttempts_other": "For mange forsøk. Vent {count} minutter og prøv igjen.",

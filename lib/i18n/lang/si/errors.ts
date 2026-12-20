@@ -76,6 +76,7 @@ export const si: Translation<typeof en> = {
   "auth.phoneInvalid": "එම දුරකථන අංකය නිවැරදි නොපෙනේ.",
   "auth.handleTaken": "එම පරිශීලක නාමය දැනටමත් ගෙන ඇත.",
   "auth.phoneTaken": "එම අංකයට දැනටමත් ගිණුමක් ඇත.",
+  "auth.phoneUnproved": "ඔබගේ දුරකථන අංකය එක් කර අප එවන කේතය ඇතුළු කරන්න.",
   "auth.createFailed": "එම ගිණුම සෑදිය නොහැකි විය.",
   "auth.tooManyAttempts_one": "උත්සාහයන් ඉතා වැඩියි. මිනිත්තු {count} ක් රැඳී සිට නැවත උත්සාහ කරන්න.",
   "auth.tooManyAttempts_other": "උත්සාහයන් ඉතා වැඩියි. මිනිත්තු {count} ක් රැඳී සිට නැවත උත්සාහ කරන්න.",

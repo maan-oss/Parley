@@ -50,6 +50,7 @@
     "@wllama/wllama": "4.1.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "firebase": "13.5.1",
     "ioredis": "^5.11.1",
     "jsqr": "^1.4.0",
     "libphonenumber-js": "1.13.15",

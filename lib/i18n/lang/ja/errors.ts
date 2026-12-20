@@ -76,6 +76,7 @@ export const ja: Translation<typeof en> = {
   "auth.phoneInvalid": "この電話番号は正しくないようです。",
   "auth.handleTaken": "そのユーザー名はすでに使われています。",
   "auth.phoneTaken": "この番号のアカウントはすでにあります。",
+  "auth.phoneUnproved": "電話番号を追加し、SMSで届いたコードを入力してください。",
   "auth.createFailed": "そのアカウントを作成できませんでした。",
   "auth.tooManyAttempts_one": "試行回数が多すぎます。{count} 分待ってから、もう一度お試しください。",
   "auth.tooManyAttempts_other": "試行回数が多すぎます。{count} 分待ってから、もう一度お試しください。",

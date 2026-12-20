@@ -76,6 +76,7 @@ export const cs: Translation<typeof en> = {
   "auth.phoneInvalid": "Toto telefonní číslo nevypadá správně.",
   "auth.handleTaken": "Toto uživatelské jméno je obsazené.",
   "auth.phoneTaken": "K tomuto číslu už existuje účet.",
+  "auth.phoneUnproved": "Přidejte telefonní číslo a zadejte kód, který vám pošleme.",
   "auth.createFailed": "Tento účet se nepodařilo vytvořit.",
   "auth.tooManyAttempts_one": "Příliš mnoho pokusů. Počkejte {count} minutu a zkuste to znovu.",
   "auth.tooManyAttempts_other": "Příliš mnoho pokusů. Počkejte {count} minut a zkuste to znovu.",

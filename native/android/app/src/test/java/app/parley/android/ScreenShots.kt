@@ -33,6 +33,8 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.performTextClearance
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
@@ -1684,6 +1686,33 @@ class ScreenShots {
         compose.waitUntil(8_000) { compose.onAllNodesWithText("Margherita").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(600)
         shot("55-business-info")
+    }
+
+    @Test
+    fun settingsFootAppearanceAndPeople() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        // Someone on Parley Nina has no chat with: found from the chats' own search.
+        val tag = UUID.randomUUID().toString().take(5)
+        friend("Ravi Okafor $tag")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextInput("Okafor $tag")
+        compose.waitUntil(8_000) { compose.mainClock.advanceTimeBy(100); compose.onAllNodesWithText("On Parley").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(500)
+        shot("60-search-people")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextClearance()
+        compose.waitForIdle()
+        // Settings scrolled to its foot: Sign out and Delete account both clear of the tab bar.
+        compose.onNodeWithText("Settings").performClick()
+        compose.waitForIdle()
+        repeat(6) { compose.onRoot().performTouchInput { swipeUp() }; compose.mainClock.advanceTimeBy(400) }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Delete account").fetchSemanticsNodes().isNotEmpty() }
+        shot("61-settings-foot")
+        var tries = 0
+        while (compose.onAllNodesWithText("Appearance").fetchSemanticsNodes().isEmpty() && tries++ < 8) { compose.onRoot().performTouchInput { swipeDown() }; compose.mainClock.advanceTimeBy(300) }
+        compose.onNodeWithText("Appearance").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("62-appearance")
     }
 
     @Test

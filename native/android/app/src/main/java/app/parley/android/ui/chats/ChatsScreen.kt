@@ -39,6 +39,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -263,6 +265,15 @@ fun ChatsScreen(nav: Navigator) {
         delay(120)
         found = withContext(Dispatchers.Default) { repo.engine.search(q) }.filter { m -> scoped.any { it.id == m.chatId && it.screen.isEmpty() } }.take(50)
     }
+    // "Search or start a new chat" finds people on Parley too, as WhatsApp's and Telegram's search do: by name, username or a
+    // whole phone number, less the ones already in a chat above.
+    var people by remember { mutableStateOf(emptyList<uniffi.parley_core.Person>()) }
+    LaunchedEffect(q, view) {
+        if (q.trim().length < 2 || view != "chats") { people = emptyList(); return@LaunchedEffect }
+        delay(260)
+        people = runCatching { withContext(Dispatchers.IO) { repo.findPeople(q.trim()) } }.getOrDefault(emptyList()).filter { !it.isMe }.take(12)
+    }
+    var opening by remember { mutableStateOf<String?>(null) }
 
     val tiles = buildList {
         // chat-list.tsx: Archived, Locked chats and Requests as rows under the filters, then the places to go. Channels are under Updates.
@@ -475,7 +486,24 @@ fun ChatsScreen(nav: Navigator) {
                     }
                 }
             }
-            if (searching && chats.isEmpty() && found.isEmpty()) item(key = "nomatch", contentType = "empty") {
+            // Anyone with a one-to-one chat already, shown or not (a locked or archived chat stays out of sight here too), is left out.
+            val newPeople = people.filter { p -> all.none { it.kind == "direct" && it.otherId == p.id } }
+            if (searching && newPeople.isNotEmpty()) {
+                item(key = "h-people", contentType = "heading") { ResultsHeading(t("chats.new.onParley"), top = 16.dp) }
+                items(newPeople, key = { "p:" + it.id }, contentType = { "person" }) { u ->
+                    PersonLine(u.name, u.hue, u.photo, u.online, "@" + u.handle, if (opening == u.id) ({ Txt(t("chats.new.opening"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground) }) else ({ Box(Modifier.padding(end = 4.dp)) { Icon(Lucide.messageCirclePlus, c.mutedForeground, size = 19.dp, stroke = 1.9f) } })) {
+                        if (opening == null) {
+                            opening = u.id
+                            scope.launch {
+                                val id = repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == u.id }?.id ?: repo.openDirect(u.id)
+                                opening = null
+                                if (id != null) nav.push(Route.Thread(id)) else app.parley.android.ui.components.Toasts.show(t("errors.network"))
+                            }
+                        }
+                    }
+                }
+            }
+            if (searching && chats.isEmpty() && found.isEmpty() && newPeople.isEmpty()) item(key = "nomatch", contentType = "empty") {
                 app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Search, t("chats.empty.noMatch", "query" to query), t("chats.empty.noMatchText"), compact = true)
             }
             if (!searching && chats.isEmpty() && hasChats && view == "chats" && activeFilter == "favorites") item(key = "fav-empty", contentType = "empty") {
@@ -524,7 +552,7 @@ fun ChatsScreen(nav: Navigator) {
                     if (!selecting) more()
                 }
                 header()
-                androidx.compose.foundation.lazy.LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 112.dp), content = body)
+                androidx.compose.foundation.lazy.LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 112.dp + androidx.compose.foundation.layout.WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()), content = body)
             }
         }
         // Choosing chats from the main list: the list stays exactly where it is (no page swap, no flicker) and the choosing

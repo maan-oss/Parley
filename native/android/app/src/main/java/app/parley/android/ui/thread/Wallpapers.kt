@@ -311,19 +311,19 @@ object Wallpapers {
     // ----- The sheet -----
 
     /** Opens the chat theme sheet: for one chat (its id and the chat as the server keeps it), or the default for every chat. */
-    fun open(chatId: String? = null, raw: String? = null, backgroundOnly: Boolean = false) = Sheets.show(t("thread.wallpaper.title")) { _ -> Body(chatId, raw, backgroundOnly) }
+    fun open(chatId: String? = null, raw: String? = null, backgroundOnly: Boolean = false, startTab: String = "background") = Sheets.show(t("thread.wallpaper.title")) { _ -> Body(chatId, raw, backgroundOnly, startTab = startTab) }
 
     /** A theme picked for something else (a folder's): over the form that asked, saved by it, not here. */
     fun pick(current: String, onPick: (String) -> Unit) = Sheets.push(t("thread.wallpaper.title")) { _ -> Body(null, null, true, current, onPick) }
 
     @Composable
-    private fun Body(chatId: String?, raw: String?, backgroundOnly: Boolean, current: String? = null, onPick: ((String) -> Unit)? = null) {
+    private fun Body(chatId: String?, raw: String?, backgroundOnly: Boolean, current: String? = null, onPick: ((String) -> Unit)? = null, startTab: String = "background") {
         val repo = ParleyApp.instance.repo
         val c = P.colors
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val settings by repo.settings.collectAsStateWithLifecycle()
-        var tab by remember { mutableStateOf("background") }
+        var tab by remember { mutableStateOf(startTab) }
         // A pick shows at once, before the app has caught up (useQuickPick).
         var wall by remember { mutableStateOf(current ?: raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")) }
         var bubble by remember { mutableStateOf(raw?.let { runCatching { JSONObject(it).optString("bubble") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("bubbleDefault", DEFAULT_BUBBLE)) }

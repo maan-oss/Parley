@@ -76,6 +76,7 @@ export const zhTW: Translation<typeof en> = {
   "auth.phoneInvalid": "這個電話號碼看起來不正確。",
   "auth.handleTaken": "此使用者名稱已被使用。",
   "auth.phoneTaken": "此號碼已經有帳號。",
+  "auth.phoneUnproved": "請新增手機號碼，並輸入我們傳送的驗證碼。",
   "auth.createFailed": "無法建立此帳號。",
   "auth.tooManyAttempts_one": "嘗試次數過多。請等待 {count} 分鐘後再試。",
   "auth.tooManyAttempts_other": "嘗試次數過多。請等待 {count} 分鐘後再試。",

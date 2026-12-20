@@ -76,6 +76,7 @@ export const az: Translation<typeof en> = {
   "auth.phoneInvalid": "Bu telefon nömrəsi düzgün görünmür.",
   "auth.handleTaken": "Bu istifadəçi adı tutulub.",
   "auth.phoneTaken": "Bu nömrə ilə artıq hesab var.",
+  "auth.phoneUnproved": "Telefon nömrənizi əlavə edin və göndərdiyimiz kodu daxil edin.",
   "auth.createFailed": "Bu hesab yaradıla bilmədi.",
   "auth.tooManyAttempts_one": "Çox cəhd oldu. {count} dəqiqə gözləyin və yenidən cəhd edin.",
   "auth.tooManyAttempts_other": "Çox cəhd oldu. {count} dəqiqə gözləyin və yenidən cəhd edin.",

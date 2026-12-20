@@ -76,6 +76,7 @@ export const fa: Translation<typeof en> = {
   "auth.phoneInvalid": "این شماره تلفن درست به نظر نمی‌رسد.",
   "auth.handleTaken": "این نام کاربری قبلاً گرفته شده است.",
   "auth.phoneTaken": "برای این شماره قبلاً حساب ساخته شده است.",
+  "auth.phoneUnproved": "شمارهٔ تلفنت را وارد کن و کدی را که می‌فرستیم بنویس.",
   "auth.createFailed": "آن حساب ساخته نشد.",
   "auth.tooManyAttempts_one": "تلاش‌های زیادی انجام شد. {count} دقیقه صبر کنید و دوباره امتحان کنید.",
   "auth.tooManyAttempts_other": "تلاش‌های زیادی انجام شد. {count} دقیقه صبر کنید و دوباره امتحان کنید.",

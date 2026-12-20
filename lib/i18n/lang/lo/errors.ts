@@ -76,6 +76,7 @@ export const lo: Translation<typeof en> = {
   "auth.phoneInvalid": "ເບີໂທລະສັບນັ້ນເບິ່ງຄືບໍ່ຖືກຕ້ອງ.",
   "auth.handleTaken": "ຊື່ຜູ້ໃຊ້ນັ້ນຖືກໃຊ້ແລ້ວ.",
   "auth.phoneTaken": "ເບີນັ້ນມີບັນຊີແລ້ວ.",
+  "auth.phoneUnproved": "ເພີ່ມເບີໂທລະສັບ ແລ້ວໃສ່ລະຫັດທີ່ພວກເຮົາສົ່ງໃຫ້.",
   "auth.createFailed": "ບໍ່ສາມາດສ້າງບັນຊີນັ້ນໄດ້.",
   "auth.tooManyAttempts_one": "ພະຍາຍາມຫຼາຍເກີນໄປ. ລໍຖ້າ {count} ນາທີ ແລ້ວລອງໃໝ່.",
   "auth.tooManyAttempts_other": "ພະຍາຍາມຫຼາຍເກີນໄປ. ລໍຖ້າ {count} ນາທີ ແລ້ວລອງໃໝ່.",

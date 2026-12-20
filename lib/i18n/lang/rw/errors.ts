@@ -76,6 +76,7 @@ export const rw: Translation<typeof en> = {
   "auth.phoneInvalid": "Iyo nimero ya telefoni ntisa n’iyemewe.",
   "auth.handleTaken": "Iryo zina ry’ukoresha risanzwe rikoreshwa.",
   "auth.phoneTaken": "Iyo nimero isanzwe ifite konti.",
+  "auth.phoneUnproved": "Shyiraho nimero ya telefone hanyuma wandike kode tukoherereza.",
   "auth.createFailed": "Ntibishobotse gufungura iyo konti.",
   "auth.tooManyAttempts_one": "Wagerageje inshuro nyinshi. Tegereza umunota {count} hanyuma ongere ugerageze.",
   "auth.tooManyAttempts_other": "Wagerageje inshuro nyinshi. Tegereza iminota {count} hanyuma ongere ugerageze.",

@@ -245,8 +245,14 @@ try {
   log(left && (await row(A, BEN.name).count()) === 0, "a locked chat leaves the chat list, and a Locked chats row appears");
   await shot(A, "4-locked-row.png");
 
-  await A.getByLabel("Search chats").fill("Ben");
-  await check("searching the chat list doesn't find it", A.getByText("No chats match “Ben”.").waitFor({ timeout: T }));
+  // Searched by its whole name: no chat, and Ben isn't offered as someone new on Parley either (the search finds people
+  // too, but never the other side of a locked chat).
+  await A.getByLabel("Search chats").fill(BEN.name);
+  // Other accounts with the same name (from earlier runs) may be offered under On Parley; no chat is listed for it.
+  await A.locator("[data-search-people]").or(A.getByText(`No chats match “${BEN.name}”.`)).first().waitFor({ timeout: T });
+  await A.waitForTimeout(400);
+  log((await A.locator('aside[aria-label="Chats"] a[data-select-id]').filter({ hasText: BEN.name }).count()) === 0, "searching the chat list doesn't find it");
+  log((await A.locator("[data-search-people]").getByText(`@${BEN.handle}`).count()) === 0, "nor offers the locked chat's person under On Parley");
   await A.getByLabel("Search chats").press("Escape");
   await A.keyboard.press("Control+k");
   await A.getByLabel("Search chats and messages").fill("Ping");

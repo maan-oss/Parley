@@ -48,6 +48,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -386,6 +387,19 @@ private fun SignUp(onBack: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     var recovery by remember { mutableStateOf<String?>(null) }
     val bot = rememberBotCheck()
+    // Proving the number by text message (PhoneProof), when the server asks for it: a fifth screen, the number, then its code.
+    var proving by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { proving = app.parley.android.data.PhoneProof.required() }
+    val last = if (proving) 4 else 3
+    var phone by rememberSaveable { mutableStateOf("") }
+    var sent by remember { mutableStateOf<app.parley.android.data.PhoneProof.Sent.Code?>(null) }
+    var sentTo by remember { mutableStateOf("") }
+    var sentAt by remember { mutableLongStateOf(0L) }
+    var smsCode by remember { mutableStateOf("") }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(sent) { while (sent != null) { now = System.currentTimeMillis(); delay(1000) } }
+    val resendIn = if (sent == null) 0 else maxOf(0, 30 - ((now - sentAt) / 1000).toInt())
+    val region = Locale.getDefault().country.ifEmpty { null }
     LaunchedEffect(handle) {
         taken = false
         if (handle.length >= 3) {
@@ -398,23 +412,51 @@ private fun SignUp(onBack: () -> Unit) {
         RecoveryCode(r) { repo.finishSignUp() }
         return
     }
-    val back = { error = null; if (at == 0) onBack() else at-- }
+    val back = { error = null; if (sent != null) { sent = null; smsCode = "" } else if (at == 0) onBack() else at-- }
     androidx.activity.compose.BackHandler { back() }
     val ok = when (at) {
         0 -> name.isNotBlank()
         1 -> handle.length >= 3 && !taken
         2 -> password.length >= 8
-        else -> birth.length == 10 && bot.ready
+        3 -> birth.length == 10 && (proving || bot.ready)
+        else -> if (sent == null) app.parley.android.data.PhoneProof.e164(phone, region) != null else smsCode.length == 6 && bot.ready
+    }
+    // The account is made with the number's proof (Firebase's token, in the engine's phone field), or none.
+    suspend fun create(proof: String) {
+        val res = repo.signUp(name.trim(), handle, password, birth, region, Locale.getDefault().language, bot.token, holdUntilSaved = true, phone = proof)
+        res.onSuccess { recovery = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
+        bot.reset()
+    }
+    val sendCode: () -> Unit = {
+        val to = app.parley.android.data.PhoneProof.e164(phone, region)
+        val activity = app.parley.android.MainActivity.current
+        if (to != null && activity != null && !busy) {
+            busy = true
+            error = null
+            scope.launch {
+                when (val r = app.parley.android.data.PhoneProof.send(activity, to, sent?.resend?.takeIf { sentTo == to })) {
+                    is app.parley.android.data.PhoneProof.Sent.Code -> { sent = r; sentTo = to; sentAt = System.currentTimeMillis(); smsCode = "" }
+                    is app.parley.android.data.PhoneProof.Sent.Done -> create(r.token)
+                    is app.parley.android.data.PhoneProof.Sent.Failed -> error = t(if (r.wrongNumber) "errors.auth.phoneInvalid" else "auth.code.sendFailed")
+                    is app.parley.android.data.PhoneProof.Sent.Auto -> error = t("auth.code.sendFailed")
+                }
+                busy = false
+            }
+        }
     }
     val next = {
         if (ok && !busy) {
-            if (at < 3) { error = null; at++ } else {
+            if (at < last) { error = null; at++ }
+            else if (proving && sent == null) sendCode()
+            else {
                 busy = true
                 error = null
                 scope.launch {
-                    val res = repo.signUp(name.trim(), handle, password, birth, Locale.getDefault().country.ifEmpty { null }, Locale.getDefault().language, bot.token, holdUntilSaved = true)
-                    res.onSuccess { recovery = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
-                    bot.reset()
+                    val s = sent
+                    if (proving && s != null) {
+                        val token = app.parley.android.data.PhoneProof.confirm(s.verificationId, smsCode)
+                        if (token == null) error = t("auth.code.wrong") else create(token)
+                    } else create("")
                     busy = false
                 }
             }
@@ -425,11 +467,11 @@ private fun SignUp(onBack: () -> Unit) {
             Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press { back() }, contentAlignment = Alignment.Center) {
                 app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
             }
-            Box(Modifier.align(Alignment.Center)) { StepDots(at, 4) }
+            Box(Modifier.align(Alignment.Center)) { StepDots(at, last + 1) }
         }
         Spacer(Modifier.height(34.dp))
         Txt(
-            when (at) { 0 -> t("auth.step.name"); 1 -> t("auth.step.username"); 2 -> t("auth.step.password"); else -> t("auth.step.birthDate") },
+            when (at) { 0 -> t("auth.step.name"); 1 -> t("auth.step.username"); 2 -> t("auth.step.password"); 3 -> t("auth.step.birthDate"); else -> if (sent == null) t("auth.step.phoneProof") else t("auth.step.code") },
             P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp),
         )
         Spacer(Modifier.height(20.dp))
@@ -443,10 +485,25 @@ private fun SignUp(onBack: () -> Unit) {
                 FloatField(password, { password = it }, t("auth.field.password"), height = 64.dp, big = true, password = true, onDone = next)
                 Txt(t("auth.field.passwordRule", "min" to 8), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
             }
-            else -> {
+            3 -> {
                 FloatField(birth, { v -> birth = formatDate(v) }, t("auth.field.birthDate") + " (YYYY-MM-DD)", height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
                 Txt(t("auth.field.birthDateHint"), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                BotCheckView(bot)
+                if (!proving) BotCheckView(bot)
+            }
+            else -> {
+                if (sent == null) {
+                    FloatField(phone, { phone = it.filter { ch -> ch.isDigit() || ch in "+ -()" }.take(24) }, t("auth.field.phoneIndia"), height = 64.dp, big = true, keyboard = KeyboardType.Phone, ime = ImeAction.Done, onDone = next)
+                    Txt(t("auth.field.phoneProofHint"), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                } else {
+                    FloatField(smsCode, { smsCode = it.filter(Char::isDigit).take(6) }, t("auth.field.smsCode"), height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
+                    Txt(t("auth.code.sentTo", "number" to sentTo), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                    Txt(
+                        if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"),
+                        P.type.subhead, weight = FontWeight.Medium, color = if (resendIn > 0 || busy) c.mutedForeground else c.foreground,
+                        modifier = Modifier.padding(top = 10.dp).clip(CircleShape).press(enabled = resendIn == 0 && !busy) { sendCode() }.padding(horizontal = 4.dp, vertical = 6.dp),
+                    )
+                    BotCheckView(bot)
+                }
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -458,7 +515,7 @@ private fun SignUp(onBack: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-            else Txt(if (at < 3) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
+            else Txt(if (at < last || (proving && sent == null)) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
         }
     }
 }
@@ -591,7 +648,7 @@ private fun BotCheckView(check: BotCheck) {
                         fun token(t: String) {
                             post { check.token = t }
                         }
-                    }, t("settings.plus.iconDefault"))
+                    }, "Parley")
                 }
             },
             update = { web ->
