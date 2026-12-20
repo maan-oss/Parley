@@ -402,25 +402,8 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "night-harbour", label: "Night harbour", css: artwork("night-harbour"), accent: tint(80) },
   { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
 ];
-// Simple patterns: a fine repeat in one or two inks, for a chat that should stay quiet.
-const BASIC_WALLPAPERS: Wallpaper[] = [
-  { id: "dots", label: "Dots", css: artwork("dots") },
-  { id: "grid", label: "Grid", css: artwork("grid") },
-  { id: "waves", label: "Waves", css: artwork("waves") },
-  { id: "rings", label: "Rings", css: artwork("rings") },
-];
-const SHAPE_WALLPAPERS: Wallpaper[] = [
-  { id: "bands", label: "Bands", css: artwork("bands"), accent: tint(60) },
-  { id: "arches", label: "Arches", css: artwork("arches"), accent: tint(25) },
-  { id: "blocks", label: "Blocks", css: artwork("blocks") },
-  { id: "circles", label: "Circles", css: artwork("circles"), accent: tint(30) },
-  { id: "triangles", label: "Triangles", css: artwork("triangles"), accent: tint(200) },
-  { id: "diamonds", label: "Diamonds", css: artwork("diamonds"), accent: tint(55) },
-];
 export const WALLPAPERS: Wallpaper[] = [
   ...ARTWORK_WALLPAPERS,
-  ...BASIC_WALLPAPERS,
-  ...SHAPE_WALLPAPERS,
   ...WALLPAPER_COLOR_IDS.map((id) => ({ id, label: id, css: solid(id), accent: tint(COLOUR_HUE[id]) })),
 ];
 
@@ -562,6 +545,18 @@ function customWallpaper(id: string, hue: number, light: number): Wallpaper {
 // The washes chats could be given before (Paper, Dusk, Ocean, Ember, Moss): no longer offered, still drawn, so a chat
 // set to one looks as it did.
 const LEGACY_WALLPAPERS: Wallpaper[] = [
+  // The plain patterns (Dots, Grid, Waves, Rings) and the shapes (Bands, Arches, Blocks, Circles, Triangles, Diamonds): no
+  // longer offered, still drawn for a chat set to one.
+  { id: "dots", label: "Dots", css: artwork("dots") },
+  { id: "grid", label: "Grid", css: artwork("grid") },
+  { id: "waves", label: "Waves", css: artwork("waves") },
+  { id: "rings", label: "Rings", css: artwork("rings") },
+  { id: "bands", label: "Bands", css: artwork("bands"), accent: tint(60) },
+  { id: "arches", label: "Arches", css: artwork("arches"), accent: tint(25) },
+  { id: "blocks", label: "Blocks", css: artwork("blocks") },
+  { id: "circles", label: "Circles", css: artwork("circles"), accent: tint(30) },
+  { id: "triangles", label: "Triangles", css: artwork("triangles"), accent: tint(200) },
+  { id: "diamonds", label: "Diamonds", css: artwork("diamonds"), accent: tint(55) },
   // The artwork offered before the pictures above: still drawn for a chat set to one of them. The line drawings (Leaves,
   // Fern, Olive) and the layered scenes (Dusk, Tide). "sunset" is the paper-cut hills (the name "dusk" is a gradient from
   // before, kept for chats that still use it).

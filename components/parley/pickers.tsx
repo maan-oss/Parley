@@ -1186,19 +1186,15 @@ export function WallpaperSheet({
   // One line: the default, a set of colours, then the rainbow, which opens a square for any colour at all.
   const bubbles = (
     <>
-    {/* The chat as it will look: its background, a bubble from them and one of yours in the colour picked, drawn without
-        words (so it reads the same in every language). The colours sit under it. */}
+    {/* The chat as it will look: its background, a bubble from them and one of yours in the colour picked, each with a
+        short line of its own in the person's language. The colours sit under it. */}
     <div aria-hidden className="relative mb-3 flex h-[132px] flex-col justify-center gap-2 overflow-hidden rounded-[22px] px-4 shadow-[inset_0_0_0_1px_var(--glass-line)]" style={{ background: look(active) }}>
-      <span className="flex w-[58%] flex-col gap-1.5 self-start rounded-[18px] rounded-ss-[6px] bg-(--bubble-in) px-3.5 py-2.5 shadow-[0_1px_1px_rgb(31_29_26/0.07)]">
-        <span className="h-2 w-[85%] rounded-full bg-foreground/25" />
-        <span className="h-2 w-[55%] rounded-full bg-foreground/25" />
-      </span>
+      <span className="max-w-[78%] self-start rounded-[18px] rounded-ss-[6px] bg-(--bubble-in) px-3.5 py-2 text-[14px] leading-snug text-foreground shadow-[0_1px_1px_rgb(31_29_26/0.07)]">{t("settings.appearance.previewIn").replace(/\p{So}/gu, "").trim()}</span>
       <span
         style={bubbleColourStyle(`${DEFAULT_BUBBLE}@${previewHex}`)}
-        className={cn("flex w-[50%] flex-col items-end gap-1.5 self-end rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2.5", !mixLive && "transition-[background-color] duration-300")}
+        className={cn("max-w-[78%] self-end rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2 text-[14px] leading-snug text-(--bubble-out-text)", !mixLive && "transition-[background-color] duration-300")}
       >
-        <span className="h-2 w-[80%] rounded-full bg-(--bubble-out-text) opacity-60" />
-        <span className="h-2 w-[45%] rounded-full bg-(--bubble-out-text) opacity-60" />
+        {t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim()}
       </span>
     </div>
     <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-x-2.5 gap-y-3 px-1 pt-2">

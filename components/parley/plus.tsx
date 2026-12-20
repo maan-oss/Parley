@@ -650,11 +650,11 @@ function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolea
                 <span
                   aria-hidden
                   data-chat-bubble={id}
-                  className="relative flex h-[60px] flex-col justify-center gap-[5px] overflow-hidden rounded-[14px] px-2.5"
+                  className="relative flex h-[60px] flex-col justify-center gap-[5px] overflow-hidden rounded-[14px] px-1.5"
                   style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}
                 >
-                  <span data-bubble-face className="h-[17px] w-[54%] self-start rounded-[calc(var(--bubble-radius)*0.55)] rounded-es-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
-                  <span data-bubble-face data-mine className="h-[20px] w-[68%] self-end rounded-[calc(var(--bubble-radius)*0.55)] rounded-ee-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
+                  <span data-bubble-face className="max-w-full self-start truncate rounded-[calc(var(--bubble-radius)*0.55)] rounded-es-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-in) px-[6px] py-[2px] text-[9px] leading-[1.3] text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]">{t("settings.plus.previewIn")}</span>
+                  <span data-bubble-face data-mine className="max-w-full self-end truncate rounded-[calc(var(--bubble-radius)*0.55)] rounded-ee-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-out) px-[6px] py-[2px] text-[9px] leading-[1.3] text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]">{t("settings.plus.previewOut")}</span>
                 </span>
                 <span className={cn("relative text-center text-[13.5px] transition-colors duration-200", on ? "font-semibold text-foreground" : "font-medium text-foreground/70")}>{bubbleName(id, t)}</span>
               </button>
@@ -705,9 +705,9 @@ function HeaderSheet({ open, onClose, style: saved }: { open: boolean; onClose: 
                   style={{ background: findWallpaper("plus-lagoon")?.css }}
                 >
                   {id === "classic" ? <MiniClassic icon={icon} online={t("common.presence.online")} /> : <MiniPortrait icon={icon} online={t("common.presence.online")} play={open && on} />}
-                  <span className="absolute inset-x-2.5 bottom-3 flex flex-col gap-1.5">
-                    <span className="h-6 w-[62%] self-start rounded-[12px] rounded-es-[4px] bg-white/90 shadow-[0_1px_1px_rgb(0_0_0/0.06)]" />
-                    <span className="h-6 w-[52%] self-end rounded-[12px] rounded-ee-[4px] bg-(--bubble-out)" />
+                  <span className="absolute inset-x-2.5 bottom-3 flex flex-col gap-1.5 text-[10.5px] leading-[1.25]">
+                    <span className="max-w-[86%] self-start truncate rounded-[12px] rounded-es-[4px] bg-(--bubble-in) px-2 py-[5px] text-foreground shadow-[0_1px_1px_rgb(0_0_0/0.06)]">{t("settings.plus.previewIn")}</span>
+                    <span className="max-w-[86%] self-end truncate rounded-[12px] rounded-ee-[4px] bg-(--bubble-out) px-2 py-[5px] text-(--bubble-out-text)">{t("settings.plus.previewOut")}</span>
                   </span>
                 </span>
                 <span className={cn("text-center text-[14px] transition-colors duration-200", on ? "font-semibold text-foreground" : "font-medium text-muted-foreground")}>{t(STYLE_NAME[id])}</span>

@@ -195,10 +195,16 @@ object Wallpapers {
 
     private val memory = android.util.LruCache<String, Bitmap>(6)
 
+    /** The set of pictures in public/wallpapers; raised when they are redrawn (2: December 2026, painted again). */
+    private const val PICTURE_SET = 2
+
     private suspend fun fileBitmap(file: String, maxSide: Int): Bitmap? = withContext(Dispatchers.IO) {
         memory.get("f:$file@$maxSide")?.let { return@withContext it }
         val ctx = ParleyApp.instance
-        val disk = File(File(ctx.filesDir, "wallpapers").apply { mkdirs() }, "$file.webp")
+        // Kept by name and set: when the pictures are redrawn (PICTURE_SET), a phone fetches the new ones once and drops the old.
+        val dir = File(ctx.filesDir, "wallpapers").apply { mkdirs() }
+        val disk = File(dir, "$file.$PICTURE_SET.webp")
+        if (!disk.exists()) dir.listFiles { f -> f.name.startsWith("$file.") && f.name != disk.name }?.forEach { it.delete() }
         if (!disk.exists()) {
             val bytes = try { ParleyApp.instance.repo.engine.wallpaperFile(file) } catch (e: Exception) { return@withContext null }
             disk.writeBytes(bytes)

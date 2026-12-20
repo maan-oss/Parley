@@ -123,7 +123,9 @@ export function minorDigits(currency: string): number {
 export function formatPrice(amount: number, currency: string, locale: string): string {
   const major = amount / 10 ** minorDigits(currency);
   try {
-    return new Intl.NumberFormat(locale, { style: "currency", currency: currency.toUpperCase() }).format(major);
+    // A whole amount shows without its cents (₹99, not ₹99.00); one with cents keeps them all (₹99.50).
+    const digits = Number.isInteger(major) ? 0 : minorDigits(currency);
+    return new Intl.NumberFormat(locale, { style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: digits, maximumFractionDigits: minorDigits(currency) }).format(major);
   } catch {
     return `${major} ${currency.toUpperCase()}`;
   }

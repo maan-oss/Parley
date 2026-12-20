@@ -75,7 +75,7 @@ try {
   const tryFree = page.getByRole("button", { name: "Try Parley Plus free for 1 month", exact: true }).first();
   log(await tryFree.waitFor({ timeout: T }).then(() => true, () => false), "a new account is offered the first month free");
   // The price comes from the server after the panel opens, so wait for it rather than look once.
-  const monthlyPrice = await page.getByText(/then ₹99\.00 a month/).first().waitFor({ timeout: T }).then(() => true, () => false);
+  const monthlyPrice = await page.getByText(/then ₹99 a month/).first().waitFor({ timeout: T }).then(() => true, () => false);
   log(monthlyPrice, "the monthly price after the free month is shown in rupees (9900 minor units)");
   log((await page.getByText(/Save \d+%/).count()) === 0, "no plan is advertised with a saving");
   log(await page.getByRole("button", { name: /Or pay ₹499(\.00)? once/ }).isVisible(), "the one-time payment is offered beside it");

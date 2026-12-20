@@ -73,6 +73,8 @@ for (const old of ["paper", "dusk", "ocean", "ember", "moss"]) {
   if (!findWallpaper(old)?.css.includes("radial-gradient")) check(false, `the old theme ${old} still draws`);
 }
 check(["paper", "dusk", "ocean", "ember", "moss"].every((id) => !ids.includes(id) && findWallpaper(id)), "the old washes are no longer offered, but a chat set to one still draws it");
+const patterns = ["dots", "grid", "waves", "rings", "bands", "arches", "blocks", "circles", "triangles", "diamonds"];
+check(patterns.every((id) => !ids.includes(id) && findWallpaper(id)?.css.includes(`/wallpapers/${id}.webp`)), "the plain patterns and shapes are no longer offered, but a chat set to one still draws it");
 const photo = findWallpaper(photoWallpaperId("abcdefgh1234"));
 check(!!photo && photo.css.includes('url("/media/abcdefgh1234")') && photo.css.includes("var(--wp-photo-dim)"), "a photo theme draws the photo, dimmed in the dark theme");
 
