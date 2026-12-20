@@ -194,7 +194,7 @@ private fun CallScreen(v: Calls.View) {
                     )
                     Foot.Ended -> DoneKey(t("common.done")) { Calls.dismiss() }
                     Foot.Live -> Island {
-                        IslandKey(Lucide.volume2, if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker) { Calls.toggleSpeaker() }
+                        IslandKey(speakerIcon(v.speaker), if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker) { Calls.toggleSpeaker() }
                         IslandKey(Glyphs.video, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn) {
                             if (v.cameraOn) Calls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) Calls.toggleCamera() }
                         }

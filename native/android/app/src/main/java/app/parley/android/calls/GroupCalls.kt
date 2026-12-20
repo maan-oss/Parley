@@ -106,7 +106,7 @@ object GroupCalls {
     fun start(chatId: String, video: Boolean) {
         if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
         val chat = ParleyApp.instance.repo.chat(chatId)
-        _view.value = View("", chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, video, Phase.Joining, cameraOn = video, since = System.currentTimeMillis())
+        _view.value = View("", chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, video, Phase.Joining, cameraOn = video, speaker = video, since = System.currentTimeMillis())
         scope.launch {
             open(video)
             val res = try { JSONObject(engine.startGroupCall(chatId, if (video) "video" else "voice", emptyList(), tab)) } catch (e: Exception) { null }
@@ -124,7 +124,7 @@ object GroupCalls {
         val live = _live.value[chatId] ?: return
         if (_view.value.let { it != null && it.phase != Phase.Ended && it.phase != Phase.Incoming }) return
         val chat = ParleyApp.instance.repo.chat(chatId)
-        _view.value = View(live.callId, chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, live.video, Phase.Joining, cameraOn = live.video)
+        _view.value = View(live.callId, chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, live.video, Phase.Joining, cameraOn = live.video, speaker = live.video)
         joinNow(live.callId, live.video)
     }
 
@@ -167,6 +167,8 @@ object GroupCalls {
 
     fun toggleCamera() {
         val on = !(_view.value?.cameraOn ?: false)
+        // Video leaves the ear for the loudspeaker, as in a one-to-one call.
+        if (on && _view.value?.speaker == false && CallAudio.out.value == CallAudio.Out.Earpiece) toggleSpeaker()
         update { it.copy(cameraOn = on) }
         scope.launch {
             if (on) startCamera() else stopCamera()
@@ -181,7 +183,7 @@ object GroupCalls {
     fun toggleSpeaker() {
         val on = !(_view.value?.speaker ?: true)
         update { it.copy(speaker = on) }
-        (context.getSystemService(Context.AUDIO_SERVICE) as AudioManager).isSpeakerphoneOn = on
+        CallAudio.speaker(on)
     }
 
     /** For screen tests: shows a call as it would be, without WebRTC. */
@@ -212,7 +214,7 @@ object GroupCalls {
             "invite" -> {
                 if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
                 val from = e.optJSONObject("from")
-                _view.value = View(callId, e.optString("chatId"), e.optString("chatName").ifBlank { app.parley.android.data.t("calls.log.groupCall") }, e.optInt("chatHue"), e.optString("media") == "video", Phase.Incoming, from = from?.optString("name").orEmpty())
+                _view.value = View(callId, e.optString("chatId"), e.optString("chatName").ifBlank { app.parley.android.data.t("calls.log.groupCall") }, e.optInt("chatHue"), e.optString("media") == "video", Phase.Incoming, speaker = e.optString("media") == "video", from = from?.optString("name").orEmpty())
                 ring()
                 ringJob = scope.launch {
                     delay(45_000)
@@ -422,9 +424,8 @@ object GroupCalls {
             val source = f.createAudioSource(MediaConstraints())
             audioTrack = f.createAudioTrack("parley-group-mic", source).also { it.setEnabled(!(_view.value?.muted ?: false)) }
         }
-        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        am.mode = AudioManager.MODE_IN_COMMUNICATION
-        am.isSpeakerphoneOn = _view.value?.speaker ?: true
+        // A voice call at the ear, a video call on the loudspeaker; a headset whenever one is connected (CallAudio).
+        CallAudio.start(_view.value?.speaker ?: video)
         if (video) startCamera()
     }
 
@@ -529,9 +530,7 @@ object GroupCalls {
         videoTrack = null
         _localVideo.value = null
         audioTrack = null
-        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        am.isSpeakerphoneOn = false
-        am.mode = AudioManager.MODE_NORMAL
+        CallAudio.stop()
         CallService.stop(context)
         val was = _view.value ?: return
         _view.value = was.copy(phase = Phase.Ended, note = note)

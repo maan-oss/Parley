@@ -66,6 +66,7 @@ import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
+import androidx.compose.runtime.collectAsState
 import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
@@ -409,3 +410,15 @@ internal fun CallFoot(foot: Foot, modifier: Modifier = Modifier, content: @Compo
 
 /** How much room the call bar takes at the top of the app, under the status bar. */
 internal val CallBarRoom = 70.dp
+
+/** The Speaker key's picture: the loudspeaker, or where the sound goes while it's off (a Bluetooth or wired headset). */
+@Composable
+internal fun speakerIcon(speaker: Boolean): LineIcon {
+    val out by CallAudio.out.collectAsState()
+    return when {
+        speaker -> Lucide.volume2
+        out == CallAudio.Out.Bluetooth -> Lucide.bluetooth
+        out == CallAudio.Out.Headset -> Lucide.headphones
+        else -> Lucide.volume2
+    }
+}

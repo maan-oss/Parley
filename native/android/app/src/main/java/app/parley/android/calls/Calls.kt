@@ -208,13 +208,16 @@ object Calls {
 
     fun toggleSpeaker() {
         val on = !(_view.value?.speaker ?: false)
-        (context.getSystemService(Context.AUDIO_SERVICE) as AudioManager).isSpeakerphoneOn = on
+        CallAudio.speaker(on)
         update { it.copy(speaker = on) }
     }
 
     fun toggleCamera() {
         val v = _view.value ?: return
         val on = !v.cameraOn
+        // A voice call that turns into a video call leaves the ear for the loudspeaker, as on WhatsApp (not when a headset
+        // has it).
+        if (on && !v.speaker && CallAudio.out.value == CallAudio.Out.Earpiece) toggleSpeaker()
         scope.launch {
             if (on) startCamera() else stopCamera()
             update { it.copy(cameraOn = on) }
@@ -326,7 +329,8 @@ object Calls {
 
     internal fun factory(): PeerConnectionFactory {
         factory?.let { return it }
-        PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(context).createInitializationOptions())
+        // RED: each voice packet also carries the one before it, so one lost on a mobile network isn't heard (CallTuning).
+        PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(context).setFieldTrials("WebRTC-Audio-Red-For-Opus/Enabled/").createInitializationOptions())
         val adm = JavaAudioDeviceModule.builder(context).setUseHardwareAcousticEchoCanceler(true).setUseHardwareNoiseSuppressor(true).createAudioDeviceModule()
         val f = PeerConnectionFactory.builder()
             .setAudioDeviceModule(adm)
@@ -532,15 +536,9 @@ object Calls {
 
     // ----- Sound -----
 
+    // A voice call at the ear, a video call on the loudspeaker; a headset whenever one is connected (CallAudio).
     private fun audio(on: Boolean) {
-        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-        if (on) {
-            am.mode = AudioManager.MODE_IN_COMMUNICATION
-            am.isSpeakerphoneOn = _view.value?.speaker ?: false
-        } else {
-            am.isSpeakerphoneOn = false
-            am.mode = AudioManager.MODE_NORMAL
-        }
+        if (on) CallAudio.start(_view.value?.speaker ?: false) else CallAudio.stop()
     }
 
     private fun ring(on: Boolean) {
@@ -580,7 +578,15 @@ object Calls {
 
     // ----- WebRTC's callbacks as suspending calls -----
 
-    internal suspend fun PeerConnection.create(offer: Boolean, iceRestart: Boolean): SessionDescription? = suspendCancellableCoroutine { cont ->
+    /** An offer or answer with the call's codecs in order and their settings tuned (CallTuning), as the website makes them. */
+    internal suspend fun PeerConnection.create(offer: Boolean, iceRestart: Boolean): SessionDescription? {
+        CallTuning.preferCodecs(factory(), this)
+        CallTuning.voiceFirst(this)
+        val d = createRaw(offer, iceRestart) ?: return null
+        return SessionDescription(d.type, CallTuning.tuned(d.description))
+    }
+
+    private suspend fun PeerConnection.createRaw(offer: Boolean, iceRestart: Boolean): SessionDescription? = suspendCancellableCoroutine { cont ->
         val constraints = MediaConstraints().apply { if (iceRestart) mandatory.add(MediaConstraints.KeyValuePair("IceRestart", "true")) }
         val obs = object : SdpObserver {
             override fun onCreateSuccess(d: SessionDescription) { if (cont.isActive) cont.resume(d) }

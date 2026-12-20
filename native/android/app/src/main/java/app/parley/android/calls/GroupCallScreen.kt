@@ -135,7 +135,7 @@ private fun Live(v: GroupCalls.View) {
         Grid(tiles, Modifier.weight(1f).fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 4.dp))
         CallFoot(Foot.Live) {
             Island {
-                IslandKey(Lucide.volume2, if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker, enabled = !ended) { GroupCalls.toggleSpeaker() }
+                IslandKey(speakerIcon(v.speaker), if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker, enabled = !ended) { GroupCalls.toggleSpeaker() }
                 IslandKey(Glyphs.video, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn, enabled = !ended) {
                     if (v.cameraOn) GroupCalls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) GroupCalls.toggleCamera() }
                 }
