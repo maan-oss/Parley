@@ -13,7 +13,7 @@ export const ha: Translation<typeof en> = {
   "mode.signUp": "Ƙirƙiri asusu",
   "field.name": "Sunanku",
   "field.username": "Sunan mai amfani",
-  "field.usernameHint": "Haruffa 3–24, lambobi, dige ko underscore",
+  "field.usernameHint": "Haruffa da lambobi 3 zuwa 24",
   "field.phone": "Lambar waya (ba dole ba ne)",
   "field.recoveryCode": "Lambar dawo da asusu",
   "field.password": "Kalmar sirri",
@@ -75,4 +75,8 @@ export const ha: Translation<typeof en> = {
   "invitedShort": "An gayyace ka.",
   "native.linkFromApp": "Wannan asusun yana shiga daga wayarsa.",
   "native.copyCode": "Kwafi lambar",
+  "username.suggest": "Gwada ɗaya daga cikin waɗannan",
+  "oauth.google": "Ci gaba da Google",
+  "oauth.apple": "Ci gaba da Apple",
+  "oauth.or": "ko",
 };

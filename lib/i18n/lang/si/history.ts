@@ -20,4 +20,10 @@ export const si: Translation<typeof en> = {
   "offerYes": "මෙහි ගෙන එන්න",
   "native.onOther_one": "පෙර පණිවිඩ {count} ඔබේ අනෙක් උපාංගවල ඇත. ඒවායින් එකක Parley විවෘත කර මෙහි කියවීමට බෙදාගන්න තට්ටු කරන්න.",
   "native.onOther_other": "පෙර පණිවිඩ {count} ඔබේ අනෙක් උපාංගවල ඇත. ඒවායින් එකක Parley විවෘත කර මෙහි කියවීමට බෙදාගන්න තට්ටු කරන්න.",
+  "range.title": "කොපමණ පසුපසටද?",
+  "range.month": "පසුගිය මාසය",
+  "range.half": "පසුගිය මාස 6",
+  "range.year": "පසුගිය වසර",
+  "range.all": "සියල්ල",
+  "range.background": "ඒවා පැමිණෙන අතරතුර කතාබහ කරන්න. සියල්ල පසුබිමේ සිදු වේ.",
 };

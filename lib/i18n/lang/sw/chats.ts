@@ -457,4 +457,11 @@ export const sw: Translation<typeof en> = {
   "pins.limitBody": "Badala yake ongeza gumzo hili kwenye folda. Folda huonekana kama vichujio juu ya gumzo zako.",
   "pins.addToFolder": "Ongeza kwenye folda badala yake",
   "pins.morePlus": "Bandika hadi {count} ukiwa na Parley Plus",
+  "signIn.title": "Kuingia kupya kwenye {device}",
+  "signIn.body": "{time}. Kama si wewe, kitoe.",
+  "signIn.review": "Kagua vifaa",
+  "newContact.title": "Mwasiliani mpya",
+  "newContact.find": "Andika jina lake la mtumiaji kwenye Parley ili umpate.",
+  "newContact.none": "Hakuna mtu kwenye Parley mwenye jina hilo la mtumiaji.",
+  "newContact.looking": "Inatafuta…",
 };

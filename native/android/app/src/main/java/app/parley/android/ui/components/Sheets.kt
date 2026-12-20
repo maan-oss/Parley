@@ -402,10 +402,13 @@ object Sheets {
                     androidx.compose.runtime.CompositionLocalProvider(LocalSheet provides entry.spec) {
                         entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
                     }
-                    if (entry.spec.footer != null) Spacer(Modifier.height(with(density) { footH.toDp() }))
+                    if (entry.spec.footer != null && !keysUp) Spacer(Modifier.height(with(density) { footH.toDp() }))
                 }
+                // The bar at the foot (Save, Create) stays at the foot: while the keys are up it waits under them, as a phone's own
+                // forms do, rather than riding up on them over the fields being typed in. The keys put away, it's back.
+                val footShown by androidx.compose.animation.core.animateFloatAsState(if (keysUp) 0f else 1f, tween(if (keysUp) 90 else 220), label = "footShown")
                 entry.spec.footer?.let { foot ->
-                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = seen.value }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 16.dp)) {
+                    if (footShown > 0.01f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = seen.value * footShown; translationY = (1f - footShown) * 24.dp.toPx() }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 16.dp)) {
                         foot { if (!entry.leaving) entry.leaving = true }
                     }
                 }

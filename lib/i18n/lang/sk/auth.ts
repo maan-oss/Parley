@@ -13,7 +13,7 @@ export const sk: Translation<typeof en> = {
   "mode.signUp": "Vytvoriť účet",
   "field.name": "Vaše meno",
   "field.username": "Používateľské meno",
-  "field.usernameHint": "3 až 24 písmen, číslic, bodiek alebo podčiarkovníkov",
+  "field.usernameHint": "3 až 24 písmen a číslic",
   "field.phone": "Telefónne číslo (nepovinné)",
   "field.recoveryCode": "Obnovovací kód",
   "field.password": "Heslo",
@@ -75,4 +75,8 @@ export const sk: Translation<typeof en> = {
   "invitedShort": "Ste pozvaní.",
   "native.linkFromApp": "Tento účet sa prihlasuje zo svojho vlastného telefónu.",
   "native.copyCode": "Kopírovať kód",
+  "username.suggest": "Skúste niektoré z týchto",
+  "oauth.google": "Pokračovať cez Google",
+  "oauth.apple": "Pokračovať cez Apple",
+  "oauth.or": "alebo",
 };

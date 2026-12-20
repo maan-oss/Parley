@@ -333,7 +333,7 @@ export const fa: Translation<typeof en> = {
   "username.title": "نام کاربری",
   "username.changed": "نام کاربری شما اکنون {handle} است",
   "username.wait": "اخیراً نام کاربری خود را تغییر داده‌اید. می‌توانید آن را در {date} دوباره تغییر دهید.",
-  "username.invalid": "از ۳ تا ۲۴ حرف کوچک لاتین، عدد، نقطه یا خط زیر استفاده کنید.",
+  "username.invalid": "از ۳ تا ۲۴ حرف و عدد استفاده کن.",
   "username.change": "تغییر نام کاربری",
   "phone.title": "شماره تلفن",
   "phone.placeholder": "اختیاری، مثلاً +61 400 000 000",

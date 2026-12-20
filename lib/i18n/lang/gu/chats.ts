@@ -457,4 +457,11 @@ export const gu: Translation<typeof en> = {
   "pins.limitBody": "તેના બદલે આ ચૅટને કોઈ ફોલ્ડરમાં ઉમેરો. ફોલ્ડર તમારી ચૅટની ઉપર ફિલ્ટર તરીકે દેખાય છે.",
   "pins.addToFolder": "તેના બદલે ફોલ્ડરમાં ઉમેરો",
   "pins.morePlus": "Parley Plus સાથે {count} સુધી પિન કરો",
+  "signIn.title": "{device} પર નવું સાઇન-ઇન",
+  "signIn.body": "{time}. જો આ તમે ન હતા, તો તેને સાઇન આઉટ કરો.",
+  "signIn.review": "ડિવાઇસ જુઓ",
+  "newContact.title": "નવો સંપર્ક",
+  "newContact.find": "તેમને શોધવા Parley પરનું તેમનું યુઝરનેમ લખો.",
+  "newContact.none": "Parley પર કોઈનું આ યુઝરનેમ નથી.",
+  "newContact.looking": "શોધી રહ્યા છીએ…",
 };

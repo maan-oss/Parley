@@ -20,4 +20,10 @@ export const sv: Translation<typeof en> = {
   "offerYes": "Hämta hit",
   "native.onOther_one": "{count} tidigare meddelande finns på dina andra enheter. Öppna Parley på en av dem och tryck på Dela för att läsa det här.",
   "native.onOther_other": "{count} tidigare meddelanden finns på dina andra enheter. Öppna Parley på en av dem och tryck på Dela för att läsa dem här.",
+  "range.title": "Hur långt tillbaka?",
+  "range.month": "Den senaste månaden",
+  "range.half": "De senaste 6 månaderna",
+  "range.year": "Det senaste året",
+  "range.all": "Allt",
+  "range.background": "Fortsätt chatta medan de flyttas över. Allt sker i bakgrunden.",
 };

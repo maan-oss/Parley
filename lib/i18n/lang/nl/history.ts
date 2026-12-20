@@ -20,4 +20,10 @@ export const nl: Translation<typeof en> = {
   "offerYes": "Hierheen halen",
   "native.onOther_one": "{count} eerder bericht staat op je andere apparaten. Open Parley op een daarvan en tik op Delen om het hier te lezen.",
   "native.onOther_other": "{count} eerdere berichten staan op je andere apparaten. Open Parley op een daarvan en tik op Delen om ze hier te lezen.",
+  "range.title": "Hoe ver terug?",
+  "range.month": "De afgelopen maand",
+  "range.half": "De afgelopen 6 maanden",
+  "range.year": "Het afgelopen jaar",
+  "range.all": "Alles",
+  "range.background": "Blijf chatten terwijl ze overkomen. Alles gebeurt op de achtergrond.",
 };

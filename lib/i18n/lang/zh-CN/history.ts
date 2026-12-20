@@ -20,4 +20,10 @@ export const zhCN: Translation<typeof en> = {
   "offerYes": "带到这里",
   "native.onOther_one": "你的其他设备上有 {count} 条较早的消息。在其中一台设备上打开 Parley，点按“分享”即可在这里阅读。",
   "native.onOther_other": "你的其他设备上有 {count} 条较早的消息。在其中一台设备上打开 Parley，点按“分享”即可在这里阅读。",
+  "range.title": "要同步多久以前的？",
+  "range.month": "最近一个月",
+  "range.half": "最近 6 个月",
+  "range.year": "最近一年",
+  "range.all": "全部",
+  "range.background": "同步期间可以照常聊天，一切都在后台进行。",
 };

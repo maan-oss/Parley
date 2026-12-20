@@ -288,6 +288,7 @@ fun NewChatScreen(nav: Navigator) {
             if (!typing) item(key = "start") {
                 val rows = listOf<Triple<LineIcon, String, () -> Unit>>(
                     Triple(Lucide.users, t("chats.menu.newGroup")) { nav.push(Route.NewGroup) },
+                    Triple(Lucide.userRoundPlus, t("chats.newContact.title")) { NewContact.open(nav) },
                     Triple(Lucide.megaphone, t("chats.menu.newBroadcast")) { nav.push(Route.NewBroadcast) },
                     Triple(app.parley.android.ui.icons.Glyphs.plan, t("chats.menu.newPlan")) { PlanSheet.open(nav) },
                     Triple(Lucide.scanQrCode, t("chats.new.scanQr")) { QrCodeSheet.open(nav, "scan") },
@@ -299,7 +300,7 @@ fun NewChatScreen(nav: Navigator) {
                     },
                     Triple(Lucide.userPlus, t("settings.invite.someone")) { InviteSheet.open() },
                 )
-                CardRows(rows.size) { i -> ActionRow(rows[i].first, rows[i].second, if (i == 4 && importing) t("chats.new.importing") else null, onClick = rows[i].third) }
+                CardRows(rows.size) { i -> ActionRow(rows[i].first, rows[i].second, if (i == 5 && importing) t("chats.new.importing") else null, onClick = rows[i].third) }
             }
             imported?.let { found ->
                 item(key = "imported") {
@@ -345,13 +346,12 @@ fun NewChatScreen(nav: Navigator) {
         }
         Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
             Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) {
-                Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) {
-                        Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.morphBig(tm, 15.5f / 26f) { if (lifted) 0f else tucked.value })
-                    }
-                    CircleButton(Lucide.x, t("common.close")) { nav.pop() }
+                // The name in the middle of its row, the close at the end (as the drawer's own title sits).
+                Box(Modifier.fillMaxWidth().height(52.dp).padding(start = 12.dp, end = 12.dp)) {
+                    Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.align(Alignment.Center).padding(horizontal = 52.dp).morphBig(tm, 15.5f / 24f) { if (lifted) 0f else tucked.value })
+                    CircleButton(Lucide.x, t("common.close"), Modifier.align(Alignment.CenterEnd)) { nav.pop() }
                 }
-                app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 26f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
+                app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 24f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
             }
             app.parley.android.ui.chats.SearchBar(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp), lifted = lifted || query.isNotEmpty(), onLift = { lifted = true }, onDrop = { lifted = false })
         }

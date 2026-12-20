@@ -353,7 +353,7 @@ export const ru: Translation<typeof en> = {
   "username.title": "Имя пользователя",
   "username.changed": "Теперь ваше имя пользователя: {handle}",
   "username.wait": "Вы недавно меняли имя пользователя. Изменить его снова можно будет {date}.",
-  "username.invalid": "Используйте от 3 до 24 строчных букв, цифр, точек или подчёркиваний.",
+  "username.invalid": "Используйте от 3 до 24 букв и цифр.",
   "username.change": "Изменить имя пользователя",
   "phone.title": "Номер телефона",
   "phone.placeholder": "Необязательно, например +7 900 000-00-00",

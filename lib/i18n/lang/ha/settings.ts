@@ -333,7 +333,7 @@ export const ha: Translation<typeof en> = {
   "username.title": "Sunan mai amfani",
   "username.changed": "Sunan mai amfani ɗinku yanzu shi ne {handle}",
   "username.wait": "Kun canza sunan mai amfani kwanan nan. Za ku iya sake canza shi a ranar {date}.",
-  "username.invalid": "Yi amfani da haruffa ƙanana 3 zuwa 24, lambobi, digo ko alamar ƙasa.",
+  "username.invalid": "Yi amfani da haruffa da lambobi 3 zuwa 24.",
   "username.change": "Canza sunan mai amfani",
   "phone.title": "Lambar waya",
   "phone.placeholder": "Ba dole ba ne, misali +61 400 000 000",

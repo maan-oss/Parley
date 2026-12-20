@@ -323,6 +323,31 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    /// Calls a server action that may sign in (signUp with more than sign_up sends, oauthSignIn). When its answer says the
+    /// account is in (`signedIn`, or a `recoveryCode`), the account is brought up as after sign_in. Returns the answer as JSON.
+    pub async fn sign_in_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
+        // Only the ones that start a session here (creating an account, Google or Apple).
+        if !["signUp", "oauthSignIn"].contains(&name.as_str()) {
+            return Err(fail("failed"));
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let args: serde_json::Value = serde_json::from_str(&args_json).map_err(|_| fail("engine.badArgs"))?;
+                let res = inner.api.call(&name, args).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                let signed = res.get("signedIn").and_then(|x| x.as_bool()) == Some(true) || res.get("recoveryCode").and_then(|x| x.as_str()).is_some();
+                if signed {
+                    inner.after_sign_in().await?;
+                }
+                Ok(res.to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// The site key of the check that a person is signing in (Cloudflare Turnstile), or None when the server has it off.
     pub async fn bot_site_key(&self) -> Option<String> {
         let inner = self.inner.clone();
@@ -1278,12 +1303,13 @@ impl Engine {
 
     /// Asks the account's other devices to share their earlier messages with this one (lib/e2e/history.ts askForEarlier); with
     /// `again`, afresh. JSON {requested, id, from} or {code}.
-    pub async fn earlier_ask(&self, again: bool) -> String {
+    /// `since`: how far back to bring them (ms since 1970); 0 for everything.
+    pub async fn earlier_ask(&self, again: bool, since: i64) -> String {
         let inner = self.inner.clone();
         self.rt
             .spawn(async move {
                 *inner.earlier_offer.lock().unwrap() = None;
-                match inner.api.call("requestHistory", json!([again])).await {
+                match inner.api.call("requestHistory", json!([again, since])).await {
                     Ok(v) => match failure_code(&v) {
                         Some(code) => json!({ "code": code }).to_string(),
                         None => json!({ "requested": v.get("requested").cloned().unwrap_or(json!(false)), "id": v.get("id").cloned().unwrap_or(Value::Null), "from": v.get("from").cloned().unwrap_or(json!("")) }).to_string(),
@@ -1303,6 +1329,8 @@ impl Engine {
         self.rt
             .spawn(async move {
                 let me = inner.copy.read().unwrap().me_id();
+                // How far back the device that asked wants them (historyRequestSince); 0 for everything.
+                let since = inner.api.call("historyRequestSince", json!([request_id])).await.ok().and_then(|v| v.as_i64()).unwrap_or(0);
                 let mut items: Vec<Value> = Vec::new();
                 let mut keys: Vec<Value> = Vec::new();
                 let mut after: Option<String> = None;
@@ -1321,6 +1349,12 @@ impl Engine {
                         }
                         if id.is_empty() || id.len() > 100 || !p.get("body").map(|b| b.is_string()).unwrap_or(false) {
                             continue;
+                        }
+                        if since > 0 {
+                            let at = inner.store.message(&id).and_then(|(row, _)| row.get("createdAt").and_then(|x| x.as_i64()));
+                            if at.map(|t| t < since).unwrap_or(false) {
+                                continue;
+                            }
                         }
                         let mut payload = json!({ "v": crate::e2e::ENVELOPE_VERSION, "body": p.get("body").cloned().unwrap_or(json!("")), "meta": p.get("meta").cloned().filter(|m| m.is_object()).unwrap_or(json!({})) });
                         if let Some(media) = p.get("media").filter(|m| m.is_object()) {
@@ -1827,7 +1861,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 91] = [
+        const ALLOWED: [&str; 94] = [
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",
             "bumpKnock",
@@ -1934,6 +1968,10 @@ impl Engine {
             "decideDeviceLink",
             // A group's pending join requests (join-requests.tsx); deciding one goes through decide_join_request.
             "joinRequests",
+            // People found by the numbers in the phone's contacts, free usernames made from a name, and sign-ins on other devices.
+            "findByNumbers",
+            "suggestHandles",
+            "recentSignIns",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));

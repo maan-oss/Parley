@@ -13,7 +13,7 @@ export const bg: Translation<typeof en> = {
   "mode.signUp": "Създаване на акаунт",
   "field.name": "Вашето име",
   "field.username": "Потребителско име",
-  "field.usernameHint": "3–24 букви, цифри, точки или долни черти",
+  "field.usernameHint": "От 3 до 24 букви и цифри",
   "field.phone": "Телефонен номер (незадължително)",
   "field.recoveryCode": "Код за възстановяване",
   "field.password": "Парола",
@@ -75,4 +75,8 @@ export const bg: Translation<typeof en> = {
   "invitedShort": "Поканени сте.",
   "native.linkFromApp": "Този профил влиза от собствения си телефон.",
   "native.copyCode": "Копиране на кода",
+  "username.suggest": "Опитайте някое от тези",
+  "oauth.google": "Продължаване с Google",
+  "oauth.apple": "Продължаване с Apple",
+  "oauth.or": "или",
 };

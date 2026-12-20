@@ -20,4 +20,10 @@ export const uz: Translation<typeof en> = {
   "offerYes": "Shu yerga olib kelish",
   "native.onOther_one": "Boshqa qurilmalaringizda {count} ta oldingi xabar bor. Ulardan birida Parley’ni oching va bu yerda o‘qish uchun Ulashish tugmasini bosing.",
   "native.onOther_other": "Boshqa qurilmalaringizda {count} ta oldingi xabar bor. Ulardan birida Parley’ni oching va bu yerda o‘qish uchun Ulashish tugmasini bosing.",
+  "range.title": "Qanchalik orqaga?",
+  "range.month": "Oxirgi oy",
+  "range.half": "Oxirgi 6 oy",
+  "range.year": "Oxirgi yil",
+  "range.all": "Hammasi",
+  "range.background": "Ular kelguncha suhbatlashishda davom eting. Hammasi fonda bo‘ladi.",
 };

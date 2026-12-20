@@ -343,7 +343,7 @@ export const sr: Translation<typeof en> = {
   "username.title": "Korisničko ime",
   "username.changed": "Vaše korisničko ime je sada {handle}",
   "username.wait": "Nedavno ste promenili korisničko ime. Možete ga ponovo promeniti {date}.",
-  "username.invalid": "Koristite 3 do 24 mala slova, brojeve, tačke ili donje crte.",
+  "username.invalid": "Користите 3 до 24 слова и бројева.",
   "username.change": "Promeni korisničko ime",
   "phone.title": "Broj telefona",
   "phone.placeholder": "Nije obavezno, npr. +61 400 000 000",

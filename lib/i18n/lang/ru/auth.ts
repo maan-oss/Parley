@@ -13,7 +13,7 @@ export const ru: Translation<typeof en> = {
   "mode.signUp": "Создать аккаунт",
   "field.name": "Ваше имя",
   "field.username": "Имя пользователя",
-  "field.usernameHint": "От 3 до 24 символов: буквы, цифры, точки или подчёркивания",
+  "field.usernameHint": "От 3 до 24 букв и цифр",
   "field.phone": "Номер телефона (необязательно)",
   "field.recoveryCode": "Код восстановления",
   "field.password": "Пароль",
@@ -75,4 +75,8 @@ export const ru: Translation<typeof en> = {
   "invitedShort": "Вас пригласили.",
   "native.linkFromApp": "Этот аккаунт входит со своего телефона.",
   "native.copyCode": "Скопировать код",
+  "username.suggest": "Попробуйте одно из этих",
+  "oauth.google": "Продолжить с Google",
+  "oauth.apple": "Продолжить с Apple",
+  "oauth.or": "или",
 };

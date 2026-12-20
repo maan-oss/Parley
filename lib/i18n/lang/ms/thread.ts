@@ -905,4 +905,11 @@ export const ms: Translation<typeof en> = {
   "native.videoFailed": "Video itu tidak dapat dihantar. Cuba yang lain.",
   "native.voteFailed": "Undian anda tidak dapat dihantar. Semak sambungan anda.",
   "native.preparingVideos_other": "Menyediakan {count} video",
+  "keyNew": "{name} log masuk pada peranti baharu.",
+  "keyVerify": "Sahkan kenalan",
+  "link.title": "Buka pautan ini?",
+  "link.goesTo": "Menuju ke",
+  "link.unusual": "Pautan ini mempunyai aksara luar biasa, jadi ia mungkin tidak menuju ke tempat yang kelihatan. Semak nama laman sebelum membukanya.",
+  "link.stranger": "Ini datang daripada seseorang yang permintaannya belum anda terima. Semak ke mana ia pergi sebelum membukanya.",
+  "link.open": "Buka pautan",
 };

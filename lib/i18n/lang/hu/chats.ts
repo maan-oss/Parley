@@ -457,4 +457,11 @@ export const hu: Translation<typeof en> = {
   "pins.limitBody": "Adja inkább hozzá a csevegést egy mappához. A mappák szűrőként jelennek meg a csevegések tetején.",
   "pins.addToFolder": "Hozzáadás mappához",
   "pins.morePlus": "Akár {count} kitűzése a Parley Plusszal",
+  "signIn.title": "Új bejelentkezés: {device}",
+  "signIn.body": "{time}. Ha nem te voltál, jelentkeztesd ki.",
+  "signIn.review": "Eszközök áttekintése",
+  "newContact.title": "Új névjegy",
+  "newContact.find": "A megtalálásához írd be a Parley-felhasználónevét.",
+  "newContact.none": "Senkinek sincs ilyen felhasználóneve a Parley-n.",
+  "newContact.looking": "Keresés…",
 };

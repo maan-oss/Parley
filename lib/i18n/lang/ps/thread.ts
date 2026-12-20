@@ -905,4 +905,11 @@ export const ps: Translation<typeof en> = {
   "native.videoFailed": "هغه ویډیو ونه لېږل شوه. بله وازمویئ.",
   "native.voteFailed": "ستاسو رایه ونه لېږل شوه. خپل اتصال وګورئ.",
   "native.preparingVideos_other": "{count} ویډیوګانې چمتو کېږي",
+  "keyNew": "{name} په نوې وسیله ننوت.",
+  "keyVerify": "اړیکه تایید کړئ",
+  "link.title": "دا لینک پرانیزئ؟",
+  "link.goesTo": "ځي",
+  "link.unusual": "دا لینک غیرعادي توري لري، نو کېدای شي هلته ونه ځي چې ښکاري. د پرانیستلو مخکې د سایټ نوم وګورئ.",
+  "link.stranger": "دا له هغه چا راغلی چې غوښتنه یې لا مو نه ده منلې. د پرانیستلو مخکې وګورئ چې چېرته ځي.",
+  "link.open": "لینک پرانیزئ",
 };

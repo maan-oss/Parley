@@ -13,7 +13,7 @@ export const ky: Translation<typeof en> = {
   "mode.signUp": "Аккаунт түзүү",
   "field.name": "Сиздин атыңыз",
   "field.username": "Колдонуучу аты",
-  "field.usernameHint": "3–24 тамга, сан, чекит же астын сызык",
+  "field.usernameHint": "3–24 тамга жана сан",
   "field.phone": "Телефон номери (милдеттүү эмес)",
   "field.recoveryCode": "Калыбына келтирүү коду",
   "field.password": "Сырсөз",
@@ -75,4 +75,8 @@ export const ky: Translation<typeof en> = {
   "invitedShort": "Сиз чакырылдыңыз.",
   "native.linkFromApp": "Бул каттоо эсеби өз телефонунан кирет.",
   "native.copyCode": "Кодду көчүрүү",
+  "username.suggest": "Булардын бирин сынап көрүңүз",
+  "oauth.google": "Google менен улантуу",
+  "oauth.apple": "Apple менен улантуу",
+  "oauth.or": "же",
 };

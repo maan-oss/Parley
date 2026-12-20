@@ -905,4 +905,11 @@ export const nl: Translation<typeof en> = {
   "native.videoFailed": "Die video kon niet worden verstuurd. Probeer een andere.",
   "native.voteFailed": "Je stem kon niet worden verstuurd. Controleer je verbinding.",
   "native.preparingVideos_other": "{count} video’s voorbereiden",
+  "keyNew": "{name} heeft ingelogd op een nieuw apparaat.",
+  "keyVerify": "Contact verifiëren",
+  "link.title": "Deze link openen?",
+  "link.goesTo": "Gaat naar",
+  "link.unusual": "Deze link bevat ongewone tekens en gaat misschien niet waar hij lijkt. Controleer de naam van de site voordat je hem opent.",
+  "link.stranger": "Dit komt van iemand van wie je het verzoek nog niet hebt geaccepteerd. Controleer waar het naartoe gaat voordat je het opent.",
+  "link.open": "Link openen",
 };

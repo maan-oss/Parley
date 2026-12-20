@@ -365,4 +365,5 @@ export const lo: Translation<typeof en> = {
   "editor.trimLong": "ສູງສຸດ {max} ວິນາທີ. ເລື່ອນກອບເພື່ອເລືອກສ່ວນທີ່ຈະແບ່ງປັນ.",
   "editor.hdTooLong": "HD ໃສ່ໄດ້ເຖິງ {seconds} ວິນາທີ",
   "photo.movingPlus": "ຮູບໂປຣໄຟລ໌ເຄື່ອນໄຫວມາພ້ອມກັບ Parley Plus.",
+  "attach.allPhotos": "ຮູບທັງໝົດ",
 };

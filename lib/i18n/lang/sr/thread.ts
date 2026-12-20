@@ -935,4 +935,11 @@ export const sr: Translation<typeof en> = {
   "native.videoFailed": "Taj video nije mogao da se pošalje. Pokušajte sa drugim.",
   "native.voteFailed": "Vaš glas nije mogao da se pošalje. Proverite vezu.",
   "native.preparingVideos_other": "Priprema se {count} video snimaka",
+  "keyNew": "{name} се пријавио на новом уређају.",
+  "keyVerify": "Потврди контакт",
+  "link.title": "Отворити овај линк?",
+  "link.goesTo": "Води на",
+  "link.unusual": "Овај линк има необичне знакове, па можда не води тамо где изгледа. Проверите име сајта пре отварања.",
+  "link.stranger": "Ово је од некога чији захтев још нисте прихватили. Проверите где води пре отварања.",
+  "link.open": "Отвори линк",
 };

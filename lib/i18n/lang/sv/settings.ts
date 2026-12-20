@@ -333,7 +333,7 @@ export const sv: Translation<typeof en> = {
   "username.title": "Användarnamn",
   "username.changed": "Ert användarnamn är nu {handle}",
   "username.wait": "Ni ändrade ert användarnamn nyligen. Ni kan ändra det igen den {date}.",
-  "username.invalid": "Använd 3 till 24 gemener, siffror, punkter eller understreck.",
+  "username.invalid": "Använd 3 till 24 bokstäver och siffror.",
   "username.change": "Ändra användarnamn",
   "phone.title": "Telefonnummer",
   "phone.placeholder": "Valfritt, t.ex. +61 400 000 000",

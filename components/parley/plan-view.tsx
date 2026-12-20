@@ -45,6 +45,15 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   // When the page was opened: whether the plan's day has come (its photos show from then).
   const [openedAt] = useState(() => Date.now());
   useEffect(() => setGuestName(keptGuestName()), []);
+  // Only what is there when the plan first shows rises in. A part that comes later (the questions, the day's photos, once
+  // their part of the plan has been read) is simply there: starting it hidden left it hidden when its animation never ran.
+  const [entering, setEntering] = useState(true);
+  const ready = live.status === "ready";
+  useEffect(() => {
+    if (!ready) return;
+    const id = window.setTimeout(() => setEntering(false), 900);
+    return () => window.clearTimeout(id);
+  }, [ready]);
 
   if (live.status === "gone" || live.status === "badKey") {
     return (
@@ -144,7 +153,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   };
 
   const enter = (i: number) =>
-    reduce
+    reduce || !entering
       ? {}
       : { initial: { opacity: 0, transform: "translateY(12px)" }, animate: { opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }, transition: { type: "spring" as const, stiffness: 380, damping: 34, delay: 0.04 * i } };
 

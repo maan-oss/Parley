@@ -334,7 +334,7 @@ export const gu: Translation<typeof en> = {
   "username.title": "યુઝરનેમ",
   "username.changed": "તમારો યુઝરનેમ હવે {handle} છે",
   "username.wait": "તમે તાજેતરમાં તમારો યુઝરનેમ બદલ્યો છે. તમે {date} પર ફરી બદલી શકશો.",
-  "username.invalid": "3થી 24 નાના અક્ષરો, આંકડા, ડોટ કે અન્ડરસ્કોર વાપરો.",
+  "username.invalid": "3 થી 24 અક્ષર અને અંક વાપરો.",
   "username.change": "યુઝરનેમ બદલો",
   "phone.title": "ફોન નંબર",
   "phone.placeholder": "વૈકલ્પિક, દા.ત. +61 400 000 000",

@@ -349,7 +349,7 @@ export const hr: Translation<typeof en> = {
   "username.title": "Korisničko ime",
   "username.changed": "Vaše je korisničko ime sada {handle}",
   "username.wait": "Nedavno ste promijenili korisničko ime. Možete ga ponovo promijeniti {date}.",
-  "username.invalid": "Upotrijebite 3 do 24 mala slova, brojeve, točke ili donje crte.",
+  "username.invalid": "Koristi 3 do 24 slova i brojke.",
   "username.change": "Promijeni korisničko ime",
   "phone.title": "Telefonski broj",
   "phone.placeholder": "Nije obavezno, npr. +385 91 000 0000",

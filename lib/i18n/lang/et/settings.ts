@@ -333,7 +333,7 @@ export const et: Translation<typeof en> = {
   "username.title": "Kasutajanimi",
   "username.changed": "Teie kasutajanimi on nüüd {handle}",
   "username.wait": "Muutsite oma kasutajanime hiljuti. Saate seda uuesti muuta {date}.",
-  "username.invalid": "Kasutage 3 kuni 24 väiketähte, numbrit, punkti või allkriipsu.",
+  "username.invalid": "Kasuta 3 kuni 24 tähte ja numbrit.",
   "username.change": "Muuda kasutajanime",
   "phone.title": "Telefoninumber",
   "phone.placeholder": "Valikuline, nt +372 5000 0000",

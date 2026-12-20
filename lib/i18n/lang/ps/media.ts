@@ -365,4 +365,5 @@ export const ps: Translation<typeof en> = {
   "editor.trimLong": "تر {max} ثانیو پورې. چوکاټ وښوئ څو هغه برخه وټاکئ چې شریکول یې غواړئ.",
   "editor.hdTooLong": "HD تر {seconds} ثانیو پورې ځایږي",
   "photo.movingPlus": "خوځنده پروفایل انځورونه له Parley Plus سره راځي.",
+  "attach.allPhotos": "ټول انځورونه",
 };

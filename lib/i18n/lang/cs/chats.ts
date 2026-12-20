@@ -490,4 +490,11 @@ export const cs: Translation<typeof en> = {
   "pins.limitBody": "Přidejte místo toho chat do složky. Složky se zobrazují jako filtry nahoře v chatech.",
   "pins.addToFolder": "Přidat do složky",
   "pins.morePlus": "Připněte až {count} s Parley Plus",
+  "signIn.title": "Nové přihlášení na {device}",
+  "signIn.body": "{time}. Pokud jste to nebyli vy, odhlaste ho.",
+  "signIn.review": "Zkontrolovat zařízení",
+  "newContact.title": "Nový kontakt",
+  "newContact.find": "Napište jeho uživatelské jméno v Parley a najděte ho.",
+  "newContact.none": "Nikdo v Parley nemá toto uživatelské jméno.",
+  "newContact.looking": "Hledá se…",
 };

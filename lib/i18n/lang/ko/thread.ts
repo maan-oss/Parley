@@ -905,4 +905,11 @@ export const ko: Translation<typeof en> = {
   "native.videoFailed": "그 동영상을 보내지 못했습니다. 다른 동영상을 시도하세요.",
   "native.voteFailed": "투표를 보내지 못했습니다. 연결을 확인하세요.",
   "native.preparingVideos_other": "동영상 {count}개 준비 중",
+  "keyNew": "{name}님이 새 기기에서 로그인했어요.",
+  "keyVerify": "연락처 인증",
+  "link.title": "이 링크를 열까요?",
+  "link.goesTo": "이동할 곳",
+  "link.unusual": "이 링크에 특이한 문자가 있어 보이는 곳으로 가지 않을 수 있어요. 열기 전에 사이트 이름을 확인하세요.",
+  "link.stranger": "아직 요청을 수락하지 않은 사람이 보낸 링크예요. 열기 전에 어디로 가는지 확인하세요.",
+  "link.open": "링크 열기",
 };

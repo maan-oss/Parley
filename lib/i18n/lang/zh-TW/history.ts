@@ -20,4 +20,10 @@ export const zhTW: Translation<typeof en> = {
   "offerYes": "帶到這裡",
   "native.onOther_one": "你的其他裝置上有 {count} 則較早的訊息。在其中一部裝置上開啟 Parley，點一下「分享」即可在這裡閱讀。",
   "native.onOther_other": "你的其他裝置上有 {count} 則較早的訊息。在其中一部裝置上開啟 Parley，點一下「分享」即可在這裡閱讀。",
+  "range.title": "要同步多久以前的？",
+  "range.month": "最近一個月",
+  "range.half": "最近 6 個月",
+  "range.year": "最近一年",
+  "range.all": "全部",
+  "range.background": "同步期間可以照常聊天，一切都在背景進行。",
 };

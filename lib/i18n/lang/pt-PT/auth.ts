@@ -13,7 +13,7 @@ export const ptPT: Translation<typeof en> = {
   "mode.signUp": "Criar conta",
   "field.name": "O seu nome",
   "field.username": "Nome de utilizador",
-  "field.usernameHint": "De 3 a 24 letras, números, pontos ou sublinhados",
+  "field.usernameHint": "De 3 a 24 letras e números",
   "field.phone": "Número de telefone (opcional)",
   "field.recoveryCode": "Código de recuperação",
   "field.password": "Palavra-passe",
@@ -75,4 +75,8 @@ export const ptPT: Translation<typeof en> = {
   "invitedShort": "Foi convidado.",
   "native.linkFromApp": "Esta conta inicia sessão a partir do próprio telemóvel.",
   "native.copyCode": "Copiar código",
+  "username.suggest": "Experimente um destes",
+  "oauth.google": "Continuar com a Google",
+  "oauth.apple": "Continuar com a Apple",
+  "oauth.or": "ou",
 };

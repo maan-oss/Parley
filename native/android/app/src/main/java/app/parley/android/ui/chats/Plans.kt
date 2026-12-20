@@ -42,6 +42,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -139,8 +141,11 @@ private fun PlanCover(cover: Int, line: String, title: String, faint: Boolean) {
 
 /** A glass field of one line, with an icon before it if it has one. */
 @Composable
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: String, max: Int, icon: LineIcon? = null, height: Int = 48, multi: Boolean = false, onDone: (() -> Unit)? = null, flat: Boolean = false) {
     val c = P.colors
+    val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     val shape = RoundedCornerShape(if (flat) 12.dp else 16.dp)
     Row(
         Modifier.fillMaxWidth().heightIn(min = height.dp).then(if (flat) Modifier.clip(shape).background(c.foreground.copy(alpha = 0.05f)) else Modifier.glass(c, shape)).padding(horizontal = if (flat) 12.dp else 16.dp, vertical = if (multi) 12.dp else 0.dp),
@@ -155,7 +160,11 @@ private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: Str
                 textStyle = P.type.body.copy(fontSize = size, lineHeight = if (multi) 21.sp else P.type.body.lineHeight, color = c.foreground), cursorBrush = SolidColor(c.foreground),
                 keyboardOptions = KeyboardOptions(imeAction = if (multi) ImeAction.Default else ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder },
+                // Tapped, the field is brought into the drawer's view once the keys have come up (they shrink the drawer
+                // after the tap, so a field low down was left under them).
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder }.bringIntoViewRequester(seen).onFocusChanged { f ->
+                    if (f.isFocused) scope.launch { repeat(3) { kotlinx.coroutines.delay(160); runCatching { seen.bringIntoView() } } }
+                },
             )
         }
     }
@@ -381,7 +390,8 @@ object PlanSheet {
                     )
                 }
             }
-            PlanField(d.title, { d.title = it }, t("chats.plan.name"), 120)
+            // Its name, where and what it's about as the app's own fields: the name of each rises into the outline when typed in.
+            app.parley.android.ui.auth.FloatField(d.title, { if (it.length <= 120) d.title = it }, t("chats.plan.name"), capitalize = true)
             times.forEachIndexed { i, at ->
                 Box(Modifier.padding(top = 6.dp)) {
                     app.parley.android.ui.updates.DateTimeCard(at, minOf(opened, at), opened + 365L * 24 * HOUR) { v -> times[i] = v }
@@ -398,8 +408,8 @@ object PlanSheet {
                     Txt(t("chats.plan.addTime"), P.type.body.copy(fontSize = 14.5.sp), color = c.foreground.copy(alpha = 0.85f), weight = FontWeight.Medium)
                 }
             }
-            PlanField(d.place, { d.place = it }, t("thread.event.place"), 160, icon = Lucide.mapPin)
-            PlanField(d.details, { d.details = it }, t("thread.event.details"), 600, height = 48, multi = true)
+            app.parley.android.ui.auth.FloatField(d.place, { if (it.length <= 160) d.place = it }, t("thread.event.place"), capitalize = true)
+            app.parley.android.ui.auth.FloatField(d.details, { if (it.length <= 600) d.details = it }, t("thread.event.details"), lines = 3, capitalize = true)
             AddList(Lucide.shoppingBasket, t("chats.plan.bring"), t("chats.plan.bringItem"), d.bring, PLAN_BRING_MAX, 60, chips = true)
             Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 4.dp)) {
                 SwitchLine(Lucide.usersRound, t("chats.plan.party"), d.party) { d.party = it }

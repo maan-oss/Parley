@@ -20,4 +20,10 @@ export const vi: Translation<typeof en> = {
   "offerYes": "Đưa về đây",
   "native.onOther_one": "{count} tin nhắn trước đó đang ở trên các thiết bị khác của bạn. Mở Parley trên một thiết bị và nhấn Chia sẻ để đọc ở đây.",
   "native.onOther_other": "{count} tin nhắn trước đó đang ở trên các thiết bị khác của bạn. Mở Parley trên một thiết bị và nhấn Chia sẻ để đọc ở đây.",
+  "range.title": "Lấy lại bao xa?",
+  "range.month": "Tháng vừa qua",
+  "range.half": "6 tháng vừa qua",
+  "range.year": "Năm vừa qua",
+  "range.all": "Tất cả",
+  "range.background": "Cứ trò chuyện trong lúc chúng được chuyển sang. Mọi thứ diễn ra ở chế độ nền.",
 };

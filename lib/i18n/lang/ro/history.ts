@@ -20,4 +20,10 @@ export const ro: Translation<typeof en> = {
   "offerYes": "Adu-le aici",
   "native.onOther_one": "{count} mesaj anterior este pe celelalte dispozitive ale tale. Deschide Parley pe unul dintre ele și atinge Distribuie ca să-l citești aici.",
   "native.onOther_other": "{count} mesaje anterioare sunt pe celelalte dispozitive ale tale. Deschide Parley pe unul dintre ele și atinge Distribuie ca să le citești aici.",
+  "range.title": "Cât de departe în urmă?",
+  "range.month": "Ultima lună",
+  "range.half": "Ultimele 6 luni",
+  "range.year": "Ultimul an",
+  "range.all": "Tot",
+  "range.background": "Continuă să vorbești cât timp se mută. Totul se întâmplă în fundal.",
 };

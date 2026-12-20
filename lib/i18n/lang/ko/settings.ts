@@ -333,7 +333,7 @@ export const ko: Translation<typeof en> = {
   "username.title": "사용자 이름",
   "username.changed": "사용자 이름이 바뀌었어요: {handle}",
   "username.wait": "최근에 사용자 이름을 바꿨어요. {date}에 다시 바꿀 수 있어요.",
-  "username.invalid": "영문 소문자, 숫자, 점(.), 밑줄(_)을 사용해 3~24자로 입력하세요.",
+  "username.invalid": "영문자와 숫자 3~24자를 사용하세요.",
   "username.change": "사용자 이름 바꾸기",
   "phone.title": "전화번호",
   "phone.placeholder": "선택 사항, 예: +82 10 0000 0000",

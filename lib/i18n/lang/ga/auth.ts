@@ -13,7 +13,7 @@ export const ga: Translation<typeof en> = {
   "mode.signUp": "Cruthaigh cuntas",
   "field.name": "Do ainm",
   "field.username": "Ainm úsáideora",
-  "field.usernameHint": "3–24 litir, uimhir, poncanna nó íoslínte",
+  "field.usernameHint": "3 go 24 litir agus uimhir",
   "field.phone": "Uimhir fóin (roghnach)",
   "field.recoveryCode": "Cód athshlánaithe",
   "field.password": "Pasfhocal",
@@ -75,4 +75,8 @@ export const ga: Translation<typeof en> = {
   "invitedShort": "Tá cuireadh agat.",
   "native.linkFromApp": "Síníonn an cuntas seo isteach óna fhón féin.",
   "native.copyCode": "Cóipeáil an cód",
+  "username.suggest": "Bain triail as ceann díobh seo",
+  "oauth.google": "Lean ar aghaidh le Google",
+  "oauth.apple": "Lean ar aghaidh le Apple",
+  "oauth.or": "nó",
 };

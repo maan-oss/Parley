@@ -351,7 +351,7 @@ export const ga: Translation<typeof en> = {
   "username.title": "Ainm úsáideora",
   "username.changed": "Is é {handle} anois d’ainm úsáideora",
   "username.wait": "D’athraigh tú d’ainm úsáideora le déanaí. Is féidir leat é a athrú arís ar {date}.",
-  "username.invalid": "Úsáid 3 go 24 litir bheag, uimhir, ponc nó íoslíne.",
+  "username.invalid": "Úsáid 3 go 24 litir agus uimhir.",
   "username.change": "Athraigh an t-ainm úsáideora",
   "phone.title": "Uimhir fóin",
   "phone.placeholder": "Roghnach, m.sh. +61 400 000 000",

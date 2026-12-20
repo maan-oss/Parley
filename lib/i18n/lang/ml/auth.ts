@@ -13,7 +13,7 @@ export const ml: Translation<typeof en> = {
   "mode.signUp": "അക്കൗണ്ട് ഉണ്ടാക്കുക",
   "field.name": "നിങ്ങളുടെ പേര്",
   "field.username": "യൂസർനെയിം",
-  "field.usernameHint": "3–24 അക്ഷരങ്ങൾ, അക്കങ്ങൾ, കുത്തുകൾ (.) അല്ലെങ്കിൽ അടിവരകൾ (_)",
+  "field.usernameHint": "3 മുതൽ 24 വരെ അക്ഷരങ്ങളും അക്കങ്ങളും",
   "field.phone": "ഫോൺ നമ്പർ (നിർബന്ധമില്ല)",
   "field.recoveryCode": "റിക്കവറി കോഡ്",
   "field.password": "പാസ്‌വേഡ്",
@@ -75,4 +75,8 @@ export const ml: Translation<typeof en> = {
   "invitedShort": "നിങ്ങൾക്ക് ക്ഷണമുണ്ട്.",
   "native.linkFromApp": "ഈ അക്കൗണ്ട് സ്വന്തം ഫോണിൽ നിന്നാണ് സൈൻ ഇൻ ചെയ്യുന്നത്.",
   "native.copyCode": "കോഡ് പകർത്തുക",
+  "username.suggest": "ഇവയിലൊന്ന് പരീക്ഷിക്കുക",
+  "oauth.google": "Google ഉപയോഗിച്ച് തുടരുക",
+  "oauth.apple": "Apple ഉപയോഗിച്ച് തുടരുക",
+  "oauth.or": "അല്ലെങ്കിൽ",
 };

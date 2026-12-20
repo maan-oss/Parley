@@ -20,4 +20,10 @@ export const tr: Translation<typeof en> = {
   "offerYes": "Buraya getir",
   "native.onOther_one": "Diğer cihazlarında {count} önceki mesaj var. Birinde Parley’yi aç ve burada okumak için Paylaş’a dokun.",
   "native.onOther_other": "Diğer cihazlarında {count} önceki mesaj var. Birinde Parley’yi aç ve burada okumak için Paylaş’a dokun.",
+  "range.title": "Ne kadar geriye?",
+  "range.month": "Son bir ay",
+  "range.half": "Son 6 ay",
+  "range.year": "Son bir yıl",
+  "range.all": "Tümü",
+  "range.background": "Gelirken sohbete devam et. Her şey arka planda olur.",
 };

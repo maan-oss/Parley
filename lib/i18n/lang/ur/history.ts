@@ -20,4 +20,10 @@ export const ur: Translation<typeof en> = {
   "offerYes": "یہاں لائیں",
   "native.onOther_one": "{count} پرانا پیغام آپ کے دوسرے آلات پر ہے۔ ان میں سے کسی ایک پر Parley کھولیں اور اسے یہاں پڑھنے کے لیے شیئر پر ٹیپ کریں۔",
   "native.onOther_other": "{count} پرانے پیغامات آپ کے دوسرے آلات پر ہیں۔ ان میں سے کسی ایک پر Parley کھولیں اور انہیں یہاں پڑھنے کے لیے شیئر پر ٹیپ کریں۔",
+  "range.title": "کتنا پیچھے؟",
+  "range.month": "پچھلا مہینہ",
+  "range.half": "پچھلے 6 مہینے",
+  "range.year": "پچھلا سال",
+  "range.all": "سب کچھ",
+  "range.background": "ان کے آنے تک چیٹ جاری رکھیں۔ سب کچھ پس منظر میں ہوتا ہے۔",
 };

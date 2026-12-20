@@ -343,7 +343,7 @@ export const ro: Translation<typeof en> = {
   "username.title": "Nume de utilizator",
   "username.changed": "Numele dumneavoastră de utilizator este acum {handle}",
   "username.wait": "V-ați schimbat recent numele de utilizator. Îl puteți schimba din nou pe {date}.",
-  "username.invalid": "Folosiți între 3 și 24 de litere mici, cifre, puncte sau liniuțe de subliniere.",
+  "username.invalid": "Folosește între 3 și 24 de litere și cifre.",
   "username.change": "Schimbați numele de utilizator",
   "phone.title": "Număr de telefon",
   "phone.placeholder": "Opțional, de ex. +40 712 345 678",

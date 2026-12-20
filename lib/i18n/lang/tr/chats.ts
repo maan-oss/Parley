@@ -457,4 +457,11 @@ export const tr: Translation<typeof en> = {
   "pins.limitBody": "Bunun yerine sohbeti bir klasöre ekleyin. Klasörler, sohbetlerinizin üstünde filtre olarak görünür.",
   "pins.addToFolder": "Klasöre ekle",
   "pins.morePlus": "Parley Plus ile {count} sohbete kadar sabitleyin",
+  "signIn.title": "{device} cihazında yeni giriş",
+  "signIn.body": "{time}. Sen değilsen oturumu kapat.",
+  "signIn.review": "Cihazları incele",
+  "newContact.title": "Yeni kişi",
+  "newContact.find": "Bulmak için kişinin Parley kullanıcı adını yaz.",
+  "newContact.none": "Parley'de bu kullanıcı adına sahip kimse yok.",
+  "newContact.looking": "Aranıyor…",
 };

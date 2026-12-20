@@ -42,6 +42,9 @@ import app.parley.android.ui.AppRoot
 import app.parley.android.ui.theme.ParleyTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -148,6 +151,120 @@ class ScreenShots {
         compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya Fernandes")
         repeat(10) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("02c-sign-up-typed")
+    }
+
+    @Test
+    fun signUpWalk() {
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
+        settle()
+        compose.onNodeWithText("Sign in").performClick()
+        settle()
+        compose.onNodeWithText("Create account").performClick()
+        settle()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya Fernandes")
+        compose.onNodeWithText("Next").performClick()
+        // The username step: free ones made from the name, offered before anything's typed.
+        run { var n = 0; while (compose.onAllNodesWithText("@mayafernandes", substring = true).fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
+        settle()
+        shot("230-signup-username-ideas")
+        compose.onAllNodesWithText("@", substring = true).fetchSemanticsNodes().size.let { check(it >= 2) { "ideas shown" } }
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya.F_" + UUID.randomUUID().toString().take(5))
+        settle(900)
+        shot("231-signup-username-typed")
+        compose.onNodeWithText("Next").performClick()
+        settle()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("correct horse battery")
+        compose.onNodeWithText("Next").performClick()
+        settle()
+        shot("232-signup-birth")
+        compose.onNodeWithText("Create account").performClick()
+        settle()
+        shot("233-signup-birth-missing")
+        compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).let { runCatching { it.performClick() } }
+        settle()
+        shot("234-signup-birth-wheels")
+        compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).performClick()
+        settle()
+        compose.onNodeWithContentDescription("Date of birth: MM").performTextInput("03")
+        compose.onNodeWithContentDescription("Date of birth: DD").performTextInput("14")
+        compose.onNodeWithContentDescription("Date of birth: YYYY").performTextInput("1994")
+        settle()
+        shot("235-signup-birth-typed")
+    }
+
+    @Test
+    fun safetyAndNewContact() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Hi", null)
+        runBlocking { repo.refresh() }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        settle()
+        compose.runOnUiThread { ParleyApp.instance.repo.openRequest.value = chat }
+        settle(1500)
+        compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
+        settle(1500)
+        compose.onNode(androidx.compose.ui.test.hasText("Encryption") and androidx.compose.ui.test.hasClickAction()).performScrollTo().performClick()
+        settle(2000)
+        shot("240-safety-code")
+        compose.onAllNodesWithText("Scan").onFirst().performClick()
+        settle()
+        shot("241-safety-scan")
+        compose.onAllNodesWithText("Code").onFirst().performClick()
+        settle()
+        compose.onNodeWithText("Mark as verified").performScrollTo().performClick()
+        settle()
+        shot("242-safety-verified")
+        check(app.parley.android.ui.settings.Verified.of(ravi.me()!!.id) != null) { "marked" }
+    }
+
+    @Test
+    fun signUpByAction() {
+        val repo = ParleyApp.instance.repo
+        val input = org.json.JSONObject().put("name", "Kai Test").put("handle", "kai" + UUID.randomUUID().toString().take(6).filter { it.isLetterOrDigit() }).put("password", "correct horse battery")
+            .put("phone", "").put("birthDate", "1994-03-14").put("language", "en").put("took", 9000).put("region", "US")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        compose.onNodeWithText("Sign in").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        compose.onNodeWithText("Create account").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        val t0 = System.currentTimeMillis()
+        val res = runBlocking { kotlinx.coroutines.withTimeoutOrNull(30_000) { repo.signInAction("signUp", org.json.JSONArray().put(input), hold = true) } }
+        println("SIGNUP took ${System.currentTimeMillis() - t0} res=$res err=${res?.exceptionOrNull()?.let { (it as? uniffi.parley_core.EngineException.Failed)?.code ?: it.toString() }}")
+        check(res?.isSuccess == true)
+    }
+
+    @Test
+    fun newContact() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        settle()
+        val lena = repo.engine.me()!!
+        val sam = friend("Sam Okafor")
+        val samHandle = sam.me()!!.handle
+        compose.onNodeWithContentDescription("New chat").performClick()
+        settle(1200)
+        compose.onNodeWithText("New contact").performClick()
+        settle(1200)
+        shot("243-new-contact")
+        val fields = compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())
+        val n0 = fields.fetchSemanticsNodes().size - 5
+        fields[n0].performTextInput("Sam from climbing")
+        fields[n0 + 1].performTextInput(samHandle)
+        run { var n = 0; while (compose.onAllNodesWithText("@$samHandle").fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
+        settle()
+        shot("244-new-contact-found")
+        compose.onNode(androidx.compose.ui.test.hasText("Save") and androidx.compose.ui.test.hasClickAction()).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        run { var n = 0; while (app.parley.android.data.ContactCards.nickname(sam.me()!!.id) == null && n++ < 300) { Thread.sleep(100); compose.mainClock.advanceTimeBy(50) } }
+        check(app.parley.android.data.ContactCards.nickname(sam.me()!!.id) == "Sam from climbing") { "saved with the name given" }
+        check(lena.id.isNotEmpty())
     }
 
     @Test

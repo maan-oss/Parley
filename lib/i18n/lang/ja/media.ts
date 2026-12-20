@@ -365,4 +365,5 @@ export const ja: Translation<typeof en> = {
   "editor.trimLong": "最大{max}秒です。フレームをスライドして共有する部分を選んでください。",
   "editor.hdTooLong": "HDは{seconds}秒まで",
   "photo.movingPlus": "動くプロフィール写真は Parley Plus で使えます。",
+  "attach.allPhotos": "すべての写真",
 };

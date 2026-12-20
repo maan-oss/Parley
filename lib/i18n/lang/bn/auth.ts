@@ -13,7 +13,7 @@ export const bn: Translation<typeof en> = {
   "mode.signUp": "অ্যাকাউন্ট তৈরি করুন",
   "field.name": "আপনার নাম",
   "field.username": "ইউজারনেম",
-  "field.usernameHint": "৩–২৪টি অক্ষর, সংখ্যা, বিন্দু বা আন্ডারস্কোর",
+  "field.usernameHint": "৩ থেকে ২৪টি অক্ষর ও সংখ্যা",
   "field.phone": "ফোন নম্বর (ঐচ্ছিক)",
   "field.recoveryCode": "রিকভারি কোড",
   "field.password": "পাসওয়ার্ড",
@@ -75,4 +75,8 @@ export const bn: Translation<typeof en> = {
   "invitedShort": "আপনাকে আমন্ত্রণ জানানো হয়েছে।",
   "native.linkFromApp": "এই অ্যাকাউন্টটি নিজের ফোন থেকে সাইন ইন করে।",
   "native.copyCode": "কোড কপি করুন",
+  "username.suggest": "এগুলোর একটি চেষ্টা করুন",
+  "oauth.google": "Google দিয়ে চালিয়ে যান",
+  "oauth.apple": "Apple দিয়ে চালিয়ে যান",
+  "oauth.or": "অথবা",
 };

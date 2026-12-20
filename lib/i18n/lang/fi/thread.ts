@@ -905,4 +905,11 @@ export const fi: Translation<typeof en> = {
   "native.videoFailed": "Videota ei voitu lähettää. Kokeile toista.",
   "native.voteFailed": "Ääntäsi ei voitu lähettää. Tarkista yhteytesi.",
   "native.preparingVideos_other": "Valmistellaan {count} videota",
+  "keyNew": "{name} kirjautui uudella laitteella.",
+  "keyVerify": "Vahvista yhteystieto",
+  "link.title": "Avataanko linkki?",
+  "link.goesTo": "Vie osoitteeseen",
+  "link.unusual": "Linkissä on epätavallisia merkkejä, joten se ei ehkä vie sinne, minne näyttää. Tarkista sivuston nimi ennen avaamista.",
+  "link.stranger": "Tämä tuli joltakulta, jonka pyyntöä et ole vielä hyväksynyt. Tarkista ennen avaamista, minne se vie.",
+  "link.open": "Avaa linkki",
 };

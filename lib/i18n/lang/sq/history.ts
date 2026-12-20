@@ -20,4 +20,10 @@ export const sq: Translation<typeof en> = {
   "offerYes": "Sill këtu",
   "native.onOther_one": "{count} mesazh i mëparshëm është në pajisjet e tua të tjera. Hap Parley në njërën prej tyre dhe trokit Ndaj për ta lexuar këtu.",
   "native.onOther_other": "{count} mesazhe të mëparshme janë në pajisjet e tua të tjera. Hap Parley në njërën prej tyre dhe trokit Ndaj për t’i lexuar këtu.",
+  "range.title": "Sa larg pas?",
+  "range.month": "Muaji i fundit",
+  "range.half": "6 muajt e fundit",
+  "range.year": "Viti i fundit",
+  "range.all": "Gjithçka",
+  "range.background": "Vazhdo bisedën ndërsa vijnë. Gjithçka ndodh në sfond.",
 };

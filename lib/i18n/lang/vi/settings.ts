@@ -333,7 +333,7 @@ export const vi: Translation<typeof en> = {
   "username.title": "Tên người dùng",
   "username.changed": "Tên người dùng của bạn bây giờ là {handle}",
   "username.wait": "Bạn vừa đổi tên người dùng. Bạn có thể đổi lại vào {date}.",
-  "username.invalid": "Hãy dùng 3 đến 24 chữ cái thường, số, dấu chấm hoặc dấu gạch dưới.",
+  "username.invalid": "Dùng 3 đến 24 chữ cái và số.",
   "username.change": "Đổi tên người dùng",
   "phone.title": "Số điện thoại",
   "phone.placeholder": "Không bắt buộc, ví dụ +84 900 000 000",

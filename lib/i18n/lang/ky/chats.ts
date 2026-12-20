@@ -457,4 +457,11 @@ export const ky: Translation<typeof en> = {
   "pins.limitBody": "Анын ордуна чатты папкага кошуңуз. Папкалар чаттарыңыздын үстүндө чыпка катары көрүнөт.",
   "pins.addToFolder": "Папкага кошуу",
   "pins.morePlus": "Parley Plus менен {count} чатка чейин бекитиңиз",
+  "signIn.title": "{device} түзмөгүндө жаңы кирүү",
+  "signIn.body": "{time}. Бул сиз болбосоңуз, андан чыгыңыз.",
+  "signIn.review": "Түзмөктөрдү көрүү",
+  "newContact.title": "Жаңы байланыш",
+  "newContact.find": "Табуу үчүн анын Parley колдонуучу атын жазыңыз.",
+  "newContact.none": "Parley'де бул колдонуучу аты эч кимде жок.",
+  "newContact.looking": "Изделүүдө…",
 };

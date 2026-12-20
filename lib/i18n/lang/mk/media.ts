@@ -365,4 +365,5 @@ export const mk: Translation<typeof en> = {
   "editor.trimLong": "До {max} секунди. Лизнете ја рамката за да го изберете делот за споделување.",
   "editor.hdTooLong": "HD собира до {seconds} секунди",
   "photo.movingPlus": "Подвижните профилни фотографии доаѓаат со Parley Plus.",
+  "attach.allPhotos": "Сите фотографии",
 };

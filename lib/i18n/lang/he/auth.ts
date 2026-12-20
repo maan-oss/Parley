@@ -13,7 +13,7 @@ export const he: Translation<typeof en> = {
   "mode.signUp": "יצירת חשבון",
   "field.name": "השם שלך",
   "field.username": "שם משתמש",
-  "field.usernameHint": "3 עד 24 אותיות, מספרים, נקודות או קווים תחתונים",
+  "field.usernameHint": "3 עד 24 אותיות ומספרים",
   "field.phone": "מספר טלפון (לא חובה)",
   "field.recoveryCode": "קוד שחזור",
   "field.password": "סיסמה",
@@ -75,4 +75,8 @@ export const he: Translation<typeof en> = {
   "invitedShort": "הוזמנתם.",
   "native.linkFromApp": "החשבון הזה מתחבר מהטלפון שלו.",
   "native.copyCode": "העתקת הקוד",
+  "username.suggest": "אפשר לנסות אחד מאלה",
+  "oauth.google": "המשך עם Google",
+  "oauth.apple": "המשך עם Apple",
+  "oauth.or": "או",
 };

@@ -365,4 +365,5 @@ export const bn: Translation<typeof en> = {
   "editor.trimLong": "সর্বোচ্চ {max} সেকেন্ড। কোন অংশ শেয়ার করবেন বেছে নিতে ফ্রেমটি সরান।",
   "editor.hdTooLong": "HD-তে সর্বোচ্চ {seconds} সেকেন্ড ধরে",
   "photo.movingPlus": "চলমান প্রোফাইল ছবি Parley Plus-এর সঙ্গে পাওয়া যায়।",
+  "attach.allPhotos": "সব ছবি",
 };

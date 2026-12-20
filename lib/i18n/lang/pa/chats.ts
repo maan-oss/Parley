@@ -457,4 +457,11 @@ export const pa: Translation<typeof en> = {
   "pins.limitBody": "ਇਸ ਦੀ ਥਾਂ ਇਸ ਚੈਟ ਨੂੰ ਕਿਸੇ ਫ਼ੋਲਡਰ ਵਿੱਚ ਜੋੜੋ। ਫ਼ੋਲਡਰ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਦੇ ਉੱਪਰ ਫ਼ਿਲਟਰਾਂ ਵਜੋਂ ਦਿਸਦੇ ਹਨ।",
   "pins.addToFolder": "ਇਸ ਦੀ ਥਾਂ ਫ਼ੋਲਡਰ ਵਿੱਚ ਜੋੜੋ",
   "pins.morePlus": "Parley Plus ਨਾਲ {count} ਤੱਕ ਪਿੰਨ ਕਰੋ",
+  "signIn.title": "{device} 'ਤੇ ਨਵਾਂ ਸਾਈਨ-ਇਨ",
+  "signIn.body": "{time}। ਜੇ ਇਹ ਤੁਸੀਂ ਨਹੀਂ ਸੀ, ਤਾਂ ਇਸਨੂੰ ਸਾਈਨ ਆਊਟ ਕਰੋ।",
+  "signIn.review": "ਡੀਵਾਈਸ ਦੇਖੋ",
+  "newContact.title": "ਨਵਾਂ ਸੰਪਰਕ",
+  "newContact.find": "ਉਹਨਾਂ ਨੂੰ ਲੱਭਣ ਲਈ Parley 'ਤੇ ਉਹਨਾਂ ਦਾ ਯੂਜ਼ਰਨੇਮ ਲਿਖੋ।",
+  "newContact.none": "Parley 'ਤੇ ਕਿਸੇ ਦਾ ਇਹ ਯੂਜ਼ਰਨੇਮ ਨਹੀਂ ਹੈ।",
+  "newContact.looking": "ਲੱਭ ਰਹੇ ਹਾਂ…",
 };

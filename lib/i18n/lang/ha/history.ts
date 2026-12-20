@@ -20,4 +20,10 @@ export const ha: Translation<typeof en> = {
   "offerYes": "Kawo su nan",
   "native.onOther_one": "Akwai saƙo {count} na baya a sauran na'urorinka. Buɗe Parley a ɗaya daga cikinsu ka taɓa Raba don karanta shi a nan.",
   "native.onOther_other": "Akwai saƙonni {count} na baya a sauran na'urorinka. Buɗe Parley a ɗaya daga cikinsu ka taɓa Raba don karanta su a nan.",
+  "range.title": "Zuwa yaushe?",
+  "range.month": "Watan da ya wuce",
+  "range.half": "Watanni 6 da suka wuce",
+  "range.year": "Shekarar da ta wuce",
+  "range.all": "Komai",
+  "range.background": "Ci gaba da hira yayin da suke zuwa. Komai yana faruwa a bayan fage.",
 };

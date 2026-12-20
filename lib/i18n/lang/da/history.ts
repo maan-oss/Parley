@@ -20,4 +20,10 @@ export const da: Translation<typeof en> = {
   "offerYes": "Hent dem hertil",
   "native.onOther_one": "{count} tidligere besked er på dine andre enheder. Åbn Parley på en af dem, og tryk på Del for at læse den her.",
   "native.onOther_other": "{count} tidligere beskeder er på dine andre enheder. Åbn Parley på en af dem, og tryk på Del for at læse dem her.",
+  "range.title": "Hvor langt tilbage?",
+  "range.month": "Den seneste måned",
+  "range.half": "De seneste 6 måneder",
+  "range.year": "Det seneste år",
+  "range.all": "Alt",
+  "range.background": "Bliv ved med at chatte, mens de kommer over. Det hele sker i baggrunden.",
 };

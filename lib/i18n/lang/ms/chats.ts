@@ -457,4 +457,11 @@ export const ms: Translation<typeof en> = {
   "pins.limitBody": "Tambahkan sembang ini ke folder sebaliknya. Folder dipaparkan sebagai penapis di bahagian atas sembang anda.",
   "pins.addToFolder": "Tambah ke folder sebaliknya",
   "pins.morePlus": "Semat sehingga {count} dengan Parley Plus",
+  "signIn.title": "Log masuk baharu pada {device}",
+  "signIn.body": "{time}. Jika itu bukan anda, log keluarkannya.",
+  "signIn.review": "Semak peranti",
+  "newContact.title": "Kenalan baharu",
+  "newContact.find": "Taip nama pengguna Parley mereka untuk mencarinya.",
+  "newContact.none": "Tiada sesiapa di Parley yang menggunakan nama pengguna itu.",
+  "newContact.looking": "Mencari…",
 };

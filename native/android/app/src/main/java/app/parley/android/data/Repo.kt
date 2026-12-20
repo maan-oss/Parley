@@ -144,6 +144,21 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         Result.failure(e)
     }
 
+    /**
+     * A server action that may sign in (Engine.signInAction: signUp with all it can carry, oauthSignIn), its answer as JSON.
+     * With `hold`, the app stays on the sign-up screens (to show the recovery code) until finishSignUp.
+     */
+    suspend fun signInAction(name: String, args: org.json.JSONArray, hold: Boolean = false): Result<org.json.JSONObject> = try {
+        val res = org.json.JSONObject(withContext(Dispatchers.IO) { engine.signInAction(name, args.toString()) })
+        if (!hold && (res.optBoolean("signedIn") || res.has("recoveryCode"))) {
+            afterSignIn()
+            justSignedIn = true
+        }
+        Result.success(res)
+    } catch (e: EngineException) {
+        Result.failure(e)
+    }
+
     /** Forgot the password: the recovery code sets a new one and signs in, held (like sign-up) to show the new code. */
     suspend fun recover(handle: String, recoveryCode: String, password: String, botToken: String?): Result<String> = try {
         Result.success(engine.recover(handle, recoveryCode, password, botToken))
@@ -168,12 +183,27 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     suspend fun signOut() {
         engine.signOut()
         _signedIn.value = false
+        forgetLooks()
     }
 
     /** After the account is gone (deleted): this phone forgets it, as signing out does, whatever the server says to the goodbye. */
     suspend fun signedOutHere() {
         try { engine.signOut() } catch (e: Exception) {}
         _signedIn.value = false
+        forgetLooks()
+    }
+
+    /**
+     * Signed out, the account's own look goes with it: Plus's app colours, a whole look, the chat theme and text size. The sign-in
+     * screens show in Parley's own colours (they used to keep the last account's), keeping only light, dark or automatic.
+     */
+    private fun forgetLooks() {
+        val was = settings.value
+        settings.value = org.json.JSONObject().apply {
+            was.optString("theme").takeIf { it.isNotEmpty() }?.let { put("theme", it) }
+            if (was.has("darkHours")) put("darkHours", was.optJSONObject("darkHours"))
+        }
+        app.parley.android.ui.theme.PlusColours.live.value = null
     }
 
     /** The account's own phone number, as Settings → Account shows it. */
@@ -623,7 +653,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     fun retry(messageId: String) = engine.retry(messageId)
     suspend fun findPeople(q: String): List<Person> = engine.findPeople(q)
     suspend fun openDirect(userId: String): String? = try { engine.openDirect(userId) } catch (e: EngineException) { null }
-    suspend fun handleTaken(h: String) = engine.handleTaken(h)
+    suspend fun handleTaken(h: String) = withContext(Dispatchers.IO) { engine.handleTaken(h) }
     suspend fun refresh() = engine.refresh()
     // A person as the engine knows them, kept for a moment: a screen asks on every redraw (a colour change redraws the whole
     // chat at once, and each ask crossed into the engine). Anything that can change a name or picture lets them all go.

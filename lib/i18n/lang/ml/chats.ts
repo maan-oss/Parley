@@ -457,4 +457,11 @@ export const ml: Translation<typeof en> = {
   "pins.limitBody": "പകരം ഈ ചാറ്റ് ഒരു ഫോൾഡറിലേക്ക് ചേർക്കുക. ഫോൾഡറുകൾ നിങ്ങളുടെ ചാറ്റുകൾക്ക് മുകളിൽ ഫിൽട്ടറുകളായി കാണാം.",
   "pins.addToFolder": "പകരം ഫോൾഡറിൽ ചേർക്കുക",
   "pins.morePlus": "Parley Plus ഉപയോഗിച്ച് {count} വരെ പിൻ ചെയ്യുക",
+  "signIn.title": "{device}-ൽ പുതിയ സൈൻ-ഇൻ",
+  "signIn.body": "{time}. ഇത് നിങ്ങളല്ലെങ്കിൽ, സൈൻ ഔട്ട് ചെയ്യുക.",
+  "signIn.review": "ഉപകരണങ്ങൾ കാണുക",
+  "newContact.title": "പുതിയ കോൺടാക്റ്റ്",
+  "newContact.find": "കണ്ടെത്താൻ Parley-യിലെ അവരുടെ യൂസർനെയിം ടൈപ്പ് ചെയ്യുക.",
+  "newContact.none": "Parley-യിൽ ആർക്കും ആ യൂസർനെയിമില്ല.",
+  "newContact.looking": "തിരയുന്നു…",
 };

@@ -13,7 +13,7 @@ export const fa: Translation<typeof en> = {
   "mode.signUp": "ساخت حساب",
   "field.name": "نام شما",
   "field.username": "نام کاربری",
-  "field.usernameHint": "از ۳ تا ۲۴ حرف، عدد، نقطه یا خط زیر",
+  "field.usernameHint": "۳ تا ۲۴ حرف و عدد",
   "field.phone": "شماره تلفن (اختیاری)",
   "field.recoveryCode": "کد بازیابی",
   "field.password": "رمز عبور",
@@ -75,4 +75,8 @@ export const fa: Translation<typeof en> = {
   "invitedShort": "دعوت شده‌اید.",
   "native.linkFromApp": "این حساب از گوشی خودش وارد می‌شود.",
   "native.copyCode": "کپی کد",
+  "username.suggest": "یکی از این‌ها را امتحان کن",
+  "oauth.google": "ادامه با Google",
+  "oauth.apple": "ادامه با Apple",
+  "oauth.or": "یا",
 };

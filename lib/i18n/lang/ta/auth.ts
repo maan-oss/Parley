@@ -13,7 +13,7 @@ export const ta: Translation<typeof en> = {
   "mode.signUp": "புதிய கணக்கை உருவாக்கு",
   "field.name": "உங்கள் பெயர்",
   "field.username": "பயனர் பெயர்",
-  "field.usernameHint": "3–24 எழுத்துகள், எண்கள், புள்ளிகள் அல்லது அடிக்கோடுகள்",
+  "field.usernameHint": "3 முதல் 24 எழுத்துகள் மற்றும் எண்கள்",
   "field.phone": "தொலைபேசி எண் (விருப்பம்)",
   "field.recoveryCode": "மீட்புக் குறியீடு",
   "field.password": "கடவுச்சொல்",
@@ -75,4 +75,8 @@ export const ta: Translation<typeof en> = {
   "invitedShort": "உங்களுக்கு அழைப்பு உள்ளது.",
   "native.linkFromApp": "இந்தக் கணக்கு தன் சொந்த ஃபோனிலிருந்து உள்நுழைகிறது.",
   "native.copyCode": "குறியீட்டை நகலெடு",
+  "username.suggest": "இவற்றில் ஒன்றை முயலுங்கள்",
+  "oauth.google": "Google மூலம் தொடரவும்",
+  "oauth.apple": "Apple மூலம் தொடரவும்",
+  "oauth.or": "அல்லது",
 };

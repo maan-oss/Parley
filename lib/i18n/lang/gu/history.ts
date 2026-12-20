@@ -22,4 +22,10 @@ export const gu: Translation<typeof en> = {
   "offerYes": "અહીં લાવો",
   "native.onOther_one": "{count} જૂનો મેસેજ તમારા અન્ય ડિવાઇસ પર છે. તેમાંથી એક પર Parley ખોલો અને તેને અહીં વાંચવા માટે શેર પર ટૅપ કરો.",
   "native.onOther_other": "{count} જૂના મેસેજ તમારા અન્ય ડિવાઇસ પર છે. તેમાંથી એક પર Parley ખોલો અને તેમને અહીં વાંચવા માટે શેર પર ટૅપ કરો.",
+  "range.title": "કેટલું જૂનું?",
+  "range.month": "છેલ્લો મહિનો",
+  "range.half": "છેલ્લા 6 મહિના",
+  "range.year": "છેલ્લું વર્ષ",
+  "range.all": "બધું",
+  "range.background": "તે આવે ત્યાં સુધી ચેટ ચાલુ રાખો. બધું બેકગ્રાઉન્ડમાં થાય છે.",
 };

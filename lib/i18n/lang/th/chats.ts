@@ -457,4 +457,11 @@ export const th: Translation<typeof en> = {
   "pins.limitBody": "เพิ่มแชทนี้ลงในโฟลเดอร์แทน โฟลเดอร์จะแสดงเป็นตัวกรองที่ด้านบนของแชท",
   "pins.addToFolder": "เพิ่มลงในโฟลเดอร์แทน",
   "pins.morePlus": "ปักหมุดได้สูงสุด {count} แชทด้วย Parley Plus",
+  "signIn.title": "เข้าสู่ระบบใหม่บน {device}",
+  "signIn.body": "{time} หากไม่ใช่คุณ ให้ออกจากระบบ",
+  "signIn.review": "ดูอุปกรณ์",
+  "newContact.title": "ผู้ติดต่อใหม่",
+  "newContact.find": "พิมพ์ชื่อผู้ใช้ Parley ของเขาเพื่อค้นหา",
+  "newContact.none": "ไม่มีใครใน Parley ใช้ชื่อผู้ใช้นี้",
+  "newContact.looking": "กำลังค้นหา…",
 };

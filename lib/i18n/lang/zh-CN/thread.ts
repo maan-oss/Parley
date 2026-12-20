@@ -905,4 +905,11 @@ export const zhCN: Translation<typeof en> = {
   "native.videoFailed": "无法发送该视频。请换一个试试。",
   "native.voteFailed": "无法发送你的投票。请检查网络连接。",
   "native.preparingVideos_other": "正在准备 {count} 个视频",
+  "keyNew": "{name} 在新设备上登录了。",
+  "keyVerify": "验证联系人",
+  "link.title": "要打开此链接吗？",
+  "link.goesTo": "前往",
+  "link.unusual": "此链接含有不常见的字符，可能不会前往它看起来的地方。打开前请核对网站名称。",
+  "link.stranger": "这来自你尚未接受其请求的人。打开前请确认它前往哪里。",
+  "link.open": "打开链接",
 };

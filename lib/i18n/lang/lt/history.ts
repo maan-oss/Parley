@@ -20,4 +20,10 @@ export const lt: Translation<typeof en> = {
   "offerYes": "Perkelti čia",
   "native.onOther_one": "Kituose jūsų įrenginiuose yra {count} ankstesnė žinutė. Atidarykite „Parley“ viename iš jų ir bakstelėkite „Bendrinti“, kad perskaitytumėte ją čia.",
   "native.onOther_other": "Kituose jūsų įrenginiuose yra {count} ankstesnės žinutės. Atidarykite „Parley“ viename iš jų ir bakstelėkite „Bendrinti“, kad perskaitytumėte jas čia.",
+  "range.title": "Kiek atgal?",
+  "range.month": "Paskutinis mėnuo",
+  "range.half": "Paskutiniai 6 mėnesiai",
+  "range.year": "Paskutiniai metai",
+  "range.all": "Viskas",
+  "range.background": "Kalbėkitės toliau, kol jos persikelia. Viskas vyksta fone.",
 };

@@ -905,4 +905,11 @@ export const zu: Translation<typeof en> = {
   "native.videoFailed": "Leyo vidiyo ayikwazanga ukuthunyelwa. Zama enye.",
   "native.voteFailed": "Ivoti lakho alikwazanga ukuthunyelwa. Hlola uxhumano lwakho.",
   "native.preparingVideos_other": "Ilungiselela amavidiyo angu-{count}",
+  "keyNew": "U-{name} ungene kudivayisi entsha.",
+  "keyVerify": "Qinisekisa oxhumana naye",
+  "link.title": "Uvula lesi sixhumanisi?",
+  "link.goesTo": "Siya ku",
+  "link.unusual": "Lesi sixhumanisi sinezinhlamvu ezingavamile, ngakho singase singayi lapho kubukeka sengathi siya khona. Hlola igama lesayithi ngaphambi kokusivula.",
+  "link.stranger": "Lokhu kuvela kumuntu ongakasamukeli isicelo sakhe. Hlola ukuthi siyaphi ngaphambi kokusivula.",
+  "link.open": "Vula isixhumanisi",
 };

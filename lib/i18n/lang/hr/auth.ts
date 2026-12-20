@@ -13,7 +13,7 @@ export const hr: Translation<typeof en> = {
   "mode.signUp": "Stvori račun",
   "field.name": "Vaše ime",
   "field.username": "Korisničko ime",
-  "field.usernameHint": "3–24 slova, brojke, točke ili donje crte",
+  "field.usernameHint": "3 do 24 slova i brojke",
   "field.phone": "Broj telefona (neobavezno)",
   "field.recoveryCode": "Kod za oporavak",
   "field.password": "Lozinka",
@@ -75,4 +75,8 @@ export const hr: Translation<typeof en> = {
   "invitedShort": "Pozvani ste.",
   "native.linkFromApp": "Ovaj se račun prijavljuje sa svog telefona.",
   "native.copyCode": "Kopiraj kôd",
+  "username.suggest": "Isprobaj jedno od ovih",
+  "oauth.google": "Nastavi s Googleom",
+  "oauth.apple": "Nastavi s Appleom",
+  "oauth.or": "ili",
 };

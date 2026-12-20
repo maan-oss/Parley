@@ -761,7 +761,7 @@ function AccountSection() {
   );
 }
 
-const HANDLE = /^[a-z0-9_.]{3,24}$/;
+const HANDLE = /^[a-z0-9]{3,24}$/;
 
 // Same rules as sign-up. Once every 14 days; the server checks both, and that nobody else has it. A problem with the name
 // shows in red where the hint was, and the field shakes to say so: a character that isn't allowed, or a name someone has.
@@ -820,7 +820,7 @@ function UsernameForm() {
               setValue(next);
               setError(null);
               // A character that can't be in a username shakes the field as it is typed.
-              if (/[^a-z0-9_.]/.test(next.replace(/^@/, ""))) setShake((n) => n + 1);
+              if (/[^a-z0-9]/.test(next.replace(/^@/, ""))) setShake((n) => n + 1);
             }}
             disabled={!!wait}
             maxLength={25}

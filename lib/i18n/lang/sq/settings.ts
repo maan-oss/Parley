@@ -333,7 +333,7 @@ export const sq: Translation<typeof en> = {
   "username.title": "Emri i përdoruesit",
   "username.changed": "Emri juaj i përdoruesit është tani {handle}",
   "username.wait": "E keni ndryshuar emrin e përdoruesit kohët e fundit. Mund ta ndryshoni sërish më {date}.",
-  "username.invalid": "Përdorni 3 deri në 24 shkronja të vogla, numra, pika ose nënvija.",
+  "username.invalid": "Përdor 3 deri në 24 shkronja dhe numra.",
   "username.change": "Ndrysho emrin e përdoruesit",
   "phone.title": "Numri i telefonit",
   "phone.placeholder": "Opsionale, p.sh. +61 400 000 000",

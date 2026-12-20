@@ -336,7 +336,7 @@ export const ptPT: Translation<typeof en> = {
   "username.title": "Nome de utilizador",
   "username.changed": "O seu nome de utilizador é agora {handle}",
   "username.wait": "Alterou o seu nome de utilizador recentemente. Pode voltar a alterá-lo a {date}.",
-  "username.invalid": "Use de 3 a 24 letras minúsculas, números, pontos ou sublinhados.",
+  "username.invalid": "Use de 3 a 24 letras e números.",
   "username.change": "Alterar nome de utilizador",
   "phone.title": "Número de telefone",
   "phone.placeholder": "Opcional, por exemplo +351 912 000 000",

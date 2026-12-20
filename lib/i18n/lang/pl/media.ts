@@ -377,4 +377,5 @@ export const pl: Translation<typeof en> = {
   "editor.trimLong": "Do {max} sekund. Przesuń ramkę, aby wybrać fragment do udostępnienia.",
   "editor.hdTooLong": "W HD mieści się do {seconds} sekund",
   "photo.movingPlus": "Ruchome zdjęcia profilowe są dostępne z Parley Plus.",
+  "attach.allPhotos": "Wszystkie zdjęcia",
 };

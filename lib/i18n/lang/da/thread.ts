@@ -905,4 +905,11 @@ export const da: Translation<typeof en> = {
   "native.videoFailed": "Den video kunne ikke sendes. Prøv en anden.",
   "native.voteFailed": "Din stemme kunne ikke sendes. Tjek din forbindelse.",
   "native.preparingVideos_other": "Forbereder {count} videoer",
+  "keyNew": "{name} har logget ind på en ny enhed.",
+  "keyVerify": "Bekræft kontakt",
+  "link.title": "Vil du åbne linket?",
+  "link.goesTo": "Fører til",
+  "link.unusual": "Linket har usædvanlige tegn, så det fører måske ikke derhen, hvor det ser ud til. Tjek sidens navn, før du åbner det.",
+  "link.stranger": "Det kom fra en, hvis anmodning du ikke har accepteret endnu. Tjek, hvor det fører hen, før du åbner det.",
+  "link.open": "Åbn link",
 };

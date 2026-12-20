@@ -122,6 +122,10 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging:26.0.3")
     // Proving the number at sign-up by text message (lib/server/phone-proof.ts), as the website does.
     implementation("com.google.firebase:firebase-auth:24.0.1")
+    // Sign in with Google: Android's own account chooser (Credential Manager), handing Google's token to Firebase.
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     // Scan in the + menu: Google's document scanner (Play services), which hands back the pages as one PDF.
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
     // The phone's own photo picker drawn inside the dock (Android 14 and later with its update); no permission to read photos.

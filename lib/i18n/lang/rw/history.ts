@@ -20,4 +20,10 @@ export const rw: Translation<typeof en> = {
   "offerYes": "Bizane hano",
   "native.onOther_one": "Ubutumwa {count} bwa mbere buri ku bindi bikoresho byawe. Fungura Parley kuri kimwe muri byo maze ukande Sangiza kugira ngo ubusome hano.",
   "native.onOther_other": "Ubutumwa {count} bwa mbere buri ku bindi bikoresho byawe. Fungura Parley kuri kimwe muri byo maze ukande Sangiza kugira ngo ubusome hano.",
+  "range.title": "Kugeza ryari inyuma?",
+  "range.month": "Ukwezi gushize",
+  "range.half": "Amezi 6 ashize",
+  "range.year": "Umwaka ushize",
+  "range.all": "Byose",
+  "range.background": "Komeza kuganira mu gihe biza. Byose bibera inyuma.",
 };

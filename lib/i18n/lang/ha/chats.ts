@@ -457,4 +457,11 @@ export const ha: Translation<typeof en> = {
   "pins.limitBody": "Maimakon haka, ƙara wannan hira cikin babban fayil. Manyan fayiloli suna bayyana a matsayin matatai a saman hirarrakinka.",
   "pins.addToFolder": "Ƙara cikin babban fayil",
   "pins.morePlus": "Liƙa har {count} da Parley Plus",
+  "signIn.title": "Sabuwar shiga a {device}",
+  "signIn.body": "{time}. Idan ba kai ba ne, fitar da ita.",
+  "signIn.review": "Duba na'urori",
+  "newContact.title": "Sabuwar lamba",
+  "newContact.find": "Rubuta sunan mai amfani nasu a Parley don samun su.",
+  "newContact.none": "Babu wanda ke da wannan sunan mai amfani a Parley.",
+  "newContact.looking": "Ana nema…",
 };

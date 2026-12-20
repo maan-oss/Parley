@@ -478,4 +478,11 @@ export const hr: Translation<typeof en> = {
   "pins.limitBody": "Umjesto toga dodajte razgovor u mapu. Mape se prikazuju kao filtri na vrhu razgovora.",
   "pins.addToFolder": "Dodaj u mapu",
   "pins.morePlus": "S Parley Plusom prikvačite do {count}",
+  "signIn.title": "Nova prijava na {device}",
+  "signIn.body": "{time}. Ako to nisi bio ti, odjavi je.",
+  "signIn.review": "Pregledaj uređaje",
+  "newContact.title": "Novi kontakt",
+  "newContact.find": "Upiši njegovo korisničko ime na Parleyju da ga pronađeš.",
+  "newContact.none": "Nitko na Parleyju nema to korisničko ime.",
+  "newContact.looking": "Traženje…",
 };

@@ -365,4 +365,5 @@ export const id: Translation<typeof en> = {
   "editor.trimLong": "Hingga {max} detik. Geser bingkai untuk memilih bagian yang akan dibagikan.",
   "editor.hdTooLong": "HD muat hingga {seconds} detik",
   "photo.movingPlus": "Foto profil bergerak tersedia dengan Parley Plus.",
+  "attach.allPhotos": "Semua foto",
 };

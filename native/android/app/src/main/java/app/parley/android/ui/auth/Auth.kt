@@ -56,6 +56,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.painterResource
@@ -79,6 +80,7 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import java.util.Locale
 
 private enum class Step { Welcome, SignIn, SignUp, Recover }
@@ -86,6 +88,15 @@ private enum class Step { Welcome, SignIn, SignUp, Recover }
 @Composable
 fun AuthFlow() {
     var step by rememberSaveable { mutableStateOf(Step.Welcome) }
+    // One background check for every screen here (BotCheckHost), and what the server says it offers (PhoneProof.config).
+    val bot = rememberBotCheck()
+    var offer by remember { mutableStateOf(app.parley.android.data.PhoneProof.Config()) }
+    LaunchedEffect(Unit) { offer = app.parley.android.data.PhoneProof.config() }
+    // Google or Apple said who this is but there's no Parley account for it yet: sign-up carries on from its name.
+    var social by remember { mutableStateOf<SocialStart?>(null) }
+    LaunchedEffect(step) { bot.use(if (step == Step.SignUp) "signup" else "signin") }
+    val onSocial: (SocialStart) -> Unit = { social = it; step = Step.SignUp }
+    Box(Modifier.fillMaxSize()) {
     AnimatedContent(
         step,
         transitionSpec = {
@@ -95,11 +106,13 @@ fun AuthFlow() {
         label = "auth",
     ) { s ->
         when (s) {
-            Step.Welcome -> Welcome(onSignIn = { step = Step.SignIn }, onCreate = { step = Step.SignUp })
-            Step.SignIn -> SignIn(onCreate = { step = Step.SignUp }, onForgot = { step = Step.Recover }, onBack = { step = Step.Welcome })
-            Step.SignUp -> SignUp(onBack = { step = Step.Welcome })
-            Step.Recover -> Recover(onBack = { step = Step.SignIn })
+            Step.Welcome -> Welcome(bot, offer, onSocial, onSignIn = { step = Step.SignIn }, onCreate = { social = null; step = Step.SignUp })
+            Step.SignIn -> SignIn(bot, offer, onSocial, onCreate = { social = null; step = Step.SignUp }, onForgot = { step = Step.Recover }, onBack = { step = Step.Welcome })
+            Step.SignUp -> SignUp(bot, offer, social, onBack = { social = null; step = Step.Welcome })
+            Step.Recover -> Recover(bot, onBack = { step = Step.SignIn })
         }
+    }
+    BotCheckHost(bot)
     }
 }
 
@@ -123,7 +136,7 @@ private val NIGHT = androidx.compose.ui.graphics.Color(0xFF141311)
 private val IVORY = androidx.compose.ui.graphics.Color(0xFFF2EDE3)
 
 @Composable
-private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
+private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Config, onSocial: (SocialStart) -> Unit, onSignIn: () -> Unit, onCreate: () -> Unit) {
     LightBars()
     val rise = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(Unit) { rise.animateTo(1f, tween(700, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
@@ -154,6 +167,11 @@ private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
             Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(IVORY),
             contentAlignment = Alignment.Center,
         ) { Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = NIGHT) }
+        // Google and Apple (when the server offers them), as outlined pills under Create account, on the welcome's own night.
+        if (offer.providers.isNotEmpty()) {
+            Spacer(Modifier.height(10.dp))
+            SocialButtons(bot, offer, onSocial, night = true)
+        }
         Box(Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn), contentAlignment = Alignment.Center) {
             Txt(t("auth.mode.signIn"), P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY.copy(alpha = 0.7f))
         }
@@ -161,7 +179,7 @@ private fun Welcome(onSignIn: () -> Unit, onCreate: () -> Unit) {
     }
 }
 
-private val ERRORS get() = mapOf(
+internal val ERRORS get() = mapOf(
     "auth.mismatch" to t("errors.auth.mismatch"),
     "auth.codeWrong" to t("errors.auth.codeWrong"),
     "auth.botCheck" to t("errors.auth.botCheck"),
@@ -176,16 +194,22 @@ private val ERRORS get() = mapOf(
     "auth.phoneRequired" to t("errors.auth.phoneRequired"),
     "auth.phoneInvalid" to t("errors.auth.phoneInvalid"),
     "auth.recoveryWrong" to t("errors.auth.recoveryMismatch"),
+    "auth.phoneUnproved" to t("errors.auth.phoneUnproved"),
+    "auth.phoneTaken" to t("errors.auth.phoneTaken"),
+    "auth.oauthFailed" to t("errors.auth.oauthFailed"),
+    "auth.oauthTwoStep" to t("errors.auth.oauthTwoStep"),
+    "auth.oauthTaken" to t("errors.auth.oauthTaken"),
     "network" to t("errors.network"),
 )
 
-private fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: t("errors.network")
+internal fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: t("errors.network")
 
 /**
  * The website's field (ui.tsx FloatField, globals.css .notched): an outline (ink at 22%, at 70% while typed in) with the field's
  * name inside, which glides up onto the outline, at three quarters of its size, once the field has words or the cursor. The
  * outline opens a gap round it there, so the name sits in the line, on what's behind the field, and reads clearly.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun FloatField(
     value: String,
@@ -201,6 +225,8 @@ fun FloatField(
     lines: Int = 1,
     capitalize: Boolean = false,
     grows: Boolean = false,
+    prefix: String? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val c = P.colors
     // More than one line (a note), or [grows] (an address: one line's height to start with, more as it is written): the field
@@ -208,6 +234,10 @@ fun FloatField(
     val multi = lines > 1 || grows
     var focused by remember { mutableStateOf(false) }
     var shown by remember { mutableStateOf(false) }
+    // Tapped, the field is brought into view once the keys are up (in a drawer or a scrolling page they come after the tap and
+    // shrink the room, which used to leave a field low down under them).
+    val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val bringScope = rememberCoroutineScope()
     val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
     val up by androidx.compose.animation.core.animateFloatAsState(if (focused || value.isNotEmpty()) 1f else 0f, tween(280, easing = ease), label = "label")
     val line by androidx.compose.animation.animateColorAsState(c.foreground.copy(alpha = if (focused) 0.7f else 0.22f), tween(280, easing = ease), label = "line")
@@ -218,7 +248,7 @@ fun FloatField(
     val density = androidx.compose.ui.platform.LocalDensity.current
     // The name, risen, stands half above the outline: the field keeps that room inside its own bounds, so a list or a drawer
     // that clips at its top edge never cuts the name in half.
-    Box(modifier.fillMaxWidth().padding(top = 9.dp)) {
+    Box(modifier.fillMaxWidth().padding(top = 9.dp).bringIntoViewRequester(seen)) {
     Box(
         Modifier.fillMaxWidth().then(if (multi) Modifier.heightIn(min = height) else Modifier.height(height))
             .drawBehind {
@@ -252,6 +282,8 @@ fun FloatField(
             Modifier.align(if (multi) Alignment.TopStart else Alignment.CenterStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (multi) 16.dp else 0.dp, bottom = if (multi) 14.dp else 0.dp),
             verticalAlignment = if (multi) Alignment.Top else Alignment.CenterVertically,
         ) {
+            // A username's "@", in front of what is typed once the name has risen, so the field reads as the handle it makes.
+            if (prefix != null && up > 0.01f) Txt(prefix, P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, letterSpacing = if (big) (-0.2).sp else 0.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.graphicsLayer { alpha = up }.padding(end = 1.dp))
             androidx.compose.foundation.text.BasicTextField(
                 value = value,
                 onValueChange = onChange,
@@ -267,25 +299,29 @@ fun FloatField(
                     autoCorrectEnabled = capitalize,
                 ),
                 keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }, onGo = { onDone() }),
-                modifier = Modifier.weight(1f).onFocusChanged { focused = it.isFocused },
+                modifier = Modifier.weight(1f).onFocusChanged { f ->
+                    focused = f.isFocused
+                    if (f.isFocused) bringScope.launch { repeat(3) { delay(160); runCatching { seen.bringIntoView() } } }
+                },
             )
             if (password) Box(
                 Modifier.size(32.dp).semantics { contentDescription = if (shown) t("auth.field.hidePassword") else t("auth.field.showPassword") }.press { shown = !shown },
                 contentAlignment = Alignment.Center,
             ) { app.parley.android.ui.icons.Icon(if (shown) Lucide.eye else Lucide.eyeOff, c.mutedForeground, size = 20.dp) }
+            trailing?.invoke()
         }
     }
     }
 }
 
 @Composable
-private fun ErrorLine(text: String?) {
+internal fun ErrorLine(text: String?) {
     if (text != null) Txt(text, P.type.subhead, color = P.colors.destructive)
 }
 
 /** The website's sign-in: the mark and the name, the two fields, Forgot your password?, Sign in, and Create account at the foot. */
 @Composable
-private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Unit) {
+private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Config, onSocial: (SocialStart) -> Unit, onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Unit) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val scope = rememberCoroutineScope()
@@ -295,15 +331,14 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
     var needsCode by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    val bot = rememberBotCheck()
     androidx.activity.compose.BackHandler(onBack = onBack)
-    val ready = handle.length >= 3 && password.length >= 8 && (!needsCode || code.length == 6) && bot.ready
+    val ready = handle.length >= 3 && password.length >= 8 && (!needsCode || code.length == 6)
     val go = {
         if (ready && !busy) {
             busy = true
             error = null
             scope.launch {
-                when (val r = repo.signIn(handle, password, code.ifEmpty { null }, bot.token)) {
+                when (val r = repo.signIn(handle, password, code.ifEmpty { null }, bot.await())) {
                     null -> {}
                     "code" -> needsCode = true
                     else -> error = say(r)
@@ -325,12 +360,11 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
             FloatField(password, { password = it }, t("auth.field.password"), password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
             if (needsCode) {
                 Spacer(Modifier.height(6.dp))
-                FloatField(code, { code = it.filter(Char::isDigit).take(6) }, "6-digit code from your app", keyboard = KeyboardType.Number, ime = ImeAction.Go, onDone = go)
+                FloatField(code, { code = it.filter(Char::isDigit).take(6) }, t("auth.field.twoStep"), keyboard = KeyboardType.Number, ime = ImeAction.Go, onDone = go)
             }
             Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.CenterEnd) {
                 Txt(t("auth.link.forgot"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.press(onClick = onForgot).padding(vertical = 4.dp))
             }
-            BotCheckView(bot)
             ErrorLine(error)
             Spacer(Modifier.height(6.dp))
             // Always metal, as on the website; pressed before it's filled in, it says what's missing.
@@ -347,6 +381,10 @@ private fun SignIn(onCreate: () -> Unit, onForgot: () -> Unit, onBack: () -> Uni
             ) {
                 if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
                 else Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp), color = c.metalText)
+            }
+            if (offer.providers.isNotEmpty()) {
+                Spacer(Modifier.height(18.dp))
+                SocialButtons(bot, offer, onSocial, night = false)
             }
         }
         Box(
@@ -368,161 +406,9 @@ internal fun StepDots(at: Int, count: Int) {
     }
 }
 
-/**
- * Creating an account as the website does it: one question a screen (name, username, password, date of birth), each with a big
- * field and Next at the foot; then the recovery code.
- */
-@Composable
-private fun SignUp(onBack: () -> Unit) {
-    val repo = ParleyApp.instance.repo
-    val c = P.colors
-    val scope = rememberCoroutineScope()
-    var at by rememberSaveable { mutableIntStateOf(0) }
-    var name by rememberSaveable { mutableStateOf("") }
-    var handle by rememberSaveable { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var birth by rememberSaveable { mutableStateOf("") }
-    var taken by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var recovery by remember { mutableStateOf<String?>(null) }
-    val bot = rememberBotCheck()
-    // Proving the number by text message (PhoneProof), when the server asks for it: a fifth screen, the number, then its code.
-    var proving by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { proving = app.parley.android.data.PhoneProof.required() }
-    val last = if (proving) 4 else 3
-    var phone by rememberSaveable { mutableStateOf("") }
-    var sent by remember { mutableStateOf<app.parley.android.data.PhoneProof.Sent.Code?>(null) }
-    var sentTo by remember { mutableStateOf("") }
-    var sentAt by remember { mutableLongStateOf(0L) }
-    var smsCode by remember { mutableStateOf("") }
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(sent) { while (sent != null) { now = System.currentTimeMillis(); delay(1000) } }
-    val resendIn = if (sent == null) 0 else maxOf(0, 30 - ((now - sentAt) / 1000).toInt())
-    val region = Locale.getDefault().country.ifEmpty { null }
-    LaunchedEffect(handle) {
-        taken = false
-        if (handle.length >= 3) {
-            delay(350)
-            taken = repo.handleTaken(handle)
-        }
-    }
-    val r = recovery
-    if (r != null) {
-        RecoveryCode(r) { repo.finishSignUp() }
-        return
-    }
-    val back = { error = null; if (sent != null) { sent = null; smsCode = "" } else if (at == 0) onBack() else at-- }
-    androidx.activity.compose.BackHandler { back() }
-    val ok = when (at) {
-        0 -> name.isNotBlank()
-        1 -> handle.length >= 3 && !taken
-        2 -> password.length >= 8
-        3 -> birth.length == 10 && (proving || bot.ready)
-        else -> if (sent == null) app.parley.android.data.PhoneProof.e164(phone, region) != null else smsCode.length == 6 && bot.ready
-    }
-    // The account is made with the number's proof (Firebase's token, in the engine's phone field), or none.
-    suspend fun create(proof: String) {
-        val res = repo.signUp(name.trim(), handle, password, birth, region, Locale.getDefault().language, bot.token, holdUntilSaved = true, phone = proof)
-        res.onSuccess { recovery = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
-        bot.reset()
-    }
-    val sendCode: () -> Unit = {
-        val to = app.parley.android.data.PhoneProof.e164(phone, region)
-        val activity = app.parley.android.MainActivity.current
-        if (to != null && activity != null && !busy) {
-            busy = true
-            error = null
-            scope.launch {
-                when (val r = app.parley.android.data.PhoneProof.send(activity, to, sent?.resend?.takeIf { sentTo == to })) {
-                    is app.parley.android.data.PhoneProof.Sent.Code -> { sent = r; sentTo = to; sentAt = System.currentTimeMillis(); smsCode = "" }
-                    is app.parley.android.data.PhoneProof.Sent.Done -> create(r.token)
-                    is app.parley.android.data.PhoneProof.Sent.Failed -> error = t(if (r.wrongNumber) "errors.auth.phoneInvalid" else "auth.code.sendFailed")
-                    is app.parley.android.data.PhoneProof.Sent.Auto -> error = t("auth.code.sendFailed")
-                }
-                busy = false
-            }
-        }
-    }
-    val next = {
-        if (ok && !busy) {
-            if (at < last) { error = null; at++ }
-            else if (proving && sent == null) sendCode()
-            else {
-                busy = true
-                error = null
-                scope.launch {
-                    val s = sent
-                    if (proving && s != null) {
-                        val token = app.parley.android.data.PhoneProof.confirm(s.verificationId, smsCode)
-                        if (token == null) error = t("auth.code.wrong") else create(token)
-                    } else create("")
-                    busy = false
-                }
-            }
-        }
-    }
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
-        Box(Modifier.fillMaxWidth().height(56.dp)) {
-            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press { back() }, contentAlignment = Alignment.Center) {
-                app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
-            }
-            Box(Modifier.align(Alignment.Center)) { StepDots(at, last + 1) }
-        }
-        Spacer(Modifier.height(34.dp))
-        Txt(
-            when (at) { 0 -> t("auth.step.name"); 1 -> t("auth.step.username"); 2 -> t("auth.step.password"); 3 -> t("auth.step.birthDate"); else -> if (sent == null) t("auth.step.phoneProof") else t("auth.step.code") },
-            P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp),
-        )
-        Spacer(Modifier.height(20.dp))
-        when (at) {
-            0 -> FloatField(name, { name = it.take(40) }, t("auth.field.name"), height = 64.dp, big = true, ime = ImeAction.Next, onDone = next)
-            1 -> {
-                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, t("auth.field.username"), height = 64.dp, big = true, onDone = next)
-                Txt(if (taken) t("errors.auth.handleTaken") else "3–24 letters, numbers, dots or underscores", P.type.footnote, color = if (taken) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-            }
-            2 -> {
-                FloatField(password, { password = it }, t("auth.field.password"), height = 64.dp, big = true, password = true, onDone = next)
-                Txt(t("auth.field.passwordRule", "min" to 8), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-            }
-            3 -> {
-                FloatField(birth, { v -> birth = formatDate(v) }, t("auth.field.birthDate") + " (YYYY-MM-DD)", height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
-                Txt(t("auth.field.birthDateHint"), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                if (!proving) BotCheckView(bot)
-            }
-            else -> {
-                if (sent == null) {
-                    FloatField(phone, { phone = it.filter { ch -> ch.isDigit() || ch in "+ -()" }.take(24) }, t("auth.field.phoneIndia"), height = 64.dp, big = true, keyboard = KeyboardType.Phone, ime = ImeAction.Done, onDone = next)
-                    Txt(t("auth.field.phoneProofHint"), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                } else {
-                    FloatField(smsCode, { smsCode = it.filter(Char::isDigit).take(6) }, t("auth.field.smsCode"), height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
-                    Txt(t("auth.code.sentTo", "number" to sentTo), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                    Txt(
-                        if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"),
-                        P.type.subhead, weight = FontWeight.Medium, color = if (resendIn > 0 || busy) c.mutedForeground else c.foreground,
-                        modifier = Modifier.padding(top = 10.dp).clip(CircleShape).press(enabled = resendIn == 0 && !busy) { sendCode() }.padding(horizontal = 4.dp, vertical = 6.dp),
-                    )
-                    BotCheckView(bot)
-                }
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        ErrorLine(error)
-        Spacer(Modifier.weight(1f))
-        Box(
-            Modifier.fillMaxWidth().padding(bottom = 16.dp).height(56.dp).press(enabled = ok && !busy, scaleTo = 0.97f) { next() }
-                .then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-            else Txt(if (at < last || (proving && sent == null)) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
-        }
-    }
-}
-
 /** Forgot your password: the username, the recovery code saved at sign-up, and a new password; then the new code, shown once. */
 @Composable
-private fun Recover(onBack: () -> Unit) {
+private fun Recover(bot: BotCheck, onBack: () -> Unit) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val scope = rememberCoroutineScope()
@@ -532,10 +418,9 @@ private fun Recover(onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var fresh by remember { mutableStateOf<String?>(null) }
-    val bot = rememberBotCheck()
     androidx.activity.compose.BackHandler(onBack = onBack)
     fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
-    val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8 && bot.ready
+    val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
         Box(Modifier.fillMaxWidth().height(56.dp)) {
             Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press(onClick = onBack), contentAlignment = Alignment.Center) {
@@ -552,7 +437,6 @@ private fun Recover(onBack: () -> Unit) {
         FloatField(code, { code = it.trim() }, t("auth.field.recoveryCode"))
         Spacer(Modifier.height(6.dp))
         FloatField(password, { password = it }, t("auth.field.newPasswordHint", "min" to 8), password = true, ime = ImeAction.Done)
-        BotCheckView(bot)
         Spacer(Modifier.height(8.dp))
         ErrorLine(error)
         Spacer(Modifier.weight(1f))
@@ -561,7 +445,7 @@ private fun Recover(onBack: () -> Unit) {
                 busy = true
                 error = null
                 scope.launch {
-                    repo.recover(handle, code, password, bot.token).onSuccess { fresh = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
+                    repo.recover(handle, code, password, bot.await()).onSuccess { fresh = it }.onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
                     bot.reset()
                     busy = false
                 }
@@ -585,7 +469,7 @@ private fun formatDate(typed: String): String {
 }
 
 @Composable
-private fun RecoveryCode(code: String, onDone: () -> Unit) {
+internal fun RecoveryCode(code: String, onDone: () -> Unit) {
     val c = P.colors
     val clip = LocalClipboardManager.current
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(24.dp)) {
@@ -604,24 +488,41 @@ private fun RecoveryCode(code: String, onDone: () -> Unit) {
     }
 }
 
-// ----- The check that a person is signing in (Cloudflare Turnstile), only when the server asks for it -----
+// ----- The check that a person is signing in (Cloudflare Turnstile), in the background -----
+// One check for the whole of signing in and creating an account (bot-check.ts on the website): it runs out of sight from the
+// first screen, so its token is ready by the last. Only when Cloudflare isn't sure and wants a tick does it come up, as a card
+// over the screen, and it goes again once ticked.
 
 class BotCheck {
     var siteKey by mutableStateOf<String?>(null)
     var loaded by mutableStateOf(false)
     var token by mutableStateOf<String?>(null)
     var generation by mutableIntStateOf(0)
+    /** The form it is for ("signup", "signin"): the server refuses a token made for another (lib/server/turnstile.ts). */
+    var action by mutableStateOf("signin")
+    /** Cloudflare wants a tick: the card shows. */
+    var asking by mutableStateOf(false)
     val ready get() = loaded && (siteKey == null || !token.isNullOrEmpty())
     fun reset() {
         if (siteKey != null) {
             token = null
+            asking = false
             generation++
         }
+    }
+    fun use(form: String) {
+        if (action != form) { action = form; reset() }
+    }
+    /** The token for a try, waiting up to eight seconds for a check still running. Null when the check is off. */
+    suspend fun await(): String? {
+        if (siteKey == null) return null
+        kotlinx.coroutines.withTimeoutOrNull(8000) { androidx.compose.runtime.snapshotFlow { token }.first { !it.isNullOrEmpty() } }
+        return token
     }
 }
 
 @Composable
-private fun rememberBotCheck(): BotCheck {
+internal fun rememberBotCheck(): BotCheck {
     val check = remember { BotCheck() }
     LaunchedEffect(Unit) {
         check.siteKey = ParleyApp.instance.repo.botSiteKey()
@@ -630,43 +531,54 @@ private fun rememberBotCheck(): BotCheck {
     return check
 }
 
+/** The check itself: out of sight (no room at all) until Cloudflare wants a tick, then a card in the middle of the screen. */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-private fun BotCheckView(check: BotCheck) {
+internal fun BotCheckHost(check: BotCheck) {
     val key = check.siteKey ?: return
-    val dark = P.colors.dark
+    val c = P.colors
+    val dark = c.dark
     val gen = check.generation
-    Box(Modifier.fillMaxWidth().height(70.dp), contentAlignment = Alignment.Center) {
-        AndroidView(
-            factory = { ctx ->
-                WebView(ctx).apply {
-                    settings.javaScriptEnabled = true
-                    settings.domStorageEnabled = true
-                    setBackgroundColor(0)
-                    addJavascriptInterface(object {
-                        @JavascriptInterface
-                        fun token(t: String) {
-                            post { check.token = t }
-                        }
-                    }, "Parley")
-                }
-            },
-            update = { web ->
-                if (web.tag != gen) {
-                    web.tag = gen
-                    val html = """
-                        <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-                        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ready&render=explicit" async defer></script>
-                        <style>html,body{margin:0;background:transparent;display:flex;justify-content:center}</style></head>
-                        <body><div id="w"></div><script>
-                        function ready(){turnstile.render('#w',{sitekey:'$key',theme:'${if (dark) "dark" else "light"}',size:'flexible',
-                        callback:function(t){Parley.token(t)},'expired-callback':function(){Parley.token('')},'error-callback':function(){Parley.token('')}})}
-                        </script></body></html>
-                    """.trimIndent()
-                    web.loadDataWithBaseURL(app.parley.android.BuildConfig.SERVER + "/", html, "text/html", "utf-8", null)
-                }
-            },
-            modifier = Modifier.fillMaxWidth().height(70.dp),
-        )
+    val action = check.action
+    Box(Modifier.fillMaxSize().then(if (check.asking) Modifier.background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f)) else Modifier), contentAlignment = Alignment.Center) {
+        Box(
+            if (check.asking) Modifier.padding(24.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card).padding(vertical = 18.dp, horizontal = 12.dp)
+            else Modifier.size(1.dp).graphicsLayer { alpha = 0f },
+            contentAlignment = Alignment.Center,
+        ) {
+            AndroidView(
+                factory = { ctx ->
+                    WebView(ctx).apply {
+                        settings.javaScriptEnabled = true
+                        settings.domStorageEnabled = true
+                        setBackgroundColor(0)
+                        addJavascriptInterface(object {
+                            @JavascriptInterface
+                            fun token(t: String) { post { check.token = t; if (t.isNotEmpty()) check.asking = false } }
+                            @JavascriptInterface
+                            fun asking(on: Boolean) { post { check.asking = on } }
+                        }, "Parley")
+                    }
+                },
+                update = { web ->
+                    val tag = "$gen/$action/$dark"
+                    if (web.tag != tag) {
+                        web.tag = tag
+                        val html = """
+                            <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+                            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ready&render=explicit" async defer></script>
+                            <style>html,body{margin:0;background:transparent;display:flex;justify-content:center}</style></head>
+                            <body><div id="w"></div><script>
+                            function ready(){turnstile.render('#w',{sitekey:'$key',action:'$action',appearance:'interaction-only',theme:'${if (dark) "dark" else "light"}',size:'flexible',
+                            callback:function(t){Parley.token(t)},'expired-callback':function(){Parley.token('')},'error-callback':function(){Parley.token('')},
+                            'before-interactive-callback':function(){Parley.asking(true)},'after-interactive-callback':function(){Parley.asking(false)}})}
+                            </script></body></html>
+                        """.trimIndent()
+                        web.loadDataWithBaseURL(app.parley.android.BuildConfig.SERVER + "/", html, "text/html", "utf-8", null)
+                    }
+                },
+                modifier = if (check.asking) Modifier.fillMaxWidth().height(70.dp) else Modifier.size(1.dp),
+            )
+        }
     }
 }

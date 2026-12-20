@@ -905,4 +905,11 @@ export const ha: Translation<typeof en> = {
   "native.videoFailed": "Ba a iya aika wannan bidiyon ba. Gwada wani.",
   "native.voteFailed": "Ba a iya aika zaɓenka ba. Duba haɗin ka.",
   "native.preparingVideos_other": "Ana shirya bidiyoyi {count}",
+  "keyNew": "{name} ya shiga a sabuwar na'ura.",
+  "keyVerify": "Tabbatar da lamba",
+  "link.title": "Buɗe wannan hanyar?",
+  "link.goesTo": "Yana zuwa",
+  "link.unusual": "Wannan hanyar tana da haruffa marasa saba, don haka ƙila ba ta zuwa inda take nunawa. Duba sunan shafin kafin ka buɗe.",
+  "link.stranger": "Wannan ya fito daga wanda baka karɓi buƙatarsa ba tukuna. Duba inda yake zuwa kafin ka buɗe.",
+  "link.open": "Buɗe hanyar",
 };

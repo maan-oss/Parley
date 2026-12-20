@@ -333,7 +333,7 @@ export const zhTW: Translation<typeof en> = {
   "username.title": "使用者名稱",
   "username.changed": "你的使用者名稱已變更為 {handle}",
   "username.wait": "你最近已變更過使用者名稱。你可以在 {date} 再次變更。",
-  "username.invalid": "請使用 3 至 24 個小寫字母、數字、句點或底線。",
+  "username.invalid": "請使用 3 到 24 個字母和數字。",
   "username.change": "變更使用者名稱",
   "phone.title": "電話號碼",
   "phone.placeholder": "選填，例如 +886 912 345 678",

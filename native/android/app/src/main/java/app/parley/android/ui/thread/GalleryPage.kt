@@ -85,6 +85,19 @@ import kotlinx.coroutines.launch
  * The phone's own photo picker drawn inside the dock, where the + menu was (Android 14 and later, with the picker's update
  * from Google Play). Parley never reads the photo library itself: only the photos picked here are shared with it.
  */
+/**
+ * Photos and videos picked in the dock's gallery, waiting in the chat's box for words to go with them (WhatsApp's caption):
+ * they show as small tiles over the words, and the box's Send sends them with what was typed.
+ */
+object StagedMedia {
+    val byChat = androidx.compose.runtime.mutableStateMapOf<String, List<Uri>>()
+    /** How a chat sends them (ThreadScreen's sendPicked): the media and the words to go with them. */
+    val send = HashMap<String, (List<Uri>, String) -> Unit>()
+    fun of(chatId: String): List<Uri> = byChat[chatId].orEmpty()
+    fun add(chatId: String, uris: List<Uri>) { byChat[chatId] = (of(chatId) + uris).distinct().take(30) }
+    fun remove(chatId: String, uri: Uri) { val left = of(chatId) - uri; if (left.isEmpty()) byChat.remove(chatId) else byChat[chatId] = left }
+}
+
 object EmbeddedGallery {
     val available: Boolean by lazy {
         Build.VERSION.SDK_INT >= 34 && runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 15 }.getOrDefault(false)
@@ -102,10 +115,12 @@ object EmbeddedGallery {
 @OptIn(ExperimentalPhotoPickerComposeApi::class)
 @RequiresApi(34)
 @Composable
-internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, onBack: () -> Unit, onSend: (List<Uri>) -> Unit, onFail: () -> Unit) {
+internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, onBack: () -> Unit, onSend: (List<Uri>) -> Unit, onFail: () -> Unit, onAll: () -> Unit = {}, onCount: (Int) -> Unit = {}) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     var picked by remember { mutableStateOf<List<Uri>>(emptyList()) }
+    // The dock makes room for the row of picked photos as it comes (its height follows the count).
+    LaunchedEffect(picked.size) { onCount(picked.size) }
     var leaving by remember { mutableStateOf(false) }
     val grow = remember { Animatable(0f) }
     val state = rememberEmbeddedPhotoPickerState(
@@ -154,32 +169,37 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
             },
         )
         Column(Modifier.fillMaxSize().graphicsLayer { alpha = ((grow.value - 0.45f) / 0.55f).coerceIn(0f, 1f); translationY = (1f - grow.value.coerceIn(0f, 1f)) * 24.dp.toPx() }) {
-            // The gallery's name in the middle; once a photo is picked it morphs into the pill that adds them (the name
-            // drawing in to a metal pill with the count), and back to the name when none are left.
-            Box(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 10.dp)) {
+            // Back at the start (its arrow alone, no ground of its own), the gallery's name in the middle, and at the end All
+            // photos, which opens the phone's own full picker; once a photo is picked it morphs into Send with the count, and
+            // back to All photos when none are left. Send puts them in the chat's box, for words to go with them.
+            Box(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp)) {
                 Box(
-                    Modifier.align(Alignment.CenterStart).size(38.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.9f) { back() },
+                    Modifier.align(Alignment.CenterStart).size(40.dp).clip(CircleShape).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.88f) { back() },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.chevronLeft, c.foreground, size = 20.dp, stroke = 2f) }
+                ) { Icon(Lucide.chevronLeft, c.foreground, size = 22.dp, stroke = 2f) }
+                Txt(t("media.attach.gallery"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.align(Alignment.Center))
                 AnimatedContent(
                     picked.isNotEmpty(),
-                    Modifier.align(Alignment.Center),
+                    Modifier.align(Alignment.CenterEnd).padding(end = 4.dp),
                     transitionSpec = {
                         (fadeIn(tween(180, delayMillis = 60)) + scaleIn(spring(dampingRatio = 0.72f, stiffness = 520f), initialScale = 0.7f)) togetherWith
                             (fadeOut(tween(120)) + scaleOut(tween(180), targetScale = 0.8f)) using
                             androidx.compose.animation.SizeTransform(clip = false) { _, _ -> spring(dampingRatio = 0.8f, stiffness = 480f) }
                     },
-                    contentAlignment = Alignment.Center,
+                    contentAlignment = Alignment.CenterEnd,
                     label = "add",
                 ) { adding ->
-                    if (!adding) Txt(t("media.attach.gallery"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                    if (!adding) Box(
+                        Modifier.height(34.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).press(scaleTo = 0.94f) { onAll() }.padding(horizontal = 13.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Txt(t("media.attach.allPhotos"), P.type.callout.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, maxLines = 1) }
                     else Row(
-                        Modifier.height(38.dp).metal(c, CircleShape).semantics { contentDescription = t("thread.composer.send") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 14.dp, end = 6.dp),
+                        Modifier.height(34.dp).metal(c, CircleShape).semantics { contentDescription = t("thread.composer.send") }.press(scaleTo = 0.94f) { if (picked.isNotEmpty()) onSend(picked) }.padding(start = 14.dp, end = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Txt(t("thread.composer.send"), P.type.callout.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
                         Spacer(Modifier.width(8.dp))
-                        Box(Modifier.size(26.dp).clip(CircleShape).background(c.metalText.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(24.dp).clip(CircleShape).background(c.metalText.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                             AnimatedContent(
                                 picked.size,
                                 transitionSpec = {
@@ -196,8 +216,8 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
             // What's picked, in the order it was picked.
             AnimatedVisibility(picked.isNotEmpty(), enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 420f)) + fadeIn(tween(160)), exit = shrinkVertically(tween(220)) + fadeOut(tween(140))) {
                 LazyRow(
-                    Modifier.fillMaxWidth().height(66.dp),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    Modifier.fillMaxWidth().height(50.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 5.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(picked, key = { it.toString() }) { uri ->
@@ -246,7 +266,7 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 480f)) }
     val c = P.colors
     Box(
-        modifier.size(54.dp).graphicsLayer { val s = 0.5f + 0.5f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
+        modifier.size(40.dp).graphicsLayer { val s = 0.5f + 0.5f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
             .clip(RoundedCornerShape(12.dp)).background(c.muted).press(scaleTo = 0.9f, onClick = onRemove),
     ) {
         // Loading: a small spinner where it will be, and the picture fades in over it.
@@ -254,9 +274,32 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
             if (b != null) Image(b.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(c.mutedForeground, 16.dp) }
         }
-        Box(Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
-            Icon(Lucide.x, Color.White, size = 11.dp, stroke = 2.4f)
+        Box(Modifier.align(Alignment.TopEnd).padding(2.dp).size(15.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
+            Icon(Lucide.x, Color.White, size = 9.dp, stroke = 2.4f)
         }
     }
 }
 
+
+
+/** A photo waiting in the chat's box (StagedMedia): small, with its × to take it out again. */
+@Composable
+internal fun StagedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
+    val context = LocalContext.current
+    val bmp by produceState<android.graphics.Bitmap?>(null, uri) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { context.contentResolver.loadThumbnail(uri, android.util.Size(144, 144), null) }.getOrNull()
+        }
+    }
+    val c = P.colors
+    Box(modifier.size(46.dp).clip(RoundedCornerShape(10.dp)).background(c.muted)) {
+        androidx.compose.animation.Crossfade(bmp, animationSpec = tween(200), label = "staged") { b ->
+            if (b != null) Image(b.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        }
+        Box(
+            Modifier.align(Alignment.TopEnd).padding(2.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f))
+                .semantics { contentDescription = t("calls.remove.remove") }.press(scaleTo = 0.85f, onClick = onRemove),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.x, Color.White, size = 11.dp, stroke = 2.4f) }
+    }
+}

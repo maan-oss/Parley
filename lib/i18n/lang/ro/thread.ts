@@ -935,4 +935,11 @@ export const ro: Translation<typeof en> = {
   "native.videoFailed": "Videoclipul acela nu a putut fi trimis. Încearcă altul.",
   "native.voteFailed": "Votul tău nu a putut fi trimis. Verifică-ți conexiunea.",
   "native.preparingVideos_other": "Se pregătesc {count} videoclipuri",
+  "keyNew": "{name} s-a conectat pe un dispozitiv nou.",
+  "keyVerify": "Verifică persoana de contact",
+  "link.title": "Deschizi acest link?",
+  "link.goesTo": "Duce la",
+  "link.unusual": "Acest link are caractere neobișnuite, așa că s-ar putea să nu ducă unde pare. Verifică numele site-ului înainte să-l deschizi.",
+  "link.stranger": "Vine de la cineva a cărui cerere nu ai acceptat-o încă. Verifică unde duce înainte să-l deschizi.",
+  "link.open": "Deschide linkul",
 };

@@ -457,4 +457,11 @@ export const si: Translation<typeof en> = {
   "pins.limitBody": "ඒ වෙනුවට මෙම චැට් එක ෆෝල්ඩරයකට එක් කරන්න. ෆෝල්ඩර ඔබේ චැට්වල ඉහළින් පෙරහන් ලෙස පෙන්වයි.",
   "pins.addToFolder": "ඒ වෙනුවට ෆෝල්ඩරයට එක් කරන්න",
   "pins.morePlus": "Parley Plus සමඟ {count}ක් දක්වා තබන්න",
+  "signIn.title": "{device} හි නව පුරනයක්",
+  "signIn.body": "{time}. මෙය ඔබ නොවේ නම්, එය ඉවත් කරන්න.",
+  "signIn.review": "උපාංග බලන්න",
+  "newContact.title": "නව සම්බන්ධතාවය",
+  "newContact.find": "ඔවුන් සොයා ගැනීමට Parley හි ඔවුන්ගේ පරිශීලක නාමය ටයිප් කරන්න.",
+  "newContact.none": "Parley හි කිසිවෙකුට එම පරිශීලක නාමය නැත.",
+  "newContact.looking": "සොයමින්…",
 };

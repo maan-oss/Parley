@@ -457,4 +457,11 @@ export const fil: Translation<typeof en> = {
   "pins.limitBody": "Idagdag na lang ang chat na ito sa isang folder. Lumalabas ang mga folder bilang mga filter sa itaas ng iyong mga chat.",
   "pins.addToFolder": "Idagdag sa folder na lang",
   "pins.morePlus": "Mag-pin ng hanggang {count} gamit ang Parley Plus",
+  "signIn.title": "Bagong sign-in sa {device}",
+  "signIn.body": "{time}. Kung hindi ikaw ito, i-sign out ito.",
+  "signIn.review": "Tingnan ang mga device",
+  "newContact.title": "Bagong contact",
+  "newContact.find": "I-type ang username nila sa Parley para mahanap sila.",
+  "newContact.none": "Walang tao sa Parley na may ganyang username.",
+  "newContact.looking": "Hinahanap…",
 };

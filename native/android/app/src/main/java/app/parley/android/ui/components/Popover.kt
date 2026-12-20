@@ -94,8 +94,10 @@ object Popovers {
                             val p = e.changes.first().position
                             val at = rootAt?.takeIf { it.isAttached }?.localToWindow(p) ?: p
                             if (!cardAt.contains(at)) {
+                                // A press on the pill that opened this card only folds it (it would open it again as it lifts).
+                                val own = shown.lastOrNull { !it.second.leaving }?.second?.anchor?.contains(at) == true
                                 close()
-                                blocking = PickerPills.at.values.none { it.contains(at) }
+                                blocking = own || PickerPills.at.values.none { it.contains(at) }
                             }
                         }
                     }

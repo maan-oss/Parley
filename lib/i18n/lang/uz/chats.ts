@@ -457,4 +457,11 @@ export const uz: Translation<typeof en> = {
   "pins.limitBody": "Buning o‘rniga suhbatni jildga qo‘shing. Jildlar suhbatlaringiz tepasida filtr sifatida ko‘rinadi.",
   "pins.addToFolder": "Jildga qo‘shish",
   "pins.morePlus": "Parley Plus bilan {count} tagacha mahkamlang",
+  "signIn.title": "{device} qurilmasida yangi kirish",
+  "signIn.body": "{time}. Bu siz bo‘lmasangiz, undan chiqing.",
+  "signIn.review": "Qurilmalarni ko‘rish",
+  "newContact.title": "Yangi kontakt",
+  "newContact.find": "Topish uchun uning Parley foydalanuvchi nomini yozing.",
+  "newContact.none": "Parley’da hech kimda bu foydalanuvchi nomi yo‘q.",
+  "newContact.looking": "Qidirilmoqda…",
 };

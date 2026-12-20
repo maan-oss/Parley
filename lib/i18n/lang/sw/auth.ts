@@ -13,7 +13,7 @@ export const sw: Translation<typeof en> = {
   "mode.signUp": "Unda akaunti",
   "field.name": "Jina lako",
   "field.username": "Jina la mtumiaji",
-  "field.usernameHint": "Herufi 3–24, namba, nukta au mstari wa chini",
+  "field.usernameHint": "Herufi na nambari 3 hadi 24",
   "field.phone": "Namba ya simu (si lazima)",
   "field.recoveryCode": "Msimbo wa urejeshaji",
   "field.password": "Nenosiri",
@@ -75,4 +75,8 @@ export const sw: Translation<typeof en> = {
   "invitedShort": "Umealikwa.",
   "native.linkFromApp": "Akaunti hii huingia kutoka kwenye simu yake yenyewe.",
   "native.copyCode": "Nakili msimbo",
+  "username.suggest": "Jaribu mojawapo ya haya",
+  "oauth.google": "Endelea na Google",
+  "oauth.apple": "Endelea na Apple",
+  "oauth.or": "au",
 };

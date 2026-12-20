@@ -457,4 +457,11 @@ export const zhCN: Translation<typeof en> = {
   "pins.limitBody": "你可以改为把这个聊天加入文件夹。文件夹会作为筛选项显示在聊天列表顶部。",
   "pins.addToFolder": "改为加入文件夹",
   "pins.morePlus": "使用 Parley Plus 最多置顶 {count} 个",
+  "signIn.title": "{device} 上有新的登录",
+  "signIn.body": "{time}。如果不是你本人，请将其退出登录。",
+  "signIn.review": "查看设备",
+  "newContact.title": "新联系人",
+  "newContact.find": "输入对方的 Parley 用户名来查找。",
+  "newContact.none": "Parley 上没有人使用这个用户名。",
+  "newContact.looking": "正在查找…",
 };

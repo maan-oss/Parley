@@ -20,4 +20,10 @@ export const mr: Translation<typeof en> = {
   "offerYes": "इथे आणा",
   "native.onOther_one": "{count} आधीचा मेसेज तुमच्या इतर डिव्हाइसवर आहे. त्यांपैकी एकावर Parley उघडा आणि इथे वाचण्यासाठी शेअर वर टॅप करा.",
   "native.onOther_other": "{count} आधीचे मेसेज तुमच्या इतर डिव्हाइसवर आहेत. त्यांपैकी एकावर Parley उघडा आणि इथे वाचण्यासाठी शेअर वर टॅप करा.",
+  "range.title": "किती जुने?",
+  "range.month": "मागील महिना",
+  "range.half": "मागील 6 महिने",
+  "range.year": "मागील वर्ष",
+  "range.all": "सर्व काही",
+  "range.background": "ते येईपर्यंत चॅट करत राहा. सगळे पार्श्वभूमीत होते.",
 };

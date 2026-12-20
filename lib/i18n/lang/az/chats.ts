@@ -457,4 +457,11 @@ export const az: Translation<typeof en> = {
   "pins.limitBody": "Bunun əvəzinə söhbəti qovluğa əlavə edin. Qovluqlar söhbətlərinizin yuxarısında filtr kimi görünür.",
   "pins.addToFolder": "Qovluğa əlavə edin",
   "pins.morePlus": "Parley Plus ilə {count}-ə qədər sancın",
+  "signIn.title": "{device} cihazında yeni giriş",
+  "signIn.body": "{time}. Bu siz deyildinizsə, çıxış edin.",
+  "signIn.review": "Cihazlara baxın",
+  "newContact.title": "Yeni kontakt",
+  "newContact.find": "Tapmaq üçün onun Parley istifadəçi adını yazın.",
+  "newContact.none": "Parley-də bu istifadəçi adı ilə heç kim yoxdur.",
+  "newContact.looking": "Axtarılır…",
 };

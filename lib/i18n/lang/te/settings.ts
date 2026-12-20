@@ -333,7 +333,7 @@ export const te: Translation<typeof en> = {
   "username.title": "యూజర్‌నేమ్",
   "username.changed": "మీ యూజర్‌నేమ్ ఇప్పుడు {handle}",
   "username.wait": "మీరు ఇటీవల మీ యూజర్‌నేమ్ మార్చారు. {date}న మళ్ళీ మార్చవచ్చు.",
-  "username.invalid": "3 నుండి 24 చిన్న అక్షరాలు, అంకెలు, చుక్కలు లేదా అండర్‌స్కోర్‌లు ఉపయోగించండి.",
+  "username.invalid": "3 నుండి 24 అక్షరాలు మరియు అంకెలు వాడండి.",
   "username.change": "యూజర్‌నేమ్ మార్చండి",
   "phone.title": "ఫోన్ నంబర్",
   "phone.placeholder": "ఐచ్ఛికం, ఉదా. +61 400 000 000",

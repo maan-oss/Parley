@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.press
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.togetherWith
@@ -268,6 +270,16 @@ fun ChatsScreen(nav: Navigator) {
     // "Search or start a new chat" finds people on Parley too, as WhatsApp's and Telegram's search do: by name, username or a
     // whole phone number, less the ones already in a chat above.
     var people by remember { mutableStateOf(emptyList<uniffi.parley_core.Person>()) }
+    // New sign-ins to this account (recentSignIns), less the ones already looked at; asked again each time Chats is shown.
+    val seenSignIns by SignInNotices.seenIds.collectAsStateWithLifecycle()
+    var signInList by remember { mutableStateOf(emptyList<JSONObject>()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            signInList = repo.actionList("recentSignIns", "[]")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
+            delay(120_000)
+        }
+    }
+    val signIns = signInList.filter { it.optString("id") !in seenSignIns }
     LaunchedEffect(q, view) {
         if (q.trim().length < 2 || view != "chats") { people = emptyList(); return@LaunchedEffect }
         delay(260)
@@ -405,9 +417,21 @@ fun ChatsScreen(nav: Navigator) {
                     if (own != null) editFolder(own, folders, scope) else { filter = value; swiped = null }
                 }, onNewFolder = { editFolder(null, folders, scope) })
             } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
-            // Choosing chats, the rows above them (Archived, Requests, Communities…) step away: they can't be chosen, and the chats move up.
-            if (shelfOpen && !lifted && !selecting && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
-                Box(Modifier.animateItem(fadeInSpec = tween(300, easing = app.parley.android.ui.components.LiftCurve), placementSpec = null, fadeOutSpec = tween(260, easing = app.parley.android.ui.components.LiftCurve))) { ListRows(tiles) }
+            // A device that signed in to this account after this phone did: said once, at the top, until it's looked at or closed.
+            if (view == "chats" && !searching) signIns.firstOrNull()?.let { s ->
+                item(key = "signin:" + s.optString("id"), contentType = "signin") {
+                    NewSignInCard(s, Modifier.animateItem(), onReview = { SignInNotices.seen(s.optString("id")); nav.push(Route.Devices) }) { SignInNotices.seen(s.optString("id")) }
+                }
+            }
+            // Choosing chats, the rows above them (Archived, Requests, Communities…) stay where they are, faded and out of reach: they
+            // can't be chosen. (Taking them out moved the list, and the title with it: leaving the choosing, "Chats" came back
+            // down from its small pill and slid across to its place.)
+            if (shelfOpen && !lifted && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
+                val dim by androidx.compose.animation.core.animateFloatAsState(if (selecting) 0.35f else 1f, tween(220), label = "rowsDim")
+                Box(Modifier.animateItem(fadeInSpec = tween(300, easing = app.parley.android.ui.components.LiftCurve), placementSpec = null, fadeOutSpec = tween(260, easing = app.parley.android.ui.components.LiftCurve)).graphicsLayer { alpha = dim }) {
+                    ListRows(tiles)
+                    if (selecting) Box(Modifier.matchParentSize().pointerInput(Unit) { detectTapGestures { } })
+                }
             }
             if (shortcutChats.isNotEmpty() && view == "chats" && !searching && !lifted) item(key = "people", contentType = "people") {
                 LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -1558,4 +1582,40 @@ internal object ChatsDrop { var played = false }
 private fun muteLength(n: Int, unit: android.icu.util.MeasureUnit): String {
     val locale = android.icu.util.ULocale.forLanguageTag(app.parley.android.data.languageInfo(app.parley.android.data.Words.language).locale)
     return android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))
+}
+
+
+/** The sign-ins looked at or closed on this phone, kept across restarts, so each notice shows once. */
+object SignInNotices {
+    private const val KEY = "seen-sign-ins"
+    private val prefs get() = app.parley.android.ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE)
+    val seenIds = kotlinx.coroutines.flow.MutableStateFlow(prefs.getStringSet(KEY, emptySet()).orEmpty())
+    fun seen(id: String) {
+        val next = (seenIds.value + id).toList().takeLast(30).toSet()
+        seenIds.value = next
+        prefs.edit().putStringSet(KEY, next).apply()
+    }
+}
+
+/** chat-list.tsx NewSignInCard: a new device on the account, when, and a way to check the devices; closed, it doesn't come back. */
+@Composable
+private fun NewSignInCard(s: JSONObject, modifier: Modifier, onReview: () -> Unit, onClose: () -> Unit) {
+    val c = P.colors
+    Row(
+        modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card)
+            .border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(20.dp)).padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(38.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
+            Icon(Lucide.shieldAlert, c.foreground, size = 19.dp, stroke = 1.9f)
+        }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Txt(t("chats.signIn.title", "device" to s.optString("device")), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 19.sp), weight = FontWeight.SemiBold, maxLines = 2)
+            Txt(t("chats.signIn.body", "time" to app.parley.android.data.Fmt.listTime(s.optLong("at"))), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+            Txt(t("chats.signIn.review"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp).clip(CircleShape).press(scaleTo = 0.96f, onClick = onReview).padding(vertical = 2.dp))
+        }
+        Box(Modifier.size(36.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.9f, onClick = onClose), contentAlignment = Alignment.Center) {
+            Icon(Lucide.x, c.mutedForeground, size = 18.dp, stroke = 2f)
+        }
+    }
 }

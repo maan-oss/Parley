@@ -333,7 +333,7 @@ export const da: Translation<typeof en> = {
   "username.title": "Brugernavn",
   "username.changed": "Dit brugernavn er nu {handle}",
   "username.wait": "Du har for nylig ændret dit brugernavn. Du kan ændre det igen den {date}.",
-  "username.invalid": "Brug 3 til 24 små bogstaver, tal, punktummer eller understregninger.",
+  "username.invalid": "Brug 3 til 24 bogstaver og tal.",
   "username.change": "Skift brugernavn",
   "phone.title": "Telefonnummer",
   "phone.placeholder": "Valgfrit, f.eks. +61 400 000 000",

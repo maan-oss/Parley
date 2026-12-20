@@ -905,4 +905,11 @@ export const nb: Translation<typeof en> = {
   "native.videoFailed": "Den videoen kunne ikke sendes. Prøv en annen.",
   "native.voteFailed": "Stemmen din kunne ikke sendes. Sjekk tilkoblingen.",
   "native.preparingVideos_other": "Klargjør {count} videoer",
+  "keyNew": "{name} logget på en ny enhet.",
+  "keyVerify": "Bekreft kontakt",
+  "link.title": "Åpne denne lenken?",
+  "link.goesTo": "Går til",
+  "link.unusual": "Denne lenken har uvanlige tegn, så den går kanskje ikke dit den ser ut til. Sjekk navnet på nettstedet før du åpner den.",
+  "link.stranger": "Dette kom fra noen du ikke har godtatt forespørselen fra ennå. Sjekk hvor den går før du åpner den.",
+  "link.open": "Åpne lenke",
 };

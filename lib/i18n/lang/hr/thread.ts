@@ -937,4 +937,11 @@ export const hr: Translation<typeof en> = {
   "native.videoFailed": "Taj videozapis nije poslan. Pokušajte s drugim.",
   "native.voteFailed": "Vaš glas nije poslan. Provjerite vezu.",
   "native.preparingVideos_other": "Priprema se {count} videozapisa",
+  "keyNew": "{name} se prijavio na novom uređaju.",
+  "keyVerify": "Potvrdi kontakt",
+  "link.title": "Otvoriti ovu poveznicu?",
+  "link.goesTo": "Vodi na",
+  "link.unusual": "Ova poveznica ima neobične znakove pa možda ne vodi tamo kamo se čini. Provjeri ime stranice prije otvaranja.",
+  "link.stranger": "Ovo je od nekoga čiji zahtjev još nisi prihvatio. Provjeri kamo vodi prije otvaranja.",
+  "link.open": "Otvori poveznicu",
 };

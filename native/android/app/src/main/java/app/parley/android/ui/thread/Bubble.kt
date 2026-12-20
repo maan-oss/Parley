@@ -343,7 +343,19 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
         val isEvent = m.kind == "event" && !m.deleted && !m.waiting
         val isProduct = m.kind == "product" && !m.deleted && !m.waiting
         val plainText = m.deleted || m.waiting || (!hasMedia && !isVoice && !isDoc && !isPoll && !isLocation && !isContact && !isEvent && !isProduct && !m.viewOnce)
+        // A plan's link on its own is the plan itself (Apple Invites' card): the card fills the bubble inside an even 3 frame,
+        // and the time sits in the card's own foot, not on a strip of bubble under it.
+        val planOnly = plainText && !m.deleted && !m.waiting && m.kind == "text" && m.body.contains("/plan/") &&
+            remember(m.body) { planIn(m.body)?.let { m.body.trim() == it.third } == true }
         BubbleFace(mine, tail, modifier.widthIn(max = maxWidth).padding(0.dp)) {
+            if (planOnly) {
+                val p = remember(m.body) { planIn(m.body)!! }
+                Column(Modifier.padding(3.dp)) {
+                    if (header != null) Box(Modifier.padding(start = 9.dp, end = 9.dp, top = 3.dp, bottom = 4.dp)) { header() }
+                    PlanCardBlock(p.first, p.second, p.third, mine, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
+                }
+                return@BubbleFace
+            }
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
                 Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)) {
@@ -531,8 +543,9 @@ internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String
             val nav = app.parley.android.ui.nav.LocalNav.current
             val dark = P.colors.dark
             // A mention in someone else's message wears the named person's colour, as a sender's name does; in one's own, bold alone.
-            val shown = remember(body, find, mentions, dark, lead, chips) {
-                val words = linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else nameInk(m.hue, dark) }, chips = chips, onChip = onChip) { id ->
+            val trusted = mine || LocalTrustLinks.current
+            val shown = remember(body, find, mentions, dark, lead, chips, trusted) {
+                val words = linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else nameInk(m.hue, dark) }, chips = chips, onChip = onChip, trusted = trusted) { id ->
                     nav?.push(app.parley.android.ui.nav.Route.Person(id))
                 }
                 if (lead == null) words else androidx.compose.ui.text.buildAnnotatedString {
@@ -1215,7 +1228,7 @@ internal fun planIn(body: String): Triple<String, String, String>? {
 
 /** plan-card.tsx PlanCard: the plan's cover, name and time, how many are going, and Open plan (its page, in the browser). */
 @Composable
-internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean, fg: Color) {
+internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean, fg: Color, stamp: (@Composable () -> Unit)? = null) {
     val repo = app.parley.android.ParleyApp.instance.repo
     val context = androidx.compose.ui.platform.LocalContext.current
     val live by androidx.compose.runtime.produceState<String?>(null, id) {
@@ -1232,7 +1245,7 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
     // Where the card is, for the plan to grow out of it (plan-view.tsx PlanOverlay).
     var at by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     Column(
-        Modifier.padding(bottom = 6.dp).width(310.dp).onGloballyPositioned { at = it.boundsInRoot() }.clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))
+        Modifier.padding(bottom = if (stamp != null) 0.dp else 6.dp).width(300.dp).onGloballyPositioned { at = it.boundsInRoot() }.clip(RoundedCornerShape(15.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))
             .press(enabled = !lost, scaleTo = 0.985f) { app.parley.android.ui.chats.PlanOverlay.show(id, key, at) },
     ) {
         if (plan != null) {
@@ -1250,16 +1263,17 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
         } else Box(Modifier.fillMaxWidth().height(156.dp).background(fg.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
             if (lost) Icon(Lucide.calendarOff, fg.copy(alpha = 0.5f), size = 26.dp, stroke = 1.6f)
         }
-        Row(Modifier.fillMaxWidth().height(32.dp).padding(start = 12.dp, end = 12.dp, bottom = 7.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth().height(40.dp).padding(start = 12.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val news = plan?.optJSONArray("news")?.let { a -> a.optJSONObject(a.length() - 1) }?.takeIf { System.currentTimeMillis() - it.optLong("at") < 3 * 86_400_000L }?.optString("text")
             Txt(
                 when { lost -> t("chats.plan.goneTitle"); plan == null -> " "; off -> t("chats.plan.off"); news != null -> news; else -> t("chats.plan.going", "count" to (ready?.optInt("going") ?: 0)) },
                 P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), color = fg.copy(alpha = if (news != null && !off) 0.9f else 0.7f), weight = if (news != null && !off) FontWeight.Medium else null, maxLines = 1, modifier = Modifier.weight(1f),
             )
             if (!lost) Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(t("chats.plan.open"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), color = fg.copy(alpha = 0.85f), weight = FontWeight.SemiBold)
+                Txt(t("chats.plan.open"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 14.sp), color = fg.copy(alpha = 0.85f), weight = FontWeight.SemiBold)
                 Icon(Lucide.chevronRight, fg.copy(alpha = 0.85f), size = 13.dp, stroke = 2.4f)
             }
+            stamp?.invoke()
         }
     }
 }

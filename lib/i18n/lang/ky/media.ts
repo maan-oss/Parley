@@ -365,4 +365,5 @@ export const ky: Translation<typeof en> = {
   "editor.trimLong": "{max} секундга чейин. Бөлүшө турган бөлүктү тандоо үчүн алкакты жылдырыңыз.",
   "editor.hdTooLong": "HD'ге {seconds} секундга чейин батат",
   "photo.movingPlus": "Кыймылдаган профиль сүрөттөрү Parley Plus менен келет.",
+  "attach.allPhotos": "Бардык сүрөттөр",
 };

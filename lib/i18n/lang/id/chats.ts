@@ -457,4 +457,11 @@ export const id: Translation<typeof en> = {
   "pins.limitBody": "Tambahkan chat ini ke folder saja. Folder muncul sebagai filter di bagian atas chat Anda.",
   "pins.addToFolder": "Tambahkan ke folder saja",
   "pins.morePlus": "Sematkan hingga {count} dengan Parley Plus",
+  "signIn.title": "Login baru di {device}",
+  "signIn.body": "{time}. Jika itu bukan kamu, keluarkan.",
+  "signIn.review": "Tinjau perangkat",
+  "newContact.title": "Kontak baru",
+  "newContact.find": "Ketik nama pengguna Parley-nya untuk menemukannya.",
+  "newContact.none": "Tidak ada yang memakai nama pengguna itu di Parley.",
+  "newContact.looking": "Mencari…",
 };

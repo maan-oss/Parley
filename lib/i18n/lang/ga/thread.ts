@@ -977,4 +977,11 @@ export const ga: Translation<typeof en> = {
   "native.videoFailed": "Níorbh fhéidir an físeán sin a sheoladh. Bain triail as ceann eile.",
   "native.voteFailed": "Níorbh fhéidir do vóta a sheoladh. Seiceáil do nasc.",
   "native.preparingVideos_other": "{count} fhíseán á n-ullmhú",
+  "keyNew": "Shínigh {name} isteach ar ghléas nua.",
+  "keyVerify": "Fíoraigh teagmháil",
+  "link.title": "An nasc seo a oscailt?",
+  "link.goesTo": "Téann sé chuig",
+  "link.unusual": "Tá carachtair neamhghnácha sa nasc seo, mar sin b'fhéidir nach dtéann sé áit a bhfuil cuma air. Seiceáil ainm an tsuímh sula n-osclaíonn tú é.",
+  "link.stranger": "Tháinig sé seo ó dhuine nár ghlac tú lena iarratas fós. Seiceáil cá dtéann sé sula n-osclaíonn tú é.",
+  "link.open": "Oscail an nasc",
 };

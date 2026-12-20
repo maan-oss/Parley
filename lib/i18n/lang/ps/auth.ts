@@ -13,7 +13,7 @@ export const ps: Translation<typeof en> = {
   "mode.signUp": "حساب جوړ کړئ",
   "field.name": "ستاسو نوم",
   "field.username": "کارن نوم",
-  "field.usernameHint": "۳ تر ۲۴ توري، شمېرې، ټکي یا ټیټ کرښې",
+  "field.usernameHint": "له ۳ تر ۲۴ پورې توري او شمېرې",
   "field.phone": "د تلیفون شمېره (اختیاري)",
   "field.recoveryCode": "د بیرته ترلاسه کولو کوډ",
   "field.password": "پټنوم",
@@ -75,4 +75,8 @@ export const ps: Translation<typeof en> = {
   "invitedShort": "تاسو رابلل شوي یاست.",
   "native.linkFromApp": "دا حساب له خپل تلیفون څخه ننوځي.",
   "native.copyCode": "کوډ کاپي کړئ",
+  "username.suggest": "له دې یو وازمویئ",
+  "oauth.google": "د Google سره دوام ورکړئ",
+  "oauth.apple": "د Apple سره دوام ورکړئ",
+  "oauth.or": "یا",
 };

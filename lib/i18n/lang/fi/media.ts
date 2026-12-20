@@ -365,4 +365,5 @@ export const fi: Translation<typeof en> = {
   "editor.trimLong": "Enintään {max} sekuntia. Siirrä kehystä valitaksesi jaettavan osan.",
   "editor.hdTooLong": "HD:hen mahtuu enintään {seconds} sekuntia",
   "photo.movingPlus": "Liikkuvat profiilikuvat kuuluvat Parley Plusiin.",
+  "attach.allPhotos": "Kaikki kuvat",
 };

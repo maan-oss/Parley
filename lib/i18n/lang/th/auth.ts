@@ -13,7 +13,7 @@ export const th: Translation<typeof en> = {
   "mode.signUp": "สร้างบัญชี",
   "field.name": "ชื่อของคุณ",
   "field.username": "ชื่อผู้ใช้",
-  "field.usernameHint": "3–24 ตัวอักษร ตัวเลข จุด หรือขีดล่าง",
+  "field.usernameHint": "ตัวอักษรและตัวเลข 3 ถึง 24 ตัว",
   "field.phone": "หมายเลขโทรศัพท์ (ไม่บังคับ)",
   "field.recoveryCode": "รหัสกู้คืน",
   "field.password": "รหัสผ่าน",
@@ -75,4 +75,8 @@ export const th: Translation<typeof en> = {
   "invitedShort": "คุณได้รับคำเชิญ",
   "native.linkFromApp": "บัญชีนี้ลงชื่อเข้าใช้จากโทรศัพท์ของตัวเอง",
   "native.copyCode": "คัดลอกรหัส",
+  "username.suggest": "ลองใช้อันใดอันหนึ่งนี้",
+  "oauth.google": "ดำเนินการต่อด้วย Google",
+  "oauth.apple": "ดำเนินการต่อด้วย Apple",
+  "oauth.or": "หรือ",
 };

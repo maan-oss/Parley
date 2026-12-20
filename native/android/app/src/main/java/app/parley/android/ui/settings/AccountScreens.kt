@@ -285,7 +285,7 @@ fun UsernameScreen(nav: Navigator) {
         free = false
         val h = handle.trim().lowercase()
         if (h == me?.handle) { note = null; return@LaunchedEffect }
-        if (!Regex("^[a-z0-9_.]{3,30}$").matches(h)) { note = "3 to 30 letters, numbers, dots or underscores."; return@LaunchedEffect }
+        if (!Regex("^[a-z0-9]{3,24}$").matches(h)) { note = t("auth.field.usernameHint"); return@LaunchedEffect }
         delay(300)
         val taken = repo.engine.handleTaken(h)
         free = !taken

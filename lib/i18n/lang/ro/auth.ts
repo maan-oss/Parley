@@ -13,7 +13,7 @@ export const ro: Translation<typeof en> = {
   "mode.signUp": "Creați un cont",
   "field.name": "Numele dumneavoastră",
   "field.username": "Nume de utilizator",
-  "field.usernameHint": "3–24 de litere, cifre, puncte sau caracterul _",
+  "field.usernameHint": "Între 3 și 24 de litere și cifre",
   "field.phone": "Număr de telefon (opțional)",
   "field.recoveryCode": "Cod de recuperare",
   "field.password": "Parolă",
@@ -75,4 +75,8 @@ export const ro: Translation<typeof en> = {
   "invitedShort": "Ești invitat.",
   "native.linkFromApp": "Acest cont se conectează de pe propriul telefon.",
   "native.copyCode": "Copiază codul",
+  "username.suggest": "Încearcă unul dintre acestea",
+  "oauth.google": "Continuă cu Google",
+  "oauth.apple": "Continuă cu Apple",
+  "oauth.or": "sau",
 };

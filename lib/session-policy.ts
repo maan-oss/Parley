@@ -10,6 +10,10 @@ export const HOUR_MS = 60 * 60 * 1000;
 // signed in (and keeps getting its alerts), as WhatsApp's does.
 export const WEB_SESSION_MS = 6 * HOUR_MS;
 export const APP_SESSION_MS = 90 * 24 * HOUR_MS;
+// Any other browser or computer: 30 days from its last use, then it signs in again, as WhatsApp's linked devices do.
+export const BROWSER_SESSION_MS = 30 * 24 * HOUR_MS;
+// The most devices one account is signed in on at once. Signing in on one more signs out the one used longest ago.
+export const MAX_DEVICES = 5;
 
 // The Parley app's WebView user agent carries this mark (capacitor.config.ts, android.appendUserAgent). Anything without it
 // is a browser.
@@ -24,7 +28,7 @@ export function sessionKindOf(userAgent: string): SessionKind {
 }
 
 export function sessionLifetimeMs(kind: SessionKind): number {
-  return kind === "web" ? WEB_SESSION_MS : APP_SESSION_MS;
+  return kind === "web" ? WEB_SESSION_MS : kind === "browser" ? BROWSER_SESSION_MS : APP_SESSION_MS;
 }
 
 // Whether a session has run past its lifetime. A browser's check is absolute: a busy session still ends at six hours. An app's

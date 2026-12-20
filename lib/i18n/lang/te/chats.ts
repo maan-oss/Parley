@@ -457,4 +457,11 @@ export const te: Translation<typeof en> = {
   "pins.limitBody": "బదులుగా ఈ చాట్‌ను ఒక ఫోల్డర్‌కు జోడించండి. ఫోల్డర్‌లు మీ చాట్‌ల పైభాగంలో ఫిల్టర్‌లుగా కనిపిస్తాయి.",
   "pins.addToFolder": "బదులుగా ఫోల్డర్‌కు జోడించండి",
   "pins.morePlus": "Parley Plusతో {count} వరకు పిన్ చేయండి",
+  "signIn.title": "{device}లో కొత్త సైన్-ఇన్",
+  "signIn.body": "{time}. ఇది మీరు కాకపోతే, సైన్ అవుట్ చేయండి.",
+  "signIn.review": "పరికరాలను చూడండి",
+  "newContact.title": "కొత్త పరిచయం",
+  "newContact.find": "వారిని కనుగొనడానికి Parleyలో వారి వినియోగదారు పేరు టైప్ చేయండి.",
+  "newContact.none": "Parleyలో ఎవరికీ ఆ వినియోగదారు పేరు లేదు.",
+  "newContact.looking": "వెతుకుతోంది…",
 };

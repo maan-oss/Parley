@@ -1,7 +1,7 @@
 "use server";
 
 import { reservedName } from "@/lib/reserved-names";
-import { randomInt } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run, tx } from "@/lib/server/pg";
 import { STRIP_MAX, stripOpenedBy } from "@/lib/server/envelopes";
@@ -60,6 +60,7 @@ import {
   joinByInvite,
   openViewOnce,
   HANDLE,
+  NEW_HANDLE,
   changeHandle,
   nextHandleChange,
   addMembers,
@@ -150,7 +151,7 @@ import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import { iceServersFor } from "@/lib/server/ice";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
-import { looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
+import { identityFromProof, looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
 import { contactLinkCard, contactLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
 
@@ -263,12 +264,12 @@ async function admitSignUp(address: string): Promise<boolean> {
 
 // The checks before a password is looked at, on sign-in and on account recovery: the network's limit, then the bot check.
 // A check that fails is refused. If Cloudflare can't be reached the try goes through, because the limits still apply.
-async function admitSignIn(address: string, botToken: string | undefined): Promise<ReturnType<typeof failure> | null> {
+async function admitSignIn(address: string, botToken: string | undefined, action: string | undefined = "signin"): Promise<ReturnType<typeof failure> | null> {
   const net = networkOf(address);
   if (net !== null && !(await takeAttempt(`signin-net:${net}`, SIGNIN_PER_NETWORK(), ATTEMPT_WINDOW_MINUTES * 60_000))) {
     return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
   }
-  if ((await checkBot(botToken, address)) === "failed") return failure("auth.botCheck");
+  if ((await checkBot(botToken, address, action)) === "failed") return failure("auth.botCheck");
   return null;
 }
 
@@ -315,13 +316,75 @@ async function givenPhone(typed: string, proof: string | undefined, countries: P
   return (await phoneFromProof(token)) ?? "unproved";
 }
 
-export async function signUp(input: { name: string; handle: string; password: string; phone: string; phoneProof?: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ recoveryCode: string }>> {
+// Usernames to offer when the one typed is taken: from the name and the username typed, letters and numbers only, each free.
+export async function suggestHandles(name: string, typed: string): Promise<string[]> {
+  if (typeof name !== "string" || typeof typed !== "string") return [];
+  if (!(await takeAttempt(`handle-suggest:${clientAddress(await headers())}`, 30, 60_000))) return [];
+  const plain = (s: string) => s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const words = name.normalize("NFKD").toLowerCase().split(/\s+/).map(plain).filter(Boolean);
+  const base = plain(typed) || words.join("");
+  if (base.length < 2) return [];
+  const year = new Date().getFullYear() % 100;
+  const pool = new Set<string>();
+  const add = (h: string) => {
+    if (NEW_HANDLE.test(h)) pool.add(h);
+  };
+  if (words.length >= 2) {
+    add(words[0] + words[words.length - 1]);
+    add(words[words.length - 1] + words[0]);
+    add(words[0][0] + words[words.length - 1]);
+  }
+  add(`${base}${year}`);
+  add(`its${base}`);
+  add(`${base}hq`);
+  for (let i = 0; i < 6; i++) add(`${base.slice(0, 20)}${randomInt(10, 9999)}`);
+  const list = [...pool].filter((h) => h !== typed);
+  const taken = new Set((await all<{ handle: string }>("SELECT handle FROM users WHERE handle = ANY(?::text[])", [list])).map((r) => r.handle));
+  return list.filter((h) => !taken.has(h)).slice(0, 3);
+}
+
+// Sign in with Google or Apple (lib/server/phone-proof.ts identityFromProof). A Google or Apple account already tied to a
+// Parley account signs straight in. One that isn't says so, with the name it gives, and sign-up carries on from there with
+// the same proof in place of a password.
+export async function oauthSignIn(input: { proof: string; botToken?: string; language?: string; sim?: string }): Promise<Result<{ signedIn?: boolean; needsAccount?: boolean; name?: string }>> {
+  const address = clientAddress(await headers());
+  // From the sign-in screen or the first sign-up screen, so a check made for either counts.
+  const blocked = await admitSignIn(address, input.botToken, undefined);
+  if (blocked) return blocked;
+  const who = await identityFromProof(input?.proof ?? "");
+  if (!who) return failure("auth.oauthFailed");
+  const link = await one<{ user_id: string }>("SELECT user_id FROM sign_in_links WHERE provider = ? AND subject = ?", [who.provider, who.subject]);
+  if (!link) return { ok: true, needsAccount: true, name: who.name };
+  const row = await one<{ id: string; phone: string | null; phone_cipher: string | null; totp_enabled: number }>("SELECT id, phone, phone_cipher, totp_enabled FROM users WHERE id = ?", [link.user_id]);
+  if (!row) return failure("auth.oauthFailed");
+  // Two-step verification asks for its code with the password; Google or Apple alone doesn't step around it.
+  if (row.totp_enabled) return failure("auth.oauthTwoStep");
+  if (await browserSignInRefused(phoneOf(row))) return failure("auth.linkFromApp");
+  const refused = await mayJoin(row.id);
+  if (refused) return refused;
+  await startSession(row.id, validSimId(input.sim) ? input.sim : null);
+  await settleLanguage(row.id, input.language);
+  return { ok: true, signedIn: true };
+}
+
+// The fewest seconds a person takes from the first sign-up screen to the last: a name, a username, a password and a birthday
+// filled in faster than this were filled in by a script.
+const SIGN_UP_MIN_MS = 2500;
+
+export async function signUp(input: { name: string; handle: string; password: string; phone: string; phoneProof?: string; oauth?: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string; took?: number; trap?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
   if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
+  // A field people never see (the website's), filled in, or a form finished faster than anyone can type: a script.
+  if (input.trap || (typeof input.took === "number" && input.took < SIGN_UP_MIN_MS)) return failure("auth.botCheck");
   // Refused if the check fails or Cloudflare can't be asked: stopping bulk accounts is what the check is for.
-  const bot = await checkBot(input.botToken, address);
+  const bot = await checkBot(input.botToken, address, "signup");
   if (bot === "failed" || bot === "unreachable") return failure("auth.botCheck");
+  // Made with Google or Apple: the account is tied to that sign-in, and has no password of its own until one is set.
+  const via = input.oauth ? await identityFromProof(input.oauth) : null;
+  if (input.oauth && !via) return failure("auth.oauthFailed");
+  if (via && (await one("SELECT 1 FROM sign_in_links WHERE provider = ? AND subject = ?", [via.provider, via.subject]))) return failure("auth.oauthTaken");
+  if (via) input = { ...input, password: randomBytes(24).toString("base64url") };
   const name = input.name.trim().slice(0, 40);
   const handle = input.handle.trim().toLowerCase();
   const phone = await givenPhone(input.phone ?? "", input.phoneProof, readingCountries(null, input.region));
@@ -332,7 +395,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   const age = ageGate(input.birthDate);
   if (age === "missing") return failure("auth.birthDateNeeded");
   if (age === "tooYoung") return failure("auth.tooYoung");
-  if (!HANDLE.test(handle)) return failure("auth.handleInvalid");
+  if (!NEW_HANDLE.test(handle)) return failure("auth.handleInvalid");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
   if (phone === "invalid") return failure("auth.phoneInvalid");
   if (phone === "unproved") return failure("auth.phoneUnproved");
@@ -359,6 +422,7 @@ export async function signUp(input: { name: string; handle: string; password: st
          VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, 0, ?)`,
       [id, handle, kept.phone, kept.phone_cipher, name, hue, passwordHash, sha256(normaliseCode(recoveryCode)), Date.now()],
     );
+    if (via) await run("INSERT INTO sign_in_links (provider, subject, user_id, created_at) VALUES (?, ?, ?, ?)", [via.provider, via.subject, id, Date.now()]);
     const me: User = { id, name, handle, phone: phone ?? "", hue, about: "", photo: "", banner: "", online: true, lastSeen: null, isMe: true };
     await writeDoc(id, emptyState(me, { ...defaultSettings(), language }));
     return true;
@@ -569,6 +633,21 @@ export async function setPhone(raw: string, region?: string, proof?: string): Pr
     await run("UPDATE users SET phone = ?, phone_cipher = ? WHERE id = ?", [kept.phone, kept.phone_cipher, userId]);
     return { ok: true };
   });
+}
+
+// Devices that signed in to this account after this one did, in the last week: the chat list shows each once as a security
+// notice ("New sign-in on Chrome on Windows"), so a sign-in that wasn't the person is seen where they look first.
+export async function recentSignIns(): Promise<{ id: string; device: string; at: number }[]> {
+  const session = await currentSession();
+  if (!session) return [];
+  const mine = await one<{ created_at: number }>("SELECT created_at FROM sessions WHERE id = ?", [session.sessionId]);
+  if (!mine) return [];
+  const since = Math.max(Number(mine.created_at), Date.now() - 7 * 86_400_000);
+  const rows = await all<{ id: string; device: string; created_at: number }>(
+    "SELECT id, device, created_at FROM sessions WHERE user_id = ? AND id <> ? AND created_at > ? ORDER BY created_at DESC LIMIT 3",
+    [session.userId, session.sessionId, since],
+  );
+  return rows.map((r) => ({ id: r.id, device: r.device, at: Number(r.created_at) }));
 }
 
 export async function signOutOtherDevices(): Promise<Result> {
@@ -1897,10 +1976,11 @@ export async function envelopesOpened(ids: string[]): Promise<Result<{ cleared: 
 
 // On a new device, once its keys are registered: asks the account's other devices for the messages from before it.
 // `again`: asked for by the person (Ask again in a chat), so the other devices are asked afresh.
-export async function requestHistory(again = false): Promise<Result<{ requested: boolean; id: string | null; from: string }>> {
+// `since`: how far back to bring them (ms since 1970); 0 or none for everything.
+export async function requestHistory(again = false, since = 0): Promise<Result<{ requested: boolean; id: string | null; from: string }>> {
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
-  const out = await requestEarlier(session.userId, session.sessionId, again === true);
+  const out = await requestEarlier(session.userId, session.sessionId, again === true, typeof since === "number" && Number.isFinite(since) ? since : 0);
   return out.ok ? { ok: true, requested: out.requested, id: out.id ?? null, from: out.from ?? "" } : out;
 }
 
@@ -1909,6 +1989,14 @@ export async function earlierSource(): Promise<Result<{ other: boolean; from: st
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
   return await earlierSourceOf(session.userId, session.sessionId);
+}
+
+// On a device that approved a request: how far back the device that asked wants its messages (0 for everything).
+export async function historyRequestSince(requestId: string): Promise<number> {
+  const session = await currentSession();
+  if (!session || typeof requestId !== "string") return 0;
+  const row = await one<{ since: number }>("SELECT since FROM history_requests WHERE id = ? AND user_id = ?", [requestId, session.userId]);
+  return row ? Number(row.since) : 0;
 }
 
 // On a device that approved a request: one sealed batch of earlier messages, for the device that asked.

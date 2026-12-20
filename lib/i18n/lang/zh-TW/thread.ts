@@ -905,4 +905,11 @@ export const zhTW: Translation<typeof en> = {
   "native.videoFailed": "無法傳送該影片。請換一部試試。",
   "native.voteFailed": "無法傳送你的投票。請檢查網路連線。",
   "native.preparingVideos_other": "正在準備 {count} 部影片",
+  "keyNew": "{name} 在新裝置上登入了。",
+  "keyVerify": "驗證聯絡人",
+  "link.title": "要開啟這個連結嗎？",
+  "link.goesTo": "前往",
+  "link.unusual": "這個連結含有不常見的字元，可能不會前往看起來的地方。開啟前請確認網站名稱。",
+  "link.stranger": "這來自你尚未接受其請求的人。開啟前請確認它前往哪裡。",
+  "link.open": "開啟連結",
 };

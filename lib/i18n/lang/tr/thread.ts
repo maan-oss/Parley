@@ -905,4 +905,11 @@ export const tr: Translation<typeof en> = {
   "native.videoFailed": "O video gönderilemedi. Başka birini dene.",
   "native.voteFailed": "Oyun gönderilemedi. Bağlantını kontrol et.",
   "native.preparingVideos_other": "{count} video hazırlanıyor",
+  "keyNew": "{name} yeni bir cihazda giriş yaptı.",
+  "keyVerify": "Kişiyi doğrula",
+  "link.title": "Bu bağlantı açılsın mı?",
+  "link.goesTo": "Gittiği yer",
+  "link.unusual": "Bu bağlantıda alışılmadık karakterler var, bu yüzden göründüğü yere gitmeyebilir. Açmadan önce sitenin adını kontrol et.",
+  "link.stranger": "Bu, isteğini henüz kabul etmediğin birinden geldi. Açmadan önce nereye gittiğini kontrol et.",
+  "link.open": "Bağlantıyı aç",
 };

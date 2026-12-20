@@ -13,7 +13,7 @@ export const ka: Translation<typeof en> = {
   "mode.signUp": "ანგარიშის შექმნა",
   "field.name": "თქვენი სახელი",
   "field.username": "მომხმარებლის სახელი",
-  "field.usernameHint": "3–24 ასო, ციფრი, წერტილი ან ქვედა ტირე",
+  "field.usernameHint": "3-დან 24-მდე ასო და ციფრი",
   "field.phone": "ტელეფონის ნომერი (არასავალდებულო)",
   "field.recoveryCode": "აღდგენის კოდი",
   "field.password": "პაროლი",
@@ -75,4 +75,8 @@ export const ka: Translation<typeof en> = {
   "invitedShort": "მოწვეული ხართ.",
   "native.linkFromApp": "ეს ანგარიში საკუთარი ტელეფონიდან შედის.",
   "native.copyCode": "კოდის კოპირება",
+  "username.suggest": "სცადეთ რომელიმე",
+  "oauth.google": "გაგრძელება Google-ით",
+  "oauth.apple": "გაგრძელება Apple-ით",
+  "oauth.or": "ან",
 };

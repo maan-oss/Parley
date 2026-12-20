@@ -1004,4 +1004,11 @@ export const ar: Translation<typeof en> = {
   "native.videoFailed": "تعذّر إرسال ذلك الفيديو. جرّب فيديو آخر.",
   "native.voteFailed": "تعذّر إرسال تصويتك. تحقّق من اتصالك.",
   "native.preparingVideos_other": "جارٍ تجهيز {count} فيديوهات",
+  "keyNew": "سجّل {name} الدخول على جهاز جديد.",
+  "keyVerify": "تحقّق من جهة الاتصال",
+  "link.title": "فتح هذا الرابط؟",
+  "link.goesTo": "يذهب إلى",
+  "link.unusual": "يحتوي هذا الرابط على أحرف غير معتادة، لذا قد لا يذهب إلى حيث يبدو. تحقّق من اسم الموقع قبل فتحه.",
+  "link.stranger": "وصل هذا من شخص لم تقبل طلبه بعد. تحقّق من وجهته قبل فتحه.",
+  "link.open": "فتح الرابط",
 };

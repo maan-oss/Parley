@@ -372,4 +372,5 @@ export const lt: Translation<typeof en> = {
   "editor.trimLong": "Iki {max} sekundžių. Pastumkite rėmelį ir pasirinkite dalį, kuria norite pasidalyti.",
   "editor.hdTooLong": "HD telpa iki {seconds} sekundžių",
   "photo.movingPlus": "Judančios profilio nuotraukos yra su Parley Plus.",
+  "attach.allPhotos": "Visos nuotraukos",
 };

@@ -335,7 +335,7 @@ export const pt: Translation<typeof en> = {
   "username.title": "Nome de usuário",
   "username.changed": "Agora seu nome de usuário é {handle}",
   "username.wait": "Você mudou seu nome de usuário há pouco tempo. Poderá mudar de novo em {date}.",
-  "username.invalid": "Use de 3 a 24 letras minúsculas, números, pontos ou sublinhados.",
+  "username.invalid": "Use de 3 a 24 letras e números.",
   "username.change": "Mudar nome de usuário",
   "phone.title": "Número de telefone",
   "phone.placeholder": "Opcional, ex.: +55 11 90000-0000",

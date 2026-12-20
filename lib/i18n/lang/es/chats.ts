@@ -458,4 +458,11 @@ export const es: Translation<typeof en> = {
   "pins.limitBody": "Añade este chat a una carpeta en su lugar. Las carpetas aparecen como filtros arriba de tus chats.",
   "pins.addToFolder": "Añadir a una carpeta",
   "pins.morePlus": "Fija hasta {count} con Parley Plus",
+  "signIn.title": "Nuevo inicio de sesión en {device}",
+  "signIn.body": "{time}. Si no fuiste tú, ciérrala.",
+  "signIn.review": "Revisar dispositivos",
+  "newContact.title": "Contacto nuevo",
+  "newContact.find": "Escribe su nombre de usuario de Parley para encontrarlo.",
+  "newContact.none": "Nadie en Parley tiene ese nombre de usuario.",
+  "newContact.looking": "Buscando…",
 };

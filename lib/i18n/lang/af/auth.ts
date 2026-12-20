@@ -13,7 +13,7 @@ export const af: Translation<typeof en> = {
   "mode.signUp": "Skep rekening",
   "field.name": "U naam",
   "field.username": "Gebruikernaam",
-  "field.usernameHint": "3 tot 24 letters, syfers, punte of onderstrepings",
+  "field.usernameHint": "3 tot 24 letters en syfers",
   "field.phone": "Foonnommer (opsioneel)",
   "field.recoveryCode": "Herstelkode",
   "field.password": "Wagwoord",
@@ -75,4 +75,8 @@ export const af: Translation<typeof en> = {
   "invitedShort": "Jy is genooi.",
   "native.linkFromApp": "Hierdie rekening meld aan vanaf sy eie foon.",
   "native.copyCode": "Kopieer kode",
+  "username.suggest": "Probeer een van hierdie",
+  "oauth.google": "Gaan voort met Google",
+  "oauth.apple": "Gaan voort met Apple",
+  "oauth.or": "of",
 };

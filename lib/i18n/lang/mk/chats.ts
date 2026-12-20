@@ -457,4 +457,11 @@ export const mk: Translation<typeof en> = {
   "pins.limitBody": "Наместо тоа, додајте го разговорот во папка. Папките се прикажуваат како филтри на врвот на разговорите.",
   "pins.addToFolder": "Додај во папка",
   "pins.morePlus": "Закачете до {count} со Parley Plus",
+  "signIn.title": "Нова најава на {device}",
+  "signIn.body": "{time}. Ако не бевте вие, одјавете ја.",
+  "signIn.review": "Прегледај уреди",
+  "newContact.title": "Нов контакт",
+  "newContact.find": "Внесете го неговото корисничко име на Parley за да го најдете.",
+  "newContact.none": "Никој на Parley го нема тоа корисничко име.",
+  "newContact.looking": "Се бара…",
 };

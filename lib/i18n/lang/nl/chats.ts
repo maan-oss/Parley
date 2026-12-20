@@ -457,4 +457,11 @@ export const nl: Translation<typeof en> = {
   "pins.limitBody": "Voeg deze chat in plaats daarvan toe aan een map. Mappen staan als filters bovenaan je chats.",
   "pins.addToFolder": "In plaats daarvan aan map toevoegen",
   "pins.morePlus": "Zet er tot {count} vast met Parley Plus",
+  "signIn.title": "Nieuwe login op {device}",
+  "signIn.body": "{time}. Was jij dit niet, log het dan uit.",
+  "signIn.review": "Apparaten bekijken",
+  "newContact.title": "Nieuw contact",
+  "newContact.find": "Typ de Parley-gebruikersnaam om iemand te vinden.",
+  "newContact.none": "Niemand op Parley heeft die gebruikersnaam.",
+  "newContact.looking": "Zoeken…",
 };

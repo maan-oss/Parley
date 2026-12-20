@@ -905,4 +905,11 @@ export const hu: Translation<typeof en> = {
   "native.videoFailed": "Ezt a videót nem sikerült elküldeni. Próbálj meg egy másikat.",
   "native.voteFailed": "A szavazatodat nem sikerült elküldeni. Ellenőrizd a kapcsolatot.",
   "native.preparingVideos_other": "{count} videó előkészítése",
+  "keyNew": "{name} új eszközön jelentkezett be.",
+  "keyVerify": "Partner ellenőrzése",
+  "link.title": "Megnyitod a linket?",
+  "link.goesTo": "Ide visz:",
+  "link.unusual": "Ebben a linkben szokatlan karakterek vannak, ezért lehet, hogy nem oda visz, ahová látszik. Megnyitás előtt nézd meg az oldal nevét.",
+  "link.stranger": "Ez olyasvalakitől jött, akinek a kérését még nem fogadtad el. Megnyitás előtt nézd meg, hová visz.",
+  "link.open": "Link megnyitása",
 };

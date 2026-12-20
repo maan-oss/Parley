@@ -365,4 +365,5 @@ export const vi: Translation<typeof en> = {
   "editor.trimLong": "Tối đa {max} giây. Trượt khung để chọn đoạn muốn chia sẻ.",
   "editor.hdTooLong": "HD chứa được tối đa {seconds} giây",
   "photo.movingPlus": "Ảnh hồ sơ chuyển động có trong Parley Plus.",
+  "attach.allPhotos": "Tất cả ảnh",
 };

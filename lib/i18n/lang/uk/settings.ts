@@ -353,7 +353,7 @@ export const uk: Translation<typeof en> = {
   "username.title": "Ім’я користувача",
   "username.changed": "Тепер ваше ім’я користувача: {handle}",
   "username.wait": "Ви нещодавно змінювали ім’я користувача. Змінити його знову можна буде {date}.",
-  "username.invalid": "Використовуйте від 3 до 24 малих літер, цифр, крапок або підкреслень.",
+  "username.invalid": "Використовуйте від 3 до 24 літер і цифр.",
   "username.change": "Змінити ім’я користувача",
   "phone.title": "Номер телефону",
   "phone.placeholder": "Необов’язково, наприклад +380 50 000 00 00",

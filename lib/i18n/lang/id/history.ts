@@ -20,4 +20,10 @@ export const id: Translation<typeof en> = {
   "offerYes": "Bawa ke sini",
   "native.onOther_one": "{count} pesan sebelumnya ada di perangkat Anda yang lain. Buka Parley di salah satunya dan ketuk Bagikan untuk membacanya di sini.",
   "native.onOther_other": "{count} pesan sebelumnya ada di perangkat Anda yang lain. Buka Parley di salah satunya dan ketuk Bagikan untuk membacanya di sini.",
+  "range.title": "Sejak kapan?",
+  "range.month": "Sebulan terakhir",
+  "range.half": "6 bulan terakhir",
+  "range.year": "Setahun terakhir",
+  "range.all": "Semuanya",
+  "range.background": "Tetap mengobrol selagi pesan dipindahkan. Semuanya berjalan di latar belakang.",
 };

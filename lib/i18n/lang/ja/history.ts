@@ -20,4 +20,10 @@ export const ja: Translation<typeof en> = {
   "offerYes": "ここに移す",
   "native.onOther_one": "以前のメッセージ{count}件がほかのデバイスにあります。いずれかで Parley を開き、［共有］をタップすると、ここで読めます。",
   "native.onOther_other": "以前のメッセージ{count}件がほかのデバイスにあります。いずれかで Parley を開き、［共有］をタップすると、ここで読めます。",
+  "range.title": "どこまでさかのぼりますか？",
+  "range.month": "過去1か月",
+  "range.half": "過去6か月",
+  "range.year": "過去1年",
+  "range.all": "すべて",
+  "range.background": "届くまでの間もチャットを続けられます。すべてバックグラウンドで行われます。",
 };

@@ -365,4 +365,5 @@ export const pa: Translation<typeof en> = {
   "editor.trimLong": "{max} ਸਕਿੰਟ ਤੱਕ। ਸਾਂਝਾ ਕਰਨ ਵਾਲਾ ਹਿੱਸਾ ਚੁਣਨ ਲਈ ਫ੍ਰੇਮ ਖਿਸਕਾਓ।",
   "editor.hdTooLong": "HD ਵਿੱਚ {seconds} ਸਕਿੰਟ ਤੱਕ ਆਉਂਦਾ ਹੈ",
   "photo.movingPlus": "ਹਿੱਲਦੀਆਂ ਪ੍ਰੋਫਾਈਲ ਫ਼ੋਟੋਆਂ Parley Plus ਨਾਲ ਮਿਲਦੀਆਂ ਹਨ।",
+  "attach.allPhotos": "ਸਾਰੀਆਂ ਫ਼ੋਟੋਆਂ",
 };

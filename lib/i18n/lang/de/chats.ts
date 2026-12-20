@@ -457,4 +457,11 @@ export const de: Translation<typeof en> = {
   "pins.limitBody": "Fügen Sie diesen Chat stattdessen einem Ordner hinzu. Ordner erscheinen als Filter oben in Ihren Chats.",
   "pins.addToFolder": "Stattdessen zu Ordner hinzufügen",
   "pins.morePlus": "Mit Parley Plus bis zu {count} anheften",
+  "signIn.title": "Neue Anmeldung auf {device}",
+  "signIn.body": "{time}. Wenn du das nicht warst, melde es ab.",
+  "signIn.review": "Geräte prüfen",
+  "newContact.title": "Neuer Kontakt",
+  "newContact.find": "Gib den Parley-Benutzernamen ein, um die Person zu finden.",
+  "newContact.none": "Niemand auf Parley hat diesen Benutzernamen.",
+  "newContact.looking": "Suche läuft…",
 };

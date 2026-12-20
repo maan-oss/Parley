@@ -365,4 +365,5 @@ export const fa: Translation<typeof en> = {
   "editor.trimLong": "تا {max} ثانیه. قاب را بکشید تا بخشی را که می‌خواهید هم‌رسانی کنید انتخاب کنید.",
   "editor.hdTooLong": "HD تا {seconds} ثانیه جا می‌شود",
   "photo.movingPlus": "عکس‌های نمایه متحرک با Parley Plus ارائه می‌شوند.",
+  "attach.allPhotos": "همهٔ عکس‌ها",
 };

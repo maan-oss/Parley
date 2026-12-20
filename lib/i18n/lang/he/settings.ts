@@ -336,7 +336,7 @@ export const he: Translation<typeof en> = {
   "username.title": "שם משתמש",
   "username.changed": "שם המשתמש שלך הוא עכשיו {handle}",
   "username.wait": "שינית לאחרונה את שם המשתמש שלך. אפשר לשנות אותו שוב ב-{date}.",
-  "username.invalid": "השתמש ב-3 עד 24 אותיות לטיניות קטנות, ספרות, נקודות או קווים תחתונים.",
+  "username.invalid": "יש להשתמש ב-3 עד 24 אותיות ומספרים.",
   "username.change": "שנה שם משתמש",
   "phone.title": "מספר טלפון",
   "phone.placeholder": "לא חובה, למשל +61 400 000 000",

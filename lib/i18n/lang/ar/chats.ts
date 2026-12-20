@@ -493,4 +493,11 @@ export const ar: Translation<typeof en> = {
   "pins.limitBody": "أضف هذه الدردشة إلى مجلد بدلًا من ذلك. تظهر المجلدات كمرشحات أعلى دردشاتك.",
   "pins.addToFolder": "إضافة إلى مجلد بدلًا من ذلك",
   "pins.morePlus": "ثبّت حتى {count} مع Parley Plus",
+  "signIn.title": "تسجيل دخول جديد على {device}",
+  "signIn.body": "{time}. إذا لم تكن أنت، فسجّل خروجه.",
+  "signIn.review": "مراجعة الأجهزة",
+  "newContact.title": "جهة اتصال جديدة",
+  "newContact.find": "اكتب اسم المستخدم الخاص به على Parley للعثور عليه.",
+  "newContact.none": "لا أحد على Parley يحمل اسم المستخدم هذا.",
+  "newContact.looking": "جارٍ البحث…",
 };

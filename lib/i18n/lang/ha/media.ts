@@ -365,4 +365,5 @@ export const ha: Translation<typeof en> = {
   "editor.trimLong": "Har zuwa daƙiƙa {max}. Zame firam ɗin don zaɓar ɓangaren da za a raba.",
   "editor.hdTooLong": "HD yana ɗaukar har zuwa daƙiƙa {seconds}",
   "photo.movingPlus": "Hotunan bayanin martaba masu motsi suna zuwa tare da Parley Plus.",
+  "attach.allPhotos": "Duk hotuna",
 };

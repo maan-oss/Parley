@@ -475,4 +475,11 @@ export const lv: Translation<typeof en> = {
   "pins.limitBody": "Tā vietā pievienojiet tērzēšanu mapei. Mapes redzamas kā filtri tērzēšanu augšā.",
   "pins.addToFolder": "Pievienot mapei",
   "pins.morePlus": "Ar Parley Plus piespraudiet līdz {count}",
+  "signIn.title": "Jauna pierakstīšanās ierīcē {device}",
+  "signIn.body": "{time}. Ja tas nebiji tu, izraksti to.",
+  "signIn.review": "Pārskatīt ierīces",
+  "newContact.title": "Jauns kontakts",
+  "newContact.find": "Ieraksti viņa Parley lietotājvārdu, lai atrastu.",
+  "newContact.none": "Nevienam Parley nav šāda lietotājvārda.",
+  "newContact.looking": "Meklē…",
 };

@@ -905,4 +905,11 @@ export const id: Translation<typeof en> = {
   "native.videoFailed": "Video itu tidak dapat dikirim. Coba yang lain.",
   "native.voteFailed": "Suara Anda tidak dapat dikirim. Periksa koneksi Anda.",
   "native.preparingVideos_other": "Menyiapkan {count} video",
+  "keyNew": "{name} masuk di perangkat baru.",
+  "keyVerify": "Verifikasi kontak",
+  "link.title": "Buka tautan ini?",
+  "link.goesTo": "Menuju ke",
+  "link.unusual": "Tautan ini berisi karakter yang tidak biasa, jadi mungkin tidak menuju ke tempat yang terlihat. Cek nama situsnya sebelum membuka.",
+  "link.stranger": "Ini dari seseorang yang permintaannya belum kamu terima. Cek ke mana tujuannya sebelum membuka.",
+  "link.open": "Buka tautan",
 };

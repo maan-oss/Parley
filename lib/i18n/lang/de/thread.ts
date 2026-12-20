@@ -905,4 +905,11 @@ export const de: Translation<typeof en> = {
   "native.videoFailed": "Dieses Video konnte nicht gesendet werden. Versuch ein anderes.",
   "native.voteFailed": "Deine Stimme konnte nicht gesendet werden. Prüfe deine Verbindung.",
   "native.preparingVideos_other": "{count} Videos werden vorbereitet",
+  "keyNew": "{name} hat sich auf einem neuen Gerät angemeldet.",
+  "keyVerify": "Kontakt verifizieren",
+  "link.title": "Diesen Link öffnen?",
+  "link.goesTo": "Führt zu",
+  "link.unusual": "Dieser Link enthält ungewöhnliche Zeichen und führt vielleicht nicht dorthin, wo er aussieht. Prüf den Namen der Seite, bevor du ihn öffnest.",
+  "link.stranger": "Das kam von jemandem, dessen Anfrage du noch nicht angenommen hast. Prüf, wohin es führt, bevor du es öffnest.",
+  "link.open": "Link öffnen",
 };

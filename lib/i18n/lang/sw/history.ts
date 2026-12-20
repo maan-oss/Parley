@@ -20,4 +20,10 @@ export const sw: Translation<typeof en> = {
   "offerYes": "Zilete hapa",
   "native.onOther_one": "Ujumbe {count} wa awali uko kwenye vifaa vyako vingine. Fungua Parley kwenye kimoja wapo na uguse Shiriki ili kuusoma hapa.",
   "native.onOther_other": "Jumbe {count} za awali ziko kwenye vifaa vyako vingine. Fungua Parley kwenye kimoja wapo na uguse Shiriki ili kuzisoma hapa.",
+  "range.title": "Nyuma kiasi gani?",
+  "range.month": "Mwezi uliopita",
+  "range.half": "Miezi 6 iliyopita",
+  "range.year": "Mwaka uliopita",
+  "range.all": "Kila kitu",
+  "range.background": "Endelea kuzungumza wakati zinahamishwa. Kila kitu kinatokea chinichini.",
 };

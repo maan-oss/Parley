@@ -333,7 +333,7 @@ export const fil: Translation<typeof en> = {
   "username.title": "Username", // en
   "username.changed": "Ang iyong username ay {handle} na ngayon.",
   "username.wait": "Kamakailan ninyong pinalitan ang username. Maaari ninyo itong palitan ulit sa {date}.",
-  "username.invalid": "Gumamit ng 3 hanggang 24 na maliliit na letra, numero, tuldok o underscore.",
+  "username.invalid": "Gumamit ng 3 hanggang 24 na letra at numero.",
   "username.change": "Palitan ang username",
   "phone.title": "Numero ng telepono",
   "phone.placeholder": "Opsyonal, hal. +61 400 000 000",

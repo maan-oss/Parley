@@ -469,4 +469,11 @@ export const he: Translation<typeof en> = {
   "pins.limitBody": "אפשר להוסיף את הצ'אט לתיקייה במקום. תיקיות מופיעות כמסננים בראש הצ'אטים.",
   "pins.addToFolder": "הוספה לתיקייה במקום",
   "pins.morePlus": "נעיצה של עד {count} עם Parley Plus",
+  "signIn.title": "כניסה חדשה ב-{device}",
+  "signIn.body": "{time}. אם זה לא היית את/ה, יש לנתק אותה.",
+  "signIn.review": "בדיקת מכשירים",
+  "newContact.title": "איש קשר חדש",
+  "newContact.find": "יש להקליד את שם המשתמש שלו ב-Parley כדי למצוא אותו.",
+  "newContact.none": "לאף אחד ב-Parley אין את שם המשתמש הזה.",
+  "newContact.looking": "מחפש…",
 };

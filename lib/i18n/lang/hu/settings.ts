@@ -333,7 +333,7 @@ export const hu: Translation<typeof en> = {
   "username.title": "Felhasználónév",
   "username.changed": "A felhasználóneve most: {handle}",
   "username.wait": "Nemrég módosította a felhasználónevét. {date} után ismét módosíthatja.",
-  "username.invalid": "3–24 kisbetű, szám, pont vagy aláhúzásjel használható.",
+  "username.invalid": "Használj 3–24 betűt és számot.",
   "username.change": "Felhasználónév módosítása",
   "phone.title": "Telefonszám",
   "phone.placeholder": "Nem kötelező, pl. +36 30 000 0000",

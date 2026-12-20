@@ -371,4 +371,5 @@ export const lv: Translation<typeof en> = {
   "editor.trimLong": "Līdz {max} sekundēm. Pabīdiet rāmi, lai izvēlētos kopīgojamo daļu.",
   "editor.hdTooLong": "HD ietilpst līdz {seconds} sekundēm",
   "photo.movingPlus": "Kustīgi profila attēli ir pieejami ar Parley Plus.",
+  "attach.allPhotos": "Visi foto",
 };

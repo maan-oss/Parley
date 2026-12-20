@@ -365,4 +365,5 @@ export const fil: Translation<typeof en> = {
   "editor.trimLong": "Hanggang {max} segundo. I-slide ang frame para piliin ang bahaging ibabahagi.",
   "editor.hdTooLong": "Kasya sa HD ang hanggang {seconds} segundo",
   "photo.movingPlus": "Kasama sa Parley Plus ang mga gumagalaw na profile photo.",
+  "attach.allPhotos": "Lahat ng larawan",
 };

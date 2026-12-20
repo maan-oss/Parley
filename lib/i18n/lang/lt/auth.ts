@@ -13,7 +13,7 @@ export const lt: Translation<typeof en> = {
   "mode.signUp": "Sukurti paskyrą",
   "field.name": "Jūsų vardas",
   "field.username": "Naudotojo vardas",
-  "field.usernameHint": "3–24 raidės, skaičiai, taškai arba pabraukimo brūkšniai",
+  "field.usernameHint": "Nuo 3 iki 24 raidžių ir skaičių",
   "field.phone": "Telefono numeris (neprivalomas)",
   "field.recoveryCode": "Atkūrimo kodas",
   "field.password": "Slaptažodis",
@@ -75,4 +75,8 @@ export const lt: Translation<typeof en> = {
   "invitedShort": "Esate pakviesti.",
   "native.linkFromApp": "Ši paskyra prisijungia iš savo telefono.",
   "native.copyCode": "Kopijuoti kodą",
+  "username.suggest": "Išbandykite kurį nors iš šių",
+  "oauth.google": "Tęsti su Google",
+  "oauth.apple": "Tęsti su Apple",
+  "oauth.or": "arba",
 };

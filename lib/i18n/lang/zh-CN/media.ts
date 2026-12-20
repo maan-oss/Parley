@@ -365,4 +365,5 @@ export const zhCN: Translation<typeof en> = {
   "editor.trimLong": "最长 {max} 秒。拖动画框，选择要分享的部分。",
   "editor.hdTooLong": "高清最长可容纳 {seconds} 秒",
   "photo.movingPlus": "动态头像需要 Parley Plus。",
+  "attach.allPhotos": "所有照片",
 };

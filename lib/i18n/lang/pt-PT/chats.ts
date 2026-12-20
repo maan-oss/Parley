@@ -467,4 +467,11 @@ export const ptPT: Translation<typeof en> = {
   "pins.limitBody": "Em vez disso, adicione esta conversa a uma pasta. As pastas aparecem como filtros no topo das suas conversas.",
   "pins.addToFolder": "Adicionar a uma pasta",
   "pins.morePlus": "Afixe até {count} com o Parley Plus",
+  "signIn.title": "Novo início de sessão em {device}",
+  "signIn.body": "{time}. Se não foi você, termine-a.",
+  "signIn.review": "Rever dispositivos",
+  "newContact.title": "Novo contacto",
+  "newContact.find": "Escreva o nome de utilizador da pessoa no Parley para a encontrar.",
+  "newContact.none": "Ninguém no Parley tem esse nome de utilizador.",
+  "newContact.looking": "A procurar…",
 };

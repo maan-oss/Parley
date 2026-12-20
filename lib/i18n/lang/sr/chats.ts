@@ -473,4 +473,11 @@ export const sr: Translation<typeof en> = {
   "pins.limitBody": "Umesto toga dodajte ćaskanje u fasciklu. Fascikle se prikazuju kao filteri na vrhu ćaskanja.",
   "pins.addToFolder": "Dodaj u fasciklu",
   "pins.morePlus": "Sa Parley Plusom prikačite do {count}",
+  "signIn.title": "Нова пријава на {device}",
+  "signIn.body": "{time}. Ако то нисте били ви, одјавите је.",
+  "signIn.review": "Прегледај уређаје",
+  "newContact.title": "Нови контакт",
+  "newContact.find": "Унесите његово корисничко име на Parley-ју да га нађете.",
+  "newContact.none": "Нико на Parley-ју нема то корисничко име.",
+  "newContact.looking": "Тражи се…",
 };

@@ -13,7 +13,7 @@ export const et: Translation<typeof en> = {
   "mode.signUp": "Loo konto",
   "field.name": "Teie nimi",
   "field.username": "Kasutajanimi",
-  "field.usernameHint": "3–24 tähte, numbrit, punkti või allkriipsu",
+  "field.usernameHint": "3 kuni 24 tähte ja numbrit",
   "field.phone": "Telefoninumber (valikuline)",
   "field.recoveryCode": "Taastamiskood",
   "field.password": "Parool",
@@ -75,4 +75,8 @@ export const et: Translation<typeof en> = {
   "invitedShort": "Sind on kutsutud.",
   "native.linkFromApp": "See konto logib sisse oma telefonist.",
   "native.copyCode": "Kopeeri kood",
+  "username.suggest": "Proovi mõnda neist",
+  "oauth.google": "Jätka Google'iga",
+  "oauth.apple": "Jätka Apple'iga",
+  "oauth.or": "või",
 };

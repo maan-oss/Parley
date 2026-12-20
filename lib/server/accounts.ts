@@ -8,7 +8,7 @@ import { randomToken, sha256 } from "./security";
 import { dropSessions, isAttentive } from "./bus";
 import { businessCards } from "./business";
 import type { SealedProfile, User, Visibility } from "../types";
-import { isIndianMobile, sessionEnded, type SessionKind } from "../session-policy";
+import { MAX_DEVICES, isIndianMobile, sessionEnded, type SessionKind } from "../session-policy";
 
 // The viewer's copy of each of these people's profile keys (lib/server/profile-keys.ts), for the current key only. Read here
 // rather than there, so this module needn't load that one's.
@@ -222,6 +222,13 @@ export async function createSession(userId: string, device: string, kind: Sessio
   const lingering = await all<{ id: string; created_at: number; last_seen: number; kind: SessionKind }>("SELECT id, created_at, last_seen, kind FROM sessions WHERE user_id = ?", [userId]);
   const ran = lingering.filter((r) => sessionEnded(r.kind, r.created_at, now, r.last_seen)).map((r) => r.id);
   if (ran.length) await run(`DELETE FROM sessions WHERE id IN (${ran.map(() => "?").join(", ")})`, ran);
+  // At most MAX_DEVICES at once: one more signs out the devices used longest ago, so the new one makes the number.
+  const live = lingering.filter((r) => !ran.includes(r.id)).sort((a, b) => a.last_seen - b.last_seen);
+  const over = live.slice(0, Math.max(0, live.length - (MAX_DEVICES - 1))).map((r) => r.id);
+  if (over.length) {
+    await run(`DELETE FROM sessions WHERE id IN (${over.map(() => "?").join(", ")})`, over);
+    void import("./bus").then((m) => m.dropSessions(over)).catch(() => {});
+  }
   // "direct" is clientAddress's answer when no proxy sent an address, so there is nothing to keep.
   const address = ip && ip !== "direct" ? ip : null;
   // The address is kept sealed, with a mark to compare it by (lib/server/at-rest.ts).

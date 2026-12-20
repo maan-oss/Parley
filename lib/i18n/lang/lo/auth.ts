@@ -13,7 +13,7 @@ export const lo: Translation<typeof en> = {
   "mode.signUp": "ສ້າງບັນຊີ",
   "field.name": "ຊື່ຂອງທ່ານ",
   "field.username": "ຊື່ຜູ້ໃຊ້",
-  "field.usernameHint": "3–24 ຕົວອັກສອນ, ຕົວເລກ, ຈຸດ ຫຼື ຂີດກ້ອງ",
+  "field.usernameHint": "ຕົວອັກສອນ ແລະ ຕົວເລກ 3 ຫາ 24 ຕົວ",
   "field.phone": "ເບີໂທລະສັບ (ບໍ່ບັງຄັບ)",
   "field.recoveryCode": "ລະຫັດກູ້ຄືນ",
   "field.password": "ລະຫັດຜ່ານ",
@@ -75,4 +75,8 @@ export const lo: Translation<typeof en> = {
   "invitedShort": "ທ່ານໄດ້ຮັບເຊີນ.",
   "native.linkFromApp": "ບັນຊີນີ້ເຂົ້າສູ່ລະບົບຈາກໂທລະສັບຂອງມັນເອງ.",
   "native.copyCode": "ສຳເນົາລະຫັດ",
+  "username.suggest": "ລອງອັນໃດອັນໜຶ່ງນີ້",
+  "oauth.google": "ສືບຕໍ່ດ້ວຍ Google",
+  "oauth.apple": "ສືບຕໍ່ດ້ວຍ Apple",
+  "oauth.or": "ຫຼື",
 };

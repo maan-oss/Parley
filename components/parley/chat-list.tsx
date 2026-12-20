@@ -13,7 +13,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
+import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus, X } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -50,7 +50,7 @@ import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
 import { useLocalTranscripts } from "./voice-words";
 import { useDirectory } from "./directory";
-import { openDirect } from "@/app/actions";
+import { openDirect, recentSignIns } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { startedChat } from "./app-nav";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
@@ -1015,6 +1015,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           </div>
         </Folding>
 
+        {view === "chats" && !searching && <NewSignInCard />}
+
         <Folding show={searching && chats.length > 0 && view !== "requests"} id="results-chats">
           <ResultsHeading>{t("chats.title")}</ResultsHeading>
         </Folding>
@@ -1468,6 +1470,70 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
 
 
 // One message found by the search: the chat it's in, who said it, and the words around the match.
+// A device that signed in to this account after this browser did (recentSignIns): said once, at the top of the chats, until
+// it's looked at or closed. Asked again when the list is shown and every two minutes while it is.
+const SEEN_SIGN_INS = "parley-seen-sign-ins";
+function NewSignInCard() {
+  const { t, format } = useI18n();
+  const router = useAppRouter();
+  const [list, setList] = useState<{ id: string; device: string; at: number }[]>([]);
+  const [seen, setSeen] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(SEEN_SIGN_INS) ?? "[]") as string[];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    let live = true;
+    const ask = () => void recentSignIns().then((l) => { if (live) setList(l); }, () => {});
+    ask();
+    const timer = window.setInterval(ask, 120_000);
+    return () => {
+      live = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+  const look = (id: string) => {
+    const next = [...seen, id].slice(-30);
+    setSeen(next);
+    try {
+      localStorage.setItem(SEEN_SIGN_INS, JSON.stringify(next));
+    } catch {}
+  };
+  const s = list.find((x) => !seen.includes(x.id));
+  return (
+    <AnimatePresence initial={false}>
+      {s && (
+        <motion.div key={s.id} data-new-sign-in initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }} className="overflow-hidden">
+          <div role="status" className="mx-4 mb-3 flex items-center gap-3 rounded-[20px] bg-card py-3 ps-3.5 pe-1.5 ring-1 ring-foreground/[0.08] md:mx-3">
+            <span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
+              <ShieldAlert size={19} strokeWidth={1.9} aria-hidden />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[14.5px] leading-snug font-semibold">{t("chats.signIn.title", { device: s.device })}</span>
+              <span className="mt-0.5 block text-[13px] text-muted-foreground" suppressHydrationWarning>
+                {t("chats.signIn.body", { time: format.listTime(s.at) })}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  look(s.id);
+                  router.push("/settings/devices");
+                }}
+                className="mt-1.5 text-[14px] font-semibold"
+              >
+                {t("chats.signIn.review")}
+              </button>
+            </span>
+            <IconButton label={t("common.close")} icon={X} size="sm" tone="ghost" onClick={() => look(s.id)} />
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 // Someone on Parley you have no chat with yet: tap to open one, as New chat's "On Parley" rows do.
 function PersonHitRow({ user, query, desktop }: { user: User; query: string; desktop: boolean }) {
   const { sync, toast } = useApp();

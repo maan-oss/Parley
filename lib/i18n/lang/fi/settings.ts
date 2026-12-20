@@ -333,7 +333,7 @@ export const fi: Translation<typeof en> = {
   "username.title": "Käyttäjätunnus",
   "username.changed": "Käyttäjätunnuksenne on nyt {handle}",
   "username.wait": "Vaihditte käyttäjätunnustanne äskettäin. Voitte vaihtaa sen uudelleen {date}.",
-  "username.invalid": "Käytä 3–24 pienaakkosta, numeroa, pistettä tai alaviivaa.",
+  "username.invalid": "Käytä 3–24 kirjainta ja numeroa.",
   "username.change": "Vaihda käyttäjätunnus",
   "phone.title": "Puhelinnumero",
   "phone.placeholder": "Valinnainen, esim. +358 40 000 0000",

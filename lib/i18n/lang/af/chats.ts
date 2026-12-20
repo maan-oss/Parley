@@ -457,4 +457,11 @@ export const af: Translation<typeof en> = {
   "pins.limitBody": "Voeg eerder hierdie klets by ’n vouer. Vouers verskyn as filters bo-aan jou kletse.",
   "pins.addToFolder": "Voeg eerder by ’n vouer",
   "pins.morePlus": "Speld tot {count} vas met Parley Plus",
+  "signIn.title": "Nuwe aanmelding op {device}",
+  "signIn.body": "{time}. As dit nie jy was nie, meld dit af.",
+  "signIn.review": "Hersien toestelle",
+  "newContact.title": "Nuwe kontak",
+  "newContact.find": "Tik hul gebruikersnaam op Parley om hulle te vind.",
+  "newContact.none": "Niemand op Parley het daardie gebruikersnaam nie.",
+  "newContact.looking": "Soek tans…",
 };

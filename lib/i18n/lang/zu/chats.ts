@@ -457,4 +457,11 @@ export const zu: Translation<typeof en> = {
   "pins.limitBody": "Esikhundleni salokho, engeza le ngxoxo efoldeni. Amafolda avela njengezihlungi phezulu kwezingxoxo zakho.",
   "pins.addToFolder": "Engeza efoldeni esikhundleni salokho",
   "pins.morePlus": "Phina zifike ku-{count} nge-Parley Plus",
+  "signIn.title": "Ukungena okusha ku-{device}",
+  "signIn.body": "{time}. Uma bekungewona wena, kuphume.",
+  "signIn.review": "Buka amadivayisi",
+  "newContact.title": "Oxhumana naye omusha",
+  "newContact.find": "Bhala igama lakhe lomsebenzisi ku-Parley ukuze umthole.",
+  "newContact.none": "Akekho ku-Parley onalelo gama lomsebenzisi.",
+  "newContact.looking": "Iyasesha…",
 };

@@ -13,7 +13,7 @@ export const zhCN: Translation<typeof en> = {
   "mode.signUp": "创建账号",
   "field.name": "你的名字",
   "field.username": "用户名",
-  "field.usernameHint": "3–24 个字母、数字、句点或下划线",
+  "field.usernameHint": "3 到 24 个字母和数字",
   "field.phone": "电话号码（可选）",
   "field.recoveryCode": "恢复码",
   "field.password": "密码",
@@ -75,4 +75,8 @@ export const zhCN: Translation<typeof en> = {
   "invitedShort": "你收到了邀请。",
   "native.linkFromApp": "此账号从自己的手机登录。",
   "native.copyCode": "复制代码",
+  "username.suggest": "试试这些",
+  "oauth.google": "使用 Google 继续",
+  "oauth.apple": "使用 Apple 继续",
+  "oauth.or": "或",
 };

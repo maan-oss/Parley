@@ -365,4 +365,5 @@ export const nl: Translation<typeof en> = {
   "editor.trimLong": "Tot {max} seconden. Schuif het kader om het deel te kiezen dat je wilt delen.",
   "editor.hdTooLong": "In HD past tot {seconds} seconden",
   "photo.movingPlus": "Bewegende profielfoto’s horen bij Parley Plus.",
+  "attach.allPhotos": "Alle foto's",
 };

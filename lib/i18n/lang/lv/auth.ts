@@ -13,7 +13,7 @@ export const lv: Translation<typeof en> = {
   "mode.signUp": "Izveidot kontu",
   "field.name": "Jūsu vārds",
   "field.username": "Lietotājvārds",
-  "field.usernameHint": "3–24 burti, cipari, punkti vai apakšsvītras",
+  "field.usernameHint": "3 līdz 24 burti un cipari",
   "field.phone": "Tālruņa numurs (neobligāts)",
   "field.recoveryCode": "Atkopšanas kods",
   "field.password": "Parole",
@@ -75,4 +75,8 @@ export const lv: Translation<typeof en> = {
   "invitedShort": "Jūs esat uzaicināts.",
   "native.linkFromApp": "Šis konts pierakstās no sava tālruņa.",
   "native.copyCode": "Kopēt kodu",
+  "username.suggest": "Izmēģini kādu no šiem",
+  "oauth.google": "Turpināt ar Google",
+  "oauth.apple": "Turpināt ar Apple",
+  "oauth.or": "vai",
 };

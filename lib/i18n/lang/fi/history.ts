@@ -20,4 +20,10 @@ export const fi: Translation<typeof en> = {
   "offerYes": "Tuo ne tänne",
   "native.onOther_one": "{count} aiempi viesti on muilla laitteillasi. Avaa Parley jollakin niistä ja lue se täällä napauttamalla Jaa.",
   "native.onOther_other": "{count} aiempaa viestiä on muilla laitteillasi. Avaa Parley jollakin niistä ja lue ne täällä napauttamalla Jaa.",
+  "range.title": "Kuinka kaukaa?",
+  "range.month": "Viimeinen kuukausi",
+  "range.half": "Viimeiset 6 kuukautta",
+  "range.year": "Viimeinen vuosi",
+  "range.all": "Kaikki",
+  "range.background": "Jatka keskustelua sillä aikaa, kun ne siirtyvät. Kaikki tapahtuu taustalla.",
 };

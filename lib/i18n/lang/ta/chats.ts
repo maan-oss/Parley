@@ -457,4 +457,11 @@ export const ta: Translation<typeof en> = {
   "pins.limitBody": "பதிலாக இந்த உரையாடலை ஒரு கோப்புறையில் சேருங்கள். கோப்புறைகள் உங்கள் உரையாடல்களுக்கு மேலே வடிகட்டிகளாகத் தெரியும்.",
   "pins.addToFolder": "பதிலாகக் கோப்புறையில் சேர்",
   "pins.morePlus": "Parley Plus மூலம் {count} வரை பின் செய்யுங்கள்",
+  "signIn.title": "{device} இல் புதிய உள்நுழைவு",
+  "signIn.body": "{time}. இது நீங்கள் இல்லையெனில், வெளியேற்றவும்.",
+  "signIn.review": "சாதனங்களைப் பார்க்கவும்",
+  "newContact.title": "புதிய தொடர்பு",
+  "newContact.find": "அவர்களைக் கண்டறிய Parley இல் அவர்களின் பயனர்பெயரை உள்ளிடவும்.",
+  "newContact.none": "Parley இல் யாருக்கும் அந்தப் பயனர்பெயர் இல்லை.",
+  "newContact.looking": "தேடுகிறது…",
 };

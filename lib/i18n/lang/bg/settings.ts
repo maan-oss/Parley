@@ -333,7 +333,7 @@ export const bg: Translation<typeof en> = {
   "username.title": "Потребителско име",
   "username.changed": "Потребителското ви име вече е {handle}",
   "username.wait": "Наскоро сте променили потребителското си име. Можете да го смените отново на {date}.",
-  "username.invalid": "Използвайте от 3 до 24 малки букви, цифри, точки или долни черти.",
+  "username.invalid": "Използвайте от 3 до 24 букви и цифри.",
   "username.change": "Смени потребителското име",
   "phone.title": "Телефонен номер",
   "phone.placeholder": "По желание, напр. +61 400 000 000",

@@ -457,4 +457,11 @@ export const fi: Translation<typeof en> = {
   "pins.limitBody": "Lisää keskustelu sen sijaan kansioon. Kansiot näkyvät suodattimina keskustelujesi yläosassa.",
   "pins.addToFolder": "Lisää kansioon sen sijaan",
   "pins.morePlus": "Kiinnitä jopa {count} Parley Plusilla",
+  "signIn.title": "Uusi kirjautuminen laitteella {device}",
+  "signIn.body": "{time}. Jos se et ollut sinä, kirjaa se ulos.",
+  "signIn.review": "Tarkista laitteet",
+  "newContact.title": "Uusi yhteystieto",
+  "newContact.find": "Löydät henkilön kirjoittamalla hänen Parley-käyttäjänimensä.",
+  "newContact.none": "Kenelläkään Parleyssa ei ole tätä käyttäjänimeä.",
+  "newContact.looking": "Haetaan…",
 };

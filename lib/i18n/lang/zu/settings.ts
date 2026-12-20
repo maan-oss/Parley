@@ -333,7 +333,7 @@ export const zu: Translation<typeof en> = {
   "username.title": "Igama lomsebenzisi",
   "username.changed": "Igama lakho lomsebenzisi manje ngu-{handle}",
   "username.wait": "Ushintshe igama lakho lomsebenzisi kamuva nje. Ungalishintsha futhi ngomhla ka-{date}.",
-  "username.invalid": "Sebenzisa izinhlamvu ezincane ezingu-3 kuya kwezingu-24, izinombolo, amachashazi noma amabha aphansi.",
+  "username.invalid": "Sebenzisa izinhlamvu nezinombolo ezi-3 kuya kwezingama-24.",
   "username.change": "Shintsha igama lomsebenzisi",
   "phone.title": "Inombolo yefoni",
   "phone.placeholder": "Ayidingekile, isb. +61 400 000 000",

@@ -457,4 +457,11 @@ export const kn: Translation<typeof en> = {
   "pins.limitBody": "ಬದಲಿಗೆ ಈ ಚಾಟ್ ಅನ್ನು ಫೋಲ್ಡರ್‌ಗೆ ಸೇರಿಸಿ. ಫೋಲ್ಡರ್‌ಗಳು ನಿಮ್ಮ ಚಾಟ್‌ಗಳ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಫಿಲ್ಟರ್‌ಗಳಾಗಿ ಕಾಣಿಸುತ್ತವೆ.",
   "pins.addToFolder": "ಬದಲಿಗೆ ಫೋಲ್ಡರ್‌ಗೆ ಸೇರಿಸಿ",
   "pins.morePlus": "Parley Plus ನೊಂದಿಗೆ {count} ವರೆಗೆ ಪಿನ್ ಮಾಡಿ",
+  "signIn.title": "{device} ನಲ್ಲಿ ಹೊಸ ಸೈನ್-ಇನ್",
+  "signIn.body": "{time}. ಇದು ನೀವಲ್ಲದಿದ್ದರೆ, ಸೈನ್ ಔಟ್ ಮಾಡಿ.",
+  "signIn.review": "ಸಾಧನಗಳನ್ನು ನೋಡಿ",
+  "newContact.title": "ಹೊಸ ಸಂಪರ್ಕ",
+  "newContact.find": "ಅವರನ್ನು ಹುಡುಕಲು Parley ನಲ್ಲಿರುವ ಅವರ ಬಳಕೆದಾರ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ.",
+  "newContact.none": "Parley ನಲ್ಲಿ ಯಾರಿಗೂ ಆ ಬಳಕೆದಾರ ಹೆಸರಿಲ್ಲ.",
+  "newContact.looking": "ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
 };

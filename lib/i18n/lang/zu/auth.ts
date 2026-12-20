@@ -13,7 +13,7 @@ export const zu: Translation<typeof en> = {
   "mode.signUp": "Dala i-akhawunti",
   "field.name": "Igama lakho",
   "field.username": "Igama lomsebenzisi",
-  "field.usernameHint": "Izinhlamvu ezingu-3–24, izinombolo, amachashazi noma amabha aphansi",
+  "field.usernameHint": "Izinhlamvu nezinombolo ezi-3 kuya kwezingama-24",
   "field.phone": "Inombolo yefoni (ayidingekile)",
   "field.recoveryCode": "Ikhodi yokubuyisa",
   "field.password": "Iphasiwedi",
@@ -75,4 +75,8 @@ export const zu: Translation<typeof en> = {
   "invitedShort": "Umenyiwe.",
   "native.linkFromApp": "Le akhawunti ingena isebenzisa ifoni yayo.",
   "native.copyCode": "Kopisha ikhodi",
+  "username.suggest": "Zama okukodwa kwalokhu",
+  "oauth.google": "Qhubeka nge-Google",
+  "oauth.apple": "Qhubeka nge-Apple",
+  "oauth.or": "noma",
 };

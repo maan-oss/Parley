@@ -27,4 +27,10 @@ export const en = {
   offerYes: "Bring them here",
   "native.onOther_one": "{count} earlier message is on your other devices. Open Parley on one of them and tap Share to read it here.",
   "native.onOther_other": "{count} earlier messages are on your other devices. Open Parley on one of them and tap Share to read them here.",
+  "range.title": "How far back?",
+  "range.month": "The last month",
+  "range.half": "The last 6 months",
+  "range.year": "The last year",
+  "range.all": "Everything",
+  "range.background": "Keep chatting while they come over. It all happens in the background.",
 } satisfies Messages;

@@ -20,4 +20,10 @@ export const hu: Translation<typeof en> = {
   "offerYes": "Áthozás ide",
   "native.onOther_one": "{count} korábbi üzenet a többi eszközödön van. Nyisd meg a Parley-t az egyiken, és koppints a Megosztásra, hogy itt is elolvashasd.",
   "native.onOther_other": "{count} korábbi üzenet a többi eszközödön van. Nyisd meg a Parley-t az egyiken, és koppints a Megosztásra, hogy itt is elolvashasd őket.",
+  "range.title": "Mennyire visszamenőleg?",
+  "range.month": "Az elmúlt hónap",
+  "range.half": "Az elmúlt 6 hónap",
+  "range.year": "Az elmúlt év",
+  "range.all": "Minden",
+  "range.background": "Csevegj nyugodtan, amíg átjönnek. Minden a háttérben történik.",
 };

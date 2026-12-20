@@ -457,4 +457,11 @@ export const bn: Translation<typeof en> = {
   "pins.limitBody": "এর বদলে চ্যাটটি একটি ফোল্ডারে যোগ করুন। ফোল্ডারগুলো আপনার চ্যাটের উপরে ফিল্টার হিসেবে দেখায়।",
   "pins.addToFolder": "এর বদলে ফোল্ডারে যোগ করুন",
   "pins.morePlus": "Parley Plus দিয়ে {count}টি পর্যন্ত পিন করুন",
+  "signIn.title": "{device}-এ নতুন সাইন-ইন",
+  "signIn.body": "{time}। এটি আপনি না হলে, সাইন আউট করে দিন।",
+  "signIn.review": "ডিভাইসগুলো দেখুন",
+  "newContact.title": "নতুন কন্টাক্ট",
+  "newContact.find": "খুঁজে পেতে Parley-তে তাদের ইউজারনেম লিখুন।",
+  "newContact.none": "Parley-তে এই ইউজারনেমে কেউ নেই।",
+  "newContact.looking": "খোঁজা হচ্ছে…",
 };

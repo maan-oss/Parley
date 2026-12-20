@@ -13,7 +13,7 @@ export const hu: Translation<typeof en> = {
   "mode.signUp": "Fiók létrehozása",
   "field.name": "Az Ön neve",
   "field.username": "Felhasználónév",
-  "field.usernameHint": "3–24 betű, szám, pont vagy aláhúzás",
+  "field.usernameHint": "3–24 betű és szám",
   "field.phone": "Telefonszám (nem kötelező)",
   "field.recoveryCode": "Helyreállítási kód",
   "field.password": "Jelszó",
@@ -75,4 +75,8 @@ export const hu: Translation<typeof en> = {
   "invitedShort": "Meghívást kaptál.",
   "native.linkFromApp": "Ez a fiók a saját telefonjáról jelentkezik be.",
   "native.copyCode": "Kód másolása",
+  "username.suggest": "Próbáld ki valamelyiket",
+  "oauth.google": "Folytatás Google-lel",
+  "oauth.apple": "Folytatás Apple-lel",
+  "oauth.or": "vagy",
 };

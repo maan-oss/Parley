@@ -20,4 +20,10 @@ export const ms: Translation<typeof en> = {
   "offerYes": "Bawa ke sini",
   "native.onOther_one": "{count} mesej terdahulu ada pada peranti anda yang lain. Buka Parley pada salah satunya dan ketik Kongsi untuk membacanya di sini.",
   "native.onOther_other": "{count} mesej terdahulu ada pada peranti anda yang lain. Buka Parley pada salah satunya dan ketik Kongsi untuk membacanya di sini.",
+  "range.title": "Sejauh mana ke belakang?",
+  "range.month": "Bulan lepas",
+  "range.half": "6 bulan lepas",
+  "range.year": "Tahun lepas",
+  "range.all": "Semua",
+  "range.background": "Teruskan berbual semasa ia dipindahkan. Semuanya berlaku di latar belakang.",
 };

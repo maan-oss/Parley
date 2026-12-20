@@ -13,7 +13,7 @@ export const kn: Translation<typeof en> = {
   "mode.signUp": "ಖಾತೆ ರಚಿಸಿ",
   "field.name": "ನಿಮ್ಮ ಹೆಸರು",
   "field.username": "ಬಳಕೆದಾರ ಹೆಸರು",
-  "field.usernameHint": "3–24 ಅಕ್ಷರಗಳು, ಅಂಕಿಗಳು, ಚುಕ್ಕೆಗಳು ಅಥವಾ ಅಂಡರ್‌ಸ್ಕೋರ್‌ಗಳು",
+  "field.usernameHint": "3 ರಿಂದ 24 ಅಕ್ಷರಗಳು ಮತ್ತು ಅಂಕಿಗಳು",
   "field.phone": "ಫೋನ್ ಸಂಖ್ಯೆ (ಐಚ್ಛಿಕ)",
   "field.recoveryCode": "ಮರುಪಡೆಯುವಿಕೆ ಕೋಡ್",
   "field.password": "ಪಾಸ್‌ವರ್ಡ್",
@@ -75,4 +75,8 @@ export const kn: Translation<typeof en> = {
   "invitedShort": "ನಿಮಗೆ ಆಹ್ವಾನವಿದೆ.",
   "native.linkFromApp": "ಈ ಖಾತೆ ತನ್ನದೇ ಫೋನ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಆಗುತ್ತದೆ.",
   "native.copyCode": "ಕೋಡ್ ನಕಲಿಸಿ",
+  "username.suggest": "ಇವುಗಳಲ್ಲಿ ಒಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ",
+  "oauth.google": "Google ಮೂಲಕ ಮುಂದುವರಿಸಿ",
+  "oauth.apple": "Apple ಮೂಲಕ ಮುಂದುವರಿಸಿ",
+  "oauth.or": "ಅಥವಾ",
 };

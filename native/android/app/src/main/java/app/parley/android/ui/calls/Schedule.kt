@@ -506,7 +506,7 @@ fun TimeWheels(value: Long, onChange: (Long) -> Unit) {
 }
 
 @Composable
-private fun Wheel(label: String, values: List<Int>, value: Int, show: (Int) -> String, wide: Boolean = false, onChange: (Int) -> Unit) {
+internal fun Wheel(label: String, values: List<Int>, value: Int, show: (Int) -> String, wide: Boolean = false, onChange: (Int) -> Unit) {
     val c = P.colors
     val index = values.indexOf(value).coerceAtLeast(0)
     val state = rememberLazyListState(index)

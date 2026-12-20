@@ -365,4 +365,5 @@ export const kn: Translation<typeof en> = {
   "editor.trimLong": "{max} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ. ಹಂಚಿಕೊಳ್ಳುವ ಭಾಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಫ್ರೇಮ್ ಸರಿಸಿ.",
   "editor.hdTooLong": "HD ಯಲ್ಲಿ {seconds} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ ಹಿಡಿಯುತ್ತದೆ",
   "photo.movingPlus": "ಚಲಿಸುವ ಪ್ರೊಫೈಲ್ ಫೋಟೋಗಳು Parley Plus ಜೊತೆ ಬರುತ್ತವೆ.",
+  "attach.allPhotos": "ಎಲ್ಲ ಫೋಟೋಗಳು",
 };

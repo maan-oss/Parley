@@ -13,7 +13,7 @@ export const sq: Translation<typeof en> = {
   "mode.signUp": "Krijo llogari",
   "field.name": "Emri juaj",
   "field.username": "Emri i përdoruesit",
-  "field.usernameHint": "3–24 shkronja, numra, pika ose nënvizime",
+  "field.usernameHint": "3 deri në 24 shkronja dhe numra",
   "field.phone": "Numri i telefonit (opsional)",
   "field.recoveryCode": "Kodi i rikuperimit",
   "field.password": "Fjalëkalimi",
@@ -75,4 +75,8 @@ export const sq: Translation<typeof en> = {
   "invitedShort": "Je i ftuar.",
   "native.linkFromApp": "Kjo llogari identifikohet nga telefoni i vet.",
   "native.copyCode": "Kopjo kodin",
+  "username.suggest": "Provo një nga këto",
+  "oauth.google": "Vazhdo me Google",
+  "oauth.apple": "Vazhdo me Apple",
+  "oauth.or": "ose",
 };

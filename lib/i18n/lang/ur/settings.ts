@@ -333,7 +333,7 @@ export const ur: Translation<typeof en> = {
   "username.title": "صارف نام",
   "username.changed": "آپ کا صارف نام اب {handle} ہے",
   "username.wait": "آپ نے حال ہی میں اپنا صارف نام بدلا تھا۔ آپ {date} کو دوبارہ بدل سکیں گے۔",
-  "username.invalid": "3 سے 24 چھوٹے حروف، ہندسے، نقطے یا انڈر اسکور استعمال کریں۔",
+  "username.invalid": "3 سے 24 حروف اور نمبر استعمال کریں۔",
   "username.change": "صارف نام بدلیں",
   "phone.title": "فون نمبر",
   "phone.placeholder": "اختیاری، مثلاً +61 400 000 000",

@@ -13,7 +13,7 @@ export const ar: Translation<typeof en> = {
   "mode.signUp": "إنشاء حساب",
   "field.name": "اسمك",
   "field.username": "اسم المستخدم",
-  "field.usernameHint": "من 3 إلى 24 حرفًا أو رقمًا أو نقطة أو شرطة سفلية",
+  "field.usernameHint": "من 3 إلى 24 حرفًا ورقمًا",
   "field.phone": "رقم الهاتف (اختياري)",
   "field.recoveryCode": "رمز الاسترداد",
   "field.password": "كلمة المرور",
@@ -75,4 +75,8 @@ export const ar: Translation<typeof en> = {
   "invitedShort": "أنت مدعو.",
   "native.linkFromApp": "يسجّل هذا الحساب الدخول من هاتفه الخاص.",
   "native.copyCode": "نسخ الرمز",
+  "username.suggest": "جرّب أحد هذه",
+  "oauth.google": "المتابعة باستخدام Google",
+  "oauth.apple": "المتابعة باستخدام Apple",
+  "oauth.or": "أو",
 };

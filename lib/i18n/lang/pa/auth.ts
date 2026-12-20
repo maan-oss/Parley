@@ -13,7 +13,7 @@ export const pa: Translation<typeof en> = {
   "mode.signUp": "ਖਾਤਾ ਬਣਾਓ",
   "field.name": "ਤੁਹਾਡਾ ਨਾਮ",
   "field.username": "ਯੂਜ਼ਰਨੇਮ",
-  "field.usernameHint": "3–24 ਅੱਖਰ, ਅੰਕ, ਬਿੰਦੀਆਂ ਜਾਂ ਅੰਡਰਸਕੋਰ",
+  "field.usernameHint": "3 ਤੋਂ 24 ਅੱਖਰ ਅਤੇ ਅੰਕ",
   "field.phone": "ਫ਼ੋਨ ਨੰਬਰ (ਵਿਕਲਪਿਕ)",
   "field.recoveryCode": "ਰਿਕਵਰੀ ਕੋਡ",
   "field.password": "ਪਾਸਵਰਡ",
@@ -75,4 +75,8 @@ export const pa: Translation<typeof en> = {
   "invitedShort": "ਤੁਹਾਨੂੰ ਸੱਦਾ ਹੈ।",
   "native.linkFromApp": "ਇਹ ਖਾਤਾ ਆਪਣੇ ਫ਼ੋਨ ਤੋਂ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ।",
   "native.copyCode": "ਕੋਡ ਕਾਪੀ ਕਰੋ",
+  "username.suggest": "ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਅਜ਼ਮਾਓ",
+  "oauth.google": "Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+  "oauth.apple": "Apple ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+  "oauth.or": "ਜਾਂ",
 };

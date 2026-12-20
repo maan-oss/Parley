@@ -365,4 +365,5 @@ export const sw: Translation<typeof en> = {
   "editor.trimLong": "Hadi sekunde {max}. Telezesha fremu kuchagua sehemu ya kushiriki.",
   "editor.hdTooLong": "HD inatosha hadi sekunde {seconds}",
   "photo.movingPlus": "Picha za wasifu zinazosonga zinakuja na Parley Plus.",
+  "attach.allPhotos": "Picha zote",
 };

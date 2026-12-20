@@ -365,4 +365,5 @@ export const bg: Translation<typeof en> = {
   "editor.trimLong": "До {max} секунди. Плъзнете рамката, за да изберете частта за споделяне.",
   "editor.hdTooLong": "HD побира до {seconds} секунди",
   "photo.movingPlus": "Движещите се профилни снимки идват с Parley Plus.",
+  "attach.allPhotos": "Всички снимки",
 };

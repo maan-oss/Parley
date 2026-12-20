@@ -346,7 +346,7 @@ export const sk: Translation<typeof en> = {
   "username.title": "Používateľské meno",
   "username.changed": "Vaše používateľské meno je teraz {handle}",
   "username.wait": "Nedávno ste zmenili svoje používateľské meno. Môžete ho znova zmeniť {date}.",
-  "username.invalid": "Použite 3 až 24 malých písmen, číslic, bodiek alebo podčiarknikov.",
+  "username.invalid": "Použite 3 až 24 písmen a číslic.",
   "username.change": "Zmeniť používateľské meno",
   "phone.title": "Telefónne číslo",
   "phone.placeholder": "Nepovinné, napr. +421 900 000 000",

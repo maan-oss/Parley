@@ -916,4 +916,11 @@ export const it: Translation<typeof en> = {
   "native.videoFailed": "Impossibile inviare quel video. Provane un altro.",
   "native.voteFailed": "Impossibile inviare il tuo voto. Controlla la connessione.",
   "native.preparingVideos_other": "Preparazione di {count} video",
+  "keyNew": "{name} ha effettuato l'accesso su un nuovo dispositivo.",
+  "keyVerify": "Verifica contatto",
+  "link.title": "Aprire questo link?",
+  "link.goesTo": "Porta a",
+  "link.unusual": "Questo link contiene caratteri insoliti e potrebbe non portare dove sembra. Controlla il nome del sito prima di aprirlo.",
+  "link.stranger": "Arriva da qualcuno di cui non hai ancora accettato la richiesta. Controlla dove porta prima di aprirlo.",
+  "link.open": "Apri link",
 };

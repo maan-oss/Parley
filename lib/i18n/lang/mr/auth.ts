@@ -13,7 +13,7 @@ export const mr: Translation<typeof en> = {
   "mode.signUp": "खाते तयार करा",
   "field.name": "तुमचे नाव",
   "field.username": "यूजरनेम",
-  "field.usernameHint": "3–24 अक्षरे, अंक, ठिपके किंवा अंडरस्कोअर",
+  "field.usernameHint": "3 ते 24 अक्षरे आणि अंक",
   "field.phone": "फोन नंबर (ऐच्छिक)",
   "field.recoveryCode": "रिकव्हरी कोड",
   "field.password": "पासवर्ड",
@@ -75,4 +75,8 @@ export const mr: Translation<typeof en> = {
   "invitedShort": "तुम्हाला आमंत्रण आहे.",
   "native.linkFromApp": "हे खाते स्वतःच्या फोनवरून साइन इन करते.",
   "native.copyCode": "कोड कॉपी करा",
+  "username.suggest": "यापैकी एक वापरून पाहा",
+  "oauth.google": "Google सह सुरू ठेवा",
+  "oauth.apple": "Apple सह सुरू ठेवा",
+  "oauth.or": "किंवा",
 };

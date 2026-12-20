@@ -457,4 +457,11 @@ export const rw: Translation<typeof en> = {
   "pins.limitBody": "Ahubwo ongeramo iki kiganiro mu bubiko. Ububiko bugaragara nk’amayunguruzo hejuru y’ibiganiro byawe.",
   "pins.addToFolder": "Ongeramo mu bubiko",
   "pins.morePlus": "Shyira hejuru ibigera kuri {count} ukoresheje Parley Plus",
+  "signIn.title": "Kwinjira gushya kuri {device}",
+  "signIn.body": "{time}. Niba atari wowe, kisohore.",
+  "signIn.review": "Reba ibikoresho",
+  "newContact.title": "Umuntu mushya",
+  "newContact.find": "Andika izina rye ry'ukoresha kuri Parley kugira ngo umubone.",
+  "newContact.none": "Nta muntu kuri Parley ufite iryo zina ry'ukoresha.",
+  "newContact.looking": "Birashakishwa…",
 };

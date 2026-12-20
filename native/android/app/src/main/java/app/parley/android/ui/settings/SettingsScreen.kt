@@ -268,25 +268,95 @@ private fun scopeOpen(nav: Navigator, userId: String) {
 
 private fun androidx.compose.ui.graphics.Color.compositeOverCompat(under: androidx.compose.ui.graphics.Color) = this.compositeOver(under)
 
-/** A person's safety number, to compare with them in person (the website's Encryption sheet). */
+/** Safety numbers this phone has checked with each person (safety-number.tsx setVerified): kept on this phone alone. */
+object Verified {
+    private val prefs get() = ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE)
+    val tick = androidx.compose.runtime.mutableIntStateOf(0)
+    fun of(userId: String): String? = prefs.getString("verified:$userId", null)
+    fun set(userId: String, digits: String?) {
+        prefs.edit().apply { if (digits == null) remove("verified:$userId") else putString("verified:$userId", digits) }.apply()
+        tick.intValue++
+    }
+    /** What a safety number's QR code holds (lib/e2e/key-notices.ts safetyQr): the same on both phones for the same two. */
+    fun qr(digits: String) = "parley-safety:1:$digits"
+    fun fromQr(text: String): String? = text.trim().removePrefix("parley-safety:1:").takeIf { text.trim().startsWith("parley-safety:1:") && Regex("^\\d{60}$").matches(it) }
+}
+
+/**
+ * A person's safety number (safety-number.tsx, WhatsApp's Verify security code): the code to be scanned by them, and a scan
+ * of theirs. A match marks them verified on this phone; the numbers are shown too, to compare by eye or read out.
+ */
 @Composable
 fun SafetyNumberScreen(nav: Navigator, userId: String) {
     val repo = ParleyApp.instance.repo
+    val c = P.colors
     val person = remember(userId) { repo.person(userId) }
+    val first = person?.name?.substringBefore(' ').orEmpty()
     var safety by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(userId) { safety = try { repo.engine.safetyNumber(listOf(userId)) } catch (e: Exception) { null } }
+    var failed by remember { mutableStateOf(false) }
+    LaunchedEffect(userId) { safety = try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.safetyNumber(listOf(userId)) } } catch (e: Exception) { failed = true; null } }
+    val digits = safety?.filter(Char::isDigit)
+    @Suppress("UNUSED_VARIABLE") val tick = Verified.tick.intValue
+    val verified = digits != null && Verified.of(userId) == digits
+    var tab by remember { mutableStateOf("code") }
+    var result by remember { mutableStateOf<Boolean?>(null) }
+    var reading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    fun check(bmp: android.graphics.Bitmap?) {
+        if (bmp == null || digits == null) return
+        reading = true
+        scope.launch {
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { app.parley.android.ui.chats.QrCodeSheet.decodeQr(bmp) }
+            reading = false
+            val theirs = text?.let { Verified.fromQr(it) }
+            result = theirs == digits
+            if (theirs == digits) Verified.set(userId, digits)
+        }
+    }
+    val camera = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.TakePicturePreview()) { check(it) }
+    val photo = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) scope.launch {
+            val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull() }
+            check(bmp)
+        }
+    }
     SettingsPage(nav, t("info.encryption.title")) {
-        Group {
-            Column(Modifier.padding(18.dp)) {
-                Txt(t("info.encryption.sheet"), P.type.headline)
-                Spacer(Modifier.height(10.dp))
-                val s = safety
-                Txt(
-                    if (s == null) t("info.encryption.working") else s.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") },
-                    P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 16.sp, lineHeight = 26.sp),
-                )
-                Spacer(Modifier.height(10.dp))
-                Txt(t("info.encryption.explain", "name" to (person?.name?.substringBefore(' ') ?: "")), P.type.subhead, color = P.colors.mutedForeground)
+        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            app.parley.android.ui.components.Segmented(listOf("code" to t("info.encryption.tabCode"), "scan" to t("info.encryption.tabScan")), tab) { tab = it; result = null }
+            Column(Modifier.fillMaxWidth().glass(c, androidx.compose.foundation.shape.RoundedCornerShape(26.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                when {
+                    digits == null -> Txt(if (failed) t("info.encryption.failed") else t("info.encryption.working"), P.type.subhead, color = c.mutedForeground)
+                    tab == "code" -> {
+                        app.parley.android.ui.components.QrPlate(Verified.qr(digits), Modifier.size(220.dp).semantics { contentDescription = t("info.encryption.qrLabel", "name" to first) }) {
+                            app.parley.android.ui.components.Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", app.parley.android.ui.components.LocalQrHole.current)
+                        }
+                        Spacer(Modifier.height(16.dp))
+                        Txt(digits.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") }, P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 16.sp, lineHeight = 26.sp), align = androidx.compose.ui.text.style.TextAlign.Center)
+                    }
+                    else -> {
+                        val r = result
+                        if (r != null) {
+                            Icon(if (r) Lucide.shieldCheck else Lucide.shieldAlert, if (r) c.live else c.destructive, size = 40.dp, stroke = 1.7f)
+                            Txt(t(if (r) "info.encryption.scan.match" else "info.encryption.scan.mismatch"), P.type.headline, modifier = Modifier.padding(top = 10.dp), align = androidx.compose.ui.text.style.TextAlign.Center)
+                            Txt(t(if (r) "info.encryption.scan.matchBody" else "info.encryption.scan.mismatchBody", "name" to first), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+                            Spacer(Modifier.height(14.dp))
+                        } else {
+                            Icon(Lucide.scanQrCode, c.foreground, size = 40.dp, stroke = 1.6f)
+                            Txt(t("info.encryption.pointCamera", "name" to first), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 10.dp, bottom = 14.dp))
+                        }
+                        app.parley.android.ui.components.PrimaryButton(if (r == null) t("media.attach.camera") else t("info.encryption.scanAgain"), Modifier.fillMaxWidth(), busy = reading) { result = null; camera.launch(null) }
+                        Spacer(Modifier.height(8.dp))
+                        app.parley.android.ui.components.SecondaryButton(t("settings.qr.fromPhoto"), Modifier.fillMaxWidth()) { photo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                    }
+                }
+            }
+            Txt(t("info.encryption.explainScan", "name" to first), P.type.subhead, color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
+        }
+        Column(Modifier.padding(top = 14.dp)) {
+            if (digits != null) Group {
+                if (verified) SettingRow(Lucide.badgeCheck, t("info.encryption.verified"), t("info.encryption.unverify"), chevron = false, last = true) { Verified.set(userId, null) }
+                else SettingRow(Lucide.shieldCheck, t("info.encryption.markVerified"), chevron = false, last = true) { Verified.set(userId, digits) }
             }
         }
     }

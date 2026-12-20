@@ -20,4 +20,10 @@ export const ar: Translation<typeof en> = {
   "offerYes": "انقلها إلى هنا",
   "native.onOther_one": "توجد {count} رسالة سابقة على أجهزتك الأخرى. افتح Parley على أحدها واضغط مشاركة لقراءتها هنا.",
   "native.onOther_other": "توجد {count} رسائل سابقة على أجهزتك الأخرى. افتح Parley على أحدها واضغط مشاركة لقراءتها هنا.",
+  "range.title": "إلى أي مدى؟",
+  "range.month": "آخر شهر",
+  "range.half": "آخر 6 أشهر",
+  "range.year": "آخر سنة",
+  "range.all": "كل شيء",
+  "range.background": "تابع الدردشة بينما تنتقل الرسائل. كل ذلك يحدث في الخلفية.",
 };

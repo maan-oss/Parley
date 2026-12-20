@@ -499,4 +499,11 @@ export const sl: Translation<typeof en> = {
   "pins.limitBody": "Namesto tega dodajte klepet v mapo. Mape so prikazane kot filtri na vrhu klepetov.",
   "pins.addToFolder": "Dodaj v mapo",
   "pins.morePlus": "S Parley Plus pripnite do {count}",
+  "signIn.title": "Nova prijava v {device}",
+  "signIn.body": "{time}. Če to niste bili vi, jo odjavite.",
+  "signIn.review": "Preglej naprave",
+  "newContact.title": "Nov stik",
+  "newContact.find": "Vnesite njegovo uporabniško ime v Parleyju, da ga najdete.",
+  "newContact.none": "Nihče v Parleyju nima tega uporabniškega imena.",
+  "newContact.looking": "Iskanje…",
 };

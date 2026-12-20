@@ -377,4 +377,5 @@ export const ar: Translation<typeof en> = {
   "editor.trimLong": "حتى {max} ثانية. اسحب الإطار لاختيار الجزء الذي تريد مشاركته.",
   "editor.hdTooLong": "تتسع جودة HD حتى {seconds} ثانية",
   "photo.movingPlus": "الصور المتحركة للملف الشخصي متاحة مع Parley Plus.",
+  "attach.allPhotos": "كل الصور",
 };

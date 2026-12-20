@@ -13,7 +13,7 @@ export const el: Translation<typeof en> = {
   "mode.signUp": "Δημιουργία λογαριασμού",
   "field.name": "Το όνομά σας",
   "field.username": "Όνομα χρήστη",
-  "field.usernameHint": "3–24 γράμματα, αριθμοί, τελείες ή κάτω παύλες",
+  "field.usernameHint": "3 έως 24 γράμματα και αριθμοί",
   "field.phone": "Αριθμός τηλεφώνου (προαιρετικό)",
   "field.recoveryCode": "Κωδικός ανάκτησης",
   "field.password": "Κωδικός πρόσβασης",
@@ -75,4 +75,8 @@ export const el: Translation<typeof en> = {
   "invitedShort": "Έχετε πρόσκληση.",
   "native.linkFromApp": "Αυτός ο λογαριασμός συνδέεται από το δικό του τηλέφωνο.",
   "native.copyCode": "Αντιγραφή κωδικού",
+  "username.suggest": "Δοκίμασε ένα από αυτά",
+  "oauth.google": "Συνέχεια με Google",
+  "oauth.apple": "Συνέχεια με Apple",
+  "oauth.or": "ή",
 };

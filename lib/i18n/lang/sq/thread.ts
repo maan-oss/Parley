@@ -905,4 +905,11 @@ export const sq: Translation<typeof en> = {
   "native.videoFailed": "Ajo video nuk mund të dërgohej. Provo një tjetër.",
   "native.voteFailed": "Vota jote nuk mund të dërgohej. Kontrollo lidhjen.",
   "native.preparingVideos_other": "Po përgatiten {count} video",
+  "keyNew": "{name} hyri në një pajisje të re.",
+  "keyVerify": "Verifiko kontaktin",
+  "link.title": "Të hapet kjo lidhje?",
+  "link.goesTo": "Të çon te",
+  "link.unusual": "Kjo lidhje ka shkronja të pazakonta, ndaj mund të mos të çojë aty ku duket. Kontrollo emrin e faqes para se ta hapësh.",
+  "link.stranger": "Kjo erdhi nga dikush të cilit nuk ia ke pranuar ende kërkesën. Kontrollo ku të çon para se ta hapësh.",
+  "link.open": "Hap lidhjen",
 };

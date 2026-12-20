@@ -457,4 +457,11 @@ export const ps: Translation<typeof en> = {
   "pins.limitBody": "د دې پر ځای دا چټ یو فولډر ته ور زیات کړئ. فولډرونه ستاسو د چټونو په سر کې د فلټرونو په توګه ښکاري.",
   "pins.addToFolder": "د دې پر ځای فولډر ته ور زیات کړئ",
   "pins.morePlus": "له Parley Plus سره تر {count} پورې پین کړئ",
+  "signIn.title": "په {device} کې نوی ننوتل",
+  "signIn.body": "{time}. که دا تاسو نه وئ، ویې باسئ.",
+  "signIn.review": "وسیلې وګورئ",
+  "newContact.title": "نوې اړیکه",
+  "newContact.find": "د موندلو لپاره یې په Parley کې کارن نوم ولیکئ.",
+  "newContact.none": "په Parley کې هېڅوک دا کارن نوم نه لري.",
+  "newContact.looking": "لټول کېږي…",
 };

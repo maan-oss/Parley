@@ -905,4 +905,11 @@ export const et: Translation<typeof en> = {
   "native.videoFailed": "Seda videot ei saanud saata. Proovi mõnda teist.",
   "native.voteFailed": "Sinu häält ei saanud saata. Kontrolli ühendust.",
   "native.preparingVideos_other": "Valmistan ette {count} videot",
+  "keyNew": "{name} logis sisse uues seadmes.",
+  "keyVerify": "Kinnita kontakt",
+  "link.title": "Kas avada see link?",
+  "link.goesTo": "Viib",
+  "link.unusual": "Selles lingis on ebatavalisi märke, nii et see ei pruugi viia sinna, kuhu paistab. Kontrolli enne avamist saidi nime.",
+  "link.stranger": "See tuli kelleltki, kelle taotlust sa pole veel vastu võtnud. Kontrolli enne avamist, kuhu see viib.",
+  "link.open": "Ava link",
 };

@@ -457,4 +457,11 @@ export const nb: Translation<typeof en> = {
   "pins.limitBody": "Legg heller chatten i en mappe. Mapper vises som filtre øverst i chattene dine.",
   "pins.addToFolder": "Legg i mappe i stedet",
   "pins.morePlus": "Fest opptil {count} med Parley Plus",
+  "signIn.title": "Ny pålogging på {device}",
+  "signIn.body": "{time}. Hvis det ikke var deg, logg den ut.",
+  "signIn.review": "Se gjennom enheter",
+  "newContact.title": "Ny kontakt",
+  "newContact.find": "Skriv brukernavnet deres på Parley for å finne dem.",
+  "newContact.none": "Ingen på Parley har det brukernavnet.",
+  "newContact.looking": "Søker…",
 };

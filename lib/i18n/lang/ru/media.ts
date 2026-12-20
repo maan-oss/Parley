@@ -371,4 +371,5 @@ export const ru: Translation<typeof en> = {
   "editor.trimLong": "До {max} секунд. Сдвиньте рамку, чтобы выбрать часть для публикации.",
   "editor.hdTooLong": "В HD помещается до {seconds} секунд",
   "photo.movingPlus": "Анимированные фото профиля доступны с Parley Plus.",
+  "attach.allPhotos": "Все фото",
 };

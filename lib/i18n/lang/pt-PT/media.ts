@@ -367,4 +367,5 @@ export const ptPT: Translation<typeof en> = {
   "editor.trimLong": "Até {max} segundos. Deslize a moldura para escolher a parte a partilhar.",
   "editor.hdTooLong": "Em HD cabem até {seconds} segundos",
   "photo.movingPlus": "As fotografias de perfil em movimento vêm com o Parley Plus.",
+  "attach.allPhotos": "Todas as fotografias",
 };

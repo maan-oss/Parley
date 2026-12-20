@@ -50,7 +50,8 @@ export type BotCheck = {
   reset: () => void;
 };
 
-export function useBotCheck(enabled = true): BotCheck {
+// `action` names the form ("signup", "signin"): the server refuses a token made for another one (lib/server/turnstile.ts).
+export function useBotCheck(enabled = true, action?: string): BotCheck {
   const [siteKey, setSiteKey] = useState<string | null>(null);
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   const [asking, setAsking] = useState(false);
@@ -77,6 +78,7 @@ export function useBotCheck(enabled = true): BotCheck {
       widget.current = api.render(box, {
         sitekey: siteKey,
         appearance: "interaction-only",
+        ...(action ? { action } : {}),
         size: "flexible",
         theme: root.classList.contains("dark") ? "dark" : "light",
         language: root.lang || "auto",
@@ -101,7 +103,7 @@ export function useBotCheck(enabled = true): BotCheck {
       token.current = undefined;
       setAsking(false);
     };
-  }, [siteKey, box]);
+  }, [siteKey, box, action]);
 
   const getToken = useCallback(async () => {
     if (!siteKey) return undefined;

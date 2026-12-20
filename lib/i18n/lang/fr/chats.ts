@@ -458,4 +458,11 @@ export const fr: Translation<typeof en> = {
   "pins.limitBody": "Ajoutez plutôt cette discussion à un dossier. Les dossiers s’affichent comme des filtres en haut de vos discussions.",
   "pins.addToFolder": "Ajouter à un dossier à la place",
   "pins.morePlus": "Épinglez jusqu’à {count} avec Parley Plus",
+  "signIn.title": "Nouvelle connexion sur {device}",
+  "signIn.body": "{time}. Si ce n'était pas vous, déconnectez-la.",
+  "signIn.review": "Voir les appareils",
+  "newContact.title": "Nouveau contact",
+  "newContact.find": "Saisissez son nom d'utilisateur Parley pour le trouver.",
+  "newContact.none": "Personne sur Parley n'a ce nom d'utilisateur.",
+  "newContact.looking": "Recherche…",
 };

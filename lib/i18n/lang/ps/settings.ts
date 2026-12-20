@@ -333,7 +333,7 @@ export const ps: Translation<typeof en> = {
   "username.title": "کارن نوم",
   "username.changed": "ستاسو کارن نوم اوس {handle} دی",
   "username.wait": "تاسو دا وروستی وخت کارن نوم بدل کړی و. تاسو کولی شئ د {date} په نېټه بیا بدل کړئ.",
-  "username.invalid": "۳ تر ۲۴ کوچني توري، شمېرې، ټکي یا ټیټ کرښې وکاروئ.",
+  "username.invalid": "له ۳ تر ۲۴ پورې توري او شمېرې وکاروئ.",
   "username.change": "کارن نوم بدل کړئ",
   "phone.title": "د تلیفون شمېره",
   "phone.placeholder": "اختیاري، د مثال په توګه +93 700 000 000",

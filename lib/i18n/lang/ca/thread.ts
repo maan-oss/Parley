@@ -917,4 +917,11 @@ export const ca: Translation<typeof en> = {
   "native.videoFailed": "No s’ha pogut enviar aquest vídeo. Prova’n un altre.",
   "native.voteFailed": "No s’ha pogut enviar el teu vot. Comprova la connexió.",
   "native.preparingVideos_other": "S’estan preparant {count} vídeos",
+  "keyNew": "{name} ha iniciat sessió en un dispositiu nou.",
+  "keyVerify": "Verifica el contacte",
+  "link.title": "Vols obrir aquest enllaç?",
+  "link.goesTo": "Porta a",
+  "link.unusual": "Aquest enllaç té caràcters poc habituals i potser no porta on sembla. Comprova el nom del lloc abans d'obrir-lo.",
+  "link.stranger": "Ve d'algú la sol·licitud del qual encara no has acceptat. Comprova on porta abans d'obrir-lo.",
+  "link.open": "Obre l'enllaç",
 };

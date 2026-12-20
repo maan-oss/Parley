@@ -13,7 +13,7 @@ export const fil: Translation<typeof en> = {
   "mode.signUp": "Gumawa ng account",
   "field.name": "Ang iyong pangalan",
   "field.username": "Username", // en
-  "field.usernameHint": "3–24 na letra, numero, tuldok o underscore",
+  "field.usernameHint": "3 hanggang 24 na letra at numero",
   "field.phone": "Numero ng telepono (opsyonal)",
   "field.recoveryCode": "Recovery code", // en
   "field.password": "Password", // en
@@ -75,4 +75,8 @@ export const fil: Translation<typeof en> = {
   "invitedShort": "Inimbitahan ka.",
   "native.linkFromApp": "Sa sariling telepono nito nagsa-sign in ang account na ito.",
   "native.copyCode": "Kopyahin ang code",
+  "username.suggest": "Subukan ang isa rito",
+  "oauth.google": "Magpatuloy gamit ang Google",
+  "oauth.apple": "Magpatuloy gamit ang Apple",
+  "oauth.or": "o",
 };

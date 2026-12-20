@@ -457,4 +457,11 @@ export const et: Translation<typeof en> = {
   "pins.limitBody": "Lisage vestlus selle asemel kausta. Kaustad on vestluste kohal filtritena.",
   "pins.addToFolder": "Lisa kausta",
   "pins.morePlus": "Parley Plusiga kinnitage kuni {count}",
+  "signIn.title": "Uus sisselogimine seadmes {device}",
+  "signIn.body": "{time}. Kui see polnud sina, logi see välja.",
+  "signIn.review": "Vaata seadmeid",
+  "newContact.title": "Uus kontakt",
+  "newContact.find": "Leidmiseks sisesta tema Parley kasutajanimi.",
+  "newContact.none": "Kellelgi Parleys pole sellist kasutajanime.",
+  "newContact.looking": "Otsin…",
 };

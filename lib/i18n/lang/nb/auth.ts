@@ -13,7 +13,7 @@ export const nb: Translation<typeof en> = {
   "mode.signUp": "Opprett konto",
   "field.name": "Navnet ditt",
   "field.username": "Brukernavn",
-  "field.usernameHint": "3–24 bokstaver, tall, punktum eller understrek",
+  "field.usernameHint": "3 til 24 bokstaver og tall",
   "field.phone": "Telefonnummer (valgfritt)",
   "field.recoveryCode": "Gjenopprettingskode",
   "field.password": "Passord",
@@ -75,4 +75,8 @@ export const nb: Translation<typeof en> = {
   "invitedShort": "Du er invitert.",
   "native.linkFromApp": "Denne kontoen logger på fra sin egen telefon.",
   "native.copyCode": "Kopier koden",
+  "username.suggest": "Prøv ett av disse",
+  "oauth.google": "Fortsett med Google",
+  "oauth.apple": "Fortsett med Apple",
+  "oauth.or": "eller",
 };

@@ -333,7 +333,7 @@ export const uz: Translation<typeof en> = {
   "username.title": "Foydalanuvchi nomi",
   "username.changed": "Foydalanuvchi nomingiz endi {handle}",
   "username.wait": "Foydalanuvchi nomingizni yaqinda o‘zgartirgansiz. Uni {date} dan keyin yana o‘zgartirishingiz mumkin.",
-  "username.invalid": "3 dan 24 gacha kichik harf, raqam, nuqta yoki pastki chiziq ishlating.",
+  "username.invalid": "3 dan 24 tagacha harf va raqam ishlating.",
   "username.change": "Foydalanuvchi nomini o‘zgartirish",
   "phone.title": "Telefon raqami",
   "phone.placeholder": "Ixtiyoriy, masalan +61 400 000 000",

@@ -919,4 +919,11 @@ export const fr: Translation<typeof en> = {
   "native.videoFailed": "Cette vidéo n’a pas pu être envoyée. Essayez-en une autre.",
   "native.voteFailed": "Votre vote n’a pas pu être envoyé. Vérifiez votre connexion.",
   "native.preparingVideos_other": "Préparation de {count} vidéos",
+  "keyNew": "{name} s'est connecté sur un nouvel appareil.",
+  "keyVerify": "Vérifier le contact",
+  "link.title": "Ouvrir ce lien ?",
+  "link.goesTo": "Mène à",
+  "link.unusual": "Ce lien contient des caractères inhabituels et ne mène peut-être pas où il semble. Vérifiez le nom du site avant de l'ouvrir.",
+  "link.stranger": "Ce lien vient de quelqu'un dont vous n'avez pas encore accepté la demande. Vérifiez où il mène avant de l'ouvrir.",
+  "link.open": "Ouvrir le lien",
 };

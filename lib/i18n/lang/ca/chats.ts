@@ -467,4 +467,11 @@ export const ca: Translation<typeof en> = {
   "pins.limitBody": "Afegeix aquest xat a una carpeta en lloc d’això. Les carpetes es mostren com a filtres a dalt dels xats.",
   "pins.addToFolder": "Afegeix a una carpeta",
   "pins.morePlus": "Fixa’n fins a {count} amb Parley Plus",
+  "signIn.title": "Nou inici de sessió a {device}",
+  "signIn.body": "{time}. Si no has estat tu, tanca-la.",
+  "signIn.review": "Revisa els dispositius",
+  "newContact.title": "Contacte nou",
+  "newContact.find": "Escriu el seu nom d'usuari de Parley per trobar-lo.",
+  "newContact.none": "Ningú a Parley té aquest nom d'usuari.",
+  "newContact.looking": "Cercant…",
 };

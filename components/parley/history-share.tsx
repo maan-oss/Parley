@@ -263,6 +263,8 @@ export function EarlierNotice() {
           </span>
           <span key={wait} dir="auto" className="min-w-0 flex-1 py-0.5 [animation:earlier-text-in_240ms_var(--ease-out)_both]">
             {text}
+            {/* Nothing waits on it: the chats are there to use while the rest comes over. */}
+            {(wait === "waiting" || wait === "arriving") && <span className="block text-[12.5px] font-normal text-muted-foreground">{t("history.range.background")}</span>}
           </span>
           {wait === "missed" && (
             <Button size="sm" variant="glass" disabled={asking} onClick={again}>
@@ -288,21 +290,53 @@ export function EarlierNotice() {
   );
 }
 
-// On a browser that has just signed in, once it is set up: the offer to bring the messages from before it here. Nothing is
-// asked of the other device until the person says so here, and nothing is shared until they approve it there. It rises a
-// moment after the app has drawn, so it doesn't land on a page still loading.
+// On a browser that has just signed in, once it is set up: the offer to bring the messages from before it here, asking how far
+// back (the last month, six months, a year, or everything). Nothing is asked of the other device until the person says so here.
+// It rises a moment after the app has drawn, so it doesn't land on a page still loading.
+const RANGES = ["month", "half", "year", "all"] as const;
+type Range = (typeof RANGES)[number];
+const DAY = 86_400_000;
+const RANGE_KEY = { month: "history.range.month", half: "history.range.half", year: "history.range.year", all: "history.range.all" } as const;
+const sinceOf = (r: Range) => (r === "month" ? Date.now() - 31 * DAY : r === "half" ? Date.now() - 183 * DAY : r === "year" ? Date.now() - 366 * DAY : 0);
+
 export function EarlierOffer() {
+  const { t } = useI18n();
   const offer = useSyncExternalStore(onEarlierOffer, earlierOffer, () => null);
-  // A browser that has just signed in brings its earlier chats over by itself, a moment after the app has drawn: the note
-  // over the chat list (EarlierNotice) shows them coming and then that they are here.
+  const [ready, setReady] = useState(false);
+  const [pick, setPick] = useState<Range>("year");
   useEffect(() => {
-    if (!offer) return;
-    const id = window.setTimeout(() => {
-      void askForEarlier()
-        .catch(() => false)
-        .then(() => closeEarlierOffer());
-    }, 700);
+    if (!offer) return setReady(false);
+    const id = window.setTimeout(() => setReady(true), 700);
     return () => window.clearTimeout(id);
   }, [offer]);
-  return null;
+  const from = offer?.from ?? "";
+  const bring = () => {
+    setReady(false);
+    void askForEarlier(false, sinceOf(pick))
+      .catch(() => false)
+      .then(() => closeEarlierOffer());
+  };
+  return (
+    <Sheet open={!!offer && ready} onClose={() => closeEarlierOffer()} title={t("history.offerTitle")}>
+      <div className="flex flex-col gap-4 px-5 pb-6" data-earlier-offer>
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{from ? t("history.offerFrom", { device: deviceName(from, t) }) : t("history.offerAny")}</p>
+        <div role="radiogroup" aria-label={t("history.range.title")} className="flex flex-col gap-1.5">
+          <p className="text-[13px] font-semibold text-muted-foreground">{t("history.range.title")}</p>
+          <div className="field overflow-hidden rounded-2xl">
+            {RANGES.map((r, i) => (
+              <button key={r} type="button" role="radio" aria-checked={pick === r} onClick={() => setPick(r)} className={"flex h-13 w-full items-center justify-between px-4 text-start text-[15.5px]" + (i ? " border-t border-foreground/[0.07]" : "")}>
+                {t(RANGE_KEY[r])}
+                {pick === r && <Check size={18} strokeWidth={2.2} aria-hidden />}
+              </button>
+            ))}
+          </div>
+          <p className="px-1 text-[13px] text-muted-foreground">{t("history.range.background")}</p>
+        </div>
+        <div className="grid gap-2">
+          <Button onClick={bring}>{t("history.offerYes")}</Button>
+          <Button variant="glass" onClick={() => closeEarlierOffer()}>{t("history.notNow")}</Button>
+        </div>
+      </div>
+    </Sheet>
+  );
 }

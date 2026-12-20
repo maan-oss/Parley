@@ -457,4 +457,11 @@ export const ka: Translation<typeof en> = {
   "pins.limitBody": "ამის ნაცვლად დაამატეთ ჩატი საქაღალდეში. საქაღალდეები ჩატების თავში ფილტრებად ჩანს.",
   "pins.addToFolder": "საქაღალდეში დამატება",
   "pins.morePlus": "Parley Plus-ით დაამაგრეთ {count}-მდე",
+  "signIn.title": "ახალი შესვლა: {device}",
+  "signIn.body": "{time}. თუ ეს თქვენ არ იყავით, გამოიყვანეთ.",
+  "signIn.review": "მოწყობილობების ნახვა",
+  "newContact.title": "ახალი კონტაქტი",
+  "newContact.find": "მოსაძებნად ჩაწერეთ მისი Parley-ის მომხმარებლის სახელი.",
+  "newContact.none": "Parley-ზე ასეთი მომხმარებლის სახელი არავის აქვს.",
+  "newContact.looking": "ძებნა…",
 };

@@ -333,7 +333,7 @@ export const ja: Translation<typeof en> = {
   "username.title": "ユーザー名",
   "username.changed": "ユーザー名が {handle} になりました",
   "username.wait": "最近ユーザー名を変更したため、{date} 以降にもう一度変更できます。",
-  "username.invalid": "3〜24 文字の英小文字、数字、ピリオド、アンダースコアを使ってください。",
+  "username.invalid": "3〜24文字の英数字を使ってください。",
   "username.change": "ユーザー名を変更",
   "phone.title": "電話番号",
   "phone.placeholder": "任意。例: +81 90 0000 0000",

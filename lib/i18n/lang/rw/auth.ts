@@ -13,7 +13,7 @@ export const rw: Translation<typeof en> = {
   "mode.signUp": "Fungura konti",
   "field.name": "Izina ryawe",
   "field.username": "Izina ry’ukoresha",
-  "field.usernameHint": "Inyuguti 3–24, imibare, utudomo cyangwa _",
+  "field.usernameHint": "Inyuguti n'imibare 3 kugeza kuri 24",
   "field.phone": "Nimero ya telefoni (si ngombwa)",
   "field.recoveryCode": "Kode yo kugarura",
   "field.password": "Ijambobanga",
@@ -75,4 +75,8 @@ export const rw: Translation<typeof en> = {
   "invitedShort": "Watumiwe.",
   "native.linkFromApp": "Iyi konti yinjira iturutse kuri telefoni yayo.",
   "native.copyCode": "Koporora kode",
+  "username.suggest": "Gerageza kimwe muri ibi",
+  "oauth.google": "Komeza ukoresheje Google",
+  "oauth.apple": "Komeza ukoresheje Apple",
+  "oauth.or": "cyangwa",
 };

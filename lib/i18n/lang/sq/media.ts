@@ -365,4 +365,5 @@ export const sq: Translation<typeof en> = {
   "editor.trimLong": "Deri në {max} sekonda. Rrëshqit kornizën për të zgjedhur pjesën që do të ndash.",
   "editor.hdTooLong": "HD nxë deri në {seconds} sekonda",
   "photo.movingPlus": "Fotot e profilit me lëvizje vijnë me Parley Plus.",
+  "attach.allPhotos": "Të gjitha fotot",
 };

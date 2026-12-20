@@ -365,4 +365,5 @@ export const el: Translation<typeof en> = {
   "editor.trimLong": "Έως {max} δευτερόλεπτα. Σύρετε το πλαίσιο για να επιλέξετε το τμήμα που θα κοινοποιήσετε.",
   "editor.hdTooLong": "Το HD χωράει έως {seconds} δευτερόλεπτα",
   "photo.movingPlus": "Οι κινούμενες φωτογραφίες προφίλ έρχονται με το Parley Plus.",
+  "attach.allPhotos": "Όλες οι φωτογραφίες",
 };

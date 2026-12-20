@@ -13,7 +13,7 @@ export const ko: Translation<typeof en> = {
   "mode.signUp": "계정 만들기",
   "field.name": "이름",
   "field.username": "사용자 이름",
-  "field.usernameHint": "영문자, 숫자, 마침표(.) 또는 밑줄(_)로 3~24자",
+  "field.usernameHint": "영문자와 숫자 3~24자",
   "field.phone": "전화번호 (선택)",
   "field.recoveryCode": "복구 코드",
   "field.password": "비밀번호",
@@ -75,4 +75,8 @@ export const ko: Translation<typeof en> = {
   "invitedShort": "초대받았습니다.",
   "native.linkFromApp": "이 계정은 자신의 휴대전화에서 로그인합니다.",
   "native.copyCode": "코드 복사",
+  "username.suggest": "이 중 하나를 써 보세요",
+  "oauth.google": "Google로 계속하기",
+  "oauth.apple": "Apple로 계속하기",
+  "oauth.or": "또는",
 };

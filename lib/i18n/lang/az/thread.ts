@@ -905,4 +905,11 @@ export const az: Translation<typeof en> = {
   "native.videoFailed": "O videonu göndərmək olmadı. Başqasını sınayın.",
   "native.voteFailed": "Səsiniz göndərilə bilmədi. Bağlantınızı yoxlayın.",
   "native.preparingVideos_other": "{count} video hazırlanır",
+  "keyNew": "{name} yeni cihazda daxil oldu.",
+  "keyVerify": "Kontaktı təsdiqlə",
+  "link.title": "Bu linki açmaq?",
+  "link.goesTo": "Gedir",
+  "link.unusual": "Bu linkdə qeyri-adi simvollar var, ona görə göründüyü yerə getməyə bilər. Açmazdan əvvəl saytın adını yoxlayın.",
+  "link.stranger": "Bu, sorğusunu hələ qəbul etmədiyiniz birindən gəlib. Açmazdan əvvəl hara apardığını yoxlayın.",
+  "link.open": "Linki aç",
 };

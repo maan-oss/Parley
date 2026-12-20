@@ -932,4 +932,11 @@ export const lv: Translation<typeof en> = {
   "native.videoFailed": "Šo video nevarēja nosūtīt. Mēģiniet citu.",
   "native.voteFailed": "Jūsu balsi nevarēja nosūtīt. Pārbaudiet savienojumu.",
   "native.preparingVideos_other": "Sagatavo {count} video",
+  "keyNew": "{name} pierakstījās jaunā ierīcē.",
+  "keyVerify": "Verificēt kontaktu",
+  "link.title": "Atvērt šo saiti?",
+  "link.goesTo": "Ved uz",
+  "link.unusual": "Šajā saitē ir neparastas rakstzīmes, tāpēc tā var vest citur, nekā izskatās. Pirms atvēršanas pārbaudi vietnes nosaukumu.",
+  "link.stranger": "Tas ir no kāda, kura pieprasījumu vēl neesi pieņēmis. Pirms atvēršanas pārbaudi, kurp tā ved.",
+  "link.open": "Atvērt saiti",
 };

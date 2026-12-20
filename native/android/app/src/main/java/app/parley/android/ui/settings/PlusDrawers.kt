@@ -337,7 +337,8 @@ object PlusDrawers {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 LOOKS.forEach { look ->
                     val on = look.id == current
-                    Column(Modifier.width(150.dp).press(scaleTo = 0.97f) {
+                    // No shrink while it's held: scaling the little phone made its ring and hairlines shimmer and jump.
+                    Column(Modifier.width(150.dp).press(scaleTo = 1f) {
                         if (on) return@press
                         current = look.id
                         // A ringtone someone picked themselves stays; Parley's own, or one a look set, goes with the look.

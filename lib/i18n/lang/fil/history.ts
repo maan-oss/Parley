@@ -20,4 +20,10 @@ export const fil: Translation<typeof en> = {
   "offerYes": "Dalhin dito",
   "native.onOther_one": "May {count} naunang mensahe sa iyong ibang mga device. Buksan ang Parley sa isa sa mga ito at i-tap ang Ibahagi para mabasa ito rito.",
   "native.onOther_other": "May {count} naunang mensahe sa iyong ibang mga device. Buksan ang Parley sa isa sa mga ito at i-tap ang Ibahagi para mabasa ang mga ito rito.",
+  "range.title": "Gaano kalayo pabalik?",
+  "range.month": "Nakaraang buwan",
+  "range.half": "Nakaraang 6 na buwan",
+  "range.year": "Nakaraang taon",
+  "range.all": "Lahat",
+  "range.background": "Magpatuloy sa pag-chat habang inililipat ang mga ito. Sa background lahat nangyayari.",
 };

@@ -905,4 +905,11 @@ export const sw: Translation<typeof en> = {
   "native.videoFailed": "Video hiyo haikuweza kutumwa. Jaribu nyingine.",
   "native.voteFailed": "Kura yako haikuweza kutumwa. Angalia muunganisho wako.",
   "native.preparingVideos_other": "Inaandaa video {count}",
+  "keyNew": "{name} aliingia kwenye kifaa kipya.",
+  "keyVerify": "Thibitisha mwasiliani",
+  "link.title": "Ufungue kiungo hiki?",
+  "link.goesTo": "Kinaenda",
+  "link.unusual": "Kiungo hiki kina herufi zisizo za kawaida, kwa hiyo huenda kisiende kinapoonekana kwenda. Kagua jina la tovuti kabla ya kukifungua.",
+  "link.stranger": "Hiki kimetoka kwa mtu ambaye bado hujakubali ombi lake. Kagua kinakokwenda kabla ya kukifungua.",
+  "link.open": "Fungua kiungo",
 };

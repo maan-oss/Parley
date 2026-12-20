@@ -365,4 +365,5 @@ export const hi: Translation<typeof en> = {
   "editor.trimLong": "{max} सेकंड तक. शेयर करने का हिस्सा चुनने के लिए फ़्रेम खिसकाएं.",
   "editor.hdTooLong": "HD में {seconds} सेकंड तक आता है",
   "photo.movingPlus": "चलती प्रोफ़ाइल फ़ोटो Parley Plus के साथ मिलती हैं।",
+  "attach.allPhotos": "सभी फ़ोटो",
 };

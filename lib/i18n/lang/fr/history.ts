@@ -20,4 +20,10 @@ export const fr: Translation<typeof en> = {
   "offerYes": "Les récupérer ici",
   "native.onOther_one": "{count} message plus ancien se trouve sur vos autres appareils. Ouvrez Parley sur l’un d’eux et touchez Partager pour le lire ici.",
   "native.onOther_other": "{count} messages plus anciens se trouvent sur vos autres appareils. Ouvrez Parley sur l’un d’eux et touchez Partager pour les lire ici.",
+  "range.title": "Jusqu'à quand ?",
+  "range.month": "Le dernier mois",
+  "range.half": "Les 6 derniers mois",
+  "range.year": "La dernière année",
+  "range.all": "Tout",
+  "range.background": "Continuez à discuter pendant le transfert. Tout se fait en arrière-plan.",
 };

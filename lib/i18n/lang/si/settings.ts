@@ -333,7 +333,7 @@ export const si: Translation<typeof en> = {
   "username.title": "පරිශීලක නාමය",
   "username.changed": "ඔබේ පරිශීලක නාමය දැන් {handle} වේ",
   "username.wait": "ඔබ මෑතකදී ඔබේ පරිශීලක නාමය වෙනස් කළා. {date} ට පසු නැවත වෙනස් කළ හැක.",
-  "username.invalid": "කුඩා ඉංග්‍රීසි අකුරු 3 සිට 24 දක්වා, අංක, තිත් හෝ යටි ඉරි භාවිත කරන්න.",
+  "username.invalid": "අකුරු සහ අංක 3 සිට 24 දක්වා භාවිත කරන්න.",
   "username.change": "පරිශීලක නාමය වෙනස් කරන්න",
   "phone.title": "දුරකථන අංකය",
   "phone.placeholder": "අනිවාර්ය නොවේ, උදා: +61 400 000 000",

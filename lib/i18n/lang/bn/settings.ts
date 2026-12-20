@@ -333,7 +333,7 @@ export const bn: Translation<typeof en> = {
   "username.title": "ইউজারনেম",
   "username.changed": "আপনার ইউজারনেম এখন {handle}",
   "username.wait": "আপনি সম্প্রতি ইউজারনেম বদলেছেন। {date} তারিখের পরে আবার বদলাতে পারবেন।",
-  "username.invalid": "3 থেকে 24 টি ছোট হাতের অক্ষর, সংখ্যা, বিন্দু বা আন্ডারস্কোর ব্যবহার করুন।",
+  "username.invalid": "৩ থেকে ২৪টি অক্ষর ও সংখ্যা ব্যবহার করুন।",
   "username.change": "ইউজারনেম বদলান",
   "phone.title": "ফোন নম্বর",
   "phone.placeholder": "ঐচ্ছিক, যেমন +61 400 000 000",

@@ -403,7 +403,12 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     SettingRow(Lucide.wallpaper, t("thread.wallpaper.title"), if (wallLabel == bubbleLabel) wallLabel else t("thread.wallpaper.summary", "wall" to wallLabel, "bubble" to bubbleLabel), last = true) { Wallpapers.open(chat.id, chat.rawJson) }
                 }
                 InfoCard(t("info.section.privacy")) {
-                    if (chat.kind == "direct" && partner != null) SettingRow(Lucide.shieldCheck, t("info.encryption.title")) { nav.push(Route.SafetyNumber(partner.id)) }
+                    if (chat.kind == "direct" && partner != null) {
+                        // WhatsApp's Encryption row: what it means, and Verified once the safety number has been checked here.
+                        @Suppress("UNUSED_VARIABLE") val tick = app.parley.android.ui.settings.Verified.tick.intValue
+                        val checked = app.parley.android.ui.settings.Verified.of(partner.id) != null
+                        SettingRow(if (checked) Lucide.badgeCheck else Lucide.shieldCheck, t("info.encryption.title"), if (checked) t("info.encryption.verified") else t("thread.intro.sealed")) { nav.push(Route.SafetyNumber(partner.id)) }
+                    }
                     ToggleRow(t("info.lock.title"), on = chat.locked, icon = if (chat.locked) Lucide.lock else Lucide.lockOpen) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                     val rulesShown = amAdmin && chat.kind == "group"
                     ToggleRow(t("info.privacy.name"), if (!canSetPrivacy && chat.kind != "direct") t("info.privacy.adminsOnly") else null, privacy, icon = Lucide.shieldOff, enabled = canSetPrivacy, last = !rulesShown) { v -> act(JSONObject().put("type", "chatPrivacy").put("chatId", chat.id).put("value", v)) }

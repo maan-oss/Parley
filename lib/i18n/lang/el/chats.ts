@@ -457,4 +457,11 @@ export const el: Translation<typeof en> = {
   "pins.limitBody": "Προσθέστε αντί γι’ αυτό τη συνομιλία σε φάκελο. Οι φάκελοι εμφανίζονται ως φίλτρα στο πάνω μέρος των συνομιλιών σας.",
   "pins.addToFolder": "Προσθήκη σε φάκελο",
   "pins.morePlus": "Καρφιτσώστε έως {count} με το Parley Plus",
+  "signIn.title": "Νέα σύνδεση σε {device}",
+  "signIn.body": "{time}. Αν δεν ήσουν εσύ, αποσύνδεσέ την.",
+  "signIn.review": "Έλεγχος συσκευών",
+  "newContact.title": "Νέα επαφή",
+  "newContact.find": "Γράψε το όνομα χρήστη του στο Parley για να τον βρεις.",
+  "newContact.none": "Κανείς στο Parley δεν έχει αυτό το όνομα χρήστη.",
+  "newContact.looking": "Αναζήτηση…",
 };

@@ -965,4 +965,11 @@ export const pl: Translation<typeof en> = {
   "native.videoFailed": "Nie udało się wysłać tego filmu. Spróbuj innego.",
   "native.voteFailed": "Nie udało się wysłać twojego głosu. Sprawdź połączenie.",
   "native.preparingVideos_other": "Przygotowywanie {count} filmów",
+  "keyNew": "{name} zalogował(a) się na nowym urządzeniu.",
+  "keyVerify": "Zweryfikuj kontakt",
+  "link.title": "Otworzyć ten link?",
+  "link.goesTo": "Prowadzi do",
+  "link.unusual": "Ten link zawiera nietypowe znaki, więc może prowadzić gdzie indziej, niż się wydaje. Sprawdź nazwę strony przed otwarciem.",
+  "link.stranger": "To od osoby, której prośby jeszcze nie przyjęto. Sprawdź, dokąd prowadzi, zanim otworzysz.",
+  "link.open": "Otwórz link",
 };

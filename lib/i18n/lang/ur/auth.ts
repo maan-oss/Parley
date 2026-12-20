@@ -13,7 +13,7 @@ export const ur: Translation<typeof en> = {
   "mode.signUp": "اکاؤنٹ بنائیں",
   "field.name": "آپ کا نام",
   "field.username": "صارف نام",
-  "field.usernameHint": "3 سے 24 حروف، ہندسے، نقطے یا انڈر اسکور",
+  "field.usernameHint": "3 سے 24 حروف اور نمبر",
   "field.phone": "فون نمبر (اختیاری)",
   "field.recoveryCode": "ریکوری کوڈ",
   "field.password": "پاس ورڈ",
@@ -75,4 +75,8 @@ export const ur: Translation<typeof en> = {
   "invitedShort": "آپ کو مدعو کیا گیا ہے۔",
   "native.linkFromApp": "یہ اکاؤنٹ اپنے فون سے سائن ان کرتا ہے۔",
   "native.copyCode": "کوڈ کاپی کریں",
+  "username.suggest": "ان میں سے کوئی آزمائیں",
+  "oauth.google": "Google کے ساتھ جاری رکھیں",
+  "oauth.apple": "Apple کے ساتھ جاری رکھیں",
+  "oauth.or": "یا",
 };

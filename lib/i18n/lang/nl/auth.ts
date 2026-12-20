@@ -13,7 +13,7 @@ export const nl: Translation<typeof en> = {
   "mode.signUp": "Account aanmaken",
   "field.name": "Uw naam",
   "field.username": "Gebruikersnaam",
-  "field.usernameHint": "3–24 letters, cijfers, punten of underscores",
+  "field.usernameHint": "3 tot 24 letters en cijfers",
   "field.phone": "Telefoonnummer (optioneel)",
   "field.recoveryCode": "Herstelcode",
   "field.password": "Wachtwoord",
@@ -75,4 +75,8 @@ export const nl: Translation<typeof en> = {
   "invitedShort": "Je bent uitgenodigd.",
   "native.linkFromApp": "Dit account logt in vanaf de eigen telefoon.",
   "native.copyCode": "Code kopiëren",
+  "username.suggest": "Probeer een van deze",
+  "oauth.google": "Doorgaan met Google",
+  "oauth.apple": "Doorgaan met Apple",
+  "oauth.or": "of",
 };

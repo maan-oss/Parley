@@ -210,6 +210,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     var picked by remember { mutableStateOf<android.net.Uri?>(null) }
     // Photos and videos: one is seen full size before it goes; several go as an album (the photos) and videos of their own.
     var pickedMany by remember { mutableStateOf<List<android.net.Uri>>(emptyList()) }
+    // Where the composer's top is in the window: a held message settles back in under it (Lift.floor).
+    val composerTop = remember { androidx.compose.runtime.mutableFloatStateOf(Float.NaN) }
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(30)) { uris ->
         if (uris.size == 1) picked = uris[0] else if (uris.size > 1) pickedMany = uris
     }
@@ -463,6 +465,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         key = m.id,
                         rect = rect,
                         live = { HeldAt.rect.takeIf { HeldAt.key == m.id } },
+                        floor = { composerTop.floatValue },
                         atRight = m.mine,
                         below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
                         reactions = if (listMode || m.deleted || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
@@ -507,7 +510,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     is Chip.Money -> moneySheet(chip, if (m.mine) myId.orEmpty() else m.senderId, if (m.mine) "" else m.senderName)
                 }
             }
-            androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "", LocalChipOpen provides chipOpen) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
                 LazyColumn(
                     state = list,
                     reverseLayout = true,
@@ -567,7 +570,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { GreetingCard(p?.name ?: chat?.name ?: "", p?.hue ?: 0, p?.photo ?: "", pb) }
                                 }
                             }
-                            is Item.KeyChange -> KeyChangeLine((chat?.name ?: "").substringBefore(' ')) { other?.let { nav.push(Route.Person(it)) } }
+                            is Item.KeyChange -> KeyChangeLine((chat?.name ?: "").substringBefore(' ')) { other?.let { nav.push(Route.SafetyNumber(it)) } }
                         }
                         }
                     }
@@ -625,7 +628,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
 
             // Photos and videos sent straight from the dock's gallery: photos as one picture or an album, each video on its own.
-            val sendPicked: (List<android.net.Uri>) -> Unit = { uris ->
+            val sendPicked: (List<android.net.Uri>, String) -> Unit = { uris, caption ->
                 val reply = replyTo?.id
                 replyTo = null
                 val kinds = uris.associateWith { context.contentResolver.getType(it)?.startsWith("video/") == true }
@@ -634,21 +637,27 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 if (videos.isNotEmpty() && listMode) app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds"))
                 repo.scope.launch {
                     val ok = when {
-                        photos.size == 1 -> repo.sendPhoto(context, chatId, photos[0], "", reply)
-                        photos.size > 1 -> repo.sendAlbum(context, chatId, photos, "", reply)
+                        photos.size == 1 -> repo.sendPhoto(context, chatId, photos[0], caption, reply)
+                        photos.size > 1 -> repo.sendAlbum(context, chatId, photos, caption, reply)
                         else -> true
                     }
                     if (!ok) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
                 }
-                if (!listMode) videos.forEach { repo.startVideo(context, chatId, it, "", reply) }
+                // The words go with the photos; with none, with the first video.
+                if (!listMode) videos.forEachIndexed { i, v -> repo.startVideo(context, chatId, v, if (photos.isEmpty() && i == 0) caption else "", reply) }
                 if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
+            }
+            androidx.compose.runtime.DisposableEffect(chatId) {
+                StagedMedia.send[chatId] = { uris, caption -> sendPicked(uris, caption) }
+                onDispose { StagedMedia.send.remove(chatId) }
             }
             // What the + offers (composer.tsx allItems): a broadcast list sends photos and videos only.
             val meId = meNow?.id
             val payable = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != meId)
             val attachItems = buildList {
                 // Picked in the dock and sent with its Send: they go as they are, with no editor in between.
-                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images, onPicked = { uris -> sendPicked(uris) }) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
+                // Picked in the dock's gallery, they wait in the box for words to go with them (StagedMedia), as WhatsApp does.
+                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images, onPicked = { uris -> StagedMedia.add(chatId, uris); ComposerWords.focus[chatId]?.invoke() }) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
                 add(AttachItem("camera", t("media.attach.camera"), Lucide.camera) {
                     if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
                     else askCamera.launch(android.Manifest.permission.CAMERA)
@@ -686,7 +695,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 })
             }
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.liftsToasts()) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()) {
                 if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
                 else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Column {
                 if (!listMode) ScheduledBar(chatId)
@@ -1332,18 +1341,24 @@ private fun TypingBubble(group: Boolean, name: String?, hue: Int, photo: String)
     }
 }
 
-/** Where the other person's safety number changed: a quiet note; tapping opens their page to check it. */
+/**
+ * Where the other person signed in on a new device (their safety number changed), as WhatsApp on the iPhone says it: a quiet
+ * card in the middle, what happened on one line and Verify contact under it, which opens the safety number to check.
+ */
 @Composable
 private fun KeyChangeLine(first: String, onOpen: () -> Unit) {
     val c = P.colors
     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-        Row(
-            Modifier.fillMaxWidth(0.94f).wrapContentWidth().clip(RoundedCornerShape(14.dp)).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.98f, onClick = onOpen).padding(horizontal = 12.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.Top,
+        Column(
+            Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(RoundedCornerShape(14.dp)).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.98f, onClick = onOpen).padding(horizontal = 14.dp, vertical = 7.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(Lucide.shieldCheck, c.mutedForeground, Modifier.padding(top = 2.dp), size = 13.dp, stroke = 2f)
-            Spacer(Modifier.width(6.dp))
-            Txt(t("thread.keyChanged", "name" to first), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Lucide.shieldCheck, c.mutedForeground, size = 13.dp, stroke = 2f)
+                Spacer(Modifier.width(5.dp))
+                Txt(t("thread.keyNew", "name" to first), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            Txt(t("thread.keyVerify"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.foreground, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 1.dp))
         }
     }
 }
@@ -1569,10 +1584,10 @@ private fun Modifier.portraitFade(head: androidx.compose.ui.unit.Dp): Modifier =
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()
-        // Clear down to the foot of the name tile (18 above `head`), so nothing of a card or a day label shows
-        // round the picture or the tile; the messages come in over a short way just under it.
-        val end = head.toPx() + 4.dp.toPx()
-        val start = (head.toPx() - 18.dp.toPx()).coerceAtLeast(0f)
+        // See-through: the messages go on behind the picture, the name and the keys, and fade out only near the very top, over
+        // the status bar and the keys' row (the header's own height less the picture and the name, 154 - 100).
+        val end = (head.toPx() - 100.dp.toPx()).coerceAtLeast(24.dp.toPx())
+        val start = (end - 50.dp.toPx()).coerceAtLeast(0f)
         drawRect(
             androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, (start / size.height) to Color.Transparent, (end / size.height) to Color.Black, 1f to Color.Black),
             blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
@@ -1869,6 +1884,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
 private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, attachOpen: Boolean = false, plusAt: Array<androidx.compose.ui.layout.LayoutCoordinates?> = arrayOfNulls(1), attachItems: List<AttachItem> = emptyList(), onCloseAttach: () -> Unit = {}, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
+    val typeHereRef = remember { arrayOfNulls<androidx.compose.ui.focus.FocusRequester>(1) }
     // The words and where the cursor is (a name picked for an @ goes in with the cursor after it).
     var field by rememberSaveable(chatId, stateSaver = androidx.compose.ui.text.input.TextFieldValue.Saver) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
     val text by remember { androidx.compose.runtime.derivedStateOf { field.text } }
@@ -1877,9 +1893,12 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     androidx.compose.runtime.DisposableEffect(chatId) {
         ComposerWords.text[chatId] = { field.text }
         ComposerWords.clear[chatId] = { setText("") }
-        onDispose { ComposerWords.text.remove(chatId); ComposerWords.clear.remove(chatId) }
+        ComposerWords.focus[chatId] = { runCatching { typeHereRef[0]?.requestFocus() } }
+        onDispose { ComposerWords.text.remove(chatId); ComposerWords.clear.remove(chatId); ComposerWords.focus.remove(chatId) }
     }
     val focus = LocalFocusManager.current
+    // Photos waiting in the box for their words (StagedMedia): small tiles over the words, sent with them.
+    val staged = StagedMedia.of(chatId)
     LaunchedEffect(editing?.id) { if (editing != null) setText(editing.body) }
     val context = LocalContext.current
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -1904,6 +1923,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     var panel by remember { mutableStateOf(false) }
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val typeHere = remember { androidx.compose.ui.focus.FocusRequester() }
+    typeHereRef[0] = typeHere
     // Whether the dock's going is a swap with the keys (they come up over it as it holds its place), not a fall on its own.
     val toKeys = remember { booleanArrayOf(false) }
     // Replying (a swipe, or Reply in a held message's menu) puts the cursor in the box with the keys up, ready to type.
@@ -1994,6 +2014,16 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     if (quoted != null) last = quoted
                     last?.let { q -> ComposerQuote(q, editing != null, replyHue, onCancel = { if (editing != null) { onCancelEdit(); setText("") } else onCancelReply() }) }
                 }
+                AnimatedVisibility(staged.isNotEmpty(), enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(Motion.webSpring), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut(Motion.webSpring)) {
+                    var last by remember { mutableStateOf(staged) }
+                    if (staged.isNotEmpty()) last = staged
+                    androidx.compose.foundation.lazy.LazyRow(
+                        Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        items(last, key = { it.toString() }) { uri -> StagedThumb(uri, Modifier.animateItem()) { StagedMedia.remove(chatId, uri) } }
+                    }
+                }
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     // Emoji and stickers at the start of the pill; while the panel is up, the same key brings the keyboard back.
                     Box(
@@ -2020,6 +2050,12 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     )
                     // Sending the words (the send key, or Enter when Enter sends is on in Chats).
                     val sendWords: () -> Unit = sendWords@{
+                        if (staged.isNotEmpty() && editing == null) {
+                            StagedMedia.send[chatId]?.invoke(staged, text.trim())
+                            StagedMedia.byChat.remove(chatId)
+                            setText("")
+                            return@sendWords
+                        }
                         if (text.isBlank()) return@sendWords
                         val e = editing
                         if (e != null) onEdit(e.id, text.trim()) else {
@@ -2062,7 +2098,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                                 .onGloballyPositioned { fieldAt[0] = it }.semantics { contentDescription = t("thread.composer.placeholder") }.focusRequester(typeHere).onFocusChanged { if (it.isFocused) { if (panel || attachOpen) toKeys[0] = true; panel = false; if (attachOpen) onCloseAttach() } },
                         )
                     }
-                    val canSend = text.isNotBlank()
+                    val canSend = text.isNotBlank() || (staged.isNotEmpty() && editing == null)
                     // The record key turns into send once there are words (scaled and turned in on a spring), and back.
                     androidx.compose.animation.AnimatedContent(
                         targetState = if (editing != null && canSend) 2 else if (canSend) 1 else 0,

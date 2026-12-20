@@ -457,4 +457,11 @@ export const ur: Translation<typeof en> = {
   "pins.limitBody": "اس کے بجائے اس چیٹ کو کسی فولڈر میں شامل کریں۔ فولڈرز آپ کی چیٹس کے اوپر فلٹرز کے طور پر دکھتے ہیں۔",
   "pins.addToFolder": "اس کے بجائے فولڈر میں شامل کریں",
   "pins.morePlus": "Parley Plus کے ساتھ {count} تک پن کریں",
+  "signIn.title": "{device} پر نیا سائن ان",
+  "signIn.body": "{time}۔ اگر یہ آپ نہیں تھے تو اسے سائن آؤٹ کریں۔",
+  "signIn.review": "آلات دیکھیں",
+  "newContact.title": "نیا رابطہ",
+  "newContact.find": "انہیں ڈھونڈنے کے لیے Parley پر ان کا یوزر نیم لکھیں۔",
+  "newContact.none": "Parley پر کسی کا یہ یوزر نیم نہیں ہے۔",
+  "newContact.looking": "تلاش ہو رہی ہے…",
 };

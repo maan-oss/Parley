@@ -13,7 +13,7 @@ export const ja: Translation<typeof en> = {
   "mode.signUp": "アカウントを作成",
   "field.name": "お名前",
   "field.username": "ユーザー名",
-  "field.usernameHint": "3〜24文字。英字、数字、ドット（.）、アンダースコア（_）が使えます",
+  "field.usernameHint": "3〜24文字の英数字",
   "field.phone": "電話番号（任意）",
   "field.recoveryCode": "リカバリーコード",
   "field.password": "パスワード",
@@ -75,4 +75,8 @@ export const ja: Translation<typeof en> = {
   "invitedShort": "招待されています。",
   "native.linkFromApp": "このアカウントは自分のスマートフォンからサインインします。",
   "native.copyCode": "コードをコピー",
+  "username.suggest": "こちらはいかがですか",
+  "oauth.google": "Googleで続ける",
+  "oauth.apple": "Appleで続ける",
+  "oauth.or": "または",
 };

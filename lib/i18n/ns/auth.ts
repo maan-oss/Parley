@@ -16,7 +16,7 @@ export const en = {
   "mode.signUp": "Create account",
   "field.name": "Your name",
   "field.username": "Username",
-  "field.usernameHint": "3–24 letters, numbers, dots or underscores",
+  "field.usernameHint": "3 to 24 letters and numbers",
   "field.phone": "Phone number (optional)",
   "field.phoneHint": "Optional. An Indian number ties this account to a SIM.",
   "field.phoneIndia": "Phone number",
@@ -79,4 +79,8 @@ export const en = {
   "invitedShort": "You’re invited.",
   "native.linkFromApp": "This account signs in from its own phone.",
   "native.copyCode": "Copy code",
+  "username.suggest": "Try one of these",
+  "oauth.google": "Continue with Google",
+  "oauth.apple": "Continue with Apple",
+  "oauth.or": "or",
 } satisfies Messages;

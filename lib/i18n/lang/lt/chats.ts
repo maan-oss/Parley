@@ -487,4 +487,11 @@ export const lt: Translation<typeof en> = {
   "pins.limitBody": "Vietoj to pridėkite pokalbį į aplanką. Aplankai rodomi kaip filtrai pokalbių viršuje.",
   "pins.addToFolder": "Pridėti į aplanką",
   "pins.morePlus": "Su Parley Plus prisekite iki {count}",
+  "signIn.title": "Naujas prisijungimas: {device}",
+  "signIn.body": "{time}. Jei tai buvote ne jūs, atjunkite jį.",
+  "signIn.review": "Peržiūrėti įrenginius",
+  "newContact.title": "Naujas kontaktas",
+  "newContact.find": "Įveskite jo Parley naudotojo vardą, kad rastumėte.",
+  "newContact.none": "Niekas Parley neturi tokio naudotojo vardo.",
+  "newContact.looking": "Ieškoma…",
 };

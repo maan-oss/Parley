@@ -13,7 +13,7 @@ export const uz: Translation<typeof en> = {
   "mode.signUp": "Hisob yaratish",
   "field.name": "Ismingiz",
   "field.username": "Foydalanuvchi nomi",
-  "field.usernameHint": "3–24 ta harf, raqam, nuqta yoki pastki chiziq",
+  "field.usernameHint": "3 dan 24 tagacha harf va raqam",
   "field.phone": "Telefon raqami (ixtiyoriy)",
   "field.recoveryCode": "Tiklash kodi",
   "field.password": "Parol",
@@ -75,4 +75,8 @@ export const uz: Translation<typeof en> = {
   "invitedShort": "Siz taklif qilindingiz.",
   "native.linkFromApp": "Bu hisob o‘z telefonidan kiradi.",
   "native.copyCode": "Kodni nusxalash",
+  "username.suggest": "Bulardan birini sinab ko‘ring",
+  "oauth.google": "Google bilan davom etish",
+  "oauth.apple": "Apple bilan davom etish",
+  "oauth.or": "yoki",
 };

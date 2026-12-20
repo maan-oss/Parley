@@ -1,13 +1,14 @@
 "use client";
 
 import type { PhoneProofConfig } from "@/lib/server/phone-proof";
-import { e164Of, sendCode, smsTrouble, type SentCode } from "@/lib/phone-sms";
+import { e164Of, providerProof, sendCode, smsTrouble, type SentCode } from "@/lib/phone-sms";
 import { noteSignedIn } from "@/lib/app-lock";
+import { LOOK_COOKIE } from "@/lib/plus-look-script";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
-import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen, QrCode } from "lucide-react";
-import { phoneProof, recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
+import { oauthSignIn, phoneProof, recoverAccount, signIn, signUp, suggestHandles, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
 import { DatePicker, isoOf } from "./date-picker";
@@ -47,7 +48,8 @@ const MIN_PASSWORD = 8;
 const MIN_HANDLE = 3;
 const MAX_HANDLE = 24;
 const MAX_NAME = 40;
-const HANDLE_RULE = /^[a-z0-9_.]{3,24}$/;
+// A new username: letters and numbers only (older ones may have dots and underscores, and still sign in).
+const HANDLE_RULE = /^[a-z0-9]{3,24}$/;
 
 // The order the fields appear in, so the first one with a problem is the one that takes focus.
 const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "birthDate", "code", "phone"];
@@ -160,12 +162,14 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Proving a number by text message (lib/server/phone-proof.ts): when the server asks for it, every sign-up ends on its
   // number, which is then texted a code and kept hidden, as Signal does.
   const [proving, setProving] = useState<PhoneProofConfig | null>(null);
+  // Made with Google or Apple (oauthSignIn): its proof stands in for a password, so that screen is skipped.
+  const [oauth, setOauth] = useState<string | null>(null);
   useEffect(() => {
-    if (mode !== "up" || proving) return;
+    if (proving) return;
     void phoneProof().then(setProving, () => {});
   }, [mode, proving]);
   const proveOn = !!proving?.required && !!proving.web;
-  const STEPS: readonly Step[] = inBrowser || proveOn ? ALL_STEPS : NO_PHONE_STEPS;
+  const STEPS: readonly Step[] = (inBrowser || proveOn ? ALL_STEPS : NO_PHONE_STEPS).filter((s) => !(oauth && s === "password"));
   const stepping = mode === "up";
   const asked: FieldName | null = stepping ? (STEPS[step] ?? null) : null;
   // A browser that has never opened Parley is shown the opening film first (HelloFilm, components/parley/first-run.tsx), which
@@ -173,6 +177,16 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // (Shell), so settling doesn't draw the form again. Someone whose session ran out has been here before, whatever the browser
   // remembers.
   const hello = !seen && !adding && !linkToken && !endedNote;
+  // Signed out, the screens show in Parley's own colours: the last account's Plus look, app colours and text size (which a page
+  // this device kept, or its cookie, could bring back) are taken off. Not while adding an account over the one signed in.
+  useEffect(() => {
+    if (adding) return;
+    const root = document.documentElement;
+    root.removeAttribute("data-plus-look");
+    root.removeAttribute("data-plus-theme");
+    root.style.removeProperty("--text-scale");
+    document.cookie = `${LOOK_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;
+  }, [adding]);
   // On a computer the first field has the cursor from the first frame, so typing works at once. A phone is left alone: focus
   // there would raise the keyboard. (During the film the form can't take the cursor; it is given it when the film ends, below.)
   const focusFirst = useCallback((which: Mode) => {
@@ -196,7 +210,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     return () => window.clearTimeout(id);
   }, [asked]);
   // The bot check, when the server has it on (bot-check.ts). Nobody sees it unless Cloudflare asks them to tick it.
-  const { on: botOn, asking: botAsking, setBox: setBotBox, token: botToken, reset: resetBot } = useBotCheck();
+  const { on: botOn, asking: botAsking, setBox: setBotBox, token: botToken, reset: resetBot } = useBotCheck(true, mode === "up" ? "signup" : "signin");
   // Problems by field; `form` is one that belongs to no single field (the network, too many attempts).
   const [problems, setProblems] = useState<Partial<Record<FieldName | "form", Problem>>>({});
   // Counts how often each field was refused on sending, so the field shakes each time, not only the first.
@@ -224,6 +238,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // The username that the server said is taken, as the person types on sign-up (see handleTaken). Kept with the name it was
   // asked for, so a name typed on since is not shown as taken.
   const [takenNow, setTakenNow] = useState<string | null>(null);
+  // Free usernames offered when the one typed is taken (suggestHandles).
+  const [ideas, setIdeas] = useState<string[]>([]);
+  // A field nobody sees (people never fill it in; scripts that fill every field do), and when sign-up began.
+  const [trap, setTrap] = useState("");
+  const began = useRef(0);
   const [phone, setPhone] = useState("");
   // The code texted to the number, once sent: the number it went to, when (for Send a new code), and how to check it.
   const [sent, setSent] = useState<{ to: string; at: number; code: SentCode } | null>(null);
@@ -257,13 +276,25 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   }, [simAsked]);
   // On sign-up, asks as the person types whether the username is taken. Waits for a pause in typing, so one ask covers a burst of
   // keys.
+  // Nothing typed yet on the username step: a few free ones made from the name, to take with a tap.
+  useEffect(() => {
+    if (mode !== "up" || asked !== "handle" || handle !== "" || !name.trim()) return;
+    let live = true;
+    void suggestHandles(name, "").then((list) => { if (live) setIdeas(list); }).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [mode, asked, handle, name]);
   useEffect(() => {
     if (mode !== "up" || !HANDLE_RULE.test(handle)) return;
     let live = true;
     const wait = window.setTimeout(() => {
       handleTaken(handle)
         .then((taken) => {
-          if (live) setTakenNow(taken ? handle : null);
+          if (!live) return;
+          setTakenNow(taken ? handle : null);
+          setIdeas([]);
+          if (taken) void suggestHandles(name, handle).then((list) => { if (live) setIdeas(list); }).catch(() => {});
         })
         .catch(() => {});
     }, 400);
@@ -297,7 +328,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Which way the last move went (Create account and Next forward, Back and Sign in back), so the screen that comes in
   // comes from that side; null until the first move, so the first screen only rises in with the rest.
   const [moved, setMoved] = useState<1 | -1 | null>(null);
+  useEffect(() => {
+    if (mode === "up" && !began.current) began.current = Date.now();
+  }, [mode]);
   const switchMode = (next: Mode) => {
+    if (next !== "up") setOauth(null);
     setMoved(next === "in" ? -1 : 1);
     setMode(next);
     setStep(0);
@@ -397,6 +432,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       case "recovery":
         return mode === "recover" && !value.trim() ? { check: "auth.check.recoveryCode" } : undefined;
       case "password":
+        if (mode === "up" && oauth) return undefined;
         if (!value) return { check: "auth.check.password" };
         return mode !== "in" && value.length < MIN_PASSWORD ? { check: "errors.auth.passwordShort", vars: { min: MIN_PASSWORD } } : undefined;
       case "code":
@@ -517,6 +553,29 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     }
   };
 
+  // Continue with Google or Apple: the provider's window, then signed straight in, or on into making the account with the
+  // name it gave (no password to choose).
+  const providers = proving?.web && !adding ? proving.providers : [];
+  const social = async (provider: "google" | "apple") => {
+    if (!proving?.web || busy) return;
+    setBusy(true);
+    setProblems({});
+    try {
+      const proof = await providerProof(proving.web, provider, lang);
+      if (!proof) return;
+      const res = await oauthSignIn({ proof, botToken: await botToken(), language: chosen });
+      if (!res.ok) return refuse(res);
+      if (res.signedIn) return done();
+      switchMode("up");
+      setOauth(proof);
+      if (res.name) setName(res.name);
+    } catch {
+      setProblems({ form: { failure: failure("auth.oauthFailed") } });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -527,7 +586,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       if (problem) {
         setProblems({ [asked]: problem });
         bump([asked]);
-        formRef.current?.querySelector<HTMLInputElement>(`#auth-${asked}`)?.focus();
+        // On a phone, the keyboard's Done (or return) with nothing right yet puts the keyboard away, so the screen and what
+        // it says can be seen; it used to hold the cursor in the field and leave no way out but the keyboard's own key.
+        if (window.matchMedia("(pointer: coarse)").matches) (document.activeElement as HTMLElement | null)?.blur();
+        else formRef.current?.querySelector<HTMLInputElement>(`#auth-${asked}`)?.focus();
         return;
       }
       setProblems({});
@@ -594,7 +656,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return done();
       }
       if (mode === "up") {
-        const upInput = { name: vals.name, handle: vals.handle, password: vals.password, phone: phoneProofToken ? "" : phone, phoneProof: phoneProofToken, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
+        const upInput = { name: vals.name, handle: vals.handle, password: oauth ? "" : vals.password, oauth: oauth ?? undefined, took: began.current ? Date.now() - began.current : undefined, trap: trap || undefined, phone: phoneProofToken ? "" : phone, phoneProof: phoneProofToken, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
@@ -848,7 +910,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           big={stepping}
           label={t("auth.field.username")}
           value={handle}
-          onChange={edit("handle", setHandle, (v) => v.toLowerCase())}
+          onChange={edit("handle", setHandle, (v) => (mode === "up" ? v.toLowerCase().replace(/[^a-z0-9]/g, "") : v.toLowerCase()))}
           onBlur={left("handle")}
           maxLength={MAX_HANDLE}
           limit={MAX_HANDLE}
@@ -860,6 +922,23 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           shake={tries.handle}
         />
         )}
+        {/* Taken: a few free ones made from the name, to pick with a tap. */}
+        <AnimatePresence initial={false}>
+          {asked === "handle" && (handleTakenNow || handle === "") && ideas.length > 0 && (
+            <Reveal eased key="ideas">
+              <div className="-mt-1 mb-2 flex flex-col gap-2 px-1" data-handle-ideas>
+                <p className="text-[13px] font-semibold text-muted-foreground">{t("auth.username.suggest")}</p>
+                <div className="flex flex-wrap gap-2">
+                  {ideas.map((idea) => (
+                    <button key={idea} type="button" onClick={() => setHandle(idea)} className="field h-9 rounded-full px-3.5 text-[14px] font-medium transition-transform active:scale-95">
+                      @{idea}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          )}
+        </AnimatePresence>
         <AnimatePresence initial={false}>
           {mode === "recover" && (
             <Reveal eased key="recovery">
@@ -1065,6 +1144,23 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </button>
           )}
         </div>
+        {/* Nobody sees this field or tabs to it; a script that fills in every field fills it in too (signUp refuses it). */}
+        {mode === "up" && <input name="website" tabIndex={-1} autoComplete="off" aria-hidden value={trap} onChange={(e) => setTrap(e.target.value)} className="pointer-events-none absolute h-0 w-0 opacity-0" />}
+        {providers.length > 0 && ((mode === "in" && !needsCode) || (mode === "up" && step === 0 && !oauth)) && (
+          <div data-social className="mt-4 flex flex-col gap-2.5">
+            <div aria-hidden className="flex items-center gap-3 text-[13px] text-muted-foreground">
+              <span className="h-px flex-1 bg-foreground/10" />
+              {t("auth.oauth.or")}
+              <span className="h-px flex-1 bg-foreground/10" />
+            </div>
+            {providers.map((p) => (
+              <button key={p} type="button" disabled={busy} onClick={() => void social(p)} className="field flex h-12 items-center justify-center gap-2.5 rounded-full text-[15.5px] font-semibold transition-transform active:scale-[0.98] disabled:opacity-50">
+                {p === "google" ? <GoogleMark /> : <AppleMark />}
+                {t(p === "google" ? "auth.oauth.google" : "auth.oauth.apple")}
+              </button>
+            ))}
+          </div>
+        )}
       </form>
 
       {mode === "recover" && (
@@ -1076,6 +1172,36 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       )}
 
     </Shell>
+  );
+}
+
+// A tap on the page away from any field or button puts the keyboard away. Safari on an iPhone doesn't do it by itself: a field
+// kept the cursor (and the keyboard stayed up) however often the page around it was tapped.
+function awayFromField(e: ReactPointerEvent<HTMLElement>) {
+  if (e.pointerType === "mouse") return;
+  const at = document.activeElement;
+  if (!(at instanceof HTMLElement) || !at.matches("input, textarea, [contenteditable]")) return;
+  if (e.target instanceof Element && e.target.closest("input, textarea, button, a, label, select, [role=button], [contenteditable], [data-date-parts]")) return;
+  at.blur();
+}
+
+// The providers' own marks, as their sign-in guidelines ask: Google's "G" in its four colours, Apple's in the text's colour.
+function GoogleMark() {
+  return (
+    <svg aria-hidden width="19" height="19" viewBox="0 0 48 48">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+    </svg>
+  );
+}
+
+function AppleMark() {
+  return (
+    <svg aria-hidden width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M16.37 12.73c-.03-2.66 2.17-3.94 2.27-4-1.24-1.81-3.16-2.06-3.84-2.09-1.63-.17-3.19.96-4.02.96-.83 0-2.1-.94-3.46-.91-1.78.03-3.42 1.04-4.34 2.63-1.85 3.21-.47 7.96 1.33 10.56.88 1.27 1.93 2.7 3.3 2.65 1.33-.05 1.83-.86 3.43-.86 1.6 0 2.05.86 3.45.83 1.43-.03 2.33-1.3 3.2-2.58 1.01-1.47 1.42-2.9 1.45-2.97-.03-.01-2.77-1.06-2.8-4.22zM13.73 4.92c.73-.89 1.23-2.12 1.09-3.35-1.06.04-2.34.7-3.1 1.59-.68.79-1.28 2.05-1.12 3.26 1.18.09 2.39-.6 3.13-1.5z" />
+    </svg>
   );
 }
 
@@ -1654,7 +1780,7 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
       {!launching && <InsecureBar />}
       {intro ? (
         // While the film plays, the form under it can't be reached by a key or a screen reader.
-        <main ref={page} inert={hello && launching} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <main ref={page} inert={hello && launching} onPointerDown={awayFromField} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
           {/* One column, the full height of the screen: the screen's own content, then the foot. Sign in sits in the middle of
               what is left; a create-account screen starts at the top and its form reaches down to the foot. */}
           <div className={cn("mx-auto flex w-full flex-1 shrink-0 flex-col items-center px-5 md:px-10", steps ? "max-w-[440px] pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:pt-[11vh]" : "max-w-[400px]")}>
@@ -1675,7 +1801,7 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
           </div>
         </main>
       ) : (
-        <main className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10">
+        <main onPointerDown={awayFromField} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10">
           {/* Sign in is centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. The
               create-account questions sit as they do on the first screen: one column from near the top, the question under
               Back and the progress, Next at the foot. */}

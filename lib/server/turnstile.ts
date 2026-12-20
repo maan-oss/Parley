@@ -13,7 +13,9 @@ export function turnstileSiteKey(): string | null {
 // "off": no check is set up. "passed" or "failed": Cloudflare's answer. "unreachable": Cloudflare couldn't be asked.
 export type BotCheck = "off" | "passed" | "failed" | "unreachable";
 
-export async function checkBot(token: string | undefined, address: string): Promise<BotCheck> {
+// `action`: the form the check was made for ("signup", "signin"). A token made for another form is refused, so one solved
+// check can't be carried from sign-in to opening accounts. A check made without one (older apps) still counts.
+export async function checkBot(token: string | undefined, address: string, action?: string): Promise<BotCheck> {
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
   if (!secret) return "off";
   if (!token || token.length > MAX_TOKEN) return "failed";
@@ -22,7 +24,8 @@ export async function checkBot(token: string | undefined, address: string): Prom
     // "direct" is not a real address (see clientAddress), so Cloudflare isn't told it.
     if (address !== "direct") body.set("remoteip", address);
     const res = await fetch(VERIFY_URL, { method: "POST", body, signal: AbortSignal.timeout(5000) });
-    const data = (await res.json()) as { success?: boolean };
+    const data = (await res.json()) as { success?: boolean; action?: string };
+    if (data.success === true && action && data.action && data.action !== action) return "failed";
     return data.success === true ? "passed" : "failed";
   } catch {
     return "unreachable";

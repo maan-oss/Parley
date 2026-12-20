@@ -365,4 +365,5 @@ export const et: Translation<typeof en> = {
   "editor.trimLong": "Kuni {max} sekundit. Lohista raami, et valida jagatav osa.",
   "editor.hdTooLong": "HD mahutab kuni {seconds} sekundit",
   "photo.movingPlus": "Liikuvad profiilipildid tulevad koos Parley Plusiga.",
+  "attach.allPhotos": "Kõik fotod",
 };

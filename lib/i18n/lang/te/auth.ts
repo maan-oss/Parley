@@ -13,7 +13,7 @@ export const te: Translation<typeof en> = {
   "mode.signUp": "ఖాతా సృష్టించండి",
   "field.name": "మీ పేరు",
   "field.username": "యూజర్‌నేమ్",
-  "field.usernameHint": "3–24 అక్షరాలు, అంకెలు, చుక్కలు లేదా అండర్‌స్కోర్‌లు",
+  "field.usernameHint": "3 నుండి 24 అక్షరాలు మరియు అంకెలు",
   "field.phone": "ఫోన్ నంబర్ (ఐచ్ఛికం)",
   "field.recoveryCode": "రికవరీ కోడ్",
   "field.password": "పాస్‌వర్డ్",
@@ -75,4 +75,8 @@ export const te: Translation<typeof en> = {
   "invitedShort": "మీకు ఆహ్వానం ఉంది.",
   "native.linkFromApp": "ఈ ఖాతా తన సొంత ఫోన్ నుండి సైన్ ఇన్ అవుతుంది.",
   "native.copyCode": "కోడ్ కాపీ చేయండి",
+  "username.suggest": "వీటిలో ఒకటి ప్రయత్నించండి",
+  "oauth.google": "Googleతో కొనసాగండి",
+  "oauth.apple": "Appleతో కొనసాగండి",
+  "oauth.or": "లేదా",
 };

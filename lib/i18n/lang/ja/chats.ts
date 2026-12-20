@@ -457,4 +457,11 @@ export const ja: Translation<typeof en> = {
   "pins.limitBody": "代わりにこのチャットをフォルダに追加してください。フォルダはチャット一覧の上部にフィルタとして表示されます。",
   "pins.addToFolder": "フォルダに追加する",
   "pins.morePlus": "Parley Plus なら{count}件まで固定できます",
+  "signIn.title": "{device}で新しいログイン",
+  "signIn.body": "{time}。心当たりがなければログアウトしてください。",
+  "signIn.review": "デバイスを確認",
+  "newContact.title": "新しい連絡先",
+  "newContact.find": "相手のParleyのユーザー名を入力して探します。",
+  "newContact.none": "そのユーザー名のParleyユーザーはいません。",
+  "newContact.looking": "検索中…",
 };

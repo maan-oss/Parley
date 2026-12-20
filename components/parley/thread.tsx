@@ -180,8 +180,10 @@ const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px
 // The Plus "Portrait" header (portrait-head.tsx) has no bar behind it: the messages fade out as they go up under it instead,
 // so the picture and the name stand on the wallpaper alone. Nothing shows round the picture or the name's tile (the header
 // ends 8px under the tile): the messages come in over a short way just under it, solid where they rest at the top.
+// The portrait header is see-through: the messages scroll on behind the picture, the name and the keys, and fade out only
+// near the very top of the screen, over the top keys' row (the safe area and about a key's height).
 const PORTRAIT_FADE =
-  "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) - 8px), #000 calc(var(--head-h, 64px) + 6px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+  "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 6px), #000 calc(env(safe-area-inset-top, 0px) + 58px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // While the chat is searched, the field and its kinds float under the header with no band behind them: the messages fade
 // out as they go up under them too, so the field and the pills stand on the wallpaper alone.
 const SEARCH_FADE =
@@ -1919,10 +1921,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             onClick={() => setCryptoOpen(true)}
                             // Its words at one size, on a second line where they need it: set smaller to stay on one line, they were
                             // measured as the chat opened (at a narrow width, then a font arriving) and shrank, grew and shrank again.
-                            className="inline-flex max-w-[94%] items-start gap-1.5 rounded-[14px] bg-foreground/[0.05] px-3 py-1 text-start text-[12.5px] leading-[17px] text-pretty text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
+                            // As WhatsApp on the iPhone says it: in the middle, what happened, and Verify contact under it.
+                            className="inline-flex max-w-[86%] flex-col items-center gap-0.5 rounded-[14px] bg-foreground/[0.05] px-3.5 py-1.5 text-center text-[12.5px] leading-[17px] text-pretty text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
                           >
-                            <ShieldCheck size={13} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />
-                            <span dir="auto" className="min-w-0">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
+                              <span dir="auto" className="min-w-0">{t("thread.keyNew", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
+                            </span>
+                            <span className="font-semibold text-foreground">{t("thread.keyVerify")}</span>
                           </button>
                         </div>
                       ) : m.meta.pinNotice ? (

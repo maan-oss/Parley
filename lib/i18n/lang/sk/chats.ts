@@ -490,4 +490,11 @@ export const sk: Translation<typeof en> = {
   "pins.limitBody": "Namiesto toho pridajte konverzáciu do priečinka. Priečinky sa zobrazujú ako filtre navrchu konverzácií.",
   "pins.addToFolder": "Pridať do priečinka",
   "pins.morePlus": "S Parley Plus pripnite až {count}",
+  "signIn.title": "Nové prihlásenie na {device}",
+  "signIn.body": "{time}. Ak ste to neboli vy, odhláste ho.",
+  "signIn.review": "Skontrolovať zariadenia",
+  "newContact.title": "Nový kontakt",
+  "newContact.find": "Zadajte jeho používateľské meno v Parley a nájdite ho.",
+  "newContact.none": "Nikto v Parley nemá toto používateľské meno.",
+  "newContact.looking": "Hľadá sa…",
 };

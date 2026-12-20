@@ -20,4 +20,10 @@ export const ps: Translation<typeof en> = {
   "offerYes": "دلته یې راوړئ",
   "native.onOther_one": "{count} پخوانی پیغام ستاسو په نورو وسایلو کې دی. په یوه یې Parley خلاص کړئ او دلته یې د لوستلو لپاره شریکول وټکوئ.",
   "native.onOther_other": "{count} پخواني پیغامونه ستاسو په نورو وسایلو کې دي. په یوه یې Parley خلاص کړئ او دلته یې د لوستلو لپاره شریکول وټکوئ.",
+  "range.title": "څومره شاته؟",
+  "range.month": "تېره میاشت",
+  "range.half": "تېرې ۶ میاشتې",
+  "range.year": "تېر کال",
+  "range.all": "هر څه",
+  "range.background": "تر څو چې راځي خبرې ته دوام ورکړئ. هر څه په شالید کې کېږي.",
 };

@@ -374,4 +374,5 @@ export const sk: Translation<typeof en> = {
   "editor.trimLong": "Až {max} sekúnd. Posunutím rámčeka vyberte časť, ktorú chcete zdieľať.",
   "editor.hdTooLong": "HD sa zmestí do {seconds} sekúnd",
   "photo.movingPlus": "Pohyblivé profilové fotky sú súčasťou Parley Plus.",
+  "attach.allPhotos": "Všetky fotky",
 };

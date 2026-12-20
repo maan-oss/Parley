@@ -457,4 +457,11 @@ export const fa: Translation<typeof en> = {
   "pins.limitBody": "به‌جای آن، این گفتگو را به یک پوشه اضافه کنید. پوشه‌ها به‌صورت فیلتر بالای گفتگوهایتان نمایش داده می‌شوند.",
   "pins.addToFolder": "افزودن به پوشه به‌جای آن",
   "pins.morePlus": "با Parley Plus تا {count} مورد سنجاق کنید",
+  "signIn.title": "ورود تازه روی {device}",
+  "signIn.body": "{time}. اگر تو نبودی، از آن خارج شو.",
+  "signIn.review": "بررسی دستگاه‌ها",
+  "newContact.title": "مخاطب تازه",
+  "newContact.find": "برای پیدا کردنش، نام کاربری او در Parley را بنویس.",
+  "newContact.none": "کسی در Parley این نام کاربری را ندارد.",
+  "newContact.looking": "در حال جستجو…",
 };

@@ -333,7 +333,7 @@ export const lo: Translation<typeof en> = {
   "username.title": "ຊື່ຜູ້ໃຊ້",
   "username.changed": "ຊື່ຜູ້ໃຊ້ຂອງທ່ານຕອນນີ້ແມ່ນ {handle}",
   "username.wait": "ທ່ານໄດ້ປ່ຽນຊື່ຜູ້ໃຊ້ບໍ່ດົນມານີ້. ທ່ານສາມາດປ່ຽນອີກຄັ້ງໄດ້ໃນວັນທີ {date}.",
-  "username.invalid": "ໃຊ້ 3 ຫາ 24 ຕົວອັກສອນພິມນ້ອຍ, ຕົວເລກ, ຈຸດ ຫຼື ຂີດກ້ອງ.",
+  "username.invalid": "ໃຊ້ຕົວອັກສອນ ແລະ ຕົວເລກ 3 ຫາ 24 ຕົວ.",
   "username.change": "ປ່ຽນຊື່ຜູ້ໃຊ້",
   "phone.title": "ເບີໂທລະສັບ",
   "phone.placeholder": "ບໍ່ບັງຄັບ, ເຊັ່ນ +856 20 000 0000",

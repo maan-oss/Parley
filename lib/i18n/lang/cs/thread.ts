@@ -947,4 +947,11 @@ export const cs: Translation<typeof en> = {
   "native.videoFailed": "Toto video se nepodařilo odeslat. Zkuste jiné.",
   "native.voteFailed": "Váš hlas se nepodařilo odeslat. Zkontrolujte připojení.",
   "native.preparingVideos_other": "Připravuje se {count} videí",
+  "keyNew": "{name} se přihlásil na novém zařízení.",
+  "keyVerify": "Ověřit kontakt",
+  "link.title": "Otevřít tento odkaz?",
+  "link.goesTo": "Vede na",
+  "link.unusual": "Tento odkaz obsahuje neobvyklé znaky, takže nemusí vést tam, kam se zdá. Před otevřením zkontrolujte název webu.",
+  "link.stranger": "Přišlo to od někoho, jehož žádost jste ještě nepřijali. Před otevřením zkontrolujte, kam vede.",
+  "link.open": "Otevřít odkaz",
 };

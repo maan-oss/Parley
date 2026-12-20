@@ -20,4 +20,10 @@ export const sl: Translation<typeof en> = {
   "offerYes": "Prenesi sem",
   "native.onOther_one": "Na vaših drugih napravah je {count} prejšnje sporočilo. Odprite Parley na eni od njih in tapnite Deli, da ga preberete tukaj.",
   "native.onOther_other": "Na vaših drugih napravah je {count} prejšnjih sporočil. Odprite Parley na eni od njih in tapnite Deli, da jih preberete tukaj.",
+  "range.title": "Kako daleč nazaj?",
+  "range.month": "Zadnji mesec",
+  "range.half": "Zadnjih 6 mesecev",
+  "range.year": "Zadnje leto",
+  "range.all": "Vse",
+  "range.background": "Klepetajte naprej, medtem ko prihajajo. Vse poteka v ozadju.",
 };

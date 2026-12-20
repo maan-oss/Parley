@@ -499,4 +499,11 @@ export const uk: Translation<typeof en> = {
   "pins.limitBody": "Натомість додайте чат до папки. Папки відображаються як фільтри вгорі списку чатів.",
   "pins.addToFolder": "Додати до папки",
   "pins.morePlus": "Закріплюйте до {count} з Parley Plus",
+  "signIn.title": "Новий вхід на {device}",
+  "signIn.body": "{time}. Якщо це були не ви, завершіть сеанс.",
+  "signIn.review": "Переглянути пристрої",
+  "newContact.title": "Новий контакт",
+  "newContact.find": "Введіть його ім'я користувача в Parley, щоб знайти.",
+  "newContact.none": "У Parley немає нікого з таким іменем користувача.",
+  "newContact.looking": "Пошук…",
 };

@@ -20,4 +20,10 @@ export const zu: Translation<typeof en> = {
   "offerYes": "Kulethe lapha",
   "native.onOther_one": "Umlayezo wangaphambili ongu-{count} usemadivayisini akho amanye. Vula i-Parley kwenye yawo bese uthepha u-Yabelana ukuze uwufunde lapha.",
   "native.onOther_other": "Imilayezo yangaphambili engu-{count} isemadivayisini akho amanye. Vula i-Parley kwenye yawo bese uthepha u-Yabelana ukuze uyifunde lapha.",
+  "range.title": "Emuva kangakanani?",
+  "range.month": "Inyanga edlule",
+  "range.half": "Izinyanga ezi-6 ezedlule",
+  "range.year": "Unyaka odlule",
+  "range.all": "Konke",
+  "range.background": "Qhubeka uxoxa ngesikhathi zifika. Konke kwenzeka ngemuva.",
 };

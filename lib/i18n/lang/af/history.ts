@@ -20,4 +20,10 @@ export const af: Translation<typeof en> = {
   "offerYes": "Bring hulle hierheen",
   "native.onOther_one": "{count} vroeëre boodskap is op jou ander toestelle. Maak Parley op een daarvan oop en tik Deel om dit hier te lees.",
   "native.onOther_other": "{count} vroeëre boodskappe is op jou ander toestelle. Maak Parley op een daarvan oop en tik Deel om hulle hier te lees.",
+  "range.title": "Hoe ver terug?",
+  "range.month": "Die afgelope maand",
+  "range.half": "Die afgelope 6 maande",
+  "range.year": "Die afgelope jaar",
+  "range.all": "Alles",
+  "range.background": "Hou aan klets terwyl hulle oorkom. Dit gebeur alles in die agtergrond.",
 };

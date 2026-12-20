@@ -943,4 +943,11 @@ export const lt: Translation<typeof en> = {
   "native.videoFailed": "Nepavyko išsiųsti šio vaizdo įrašo. Bandykite kitą.",
   "native.voteFailed": "Nepavyko išsiųsti jūsų balso. Patikrinkite ryšį.",
   "native.preparingVideos_other": "Ruošiami {count} vaizdo įrašai",
+  "keyNew": "{name} prisijungė naujame įrenginyje.",
+  "keyVerify": "Patvirtinti kontaktą",
+  "link.title": "Atidaryti šią nuorodą?",
+  "link.goesTo": "Veda į",
+  "link.unusual": "Šioje nuorodoje yra neįprastų simbolių, todėl ji gali vesti ne ten, kur atrodo. Prieš atidarydami patikrinkite svetainės pavadinimą.",
+  "link.stranger": "Tai atėjo iš žmogaus, kurio prašymo dar nepriėmėte. Prieš atidarydami patikrinkite, kur ji veda.",
+  "link.open": "Atidaryti nuorodą",
 };

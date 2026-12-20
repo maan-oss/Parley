@@ -497,4 +497,11 @@ export const be: Translation<typeof en> = {
   "pins.limitBody": "Замест гэтага дадайце чат у папку. Папкі адлюстроўваюцца як фільтры ўверсе спіса чатаў.",
   "pins.addToFolder": "Дадаць у папку",
   "pins.morePlus": "Замацоўвайце да {count} з Parley Plus",
+  "signIn.title": "Новы ўваход на {device}",
+  "signIn.body": "{time}. Калі гэта былі не вы, выйдзіце з яго.",
+  "signIn.review": "Праглядзець прылады",
+  "newContact.title": "Новы кантакт",
+  "newContact.find": "Увядзіце яго імя карыстальніка ў Parley, каб знайсці.",
+  "newContact.none": "У Parley няма нікога з такім імем карыстальніка.",
+  "newContact.looking": "Пошук…",
 };

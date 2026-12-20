@@ -13,7 +13,7 @@ export const vi: Translation<typeof en> = {
   "mode.signUp": "Tạo tài khoản",
   "field.name": "Tên của bạn",
   "field.username": "Tên người dùng",
-  "field.usernameHint": "3–24 chữ cái, chữ số, dấu chấm hoặc dấu gạch dưới",
+  "field.usernameHint": "3 đến 24 chữ cái và số",
   "field.phone": "Số điện thoại (không bắt buộc)",
   "field.recoveryCode": "Mã khôi phục",
   "field.password": "Mật khẩu",
@@ -75,4 +75,8 @@ export const vi: Translation<typeof en> = {
   "invitedShort": "Bạn được mời.",
   "native.linkFromApp": "Tài khoản này đăng nhập từ điện thoại của chính nó.",
   "native.copyCode": "Sao chép mã",
+  "username.suggest": "Thử một trong số này",
+  "oauth.google": "Tiếp tục với Google",
+  "oauth.apple": "Tiếp tục với Apple",
+  "oauth.or": "hoặc",
 };

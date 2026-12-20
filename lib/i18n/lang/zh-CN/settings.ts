@@ -333,7 +333,7 @@ export const zhCN: Translation<typeof en> = {
   "username.title": "用户名",
   "username.changed": "你的用户名现在是 {handle}",
   "username.wait": "你最近已更改过用户名。你可以在 {date} 再次更改。",
-  "username.invalid": "请使用 3 至 24 个小写字母、数字、点或下划线。",
+  "username.invalid": "请使用 3 到 24 个字母和数字。",
   "username.change": "更改用户名",
   "phone.title": "电话号码",
   "phone.placeholder": "可选，例如 +61 400 000 000",

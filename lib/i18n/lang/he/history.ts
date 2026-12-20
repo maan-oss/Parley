@@ -20,4 +20,10 @@ export const he: Translation<typeof en> = {
   "offerYes": "להעביר לכאן",
   "native.onOther_one": "הודעה קודמת אחת ({count}) נמצאת במכשירים האחרים שלך. אפשר לפתוח את Parley באחד מהם ולהקיש על שיתוף כדי לקרוא אותה כאן.",
   "native.onOther_other": "{count} הודעות קודמות נמצאות במכשירים האחרים שלך. אפשר לפתוח את Parley באחד מהם ולהקיש על שיתוף כדי לקרוא אותן כאן.",
+  "range.title": "כמה אחורה?",
+  "range.month": "החודש האחרון",
+  "range.half": "6 החודשים האחרונים",
+  "range.year": "השנה האחרונה",
+  "range.all": "הכול",
+  "range.background": "אפשר להמשיך לשוחח בזמן ההעברה. הכול קורה ברקע.",
 };

@@ -1796,7 +1796,10 @@ async function commitBroadcastMessage(actor: string, op: Extract<Op, { type: "br
 
 // ----- Usernames -----
 
+// Any username in use: older ones may have dots and underscores.
 export const HANDLE = /^[a-z0-9_.]{3,24}$/;
+// A username chosen now (signing up, or changing it): letters and numbers only, so it reads the same said aloud.
+export const NEW_HANDLE = /^[a-z0-9]{3,24}$/;
 const HANDLE_COOLDOWN = 14 * 24 * 3_600_000;
 
 // When this person may next change their username. Null when they may now.
@@ -1812,7 +1815,7 @@ export async function changeHandle(actor: string, raw: string): Promise<Result &
   if (!row) return failure("session.signInAgain");
   const handle = raw.trim().replace(/^@/, "").toLowerCase();
   if (handle === row.handle) return failure("settings.usernameSame");
-  if (!HANDLE.test(handle)) return failure("settings.usernameInvalid");
+  if (!NEW_HANDLE.test(handle)) return failure("settings.usernameInvalid");
   const wait = nextHandleChange(row);
   if (wait) {
     // The date in the language the person reads Parley in.

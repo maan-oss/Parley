@@ -20,4 +20,10 @@ export const hi: Translation<typeof en> = {
   "offerYes": "यहाँ लाएँ",
   "native.onOther_one": "{count} पुराना मैसेज आपके दूसरे डिवाइस पर है। उनमें से किसी एक पर Parley खोलें और उसे यहाँ पढ़ने के लिए शेयर पर टैप करें।",
   "native.onOther_other": "{count} पुराने मैसेज आपके दूसरे डिवाइस पर हैं। उनमें से किसी एक पर Parley खोलें और उन्हें यहाँ पढ़ने के लिए शेयर पर टैप करें।",
+  "range.title": "कितना पुराना?",
+  "range.month": "पिछला महीना",
+  "range.half": "पिछले 6 महीने",
+  "range.year": "पिछला साल",
+  "range.all": "सब कुछ",
+  "range.background": "इनके आने तक चैट करते रहें। सब बैकग्राउंड में होता है।",
 };

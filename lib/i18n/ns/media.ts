@@ -377,4 +377,5 @@ export const en = {
   "editor.trimLong": "Up to {max} seconds. Slide the frame to choose the part to share.",
   "editor.hdTooLong": "HD fits up to {seconds} seconds",
   "photo.movingPlus": "Moving profile photos come with Parley Plus.",
+  "attach.allPhotos": "All photos",
 } satisfies Messages;

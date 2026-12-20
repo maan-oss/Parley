@@ -20,4 +20,10 @@ export const ga: Translation<typeof en> = {
   "offerYes": "Tabhair anseo iad",
   "native.onOther_one": "Tá {count} teachtaireacht níos luaithe ar do ghléasanna eile. Oscail Parley ar cheann acu agus tapáil Roinn chun í a léamh anseo.",
   "native.onOther_other": "Tá {count} teachtaireacht níos luaithe ar do ghléasanna eile. Oscail Parley ar cheann acu agus tapáil Roinn chun iad a léamh anseo.",
+  "range.title": "Cé chomh fada siar?",
+  "range.month": "An mhí seo caite",
+  "range.half": "Na 6 mhí seo caite",
+  "range.year": "An bhliain seo caite",
+  "range.all": "Gach rud",
+  "range.background": "Lean ort ag comhrá fad atá siad ag teacht. Tarlaíonn sé ar fad sa chúlra.",
 };

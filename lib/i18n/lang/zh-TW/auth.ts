@@ -13,7 +13,7 @@ export const zhTW: Translation<typeof en> = {
   "mode.signUp": "建立帳號",
   "field.name": "你的名字",
   "field.username": "使用者名稱",
-  "field.usernameHint": "3 至 24 個字元，可使用字母、數字、點或底線",
+  "field.usernameHint": "3 到 24 個字母和數字",
   "field.phone": "電話號碼（選填）",
   "field.recoveryCode": "復原碼",
   "field.password": "密碼",
@@ -75,4 +75,8 @@ export const zhTW: Translation<typeof en> = {
   "invitedShort": "你收到了邀請。",
   "native.linkFromApp": "此帳號從自己的手機登入。",
   "native.copyCode": "複製代碼",
+  "username.suggest": "試試這些",
+  "oauth.google": "使用 Google 繼續",
+  "oauth.apple": "使用 Apple 繼續",
+  "oauth.or": "或",
 };

@@ -13,7 +13,7 @@ export const id: Translation<typeof en> = {
   "mode.signUp": "Buat akun",
   "field.name": "Nama Anda",
   "field.username": "Nama pengguna",
-  "field.usernameHint": "3–24 huruf, angka, titik, atau garis bawah",
+  "field.usernameHint": "3 sampai 24 huruf dan angka",
   "field.phone": "Nomor telepon (opsional)",
   "field.recoveryCode": "Kode pemulihan",
   "field.password": "Kata sandi",
@@ -75,4 +75,8 @@ export const id: Translation<typeof en> = {
   "invitedShort": "Anda diundang.",
   "native.linkFromApp": "Akun ini masuk dari ponselnya sendiri.",
   "native.copyCode": "Salin kode",
+  "username.suggest": "Coba salah satu ini",
+  "oauth.google": "Lanjutkan dengan Google",
+  "oauth.apple": "Lanjutkan dengan Apple",
+  "oauth.or": "atau",
 };

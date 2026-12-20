@@ -34,7 +34,7 @@ export function OpenBoardPage({ id, signedIn }: { id: string; signedIn: boolean 
 
   if (live.status === "gone" || live.status === "badKey") {
     return (
-      <div className="app-canvas flex min-h-dvh flex-col">
+      <div className="app-canvas flex h-dvh flex-col overflow-y-auto">
         <div role="alert" className="flex flex-1 items-center justify-center p-6">
           <Empty icon={StickyNote} title={t("groups.board.goneTitle")} text={t("groups.board.goneText")} />
         </div>
@@ -66,7 +66,8 @@ export function OpenBoardPage({ id, signedIn }: { id: string; signedIn: boolean 
   const joinHref = meta?.join ?? (signedIn ? "/chats" : "/welcome");
 
   return (
-    <div className="app-canvas min-h-dvh">
+    // The page scrolls itself: the app keeps the body still (globals.css).
+    <div className="app-canvas h-dvh overflow-y-auto overscroll-y-contain" data-page-scroll>
       <BoardPage
         face={{ name: name || " ", about: meta?.about, hue: meta?.hue ?? hueOfName(name), cover: meta?.cover ?? defaultCover(id), members: board?.members ?? 0 }}
         top={

@@ -360,7 +360,7 @@ export const ar: Translation<typeof en> = {
   "username.title": "اسم المستخدم",
   "username.changed": "أصبح اسم المستخدم الخاص بك {handle}",
   "username.wait": "غيّرت اسم المستخدم مؤخرًا. يمكنك تغييره مرة أخرى في {date}.",
-  "username.invalid": "استخدم من 3 إلى 24 حرفًا لاتينيًا صغيرًا أو رقمًا أو نقطة أو شرطة سفلية.",
+  "username.invalid": "استخدم من 3 إلى 24 حرفًا ورقمًا.",
   "username.change": "تغيير اسم المستخدم",
   "phone.title": "رقم الهاتف",
   "phone.placeholder": "اختياري، مثل ⁦+966 50 000 0000⁩",

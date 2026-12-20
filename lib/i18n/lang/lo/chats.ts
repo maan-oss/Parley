@@ -457,4 +457,11 @@ export const lo: Translation<typeof en> = {
   "pins.limitBody": "ເພີ່ມແຊັດນີ້ໃສ່ໂຟນເດີແທນ. ໂຟນເດີຈະສະແດງເປັນຕົວກອງຢູ່ເທິງແຊັດຂອງທ່ານ.",
   "pins.addToFolder": "ເພີ່ມໃສ່ໂຟນເດີແທນ",
   "pins.morePlus": "ປັກໝຸດໄດ້ເຖິງ {count} ດ້ວຍ Parley Plus",
+  "signIn.title": "ເຂົ້າສູ່ລະບົບໃໝ່ໃນ {device}",
+  "signIn.body": "{time}. ຖ້າບໍ່ແມ່ນທ່ານ, ໃຫ້ອອກຈາກລະບົບ.",
+  "signIn.review": "ເບິ່ງອຸປະກອນ",
+  "newContact.title": "ລາຍຊື່ຕິດຕໍ່ໃໝ່",
+  "newContact.find": "ພິມຊື່ຜູ້ໃຊ້ Parley ຂອງເຂົາເພື່ອຊອກຫາ.",
+  "newContact.none": "ບໍ່ມີໃຜໃນ Parley ໃຊ້ຊື່ຜູ້ໃຊ້ນັ້ນ.",
+  "newContact.looking": "ກຳລັງຊອກຫາ…",
 };

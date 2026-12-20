@@ -905,4 +905,11 @@ export const uz: Translation<typeof en> = {
   "native.videoFailed": "Bu videoni yuborib bo‘lmadi. Boshqasini sinab ko‘ring.",
   "native.voteFailed": "Ovozingiz yuborilmadi. Ulanishni tekshiring.",
   "native.preparingVideos_other": "{count} ta video tayyorlanmoqda",
+  "keyNew": "{name} yangi qurilmada kirdi.",
+  "keyVerify": "Kontaktni tasdiqlash",
+  "link.title": "Bu havola ochilsinmi?",
+  "link.goesTo": "Boradi",
+  "link.unusual": "Bu havolada g‘ayrioddiy belgilar bor, shuning uchun u ko‘ringan joyga bormasligi mumkin. Ochishdan oldin sayt nomini tekshiring.",
+  "link.stranger": "Bu so‘rovini hali qabul qilmagan odamdan keldi. Ochishdan oldin qayerga borishini tekshiring.",
+  "link.open": "Havolani ochish",
 };

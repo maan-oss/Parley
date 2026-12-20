@@ -474,4 +474,11 @@ export const ro: Translation<typeof en> = {
   "pins.limitBody": "Adăugați în schimb conversația într-un dosar. Dosarele apar ca filtre în partea de sus a conversațiilor.",
   "pins.addToFolder": "Adăugați într-un dosar",
   "pins.morePlus": "Fixați până la {count} cu Parley Plus",
+  "signIn.title": "Conectare nouă pe {device}",
+  "signIn.body": "{time}. Dacă nu ai fost tu, deconecteaz-o.",
+  "signIn.review": "Verifică dispozitivele",
+  "newContact.title": "Contact nou",
+  "newContact.find": "Scrie numele de utilizator Parley ca să-l găsești.",
+  "newContact.none": "Nimeni de pe Parley nu are acest nume de utilizator.",
+  "newContact.looking": "Se caută…",
 };

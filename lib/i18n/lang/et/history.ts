@@ -20,4 +20,10 @@ export const et: Translation<typeof en> = {
   "offerYes": "Too need siia",
   "native.onOther_one": "{count} varasem sõnum on sinu teistes seadmetes. Ava Parley ühes neist ja puuduta Jaga, et seda siin lugeda.",
   "native.onOther_other": "{count} varasemat sõnumit on sinu teistes seadmetes. Ava Parley ühes neist ja puuduta Jaga, et neid siin lugeda.",
+  "range.title": "Kui kaugelt?",
+  "range.month": "Viimane kuu",
+  "range.half": "Viimased 6 kuud",
+  "range.year": "Viimane aasta",
+  "range.all": "Kõik",
+  "range.background": "Jätka vestlemist, kuni need üle tulevad. Kõik toimub taustal.",
 };

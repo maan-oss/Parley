@@ -905,4 +905,11 @@ export const sv: Translation<typeof en> = {
   "native.videoFailed": "Den videon kunde inte skickas. Prova en annan.",
   "native.voteFailed": "Din röst kunde inte skickas. Kontrollera anslutningen.",
   "native.preparingVideos_other": "Förbereder {count} videor",
+  "keyNew": "{name} loggade in på en ny enhet.",
+  "keyVerify": "Verifiera kontakt",
+  "link.title": "Öppna länken?",
+  "link.goesTo": "Går till",
+  "link.unusual": "Länken har ovanliga tecken, så den kanske inte går dit den ser ut att gå. Kolla webbplatsens namn innan du öppnar den.",
+  "link.stranger": "Den kom från någon vars förfrågan du inte har godkänt än. Kolla vart den går innan du öppnar den.",
+  "link.open": "Öppna länk",
 };

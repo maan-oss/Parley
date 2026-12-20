@@ -457,4 +457,11 @@ export const kk: Translation<typeof en> = {
   "pins.limitBody": "Оның орнына чатты қалтаға қосыңыз. Қалталар чаттарыңыздың үстінде сүзгі ретінде көрінеді.",
   "pins.addToFolder": "Қалтаға қосу",
   "pins.morePlus": "Parley Plus арқылы {count} чатқа дейін бекітіңіз",
+  "signIn.title": "{device} құрылғысында жаңа кіру",
+  "signIn.body": "{time}. Бұл сіз болмасаңыз, одан шығыңыз.",
+  "signIn.review": "Құрылғыларды қарау",
+  "newContact.title": "Жаңа контакт",
+  "newContact.find": "Табу үшін оның Parley пайдаланушы атын жазыңыз.",
+  "newContact.none": "Parley-де бұл пайдаланушы аты ешкімде жоқ.",
+  "newContact.looking": "Ізделуде…",
 };

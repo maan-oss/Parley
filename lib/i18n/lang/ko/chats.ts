@@ -457,4 +457,11 @@ export const ko: Translation<typeof en> = {
   "pins.limitBody": "대신 이 채팅을 폴더에 추가하세요. 폴더는 채팅 목록 위쪽에 필터로 표시돼요.",
   "pins.addToFolder": "대신 폴더에 추가",
   "pins.morePlus": "Parley Plus로 {count}개까지 고정하기",
+  "signIn.title": "{device}에서 새 로그인",
+  "signIn.body": "{time}. 본인이 아니라면 로그아웃하세요.",
+  "signIn.review": "기기 확인",
+  "newContact.title": "새 연락처",
+  "newContact.find": "찾으려면 상대의 Parley 사용자 이름을 입력하세요.",
+  "newContact.none": "Parley에 그 사용자 이름을 쓰는 사람이 없어요.",
+  "newContact.looking": "찾는 중…",
 };

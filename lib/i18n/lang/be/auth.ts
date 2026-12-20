@@ -13,7 +13,7 @@ export const be: Translation<typeof en> = {
   "mode.signUp": "Стварыць уліковы запіс",
   "field.name": "Вашае імя",
   "field.username": "Імя карыстальніка",
-  "field.usernameHint": "3–24 літары, лічбы, кропкі або падкрэсліванні",
+  "field.usernameHint": "Ад 3 да 24 літар і лічбаў",
   "field.phone": "Нумар тэлефона (неабавязкова)",
   "field.recoveryCode": "Код аднаўлення",
   "field.password": "Пароль",
@@ -75,4 +75,8 @@ export const be: Translation<typeof en> = {
   "invitedShort": "Вас запрасілі.",
   "native.linkFromApp": "Гэты ўліковы запіс уваходзіць са свайго тэлефона.",
   "native.copyCode": "Скапіраваць код",
+  "username.suggest": "Паспрабуйце адно з гэтых",
+  "oauth.google": "Працягнуць з Google",
+  "oauth.apple": "Працягнуць з Apple",
+  "oauth.or": "або",
 };

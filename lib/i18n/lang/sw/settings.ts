@@ -333,7 +333,7 @@ export const sw: Translation<typeof en> = {
   "username.title": "Jina la mtumiaji",
   "username.changed": "Jina lako la mtumiaji sasa ni {handle}",
   "username.wait": "Umebadilisha jina lako la mtumiaji hivi karibuni. Unaweza kulibadilisha tena tarehe {date}.",
-  "username.invalid": "Tumia herufi 3 hadi 24 ndogo, namba, nukta au mstari wa chini.",
+  "username.invalid": "Tumia herufi na nambari 3 hadi 24.",
   "username.change": "Badilisha jina la mtumiaji",
   "phone.title": "Namba ya simu",
   "phone.placeholder": "Si lazima, mfano +255 700 000 000",

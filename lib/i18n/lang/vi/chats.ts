@@ -457,4 +457,11 @@ export const vi: Translation<typeof en> = {
   "pins.limitBody": "Thay vào đó, hãy thêm trò chuyện này vào thư mục. Thư mục hiện dưới dạng bộ lọc ở đầu danh sách trò chuyện.",
   "pins.addToFolder": "Thêm vào thư mục",
   "pins.morePlus": "Ghim tới {count} với Parley Plus",
+  "signIn.title": "Đăng nhập mới trên {device}",
+  "signIn.body": "{time}. Nếu không phải bạn, hãy đăng xuất nó.",
+  "signIn.review": "Xem thiết bị",
+  "newContact.title": "Liên hệ mới",
+  "newContact.find": "Nhập tên người dùng Parley của họ để tìm.",
+  "newContact.none": "Không ai trên Parley có tên người dùng đó.",
+  "newContact.looking": "Đang tìm…",
 };

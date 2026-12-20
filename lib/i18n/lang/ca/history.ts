@@ -20,4 +20,10 @@ export const ca: Translation<typeof en> = {
   "offerYes": "Porta'ls aquí",
   "native.onOther_one": "Hi ha {count} missatge anterior als teus altres dispositius. Obre Parley en un d’ells i toca Comparteix per llegir-lo aquí.",
   "native.onOther_other": "Hi ha {count} missatges anteriors als teus altres dispositius. Obre Parley en un d’ells i toca Comparteix per llegir-los aquí.",
+  "range.title": "Fins quan?",
+  "range.month": "L'últim mes",
+  "range.half": "Els últims 6 mesos",
+  "range.year": "L'últim any",
+  "range.all": "Tot",
+  "range.background": "Continua xatejant mentre arriben. Tot passa en segon pla.",
 };

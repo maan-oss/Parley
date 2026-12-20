@@ -499,4 +499,11 @@ export const pl: Translation<typeof en> = {
   "pins.limitBody": "Zamiast tego dodaj ten czat do folderu. Foldery wyświetlają się jako filtry na górze Twoich czatów.",
   "pins.addToFolder": "Dodaj do folderu",
   "pins.morePlus": "Przypnij do {count} z Parley Plus",
+  "signIn.title": "Nowe logowanie na {device}",
+  "signIn.body": "{time}. Jeśli to nie ty, wyloguj je.",
+  "signIn.review": "Przejrzyj urządzenia",
+  "newContact.title": "Nowy kontakt",
+  "newContact.find": "Wpisz jego nazwę użytkownika w Parley, aby go znaleźć.",
+  "newContact.none": "Nikt w Parley nie ma takiej nazwy użytkownika.",
+  "newContact.looking": "Szukanie…",
 };

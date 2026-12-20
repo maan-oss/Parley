@@ -20,4 +20,10 @@ export const sk: Translation<typeof en> = {
   "offerYes": "Preniesť sem",
   "native.onOther_one": "Na vašich ďalších zariadeniach je {count} staršia správa. Otvorte Parley na jednom z nich a ťuknutím na Zdieľať si ju prečítajte tu.",
   "native.onOther_other": "Na vašich ďalších zariadeniach je {count} starších správ. Otvorte Parley na jednom z nich a ťuknutím na Zdieľať si ich prečítajte tu.",
+  "range.title": "Ako ďaleko dozadu?",
+  "range.month": "Posledný mesiac",
+  "range.half": "Posledných 6 mesiacov",
+  "range.year": "Posledný rok",
+  "range.all": "Všetko",
+  "range.background": "Pokojne píšte ďalej, kým sa prenášajú. Všetko prebieha na pozadí.",
 };

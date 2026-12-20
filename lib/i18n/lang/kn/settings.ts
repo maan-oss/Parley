@@ -333,7 +333,7 @@ export const kn: Translation<typeof en> = {
   "username.title": "ಬಳಕೆದಾರ ಹೆಸರು",
   "username.changed": "ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರು ಈಗ {handle}",
   "username.wait": "ನೀವು ಇತ್ತೀಚೆಗೆ ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಬದಲಿಸಿದ್ದೀರಿ. {date} ರಂದು ನೀವು ಮತ್ತೆ ಬದಲಿಸಬಹುದು.",
-  "username.invalid": "3 ರಿಂದ 24 ಸಣ್ಣ ಅಕ್ಷರಗಳು, ಅಂಕಿಗಳು, ಚುಕ್ಕೆಗಳು ಅಥವಾ ಅಂಡರ್‌ಸ್ಕೋರ್‌ಗಳನ್ನು ಬಳಸಿ.",
+  "username.invalid": "3 ರಿಂದ 24 ಅಕ್ಷರಗಳು ಮತ್ತು ಅಂಕಿಗಳನ್ನು ಬಳಸಿ.",
   "username.change": "ಬಳಕೆದಾರ ಹೆಸರು ಬದಲಿಸಿ",
   "phone.title": "ಫೋನ್ ಸಂಖ್ಯೆ",
   "phone.placeholder": "ಐಚ್ಛಿಕ, ಉದಾ. +61 400 000 000",

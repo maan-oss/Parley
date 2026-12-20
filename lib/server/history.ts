@@ -81,7 +81,8 @@ const AGAIN_AFTER_MS = 5_000;
 // What the new device is told: whether the other devices were asked, the request's id, and the name of the other device
 // used most recently ("Parley on Android"), which the new device names in its note (history-share.tsx, EarlierNotice).
 export type EarlierAsked = { ok: true; requested: boolean; id?: string; from?: string };
-export async function requestEarlier(userId: string, sessionId: string, again = false): Promise<EarlierAsked | Failure> {
+// `since`: how far back the new device wants (ms since 1970); 0 for everything.
+export async function requestEarlier(userId: string, sessionId: string, again = false, since = 0): Promise<EarlierAsked | Failure> {
   const device = await deviceOf(userId, sessionId);
   if (!device) return failure("e2e.notRegistered");
   // The checks and the new request are one transaction, so two tabs of one device can't both open a request.
@@ -106,7 +107,7 @@ export async function requestEarlier(userId: string, sessionId: string, again = 
     const session = await one<{ device: string }>("SELECT device FROM sessions WHERE id = ?", [sessionId]);
     const label = session && !session.device.startsWith("Browser on") ? session.device : "";
     const id = randomUUID();
-    await run("INSERT INTO history_requests (id, user_id, device_id, label, created_at, expires_at, state) VALUES (?, ?, ?, ?, ?, ?, 'open')", [id, userId, device, label, now, now + HISTORY_MS]);
+    await run("INSERT INTO history_requests (id, user_id, device_id, label, created_at, expires_at, state, since) VALUES (?, ?, ?, ?, ?, ?, 'open', ?)", [id, userId, device, label, now, now + HISTORY_MS, since > 0 && since < now ? Math.floor(since) : 0]);
     // The request ends at its time even if no device is listening; the checks above catch anything this misses.
     setTimeout(() => void expireDue(Date.now()), HISTORY_MS + 1000).unref();
     tell(userId, { kind: "request", id, device: label, at: now, requester: device });

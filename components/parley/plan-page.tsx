@@ -18,7 +18,9 @@ export function PlanPage({ id, signedIn }: { id: string; signedIn: boolean }) {
     return () => window.removeEventListener("hashchange", read);
   }, []);
   return (
-    <div className="app-canvas min-h-dvh">
+    // The page scrolls itself: the app keeps the body still (globals.css), so a page that waited for the window to scroll
+    // couldn't be scrolled at all on a phone or a computer.
+    <div className="app-canvas h-dvh overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]" data-page-scroll>
       <PlanView
         id={id}
         planKey={key}

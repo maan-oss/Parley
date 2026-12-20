@@ -470,4 +470,11 @@ export const en = {
   "alert.mentionedEveryone": "{name} mentioned everyone in {chat}",
   "update.updating": "Updating Parley",
   "update.wait": "Just a moment",
+  "signIn.title": "New sign-in on {device}",
+  "signIn.body": "{time}. If this wasn't you, sign it out.",
+  "signIn.review": "Review devices",
+  "newContact.title": "New contact",
+  "newContact.find": "Type their username on Parley to find them.",
+  "newContact.none": "Nobody on Parley has that username.",
+  "newContact.looking": "Looking…",
 } satisfies Messages;

@@ -51,3 +51,24 @@ export async function sendCode(web: PhoneProofWeb, e164: string, anchor: string,
     verifier.clear();
   }
 }
+
+// Sign in with Google or Apple in the browser: the provider's own window, then Firebase's token for that account (the server
+// reads who it is: identityFromProof). Null when the window was closed.
+export async function providerProof(web: PhoneProofWeb, provider: "google" | "apple", lang: string): Promise<string | null> {
+  const [{ initializeApp, getApps }, auth] = await Promise.all([import("firebase/app"), import("firebase/auth")]);
+  const app = getApps().find((a) => a.name === "parley-phone") ?? initializeApp(web, "parley-phone");
+  const fa = auth.getAuth(app);
+  fa.languageCode = lang;
+  const way = provider === "google" ? new auth.GoogleAuthProvider() : new auth.OAuthProvider("apple.com");
+  if (provider === "apple") (way as InstanceType<typeof auth.OAuthProvider>).addScope("name");
+  try {
+    const cred = await auth.signInWithPopup(fa, way);
+    const token = await cred.user.getIdToken();
+    void auth.signOut(fa).catch(() => {});
+    return token;
+  } catch (e) {
+    const code = (e as { code?: string } | null)?.code ?? "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return null;
+    throw e;
+  }
+}

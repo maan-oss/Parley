@@ -905,4 +905,11 @@ export const rw: Translation<typeof en> = {
   "native.videoFailed": "Iyo videwo ntiyashoboye koherezwa. Gerageza indi.",
   "native.voteFailed": "Ijwi ryawe ntiryashoboye koherezwa. Reba murandasi yawe.",
   "native.preparingVideos_other": "Gutegura videwo {count}",
+  "keyNew": "{name} yinjiye ku gikoresho gishya.",
+  "keyVerify": "Emeza umuntu",
+  "link.title": "Ufungura iyi link?",
+  "link.goesTo": "Ijya kuri",
+  "link.unusual": "Iyi link ifite inyuguti zidasanzwe, bityo ishobora kutajya aho igaragara ijya. Reba izina ry'urubuga mbere yo kuyifungura.",
+  "link.stranger": "Ibi byaturutse ku muntu utaremera ubusabe bwe. Reba aho ijya mbere yo kuyifungura.",
+  "link.open": "Fungura link",
 };

@@ -13,7 +13,7 @@ export const si: Translation<typeof en> = {
   "mode.signUp": "ගිණුමක් සාදන්න",
   "field.name": "ඔබේ නම",
   "field.username": "පරිශීලක නාමය",
-  "field.usernameHint": "ඉංග්‍රීසි අකුරු 3–24, අංක, තිත් හෝ යටි ඉරි",
+  "field.usernameHint": "අකුරු සහ අංක 3 සිට 24 දක්වා",
   "field.phone": "දුරකථන අංකය (අනිවාර්ය නොවේ)",
   "field.recoveryCode": "ප්‍රතිසාධන කේතය",
   "field.password": "මුරපදය",
@@ -75,4 +75,8 @@ export const si: Translation<typeof en> = {
   "invitedShort": "ඔබට ආරාධනා කර ඇත.",
   "native.linkFromApp": "මෙම ගිණුම තමන්ගේම දුරකථනයෙන් පුරනය වේ.",
   "native.copyCode": "කේතය පිටපත් කරන්න",
+  "username.suggest": "මේවායින් එකක් උත්සාහ කරන්න",
+  "oauth.google": "Google සමඟ ඉදිරියට",
+  "oauth.apple": "Apple සමඟ ඉදිරියට",
+  "oauth.or": "හෝ",
 };

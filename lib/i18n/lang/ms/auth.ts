@@ -13,7 +13,7 @@ export const ms: Translation<typeof en> = {
   "mode.signUp": "Cipta akaun",
   "field.name": "Nama anda",
   "field.username": "Nama pengguna",
-  "field.usernameHint": "3–24 huruf, nombor, titik atau garis bawah",
+  "field.usernameHint": "3 hingga 24 huruf dan nombor",
   "field.phone": "Nombor telefon (pilihan)",
   "field.recoveryCode": "Kod pemulihan",
   "field.password": "Kata laluan",
@@ -75,4 +75,8 @@ export const ms: Translation<typeof en> = {
   "invitedShort": "Anda dijemput.",
   "native.linkFromApp": "Akaun ini log masuk daripada telefonnya sendiri.",
   "native.copyCode": "Salin kod",
+  "username.suggest": "Cuba salah satu daripada ini",
+  "oauth.google": "Teruskan dengan Google",
+  "oauth.apple": "Teruskan dengan Apple",
+  "oauth.or": "atau",
 };

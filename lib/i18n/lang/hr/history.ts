@@ -20,4 +20,10 @@ export const hr: Translation<typeof en> = {
   "offerYes": "Prenesi ovamo",
   "native.onOther_one": "{count} ranija poruka nalazi se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podijeli da biste je pročitali ovdje.",
   "native.onOther_other": "{count} ranijih poruka nalazi se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podijeli da biste ih pročitali ovdje.",
+  "range.title": "Koliko unatrag?",
+  "range.month": "Zadnji mjesec",
+  "range.half": "Zadnjih 6 mjeseci",
+  "range.year": "Zadnja godina",
+  "range.all": "Sve",
+  "range.background": "Nastavi razgovarati dok stižu. Sve se događa u pozadini.",
 };

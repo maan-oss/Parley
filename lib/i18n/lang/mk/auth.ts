@@ -13,7 +13,7 @@ export const mk: Translation<typeof en> = {
   "mode.signUp": "Создај сметка",
   "field.name": "Вашето име",
   "field.username": "Корисничко име",
-  "field.usernameHint": "3–24 букви, бројки, точки или долни црти",
+  "field.usernameHint": "3 до 24 букви и бројки",
   "field.phone": "Телефонски број (по избор)",
   "field.recoveryCode": "Код за обнова",
   "field.password": "Лозинка",
@@ -75,4 +75,8 @@ export const mk: Translation<typeof en> = {
   "invitedShort": "Поканети сте.",
   "native.linkFromApp": "Оваа сметка се најавува од својот телефон.",
   "native.copyCode": "Копирај го кодот",
+  "username.suggest": "Пробајте едно од овие",
+  "oauth.google": "Продолжи со Google",
+  "oauth.apple": "Продолжи со Apple",
+  "oauth.or": "или",
 };

@@ -290,6 +290,10 @@ internal fun ComposerDock(
     // shrinkDock), and the gallery grows it.
     if (kind == "attach" && tall && !gallery) tall = false
     val tallH = maxOf(base, (win.height * 0.55f).toInt())
+    // The gallery's own height: its bar, the row of picked photos once there are any, and one and a half rows of the phone's
+    // picker (three across): the first row whole and the next cut through the middle, so it reads as more to scroll to.
+    var galleryCount by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val galleryH = with(density) { (52.dp + (if (galleryCount > 0) 50.dp else 0.dp)).roundToPx() } + (win.width / 3f * 1.5f).toInt() + navBars.getBottom(density)
     // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
     // sits on it, or on the keys when they are higher.
     val hold = remember { Animatable(0f) }
@@ -307,8 +311,8 @@ internal fun ComposerDock(
     val open = kind != null
     val imeTarget = WindowInsets.imeAnimationTarget
     // One sequence for every move, so two can never pull against each other.
-    androidx.compose.runtime.LaunchedEffect(open, tall) {
-        val want = if (!open) 0 else if (tall) tallH else base
+    androidx.compose.runtime.LaunchedEffect(open, tall, gallery, galleryH) {
+        val want = if (!open) 0 else if (gallery) galleryH else if (tall) tallH else base
         if (open) laidOut = maxOf(laidOut, want)
         val keysNow = ime.getBottom(density)
         when {
@@ -433,7 +437,7 @@ internal fun ComposerDock(
                         Modifier.fillMaxSize().graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
                     ) {
                         AttachGrid(attachItems) { item ->
-                            if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; gallery = true; tall = true }
+                            if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; galleryCount = 0; gallery = true }
                             else onRunAttach(item)
                         }
                     }
@@ -445,6 +449,8 @@ internal fun ComposerDock(
                             onBack = { gallery = false; tall = false; galleryK.floatValue = 0f },
                             onSend = { uris -> onClose(); galleryItem.onPicked?.invoke(uris) },
                             onFail = { gallery = false; tall = false; galleryK.floatValue = 0f; onRunAttach(galleryItem) },
+                            onAll = { onClose(); onRunAttach(galleryItem) },
+                            onCount = { galleryCount = it },
                         )
                     }
                 }

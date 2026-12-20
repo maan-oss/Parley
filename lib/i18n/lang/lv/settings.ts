@@ -339,7 +339,7 @@ export const lv: Translation<typeof en> = {
   "username.title": "Lietotājvārds",
   "username.changed": "Jūsu lietotājvārds tagad ir {handle}",
   "username.wait": "Jūs nesen mainījāt lietotājvārdu. Varēsiet to mainīt vēlreiz {date}.",
-  "username.invalid": "Izmantojiet 3 līdz 24 mazos burtus, ciparus, punktus vai pasvītras.",
+  "username.invalid": "Izmanto 3 līdz 24 burtus un ciparus.",
   "username.change": "Mainīt lietotājvārdu",
   "phone.title": "Tālruņa numurs",
   "phone.placeholder": "Neobligāti, piemēram, +371 20 000 000",

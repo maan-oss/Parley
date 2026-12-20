@@ -499,4 +499,11 @@ export const ga: Translation<typeof en> = {
   "pins.limitBody": "Ina ionad sin, cuir an comhrá seo le fillteán. Taispeántar fillteáin mar scagairí ag barr do chomhráite.",
   "pins.addToFolder": "Cuir le fillteán",
   "pins.morePlus": "Greamaigh suas le {count} le Parley Plus",
+  "signIn.title": "Síniú isteach nua ar {device}",
+  "signIn.body": "{time}. Murarbh tusa a bhí ann, sínigh amach é.",
+  "signIn.review": "Féach ar ghléasanna",
+  "newContact.title": "Teagmháil nua",
+  "newContact.find": "Clóscríobh a ainm úsáideora ar Parley chun é a aimsiú.",
+  "newContact.none": "Níl an t-ainm úsáideora sin ag aon duine ar Parley.",
+  "newContact.looking": "Ag cuardach…",
 };

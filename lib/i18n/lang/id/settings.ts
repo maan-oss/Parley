@@ -333,7 +333,7 @@ export const id: Translation<typeof en> = {
   "username.title": "Nama pengguna",
   "username.changed": "Nama pengguna Anda sekarang {handle}",
   "username.wait": "Anda baru saja mengubah nama pengguna. Anda bisa mengubahnya lagi pada {date}.",
-  "username.invalid": "Gunakan 3 sampai 24 huruf kecil, angka, titik, atau garis bawah.",
+  "username.invalid": "Gunakan 3 sampai 24 huruf dan angka.",
   "username.change": "Ubah nama pengguna",
   "phone.title": "Nomor telepon",
   "phone.placeholder": "Opsional, misalnya +61 400 000 000",

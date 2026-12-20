@@ -457,4 +457,11 @@ export const zhTW: Translation<typeof en> = {
   "pins.limitBody": "你可以改為將這個聊天加入資料夾。資料夾會以篩選條件的形式顯示在聊天清單頂端。",
   "pins.addToFolder": "改為加入資料夾",
   "pins.morePlus": "使用 Parley Plus 最多可釘選 {count} 個",
+  "signIn.title": "{device} 有新的登入",
+  "signIn.body": "{time}。如果不是你本人，請將其登出。",
+  "signIn.review": "查看裝置",
+  "newContact.title": "新聯絡人",
+  "newContact.find": "輸入對方的 Parley 使用者名稱來尋找。",
+  "newContact.none": "Parley 上沒有人使用這個使用者名稱。",
+  "newContact.looking": "正在尋找…",
 };

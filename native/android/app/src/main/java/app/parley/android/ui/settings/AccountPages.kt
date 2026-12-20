@@ -462,7 +462,7 @@ private fun UsernameForm(handle: String) {
     LaunchedEffect(Unit) { wait = repo.action("usernameStatus", "[]")?.optLong("nextChangeAt")?.takeIf { it > System.currentTimeMillis() } }
     val clean = value.trim().removePrefix("@")
     val dirty = clean != handle
-    val valid = Regex("^[a-z0-9_.]{3,24}$").matches(clean)
+    val valid = Regex("^[a-z0-9]{3,24}$").matches(clean)
     val until = wait?.let { java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(app.parley.android.data.Fmt.javaLocale, "dMMMM"), app.parley.android.data.Fmt.javaLocale).format(java.util.Date(it)) }
     val problem = error ?: if (dirty && clean.isNotEmpty() && !valid) t("settings.username.invalid") else null
     app.parley.android.ui.components.GroupTitle(t("settings.username.title"))

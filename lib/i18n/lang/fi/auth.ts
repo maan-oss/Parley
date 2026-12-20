@@ -13,7 +13,7 @@ export const fi: Translation<typeof en> = {
   "mode.signUp": "Luo tili",
   "field.name": "Nimenne",
   "field.username": "Käyttäjätunnus",
-  "field.usernameHint": "3–24 kirjainta, numeroa, pistettä tai alaviivaa",
+  "field.usernameHint": "3–24 kirjainta ja numeroa",
   "field.phone": "Puhelinnumero (valinnainen)",
   "field.recoveryCode": "Palautuskoodi",
   "field.password": "Salasana",
@@ -75,4 +75,8 @@ export const fi: Translation<typeof en> = {
   "invitedShort": "Sinut on kutsuttu.",
   "native.linkFromApp": "Tämä tili kirjautuu sisään omasta puhelimestaan.",
   "native.copyCode": "Kopioi koodi",
+  "username.suggest": "Kokeile jotain näistä",
+  "oauth.google": "Jatka Googlella",
+  "oauth.apple": "Jatka Applella",
+  "oauth.or": "tai",
 };

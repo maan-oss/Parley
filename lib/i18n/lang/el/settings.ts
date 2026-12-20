@@ -333,7 +333,7 @@ export const el: Translation<typeof en> = {
   "username.title": "Όνομα χρήστη",
   "username.changed": "Το όνομα χρήστη σας είναι τώρα {handle}",
   "username.wait": "Αλλάξατε πρόσφατα το όνομα χρήστη σας. Μπορείτε να το αλλάξετε ξανά στις {date}.",
-  "username.invalid": "Χρησιμοποιήστε 3 έως 24 πεζά γράμματα, αριθμούς, τελείες ή κάτω παύλες.",
+  "username.invalid": "Χρησιμοποίησε 3 έως 24 γράμματα και αριθμούς.",
   "username.change": "Αλλαγή ονόματος χρήστη",
   "phone.title": "Αριθμός τηλεφώνου",
   "phone.placeholder": "Προαιρετικό, π.χ. +61 400 000 000",

@@ -905,4 +905,11 @@ export const vi: Translation<typeof en> = {
   "native.videoFailed": "Không thể gửi video đó. Hãy thử video khác.",
   "native.voteFailed": "Không thể gửi phiếu bầu của bạn. Hãy kiểm tra kết nối.",
   "native.preparingVideos_other": "Đang chuẩn bị {count} video",
+  "keyNew": "{name} đã đăng nhập trên thiết bị mới.",
+  "keyVerify": "Xác minh liên hệ",
+  "link.title": "Mở liên kết này?",
+  "link.goesTo": "Dẫn tới",
+  "link.unusual": "Liên kết này có ký tự bất thường nên có thể không dẫn tới nơi nó trông như vậy. Hãy kiểm tra tên trang trước khi mở.",
+  "link.stranger": "Liên kết này đến từ người bạn chưa chấp nhận yêu cầu. Hãy kiểm tra nó dẫn tới đâu trước khi mở.",
+  "link.open": "Mở liên kết",
 };

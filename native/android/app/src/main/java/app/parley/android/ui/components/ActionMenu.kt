@@ -42,6 +42,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.geometry.Rect
@@ -115,6 +117,9 @@ class Lift(
     val below: Float,
     val reactions: (@Composable () -> Unit)?,
     val copy: @Composable () -> Unit,
+    /** Where the chat's own view ends (the composer's top, in the window): settling back, the copy goes under it there, as the
+     * message itself does, rather than over the composer and then cut off at the last moment. */
+    val floor: (() -> Float)? = null,
 )
 
 object Menus {
@@ -460,10 +465,16 @@ object Menus {
                 val cardX = (if (lift.atRight) r.right - cardW else r.left).coerceIn(8.dp.toPx(), window.width - cardW - 8.dp.toPx())
                 val cardY = r.top + shift + minOf(r.height, room) + lift.below + 10.dp.toPx()
                 // The copy: lifted on a spring with a little give, set back down exactly on its place as it closes.
+                val floorY = lift.floor?.invoke()
                 Box(
                     Modifier
                         .offset { IntOffset(r.left.toInt(), (r.top + shift * up.value).toInt()) }
                         .width(r.width.toDp())
+                        // Settling back: what of it is below the composer's top is hidden, so it slides in under the composer.
+                        .then(if (leaving && floorY != null && !floorY.isNaN()) Modifier.drawWithContent {
+                            val y = floorY - (r.top + shift * up.value)
+                            clipRect(left = -size.width, top = -size.height * 2, right = size.width * 2, bottom = y) { this@drawWithContent.drawContent() }
+                        } else Modifier)
                         .graphicsLayer {
                             val k = up.value.coerceIn(0f, 1f)
                             val sc = (1f + 0.03f * up.value) * (1f + (fit - 1f) * k) * (1f - 0.12f * away.value)

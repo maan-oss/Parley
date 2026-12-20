@@ -20,4 +20,10 @@ export const az: Translation<typeof en> = {
   "offerYes": "Bura gətir",
   "native.onOther_one": "{count} əvvəlki mesaj digər cihazlarınızdadır. Onlardan birində Parley-i açın və burada oxumaq üçün Paylaş düyməsinə toxunun.",
   "native.onOther_other": "{count} əvvəlki mesaj digər cihazlarınızdadır. Onlardan birində Parley-i açın və burada oxumaq üçün Paylaş düyməsinə toxunun.",
+  "range.title": "Nə qədər geriyə?",
+  "range.month": "Son ay",
+  "range.half": "Son 6 ay",
+  "range.year": "Son il",
+  "range.all": "Hamısı",
+  "range.background": "Onlar gələnə qədər söhbətə davam edin. Hər şey arxa planda olur.",
 };

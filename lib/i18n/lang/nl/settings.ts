@@ -333,7 +333,7 @@ export const nl: Translation<typeof en> = {
   "username.title": "Gebruikersnaam",
   "username.changed": "Uw gebruikersnaam is nu {handle}",
   "username.wait": "U hebt uw gebruikersnaam onlangs gewijzigd. U kunt hem weer wijzigen op {date}.",
-  "username.invalid": "Gebruik 3 tot 24 kleine letters, cijfers, punten of underscores.",
+  "username.invalid": "Gebruik 3 tot 24 letters en cijfers.",
   "username.change": "Gebruikersnaam wijzigen",
   "phone.title": "Telefoonnummer",
   "phone.placeholder": "Optioneel, bijv. +31 6 1234 5678",

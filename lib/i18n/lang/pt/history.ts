@@ -20,4 +20,10 @@ export const pt: Translation<typeof en> = {
   "offerYes": "Trazer para cá",
   "native.onOther_one": "{count} mensagem anterior está nos seus outros aparelhos. Abra o Parley em um deles e toque em Compartilhar para lê-la aqui.",
   "native.onOther_other": "{count} mensagens anteriores estão nos seus outros aparelhos. Abra o Parley em um deles e toque em Compartilhar para lê-las aqui.",
+  "range.title": "Desde quando?",
+  "range.month": "O último mês",
+  "range.half": "Os últimos 6 meses",
+  "range.year": "O último ano",
+  "range.all": "Tudo",
+  "range.background": "Continue conversando enquanto elas chegam. Tudo acontece em segundo plano.",
 };

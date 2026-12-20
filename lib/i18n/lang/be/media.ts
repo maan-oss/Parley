@@ -380,4 +380,5 @@ export const be: Translation<typeof en> = {
   "editor.trimLong": "Да {max} секунд. Перасуньце рамку, каб выбраць частку, якой падзяліцца.",
   "editor.hdTooLong": "HD змяшчаецца да {seconds} секунд",
   "photo.movingPlus": "Рухомыя фота профілю даступныя з Parley Plus.",
+  "attach.allPhotos": "Усе фота",
 };

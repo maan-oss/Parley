@@ -20,4 +20,10 @@ export const ko: Translation<typeof en> = {
   "offerYes": "여기로 가져오기",
   "native.onOther_one": "이전 메시지 {count}개가 다른 기기에 있습니다. 그중 한 기기에서 Parley를 열고 공유를 탭하면 여기에서 읽을 수 있습니다.",
   "native.onOther_other": "이전 메시지 {count}개가 다른 기기에 있습니다. 그중 한 기기에서 Parley를 열고 공유를 탭하면 여기에서 읽을 수 있습니다.",
+  "range.title": "얼마나 이전까지?",
+  "range.month": "최근 1개월",
+  "range.half": "최근 6개월",
+  "range.year": "최근 1년",
+  "range.all": "전체",
+  "range.background": "옮겨지는 동안에도 계속 대화하세요. 모두 백그라운드에서 진행돼요.",
 };

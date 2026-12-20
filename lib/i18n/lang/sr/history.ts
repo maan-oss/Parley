@@ -20,4 +20,10 @@ export const sr: Translation<typeof en> = {
   "offerYes": "Prenesi ovde",
   "native.onOther_one": "{count} ranija poruka je na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podeli da biste je pročitali ovde.",
   "native.onOther_other": "{count} ranijih poruka je na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podeli da biste ih pročitali ovde.",
+  "range.title": "Колико уназад?",
+  "range.month": "Последњи месец",
+  "range.half": "Последњих 6 месеци",
+  "range.year": "Последња година",
+  "range.all": "Све",
+  "range.background": "Наставите да ћаскате док стижу. Све се дешава у позадини.",
 };

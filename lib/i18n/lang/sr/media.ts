@@ -371,4 +371,5 @@ export const sr: Translation<typeof en> = {
   "editor.trimLong": "Do {max} sekundi. Pomerite okvir da izaberete deo za deljenje.",
   "editor.hdTooLong": "HD staje do {seconds} sekundi",
   "photo.movingPlus": "Покретне профилне слике долазе уз Parley Plus.",
+  "attach.allPhotos": "Све фотографије",
 };

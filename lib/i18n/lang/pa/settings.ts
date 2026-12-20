@@ -333,7 +333,7 @@ export const pa: Translation<typeof en> = {
   "username.title": "ਯੂਜ਼ਰਨੇਮ",
   "username.changed": "ਹੁਣ ਤੁਹਾਡਾ ਯੂਜ਼ਰਨੇਮ {handle} ਹੈ",
   "username.wait": "ਤੁਸੀਂ ਹਾਲ ਹੀ ਵਿੱਚ ਯੂਜ਼ਰਨੇਮ ਬਦਲਿਆ ਸੀ। ਤੁਸੀਂ {date} ਨੂੰ ਇਸਨੂੰ ਫਿਰ ਬਦਲ ਸਕਦੇ ਹੋ।",
-  "username.invalid": "3 ਤੋਂ 24 ਛੋਟੇ ਅੱਖਰ, ਅੰਕ, ਬਿੰਦੀਆਂ ਜਾਂ ਅੰਡਰਸਕੋਰ ਵਰਤੋ।",
+  "username.invalid": "3 ਤੋਂ 24 ਅੱਖਰ ਅਤੇ ਅੰਕ ਵਰਤੋ।",
   "username.change": "ਯੂਜ਼ਰਨੇਮ ਬਦਲੋ",
   "phone.title": "ਫ਼ੋਨ ਨੰਬਰ",
   "phone.placeholder": "ਵਿਕਲਪਿਕ, ਜਿਵੇਂ +61 400 000 000",

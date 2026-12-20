@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.press
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -123,19 +125,50 @@ object Earlier {
     }
 
     /**
-     * A device that has just signed in brings its earlier chats over by itself: no offer to accept and nothing to approve on
-     * the other device. A banner shows them coming (the two devices with messages hopping across) and that they are here.
+     * A device that has just signed in offers to bring its earlier chats over, asking how far back (as a new phone's own
+     * transfer does): the last month, six months, a year, or everything. Chosen, the other device sends them by itself, and a
+     * banner shows them coming while the chats can be used as normal.
      */
     internal fun offer(from: String) {
         val repo = ParleyApp.instance.repo
         runCatching { repo.engine.closeEarlierOffer() }
         comingFrom = from
-        coming.value = "arriving"
-        repo.scope.launch {
-            val res = runCatching { JSONObject(repo.engine.earlierAsk(false)) }.getOrNull()
-            if (res?.optBoolean("requested") != true) {
-                coming.value = null
-                if (res?.has("code") == true) Toasts.show(failText(res))
+        Sheets.show(t("history.offerTitle")) { close ->
+            val c = P.colors
+            var pick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("year") }
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+                Txt(if (from.isNotEmpty()) t("history.offerFrom", "device" to from) else t("history.offerAny"), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 20.sp), color = c.mutedForeground)
+                Txt(t("history.range.title"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, color = c.mutedForeground, modifier = Modifier.padding(top = 18.dp, bottom = 8.dp))
+                app.parley.android.ui.settings.Group {
+                    val ranges = listOf("month", "half", "year", "all")
+                    for ((i, r) in ranges.withIndex()) {
+                        Row(
+                            Modifier.fillMaxWidth().height(52.dp).press(scaleTo = 0.99f) { pick = r }.padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Txt(t("history.range.$r"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
+                            app.parley.android.ui.components.PickMark(pick == r)
+                        }
+                        if (i < ranges.lastIndex) Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                    }
+                }
+                Txt(t("history.range.background"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 10.dp, start = 4.dp))
+                androidx.compose.foundation.layout.Spacer(Modifier.height(18.dp))
+                app.parley.android.ui.components.PrimaryButton(t("history.offerYes"), Modifier.fillMaxWidth()) {
+                    close()
+                    val day = 86_400_000L
+                    val since = when (pick) { "month" -> System.currentTimeMillis() - 31 * day; "half" -> System.currentTimeMillis() - 183 * day; "year" -> System.currentTimeMillis() - 366 * day; else -> 0L }
+                    coming.value = "arriving"
+                    repo.scope.launch {
+                        val res = runCatching { JSONObject(repo.engine.earlierAsk(false, since)) }.getOrNull()
+                        if (res?.optBoolean("requested") != true) {
+                            coming.value = null
+                            if (res?.has("code") == true) Toasts.show(failText(res))
+                        }
+                    }
+                }
+                androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+                app.parley.android.ui.components.SecondaryButton(t("history.notNow"), Modifier.fillMaxWidth()) { close() }
             }
         }
     }
@@ -165,7 +198,11 @@ object Earlier {
                         }
                     }
                     AnimatedContent(shown, Modifier.weight(1f), transitionSpec = { (fadeIn(tween(240)) + androidx.compose.animation.slideInVertically(tween(240)) { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "syncText") { s ->
-                        Txt(if (s == "arrived") t("history.arrived") else t("history.arriving"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), weight = FontWeight.Medium)
+                        Column {
+                            Txt(if (s == "arrived") t("history.arrived") else t("history.arriving"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), weight = FontWeight.Medium)
+                            // Nothing waits on it: the chats are there to use while the rest comes over.
+                            if (s != "arrived") Txt(t("history.range.background"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = c.mutedForeground)
+                        }
                     }
                 }
             }

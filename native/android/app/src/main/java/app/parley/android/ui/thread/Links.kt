@@ -26,6 +26,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
@@ -74,7 +76,7 @@ fun linkRanges(body: String): List<IntRange> {
  * Words with their links made tappable (underlined, opened in the browser), the people they mention in bold (tapping one opens
  * them), and, when searching, the found words marked.
  */
-fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), tone: (Mention) -> Color? = { null }, chips: List<Chip> = emptyList(), onChip: (Chip) -> Unit = {}, onMention: (String) -> Unit = {}): AnnotatedString {
+fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), tone: (Mention) -> Color? = { null }, chips: List<Chip> = emptyList(), onChip: (Chip) -> Unit = {}, trusted: Boolean = true, onMention: (String) -> Unit = {}): AnnotatedString {
     val needle = find.trim()
     val links = linkRanges(body)
     if (needle.isEmpty() && links.isEmpty() && mentions.isEmpty() && chips.isEmpty()) return AnnotatedString(body)
@@ -85,7 +87,9 @@ fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), to
             if (links.any { it.first < chip.end && chip.start <= it.last }) continue
             addLink(LinkAnnotation.Clickable("chip:$i", TextLinkStyles(SpanStyle())) { onChip(chip) }, chip.start, chip.end)
         }
-        for (r in links) addLink(LinkAnnotation.Url(body.substring(r), TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))), r.first, r.last + 1)
+        // A link opens through LinkGuard: straight away, unless it looks unusual or came from someone not yet accepted, when it
+        // first says where it really goes.
+        for (r in links) addLink(LinkAnnotation.Clickable("url:" + r.first, TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))) { LinkGuard.open(body.substring(r), trusted) }, r.first, r.last + 1)
         // Each mention where it is written, longest label first, so "@Ben Pinto" isn't read as "@Ben Pin".
         val taken = mutableListOf<IntRange>()
         val lower = body.lowercase()
@@ -124,7 +128,7 @@ fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = M
     val picture by produceState<Bitmap?>(null, card.image) { if (card.image.isNotEmpty()) value = ParleyApp.instance.repo.picture(card.image, 900) }
     val host = card.site.ifEmpty { card.url.substringAfter("://").substringBefore('/').removePrefix("www.") }
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.07f)).press(scaleTo = 0.98f) { try { uri.openUri(card.url) } catch (e: Exception) {} },
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.07f)).press(scaleTo = 0.98f) { LinkGuard.open(card.url, true) },
     ) {
         if (wide) {
             val ratio = (card.w.toFloat() / card.h.coerceAtLeast(1)).coerceIn(1.2f, 2f)
@@ -145,5 +149,62 @@ fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = M
                 Txt(host, P.type.caption.copy(fontWeight = FontWeight.Normal), color = muted, maxLines = 1)
             }
         }
+    }
+}
+
+
+/**
+ * Opening a link from a message, as a careful messenger does (WhatsApp's "unusual characters" check): a link that looks like
+ * one place but may go to another (a name made of mixed alphabets or written in xn-- form, a bare number address, a link
+ * shortener, a sign-in page on a lookalike) or one from someone whose request hasn't been accepted, first shows where it goes,
+ * the site's name large, with Open link and Cancel. Anything else opens at once.
+ */
+/** Whether links in these messages open at once (an accepted chat) or say where they go first (a request). */
+val LocalTrustLinks = androidx.compose.runtime.staticCompositionLocalOf { true }
+
+object LinkGuard {
+    private val SHORTENERS = setOf("bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "ow.ly", "buff.ly", "rb.gy", "cutt.ly", "shorturl.at", "tiny.cc", "s.id", "rebrand.ly")
+
+    /** The site a link goes to, without "www.". */
+    fun hostOf(url: String): String = runCatching { android.net.Uri.parse(if (url.contains("://")) url else "https://$url").host.orEmpty() }.getOrDefault("").removePrefix("www.").lowercase()
+
+    /** Why a link needs a second look, or null when it reads as what it is. */
+    fun unusual(url: String): Boolean {
+        val host = hostOf(url)
+        if (host.isEmpty()) return true
+        if (host.split('.').any { it.startsWith("xn--") }) return true
+        if (Regex("^\\d{1,3}(\\.\\d{1,3}){3}$").matches(host) || host.startsWith("[")) return true
+        if (host in SHORTENERS) return true
+        // Letters from more than one alphabet in one name (a Cyrillic "а" among Latin letters, say).
+        val scripts = host.filter { it.isLetter() }.map { Character.UnicodeScript.of(it.code) }.toSet()
+        if (scripts.size > 1) return true
+        if (url.contains('@') && url.substringBefore('@').contains("://")) return true
+        return false
+    }
+
+    fun open(url: String, trusted: Boolean) {
+        val full = if (url.contains("://")) url else "https://$url"
+        if (trusted && !unusual(full)) return launch(full)
+        val host = hostOf(full)
+        app.parley.android.ui.components.Sheets.show(app.parley.android.data.t("thread.link.title")) { close ->
+            val c = app.parley.android.ui.theme.P.colors
+            androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+                app.parley.android.ui.components.Txt(app.parley.android.data.t("thread.link.goesTo"), app.parley.android.ui.theme.P.type.footnote, color = c.mutedForeground)
+                app.parley.android.ui.components.Txt(host.ifEmpty { full }, app.parley.android.ui.theme.P.type.title.copy(fontSize = 22.sp, lineHeight = 27.sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = androidx.compose.ui.Modifier.padding(top = 2.dp))
+                app.parley.android.ui.components.Txt(full, app.parley.android.ui.theme.P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 4, modifier = androidx.compose.ui.Modifier.padding(top = 6.dp))
+                app.parley.android.ui.components.Txt(
+                    app.parley.android.data.t(if (unusual(full)) "thread.link.unusual" else "thread.link.stranger"),
+                    app.parley.android.ui.theme.P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 20.sp), modifier = androidx.compose.ui.Modifier.padding(top = 14.dp),
+                )
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(18.dp))
+                app.parley.android.ui.components.PrimaryButton(app.parley.android.data.t("thread.link.open"), androidx.compose.ui.Modifier.fillMaxWidth()) { close(); launch(full) }
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(8.dp))
+                app.parley.android.ui.components.SecondaryButton(app.parley.android.data.t("common.cancel"), androidx.compose.ui.Modifier.fillMaxWidth()) { close() }
+            }
+        }
+    }
+
+    private fun launch(url: String) {
+        runCatching { app.parley.android.ParleyApp.instance.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 }

@@ -969,4 +969,11 @@ export const sl: Translation<typeof en> = {
   "native.videoFailed": "Tega videoposnetka ni bilo mogoče poslati. Poskusite drugega.",
   "native.voteFailed": "Vašega glasu ni bilo mogoče poslati. Preverite povezavo.",
   "native.preparingVideos_other": "Pripravljanje {count} videoposnetkov",
+  "keyNew": "{name} se je prijavil v novi napravi.",
+  "keyVerify": "Preveri stik",
+  "link.title": "Želite odpreti to povezavo?",
+  "link.goesTo": "Vodi na",
+  "link.unusual": "Ta povezava ima nenavadne znake, zato morda ne vodi tja, kamor se zdi. Pred odpiranjem preverite ime spletnega mesta.",
+  "link.stranger": "To je od nekoga, čigar zahteve še niste sprejeli. Pred odpiranjem preverite, kam vodi.",
+  "link.open": "Odpri povezavo",
 };

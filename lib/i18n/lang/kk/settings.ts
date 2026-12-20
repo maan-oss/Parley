@@ -333,7 +333,7 @@ export const kk: Translation<typeof en> = {
   "username.title": "Пайдаланушы аты",
   "username.changed": "Пайдаланушы атыңыз енді {handle}",
   "username.wait": "Сіз пайдаланушы атыңызды жақында өзгерттіңіз. {date} күні қайта өзгерте аласыз.",
-  "username.invalid": "3-тен 24-ке дейін кіші әріп, сан, нүкте немесе астын сызық қолданыңыз.",
+  "username.invalid": "3–24 әріп пен сан қолданыңыз.",
   "username.change": "Пайдаланушы атын өзгерту",
   "phone.title": "Телефон нөмірі",
   "phone.placeholder": "Міндетті емес, мысалы +61 400 000 000",

@@ -13,7 +13,7 @@ export const sv: Translation<typeof en> = {
   "mode.signUp": "Skapa konto",
   "field.name": "Namn",
   "field.username": "Användarnamn",
-  "field.usernameHint": "3–24 bokstäver, siffror, punkter eller understreck",
+  "field.usernameHint": "3 till 24 bokstäver och siffror",
   "field.phone": "Telefonnummer (valfritt)",
   "field.recoveryCode": "Återställningskod",
   "field.password": "Lösenord",
@@ -75,4 +75,8 @@ export const sv: Translation<typeof en> = {
   "invitedShort": "Du är inbjuden.",
   "native.linkFromApp": "Det här kontot loggar in från sin egen telefon.",
   "native.copyCode": "Kopiera kod",
+  "username.suggest": "Prova något av dessa",
+  "oauth.google": "Fortsätt med Google",
+  "oauth.apple": "Fortsätt med Apple",
+  "oauth.or": "eller",
 };

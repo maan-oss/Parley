@@ -333,7 +333,7 @@ export const th: Translation<typeof en> = {
   "username.title": "ชื่อผู้ใช้",
   "username.changed": "ชื่อผู้ใช้ของคุณตอนนี้คือ {handle}",
   "username.wait": "คุณเพิ่งเปลี่ยนชื่อผู้ใช้ไป คุณจะเปลี่ยนได้อีกครั้งในวันที่ {date}",
-  "username.invalid": "ใช้ตัวอักษรภาษาอังกฤษตัวพิมพ์เล็ก ตัวเลข จุด หรือขีดล่าง ความยาว 3 ถึง 24 ตัวอักษร",
+  "username.invalid": "ใช้ตัวอักษรและตัวเลข 3 ถึง 24 ตัว",
   "username.change": "เปลี่ยนชื่อผู้ใช้",
   "phone.title": "หมายเลขโทรศัพท์",
   "phone.placeholder": "ไม่บังคับ เช่น +61 400 000 000",

@@ -77,6 +77,25 @@ private fun SignedIn() {
     val nav = rememberNavigator()
     val repo = ParleyApp.instance.repo
     val open by repo.openRequest.collectAsStateWithLifecycle()
+    // Closed and opened again, Parley comes back where it was: the tab, and the chat that was open (within a day, and only on a
+    // cold start: a notification or a shared file that opens something says where to go instead).
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        val prefs = ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE)
+        if (Resume.fresh && open == null) {
+            Resume.fresh = false
+            val at = prefs.getLong("resume-at", 0L)
+            if (System.currentTimeMillis() - at < 24 * 3_600_000L) {
+                prefs.getString("resume-tab", null)?.let { k -> app.parley.android.ui.Tab.entries.firstOrNull { it.name == k }?.let { app.parley.android.ui.Tabs.current = it } }
+                prefs.getString("resume-chat", null)?.takeIf { id -> repo.chats.value.any { it.id == id } || repo.engine.chats().any { it.id == id } }?.let { id -> nav.stack.add(Route.Thread(id)) }
+            }
+        }
+        Resume.fresh = false
+        androidx.compose.runtime.snapshotFlow { (nav.stack.lastOrNull() as? Route.Thread)?.chatId to app.parley.android.ui.Tabs.current.name }.collect { (chat, tab) ->
+            prefs.edit().putString("resume-tab", tab).putLong("resume-at", System.currentTimeMillis()).apply {
+                if (chat != null) putString("resume-chat", chat) else remove("resume-chat")
+            }.apply()
+        }
+    }
     // Bump to share sits under the profile card on the account page (bump.tsx BumpButton).
     androidx.compose.runtime.LaunchedEffect(Unit) { app.parley.android.ui.settings.AccountExtras.bump = { app.parley.android.ui.settings.Bump.open() } }
     androidx.compose.runtime.LaunchedEffect(open) {
@@ -172,3 +191,7 @@ private fun SignedIn() {
 }
 
 
+
+
+/** Whether this is the app's first screen since it started (the only time Parley goes back to where it was). */
+object Resume { var fresh = true }

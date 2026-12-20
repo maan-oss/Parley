@@ -13,7 +13,7 @@ export const tr: Translation<typeof en> = {
   "mode.signUp": "Hesap oluştur",
   "field.name": "Adınız",
   "field.username": "Kullanıcı adı",
-  "field.usernameHint": "3–24 harf, rakam, nokta veya alt çizgi",
+  "field.usernameHint": "3 ila 24 harf ve rakam",
   "field.phone": "Telefon numarası (isteğe bağlı)",
   "field.recoveryCode": "Kurtarma kodu",
   "field.password": "Şifre",
@@ -75,4 +75,8 @@ export const tr: Translation<typeof en> = {
   "invitedShort": "Davet edildin.",
   "native.linkFromApp": "Bu hesap kendi telefonundan giriş yapar.",
   "native.copyCode": "Kodu kopyala",
+  "username.suggest": "Bunlardan birini dene",
+  "oauth.google": "Google ile devam et",
+  "oauth.apple": "Apple ile devam et",
+  "oauth.or": "veya",
 };

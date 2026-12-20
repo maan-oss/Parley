@@ -905,4 +905,11 @@ export const fil: Translation<typeof en> = {
   "native.videoFailed": "Hindi maipadala ang video na iyon. Subukan ang iba.",
   "native.voteFailed": "Hindi maipadala ang iyong boto. Tingnan ang iyong koneksyon.",
   "native.preparingVideos_other": "Inihahanda ang {count} video",
+  "keyNew": "Nag-sign in si {name} sa bagong device.",
+  "keyVerify": "I-verify ang contact",
+  "link.title": "Buksan ang link na ito?",
+  "link.goesTo": "Papunta sa",
+  "link.unusual": "May kakaibang character ang link na ito, kaya baka hindi ito pumunta sa inaasahan. Tingnan muna ang pangalan ng site bago buksan.",
+  "link.stranger": "Galing ito sa taong hindi mo pa tinatanggap ang request. Tingnan muna kung saan ito papunta bago buksan.",
+  "link.open": "Buksan ang link",
 };

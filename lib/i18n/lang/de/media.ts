@@ -365,4 +365,5 @@ export const de: Translation<typeof en> = {
   "editor.trimLong": "Bis zu {max} Sekunden. Schieb den Rahmen, um den Teil zum Teilen zu wählen.",
   "editor.hdTooLong": "HD passt für bis zu {seconds} Sekunden",
   "photo.movingPlus": "Bewegte Profilbilder gibt es mit Parley Plus.",
+  "attach.allPhotos": "Alle Fotos",
 };

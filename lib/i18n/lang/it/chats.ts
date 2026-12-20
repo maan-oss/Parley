@@ -464,4 +464,11 @@ export const it: Translation<typeof en> = {
   "pins.limitBody": "Aggiungi invece questa chat a una cartella. Le cartelle appaiono come filtri in cima alle tue chat.",
   "pins.addToFolder": "Aggiungi a una cartella",
   "pins.morePlus": "Fissane fino a {count} con Parley Plus",
+  "signIn.title": "Nuovo accesso su {device}",
+  "signIn.body": "{time}. Se non eri tu, disconnettilo.",
+  "signIn.review": "Controlla i dispositivi",
+  "newContact.title": "Nuovo contatto",
+  "newContact.find": "Scrivi il suo nome utente su Parley per trovarlo.",
+  "newContact.none": "Nessuno su Parley ha quel nome utente.",
+  "newContact.looking": "Ricerca…",
 };

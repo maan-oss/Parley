@@ -866,6 +866,8 @@ export const SCHEMA = `
     approver_device TEXT
   );
   CREATE INDEX IF NOT EXISTS history_requests_user ON history_requests(user_id, state);
+  -- How far back the new device asked for (ms since 1970; 0 for everything): the device sharing leaves out anything older.
+  ALTER TABLE history_requests ADD COLUMN IF NOT EXISTS since BIGINT NOT NULL DEFAULT 0;
 
   CREATE TABLE IF NOT EXISTS history_batches (
     request_id TEXT NOT NULL REFERENCES history_requests(id) ON DELETE CASCADE,
@@ -975,6 +977,16 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS channels_owner ON channels(owner_id);
   -- Parley's own channel (its updates), set by hand on the server: shown first in Discover, with the app's mark beside its name.
   ALTER TABLE channels ADD COLUMN IF NOT EXISTS official BOOLEAN NOT NULL DEFAULT FALSE;
+  -- Sign in with Google or Apple (lib/server/phone-proof.ts identityFromProof): which Google or Apple account opens which
+  -- Parley account. The provider's own id for the person, never their email.
+  CREATE TABLE IF NOT EXISTS sign_in_links (
+    provider TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (provider, subject)
+  );
+  CREATE INDEX IF NOT EXISTS sign_in_links_user ON sign_in_links(user_id);
   CREATE INDEX IF NOT EXISTS channels_discover ON channels(visibility, created_at);
 
   -- Who follows a channel. The owner has a row too. seen_at: posts made after it are unread for the follower.

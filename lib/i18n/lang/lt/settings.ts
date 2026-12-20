@@ -346,7 +346,7 @@ export const lt: Translation<typeof en> = {
   "username.title": "Naudotojo vardas",
   "username.changed": "Jūsų naudotojo vardas dabar yra {handle}",
   "username.wait": "Neseniai keitėte naudotojo vardą. Galėsite jį pakeisti dar kartą {date}.",
-  "username.invalid": "Naudokite 3–24 mažąsias raides, skaičius, taškus ar pabraukimus.",
+  "username.invalid": "Naudokite nuo 3 iki 24 raidžių ir skaičių.",
   "username.change": "Keisti naudotojo vardą",
   "phone.title": "Telefono numeris",
   "phone.placeholder": "Neprivaloma, pvz., +61 400 000 000",

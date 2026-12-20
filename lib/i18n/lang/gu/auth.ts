@@ -14,7 +14,7 @@ export const gu: Translation<typeof en> = {
   "mode.signUp": "ખાતું બનાવો",
   "field.name": "તમારું નામ",
   "field.username": "યુઝરનેમ",
-  "field.usernameHint": "3–24 અક્ષરો, આંકડા, ડોટ કે અન્ડરસ્કોર",
+  "field.usernameHint": "3 થી 24 અક્ષર અને અંક",
   "field.phone": "ફોન નંબર (વૈકલ્પિક)",
   "field.recoveryCode": "રિકવરી કોડ",
   "field.password": "પાસવર્ડ",
@@ -76,4 +76,8 @@ export const gu: Translation<typeof en> = {
   "invitedShort": "તમને આમંત્રણ છે.",
   "native.linkFromApp": "આ એકાઉન્ટ પોતાના ફોનથી સાઇન ઇન કરે છે.",
   "native.copyCode": "કોડ કૉપિ કરો",
+  "username.suggest": "આમાંથી એક અજમાવો",
+  "oauth.google": "Google સાથે ચાલુ રાખો",
+  "oauth.apple": "Apple સાથે ચાલુ રાખો",
+  "oauth.or": "અથવા",
 };
