@@ -103,7 +103,11 @@ try {
   await C.locator("form button[type=submit]").click();
   await C.waitForURL("**/chats", { timeout: T });
   await waitRegistered(C, "the phone");
-  // The phone asks for the earlier messages by itself, and the first device shares them without a question.
+  // The phone offers to bring the earlier messages, asking how far back (history-share.tsx EarlierOffer); everything here.
+  await C.getByRole("dialog", { name: "Bring your earlier chats here?" }).waitFor({ timeout: T });
+  await C.getByRole("radio", { name: "Everything" }).click();
+  await C.getByRole("button", { name: "Bring them here" }).click();
+  // The first device shares them without a question.
   await C.goto(`${BASE}/chats/${chatId}`);
   await composer(C).waitFor({ timeout: T });
   await check("the phone gets the earlier note by itself", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));

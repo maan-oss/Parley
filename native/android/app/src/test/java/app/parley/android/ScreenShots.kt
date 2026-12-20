@@ -1538,7 +1538,7 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onNodeWithText("New plan").performClick()
         compose.mainClock.advanceTimeBy(800)
-        compose.onNodeWithContentDescription("What’s the plan?").performTextInput("Picnic at the Botanic Gardens")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction() and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasAnyChild(androidx.compose.ui.test.hasText("What’s the plan?"))), useUnmergedTree = true).onFirst().performTextInput("Picnic at the Botanic Gardens")
         compose.mainClock.advanceTimeBy(500)
         shot("85-plan-form")
         compose.onNodeWithText("Create plan").performClick()
@@ -3038,7 +3038,7 @@ class ScreenShots {
         waitFor("noted") { runBlocking { repo.engine.checkDevices(listOf(raviId)) }; repo.engine.keyNotices(raviId).isNotEmpty() }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
-        pumpUntil("the line") { compose.onAllNodesWithText("safety number changed", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        pumpUntil("the line") { compose.onAllNodesWithText("signed in on a new device", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("68-safety-changed")
     }
 

@@ -20,7 +20,7 @@ const ADA = { name: "Ada Settings", handle: `adas${R}`, pw: "settings-pass-1" };
 const BEN = { name: "Ben Settings", handle: `bens${R}`, pw: "settings-pass-2" };
 // Cy signs up with the username Ada gives up.
 const CY = { name: "Cy Settings", handle: ADA.handle, pw: "settings-pass-3" };
-const NEW_HANDLE = `ada.new${R}`;
+const NEW_HANDLE = `adanew${R}`;
 const PIN = "2468";
 const T = 20000;
 

@@ -137,6 +137,12 @@ await check("Ben signs in on a second device, and it registers its keys", (async
   await signIn(C, BEN);
   await waitRegistered(C, BEN);
 })());
+await check("the second device offers to bring the earlier chats, asking how far back", (async () => {
+  const offer = C.getByRole("dialog", { name: "Bring your earlier chats here?" });
+  await offer.waitFor({ timeout: T });
+  for (const r of ["The last month", "The last 6 months", "The last year", "Everything"]) await offer.getByRole("radio", { name: r }).waitFor({ timeout: 5000 });
+  await offer.getByRole("button", { name: "Bring them here" }).click();
+})());
 
 // ===== 2b. The new device asks by itself, and the first shares without a question (history-share.tsx) =====
 await B.waitForTimeout(2500);

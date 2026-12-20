@@ -372,6 +372,8 @@ export async function oauthSignIn(input: { proof: string; botToken?: string; lan
 const SIGN_UP_MIN_MS = 2500;
 
 export async function signUp(input: { name: string; handle: string; password: string; phone: string; phoneProof?: string; oauth?: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string; took?: number; trap?: string }): Promise<Result<{ recoveryCode: string }>> {
+  // Something that isn't a sign-up form at all is turned away before anything is counted or looked up.
+  if (!input || typeof input !== "object" || typeof input.name !== "string" || typeof input.handle !== "string" || typeof (input.password ?? "") !== "string") return failure("auth.handleInvalid");
   // Accounts from one address are limited, so the sign-up form can't be used to try phone numbers one after another.
   const address = clientAddress(await headers());
   if (!(await admitSignUp(address))) return failure("auth.tooManyAttempts", { count: 60 });
