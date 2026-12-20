@@ -186,6 +186,11 @@ class StoreShots {
         update(people.getValue("Jack Wilson"), "text", "Saturday surf, who's in?", "teal", null)
         update(people.getValue("Amara Okafor"), "photo", "", "", "trip1.jpg")
         update(marcus, "photo", "", "", "status.jpg", "Worth the 4am start")
+        // Sofia's own sunrise: her own updates always open on her phone.
+        runBlocking {
+            val st = prep("status.jpg")
+            repo.engine.postStatus("photo", "", "", st.bytes, st.mime, JSONObject().put("w", st.width).put("h", st.height).put("thumb", st.thumb).put("caption", "Worth the 4am start").toString())
+        }
         // The updates opened on Sofia's phone, their pictures fetched, before anything is drawn.
         val until = System.currentTimeMillis() + 45_000
         while (System.currentTimeMillis() < until) {
@@ -194,7 +199,8 @@ class StoreShots {
             if (ok) break
             Thread.sleep(500)
         }
-        for (e in listOf(marcus, people.getValue("Amara Okafor"))) runBlocking { repo.engine.statusesOf(e.me()!!.id) }.filter { it.kind == "photo" && !it.waiting }.forEach { runBlocking { repo.picture(it.src, maxSide = 2560); repo.picture(it.src) } }
+        for (e in listOf(marcus, people.getValue("Amara Okafor"))) runBlocking { repo.engine.statusesOf(e.me()!!.id) }.filter { it.kind == "photo" && !it.waiting }.forEach { runBlocking { kotlinx.coroutines.withTimeoutOrNull(8000) { repo.picture(it.src, maxSide = 2560) } } }
+        runBlocking { repo.engine.statusesOf(me) }.filter { it.kind == "photo" }.forEach { runBlocking { kotlinx.coroutines.withTimeoutOrNull(8000) { repo.picture(it.src, maxSide = 2560) } } }
         // Each of them hands Sofia their profile key now she is a contact (the engine does it when settings are saved), so
         // their faces open on her phone.
         for (e in people.values) runBlocking { e.setSettings(JSONObject().put("photoVisibility", "everyone").put("aboutVisibility", "everyone").put("lastSeen", "everyone").toString()) }
@@ -257,11 +263,17 @@ class StoreShots {
         Thread.sleep(3000)
         settle(2500)
         shot("6-updates")
+        run {
+            val r = ParleyApp.instance.repo
+            val own = runBlocking { r.engine.statusesOf(r.engine.me()!!.id) }
+            own.forEach { st -> println("OWN status kind=${st.kind} waiting=${st.waiting} src='${st.src}' poster='${st.poster}'"); println("OWN media bytes=" + runCatching { runBlocking { r.engine.media(st.src).size } }.let { it.getOrNull() ?: it.exceptionOrNull().toString() }); println("OWN picture=" + runBlocking { kotlinx.coroutines.withTimeoutOrNull(8000) { r.picture(st.src, maxSide = 2560) } }) }
+        }
         compose.mainClock.autoAdvance = false
         runCatching { compose.onAllNodesWithText("Marcus Johnson").onFirst().performClick() }
         // As ScreenShots does: until the caption is on screen, then the picture's time to come in.
-        val seen = System.currentTimeMillis() + 15_000
-        while (System.currentTimeMillis() < seen && compose.onAllNodesWithText("Worth the 4am start", substring = true).fetchSemanticsNodes().isEmpty()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
+        val seen = System.currentTimeMillis() + 40_000
+        while (System.currentTimeMillis() < seen && compose.onAllNodesWithText("Worth the 4am start", substring = true).fetchSemanticsNodes().isEmpty()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(60) }
+        println("CAPTION seen=" + compose.onAllNodesWithText("Worth the 4am start", substring = true).fetchSemanticsNodes().isNotEmpty())
         // The photo is fetched and opened off the main thread: real time for it, with the clock moving so it's drawn.
         repeat(120) { compose.mainClock.advanceTimeBy(50); Thread.sleep(50) }
         compose.mainClock.advanceTimeBy(800)
@@ -295,6 +307,52 @@ class StoreShots {
         open(d.group)
         shot("9b-dark-group")
     }
+
+    /** The update viewer on its own, with just Sofia and Marcus (as ScreenShots' own status test): a full cast keeps the engine too busy. */
+    private fun moment() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
+        val me = repo.engine.me()!!.id
+        val marcus = friend("Marcus Johnson", "marcus")
+        val chat = runBlocking { repo.engine.openDirect(marcus.me()!!.id) }
+        repo.send(chat, "Home safe?", null)
+        val until0 = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < until0 && run { runBlocking { marcus.refresh() }; marcus.chats() }.none { it.kind == "direct" }) Thread.sleep(300)
+        val back = runBlocking { marcus.openDirect(me) }
+        marcus.sendText(back, "Did you see the sunrise pic? Unreal", null)
+        runBlocking { marcus.setSettings(JSONObject().put("photoVisibility", "everyone").put("lastSeen", "everyone").toString()) }
+        val st = prep("status.jpg")
+        runBlocking { marcus.postStatus("photo", "", "", st.bytes, st.mime, JSONObject().put("w", st.width).put("h", st.height).put("thumb", st.thumb).put("caption", "Worth the 4am start").toString()) }
+        val until = System.currentTimeMillis() + 30_000
+        var photo: uniffi.parley_core.StatusView? = null
+        while (System.currentTimeMillis() < until) {
+            runBlocking { repo.refresh() }
+            photo = runBlocking { repo.engine.statusesOf(marcus.me()!!.id) }.firstOrNull { it.kind == "photo" && !it.waiting }
+            if (photo != null) break
+            Thread.sleep(400)
+        }
+        println("MOMENT photo=" + (photo != null))
+        photo?.let { runBlocking { repo.picture(it.src, maxSide = 2560) } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(1500)
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Updates }
+        settle(1500)
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodesWithText("Marcus Johnson").onFirst().performClick()
+        val seen = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < seen && compose.onAllNodesWithText("Worth the 4am start", substring = true).fetchSemanticsNodes().isEmpty()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
+        compose.mainClock.advanceTimeBy(1200)
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        compose.onRoot().captureRoboImage("$out/$size-6b-status.png")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun momentPhone() { size = "phone"; moment() }
+    @Config(qualifiers = "w1280dp-h800dp-xhdpi")
+    @Test fun momentTab10() { size = "tab10"; moment() }
+    @Config(qualifiers = "w960dp-h600dp-xhdpi")
+    @Test fun momentTab7() { size = "tab7"; moment() }
 
     @Test fun phone() { size = "phone"; story() }
 

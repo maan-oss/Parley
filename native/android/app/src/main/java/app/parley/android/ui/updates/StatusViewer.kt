@@ -115,11 +115,15 @@ fun StatusViewer(nav: Navigator, userId: String) {
     var items by remember { mutableStateOf<List<StatusView>?>(null) }
     var shownId by remember(userId) { mutableStateOf<String?>(null) }
     val chats by repo.chats.collectAsStateWithLifecycle()
-    // Read again whenever sync says something changed (a reaction, a vote, a view), keeping the one on screen.
-    LaunchedEffect(userId, chats) {
-        val list = repo.engine.statusesOf(userId)
-        items = list
-        if (shownId == null || list.none { it.id == shownId }) shownId = (list.firstOrNull { !it.viewed && !it.mine } ?: list.firstOrNull())?.id
+    // Read again whenever sync says something changed (a reaction, a vote, a view), keeping the one on screen. Each read is
+    // finished before the next begins: a chat list that changes all the time (people coming online) used to cancel every
+    // read before it ended, and the viewer stayed on its spinner.
+    LaunchedEffect(userId) {
+        repo.chats.collect {
+            val list = runCatching { repo.engine.statusesOf(userId) }.getOrNull() ?: return@collect
+            items = list
+            if (shownId == null || list.none { it.id == shownId }) shownId = (list.firstOrNull { !it.viewed && !it.mine } ?: list.firstOrNull())?.id
+        }
     }
     val list = items
     val index = list?.indexOfFirst { it.id == shownId } ?: -1
