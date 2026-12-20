@@ -471,4 +471,10 @@ export const ko: Translation<typeof en> = {
   "plan.note": "호스트의 메모 (선택)",
   "plan.limits": "링크가 있는 사람은 누구나 이 약속을 보고 답할 수 있어요. 시작되면 손님마다 사진을 30장까지 추가할 수 있어요. 마지막 시간으로부터 한 달 뒤에 페이지가 닫혀요.",
   "plan.createShort": "만들기",
+  "plan.ownPhoto": "내 사진",
+  "plan.titleStyle": "제목 스타일",
+  "plan.links": "링크",
+  "plan.linkUrl": "링크 붙여넣기: 플레이리스트, 티켓, 선물 목록",
+  "plan.linkLabel": "설명 (선택)",
+  "plan.addLink": "링크 추가",
 };

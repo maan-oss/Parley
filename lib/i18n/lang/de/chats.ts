@@ -471,4 +471,10 @@ export const de: Translation<typeof en> = {
   "plan.note": "Notiz vom Gastgeber (optional)",
   "plan.limits": "Alle mit dem Link können diesen Plan sehen und antworten. Sobald er beginnt, können Gäste je bis zu 30 Fotos hinzufügen. Die Seite schließt einen Monat nach dem letzten Termin.",
   "plan.createShort": "Erstellen",
+  "plan.ownPhoto": "Dein Foto",
+  "plan.titleStyle": "Titelstil",
+  "plan.links": "Links",
+  "plan.linkUrl": "Link einfügen: Playlist, Tickets, Wunschliste",
+  "plan.linkLabel": "Was es ist (optional)",
+  "plan.addLink": "Link hinzufügen",
 };

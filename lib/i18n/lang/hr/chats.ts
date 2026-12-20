@@ -492,4 +492,10 @@ export const hr: Translation<typeof en> = {
   "plan.note": "Napomena domaćina (neobavezno)",
   "plan.limits": "Svatko s poveznicom može vidjeti ovaj plan i odgovoriti. Kad počne, svaki gost može dodati do 30 fotografija. Stranica se zatvara mjesec dana nakon posljednjeg termina.",
   "plan.createShort": "Izradi",
+  "plan.ownPhoto": "Vaša fotografija",
+  "plan.titleStyle": "Stil naslova",
+  "plan.links": "Poveznice",
+  "plan.linkUrl": "Zalijepite poveznicu: popis pjesama, ulaznice, popis darova",
+  "plan.linkLabel": "Što je to (neobavezno)",
+  "plan.addLink": "Dodaj poveznicu",
 };

@@ -513,4 +513,10 @@ export const ga: Translation<typeof en> = {
   "plan.note": "Nóta ón óstach (roghnach)",
   "plan.limits": "Is féidir le duine ar bith a bhfuil an nasc aige an plean seo a fheiceáil agus freagra a thabhairt. Nuair a thosaíonn sé, is féidir le gach aoi suas le 30 grianghraf a chur leis. Dúntar an leathanach mí tar éis an ama dheireanaigh.",
   "plan.createShort": "Cruthaigh",
+  "plan.ownPhoto": "Do ghrianghraf",
+  "plan.titleStyle": "Stíl an teidil",
+  "plan.links": "Naisc",
+  "plan.linkUrl": "Greamaigh nasc: seinmliosta, ticéid, liosta bronntanas",
+  "plan.linkLabel": "Cad é (roghnach)",
+  "plan.addLink": "Cuir nasc leis",
 };

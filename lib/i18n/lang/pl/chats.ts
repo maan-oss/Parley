@@ -513,4 +513,10 @@ export const pl: Translation<typeof en> = {
   "plan.note": "Notatka od gospodarza (opcjonalnie)",
   "plan.limits": "Każdy z linkiem może zobaczyć ten plan i odpowiedzieć. Gdy się zacznie, każdy gość może dodać do 30 zdjęć. Strona zamyka się miesiąc po ostatnim terminie.",
   "plan.createShort": "Utwórz",
+  "plan.ownPhoto": "Twoje zdjęcie",
+  "plan.titleStyle": "Styl tytułu",
+  "plan.links": "Linki",
+  "plan.linkUrl": "Wklej link: playlista, bilety, lista prezentów",
+  "plan.linkLabel": "Co to jest (opcjonalnie)",
+  "plan.addLink": "Dodaj link",
 };

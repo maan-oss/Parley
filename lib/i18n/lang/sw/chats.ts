@@ -471,4 +471,10 @@ export const sw: Translation<typeof en> = {
   "plan.note": "Ujumbe kutoka kwa mwenyeji (hiari)",
   "plan.limits": "Yeyote mwenye kiungo anaweza kuona mpango huu na kujibu. Ukishaanza, kila mgeni anaweza kuongeza hadi picha 30. Ukurasa hufungwa mwezi mmoja baada ya muda wake wa mwisho.",
   "plan.createShort": "Unda",
+  "plan.ownPhoto": "Picha yako",
+  "plan.titleStyle": "Mtindo wa kichwa",
+  "plan.links": "Viungo",
+  "plan.linkUrl": "Bandika kiungo: orodha ya nyimbo, tiketi, orodha ya zawadi",
+  "plan.linkLabel": "Ni nini (si lazima)",
+  "plan.addLink": "Ongeza kiungo",
 };

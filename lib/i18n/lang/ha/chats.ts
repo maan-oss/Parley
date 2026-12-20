@@ -471,4 +471,10 @@ export const ha: Translation<typeof en> = {
   "plan.note": "Bayani daga mai masauki (na zaɓi)",
   "plan.limits": "Duk mai hanyar haɗin zai iya ganin wannan shiri ya amsa. Da zarar ya fara, kowane baƙo zai iya ƙara har hotuna 30. Shafinsa yana rufewa wata ɗaya bayan lokacinsa na ƙarshe.",
   "plan.createShort": "Ƙirƙira",
+  "plan.ownPhoto": "Hotonka",
+  "plan.titleStyle": "Salon taken",
+  "plan.links": "Hanyoyin haɗi",
+  "plan.linkUrl": "Liƙa hanyar haɗi: jerin waƙoƙi, tikiti, jerin kyautuka",
+  "plan.linkLabel": "Mene ne (na zaɓi)",
+  "plan.addLink": "Ƙara hanyar haɗi",
 };

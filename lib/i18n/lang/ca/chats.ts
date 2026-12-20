@@ -481,4 +481,10 @@ export const ca: Translation<typeof en> = {
   "plan.note": "Nota de l'amfitrió (opcional)",
   "plan.limits": "Qualsevol amb l'enllaç pot veure aquest pla i respondre. Un cop comenci, cada convidat pot afegir fins a 30 fotos. La pàgina es tanca un mes després de l'última hora.",
   "plan.createShort": "Crea",
+  "plan.ownPhoto": "La teva foto",
+  "plan.titleStyle": "Estil del títol",
+  "plan.links": "Enllaços",
+  "plan.linkUrl": "Enganxa un enllaç: llista, entrades, llista de regals",
+  "plan.linkLabel": "Què és (opcional)",
+  "plan.addLink": "Afegeix l’enllaç",
 };

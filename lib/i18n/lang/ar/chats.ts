@@ -507,4 +507,10 @@ export const ar: Translation<typeof en> = {
   "plan.note": "ملاحظة من المضيف (اختيارية)",
   "plan.limits": "يمكن لأي شخص لديه الرابط رؤية هذه الخطة والرد. بعد بدئها، يمكن لكل ضيف إضافة حتى 30 صورة. تُغلق صفحتها بعد شهر من آخر موعد.",
   "plan.createShort": "إنشاء",
+  "plan.ownPhoto": "صورتك",
+  "plan.titleStyle": "نمط العنوان",
+  "plan.links": "الروابط",
+  "plan.linkUrl": "الصق رابطًا: قائمة تشغيل، تذاكر، قائمة هدايا",
+  "plan.linkLabel": "ما هو (اختياري)",
+  "plan.addLink": "إضافة رابط",
 };

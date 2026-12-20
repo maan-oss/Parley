@@ -472,4 +472,10 @@ export const pt: Translation<typeof en> = {
   "plan.note": "Recado do anfitrião (opcional)",
   "plan.limits": "Qualquer pessoa com o link pode ver este plano e responder. Quando começar, cada convidado pode adicionar até 30 fotos. A página fecha um mês depois do último horário.",
   "plan.createShort": "Criar",
+  "plan.ownPhoto": "Sua foto",
+  "plan.titleStyle": "Estilo do título",
+  "plan.links": "Links",
+  "plan.linkUrl": "Cole um link: playlist, ingressos, lista de presentes",
+  "plan.linkLabel": "O que é (opcional)",
+  "plan.addLink": "Adicionar link",
 };

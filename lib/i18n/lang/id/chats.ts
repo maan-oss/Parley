@@ -471,4 +471,10 @@ export const id: Translation<typeof en> = {
   "plan.note": "Catatan dari tuan rumah (opsional)",
   "plan.limits": "Siapa pun yang punya tautan bisa melihat rencana ini dan menjawab. Setelah dimulai, setiap tamu bisa menambahkan hingga 30 foto. Halamannya ditutup sebulan setelah waktu terakhir.",
   "plan.createShort": "Buat",
+  "plan.ownPhoto": "Fotomu",
+  "plan.titleStyle": "Gaya judul",
+  "plan.links": "Tautan",
+  "plan.linkUrl": "Tempel tautan: playlist, tiket, daftar hadiah",
+  "plan.linkLabel": "Apa ini (opsional)",
+  "plan.addLink": "Tambah tautan",
 };

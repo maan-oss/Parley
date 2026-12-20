@@ -81,6 +81,7 @@ class ScreenShots {
         app.parley.android.ui.components.Overlays.close()
         app.parley.android.ui.chats.BoardOverlay.close()
         app.parley.android.ui.chats.PlanOverlay.close()
+        app.parley.android.ui.chats.PlanComposer.dismiss()
     }
     private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
 
@@ -1234,7 +1235,7 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(600)
         compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
         compose.mainClock.advanceTimeBy(1500)
-        for (name in listOf("Tide", "Ember")) settle("look-$name") { compose.onAllNodesWithText(name).onFirst().performClick() }
+        for (name in listOf("Tide", "Ember")) settle("look-$name") { compose.onAllNodesWithText(name).onFirst().performScrollTo().performClick() }
         // Many switches in a row, for a profile of where a switch spends its time (run with -Pjfr=<file>).
         if (System.getProperty("parley.profileLooks") != null) {
             val t0 = System.nanoTime()
@@ -1542,6 +1543,15 @@ class ScreenShots {
         shot("85b-plan-backgrounds")
         compose.onNodeWithContentDescription("Cover 4", substring = true).performClick()
         compose.mainClock.advanceTimeBy(900)
+        compose.onNodeWithContentDescription("Title style 2").performClick()
+        compose.onNodeWithContentDescription("Paste a link", substring = true).performScrollTo().performTextInput("open.spotify.com/playlist/37i9dQZF1DX")
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithContentDescription("What it is", substring = true).performTextInput("Picnic playlist")
+        compose.onNodeWithContentDescription("Add link").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeDown() }
+        compose.mainClock.advanceTimeBy(600)
+        shot("85c-plan-styled")
         compose.onNodeWithText("Create").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Copy link").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(800)
@@ -1565,7 +1575,22 @@ class ScreenShots {
         val plan = org.json.JSONObject().put("v", 1).put("title", "Sunset drinks at the river").put("place", "Howard Smith Wharves").put("details", "Meet by the stairs. First round's on me.")
             .put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start)).put(org.json.JSONObject().put("start", start + 86_400_000L)))
             .put("fixed", org.json.JSONObject.NULL).put("bring", org.json.JSONArray(listOf("Snacks", "Speaker"))).put("cover", 2).put("party", true).put("asks", org.json.JSONArray(listOf("Any food allergies?"))).put("currency", "AUD")
+            .put("font", 1).put("links", org.json.JSONArray().put(org.json.JSONObject().put("url", "https://open.spotify.com/playlist/37i9dQZF1DX").put("label", "Sunset playlist")))
         val made = org.json.JSONObject(runBlocking { ravi.makePlan(plan.toString(), "Ravi Kumar") })
+        // Its own photo for the background, as Apple Invites lets its maker use one: sealed with the plan's key, sent, named.
+        val photo = android.graphics.Bitmap.createBitmap(1200, 800, android.graphics.Bitmap.Config.ARGB_8888).also { b ->
+            val g = android.graphics.Canvas(b)
+            g.drawPaint(android.graphics.Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, 0f, 800f, intArrayOf(0xFFF6A15B.toInt(), 0xFFB8436B.toInt(), 0xFF2B1840.toInt()), null, android.graphics.Shader.TileMode.CLAMP) })
+            g.drawCircle(820f, 430f, 120f, android.graphics.Paint().apply { color = 0xFFFFE3A3.toInt(); isAntiAlias = true })
+            g.drawRect(0f, 560f, 1200f, 800f, android.graphics.Paint().apply { color = 0xFF1B2433.toInt() })
+        }
+        fun jpeg(b: android.graphics.Bitmap) = java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) }.toByteArray()
+        val sent = org.json.JSONObject(runBlocking { ravi.planPhotoAdd(made.optString("id"), made.optString("key"), jpeg(photo), jpeg(android.graphics.Bitmap.createScaledBitmap(photo, 360, 240, true))) })
+        org.junit.Assert.assertTrue("photo sent: $sent", sent.optString("id").length == 16)
+        plan.put("photo", sent.optString("id"))
+        org.junit.Assert.assertTrue(org.json.JSONObject(runBlocking { ravi.planChange(made.optString("id"), made.optString("key"), plan.toString(), "", "") }).optBoolean("ok"))
+        // It opens again with the key, byte for byte.
+        org.junit.Assert.assertTrue(runBlocking { ravi.planPhoto(made.optString("id"), made.optString("key"), sent.optString("id"), false) }.isNotEmpty())
         ravi.sendText(chat, made.optString("link"), null)
         waitFor("the plan's link") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting && it.body.contains("/plan/") } }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
@@ -1579,7 +1604,7 @@ class ScreenShots {
         shot("89-plan-growing")
         compose.mainClock.autoAdvance = true
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Are you in?").fetchSemanticsNodes().isNotEmpty() }
-        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         shot("90-plan-open")
         compose.onAllNodesWithText("Going").onFirst().performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Going · ", substring = true).fetchSemanticsNodes().isNotEmpty() }
@@ -1929,6 +1954,7 @@ class ScreenShots {
         shot("30-rich")
         // Ana isn't a contact yet: accepted first, so the message box is there.
         if (compose.onAllNodesWithText("Accept").fetchSemanticsNodes().isNotEmpty()) { compose.onNodeWithText("Accept").performClick(); repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) } }
+        compose.waitUntil(15_000) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeByFrame(); compose.onAllNodesWithContentDescription("Emoji and stickers").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithContentDescription("Emoji and stickers").performClick()
         repeat(10) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         compose.onNodeWithText("Stickers").performClick()

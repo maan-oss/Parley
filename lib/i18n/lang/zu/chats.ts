@@ -471,4 +471,10 @@ export const zu: Translation<typeof en> = {
   "plan.note": "Inothi elivela kumphathi (akuphoqelekile)",
   "plan.limits": "Noma ubani onesixhumanisi angabona lolu hlelo aphendule. Uma seluqalile, isihambeli ngasinye singengeza izithombe ezingafika ku-30. Ikhasi livalwa ngemva kwenyanga yesikhathi salo sokugcina.",
   "plan.createShort": "Dala",
+  "plan.ownPhoto": "Isithombe sakho",
+  "plan.titleStyle": "Isitayela sesihloko",
+  "plan.links": "Izixhumanisi",
+  "plan.linkUrl": "Namathisela isixhumanisi: uhlu lwezingoma, amathikithi, uhlu lwezipho",
+  "plan.linkLabel": "Kuyini (akuphoqelekile)",
+  "plan.addLink": "Engeza isixhumanisi",
 };

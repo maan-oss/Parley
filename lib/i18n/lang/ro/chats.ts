@@ -488,4 +488,10 @@ export const ro: Translation<typeof en> = {
   "plan.note": "Notă de la gazdă (opțional)",
   "plan.limits": "Oricine are linkul poate vedea planul și răspunde. După ce începe, fiecare invitat poate adăuga până la 30 de fotografii. Pagina se închide la o lună după ultima oră.",
   "plan.createShort": "Creează",
+  "plan.ownPhoto": "Fotografia ta",
+  "plan.titleStyle": "Stilul titlului",
+  "plan.links": "Linkuri",
+  "plan.linkUrl": "Lipește un link: playlist, bilete, listă de cadouri",
+  "plan.linkLabel": "Ce este (opțional)",
+  "plan.addLink": "Adaugă link",
 };

@@ -471,4 +471,10 @@ export const ms: Translation<typeof en> = {
   "plan.note": "Nota daripada tuan rumah (pilihan)",
   "plan.limits": "Sesiapa yang ada pautan boleh melihat rancangan ini dan menjawab. Setelah bermula, setiap tetamu boleh menambah sehingga 30 foto. Halamannya ditutup sebulan selepas masa terakhir.",
   "plan.createShort": "Cipta",
+  "plan.ownPhoto": "Foto anda",
+  "plan.titleStyle": "Gaya tajuk",
+  "plan.links": "Pautan",
+  "plan.linkUrl": "Tampal pautan: senarai main, tiket, senarai hadiah",
+  "plan.linkLabel": "Apakah ini (pilihan)",
+  "plan.addLink": "Tambah pautan",
 };

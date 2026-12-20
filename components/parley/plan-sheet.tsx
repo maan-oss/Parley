@@ -14,7 +14,7 @@ import { ForwardSheet } from "./pickers";
 import { copyText, useCanShare } from "./call-link-store";
 import { PlanForm } from "./plan-form";
 import { PlanCover, dayWords, hoursWords } from "./plan-parts";
-import { makePlan, sendAnswer } from "./plan-api";
+import { addPhoto, changePlan, makePlan, sendAnswer } from "./plan-api";
 import { PlanOverlay } from "./plan-view";
 
 // New plan, from New chat: the form, then the plan's link to pass on. The link goes wherever people are (any app, any
@@ -55,10 +55,19 @@ export function PlanSheet({ open, onClose }: { open: boolean; onClose: () => voi
             </motion.div>
           ) : (
             <motion.div key="form" exit={{ opacity: 0, transition: { duration: 0.14 } }}>
-              <PlanForm submitLabel={t("chats.plan.create")} onSubmit={async (plan) => {
+              <PlanForm submitLabel={t("chats.plan.create")} onSubmit={async (made0, photo) => {
+                let plan = made0;
                 const key = newPlanKey();
                 const res = await makePlan(key, plan);
                 if (!res.ok) return false;
+                // Its own photo goes once the plan is there (a photo belongs to a plan), and the plan then names it.
+                if (photo) {
+                  const up = await addPhoto(res.value.id, key, photo.thumb, photo.full, true);
+                  if (up.ok) {
+                    const named = { ...plan, photo: up.value.id };
+                    if ((await changePlan(res.value.id, key, named)).ok) plan = named;
+                  }
+                }
                 const link = planLink(window.location.origin, res.value.id, key);
                 setMade({ id: res.value.id, key, link, plan });
                 // Its maker is going, and can make every time they offered.

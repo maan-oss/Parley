@@ -471,4 +471,10 @@ export const sq: Translation<typeof en> = {
   "plan.note": "Shënim nga mikpritësi (opsional)",
   "plan.limits": "Kushdo me lidhjen mund ta shohë këtë plan dhe të përgjigjet. Pasi të nisë, çdo i ftuar mund të shtojë deri në 30 foto. Faqja mbyllet një muaj pas orës së fundit.",
   "plan.createShort": "Krijo",
+  "plan.ownPhoto": "Fotoja jote",
+  "plan.titleStyle": "Stili i titullit",
+  "plan.links": "Lidhjet",
+  "plan.linkUrl": "Ngjit një lidhje: listë luajtjeje, bileta, listë dhuratash",
+  "plan.linkLabel": "Çfarë është (opsionale)",
+  "plan.addLink": "Shto lidhjen",
 };

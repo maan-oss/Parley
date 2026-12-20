@@ -86,6 +86,19 @@ try {
   await item.fill(THING);
   await item.press("Enter");
   await check("a thing to bring is added", sheet.getByText(THING, { exact: true }).waitFor({ timeout: 3000 }));
+  // As Apple Invites: a photo of your own for the background, the name in another style, and a link for everyone.
+  const sharp = (await import("sharp")).default;
+  const photo = await sharp({ create: { width: 1600, height: 1000, channels: 3, background: { r: 214, g: 92, b: 70 } } })
+    .composite([{ input: Buffer.from('<svg width="1600" height="1000"><circle cx="1100" cy="420" r="180" fill="#ffd98a"/><rect y="640" width="1600" height="360" fill="#1d2738"/></svg>') }])
+    .jpeg({ quality: 85 }).toBuffer();
+  await sheet.locator('input[type="file"][accept="image/*"]').first().setInputFiles({ name: "rooftop.jpg", mimeType: "image/jpeg", buffer: photo });
+  await check("the photo becomes the background", sheet.locator('[role=radio][aria-label="Your photo"][aria-checked=true]').waitFor({ timeout: 8000 }));
+  await sheet.getByRole("radio", { name: "Title style 2", exact: true }).click();
+  await sheet.getByLabel("Paste a link: playlist, tickets, registry", { exact: true }).fill("open.spotify.com/playlist/rooftop");
+  await sheet.getByLabel("What it is (optional)", { exact: true }).fill("Dinner playlist");
+  await sheet.getByRole("button", { name: "Add link", exact: true }).click();
+  await check("the link is added", sheet.getByText("Dinner playlist", { exact: true }).waitFor({ timeout: 3000 }));
+  await shot(A, "0b-styled.png");
   await sheet.locator("[data-plan-submit]").click();
   await check("the plan is made and its link shown", A.locator("[data-plan-made]").waitFor({ timeout: T }));
   const link = (await A.locator("[data-plan-link]").innerText()).trim();
@@ -112,6 +125,10 @@ try {
   await check("the plan opens for someone with no account", G.locator("h1", { hasText: TITLE }).waitFor({ timeout: T }));
   log(await G.getByText("Finding a time", { exact: true }).first().isVisible(), "with two times it's still finding one");
   log((await G.locator("[data-plan-footer]").count()) === 1, "a line about Parley sits under it");
+  await check("its own photo is its background, opened with the key", G.waitForFunction(() => [...document.querySelectorAll("[data-plan-view] div")].some((d) => d.style.backgroundImage.includes("blob:")), null, { timeout: T }));
+  log(/serif/i.test(await G.locator("h1", { hasText: TITLE }).evaluate((h) => getComputedStyle(h).fontFamily)), "the name is set in the style its maker chose");
+  log((await G.locator("[data-plan-url]").getAttribute("href")) === "https://open.spotify.com/playlist/rooftop", "its link is there for everyone");
+  await shot(G, "2a-guest-photo.png");
   await G.locator("[data-plan-choice=yes]").click();
   await check("answering with no name asks for one first", G.getByText("Add your name first, so people know who’s answering.").waitFor({ timeout: 3000 }));
   log((await G.evaluate(() => document.activeElement?.hasAttribute("data-plan-name"))) !== true, "and doesn't put the keyboard up for it");

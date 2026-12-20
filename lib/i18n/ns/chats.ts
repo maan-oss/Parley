@@ -484,4 +484,10 @@ export const en = {
   "plan.note": "Note from the host (optional)",
   "plan.limits": "Anyone with the link can see this plan and answer. Once it starts, guests can add up to 30 photos each. Its page closes a month after its last time.",
   "plan.createShort": "Create",
+  "plan.ownPhoto": "Your photo",
+  "plan.titleStyle": "Title style",
+  "plan.links": "Links",
+  "plan.linkUrl": "Paste a link: playlist, tickets, registry",
+  "plan.linkLabel": "What it is (optional)",
+  "plan.addLink": "Add link",
 } satisfies Messages;

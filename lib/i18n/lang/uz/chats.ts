@@ -471,4 +471,10 @@ export const uz: Translation<typeof en> = {
   "plan.note": "Mezbondan eslatma (ixtiyoriy)",
   "plan.limits": "Havolasi bor har kim bu rejani ko‘rib, javob bera oladi. Boshlangach, har bir mehmon 30 tagacha surat qo‘sha oladi. Sahifa oxirgi vaqtdan bir oy o‘tib yopiladi.",
   "plan.createShort": "Yaratish",
+  "plan.ownPhoto": "Sizning suratingiz",
+  "plan.titleStyle": "Sarlavha uslubi",
+  "plan.links": "Havolalar",
+  "plan.linkUrl": "Havola qo‘ying: pleylist, chiptalar, sovg‘alar ro‘yxati",
+  "plan.linkLabel": "Bu nima (ixtiyoriy)",
+  "plan.addLink": "Havola qo‘shish",
 };

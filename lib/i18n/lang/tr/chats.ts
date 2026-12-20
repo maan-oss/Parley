@@ -471,4 +471,10 @@ export const tr: Translation<typeof en> = {
   "plan.note": "Ev sahibinden not (isteğe bağlı)",
   "plan.limits": "Bağlantıya sahip herkes bu planı görüp yanıt verebilir. Başladıktan sonra her misafir 30’a kadar fotoğraf ekleyebilir. Sayfası son zamandan bir ay sonra kapanır.",
   "plan.createShort": "Oluştur",
+  "plan.ownPhoto": "Kendi fotoğrafın",
+  "plan.titleStyle": "Başlık stili",
+  "plan.links": "Bağlantılar",
+  "plan.linkUrl": "Bağlantı yapıştır: çalma listesi, bilet, hediye listesi",
+  "plan.linkLabel": "Ne olduğu (isteğe bağlı)",
+  "plan.addLink": "Bağlantı ekle",
 };

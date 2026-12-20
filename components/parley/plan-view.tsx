@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
-import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
+import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, ExternalLink, Link2, MapPin, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_NEWS_MAX, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
@@ -13,8 +13,9 @@ import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent
 import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useReduceMotion } from "./ui";
 import { copyText } from "./call-link-store";
-import { PlanCover, coverStyle, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
-import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
+import { PlanCover, coverStyle, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto } from "./plan-parts";
+import { addPhoto, callOffPlan, changePlan, removePhoto, sendAnswer } from "./plan-api";
+import type { PlanPhotoPick } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanCosts } from "./plan-costs";
 import { PlanUpdates, PlanWatch } from "./plan-news";
@@ -69,6 +70,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [copied, setCopied] = useState(false);
+  const [burst, setBurst] = useState(0);
   // When the page was opened: whether the plan's day has come (its photos show from then).
   const [openedAt] = useState(() => Date.now());
   useEffect(() => setGuestName(keptGuestName()), []);
@@ -76,6 +78,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   // their part of the plan has been read) is simply there: starting it hidden left it hidden when its animation never ran.
   const [entering, setEntering] = useState(true);
   const ready = live.status === "ready";
+  const ownPhoto = usePlanPhoto(id, planKey, ready ? live.plan.photo : undefined);
   useEffect(() => {
     if (!ready) return;
     const id = window.setTimeout(() => setEntering(false), 900);
@@ -142,13 +145,21 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const toggle = (list: number[], i: number) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i].sort((a, b) => a - b));
 
   // Its maker's change. A new time (one picked, or moved) is told to everyone who asked to hear, in the maker's words.
-  const save = async (next: PlanBody) => {
+  const save = async (picked: PlanBody, photo: PlanPhotoPick | null = null) => {
+    let next = picked;
+    if (photo) {
+      const up = await addPhoto(id, key, photo.thumb, photo.full, true);
+      if (!up.ok) return false;
+      next = { ...next, photo: up.value.id };
+    }
     const was = planTime(plan);
     const now = planTime(next);
     const moved = !!now && (!was || was.start !== now.start || was.end !== now.end);
     const note = moved ? { title: next.title, body: t("chats.plan.noteTime", { when: `${dayWords(now.start, locale)} · ${hoursWords(now, format)}` }) } : undefined;
     const res = await changePlan(id, key, next, note);
     if (!res.ok) return false;
+    // A background photo given up (for another, or for a cover) goes from the plan's photos too.
+    if (plan.photo && plan.photo !== next.photo) void removePhoto(id, plan.photo, true);
     setEditing(false);
     live.refresh();
     return true;
@@ -204,6 +215,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const headsMax = 1 + Math.min(PLAN_PLUS_MAX, left === null ? PLAN_PLUS_MAX : Math.max(0, left + (imGoing ? myHeads : 0) - 1));
   const asks = plan.asks ?? [];
   const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
+  // Its own photo for the background, when its maker gave it one; it isn't one of the day's photos.
+  const album = wire.photos.filter((p) => p.id !== plan.photo);
   const card = "flex flex-col rounded-[24px] border border-white/14 bg-white/[0.11] px-4 py-3.5 backdrop-blur-xl";
   const heading = "text-[15.5px] font-semibold";
 
@@ -213,20 +226,21 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     // the chosen answer a white pill (INVITE_LOOK).
     <div className="relative isolate flex min-h-dvh flex-col text-foreground" style={INVITE_LOOK} data-plan-view={id}>
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-[#0e0e10]">
-        <div className="absolute inset-[-12%] scale-110 blur-[60px] saturate-150" style={coverStyle(plan.cover)} />
+        <div className="absolute inset-[-12%] scale-110 blur-[60px] saturate-150" style={coverStyle(plan.cover, ownPhoto)} />
         <div className="absolute inset-0 bg-black/45" />
       </div>
+      {burst > 0 && <Confetti key={burst} />}
       <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
-        <PlanCover cover={plan.cover} className="flex min-h-[430px] flex-col items-center justify-end px-6 pt-[calc(env(safe-area-inset-top)+68px)] pb-6 text-center [mask-image:linear-gradient(180deg,black_55%,transparent)] md:min-h-[380px] md:rounded-[28px] md:[mask-image:none]">
+        <PlanCover cover={plan.cover} photo={ownPhoto} className="flex min-h-[430px] flex-col items-center justify-end px-6 pt-[calc(env(safe-area-inset-top)+68px)] pb-6 text-center [mask-image:linear-gradient(180deg,black_55%,transparent)] md:min-h-[380px] md:rounded-[28px] md:[mask-image:none]">
           <span />
         </PlanCover>
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-6 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
           <motion.div {...enter(0)} className="flex flex-col items-center gap-1.5">
-            <span className="flex items-center gap-2 rounded-full bg-white/16 py-1 ps-1 pe-3 text-[13px] font-semibold backdrop-blur-md">
+            <span className="flex items-center gap-2 rounded-full bg-black/25 py-1 ps-1 pe-3 text-[13px] font-semibold backdrop-blur-md">
               <Avatar name={wire.creator.name} hue={wire.creator.hue} size={22} />
               <span className="truncate">{t("chats.plan.by", { name: first(wire.creator.name) })}</span>
             </span>
-            <h1 className={cn("mt-1.5 text-[36px] leading-[1.05] font-bold tracking-[-0.025em] text-balance break-words", off && "line-through decoration-2 opacity-80")} dir="auto">
+            <h1 className={cn("mt-1.5 text-[36px] leading-[1.05] text-balance break-words", planFontClass(plan.font), off && "line-through decoration-2 opacity-80")} dir="auto">
               {plan.title}
             </h1>
             <span className="text-[16px] font-semibold" suppressHydrationWarning>
@@ -236,7 +250,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           </motion.div>
         </div>
         <TopBar onBack={onBack}>
-          <button type="button" onClick={() => void share()} aria-label={t("chats.plan.shareLink")} className="flex h-10 items-center gap-1.5 rounded-full bg-white/18 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]" data-plan-share>
+          <button type="button" onClick={() => void share()} aria-label={t("chats.plan.shareLink")} className="flex h-10 items-center gap-1.5 rounded-full bg-black/25 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-black/35 active:scale-[0.95]" data-plan-share>
             {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Share2 size={16} strokeWidth={2} aria-hidden />}
             <span aria-live="polite">{copied ? t("common.copied") : t("common.share")}</span>
           </button>
@@ -277,6 +291,40 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
               </Row>
             )}
             {plan.details && <p className="text-[15px] leading-relaxed whitespace-pre-wrap" dir="auto">{plan.details}</p>}
+          </motion.section>
+        )}
+
+        {/* Its links, each a tile that opens it: a playlist, tickets, a registry. */}
+        {!!plan.links?.length && (
+          <motion.section {...enter(1)} className={cn(card, "gap-0 py-1.5")} aria-label={t("chats.plan.links")}>
+            {plan.links.map((l, i) => {
+              const host = (() => {
+                try {
+                  return new URL(l.url).hostname.replace(/^www\./, "");
+                } catch {
+                  return l.url;
+                }
+              })();
+              return (
+                <a
+                  key={`${i}:${l.url}`}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className={cn("flex min-h-[54px] items-center gap-3 py-2", i > 0 && "border-t border-white/10")}
+                  data-plan-url={i}
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-white/14">
+                    <Link2 size={17} strokeWidth={1.9} aria-hidden />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-[15.5px] font-medium" dir="auto">{l.label ?? host}</span>
+                    {l.label && <span className="truncate text-[13px] text-muted-foreground">{host}</span>}
+                  </span>
+                  <ExternalLink size={16} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
+                </a>
+              );
+            })}
           </motion.section>
         )}
 
@@ -334,7 +382,11 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                     data-pill-on={on ? "" : undefined}
                     data-plan-choice={c.value}
                     disabled={c.value === "yes" && full && !imGoing}
-                    onClick={() => void answer(c.value === "yes" && !imGoing && mine?.plus ? { choice: c.value, plus: Math.min(mine.plus, headsMax - 1) } : { choice: c.value })}
+                    onClick={() => {
+                      // Going, as Apple Invites cheers a yes: a moment of confetti from the button (none with reduced motion).
+                      if (c.value === "yes" && !imGoing && name && !reduce) setBurst((n) => n + 1);
+                      void answer(c.value === "yes" && !imGoing && mine?.plus ? { choice: c.value, plus: Math.min(mine.plus, headsMax - 1) } : { choice: c.value });
+                    }}
                     className={cn(choiceChip(on), "h-12 px-2 text-[15px] font-semibold disabled:opacity-45")}
                   >
                     {c.value === "yes" && full && !imGoing ? t("chats.plan.full") : c.label}
@@ -505,12 +557,12 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         </motion.section>
 
         {/* Photos from the day, once the day has come (or once there are some). */}
-        {(wire.photos.length > 0 || (!!at && openedAt >= at.start - 60 * 60_000)) && (
+        {(album.length > 0 || (!!at && openedAt >= at.start - 60 * 60_000)) && (
           <motion.div {...enter(6)} className="empty:hidden">
             <PlanPhotos
               id={id}
               planKey={key}
-              photos={wire.photos}
+              photos={album}
               people={people}
               me={me}
               makerId={wire.creator.id}
@@ -561,7 +613,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       </main>
       {footer}
       <Sheet open={editing} onClose={() => setEditing(false)} title={t("chats.plan.edit")}>
-        <PlanForm initial={plan} submitLabel={t("common.save")} onSubmit={save} />
+        <PlanForm initial={plan} planRef={{ id, key }} submitLabel={t("common.save")} onSubmit={save} />
       </Sheet>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
@@ -635,7 +687,7 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
   return (
     <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
       {onBack ? (
-        <button type="button" onClick={onBack} aria-label={t("common.back")} className="grid size-10 place-items-center rounded-full bg-white/18 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.94] rtl:-scale-x-100">
+        <button type="button" onClick={onBack} aria-label={t("common.back")} className="grid size-10 place-items-center rounded-full bg-black/25 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-black/35 active:scale-[0.94] rtl:-scale-x-100">
           <ArrowLeft size={20} strokeWidth={2} aria-hidden />
         </button>
       ) : (
@@ -705,3 +757,35 @@ export function PlanOverlay({ id, planKey, onClose, from }: { id: string; planKe
 }
 
 
+
+// A short burst of confetti falling from the top of the screen, once: thin paper pieces in the cover's light, turning as they
+// fall. Drawn with the page's own motion, and gone after two seconds.
+const CONFETTI = ["#ffffff", "#ffd66b", "#ff8fa3", "#8fd3ff", "#b8f28c", "#c9a7ff"];
+function Confetti() {
+  const [pieces] = useState(() =>
+    Array.from({ length: 64 }, (_, i) => ({
+      x: Math.random() * 100,
+      drift: (Math.random() - 0.5) * 140,
+      delay: Math.random() * 0.25,
+      fall: 1.3 + Math.random() * 0.9,
+      spin: (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 540),
+      w: 6 + Math.random() * 5,
+      h: 9 + Math.random() * 7,
+      colour: CONFETTI[i % CONFETTI.length],
+    })),
+  );
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+      {pieces.map((p, i) => (
+        <motion.span
+          key={i}
+          className="absolute top-0 block rounded-[2px]"
+          style={{ left: `${p.x}%`, width: p.w, height: p.h, background: p.colour }}
+          initial={{ y: -24, x: 0, rotate: 0, rotateX: 0, opacity: 1 }}
+          animate={{ y: "105vh", x: p.drift, rotate: p.spin, rotateX: p.spin * 1.5, opacity: [1, 1, 0] }}
+          transition={{ duration: p.fall, delay: p.delay, ease: [0.2, 0.6, 0.4, 1], opacity: { times: [0, 0.8, 1], duration: p.fall, delay: p.delay } }}
+        />
+      ))}
+    </div>
+  );
+}

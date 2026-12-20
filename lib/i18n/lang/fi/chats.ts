@@ -471,4 +471,10 @@ export const fi: Translation<typeof en> = {
   "plan.note": "Isännän viesti (valinnainen)",
   "plan.limits": "Kuka tahansa linkin saanut voi nähdä suunnitelman ja vastata. Kun se alkaa, jokainen vieras voi lisätä enintään 30 kuvaa. Sivu suljetaan kuukauden kuluttua viimeisestä ajasta.",
   "plan.createShort": "Luo",
+  "plan.ownPhoto": "Oma kuvasi",
+  "plan.titleStyle": "Otsikon tyyli",
+  "plan.links": "Linkit",
+  "plan.linkUrl": "Liitä linkki: soittolista, liput, lahjalista",
+  "plan.linkLabel": "Mikä se on (valinnainen)",
+  "plan.addLink": "Lisää linkki",
 };

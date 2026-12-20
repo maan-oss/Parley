@@ -59,6 +59,9 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
@@ -240,6 +243,8 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     var mineNow by remember { mutableStateOf<JSONObject?>(null) }
     var failed by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
+    // Confetti when this person says they're going, as Apple Invites cheers a yes.
+    var burst by remember { mutableIntStateOf(0) }
     LaunchedEffect(id, tick) {
         while (true) {
             val got = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planPage(id, key) }.getOrDefault("") }
@@ -328,30 +333,33 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     val card = Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp), shadow = false)
     val heading = P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 20.sp)
 
-    Box(Modifier.fillMaxSize().planBackdrop(plan.optInt("cover"))) {
+    val ownPhoto = PlanPhotos.remember(id, key, plan.optString("photo").takeIf { it.isNotEmpty() })
+    Box(Modifier.fillMaxSize().planBackdrop(plan.optInt("cover"), ownPhoto)) {
+        if (burst > 0) androidx.compose.runtime.key(burst) { Confetti(Modifier.zIndex(2f)) }
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
             // The cover, as Apple Invites opens an invitation: the picture full and tall, melting at its foot into the same
             // picture blurred behind the whole page; on it, who's hosting, the name large in the middle, when and where.
             Box {
-            Box(Modifier.matchParentSize().fadeFoot().planCover(plan.optInt("cover")).graphicsLayer { if (off) alpha = 0.85f })
+            Box(Modifier.matchParentSize().fadeFoot().planCover(plan.optInt("cover"), ownPhoto).graphicsLayer { if (off) alpha = 0.85f })
             Column(
                 Modifier.fillMaxWidth().heightIn(min = 430.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 22.dp),
                 verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(Modifier.enter(0), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), androidx.compose.ui.geometry.Offset(0f, 1f), 18f)
-                    Row(Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.26f)).padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Avatar(makerName, makerHue, "", 22.dp)
                         Txt(t("chats.plan.by", "name" to first(makerName)), P.type.subhead.copy(fontSize = 13.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
                     }
-                    Txt(plan.optString("title"), P.type.largeTitle.copy(fontSize = 36.sp, lineHeight = 38.sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null), color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+                    val titleStyle = planTitleStyle(plan.optInt("font"), P.type.largeTitle.copy(fontSize = 36.sp, lineHeight = 38.sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null))
+                    Txt(plan.optString("title"), titleStyle, color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = titleStyle.fontWeight, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
                     Txt(if (at != null) dayWords(at.optLong("start")) + " · " + hoursWords(at) else t("chats.plan.finding"), P.type.body.copy(fontSize = 16.sp, shadow = shade), color = Color.White, weight = FontWeight.SemiBold, align = TextAlign.Center)
                     plan.optString("place").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.body.copy(fontSize = 15.sp, shadow = shade), color = Color.White.copy(alpha = 0.82f), align = TextAlign.Center, maxLines = 2) }
                 }
             }
             TopBar(top, onBack) {
                 Row(
-                    Modifier.height(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)).press(scaleTo = 0.95f) {
+                    Modifier.height(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.26f)).press(scaleTo = 0.95f) {
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_SUBJECT, plan.optString("title")).putExtra(android.content.Intent.EXTRA_TEXT, link)
                         runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure {
                             context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("plan", link))
@@ -398,6 +406,27 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                     if (details.isNotBlank()) Txt(details, P.type.body.copy(fontSize = 15.sp, lineHeight = 23.sp))
                 }
 
+                // Its links, each a row that opens it: a playlist, tickets, a registry.
+                val links = plan.optJSONArray("links")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) }.filter { it.optString("url").startsWith("https://") } }.orEmpty()
+                if (links.isNotEmpty()) Column(card.enter(1).padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    links.forEachIndexed { i, l ->
+                        val url = l.optString("url")
+                        val label = l.optString("label")
+                        if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 54.dp).press(scaleTo = 0.98f) { app.parley.android.ui.thread.openLink(context, url) },
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, c.foreground, size = 17.dp, stroke = 1.9f) }
+                            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                                Txt(label.ifBlank { planLinkHost(url) }, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1)
+                                if (label.isNotBlank()) Txt(planLinkHost(url), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                            }
+                            Icon(Lucide.externalLink, c.mutedForeground, size = 16.dp, stroke = 1.9f)
+                        }
+                    }
+                }
+
                 // Are you in?
                 if (!off) Column(card.enter(2).padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -415,6 +444,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                                 Modifier.weight(1f).height(48.dp).alpha(if (shut) 0.45f else 1f)
                                     .then(if (on) Modifier.metal(c, shape) else Modifier.clip(shape).background(c.foreground.copy(alpha = 0.06f)))
                                     .press(enabled = !shut, scaleTo = 0.96f, haptic = true) {
+                                        if (value == "yes" && !imGoing && android.animation.ValueAnimator.areAnimatorsEnabled()) burst++
                                         val change = JSONObject().put("choice", value)
                                         if (value == "yes" && !imGoing && (mine?.plus ?: 0) > 0) change.put("plus", minOf(mine!!.plus, headsMax - 1))
                                         answer(change)
@@ -568,17 +598,24 @@ internal fun invitePalette(base: app.parley.android.ui.theme.Palette): app.parle
 )
 
 /** The page's ground: the plan's own cover, blurred out of all detail and dimmed, filling the screen behind everything. */
-internal fun Modifier.planBackdrop(cover: Int): Modifier = this.drawBehind {
+internal fun Modifier.planBackdrop(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap? = null): Modifier = this.drawBehind {
     drawRect(INVITE_GROUND)
-    PlanCoverArt.of(if (cover in 0..7) cover else 0)?.let { img ->
+    (photo ?: PlanCoverArt.of(if (cover in 0..7) cover else 0))?.let { img ->
         // Drawn from a copy a few pixels across, stretched smooth: a blur that costs nothing and looks the same on every phone.
-        val tiny = PlanBlur.of(cover, img)
+        val tiny = if (photo != null) PlanBlur.ofPhoto(photo) else PlanBlur.of(cover, img)
         drawImage(tiny, srcOffset = androidx.compose.ui.unit.IntOffset.Zero, srcSize = androidx.compose.ui.unit.IntSize(tiny.width, tiny.height), dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), filterQuality = androidx.compose.ui.graphics.FilterQuality.High)
     }
     drawRect(Color.Black.copy(alpha = 0.42f))
 }
 
 private object PlanBlur {
+    private val photos = java.util.WeakHashMap<androidx.compose.ui.graphics.ImageBitmap, androidx.compose.ui.graphics.ImageBitmap>()
+    fun ofPhoto(img: androidx.compose.ui.graphics.ImageBitmap): androidx.compose.ui.graphics.ImageBitmap = synchronized(photos) {
+        photos.getOrPut(img) {
+            val small = android.graphics.Bitmap.createScaledBitmap(img.asAndroidBitmap(), 12, 8, true)
+            android.graphics.Bitmap.createScaledBitmap(small, 96, 64, true).asImageBitmap()
+        }
+    }
     private val kept = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap>()
     fun of(cover: Int, img: androidx.compose.ui.graphics.ImageBitmap): androidx.compose.ui.graphics.ImageBitmap = synchronized(kept) {
         kept.getOrPut(cover) {
@@ -601,7 +638,7 @@ internal fun Modifier.fadeFoot(): Modifier = this
 private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)).press(scaleTo = 0.94f, onClick = onBack),
+            Modifier.size(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.26f)).press(scaleTo = 0.94f, onClick = onBack),
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.arrowLeft, Color.White, size = 20.dp, stroke = 2f) }
         Spacer(Modifier.weight(1f))
@@ -666,5 +703,36 @@ private fun ReplyField(value: String, onSave: (String) -> Unit) {
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { save() }),
             modifier = Modifier.fillMaxWidth().onFocusChanged { f -> if (focused && !f.isFocused) save(); focused = f.isFocused },
         )
+    }
+}
+
+/** A short burst of confetti falling from the top, once (plan-view.tsx Confetti): thin paper pieces turning as they fall. */
+private val CONFETTI = listOf(0xFFFFFFFF, 0xFFFFD66B, 0xFFFF8FA3, 0xFF8FD3FF, 0xFFB8F28C, 0xFFC9A7FF)
+
+@Composable
+private fun Confetti(modifier: Modifier) {
+    class Piece(val x: Float, val drift: Float, val delay: Float, val fall: Float, val spin: Float, val w: Float, val h: Float, val colour: Color)
+    val pieces = remember {
+        val r = java.util.Random()
+        List(64) { i -> Piece(r.nextFloat(), (r.nextFloat() - 0.5f) * 140f, r.nextFloat() * 0.25f, 1.3f + r.nextFloat() * 0.9f, (if (r.nextBoolean()) -1 else 1) * (360f + r.nextFloat() * 540f), 6f + r.nextFloat() * 5f, 9f + r.nextFloat() * 7f, Color(CONFETTI[i % CONFETTI.size])) }
+    }
+    val time = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { time.animateTo(2.5f, androidx.compose.animation.core.tween(2500, easing = androidx.compose.animation.core.LinearEasing)) }
+    androidx.compose.foundation.Canvas(modifier.fillMaxSize()) {
+        val now = time.value
+        val ease = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0.6f, 0.4f, 1f)
+        pieces.forEach { p ->
+            val k = ((now - p.delay) / p.fall).coerceIn(0f, 1f)
+            if (k <= 0f || k >= 1f) return@forEach
+            val e = ease.transform(k)
+            val y = -24.dp.toPx() + e * (size.height * 1.05f + 24.dp.toPx())
+            val x = p.x * size.width + e * p.drift.dp.toPx()
+            val a = if (k < 0.8f) 1f else (1f - k) / 0.2f
+            // Turning over as it falls: its width narrows and widens, as a flat piece of paper does.
+            val flip = kotlin.math.abs(kotlin.math.cos(Math.toRadians((p.spin * 1.5f * e).toDouble()))).toFloat().coerceAtLeast(0.15f)
+            rotate(p.spin * e, pivot = Offset(x, y)) {
+                drawRoundRect(p.colour.copy(alpha = a), topLeft = Offset(x - p.w.dp.toPx() * flip / 2, y - p.h.dp.toPx() / 2), size = androidx.compose.ui.geometry.Size(p.w.dp.toPx() * flip, p.h.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
+            }
+        }
     }
 }

@@ -30,6 +30,24 @@ pub fn seal_with(key: &str, value: &Value) -> Option<String> {
     Some(format!("{}.{}", b64::url(&nonce), b64::url(&sealed)))
 }
 
+/// Bytes sealed with a plan's key as lib/plans.ts sealBytes does: the 12-byte nonce, then the ciphertext.
+pub fn seal_bytes_with(key: &str, bytes: &[u8]) -> Option<Vec<u8>> {
+    let cipher = cipher_of(key)?;
+    let nonce = random_bytes(12);
+    let sealed = cipher.encrypt(Nonce::from_slice(&nonce), bytes).ok()?;
+    let mut out = nonce;
+    out.extend_from_slice(&sealed);
+    Some(out)
+}
+
+/// lib/plans.ts openBytes.
+pub fn open_bytes_with(key: &str, sealed: &[u8]) -> Option<Vec<u8>> {
+    if sealed.len() < 29 {
+        return None;
+    }
+    cipher_of(key)?.decrypt(Nonce::from_slice(&sealed[..12]), &sealed[12..]).ok()
+}
+
 pub fn open_with(key: &str, text: &str) -> Option<Value> {
     let mut parts = text.split('.');
     let (nonce, sealed) = (parts.next()?, parts.next()?);

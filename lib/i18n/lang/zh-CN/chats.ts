@@ -471,4 +471,10 @@ export const zhCN: Translation<typeof en> = {
   "plan.note": "主人留言（可选）",
   "plan.limits": "有链接的任何人都能查看此计划并回复。开始后，每位来宾最多可添加 30 张照片。页面会在最后时间一个月后关闭。",
   "plan.createShort": "创建",
+  "plan.ownPhoto": "你的照片",
+  "plan.titleStyle": "标题样式",
+  "plan.links": "链接",
+  "plan.linkUrl": "粘贴链接：歌单、门票、礼物清单",
+  "plan.linkLabel": "说明（可选）",
+  "plan.addLink": "添加链接",
 };

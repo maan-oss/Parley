@@ -471,4 +471,10 @@ export const da: Translation<typeof en> = {
   "plan.note": "Note fra værten (valgfri)",
   "plan.limits": "Alle med linket kan se planen og svare. Når den går i gang, kan hver gæst tilføje op til 30 billeder. Siden lukker en måned efter sidste tidspunkt.",
   "plan.createShort": "Opret",
+  "plan.ownPhoto": "Dit foto",
+  "plan.titleStyle": "Titelstil",
+  "plan.links": "Links",
+  "plan.linkUrl": "Indsæt et link: playliste, billetter, ønskeliste",
+  "plan.linkLabel": "Hvad det er (valgfrit)",
+  "plan.addLink": "Tilføj link",
 };

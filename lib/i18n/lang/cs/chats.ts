@@ -504,4 +504,10 @@ export const cs: Translation<typeof en> = {
   "plan.note": "Poznámka od hostitele (nepovinné)",
   "plan.limits": "Kdokoli s odkazem může plán vidět a odpovědět. Jakmile začne, každý host může přidat až 30 fotek. Stránka se zavře měsíc po posledním termínu.",
   "plan.createShort": "Vytvořit",
+  "plan.ownPhoto": "Vaše fotka",
+  "plan.titleStyle": "Styl názvu",
+  "plan.links": "Odkazy",
+  "plan.linkUrl": "Vložte odkaz: playlist, vstupenky, seznam dárků",
+  "plan.linkLabel": "Co to je (nepovinné)",
+  "plan.addLink": "Přidat odkaz",
 };

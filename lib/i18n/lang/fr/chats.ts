@@ -472,4 +472,10 @@ export const fr: Translation<typeof en> = {
   "plan.note": "Mot de l’hôte (facultatif)",
   "plan.limits": "Toute personne ayant le lien peut voir ce plan et répondre. Une fois commencé, chaque invité peut ajouter jusqu’à 30 photos. Sa page ferme un mois après sa dernière date.",
   "plan.createShort": "Créer",
+  "plan.ownPhoto": "Votre photo",
+  "plan.titleStyle": "Style du titre",
+  "plan.links": "Liens",
+  "plan.linkUrl": "Collez un lien : playlist, billets, liste de cadeaux",
+  "plan.linkLabel": "Ce que c’est (facultatif)",
+  "plan.addLink": "Ajouter le lien",
 };

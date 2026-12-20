@@ -471,4 +471,10 @@ export const rw: Translation<typeof en> = {
   "plan.note": "Icyitonderwa cy'uwakiriye (si ngombwa)",
   "plan.limits": "Umuntu wese ufite link ashobora kubona iyi gahunda no gusubiza. Imaze gutangira, buri mushyitsi ashobora kongeramo amafoto agera kuri 30. Urupapuro rufungwa ukwezi nyuma y'igihe cyayo cya nyuma.",
   "plan.createShort": "Kora",
+  "plan.ownPhoto": "Ifoto yawe",
+  "plan.titleStyle": "Imiterere y’umutwe",
+  "plan.links": "Imiyoboro",
+  "plan.linkUrl": "Shyiramo umuyoboro: urutonde rw’indirimbo, amatike, urutonde rw’impano",
+  "plan.linkLabel": "Icyo ari cyo (si ngombwa)",
+  "plan.addLink": "Ongeraho umuyoboro",
 };

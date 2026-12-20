@@ -471,4 +471,10 @@ export const af: Translation<typeof en> = {
   "plan.note": "Nota van die gasheer (opsioneel)",
   "plan.limits": "Enigiemand met die skakel kan hierdie plan sien en antwoord. Sodra dit begin, kan gaste elk tot 30 foto’s byvoeg. Die bladsy sluit ’n maand ná die laaste tyd.",
   "plan.createShort": "Skep",
+  "plan.ownPhoto": "Jou foto",
+  "plan.titleStyle": "Titelstyl",
+  "plan.links": "Skakels",
+  "plan.linkUrl": "Plak ’n skakel: snitlys, kaartjies, geskenklys",
+  "plan.linkLabel": "Wat dit is (opsioneel)",
+  "plan.addLink": "Voeg skakel by",
 };

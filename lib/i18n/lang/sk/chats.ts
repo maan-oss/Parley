@@ -504,4 +504,10 @@ export const sk: Translation<typeof en> = {
   "plan.note": "Poznámka od hostiteľa (nepovinné)",
   "plan.limits": "Ktokoľvek s odkazom môže vidieť tento plán a odpovedať. Keď začne, každý hosť môže pridať až 30 fotiek. Stránka sa zavrie mesiac po poslednom termíne.",
   "plan.createShort": "Vytvoriť",
+  "plan.ownPhoto": "Vaša fotka",
+  "plan.titleStyle": "Štýl názvu",
+  "plan.links": "Odkazy",
+  "plan.linkUrl": "Vložte odkaz: playlist, vstupenky, zoznam darčekov",
+  "plan.linkLabel": "Čo to je (nepovinné)",
+  "plan.addLink": "Pridať odkaz",
 };

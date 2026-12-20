@@ -471,4 +471,10 @@ export const ja: Translation<typeof en> = {
   "plan.note": "主催者からのメモ（任意）",
   "plan.limits": "リンクを知っている人は誰でもこの予定を見て返事できます。始まったら、ゲストはそれぞれ30枚まで写真を追加できます。ページは最後の日時の1か月後に閉じます。",
   "plan.createShort": "作成",
+  "plan.ownPhoto": "自分の写真",
+  "plan.titleStyle": "タイトルのスタイル",
+  "plan.links": "リンク",
+  "plan.linkUrl": "リンクを貼り付け：プレイリスト、チケット、ギフトリスト",
+  "plan.linkLabel": "内容（任意）",
+  "plan.addLink": "リンクを追加",
 };

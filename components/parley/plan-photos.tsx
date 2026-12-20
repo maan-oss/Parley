@@ -69,7 +69,7 @@ async function jpegOf(canvas: HTMLCanvasElement, quality: number): Promise<Uint8
 
 // The photo and its small copy, as small as they need to be to go: opened once, the photo drawn at 2048 and the small copy
 // from that (a 12 or 50 megapixel camera photo was opened at full size four times over before, two at a time).
-async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> }> {
+export async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> }> {
   const bitmap = await openPicture(file);
   try {
     const big = drawn(bitmap, 2048);

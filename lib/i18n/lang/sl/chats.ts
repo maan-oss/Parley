@@ -513,4 +513,10 @@ export const sl: Translation<typeof en> = {
   "plan.note": "Opomba gostitelja (neobvezno)",
   "plan.limits": "Vsak s povezavo lahko vidi ta načrt in odgovori. Ko se začne, lahko vsak gost doda do 30 fotografij. Stran se zapre mesec po zadnjem terminu.",
   "plan.createShort": "Ustvari",
+  "plan.ownPhoto": "Vaša fotografija",
+  "plan.titleStyle": "Slog naslova",
+  "plan.links": "Povezave",
+  "plan.linkUrl": "Prilepite povezavo: seznam predvajanja, vstopnice, seznam daril",
+  "plan.linkLabel": "Kaj je to (neobvezno)",
+  "plan.addLink": "Dodaj povezavo",
 };

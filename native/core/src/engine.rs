@@ -1172,6 +1172,56 @@ impl Engine {
             .unwrap_or_default()
     }
 
+    /// A photo added to a plan (plan-photos.tsx addPhoto): the photo and its small copy (JPEGs made on the phone) each sealed
+    /// with the plan's key, sent as one with the small copy's length first. Its maker's own photo is how a plan gets a
+    /// background of its own (PlanBody.photo). JSON {id} or {code}.
+    pub async fn plan_photo_add(&self, id: String, key: String, photo: Vec<u8>, thumb: Vec<u8>) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let (Some(small), Some(full)) = (secret::seal_bytes_with(&key, &thumb), secret::seal_bytes_with(&key, &photo)) else {
+                    return json!({ "code": "failed" }).to_string();
+                };
+                let n = small.len();
+                let mut body = small;
+                body.extend_from_slice(&full);
+                match inner.api.post_bytes_with(&format!("/api/plans/{id}/photos"), body, &[("X-Thumb-Bytes", n.to_string())]).await {
+                    Ok(v) if v.get("id").and_then(|x| x.as_str()).is_some() => json!({ "id": s(&v, "id") }).to_string(),
+                    Ok(v) => json!({ "code": v.get("error").and_then(|e| e.as_str()).unwrap_or("failed") }).to_string(),
+                    Err(_) => json!({ "code": "network" }).to_string(),
+                }
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// A plan's photo taken off by whoever added it, or by its maker (a background photo given up). JSON {ok:true} or {code}.
+    pub async fn plan_photo_remove(&self, id: String, photo_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { plan_out(inner.api.send_json(reqwest::Method::DELETE, &format!("/api/plans/{id}/photos/{photo_id}"), &json!({})).await) })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// A plan's photo opened with its key (`small`: the grid's copy); empty when it can't be had.
+    pub async fn plan_photo(&self, id: String, key: String, photo_id: String, small: bool) -> Vec<u8> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                if !photo_id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') || photo_id.len() != 16 {
+                    return Vec::new();
+                }
+                let path = format!("/api/plans/{id}/photos/{photo_id}{}", if small { "?small" } else { "" });
+                match inner.api.get_bytes(&path).await {
+                    Ok(b) => secret::open_bytes_with(&key, &b).unwrap_or_default(),
+                    Err(_) => Vec::new(),
+                }
+            })
+            .await
+            .unwrap_or_default()
+    }
+
     /// Its maker calls a plan off (plan-api.ts callOffPlan), telling everyone who asked to hear. JSON {ok:true} or {code}.
     pub async fn plan_call_off(&self, id: String, key: String, note_title: String, note_body: String) -> String {
         let inner = self.inner.clone();

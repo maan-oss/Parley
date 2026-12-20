@@ -471,4 +471,10 @@ export const vi: Translation<typeof en> = {
   "plan.note": "Lời nhắn của chủ nhà (không bắt buộc)",
   "plan.limits": "Bất kỳ ai có liên kết đều xem được kế hoạch này và trả lời. Khi bắt đầu, mỗi khách có thể thêm tối đa 30 ảnh. Trang sẽ đóng một tháng sau thời gian cuối.",
   "plan.createShort": "Tạo",
+  "plan.ownPhoto": "Ảnh của bạn",
+  "plan.titleStyle": "Kiểu tiêu đề",
+  "plan.links": "Liên kết",
+  "plan.linkUrl": "Dán liên kết: danh sách phát, vé, danh sách quà",
+  "plan.linkLabel": "Đó là gì (không bắt buộc)",
+  "plan.addLink": "Thêm liên kết",
 };

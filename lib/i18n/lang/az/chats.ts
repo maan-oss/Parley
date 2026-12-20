@@ -471,4 +471,10 @@ export const az: Translation<typeof en> = {
   "plan.note": "Ev sahibindən qeyd (istəyə bağlı)",
   "plan.limits": "Linki olan hər kəs bu planı görə və cavab verə bilər. Başlayandan sonra hər qonaq 30-a qədər foto əlavə edə bilər. Səhifəsi son vaxtdan bir ay sonra bağlanır.",
   "plan.createShort": "Yarat",
+  "plan.ownPhoto": "Sizin fotonuz",
+  "plan.titleStyle": "Başlıq üslubu",
+  "plan.links": "Linklər",
+  "plan.linkUrl": "Link yapışdırın: pleylist, biletlər, hədiyyə siyahısı",
+  "plan.linkLabel": "Nədir (istəyə bağlı)",
+  "plan.addLink": "Link əlavə et",
 };

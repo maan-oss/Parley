@@ -471,4 +471,10 @@ export const zhTW: Translation<typeof en> = {
   "plan.note": "主辦人留言（選填）",
   "plan.limits": "有連結的任何人都能查看這個計畫並回覆。開始後，每位賓客最多可新增 30 張相片。頁面會在最後時間一個月後關閉。",
   "plan.createShort": "建立",
+  "plan.ownPhoto": "你的照片",
+  "plan.titleStyle": "標題樣式",
+  "plan.links": "連結",
+  "plan.linkUrl": "貼上連結：播放清單、門票、禮物清單",
+  "plan.linkLabel": "說明（選填）",
+  "plan.addLink": "新增連結",
 };

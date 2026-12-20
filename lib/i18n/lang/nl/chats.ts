@@ -471,4 +471,10 @@ export const nl: Translation<typeof en> = {
   "plan.note": "Bericht van de host (optioneel)",
   "plan.limits": "Iedereen met de link kan dit plan zien en antwoorden. Zodra het begint, kan elke gast tot 30 foto’s toevoegen. De pagina sluit een maand na de laatste tijd.",
   "plan.createShort": "Maken",
+  "plan.ownPhoto": "Je foto",
+  "plan.titleStyle": "Titelstijl",
+  "plan.links": "Links",
+  "plan.linkUrl": "Plak een link: playlist, tickets, verlanglijst",
+  "plan.linkLabel": "Wat het is (optioneel)",
+  "plan.addLink": "Link toevoegen",
 };

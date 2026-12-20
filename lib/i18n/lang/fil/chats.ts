@@ -471,4 +471,10 @@ export const fil: Translation<typeof en> = {
   "plan.note": "Tala mula sa host (opsyonal)",
   "plan.limits": "Makikita at masasagot ng sinumang may link ang planong ito. Kapag nagsimula na, makakapagdagdag ang bawat bisita ng hanggang 30 larawan. Magsasara ang page isang buwan pagkatapos ng huling oras.",
   "plan.createShort": "Gumawa",
+  "plan.ownPhoto": "Iyong litrato",
+  "plan.titleStyle": "Istilo ng pamagat",
+  "plan.links": "Mga link",
+  "plan.linkUrl": "Mag-paste ng link: playlist, tiket, registry",
+  "plan.linkLabel": "Ano ito (opsyonal)",
+  "plan.addLink": "Idagdag ang link",
 };

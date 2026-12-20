@@ -489,4 +489,10 @@ export const lv: Translation<typeof en> = {
   "plan.note": "Saimnieka piezīme (nav obligāti)",
   "plan.limits": "Ikviens ar saiti var redzēt šo plānu un atbildēt. Kad tas sākas, katrs viesis var pievienot līdz 30 fotoattēliem. Lapa tiek slēgta mēnesi pēc pēdējā laika.",
   "plan.createShort": "Izveidot",
+  "plan.ownPhoto": "Jūsu foto",
+  "plan.titleStyle": "Nosaukuma stils",
+  "plan.links": "Saites",
+  "plan.linkUrl": "Ielīmējiet saiti: atskaņošanas saraksts, biļetes, dāvanu saraksts",
+  "plan.linkLabel": "Kas tā ir (nav obligāti)",
+  "plan.addLink": "Pievienot saiti",
 };

@@ -471,4 +471,10 @@ export const sv: Translation<typeof en> = {
   "plan.note": "Meddelande från värden (valfritt)",
   "plan.limits": "Alla med länken kan se planen och svara. När den börjar kan varje gäst lägga till upp till 30 bilder. Sidan stängs en månad efter sista tiden.",
   "plan.createShort": "Skapa",
+  "plan.ownPhoto": "Ditt foto",
+  "plan.titleStyle": "Titelstil",
+  "plan.links": "Länkar",
+  "plan.linkUrl": "Klistra in en länk: spellista, biljetter, önskelista",
+  "plan.linkLabel": "Vad det är (valfritt)",
+  "plan.addLink": "Lägg till länk",
 };

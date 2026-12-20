@@ -471,4 +471,10 @@ export const et: Translation<typeof en> = {
   "plan.note": "Võõrustaja märkus (valikuline)",
   "plan.limits": "Lingiga inimesed näevad plaani ja saavad vastata. Kui see algab, saab iga külaline lisada kuni 30 fotot. Leht suletakse kuu pärast viimast aega.",
   "plan.createShort": "Loo",
+  "plan.ownPhoto": "Sinu foto",
+  "plan.titleStyle": "Pealkirja stiil",
+  "plan.links": "Lingid",
+  "plan.linkUrl": "Kleebi link: esitusloend, piletid, kingiloend",
+  "plan.linkLabel": "Mis see on (valikuline)",
+  "plan.addLink": "Lisa link",
 };

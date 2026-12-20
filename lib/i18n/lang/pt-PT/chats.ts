@@ -481,4 +481,10 @@ export const ptPT: Translation<typeof en> = {
   "plan.note": "Nota do anfitrião (opcional)",
   "plan.limits": "Qualquer pessoa com a ligação pode ver este plano e responder. Quando começar, cada convidado pode adicionar até 30 fotografias. A página fecha um mês após a última hora.",
   "plan.createShort": "Criar",
+  "plan.ownPhoto": "A sua foto",
+  "plan.titleStyle": "Estilo do título",
+  "plan.links": "Ligações",
+  "plan.linkUrl": "Cole uma ligação: playlist, bilhetes, lista de presentes",
+  "plan.linkLabel": "O que é (opcional)",
+  "plan.addLink": "Adicionar ligação",
 };

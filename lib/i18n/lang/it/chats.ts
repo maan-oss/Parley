@@ -478,4 +478,10 @@ export const it: Translation<typeof en> = {
   "plan.note": "Nota dell’organizzatore (facoltativa)",
   "plan.limits": "Chiunque abbia il link può vedere questo piano e rispondere. Una volta iniziato, ogni ospite può aggiungere fino a 30 foto. La pagina si chiude un mese dopo l’ultima data.",
   "plan.createShort": "Crea",
+  "plan.ownPhoto": "La tua foto",
+  "plan.titleStyle": "Stile del titolo",
+  "plan.links": "Link",
+  "plan.linkUrl": "Incolla un link: playlist, biglietti, lista regali",
+  "plan.linkLabel": "Cos’è (facoltativo)",
+  "plan.addLink": "Aggiungi link",
 };

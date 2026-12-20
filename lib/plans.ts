@@ -57,9 +57,23 @@ export interface PlanBody {
   asks?: string[];
   // The currency its costs are in (PlanAnswer.paid), as an ISO code: its maker's, and theirs to change.
   currency?: string;
+  // The style its name is set in on its cover (PLAN_FONTS: 0 the app's own, 1 an elegant serif, 2 heavy, 3 typewriter).
+  font?: number;
+  // Links for everyone going (a playlist, tickets, a registry), each with what it is.
+  links?: PlanLink[];
+  // A photo of its maker's own as its background, in place of the cover: one of the plan's photos (by id), sealed like them.
+  photo?: string;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
+
+export interface PlanLink {
+  url: string;
+  label?: string;
+}
+
+export const PLAN_FONTS = 4;
+export const PLAN_LINKS_MAX = 4;
 
 export interface PlanNews {
   at: number;
@@ -130,6 +144,16 @@ export function planFrom(value: unknown): PlanBody | null {
   const spots = Number.isInteger(v.spots) && (v.spots as number) >= 2 && (v.spots as number) <= PLAN_SPOTS_MAX ? (v.spots as number) : undefined;
   const asks = Array.isArray(v.asks) ? v.asks.map((a) => text(a, PLAN_ASK_CHARS)?.replace(/\s+/g, " ")).filter((a): a is string => !!a).slice(0, PLAN_ASKS_MAX) : [];
   const currency = typeof v.currency === "string" && /^[A-Z]{3}$/.test(v.currency) ? v.currency : undefined;
+  const font = Number.isInteger(v.font) && (v.font as number) > 0 && (v.font as number) < PLAN_FONTS ? (v.font as number) : undefined;
+  const links = Array.isArray(v.links)
+    ? v.links
+        .map((l) => (l && typeof l === "object" ? (l as Record<string, unknown>) : {}))
+        .map((l) => ({ url: typeof l.url === "string" ? l.url.trim().slice(0, 600) : "", label: text(l.label, 60)?.replace(/\s+/g, " ") }))
+        .filter((l) => /^https:\/\/[^\s/$.?#][^\s]*$/i.test(l.url))
+        .map((l) => (l.label ? l : { url: l.url }))
+        .slice(0, PLAN_LINKS_MAX)
+    : [];
+  const photo = typeof v.photo === "string" && /^[A-Za-z0-9_-]{16}$/.test(v.photo) ? v.photo : undefined;
   const news = Array.isArray(v.news)
     ? v.news
         .map((n) => (n && typeof n === "object" ? (n as Record<string, unknown>) : {}))
@@ -152,6 +176,9 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(asks.length ? { asks } : {}),
     ...(currency ? { currency } : {}),
     ...(news.length ? { news } : {}),
+    ...(font ? { font } : {}),
+    ...(links.length ? { links } : {}),
+    ...(photo ? { photo } : {}),
   };
 }
 

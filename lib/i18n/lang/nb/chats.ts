@@ -471,4 +471,10 @@ export const nb: Translation<typeof en> = {
   "plan.note": "Melding fra verten (valgfritt)",
   "plan.limits": "Alle med lenken kan se planen og svare. Når den starter, kan hver gjest legge til opptil 30 bilder. Siden stenges en måned etter siste tidspunkt.",
   "plan.createShort": "Opprett",
+  "plan.ownPhoto": "Ditt bilde",
+  "plan.titleStyle": "Tittelstil",
+  "plan.links": "Lenker",
+  "plan.linkUrl": "Lim inn en lenke: spilleliste, billetter, ønskeliste",
+  "plan.linkLabel": "Hva det er (valgfritt)",
+  "plan.addLink": "Legg til lenke",
 };

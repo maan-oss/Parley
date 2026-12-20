@@ -471,4 +471,10 @@ export const hu: Translation<typeof en> = {
   "plan.note": "Üzenet a házigazdától (nem kötelező)",
   "plan.limits": "Bárki, akinél ott a link, láthatja a tervet és válaszolhat. Ha elkezdődött, minden vendég legfeljebb 30 fotót adhat hozzá. Az oldal egy hónappal az utolsó időpont után bezárul.",
   "plan.createShort": "Létrehozás",
+  "plan.ownPhoto": "Saját fotó",
+  "plan.titleStyle": "Címstílus",
+  "plan.links": "Linkek",
+  "plan.linkUrl": "Illessz be egy linket: lejátszási lista, jegyek, ajándéklista",
+  "plan.linkLabel": "Mi ez (nem kötelező)",
+  "plan.addLink": "Link hozzáadása",
 };

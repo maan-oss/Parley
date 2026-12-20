@@ -501,4 +501,10 @@ export const lt: Translation<typeof en> = {
   "plan.note": "Šeimininko pastaba (nebūtina)",
   "plan.limits": "Kiekvienas, turintis nuorodą, gali matyti šį planą ir atsakyti. Prasidėjus kiekvienas svečias gali pridėti iki 30 nuotraukų. Puslapis uždaromas praėjus mėnesiui po paskutinio laiko.",
   "plan.createShort": "Sukurti",
+  "plan.ownPhoto": "Jūsų nuotrauka",
+  "plan.titleStyle": "Pavadinimo stilius",
+  "plan.links": "Nuorodos",
+  "plan.linkUrl": "Įklijuokite nuorodą: grojaraštis, bilietai, dovanų sąrašas",
+  "plan.linkLabel": "Kas tai (neprivaloma)",
+  "plan.addLink": "Pridėti nuorodą",
 };

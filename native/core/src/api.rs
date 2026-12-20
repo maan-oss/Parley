@@ -355,6 +355,23 @@ impl Api {
         res.json::<Value>().await.map_err(|_| ApiError::Decode)
     }
 
+    /// Bytes posted to a route with headers of its own (a plan's photo: its small copy's length in X-Thumb-Bytes).
+    pub async fn post_bytes_with(&self, path: &str, bytes: Vec<u8>, extra: &[(&str, String)]) -> Result<Value, ApiError> {
+        let mut req = self.stream_http.post(self.url(path)).header("Content-Type", "application/octet-stream");
+        for (k, v) in extra {
+            req = req.header(*k, v.as_str());
+        }
+        let res = req.body(bytes).timeout(std::time::Duration::from_secs(120)).send().await.map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status >= 500 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
+    }
+
     /// Bytes to a route, as application/octet-stream: a file, or one part of a large one.
     pub async fn put_bytes(&self, path: &str, bytes: Vec<u8>) -> Result<Value, ApiError> {
         let res = self
