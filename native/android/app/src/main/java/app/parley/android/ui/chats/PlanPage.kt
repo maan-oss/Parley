@@ -577,7 +577,7 @@ private fun BringButton(on: Boolean, onClick: () -> Unit) {
     val c = P.colors
     val metal by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, tween(200), label = "bring")
     Box(Modifier.height(36.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).press(scaleTo = 0.96f, onClick = onClick), contentAlignment = Alignment.Center) {
-        Box(Modifier.matchParentSize().alpha(metal).metal(c, CircleShape))
+        Box(Modifier.matchParentSize().graphicsLayer { alpha = metal }.metal(c, CircleShape))
         Txt(t("chats.plan.illBring"), P.type.subhead.copy(fontSize = 13.5.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 14.dp).graphicsLayer { alpha = 1f - metal; translationY = -metal * 6.dp.toPx() })
         Row(Modifier.graphicsLayer { alpha = metal; translationY = (1f - metal) * 6.dp.toPx() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Lucide.check, c.metalText, size = 14.dp, stroke = 2.6f)

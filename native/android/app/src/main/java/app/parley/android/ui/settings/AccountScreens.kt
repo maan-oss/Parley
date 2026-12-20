@@ -1,6 +1,7 @@
 package app.parley.android.ui.settings
 
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
 import androidx.compose.foundation.layout.Arrangement
@@ -107,11 +108,11 @@ fun SettingsPage(nav: Navigator, title: String, content: @Composable () -> Unit)
 fun Toggle(on: Boolean, modifier: Modifier = Modifier) {
     val c = P.colors
     // The website's switch: an ink-tinted track off, metal on; a white knob with a soft shadow that slides across.
-    val track by animateColorAsState(if (on) c.metalMid else c.foreground.copy(alpha = 0.2f), label = "track")
-    val x by animateDpAsState(if (on) 20.dp else 0.dp, spring(dampingRatio = 0.72f, stiffness = 700f), label = "knob")
-    Box(modifier.size(width = 51.dp, height = 31.dp).clip(CircleShape).background(track).padding(2.dp)) {
+    val track = animateColorAsState(if (on) c.metalMid else c.foreground.copy(alpha = 0.2f), label = "track")
+    val x = animateDpAsState(if (on) 20.dp else 0.dp, spring(dampingRatio = 0.72f, stiffness = 700f), label = "knob")
+    Box(modifier.size(width = 51.dp, height = 31.dp).clip(CircleShape).drawBehind { drawRect(track.value) }.padding(2.dp)) {
         Box(
-            Modifier.offset(x = x).size(27.dp)
+            Modifier.offset { IntOffset(x.value.roundToPx(), 0) }.size(27.dp)
                 .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(CircleShape).background(if (c.dark && on) c.metalText else androidx.compose.ui.graphics.Color.White),
         )

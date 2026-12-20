@@ -1,6 +1,7 @@
 package app.parley.android.ui.chats
 
 import app.parley.android.ui.remembered
+import androidx.compose.ui.graphics.graphicsLayer
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -451,7 +452,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         if (common.size > 4) Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).press(scaleTo = 0.99f) { all = !all }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
                             Txt(if (all) t("info.common.less") else t("info.common.all", "count" to common.size), P.type.subhead.copy(fontSize = 14.5.sp), color = c.mutedForeground, weight = FontWeight.Medium)
                             val turn by animateFloatAsState(if (all) 180f else 0f, tween(200), label = "turn")
-                            Icon(Lucide.chevronDown, c.mutedForeground, Modifier.rotate(turn), size = 16.dp)
+                            Icon(Lucide.chevronDown, c.mutedForeground, Modifier.graphicsLayer { rotationZ = turn }, size = 16.dp)
                         }
                     }
                 }

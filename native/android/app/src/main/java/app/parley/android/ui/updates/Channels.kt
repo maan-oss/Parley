@@ -139,19 +139,23 @@ private fun ChannelRow(c: JSONObject, nav: Navigator, showFollow: Boolean) {
     val last = c.optJSONObject("last")
     val unread = c.optInt("unread")
     Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Channel(id)) }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        Avatar(c.optString("name"), c.optInt("hue"), c.optString("photo"), 46.dp, shape = RoundedCornerShape(14.dp))
+        ChannelFace(c, 46.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(c.optString("name"), P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Txt(c.optString("name"), P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    if (c.optBoolean("official")) { Spacer(Modifier.width(6.dp)); app.parley.android.ai.AiBadge() }
+                }
                 if (last != null) {
                     Spacer(Modifier.width(8.dp))
                     Txt(When.short(last.optLong("at")), P.type.footnote, color = if (unread > 0) P.colors.foreground else P.colors.mutedForeground)
                 }
             }
             val sub = when {
-                last != null -> last.optString("poll").ifBlank { null }?.let { "Poll: $it" } ?: last.optString("body").replace('\n', ' ').ifBlank { if (last.optBoolean("picture")) "Photo" else "" }
-                else -> c.optString("description").ifBlank { "${c.optInt("followers")} followers" }
+                // channel-list.tsx: the newest post's words, else its poll, else "Picture"; nothing posted yet, the description.
+                last != null -> last.optString("body").replace('\n', ' ').ifBlank { last.optString("poll").ifBlank { null }?.let { app.parley.android.data.t("channels.pollPreview", "question" to it) } ?: app.parley.android.data.t("channels.picture") }
+                else -> c.optString("description").ifBlank { app.parley.android.data.t("channels.followers", "count" to c.optInt("followers")) }
             }
             Txt(sub, P.type.footnote.copy(lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
         }
@@ -312,9 +316,12 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
 @Composable
 private fun ChannelHead(ch: JSONObject, following: Boolean, empty: Boolean) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Avatar(ch.optString("name"), ch.optInt("hue"), "", 84.dp)
+        ChannelFace(ch, 84.dp)
         Spacer(Modifier.height(12.dp))
-        Txt(ch.optString("name"), P.type.title, align = TextAlign.Center)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Txt(ch.optString("name"), P.type.title, align = TextAlign.Center)
+            if (ch.optBoolean("official")) { Spacer(Modifier.width(6.dp)); app.parley.android.ai.AiBadge() }
+        }
         Spacer(Modifier.height(2.dp))
         Txt(app.parley.android.data.t("channels.info.summary", "followers" to app.parley.android.data.t("channels.followers", "count" to ch.optInt("followers"))), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center)
         val about = ch.optString("description")
@@ -476,4 +483,17 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
             }
         }
     }
+}
+
+
+/** A channel's picture (channel-parts.tsx ChannelAvatar): its initials on its colour, or for Parley's own channel the app's mark on
+ *  the app's ink, whatever the theme. */
+@Composable
+fun ChannelFace(c: JSONObject, size: androidx.compose.ui.unit.Dp) {
+    val shape = RoundedCornerShape(size * 0.3f)
+    if (c.optBoolean("official")) Box(
+        Modifier.size(size).clip(shape).background(androidx.compose.ui.graphics.Color(0xFF151311)).border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.1f), shape),
+        contentAlignment = Alignment.Center,
+    ) { app.parley.android.ui.components.LogoMark(androidx.compose.ui.graphics.Color(0xFFF6F2EA), size * 0.46f) }
+    else Avatar(c.optString("name"), c.optInt("hue"), c.optString("photo"), size, shape = shape)
 }

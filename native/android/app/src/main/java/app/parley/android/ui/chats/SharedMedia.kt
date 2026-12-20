@@ -1,6 +1,7 @@
 package app.parley.android.ui.chats
 
 import app.parley.android.data.t
+import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateDpAsState
@@ -155,8 +156,8 @@ private fun Segmented(options: List<Pair<String, String>>, chosen: String, modif
     val c = P.colors
     BoxWithConstraints(modifier.fillMaxWidth().height(38.dp).clip(RoundedCornerShape(12.dp)).background(c.muted).padding(3.dp)) {
         val each = maxWidth / options.size
-        val at by animateDpAsState(each * options.indexOfFirst { it.first == chosen }.coerceAtLeast(0), spring(dampingRatio = 0.8f, stiffness = 600f), label = "segment")
-        Box(Modifier.offset(x = at).width(each).height(32.dp).clip(RoundedCornerShape(10.dp)).background(c.card))
+        val at = animateDpAsState(each * options.indexOfFirst { it.first == chosen }.coerceAtLeast(0), spring(dampingRatio = 0.8f, stiffness = 600f), label = "segment")
+        Box(Modifier.offset { IntOffset(at.value.roundToPx(), 0) }.width(each).height(32.dp).clip(RoundedCornerShape(10.dp)).background(c.card))
         Row(Modifier.fillMaxSize()) {
             options.forEach { (value, label) ->
                 Box(

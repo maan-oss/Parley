@@ -30,6 +30,7 @@ import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconBu
 import { Send } from "./glyphs";
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
+import { AssistantBadge } from "./assistant-badge";
 import { ChannelAvatar } from "./channel-parts";
 import { peekChannel } from "./channel-context";
 import { PostCard } from "./channel-post";
@@ -348,12 +349,13 @@ export function ChannelFeed({ id }: { id: string }) {
       <section className="flex min-h-0 flex-1 flex-col">
         <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
           <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
-          {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
+          {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} official={peek.official} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
           <div className="min-w-0 flex-1">
             {peek ? (
               <>
-                <h1 className="truncate text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
-                  {peek.name}
+                <h1 className="flex items-center gap-1.5 text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
+                  <span className="truncate">{peek.name}</span>
+                  {peek.official && <AssistantBadge />}
                 </h1>
                 <p className="truncate text-[13px] text-muted-foreground">{t("channels.followers", { count: peek.followers })}</p>
               </>
@@ -398,13 +400,14 @@ export function ChannelFeed({ id }: { id: string }) {
     <section className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
-        <ChannelAvatar name={channel.name} hue={channel.hue} size={44} />
+        <ChannelAvatar name={channel.name} hue={channel.hue} size={44} official={channel.official} />
         <div className="min-w-0 flex-1 ps-1.5">
           {/* The name opens the channel's info, as a chat's name opens its own. */}
-          <h1 className="truncate text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
+          <h1 className="flex items-center gap-1.5 text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
             <button type="button" aria-haspopup="dialog" onClick={() => setInfo(true)} className="max-w-full truncate text-start transition-opacity hover:opacity-75">
               {channel.name}
             </button>
+            {channel.official && <AssistantBadge />}
           </h1>
           <p className="truncate text-[13px] text-muted-foreground">
             {roleTag && <span className="font-medium text-foreground/80">{roleTag} · </span>}

@@ -1,6 +1,7 @@
 package app.parley.android.ui.settings
 
 import android.content.Intent
+import androidx.compose.ui.graphics.graphicsLayer
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
@@ -528,7 +529,7 @@ fun HelpScreen(nav: Navigator) {
                     ) {
                         Txt(t("settings.help.q$i"), P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.6.sp), modifier = Modifier.weight(1f))
                         val turn by animateFloatAsState(if (shown) 180f else 0f, tween(200), label = "turn")
-                        Icon(Lucide.chevronDown, c.mutedForeground.copy(alpha = 0.6f), Modifier.rotate(turn), size = 18.dp)
+                        Icon(Lucide.chevronDown, c.mutedForeground.copy(alpha = 0.6f), Modifier.graphicsLayer { rotationZ = turn }, size = 18.dp)
                     }
                     AnimatedVisibility(shown, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                         Txt(t("settings.help.a$i"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.75.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))

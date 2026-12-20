@@ -16,6 +16,7 @@ import { KeptPresence } from "./kept-presence";
 import { Unfold, BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname, useHoverGlide } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
+import { AssistantBadge } from "./assistant-badge";
 import { ChannelAvatar } from "./channel-parts";
 import { rememberChannels, useOpenCreate } from "./channel-context";
 import { titleMorph } from "./shell";
@@ -36,11 +37,14 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
       data-glide-row={selected ? "off" : ""}
       className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07]")}
     >
-      <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
+      <ChannelAvatar name={channel.name} hue={channel.hue} size={46} official={channel.official} />
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
-          <span className={cn("min-w-0 flex-1 truncate text-[15px]", unread ? "font-semibold" : "font-medium")} dir="auto">
-            {channel.name}
+          <span className="flex min-w-0 flex-1 items-center gap-1.5">
+            <span className={cn("min-w-0 truncate text-[15px]", unread ? "font-semibold" : "font-medium")} dir="auto">
+              {channel.name}
+            </span>
+            {channel.official && <AssistantBadge />}
           </span>
           {channel.last && (
             <time
@@ -75,10 +79,13 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
   return (
     <div data-glide-row={selected ? "off" : ""} className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
       <Link scroll={false} data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
-        <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
+        <ChannelAvatar name={channel.name} hue={channel.hue} size={46} official={channel.official} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-medium" dir="auto">
-            {channel.name}
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="truncate text-[15px] font-medium" dir="auto">
+              {channel.name}
+            </span>
+            {channel.official && <AssistantBadge />}
           </span>
           <span className="block truncate text-[13px] text-muted-foreground" dir="auto">
             {channel.description || t("channels.followers", { count: channel.followers })}

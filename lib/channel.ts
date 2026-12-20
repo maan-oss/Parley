@@ -75,6 +75,8 @@ export interface ChannelInfo {
   // Its colour, from its name (lib/look.ts hueFor).
   hue: number;
   followers: number;
+  // Parley's own channel: the app's mark beside its name (only the server sets it).
+  official?: boolean;
 }
 
 export interface FollowedChannel extends ChannelInfo {

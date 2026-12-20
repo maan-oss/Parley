@@ -1,6 +1,7 @@
 package app.parley.android.ui.updates
 
 import app.parley.android.ui.components.boundsInto
+import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.thread.TextArt
 
 import android.content.Context
@@ -358,9 +359,9 @@ fun TextStatusComposer(nav: Navigator) {
         }
 
         // The bar: close at the start; at the end the face, the colour, and stickers, as an iPhone keeps them.
-        val barY by animateDpAsState(if (arranging) (-260).dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar")
+        val barY = animateDpAsState(if (arranging) (-260).dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar")
         val topInset = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        Box(Modifier.fillMaxWidth().offset(y = barY).drawBehind {
+        Box(Modifier.fillMaxWidth().offset { IntOffset(0, barY.value.roundToPx()) }.drawBehind {
             // The bar's soft edge: the card's own top colour deepening softly behind it, sliding with it.
             val h = (maxOf(12.dp, topInset) + 80.dp).toPx()
             drawRect(Brush.verticalGradient(listOf(oklabMix(edgeTop, Color.Transparent, 0.5f), Color.Transparent), startY = 0f, endY = h), size = androidx.compose.ui.geometry.Size(this.size.width, h))
@@ -413,8 +414,8 @@ fun TextStatusComposer(nav: Navigator) {
         }
 
         // The foot: who it goes to and when, Share; the kinds of update under it.
-        val footY by animateDpAsState(if (footGone) 260.dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "foot")
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset(y = footY)) {
+        val footY = animateDpAsState(if (footGone) 260.dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "foot")
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset { IntOffset(0, footY.value.roundToPx()) }) {
             Column(Modifier.fillMaxWidth().drawBehind {
                 // The foot's soft edge, from 48 above it to the very foot: the card's foot colour, deepest at the bottom.
                 val top = -48.dp.toPx()
@@ -568,7 +569,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
     val shape = CircleShape
     val ink = if (light) Color(0xFFF5F1E8) else Color(0xFF1F1D1A)
     Box(
-        Modifier.size(52.dp).scale(k).alpha(a).semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
+        Modifier.size(52.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
             .softShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (light) 0.6f else 0.8f), offset = DpOffset(0.dp, 10.dp)))
             .clip(shape)
             .background(if (light) Brush.verticalGradient(0f to Color(0xFF4A4742), 0.55f to Color(0xFF1F1D1A), 1f to Color(0xFF12110F)) else Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
@@ -986,10 +987,10 @@ private fun ColourPanel(open: Boolean, light: Boolean, onClose: () -> Unit, onTo
 @Composable
 private fun PanelSwitch(options: List<Pair<String, String>>, value: String, light: Boolean, modifier: Modifier, onChange: (String) -> Unit) {
     val at = options.indexOfFirst { it.first == value }.coerceAtLeast(0)
-    val slide by animateFloatAsState(at.toFloat(), spring(stiffness = 500f, dampingRatio = 1f), label = "switch")
+    val slide = animateFloatAsState(at.toFloat(), spring(stiffness = 500f, dampingRatio = 1f), label = "switch")
     BoxWithConstraints(modifier.height(36.dp).clip(CircleShape).background(if (light) INK_DARK.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.1f)).padding(3.dp)) {
         val w = maxWidth / options.size
-        Box(Modifier.offset(x = w * slide).width(w).height(30.dp).softShadow(CircleShape, Shadow(radius = 8.dp, spread = (-2).dp, color = Color.Black.copy(alpha = 0.35f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(if (light) INK_DARK else Color.White))
+        Box(Modifier.offset { IntOffset((w * slide.value).roundToPx(), 0) }.width(w).height(30.dp).softShadow(CircleShape, Shadow(radius = 8.dp, spread = (-2).dp, color = Color.Black.copy(alpha = 0.35f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(if (light) INK_DARK else Color.White))
         Row(Modifier.fillMaxSize()) {
             options.forEachIndexed { i, (key, label) ->
                 val on = i == at

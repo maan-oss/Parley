@@ -7,7 +7,15 @@ import { initials } from "@/lib/format";
 import { linkPieces } from "@/lib/channel-text";
 
 // A channel's mark: its initials on the colour its name chose. A channel has no photo.
-export function ChannelAvatar({ name, hue, size = 44, className }: { name: string; hue: number; size?: number; className?: string }) {
+export function ChannelAvatar({ name, hue, size = 44, className, official }: { name: string; hue: number; size?: number; className?: string; official?: boolean }) {
+  // Parley's own channel wears the app's mark, on the app's ink whatever the theme.
+  if (official)
+    return (
+      <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-[30%] bg-[#151311] ring-1 ring-white/10 select-none", className)} style={{ width: size, height: size }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-white.svg" alt="" draggable={false} style={{ width: Math.round(size * 0.5), height: Math.round(size * 0.5) }} />
+      </span>
+    );
   return (
     <span
       aria-hidden

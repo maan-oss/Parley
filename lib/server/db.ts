@@ -973,6 +973,8 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS channels_owner ON channels(owner_id);
+  -- Parley's own channel (its updates), set by hand on the server: shown first in Discover, with the app's mark beside its name.
+  ALTER TABLE channels ADD COLUMN IF NOT EXISTS official BOOLEAN NOT NULL DEFAULT FALSE;
   CREATE INDEX IF NOT EXISTS channels_discover ON channels(visibility, created_at);
 
   -- Who follows a channel. The owner has a row too. seen_at: posts made after it are unread for the follower.

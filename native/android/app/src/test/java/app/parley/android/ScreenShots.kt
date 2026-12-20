@@ -349,7 +349,7 @@ class ScreenShots {
         repo.changeSettings(org.json.JSONObject().put("wallpaperDefault", "misty-pines").put("bubbleDefault", "plain@#0a84ff"))
         waitFor("the theme saved") { repo.settings.value.optString("wallpaperDefault") == "misty-pines" }
         compose.mainClock.advanceTimeBy(2500)
-        pumpUntil("the picture") { java.io.File(ParleyApp.instance.filesDir, "wallpapers/misty-pines.webp").exists() }
+        pumpUntil("the picture") { java.io.File(ParleyApp.instance.filesDir, "wallpapers/misty-pines.2.webp").exists() }
         if (compose.onAllNodesWithText("Perfect. See you there").fetchSemanticsNodes().size < 2) compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
         // Read and drawn off the main thread, in real time.
         Thread.sleep(2500)
@@ -2077,10 +2077,21 @@ class ScreenShots {
         val id = made.getString("channelId")
         runBlocking { ana.callAction("postToChannel", org.json.JSONArray().put(id).put("Saturday swim moves to 7am. Water is 21 degrees, see you at the north end.").toString()) }
         runBlocking { repo.action("followChannelAction", org.json.JSONArray().put(id).put(true).toString()) }
+        // Parley's own channel: made under another name and marked on the server by hand, as the live one is (its name is kept
+        // for Parley). It leads Discover with the app's mark and Made by Parley beside its name.
+        val own = org.json.JSONObject(runBlocking { ana.callAction("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", "News " + UUID.randomUUID().toString().take(4)).put("description", "News and updates from the team that makes Parley").put("visibility", "discoverable")).toString()) }).getString("channelId")
+        val db = System.getenv("PARLEY_TEST_DB") ?: "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e"
+        check(ProcessBuilder("psql", db, "-qc", "UPDATE channels SET name = 'Parley', official = TRUE WHERE id = '$own'").inheritIO().start().waitFor() == 0) { "couldn't mark the channel" }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Updates").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty() }
         shot("44-channels")
+        compose.onAllNodesWithText("Parley").onFirst().performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("News and updates from the team that makes Parley").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(600)
+        shot("44b-channel-official")
+        androidx.test.espresso.Espresso.pressBack()
+        compose.mainClock.advanceTimeBy(600)
         compose.onNodeWithText(name).performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Saturday swim", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("👍").performClick()

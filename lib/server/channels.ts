@@ -69,7 +69,7 @@ const FOLLOWER_SEARCH_LIMIT = 30;
 const TOP_POSTS = 5;
 
 // The columns that describe a channel, with its follower count. `x` is the inner table, so `f` stays free for callers.
-const INFO = `c.id, c.name, c.description, c.visibility, c.hue,
+const INFO = `c.id, c.name, c.description, c.visibility, c.hue, c.official,
   (SELECT COUNT(*) FROM channel_follows x WHERE x.channel_id = c.id) AS followers`;
 
 interface InfoRow {
@@ -78,6 +78,7 @@ interface InfoRow {
   description: string;
   visibility: string;
   hue: number;
+  official: boolean | null;
   followers: number;
 }
 
@@ -89,6 +90,7 @@ function infoOf(row: InfoRow): ChannelInfo {
     visibility: isChannelVisibility(row.visibility) ? row.visibility : "link",
     hue: Number(row.hue),
     followers: Number(row.followers),
+    ...(row.official ? { official: true } : {}),
   };
 }
 
@@ -416,7 +418,7 @@ export async function overviewFor(viewer: string): Promise<ChannelOverview> {
        FROM channels c
       WHERE c.visibility = 'discoverable'
         AND NOT EXISTS (SELECT 1 FROM channel_follows f WHERE f.channel_id = c.id AND f.user_id = ?)
-      ORDER BY fans DESC, followers DESC, c.created_at DESC
+      ORDER BY c.official DESC, fans DESC, followers DESC, c.created_at DESC
       LIMIT ${DISCOVER_LIMIT}`,
     [viewer, viewer, viewer],
   );

@@ -9,6 +9,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
+import { AssistantBadge } from "./assistant-badge";
 import { ChannelAvatar } from "./channel-parts";
 
 type Channel = ChannelView["channel"];
@@ -82,9 +83,10 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { chann
   return (
     <div className="px-4 pb-6 md:px-5">
       <div className="flex flex-col items-center gap-2 px-2 pt-1 pb-6 text-center">
-        <ChannelAvatar name={channel.name} hue={channel.hue} size={76} />
-        <h3 dir="auto" className="mt-1 text-[21px] leading-tight font-bold tracking-[-0.01em] [overflow-wrap:anywhere]">
+        <ChannelAvatar name={channel.name} hue={channel.hue} size={76} official={channel.official} />
+        <h3 dir="auto" className="mt-1 inline-flex items-center gap-1.5 text-[21px] leading-tight font-bold tracking-[-0.01em] [overflow-wrap:anywhere]">
           {channel.name}
+          {channel.official && <AssistantBadge />}
         </h3>
         <p className="text-[14px] text-muted-foreground">{t("channels.info.summary", { followers: t("channels.followers", { count: channel.followers }) })}</p>
         {channel.description && (

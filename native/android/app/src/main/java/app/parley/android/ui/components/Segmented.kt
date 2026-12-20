@@ -1,6 +1,7 @@
 package app.parley.android.ui.components
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,8 +34,8 @@ fun Segmented(options: List<Pair<String, String>>, chosen: String, modifier: Mod
     BoxWithConstraints(modifier.fillMaxWidth().height(42.dp).glass(c, CircleShape).padding(4.dp)) {
         val each = maxWidth / options.size
         val index = options.indexOfFirst { it.first == chosen }.coerceAtLeast(0)
-        val at by animateDpAsState(each * index, app.parley.android.ui.theme.Motion.springOf(0.28f), label = "segment")
-        Box(Modifier.offset(x = at).width(each).height(32.dp).metal(c, CircleShape, lifted = false))
+        val at = animateDpAsState(each * index, app.parley.android.ui.theme.Motion.springOf(0.28f), label = "segment")
+        Box(Modifier.offset { IntOffset(at.value.roundToPx(), 0) }.width(each).height(32.dp).metal(c, CircleShape, lifted = false))
         Row(Modifier.fillMaxWidth()) {
             options.forEach { (value, label) ->
                 val on = value == chosen

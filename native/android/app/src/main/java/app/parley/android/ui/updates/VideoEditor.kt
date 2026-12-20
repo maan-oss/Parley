@@ -509,10 +509,10 @@ private fun RoundTool(icon: LineIcon, label: String, on: Boolean, onClick: () ->
 @Composable
 private fun Shapes(value: String, rw: Float, rh: Float, onChange: (String) -> Unit) {
     val at = ASPECTS.indexOf(value).coerceAtLeast(0)
-    val slide by animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "shape")
+    val slide = animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "shape")
     BoxWithConstraints(Modifier.widthIn(max = 420.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = 0.06f)).padding(6.dp)) {
         val cell = (maxWidth - 4.dp * 5) / 6
-        Box(Modifier.offset(x = (cell + 4.dp) * slide).size(cell, 58.dp).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD))))
+        Box(Modifier.offset { IntOffset(((cell + 4.dp) * slide.value).roundToPx(), 0) }.size(cell, 58.dp).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD))))
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             ASPECTS.forEach { a ->
                 val on = a == value

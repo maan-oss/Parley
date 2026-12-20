@@ -476,10 +476,10 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                         horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
                     ) {
                         val at = layouts.indexOfFirst { it.id == layout?.id }.coerceAtLeast(0)
-                        val slide by animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "tile")
+                        val slide = animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "tile")
                         Box {
                             if (layouts.isNotEmpty()) Box(
-                                Modifier.offset(x = (46 * slide).dp).size(42.dp, 58.dp)
+                                Modifier.offset { IntOffset((46 * slide.value).dp.roundToPx(), 0) }.size(42.dp, 58.dp)
                                     .softShadow(RoundedCornerShape(15.dp), DropShadow(radius = 14.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 6.dp)))
                                     .clip(RoundedCornerShape(15.dp)).background(Color.White),
                             )

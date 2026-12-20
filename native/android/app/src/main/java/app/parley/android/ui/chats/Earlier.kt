@@ -213,7 +213,8 @@ object Earlier {
             sharing.value = false
             showing = null
             dismissed += id
-            if (code.isNotEmpty()) Toasts.show(failText(JSONObject().put("code", code)))
+            // Another of this person's devices got there first, or the request closed meanwhile: nothing went wrong for them.
+            if (code.isNotEmpty() && code != "e2e.historyGone" && code != "e2e.historyTaken") Toasts.show(failText(JSONObject().put("code", code)))
         }
     }
 

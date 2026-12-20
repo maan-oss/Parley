@@ -780,7 +780,7 @@ fun PhotoEditor(
         val keysOpen by remember(density) { derivedStateOf { imeNow.getBottom(Density(density)) > 0 } }
         Column(Modifier.fillMaxSize()) {
             // ----- The top bar: what each mode offers -----
-            Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 60.dp).padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 8.dp).alpha(barsAlpha), contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 60.dp).padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 8.dp).graphicsLayer { alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
                 val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
                 AnimatedContent(
                     mode,
@@ -795,7 +795,7 @@ fun PhotoEditor(
                                 val f = st.frame
                                 val changed = st.rotation != 0 || f.crop != FULL || f.view.w != 1f
                                 val shown by animateFloatAsState(if (changed) 1f else 0f, tween(150), label = "reset")
-                                if (shown > 0f) Box(Modifier.alpha(shown)) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
+                                if (shown > 0f) Box(Modifier.graphicsLayer { alpha = shown }) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
                             }
                         }
                         "draw" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -1075,7 +1075,7 @@ fun PhotoEditor(
         ) {
             val k by animateFloatAsState(if (st.overBin) 1.18f else 1f, spring(stiffness = 600f), label = "bin")
             Box(
-                Modifier.size(56.dp).scale(k).clip(CircleShape).background(if (st.overBin) P.colors.danger else Color.Black.copy(alpha = 0.45f))
+                Modifier.size(56.dp).graphicsLayer { scaleX = k; scaleY = k }.clip(CircleShape).background(if (st.overBin) P.colors.danger else Color.Black.copy(alpha = 0.45f))
                     .border(1.dp, if (st.overBin) Color.Transparent else Color.White.copy(alpha = 0.25f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.trash2, Color.White, size = 22.dp, stroke = 1.9f) }
@@ -1714,7 +1714,7 @@ private fun Swatches(value: String, onChange: (String) -> Unit) {
                     Modifier.size(36.dp).semantics { contentDescription = t("media.editor.color.$key"); role = Role.RadioButton }.press(scaleTo = 0.9f) { onChange(hex) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Box(Modifier.size(26.dp).scale(k).clip(CircleShape).background(inkOf(hex) ?: Color.White).border(1.dp, if (key == "white") Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.16f), CircleShape))
+                    Box(Modifier.size(26.dp).graphicsLayer { scaleX = k; scaleY = k }.clip(CircleShape).background(inkOf(hex) ?: Color.White).border(1.dp, if (key == "white") Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.16f), CircleShape))
                     if (on) Box(Modifier.fillMaxSize().border(2.5.dp, Color.White, CircleShape))
                 }
             }

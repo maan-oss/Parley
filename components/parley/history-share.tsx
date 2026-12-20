@@ -80,7 +80,10 @@ export function HistoryShare({ state }: { state: State }) {
         setAsks((list) => (list.some((a) => a.id === id) ? list : [...list, { id, device, at, requester, phase: "sharing" }]));
         void shareEarlier(stateRef.current, id, requester).then((res) => {
           remember(id);
-          setAsks((list) => (res ? list.map((a) => (a.id === id ? { ...a, phase: "failed", error: res } : a)) : list.filter((a) => a.id !== id)));
+          // Another of this person's devices got there first, or the request closed meanwhile: nothing went wrong for them,
+          // so nothing is shown.
+          const quiet = !res || res.error === "e2e.historyGone" || res.error === "e2e.historyTaken";
+          setAsks((list) => (quiet ? list.filter((a) => a.id !== id) : list.map((a) => (a.id === id ? { ...a, phase: "failed", error: res } : a))));
         });
       });
     };
