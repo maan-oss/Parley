@@ -104,7 +104,7 @@ private const val WHOLE_MAX_BYTES = 12L * 1024 * 1024
 const val VOICE_NOTE_SECONDS = 15.0
 
 /** status-music.tsx MusicPick: the song (a copy in this app's cache), its name, the stretch picked, its cover, and whether its record shows. */
-data class MusicPick(val file: File, val mime: String, val title: String, val start: Double, val duration: Double, val art: String?, val shown: Boolean = true)
+data class MusicPick(val file: File, val mime: String, val title: String, val start: Double, val duration: Double, val art: String?, val shown: Boolean = true, val artist: String = "")
 
 /** status-voice-note.tsx VoiceNotePick: a note of up to fifteen seconds, its wave and length. */
 data class VoicePick(val file: File, val seconds: Double, val wave: List<Float>)
@@ -127,6 +127,7 @@ suspend fun soundMeta(context: Context, pick: MusicPick, at: JSONObject?): JSONO
     }
     val music = JSONObject().put("title", pick.title).put("start", Math.round(start * 100) / 100.0).put("dur", Math.round(min(MUSIC_SECONDS, max(1.0, pick.duration - pick.start)) * 100) / 100.0)
     pick.art?.let { music.put("art", it) }
+    if (pick.artist.isNotEmpty()) music.put("artist", pick.artist.take(80))
     if (pick.shown && at != null) music.put("at", at)
     JSONObject().put("\$sound", file.absolutePath).put("\$soundMime", mime).put("music", music)
 }
@@ -335,46 +336,45 @@ private fun MusicSheetBody(initial: MusicPick?, placeable: Boolean, close: () ->
         }
     }
 
-    val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    // The songs on the phone first (as WhatsApp's music opens on its library); the song itself once one is chosen.
+    var browsing by remember { mutableStateOf(initial == null) }
+    var loadingUri by remember { mutableStateOf<Uri?>(null) }
+    fun load(uri: Uri, artist: String, named: String?) {
         problem = null
         loading = true
+        loadingUri = uri
         scope.launch {
             val copied = app.parley.android.data.Documents.copy(context, uri)
-            if (copied == null) { loading = false; problem = t("status.music.unreadable"); return@launch }
-            if (copied.size > PICK_MAX_BYTES) { loading = false; copied.file.delete(); problem = t("status.music.tooBig"); return@launch }
+            if (copied == null) { loading = false; loadingUri = null; problem = t("status.music.unreadable"); return@launch }
+            if (copied.size > PICK_MAX_BYTES) { loading = false; loadingUri = null; copied.file.delete(); problem = t("status.music.tooBig"); return@launch }
             val (art, tagged, seconds) = withContext(Dispatchers.IO) { songTags(copied.file) }
             loading = false
+            loadingUri = null
             if (seconds <= 0) { problem = t("status.music.unreadable"); return@launch }
             // A song's best-known part is rarely its first seconds: the window starts a third of the way in, as a guess to move from.
-            pick = MusicPick(copied.file, copied.mime, tagged ?: titleOf(copied.name), max(0.0, min(seconds - MUSIC_SECONDS, seconds / 3)), seconds, art, pick?.shown ?: true)
+            pick = MusicPick(copied.file, copied.mime, tagged ?: named ?: titleOf(copied.name), max(0.0, min(seconds - MUSIC_SECONDS, seconds / 3)), seconds, art, pick?.shown ?: true, artist)
+            browsing = false
             playing = true
         }
     }
+    val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) load(uri, "", null) }
 
-    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         AnimatedContent(
-            pick?.file,
+            if (browsing) null else pick?.file,
             transitionSpec = { (fadeIn(tween(180)) + slideInVertically(Motion.springOf(0.3f)) { it / 6 }) togetherWith (fadeOut(tween(120)) + slideOutVertically(Motion.springOf(0.3f)) { -it / 6 }) },
             label = "musicCard",
         ) { file ->
             val p = pick
             if (file == null || p == null) {
-                // Choosing a song turns the card into the song itself.
-                Row(
-                    Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).press(scaleTo = 0.99f) { choose.launch(arrayOf("audio/*")) }.padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    if (loading) Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { Spinner(c.foreground, 20.dp) } else SongCover(null, null, 48.dp, 12.dp)
-                    Txt(t("status.music.choose"), P.type.headline.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Icon(Lucide.chevronRight, c.mutedForeground, size = 18.dp, stroke = 2f)
-                }
-            } else Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                SongBrowser(onSong = { song -> playing = false; load(song.uri, song.artist, song.title) }, onFile = { choose.launch(arrayOf("audio/*")) }, busy = loadingUri)
+            } else Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val art = remember(p.art) { songArtOf(p.art) }
                     SongCover(p.title, art, 48.dp, 12.dp)
                     Column(Modifier.weight(1f)) {
                         Txt(p.title, P.type.bodyMedium.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                        if (p.artist.isNotEmpty()) Txt(p.artist, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                         Txt("${mmss(p.start)} – ${mmss(min(p.duration, p.start + MUSIC_SECONDS))}", P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
                     }
                     Box(
@@ -435,7 +435,7 @@ private fun MusicSheetBody(initial: MusicPick?, placeable: Boolean, close: () ->
                     app.parley.android.ui.settings.Toggle(p.shown)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(t("status.music.another"), kind = ButtonKind.Glass) { choose.launch(arrayOf("audio/*")) }
+                    Button(t("status.music.another"), kind = ButtonKind.Glass) { playing = false; browsing = true }
                     Button(t("status.music.add"), Modifier.weight(1f)) {
                         playing = false
                         close()
@@ -444,7 +444,7 @@ private fun MusicSheetBody(initial: MusicPick?, placeable: Boolean, close: () ->
                 }
             }
         }
-        problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp)) }
+        problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 24.dp)) }
     }
 }
 

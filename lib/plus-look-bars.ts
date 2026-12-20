@@ -1,27 +1,27 @@
 // Written by scripts/plus-looks.mjs: the browser bar's colour for each complete look, light and at night (the look's page).
 export const LOOK_BARS: Record<string, { light: string; dark: string }> = {
   "dawn": {
-    "light": "#ffece0",
-    "dark": "#180b05"
+    "light": "#ffe9cc",
+    "dark": "#1b0a00"
   },
   "tide": {
-    "light": "#daf6fa",
-    "dark": "#001315"
+    "light": "#c4fcff",
+    "dark": "#001418"
   },
   "ember": {
-    "light": "#ffe8e0",
-    "dark": "#1c0805"
+    "light": "#ffdfd4",
+    "dark": "#210402"
   },
   "fern": {
-    "light": "#e7f5e3",
-    "dark": "#091206"
+    "light": "#dff9d6",
+    "dark": "#061303"
   },
   "dusk": {
-    "light": "#eeedff",
-    "dark": "#0e0d1c"
+    "light": "#edebff",
+    "dark": "#0e0b21"
   },
   "rose": {
-    "light": "#ffe8f2",
-    "dark": "#190910"
+    "light": "#ffe1f4",
+    "dark": "#1c0611"
   }
 };

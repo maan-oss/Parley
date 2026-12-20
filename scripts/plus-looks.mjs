@@ -8,11 +8,16 @@
 // looks drawn inside a page that wears another.
 import fs from "node:fs";
 
+// How strongly every look tints the surfaces. At 1 the warmer looks (dawn, ember, rose) sat so close to Parley's own cream
+// that applying them seemed to change nothing; at 1.9 each one reads as its colour at a glance, and text keeps its contrast
+// because only the hue and colour move, never the lightness.
+const STRENGTH = 1.9;
+
 const LOOKS = {
   // hue (OKLCH degrees), how much colour the surfaces take, the sheen's two colours light and dark, the incoming bubble at night
-  dawn: { hue: 52, chroma: 0.9, sheen: ["#ffd9b0", "#ffb8cc"], sheenDark: ["#ffbf8f", "#ff9fbd"] },
+  dawn: { hue: 62, chroma: 0.95, sheen: ["#ffd9b0", "#ffb8cc"], sheenDark: ["#ffbf8f", "#ff9fbd"] },
   tide: { hue: 205, chroma: 1, sheen: ["#a6f2e8", "#86bfff"], sheenDark: ["#6fe6dc", "#5fa8ff"] },
-  ember: { hue: 34, chroma: 1.25, sheen: ["#ffc685", "#ff8c6b"], sheenDark: ["#ffb061", "#ff7a57"] },
+  ember: { hue: 30, chroma: 1.25, sheen: ["#ffc685", "#ff8c6b"], sheenDark: ["#ffb061", "#ff7a57"] },
   fern: { hue: 138, chroma: 0.95, sheen: ["#dcf3ad", "#92d8b4"], sheenDark: ["#c6ea85", "#6fcf9e"] },
   dusk: { hue: 288, chroma: 1.05, sheen: ["#d2c2ff", "#93abff"], sheenDark: ["#b9a3ff", "#7f99ff"] },
   rose: { hue: 352, chroma: 1, sheen: ["#ffcbe2", "#f59fc9"], sheenDark: ["#ffadd2", "#ee84b9"] },
@@ -38,7 +43,7 @@ function hex(L, C, h, alpha) {
 }
 
 function light({ hue: h, chroma: k }) {
-  const c = (x) => x * k;
+  const c = (x) => x * k * STRENGTH;
   const ink = hex(0.235, c(0.03), h);
   return {
     "--background": hex(0.955, c(0.03), h),
@@ -95,7 +100,7 @@ function withAlpha(hexColour, a) {
 }
 
 function dark({ hue: h, chroma: k }) {
-  const c = (x) => x * k;
+  const c = (x) => x * k * 0.75 * STRENGTH;
   const ivory = hex(0.945, c(0.016), h);
   return {
     "--background": hex(0.168, c(0.03), h),
@@ -153,8 +158,8 @@ for (const [id, look] of Object.entries(LOOKS)) {
   const L = light(look);
   const D = dark(look);
   bars[id] = { light: L["--background"], dark: D["--background"] };
-  const inLight = hex(0.995, 0.007 * look.chroma, look.hue);
-  const inDark = hex(0.27, 0.036 * look.chroma, look.hue);
+  const inLight = hex(0.995, 0.007 * look.chroma * STRENGTH, look.hue);
+  const inDark = hex(0.27, 0.036 * look.chroma * STRENGTH * 0.75, look.hue);
   out.push(block(`[data-plus-look="${id}"]`, { ...L, "--look-sheen": `linear-gradient(155deg, ${look.sheen[0]}, ${look.sheen[1]})`, "--look-in": inLight }));
   out.push(block(`.dark [data-plus-look="${id}"], :root.dark:not(.black)[data-plus-look="${id}"]`, { ...D, "--look-sheen": `linear-gradient(155deg, ${look.sheenDark[0]}, ${look.sheenDark[1]})`, "--look-in": inDark }));
   // The received bubble takes the look's lightest surface; the sent one its sheen, over the sent colour, in the shapes that
@@ -169,8 +174,9 @@ for (const [id, look] of Object.entries(LOOKS)) {
 }
 // Power saving draws the glass solid in the page's own colours (app/globals.css): the look's, under a look.
 for (const [id, look] of Object.entries(LOOKS)) {
-  out.push(`html[data-power-save="true"][data-plus-look="${id}"] { --glass: ${hex(0.972, 0.02 * look.chroma, look.hue)}; --glass-strong: ${hex(0.978, 0.016 * look.chroma, look.hue)}; }`);
-  out.push(`html[data-power-save="true"][data-plus-look="${id}"].dark:not(.black) { --glass: ${hex(0.215, 0.03 * look.chroma, look.hue)}; --glass-strong: ${hex(0.235, 0.034 * look.chroma, look.hue)}; }`);
+  const k = look.chroma * STRENGTH;
+  out.push(`html[data-power-save="true"][data-plus-look="${id}"] { --glass: ${hex(0.972, 0.02 * k, look.hue)}; --glass-strong: ${hex(0.978, 0.016 * k, look.hue)}; }`);
+  out.push(`html[data-power-save="true"][data-plus-look="${id}"].dark:not(.black) { --glass: ${hex(0.215, 0.03 * k * 0.75, look.hue)}; --glass-strong: ${hex(0.235, 0.034 * k * 0.75, look.hue)}; }`);
 }
 out.push("/* plus-looks:end */");
 
@@ -192,4 +198,33 @@ const ts = `// Written by scripts/plus-looks.mjs: the browser bar's colour for e
 export const LOOK_BARS: Record<string, { light: string; dark: string }> = ${JSON.stringify(bars, null, 2)};
 `;
 fs.writeFileSync(new URL("../lib/plus-look-bars.ts", import.meta.url), ts);
+// The Android app's copy (ui/theme/PlusColours.kt LOOKS), from the same numbers, between its markers.
+const argb = (h, a = "FF") => `0x${a}${h.slice(1).toUpperCase()}`;
+const ktEntries = [];
+const classicKt = `        "classic" to (mapOf("background" to 0xFFF5F1E8, "foreground" to 0xFF1F1D1A, "card" to 0xFFFBF8F2, "primary" to 0xFF1F1D1A, "onPrimary" to 0xFFF5F1E8, "muted" to 0xFFEBE5D6, "mutedForeground" to 0xFF6B655A, "border" to 0xFFDDD5C2, "glass" to 0xB2FBF8F2, "field" to 0xFFF9F6EF, "glassLine" to 0x1A1F1D1A, "glassShadow" to 0x381F1D1A, "chrome" to 0xFFFBF8F2, "surface" to 0xFFFBF8F2, "metalTop" to 0xFF4A4742, "metalMid" to 0xFF1F1D1A, "metalBottom" to 0xFF12110F, "metalText" to 0xFFF5F1E8, "bubbleIn" to 0xFFFFFFFF) to mapOf("background" to 0xFF141311, "foreground" to 0xFFF2EDE3, "card" to 0xFF1C1A17, "muted" to 0xFF262420, "mutedForeground" to 0xFFA59E91, "border" to 0xFF34312B, "glass" to 0xB8262420, "field" to 0xFF211F1C, "glassLine" to 0x17F2EDE3, "chrome" to 0xFF1F1D1A, "surface" to 0xFF23211D, "metalTop" to 0xFFFFFCF5, "metalMid" to 0xFFECE6DA, "metalBottom" to 0xFFCDC6B7, "metalText" to 0xFF1F1D1A, "bubbleIn" to 0xFF262420)),`;
+ktEntries.push(classicKt);
+for (const [id, look] of Object.entries(LOOKS)) {
+  const L = light(look), D = dark(look);
+  const k = look.chroma * STRENGTH;
+  const map = (o) => "mapOf(" + Object.entries(o).map(([key, v]) => `"${key}" to ${v}`).join(", ") + ")";
+  const lm = {
+    background: argb(L["--background"]), foreground: argb(L["--foreground"]), card: argb(L["--card"]), primary: argb(L["--primary"]), onPrimary: argb(L["--primary-foreground"]),
+    muted: argb(L["--muted"]), mutedForeground: argb(L["--muted-foreground"]), border: argb(L["--border"]), glass: argb(L["--field"]), field: argb(L["--field"]),
+    glassLine: argb(hex(0.3, 0.05 * k, look.hue), "1A"), glassShadow: argb(hex(0.3, 0.07 * k, look.hue), "38"), chrome: argb(L["--chrome-fill"]), surface: argb(L["--surface"]),
+    bubbleIn: argb(hex(0.995, 0.007 * k, look.hue)),
+  };
+  const dm = {
+    background: argb(D["--background"]), foreground: argb(D["--foreground"]), card: argb(D["--card"]), muted: argb(D["--muted"]), mutedForeground: argb(D["--muted-foreground"]),
+    border: argb(D["--border"]), glass: argb(D["--field"]), field: argb(D["--field"]), glassLine: argb(hex(0.94, 0.02 * k * 0.75, look.hue), "17"), chrome: argb(D["--chrome-fill"]),
+    surface: argb(D["--surface"]), bubbleIn: argb(hex(0.27, 0.036 * k * 0.75, look.hue)),
+  };
+  ktEntries.push(`        "${id}" to (${map(lm)} to ${map(dm)}),`);
+}
+const ktPath = new URL("../native/android/app/src/main/java/app/parley/android/ui/theme/PlusColours.kt", import.meta.url);
+let kt = fs.readFileSync(ktPath, "utf8");
+const ks = kt.indexOf("    val LOOKS: Map<String, Pair<Map<String, Long>, Map<String, Long>>> = mapOf(\n");
+const ke = kt.indexOf("    )\n", ks);
+if (ks < 0 || ke < 0) throw new Error("no LOOKS in PlusColours.kt");
+kt = kt.slice(0, ks) + "    val LOOKS: Map<String, Pair<Map<String, Long>, Map<String, Long>>> = mapOf(\n" + ktEntries.join("\n") + "\n" + kt.slice(ke);
+fs.writeFileSync(ktPath, kt);
 console.log("looks written", Object.keys(LOOKS).join(" "));

@@ -1,5 +1,9 @@
 package app.parley.android.ui.components
 
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+
 import app.parley.android.data.t
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.contentDescription
@@ -78,6 +82,8 @@ fun TitledList(
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+    var titleH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+    var underFull by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
     val small = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val px24 = with(density) { 24.dp.toPx() }
     val px8 = with(density) { 8.dp.toPx() }
@@ -91,17 +97,69 @@ fun TitledList(
     val morph by animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "morph")
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val composedHeadH = headH
-    Box(modifier.fillMaxSize()) {
+    // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes. One curve for all of
+    // it, and the list's own room at the top follows the same curve, so on Cancel nothing lands after the rest or jumps.
+    val fold = androidx.compose.animation.core.animateFloatAsState(if (folded) 1f else 0f, androidx.compose.animation.core.tween(380, easing = LiftCurve), label = "fold")
+    // The title's own height, unfolded: kept from when it was last seen whole, so the room above the list never shrinks with it.
+    var titleFull by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+    val restPx = with(density) { (statusTop + 8.dp).roundToPx() }
+    // iOS's search under a large title: it goes as the rows scroll up over it, and once gone it stays gone at the top of the
+    // list; pulling down past the top (a little further than the list goes) brings it back. The room for it is the first
+    // stretch of the list's own scroll, so the list simply rests at the end of that stretch while the search is put away.
+    var putAway by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val pullPx = with(density) { 44.dp.toPx() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val searchRoom = { if (under != null && !folded) underFull else 0 }
+    val atTopOf = { if (state.firstVisibleItemIndex > 0) Int.MAX_VALUE else state.firstVisibleItemScrollOffset }
+    androidx.compose.runtime.LaunchedEffect(state, underFull, folded) {
+        androidx.compose.runtime.snapshotFlow { atTopOf() }.collect { pos ->
+            val room = searchRoom()
+            if (room <= 0) return@collect
+            if (pos >= room) putAway = true else if (pos == 0) putAway = false
+        }
+    }
+    val pulled = androidx.compose.runtime.remember { floatArrayOf(0f) }
+    val connection = androidx.compose.runtime.remember(state) {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+                val room = searchRoom()
+                if (!putAway || room <= 0 || available.y <= 0f) { if (available.y < 0f) pulled[0] = 0f; return androidx.compose.ui.geometry.Offset.Zero }
+                val pos = atTopOf()
+                if (pos == Int.MAX_VALUE || pos - available.y >= room) return androidx.compose.ui.geometry.Offset.Zero
+                // Reaching the top with the search put away: the list stops where the search would start, and only a pull of
+                // its own past that point brings the search back. A fling stops there too.
+                val toEdge = (pos - room).coerceAtLeast(0).toFloat()
+                if (source != androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput) return androidx.compose.ui.geometry.Offset(0f, available.y - toEdge)
+                pulled[0] += available.y - toEdge
+                if (pulled[0] < pullPx) return androidx.compose.ui.geometry.Offset(0f, available.y - toEdge)
+                putAway = false
+                pulled[0] = 0f
+                return androidx.compose.ui.geometry.Offset.Zero
+            }
+            override suspend fun onPostFling(consumed: androidx.compose.ui.unit.Velocity, available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+                pulled[0] = 0f
+                // Let go half way, the search settles shown or put away, whichever is nearer, as on the iPhone.
+                val room = searchRoom()
+                val pos = atTopOf()
+                if (room > 0 && pos in 1 until room) state.animateScrollBy((if (pos < room / 2) -pos else room - pos).toFloat(), androidx.compose.animation.core.tween(260, easing = Motion.Ease))
+                return androidx.compose.ui.unit.Velocity.Zero
+            }
+        }
+    }
+    Box(modifier.fillMaxSize().nestedScroll(connection)) {
+        val padTop = with(density) {
+            val open = if (under != null && underFull > 0) maxOf(titleFull, titleH) + underFull else headH
+            val lifted = restPx + underFull
+            (open + (lifted - open) * fold.value).toInt().coerceAtLeast(0).toDp()
+        }
         LazyColumn(
             state = state,
             // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
             // screen, under the title, before its padding was known, and showed as a flash of something else.
-            // The height as this composition laid the padding out with (not as measured since): the header is measured in
-            // the same frame, after the list was composed with no room for it.
             modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
             // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
             // one), with room to spare, so the last row (Sign out) scrolls fully into view.
-            contentPadding = PaddingValues(top = with(density) { headH.toDp() }, bottom = if (bottom > 0.dp) bottom + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp else bottom),
+            contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp else bottom),
             content = content,
         )
         // Scrolled, a pane of frosted glass rises behind the title, the pills and the search: what passes under them is still
@@ -110,14 +168,22 @@ fun TitledList(
         val glass by animateFloatAsState(if (scrolled) 1f else 0f, androidx.compose.animation.core.tween(260, easing = Motion.Ease), label = "glass")
         GlassBehind(headH, { glass })
         androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
-            // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes, so the two stay
-            // one above the other the whole way; the field takes its place under the status bar and the list rises with it. One
-            // curve for all of it (the field drawing in for Cancel runs on the same), so nothing lands after the rest.
-            val fold = androidx.compose.animation.core.animateFloatAsState(if (folded) 1f else 0f, androidx.compose.animation.core.tween(380, easing = LiftCurve), label = "fold")
-            Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp)            ) { PageTitleRow(title, { morph }, actions) }
-            under?.invoke()
+            Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp).onSizeChanged { titleH = it.height; if (!folded && fold.value == 0f) titleFull = it.height }) { PageTitleRow(title, { morph }, actions) }
+            // The search goes away as the list is scrolled (the rows pass over it and it folds up under the title). Read while laid
+            // out, so scrolling never composes the header again; the list keeps the room for it, so nothing jumps. A lifted
+            // search stays put.
+            if (under != null) Box(
+                Modifier.fillMaxWidth().clipToBounds().layout { m, cons ->
+                    val pl = m.measure(cons)
+                    val p = if (folded) 0f else if (state.firstVisibleItemIndex > 0) 1f else (state.firstVisibleItemScrollOffset / pl.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
+                    val h = (pl.height * (1f - p)).toInt()
+                    layout(pl.width, h) { pl.placeWithLayer(0, h - pl.height) { alpha = (1f - p * 1.4f).coerceIn(0f, 1f) } }
+                },
+            ) { Box(Modifier.onSizeChanged { underFull = it.height }) { under() } }
         }
     }
+    // A tab opened afresh starts with its search showing; coming back to it scrolled keeps it as it was.
+    @Suppress("UNUSED_VARIABLE") val keep = scope
 }
 
 /**

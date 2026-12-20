@@ -297,23 +297,11 @@ export function PerkThumb({ perk, wide = false }: { perk: PerkKey; wide?: boolea
 // A benefit as a picture on its own tile, for a list of them (the sheet of what Plus gives): the art of its sheet, still.
 // `big`: the grid's size, the picture filling most of a 68 px tile.
 export function PerkMini({ perk, big = false }: { perk: PerkKey; big?: boolean }) {
-  let art: React.ReactNode;
-  const box = big ? "size-[58px]" : "size-[38px]";
-  if (perk === "stickers") art = <span className={cn("block", box)}><PlusStickerArt id="plus-hi" playing={false} /></span>;
-  // eslint-disable-next-line @next/next/no-img-element
-  else if (perk === "icon") art = <img src={iconSrc("gloss")} alt="" draggable={false} className={cn("shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]", big ? "size-[50px] rounded-[13px]" : "size-[34px] rounded-[9px]")} />;
-  else if (perk === "ringtones")
-    art = (
-      <span className={cn("relative block overflow-hidden shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]", big ? "size-[50px] rounded-[13px]" : "size-[34px] rounded-[9px]")}>
-        <CoverTile id="lantern" playing={false} />
-      </span>
-    );
-  else art = <ArtSprite art={PERK_ART[perk as PicturedPerk]} playing={false} className={big ? "size-[62px]" : "size-[40px]"} />;
+  // Each benefit's own line icon in the page's ink, as WhatsApp's settings rows have: no picture, no coloured tile.
+  const Icon = PERKS[perk].icon;
   return (
-    // A solid tile with a hairline edge, as an app's icon sits in a settings list (it was a pale tint of the metal, which read as
-    // a smudge behind the picture on the glass).
-    <span aria-hidden className={cn("crisp-face grid shrink-0 place-items-center overflow-hidden", big ? "size-[68px] rounded-[20px]" : "size-11 rounded-[14px]")}>
-      {art}
+    <span aria-hidden className={cn("grid shrink-0 place-items-center text-foreground", big ? "size-14" : "size-7")}>
+      <Icon className={big ? "size-[30px]" : "size-[22px]"} strokeWidth={1.8} />
     </span>
   );
 }

@@ -125,7 +125,7 @@ fun PlusScreen(nav: Navigator) {
                         Txt(t(words.first), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 20.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f))
                         Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 17.dp, stroke = 2.1f)
                     }
-                    if (i < PERKS.lastIndex) Box(Modifier.align(Alignment.BottomStart).padding(start = 72.dp).fillMaxWidth().height(1.dp).background(c.glassLine))
+                    if (i < PERKS.lastIndex) Box(Modifier.align(Alignment.BottomStart).padding(start = 56.dp).fillMaxWidth().height(1.dp).background(c.glassLine))
                 }
             }
         }

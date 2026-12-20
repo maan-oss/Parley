@@ -39,6 +39,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -212,11 +215,13 @@ object PlanOverlay {
                     .drawBehind {
                         // The card's own colour as it leaves its place, the page's once it is open: one colour all the way,
                         // whatever the theme, never a flash of a different one.
-                        drawRect(androidx.compose.ui.graphics.lerp(c.field, c.background, grow.value.coerceIn(0f, 1f)))
+                        drawRect(androidx.compose.ui.graphics.lerp(c.field, INVITE_GROUND, grow.value.coerceIn(0f, 1f)))
                     }
                     .pointerInput(Unit) { detectTapGestures { } },
             ) {
-                PlanView(o.id, o.key, scroll) { leaving = true }
+                androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides invitePalette(c)) {
+                    PlanView(o.id, o.key, scroll) { leaving = true }
+                }
             }
         }
     }
@@ -320,25 +325,28 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         LaunchedEffect(Unit) { kotlinx.coroutines.delay(40L * i); shown.animateTo(1f, spring(dampingRatio = 0.87f, stiffness = 380f)) }
         return this.graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 12.dp.toPx() }
     }
-    val card = Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))
+    val card = Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp), shadow = false)
     val heading = P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 20.sp)
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().planBackdrop(plan.optInt("cover"))) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
-            // The cover: whose plan it is, its name, and when; Back and Share sit on it and scroll away with it.
+            // The cover, as Apple Invites opens an invitation: the picture full and tall, melting at its foot into the same
+            // picture blurred behind the whole page; on it, who's hosting, the name large in the middle, when and where.
             Box {
+            Box(Modifier.matchParentSize().fadeFoot().planCover(plan.optInt("cover")).graphicsLayer { if (off) alpha = 0.85f })
             Column(
-                Modifier.fillMaxWidth().heightIn(min = 268.dp + top).planCover(plan.optInt("cover")).graphicsLayer { if (off) alpha = 0.85f }
-                    .padding(start = 20.dp, end = 20.dp, top = top + 68.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.Bottom,
+                Modifier.fillMaxWidth().heightIn(min = 430.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 22.dp),
+                verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Column(Modifier.enter(0), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.enter(0), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), androidx.compose.ui.geometry.Offset(0f, 1f), 18f)
+                    Row(Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Avatar(makerName, makerHue, "", 22.dp)
-                        Txt(t("chats.plan.by", "name" to first(makerName)), P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White.copy(alpha = 0.9f), weight = FontWeight.SemiBold, maxLines = 1)
+                        Txt(t("chats.plan.by", "name" to first(makerName)), P.type.subhead.copy(fontSize = 13.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
                     }
-                    Txt(plan.optString("title"), P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 32.4.sp, letterSpacing = (-0.75).sp, textDecoration = if (off) TextDecoration.LineThrough else null), color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = FontWeight.Bold)
-                    Txt(if (at != null) dayWords(at.optLong("start")) + " · " + hoursWords(at) else t("chats.plan.finding"), P.type.body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.9f), weight = FontWeight.Medium)
+                    Txt(plan.optString("title"), P.type.largeTitle.copy(fontSize = 36.sp, lineHeight = 38.sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null), color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+                    Txt(if (at != null) dayWords(at.optLong("start")) + " · " + hoursWords(at) else t("chats.plan.finding"), P.type.body.copy(fontSize = 16.sp, shadow = shade), color = Color.White, weight = FontWeight.SemiBold, align = TextAlign.Center)
+                    plan.optString("place").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.body.copy(fontSize = 15.sp, shadow = shade), color = Color.White.copy(alpha = 0.82f), align = TextAlign.Center, maxLines = 2) }
                 }
             }
             TopBar(top, onBack) {
@@ -534,6 +542,60 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
 
     }
 }
+
+/** The ground under a plan while it opens and loads: near black, so the cover's colours come up out of it. */
+private val INVITE_GROUND = Color(0xFF0E0E10)
+
+/**
+ * A plan's page wears its own look whatever the app's theme, as Apple Invites does: light words on dark frosted glass over the
+ * cover, the chosen answer a white pill. Everything on the page draws from this palette, so no part is left in the app's cream.
+ */
+private fun invitePalette(base: app.parley.android.ui.theme.Palette): app.parley.android.ui.theme.Palette = app.parley.android.ui.theme.Dark.copy(
+    background = INVITE_GROUND,
+    foreground = Color.White,
+    card = Color.White.copy(alpha = 0.10f),
+    surface = Color(0xFF1C1C1F),
+    muted = Color.White.copy(alpha = 0.08f),
+    mutedForeground = Color.White.copy(alpha = 0.68f),
+    border = Color.White.copy(alpha = 0.14f),
+    field = Color.White.copy(alpha = 0.11f),
+    glass = Color.White.copy(alpha = 0.13f),
+    glassLine = Color.White.copy(alpha = 0.14f),
+    glassShadow = Color.Transparent,
+    chrome = Color.White.copy(alpha = 0.14f),
+    metalTop = Color.White, metalMid = Color(0xFFF3F3F3), metalBottom = Color(0xFFDCDCDC), metalText = Color(0xFF111111),
+    danger = base.danger,
+)
+
+/** The page's ground: the plan's own cover, blurred out of all detail and dimmed, filling the screen behind everything. */
+private fun Modifier.planBackdrop(cover: Int): Modifier = this.drawBehind {
+    drawRect(INVITE_GROUND)
+    PlanCoverArt.of(if (cover in 0..7) cover else 0)?.let { img ->
+        // Drawn from a copy a few pixels across, stretched smooth: a blur that costs nothing and looks the same on every phone.
+        val tiny = PlanBlur.of(cover, img)
+        drawImage(tiny, srcOffset = androidx.compose.ui.unit.IntOffset.Zero, srcSize = androidx.compose.ui.unit.IntSize(tiny.width, tiny.height), dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), filterQuality = androidx.compose.ui.graphics.FilterQuality.High)
+    }
+    drawRect(Color.Black.copy(alpha = 0.42f))
+}
+
+private object PlanBlur {
+    private val kept = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap>()
+    fun of(cover: Int, img: androidx.compose.ui.graphics.ImageBitmap): androidx.compose.ui.graphics.ImageBitmap = synchronized(kept) {
+        kept.getOrPut(cover) {
+            // Down to a sliver, then up to a size that stretches smoothly: two steps keep it soft rather than blocky.
+            val small = android.graphics.Bitmap.createScaledBitmap(img.asAndroidBitmap(), 12, 8, true)
+            android.graphics.Bitmap.createScaledBitmap(small, 96, 64, true).asImageBitmap()
+        }
+    }
+}
+
+/** The cover fading out at its foot into the page behind it. */
+private fun Modifier.fadeFoot(): Modifier = this
+    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0.55f to Color.Black, 1f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+    }
 
 @Composable
 private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @Composable () -> Unit) {

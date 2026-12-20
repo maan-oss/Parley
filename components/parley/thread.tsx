@@ -1922,7 +1922,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             // Its words at one size, on a second line where they need it: set smaller to stay on one line, they were
                             // measured as the chat opened (at a narrow width, then a font arriving) and shrank, grew and shrank again.
                             // As WhatsApp on the iPhone says it: in the middle, what happened, and Verify contact under it.
-                            className="inline-flex max-w-[86%] flex-col items-center gap-0.5 rounded-[14px] bg-foreground/[0.05] px-3.5 py-1.5 text-center text-[12.5px] leading-[17px] text-pretty text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
+                            className="inline-flex max-w-[86%] flex-col items-center gap-0.5 rounded-[14px] bg-(--surface) px-3.5 py-1.5 text-center text-[12.5px] leading-[17px] text-pretty text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)] transition-[filter] hover:brightness-[0.98] active:brightness-95"
                           >
                             <span className="inline-flex items-center gap-1.5">
                               <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
@@ -1937,7 +1937,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             type="button"
                             data-pin-line
                             onClick={() => jump(m.meta.pinNotice!)}
-                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08]"
+                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-(--surface) px-3 py-1 text-[12.5px] text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)] transition-[filter] hover:brightness-[0.98]"
                           >
                             <Pin size={12} strokeWidth={2.2} className="shrink-0" aria-hidden />
                             <span dir="auto" className="truncate">
@@ -1952,7 +1952,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             type="button"
                             data-board-line
                             onClick={() => setBoardOpen(true)}
-                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08]"
+                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-(--surface) px-3 py-1 text-[12.5px] text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)] transition-[filter] hover:brightness-[0.98]"
                           >
                             <StickyNote size={12} strokeWidth={2.2} className="shrink-0" aria-hidden />
                             <span dir="auto" className="truncate">{systemText(m, lang)}</span>
@@ -1960,7 +1960,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                         </div>
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
-                          <span data-system-line dir="auto" className="max-w-[86%] rounded-[16px] bg-foreground/[0.05] px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-muted-foreground">{systemText(m, lang)}</span>
+                          <span data-system-line dir="auto" className="max-w-[86%] rounded-[16px] bg-(--surface) px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)]">{systemText(m, lang)}</span>
                         </div>
                       ) : (
                         <MessageRow

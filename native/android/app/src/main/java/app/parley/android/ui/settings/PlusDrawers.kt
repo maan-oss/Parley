@@ -333,12 +333,16 @@ object PlusDrawers {
         val c = P.colors
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
         var current by remember { mutableStateOf(settings.optString("plusLook").ifEmpty { "classic" }) }
+        // Each look as a phone big enough to read (about half the screen wide, the next one peeking in), the drawer no taller
+        // than one row of them: the look is judged by its colours, so they're shown at a size where the colours can be seen.
+        val cardW = (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.5f).coerceIn(150f, 230f).dp
         Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Txt(t("settings.plus.looksNote"), P.type.subhead, color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 LOOKS.forEach { look ->
                     val on = look.id == current
                     // No shrink while it's held: scaling the little phone made its ring and hairlines shimmer and jump.
-                    Column(Modifier.width(150.dp).press(scaleTo = 1f) {
+                    Column(Modifier.width(cardW).press(scaleTo = 1f) {
                         if (on) return@press
                         current = look.id
                         // A ringtone someone picked themselves stays; Parley's own, or one a look set, goes with the look.
@@ -372,7 +376,7 @@ object PlusDrawers {
             val c = P.colors
             val shape = RoundedCornerShape(28.dp)
             Column(
-                Modifier.fillMaxWidth().height(288.dp)
+                Modifier.fillMaxWidth().aspectRatio(0.52f)
                     .softShadow(shape, Shadow(radius = 28.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 14.dp)))
                     .choiceRing(ring, 28.dp, outer.foreground, outer.border)
                     .clip(shape).background(c.background),

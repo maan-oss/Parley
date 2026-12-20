@@ -1,6 +1,7 @@
 package app.parley.android.ui.settings
 
 import android.graphics.Bitmap
+import app.parley.android.ui.components.glass
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import androidx.compose.animation.Crossfade
@@ -407,41 +408,37 @@ private fun WallpapersCard(on: Boolean) {
     }
 }
 
-/** plus-perks.tsx PerkMini: a benefit's own picture on a solid tile with a hairline edge, as an app's icon sits in a list. */
+/** Each benefit's mark: a plain line icon, as WhatsApp's settings rows have, in the page's own ink. */
+internal fun perkIcon(perk: String): app.parley.android.ui.icons.LineIcon = when (perk) {
+    "stickers" -> app.parley.android.ui.icons.Lucide.sticker
+    "colours" -> app.parley.android.ui.icons.Lucide.palette
+    "ringtones" -> app.parley.android.ui.icons.Lucide.bellRing
+    "lists" -> app.parley.android.ui.icons.Lucide.folders
+    "pins" -> app.parley.android.ui.icons.Lucide.pin
+    "looks" -> app.parley.android.ui.icons.Lucide.sparkles
+    "wallpapers" -> app.parley.android.ui.icons.Lucide.wallpaper
+    "bubbles" -> app.parley.android.ui.icons.Lucide.messageCircle
+    "portrait" -> app.parley.android.ui.icons.Lucide.panelTop
+    "moving" -> app.parley.android.ui.icons.Lucide.circleUserRound
+    else -> app.parley.android.ui.icons.Lucide.sparkles
+}
+
+/** A benefit in a list: its icon alone, no picture and no coloured tile. */
 @Composable
 internal fun PerkMini(perk: String, big: Boolean = false) {
     val c = P.colors
-    val tile = if (big) 68.dp else 44.dp
-    val shape = RoundedCornerShape(if (big) 20.dp else 14.dp)
-    Box(Modifier.size(tile).clip(shape).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.08f), shape), contentAlignment = Alignment.Center) {
-        when (perk) {
-            "stickers" -> SiteArt("/stickers/still/plus-hi.webp?r=17", Modifier.size(if (big) 58.dp else 38.dp))
-            "ringtones" -> CoverTile("lantern", 0xFF26606B, 0xFF0B2A31, Modifier.size(if (big) 50.dp else 34.dp).clip(RoundedCornerShape(if (big) 13.dp else 9.dp)))
-            else -> SiteArt("/plus-art/still/$perk.webp", Modifier.size(if (big) 62.dp else 40.dp))
-        }
+    Box(Modifier.size(if (big) 56.dp else 28.dp), contentAlignment = Alignment.Center) {
+        app.parley.android.ui.icons.Icon(perkIcon(perk), c.foreground, size = if (big) 30.dp else 22.dp, stroke = 1.8f)
     }
 }
 
-/** plus-perks.tsx PerkArt, still: the picture at the top of a benefit's sheet, on a soft light of the app's colour. */
+/** The top of a benefit's sheet: its icon, large, on a plain glass circle. */
 @Composable
 internal fun PerkArt(perk: String) {
     val c = P.colors
-    Box(Modifier.fillMaxWidth().height(232.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.fillMaxSize().background(Brush.radialGradient(listOf(c.metalMid.copy(alpha = 0.24f), Color.Transparent))))
-        when (perk) {
-            "stickers" -> Box(contentAlignment = Alignment.Center) {
-                listOf("plus-bao-hi" to -1, "plus-kiko-hi" to 1, "plus-hi" to 0).forEach { (id, k) ->
-                    SiteArt("/stickers/still/$id.webp?r=17", Modifier.offset(x = (k * 70).dp, y = (abs(k) * 10).dp).size(if (k == 0) 150.dp else 110.dp).graphicsLayer { rotationZ = k * 8f })
-                }
-            }
-            "ringtones" -> Box(contentAlignment = Alignment.Center) {
-                listOf(0, 2, 1).forEach { i ->
-                    val k = i - 1
-                    val (id, cols) = COVERS[i]
-                    CoverTile(id, cols.first, cols.second, Modifier.offset(x = (k * 40).dp, y = (abs(k) * 6).dp).size(70.dp).graphicsLayer { rotationZ = k * 10f; val s = if (k == 0) 1.05f else 0.88f; scaleX = s; scaleY = s }.clip(RoundedCornerShape(18.dp)))
-                }
-            }
-            else -> SiteArt("/plus-art/still/$perk.webp", Modifier.size(210.dp))
+    Box(Modifier.fillMaxWidth().height(160.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(96.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) {
+            app.parley.android.ui.icons.Icon(perkIcon(perk), c.foreground, size = 42.dp, stroke = 1.6f)
         }
     }
 }

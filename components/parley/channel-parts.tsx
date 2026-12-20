@@ -11,7 +11,7 @@ export function ChannelAvatar({ name, hue, size = 44, className, official }: { n
   // Parley's own channel wears the app's mark, on the app's ink whatever the theme.
   if (official)
     return (
-      <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-[30%] bg-[#151311] ring-1 ring-white/10 select-none", className)} style={{ width: size, height: size }}>
+      <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-[41%] bg-[#151311] ring-1 ring-white/10 select-none", className)} style={{ width: size, height: size }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo-white.svg" alt="" draggable={false} style={{ width: Math.round(size * 0.5), height: Math.round(size * 0.5) }} />
       </span>
@@ -19,7 +19,7 @@ export function ChannelAvatar({ name, hue, size = 44, className, official }: { n
   return (
     <span
       aria-hidden
-      className={cn("grid shrink-0 place-items-center rounded-[30%] font-semibold tracking-tight text-white select-none", className)}
+      className={cn("grid shrink-0 place-items-center rounded-[41%] font-semibold tracking-tight text-white select-none", className)}
       style={{ width: size, height: size, background: hueGradient(hue), fontSize: Math.round(size * 0.38) }}
     >
       {initials(name) || "#"}

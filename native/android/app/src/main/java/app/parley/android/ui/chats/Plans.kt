@@ -12,6 +12,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -48,6 +50,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -89,36 +92,33 @@ private const val PLAN_ASKS_MAX = 3
 private const val PLAN_ASK_CHARS = 80
 private const val PLAN_SPOTS_MAX = 500
 
-/** plan-parts.tsx COVERS: a few soft pools of light over a deep ground, dark enough under the title for white words. */
-private class Cover(val ground: Pair<Long, Long>, val light: List<Long>)
+/**
+ * plan-parts.tsx coverStyle: eight illustrated scenes (scripts/plan-covers.mjs draws them into assets/plan-covers), each
+ * darker at its foot where the title sits in white, with a shade over that foot too. While a picture is read, its own colour.
+ */
+private val COVER_GROUNDS = listOf(0xFF4A1D4A, 0xFF0B3C46, 0xFF8F3A13, 0xFF1F4A30, 0xFF141B2E, 0xFF5E1A35, 0xFF1D164F, 0xFF2C1A10)
+private val COVERS = COVER_GROUNDS.indices.toList()
 
-private val COVERS = listOf(
-    Cover(0xFF6D2C5A to 0xFF2A1736, listOf(0xFFFF9F7A, 0xFFD0558A, 0xFFFFD2A8)),
-    Cover(0xFF135A66 to 0xFF0B2731, listOf(0xFF6FE0CF, 0xFF2C94A6, 0xFFC9FFF3)),
-    Cover(0xFFA3401A to 0xFF47190B, listOf(0xFFFFC95E, 0xFFEF7A2D, 0xFFFFE9B0)),
-    Cover(0xFF2B5C36 to 0xFF102417, listOf(0xFFC4E58F, 0xFF4EA25D, 0xFFF1FFD2)),
-    Cover(0xFF283244 to 0xFF0D1016, listOf(0xFF8FB0D6, 0xFF4C5F86, 0xFFE1ECFF)),
-    Cover(0xFF862A44 to 0xFF350D1D, listOf(0xFFFFB3BD, 0xFFD4536B, 0xFFFFE1E4)),
-)
-
-/** One radial pool, rx by ry (fractions of the box) at (cx, cy), from `color` to nothing at `stop`. */
-private fun DrawScope.pool(color: Color, rx: Float, ry: Float, cx: Float, cy: Float, stop: Float) {
-    val w = size.width; val h = size.height
-    val r = rx * w
-    val center = Offset(cx * w, cy * h)
-    scale(1f, (ry * h) / r, pivot = center) {
-        drawCircle(Brush.radialGradient(0f to color, stop to Color.Transparent, center = center, radius = r), radius = r * 1.2f, center = center)
+internal object PlanCoverArt {
+    private val kept = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>()
+    fun of(i: Int): androidx.compose.ui.graphics.ImageBitmap? = synchronized(kept) {
+        kept.getOrPut(i) {
+            runCatching { app.parley.android.ParleyApp.instance.assets.open("plan-covers/$i.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull()
+        }
     }
 }
 
-/** coverStyle: the ground at 160°, three pools of light, and a shade under the words. */
 internal fun Modifier.planCover(cover: Int): Modifier = this.drawBehind {
-    val c = COVERS.getOrElse(cover) { COVERS[0] }
-    drawRect(Brush.linearGradient(listOf(Color(c.ground.first), Color(c.ground.second)), start = Offset(size.width * 0.33f, 0f), end = Offset(size.width * 0.67f, size.height)))
-    pool(Color(c.light[0]).copy(alpha = 0.8f), 0.9f, 0.7f, 0.12f, 0f, 0.62f)
-    pool(Color(c.light[1]).copy(alpha = 0.7f), 0.7f, 0.8f, 1f, 0.3f, 0.6f)
-    pool(Color(c.light[2]).copy(alpha = 0.4f), 0.4f, 0.3f, 0.7f, 0.08f, 0.7f)
-    drawRect(Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.28f)))
+    val i = if (cover in COVER_GROUNDS.indices) cover else 0
+    drawRect(Color(COVER_GROUNDS[i]))
+    PlanCoverArt.of(i)?.let { img ->
+        // Cropped to fill, from the middle, as CSS background-size: cover.
+        val scale = maxOf(size.width / img.width, size.height / img.height)
+        val w = (size.width / scale).toInt().coerceAtMost(img.width)
+        val h = (size.height / scale).toInt().coerceAtMost(img.height)
+        drawImage(img, srcOffset = androidx.compose.ui.unit.IntOffset((img.width - w) / 2, (img.height - h) / 2), srcSize = androidx.compose.ui.unit.IntSize(w, h), dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
+    }
+    drawRect(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.38f)))
 }
 
 /** The covers, for a plan's card in a chat (thread/Bubble.kt). */
@@ -377,15 +377,17 @@ object PlanSheet {
         val first = times.firstOrNull() ?: opened
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             PlanCover(d.cover, d.line, d.title.trim().ifEmpty { t("chats.plan.name") }, faint = d.title.isBlank())
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)) {
+            // The covers as little pictures in a row to slide through (Apple Invites' backgrounds), the chosen one ringed.
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 COVERS.indices.forEach { i ->
                     val on = d.cover == i
-                    val k by animateFloatAsState(if (on) 1.05f else 1f, label = "swatch")
+                    val k by animateFloatAsState(if (on) 1.04f else 1f, label = "swatch")
                     val ring = c.foreground
+                    val tile = RoundedCornerShape(12.dp)
                     Box(
-                        Modifier.size(36.dp).graphicsLayer { scaleX = k; scaleY = k }
-                            .drawBehind { if (on) drawCircle(ring, radius = size.minDimension / 2 + 3.5.dp.toPx(), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx())) }
-                            .clip(CircleShape).planCover(i).border(1.dp, Color.White.copy(alpha = 0.18f), CircleShape)
+                        Modifier.padding(4.dp).width(68.dp).height(44.dp).graphicsLayer { scaleX = k; scaleY = k }
+                            .drawBehind { if (on) drawRoundRect(ring, topLeft = Offset(-3.5.dp.toPx(), -3.5.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width + 7.dp.toPx(), size.height + 7.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(15.5.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx())) }
+                            .clip(tile).planCover(i).border(1.dp, Color.White.copy(alpha = 0.14f), tile)
                             .semantics { contentDescription = t("chats.plan.cover") + " " + Fmt.number(i + 1) }.press(scaleTo = 0.92f) { d.cover = i },
                     )
                 }

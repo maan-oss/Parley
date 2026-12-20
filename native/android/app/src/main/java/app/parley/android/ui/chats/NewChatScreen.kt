@@ -125,13 +125,13 @@ private fun ActionRow(icon: LineIcon, title: String, subtitle: String? = null, o
 }
 
 @Composable
-internal fun PersonLine(name: String, hue: Int, photo: String, online: Boolean, sub: String, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
+internal fun PersonLine(name: String, hue: Int, photo: String, online: Boolean, sub: String, trailing: (@Composable () -> Unit)? = null, mark: String? = null, onClick: () -> Unit) {
     val c = P.colors
     Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).semantics { role = Role.Button }.press(scaleTo = 1f, onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Avatar(name, hue, photo, 42.dp, online = online)
         Column(Modifier.weight(1f)) {
-            Txt(name, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.Medium, maxLines = 1)
-            Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1)
+            Txt(name, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.Medium, maxLines = 1, mark = mark)
+            Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1, mark = mark?.takeIf { sub.startsWith("@") })
         }
         trailing?.invoke()
     }
@@ -327,7 +327,7 @@ fun NewChatScreen(nav: Navigator) {
                 item(key = "l:$letter") {
                     Column(Modifier.padding(bottom = 12.dp)) {
                         Txt(letter, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 6.dp, bottom = 6.dp))
-                        CardRows(people.size) { i -> val u = people[i]; PersonLine(u.name, u.hue, u.photo, u.online, u.about.ifBlank { "@" + u.handle }, opener(u.id)) { open(u.id) } }
+                        CardRows(people.size) { i -> val u = people[i]; PersonLine(u.name, u.hue, u.photo, u.online, u.about.ifBlank { "@" + u.handle }, opener(u.id), mark = query) { open(u.id) } }
                     }
                 }
             }
@@ -336,7 +336,7 @@ fun NewChatScreen(nav: Navigator) {
                     Heading(t("chats.new.onParley"))
                     CardRows(others.size) { i ->
                         val u = others[i]
-                        PersonLine(u.name, u.hue, u.photo, u.online, u.about.ifBlank { "@" + u.handle }, opener(u.id) ?: { Box(Modifier.padding(end = 4.dp)) { Icon(Lucide.userPlus, c.mutedForeground, size = 18.dp, stroke = 1.9f) } }) { open(u.id) }
+                        PersonLine(u.name, u.hue, u.photo, u.online, u.about.ifBlank { "@" + u.handle }, opener(u.id) ?: { Box(Modifier.padding(end = 4.dp)) { Icon(Lucide.userPlus, c.mutedForeground, size = 18.dp, stroke = 1.9f) } }, mark = query) { open(u.id) }
                     }
                 }
             }

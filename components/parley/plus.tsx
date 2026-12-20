@@ -516,7 +516,7 @@ function PerkRows({ keys, onOpen, label, member }: { keys: PerkKey[]; onOpen: (k
               <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium text-balance">{t(PERKS[key].row)}</span>
               <ChevronRight size={17} strokeWidth={2.1} aria-hidden className="shrink-0 text-muted-foreground/70 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100" />
             </button>
-            {i < keys.length - 1 && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 ms-[72px] h-px bg-(--glass-line)" />}
+            {i < keys.length - 1 && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 ms-[56px] h-px bg-(--glass-line)" />}
           </li>
         ))}
       </ul>

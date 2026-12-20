@@ -197,20 +197,11 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
     var overview by remember { mutableStateOf<JSONObject?>(null) }
     LaunchedEffect(Unit) { overview = repo.action("channelOverview", "[]")?.optJSONObject("overview") }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader(t("channels.navLabel"), onBack = { nav.pop() })
+        // Making one's own is the + at the top, as on Updates, not a card above the channels to follow.
+        BackHeader(t("channels.navLabel"), onBack = { nav.pop() }) {
+            app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { nav.push(Route.NewChannel) }
+        }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
-            item(key = "new") {
-                Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                    Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.NewChannel) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(44.dp).clip(CircleShape).background(P.colors.foreground), contentAlignment = Alignment.Center) { Icon(Lucide.plus, P.colors.background, size = 22.dp) }
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Txt(t("channels.create.title"), P.type.headline)
-                            Txt(t("channels.native.createSub"), P.type.subhead, color = P.colors.mutedForeground)
-                        }
-                    }
-                }
-            }
             val o = overview
             if (o == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 4) }
             else {
@@ -490,7 +481,8 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
  *  the app's ink, whatever the theme. */
 @Composable
 fun ChannelFace(c: JSONObject, size: androidx.compose.ui.unit.Dp) {
-    val shape = RoundedCornerShape(size * 0.3f)
+    // Rounded to sit with the 22dp cards and rows around it (a 46dp face takes 19dp corners), not a sharper tile inside them.
+    val shape = RoundedCornerShape(size * 0.41f)
     if (c.optBoolean("official")) Box(
         Modifier.size(size).clip(shape).background(androidx.compose.ui.graphics.Color(0xFF151311)).border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.1f), shape),
         contentAlignment = Alignment.Center,

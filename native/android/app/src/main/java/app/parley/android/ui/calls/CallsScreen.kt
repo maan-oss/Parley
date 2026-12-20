@@ -1,6 +1,7 @@
 package app.parley.android.ui.calls
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -150,20 +151,21 @@ fun CallsScreen(nav: Navigator) {
             CircleButton(Lucide.plus, t("calls.header.newCall")) { startCall() }
         },
     ) {
-        item(key = "filter") {
+        // While searching only what's found shows: the switch, the favourites, the link and booked calls fold away with the title.
+        val searching = lifted || looking
+        if (!searching) item(key = "filter") {
             // The search bar's own room under it (pb-3), then the switch.
-            Segmented(listOf("all" to t("calls.filter.all"), "missed" to t("calls.filter.missed")), tab, Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp)) { tab = it }
+            Segmented(listOf("all" to t("calls.filter.all"), "missed" to t("calls.filter.missed")), tab, Modifier.animateItem(fadeInSpec = androidx.compose.animation.core.tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.components.LiftCurve)).padding(start = 16.dp, end = 16.dp, top = 2.dp)) { tab = it }
         }
-        if (!looking) {
-            // The shortcuts: call someone, schedule a call, the favourites, then a way to pick them (no keypad: people, not numbers).
-            item(key = "shortcuts") {
+        if (!searching) {
+            // The favourites, when there are any: tap to call, hold for the rest. Calling someone new, booking a call and choosing
+            // favourites live in the + and the ⋯ at the top, so they aren't repeated here.
+            if (favorites.isNotEmpty()) item(key = "shortcuts") {
                 LazyRow(
-                    Modifier.fillMaxWidth().padding(top = 8.dp).semantics { contentDescription = t("calls.shortcuts.label") },
+                    Modifier.animateItem(fadeInSpec = androidx.compose.animation.core.tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.components.LiftCurve)).fillMaxWidth().padding(top = 8.dp).semantics { contentDescription = t("calls.shortcuts.label") },
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
-                    horizontalArrangement = if (favorites.isEmpty()) Arrangement.SpaceBetween else Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    item(key = "call") { Shortcut(Glyphs.phone, t("calls.shortcuts.call")) { startCall() } }
-                    item(key = "schedule") { Shortcut(Lucide.calendarClock, t("calls.shortcuts.schedule")) { scheduleSheet(null) } }
                     for (u in favorites) item(key = "fav:" + u.id) {
                         var at by remember { mutableStateOf(Rect.Zero) }
                         Column(
@@ -184,10 +186,9 @@ fun CallsScreen(nav: Navigator) {
                             Txt(u.name.substringBefore(' '), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), weight = FontWeight.Medium, maxLines = 1, align = TextAlign.Center)
                         }
                     }
-                    item(key = "pick") { Shortcut(Lucide.star, t("calls.shortcuts.favorites")) { manageFavorites(favorites.map { it.id }) } }
                 }
             }
-            item(key = "link") { NewCallLinkRow { callLinkSheet(null) } }
+            item(key = "link") { Box(Modifier.animateItem(fadeInSpec = androidx.compose.animation.core.tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.components.LiftCurve))) { NewCallLinkRow { callLinkSheet(null) } } }
             item(key = "upcoming") {
                 UpcomingCalls(now, onEdit = { scheduleSheet(it) }, onStart = { s ->
                     act(JSONObject().put("type", "unschedule").put("id", s.id))
@@ -198,7 +199,7 @@ fun CallsScreen(nav: Navigator) {
         }
         // No heading over nothing: with no calls the empty picture says it.
         if (shown.isNotEmpty()) item(key = "recent") { Heading(t("calls.recent")) }
-        for (e in shown) item(key = e.call.id) { LogRow(e, nav, rows) }
+        for (e in shown) item(key = e.call.id) { LogRow(e, nav, rows, needle) }
         if (callable.isNotEmpty()) {
             item(key = "people") { Heading(t("thread.contactSheet.contacts")) }
             for (u in callable) item(key = "p:" + u.id) {
@@ -207,8 +208,8 @@ fun CallsScreen(nav: Navigator) {
                         Avatar(u.name, u.hue, u.photo, 48.dp)
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
-                            Txt(u.name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, maxLines = 1)
-                            Txt("@" + u.handle, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1)
+                            Txt(u.name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, maxLines = 1, mark = needle)
+                            Txt("@" + u.handle, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1, mark = needle)
                         }
                     }
                     CallKey(Glyphs.phone, t("calls.log.callVoice", "name" to u.name)) { dial(u.id, false) }
@@ -219,7 +220,7 @@ fun CallsScreen(nav: Navigator) {
         if (looking && shown.isEmpty() && callable.isEmpty()) item(key = "nomatch") {
             Txt(t("calls.pick.noMatch"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 32.dp, end = 32.dp, top = 40.dp))
         }
-        if (!looking && rows.isEmpty()) item(key = "empty") {
+        if (!searching && rows.isEmpty()) item(key = "empty") {
             app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Calls, if (tab == "missed") t("calls.empty.missed") else t("calls.empty.all"), if (tab == "missed") null else t("calls.empty.text"))
         }
     }
@@ -294,11 +295,12 @@ private fun CallKey(icon: LineIcon, label: String, onClick: () -> Unit) {
 
 /** One row of the log: the picture, the name (red for a missed call that came in), which way, the outcome, how long and when; a key to call back. */
 @Composable
-private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>) {
+private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = null) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val call = e.call
     var at by remember { mutableStateOf(Rect.Zero) }
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
     if (e.link != null) {
         val link = e.link
         val expires = link.optLong("expiresAt")
@@ -338,30 +340,35 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>) {
     val removeRow = { for (id in e.ids) act(JSONObject().put("type", "removeCall").put("id", id)) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).boundsInto { at = it }, verticalAlignment = Alignment.CenterVertically) {
         Row(
-            Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).press(scaleTo = 0.99f) {
+            // A tap opens the call's info (who, Message, Voice, Video, each call it stands for), as WhatsApp does; holding the row
+            // opens its few actions on the row itself, where the finger is, instead of a long list popping up from its edge.
+            Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).combinedClickable(
+                interactionSource = null,
+                indication = app.parley.android.ui.components.PressLook.of(0.99f),
+                onClick = { callInfo(e, nav) },
+                onLongClick = {
+                feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                 val favs = runCatching { JSONArray(repo.engine.single("favorites")) }.getOrNull()
                 val isFav = favs != null && (0 until favs.length()).any { favs.optString(it) == call.userId }
                 val items = if (group) listOf(
-                    MenuItem("info", t("calls.info.title"), Lucide.info) { callInfo(e, nav) },
                     MenuItem("voice", t("calls.voiceCall"), Glyphs.phone) { app.parley.android.calls.GroupCalls.start(call.chatId, false) },
                     MenuItem("video", t("calls.videoCall"), Glyphs.video) { app.parley.android.calls.GroupCalls.start(call.chatId, true) },
                     MenuItem("del", t("calls.menu.deleteFromLog"), Lucide.trash2, danger = true, divider = true) { removeRow() },
                 ) else listOf(
-                    MenuItem("info", t("calls.info.title"), Lucide.info) { callInfo(e, nav) },
                     MenuItem("back", t("calls.callName", "name" to call.name.substringBefore(' ').ifEmpty { t("common.unknown") }), Glyphs.phone) { dial(call.userId, false) },
                     MenuItem("video", t("calls.videoCall"), Glyphs.video) { dial(call.userId, true) },
                     MenuItem("fav", if (isFav) t("calls.menu.removeFavorite") else t("calls.menu.addFavorite"), Lucide.star, divider = true) { act(JSONObject().put("type", "favorite").put("userId", call.userId).put("value", !isFav)) },
                     MenuItem("del", t("calls.menu.deleteFromLog"), Lucide.trash2, danger = true) { removeRow() },
                 )
-                Menus.show(MenuSpec(items, title = call.name, anchor = Rect(at.left + 24f, at.top, at.left + 24f + 1f, at.bottom)))
-            }.padding(horizontal = 8.dp, vertical = 10.dp),
+                Menus.show(MenuSpec(items, title = call.name, anchor = at))
+            }).padding(horizontal = 8.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Avatar(call.name, call.hue, call.photo, 48.dp)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Txt(call.name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp), color = if (missedIn) c.danger else c.foreground, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    Txt(call.name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp), color = if (missedIn) c.danger else c.foreground, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false), mark = mark)
                     if (e.ids.size > 1) Txt(" " + t("calls.log.repeat", "count" to Fmt.number(e.ids.size)), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp), color = if (missedIn) c.danger else c.foreground)
                 }
                 // One line, so every row is the same height: the facts give way first, the time always shows.

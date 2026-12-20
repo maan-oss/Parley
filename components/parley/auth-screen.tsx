@@ -146,6 +146,8 @@ async function askAdding<T>(mode: "up" | "in" | "recover", input: object): Promi
 // `create` opens on Create account (a contact link's Create account button). `adding`: the screen is opened over the app to add
 // another account (components/parley/accounts.tsx): the account signed in stays, nothing kept on the device is touched, and
 // `onAdded` takes over once the new one is in.
+const coarsePointer = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+
 export function AuthScreen({ linkToken = null, create = false, adding, endedNote = false, seen = true, inApp = false }: { linkToken?: string | null; create?: boolean; endedNote?: boolean; seen?: boolean; inApp?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
   const { t, lang, setLang, errorText } = useI18n();
   // A browser that is shown the opening film (below) starts on Create account, the film's first choice, so choosing it has
@@ -240,6 +242,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [takenNow, setTakenNow] = useState<string | null>(null);
   // Free usernames offered when the one typed is taken (suggestHandles).
   const [ideas, setIdeas] = useState<string[]>([]);
+  // On a phone the suggestions wait for the keyboard to go down, so they don't move under a thumb that's still typing.
+  const [handleFocused, setHandleFocused] = useState(false);
   // A field nobody sees (people never fill it in; scripts that fill every field do), and when sign-up began.
   const [trap, setTrap] = useState("");
   const began = useRef(0);
@@ -911,7 +915,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           label={t("auth.field.username")}
           value={handle}
           onChange={edit("handle", setHandle, (v) => (mode === "up" ? v.toLowerCase().replace(/[^a-z0-9]/g, "") : v.toLowerCase()))}
-          onBlur={left("handle")}
+          onFocus={() => setHandleFocused(true)}
+          onBlur={() => { setHandleFocused(false); left("handle")(); }}
           maxLength={MAX_HANDLE}
           limit={MAX_HANDLE}
           autoComplete="username"
@@ -924,7 +929,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         )}
         {/* Taken: a few free ones made from the name, to pick with a tap. */}
         <AnimatePresence initial={false}>
-          {asked === "handle" && (handleTakenNow || handle === "") && ideas.length > 0 && (
+          {asked === "handle" && (handleTakenNow || handle === "") && ideas.length > 0 && !(handleFocused && coarsePointer()) && (
             <Reveal eased key="ideas">
               <div className="-mt-1 mb-2 flex flex-col gap-2 px-1" data-handle-ideas>
                 <p className="text-[13px] font-semibold text-muted-foreground">{t("auth.username.suggest")}</p>

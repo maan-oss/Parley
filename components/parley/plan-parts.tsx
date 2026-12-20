@@ -9,35 +9,19 @@ import type { Formatters } from "@/lib/i18n/format";
 // The pieces a plan shows wherever it is: its cover (the sheet that makes it, its page, its card in a chat), its time in words,
 // and a colour for each person answering. Kept small: a plan's page loads this and little else.
 
-// Six covers, each a few soft pools of light over a deep ground, dark enough under the title for white words to read on any
-// of them. Drawn by the browser from gradients alone: nothing to download.
-const COVERS: { ground: string; light: string[] }[] = [
-  // Dusk: plum, with a coral sky low on one side.
-  { ground: "linear-gradient(160deg, #6d2c5a, #2a1736)", light: ["#ff9f7a", "#d0558a", "#ffd2a8"] },
-  // Lagoon: deep teal water lit from above.
-  { ground: "linear-gradient(160deg, #135a66, #0b2731)", light: ["#6fe0cf", "#2c94a6", "#c9fff3"] },
-  // Marigold: rust and gold.
-  { ground: "linear-gradient(160deg, #a3401a, #47190b)", light: ["#ffc95e", "#ef7a2d", "#ffe9b0"] },
-  // Fern: greens of a garden after rain.
-  { ground: "linear-gradient(160deg, #2b5c36, #102417)", light: ["#c4e58f", "#4ea25d", "#f1ffd2"] },
-  // Ink: night blue with a cool sheen.
-  { ground: "linear-gradient(160deg, #283244, #0d1016)", light: ["#8fb0d6", "#4c5f86", "#e1ecff"] },
-  // Rose: wine and petal.
-  { ground: "linear-gradient(160deg, #862a44, #350d1d)", light: ["#ffb3bd", "#d4536b", "#ffe1e4"] },
-];
+// Eight illustrated covers (scripts/plan-covers.mjs draws them into public/plan-covers): dusk over hills, a lagoon under the
+// moon, dunes at golden hour, pines in mist, a city at night, flowers, confetti and string lights. Each is darker at its foot,
+// where the title sits in white, and a shade is laid over that foot as well so the words read on every one. While a picture
+// loads, the cover shows its own deep colour.
+const COVER_GROUNDS = ["#4a1d4a", "#0b3c46", "#8f3a13", "#1f4a30", "#141b2e", "#5e1a35", "#1d164f", "#2c1a10"];
 
 export function coverStyle(cover: number): CSSProperties {
-  const c = COVERS[cover] ?? COVERS[0];
-  const [a, b, glint] = c.light;
+  const i = cover >= 0 && cover < COVER_GROUNDS.length ? cover : 0;
   return {
-    backgroundColor: "#1a1a1a",
-    backgroundImage: [
-      `radial-gradient(90% 70% at 12% 0%, ${a}cc 0%, transparent 62%)`,
-      `radial-gradient(70% 80% at 100% 30%, ${b}b3 0%, transparent 60%)`,
-      `radial-gradient(40% 30% at 70% 8%, ${glint}66 0%, transparent 70%)`,
-      `linear-gradient(180deg, transparent 45%, rgb(0 0 0 / 0.28) 100%)`,
-      c.ground,
-    ].join(", "),
+    backgroundColor: COVER_GROUNDS[i],
+    backgroundImage: `linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.38) 100%), url(/plan-covers/${i}.webp)`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
   };
 }
 
@@ -60,8 +44,8 @@ export function CoverSwatch({ cover, on, label, onPick }: { cover: number; on: b
       aria-label={label}
       onClick={onPick}
       className={cn(
-        "relative size-9 shrink-0 rounded-full transition-[transform,box-shadow] duration-200 active:scale-[0.92]",
-        on ? "scale-105 shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)] hover:scale-105",
+        "relative h-11 w-[68px] shrink-0 rounded-[12px] transition-[transform,box-shadow] duration-200 active:scale-[0.95]",
+        on ? "scale-[1.04] shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] hover:scale-[1.03]",
       )}
       style={coverStyle(cover)}
     />

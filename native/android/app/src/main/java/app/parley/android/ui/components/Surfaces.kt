@@ -35,10 +35,11 @@ fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).backgr
 
 /**
  * Metal: the glossy fill of the active and primary controls, ink from a lit top to a deep bottom with a bevel
- * (inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(0 0 0 / .3), 0 10px 22px -12px rgb(0 0 0 / .6)).
+ * (inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(0 0 0 / .3), 0 2px 6px -3px rgb(0 0 0 / .16)).
  */
 fun Modifier.metal(c: Palette, shape: Shape, lifted: Boolean = true): Modifier =
-    (if (lifted) this.softShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))) else this)
+    // A short shadow close under it, not a long dark glow: at the foot of a page that glow spread over the phone's gesture bar.
+    (if (lifted) this.softShadow(shape, Shadow(radius = 6.dp, spread = (-3).dp, color = Color.Black.copy(alpha = if (c.dark) 0.35f else 0.16f), offset = DpOffset(0.dp, 2.dp))) else this)
         .clip(shape)
         .background(Brush.verticalGradient(0f to c.metalTop, 0.55f to c.metalMid, 1f to c.metalBottom))
         .innerShadow(shape, Shadow(radius = 0.dp, color = Color.White.copy(alpha = 0.3f), offset = DpOffset(0.dp, 1.dp)))

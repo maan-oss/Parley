@@ -1350,18 +1350,27 @@ private fun KeyChangeLine(first: String, onOpen: () -> Unit) {
     val c = P.colors
     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(RoundedCornerShape(14.dp)).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.98f, onClick = onOpen).padding(horizontal = 14.dp, vertical = 7.dp),
+            Modifier.fillMaxWidth(0.86f).wrapContentWidth().noticeFace(c, RoundedCornerShape(14.dp)).press(scaleTo = 0.98f, onClick = onOpen).padding(horizontal = 14.dp, vertical = 7.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Lucide.shieldCheck, c.mutedForeground, size = 13.dp, stroke = 2f)
+                Icon(Lucide.shieldCheck, c.foreground.copy(alpha = 0.7f), size = 13.dp, stroke = 2f)
                 Spacer(Modifier.width(5.dp))
-                Txt(t("thread.keyNew", "name" to first), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+                Txt(t("thread.keyNew", "name" to first), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.foreground.copy(alpha = 0.78f), align = androidx.compose.ui.text.style.TextAlign.Center)
             }
             Txt(t("thread.keyVerify"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.foreground, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 1.dp))
         }
     }
 }
+
+/**
+ * The face every notice in a chat wears (WhatsApp's: who joined, a new device, a pinned message): a solid pill in the bar's own
+ * colour with a soft shadow, like the day labels, so its words read on every wallpaper. A see-through tint vanished on busy or
+ * dark backgrounds.
+ */
+internal fun Modifier.noticeFace(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    this.softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 12.dp, spread = (-8).dp, color = Color.Black.copy(alpha = 0.28f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 3.dp)))
+        .clip(shape).background(c.surface)
 
 /** What happened in the chat (made, someone added or left): centred, quiet, not a message from anyone. */
 /** A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in. */
@@ -1376,11 +1385,11 @@ private fun BoardLine(m: MessageRow, onOpen: () -> Unit) {
     val c = P.colors
     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         Row(
-            Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.97f, onClick = onOpen).padding(horizontal = 12.dp, vertical = 5.dp),
+            Modifier.fillMaxWidth(0.86f).wrapContentWidth().noticeFace(c, RoundedCornerShape(16.dp)).press(scaleTo = 0.97f, onClick = onOpen).padding(horizontal = 12.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Icon(Lucide.stickyNote, c.mutedForeground, size = 12.dp, stroke = 2.2f)
-            Txt(app.parley.android.ui.chats.systemText(m.body, app.parley.android.ui.chats.metaOf(m.metaJson)), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
+            Icon(Lucide.stickyNote, c.foreground.copy(alpha = 0.7f), size = 12.dp, stroke = 2.2f)
+            Txt(app.parley.android.ui.chats.systemText(m.body, app.parley.android.ui.chats.metaOf(m.metaJson)), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.foreground.copy(alpha = 0.78f), maxLines = 1)
         }
     }
 }
@@ -1389,8 +1398,8 @@ private fun BoardLine(m: MessageRow, onOpen: () -> Unit) {
 private fun SystemLine(text: String) {
     val c = P.colors
     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(horizontal = 12.dp, vertical = 6.dp)) {
-            Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+        Box(Modifier.fillMaxWidth(0.86f).wrapContentWidth().noticeFace(c, RoundedCornerShape(16.dp)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.foreground.copy(alpha = 0.78f), align = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

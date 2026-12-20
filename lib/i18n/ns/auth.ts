@@ -7,7 +7,7 @@ export const en = {
   "welcome.tagline": "Messages, calls and updates, in one calm place.",
   // Creating an account asks one thing a screen; these are the questions.
   "step.name": "What’s your name?",
-  "step.username": "Choose a username",
+  "step.username": "Choose a Username",
   "step.password": "Create a password",
   "step.birthDate": "When were you born?",
   "step.phone": "Add your phone number?",

@@ -411,12 +411,16 @@ fun ChatsScreen(nav: Navigator) {
             )
         }
         val body: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
-            if (view == "chats") item(key = "filters", contentType = "filters") {
+            // Searching is for finding: the filters, the shelf and the shortcuts fold away with the title, and come back with it on
+            // the same curve, so nothing jumps into place after the title has landed.
+            if (view == "chats" && !lifted && !searching) item(key = "filters", contentType = "filters") {
+                Box(Modifier.animateItem(fadeInSpec = tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = tween(200, easing = app.parley.android.ui.components.LiftCurve))) {
                 FilterRow(tabs, liveFilter, colors = tabColors, onPick = { value ->
                     val own = if (value == liveFilter) folders.firstOrNull { "folder:${it.id}" == value } else null
                     if (own != null) editFolder(own, folders, scope) else { filter = value; swiped = null }
                 }, onNewFolder = { editFolder(null, folders, scope) })
-            } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
+                }
+            } else if (view != "chats") item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
             // A device that signed in to this account after this phone did: said once, at the top, until it's looked at or closed.
             if (view == "chats" && !searching) signIns.firstOrNull()?.let { s ->
                 item(key = "signin:" + s.optString("id"), contentType = "signin") {
@@ -434,7 +438,7 @@ fun ChatsScreen(nav: Navigator) {
                 }
             }
             if (shortcutChats.isNotEmpty() && view == "chats" && !searching && !lifted) item(key = "people", contentType = "people") {
-                LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                LazyRow(Modifier.animateItem(fadeInSpec = tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = tween(200, easing = app.parley.android.ui.components.LiftCurve)), contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(shortcutChats, key = { it.id }) { chat ->
                         Column(
                             Modifier.width(64.dp).semantics { contentDescription = t("chats.shortcut.open", "name" to chat.name) }
@@ -515,7 +519,7 @@ fun ChatsScreen(nav: Navigator) {
             if (searching && newPeople.isNotEmpty()) {
                 item(key = "h-people", contentType = "heading") { ResultsHeading(t("chats.new.onParley"), top = 16.dp) }
                 items(newPeople, key = { "p:" + it.id }, contentType = { "person" }) { u ->
-                    PersonLine(u.name, u.hue, u.photo, u.online, "@" + u.handle, if (opening == u.id) ({ Txt(t("chats.new.opening"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground) }) else ({ Box(Modifier.padding(end = 4.dp)) { Icon(Lucide.messageCirclePlus, c.mutedForeground, size = 19.dp, stroke = 1.9f) } })) {
+                    PersonLine(u.name, u.hue, u.photo, u.online, "@" + u.handle, if (opening == u.id) ({ Txt(t("chats.new.opening"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground) }) else ({ Box(Modifier.padding(end = 4.dp)) { Icon(Lucide.messageCirclePlus, c.mutedForeground, size = 19.dp, stroke = 1.9f) } }), mark = query) {
                         if (opening == null) {
                             opening = u.id
                             scope.launch {
@@ -1184,15 +1188,9 @@ fun StatusHalo(ring: String?, pieces: List<Boolean>, content: @Composable () -> 
     }
 }
 
-/** A name with the searched words picked out (search-results.tsx Highlight). */
-private fun highlighted(text: String, query: String) = buildAnnotatedString {
-    if (query.isEmpty()) return@buildAnnotatedString append(text)
-    val at = text.lowercase().indexOf(query)
-    if (at < 0) return@buildAnnotatedString append(text)
-    append(text.substring(0, at))
-    withStyle(SpanStyle(background = Color(0x33FFC83D))) { append(text.substring(at, at + query.length)) }
-    append(text.substring(at + query.length))
-}
+/** A name with the searched words picked out (search-results.tsx Highlight), in the app's own colour. */
+@Composable
+private fun highlighted(text: String, query: String) = app.parley.android.ui.components.searchMarked(text, query, P.colors.metalMid)
 
 /** A message request's row (RequestRow): the picture, the name and time, a scam or copied-name tag, the line and a grey count. */
 @Composable

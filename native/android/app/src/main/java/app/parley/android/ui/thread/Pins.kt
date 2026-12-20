@@ -48,7 +48,7 @@ fun PinLine(m: MessageRow, onGo: (String) -> Unit) {
     // thread.tsx: a quiet pill, foreground at 5%, a pin of 12 and the words at 12.5, my-2; a tap goes to the pinned message.
     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         Row(
-            Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(androidx.compose.foundation.shape.CircleShape).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.97f) { onGo(target) }.padding(horizontal = 12.dp, vertical = 4.dp),
+            Modifier.fillMaxWidth(0.86f).wrapContentWidth().noticeFace(c, androidx.compose.foundation.shape.CircleShape).press(scaleTo = 0.97f) { onGo(target) }.padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Lucide.pin, c.mutedForeground, size = 12.dp, stroke = 2.2f)

@@ -322,7 +322,9 @@ export async function siteCard(tagline: string) {
 // three answers, Going picked.
 export async function planCard(words: { title: string; button: string; line: string; going: string; maybe: string; cantGo: string; count: string }) {
   const hues = [212, 158, 276, 345];
-  const cover = `radial-gradient(90% 70% at 12% 0%, #ff9f7acc 0%, rgba(255,159,122,0) 62%), radial-gradient(70% 80% at 100% 30%, #d0558ab3 0%, rgba(208,85,138,0) 60%), radial-gradient(40% 30% at 70% 8%, #ffd2a866 0%, rgba(255,210,168,0) 70%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.28) 100%), linear-gradient(160deg, #6d2c5a, #2a1736)`;
+  // The plan's first cover itself (dusk over hills, scripts/plan-covers.mjs), with the shade the app lays over its foot.
+  const art = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "assets/og/plan-cover.jpg"))).toString("base64")}`;
+  const cover = `linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.38) 100%), url(${art})`;
   return draw(
     <Paper hue={330}>
       <Story button={words.button} line={words.line}>
@@ -354,7 +356,7 @@ export async function planCard(words: { title: string; button: string; line: str
         }}
       >
         {/* The cover: when, and the plan's name (bars: the name is the plan's own). */}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 12, height: 230, padding: "0 28px 26px", backgroundImage: cover }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 12, height: 230, padding: "0 28px 26px", backgroundImage: cover, backgroundSize: "100% 100%, cover", backgroundPosition: "center" }}>
           <Bar w={150} tone="rgba(255,255,255,0.7)" />
           <div style={{ display: "flex", width: 290, height: 26, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />
           <div style={{ display: "flex", width: 190, height: 26, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />

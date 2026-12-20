@@ -38,8 +38,8 @@ export const PLAN_PHOTOS_MAX = 300;
 export const PLAN_PHOTO_BYTES = 4_000_000;
 export const PLAN_THUMB_BYTES = 200_000;
 
-// The covers a plan can wear (plan-cover.ts draws them).
-export const PLAN_COVERS = 6;
+// The covers a plan can wear: illustrated scenes (scripts/plan-covers.mjs draws them into public/plan-covers).
+export const PLAN_COVERS = 8;
 
 // A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).
 export const PLAN_LINK_RE = /https?:\/\/([^\s/]+)\/plan\/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})/;

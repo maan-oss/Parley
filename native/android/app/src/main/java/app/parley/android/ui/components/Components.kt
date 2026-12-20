@@ -150,7 +150,17 @@ internal class PressLook private constructor(private val scaleTo: Float) : andro
 }
 
 @Composable
-fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null, weight: FontWeight? = null) {
+fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null, weight: FontWeight? = null, mark: String? = null) {
+    if (!mark.isNullOrBlank()) {
+        BasicText(
+            text = searchMarked(text, mark, P.colors.metalMid),
+            modifier = modifier,
+            style = style.copy(color = color, textAlign = align ?: style.textAlign, fontWeight = weight ?: style.fontWeight),
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+        )
+        return
+    }
     BasicText(
         text = text,
         modifier = modifier,
@@ -158,6 +168,24 @@ fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modi
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
     )
+}
+
+/**
+ * Words with what was searched for picked out, as WhatsApp's search does: every place the letters match, in the app's own
+ * colour (the metal's middle: a Plus colour when one is chosen, Parley's near-black ink, or its ivory at night) and a touch bolder.
+ * A leading @ in the search still matches the handle's letters.
+ */
+fun searchMarked(text: String, query: String, mark: Color): androidx.compose.ui.text.AnnotatedString = androidx.compose.ui.text.buildAnnotatedString {
+    val q = query.trim().removePrefix("@")
+    append(text)
+    if (q.isEmpty()) return@buildAnnotatedString
+    val low = text.lowercase()
+    val ql = q.lowercase()
+    var at = low.indexOf(ql)
+    while (at >= 0) {
+        addStyle(androidx.compose.ui.text.SpanStyle(color = mark, fontWeight = FontWeight.Bold), at, at + ql.length)
+        at = low.indexOf(ql, at + ql.length)
+    }
 }
 
 /** A person's or a group's picture: their photo, or their initials on their hue's gradient. */

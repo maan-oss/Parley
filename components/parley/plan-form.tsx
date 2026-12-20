@@ -105,7 +105,7 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
             {title.trim() || t("chats.plan.name")}
           </span>
         </PlanCover>
-        <div role="radiogroup" aria-label={t("chats.plan.cover")} className="flex justify-center gap-2.5 pt-1 pb-1.5">
+        <div role="radiogroup" aria-label={t("chats.plan.cover")} className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pt-1.5 pb-2 [scrollbar-width:none]">
           {Array.from({ length: PLAN_COVERS }, (_, i) => (
             <CoverSwatch key={i} cover={i} on={cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => setCover(i)} />
           ))}
