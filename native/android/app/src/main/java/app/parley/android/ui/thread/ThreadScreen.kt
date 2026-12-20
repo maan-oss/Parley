@@ -430,7 +430,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
         Wallpapers.Layer(wallId)
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
-        val bubbleMax = (maxWidth - 24.dp) * 0.84f
+        // On a tablet a bubble keeps to a comfortable reading width (as WhatsApp's do) rather than 84% of a wide pane.
+        val bubbleMax = minOf((maxWidth - 24.dp) * 0.84f, 460.dp)
         val density = androidx.compose.ui.platform.LocalDensity.current
         // Held on a message (thread.tsx FocusLayer and messageItems): it lifts where it is over the frosted chat, the quick
         // reactions over it and its card under it.

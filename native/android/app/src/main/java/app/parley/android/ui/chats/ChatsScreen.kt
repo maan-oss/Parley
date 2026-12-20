@@ -794,6 +794,10 @@ private fun ChatRowView(
     modifier: Modifier = Modifier,
 ) {
     val c = P.colors
+    // On a big screen the chat open beside the list is marked in it, as WhatsApp's is.
+    val nav = app.parley.android.ui.nav.LocalNav.current
+    val shownBeside = app.parley.android.ui.nav.LocalWide.current && nav != null &&
+        (nav.stack.lastOrNull { it is app.parley.android.ui.nav.Route.Thread } as? app.parley.android.ui.nav.Route.Thread)?.chatId == chat.id
     // The hold reads the chat as it is now (pinned, muted, read), not as it was when the row first took a finger: the gesture
     // below is set up once, and a pin from a swipe changed the chat under it.
     val holdNow = androidx.compose.runtime.rememberUpdatedState(onHold)
@@ -832,7 +836,7 @@ private fun ChatRowView(
             Modifier
                 .fillMaxWidth()
                 .graphicsLayer { translationX = x.value; scaleX = sink.value; scaleY = sink.value }
-                .background(if (pressed) c.foreground.copy(alpha = 0.1f).compositeOverBg(c.background) else if (x.value != 0f) c.background else Color.Transparent)
+                .background(if (pressed) c.foreground.copy(alpha = 0.1f).compositeOverBg(c.background) else if (x.value != 0f) c.background else if (shownBeside) c.foreground.copy(alpha = 0.06f) else Color.Transparent)
                 .then(
                     if (select == null && swipes) Modifier.draggable(
                         // Each move lands at once and in order (a move queued behind the settle used to stop it half way).

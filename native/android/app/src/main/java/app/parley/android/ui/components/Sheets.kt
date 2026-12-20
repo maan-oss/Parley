@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.animation.animateContentSize
@@ -298,6 +299,8 @@ object Sheets {
             val tm = remember { TitleMorph() }
             Box(
                 Modifier
+                    // On a tablet a drawer keeps a phone's width, centred, rather than spanning the whole screen.
+                    .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .heightIn(max = maxH)
                     // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring

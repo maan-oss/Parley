@@ -11,6 +11,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.statusBars
@@ -134,6 +141,8 @@ class Navigator(private val scope: CoroutineScope) {
     val shown = Animatable(1f)
     private var move by mutableStateOf<Move?>(null)
     private var job: Job? = null
+    /** Laid out for a big screen (NavHost): the chats on the left, what they open on the right. */
+    var wide by mutableStateOf(false)
     /** A finger (or the system's back gesture) has the top screen. */
     var pulling by mutableStateOf(false)
         private set
@@ -247,6 +256,11 @@ class Navigator(private val scope: CoroutineScope) {
         settle()
         threadAsk = ThreadAsk(chatId, focus, find)
         val at = stack.indexOfLast { it is Route.Thread && it.chatId == chatId }
+        // On a big screen the chat beside the list is changed for the one picked, not piled on top of it.
+        if (at < 0 && wide && stack.size > 1) {
+            while (stack.size > 1) stack.removeAt(stack.lastIndex)
+            return push(Route.Thread(chatId))
+        }
         if (at < 0) return push(Route.Thread(chatId))
         if (at == stack.lastIndex) return
         while (stack.size - 2 > at) stack.removeAt(stack.lastIndex - 1)
@@ -296,6 +310,69 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
             throw e
         }
     }
+    BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
+        val wide = maxWidth >= WideFrom
+        androidx.compose.runtime.SideEffect { nav.wide = wide }
+        if (!wide) {
+            Stack(nav, holder, scope, content)
+            return@BoxWithConstraints
+        }
+        // A tablet (or a phone opened out): the list beside the open chat, as WhatsApp's and the website's are on a big screen.
+        val pane = (maxWidth * 0.38f).coerceIn(340.dp, 420.dp)
+        androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
+            Box(Modifier.width(pane).fillMaxHeight()) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides true, LocalWide provides true) {
+                    holder.SaveableStateProvider("main-pane") { content(Route.Main) }
+                }
+            }
+            Box(Modifier.width(1.dp).fillMaxHeight().background(c.glassLine))
+            Box(Modifier.weight(1f).fillMaxHeight()) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalWide provides true) {
+                    Stack(nav, holder, scope) { r -> if (r == Route.Main) PaneRest() else content(r) }
+                }
+            }
+        }
+    }
+}
+
+/** Where the app lays itself out for a big screen: the width of a small tablet held upright, and anything wider. */
+val WideFrom = 720.dp
+
+/** Whether the screen is drawn in the big-screen layout (beside the list, or as the list). */
+val LocalWide = androidx.compose.runtime.compositionLocalOf { false }
+
+/**
+ * The space beside the list when nothing is open (pane-rest.tsx on a tablet): the hand-inked desk, Parley and what it is for,
+ * and that it is end-to-end encrypted at the foot.
+ */
+@Composable
+private fun PaneRest() {
+    val c = P.colors
+    androidx.compose.foundation.layout.Column(
+        Modifier.fillMaxSize().padding(horizontal = 40.dp),
+        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+    ) {
+        androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+        androidx.compose.foundation.Image(
+            androidx.compose.ui.res.painterResource(app.parley.android.R.drawable.empty_desk),
+            null,
+            Modifier.fillMaxWidth(0.78f).widthIn(max = 440.dp).aspectRatio(720f / 332f),
+            colorFilter = if (c.dark) androidx.compose.ui.graphics.ColorFilter.tint(c.foreground, androidx.compose.ui.graphics.BlendMode.SrcIn) else null,
+        )
+        app.parley.android.ui.components.Txt("Parley", P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, letterSpacing = (-0.5).sp), modifier = Modifier.padding(top = 32.dp))
+        app.parley.android.ui.components.Txt(app.parley.android.data.t("auth.welcome.tagline"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 10.dp).widthIn(max = 360.dp))
+        androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+        androidx.compose.foundation.layout.Row(Modifier.padding(top = 16.dp, bottom = 28.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            app.parley.android.ui.icons.Icon(app.parley.android.ui.icons.Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f)
+            app.parley.android.ui.components.Txt(app.parley.android.data.t("calls.screen.encrypted"), P.type.caption.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 6.dp))
+        }
+    }
+}
+
+/** The stack of screens, each pushed over the one below (the whole window on a phone; the pane beside the list on a tablet). */
+@Composable
+private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.SaveableStateHolder, scope: CoroutineScope, content: @Composable (Route) -> Unit) {
+    val c = P.colors
     BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
         val width = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()

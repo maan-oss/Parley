@@ -1,0 +1,306 @@
+package app.parley.android
+
+import app.parley.android.ui.thread.Chip
+import app.parley.android.ui.thread.Chips
+import app.parley.android.ui.thread.moneySheet
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.click
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.centerRight
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.swipeUp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
+import app.parley.android.ui.AppRoot
+import app.parley.android.ui.theme.ParleyTheme
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import uniffi.parley_core.Engine
+import uniffi.parley_core.AlbumPhoto
+import org.json.JSONObject
+import uniffi.parley_core.EngineEvent
+import uniffi.parley_core.EngineListener
+import java.io.File
+import java.util.UUID
+
+/**
+ * The Play listing's pictures: the real app, drawn by Robolectric from the real engine against the local test server, with a
+ * cast of demo people (fictional faces made for the listing) who write to the account from engines of their own. One test per
+ * screen size; pictures go to /home/claude/work/store/raw/<size>-<name>.png.
+ */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w393dp-h852dp-xxhdpi")
+class StoreShots {
+    @get:Rule val compose = createComposeRule()
+    private val out = System.getProperty("parley.store") ?: "/home/claude/work/store/raw"
+    private val src = "/home/claude/work/store"
+    private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
+
+    @org.junit.Before
+    fun fresh() {
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
+        app.parley.android.ui.Tabs.opened.clear()
+        app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats)
+        app.parley.android.ui.components.Sheets.clear()
+        app.parley.android.ui.components.Menus.clear()
+        app.parley.android.ui.components.Toasts.clear()
+        app.parley.android.ui.components.Overlays.close()
+    }
+
+    private var size = "phone"
+    private fun shot(name: String) {
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("$out/$size-$name.png")
+    }
+    private fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
+    private fun bytes(f: String) = File("$src/$f").readBytes()
+    private fun prep(f: String): AlbumPhoto {
+        val b = bytes(f)
+        val bmp = android.graphics.BitmapFactory.decodeByteArray(b, 0, b.size)
+        return AlbumPhoto(b, "image/jpeg", bmp.width, bmp.height, app.parley.android.data.Photos.thumbOf(bmp))
+    }
+
+    private fun friend(name: String, face: String): Engine {
+        val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
+        val e = Engine(dir.absolutePath, server)
+        e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
+        runBlocking {
+            e.signUp(name, name.lowercase().filter { it.isLetter() }.take(8) + UUID.randomUUID().toString().take(5), "correct horse battery", "", "1992-03-04", "AU", "en", null)
+            e.start()
+            e.setPhoto(bytes("people/$face.jpg"), "image/jpeg")
+            // Their photo and when they were last here, seen by Sofia (a demo cast shows its faces).
+            e.setSettings(JSONObject().put("photoVisibility", "everyone").put("aboutVisibility", "everyone").put("lastSeen", "everyone").toString())
+        }
+        return e
+    }
+
+    private class Demo(val mum: String, val group: String, val marcus: Engine, val people: Map<String, Engine>)
+
+    /** Signs Sofia up, and her people write to her, oldest first, so the list reads newest at the top. */
+    private fun seed(): Demo {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
+        val me = repo.engine.me()!!.id
+        // Parley Plus, so her chat with Mum can wear a Plus painting.
+        val now = System.currentTimeMillis()
+        val sql = "INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at) VALUES ('test:$me', '$me', 'cus_test', 'price_test', 'monthly', 'active', ${now + 30L * 86_400_000}, false, $now, $now, $now)"
+        ProcessBuilder("psql", "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e", "-c", sql).redirectErrorStream(true).start().waitFor()
+        val cast = linkedMapOf(
+            "Mum" to "mum", "Marcus Johnson" to "marcus", "Amara Okafor" to "amara", "Jack Wilson" to "jack", "Sarah Mitchell" to "sarah",
+            "Omar Haddad" to "omar", "Dad" to "dad", "Mia Chen" to "mia", "Priya Nair" to "priya",
+        )
+        val people = cast.mapValues { (name, face) -> friend(name, face) }
+        // Sofia writes first in every chat, so each is one she started (none waits as a request).
+        fun direct(name: String, vararg lines: String, mine: String? = null, opener: String = "Hey! 👋") {
+            val e = people.getValue(name)
+            val own = runBlocking { repo.engine.openDirect(e.me()!!.id) }
+            repo.send(own, opener, null); Thread.sleep(250)
+            runBlocking { e.refresh() }
+            val chat = runBlocking { e.openDirect(me) }
+            for (l in lines) { e.sendText(chat, l, null); Thread.sleep(120) }
+            if (mine != null) { val c = runBlocking { repo.engine.openDirect(e.me()!!.id) }; repo.send(c, mine, null); Thread.sleep(120) }
+        }
+        direct("Priya Nair", "Haha yes, the last one is perfect", mine = "Sending you the rest tonight", opener = "Look how these came out")
+        direct("Mia Chen", "Yoga at 7 tomorrow?", mine = "I'll be there!", opener = "Missed you at class today")
+        direct("Dad", "Call me when you're free, mija", opener = "Hi Dad, how was the game?")
+        direct("Omar Haddad", "The slides look great. Sending my notes tonight", mine = "Thank you!", opener = "Here's the deck for Monday")
+        direct("Sarah Mitchell", "Thanks for today, that went really well", opener = "Great meeting you today")
+        direct("Jack Wilson", "Surf this weekend? Waves look good Saturday", opener = "Are you back from the coast?")
+        direct("Amara Okafor", "Booked the cabin for all of us 🎉", opener = "Did you find a place for the trip?")
+        // The group: Marcus, Jack, Priya and Mia, planning the next trip.
+        val ids = listOf("Marcus Johnson", "Jack Wilson", "Priya Nair", "Mia Chen").map { people.getValue(it).me()!!.id }
+        val group = runBlocking { repo.engine.newGroup("Trail crew", "", ids) }
+        Thread.sleep(600)
+        runBlocking { repo.engine.setChatPicture(group, "photo", bytes("trip2.jpg"), "image/jpeg") }
+        Thread.sleep(800)
+        listOf("Marcus Johnson", "Jack Wilson", "Priya Nair", "Mia Chen").forEach { runBlocking { people.getValue(it).refresh() } }
+        val marcus = people.getValue("Marcus Johnson")
+        marcus.sendAlbum(group, listOf(prep("trip1.jpg"), prep("trip2.jpg"), prep("trip3.jpg"), prep("trip4.jpg")), "Day 3. We made it to the lake", null)
+        Thread.sleep(400)
+        people.getValue("Jack Wilson").sendText(group, "That water is unreal 😍", null); Thread.sleep(150)
+        val pollId = people.getValue("Priya Nair").sendPoll(group, "Where next?", listOf("The coast road", "Back to the mountains", "A long weekend in the city"), false)
+        Thread.sleep(600)
+        listOf("Marcus Johnson", "Jack Wilson", "Mia Chen").forEach { runBlocking { people.getValue(it).refresh() } }
+        runBlocking { marcus.vote(pollId, listOf(1u)); people.getValue("Jack Wilson").vote(pollId, listOf(0u)); people.getValue("Mia Chen").vote(pollId, listOf(1u)) }
+        Thread.sleep(300)
+        people.getValue("Mia Chen").sendMedia(group, "voice", bytes("voice.m4a"), "audio/mp4", "{\"duration\":9,\"wave\":[3,6,9,12,8,5,10,14,11,7,4,8,12,15,10,6,9,13,8,5,7,11,9,6,4,7,10,8,5,3]}", "", null)
+        Thread.sleep(300)
+        people.getValue("Jack Wilson").sendText(group, "I'm in for the mountains", null); Thread.sleep(150)
+        direct("Marcus Johnson", "Did you see the sunrise pic? Unreal", opener = "Home safe?")
+        // Mum, last: a photo of dinner, Sofia's answer, and a question still to read.
+        val mumE = people.getValue("Mum")
+        val mine0 = runBlocking { repo.engine.openDirect(mumE.me()!!.id) }
+        repo.send(mine0, "Hi Mum! How was your week?", null); Thread.sleep(250)
+        runBlocking { mumE.refresh() }
+        val mumChat = runBlocking { mumE.openDirect(me) }
+        val food = prep("food.jpg")
+        mumE.sendPhoto(mumChat, food.bytes, food.mime, food.width, food.height, food.thumb, "Made your favourite today", null); Thread.sleep(400)
+        val mine = runBlocking { repo.engine.openDirect(mumE.me()!!.id) }
+        repo.send(mine, "Mum that looks amazing 😍 Save me some!", null); Thread.sleep(300)
+        mumE.sendText(mumChat, "Dinner on Sunday? Bring Marcus too", null); Thread.sleep(150)
+        mumE.sendText(mumChat, "Dad is making his famous flan", null)
+        runBlocking { repo.engine.act(JSONObject().put("type", "chat").put("chatId", mine).put("patch", JSONObject().put("wallpaper", "plus-blossom")).toString()) }
+        // Updates: a sunrise from the trip, one from Amara and Jack's words. Sofia's phone syncs between them, so it has fresh
+        // one-time keys for each to be sealed to.
+        fun update(e: Engine, kind: String, text: String, bg: String, f: String?, caption: String = "") {
+            runBlocking { repo.refresh() }
+            Thread.sleep(1500)
+            runBlocking {
+                if (f == null) e.postStatus(kind, text, bg, ByteArray(0), "", "{}")
+                else { val st = prep(f); val m = JSONObject().put("w", st.width).put("h", st.height).put("thumb", st.thumb); if (caption.isNotEmpty()) m.put("caption", caption); e.postStatus("photo", "", "", st.bytes, st.mime, m.toString()) }
+            }
+        }
+        update(people.getValue("Jack Wilson"), "text", "Saturday surf, who's in?", "teal", null)
+        update(people.getValue("Amara Okafor"), "photo", "", "", "trip1.jpg")
+        update(marcus, "photo", "", "", "status.jpg", "Worth the 4am start")
+        // The updates opened on Sofia's phone, their pictures fetched, before anything is drawn.
+        val until = System.currentTimeMillis() + 45_000
+        while (System.currentTimeMillis() < until) {
+            runBlocking { repo.refresh() }
+            val ok = listOf(marcus, people.getValue("Amara Okafor"), people.getValue("Jack Wilson")).all { e -> runBlocking { repo.engine.statusesOf(e.me()!!.id) }.any { !it.waiting } }
+            if (ok) break
+            Thread.sleep(500)
+        }
+        for (e in listOf(marcus, people.getValue("Amara Okafor"))) runBlocking { repo.engine.statusesOf(e.me()!!.id) }.filter { it.kind == "photo" && !it.waiting }.forEach { runBlocking { repo.picture(it.src, maxSide = 2560); repo.picture(it.src) } }
+        // Each of them hands Sofia their profile key now she is a contact (the engine does it when settings are saved), so
+        // their faces open on her phone.
+        for (e in people.values) runBlocking { e.setSettings(JSONObject().put("photoVisibility", "everyone").put("aboutVisibility", "everyone").put("lastSeen", "everyone").toString()) }
+        Thread.sleep(2500)
+        runBlocking { repo.refresh() }
+        Thread.sleep(1500)
+        runBlocking { repo.refresh() }
+        return Demo(mine, group, marcus, people)
+    }
+
+    private fun photoOf(e: Engine): String = ParleyApp.instance.repo.person(e.me()!!.id)?.photo.orEmpty()
+
+    private var dark by androidx.compose.runtime.mutableStateOf(false)
+    private fun app() {
+        compose.setContent {
+            val settings by ParleyApp.instance.repo.settings.collectAsState()
+            ParleyTheme(dark, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+        }
+        settle(2500)
+    }
+
+    private fun open(chat: String) {
+        compose.runOnUiThread { ParleyApp.instance.repo.openRequest.value = chat }
+        settle(2200)
+    }
+
+    private fun calls(d: Demo) {
+        val C = app.parley.android.calls.Calls
+        val marcus = d.marcus.me()!!.id
+        C.preview(app.parley.android.calls.Calls.View("c1", marcus, "Marcus Johnson", 30, photoOf(d.marcus), video = false, incoming = false, phase = app.parley.android.calls.Calls.Phase.Live, since = System.currentTimeMillis() - 754_000, speaker = true))
+        settle(1200)
+        shot("4-call")
+        C.preview(null)
+        settle(600)
+        val G = app.parley.android.calls.GroupCalls
+        val members = listOf("Marcus Johnson", "Jack Wilson", "Priya Nair").map { n -> val e = d.people.getValue(n); app.parley.android.calls.GroupCalls.Member(e.me()!!.id, n, 200, photoOf(e), muted = n == "Priya Nair", connected = true) }
+        G.preview(app.parley.android.calls.GroupCalls.View("g1", d.group, "Trail crew", 200, video = false, phase = app.parley.android.calls.GroupCalls.Phase.Live, from = "Marcus Johnson", since = System.currentTimeMillis() - 1_342_000, members = members))
+        settle(1200)
+        shot("5-groupcall")
+        G.preview(null)
+        settle(600)
+    }
+
+    private fun story() {
+        val d = seed()
+        val r = ParleyApp.instance.repo
+        for ((n, e) in d.people) println("PHOTO $n: '" + r.person(e.me()!!.id)?.photo + "' engine='" + runCatching { r.engine.person(e.me()!!.id)?.photo }.getOrNull() + "'")
+        println("GROUP: " + r.chats.value.firstOrNull { it.id == d.group }?.let { it.toString().take(400) })
+        app()
+        settle(3000)
+        shot("1-chats")
+        open(d.mum)
+        shot("2-chat")
+        open(d.group)
+        shot("3-group")
+        calls(d)
+        repeat(3) { runCatching { compose.onAllNodesWithContentDescription("Back to chats").onFirst().performClick() }; settle(700) }
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Updates }
+        settle(2000)
+        Thread.sleep(3000)
+        settle(2500)
+        shot("6-updates")
+        compose.mainClock.autoAdvance = false
+        runCatching { compose.onAllNodesWithText("Marcus Johnson").onFirst().performClick() }
+        // As ScreenShots does: until the caption is on screen, then the picture's time to come in.
+        val seen = System.currentTimeMillis() + 15_000
+        while (System.currentTimeMillis() < seen && compose.onAllNodesWithText("Worth the 4am start", substring = true).fetchSemanticsNodes().isEmpty()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
+        // The photo is fetched and opened off the main thread: real time for it, with the clock moving so it's drawn.
+        repeat(120) { compose.mainClock.advanceTimeBy(50); Thread.sleep(50) }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/$size-6b-status.png")
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        androidx.test.espresso.Espresso.pressBack()
+        settle(1500)
+        // The backgrounds, over Mum's chat.
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats }
+        settle(800)
+        open(d.mum)
+        compose.runOnUiThread { val c = ParleyApp.instance.repo.chats.value.first { it.id == d.mum }; app.parley.android.ui.thread.Wallpapers.open(c.id, c.rawJson) }
+        settle(2500)
+        shot("7-themes")
+        app.parley.android.ui.components.Sheets.clear()
+        settle(800)
+        repeat(2) { runCatching { compose.onAllNodesWithContentDescription("Back to chats").onFirst().performClick() }; settle(700) }
+        // Every language Parley speaks.
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Settings }
+        settle(1500)
+        compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }
+        settle(2000)
+        shot("8-language")
+        app.parley.android.ui.components.Sheets.clear()
+        settle(800)
+        // The same chats at night.
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats; dark = true }
+        settle(2500)
+        shot("9-dark")
+        open(d.group)
+        shot("9b-dark-group")
+    }
+
+    @Test fun phone() { size = "phone"; story() }
+
+    @Config(qualifiers = "w1280dp-h800dp-xhdpi")
+    @Test fun tablet10() { size = "tab10"; story() }
+
+    @Config(qualifiers = "w960dp-h600dp-xhdpi")
+    @Test fun tablet7() { size = "tab7"; story() }
+}

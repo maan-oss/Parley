@@ -898,7 +898,8 @@ private fun TimeRow(label: String, minutes: Int, last: Boolean, onChange: (Int) 
 }
 
 /** language-picker.tsx: every language Parley speaks, by its own name, with a search; the menus change at once. */
-private fun pickLanguage() {
+/** The language list (a drawer over the screen); internal so the store pictures can open it. */
+internal fun pickLanguage() {
     val repo = ParleyApp.instance.repo
     app.parley.android.ui.components.Sheets.show(t("common.language")) { close ->
         var q by remember { mutableStateOf("") }

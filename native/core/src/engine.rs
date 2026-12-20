@@ -37,6 +37,8 @@ struct Copy {
     cursor: String,
     /// Opened names of encrypted groups, by chat id.
     names: HashMap<String, String>,
+    /// Opened photos of encrypted groups (their sealed references, as paths whose file keys are kept), by chat id.
+    group_photos: HashMap<String, String>,
     /// Sealed profiles as opened here, by user id: (what they were opened from, about line, photo path, banner path).
     profiles: HashMap<String, (String, String, String, String)>,
 }
@@ -3553,6 +3555,7 @@ impl Inner {
     async fn open_group_names_only(&self) {
         let chats: Vec<Value> = self.copy.read().unwrap().chats.iter().filter(|c| c.get("nameCipher").is_some()).cloned().collect();
         let mut names = HashMap::new();
+        let mut photos = HashMap::new();
         for chat in chats {
             let id = s(&chat, "id").to_string();
             let cache = format!("group:{id}");
@@ -3564,13 +3567,22 @@ impl Inner {
                 }
             }
             if let Some(k) = key {
+                // The group's photo, sealed under the same key as its name (set_chat_picture): its path, with its file's key kept.
+                let photo_cipher = s(&chat, "photoCipher");
+                if !photo_cipher.is_empty() {
+                    if let Some(src) = self.open_photo_ref(&k, &format!("group:{id}"), photo_cipher) {
+                        photos.insert(id.clone(), src);
+                    }
+                }
                 if let Some(Value::String(name)) = secret::open_with(&k, s(&chat, "nameCipher")) {
                     names.insert(id, name);
                 }
             }
         }
         let _ = self.store.set_meta("names", &serde_json::to_string(&names).unwrap_or_default());
-        self.copy.write().unwrap().names = names;
+        let mut copy = self.copy.write().unwrap();
+        copy.names = names;
+        copy.group_photos = photos;
     }
 
     /// Earlier messages another device of this account has sealed for this one: opened, kept, and acknowledged.
@@ -5209,7 +5221,14 @@ impl Inner {
                     }
                 });
                 // A one-to-one chat wears the other person's photo as this device opened it (a sealed profile's, too).
-                let photo = if kind == "direct" { other_user.map(|u| self.person_of(u, &copy).photo).unwrap_or_default() } else { s(c, "photo").to_string() };
+                let photo = if kind == "direct" {
+                    other_user.map(|u| self.person_of(u, &copy).photo).unwrap_or_default()
+                } else if c.get("photoCipher").is_some() {
+                    // An encrypted group's photo is its sealed reference, as opened here (open_group_names_only).
+                    copy.group_photos.get(&id).cloned().unwrap_or_default()
+                } else {
+                    s(c, "photo").to_string()
+                };
                 let online = other.as_ref().map(|o| copy.presence.get(o).map(|p| p.0).unwrap_or(false)).unwrap_or(false);
                 let preview = last.get(&id).map(|(raw, opened)| {
                     let m = opened.as_ref().unwrap_or(raw);
