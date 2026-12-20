@@ -409,4 +409,5 @@ export const lo: Translation<typeof en> = {
   "native.lockedAbout": "ແຊັດທີ່ລັອກໄວ້ຈະບໍ່ຢູ່ໃນລາຍການແຊັດຂອງທ່ານ ແລະ ການແຈ້ງເຕືອນຂອງມັນບໍ່ບອກວ່າໃຜຂຽນຫຍັງ. ປົດລັອກແຊັດຈາກຂໍ້ມູນຂອງມັນ.",
   "native.thisMonth": "ເດືອນນີ້",
   "native.addCount_other": "ເພີ່ມ {count} ຄົນ",
+  "encryption.scanCode": "ສະແກນລະຫັດ",
 };

@@ -441,4 +441,5 @@ export const sl: Translation<typeof en> = {
   "native.lockedAbout": "Zaklenjeni klepeti niso na seznamu klepetov, njihova obvestila pa ne povedo, kdo je kaj napisal. Klepet odklenite v njegovih podatkih.",
   "native.thisMonth": "Ta mesec",
   "native.addCount_other": "Dodaj {count} oseb",
+  "encryption.scanCode": "Skeniraj kodo",
 };

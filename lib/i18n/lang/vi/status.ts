@@ -314,4 +314,10 @@ export const vi: Translation<typeof en> = {
   "native.tooLong": "Trạng thái dài tối đa một phút. Hãy chọn đoạn ngắn hơn.",
   "native.tooBig": "Đoạn này quá lớn cho trạng thái. Hãy thử đoạn ngắn hơn.",
   "native.ownSticker": "Nhãn dán của riêng bạn chỉ ở trên điện thoại này, nên không thể đưa vào trạng thái.",
+  "music.search": "Tìm bài hát",
+  "music.phoneTitle": "Bài hát trên điện thoại này",
+  "music.phoneBody": "Cho phép Parley xem nhạc trên điện thoại này để chọn bài hát cho cập nhật của bạn. Không có gì được chia sẻ cho đến khi bạn đăng.",
+  "music.allow": "Cho phép",
+  "music.fromFiles": "Chọn từ tệp",
+  "music.noneOnPhone": "Điện thoại này chưa có nhạc. Hãy chọn một bài hát từ tệp của bạn.",
 };

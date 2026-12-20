@@ -314,4 +314,10 @@ export const zhTW: Translation<typeof en> = {
   "native.tooLong": "動態最長一分鐘。請選擇較短的片段。",
   "native.tooBig": "此片段對動態來說太大了。請換一個較短的。",
   "native.ownSticker": "你自己的貼圖只儲存在這支手機上，因此無法用在動態中。",
+  "music.search": "搜尋歌曲",
+  "music.phoneTitle": "這支手機上的歌曲",
+  "music.phoneBody": "允許 Parley 查看這支手機上的音樂，為你的動態挑一首歌。發布前不會分享任何內容。",
+  "music.allow": "允許",
+  "music.fromFiles": "從檔案選擇",
+  "music.noneOnPhone": "這支手機上還沒有音樂。請從你的檔案中選一首歌。",
 };

@@ -912,4 +912,5 @@ export const fi: Translation<typeof en> = {
   "link.unusual": "Linkissä on epätavallisia merkkejä, joten se ei ehkä vie sinne, minne näyttää. Tarkista sivuston nimi ennen avaamista.",
   "link.stranger": "Tämä tuli joltakulta, jonka pyyntöä et ole vielä hyväksynyt. Tarkista ennen avaamista, minne se vie.",
   "link.open": "Avaa linkki",
+  "contact.save": "Tallenna yhteystieto",
 };

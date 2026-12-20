@@ -409,4 +409,5 @@ export const hu: Translation<typeof en> = {
   "native.lockedAbout": "A zárolt csevegések nem jelennek meg a csevegéslistádon, és az értesítéseik nem árulják el, ki mit írt. Egy csevegés zárolását az adatainál oldhatod fel.",
   "native.thisMonth": "Ebben a hónapban",
   "native.addCount_other": "{count} személy hozzáadása",
+  "encryption.scanCode": "Kód beolvasása",
 };

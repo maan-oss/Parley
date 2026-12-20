@@ -464,4 +464,11 @@ export const et: Translation<typeof en> = {
   "newContact.find": "Leidmiseks sisesta tema Parley kasutajanimi.",
   "newContact.none": "Kellelgi Parleys pole sellist kasutajanime.",
   "newContact.looking": "Otsin…",
+  "plan.getTitle": "Vestle kõigiga, kes tulevad",
+  "plan.getText": "Parley on privaatne sõnumirakendus: vestlused, kõned ja plaanid ilma telefoninumbrita. Tasuta.",
+  "plan.getButton": "Hangi Parley",
+  "plan.background": "Taust",
+  "plan.note": "Võõrustaja märkus (valikuline)",
+  "plan.limits": "Lingiga inimesed näevad plaani ja saavad vastata. Kui see algab, saab iga külaline lisada kuni 30 fotot. Leht suletakse kuu pärast viimast aega.",
+  "plan.createShort": "Loo",
 };

@@ -27,16 +27,26 @@ export function PlanPage({ id, signedIn }: { id: string; signedIn: boolean }) {
         footer={
           // Who made this: Parley, and a way to make one's own. One small card at the foot, after the plan, never before it.
           <footer className="mx-auto w-full max-w-[560px] px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+28px)]" data-plan-footer>
-            <div className="glass flex flex-col gap-3.5 rounded-[22px] p-4">
+            {/* Who made this page, and the way into the rest of Parley: for someone without it, the app itself (the plan's
+                people are there to message, call and plan with); for someone who has it, making a plan of their own. */}
+            <div className="flex flex-col gap-3.5 rounded-[24px] border border-white/14 bg-white/[0.11] p-4 backdrop-blur-xl">
               <div className="flex items-center gap-3">
-                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-foreground/[0.06]">
-                  <Logo size={20} />
+                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-white [--logo:#151311]">
+                  <Logo size={22} />
                 </span>
-                <p className="min-w-0 flex-1 text-[13.5px] leading-snug text-muted-foreground">{t("chats.plan.footer")}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15px] font-semibold">{signedIn ? t("chats.plan.makeOwn") : t("chats.plan.getTitle")}</p>
+                  <p className="text-[13.5px] leading-snug text-muted-foreground">{signedIn ? t("chats.plan.footer") : t("chats.plan.getText")}</p>
+                </div>
               </div>
-              <a href={signedIn ? "/new/chat" : "/welcome"} className="metal inline-flex h-11 items-center justify-center rounded-full px-5 text-[14.5px] font-semibold transition-[scale] active:scale-[0.97]">
-                {t("chats.plan.makeOwn")}
+              <a href={signedIn ? "/new/chat" : "/get"} className="metal inline-flex h-11 items-center justify-center rounded-full px-5 text-[14.5px] font-semibold transition-[scale] active:scale-[0.97]" data-plan-get>
+                {signedIn ? t("chats.plan.makeOwn") : t("chats.plan.getButton")}
               </a>
+              {!signedIn && (
+                <a href="/welcome" className="-mt-1 text-center text-[13.5px] font-medium text-muted-foreground underline-offset-4 hover:underline">
+                  {t("chats.plan.makeOwn")}
+                </a>
+              )}
             </div>
           </footer>
         }

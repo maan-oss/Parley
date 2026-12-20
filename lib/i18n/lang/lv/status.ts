@@ -330,4 +330,10 @@ export const lv: Translation<typeof en> = {
   "native.tooLong": "Jaunumi var būt ne garāki par minūti. Izvēlieties īsāku klipu.",
   "native.tooBig": "Šis klips ir pārāk liels jaunumiem. Mēģiniet īsāku.",
   "native.ownSticker": "Jūsu uzlīmes paliek šajā tālrunī, tāpēc tās nevar pievienot jaunumiem.",
+  "music.search": "Meklēt dziesmas",
+  "music.phoneTitle": "Dziesmas šajā tālrunī",
+  "music.phoneBody": "Ļauj Parley redzēt šī tālruņa mūziku, lai izvēlētos dziesmu savam atjauninājumam. Nekas netiek kopīgots, kamēr to nepublicē.",
+  "music.allow": "Atļaut",
+  "music.fromFiles": "Izvēlēties no failiem",
+  "music.noneOnPhone": "Šajā tālrunī vēl nav mūzikas. Izvēlies dziesmu no saviem failiem.",
 };

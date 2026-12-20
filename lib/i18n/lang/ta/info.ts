@@ -409,4 +409,5 @@ export const ta: Translation<typeof en> = {
   "native.lockedAbout": "பூட்டிய அரட்டைகள் உங்கள் அரட்டைப் பட்டியலில் தெரியாது, அவற்றின் அறிவிப்புகள் யார் என்ன எழுதினார்கள் என்று சொல்லாது. ஒன்றை அதன் தகவலிலிருந்து திறக்கவும்.",
   "native.thisMonth": "இந்த மாதம்",
   "native.addCount_other": "{count} பேரைச் சேர்",
+  "encryption.scanCode": "குறியீட்டை ஸ்கேன் செய்",
 };

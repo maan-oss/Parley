@@ -416,4 +416,5 @@ export const ca: Translation<typeof en> = {
   "native.lockedAbout": "Els xats bloquejats no surten a la llista de xats, i els seus avisos no diuen qui ha escrit ni què. Desbloqueja’n un des de la seva informació.",
   "native.thisMonth": "Aquest mes",
   "native.addCount_other": "Afegeix {count} persones",
+  "encryption.scanCode": "Escaneja el codi",
 };

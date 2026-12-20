@@ -464,4 +464,11 @@ export const ja: Translation<typeof en> = {
   "newContact.find": "相手のParleyのユーザー名を入力して探します。",
   "newContact.none": "そのユーザー名のParleyユーザーはいません。",
   "newContact.looking": "検索中…",
+  "plan.getTitle": "参加する全員とチャット",
+  "plan.getText": "Parleyはプライベートなメッセンジャー：チャット、通話、予定。電話番号は不要。無料です。",
+  "plan.getButton": "Parleyを入手",
+  "plan.background": "背景",
+  "plan.note": "主催者からのメモ（任意）",
+  "plan.limits": "リンクを知っている人は誰でもこの予定を見て返事できます。始まったら、ゲストはそれぞれ30枚まで写真を追加できます。ページは最後の日時の1か月後に閉じます。",
+  "plan.createShort": "作成",
 };

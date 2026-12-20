@@ -923,4 +923,5 @@ export const it: Translation<typeof en> = {
   "link.unusual": "Questo link contiene caratteri insoliti e potrebbe non portare dove sembra. Controlla il nome del sito prima di aprirlo.",
   "link.stranger": "Arriva da qualcuno di cui non hai ancora accettato la richiesta. Controlla dove porta prima di aprirlo.",
   "link.open": "Apri link",
+  "contact.save": "Salva contatto",
 };

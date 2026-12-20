@@ -409,4 +409,5 @@ export const gu: Translation<typeof en> = {
   "native.lockedAbout": "લૉક કરેલી ચેટ તમારી ચેટ સૂચિમાં દેખાતી નથી, અને તેમના અલર્ટ કોણે શું લખ્યું તે કહેતા નથી. તેની માહિતીમાંથી એક અનલૉક કરો.",
   "native.thisMonth": "આ મહિને",
   "native.addCount_other": "{count} લોકોને ઉમેરો",
+  "encryption.scanCode": "કોડ સ્કેન કરો",
 };

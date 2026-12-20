@@ -409,4 +409,5 @@ export const fil: Translation<typeof en> = {
   "native.lockedAbout": "Hindi lumalabas sa listahan ng chat ang mga naka-lock na chat, at hindi sinasabi ng mga alert nito kung sino ang sumulat o ano. I-unlock ang isa mula sa info nito.",
   "native.thisMonth": "Ngayong buwan",
   "native.addCount_other": "Magdagdag ng {count} tao",
+  "encryption.scanCode": "I-scan ang code",
 };

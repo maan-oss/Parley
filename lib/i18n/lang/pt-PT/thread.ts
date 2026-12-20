@@ -924,4 +924,5 @@ export const ptPT: Translation<typeof en> = {
   "link.unusual": "Esta ligação tem caracteres invulgares, por isso pode não ir para onde parece. Verifique o nome do site antes de a abrir.",
   "link.stranger": "Veio de alguém cujo pedido ainda não aceitou. Verifique para onde vai antes de a abrir.",
   "link.open": "Abrir ligação",
+  "contact.save": "Guardar contacto",
 };

@@ -416,4 +416,5 @@ export const fr: Translation<typeof en> = {
   "native.lockedAbout": "Les discussions verrouillées n’apparaissent pas dans votre liste de discussions, et leurs alertes ne disent ni qui a écrit ni quoi. Déverrouillez-en une depuis ses infos.",
   "native.thisMonth": "Ce mois-ci",
   "native.addCount_other": "Ajouter {count} personnes",
+  "encryption.scanCode": "Scanner le code",
 };

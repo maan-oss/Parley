@@ -316,4 +316,10 @@ export const pt: Translation<typeof en> = {
   "native.tooLong": "Os status podem ter no máximo um minuto. Escolha um clipe mais curto.",
   "native.tooBig": "Este clipe é grande demais para um status. Tente um mais curto.",
   "native.ownSticker": "Suas figurinhas ficam neste celular, por isso não podem ir para um status.",
+  "music.search": "Buscar músicas",
+  "music.phoneTitle": "Músicas neste celular",
+  "music.phoneBody": "Permita que o Parley veja as músicas deste celular para escolher uma para o seu status. Nada é compartilhado até você publicar.",
+  "music.allow": "Permitir",
+  "music.fromFiles": "Escolher dos arquivos",
+  "music.noneOnPhone": "Ainda não há músicas neste celular. Escolha uma dos seus arquivos.",
 };

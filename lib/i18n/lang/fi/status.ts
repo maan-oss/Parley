@@ -314,4 +314,10 @@ export const fi: Translation<typeof en> = {
   "native.tooLong": "Päivitykset voivat olla enintään minuutin pituisia. Valitse lyhyempi leike.",
   "native.tooBig": "Leike on liian suuri päivitykseen. Kokeile lyhyempää.",
   "native.ownSticker": "Omat tarrasi pysyvät tässä puhelimessa, joten niitä ei voi lisätä päivitykseen.",
+  "music.search": "Hae kappaleita",
+  "music.phoneTitle": "Tämän puhelimen kappaleet",
+  "music.phoneBody": "Anna Parleyn nähdä tämän puhelimen musiikki, jotta voit valita kappaleen päivitykseesi. Mitään ei jaeta ennen kuin julkaiset sen.",
+  "music.allow": "Salli",
+  "music.fromFiles": "Valitse tiedostoista",
+  "music.noneOnPhone": "Tässä puhelimessa ei ole vielä musiikkia. Valitse kappale tiedostoistasi.",
 };

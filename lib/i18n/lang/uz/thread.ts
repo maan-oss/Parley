@@ -912,4 +912,5 @@ export const uz: Translation<typeof en> = {
   "link.unusual": "Bu havolada g‘ayrioddiy belgilar bor, shuning uchun u ko‘ringan joyga bormasligi mumkin. Ochishdan oldin sayt nomini tekshiring.",
   "link.stranger": "Bu so‘rovini hali qabul qilmagan odamdan keldi. Ochishdan oldin qayerga borishini tekshiring.",
   "link.open": "Havolani ochish",
+  "contact.save": "Kontaktni saqlash",
 };

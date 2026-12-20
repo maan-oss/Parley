@@ -912,4 +912,5 @@ export const et: Translation<typeof en> = {
   "link.unusual": "Selles lingis on ebatavalisi märke, nii et see ei pruugi viia sinna, kuhu paistab. Kontrolli enne avamist saidi nime.",
   "link.stranger": "See tuli kelleltki, kelle taotlust sa pole veel vastu võtnud. Kontrolli enne avamist, kuhu see viib.",
   "link.open": "Ava link",
+  "contact.save": "Salvesta kontakt",
 };

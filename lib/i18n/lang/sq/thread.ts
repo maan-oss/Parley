@@ -912,4 +912,5 @@ export const sq: Translation<typeof en> = {
   "link.unusual": "Kjo lidhje ka shkronja të pazakonta, ndaj mund të mos të çojë aty ku duket. Kontrollo emrin e faqes para se ta hapësh.",
   "link.stranger": "Kjo erdhi nga dikush të cilit nuk ia ke pranuar ende kërkesën. Kontrollo ku të çon para se ta hapësh.",
   "link.open": "Hap lidhjen",
+  "contact.save": "Ruaj kontaktin",
 };

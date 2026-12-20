@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
@@ -13,7 +13,7 @@ import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent
 import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useReduceMotion } from "./ui";
 import { copyText } from "./call-link-store";
-import { PlanCover, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
+import { PlanCover, coverStyle, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
 import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanCosts } from "./plan-costs";
@@ -32,6 +32,33 @@ const first = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 const PEOPLE_MOVE = { type: "spring" as const, stiffness: 420, damping: 38 };
 
 // `planKey`: the key from the link, null when the link has none, undefined until the page has read it.
+// The plan page's own look (Apple Invites'): white words, dark frosted glass, a white pill for what's chosen. Set as the
+// app's own colour names on the page, so every part of it (cards, fields, buttons) takes it without a style of its own.
+const INVITE_LOOK = {
+  "--background": "#0e0e10",
+  "--foreground": "#ffffff",
+  "--card": "rgb(255 255 255 / 0.10)",
+  "--muted": "rgb(255 255 255 / 0.08)",
+  "--muted-foreground": "rgb(255 255 255 / 0.68)",
+  "--border": "rgb(255 255 255 / 0.14)",
+  "--input": "rgb(255 255 255 / 0.16)",
+  "--field": "rgb(255 255 255 / 0.11)",
+  "--glass": "rgb(255 255 255 / 0.12)",
+  "--glass-strong": "rgb(255 255 255 / 0.14)",
+  "--page-glass": "rgb(255 255 255 / 0.11)",
+  "--page-glass-strong": "rgb(255 255 255 / 0.13)",
+  "--glass-line": "rgb(255 255 255 / 0.14)",
+  "--glass-shadow": "transparent",
+  "--surface": "#1c1c1f",
+  "--popover": "#1c1c1f",
+  "--popover-foreground": "#ffffff",
+  "--metal-top": "#ffffff",
+  "--metal-mid": "#f3f3f3",
+  "--metal-bottom": "#dcdcdc",
+  "--metal-text": "#111111",
+  colorScheme: "dark",
+} as CSSProperties;
+
 export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey: string | null | undefined; onBack?: () => void; footer?: ReactNode }) {
   const { t, locale, format } = useI18n();
   const live = usePlan(id, planKey);
@@ -177,26 +204,37 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const headsMax = 1 + Math.min(PLAN_PLUS_MAX, left === null ? PLAN_PLUS_MAX : Math.max(0, left + (imGoing ? myHeads : 0) - 1));
   const asks = plan.asks ?? [];
   const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
-  const card = "glass flex flex-col rounded-[22px] px-4 py-3.5";
+  const card = "flex flex-col rounded-[24px] border border-white/14 bg-white/[0.11] px-4 py-3.5 backdrop-blur-xl";
   const heading = "text-[15.5px] font-semibold";
 
   return (
-    <div className="flex min-h-dvh flex-col" data-plan-view={id}>
+    // As Apple Invites opens an invitation: the page wears the plan's cover, whatever the app's theme. The cover full and tall
+    // at the top, melting into the same picture blurred and dimmed behind everything; light words on dark frosted glass;
+    // the chosen answer a white pill (INVITE_LOOK).
+    <div className="relative isolate flex min-h-dvh flex-col text-foreground" style={INVITE_LOOK} data-plan-view={id}>
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-[#0e0e10]">
+        <div className="absolute inset-[-12%] scale-110 blur-[60px] saturate-150" style={coverStyle(plan.cover)} />
+        <div className="absolute inset-0 bg-black/45" />
+      </div>
       <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
-        <PlanCover cover={plan.cover} className="flex min-h-[268px] flex-col justify-end px-5 pt-[calc(env(safe-area-inset-top)+68px)] pb-6 md:rounded-[28px]">
-          <motion.div {...enter(0)} className="flex flex-col gap-1">
-            <span className="flex items-center gap-2 text-[13.5px] font-semibold opacity-90">
+        <PlanCover cover={plan.cover} className="flex min-h-[430px] flex-col items-center justify-end px-6 pt-[calc(env(safe-area-inset-top)+68px)] pb-6 text-center [mask-image:linear-gradient(180deg,black_55%,transparent)] md:min-h-[380px] md:rounded-[28px] md:[mask-image:none]">
+          <span />
+        </PlanCover>
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-6 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
+          <motion.div {...enter(0)} className="flex flex-col items-center gap-1.5">
+            <span className="flex items-center gap-2 rounded-full bg-white/16 py-1 ps-1 pe-3 text-[13px] font-semibold backdrop-blur-md">
               <Avatar name={wire.creator.name} hue={wire.creator.hue} size={22} />
               <span className="truncate">{t("chats.plan.by", { name: first(wire.creator.name) })}</span>
             </span>
-            <h1 className={cn("text-[30px] leading-[1.08] font-bold tracking-[-0.025em] break-words", off && "line-through decoration-2 opacity-80")} dir="auto">
+            <h1 className={cn("mt-1.5 text-[36px] leading-[1.05] font-bold tracking-[-0.025em] text-balance break-words", off && "line-through decoration-2 opacity-80")} dir="auto">
               {plan.title}
             </h1>
-            <span className="text-[15px] font-medium opacity-90" suppressHydrationWarning>
+            <span className="text-[16px] font-semibold" suppressHydrationWarning>
               {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
             </span>
+            {plan.place?.trim() && <span className="line-clamp-2 text-[15px] opacity-85" dir="auto">{plan.place}</span>}
           </motion.div>
-        </PlanCover>
+        </div>
         <TopBar onBack={onBack}>
           <button type="button" onClick={() => void share()} aria-label={t("chats.plan.shareLink")} className="flex h-10 items-center gap-1.5 rounded-full bg-white/18 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]" data-plan-share>
             {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Share2 size={16} strokeWidth={2} aria-hidden />}

@@ -464,4 +464,11 @@ export const tr: Translation<typeof en> = {
   "newContact.find": "Bulmak için kişinin Parley kullanıcı adını yaz.",
   "newContact.none": "Parley'de bu kullanıcı adına sahip kimse yok.",
   "newContact.looking": "Aranıyor…",
+  "plan.getTitle": "Gelen herkesle sohbet et",
+  "plan.getText": "Parley gizli bir mesajlaşma uygulamasıdır: sohbetler, aramalar ve planlar, telefon numarası olmadan. Ücretsiz.",
+  "plan.getButton": "Parley’i edin",
+  "plan.background": "Arka plan",
+  "plan.note": "Ev sahibinden not (isteğe bağlı)",
+  "plan.limits": "Bağlantıya sahip herkes bu planı görüp yanıt verebilir. Başladıktan sonra her misafir 30’a kadar fotoğraf ekleyebilir. Sayfası son zamandan bir ay sonra kapanır.",
+  "plan.createShort": "Oluştur",
 };

@@ -330,4 +330,10 @@ export const sr: Translation<typeof en> = {
   "native.tooLong": "Novosti mogu da traju najviše jedan minut. Izaberite kraći snimak.",
   "native.tooBig": "Ovaj snimak je prevelik za novost. Pokušajte sa kraćim.",
   "native.ownSticker": "Vaše nalepnice ostaju na ovom telefonu, pa ne mogu da idu u novost.",
+  "music.search": "Претражи песме",
+  "music.phoneTitle": "Песме на овом телефону",
+  "music.phoneBody": "Дозволите Parley-ју да види музику на овом телефону како бисте изабрали песму за објаву. Ништа се не дели док је не објавите.",
+  "music.allow": "Дозволи",
+  "music.fromFiles": "Изабери из датотека",
+  "music.noneOnPhone": "На овом телефону још нема музике. Изаберите песму из датотека.",
 };

@@ -314,4 +314,10 @@ export const zhCN: Translation<typeof en> = {
   "native.tooLong": "动态最长一分钟。请选择更短的片段。",
   "native.tooBig": "此片段对动态来说太大了。请换一个更短的。",
   "native.ownSticker": "你自己的贴纸只保存在这部手机上，因此无法用在动态中。",
+  "music.search": "搜索歌曲",
+  "music.phoneTitle": "这部手机上的歌曲",
+  "music.phoneBody": "允许 Parley 查看这部手机上的音乐，为你的动态选一首歌。发布前不会分享任何内容。",
+  "music.allow": "允许",
+  "music.fromFiles": "从文件中选择",
+  "music.noneOnPhone": "这部手机上还没有音乐。请从你的文件中选择一首歌。",
 };

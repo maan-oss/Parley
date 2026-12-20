@@ -409,4 +409,5 @@ export const sq: Translation<typeof en> = {
   "native.lockedAbout": "Bisedat e kyçura nuk shfaqen në listën e bisedave dhe njoftimet e tyre nuk thonë kush shkroi apo çfarë. Shkyç një nga informacioni i saj.",
   "native.thisMonth": "Këtë muaj",
   "native.addCount_other": "Shto {count} persona",
+  "encryption.scanCode": "Skano kodin",
 };

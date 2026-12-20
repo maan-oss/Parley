@@ -314,4 +314,10 @@ export const sq: Translation<typeof en> = {
   "native.tooLong": "Përditësimet mund të zgjasin të shumtën një minutë. Zgjidh një klip më të shkurtër.",
   "native.tooBig": "Ky klip është shumë i madh për një përditësim. Provo një më të shkurtër.",
   "native.ownSticker": "Ngjitëset e tua qëndrojnë në këtë telefon, ndaj nuk mund të vendosen në një përditësim.",
+  "music.search": "Kërko këngë",
+  "music.phoneTitle": "Këngët në këtë telefon",
+  "music.phoneBody": "Lejo Parley të shohë muzikën në këtë telefon për të zgjedhur një këngë për statusin tënd. Asgjë nuk ndahet derisa ta publikosh.",
+  "music.allow": "Lejo",
+  "music.fromFiles": "Zgjidh nga skedarët",
+  "music.noneOnPhone": "Ende nuk ka muzikë në këtë telefon. Zgjidh një këngë nga skedarët e tu.",
 };

@@ -464,4 +464,11 @@ export const ms: Translation<typeof en> = {
   "newContact.find": "Taip nama pengguna Parley mereka untuk mencarinya.",
   "newContact.none": "Tiada sesiapa di Parley yang menggunakan nama pengguna itu.",
   "newContact.looking": "Mencari…",
+  "plan.getTitle": "Bersembang dengan semua yang hadir",
+  "plan.getText": "Parley ialah aplikasi pesanan peribadi: sembang, panggilan dan rancangan, tanpa nombor telefon. Percuma.",
+  "plan.getButton": "Dapatkan Parley",
+  "plan.background": "Latar",
+  "plan.note": "Nota daripada tuan rumah (pilihan)",
+  "plan.limits": "Sesiapa yang ada pautan boleh melihat rancangan ini dan menjawab. Setelah bermula, setiap tetamu boleh menambah sehingga 30 foto. Halamannya ditutup sebulan selepas masa terakhir.",
+  "plan.createShort": "Cipta",
 };

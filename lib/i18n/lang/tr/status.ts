@@ -314,4 +314,10 @@ export const tr: Translation<typeof en> = {
   "native.tooLong": "Durumlar en fazla bir dakika olabilir. Daha kısa bir klip seç.",
   "native.tooBig": "Bu klip durum için çok büyük. Daha kısa birini dene.",
   "native.ownSticker": "Kendi çıkartmaların bu telefonda kalır, bu yüzden duruma eklenemez.",
+  "music.search": "Şarkı ara",
+  "music.phoneTitle": "Bu telefondaki şarkılar",
+  "music.phoneBody": "Güncellemen için şarkı seçebilmek için Parley’nin bu telefondaki müziği görmesine izin ver. Paylaşana kadar hiçbir şey gönderilmez.",
+  "music.allow": "İzin ver",
+  "music.fromFiles": "Dosyalardan seç",
+  "music.noneOnPhone": "Bu telefonda henüz müzik yok. Dosyalarından bir şarkı seç.",
 };

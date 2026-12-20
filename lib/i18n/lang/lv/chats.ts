@@ -482,4 +482,11 @@ export const lv: Translation<typeof en> = {
   "newContact.find": "Ieraksti viņa Parley lietotājvārdu, lai atrastu.",
   "newContact.none": "Nevienam Parley nav šāda lietotājvārda.",
   "newContact.looking": "Meklē…",
+  "plan.getTitle": "Tērzē ar visiem, kas nāk",
+  "plan.getText": "Parley ir privāts ziņapmaiņas rīks: tērzēšana, zvani un plāni bez tālruņa numura. Bez maksas.",
+  "plan.getButton": "Iegūt Parley",
+  "plan.background": "Fons",
+  "plan.note": "Saimnieka piezīme (nav obligāti)",
+  "plan.limits": "Ikviens ar saiti var redzēt šo plānu un atbildēt. Kad tas sākas, katrs viesis var pievienot līdz 30 fotoattēliem. Lapa tiek slēgta mēnesi pēc pēdējā laika.",
+  "plan.createShort": "Izveidot",
 };

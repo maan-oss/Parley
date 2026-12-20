@@ -912,4 +912,5 @@ export const id: Translation<typeof en> = {
   "link.unusual": "Tautan ini berisi karakter yang tidak biasa, jadi mungkin tidak menuju ke tempat yang terlihat. Cek nama situsnya sebelum membuka.",
   "link.stranger": "Ini dari seseorang yang permintaannya belum kamu terima. Cek ke mana tujuannya sebelum membuka.",
   "link.open": "Buka tautan",
+  "contact.save": "Simpan kontak",
 };

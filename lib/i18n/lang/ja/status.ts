@@ -314,4 +314,10 @@ export const ja: Translation<typeof en> = {
   "native.tooLong": "ステータスは最長1分です。もっと短いクリップを選んでください。",
   "native.tooBig": "このクリップはステータスには大きすぎます。もっと短いものをお試しください。",
   "native.ownSticker": "自分のステッカーはこのスマートフォンにだけ保存されるため、ステータスには使えません。",
+  "music.search": "曲を検索",
+  "music.phoneTitle": "このスマートフォンの曲",
+  "music.phoneBody": "アップデートに使う曲を選べるよう、このスマートフォンの音楽をParleyが見られるようにします。投稿するまで何も共有されません。",
+  "music.allow": "許可",
+  "music.fromFiles": "ファイルから選ぶ",
+  "music.noneOnPhone": "このスマートフォンにはまだ音楽がありません。ファイルから曲を選んでください。",
 };

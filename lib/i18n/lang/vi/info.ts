@@ -409,4 +409,5 @@ export const vi: Translation<typeof en> = {
   "native.lockedAbout": "Các cuộc trò chuyện bị khóa không xuất hiện trong danh sách trò chuyện, và thông báo của chúng không cho biết ai viết gì. Mở khóa một cuộc trò chuyện từ thông tin của nó.",
   "native.thisMonth": "Tháng này",
   "native.addCount_other": "Thêm {count} người",
+  "encryption.scanCode": "Quét mã",
 };

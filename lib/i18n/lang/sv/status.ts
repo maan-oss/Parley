@@ -314,4 +314,10 @@ export const sv: Translation<typeof en> = {
   "native.tooLong": "Statusar får vara högst en minut långa. Välj ett kortare klipp.",
   "native.tooBig": "Klippet är för stort för en status. Prova ett kortare.",
   "native.ownSticker": "Dina egna klistermärken stannar på den här telefonen, så de kan inte läggas i en status.",
+  "music.search": "Sök låtar",
+  "music.phoneTitle": "Låtar på den här telefonen",
+  "music.phoneBody": "Låt Parley se musiken på den här telefonen så att du kan välja en låt till din uppdatering. Inget delas förrän du publicerar.",
+  "music.allow": "Tillåt",
+  "music.fromFiles": "Välj från filer",
+  "music.noneOnPhone": "Det finns ingen musik på den här telefonen än. Välj en låt från dina filer.",
 };

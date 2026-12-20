@@ -464,4 +464,11 @@ export const sq: Translation<typeof en> = {
   "newContact.find": "Shkruaj emrin e përdoruesit në Parley për ta gjetur.",
   "newContact.none": "Askush në Parley nuk e ka këtë emër përdoruesi.",
   "newContact.looking": "Po kërkohet…",
+  "plan.getTitle": "Bisedo me të gjithë që vijnë",
+  "plan.getText": "Parley është një aplikacion privat mesazhesh: biseda, thirrje dhe plane, pa numër telefoni. Falas.",
+  "plan.getButton": "Merr Parley",
+  "plan.background": "Sfondi",
+  "plan.note": "Shënim nga mikpritësi (opsional)",
+  "plan.limits": "Kushdo me lidhjen mund ta shohë këtë plan dhe të përgjigjet. Pasi të nisë, çdo i ftuar mund të shtojë deri në 30 foto. Faqja mbyllet një muaj pas orës së fundit.",
+  "plan.createShort": "Krijo",
 };

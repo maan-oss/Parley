@@ -464,4 +464,11 @@ export const fa: Translation<typeof en> = {
   "newContact.find": "برای پیدا کردنش، نام کاربری او در Parley را بنویس.",
   "newContact.none": "کسی در Parley این نام کاربری را ندارد.",
   "newContact.looking": "در حال جستجو…",
+  "plan.getTitle": "با همهٔ کسانی که می‌آیند گفتگو کن",
+  "plan.getText": "Parley پیام‌رسانی خصوصی است: گفتگو، تماس و برنامه، بدون شمارهٔ تلفن. رایگان.",
+  "plan.getButton": "دریافت Parley",
+  "plan.background": "پس‌زمینه",
+  "plan.note": "یادداشت میزبان (اختیاری)",
+  "plan.limits": "هر کسی پیوند را داشته باشد می‌تواند این برنامه را ببیند و پاسخ دهد. پس از شروع، هر مهمان می‌تواند تا ۳۰ عکس اضافه کند. صفحه یک ماه پس از آخرین زمان بسته می‌شود.",
+  "plan.createShort": "ساختن",
 };

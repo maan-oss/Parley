@@ -314,4 +314,10 @@ export const ko: Translation<typeof en> = {
   "native.tooLong": "업데이트는 최대 1분 길이입니다. 더 짧은 클립을 선택하세요.",
   "native.tooBig": "이 클립은 업데이트에 비해 너무 큽니다. 더 짧은 클립을 시도하세요.",
   "native.ownSticker": "내 스티커는 이 휴대전화에만 저장되므로 업데이트에 넣을 수 없습니다.",
+  "music.search": "노래 검색",
+  "music.phoneTitle": "이 휴대폰의 노래",
+  "music.phoneBody": "업데이트에 넣을 노래를 고르려면 Parley가 이 휴대폰의 음악을 볼 수 있게 허용하세요. 게시하기 전까지는 아무것도 공유되지 않아요.",
+  "music.allow": "허용",
+  "music.fromFiles": "파일에서 선택",
+  "music.noneOnPhone": "이 휴대폰에 아직 음악이 없어요. 파일에서 노래를 골라 주세요.",
 };

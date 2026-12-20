@@ -346,4 +346,10 @@ export const pl: Translation<typeof en> = {
   "native.tooLong": "Aktualizacje mogą trwać najwyżej minutę. Wybierz krótszy klip.",
   "native.tooBig": "Ten klip jest za duży na aktualizację. Spróbuj krótszego.",
   "native.ownSticker": "Twoje własne naklejki zostają na tym telefonie, więc nie można ich dodać do aktualizacji.",
+  "music.search": "Szukaj utworów",
+  "music.phoneTitle": "Utwory na tym telefonie",
+  "music.phoneBody": "Pozwól Parley zobaczyć muzykę na tym telefonie, aby wybrać utwór do aktualizacji. Nic nie zostanie udostępnione, dopóki tego nie opublikujesz.",
+  "music.allow": "Zezwól",
+  "music.fromFiles": "Wybierz z plików",
+  "music.noneOnPhone": "Na tym telefonie nie ma jeszcze muzyki. Wybierz utwór z plików.",
 };

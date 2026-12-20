@@ -318,4 +318,10 @@ export const fr: Translation<typeof en> = {
   "native.tooLong": "Un statut dure une minute au maximum. Choisissez un extrait plus court.",
   "native.tooBig": "Cet extrait est trop lourd pour un statut. Essayez-en un plus court.",
   "native.ownSticker": "Vos propres stickers restent sur ce téléphone, ils ne peuvent donc pas aller dans un statut.",
+  "music.search": "Rechercher des chansons",
+  "music.phoneTitle": "Chansons sur ce téléphone",
+  "music.phoneBody": "Autorisez Parley à voir la musique de ce téléphone pour choisir une chanson pour votre statut. Rien n’est partagé avant que vous le publiiez.",
+  "music.allow": "Autoriser",
+  "music.fromFiles": "Choisir dans les fichiers",
+  "music.noneOnPhone": "Il n’y a pas encore de musique sur ce téléphone. Choisissez une chanson dans vos fichiers.",
 };

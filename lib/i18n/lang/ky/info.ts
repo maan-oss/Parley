@@ -409,4 +409,5 @@ export const ky: Translation<typeof en> = {
   "native.lockedAbout": "Кулпуланган маектер маектер тизмеңизде көрүнбөйт, ал эми алардын билдирмелери ким эмне жазганын айтпайт. Бирөөнү анын маалыматынан ачыңыз.",
   "native.thisMonth": "Ушул ай",
   "native.addCount_other": "{count} адам кошуу",
+  "encryption.scanCode": "Кодду сканерлөө",
 };

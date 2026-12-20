@@ -464,4 +464,11 @@ export const sw: Translation<typeof en> = {
   "newContact.find": "Andika jina lake la mtumiaji kwenye Parley ili umpate.",
   "newContact.none": "Hakuna mtu kwenye Parley mwenye jina hilo la mtumiaji.",
   "newContact.looking": "Inatafuta…",
+  "plan.getTitle": "Ongea na wote wanaokwenda",
+  "plan.getText": "Parley ni programu ya ujumbe ya faragha: gumzo, simu na mipango, bila namba ya simu. Bure.",
+  "plan.getButton": "Pata Parley",
+  "plan.background": "Mandharinyuma",
+  "plan.note": "Ujumbe kutoka kwa mwenyeji (hiari)",
+  "plan.limits": "Yeyote mwenye kiungo anaweza kuona mpango huu na kujibu. Ukishaanza, kila mgeni anaweza kuongeza hadi picha 30. Ukurasa hufungwa mwezi mmoja baada ya muda wake wa mwisho.",
+  "plan.createShort": "Unda",
 };

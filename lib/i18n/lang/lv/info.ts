@@ -422,4 +422,5 @@ export const lv: Translation<typeof en> = {
   "native.lockedAbout": "Bloķētās tērzēšanas netiek rādītas tērzēšanu sarakstā, un to paziņojumi nesaka, kurš un ko rakstīja. Atbloķējiet tērzēšanu tās informācijā.",
   "native.thisMonth": "Šomēnes",
   "native.addCount_other": "Pievienot {count} personas",
+  "encryption.scanCode": "Skenēt kodu",
 };

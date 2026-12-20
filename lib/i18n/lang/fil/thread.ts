@@ -912,4 +912,5 @@ export const fil: Translation<typeof en> = {
   "link.unusual": "May kakaibang character ang link na ito, kaya baka hindi ito pumunta sa inaasahan. Tingnan muna ang pangalan ng site bago buksan.",
   "link.stranger": "Galing ito sa taong hindi mo pa tinatanggap ang request. Tingnan muna kung saan ito papunta bago buksan.",
   "link.open": "Buksan ang link",
+  "contact.save": "I-save ang contact",
 };

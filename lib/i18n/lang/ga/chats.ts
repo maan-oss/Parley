@@ -506,4 +506,11 @@ export const ga: Translation<typeof en> = {
   "newContact.find": "Clóscríobh a ainm úsáideora ar Parley chun é a aimsiú.",
   "newContact.none": "Níl an t-ainm úsáideora sin ag aon duine ar Parley.",
   "newContact.looking": "Ag cuardach…",
+  "plan.getTitle": "Déan comhrá le gach duine atá ag dul",
+  "plan.getText": "Is teachtaire príobháideach é Parley: comhráite, glaonna agus pleananna, gan uimhir fóin. Saor in aisce.",
+  "plan.getButton": "Faigh Parley",
+  "plan.background": "Cúlra",
+  "plan.note": "Nóta ón óstach (roghnach)",
+  "plan.limits": "Is féidir le duine ar bith a bhfuil an nasc aige an plean seo a fheiceáil agus freagra a thabhairt. Nuair a thosaíonn sé, is féidir le gach aoi suas le 30 grianghraf a chur leis. Dúntar an leathanach mí tar éis an ama dheireanaigh.",
+  "plan.createShort": "Cruthaigh",
 };

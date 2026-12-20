@@ -942,4 +942,5 @@ export const ro: Translation<typeof en> = {
   "link.unusual": "Acest link are caractere neobișnuite, așa că s-ar putea să nu ducă unde pare. Verifică numele site-ului înainte să-l deschizi.",
   "link.stranger": "Vine de la cineva a cărui cerere nu ai acceptat-o încă. Verifică unde duce înainte să-l deschizi.",
   "link.open": "Deschide linkul",
+  "contact.save": "Salvează contactul",
 };

@@ -464,4 +464,11 @@ export const az: Translation<typeof en> = {
   "newContact.find": "Tapmaq üçün onun Parley istifadəçi adını yazın.",
   "newContact.none": "Parley-də bu istifadəçi adı ilə heç kim yoxdur.",
   "newContact.looking": "Axtarılır…",
+  "plan.getTitle": "Gedənlərin hamısı ilə söhbət et",
+  "plan.getText": "Parley məxfi messencerdir: söhbətlər, zənglər və planlar, telefon nömrəsi olmadan. Pulsuz.",
+  "plan.getButton": "Parley-i yüklə",
+  "plan.background": "Fon",
+  "plan.note": "Ev sahibindən qeyd (istəyə bağlı)",
+  "plan.limits": "Linki olan hər kəs bu planı görə və cavab verə bilər. Başlayandan sonra hər qonaq 30-a qədər foto əlavə edə bilər. Səhifəsi son vaxtdan bir ay sonra bağlanır.",
+  "plan.createShort": "Yarat",
 };

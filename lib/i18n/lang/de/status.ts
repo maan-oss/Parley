@@ -314,4 +314,10 @@ export const de: Translation<typeof en> = {
   "native.tooLong": "Updates dürfen höchstens eine Minute lang sein. Wähle einen kürzeren Clip.",
   "native.tooBig": "Dieser Clip ist zu groß für ein Update. Versuch einen kürzeren.",
   "native.ownSticker": "Deine eigenen Sticker bleiben auf diesem Handy, deshalb können sie nicht in ein Update.",
+  "music.search": "Songs suchen",
+  "music.phoneTitle": "Songs auf diesem Handy",
+  "music.phoneBody": "Erlaube Parley, die Musik auf diesem Handy zu sehen, um einen Song für dein Update auszuwählen. Nichts wird geteilt, bevor du es postest.",
+  "music.allow": "Erlauben",
+  "music.fromFiles": "Aus Dateien wählen",
+  "music.noneOnPhone": "Auf diesem Handy gibt es noch keine Musik. Wähle einen Song aus deinen Dateien.",
 };

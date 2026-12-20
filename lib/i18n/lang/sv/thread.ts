@@ -912,4 +912,5 @@ export const sv: Translation<typeof en> = {
   "link.unusual": "Länken har ovanliga tecken, så den kanske inte går dit den ser ut att gå. Kolla webbplatsens namn innan du öppnar den.",
   "link.stranger": "Den kom från någon vars förfrågan du inte har godkänt än. Kolla vart den går innan du öppnar den.",
   "link.open": "Öppna länk",
+  "contact.save": "Spara kontakt",
 };

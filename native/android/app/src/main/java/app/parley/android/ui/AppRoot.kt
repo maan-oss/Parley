@@ -59,6 +59,7 @@ fun AppRoot() {
         if (signedIn) app.parley.android.calls.CallBarHost()
         app.parley.android.ui.components.Overlays.current?.invoke()
         if (signedIn) app.parley.android.ui.chats.PlanOverlay.Host()
+        if (signedIn) app.parley.android.ui.chats.PlanComposer.Host()
         if (signedIn) app.parley.android.ui.chats.BoardOverlay.Host()
         if (signedIn) app.parley.android.ui.chats.Earlier.Host()
         app.parley.android.ui.components.Sheets.Host()

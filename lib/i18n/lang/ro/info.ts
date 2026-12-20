@@ -422,4 +422,5 @@ export const ro: Translation<typeof en> = {
   "native.lockedAbout": "Chaturile blocate nu apar în lista de chaturi, iar alertele lor nu spun cine a scris sau ce. Deblochează unul din informațiile lui.",
   "native.thisMonth": "Luna aceasta",
   "native.addCount_other": "Adaugă {count} persoane",
+  "encryption.scanCode": "Scanează codul",
 };

@@ -923,4 +923,5 @@ export const en = {
   "link.unusual": "This link has unusual characters, so it may not go where it looks. Check the site's name before you open it.",
   "link.stranger": "This came from someone whose request you haven't accepted. Check where it goes before you open it.",
   "link.open": "Open link",
+  "contact.save": "Save contact",
 } satisfies Messages;

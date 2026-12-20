@@ -939,4 +939,5 @@ export const lv: Translation<typeof en> = {
   "link.unusual": "Šajā saitē ir neparastas rakstzīmes, tāpēc tā var vest citur, nekā izskatās. Pirms atvēršanas pārbaudi vietnes nosaukumu.",
   "link.stranger": "Tas ir no kāda, kura pieprasījumu vēl neesi pieņēmis. Pirms atvēršanas pārbaudi, kurp tā ved.",
   "link.open": "Atvērt saiti",
+  "contact.save": "Saglabāt kontaktu",
 };

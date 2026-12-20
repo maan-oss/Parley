@@ -464,4 +464,11 @@ export const ur: Translation<typeof en> = {
   "newContact.find": "انہیں ڈھونڈنے کے لیے Parley پر ان کا یوزر نیم لکھیں۔",
   "newContact.none": "Parley پر کسی کا یہ یوزر نیم نہیں ہے۔",
   "newContact.looking": "تلاش ہو رہی ہے…",
+  "plan.getTitle": "جانے والے سب سے چیٹ کریں",
+  "plan.getText": "Parley ایک نجی میسنجر ہے: چیٹ، کال اور پلان، فون نمبر کی ضرورت نہیں۔ مفت۔",
+  "plan.getButton": "Parley حاصل کریں",
+  "plan.background": "پس منظر",
+  "plan.note": "میزبان کا نوٹ (اختیاری)",
+  "plan.limits": "لنک رکھنے والا کوئی بھی یہ پلان دیکھ اور جواب دے سکتا ہے۔ شروع ہونے کے بعد ہر مہمان 30 تک تصاویر شامل کر سکتا ہے۔ آخری وقت کے ایک مہینے بعد صفحہ بند ہو جاتا ہے۔",
+  "plan.createShort": "بنائیں",
 };

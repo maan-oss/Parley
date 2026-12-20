@@ -319,4 +319,10 @@ export const ptPT: Translation<typeof en> = {
   "native.tooLong": "Os estados podem ter no máximo um minuto. Escolha um clipe mais curto.",
   "native.tooBig": "Este clipe é demasiado grande para um estado. Experimente um mais curto.",
   "native.ownSticker": "Os seus autocolantes ficam neste telemóvel, por isso não podem ir para um estado.",
+  "music.search": "Procurar músicas",
+  "music.phoneTitle": "Músicas neste telemóvel",
+  "music.phoneBody": "Permita que o Parley veja a música deste telemóvel para escolher uma para o seu estado. Nada é partilhado até publicar.",
+  "music.allow": "Permitir",
+  "music.fromFiles": "Escolher dos ficheiros",
+  "music.noneOnPhone": "Ainda não há música neste telemóvel. Escolha uma dos seus ficheiros.",
 };

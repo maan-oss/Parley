@@ -409,4 +409,5 @@ export const bn: Translation<typeof en> = {
   "native.lockedAbout": "লক করা চ্যাট আপনার চ্যাট তালিকায় থাকে না, আর সেগুলোর অ্যালার্ট বলে না কে কী লিখেছে। তথ্য থেকে একটি আনলক করুন।",
   "native.thisMonth": "এই মাস",
   "native.addCount_other": "{count} জনকে যোগ করুন",
+  "encryption.scanCode": "কোড স্ক্যান করুন",
 };

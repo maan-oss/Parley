@@ -353,4 +353,10 @@ export const ga: Translation<typeof en> = {
   "native.tooLong": "Is féidir le nuashonruithe a bheith nóiméad ar a mhéad. Roghnaigh gearrthóg níos giorra.",
   "native.tooBig": "Tá an ghearrthóg seo rómhór do nuashonrú. Bain triail as ceann níos giorra.",
   "native.ownSticker": "Fanann do ghreamáin féin ar an bhfón seo, mar sin ní féidir iad a chur ar nuashonrú.",
+  "music.search": "Cuardaigh amhráin",
+  "music.phoneTitle": "Amhráin ar an bhfón seo",
+  "music.phoneBody": "Lig do Parley an ceol ar an bhfón seo a fheiceáil chun amhrán a roghnú do do nuashonrú. Ní roinntear tada go bpostálann tú é.",
+  "music.allow": "Ceadaigh",
+  "music.fromFiles": "Roghnaigh ó chomhaid",
+  "music.noneOnPhone": "Níl aon cheol ar an bhfón seo fós. Roghnaigh amhrán ó do chomhaid.",
 };

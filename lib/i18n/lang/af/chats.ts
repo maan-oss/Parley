@@ -464,4 +464,11 @@ export const af: Translation<typeof en> = {
   "newContact.find": "Tik hul gebruikersnaam op Parley om hulle te vind.",
   "newContact.none": "Niemand op Parley het daardie gebruikersnaam nie.",
   "newContact.looking": "Soek tans…",
+  "plan.getTitle": "Klets met almal wat gaan",
+  "plan.getText": "Parley is ’n private boodskapper: kletse, oproepe en planne, sonder ’n foonnommer. Gratis.",
+  "plan.getButton": "Kry Parley",
+  "plan.background": "Agtergrond",
+  "plan.note": "Nota van die gasheer (opsioneel)",
+  "plan.limits": "Enigiemand met die skakel kan hierdie plan sien en antwoord. Sodra dit begin, kan gaste elk tot 30 foto’s byvoeg. Die bladsy sluit ’n maand ná die laaste tyd.",
+  "plan.createShort": "Skep",
 };

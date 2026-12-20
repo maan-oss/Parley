@@ -409,4 +409,5 @@ export const hi: Translation<typeof en> = {
   "native.lockedAbout": "लॉक की गई चैट आपकी चैट सूची में नहीं दिखतीं, और उनके अलर्ट यह नहीं बताते कि किसने क्या लिखा। किसी एक को उसकी जानकारी से अनलॉक करें।",
   "native.thisMonth": "इस महीने",
   "native.addCount_other": "{count} लोगों को जोड़ें",
+  "encryption.scanCode": "कोड स्कैन करें",
 };

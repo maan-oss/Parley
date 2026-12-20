@@ -409,4 +409,5 @@ export const ps: Translation<typeof en> = {
   "native.lockedAbout": "قلف شوې خبرې اترې ستاسو د خبرو په لیست کې نه ښکاري، او خبرتیاوې یې نه وايي چې چا څه لیکلي. یوه یې له معلوماتو څخه خلاصه کړئ.",
   "native.thisMonth": "دا میاشت",
   "native.addCount_other": "{count} کسان زیات کړئ",
+  "encryption.scanCode": "کوډ سکن کړئ",
 };

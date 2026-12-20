@@ -464,4 +464,11 @@ export const id: Translation<typeof en> = {
   "newContact.find": "Ketik nama pengguna Parley-nya untuk menemukannya.",
   "newContact.none": "Tidak ada yang memakai nama pengguna itu di Parley.",
   "newContact.looking": "Mencari…",
+  "plan.getTitle": "Mengobrol dengan semua yang datang",
+  "plan.getText": "Parley adalah messenger pribadi: chat, panggilan, dan rencana, tanpa nomor telepon. Gratis.",
+  "plan.getButton": "Dapatkan Parley",
+  "plan.background": "Latar",
+  "plan.note": "Catatan dari tuan rumah (opsional)",
+  "plan.limits": "Siapa pun yang punya tautan bisa melihat rencana ini dan menjawab. Setelah dimulai, setiap tamu bisa menambahkan hingga 30 foto. Halamannya ditutup sebulan setelah waktu terakhir.",
+  "plan.createShort": "Buat",
 };

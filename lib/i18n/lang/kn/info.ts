@@ -409,4 +409,5 @@ export const kn: Translation<typeof en> = {
   "native.lockedAbout": "ಲಾಕ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳು ನಿಮ್ಮ ಚಾಟ್ ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣುವುದಿಲ್ಲ, ಮತ್ತು ಅವುಗಳ ಅಲರ್ಟ್‌ಗಳು ಯಾರು ಏನು ಬರೆದರು ಎಂದು ಹೇಳುವುದಿಲ್ಲ. ಒಂದನ್ನು ಅದರ ಮಾಹಿತಿಯಿಂದ ಅನ್‌ಲಾಕ್ ಮಾಡಿ.",
   "native.thisMonth": "ಈ ತಿಂಗಳು",
   "native.addCount_other": "{count} ಜನರನ್ನು ಸೇರಿಸಿ",
+  "encryption.scanCode": "ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
 };

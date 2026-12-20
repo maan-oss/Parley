@@ -319,4 +319,10 @@ export const ca: Translation<typeof en> = {
   "native.tooLong": "Les actualitzacions poden durar com a màxim un minut. Tria un clip més curt.",
   "native.tooBig": "Aquest clip és massa gran per a una actualització. Prova’n un de més curt.",
   "native.ownSticker": "Els teus adhesius propis es queden en aquest telèfon, així que no poden anar en una actualització.",
+  "music.search": "Cerca cançons",
+  "music.phoneTitle": "Cançons d'aquest telèfon",
+  "music.phoneBody": "Permet que Parley vegi la música d'aquest telèfon per triar una cançó per a la teva actualització. No es comparteix res fins que la publiquis.",
+  "music.allow": "Permet",
+  "music.fromFiles": "Tria dels fitxers",
+  "music.noneOnPhone": "Encara no hi ha música en aquest telèfon. Tria una cançó dels teus fitxers.",
 };

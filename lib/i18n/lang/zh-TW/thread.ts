@@ -912,4 +912,5 @@ export const zhTW: Translation<typeof en> = {
   "link.unusual": "這個連結含有不常見的字元，可能不會前往看起來的地方。開啟前請確認網站名稱。",
   "link.stranger": "這來自你尚未接受其請求的人。開啟前請確認它前往哪裡。",
   "link.open": "開啟連結",
+  "contact.save": "儲存聯絡人",
 };

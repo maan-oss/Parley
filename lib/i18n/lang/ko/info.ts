@@ -409,4 +409,5 @@ export const ko: Translation<typeof en> = {
   "native.lockedAbout": "잠긴 채팅은 채팅 목록에 표시되지 않으며, 알림에도 누가 무엇을 썼는지 나오지 않습니다. 채팅 정보에서 잠금을 해제하세요.",
   "native.thisMonth": "이번 달",
   "native.addCount_other": "{count}명 추가",
+  "encryption.scanCode": "코드 스캔",
 };

@@ -464,4 +464,11 @@ export const ko: Translation<typeof en> = {
   "newContact.find": "찾으려면 상대의 Parley 사용자 이름을 입력하세요.",
   "newContact.none": "Parley에 그 사용자 이름을 쓰는 사람이 없어요.",
   "newContact.looking": "찾는 중…",
+  "plan.getTitle": "가는 모든 사람과 채팅하기",
+  "plan.getText": "Parley는 비공개 메신저예요: 채팅, 통화, 약속을 전화번호 없이. 무료예요.",
+  "plan.getButton": "Parley 받기",
+  "plan.background": "배경",
+  "plan.note": "호스트의 메모 (선택)",
+  "plan.limits": "링크가 있는 사람은 누구나 이 약속을 보고 답할 수 있어요. 시작되면 손님마다 사진을 30장까지 추가할 수 있어요. 마지막 시간으로부터 한 달 뒤에 페이지가 닫혀요.",
+  "plan.createShort": "만들기",
 };

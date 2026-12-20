@@ -984,4 +984,5 @@ export const ga: Translation<typeof en> = {
   "link.unusual": "Tá carachtair neamhghnácha sa nasc seo, mar sin b'fhéidir nach dtéann sé áit a bhfuil cuma air. Seiceáil ainm an tsuímh sula n-osclaíonn tú é.",
   "link.stranger": "Tháinig sé seo ó dhuine nár ghlac tú lena iarratas fós. Seiceáil cá dtéann sé sula n-osclaíonn tú é.",
   "link.open": "Oscail an nasc",
+  "contact.save": "Sábháil teagmháil",
 };

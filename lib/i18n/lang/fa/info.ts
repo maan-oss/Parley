@@ -409,4 +409,5 @@ export const fa: Translation<typeof en> = {
   "native.lockedAbout": "گفتگوهای قفل‌شده در فهرست گفتگوهای شما نمی‌آیند و هشدارهایشان نمی‌گویند چه کسی چه نوشته. یکی را از اطلاعاتش باز کنید.",
   "native.thisMonth": "این ماه",
   "native.addCount_other": "افزودن {count} نفر",
+  "encryption.scanCode": "اسکن کد",
 };

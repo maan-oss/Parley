@@ -500,4 +500,11 @@ export const ar: Translation<typeof en> = {
   "newContact.find": "اكتب اسم المستخدم الخاص به على Parley للعثور عليه.",
   "newContact.none": "لا أحد على Parley يحمل اسم المستخدم هذا.",
   "newContact.looking": "جارٍ البحث…",
+  "plan.getTitle": "تحدّث مع كل الذاهبين",
+  "plan.getText": "Parley تطبيق مراسلة خاص: دردشات ومكالمات وخطط، دون حاجة إلى رقم هاتف. مجاني.",
+  "plan.getButton": "احصل على Parley",
+  "plan.background": "الخلفية",
+  "plan.note": "ملاحظة من المضيف (اختيارية)",
+  "plan.limits": "يمكن لأي شخص لديه الرابط رؤية هذه الخطة والرد. بعد بدئها، يمكن لكل ضيف إضافة حتى 30 صورة. تُغلق صفحتها بعد شهر من آخر موعد.",
+  "plan.createShort": "إنشاء",
 };

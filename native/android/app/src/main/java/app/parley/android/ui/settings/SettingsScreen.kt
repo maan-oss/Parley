@@ -1,5 +1,9 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
@@ -283,8 +287,11 @@ object Verified {
 }
 
 /**
- * A person's safety number (safety-number.tsx, WhatsApp's Verify security code): the code to be scanned by them, and a scan
- * of theirs. A match marks them verified on this phone; the numbers are shown too, to compare by eye or read out.
+ * A person's safety number, as WhatsApp's Verify security code lays it out on the iPhone: the code on a white plate in the
+ * middle (cameras read dark on light best, whatever the theme), the sixty digits under it in three lines to read out or compare,
+ * a line on what it's for, then Scan code to point the camera at theirs. What the code holds is only the number (nothing about
+ * either account), so showing it to someone gives nothing away. A match marks them verified on this phone, shown as a quiet
+ * badge at the top; marking by hand, after comparing the digits, is a plain line under the button, as Signal has it.
  */
 @Composable
 fun SafetyNumberScreen(nav: Navigator, userId: String) {
@@ -298,11 +305,11 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
     val digits = safety?.filter(Char::isDigit)
     @Suppress("UNUSED_VARIABLE") val tick = Verified.tick.intValue
     val verified = digits != null && Verified.of(userId) == digits
-    var tab by remember { mutableStateOf("code") }
     var result by remember { mutableStateOf<Boolean?>(null) }
     var reading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
     fun check(bmp: android.graphics.Bitmap?) {
         if (bmp == null || digits == null) return
         reading = true
@@ -311,6 +318,7 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
             reading = false
             val theirs = text?.let { Verified.fromQr(it) }
             result = theirs == digits
+            feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
             if (theirs == digits) Verified.set(userId, digits)
         }
     }
@@ -322,42 +330,55 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
         }
     }
     SettingsPage(nav, t("info.encryption.title")) {
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            app.parley.android.ui.components.Segmented(listOf("code" to t("info.encryption.tabCode"), "scan" to t("info.encryption.tabScan")), tab) { tab = it; result = null }
-            Column(Modifier.fillMaxWidth().glass(c, androidx.compose.foundation.shape.RoundedCornerShape(26.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                when {
-                    digits == null -> Txt(if (failed) t("info.encryption.failed") else t("info.encryption.working"), P.type.subhead, color = c.mutedForeground)
-                    tab == "code" -> {
-                        app.parley.android.ui.components.QrPlate(Verified.qr(digits), Modifier.size(220.dp).semantics { contentDescription = t("info.encryption.qrLabel", "name" to first) }) {
-                            app.parley.android.ui.components.Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", app.parley.android.ui.components.LocalQrHole.current)
-                        }
-                        Spacer(Modifier.height(16.dp))
-                        Txt(digits.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") }, P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 16.sp, lineHeight = 26.sp), align = androidx.compose.ui.text.style.TextAlign.Center)
-                    }
-                    else -> {
-                        val r = result
-                        if (r != null) {
-                            Icon(if (r) Lucide.shieldCheck else Lucide.shieldAlert, if (r) c.live else c.destructive, size = 40.dp, stroke = 1.7f)
-                            Txt(t(if (r) "info.encryption.scan.match" else "info.encryption.scan.mismatch"), P.type.headline, modifier = Modifier.padding(top = 10.dp), align = androidx.compose.ui.text.style.TextAlign.Center)
-                            Txt(t(if (r) "info.encryption.scan.matchBody" else "info.encryption.scan.mismatchBody", "name" to first), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
-                            Spacer(Modifier.height(14.dp))
-                        } else {
-                            Icon(Lucide.scanQrCode, c.foreground, size = 40.dp, stroke = 1.6f)
-                            Txt(t("info.encryption.pointCamera", "name" to first), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 10.dp, bottom = 14.dp))
-                        }
-                        app.parley.android.ui.components.PrimaryButton(if (r == null) t("media.attach.camera") else t("info.encryption.scanAgain"), Modifier.fillMaxWidth(), busy = reading) { result = null; camera.launch(null) }
-                        Spacer(Modifier.height(8.dp))
-                        app.parley.android.ui.components.SecondaryButton(t("settings.qr.fromPhoto"), Modifier.fillMaxWidth()) { photo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            // Whose number it is, and whether it has been checked here.
+            app.parley.android.ui.components.Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 56.dp)
+            Txt(person?.name.orEmpty(), P.type.headline.copy(fontSize = 18.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp), maxLines = 1)
+            androidx.compose.animation.AnimatedVisibility(verified) {
+                Row(Modifier.padding(top = 8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(start = 8.dp, end = 12.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(Lucide.badgeCheck, c.foreground, size = 16.dp, stroke = 2f)
+                    Txt(t("info.encryption.verified"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold)
+                }
+            }
+            Spacer(Modifier.height(22.dp))
+            // The code: the white plate whatever the theme, as large as the screen allows.
+            Box(Modifier.fillMaxWidth().widthIn(max = 280.dp).aspectRatio(1f).clip(RoundedCornerShape(28.dp)).background(Color(0xFFFBF8F2)).padding(18.dp), contentAlignment = Alignment.Center) {
+                if (digits == null) Txt(if (failed) t("info.encryption.failed") else t("info.encryption.working"), P.type.subhead, color = Color(0xFF6B655A), align = androidx.compose.ui.text.style.TextAlign.Center)
+                else app.parley.android.ui.components.QrPlate(Verified.qr(digits), Modifier.fillMaxSize().semantics { contentDescription = t("info.encryption.qrLabel", "name" to first) })
+            }
+            // The digits, twelve groups of five in three lines, to compare or read aloud.
+            if (digits != null) Txt(
+                digits.chunked(5).chunked(4).joinToString("\n") { it.joinToString("   ") },
+                P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 17.sp, lineHeight = 28.sp, letterSpacing = 0.5.sp),
+                align = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.padding(top = 20.dp).clip(RoundedCornerShape(14.dp)).press(scaleTo = 0.98f) {
+                    context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("safety", digits))
+                    app.parley.android.ui.components.Toasts.show(t("common.copied"))
+                }.padding(horizontal = 10.dp, vertical = 6.dp),
+            )
+            Txt(t("info.encryption.explainScan", "name" to first), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 14.dp))
+            // A scan's answer, in place of nothing until there is one.
+            androidx.compose.animation.AnimatedVisibility(result != null) {
+                val r = result == true
+                Row(Modifier.padding(top = 18.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(if (r) c.foreground.copy(alpha = 0.06f) else c.danger.copy(alpha = 0.1f)).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Icon(if (r) Lucide.shieldCheck else Lucide.shieldAlert, if (r) c.foreground else c.danger, size = 26.dp, stroke = 1.8f)
+                    Column(Modifier.weight(1f)) {
+                        Txt(t(if (r) "info.encryption.scan.match" else "info.encryption.scan.mismatch"), P.type.bodyMedium.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, color = if (r) c.foreground else c.danger)
+                        Txt(t(if (r) "info.encryption.scan.matchBody" else "info.encryption.scan.mismatchBody", "name" to first), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
                     }
                 }
             }
-            Txt(t("info.encryption.explainScan", "name" to first), P.type.subhead, color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
-        }
-        Column(Modifier.padding(top = 14.dp)) {
-            if (digits != null) Group {
-                if (verified) SettingRow(Lucide.badgeCheck, t("info.encryption.verified"), t("info.encryption.unverify"), chevron = false, last = true) { Verified.set(userId, null) }
-                else SettingRow(Lucide.shieldCheck, t("info.encryption.markVerified"), chevron = false, last = true) { Verified.set(userId, digits) }
+            Spacer(Modifier.height(24.dp))
+            app.parley.android.ui.components.PrimaryButton(if (result == null) t("info.encryption.scanCode") else t("info.encryption.scanAgain"), Modifier.fillMaxWidth(), busy = reading, enabled = digits != null) { result = null; camera.launch(null) }
+            Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Txt(t("settings.qr.fromPhoto"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium, modifier = Modifier.clip(RoundedCornerShape(10.dp)).press(scaleTo = 0.97f) {
+                    photo.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+                }.padding(horizontal = 10.dp, vertical = 10.dp))
+                if (digits != null) Txt(if (verified) t("info.encryption.unverify") else t("info.encryption.markVerified"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium, color = if (verified) c.mutedForeground else c.foreground, modifier = Modifier.clip(RoundedCornerShape(10.dp)).press(scaleTo = 0.97f) {
+                    Verified.set(userId, if (verified) null else digits)
+                }.padding(horizontal = 10.dp, vertical = 10.dp))
             }
+            Spacer(Modifier.height(24.dp))
         }
     }
 }

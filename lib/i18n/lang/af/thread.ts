@@ -912,4 +912,5 @@ export const af: Translation<typeof en> = {
   "link.unusual": "Hierdie skakel het ongewone karakters, so dit gaan dalk nie waarheen dit lyk nie. Kyk na die werf se naam voor jy dit oopmaak.",
   "link.stranger": "Dit kom van iemand wie se versoek jy nog nie aanvaar het nie. Kyk waarheen dit gaan voor jy dit oopmaak.",
   "link.open": "Maak skakel oop",
+  "contact.save": "Stoor kontak",
 };

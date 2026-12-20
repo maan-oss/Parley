@@ -912,4 +912,5 @@ export const zhCN: Translation<typeof en> = {
   "link.unusual": "此链接含有不常见的字符，可能不会前往它看起来的地方。打开前请核对网站名称。",
   "link.stranger": "这来自你尚未接受其请求的人。打开前请确认它前往哪里。",
   "link.open": "打开链接",
+  "contact.save": "保存联系人",
 };

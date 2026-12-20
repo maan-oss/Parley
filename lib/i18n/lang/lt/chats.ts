@@ -494,4 +494,11 @@ export const lt: Translation<typeof en> = {
   "newContact.find": "Įveskite jo Parley naudotojo vardą, kad rastumėte.",
   "newContact.none": "Niekas Parley neturi tokio naudotojo vardo.",
   "newContact.looking": "Ieškoma…",
+  "plan.getTitle": "Kalbėkitės su visais, kurie ateina",
+  "plan.getText": "Parley – privati žinučių programa: pokalbiai, skambučiai ir planai be telefono numerio. Nemokamai.",
+  "plan.getButton": "Gauti Parley",
+  "plan.background": "Fonas",
+  "plan.note": "Šeimininko pastaba (nebūtina)",
+  "plan.limits": "Kiekvienas, turintis nuorodą, gali matyti šį planą ir atsakyti. Prasidėjus kiekvienas svečias gali pridėti iki 30 nuotraukų. Puslapis uždaromas praėjus mėnesiui po paskutinio laiko.",
+  "plan.createShort": "Sukurti",
 };

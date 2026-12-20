@@ -464,4 +464,11 @@ export const zhTW: Translation<typeof en> = {
   "newContact.find": "輸入對方的 Parley 使用者名稱來尋找。",
   "newContact.none": "Parley 上沒有人使用這個使用者名稱。",
   "newContact.looking": "正在尋找…",
+  "plan.getTitle": "和所有要去的人聊天",
+  "plan.getText": "Parley 是一款私密通訊應用程式：聊天、通話和計畫，不需要手機號碼。免費。",
+  "plan.getButton": "取得 Parley",
+  "plan.background": "背景",
+  "plan.note": "主辦人留言（選填）",
+  "plan.limits": "有連結的任何人都能查看這個計畫並回覆。開始後，每位賓客最多可新增 30 張相片。頁面會在最後時間一個月後關閉。",
+  "plan.createShort": "建立",
 };

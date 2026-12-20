@@ -409,4 +409,5 @@ export const si: Translation<typeof en> = {
   "native.lockedAbout": "අගුළු දැමූ කතාබස් ඔබේ කතාබස් ලැයිස්තුවේ නොපෙන්වන අතර, ඒවායේ ඇඟවීම් කවුද කුමක් ලිව්වේ කියා නොකියයි. එකක් එහි තොරතුරුවලින් අගුළු හරින්න.",
   "native.thisMonth": "මේ මාසය",
   "native.addCount_other": "පුද්ගලයන් {count} එක් කරන්න",
+  "encryption.scanCode": "කේතය ස්කෑන් කරන්න",
 };

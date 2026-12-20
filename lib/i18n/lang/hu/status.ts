@@ -314,4 +314,10 @@ export const hu: Translation<typeof en> = {
   "native.tooLong": "Egy frissítés legfeljebb egy perc hosszú lehet. Válassz rövidebb klipet.",
   "native.tooBig": "Ez a klip túl nagy egy frissítéshez. Próbálj rövidebbet.",
   "native.ownSticker": "A saját matricáid ezen a telefonon maradnak, ezért nem kerülhetnek frissítésbe.",
+  "music.search": "Dalok keresése",
+  "music.phoneTitle": "Dalok ezen a telefonon",
+  "music.phoneBody": "Engedd, hogy a Parley lássa a telefonon lévő zenéket, és válassz dalt a frissítésedhez. Semmi sem lesz megosztva, amíg közzé nem teszed.",
+  "music.allow": "Engedélyezés",
+  "music.fromFiles": "Választás a fájlokból",
+  "music.noneOnPhone": "Ezen a telefonon még nincs zene. Válassz dalt a fájljaid közül.",
 };

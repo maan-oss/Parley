@@ -314,4 +314,10 @@ export const fil: Translation<typeof en> = {
   "native.tooLong": "Hanggang isang minuto lang ang haba ng mga update. Pumili ng mas maikling clip.",
   "native.tooBig": "Masyadong malaki ang clip na ito para sa update. Subukan ang mas maikli.",
   "native.ownSticker": "Nananatili sa teleponong ito ang sarili mong mga sticker, kaya hindi sila mailalagay sa update.",
+  "music.search": "Maghanap ng kanta",
+  "music.phoneTitle": "Mga kanta sa phone na ito",
+  "music.phoneBody": "Payagan ang Parley na makita ang musika sa phone na ito para pumili ng kanta para sa update mo. Walang ibinabahagi hangga’t hindi mo ipino-post.",
+  "music.allow": "Payagan",
+  "music.fromFiles": "Pumili mula sa files",
+  "music.noneOnPhone": "Wala pang musika sa phone na ito. Pumili ng kanta mula sa files mo.",
 };

@@ -346,4 +346,10 @@ export const sl: Translation<typeof en> = {
   "native.tooLong": "Posodobitve lahko trajajo največ minuto. Izberite krajši posnetek.",
   "native.tooBig": "Ta posnetek je prevelik za posodobitev. Poskusite krajšega.",
   "native.ownSticker": "Vaše nalepke ostanejo v tem telefonu, zato jih ni mogoče dodati v posodobitev.",
+  "music.search": "Iskanje skladb",
+  "music.phoneTitle": "Skladbe v tem telefonu",
+  "music.phoneBody": "Dovolite Parleyju, da vidi glasbo v tem telefonu, da izberete skladbo za svojo objavo. Nič se ne deli, dokler je ne objavite.",
+  "music.allow": "Dovoli",
+  "music.fromFiles": "Izberi iz datotek",
+  "music.noneOnPhone": "V tem telefonu še ni glasbe. Izberite skladbo iz svojih datotek.",
 };

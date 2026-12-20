@@ -409,4 +409,5 @@ export const sv: Translation<typeof en> = {
   "native.lockedAbout": "Låsta chattar visas inte i chattlistan, och deras aviseringar säger inte vem som skrev vad. Lås upp en från dess info.",
   "native.thisMonth": "Den här månaden",
   "native.addCount_other": "Lägg till {count} personer",
+  "encryption.scanCode": "Skanna kod",
 };

@@ -428,4 +428,5 @@ export const hr: Translation<typeof en> = {
   "native.lockedAbout": "Zaključani razgovori ne prikazuju se na popisu razgovora, a njihove obavijesti ne govore tko je što napisao. Otključajte razgovor iz njegovih informacija.",
   "native.thisMonth": "Ovaj mjesec",
   "native.addCount_other": "Dodaj {count} osoba",
+  "encryption.scanCode": "Skeniraj kôd",
 };

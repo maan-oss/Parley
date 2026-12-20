@@ -912,4 +912,5 @@ export const vi: Translation<typeof en> = {
   "link.unusual": "Liên kết này có ký tự bất thường nên có thể không dẫn tới nơi nó trông như vậy. Hãy kiểm tra tên trang trước khi mở.",
   "link.stranger": "Liên kết này đến từ người bạn chưa chấp nhận yêu cầu. Hãy kiểm tra nó dẫn tới đâu trước khi mở.",
   "link.open": "Mở liên kết",
+  "contact.save": "Lưu liên hệ",
 };

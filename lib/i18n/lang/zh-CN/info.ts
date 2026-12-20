@@ -409,4 +409,5 @@ export const zhCN: Translation<typeof en> = {
   "native.lockedAbout": "已锁定的聊天不会出现在聊天列表中，其通知也不会显示是谁写了什么。可在聊天信息中解锁。",
   "native.thisMonth": "本月",
   "native.addCount_other": "添加 {count} 人",
+  "encryption.scanCode": "扫描二维码",
 };

@@ -409,4 +409,5 @@ export const id: Translation<typeof en> = {
   "native.lockedAbout": "Chat terkunci tidak muncul di daftar chat Anda, dan notifikasinya tidak menyebut siapa yang menulis atau apa. Buka kunci salah satunya dari infonya.",
   "native.thisMonth": "Bulan ini",
   "native.addCount_other": "Tambahkan {count} orang",
+  "encryption.scanCode": "Pindai kode",
 };

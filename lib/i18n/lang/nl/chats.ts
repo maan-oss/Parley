@@ -464,4 +464,11 @@ export const nl: Translation<typeof en> = {
   "newContact.find": "Typ de Parley-gebruikersnaam om iemand te vinden.",
   "newContact.none": "Niemand op Parley heeft die gebruikersnaam.",
   "newContact.looking": "Zoeken…",
+  "plan.getTitle": "Chat met iedereen die gaat",
+  "plan.getText": "Parley is een privémessenger: chats, gesprekken en plannen, zonder telefoonnummer. Gratis.",
+  "plan.getButton": "Parley downloaden",
+  "plan.background": "Achtergrond",
+  "plan.note": "Bericht van de host (optioneel)",
+  "plan.limits": "Iedereen met de link kan dit plan zien en antwoorden. Zodra het begint, kan elke gast tot 30 foto’s toevoegen. De pagina sluit een maand na de laatste tijd.",
+  "plan.createShort": "Maken",
 };

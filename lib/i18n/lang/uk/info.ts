@@ -435,4 +435,5 @@ export const uk: Translation<typeof en> = {
   "native.lockedAbout": "Заблоковані чати не показуються у списку чатів, а їхні сповіщення не кажуть, хто і що написав. Розблокуйте чат у його відомостях.",
   "native.thisMonth": "Цього місяця",
   "native.addCount_other": "Додати {count} осіб",
+  "encryption.scanCode": "Сканувати код",
 };

@@ -951,4 +951,5 @@ export const sk: Translation<typeof en> = {
   "link.unusual": "Tento odkaz obsahuje nezvyčajné znaky, takže nemusí viesť tam, kam sa zdá. Pred otvorením skontrolujte názov stránky.",
   "link.stranger": "Prišlo to od niekoho, koho žiadosť ste ešte neprijali. Pred otvorením skontrolujte, kam vedie.",
   "link.open": "Otvoriť odkaz",
+  "contact.save": "Uložiť kontakt",
 };

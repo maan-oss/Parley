@@ -912,4 +912,5 @@ export const sw: Translation<typeof en> = {
   "link.unusual": "Kiungo hiki kina herufi zisizo za kawaida, kwa hiyo huenda kisiende kinapoonekana kwenda. Kagua jina la tovuti kabla ya kukifungua.",
   "link.stranger": "Hiki kimetoka kwa mtu ambaye bado hujakubali ombi lake. Kagua kinakokwenda kabla ya kukifungua.",
   "link.open": "Fungua kiungo",
+  "contact.save": "Hifadhi mwasiliani",
 };

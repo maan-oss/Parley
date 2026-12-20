@@ -471,4 +471,11 @@ export const it: Translation<typeof en> = {
   "newContact.find": "Scrivi il suo nome utente su Parley per trovarlo.",
   "newContact.none": "Nessuno su Parley ha quel nome utente.",
   "newContact.looking": "Ricerca…",
+  "plan.getTitle": "Chatta con tutti quelli che vengono",
+  "plan.getText": "Parley è una messaggistica privata: chat, chiamate e piani, senza numero di telefono. Gratis.",
+  "plan.getButton": "Scarica Parley",
+  "plan.background": "Sfondo",
+  "plan.note": "Nota dell’organizzatore (facoltativa)",
+  "plan.limits": "Chiunque abbia il link può vedere questo piano e rispondere. Una volta iniziato, ogni ospite può aggiungere fino a 30 foto. La pagina si chiude un mese dopo l’ultima data.",
+  "plan.createShort": "Crea",
 };

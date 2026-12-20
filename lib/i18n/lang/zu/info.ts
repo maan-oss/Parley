@@ -409,4 +409,5 @@ export const zu: Translation<typeof en> = {
   "native.lockedAbout": "Izingxoxo ezikhiyiwe aziveli ohlwini lwakho lwezingxoxo, futhi izaziso zazo azisho ukuthi ubani obhale ini. Vula eyodwa kusuka kulwazi lwayo.",
   "native.thisMonth": "Le nyanga",
   "native.addCount_other": "Engeza abantu abangu-{count}",
+  "encryption.scanCode": "Skena ikhodi",
 };

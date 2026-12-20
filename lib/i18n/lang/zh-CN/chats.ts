@@ -464,4 +464,11 @@ export const zhCN: Translation<typeof en> = {
   "newContact.find": "输入对方的 Parley 用户名来查找。",
   "newContact.none": "Parley 上没有人使用这个用户名。",
   "newContact.looking": "正在查找…",
+  "plan.getTitle": "和所有要去的人聊天",
+  "plan.getText": "Parley 是一款私密通讯应用：聊天、通话和计划，无需手机号。免费。",
+  "plan.getButton": "获取 Parley",
+  "plan.background": "背景",
+  "plan.note": "主人留言（可选）",
+  "plan.limits": "有链接的任何人都能查看此计划并回复。开始后，每位来宾最多可添加 30 张照片。页面会在最后时间一个月后关闭。",
+  "plan.createShort": "创建",
 };

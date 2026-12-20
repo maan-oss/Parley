@@ -409,4 +409,5 @@ export const ur: Translation<typeof en> = {
   "native.lockedAbout": "لاک کی گئی چیٹس آپ کی چیٹ فہرست میں نظر نہیں آتیں، اور ان کے الرٹ یہ نہیں بتاتے کہ کس نے کیا لکھا۔ کسی ایک کو اس کی معلومات سے ان لاک کریں۔",
   "native.thisMonth": "اس مہینے",
   "native.addCount_other": "{count} لوگ شامل کریں",
+  "encryption.scanCode": "کوڈ اسکین کریں",
 };

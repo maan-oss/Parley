@@ -314,4 +314,10 @@ export const sw: Translation<typeof en> = {
   "native.tooLong": "Masasisho yanaweza kuwa ya dakika moja zaidi. Chagua klipu fupi zaidi.",
   "native.tooBig": "Klipu hii ni kubwa mno kwa sasisho. Jaribu fupi zaidi.",
   "native.ownSticker": "Stika zako mwenyewe hubaki kwenye simu hii, kwa hivyo haziwezi kuwekwa kwenye sasisho.",
+  "music.search": "Tafuta nyimbo",
+  "music.phoneTitle": "Nyimbo kwenye simu hii",
+  "music.phoneBody": "Ruhusu Parley ione muziki kwenye simu hii ili uchague wimbo wa hali yako. Hakuna kinachoshirikiwa hadi uchapishe.",
+  "music.allow": "Ruhusu",
+  "music.fromFiles": "Chagua kutoka faili",
+  "music.noneOnPhone": "Bado hakuna muziki kwenye simu hii. Chagua wimbo kutoka faili zako.",
 };

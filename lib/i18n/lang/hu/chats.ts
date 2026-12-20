@@ -464,4 +464,11 @@ export const hu: Translation<typeof en> = {
   "newContact.find": "A megtalálásához írd be a Parley-felhasználónevét.",
   "newContact.none": "Senkinek sincs ilyen felhasználóneve a Parley-n.",
   "newContact.looking": "Keresés…",
+  "plan.getTitle": "Cseveg mindenkivel, aki jön",
+  "plan.getText": "A Parley privát üzenetküldő: csevegések, hívások és tervek, telefonszám nélkül. Ingyenes.",
+  "plan.getButton": "Parley letöltése",
+  "plan.background": "Háttér",
+  "plan.note": "Üzenet a házigazdától (nem kötelező)",
+  "plan.limits": "Bárki, akinél ott a link, láthatja a tervet és válaszolhat. Ha elkezdődött, minden vendég legfeljebb 30 fotót adhat hozzá. Az oldal egy hónappal az utolsó időpont után bezárul.",
+  "plan.createShort": "Létrehozás",
 };

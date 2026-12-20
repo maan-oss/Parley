@@ -485,4 +485,11 @@ export const hr: Translation<typeof en> = {
   "newContact.find": "Upiši njegovo korisničko ime na Parleyju da ga pronađeš.",
   "newContact.none": "Nitko na Parleyju nema to korisničko ime.",
   "newContact.looking": "Traženje…",
+  "plan.getTitle": "Dopisuj se sa svima koji dolaze",
+  "plan.getText": "Parley je privatni messenger: razgovori, pozivi i planovi, bez broja telefona. Besplatno.",
+  "plan.getButton": "Preuzmi Parley",
+  "plan.background": "Pozadina",
+  "plan.note": "Napomena domaćina (neobavezno)",
+  "plan.limits": "Svatko s poveznicom može vidjeti ovaj plan i odgovoriti. Kad počne, svaki gost može dodati do 30 fotografija. Stranica se zatvara mjesec dana nakon posljednjeg termina.",
+  "plan.createShort": "Izradi",
 };

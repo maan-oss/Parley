@@ -464,4 +464,11 @@ export const rw: Translation<typeof en> = {
   "newContact.find": "Andika izina rye ry'ukoresha kuri Parley kugira ngo umubone.",
   "newContact.none": "Nta muntu kuri Parley ufite iryo zina ry'ukoresha.",
   "newContact.looking": "Birashakishwa…",
+  "plan.getTitle": "Ganira n'abazaza bose",
+  "plan.getText": "Parley ni porogaramu yo kohererezanya ubutumwa wenyine: ibiganiro, guhamagara n'imigambi, nta nimero ya telefoni. Ni ubuntu.",
+  "plan.getButton": "Bona Parley",
+  "plan.background": "Inyuma",
+  "plan.note": "Icyitonderwa cy'uwakiriye (si ngombwa)",
+  "plan.limits": "Umuntu wese ufite link ashobora kubona iyi gahunda no gusubiza. Imaze gutangira, buri mushyitsi ashobora kongeramo amafoto agera kuri 30. Urupapuro rufungwa ukwezi nyuma y'igihe cyayo cya nyuma.",
+  "plan.createShort": "Kora",
 };

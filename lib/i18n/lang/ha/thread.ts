@@ -912,4 +912,5 @@ export const ha: Translation<typeof en> = {
   "link.unusual": "Wannan hanyar tana da haruffa marasa saba, don haka ƙila ba ta zuwa inda take nunawa. Duba sunan shafin kafin ka buɗe.",
   "link.stranger": "Wannan ya fito daga wanda baka karɓi buƙatarsa ba tukuna. Duba inda yake zuwa kafin ka buɗe.",
   "link.open": "Buɗe hanyar",
+  "contact.save": "Ajiye lamba",
 };

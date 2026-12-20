@@ -422,4 +422,5 @@ export const sr: Translation<typeof en> = {
   "native.lockedAbout": "Zaključana ćaskanja se ne prikazuju na listi ćaskanja, a njihova obaveštenja ne govore ko je šta napisao. Otključajte ćaskanje iz njegovih informacija.",
   "native.thisMonth": "Ovog meseca",
   "native.addCount_other": "Dodaj {count} osoba",
+  "encryption.scanCode": "Скенирај код",
 };

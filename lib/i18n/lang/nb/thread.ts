@@ -912,4 +912,5 @@ export const nb: Translation<typeof en> = {
   "link.unusual": "Denne lenken har uvanlige tegn, så den går kanskje ikke dit den ser ut til. Sjekk navnet på nettstedet før du åpner den.",
   "link.stranger": "Dette kom fra noen du ikke har godtatt forespørselen fra ennå. Sjekk hvor den går før du åpner den.",
   "link.open": "Åpne lenke",
+  "contact.save": "Lagre kontakt",
 };

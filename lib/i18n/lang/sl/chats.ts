@@ -506,4 +506,11 @@ export const sl: Translation<typeof en> = {
   "newContact.find": "Vnesite njegovo uporabniško ime v Parleyju, da ga najdete.",
   "newContact.none": "Nihče v Parleyju nima tega uporabniškega imena.",
   "newContact.looking": "Iskanje…",
+  "plan.getTitle": "Klepetajte z vsemi, ki pridejo",
+  "plan.getText": "Parley je zasebna aplikacija za sporočanje: klepeti, klici in načrti brez telefonske številke. Brezplačno.",
+  "plan.getButton": "Prenesi Parley",
+  "plan.background": "Ozadje",
+  "plan.note": "Opomba gostitelja (neobvezno)",
+  "plan.limits": "Vsak s povezavo lahko vidi ta načrt in odgovori. Ko se začne, lahko vsak gost doda do 30 fotografij. Stran se zapre mesec po zadnjem terminu.",
+  "plan.createShort": "Ustvari",
 };

@@ -912,4 +912,5 @@ export const ms: Translation<typeof en> = {
   "link.unusual": "Pautan ini mempunyai aksara luar biasa, jadi ia mungkin tidak menuju ke tempat yang kelihatan. Semak nama laman sebelum membukanya.",
   "link.stranger": "Ini datang daripada seseorang yang permintaannya belum anda terima. Semak ke mana ia pergi sebelum membukanya.",
   "link.open": "Buka pautan",
+  "contact.save": "Simpan kenalan",
 };

@@ -450,4 +450,5 @@ export const ar: Translation<typeof en> = {
   "native.lockedAbout": "تبقى الدردشات المقفلة خارج قائمة دردشاتك، ولا تذكر تنبيهاتها من كتب ولا ماذا كتب. افتح قفل إحداها من معلوماتها.",
   "native.thisMonth": "هذا الشهر",
   "native.addCount_other": "إضافة {count} أشخاص",
+  "encryption.scanCode": "مسح الرمز",
 };

@@ -415,4 +415,5 @@ export const ka: Translation<typeof en> = {
   "native.lockedAbout": "ჩაკეტილი ჩატები არ ჩანს ჩატების სიაში და მათი შეტყობინებები არ ამბობს, ვინ რა დაწერა. გახსენით რომელიმე მისი ინფორმაციიდან.",
   "native.thisMonth": "ამ თვეში",
   "native.addCount_other": "{count} ადამიანის დამატება",
+  "encryption.scanCode": "კოდის სკანირება",
 };

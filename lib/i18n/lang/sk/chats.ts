@@ -497,4 +497,11 @@ export const sk: Translation<typeof en> = {
   "newContact.find": "Zadajte jeho používateľské meno v Parley a nájdite ho.",
   "newContact.none": "Nikto v Parley nemá toto používateľské meno.",
   "newContact.looking": "Hľadá sa…",
+  "plan.getTitle": "Píšte si so všetkými, ktorí idú",
+  "plan.getText": "Parley je súkromný messenger: chaty, hovory a plány bez telefónneho čísla. Zadarmo.",
+  "plan.getButton": "Získať Parley",
+  "plan.background": "Pozadie",
+  "plan.note": "Poznámka od hostiteľa (nepovinné)",
+  "plan.limits": "Ktokoľvek s odkazom môže vidieť tento plán a odpovedať. Keď začne, každý hosť môže pridať až 30 fotiek. Stránka sa zavrie mesiac po poslednom termíne.",
+  "plan.createShort": "Vytvoriť",
 };

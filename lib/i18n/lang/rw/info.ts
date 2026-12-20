@@ -409,4 +409,5 @@ export const rw: Translation<typeof en> = {
   "native.lockedAbout": "Ibiganiro bifunze ntibigaragara ku rutonde rw’ibiganiro byawe, kandi imenyesha ryabyo ntirivuga uwanditse cyangwa icyo yanditse. Fungura kimwe uhereye ku makuru yacyo.",
   "native.thisMonth": "Uku kwezi",
   "native.addCount_other": "Ongeramo abantu {count}",
+  "encryption.scanCode": "Sikana kode",
 };

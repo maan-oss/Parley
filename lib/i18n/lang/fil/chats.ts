@@ -464,4 +464,11 @@ export const fil: Translation<typeof en> = {
   "newContact.find": "I-type ang username nila sa Parley para mahanap sila.",
   "newContact.none": "Walang tao sa Parley na may ganyang username.",
   "newContact.looking": "Hinahanap…",
+  "plan.getTitle": "Makipag-chat sa lahat ng pupunta",
+  "plan.getText": "Ang Parley ay pribadong messenger: chat, tawag at plano, hindi kailangan ng phone number. Libre.",
+  "plan.getButton": "Kunin ang Parley",
+  "plan.background": "Background",
+  "plan.note": "Tala mula sa host (opsyonal)",
+  "plan.limits": "Makikita at masasagot ng sinumang may link ang planong ito. Kapag nagsimula na, makakapagdagdag ang bawat bisita ng hanggang 30 larawan. Magsasara ang page isang buwan pagkatapos ng huling oras.",
+  "plan.createShort": "Gumawa",
 };

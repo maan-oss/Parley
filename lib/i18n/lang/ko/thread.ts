@@ -912,4 +912,5 @@ export const ko: Translation<typeof en> = {
   "link.unusual": "이 링크에 특이한 문자가 있어 보이는 곳으로 가지 않을 수 있어요. 열기 전에 사이트 이름을 확인하세요.",
   "link.stranger": "아직 요청을 수락하지 않은 사람이 보낸 링크예요. 열기 전에 어디로 가는지 확인하세요.",
   "link.open": "링크 열기",
+  "contact.save": "연락처 저장",
 };

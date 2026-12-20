@@ -409,4 +409,5 @@ export const nl: Translation<typeof en> = {
   "native.lockedAbout": "Vergrendelde chats staan niet in je chatlijst, en hun meldingen zeggen niet wie wat schreef. Ontgrendel er een vanuit de info.",
   "native.thisMonth": "Deze maand",
   "native.addCount_other": "{count} personen toevoegen",
+  "encryption.scanCode": "Code scannen",
 };

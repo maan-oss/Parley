@@ -314,4 +314,10 @@ export const nb: Translation<typeof en> = {
   "native.tooLong": "Oppdateringer kan vare høyst ett minutt. Velg et kortere klipp.",
   "native.tooBig": "Dette klippet er for stort for en oppdatering. Prøv et kortere.",
   "native.ownSticker": "Dine egne klistremerker blir på denne telefonen, så de kan ikke brukes i en oppdatering.",
+  "music.search": "Søk etter sanger",
+  "music.phoneTitle": "Sanger på denne telefonen",
+  "music.phoneBody": "La Parley se musikken på denne telefonen så du kan velge en sang til oppdateringen din. Ingenting deles før du legger den ut.",
+  "music.allow": "Tillat",
+  "music.fromFiles": "Velg fra filer",
+  "music.noneOnPhone": "Det er ingen musikk på denne telefonen ennå. Velg en sang fra filene dine.",
 };

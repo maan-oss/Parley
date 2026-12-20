@@ -409,4 +409,5 @@ export const uz: Translation<typeof en> = {
   "native.lockedAbout": "Qulflangan chatlar chatlar ro‘yxatida ko‘rinmaydi, ularning bildirishnomalari esa kim nima yozganini aytmaydi. Birini uning ma’lumotlaridan oching.",
   "native.thisMonth": "Shu oy",
   "native.addCount_other": "{count} kishini qo‘shish",
+  "encryption.scanCode": "Kodni skanerlash",
 };

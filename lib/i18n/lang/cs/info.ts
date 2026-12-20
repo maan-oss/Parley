@@ -428,4 +428,5 @@ export const cs: Translation<typeof en> = {
   "native.lockedAbout": "Zamčené chaty se nezobrazují v seznamu chatů a jejich upozornění neříkají, kdo a co napsal. Odemkněte chat z jeho informací.",
   "native.thisMonth": "Tento měsíc",
   "native.addCount_other": "Přidat {count} lidí",
+  "encryption.scanCode": "Naskenovat kód",
 };

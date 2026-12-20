@@ -912,4 +912,5 @@ export const hu: Translation<typeof en> = {
   "link.unusual": "Ebben a linkben szokatlan karakterek vannak, ezért lehet, hogy nem oda visz, ahová látszik. Megnyitás előtt nézd meg az oldal nevét.",
   "link.stranger": "Ez olyasvalakitől jött, akinek a kérését még nem fogadtad el. Megnyitás előtt nézd meg, hová visz.",
   "link.open": "Link megnyitása",
+  "contact.save": "Névjegy mentése",
 };

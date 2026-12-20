@@ -409,4 +409,5 @@ export const th: Translation<typeof en> = {
   "native.lockedAbout": "แชทที่ล็อกไว้จะไม่อยู่ในรายการแชท และการแจ้งเตือนจะไม่บอกว่าใครเขียนอะไร ปลดล็อกแชทได้จากข้อมูลของแชท",
   "native.thisMonth": "เดือนนี้",
   "native.addCount_other": "เพิ่ม {count} คน",
+  "encryption.scanCode": "สแกนโค้ด",
 };

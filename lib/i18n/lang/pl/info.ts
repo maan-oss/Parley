@@ -435,4 +435,5 @@ export const pl: Translation<typeof en> = {
   "native.lockedAbout": "Zablokowane czaty nie pojawiają się na liście czatów, a ich powiadomienia nie mówią, kto i co napisał. Odblokuj czat z jego informacji.",
   "native.thisMonth": "W tym miesiącu",
   "native.addCount_other": "Dodaj {count} osób",
+  "encryption.scanCode": "Zeskanuj kod",
 };

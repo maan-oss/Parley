@@ -324,7 +324,7 @@ export async function planCard(words: { title: string; button: string; line: str
   const hues = [212, 158, 276, 345];
   // The plan's first cover itself (dusk over hills, scripts/plan-covers.mjs), with the shade the app lays over its foot.
   const art = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "assets/og/plan-cover.jpg"))).toString("base64")}`;
-  const cover = `linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.38) 100%), url(${art})`;
+  const cover = `linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.38) 100%)`;
   return draw(
     <Paper hue={330}>
       <Story button={words.button} line={words.line}>
@@ -356,7 +356,10 @@ export async function planCard(words: { title: string; button: string; line: str
         }}
       >
         {/* The cover: when, and the plan's name (bars: the name is the plan's own). */}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 12, height: 230, padding: "0 28px 26px", backgroundImage: cover, backgroundSize: "100% 100%, cover", backgroundPosition: "center" }}>
+        <div style={{ display: "flex", position: "relative", flexDirection: "column", justifyContent: "flex-end", gap: 12, height: 230, padding: "0 28px 26px" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art} alt="" width={410} height={230} style={{ position: "absolute", top: 0, left: 0, width: 410, height: 230, objectFit: "cover" }} />
+          <div style={{ display: "flex", position: "absolute", top: 0, left: 0, width: 410, height: 230, backgroundImage: cover }} />
           <Bar w={150} tone="rgba(255,255,255,0.7)" />
           <div style={{ display: "flex", width: 290, height: 26, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />
           <div style={{ display: "flex", width: 190, height: 26, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />

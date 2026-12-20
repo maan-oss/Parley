@@ -912,4 +912,5 @@ export const de: Translation<typeof en> = {
   "link.unusual": "Dieser Link enthält ungewöhnliche Zeichen und führt vielleicht nicht dorthin, wo er aussieht. Prüf den Namen der Seite, bevor du ihn öffnest.",
   "link.stranger": "Das kam von jemandem, dessen Anfrage du noch nicht angenommen hast. Prüf, wohin es führt, bevor du es öffnest.",
   "link.open": "Link öffnen",
+  "contact.save": "Kontakt speichern",
 };

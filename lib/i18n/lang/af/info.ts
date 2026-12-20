@@ -409,4 +409,5 @@ export const af: Translation<typeof en> = {
   "native.lockedAbout": "Geslote kletse bly van jou kletslys af, en hul kennisgewings sê nie wie geskryf het of wat nie. Ontsluit een vanaf sy inligting.",
   "native.thisMonth": "Hierdie maand",
   "native.addCount_other": "Voeg {count} mense by",
+  "encryption.scanCode": "Skandeer kode",
 };

@@ -972,4 +972,5 @@ export const pl: Translation<typeof en> = {
   "link.unusual": "Ten link zawiera nietypowe znaki, więc może prowadzić gdzie indziej, niż się wydaje. Sprawdź nazwę strony przed otwarciem.",
   "link.stranger": "To od osoby, której prośby jeszcze nie przyjęto. Sprawdź, dokąd prowadzi, zanim otworzysz.",
   "link.open": "Otwórz link",
+  "contact.save": "Zapisz kontakt",
 };

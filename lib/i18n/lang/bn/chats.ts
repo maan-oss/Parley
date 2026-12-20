@@ -464,4 +464,11 @@ export const bn: Translation<typeof en> = {
   "newContact.find": "খুঁজে পেতে Parley-তে তাদের ইউজারনেম লিখুন।",
   "newContact.none": "Parley-তে এই ইউজারনেমে কেউ নেই।",
   "newContact.looking": "খোঁজা হচ্ছে…",
+  "plan.getTitle": "যারা যাচ্ছেন সবার সাথে চ্যাট করুন",
+  "plan.getText": "Parley একটি প্রাইভেট মেসেঞ্জার: চ্যাট, কল আর প্ল্যান, ফোন নম্বর লাগে না। বিনামূল্যে।",
+  "plan.getButton": "Parley নিন",
+  "plan.background": "ব্যাকগ্রাউন্ড",
+  "plan.note": "হোস্টের নোট (ঐচ্ছিক)",
+  "plan.limits": "লিংক থাকলে যে কেউ এই প্ল্যান দেখতে ও উত্তর দিতে পারে। শুরু হলে প্রতিটি অতিথি ৩০টি পর্যন্ত ছবি যোগ করতে পারেন। শেষ সময়ের এক মাস পরে পেজটি বন্ধ হয়।",
+  "plan.createShort": "তৈরি করুন",
 };

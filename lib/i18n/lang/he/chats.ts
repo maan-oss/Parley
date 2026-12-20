@@ -476,4 +476,11 @@ export const he: Translation<typeof en> = {
   "newContact.find": "יש להקליד את שם המשתמש שלו ב-Parley כדי למצוא אותו.",
   "newContact.none": "לאף אחד ב-Parley אין את שם המשתמש הזה.",
   "newContact.looking": "מחפש…",
+  "plan.getTitle": "לשוחח עם כל מי שמגיע",
+  "plan.getText": "Parley היא אפליקציית הודעות פרטית: צ׳אטים, שיחות ותוכניות, בלי מספר טלפון. בחינם.",
+  "plan.getButton": "להוריד את Parley",
+  "plan.background": "רקע",
+  "plan.note": "הערה מהמארח/ת (לא חובה)",
+  "plan.limits": "כל מי שיש לו את הקישור יכול לראות את התוכנית ולענות. כשהיא מתחילה, כל אורח יכול להוסיף עד 30 תמונות. הדף נסגר חודש אחרי המועד האחרון.",
+  "plan.createShort": "יצירה",
 };

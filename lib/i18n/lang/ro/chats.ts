@@ -481,4 +481,11 @@ export const ro: Translation<typeof en> = {
   "newContact.find": "Scrie numele de utilizator Parley ca să-l găsești.",
   "newContact.none": "Nimeni de pe Parley nu are acest nume de utilizator.",
   "newContact.looking": "Se caută…",
+  "plan.getTitle": "Vorbește cu toți cei care vin",
+  "plan.getText": "Parley este o aplicație privată de mesagerie: chaturi, apeluri și planuri, fără număr de telefon. Gratuit.",
+  "plan.getButton": "Descarcă Parley",
+  "plan.background": "Fundal",
+  "plan.note": "Notă de la gazdă (opțional)",
+  "plan.limits": "Oricine are linkul poate vedea planul și răspunde. După ce începe, fiecare invitat poate adăuga până la 30 de fotografii. Pagina se închide la o lună după ultima oră.",
+  "plan.createShort": "Creează",
 };

@@ -409,4 +409,5 @@ export const da: Translation<typeof en> = {
   "native.lockedAbout": "Låste chats vises ikke på din chatliste, og deres notifikationer siger ikke, hvem der skrev hvad. Lås en op fra dens info.",
   "native.thisMonth": "Denne måned",
   "native.addCount_other": "Tilføj {count} personer",
+  "encryption.scanCode": "Scan kode",
 };

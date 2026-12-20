@@ -550,7 +550,7 @@ private val INVITE_GROUND = Color(0xFF0E0E10)
  * A plan's page wears its own look whatever the app's theme, as Apple Invites does: light words on dark frosted glass over the
  * cover, the chosen answer a white pill. Everything on the page draws from this palette, so no part is left in the app's cream.
  */
-private fun invitePalette(base: app.parley.android.ui.theme.Palette): app.parley.android.ui.theme.Palette = app.parley.android.ui.theme.Dark.copy(
+internal fun invitePalette(base: app.parley.android.ui.theme.Palette): app.parley.android.ui.theme.Palette = app.parley.android.ui.theme.Dark.copy(
     background = INVITE_GROUND,
     foreground = Color.White,
     card = Color.White.copy(alpha = 0.10f),
@@ -568,7 +568,7 @@ private fun invitePalette(base: app.parley.android.ui.theme.Palette): app.parley
 )
 
 /** The page's ground: the plan's own cover, blurred out of all detail and dimmed, filling the screen behind everything. */
-private fun Modifier.planBackdrop(cover: Int): Modifier = this.drawBehind {
+internal fun Modifier.planBackdrop(cover: Int): Modifier = this.drawBehind {
     drawRect(INVITE_GROUND)
     PlanCoverArt.of(if (cover in 0..7) cover else 0)?.let { img ->
         // Drawn from a copy a few pixels across, stretched smooth: a blur that costs nothing and looks the same on every phone.
@@ -590,7 +590,7 @@ private object PlanBlur {
 }
 
 /** The cover fading out at its foot into the page behind it. */
-private fun Modifier.fadeFoot(): Modifier = this
+internal fun Modifier.fadeFoot(): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithContent {
         drawContent()

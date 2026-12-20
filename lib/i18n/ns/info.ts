@@ -418,4 +418,5 @@ export const en = {
   "native.lockedAbout": "Locked chats stay off your chat list, and their alerts don’t say who wrote or what. Unlock one from its info.",
   "native.thisMonth": "This month",
   "native.addCount_other": "Add {count} people",
+  "encryption.scanCode": "Scan code",
 } satisfies Messages;

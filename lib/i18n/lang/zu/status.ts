@@ -314,4 +314,10 @@ export const zu: Translation<typeof en> = {
   "native.tooLong": "Izibuyekezo zingaba yiminithi elilodwa kuphela. Khetha isiqeshana esifushane.",
   "native.tooBig": "Lesi siqeshana sikhulu kakhulu kusibuyekezo. Zama esifushane.",
   "native.ownSticker": "Izitikha zakho zihlala kule foni, ngakho azikwazi ukufakwa esibuyekezweni.",
+  "music.search": "Sesha izingoma",
+  "music.phoneTitle": "Izingoma kule foni",
+  "music.phoneBody": "Vumela i-Parley ibone umculo kule foni ukuze ukhethe ingoma yesibuyekezo sakho. Akukho okwabiwayo uze uyithumele.",
+  "music.allow": "Vumela",
+  "music.fromFiles": "Khetha kumafayela",
+  "music.noneOnPhone": "Akukabikho umculo kule foni. Khetha ingoma kumafayela akho.",
 };

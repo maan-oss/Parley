@@ -415,4 +415,5 @@ export const he: Translation<typeof en> = {
   "native.lockedAbout": "צ'אטים נעולים לא מופיעים ברשימת הצ'אטים, וההתראות שלהם לא אומרות מי כתב ומה. אפשר לבטל נעילה של צ'אט מהפרטים שלו.",
   "native.thisMonth": "החודש",
   "native.addCount_other": "הוספת {count} אנשים",
+  "encryption.scanCode": "סריקת הקוד",
 };

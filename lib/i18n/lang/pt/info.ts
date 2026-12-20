@@ -413,4 +413,5 @@ export const pt: Translation<typeof en> = {
   "native.lockedAbout": "Conversas trancadas não aparecem na sua lista de conversas, e os alertas delas não dizem quem escreveu nem o quê. Destranque uma pelas informações dela.",
   "native.thisMonth": "Este mês",
   "native.addCount_other": "Adicionar {count} pessoas",
+  "encryption.scanCode": "Escanear código",
 };

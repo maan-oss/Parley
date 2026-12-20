@@ -330,4 +330,10 @@ export const ro: Translation<typeof en> = {
   "native.tooLong": "Actualizările pot dura cel mult un minut. Alege un clip mai scurt.",
   "native.tooBig": "Acest clip este prea mare pentru o actualizare. Încearcă unul mai scurt.",
   "native.ownSticker": "Autocolantele tale rămân pe acest telefon, așa că nu pot fi puse într-o actualizare.",
+  "music.search": "Caută melodii",
+  "music.phoneTitle": "Melodii de pe acest telefon",
+  "music.phoneBody": "Permite-i lui Parley să vadă muzica de pe acest telefon ca să alegi o melodie pentru actualizare. Nimic nu se distribuie până nu o publici.",
+  "music.allow": "Permite",
+  "music.fromFiles": "Alege din fișiere",
+  "music.noneOnPhone": "Încă nu există muzică pe acest telefon. Alege o melodie din fișierele tale.",
 };

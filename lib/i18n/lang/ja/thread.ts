@@ -912,4 +912,5 @@ export const ja: Translation<typeof en> = {
   "link.unusual": "このリンクには珍しい文字が含まれていて、見た目どおりの場所に行かない可能性があります。開く前にサイト名を確認してください。",
   "link.stranger": "まだリクエストを承認していない人から届いたリンクです。開く前にリンク先を確認してください。",
   "link.open": "リンクを開く",
+  "contact.save": "連絡先を保存",
 };

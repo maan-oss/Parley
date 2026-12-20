@@ -316,4 +316,10 @@ export const es: Translation<typeof en> = {
   "native.tooLong": "Los estados pueden durar como máximo un minuto. Elige un clip más corto.",
   "native.tooBig": "Este clip es demasiado grande para un estado. Prueba con uno más corto.",
   "native.ownSticker": "Tus propios stickers se quedan en este teléfono, así que no pueden ir en un estado.",
+  "music.search": "Buscar canciones",
+  "music.phoneTitle": "Canciones en este teléfono",
+  "music.phoneBody": "Permite que Parley vea la música de este teléfono para elegir una canción para tu estado. No se comparte nada hasta que lo publiques.",
+  "music.allow": "Permitir",
+  "music.fromFiles": "Elegir de archivos",
+  "music.noneOnPhone": "Todavía no hay música en este teléfono. Elige una canción de tus archivos.",
 };

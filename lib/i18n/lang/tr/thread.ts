@@ -912,4 +912,5 @@ export const tr: Translation<typeof en> = {
   "link.unusual": "Bu bağlantıda alışılmadık karakterler var, bu yüzden göründüğü yere gitmeyebilir. Açmadan önce sitenin adını kontrol et.",
   "link.stranger": "Bu, isteğini henüz kabul etmediğin birinden geldi. Açmadan önce nereye gittiğini kontrol et.",
   "link.open": "Bağlantıyı aç",
+  "contact.save": "Kişiyi kaydet",
 };

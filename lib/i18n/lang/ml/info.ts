@@ -409,4 +409,5 @@ export const ml: Translation<typeof en> = {
   "native.lockedAbout": "ലോക്ക് ചെയ്ത ചാറ്റുകൾ നിങ്ങളുടെ ചാറ്റ് ലിസ്റ്റിൽ വരില്ല, അവയുടെ അലേർട്ടുകൾ ആര് എന്തെഴുതി എന്ന് പറയുകയുമില്ല. ഒരെണ്ണം അതിന്റെ വിവരങ്ങളിൽ നിന്ന് അൺലോക്ക് ചെയ്യുക.",
   "native.thisMonth": "ഈ മാസം",
   "native.addCount_other": "{count} ആളുകളെ ചേർക്കുക",
+  "encryption.scanCode": "കോഡ് സ്കാൻ ചെയ്യുക",
 };

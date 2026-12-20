@@ -464,4 +464,11 @@ export const zu: Translation<typeof en> = {
   "newContact.find": "Bhala igama lakhe lomsebenzisi ku-Parley ukuze umthole.",
   "newContact.none": "Akekho ku-Parley onalelo gama lomsebenzisi.",
   "newContact.looking": "Iyasesha…",
+  "plan.getTitle": "Xoxa nabo bonke abahambayo",
+  "plan.getText": "I-Parley iyisithumeli semilayezo esiyimfihlo: izingxoxo, amakholi nezinhlelo, ngaphandle kwenombolo yocingo. Mahhala.",
+  "plan.getButton": "Thola i-Parley",
+  "plan.background": "Ingemuva",
+  "plan.note": "Inothi elivela kumphathi (akuphoqelekile)",
+  "plan.limits": "Noma ubani onesixhumanisi angabona lolu hlelo aphendule. Uma seluqalile, isihambeli ngasinye singengeza izithombe ezingafika ku-30. Ikhasi livalwa ngemva kwenyanga yesikhathi salo sokugcina.",
+  "plan.createShort": "Dala",
 };

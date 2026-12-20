@@ -409,4 +409,5 @@ export const te: Translation<typeof en> = {
   "native.lockedAbout": "లాక్ చేసిన చాట్‌లు మీ చాట్ జాబితాలో కనిపించవు, వాటి అలర్ట్‌లు ఎవరు ఏమి రాశారో చెప్పవు. దాని సమాచారం నుండి ఒకదాన్ని అన్‌లాక్ చేయండి.",
   "native.thisMonth": "ఈ నెల",
   "native.addCount_other": "{count} మందిని జోడించండి",
+  "encryption.scanCode": "కోడ్ స్కాన్ చేయండి",
 };

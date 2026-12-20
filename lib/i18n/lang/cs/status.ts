@@ -335,4 +335,10 @@ export const cs: Translation<typeof en> = {
   "native.tooLong": "Aktualizace může mít nejvýše jednu minutu. Vyberte kratší klip.",
   "native.tooBig": "Tento klip je na aktualizaci příliš velký. Zkuste kratší.",
   "native.ownSticker": "Vaše vlastní nálepky zůstávají v tomto telefonu, takže je nelze dát do aktualizace.",
+  "music.search": "Hledat skladby",
+  "music.phoneTitle": "Skladby v tomto telefonu",
+  "music.phoneBody": "Povolte Parley přístup k hudbě v tomto telefonu a vyberte skladbu pro svůj příspěvek. Nic se nesdílí, dokud ho nezveřejníte.",
+  "music.allow": "Povolit",
+  "music.fromFiles": "Vybrat ze souborů",
+  "music.noneOnPhone": "V tomto telefonu zatím není žádná hudba. Vyberte skladbu ze souborů.",
 };

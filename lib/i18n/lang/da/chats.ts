@@ -464,4 +464,11 @@ export const da: Translation<typeof en> = {
   "newContact.find": "Skriv personens brugernavn på Parley for at finde dem.",
   "newContact.none": "Ingen på Parley har det brugernavn.",
   "newContact.looking": "Søger…",
+  "plan.getTitle": "Chat med alle, der kommer",
+  "plan.getText": "Parley er en privat messenger: chats, opkald og planer uden telefonnummer. Gratis.",
+  "plan.getButton": "Hent Parley",
+  "plan.background": "Baggrund",
+  "plan.note": "Note fra værten (valgfri)",
+  "plan.limits": "Alle med linket kan se planen og svare. Når den går i gang, kan hver gæst tilføje op til 30 billeder. Siden lukker en måned efter sidste tidspunkt.",
+  "plan.createShort": "Opret",
 };

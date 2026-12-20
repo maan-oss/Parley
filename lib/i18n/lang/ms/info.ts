@@ -409,4 +409,5 @@ export const ms: Translation<typeof en> = {
   "native.lockedAbout": "Sembang yang dikunci tidak muncul dalam senarai sembang anda, dan makluman tidak menyatakan siapa menulis atau apa. Buka kunci satu daripada maklumatnya.",
   "native.thisMonth": "Bulan ini",
   "native.addCount_other": "Tambah {count} orang",
+  "encryption.scanCode": "Imbas kod",
 };

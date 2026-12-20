@@ -409,4 +409,5 @@ export const mk: Translation<typeof en> = {
   "native.lockedAbout": "Заклучените разговори не се прикажуваат во списокот со разговори, а нивните известувања не кажуваат кој што напишал. Отклучете разговор од неговите информации.",
   "native.thisMonth": "Овој месец",
   "native.addCount_other": "Додај {count} лица",
+  "encryption.scanCode": "Скенирај код",
 };

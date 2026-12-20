@@ -477,4 +477,11 @@ export const en = {
   "newContact.find": "Type their username on Parley to find them.",
   "newContact.none": "Nobody on Parley has that username.",
   "newContact.looking": "Looking…",
+  "plan.getTitle": "Chat with everyone going",
+  "plan.getText": "Parley is a private messenger: chats, calls and plans, with no phone number needed. Free.",
+  "plan.getButton": "Get Parley",
+  "plan.background": "Background",
+  "plan.note": "Note from the host (optional)",
+  "plan.limits": "Anyone with the link can see this plan and answer. Once it starts, guests can add up to 30 photos each. Its page closes a month after its last time.",
+  "plan.createShort": "Create",
 } satisfies Messages;

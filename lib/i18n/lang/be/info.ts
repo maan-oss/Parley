@@ -433,4 +433,5 @@ export const be: Translation<typeof en> = {
   "native.lockedAbout": "Заблакіраваныя чаты не паказваюцца ў спісе чатаў, а іх апавяшчэнні не кажуць, хто і што напісаў. Разблакіруйце чат з яго звестак.",
   "native.thisMonth": "Гэты месяц",
   "native.addCount_other": "Дадаць {count} чалавек",
+  "encryption.scanCode": "Сканіраваць код",
 };

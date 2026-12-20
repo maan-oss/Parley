@@ -409,4 +409,5 @@ export const pa: Translation<typeof en> = {
   "native.lockedAbout": "ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ ਤੁਹਾਡੀ ਚੈਟ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਦਿਸਦੀਆਂ, ਅਤੇ ਉਹਨਾਂ ਦੇ ਅਲਰਟ ਇਹ ਨਹੀਂ ਦੱਸਦੇ ਕਿ ਕਿਸਨੇ ਕੀ ਲਿਖਿਆ। ਕਿਸੇ ਇੱਕ ਨੂੰ ਉਸਦੀ ਜਾਣਕਾਰੀ ਤੋਂ ਅਨਲੌਕ ਕਰੋ।",
   "native.thisMonth": "ਇਸ ਮਹੀਨੇ",
   "native.addCount_other": "{count} ਲੋਕਾਂ ਨੂੰ ਜੋੜੋ",
+  "encryption.scanCode": "ਕੋਡ ਸਕੈਨ ਕਰੋ",
 };

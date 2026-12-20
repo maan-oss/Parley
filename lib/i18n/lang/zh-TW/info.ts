@@ -409,4 +409,5 @@ export const zhTW: Translation<typeof en> = {
   "native.lockedAbout": "已鎖定的聊天不會出現在聊天清單中，其通知也不會顯示是誰寫了什麼。可在聊天資訊中解鎖。",
   "native.thisMonth": "本月",
   "native.addCount_other": "新增 {count} 人",
+  "encryption.scanCode": "掃描條碼",
 };

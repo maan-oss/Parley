@@ -445,4 +445,5 @@ export const ga: Translation<typeof en> = {
   "native.lockedAbout": "Ní bhíonn comhráite faoi ghlas ar do liosta comhráite, agus ní insíonn a bhfógraí cé a scríobh ná cad a scríobhadh. Díghlasáil ceann óna eolas.",
   "native.thisMonth": "An mhí seo",
   "native.addCount_other": "Cuir {count} duine leis",
+  "encryption.scanCode": "Scan an cód",
 };

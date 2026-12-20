@@ -415,4 +415,5 @@ export const ptPT: Translation<typeof en> = {
   "native.lockedAbout": "As conversas bloqueadas não aparecem na lista de conversas, e os alertas delas não dizem quem escreveu nem o quê. Desbloqueie uma a partir das informações dela.",
   "native.thisMonth": "Este mês",
   "native.addCount_other": "Adicionar {count} pessoas",
+  "encryption.scanCode": "Ler código",
 };

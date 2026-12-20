@@ -409,4 +409,5 @@ export const fi: Translation<typeof en> = {
   "native.lockedAbout": "Lukitut keskustelut eivät näy keskustelulistassasi, eivätkä niiden ilmoitukset kerro, kuka kirjoitti ja mitä. Avaa keskustelun lukitus sen tiedoista.",
   "native.thisMonth": "Tässä kuussa",
   "native.addCount_other": "Lisää {count} henkilöä",
+  "encryption.scanCode": "Skannaa koodi",
 };

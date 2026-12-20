@@ -314,4 +314,10 @@ export const et: Translation<typeof en> = {
   "native.tooLong": "Olekud võivad olla kõige rohkem minuti pikad. Vali lühem klipp.",
   "native.tooBig": "See klipp on oleku jaoks liiga suur. Proovi lühemat.",
   "native.ownSticker": "Sinu enda kleebised jäävad sellesse telefoni, seega ei saa neid olekusse lisada.",
+  "music.search": "Otsi laule",
+  "music.phoneTitle": "Selle telefoni laulud",
+  "music.phoneBody": "Luba Parleyl näha selle telefoni muusikat, et valida oma uuendusele laul. Midagi ei jagata enne, kui selle postitad.",
+  "music.allow": "Luba",
+  "music.fromFiles": "Vali failidest",
+  "music.noneOnPhone": "Selles telefonis pole veel muusikat. Vali laul oma failidest.",
 };

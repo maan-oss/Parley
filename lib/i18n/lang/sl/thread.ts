@@ -976,4 +976,5 @@ export const sl: Translation<typeof en> = {
   "link.unusual": "Ta povezava ima nenavadne znake, zato morda ne vodi tja, kamor se zdi. Pred odpiranjem preverite ime spletnega mesta.",
   "link.stranger": "To je od nekoga, čigar zahteve še niste sprejeli. Pred odpiranjem preverite, kam vodi.",
   "link.open": "Odpri povezavo",
+  "contact.save": "Shrani stik",
 };

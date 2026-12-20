@@ -428,4 +428,5 @@ export const lt: Translation<typeof en> = {
   "native.lockedAbout": "Užrakinti pokalbiai nerodomi pokalbių sąraše, o jų pranešimai nesako, kas ir ką parašė. Atrakinkite pokalbį iš jo informacijos.",
   "native.thisMonth": "Šį mėnesį",
   "native.addCount_other": "Pridėti {count} žmones",
+  "encryption.scanCode": "Nuskaityti kodą",
 };

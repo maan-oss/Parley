@@ -950,4 +950,5 @@ export const lt: Translation<typeof en> = {
   "link.unusual": "Šioje nuorodoje yra neįprastų simbolių, todėl ji gali vesti ne ten, kur atrodo. Prieš atidarydami patikrinkite svetainės pavadinimą.",
   "link.stranger": "Tai atėjo iš žmogaus, kurio prašymo dar nepriėmėte. Prieš atidarydami patikrinkite, kur ji veda.",
   "link.open": "Atidaryti nuorodą",
+  "contact.save": "Išsaugoti kontaktą",
 };

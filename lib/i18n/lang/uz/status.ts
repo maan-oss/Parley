@@ -314,4 +314,10 @@ export const uz: Translation<typeof en> = {
   "native.tooLong": "Statuslar ko‘pi bilan bir daqiqa bo‘lishi mumkin. Qisqaroq klip tanlang.",
   "native.tooBig": "Bu klip status uchun juda katta. Qisqarog‘ini sinab ko‘ring.",
   "native.ownSticker": "O‘z stikerlaringiz shu telefonda qoladi, shuning uchun ularni statusga qo‘shib bo‘lmaydi.",
+  "music.search": "Qo‘shiq qidirish",
+  "music.phoneTitle": "Bu telefondagi qo‘shiqlar",
+  "music.phoneBody": "Yangilanishingizga qo‘shiq tanlash uchun Parley’ga bu telefondagi musiqani ko‘rishga ruxsat bering. E’lon qilmaguningizcha hech narsa ulashilmaydi.",
+  "music.allow": "Ruxsat berish",
+  "music.fromFiles": "Fayllardan tanlash",
+  "music.noneOnPhone": "Bu telefonda hali musiqa yo‘q. Fayllaringizdan qo‘shiq tanlang.",
 };

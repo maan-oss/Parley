@@ -912,4 +912,5 @@ export const zu: Translation<typeof en> = {
   "link.unusual": "Lesi sixhumanisi sinezinhlamvu ezingavamile, ngakho singase singayi lapho kubukeka sengathi siya khona. Hlola igama lesayithi ngaphambi kokusivula.",
   "link.stranger": "Lokhu kuvela kumuntu ongakasamukeli isicelo sakhe. Hlola ukuthi siyaphi ngaphambi kokusivula.",
   "link.open": "Vula isixhumanisi",
+  "contact.save": "Londoloza oxhumana naye",
 };

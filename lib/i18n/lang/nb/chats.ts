@@ -464,4 +464,11 @@ export const nb: Translation<typeof en> = {
   "newContact.find": "Skriv brukernavnet deres på Parley for å finne dem.",
   "newContact.none": "Ingen på Parley har det brukernavnet.",
   "newContact.looking": "Søker…",
+  "plan.getTitle": "Chat med alle som kommer",
+  "plan.getText": "Parley er en privat meldingsapp: chatter, samtaler og planer, uten telefonnummer. Gratis.",
+  "plan.getButton": "Hent Parley",
+  "plan.background": "Bakgrunn",
+  "plan.note": "Melding fra verten (valgfritt)",
+  "plan.limits": "Alle med lenken kan se planen og svare. Når den starter, kan hver gjest legge til opptil 30 bilder. Siden stenges en måned etter siste tidspunkt.",
+  "plan.createShort": "Opprett",
 };

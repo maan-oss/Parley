@@ -314,4 +314,10 @@ export const az: Translation<typeof en> = {
   "native.tooLong": "Yeniliklər ən çoxu bir dəqiqə ola bilər. Daha qısa klip seçin.",
   "native.tooBig": "Bu klip yenilik üçün çox böyükdür. Daha qısasını sınayın.",
   "native.ownSticker": "Öz stikerləriniz bu telefonda qalır, ona görə yeniliyə əlavə edilə bilməz.",
+  "music.search": "Mahnı axtar",
+  "music.phoneTitle": "Bu telefondakı mahnılar",
+  "music.phoneBody": "Statusun üçün mahnı seçmək üçün Parley-ə bu telefondakı musiqini görməyə icazə ver. Paylaşana qədər heç nə göndərilmir.",
+  "music.allow": "İcazə ver",
+  "music.fromFiles": "Fayllardan seç",
+  "music.noneOnPhone": "Bu telefonda hələ musiqi yoxdur. Fayllarından mahnı seç.",
 };

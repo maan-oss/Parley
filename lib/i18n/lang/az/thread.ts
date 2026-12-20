@@ -912,4 +912,5 @@ export const az: Translation<typeof en> = {
   "link.unusual": "Bu linkdə qeyri-adi simvollar var, ona görə göründüyü yerə getməyə bilər. Açmazdan əvvəl saytın adını yoxlayın.",
   "link.stranger": "Bu, sorğusunu hələ qəbul etmədiyiniz birindən gəlib. Açmazdan əvvəl hara apardığını yoxlayın.",
   "link.open": "Linki aç",
+  "contact.save": "Kontaktı saxla",
 };

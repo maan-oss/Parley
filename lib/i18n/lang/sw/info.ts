@@ -409,4 +409,5 @@ export const sw: Translation<typeof en> = {
   "native.lockedAbout": "Gumzo zilizofungwa hazionekani kwenye orodha yako ya gumzo, na arifa zake hazisemi nani aliandika nini. Fungua moja kutoka kwenye maelezo yake.",
   "native.thisMonth": "Mwezi huu",
   "native.addCount_other": "Ongeza watu {count}",
+  "encryption.scanCode": "Changanua msimbo",
 };

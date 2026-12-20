@@ -944,4 +944,5 @@ export const hr: Translation<typeof en> = {
   "link.unusual": "Ova poveznica ima neobične znakove pa možda ne vodi tamo kamo se čini. Provjeri ime stranice prije otvaranja.",
   "link.stranger": "Ovo je od nekoga čiji zahtjev još nisi prihvatio. Provjeri kamo vodi prije otvaranja.",
   "link.open": "Otvori poveznicu",
+  "contact.save": "Spremi kontakt",
 };

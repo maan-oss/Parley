@@ -413,4 +413,5 @@ export const es: Translation<typeof en> = {
   "native.lockedAbout": "Los chats bloqueados no aparecen en tu lista de chats y sus avisos no dicen quién escribió ni qué. Desbloquea uno desde su información.",
   "native.thisMonth": "Este mes",
   "native.addCount_other": "Añadir a {count} personas",
+  "encryption.scanCode": "Escanear código",
 };

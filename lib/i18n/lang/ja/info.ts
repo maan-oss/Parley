@@ -409,4 +409,5 @@ export const ja: Translation<typeof en> = {
   "native.lockedAbout": "ロックしたチャットはチャットリストに表示されず、通知にも誰が何を書いたかは表示されません。ロックの解除はチャットの情報から行えます。",
   "native.thisMonth": "今月",
   "native.addCount_other": "{count}人を追加",
+  "encryption.scanCode": "コードをスキャン",
 };

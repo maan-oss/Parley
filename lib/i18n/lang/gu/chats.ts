@@ -464,4 +464,11 @@ export const gu: Translation<typeof en> = {
   "newContact.find": "તેમને શોધવા Parley પરનું તેમનું યુઝરનેમ લખો.",
   "newContact.none": "Parley પર કોઈનું આ યુઝરનેમ નથી.",
   "newContact.looking": "શોધી રહ્યા છીએ…",
+  "plan.getTitle": "જનારા બધા સાથે ચેટ કરો",
+  "plan.getText": "Parley એક ખાનગી મેસેન્જર છે: ચેટ, કૉલ અને પ્લાન, ફોન નંબર વગર. મફત.",
+  "plan.getButton": "Parley મેળવો",
+  "plan.background": "પૃષ્ઠભૂમિ",
+  "plan.note": "યજમાનની નોંધ (વૈકલ્પિક)",
+  "plan.limits": "લિંક ધરાવનાર કોઈપણ આ પ્લાન જોઈ અને જવાબ આપી શકે છે. શરૂ થયા પછી દરેક મહેમાન 30 સુધી ફોટા ઉમેરી શકે છે. છેલ્લા સમયના એક મહિના પછી પેજ બંધ થાય છે.",
+  "plan.createShort": "બનાવો",
 };

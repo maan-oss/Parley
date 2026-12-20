@@ -314,4 +314,10 @@ export const af: Translation<typeof en> = {
   "native.tooLong": "Opdaterings kan hoogstens ’n minuut lank wees. Kies ’n korter snit.",
   "native.tooBig": "Hierdie snit is te groot vir ’n opdatering. Probeer ’n korter een.",
   "native.ownSticker": "Jou eie plakkers bly op hierdie foon, so hulle kan nie op ’n opdatering gaan nie.",
+  "music.search": "Soek liedjies",
+  "music.phoneTitle": "Liedjies op hierdie foon",
+  "music.phoneBody": "Laat Parley die musiek op hierdie foon sien om ’n liedjie vir jou opdatering te kies. Niks word gedeel voordat jy dit plaas nie.",
+  "music.allow": "Laat toe",
+  "music.fromFiles": "Kies uit lêers",
+  "music.noneOnPhone": "Daar is nog nie musiek op hierdie foon nie. Kies ’n liedjie uit jou lêers.",
 };

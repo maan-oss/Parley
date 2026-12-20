@@ -464,4 +464,11 @@ export const lo: Translation<typeof en> = {
   "newContact.find": "ພິມຊື່ຜູ້ໃຊ້ Parley ຂອງເຂົາເພື່ອຊອກຫາ.",
   "newContact.none": "ບໍ່ມີໃຜໃນ Parley ໃຊ້ຊື່ຜູ້ໃຊ້ນັ້ນ.",
   "newContact.looking": "ກຳລັງຊອກຫາ…",
+  "plan.getTitle": "ສົນທະນາກັບທຸກຄົນທີ່ໄປ",
+  "plan.getText": "Parley ແມ່ນແອັບສົ່ງຂໍ້ຄວາມສ່ວນຕົວ: ແຊັດ, ໂທ ແລະ ແຜນ, ບໍ່ຕ້ອງໃຊ້ເບີໂທ. ຟຣີ.",
+  "plan.getButton": "ຮັບ Parley",
+  "plan.background": "ພື້ນຫຼັງ",
+  "plan.note": "ບັນທຶກຈາກເຈົ້າພາບ (ບໍ່ບັງຄັບ)",
+  "plan.limits": "ໃຜກໍຕາມທີ່ມີລິ້ງສາມາດເບິ່ງແຜນນີ້ ແລະ ຕອບໄດ້. ເມື່ອເລີ່ມແລ້ວ ແຂກແຕ່ລະຄົນເພີ່ມຮູບໄດ້ເຖິງ 30 ຮູບ. ໜ້ານີ້ຈະປິດໜຶ່ງເດືອນຫຼັງເວລາສຸດທ້າຍ.",
+  "plan.createShort": "ສ້າງ",
 };

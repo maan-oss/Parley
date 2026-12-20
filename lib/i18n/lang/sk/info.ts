@@ -428,4 +428,5 @@ export const sk: Translation<typeof en> = {
   "native.lockedAbout": "Zamknuté čety sa nezobrazujú v zozname četov a ich upozornenia nehovoria, kto a čo napísal. Odomknite čet z jeho informácií.",
   "native.thisMonth": "Tento mesiac",
   "native.addCount_other": "Pridať {count} ľudí",
+  "encryption.scanCode": "Naskenovať kód",
 };

@@ -464,4 +464,11 @@ export const ps: Translation<typeof en> = {
   "newContact.find": "د موندلو لپاره یې په Parley کې کارن نوم ولیکئ.",
   "newContact.none": "په Parley کې هېڅوک دا کارن نوم نه لري.",
   "newContact.looking": "لټول کېږي…",
+  "plan.getTitle": "له ټولو تلونکو سره خبرې وکړئ",
+  "plan.getText": "Parley شخصي پیغام‌رسان دی: چټونه، زنګونه او پلانونه، د ټلیفون شمېرې ته اړتیا نشته. وړیا.",
+  "plan.getButton": "Parley ترلاسه کړئ",
+  "plan.background": "شالید",
+  "plan.note": "د کوربه یادښت (اختیاري)",
+  "plan.limits": "هر څوک چې لینک لري دا پلان لیدلی او ځواب ورکولی شي. له پیل وروسته هر مېلمه تر ۳۰ انځورونو زیاتولی شي. پاڼه له وروستي وخت یوه میاشت وروسته بندېږي.",
+  "plan.createShort": "جوړول",
 };

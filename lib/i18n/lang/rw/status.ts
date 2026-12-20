@@ -314,4 +314,10 @@ export const rw: Translation<typeof en> = {
   "native.tooLong": "Amakuru mashya ashobora kumara umunota umwe gusa. Hitamo agace gato.",
   "native.tooBig": "Aka gace ni kanini cyane ku makuru mashya. Gerageza akagufi.",
   "native.ownSticker": "Utumenyetso twawe tuguma kuri iyi telefoni, bityo ntidushobora kujya mu makuru mashya.",
+  "music.search": "Shakisha indirimbo",
+  "music.phoneTitle": "Indirimbo ziri kuri iyi telefoni",
+  "music.phoneBody": "Emerera Parley kubona umuziki uri kuri iyi telefoni kugira ngo uhitemo indirimbo y'inkuru yawe. Nta kintu gisangizwa utarakishyira ahagaragara.",
+  "music.allow": "Emera",
+  "music.fromFiles": "Hitamo mu madosiye",
+  "music.noneOnPhone": "Nta muziki uri kuri iyi telefoni. Hitamo indirimbo mu madosiye yawe.",
 };

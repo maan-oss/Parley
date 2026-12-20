@@ -474,4 +474,11 @@ export const ptPT: Translation<typeof en> = {
   "newContact.find": "Escreva o nome de utilizador da pessoa no Parley para a encontrar.",
   "newContact.none": "Ninguém no Parley tem esse nome de utilizador.",
   "newContact.looking": "A procurar…",
+  "plan.getTitle": "Converse com todos os que vão",
+  "plan.getText": "O Parley é uma aplicação de mensagens privada: conversas, chamadas e planos, sem número de telefone. Gratuito.",
+  "plan.getButton": "Obter o Parley",
+  "plan.background": "Fundo",
+  "plan.note": "Nota do anfitrião (opcional)",
+  "plan.limits": "Qualquer pessoa com a ligação pode ver este plano e responder. Quando começar, cada convidado pode adicionar até 30 fotografias. A página fecha um mês após a última hora.",
+  "plan.createShort": "Criar",
 };

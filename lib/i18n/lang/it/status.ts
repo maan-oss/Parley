@@ -320,4 +320,10 @@ export const it: Translation<typeof en> = {
   "native.tooLong": "Gli aggiornamenti possono durare al massimo un minuto. Scegli una clip più breve.",
   "native.tooBig": "Questa clip è troppo grande per un aggiornamento. Provane una più breve.",
   "native.ownSticker": "I tuoi sticker restano su questo telefono, quindi non possono andare in un aggiornamento.",
+  "music.search": "Cerca brani",
+  "music.phoneTitle": "Brani su questo telefono",
+  "music.phoneBody": "Consenti a Parley di vedere la musica su questo telefono per scegliere un brano per il tuo stato. Non viene condiviso nulla finché non lo pubblichi.",
+  "music.allow": "Consenti",
+  "music.fromFiles": "Scegli dai file",
+  "music.noneOnPhone": "Su questo telefono non c’è ancora musica. Scegli un brano dai tuoi file.",
 };

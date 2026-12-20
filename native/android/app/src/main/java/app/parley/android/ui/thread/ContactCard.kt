@@ -97,21 +97,23 @@ internal fun ContactCard(m: MessageRow, fg: Color, meta: Color, time: String, ti
         return
     }
     val self = person.id == me?.id
-    Column(Modifier.width(248.dp)) {
-        // The person on a soft panel, the time tucked into its corner, and Message and Save across the foot.
+    Column(Modifier.width(256.dp)) {
+        // As WhatsApp draws a shared contact: the picture, the name large with a chevron to open them, no panel behind; the
+        // time under it at the end; then the actions as words across the foot.
         Row(
-            Modifier.padding(3.dp).fillMaxWidth().clip(shape).background(panel).press(scaleTo = 0.98f) { nav?.push(Route.Person(person.id)) }.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+            Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav?.push(Route.Person(person.id)) }.padding(start = 12.dp, end = 10.dp, top = 12.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Avatar(person.name, person.hue, person.photo, 40.dp)
+            Avatar(person.name, person.hue, person.photo, 44.dp)
             Column(Modifier.weight(1f)) {
-                Txt(person.name, P.type.headline.copy(fontSize = 15.sp, lineHeight = 18.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
-                Txt("@" + person.handle, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.7f), maxLines = 1)
+                Txt(person.name, P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt("@" + person.handle, P.type.caption.copy(fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = fg.copy(alpha = 0.68f), maxLines = 1)
             }
-            Box(Modifier.align(Alignment.Bottom)) { MetaRow(time, meta, ticks, m.edited) }
+            Icon(Lucide.chevronRight, fg.copy(alpha = 0.45f), size = 17.dp, stroke = 2f)
         }
+        Box(Modifier.align(Alignment.End).padding(start = 8.dp, end = 10.dp, top = 2.dp, bottom = 6.dp)) { MetaRow(time, meta, ticks, m.edited) }
         Box(Modifier.fillMaxWidth().height(1.dp).background(fg.copy(alpha = 0.12f)))
-        Row(Modifier.fillMaxWidth().height(38.dp)) {
+        Row(Modifier.fillMaxWidth().height(42.dp)) {
             if (!self) {
                 ContactAction(Lucide.messageCircle, t("thread.contact.message"), fg, Modifier.weight(1f)) {
                     val chats = repo.chats.value
@@ -125,7 +127,7 @@ internal fun ContactCard(m: MessageRow, fg: Color, meta: Color, time: String, ti
                 Box(Modifier.width(1.dp).fillMaxHeight().padding(vertical = 8.dp).background(fg.copy(alpha = 0.12f)))
             }
             // Save: into the phone's contacts, with their name, their number when they show it, and their Parley username.
-            ContactAction(Lucide.userPlus, t("common.save"), fg, Modifier.weight(1f)) {
+            ContactAction(Lucide.userPlus, t("thread.contact.save"), fg, Modifier.weight(1f)) {
                 val add = android.content.Intent(android.content.Intent.ACTION_INSERT, android.provider.ContactsContract.Contacts.CONTENT_URI)
                     .putExtra(android.provider.ContactsContract.Intents.Insert.NAME, person.name)
                     .putExtra(android.provider.ContactsContract.Intents.Insert.NOTES, "Parley @" + person.handle)
@@ -138,12 +140,8 @@ internal fun ContactCard(m: MessageRow, fg: Color, meta: Color, time: String, ti
 }
 
 @Composable
-private fun ContactAction(icon: app.parley.android.ui.icons.LineIcon, label: String, fg: Color, modifier: Modifier, onClick: () -> Unit) {
-    Row(
-        modifier.fillMaxHeight().press(scaleTo = 0.97f, onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-    ) {
-        Icon(icon, fg, size = 15.dp, stroke = 1.9f)
-        Txt(label, P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 17.sp), color = fg, weight = FontWeight.SemiBold)
+private fun ContactAction(@Suppress("UNUSED_PARAMETER") icon: app.parley.android.ui.icons.LineIcon, label: String, fg: Color, modifier: Modifier, onClick: () -> Unit) {
+    Box(modifier.fillMaxHeight().press(scaleTo = 0.97f, onClick = onClick), contentAlignment = Alignment.Center) {
+        Txt(label, P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 18.sp), color = fg, weight = FontWeight.SemiBold)
     }
 }

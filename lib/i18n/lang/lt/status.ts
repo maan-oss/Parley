@@ -334,4 +334,10 @@ export const lt: Translation<typeof en> = {
   "native.tooLong": "Naujienos gali trukti ne ilgiau nei minutę. Pasirinkite trumpesnį klipą.",
   "native.tooBig": "Šis klipas per didelis naujienai. Bandykite trumpesnį.",
   "native.ownSticker": "Jūsų lipdukai lieka šiame telefone, todėl jų negalima įdėti į naujieną.",
+  "music.search": "Ieškoti dainų",
+  "music.phoneTitle": "Dainos šiame telefone",
+  "music.phoneBody": "Leiskite Parley matyti šio telefono muziką, kad pasirinktumėte dainą savo įrašui. Niekas nebendrinama, kol jo nepaskelbsite.",
+  "music.allow": "Leisti",
+  "music.fromFiles": "Pasirinkti iš failų",
+  "music.noneOnPhone": "Šiame telefone dar nėra muzikos. Pasirinkite dainą iš savo failų.",
 };

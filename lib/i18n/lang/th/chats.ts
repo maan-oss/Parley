@@ -464,4 +464,11 @@ export const th: Translation<typeof en> = {
   "newContact.find": "พิมพ์ชื่อผู้ใช้ Parley ของเขาเพื่อค้นหา",
   "newContact.none": "ไม่มีใครใน Parley ใช้ชื่อผู้ใช้นี้",
   "newContact.looking": "กำลังค้นหา…",
+  "plan.getTitle": "แชตกับทุกคนที่ไป",
+  "plan.getText": "Parley คือแอปแชตส่วนตัว: แชต โทร และนัดหมาย ไม่ต้องใช้เบอร์โทร ฟรี",
+  "plan.getButton": "ดาวน์โหลด Parley",
+  "plan.background": "พื้นหลัง",
+  "plan.note": "ข้อความจากเจ้าภาพ (ไม่บังคับ)",
+  "plan.limits": "ทุกคนที่มีลิงก์ดูแผนนี้และตอบได้ เมื่อเริ่มแล้ว แขกแต่ละคนเพิ่มรูปได้สูงสุด 30 รูป หน้านี้จะปิดหนึ่งเดือนหลังเวลาสุดท้าย",
+  "plan.createShort": "สร้าง",
 };

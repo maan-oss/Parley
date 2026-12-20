@@ -325,4 +325,10 @@ export const en = {
   "native.tooLong": "Updates can be a minute long at most. Choose a shorter clip.",
   "native.tooBig": "This clip is too big for an update. Try a shorter one.",
   "native.ownSticker": "Your own stickers stay on this phone, so they can’t go on an update.",
+  "music.search": "Search songs",
+  "music.phoneTitle": "Songs on this phone",
+  "music.phoneBody": "Allow Parley to see the music on this phone to pick a song for your update. Nothing is shared until you post it.",
+  "music.allow": "Allow",
+  "music.fromFiles": "Choose from files",
+  "music.noneOnPhone": "There’s no music on this phone yet. Choose a song from your files.",
 } satisfies Messages;

@@ -314,4 +314,10 @@ export const ms: Translation<typeof en> = {
   "native.tooLong": "Kemas kini paling lama seminit. Pilih klip yang lebih pendek.",
   "native.tooBig": "Klip ini terlalu besar untuk kemas kini. Cuba yang lebih pendek.",
   "native.ownSticker": "Pelekat anda sendiri kekal pada telefon ini, jadi ia tidak boleh dimasukkan ke dalam kemas kini.",
+  "music.search": "Cari lagu",
+  "music.phoneTitle": "Lagu dalam telefon ini",
+  "music.phoneBody": "Benarkan Parley melihat muzik dalam telefon ini untuk memilih lagu bagi status anda. Tiada apa dikongsi sehingga anda menyiarkannya.",
+  "music.allow": "Benarkan",
+  "music.fromFiles": "Pilih daripada fail",
+  "music.noneOnPhone": "Belum ada muzik dalam telefon ini. Pilih lagu daripada fail anda.",
 };

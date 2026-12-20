@@ -409,4 +409,5 @@ export const et: Translation<typeof en> = {
   "native.lockedAbout": "Lukustatud vestlused ei ole vestluste loendis ja nende teavitused ei ütle, kes mida kirjutas. Ava vestlus selle teabest.",
   "native.thisMonth": "See kuu",
   "native.addCount_other": "Lisa {count} inimest",
+  "encryption.scanCode": "Skanni kood",
 };

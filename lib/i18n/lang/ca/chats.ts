@@ -474,4 +474,11 @@ export const ca: Translation<typeof en> = {
   "newContact.find": "Escriu el seu nom d'usuari de Parley per trobar-lo.",
   "newContact.none": "Ningú a Parley té aquest nom d'usuari.",
   "newContact.looking": "Cercant…",
+  "plan.getTitle": "Xateja amb tothom qui hi va",
+  "plan.getText": "Parley és una missatgeria privada: xats, trucades i plans, sense número de telèfon. Gratis.",
+  "plan.getButton": "Aconsegueix Parley",
+  "plan.background": "Fons",
+  "plan.note": "Nota de l'amfitrió (opcional)",
+  "plan.limits": "Qualsevol amb l'enllaç pot veure aquest pla i respondre. Un cop comenci, cada convidat pot afegir fins a 30 fotos. La pàgina es tanca un mes després de l'última hora.",
+  "plan.createShort": "Crea",
 };

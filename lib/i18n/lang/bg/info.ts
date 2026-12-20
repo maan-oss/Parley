@@ -409,4 +409,5 @@ export const bg: Translation<typeof en> = {
   "native.lockedAbout": "Заключените чатове не се показват в списъка с чатове, а известията им не казват кой какво е писал. Отключете чат от информацията му.",
   "native.thisMonth": "Този месец",
   "native.addCount_other": "Добавяне на {count} души",
+  "encryption.scanCode": "Сканиране на кода",
 };

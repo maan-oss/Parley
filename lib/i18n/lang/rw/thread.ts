@@ -912,4 +912,5 @@ export const rw: Translation<typeof en> = {
   "link.unusual": "Iyi link ifite inyuguti zidasanzwe, bityo ishobora kutajya aho igaragara ijya. Reba izina ry'urubuga mbere yo kuyifungura.",
   "link.stranger": "Ibi byaturutse ku muntu utaremera ubusabe bwe. Reba aho ijya mbere yo kuyifungura.",
   "link.open": "Fungura link",
+  "contact.save": "Bika umuntu",
 };

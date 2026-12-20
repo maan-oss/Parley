@@ -314,4 +314,10 @@ export const id: Translation<typeof en> = {
   "native.tooLong": "Pembaruan paling lama satu menit. Pilih klip yang lebih pendek.",
   "native.tooBig": "Klip ini terlalu besar untuk pembaruan. Coba yang lebih pendek.",
   "native.ownSticker": "Stiker milik Anda tetap di ponsel ini, jadi tidak bisa dimasukkan ke pembaruan.",
+  "music.search": "Cari lagu",
+  "music.phoneTitle": "Lagu di ponsel ini",
+  "music.phoneBody": "Izinkan Parley melihat musik di ponsel ini untuk memilih lagu untuk statusmu. Tidak ada yang dibagikan sampai kamu mempostingnya.",
+  "music.allow": "Izinkan",
+  "music.fromFiles": "Pilih dari file",
+  "music.noneOnPhone": "Belum ada musik di ponsel ini. Pilih lagu dari file-mu.",
 };

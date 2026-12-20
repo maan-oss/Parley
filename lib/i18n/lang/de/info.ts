@@ -409,4 +409,5 @@ export const de: Translation<typeof en> = {
   "native.lockedAbout": "Gesperrte Chats erscheinen nicht in deiner Chatliste, und ihre Mitteilungen verraten nicht, wer was geschrieben hat. Entsperre einen über seine Infos.",
   "native.thisMonth": "Diesen Monat",
   "native.addCount_other": "{count} Personen hinzufügen",
+  "encryption.scanCode": "Code scannen",
 };

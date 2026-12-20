@@ -409,4 +409,5 @@ export const ha: Translation<typeof en> = {
   "native.lockedAbout": "Tattaunawar da aka kulle ba sa fitowa a jerin tattaunawarka, kuma sanarwarsu ba ta faɗin wanda ya rubuta ko me. Buɗe ɗaya daga bayanansa.",
   "native.thisMonth": "Wannan watan",
   "native.addCount_other": "Ƙara mutane {count}",
+  "encryption.scanCode": "Duba lambar",
 };

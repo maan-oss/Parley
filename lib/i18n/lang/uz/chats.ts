@@ -464,4 +464,11 @@ export const uz: Translation<typeof en> = {
   "newContact.find": "Topish uchun uning Parley foydalanuvchi nomini yozing.",
   "newContact.none": "Parley’da hech kimda bu foydalanuvchi nomi yo‘q.",
   "newContact.looking": "Qidirilmoqda…",
+  "plan.getTitle": "Boradiganlarning hammasi bilan suhbatlashing",
+  "plan.getText": "Parley – shaxsiy messenjer: chatlar, qo‘ng‘iroqlar va rejalar, telefon raqamisiz. Bepul.",
+  "plan.getButton": "Parley’ni olish",
+  "plan.background": "Fon",
+  "plan.note": "Mezbondan eslatma (ixtiyoriy)",
+  "plan.limits": "Havolasi bor har kim bu rejani ko‘rib, javob bera oladi. Boshlangach, har bir mehmon 30 tagacha surat qo‘sha oladi. Sahifa oxirgi vaqtdan bir oy o‘tib yopiladi.",
+  "plan.createShort": "Yaratish",
 };

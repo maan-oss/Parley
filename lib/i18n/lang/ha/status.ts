@@ -314,4 +314,10 @@ export const ha: Translation<typeof en> = {
   "native.tooLong": "Sabuntawa za ta iya kai minti ɗaya kawai. Zaɓi gajeren bidiyo.",
   "native.tooBig": "Wannan bidiyon ya yi girma da yawa don sabuntawa. Gwada gajere.",
   "native.ownSticker": "Lambobinka na kanka suna kan wannan wayar, don haka ba za a iya saka su a sabuntawa ba.",
+  "music.search": "Nemi waƙoƙi",
+  "music.phoneTitle": "Waƙoƙi a wannan wayar",
+  "music.phoneBody": "Bari Parley ta ga waƙoƙin wannan wayar don zaɓar waƙa don sabuntawarka. Ba a raba komai har sai ka wallafa.",
+  "music.allow": "Bari",
+  "music.fromFiles": "Zaɓi daga fayiloli",
+  "music.noneOnPhone": "Babu waƙa a wannan wayar tukuna. Zaɓi waƙa daga fayilolinka.",
 };

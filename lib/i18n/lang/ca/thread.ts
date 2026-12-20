@@ -924,4 +924,5 @@ export const ca: Translation<typeof en> = {
   "link.unusual": "Aquest enllaç té caràcters poc habituals i potser no porta on sembla. Comprova el nom del lloc abans d'obrir-lo.",
   "link.stranger": "Ve d'algú la sol·licitud del qual encara no has acceptat. Comprova on porta abans d'obrir-lo.",
   "link.open": "Obre l'enllaç",
+  "contact.save": "Desa el contacte",
 };

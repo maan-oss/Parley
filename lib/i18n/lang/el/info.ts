@@ -409,4 +409,5 @@ export const el: Translation<typeof en> = {
   "native.lockedAbout": "Οι κλειδωμένες συνομιλίες δεν εμφανίζονται στη λίστα συνομιλιών σας και οι ειδοποιήσεις τους δεν λένε ποιος έγραψε τι. Ξεκλειδώστε μία από τις πληροφορίες της.",
   "native.thisMonth": "Αυτόν τον μήνα",
   "native.addCount_other": "Προσθήκη {count} ατόμων",
+  "encryption.scanCode": "Σάρωση κωδικού",
 };

@@ -409,4 +409,5 @@ export const kk: Translation<typeof en> = {
   "native.lockedAbout": "Құлыпталған чаттар чат тізіміңізде көрінбейді, ал олардың хабарландырулары кім не жазғанын айтпайды. Біреуін оның ақпаратынан ашыңыз.",
   "native.thisMonth": "Осы ай",
   "native.addCount_other": "{count} адам қосу",
+  "encryption.scanCode": "Кодты сканерлеу",
 };

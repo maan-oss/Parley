@@ -409,4 +409,5 @@ export const az: Translation<typeof en> = {
   "native.lockedAbout": "Kilidli söhbətlər söhbət siyahınızda görünmür və onların bildirişləri kimin nə yazdığını demir. Birini onun məlumat səhifəsindən açın.",
   "native.thisMonth": "Bu ay",
   "native.addCount_other": "{count} nəfər əlavə et",
+  "encryption.scanCode": "Kodu skan et",
 };
