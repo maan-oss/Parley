@@ -173,4 +173,5 @@ export const gu: Translation<typeof en> = {
   "native.createSub": "તેને ફૉલો કરતા દરેક માટે પોસ્ટ કરો",
   "native.createNote": "Parley પર કોઈપણ તેને શોધીને ફૉલો કરી શકે છે. ફૉલોઅર્સ તમારી પોસ્ટ જુએ છે, તમારો નંબર કે પ્રોફાઇલ નહીં.",
   "native.making": "બનાવી રહ્યા છીએ…",
+  "info.similar": "સમાન ચેનલ",
 };

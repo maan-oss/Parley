@@ -173,4 +173,5 @@ export const uz: Translation<typeof en> = {
   "native.createSub": "Uni kuzatayotgan hammaga joylang",
   "native.createNote": "Parley’dagi istalgan kishi uni topib, kuzatishi mumkin. Kuzatuvchilar raqamingiz yoki profilingizni emas, postlaringizni ko‘radi.",
   "native.making": "Yaratilmoqda…",
+  "info.similar": "O‘xshash kanallar",
 };

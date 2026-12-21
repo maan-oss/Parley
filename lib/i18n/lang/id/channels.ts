@@ -173,4 +173,5 @@ export const id: Translation<typeof en> = {
   "native.createSub": "Posting untuk semua yang mengikutinya",
   "native.createNote": "Siapa pun di Parley dapat menemukan dan mengikutinya. Pengikut melihat postingan Anda, bukan nomor atau profil Anda.",
   "native.making": "Membuat…",
+  "info.similar": "Kanal serupa",
 };

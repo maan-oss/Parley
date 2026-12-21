@@ -180,4 +180,5 @@ export const hr: Translation<typeof en> = {
   "native.createSub": "Objavljujte za sve koji ga prate",
   "native.createNote": "Svatko na Parleyju može ga pronaći i pratiti. Pratitelji vide vaše objave, a ne vaš broj ili profil.",
   "native.making": "Stvaranje…",
+  "info.similar": "Slični kanali",
 };

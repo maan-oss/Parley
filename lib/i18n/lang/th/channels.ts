@@ -173,4 +173,5 @@ export const th: Translation<typeof en> = {
   "native.createSub": "โพสต์ถึงทุกคนที่ติดตาม",
   "native.createNote": "ทุกคนใน Parley ค้นหาและติดตามได้ ผู้ติดตามจะเห็นโพสต์ของคุณ ไม่เห็นเบอร์หรือโปรไฟล์ของคุณ",
   "native.making": "กำลังสร้าง…",
+  "info.similar": "ช่องที่คล้ายกัน",
 };

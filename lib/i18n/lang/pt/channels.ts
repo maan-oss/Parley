@@ -178,4 +178,5 @@ export const pt: Translation<typeof en> = {
   "native.createSub": "Publique para todos que o seguem",
   "native.createNote": "Qualquer pessoa no Parley pode encontrá-lo e segui-lo. Os seguidores veem suas publicações, não seu número nem seu perfil.",
   "native.making": "Criando…",
+  "info.similar": "Canais parecidos",
 };

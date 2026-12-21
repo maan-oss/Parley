@@ -173,4 +173,5 @@ export const zu: Translation<typeof en> = {
   "native.createSub": "Thumela kubo bonke abayilandelayo",
   "native.createNote": "Noma ubani ku-Parley angayithola futhi ayilandele. Abalandeli babona okuthumelayo, hhayi inombolo noma iphrofayela yakho.",
   "native.making": "Iyakha…",
+  "info.similar": "Iziteshi ezifanayo",
 };

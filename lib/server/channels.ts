@@ -453,7 +453,27 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
   return {
     channel: { ...infoOf(row), owner: place.role === "owner", role: place.role, following, muted: following && !!row.muted, comments: place.comments },
     posts: following ? await postsIn(viewer, channelId, place) : null,
+    similar: await similarTo(viewer, channelId),
   };
+}
+
+// Telegram's "similar channels" under a channel: the discoverable ones its followers also follow, the most shared first, then
+// the most followed, never the channel itself or one the viewer already follows. Only counts are read: no one's follows are
+// named.
+const SIMILAR_LIMIT = 12;
+async function similarTo(viewer: string, channelId: string): Promise<ChannelInfo[]> {
+  const rows = await all<InfoRow & { shared: number }>(
+    `WITH fans AS (SELECT user_id FROM channel_follows WHERE channel_id = ? AND user_id <> ?)
+     SELECT ${INFO},
+            (SELECT COUNT(*) FROM channel_follows x WHERE x.channel_id = c.id AND x.user_id IN (SELECT user_id FROM fans)) AS shared
+       FROM channels c
+      WHERE c.visibility = 'discoverable' AND c.id <> ?
+        AND NOT EXISTS (SELECT 1 FROM channel_follows f WHERE f.channel_id = c.id AND f.user_id = ?)
+      ORDER BY shared DESC, c.official DESC, followers DESC, c.created_at DESC
+      LIMIT ${SIMILAR_LIMIT}`,
+    [channelId, viewer, channelId, viewer],
+  );
+  return rows.map(infoOf);
 }
 
 // The channels this person owns or runs: the ones they may share a status update with, to their followers.

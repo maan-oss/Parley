@@ -1,13 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { BarChart3, Link as LinkIcon, MessageCircle, ShieldCheck, UserPlus, X } from "lucide-react";
+import { BarChart3, ChevronLeft, Link as LinkIcon, MessageCircle, ShieldCheck, UserPlus, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import Link from "next/link";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { ProfileHero } from "./settings-hero";
 import { channelAdmins, findChannelFollowers, setChannelAdmin, setChannelComments } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
-import { CHANNEL_ADMINS_MAX, canPost, type ChannelPerson, type ChannelView } from "@/lib/channel";
+import { CHANNEL_ADMINS_MAX, canPost, type ChannelInfo, type ChannelPerson, type ChannelView } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton } from "./ui";
+import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton, useLayer, useMounted, useReduceMotion } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { AssistantBadge } from "./assistant-badge";
 import { ChannelAvatar } from "./channel-parts";
@@ -20,6 +25,7 @@ type Channel = ChannelView["channel"];
 export function ChannelInfoSheet({
   open,
   channel,
+  similar = [],
   onClose,
   onCopyLink,
   onInsights,
@@ -27,20 +33,93 @@ export function ChannelInfoSheet({
 }: {
   open: boolean;
   channel: Channel;
+  similar?: ChannelInfo[];
   onClose: () => void;
   onCopyLink: () => void;
   onInsights: () => void;
   onCommentsChange: (on: boolean) => void;
 }) {
   const { t } = useI18n();
-  return (
-    <Sheet open={open} onClose={onClose} title={t("channels.info.title")}>
-      <InfoBody channel={channel} onCopyLink={onCopyLink} onInsights={onInsights} onCommentsChange={onCommentsChange} />
-    </Sheet>
+  const reduce = useReduceMotion();
+  useLayer(open, onClose);
+  const mounted = useMounted();
+  if (!mounted) return null;
+  const glass = "glass pointer-events-auto grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.92]";
+  // Telegram's channel page: a page of its own sliding in, the channel large at its top under floating keys, drawn up into the
+  // bar as it scrolls (settings-hero.tsx), then what you can do, what it is about, its admins and channels like it.
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="channel-page"
+          role="dialog"
+          aria-label={t("channels.info.title")}
+          className="fixed inset-0 z-[45] bg-background"
+          initial={reduce ? { opacity: 0 } : { x: "100%" }}
+          animate={reduce ? { opacity: 1 } : { x: 0 }}
+          exit={reduce ? { opacity: 0 } : { x: "100%" }}
+          transition={{ type: "spring", visualDuration: 0.42, bounce: 0.04 }}
+          style={{ boxShadow: "-18px 0 40px -24px rgb(0 0 0 / 0.35)" }}
+        >
+          <div data-scroll-page className="relative h-full overflow-x-hidden overflow-y-auto overscroll-contain">
+            <ProfileHero
+              name={channel.name}
+              line={t("channels.followers", { count: channel.followers })}
+              avatar={(size) => <ChannelAvatar name={channel.name} hue={channel.hue} size={size} official={channel.official} />}
+              start={
+                <button type="button" aria-label={t("common.back")} onClick={onClose} className={glass}>
+                  <ChevronLeft size={22} strokeWidth={2} className="rtl:-scale-x-100" />
+                </button>
+              }
+              end={
+                <button type="button" aria-label={t("channels.feed.copyLink")} onClick={onCopyLink} className={glass}>
+                  <LinkIcon size={19} strokeWidth={1.9} />
+                </button>
+              }
+            />
+            <div className="mx-auto w-full max-w-[640px] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+              <InfoBody channel={channel} bare onCopyLink={onCopyLink} onInsights={onInsights} onCommentsChange={onCommentsChange} />
+              <SimilarChannels channels={similar} onOpen={onClose} />
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
   );
 }
 
-function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { channel: Channel; onCopyLink: () => void; onInsights: () => void; onCommentsChange: (on: boolean) => void }) {
+// Telegram's "similar channels" under a channel: the ones its followers also follow, in a row to swipe, each opening its page.
+function SimilarChannels({ channels, onOpen }: { channels: ChannelInfo[]; onOpen: () => void }) {
+  const { t } = useI18n();
+  if (!channels.length) return null;
+  return (
+    <section aria-label={t("channels.info.similar")} className="mt-2">
+      <h3 className="px-8 pb-2 text-[13px] font-medium text-muted-foreground">{t("channels.info.similar")}</h3>
+      <div className="no-scrollbar edge-fade flex gap-3 overflow-x-auto px-4 pb-2">
+        {channels.map((c, i) => (
+          <motion.div key={c.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", visualDuration: 0.35, bounce: 0.2, delay: 0.04 * i }}>
+            <Link
+              href={`/channels/${c.id}`}
+              scroll={false}
+              onClick={onOpen}
+              data-similar-channel={c.id}
+              className="group flex w-[84px] shrink-0 flex-col items-center gap-1.5 rounded-2xl py-2 text-center transition-colors hover:bg-foreground/[0.05]"
+            >
+              <span className="transition-transform duration-200 group-active:scale-95">
+                <ChannelAvatar name={c.name} hue={c.hue} size={60} official={c.official} />
+              </span>
+              <span dir="auto" className="w-full truncate px-1 text-[12.5px] leading-tight font-medium">{c.name}</span>
+              <span className="w-full truncate px-1 text-[11px] leading-tight text-muted-foreground">{t("channels.followers", { count: c.followers })}</span>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange, bare = false }: { channel: Channel; onCopyLink: () => void; onInsights: () => void; onCommentsChange: (on: boolean) => void; bare?: boolean }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const [team, setTeam] = useState<{ owner: ChannelPerson | null; admins: ChannelPerson[] } | null>(null);
@@ -82,6 +161,15 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { chann
 
   return (
     <div className="px-4 pb-6 md:px-5">
+      {bare ? (
+        channel.description && (
+          <div className="glass mb-6 rounded-[22px] px-4 py-3.5">
+            <p dir="auto" className="text-[15px] leading-relaxed break-words whitespace-pre-wrap">
+              {channel.description}
+            </p>
+          </div>
+        )
+      ) : (
       <div className="flex flex-col items-center gap-2 px-2 pt-1 pb-6 text-center">
         <ChannelAvatar name={channel.name} hue={channel.hue} size={76} official={channel.official} />
         <h3 dir="auto" className="mt-1 inline-flex items-center gap-1.5 text-[21px] leading-tight font-bold tracking-[-0.01em] [overflow-wrap:anywhere]">
@@ -95,6 +183,7 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { chann
           </p>
         )}
       </div>
+      )}
 
       <Group>
         <Row icon={LinkIcon} title={t("channels.feed.copyLink")} onClick={onCopyLink} chevron={false} />

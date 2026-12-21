@@ -173,4 +173,5 @@ export const ha: Translation<typeof en> = {
   "native.createSub": "Wallafa ga duk masu bin sa",
   "native.createNote": "Kowa a Parley zai iya samun sa ya bi shi. Mabiya suna ganin rubuce-rubucenka, ba lambarka ko bayanin martabarka ba.",
   "native.making": "Ana ƙirƙira…",
+  "info.similar": "Tashoshi masu kama",
 };

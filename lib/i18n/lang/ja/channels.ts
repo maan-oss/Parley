@@ -173,4 +173,5 @@ export const ja: Translation<typeof en> = {
   "native.createSub": "フォローしている全員に投稿",
   "native.createNote": "Parley の誰でも見つけてフォローできます。フォロワーに見えるのはあなたの投稿で、電話番号やプロフィールは見えません。",
   "native.making": "作成中…",
+  "info.similar": "似ているチャンネル",
 };

@@ -173,4 +173,5 @@ export const mr: Translation<typeof en> = {
   "native.createSub": "त्याला फॉलो करणाऱ्या सर्वांसाठी पोस्ट करा",
   "native.createNote": "Parley वर कोणीही ते शोधून फॉलो करू शकते. फॉलोअर्सना तुमच्या पोस्ट दिसतात, तुमचा नंबर किंवा प्रोफाइल नाही.",
   "native.making": "तयार करत आहे…",
+  "info.similar": "तत्सम चॅनेल",
 };

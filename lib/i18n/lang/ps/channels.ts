@@ -173,4 +173,5 @@ export const ps: Translation<typeof en> = {
   "native.createSub": "د هغو ټولو لپاره پوسټ کړئ چې یې تعقیبوي",
   "native.createNote": "په Parley کې هر څوک یې موندلی او تعقیبولی شي. تعقیبوونکي ستاسو پوسټونه ویني، نه ستاسو شمېره یا پروفایل.",
   "native.making": "جوړېږي…",
+  "info.similar": "ورته چینلونه",
 };

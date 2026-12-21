@@ -173,4 +173,5 @@ export const ky: Translation<typeof en> = {
   "native.createSub": "Аны ээрчигендердин баарына жарыялаңыз",
   "native.createNote": "Parley'деги каалаган адам аны таап, ээрчий алат. Ээрчигендер номериңизди же профилиңизди эмес, жазууларыңызды көрөт.",
   "native.making": "Түзүлүүдө…",
+  "info.similar": "Окшош каналдар",
 };

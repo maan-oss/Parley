@@ -173,4 +173,5 @@ export const vi: Translation<typeof en> = {
   "native.createSub": "Đăng cho mọi người đang theo dõi",
   "native.createNote": "Bất kỳ ai trên Parley cũng có thể tìm và theo dõi. Người theo dõi thấy bài đăng của bạn, không thấy số điện thoại hay hồ sơ của bạn.",
   "native.making": "Đang tạo…",
+  "info.similar": "Kênh tương tự",
 };

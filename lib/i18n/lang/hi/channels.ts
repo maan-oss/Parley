@@ -173,4 +173,5 @@ export const hi: Translation<typeof en> = {
   "native.createSub": "इसे फ़ॉलो करने वाले सभी लोगों के लिए पोस्ट करें",
   "native.createNote": "Parley पर कोई भी इसे ढूँढकर फ़ॉलो कर सकता है। फ़ॉलोअर आपकी पोस्ट देखते हैं, आपका नंबर या प्रोफ़ाइल नहीं।",
   "native.making": "बनाया जा रहा है…",
+  "info.similar": "मिलते-जुलते चैनल",
 };

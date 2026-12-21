@@ -262,4 +262,6 @@ export interface ChannelView {
   posts: ChannelPost[] | null;
   // For the owner and admins: the posts waiting to go out, soonest first.
   scheduled?: ScheduledChannelPost[];
+  // Channels like this one (its followers also follow them), for "Similar channels" on its page.
+  similar?: ChannelInfo[];
 }

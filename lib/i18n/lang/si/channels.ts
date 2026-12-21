@@ -173,4 +173,5 @@ export const si: Translation<typeof en> = {
   "native.createSub": "එය අනුගමනය කරන සැමට පළ කරන්න",
   "native.createNote": "Parley හි ඕනෑම කෙනෙකුට එය සොයාගෙන අනුගමනය කළ හැක. අනුගාමිකයින් ඔබේ පළ කිරීම් දකී, ඔබේ අංකය හෝ පැතිකඩ නොවේ.",
   "native.making": "සාදමින්…",
+  "info.similar": "සමාන නාලිකා",
 };

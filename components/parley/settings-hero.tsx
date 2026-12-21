@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AtSign, Ellipsis, LogOut, QrCode, Search, UserPlus, Users } from "lucide-react";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
@@ -68,6 +68,65 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
   const { state, toast } = useApp();
   const { t, dir } = useI18n();
   const me = state.me;
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  // ⋯: your username to copy, your other accounts (or a first one to add), and signing out, as Telegram's keeps them.
+  const { count: accounts } = useOtherAccounts(me.id);
+  const items: MenuItem[] = [
+    {
+      key: "copy",
+      label: t("settings.home.copyUsername"),
+      icon: AtSign,
+      onSelect: () => void copyToClipboard(`@${me.handle}`).then((ok) => toast(ok ? t("settings.home.usernameCopied") : t("common.copyFailed"))),
+    },
+    ...(!me.guest ? [{ key: "add", label: accounts > 1 ? t("settings.accounts.switch") : t("settings.accounts.add"), icon: accounts > 1 ? Users : UserPlus, onSelect: openAccounts }] : []),
+    { key: "out", label: t("settings.home.signOut"), icon: LogOut, danger: true, divider: true, onSelect: onSignOut },
+  ];
+  const glass = "glass relative grid place-items-center text-foreground transition-transform duration-base active:scale-[0.92]";
+  return (
+    <>
+      <ProfileHero
+        settings
+        name={me.name}
+        line={[me.phone, `@${me.handle}`].filter(Boolean).join("  \u2022  ")}
+        avatar={(size) => <Avatar name={me.name} hue={me.hue} photo={me.photo} size={size} />}
+        start={
+          <button ref={qrRef} type="button" aria-label={t("settings.qr.open")} onClick={onQr} className={`${glass} pointer-events-auto size-11 rounded-full hover:bg-foreground/[0.06]`}>
+            <QrCode size={20} strokeWidth={1.8} />
+          </button>
+        }
+        end={
+          <div className="glass pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
+            <button
+              type="button"
+              aria-label={t("common.search")}
+              data-settings-search-open
+              onClick={(e) => onSearch(e.currentTarget.parentElement!.getBoundingClientRect())}
+              className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
+            >
+              <Search size={19} strokeWidth={1.9} />
+            </button>
+            <button
+              type="button"
+              aria-label={t("common.more")}
+              aria-haspopup="menu"
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 8 });
+              }}
+              className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
+            >
+              <Ellipsis size={20} strokeWidth={1.9} />
+            </button>
+          </div>
+        }
+      />
+    </>
+  );
+}
+
+// The top of a profile page, Telegram's way (Settings, a channel's page): the photo, name and a line under it, large and
+// centred under floating glass keys (`start` and `end`), drawn up into the top as the page scrolls (see above).
+export function ProfileHero({ name: who, line: lineText, avatar, start, end, settings = false }: { name: string; line: string; avatar: (size: number) => ReactNode; start: ReactNode; end: ReactNode; settings?: boolean }) {
   const desktop = useIsDesktop();
   const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -81,9 +140,7 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
   const shade = useRef<HTMLDivElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
   const status = useRef<HTMLParagraphElement>(null);
-  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const size = desktop ? 88 : 100;
-  const line = [me.phone, `@${me.handle}`].filter(Boolean);
 
   useLayoutEffect(() => {
     const head = root.current;
@@ -197,21 +254,7 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
       ro.disconnect();
       page.removeEventListener("scroll", onScroll);
     };
-  }, [reduce, size, me.name, me.phone, me.handle]);
-
-  // ⋯: your username to copy, your other accounts (or a first one to add), and signing out, as Telegram's keeps them.
-  const { count: accounts } = useOtherAccounts(me.id);
-  const items: MenuItem[] = [
-    {
-      key: "copy",
-      label: t("settings.home.copyUsername"),
-      icon: AtSign,
-      onSelect: () => void copyToClipboard(`@${me.handle}`).then((ok) => toast(ok ? t("settings.home.usernameCopied") : t("common.copyFailed"))),
-    },
-    ...(!me.guest ? [{ key: "add", label: accounts > 1 ? t("settings.accounts.switch") : t("settings.accounts.add"), icon: accounts > 1 ? Users : UserPlus, onSelect: openAccounts }] : []),
-    { key: "out", label: t("settings.home.signOut"), icon: LogOut, danger: true, divider: true, onSelect: onSignOut },
-  ];
-  const glass = "glass relative grid place-items-center text-foreground transition-transform duration-base active:scale-[0.92]";
+  }, [reduce, size, who, lineText]);
 
   return (
     <>
@@ -229,46 +272,21 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
           <path ref={bridge} fill="#000" />
           <circle ref={hole} fill="#000" r="0" />
         </svg>
-        <button ref={qrRef} type="button" aria-label={t("settings.qr.open")} onClick={onQr} className={`${glass} pointer-events-auto size-11 rounded-full hover:bg-foreground/[0.06]`}>
-          <QrCode size={20} strokeWidth={1.8} />
-        </button>
-        <div className="glass pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
-          <button
-            type="button"
-            aria-label={t("common.search")}
-            data-settings-search-open
-            onClick={(e) => onSearch(e.currentTarget.parentElement!.getBoundingClientRect())}
-            className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
-          >
-            <Search size={19} strokeWidth={1.9} />
-          </button>
-          <button
-            type="button"
-            aria-label={t("common.more")}
-            aria-haspopup="menu"
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 8 });
-            }}
-            className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
-          >
-            <Ellipsis size={20} strokeWidth={1.9} />
-          </button>
-        </div>
+        {start}
+        {end}
       </div>
-      <div ref={root} data-settings-hero className="relative flex flex-col items-center pb-6 text-center">
+      <div ref={root} data-settings-hero={settings || undefined} data-profile-hero className="relative flex flex-col items-center pb-6 text-center">
         <div ref={photo} className="relative z-30 mt-1 will-change-transform" style={{ width: size, height: size }}>
-          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={size} />
+          {avatar(size)}
           <div ref={shade} aria-hidden className="absolute inset-0 rounded-full bg-black opacity-0" />
         </div>
         <h1 ref={name} className="pointer-events-none relative z-30 mt-3.5 max-w-[86%] truncate px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] will-change-transform" dir="auto">
-          <bdi>{me.name}</bdi>
+          <bdi>{who}</bdi>
         </h1>
         <p ref={status} className="pointer-events-none relative z-30 mt-1 max-w-[86%] truncate text-[15px] leading-tight text-muted-foreground will-change-transform">
-          <bdi dir="ltr">{line.join("  \u2022  ")}</bdi>
+          <bdi dir="auto">{lineText}</bdi>
         </p>
       </div>
-      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
     </>
   );
 }

@@ -180,4 +180,5 @@ export const lv: Translation<typeof en> = {
   "native.createSub": "Publicējiet visiem, kas to seko",
   "native.createNote": "Ikviens Parley var to atrast un sekot tam. Sekotāji redz jūsu ierakstus, nevis jūsu numuru vai profilu.",
   "native.making": "Izveido…",
+  "info.similar": "Līdzīgi kanāli",
 };

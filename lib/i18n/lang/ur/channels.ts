@@ -173,4 +173,5 @@ export const ur: Translation<typeof en> = {
   "native.createSub": "اسے فالو کرنے والے سب کے لیے پوسٹ کریں",
   "native.createNote": "Parley پر کوئی بھی اسے ڈھونڈ کر فالو کر سکتا ہے۔ فالورز آپ کی پوسٹس دیکھتے ہیں، آپ کا نمبر یا پروفائل نہیں۔",
   "native.making": "بنایا جا رہا ہے…",
+  "info.similar": "ملتے جلتے چینلز",
 };

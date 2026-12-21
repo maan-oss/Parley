@@ -196,4 +196,5 @@ export const ar: Translation<typeof en> = {
   "native.createSub": "انشر لكل من يتابعها",
   "native.createNote": "يمكن لأي شخص على Parley العثور عليها ومتابعتها. يرى المتابعون منشوراتك، لا رقمك ولا ملفك الشخصي.",
   "native.making": "جارٍ إنشاؤها…",
+  "info.similar": "قنوات مشابهة",
 };

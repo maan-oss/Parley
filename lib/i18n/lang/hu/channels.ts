@@ -173,4 +173,5 @@ export const hu: Translation<typeof en> = {
   "native.createSub": "Közzététel mindenkinek, aki követi",
   "native.createNote": "A Parley-n bárki megtalálhatja és követheti. A követők a bejegyzéseidet látják, nem a számodat vagy a profilodat.",
   "native.making": "Létrehozás…",
+  "info.similar": "Hasonló csatornák",
 };

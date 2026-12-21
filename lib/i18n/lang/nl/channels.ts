@@ -173,4 +173,5 @@ export const nl: Translation<typeof en> = {
   "native.createSub": "Post voor iedereen die het volgt",
   "native.createNote": "Iedereen op Parley kan het vinden en volgen. Volgers zien je posts, niet je nummer of profiel.",
   "native.making": "Bezig met maken…",
+  "info.similar": "Vergelijkbare kanalen",
 };

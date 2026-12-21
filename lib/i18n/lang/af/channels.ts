@@ -173,4 +173,5 @@ export const af: Translation<typeof en> = {
   "native.createSub": "Plaas vir almal wat dit volg",
   "native.createNote": "Enigiemand op Parley kan dit vind en volg. Volgers sien jou plasings, nie jou nommer of profiel nie.",
   "native.making": "Maak dit…",
+  "info.similar": "Soortgelyke kanale",
 };
