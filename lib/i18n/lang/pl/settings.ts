@@ -1279,4 +1279,6 @@ export const pl: Translation<typeof en> = {
   "native.defaultTimer": "Domyślny licznik wiadomości",
   "native.defaultTimerNote": "Czaty, które zaczniesz od teraz, zaczną się z tym licznikiem. Każdy czat nadal może mieć własny.",
   "native.timerNote": "Wiadomości w tym czacie znikają, gdy staną się starsze niż wybrany czas. Wiadomości oznaczone gwiazdką zostają. Zmienia to, co przechowują ten telefon i twoje inne urządzenia, a nie to, co przechowuje druga osoba.",
+  "appearance.pictureList": "Tryb zdjęć",
+  "appearance.pictureListSub": "Czaty jako duże twarze, po trzy w rzędzie, z imionami pod spodem",
 };

@@ -283,19 +283,21 @@ export async function searchVenues(query: string, lang: string): Promise<Venue[]
 // Kept here for a week, as the tile server asks of anything that uses it.
 export interface MapTiles {
   zoom: number;
-  // Tile numbers of the top-left one, and the point's place in the six laid together (in pixels, each tile 256 square).
+  // Tile numbers of the top-left one, how many across and down (in reading order in `tiles`), and the point's place in them
+  // laid together (in pixels, each tile 256 square).
   x: number;
   y: number;
+  cols: number;
+  rows: number;
   px: number;
   py: number;
   // PNGs in reading order, base64. A tile that couldn't be had is an empty string.
   tiles: string[];
 }
 
-// (A stand-in for the place lookups, PARLEY_GEOCODER_URL, is asked for the tiles too, at /tile, unless they have a place of their own.)
 const TILES = () => process.env.PARLEY_TILE_URL ?? (process.env.PARLEY_GEOCODER_URL ? `${BASE()}/tile/{z}/{x}/{y}.png` : "https://tile.openstreetmap.org/{z}/{x}/{y}.png");
 const TILE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const TILE_CACHE_MAX = 600;
+const TILE_CACHE_MAX = 2000;
 const tileCache = new Map<string, { at: number; png: string }>();
 
 async function tile(z: number, x: number, y: number): Promise<string> {
@@ -324,18 +326,21 @@ async function tile(z: number, x: number, y: number): Promise<string> {
   }
 }
 
-export async function mapTiles(lat: number, lng: number, zoom: number): Promise<MapTiles | null> {
-  const z = Math.max(3, Math.min(17, Math.round(zoom)));
+// The tiles round a point for a map `w` by `h` pixels with the point at its middle (drawn sharp on a phone's screen at half
+// that size: the zoom is one more than the map shows).
+export async function mapTiles(lat: number, lng: number, zoom: number, w = 960, h = 480): Promise<MapTiles | null> {
+  const z = Math.max(3, Math.min(18, Math.round(zoom)));
   const n = 2 ** z;
   const xf = ((lng + 180) / 360) * n;
   const rad = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
   const yf = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
-  // The point's own tile in the middle column, and in whichever row puts it nearer the middle.
-  const x = Math.floor(xf) - 1;
-  const y = Math.floor(yf - 0.5);
+  const x = Math.floor(xf - w / 2 / 256);
+  const y = Math.floor(yf - h / 2 / 256);
+  const cols = Math.floor(xf + w / 2 / 256) - x + 1;
+  const rows = Math.floor(yf + h / 2 / 256) - y + 1;
   const wanted: Promise<string>[] = [];
-  for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) wanted.push(tile(z, x + col, y + row));
+  for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) wanted.push(tile(z, x + col, y + row));
   const tiles = await Promise.all(wanted);
-  if (tiles.filter(Boolean).length < 4) return null;
-  return { zoom: z, x, y, px: Math.round((xf - x) * 256), py: Math.round((yf - y) * 256), tiles };
+  if (tiles.filter(Boolean).length < Math.ceil(tiles.length * 0.6)) return null;
+  return { zoom: z, x, y, cols, rows, px: Math.round((xf - x) * 256), py: Math.round((yf - y) * 256), tiles };
 }

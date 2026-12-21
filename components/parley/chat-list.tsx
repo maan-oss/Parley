@@ -176,6 +176,8 @@ const MAX_SHORTCUTS = 6;
 // The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
 const AlertsNotice = lazyPart(() => import("./alerts-notice").then((m) => m.AlertsNotice));
 const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
+// Picture mode's faces (chat-faces.tsx), only for those who turn it on.
+const ChatFaces = lazyPart(() => import("./chat-faces").then((m) => m.ChatFaces));
 const EarlierNotice = lazyPart(() => import("./history-share").then((m) => m.EarlierNotice));
 const LazyEditFavorites = lazyPart(() => import("./favorites").then((m) => m.EditFavoritesSheet));
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
@@ -1028,6 +1030,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         {RELEASE.aiChat && view === "chats" && activeFilter === "all" && <AssistantRow query={shownQuery} selectedId={selectedId} desktop={desktop} />}
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
+        ) : state.settings.pictureList && view === "chats" && !searching ? (
+          <ChatFaces chats={chats} me={state.me} markRead={(id: Id) => rowProps(chats.find((c) => c.id === id)!).markRead(id)} onMenu={(id: Id, x: number, y: number) => rowProps(chats.find((c) => c.id === id)!).onMenu(x, y)} label={t("chats.title")} />
         ) : (
           <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} swap={liveFilter} swapAt={tabs.findIndex((f) => f.value === liveFilter)} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
         )}

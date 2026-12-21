@@ -1229,4 +1229,6 @@ export const nb: Translation<typeof en> = {
   "native.defaultTimer": "Standard meldingstidtaker",
   "native.defaultTimerNote": "Chatter du starter fra nå av, begynner med denne tidtakeren. Hver chat kan fortsatt ha sin egen.",
   "native.timerNote": "Meldinger i denne chatten forsvinner når de er eldre enn tiden du velger. Stjernemerkede meldinger blir værende. Det endrer hva denne telefonen og de andre enhetene dine beholder, ikke hva den andre personen beholder.",
+  "appearance.pictureList": "Bildemodus",
+  "appearance.pictureListSub": "Samtaler som store ansikter, tre i bredden, med navn under",
 };

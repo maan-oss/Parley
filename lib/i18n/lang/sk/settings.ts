@@ -1271,4 +1271,6 @@ export const sk: Translation<typeof en> = {
   "native.defaultTimer": "Predvolený časovač správ",
   "native.defaultTimerNote": "Čety, ktoré odteraz začnete, začnú s týmto časovačom. Každý čet môže mať aj tak vlastný.",
   "native.timerNote": "Správy v tomto čete zmiznú, keď budú staršie ako zvolený čas. Správy s hviezdičkou zostanú. Mení to, čo si ponechá tento telefón a vaše ďalšie zariadenia, nie čo si ponechá druhá osoba.",
+  "appearance.pictureList": "Obrázkový režim",
+  "appearance.pictureListSub": "Čety ako veľké tváre, tri vedľa seba, s menami pod nimi",
 };

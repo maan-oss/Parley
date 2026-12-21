@@ -534,6 +534,9 @@ export const SCHEMA = `
   );
   CREATE INDEX IF NOT EXISTS plans_creator ON plans(creator_id, created_at);
   CREATE INDEX IF NOT EXISTS plans_expires ON plans(expires_at);
+  -- What a plan's link shows when it is pasted into another app (lib/plans.ts PlanLook): its background, and its name and
+  -- time only when its maker chose to show them. Everything else stays sealed in body.
+  ALTER TABLE plans ADD COLUMN IF NOT EXISTS look TEXT;
   CREATE TABLE IF NOT EXISTS plan_answers (
     plan_id TEXT NOT NULL REFERENCES plans(id) ON DELETE CASCADE,
     responder TEXT NOT NULL,

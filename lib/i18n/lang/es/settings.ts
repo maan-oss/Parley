@@ -1241,4 +1241,6 @@ export const es: Translation<typeof en> = {
   "native.defaultTimer": "Temporizador de mensajes predeterminado",
   "native.defaultTimerNote": "Los chats que empieces a partir de ahora comenzarán con este temporizador. Cada chat puede seguir teniendo el suyo.",
   "native.timerNote": "Los mensajes de este chat desaparecen cuando son más antiguos que el tiempo que elijas. Los mensajes destacados se quedan. Cambia lo que guardan este teléfono y tus otros dispositivos, no lo que guarda la otra persona.",
+  "appearance.pictureList": "Modo imágenes",
+  "appearance.pictureListSub": "Los chats como caras grandes, tres por fila, con el nombre debajo",
 };

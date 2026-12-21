@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Check, Copy, ExternalLink, MessageCircle, Share2 } from "lucide-react";
@@ -14,7 +14,7 @@ import { Button, Sheet, spring } from "./ui";
 import { ForwardSheet } from "./pickers";
 import { copyText, useCanShare } from "./call-link-store";
 import { PlanForm } from "./plan-form";
-import { PlanCover, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
+import { PlanCover, coverTint, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
 import { changePlan, makePlan, placeShots, sendAnswer } from "./plan-api";
 import { PlanOverlay } from "./plan-view";
 
@@ -94,7 +94,19 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
   const [copied, setCopied] = useState(false);
   const { plan } = made;
   // Its maker's own photo for the background, when they chose one.
-  const own = usePlanPhoto(made.id, made.key, plan.photo).url;
+  const ownPhoto = usePlanPhoto(made.id, made.key, plan.photo);
+  const own = ownPhoto.url;
+  // The sheet keeps the plan's colour (as the form had it while it was being made), so the picture melts into its own colour.
+  const tint = (plan.photo && ownPhoto.tint) || coverTint(plan.cover);
+  useEffect(() => {
+    const root = document.documentElement.style;
+    const was = root.getPropertyValue("--plan-sheet");
+    root.setProperty("--plan-sheet", tint);
+    return () => {
+      if (was) root.setProperty("--plan-sheet", was);
+      else root.removeProperty("--plan-sheet");
+    };
+  }, [tint]);
   // The form was likely scrolled down to its button (or by the keys): the plan made starts at the top, its title whole and
   // unfaded. The sheet's scroller is the box round its body, not the body.
   const ref = useRef<HTMLDivElement>(null);
@@ -112,12 +124,17 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
   const share = () => void navigator.share({ title: plan.title, url: made.link }).catch(() => {});
   return (
     <div ref={ref} className="flex flex-col gap-4 px-5 pb-6 md:px-6" data-plan-made>
-      <PlanCover cover={plan.cover} photo={own} className="flex h-[148px] flex-col justify-end rounded-[24px] p-4">
-        <span className="text-[12.5px] font-semibold opacity-85" suppressHydrationWarning>
-          {plan.times.length > 1 ? t("chats.plan.finding") : `${dayWords(first, locale)} · ${hoursWords(plan.times[0], format)}`}
-        </span>
-        <span className={cn("line-clamp-2 text-[24px] leading-[1.1] break-words", planFontClass(plan.font))} dir="auto">{plan.title}</span>
-      </PlanCover>
+      {/* As the invitation itself opens: the picture edge to edge, melting into the sheet's own colour (taken from it), and the
+          name and time set under it on that colour, not on a dark band laid over the picture. */}
+      <div className="-mx-5 flex flex-col items-center md:-mx-6" data-plan-made-cover>
+        <PlanCover cover={plan.cover} photo={own} className="h-[248px] w-full [text-shadow:none] [mask-image:linear-gradient(180deg,transparent,black_16%,black_40%,transparent_96%)]" />
+        <div className="relative -mt-[62px] flex max-w-full flex-col items-center gap-1.5 px-6 text-center">
+          <span className={cn("line-clamp-2 text-[30px] leading-[1.08] break-words text-white", planFontClass(plan.font))} dir="auto">{plan.title}</span>
+          <span className="text-[15px] font-medium text-white/75" suppressHydrationWarning>
+            {plan.times.length > 1 ? t("chats.plan.finding") : `${dayWords(first, locale)} · ${hoursWords(plan.times[0], format)}`}
+          </span>
+        </div>
+      </div>
       {/* The link itself, whole on one line, to copy. */}
       <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-1.5">
         <span dir="ltr" className="min-w-0 flex-1 truncate text-[14px] text-muted-foreground" data-plan-link>{made.link}</span>

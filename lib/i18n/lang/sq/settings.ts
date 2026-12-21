@@ -1229,4 +1229,6 @@ export const sq: Translation<typeof en> = {
   "native.defaultTimer": "Kohëmatësi i parazgjedhur i mesazheve",
   "native.defaultTimerNote": "Bisedat që nis nga tani e tutje fillojnë me këtë kohëmatës. Çdo bisedë mund të ketë ende të vetin.",
   "native.timerNote": "Mesazhet në këtë bisedë zhduken kur bëhen më të vjetra se koha që zgjedh. Mesazhet me yll mbeten. Kjo ndryshon atë që mbajnë ky telefon dhe pajisjet e tua të tjera, jo atë që mban personi tjetër.",
+  "appearance.pictureList": "Modaliteti i figurave",
+  "appearance.pictureListSub": "Bisedat si fytyra të mëdha, tre në rresht, me emrat poshtë",
 };

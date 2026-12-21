@@ -455,7 +455,16 @@ fun ChatsScreen(nav: Navigator) {
             if (searching && chats.isNotEmpty() && view != "requests") item(key = "h-chats", contentType = "heading") { ResultsHeading(t("chats.title")) }
             // Parley AI above the chats, as Meta AI sits in WhatsApp's list (assistant-row.tsx); found by its name in a search.
             if (app.parley.android.data.Release.AI_CHAT && view == "chats" && activeFilter == "all" && aiInList && (!searching || "parley ai".contains(q.trim().lowercase()) && q.isNotBlank())) item(key = "parley-ai", contentType = "ai") { app.parley.android.ai.AiRow(nav) }
-            itemsIndexed(chats, key = { _, it -> it.id }, contentType = { _, _ -> "chat" }) { index, chat ->
+            // Picture mode (chat-list.tsx ChatFaces): the chats as big faces, three across, names under them.
+            val pictures = view == "chats" && !searching && selection == null && settings.optBoolean("pictureList", false)
+            if (pictures) items(chats.chunked(3), key = { row -> "faces:" + row.first().id }, contentType = { "faces" }) { row ->
+                ChatFacesRow(
+                    row, meId, me?.name.orEmpty(),
+                    onOpen = { chat -> repo.read(chat.id); nav.push(Route.Thread(chat.id)) },
+                    onHold = { chat, box -> Menus.show(MenuSpec(chatItems(chat), title = chat.name, anchor = box, preview = { ChatPeek(chat, meId) }, onPreview = { nav.push(Route.Thread(chat.id)) })) },
+                )
+            }
+            if (!pictures) itemsIndexed(chats, key = { _, it -> it.id }, contentType = { _, _ -> "chat" }) { index, chat ->
                 // chat-list.tsx: the first time the list shows, its rows drop in one after another (rows-drop: from 14 above,
                 // 520 ms on the app's curve, 22 ms apart, the first screenful); after that a chat that moves slides to its
                 // place on the spring (FlipList). A filter chosen is simply the other list, there at once.
@@ -1615,5 +1624,55 @@ private fun NewSignInCard(s: JSONObject, modifier: Modifier, onReview: () -> Uni
         Box(Modifier.size(36.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.9f, onClick = onClose), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, c.mutedForeground, size = 18.dp, stroke = 2f)
         }
+    }
+}
+
+/** chat-list.tsx ChatFaces: one row of picture mode, up to three chats as 92 faces with the first name under each, and the
+ *  count of what is waiting on the face's corner. A tap opens the chat; a long press opens its menu. */
+@Composable
+private fun ChatFacesRow(row: List<ChatRow>, meId: String, meName: String, onOpen: (ChatRow) -> Unit, onHold: (ChatRow, Rect) -> Unit) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (chat in row) {
+            val self = chat.kind == "direct" && chat.memberIds.all { it == meId }
+            val name = if (self) t("common.you") else chat.name
+            val first = if (chat.kind == "direct") name.substringBefore(' ') else name
+            var box by remember { mutableStateOf<Rect?>(null) }
+            val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+            Column(
+                Modifier
+                    .weight(1f)
+                    .onGloballyPositioned { box = it.boundsInWindow() }
+                    .clip(RoundedCornerShape(22.dp))
+                    .pointerInput(chat.id) {
+                        detectTapGestures(
+                            onTap = { onOpen(chat) },
+                            onLongPress = {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                box?.let { b -> onHold(chat, b) }
+                            },
+                        )
+                    }
+                    .semantics { contentDescription = chat.name }
+                    .padding(top = 6.dp, bottom = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Box {
+                    Avatar(if (self) meName else chat.name, chat.hue, chat.photo, 92.dp)
+                    if (chat.unread > 0) Box(
+                        Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = (-4).dp)
+                            .border(3.dp, c.background, CircleShape).padding(3.dp)
+                            .heightIn(min = 30.dp).widthIn(min = 30.dp)
+                            .clip(CircleShape).background(c.badge).padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Txt(if (chat.unread > 99) "99+" else Fmt.number(chat.unread), P.type.body.copy(fontSize = 15.sp, lineHeight = 18.sp), color = c.badgeText, weight = FontWeight.Bold)
+                    }
+                }
+                Txt(first, P.type.body.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.16).sp), weight = if (chat.unread > 0) FontWeight.Bold else FontWeight.SemiBold, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            }
+        }
+        repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
     }
 }

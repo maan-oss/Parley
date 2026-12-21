@@ -1254,4 +1254,6 @@ export const ro: Translation<typeof en> = {
   "native.defaultTimer": "Temporizator implicit pentru mesaje",
   "native.defaultTimerNote": "Chaturile pe care le începi de acum încolo pornesc cu acest temporizator. Fiecare chat poate avea în continuare propriul temporizator.",
   "native.timerNote": "Mesajele din acest chat dispar când devin mai vechi decât timpul ales. Mesajele cu stea rămân. Schimbă ce păstrează acest telefon și celelalte dispozitive ale tale, nu ce păstrează cealaltă persoană.",
+  "appearance.pictureList": "Modul imagini",
+  "appearance.pictureListSub": "Conversațiile ca fețe mari, câte trei pe rând, cu numele dedesubt",
 };

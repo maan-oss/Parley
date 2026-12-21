@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelGlyph } from "./panel-glyph";
 
 import dynamic from "next/dynamic";
@@ -20,7 +20,7 @@ import { Column, PanelIn, paneEnter, useWide } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { lazyPart, whenIdle } from "./lazy";
-import { goBack, leaveArea, moveInChats } from "./app-nav";
+import { goBack, leaveArea, moveInChats, newSheetCloser } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
 import { PaneRest } from "./pane-rest";
@@ -157,9 +157,24 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   }
   const listUnder = !(split && drawer && panelSettled);
   // The sheet keeps the page it last showed while it slides away.
-  const newSheet = !split && NEW_PATH.test(pathname);
+  const onNew = !split && NEW_PATH.test(pathname);
+  // Put away first, then the address changes once it is down (app-nav.ts newSheetCloser).
+  const [leavingNew, setLeavingNew] = useState(false);
+  if (!onNew && leavingNew) setLeavingNew(false);
+  const newSheet = onNew && !leavingNew;
+  const closeNew = useCallback(() => {
+    setLeavingNew(true);
+    window.setTimeout(() => leaveArea(NEW_PATH, chatsRouter, "/chats"), 340);
+  }, []);
+  useEffect(() => {
+    if (!onNew) return;
+    newSheetCloser.current = () => (closeNew(), true);
+    return () => {
+      newSheetCloser.current = null;
+    };
+  }, [onNew, closeNew]);
   const [sheetPage, setSheetPage] = useState<{ path: string; page: ReactNode } | null>(null);
-  if (newSheet && (sheetPage?.path !== pathname || sheetPage.page !== page)) setSheetPage({ path: pathname, page });
+  if (onNew && !leavingNew && (sheetPage?.path !== pathname || sheetPage.page !== page)) setSheetPage({ path: pathname, page });
   // Beside a side panel the chat that was open stays open, while it is still there.
   const keptChat = split && drawer && !importOpen && lastChat && state.chats.some((c) => c.id === decodeURIComponent(lastChat)) ? lastChat : undefined;
   const paneChat = selectedId ?? (push.both ? lastChat : keptChat);
@@ -257,7 +272,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     };
   }, [split, pageOpen, edge, rtl, viewport]);
 
-  if (drawer && !split && !newSheet) return <div data-screen="chats" className="relative flex min-h-0 min-w-0 flex-1 flex-col">{page}</div>;
+  if (drawer && !split && !onNew) return <div data-screen="chats" className="relative flex min-h-0 min-w-0 flex-1 flex-col">{page}</div>;
 
   return (
     <div
@@ -408,7 +423,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
       {!split && (
         <Sheet
           open={newSheet}
-          onClose={() => leaveArea(NEW_PATH, chatsRouter, "/chats")}
+          onClose={closeNew}
           title={t("chats.newChat")}
           bare
           className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] max-h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] [--sheet-top:calc(max(10px,env(safe-area-inset-top))+8px)] !bg-background"

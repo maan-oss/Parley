@@ -1229,4 +1229,6 @@ export const fil: Translation<typeof en> = {
   "native.defaultTimer": "Default na timer ng mensahe",
   "native.defaultTimerNote": "Magsisimula sa timer na ito ang mga chat na sisimulan mo mula ngayon. Maaari pa ring magkaroon ng sariling timer ang bawat chat.",
   "native.timerNote": "Nawawala ang mga mensahe sa chat na ito kapag mas luma na sila kaysa sa oras na pinili mo. Naiiwan ang mga mensaheng may bituin. Binabago nito ang itinatago ng teleponong ito at ng iyong ibang mga device, hindi ang itinatago ng ibang tao.",
+  "appearance.pictureList": "Picture mode",
+  "appearance.pictureListSub": "Mga chat bilang malalaking mukha, tatlo bawat hanay, may pangalan sa ilalim",
 };

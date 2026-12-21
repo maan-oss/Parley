@@ -1229,4 +1229,6 @@ export const hu: Translation<typeof en> = {
   "native.defaultTimer": "Alapértelmezett üzenetidőzítő",
   "native.defaultTimerNote": "Az ezentúl indított csevegések ezzel az időzítővel indulnak. Minden csevegésnek továbbra is lehet sajátja.",
   "native.timerNote": "A csevegés üzenetei eltűnnek, amint régebbiek a választott időnél. A csillagozott üzenetek maradnak. Ez azt változtatja meg, mit őriz meg ez a telefon és a többi eszközöd, nem azt, amit a másik fél megőriz.",
+  "appearance.pictureList": "Képes mód",
+  "appearance.pictureListSub": "A csevegések nagy arcokként, hármasával, alattuk a nevekkel",
 };

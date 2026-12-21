@@ -1229,4 +1229,6 @@ export const id: Translation<typeof en> = {
   "native.defaultTimer": "Timer pesan bawaan",
   "native.defaultTimerNote": "Chat yang Anda mulai mulai sekarang dimulai dengan timer ini. Setiap chat tetap bisa memiliki timernya sendiri.",
   "native.timerNote": "Pesan di chat ini hilang setelah lebih lama dari waktu yang Anda pilih. Pesan berbintang tetap ada. Ini mengubah apa yang disimpan ponsel ini dan perangkat Anda yang lain, bukan apa yang disimpan orang lain.",
+  "appearance.pictureList": "Mode gambar",
+  "appearance.pictureListSub": "Chat sebagai wajah besar, tiga sejajar, dengan nama di bawahnya",
 };

@@ -1229,4 +1229,6 @@ export const sw: Translation<typeof en> = {
   "native.defaultTimer": "Kipima muda chaguomsingi cha ujumbe",
   "native.defaultTimerNote": "Gumzo utakazoanza kuanzia sasa zitaanza na kipima muda hiki. Kila gumzo bado kinaweza kuwa na chake.",
   "native.timerNote": "Ujumbe kwenye gumzo hili huondoka ukishakuwa wa zamani kuliko muda uliouchagua. Ujumbe wenye nyota hubaki. Hubadilisha kile simu hii na vifaa vyako vingine vinachohifadhi, si kile mtu mwingine anachohifadhi.",
+  "appearance.pictureList": "Hali ya picha",
+  "appearance.pictureListSub": "Gumzo kama nyuso kubwa, tatu kwa mstari, majina chini yake",
 };

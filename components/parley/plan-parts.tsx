@@ -2,10 +2,10 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { openBytes } from "@/lib/plans";
-import { PLAN_ART, PLAN_COVERS, PLAN_PHOTO_FIRST } from "@/lib/plan-rules";
+import { PLAN_ART, PLAN_COVERS, PLAN_COVER_COLOURS, PLAN_PHOTO_FIRST } from "@/lib/plan-rules";
 import { initials } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { UserRound } from "lucide-react";
+import { UserRound, type LucideIcon } from "lucide-react";
 import { Avatar } from "./ui";
 import { CHAT_HUES } from "@/lib/hues";
 import type { PlanBody, PlanTime } from "@/lib/plans";
@@ -22,16 +22,7 @@ export const coverShown = (cover: number): number => (cover >= 0 && cover < PLAN
 // The colour backgrounds, after the pictures (cover PLAN_ART and on), each three colours from its head to its foot: the first
 // is the one a new plan wears until its maker chooses (rose into violet into indigo, as Apple Invites starts an invitation),
 // then blue, green, orange, pink, purple, red and yellow.
-export const COVER_COLOURS: readonly (readonly [string, string, string])[] = [
-  ["#f2385a", "#b12c9c", "#4338ca"],
-  ["#4facf7", "#2f6fe4", "#1c2f8e"],
-  ["#5cc97b", "#2a9d6a", "#11574a"],
-  ["#ffb24a", "#f0742c", "#b5391b"],
-  ["#ff86b8", "#e0477e", "#8c2a63"],
-  ["#b796f7", "#7b4edc", "#3a2390"],
-  ["#ff7163", "#d8352d", "#7c1721"],
-  ["#ffd766", "#efa72c", "#b26713"],
-];
+export const COVER_COLOURS = PLAN_COVER_COLOURS;
 
 // The colour a plan's page takes from each cover, as Apple Invites tints an invitation from its picture: the lower part of
 // the picture averaged, a little richer, and dark enough for white words (the same sum the app does: PlanTint in Plans.kt).
@@ -291,3 +282,19 @@ export function clusterLayout(n: number): readonly (readonly [number, number, nu
   return [[0, 0, 0.34], ...ring(6, 0.355, 0.26)];
 }
 export const CLUSTER_MAX = 7;
+
+// A tile's heading, the same on every tile that holds things (times, the place, things to bring, questions, photos, costs):
+// the kind's mark in a small round and its name, at the start; the tiles about people (the host, who's coming) are centred.
+export function TileHead({ id, icon: Icon, children, end, className }: { id?: string; icon: LucideIcon; children: ReactNode; end?: ReactNode; className?: string }) {
+  return (
+    <div className={cn("flex items-center gap-2.5", className)}>
+      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-white/14">
+        <Icon size={15} strokeWidth={2.1} />
+      </span>
+      <h2 id={id} className="min-w-0 flex-1 truncate text-[15px] font-semibold text-(--plan-accent)">
+        {children}
+      </h2>
+      {end}
+    </div>
+  );
+}

@@ -1246,4 +1246,6 @@ export const ca: Translation<typeof en> = {
   "native.defaultTimer": "Temporitzador de missatges per defecte",
   "native.defaultTimerNote": "Els xats que comencis a partir d’ara començaran amb aquest temporitzador. Cada xat pot tenir encara el seu.",
   "native.timerNote": "Els missatges d’aquest xat desapareixen quan són més antics que el temps que triïs. Els missatges destacats es queden. Canvia el que guarden aquest telèfon i els teus altres dispositius, no el que guarda l’altra persona.",
+  "appearance.pictureList": "Mode d’imatges",
+  "appearance.pictureListSub": "Els xats com a cares grans, tres per fila, amb el nom a sota",
 };

@@ -36,9 +36,9 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   const me = await viewer();
   if (!me) return answer({ error: "session.signInAgain" }, 401);
   const { id } = await params;
-  const body = (await jsonBody(req, PLAN_BODY_MAX + PLAN_NOTE_MAX + 512)) as { body?: unknown; expiresAt?: unknown; note?: unknown } | null;
+  const body = (await jsonBody(req, PLAN_BODY_MAX + PLAN_NOTE_MAX + 1024)) as { body?: unknown; expiresAt?: unknown; note?: unknown; look?: unknown } | null;
   if (!body) return answer({ error: "network" }, 400);
-  const out = await updatePlan(me, id, body.body, body.expiresAt);
+  const out = await updatePlan(me, id, body.body, body.expiresAt, body.look);
   if (!out.ok) return answer({ error: out.code }, out.status);
   if (body.note !== undefined) void notePlan(id, me, body.note).catch((err) => console.error("plan note failed", err));
   return answer({ version: out.value.version });

@@ -1229,4 +1229,6 @@ export const tr: Translation<typeof en> = {
   "native.defaultTimer": "Varsayılan mesaj zamanlayıcısı",
   "native.defaultTimerNote": "Bundan sonra başlattığın sohbetler bu zamanlayıcıyla başlar. Her sohbetin yine kendi zamanlayıcısı olabilir.",
   "native.timerNote": "Bu sohbetteki mesajlar seçtiğin süreden eski olunca gider. Yıldızlı mesajlar kalır. Bu, karşı tarafın sakladığını değil, bu telefonun ve diğer cihazlarının sakladığını değiştirir.",
+  "appearance.pictureList": "Resim modu",
+  "appearance.pictureListSub": "Sohbetler büyük yüzler olarak, yan yana üç, altında adlarla",
 };

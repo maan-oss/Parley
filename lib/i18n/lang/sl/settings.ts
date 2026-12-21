@@ -1286,4 +1286,6 @@ export const sl: Translation<typeof en> = {
   "native.defaultTimer": "Privzeti časovnik sporočil",
   "native.defaultTimerNote": "Klepeti, ki jih začnete od zdaj naprej, se začnejo s tem časovnikom. Vsak klepet ima lahko še vedno svojega.",
   "native.timerNote": "Sporočila v tem klepetu izginejo, ko so starejša od izbranega časa. Sporočila z zvezdico ostanejo. To spremeni, kaj hranijo ta telefon in vaše druge naprave, ne pa, kaj hrani druga oseba.",
+  "appearance.pictureList": "Slikovni način",
+  "appearance.pictureListSub": "Klepeti kot veliki obrazi, po trije v vrsti, z imeni spodaj",
 };

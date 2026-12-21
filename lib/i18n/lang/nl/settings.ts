@@ -1229,4 +1229,6 @@ export const nl: Translation<typeof en> = {
   "native.defaultTimer": "Standaard berichttimer",
   "native.defaultTimerNote": "Chats die je vanaf nu begint, starten met deze timer. Elke chat kan nog steeds een eigen timer hebben.",
   "native.timerNote": "Berichten in deze chat verdwijnen zodra ze ouder zijn dan de tijd die je kiest. Berichten met een ster blijven. Het verandert wat deze telefoon en je andere apparaten bewaren, niet wat de ander bewaart.",
+  "appearance.pictureList": "Fotomodus",
+  "appearance.pictureListSub": "Chats als grote gezichten, drie naast elkaar, met namen eronder",
 };

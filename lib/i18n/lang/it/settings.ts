@@ -1241,4 +1241,6 @@ export const it: Translation<typeof en> = {
   "native.defaultTimer": "Timer predefinito dei messaggi",
   "native.defaultTimerNote": "Le chat che inizi da ora in poi partono con questo timer. Ogni chat può comunque avere il suo.",
   "native.timerNote": "I messaggi di questa chat spariscono quando sono più vecchi del tempo scelto. I messaggi importanti restano. Cambia ciò che conservano questo telefono e gli altri tuoi dispositivi, non ciò che conserva l’altra persona.",
+  "appearance.pictureList": "Modalità immagini",
+  "appearance.pictureListSub": "Le chat come volti grandi, tre per riga, con il nome sotto",
 };

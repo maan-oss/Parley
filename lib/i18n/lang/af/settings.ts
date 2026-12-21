@@ -1229,4 +1229,6 @@ export const af: Translation<typeof en> = {
   "native.defaultTimer": "Verstek-boodskaptydhouer",
   "native.defaultTimerNote": "Kletse wat jy van nou af begin, begin met hierdie tydhouer. Elke klets kan steeds sy eie hê.",
   "native.timerNote": "Boodskappe in hierdie klets verdwyn sodra hulle ouer is as die tyd wat jy kies. Boodskappe met sterre bly. Dit verander wat hierdie foon en jou ander toestelle hou, nie wat die ander persoon hou nie.",
+  "appearance.pictureList": "Prentmodus",
+  "appearance.pictureListSub": "Kletse as groot gesigte, drie langs mekaar, met name onder",
 };

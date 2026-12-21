@@ -1271,4 +1271,6 @@ export const cs: Translation<typeof en> = {
   "native.defaultTimer": "Výchozí časovač zpráv",
   "native.defaultTimerNote": "Chaty, které od teď zahájíte, začnou s tímto časovačem. Každý chat může mít i tak svůj vlastní.",
   "native.timerNote": "Zprávy v tomto chatu zmizí, jakmile budou starší než zvolená doba. Zprávy s hvězdičkou zůstanou. Mění to, co si ponechá tento telefon a vaše další zařízení, ne co si ponechá druhá osoba.",
+  "appearance.pictureList": "Obrázkový režim",
+  "appearance.pictureListSub": "Chaty jako velké tváře, tři vedle sebe, se jmény pod nimi",
 };

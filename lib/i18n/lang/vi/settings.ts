@@ -1229,4 +1229,6 @@ export const vi: Translation<typeof en> = {
   "native.defaultTimer": "Hẹn giờ tin nhắn mặc định",
   "native.defaultTimerNote": "Các cuộc trò chuyện bạn bắt đầu từ giờ sẽ dùng hẹn giờ này. Mỗi cuộc trò chuyện vẫn có thể có hẹn giờ riêng.",
   "native.timerNote": "Tin nhắn trong cuộc trò chuyện này sẽ biến mất khi cũ hơn khoảng thời gian bạn chọn. Tin nhắn gắn sao vẫn ở lại. Điều này thay đổi những gì điện thoại này và các thiết bị khác của bạn giữ lại, không phải những gì người kia giữ.",
+  "appearance.pictureList": "Chế độ hình ảnh",
+  "appearance.pictureListSub": "Các cuộc trò chuyện dạng khuôn mặt lớn, ba ô mỗi hàng, có tên bên dưới",
 };

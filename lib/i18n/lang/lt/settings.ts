@@ -1271,4 +1271,6 @@ export const lt: Translation<typeof en> = {
   "native.defaultTimer": "Numatytasis žinučių laikmatis",
   "native.defaultTimerNote": "Nuo šiol pradėti pokalbiai prasidės su šiuo laikmačiu. Kiekvienas pokalbis vis tiek gali turėti savo.",
   "native.timerNote": "Šio pokalbio žinutės dingsta, kai tampa senesnės už jūsų pasirinktą laiką. Žvaigždute pažymėtos žinutės lieka. Tai keičia, ką saugo šis telefonas ir kiti jūsų įrenginiai, o ne ką saugo kitas asmuo.",
+  "appearance.pictureList": "Paveikslėlių režimas",
+  "appearance.pictureListSub": "Pokalbiai kaip dideli veidai, po tris eilėje, su vardais apačioje",
 };

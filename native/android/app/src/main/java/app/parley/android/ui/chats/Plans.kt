@@ -513,8 +513,8 @@ internal fun planOwnPhotos(plan: JSONObject): Set<String> {
  * picked; it then goes up sealed as one of the plan's photos, so a guest's phone asks no map service anything.
  */
 internal object PlaceMaps {
-    private const val W = 480
-    private const val H = 240
+    private const val W = 960
+    private const val H = 480
     private val scope = kotlinx.coroutines.MainScope()
 
     suspend fun draw(lat: Double, lon: Double, wide: Boolean): android.graphics.Bitmap? {
@@ -534,7 +534,8 @@ internal object PlaceMaps {
                     if (png.isEmpty()) continue
                     val bytes = android.util.Base64.decode(png, android.util.Base64.DEFAULT)
                     val tile = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: continue
-                    canvas.drawBitmap(tile, ((i % 3) * 256 - left).toFloat(), ((i / 3) * 256 - top).toFloat(), null)
+                    val cols = map.optInt("cols", 3).coerceAtLeast(1)
+                    canvas.drawBitmap(tile, ((i % cols) * 256 - left).toFloat(), ((i / cols) * 256 - top).toFloat(), null)
                 }
                 out
             }.getOrNull()
@@ -561,8 +562,8 @@ internal object PlaceMaps {
  * colour, and whose map it is in the corner, as OpenStreetMap's licence asks.
  */
 @Composable
-internal fun PlaceMapView(map: androidx.compose.ui.graphics.ImageBitmap, kind: String, tint: Color, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().aspectRatio(2f).clip(RoundedCornerShape(16.dp)).background(Color(0xFFF2EFE9)), contentAlignment = Alignment.Center) {
+internal fun PlaceMapView(map: androidx.compose.ui.graphics.ImageBitmap, kind: String, tint: Color, modifier: Modifier = Modifier, square: Boolean = false) {
+    Box(modifier.fillMaxWidth().aspectRatio(2f).clip(RoundedCornerShape(if (square) 0.dp else 16.dp)).background(Color(0xFFF2EFE9)), contentAlignment = Alignment.Center) {
         androidx.compose.foundation.Image(map, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
         // The pin stands on the place: its round above the middle, its point at it.
         Column(Modifier.offset(y = (-22).dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -705,6 +706,8 @@ internal class PlanDraft {
     val bring = mutableStateListOf<String>()
     val asks = mutableStateListOf<String>()
     var party by mutableStateOf(true)
+    /** Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook). */
+    var preview by mutableStateOf(false)
     var spots by mutableStateOf<Int?>(null)
     /** The style its name is set in (lib/plans.ts PlanBody.font), and its links: (address, what it is). */
     var font by mutableIntStateOf(0)
@@ -778,6 +781,7 @@ object PlanComposer {
         d.chosen = true
         d.timeSet = true
         d.party = plan.optBoolean("party")
+        d.preview = plan.optBoolean("preview")
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         val times = plan.optJSONArray("times")
         d.times.clear()
@@ -811,6 +815,7 @@ object PlanComposer {
         d.cover = plan.optInt("cover").takeIf { it in 0 until PLAN_COVERS_ALL } ?: PLAN_ART
         d.chosen = true
         d.party = plan.optBoolean("party")
+        d.preview = plan.optBoolean("preview")
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
@@ -837,6 +842,7 @@ object PlanComposer {
         plan.put("bring", JSONArray(d.bring.toList()))
         plan.put("cover", d.cover)
         if (d.party) plan.put("party", true)
+        if (d.preview) plan.put("preview", true)
         d.spots?.let { plan.put("spots", it) }
         if (d.asks.isNotEmpty()) plan.put("asks", JSONArray(d.asks.toList()))
         putLooks(plan, d)
@@ -891,6 +897,12 @@ object PlanComposer {
             }
         })) else plan.remove("links")
         d.hostPhoto?.let { plan.put("hostPhoto", it) }
+        // Its own photo's colour, for its link's card in other apps (the photo itself never goes there).
+        val photo = d.photo
+        if (photo != null && (d.photoNew != null || d.photoId != null)) {
+            val c = PlanTint.of(d.cover, photo)
+            plan.put("tint", String.format("#%02x%02x%02x", (c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt()))
+        } else plan.remove("tint")
     }
 
     /** Where it is: the words (for an older app, a calendar, the card in a chat) and the place as it was found. */
@@ -962,6 +974,7 @@ object PlanComposer {
         d.busy = true; d.failed = false
         val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("details", d.details.trim())
             .put("bring", JSONArray(d.bring.toList())).put("asks", JSONArray(d.asks.toList())).put("party", d.party)
+            .apply { if (d.preview) put("preview", true) else remove("preview") }
         putWhere(next, d)
         if (d.details.isBlank()) next.remove("details")
         if (d.spots != null) next.put("spots", d.spots) else next.remove("spots")
@@ -1140,6 +1153,11 @@ object PlanComposer {
                     AnimatedVisibility(d.spots != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                         Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End) { Stepper(d.spots ?: 10, 2, PLAN_SPOTS_MAX) { d.spots = it } }
                     }
+                }
+                // Its name and time on its link's card in other apps: off unless its maker says so, and says what it lets out.
+                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
+                    SwitchLine(Lucide.share2, t("chats.plan.previewName"), d.preview) { d.preview = it }
+                    Txt(t("chats.plan.previewNameHint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), modifier = Modifier.padding(start = 29.dp, bottom = 12.dp))
                 }
             }
         }

@@ -1229,4 +1229,6 @@ export const rw: Translation<typeof en> = {
   "native.defaultTimer": "Igihe gisanzwe cy’ubutumwa",
   "native.defaultTimerNote": "Ibiganiro utangira guhera ubu bizatangirana n’iki gihe. Buri kiganiro gishobora kugira icyacyo.",
   "native.timerNote": "Ubutumwa buri muri iki kiganiro bugenda iyo burengeje igihe wahisemo. Ubutumwa bufite inyenyeri burasigara. Bihindura ibyo iyi telefoni n’ibindi bikoresho byawe bibika, si ibyo undi muntu abika.",
+  "appearance.pictureList": "Uburyo bw’amashusho",
+  "appearance.pictureListSub": "Ibiganiro nk’amasura manini, atatu ku murongo, amazina munsi yayo",
 };

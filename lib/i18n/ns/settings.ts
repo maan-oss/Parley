@@ -1243,4 +1243,6 @@ export const en = {
   "native.defaultTimer": "Default message timer",
   "native.defaultTimerNote": "Chats you start from now on begin with this timer. Each chat can still have its own.",
   "native.timerNote": "Messages in this chat go once they’re older than the time you choose. Starred messages stay. It changes what this phone and your other devices keep, not what the other person keeps.",
+  "appearance.pictureList": "Picture mode",
+  "appearance.pictureListSub": "Chats as big faces, three across, with names underneath",
 } satisfies Messages;

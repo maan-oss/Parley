@@ -31,7 +31,7 @@ import { QrCodeSheet } from "./qr-code";
 import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { goBack, startedChat } from "./app-nav";
+import { goBack, newSheetCloser, startedChat } from "./app-nav";
 import { titleMorph } from "./shell";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
@@ -520,7 +520,8 @@ function NewChat() {
     if (at) box.scrollTop += at.getBoundingClientRect().top - box.getBoundingClientRect().top - 60;
   };
   const opener = (u: User) => (opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null);
-  const close = () => goBack(router, "/chats");
+  // On a phone the sheet goes down first, and the address changes after (app-nav.ts newSheetCloser).
+  const close = () => void (newSheetCloser.current?.() || goBack(router, "/chats"));
 
   return (
     <>

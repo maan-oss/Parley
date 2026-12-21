@@ -1802,7 +1802,7 @@ export async function placeMap(lat: number, lng: number, wide?: boolean): Promis
   if (!userId) return failure("session.signInAgain");
   if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85 || Math.abs(lng) > 180) return failure("meet.placeFailed");
   if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
-  const map = await mapTiles(lat, lng, wide ? 11 : 16);
+  const map = await mapTiles(lat, lng, wide ? 12 : 17);
   return map ? { ok: true, map } : failure("meet.placeFailed");
 }
 

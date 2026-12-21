@@ -1246,4 +1246,6 @@ export const ptPT: Translation<typeof en> = {
   "native.defaultTimer": "Temporizador predefinido das mensagens",
   "native.defaultTimerNote": "As conversas que iniciar a partir de agora começam com este temporizador. Cada conversa pode continuar a ter o seu.",
   "native.timerNote": "As mensagens desta conversa desaparecem quando ficam mais antigas do que o tempo escolhido. As mensagens com estrela ficam. Isto altera o que este telemóvel e os seus outros dispositivos guardam, não o que a outra pessoa guarda.",
+  "appearance.pictureList": "Modo de imagens",
+  "appearance.pictureListSub": "As conversas como rostos grandes, três por linha, com os nomes por baixo",
 };

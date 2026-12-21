@@ -227,10 +227,12 @@ export function CallsScreen() {
         {/* The row of shortcuts: call someone, schedule a call, then the favourites, then a way to pick them. Parley has no
             phone numbers, so there is no keypad: people are called by who they are. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
-        <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex justify-between gap-2 overflow-x-auto px-4 pt-3 pb-4 md:justify-start md:gap-4 md:px-6">
+        {/* On a phone, Call and Schedule are the + and … at the top (as the app has them), so the row is only the favourites,
+            and only when there are some. */}
+        <div role="group" aria-label={t("calls.shortcuts.label")} className={cn("no-scrollbar mt-2 -mb-3 gap-2 overflow-x-auto px-4 pt-3 pb-4 md:flex md:justify-start md:gap-4 md:px-6", favorites.length > 0 ? "flex" : "hidden")}>
           {/* On a computer each opens its form beside the log, and stays lit while it is there. */}
-          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} on={shows === "call"} />
-          <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => openSchedule(null)} on={shows === "schedule"} />
+          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} on={shows === "call"} className="max-md:hidden" />
+          <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => openSchedule(null)} on={shows === "schedule"} className="max-md:hidden" />
           {/* A favourite added or taken off grows in or shrinks away where it is, and the ones after it slide along. A right-click
               (or a long press) on one offers calling them by video, or taking them off. */}
           <AnimatePresence initial={false} mode="popLayout">
@@ -255,7 +257,7 @@ export function CallsScreen() {
                 <span className="w-full truncate text-center text-[12.5px] font-medium">{u.name.split(" ")[0]}</span>
               </motion.button>
             ))}
-            <motion.div key="pick" layout="position" transition={FAV_MOVE} className="shrink-0">
+            <motion.div key="pick" layout="position" transition={FAV_MOVE} className="shrink-0 max-md:hidden">
               <Shortcut icon={Star} label={t("calls.shortcuts.favorites")} onClick={() => setFavPick(true)} />
             </motion.div>
           </AnimatePresence>
@@ -544,9 +546,9 @@ function PaneForm({ title, onClose, children }: { title: string; onClose: () => 
 const FAV_MOVE = { type: "spring", visualDuration: 0.3, bounce: 0 } as const;
 
 // One of the round shortcuts at the top of Calls, with its name under it, the size of a favourite's picture.
-function Shortcut({ icon: Icon, label, onClick, on = false }: { icon: typeof Phone; label: string; onClick: () => void; on?: boolean }) {
+function Shortcut({ icon: Icon, label, onClick, on = false, className }: { icon: typeof Phone; label: string; onClick: () => void; on?: boolean; className?: string }) {
   return (
-    <button type="button" onClick={onClick} aria-pressed={on || undefined} className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5">
+    <button type="button" onClick={onClick} aria-pressed={on || undefined} className={cn("group flex w-[76px] shrink-0 flex-col items-center gap-1.5", className)}>
       {/* A soft filled circle with no outline, as the title bar's buttons are; in metal while what it opens is beside the log. */}
       <span className={cn("grid size-[60px] place-items-center rounded-full transition-[transform,background-color] duration-200 group-active:scale-[0.96]", on ? "metal" : "bg-foreground/[0.065] text-foreground group-hover:bg-foreground/[0.1] group-active:bg-foreground/[0.13]")}>
         <Icon size={23} strokeWidth={1.9} aria-hidden />

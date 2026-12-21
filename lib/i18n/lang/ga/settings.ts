@@ -1292,4 +1292,6 @@ export const ga: Translation<typeof en> = {
   "native.defaultTimer": "Amadóir réamhshocraithe teachtaireachtaí",
   "native.defaultTimerNote": "Tosaíonn comhráite a thosaíonn tú as seo amach leis an amadóir seo. Is féidir a amadóir féin a bheith ag gach comhrá fós.",
   "native.timerNote": "Imíonn teachtaireachtaí sa chomhrá seo nuair a bhíonn siad níos sine ná an t-am a roghnaíonn tú. Fanann teachtaireachtaí réaltaithe. Athraíonn sé seo a gcoinníonn an fón seo agus do ghléasanna eile, ní a gcoinníonn an duine eile.",
+  "appearance.pictureList": "Mód pictiúr",
+  "appearance.pictureListSub": "Comhráite mar aghaidheanna móra, trí cinn taobh le taobh, le hainmneacha fúthu",
 };

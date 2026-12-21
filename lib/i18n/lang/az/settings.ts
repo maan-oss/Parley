@@ -1229,4 +1229,6 @@ export const az: Translation<typeof en> = {
   "native.defaultTimer": "Standart mesaj taymeri",
   "native.defaultTimerNote": "İndidən başladığınız söhbətlər bu taymerlə başlayır. Hər söhbətin yenə də öz taymeri ola bilər.",
   "native.timerNote": "Bu söhbətdəki mesajlar seçdiyiniz vaxtdan köhnə olduqda silinir. Ulduzlu mesajlar qalır. Bu, qarşı tərəfin saxladığını deyil, bu telefonun və digər cihazlarınızın saxladığını dəyişir.",
+  "appearance.pictureList": "Şəkil rejimi",
+  "appearance.pictureListSub": "Söhbətlər böyük üzlər kimi, yan-yana üç, adları altında",
 };

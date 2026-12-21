@@ -4,6 +4,7 @@ import { sha256, takeTurn } from "./security";
 import { deleteBlob, putBlob, readBlob } from "./blobs";
 import { pushToBrowsers, subscriptionOk, type PushSubscriptionInput } from "./push";
 import { loadLanguage, parseLang, t } from "../i18n";
+import { planLookFrom, type PlanLook } from "../plans";
 import {
   PLAN_ANSWER_MAX,
   PLAN_BODY_MAX,
@@ -80,18 +81,52 @@ async function live(id: string): Promise<PlanRow | undefined> {
   return row;
 }
 
-export async function createPlan(userId: string, body: unknown, expiresAt: unknown): Promise<PlanResult<{ id: string }>> {
+// Its link's picture drawn now, as it is made or changed, so the first app the link is pasted into has it at once.
+function warmCard(id: string) {
+  void (async () => {
+    const card = await planCardOf(id);
+    if (!card) return;
+    const [{ planCardFor }, { planWords }] = await Promise.all([import("../og-plan"), import("../og-plan-words")]);
+    await planCardFor(id, card.look, card.host, card.hue, await planWords(card.host));
+  })().catch(() => {});
+}
+
+// A plan's look for its link's card (lib/plans.ts PlanLook), as JSON for its column; null when there is none.
+function lookText(look: unknown): string | null {
+  const l = planLookFrom(look);
+  return l && Object.keys(l).length ? JSON.stringify(l) : null;
+}
+
+export async function createPlan(userId: string, body: unknown, expiresAt: unknown, look?: unknown): Promise<PlanResult<{ id: string }>> {
   const now = Date.now();
   const until = keepUntil(expiresAt, now);
   if (!sealedOk(body, PLAN_BODY_MAX) || until === null) return fail(400, "badRequest");
   const id = randomBytes(16).toString("base64url");
-  await run("INSERT INTO plans (id, creator_id, body, version, created_at, updated_at, expires_at) VALUES (?, ?, ?, 1, ?, ?, ?)", [id, userId, body, now, now, until]);
+  await run("INSERT INTO plans (id, creator_id, body, version, created_at, updated_at, expires_at, look) VALUES (?, ?, ?, 1, ?, ?, ?, ?)", [id, userId, body, now, now, until, lookText(look)]);
+  warmCard(id);
   return { ok: true, value: { id } };
 }
 
 // Its maker changes it (a time picked, a place added) or calls it off. Each change moves its version on, so every open page
 // sees it at its next look.
-export async function updatePlan(userId: string, id: string, body: unknown, expiresAt: unknown): Promise<PlanResult<{ version: number }>> {
+// What a plan's link shows in another app (app/plan/[id]): its look, and its host's name and colour (which the server has
+// anyway). Null for a plan that is gone or called off.
+export async function planCardOf(id: string): Promise<{ look: PlanLook; host: string; hue: number } | null> {
+  const row = await one<{ look: string | null; name: string; hue: number; cancelled_at: number | null; expires_at: number }>(
+    "SELECT p.look, u.name, u.hue, p.cancelled_at, p.expires_at FROM plans p JOIN users u ON u.id = p.creator_id WHERE p.id = ?",
+    [id],
+  );
+  if (!row || row.cancelled_at !== null || Number(row.expires_at) < Date.now()) return null;
+  let look: PlanLook = {};
+  try {
+    look = planLookFrom(row.look ? JSON.parse(row.look) : {}) ?? {};
+  } catch {
+    // No look: the card shows the host alone.
+  }
+  return { look, host: row.name, hue: Number(row.hue) };
+}
+
+export async function updatePlan(userId: string, id: string, body: unknown, expiresAt: unknown, look?: unknown): Promise<PlanResult<{ version: number }>> {
   const row = await live(id);
   if (!row) return fail(404, "gone");
   if (row.creator_id !== userId) return fail(403, "forbidden");
@@ -99,7 +134,12 @@ export async function updatePlan(userId: string, id: string, body: unknown, expi
   const now = Date.now();
   const until = keepUntil(expiresAt, now);
   if (!sealedOk(body, PLAN_BODY_MAX) || until === null) return fail(400, "badRequest");
-  const out = await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, id]);
+  // (An app from before looks keeps the look the plan had.)
+  const out =
+    look === undefined
+      ? await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, id])
+      : await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, look = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, lookText(look), id]);
+  if (look !== undefined) warmCard(id);
   return { ok: true, value: { version: Number(out?.version ?? row.version) } };
 }
 

@@ -1229,4 +1229,6 @@ export const ko: Translation<typeof en> = {
   "native.defaultTimer": "기본 메시지 타이머",
   "native.defaultTimerNote": "지금부터 시작하는 채팅은 이 타이머로 시작됩니다. 채팅마다 따로 설정할 수도 있습니다.",
   "native.timerNote": "이 채팅의 메시지는 선택한 시간보다 오래되면 사라집니다. 별표 메시지는 남습니다. 이 휴대전화와 다른 기기에 남는 내용이 바뀌며, 상대방에게 남는 내용은 바뀌지 않습니다.",
+  "appearance.pictureList": "사진 모드",
+  "appearance.pictureListSub": "채팅을 큰 얼굴로 한 줄에 세 개씩, 아래에 이름과 함께",
 };

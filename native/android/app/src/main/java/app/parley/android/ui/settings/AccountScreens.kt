@@ -888,6 +888,7 @@ fun AppearanceScreen(nav: Navigator) {
         Group {
             ToggleRow(t("settings.a11y.reduceMotion"), on = s.optBoolean("reduceMotion"), icon = Lucide.zap) { set(JSONObject().put("reduceMotion", it)) }
             ToggleRow(t("settings.a11y.highContrast"), on = s.optBoolean("highContrast"), icon = Lucide.contrast) { set(JSONObject().put("highContrast", it)) }
+            ToggleRow(t("settings.appearance.pictureList"), on = s.optBoolean("pictureList", false), icon = Lucide.layoutGrid) { set(JSONObject().put("pictureList", it)) }
             ToggleRow(t("settings.a11y.haptics"), on = s.optBoolean("haptics", true), icon = Lucide.vibrate, last = true) { set(JSONObject().put("haptics", it)) }
         }
         Group {

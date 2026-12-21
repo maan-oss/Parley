@@ -553,7 +553,7 @@ internal fun PlanContent(
 
                 // Finding a time: which work for each person, how many can make each, and (for its maker) picking one.
                 if (times.length() > 1 && !off) Column(Modifier.fillMaxWidth().tile().enter(2).padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 8.dp)) {
-                    Txt(t("chats.plan.whichTimes"), label, color = accent, weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp))
+                    TileHead(Lucide.calendarClock, t("chats.plan.whichTimes"), accent, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 6.dp))
                     for (i in 0 until times.length()) {
                         val time = times.getJSONObject(i)
                         val can = people.filter { i in it.can }
@@ -615,26 +615,34 @@ internal fun PlanContent(
                 if (!off) plan.optString("place").takeIf { it.isNotBlank() }?.let { place ->
                     val where = plan.optJSONObject("where")
                     val detail = where?.optString("detail").orEmpty()
-                    Column(Modifier.fillMaxWidth().tile().enter(4).padding(horizontal = 20.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Txt(t("thread.preview.location"), label, color = accent, weight = FontWeight.SemiBold)
+                    val openMaps = {
+                        // Its own point when it was found in a search, so Maps opens on the place and not on a guess at its name.
+                        val q = android.net.Uri.encode(listOf(place, detail).filter { it.isNotBlank() }.joinToString(", "))
+                        val at = if (where != null && where.has("lat") && where.has("lon")) "${where.optDouble("lat")},${where.optDouble("lon")}" else "0,0"
+                        val maps = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:$at?q=$q")).setPackage("com.google.android.apps.maps").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        try { context.startActivity(maps) } catch (e: Exception) { app.parley.android.ui.thread.openLink(context, "https://maps.google.com/?q=$q") }
+                    }
+                    // As on the website: the map edge to edge across the top (tapped, it opens Maps there), then the place at the
+                    // start with its picture, then the way into Maps across the tile.
+                    Column(Modifier.fillMaxWidth().tile().enter(4).clip(RoundedCornerShape(28.dp))) {
                         val kind = where?.optString("kind", "pin") ?: "pin"
                         val map = PlanPhotos.remember(ref?.first.orEmpty(), ref?.second, where?.optString("map")?.takeIf { it.isNotEmpty() }) ?: placeMap
-                        if (map != null) PlaceMapView(map, kind, tint, Modifier.padding(vertical = 4.dp))
-                        else Box(Modifier.padding(vertical = 2.dp)) { PlaceGlyph(kind, 52.dp) }
-                        Txt(place, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2)
-                        if (detail.isNotBlank()) Txt(detail, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, align = TextAlign.Center, maxLines = 2)
+                        if (map != null) Box(Modifier.press(enabled = act != null, scaleTo = 1f) { openMaps() }) { PlaceMapView(map, kind, tint, square = true) }
+                        else TileHead(Lucide.mapPin, t("thread.preview.location"), accent, Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp))
+                        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = if (map != null) 14.dp else 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            PlaceGlyph(kind, 40.dp)
+                            Column(Modifier.weight(1f)) {
+                                Txt(place, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, maxLines = 2)
+                                if (detail.isNotBlank()) Txt(detail, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 2)
+                            }
+                        }
                         Row(
-                            Modifier.padding(top = 4.dp).height(38.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(enabled = act != null, scaleTo = 0.96f) {
-                                // Its own point when it was found in a search, so Maps opens on the place and not on a guess at its name.
-                                val q = android.net.Uri.encode(listOf(place, detail).filter { it.isNotBlank() }.joinToString(", "))
-                                val at = if (where != null && where.has("lat") && where.has("lon")) "${where.optDouble("lat")},${where.optDouble("lon")}" else "0,0"
-                                val maps = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:$at?q=$q")).setPackage("com.google.android.apps.maps").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                                try { context.startActivity(maps) } catch (e: Exception) { app.parley.android.ui.thread.openLink(context, "https://maps.google.com/?q=$q") }
-                            }.padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
+                            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp).height(44.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f))
+                                .press(enabled = act != null, scaleTo = 0.98f) { openMaps() },
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                         ) {
-                            Icon(Lucide.mapPin, Color.White, size = 15.dp, stroke = 2f)
-                            Txt(t("thread.location.openMaps"), P.type.subhead.copy(fontSize = 13.sp), color = Color.White, weight = FontWeight.SemiBold)
+                            Icon(Lucide.navigation, Color.White, size = 16.dp, stroke = 2f)
+                            Txt(t("thread.location.openMaps"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -655,21 +663,22 @@ internal fun PlanContent(
                             Box(Modifier.fillMaxWidth().aspectRatio(1.91f).background(Color.White.copy(alpha = 0.08f))) {
                                 if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                             }
-                        } else {
-                            Txt(t("chats.plan.link"), label, color = accent, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp))
-                            Box(Modifier.padding(top = 10.dp).size(56.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.94f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, PlanTint.deep(tint), size = 26.dp, stroke = 2f) }
                         }
-                        Txt(title, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = if (shotId.isNotEmpty()) 14.dp else 8.dp))
-                        Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Icon(Lucide.link2, c.mutedForeground, size = 13.dp, stroke = 2f)
-                            Txt(site, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                        // As a link reads in Messages: what it is and where it goes, with the way out at the end.
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (shotId.isEmpty()) Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, Color.White, size = 19.dp, stroke = 2f) }
+                            Column(Modifier.weight(1f)) {
+                                Txt(title, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, maxLines = 2)
+                                Txt(site, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                            }
+                            Icon(Lucide.arrowUpRight, Color.White.copy(alpha = 0.7f), size = 19.dp, stroke = 2f)
                         }
                     }
                 }
 
                 // Things to bring: who's bringing what.
                 if (bring.isNotEmpty() && !off) Column(Modifier.fillMaxWidth().tile().enter(5).padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 8.dp)) {
-                    Txt(t("chats.plan.bringTitle"), label, color = accent, weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))
+                    TileHead(Lucide.shoppingBasket, t("chats.plan.bringTitle"), accent, Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp))
                     bring.forEachIndexed { i, thing ->
                         val others = people.filter { it.who != me && i in it.bring }
                         val on = mine?.bring?.contains(i) == true
@@ -685,7 +694,7 @@ internal fun PlanContent(
 
                 // Its maker's questions: this person's answer to each, and everyone else's under it.
                 if (asks.isNotEmpty() && !off) Column(Modifier.fillMaxWidth().tile().enter(5).padding(horizontal = 20.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Txt(t("chats.plan.questions"), label, color = accent, weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    TileHead(Lucide.messageCircleQuestion, t("chats.plan.questions"), accent)
                     asks.forEachIndexed { i, q ->
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Txt(q, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), weight = FontWeight.Medium)
@@ -894,7 +903,7 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     val ordered = photos.sortedByDescending { it.optLong("at") }
     Column(modifier.fillMaxWidth().tile().padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt(t("chats.plan.photos"), P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = accent, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            TileHead(Lucide.images, t("chats.plan.photos"), accent, Modifier.weight(1f))
             if (ordered.isNotEmpty()) Txt(Fmt.number(ordered.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
         }
         // Three across, square, with a little space between: the tiles of what is on its way first.
@@ -1095,5 +1104,17 @@ private fun Confetti(modifier: Modifier) {
                 drawRoundRect(p.colour.copy(alpha = a), topLeft = Offset(x - p.w.dp.toPx() * flip / 2, y - p.h.dp.toPx() / 2), size = androidx.compose.ui.geometry.Size(p.w.dp.toPx() * flip, p.h.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.dp.toPx()))
             }
         }
+    }
+}
+
+/**
+ * A tile's heading, the same on every tile that holds things (times, the place, things to bring, questions, photos): the
+ * kind's mark in a small round and its name, at the start (plan-parts.tsx TileHead). The tiles about people are centred.
+ */
+@Composable
+internal fun TileHead(icon: app.parley.android.ui.icons.LineIcon, title: String, accent: Color, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.size(28.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) { Icon(icon, Color.White, size = 15.dp, stroke = 2.1f) }
+        Txt(title, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = accent, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
     }
 }

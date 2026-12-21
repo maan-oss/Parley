@@ -228,6 +228,57 @@ type BarProps = {
   // Room kept at the field's end while it isn't lifted (a sheet's close beside it, once its title has tucked away).
   reserve?: number;
 };
+// Whether the search under a phone's title is put away: the list under it scrolled past its own height puts it away; back at
+// the top, a pull down of a little more (a finger, or a wheel turned up) brings it back. A computer keeps it there.
+function useAwayOnScroll(row: RefObject<HTMLDivElement | null>, may: boolean): boolean {
+  const split = useIsSplit();
+  const [away, setAway] = useState(false);
+  const live = !split && may;
+  useEffect(() => {
+    if (!live) return;
+    const list = listOf(row.current);
+    if (!list) return;
+    const height = () => row.current?.offsetHeight ?? 56;
+    let gone = false;
+    let startY: number | null = null;
+    const put = (next: boolean) => {
+      if (next === gone) return;
+      gone = next;
+      setAway(next);
+    };
+    const onScroll = () => {
+      if (list.scrollTop > height() + 8) put(true);
+    };
+    const onStart = (e: TouchEvent) => {
+      startY = list.scrollTop <= 0 ? e.touches[0].clientY : null;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (startY === null || !gone) return;
+      if (list.scrollTop > 0) {
+        startY = null;
+        return;
+      }
+      if (e.touches[0].clientY - startY > 36) put(false);
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (gone && list.scrollTop <= 0 && e.deltaY < -4) put(false);
+    };
+    list.addEventListener("scroll", onScroll, { passive: true });
+    list.addEventListener("touchstart", onStart, { passive: true });
+    list.addEventListener("touchmove", onMove, { passive: true });
+    list.addEventListener("wheel", onWheel, { passive: true });
+    return () => {
+      list.removeEventListener("scroll", onScroll);
+      list.removeEventListener("touchstart", onStart);
+      list.removeEventListener("touchmove", onMove);
+      list.removeEventListener("wheel", onWheel);
+      // Lifted for a search, or moved to a computer's width: it comes back showing.
+      setAway(false);
+    };
+  }, [live, row]);
+  return live && away;
+}
+
 export function SearchBar({ fold, ...rest }: BarProps & { fold: SearchFold }) {
   return <SearchBarView {...rest} on={fold.on} onLift={fold.enter} onDrop={fold.leave} rowRef={fold.bar} />;
 }
@@ -271,8 +322,11 @@ function SearchBarView({
     field.current?.blur();
     onDrop();
   };
+  const away = useAwayOnScroll(rowRef, !on && !value);
   return (
-    <div ref={rowRef} className={cn("relative z-[1] shrink-0", className, on && liftPad)}>
+    // On a phone, as iPhone's search under a large title: it folds away up under the title once the list is scrolled past it,
+    // and stays away at the top of the list until the list is pulled down a little further (useAwayOnScroll).
+    <div ref={rowRef} data-search-away={away ? "" : undefined} className={cn("search-away relative z-[1] shrink-0", className, on && liftPad)}>
       <div className="relative flex items-center">
         <label
           data-search-field

@@ -1229,4 +1229,6 @@ export const et: Translation<typeof en> = {
   "native.defaultTimer": "Sõnumite vaiketaimer",
   "native.defaultTimerNote": "Vestlused, mida alustad nüüdsest, algavad selle taimeriga. Igal vestlusel võib siiski olla oma.",
   "native.timerNote": "Selle vestluse sõnumid kaovad, kui nad on vanemad kui sinu valitud aeg. Tärniga sõnumid jäävad alles. See muudab, mida see telefon ja su teised seadmed alles hoiavad, mitte seda, mida hoiab teine inimene.",
+  "appearance.pictureList": "Pildirežiim",
+  "appearance.pictureListSub": "Vestlused suurte nägudena, kolm kõrvuti, nimed all",
 };

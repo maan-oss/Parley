@@ -69,6 +69,9 @@ export interface PlanBody {
   // Its maker's own profile photo (small), as one of the plan's photos (by id): people with the link see who is hosting. Only
   // put there when its maker shows their photo to everyone.
   hostPhoto?: string;
+  // The colour taken from its own photo (for the link's card, PlanLook), and whether its name and time show in link previews.
+  tint?: string;
+  preview?: boolean;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
@@ -206,6 +209,7 @@ export function planFrom(value: unknown): PlanBody | null {
     : [];
   const photo = photoId(v.photo);
   const hostPhoto = photoId(v.hostPhoto);
+  const tint = typeof v.tint === "string" && /^#[0-9a-f]{6}$/i.test(v.tint) ? v.tint.toLowerCase() : undefined;
   const where = placeFrom(v.where);
   const news = Array.isArray(v.news)
     ? v.news
@@ -234,6 +238,8 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(photo ? { photo } : {}),
     ...(where ? { where } : {}),
     ...(hostPhoto ? { hostPhoto } : {}),
+    ...(tint ? { tint } : {}),
+    ...(v.preview === true ? { preview: true } : {}),
   };
 }
 
@@ -248,6 +254,59 @@ export function planOwnPhotos(plan: PlanBody): Set<string> {
 }
 
 // A link to the place in a maps app: its position when it was found in a search, otherwise its words.
+// What a plan's link shows in another app (WhatsApp, Messages, a feed), kept by the server in the clear, so it is only
+// what its maker lets out: the background it wears (a stock one, by number), the colour taken from its own photo, and its
+// name and first time only when they turned on "Show the name in link previews" (PlanBody.preview). Never its own photo,
+// its place, its words or who is coming.
+export interface PlanLook {
+  cover?: number;
+  tint?: string;
+  title?: string;
+  when?: number;
+  tz?: string;
+}
+
+// A colour as #rrggbb, from that or the hsl() the app takes from a photo (plan-parts.tsx tintFromImage); undefined otherwise.
+export function colourHex(c: string | null | undefined): string | undefined {
+  if (!c) return undefined;
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c.toLowerCase();
+  const m = /^hsl\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%\s*\)$/i.exec(c);
+  if (!m) return undefined;
+  const h = Number(m[1]) % 360, s = Number(m[2]) / 100, l = Number(m[3]) / 100;
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return "#" + [f(0), f(8), f(4)].map((x) => Math.round(x * 255).toString(16).padStart(2, "0")).join("");
+}
+
+export function planLookOf(plan: PlanBody): PlanLook {
+  const look: PlanLook = {};
+  if (!plan.photo) look.cover = plan.cover;
+  const tint = colourHex(plan.tint);
+  if (tint) look.tint = tint;
+  if (plan.preview) {
+    look.title = plan.title.slice(0, 80);
+    const at = plan.fixed !== null ? plan.times[plan.fixed] : plan.times.length === 1 ? plan.times[0] : undefined;
+    if (at) look.when = at.start;
+    if (plan.tz) look.tz = plan.tz;
+  }
+  return look;
+}
+
+// A look as the server takes it: anything else is left out.
+export function planLookFrom(value: unknown): PlanLook | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, unknown>;
+  const look: PlanLook = {};
+  if (Number.isInteger(v.cover) && (v.cover as number) >= 0 && (v.cover as number) < PLAN_COVERS) look.cover = v.cover as number;
+  if (typeof v.tint === "string" && /^#[0-9a-f]{6}$/i.test(v.tint)) look.tint = v.tint.toLowerCase();
+  const title = text(v.title, 80)?.replace(/\s+/g, " ");
+  if (title) look.title = title;
+  if (typeof v.when === "number" && Number.isFinite(v.when) && v.when > 0) look.when = Math.round(v.when);
+  if (typeof v.tz === "string" && v.tz.length <= 64 && /^[A-Za-z0-9_/+-]+$/.test(v.tz)) look.tz = v.tz;
+  return look;
+}
+
 export function placeMapsUrl(plan: Pick<PlanBody, "place" | "where">): string | null {
   const w = plan.where;
   if (w && typeof w.lat === "number" && typeof w.lon === "number") return `https://maps.google.com/?q=${encodeURIComponent([w.name, w.detail].filter(Boolean).join(", "))}&ll=${w.lat},${w.lon}`;

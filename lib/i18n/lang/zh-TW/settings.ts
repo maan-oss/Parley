@@ -1229,4 +1229,6 @@ export const zhTW: Translation<typeof en> = {
   "native.defaultTimer": "預設訊息計時器",
   "native.defaultTimerNote": "從現在起你發起的聊天會使用此計時器。每個聊天仍可以有自己的計時器。",
   "native.timerNote": "此聊天中的訊息在超過你選擇的時間後消失。加上星號的訊息會保留。這改變的是這支手機和你的其他裝置保留的內容，而不是對方保留的內容。",
+  "appearance.pictureList": "圖片模式",
+  "appearance.pictureListSub": "聊天以大頭像顯示，每列三個，下方顯示名字",
 };

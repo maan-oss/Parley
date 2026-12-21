@@ -55,6 +55,17 @@ export const PLAN_ART = 8;
 export const PLAN_PHOTO_FIRST = 16;
 export const PLAN_PHOTOS = 36;
 export const PLAN_COVERS = PLAN_PHOTO_FIRST + PLAN_PHOTOS;
+// The colour backgrounds (covers PLAN_ART and on), each three colours from its head to its foot.
+export const PLAN_COVER_COLOURS: readonly (readonly [string, string, string])[] = [
+  ["#f2385a", "#b12c9c", "#4338ca"],
+  ["#4facf7", "#2f6fe4", "#1c2f8e"],
+  ["#5cc97b", "#2a9d6a", "#11574a"],
+  ["#ffb24a", "#f0742c", "#b5391b"],
+  ["#ff86b8", "#e0477e", "#8c2a63"],
+  ["#b796f7", "#7b4edc", "#3a2390"],
+  ["#ff7163", "#d8352d", "#7c1721"],
+  ["#ffd766", "#efa72c", "#b26713"],
+];
 
 // A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).
 export const PLAN_LINK_RE = /https?:\/\/([^\s/]+)\/plan\/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})/;

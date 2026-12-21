@@ -1250,4 +1250,6 @@ export const lv: Translation<typeof en> = {
   "native.defaultTimer": "Noklusējuma ziņu taimeris",
   "native.defaultTimerNote": "Tērzēšanas, ko sāksiet no šī brīža, sāksies ar šo taimeri. Katrai tērzēšanai joprojām var būt savs.",
   "native.timerNote": "Ziņas šajā tērzēšanā pazūd, kad tās kļūst vecākas par jūsu izvēlēto laiku. Ziņas ar zvaigznīti paliek. Tas maina to, ko glabā šis tālrunis un jūsu citas ierīces, nevis to, ko glabā otra persona.",
+  "appearance.pictureList": "Attēlu režīms",
+  "appearance.pictureListSub": "Tērzēšanas kā lielas sejas, pa trim rindā, ar vārdiem apakšā",
 };

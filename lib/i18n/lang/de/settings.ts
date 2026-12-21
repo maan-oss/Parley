@@ -1229,4 +1229,6 @@ export const de: Translation<typeof en> = {
   "native.defaultTimer": "Standard-Nachrichtentimer",
   "native.defaultTimerNote": "Chats, die du ab jetzt beginnst, starten mit diesem Timer. Jeder Chat kann trotzdem seinen eigenen haben.",
   "native.timerNote": "Nachrichten in diesem Chat verschwinden, sobald sie älter als die gewählte Zeit sind. Markierte Nachrichten bleiben. Das ändert, was dieses Handy und deine anderen Geräte behalten, nicht was die andere Person behält.",
+  "appearance.pictureList": "Bildmodus",
+  "appearance.pictureListSub": "Chats als große Gesichter, drei nebeneinander, mit Namen darunter",
 };

@@ -1260,4 +1260,6 @@ export const hr: Translation<typeof en> = {
   "native.defaultTimer": "Zadani mjerač vremena poruka",
   "native.defaultTimerNote": "Razgovori koje započnete od sada počinju s ovim mjeračem vremena. Svaki razgovor i dalje može imati svoj.",
   "native.timerNote": "Poruke u ovom razgovoru nestaju kad postanu starije od vremena koje odaberete. Poruke sa zvjezdicom ostaju. To mijenja ono što čuvaju ovaj telefon i vaši drugi uređaji, a ne ono što čuva druga osoba.",
+  "appearance.pictureList": "Način slika",
+  "appearance.pictureListSub": "Razgovori kao velika lica, tri u redu, s imenima ispod",
 };

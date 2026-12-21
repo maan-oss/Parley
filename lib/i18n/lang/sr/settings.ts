@@ -1254,4 +1254,6 @@ export const sr: Translation<typeof en> = {
   "native.defaultTimer": "Podrazumevani tajmer poruka",
   "native.defaultTimerNote": "Ćaskanja koja počnete od sada počinju sa ovim tajmerom. Svako ćaskanje i dalje može da ima svoj.",
   "native.timerNote": "Poruke u ovom ćaskanju nestaju kada postanu starije od vremena koje izaberete. Poruke sa zvezdicom ostaju. To menja šta čuvaju ovaj telefon i vaši drugi uređaji, a ne šta čuva druga osoba.",
+  "appearance.pictureList": "Режим слика",
+  "appearance.pictureListSub": "Ћаскања као велика лица, по три у реду, са именима испод",
 };

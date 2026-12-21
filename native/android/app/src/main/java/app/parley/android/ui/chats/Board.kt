@@ -368,55 +368,30 @@ object BoardOverlay {
         val fade = remember(o) { Animatable(0f) }
         val scroll = rememberScrollState()
         LaunchedEffect(o, leaving) {
+            // grow-overlay.tsx (side): pushed in from the end edge over a shade, and back out the same way.
             if (!leaving) {
-                launch { fade.animateTo(1f, tween(140)) }
-                grow.animateTo(1f, spring(dampingRatio = 0.82f, stiffness = 190f))
+                fade.snapTo(1f)
+                grow.animateTo(1f, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
             } else {
-                val back = o.from != null && scroll.value < 4
-                if (back) {
-                    launch { delay(190); fade.animateTo(0f, tween(150)) }
-                    grow.animateTo(0f, spring(dampingRatio = 1f, stiffness = 340f))
-                } else {
-                    launch { fade.animateTo(0f, tween(200)) }
-                    grow.animateTo(0.6f, tween(200))
-                }
+                grow.animateTo(0f, tween(320, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
                 open = null
                 leaving = false
             }
         }
         androidx.activity.compose.BackHandler { leaving = true }
+        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val w = with(density) { maxWidth.toPx() }
-            val h = with(density) { maxHeight.toPx() }
-            val from = o.from
+            // The page under it dims a little as the board comes over it.
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.25f)))
             Box(
                 Modifier.fillMaxSize()
                     .graphicsLayer {
                         val p = grow.value
-                        alpha = fade.value
-                        if (from != null && from.width > 40f) {
-                            val k = from.width / w
-                            val s = k + (1f - k) * p
-                            transformOrigin = TransformOrigin(0f, 0f)
-                            scaleX = s; scaleY = s
-                            translationX = from.left * (1f - p)
-                            translationY = from.top * (1f - p)
-                            val cut = (h - from.height / k).coerceAtLeast(0f) * (1f - p)
-                            val corner = (22.dp.toPx() / k) * (1f - p)
-                            shape = object : Shape {
-                                override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density) =
-                                    Outline.Rounded(RoundRect(0f, 0f, size.width, (size.height - cut).coerceAtLeast(1f), CornerRadius(corner)))
-                            }
-                            clip = true
-                        } else {
-                            translationY = (1f - p) * 28.dp.toPx()
-                        }
+                        translationX = (1f - p) * w * (if (rtl) -1f else 1f)
+                        shadowElevation = if (p < 1f) 24.dp.toPx() else 0f
                     }
-                    .drawBehind {
-                        // The card's own colour as it leaves its place, the page's once it is open: one colour all the way,
-                        // whatever the theme, never a flash of a different one.
-                        drawRect(androidx.compose.ui.graphics.lerp(c.field, c.background, grow.value.coerceIn(0f, 1f)))
-                    }
+                    .background(c.background)
                     .pointerInput(Unit) { detectTapGestures { } },
             ) {
                 GroupBoard(o.chatId, scroll) { leaving = true }

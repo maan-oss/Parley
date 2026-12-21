@@ -1033,7 +1033,8 @@ impl Engine {
     /// (caption, w, h, thumb, duration). Sealed here under a key of its own, which goes to everyone who may see it.
     /// A new plan (plan-sheet.tsx): sealed here with a key of its own that lives only in its link (after the "#", so no server
     /// ever sees it), kept by the server for a month after its last time, and its maker's own answer (going, every time works).
-    /// `plan_json` is lib/plans.ts PlanBody. Answers {id, key, link}.
+    /// `plan_json` is lib/plans.ts PlanBody. Answers {id, key, link}. Its look (what its link shows in other apps,
+    /// lib/plans.ts planLookOf) goes beside it in the clear.
     pub async fn make_plan(&self, plan_json: String, name: String) -> Result<String, EngineError> {
         let plan: Value = serde_json::from_str(&plan_json).map_err(|_| fail("failed"))?;
         let inner = self.inner.clone();
@@ -1046,7 +1047,7 @@ impl Engine {
                     return Err(fail("failed"));
                 }
                 let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
-                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64 })).await.map_err(api_err)?;
+                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan) })).await.map_err(api_err)?;
                 let id = s(&res, "id").to_string();
                 if id.is_empty() {
                     return Err(fail(res.get("error").and_then(|e| e.as_str()).unwrap_or("failed")));
@@ -1161,7 +1162,7 @@ impl Engine {
                 let Some(body) = secret::seal_with(&key, &plan) else { return json!({ "code": "failed" }).to_string() };
                 let times = plan.get("times").and_then(|t| t.as_array()).cloned().unwrap_or_default();
                 let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
-                let mut req = json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64 });
+                let mut req = json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan) });
                 if !note_title.is_empty() {
                     let note = json!({ "title": note_title.chars().take(120).collect::<String>(), "body": note_body.chars().take(400).collect::<String>() });
                     if let Some(sealed) = secret::seal_with(&key, &note) {
@@ -5585,4 +5586,34 @@ mod timer_tests {
         assert!(!expired(&old, timer_ms("off"), now));
         assert_eq!(timer_ms("90d"), Some(90 * 24 * 60 * 60 * 1000));
     }
+}
+
+/// What a plan's link shows in other apps (lib/plans.ts planLookOf, the same sum): its stock background, its own photo's
+/// colour, and its name and time only when its maker turned on showing them. Never its own photo, place or words.
+fn plan_look(plan: &Value) -> Value {
+    let mut look = json!({});
+    let own = plan.get("photo").and_then(|p| p.as_str()).is_some_and(|p| !p.is_empty());
+    if !own {
+        if let Some(c) = plan.get("cover").and_then(|c| c.as_i64()) {
+            look["cover"] = json!(c);
+        }
+    }
+    if let Some(t) = plan.get("tint").and_then(|t| t.as_str()) {
+        look["tint"] = json!(t);
+    }
+    if plan.get("preview").and_then(|p| p.as_bool()) == Some(true) {
+        let title: String = plan.get("title").and_then(|t| t.as_str()).unwrap_or("").chars().take(80).collect();
+        if !title.is_empty() {
+            look["title"] = json!(title);
+        }
+        let times = plan.get("times").and_then(|t| t.as_array()).cloned().unwrap_or_default();
+        let fixed = plan.get("fixed").and_then(|f| f.as_u64()).map(|f| f as usize).or(if times.len() == 1 { Some(0) } else { None });
+        if let Some(at) = fixed.and_then(|f| times.get(f)).and_then(|t| t.get("start")).and_then(|x| x.as_i64()) {
+            look["when"] = json!(at);
+        }
+        if let Some(tz) = plan.get("tz").and_then(|t| t.as_str()) {
+            look["tz"] = json!(tz);
+        }
+    }
+    look
 }

@@ -4255,6 +4255,15 @@ html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong:not([data-shee
 html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong[data-sheet-panel] {
   max-height: calc(var(--vvh) - var(--sheet-top, max(10px, env(safe-area-inset-top))));
 }
+/* On a phone, with the keys up, a sheet runs on under them in its own colour: whatever lies between its foot and the top of
+   the keys (while the two move on their own curves, or where the browser's measure of the keys is a little off) is the
+   sheet, never a strip of the page behind it. Drawn as the panel's shadow, moved down by the keys' height, because the
+   panel clips what is inside it; its own soft shadow is let go while the keys are up, as nothing is under its foot. */
+@media (width < 48rem) {
+  html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong[data-sheet-panel] {
+    box-shadow: 0 calc(var(--kb, 0px) + 24px) 0 0 var(--sheet-solid);
+  }
+}
 /* A sheet held to what is left above the keys shrinks on the same curve as its foot rises, so its top stays where it was
    rather than dropping by the keys' height and climbing back. A tall sheet names where its top is (--sheet-top). */
 :where(html[data-kb-overlay] [role="dialog"].glass-strong:not([data-sheet-panel])) {
@@ -5928,5 +5937,38 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 @media (prefers-reduced-motion: reduce) {
   .perk-name {
     animation: none;
+  }
+}
+
+/* The search under a phone's title, put away as the list is scrolled (search-fold.tsx useAwayOnScroll): it folds up under the
+   title, its room closing on the same curve, and opens again when the list is pulled down at its top. */
+@media (width < 48rem) {
+  .search-away {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      padding-bottom 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 200ms ease;
+  }
+  .search-away > * {
+    min-height: 0;
+    transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .search-away[data-search-away] {
+    grid-template-rows: 0fr;
+    padding-bottom: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .search-away[data-search-away] > * {
+    overflow: hidden;
+    transform: translateY(-14px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-away,
+  .search-away > * {
+    transition: none;
   }
 }

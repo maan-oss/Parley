@@ -250,3 +250,8 @@ export function useInPlaceLinks() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 }
+
+// The New chat sheet on a phone goes down first and the address changes after (chats-frame.tsx): changing the address
+// redraws the chats screen under it, and done at the tap that work landed in the sheet's first frames going down, which a
+// phone felt as a stutter. The frame sets this while the sheet is up; true when it took the close.
+export const newSheetCloser: { current: null | (() => boolean) } = { current: null };

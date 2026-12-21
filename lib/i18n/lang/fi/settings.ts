@@ -1229,4 +1229,6 @@ export const fi: Translation<typeof en> = {
   "native.defaultTimer": "Viestien oletusajastin",
   "native.defaultTimerNote": "Tästä lähtien aloittamasi keskustelut alkavat tällä ajastimella. Jokaisella keskustelulla voi silti olla oma ajastimensa.",
   "native.timerNote": "Tämän keskustelun viestit katoavat, kun ne ovat valitsemaasi aikaa vanhempia. Tähdellä merkityt viestit jäävät. Tämä muuttaa sitä, mitä tämä puhelin ja muut laitteesi säilyttävät, ei sitä, mitä toinen henkilö säilyttää.",
+  "appearance.pictureList": "Kuvatila",
+  "appearance.pictureListSub": "Keskustelut isoina kasvoina, kolme rinnakkain, nimet alla",
 };

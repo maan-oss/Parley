@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
-import { Ban, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, Pencil, Share, X } from "lucide-react";
+import { ArrowUpRight, Ban, CalendarClock, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, MessageCircleQuestion, Navigation, Pencil, Share, ShoppingBasket, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_GOING_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, placeMapsUrl, planLink, planOwnPhotos, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanLink, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
@@ -13,7 +13,7 @@ import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
-import { CLUSTER_MAX, PlanCover, PlanFace, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
+import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
 import { callOffPlan, changePlan, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
 import { PlaceGlyph, PlaceMap } from "./plan-place";
 import type { PlanShots } from "./plan-form";
@@ -411,7 +411,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         {/* Finding a time: which work for each person, how many can make each, and (for its maker) picking one. */}
         {plan.times.length > 1 && !off && (
           <motion.section {...enter(2)} className={cn(tile, "gap-1 px-2 pt-4 pb-2")} aria-labelledby="plan-times">
-            <h2 id="plan-times" className={cn(label, "pb-1.5")}>{t("chats.plan.whichTimes")}</h2>
+            <TileHead id="plan-times" icon={CalendarClock} className="px-3 pb-1.5">{t("chats.plan.whichTimes")}</TileHead>
             <ul className="flex flex-col">
               {plan.times.map((time, i) => {
                 const can = people.filter((p) => p.answer.can.includes(i));
@@ -498,21 +498,28 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
         {/* Where: the kind of place it is, its name and the rest of its address, and the way into Maps. */}
         {plan.place && !off && (
-          <motion.section {...enter(4)} className={cn(tile, "items-center gap-2 px-5 py-[18px] text-center")} data-plan-place>
-            <h2 className={label}>{t("thread.preview.location")}</h2>
+          <motion.section {...enter(4)} className={cn(tile, "overflow-hidden")} aria-labelledby="plan-place" data-plan-place>
+            {/* The map edge to edge across the top, the place's own picture as its pin; tapped, it opens Maps there. */}
             {placeMap.url && plan.where ? (
-              <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={t("thread.location.openMaps")} className="my-1 block w-full transition-[scale] active:scale-[0.985]">
-                <PlaceMap src={placeMap.url} kind={plan.where.kind} />
+              <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={t("thread.location.openMaps")} className="block">
+                <PlaceMap src={placeMap.url} kind={plan.where.kind} className="rounded-none shadow-none" />
               </a>
             ) : (
-              <PlaceGlyph kind={plan.where?.kind ?? "pin"} size={52} className="my-0.5" />
+              <TileHead id="plan-place" icon={MapPin} className="px-5 pt-[18px]">{t("thread.preview.location")}</TileHead>
             )}
-            <p className="line-clamp-2 text-[17px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{plan.where?.name ?? plan.place}</p>
-            {plan.where?.detail && <p className="-mt-1 line-clamp-2 text-[13px] leading-snug text-muted-foreground" dir="auto">{plan.where.detail}</p>}
-            <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" className="mt-1 flex h-[38px] items-center gap-[7px] rounded-full bg-white/16 px-4 text-[13px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]">
-              <MapPin size={15} strokeWidth={2} aria-hidden />
-              {t("thread.location.openMaps")}
-            </a>
+            <div className={cn("flex items-center gap-3 px-5", placeMap.url ? "pt-3.5" : "pt-3")}>
+              <PlaceGlyph kind={plan.where?.kind ?? "pin"} size={40} />
+              <div className="min-w-0 flex-1">
+                <p id={placeMap.url ? "plan-place" : undefined} className="line-clamp-2 text-[17px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{plan.where?.name ?? plan.place}</p>
+                {plan.where?.detail && <p className="line-clamp-2 text-[13px] leading-snug text-muted-foreground" dir="auto">{plan.where.detail}</p>}
+              </div>
+            </div>
+            <div className="px-4 pt-3.5 pb-4">
+              <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/16 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.98]" data-plan-directions>
+                <Navigation size={16} strokeWidth={2} aria-hidden />
+                {t("thread.location.openMaps")}
+              </a>
+            </div>
           </motion.section>
         )}
 
@@ -526,7 +533,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         {/* Things to bring: who's bringing what. */}
         {plan.bring.length > 0 && !off && (
           <motion.section {...enter(5)} className={cn(tile, "gap-1 px-3 pt-4 pb-2")} aria-labelledby="plan-bring">
-            <h2 id="plan-bring" className={cn(label, "pb-1")}>{t("chats.plan.bringTitle")}</h2>
+            <TileHead id="plan-bring" icon={ShoppingBasket} className="px-2 pb-1">{t("chats.plan.bringTitle")}</TileHead>
             <ul className="flex flex-col">
               {plan.bring.map((thing, i) => {
                 const by = people.filter((p) => p.answer.bring.includes(i));
@@ -549,7 +556,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         {/* The questions its maker asked: this person's answer to each, and everyone else's under it. */}
         {asks.length > 0 && !off && (
           <motion.section {...enter(5)} className={cn(tile, "gap-4 px-5 py-[18px]")} aria-labelledby="plan-asks">
-            <h2 id="plan-asks" className={label}>{t("chats.plan.questions")}</h2>
+            <TileHead id="plan-asks" icon={MessageCircleQuestion}>{t("chats.plan.questions")}</TileHead>
             {asks.map((q, i) => {
               const others = people.filter((p) => p.who !== me && p.answer.replies?.[i]?.trim());
               return (
@@ -918,7 +925,6 @@ function FaceCluster({ faces }: { faces: { who: string; name: string; hue: numbe
 // One of a plan's links: the page's own card when its maker's app read one (its picture across the top, its title, its
 // site), else what its maker called it over a plain glyph. The whole tile opens it.
 function LinkTile({ id, planKey, link, index }: { id: string; planKey: string; link: PlanLink; index: number }) {
-  const { t } = useI18n();
   const shot = usePlanPhoto(id, planKey, link.preview?.photo, true).url;
   const host = (() => {
     try {
@@ -929,32 +935,33 @@ function LinkTile({ id, planKey, link, index }: { id: string; planKey: string; l
   })();
   const title = link.label ?? link.preview?.title ?? host;
   const site = link.preview?.site ?? host;
+  // As a link reads in Messages: its page's picture across the top when it has one, then what it is and where it goes, with
+  // the way out at the end. Without a picture, the link's mark in its own tile at the start.
   return (
-    <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="glass flex flex-col overflow-hidden rounded-[28px] text-center transition-[scale] active:scale-[0.98]" data-plan-url={index}>
-      {link.preview?.photo ? (
+    <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="glass flex flex-col overflow-hidden rounded-[28px] transition-[scale] active:scale-[0.985]" data-plan-url={index}>
+      {link.preview?.photo && (
         // The picture keeps the tile's shape while it is opened with the key, so nothing jumps when it arrives.
         <span className="block aspect-[1.91/1] w-full bg-white/8" data-plan-url-shot>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {shot && <img src={shot} alt="" className="size-full object-cover" />}
         </span>
-      ) : (
-        <span className="flex flex-col items-center gap-2 px-5 pt-[18px]">
-          <span className="text-[15px] font-semibold text-(--plan-accent)">{t("chats.plan.link")}</span>
-          <span className="my-0.5 grid size-14 place-items-center rounded-[16px] bg-white/94 text-(--plan-deep)">
-            <Link2 size={26} strokeWidth={2} aria-hidden />
-          </span>
-        </span>
       )}
-      <span className={cn("flex flex-col items-center gap-0.5 px-5 pb-[18px]", link.preview?.photo ? "pt-3.5" : "pt-2")}>
-        <span className="line-clamp-2 text-[16px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{title}</span>
-        <span className="flex max-w-full items-center gap-1.5 text-[13px] text-muted-foreground">
-          <Link2 size={13} strokeWidth={2} aria-hidden className="shrink-0" />
-          <span className="truncate">{site}</span>
+      <span className="flex items-center gap-3 px-5 py-4">
+        {!link.preview?.photo && (
+          <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-white/14">
+            <Link2 size={19} strokeWidth={2} aria-hidden />
+          </span>
+        )}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="line-clamp-2 text-[16px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{title}</span>
+          <span className="truncate text-[13px] text-muted-foreground">{site}</span>
         </span>
+        <ArrowUpRight size={19} strokeWidth={2} aria-hidden className="shrink-0 opacity-70 rtl:-scale-x-100" />
       </span>
     </a>
   );
 }
+
 
 // One answer to a plan's question: kept as typed, and sent when the field is left or Done is pressed (and only if it changed).
 // A newer answer from elsewhere (this person on another device) shows when the field isn't being typed in.

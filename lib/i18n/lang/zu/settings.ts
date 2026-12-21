@@ -1229,4 +1229,6 @@ export const zu: Translation<typeof en> = {
   "native.defaultTimer": "Isibali-sikhathi semilayezo esizenzakalelayo",
   "native.defaultTimerNote": "Izingxoxo ozoziqala kusukela manje zizoqala ngalesi sibali-sikhathi. Ingxoxo ngayinye isengaba nesayo.",
   "native.timerNote": "Imilayezo kule ngxoxo iyahamba uma isidala kunesikhathi osikhethayo. Imilayezo enenkanyezi iyasala. Kushintsha lokho okugcinwa yile foni namanye amadivayisi akho, hhayi lokho okugcinwa omunye umuntu.",
+  "appearance.pictureList": "Imodi yezithombe",
+  "appearance.pictureListSub": "Izingxoxo njengobuso obukhulu, obuthathu emgqeni, namagama ngaphansi",
 };

@@ -1229,4 +1229,6 @@ export const ja: Translation<typeof en> = {
   "native.defaultTimer": "メッセージの既定のタイマー",
   "native.defaultTimerNote": "これから始めるチャットは、このタイマーで始まります。チャットごとに個別のタイマーも設定できます。",
   "native.timerNote": "このチャットのメッセージは、選んだ時間より古くなると消えます。スター付きのメッセージは残ります。変わるのはこのスマートフォンとあなたのほかのデバイスが保存する内容で、相手が保存する内容は変わりません。",
+  "appearance.pictureList": "写真モード",
+  "appearance.pictureListSub": "チャットを大きな顔で3つずつ並べ、下に名前を表示",
 };

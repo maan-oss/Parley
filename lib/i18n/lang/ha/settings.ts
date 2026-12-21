@@ -1229,4 +1229,6 @@ export const ha: Translation<typeof en> = {
   "native.defaultTimer": "Tsohuwar mai ƙidayar lokacin saƙonni",
   "native.defaultTimerNote": "Tattaunawar da ka fara daga yanzu za su fara da wannan mai ƙidayar lokaci. Kowace tattaunawa na iya samun nata.",
   "native.timerNote": "Saƙonni a wannan tattaunawar suna tafiya da zarar sun tsufa fiye da lokacin da ka zaɓa. Saƙonnin da aka yi wa tauraro suna zama. Yana canza abin da wannan wayar da sauran na'urorinka suke ajiyewa, ba abin da ɗayan mutumin yake ajiyewa ba.",
+  "appearance.pictureList": "Yanayin hoto",
+  "appearance.pictureListSub": "Hirarraki a matsayin manyan fuskoki, uku a jere, da sunaye a ƙasa",
 };

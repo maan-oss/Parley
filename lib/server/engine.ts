@@ -939,10 +939,10 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
     message.cipher = JSON.stringify(checked.envelope);
     message.body = "";
     message.meta = clearMeta(message.meta);
-  } else if (encryptsKind(message.kind, message.meta) && !(message.kind === "location" && m.meta?.live)) {
-    // Text, photos, files and the other encrypted kinds only arrive sealed: the server never keeps their words in the clear.
-    // A live location is the exception, sent in the clear as it always was. Only a location can ask for one (checkLocation
-    // below checks the request), so text can't slip past this by carrying a live flag.
+  } else if (encryptsKind(message.kind, message.meta)) {
+    // Text, photos, files, places and the other encrypted kinds only arrive sealed: the server never keeps their words in the
+    // clear. That includes a live location: every app seals the share and each position after it with the share's own key, so
+    // a share started in the clear (as the first ones were) is refused now. Only its timing (meta.live) is the server's.
     return failure("e2e.badEnvelope");
   }
   if (message.kind === "album" && (message.meta.items?.length ?? 0) < 2) return failure("media.albumTooSmall");
@@ -1350,7 +1350,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   }
   if (patch.mediaCleanup !== undefined && !CLEANUPS.includes(patch.mediaCleanup)) return "settings.unavailable";
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "statusArchive", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard", "findByNumber"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "statusArchive", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard", "findByNumber", "pictureList"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";

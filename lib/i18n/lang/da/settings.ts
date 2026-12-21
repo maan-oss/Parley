@@ -1229,4 +1229,6 @@ export const da: Translation<typeof en> = {
   "native.defaultTimer": "Standardtimer for beskeder",
   "native.defaultTimerNote": "Chats, du starter fra nu af, begynder med denne timer. Hver chat kan stadig have sin egen.",
   "native.timerNote": "Beskeder i denne chat forsvinder, når de er ældre end den tid, du vælger. Stjernemarkerede beskeder bliver. Det ændrer, hvad denne telefon og dine andre enheder gemmer, ikke hvad den anden person gemmer.",
+  "appearance.pictureList": "Billedtilstand",
+  "appearance.pictureListSub": "Chats som store ansigter, tre på række, med navne nedenunder",
 };

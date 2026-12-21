@@ -1229,4 +1229,6 @@ export const ms: Translation<typeof en> = {
   "native.defaultTimer": "Pemasa mesej lalai",
   "native.defaultTimerNote": "Sembang yang anda mulakan mulai sekarang bermula dengan pemasa ini. Setiap sembang masih boleh ada pemasanya sendiri.",
   "native.timerNote": "Mesej dalam sembang ini hilang apabila lebih lama daripada masa yang anda pilih. Mesej berbintang kekal. Ia mengubah apa yang disimpan oleh telefon ini dan peranti anda yang lain, bukan apa yang disimpan oleh orang lain.",
+  "appearance.pictureList": "Mod gambar",
+  "appearance.pictureListSub": "Sembang sebagai wajah besar, tiga sebaris, dengan nama di bawah",
 };

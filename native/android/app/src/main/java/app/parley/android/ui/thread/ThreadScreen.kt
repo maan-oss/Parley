@@ -1881,6 +1881,8 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
         })
         add(app.parley.android.ui.components.MenuItem("info", if (group) t("info.groupInfo") else t("info.contactInfo"), Lucide.info) { if (direct) chat.otherId?.let { nav.push(Route.Person(it)) } else nav.push(Route.GroupInfo(chat.id)) })
         if (hasBoard(chat)) add(app.parley.android.ui.components.MenuItem("board", t("groups.board.title"), Lucide.stickyNote) { app.parley.android.ui.chats.BoardOverlay.show(chat.id) })
+        // thread.tsx: a one-to-one chat's Shared page, what the two of you have sent each other in one place.
+        if (direct && !selfChat) add(app.parley.android.ui.components.MenuItem("front", t("chats.front.open"), Lucide.layoutGrid) { nav.push(Route.SharedMedia(chat.id)) })
         add(app.parley.android.ui.components.MenuItem("dis", t("thread.disappearing.title"), Lucide.timer, detail = dis ?: t("thread.disappearing.off"), divider = true) { app.parley.android.ui.chats.DisappearingSheet.open(chat) })
         add(app.parley.android.ui.components.MenuItem("wall", t("thread.wallpaper.title"), Lucide.wallpaper) { Wallpapers.open(chat.id, chat.rawJson) })
         add(app.parley.android.ui.components.MenuItem("more", t("common.more"), Lucide.ellipsis, divider = true, children = rest) {})

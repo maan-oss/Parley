@@ -1229,4 +1229,6 @@ export const zhCN: Translation<typeof en> = {
   "native.defaultTimer": "默认消息计时器",
   "native.defaultTimerNote": "从现在起你发起的聊天将使用此计时器。每个聊天仍可以有自己的计时器。",
   "native.timerNote": "此聊天中的消息在超过你选择的时间后消失。星标消息会保留。这改变的是这部手机和你的其他设备保留的内容，而不是对方保留的内容。",
+  "appearance.pictureList": "图片模式",
+  "appearance.pictureListSub": "聊天以大头像显示，每行三个，下方显示名字",
 };

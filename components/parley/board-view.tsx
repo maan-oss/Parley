@@ -16,6 +16,7 @@ import { PlanCover } from "./plan-parts";
 import { copyText } from "./call-link-store";
 import { lazyPart } from "./lazy";
 import { GrowOverlay } from "./grow-overlay";
+import { ChatShelves } from "./chat-front";
 import { BOARD_ICONS } from "./board-icons";
 import { boardOrder, pinOnBoard, removeFromBoard, setBoardFace, tickOnBoard, useGroupBoard, type BoardEntry, type BoardOpen } from "./board-live";
 
@@ -117,7 +118,9 @@ export function BoardPage({
   foot,
   footer,
   onBack,
+  hideMembers = false,
 }: {
+  hideMembers?: boolean;
   face: BoardFace;
   top?: ReactNode;
   under?: ReactNode;
@@ -167,7 +170,7 @@ export function BoardPage({
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[640px] items-center gap-2.5 px-4 pt-3.5">
+      {!hideMembers && <div className="mx-auto flex w-full max-w-[640px] items-center gap-2.5 px-4 pt-3.5">
         {face.faces && face.faces.length > 0 && (
           <span className="flex shrink-0 -space-x-2 rtl:space-x-reverse" aria-hidden>
             {face.faces.slice(0, 4).map((u) => (
@@ -182,7 +185,7 @@ export function BoardPage({
             {t("groups.board.count", { count: entries.length })}
           </span>
         )}
-      </div>
+      </div>}
 
       {under}
 
@@ -208,8 +211,20 @@ export function BoardPage({
                   <Pin size={13} strokeWidth={2.2} aria-hidden />
                   {t("groups.board.pinned")}
                 </p>
-                <div className="mb-[18px] flex flex-col gap-5" data-board-pinned>
-                  <AnimatePresence initial={false}>{pinned.map((e, i) => card(e, true, i))}</AnimatePresence>
+                {/* Pinned things side by side, swiped along with the thumb (one pinned is the width of the page), as a chat's
+                    notices are at the top of a group in KakaoTalk. */}
+                <div className={cn("mb-[18px]", pinned.length > 1 && "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none]")} data-board-pinned>
+                  <AnimatePresence initial={false}>
+                    {pinned.map((e, i) =>
+                      pinned.length > 1 ? (
+                        <div key={e.id} className="w-[86%] shrink-0 snap-start">
+                          {card(e, true, i)}
+                        </div>
+                      ) : (
+                        card(e, true, i)
+                      ),
+                    )}
+                  </AnimatePresence>
                 </div>
               </>
             )}
@@ -493,7 +508,7 @@ export function BoardTile({ chat }: { chat: Chat }) {
 // The board over the screen it was opened from, growing out of its card on a phone.
 export function BoardOverlay({ chat, onClose, from }: { chat: Chat; onClose: () => void; from?: () => HTMLElement | null }) {
   return (
-    <GrowOverlay onClose={onClose} from={from}>
+    <GrowOverlay onClose={onClose} from={from} side>
       <GroupBoard chat={chat} onBack={onClose} />
     </GrowOverlay>
   );
@@ -618,7 +633,7 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
     </>
   );
 
-  const under = board?.open ? (
+  const linkRow = board?.open ? (
     <div className="mx-auto w-full max-w-[640px] px-4 pt-2.5">
       <button type="button" onClick={() => void share()} className="glass flex w-full items-center gap-2.5 rounded-full py-2 ps-3 pe-4 text-start text-[13px] transition-[background-color,scale] active:scale-[0.985]" data-board-public>
         <Globe size={15} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
@@ -627,6 +642,13 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
       </button>
     </div>
   ) : null;
+  // The group's link to its board, then what has been shared in the group (plans, photos, links), above the board's own things.
+  const under = (
+    <>
+      {linkRow}
+      <ChatShelves chat={chat} />
+    </>
+  );
 
   const locked = live.status === "locked" || live.status === "error";
   const empty = locked ? (

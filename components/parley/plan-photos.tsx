@@ -4,13 +4,13 @@ import { useEffect, useRef, useState, type TouchEvent as ReactTouchEvent } from 
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, ChevronRight, Download, ImagePlus, Plus, Trash2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, ImagePlus, Images, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_PHOTOS_PICK, PLAN_THUMB_BYTES } from "@/lib/plans";
 import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Button, Sheet, Spinner, useLayer } from "./ui";
 import { addPhoto, keepPhotoUrl, keptPhotoUrl, photoUrl, removePhoto } from "./plan-api";
-import { hueOf } from "./plan-parts";
+import { TileHead, hueOf } from "./plan-parts";
 import type { PlanPerson } from "./plan-live";
 
 // A plan's photos: everyone who has answered adds theirs from the day, and everyone with the link sees them, in a grid and
@@ -254,13 +254,10 @@ export function PlanPhotos({
   if (ordered.length === 0 && waiting.length === 0 && !adding) return null;
   const tile = { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.92 }, transition: { type: "spring" as const, stiffness: 520, damping: 40 } };
   return (
-    <section className="glass flex flex-col gap-3 rounded-[22px] px-4 py-3.5" aria-labelledby="plan-photos" data-plan-photos>
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="plan-photos" className="text-[15.5px] font-semibold">
-          {t("chats.plan.photos")}
-        </h2>
-        {ordered.length > 0 && <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{format.number(ordered.length)}</span>}
-      </div>
+    <section className="glass flex flex-col gap-3.5 rounded-[28px] px-4 py-[18px]" aria-labelledby="plan-photos" data-plan-photos>
+      <TileHead id="plan-photos" icon={Images} className="px-1" end={ordered.length > 0 ? <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{format.number(ordered.length)}</span> : undefined}>
+        {t("chats.plan.photos")}
+      </TileHead>
       <AutoHeight>
         <div className="grid grid-cols-3 gap-1.5">
           {adding && (

@@ -1229,4 +1229,6 @@ export const uz: Translation<typeof en> = {
   "native.defaultTimer": "Xabarlar uchun standart taymer",
   "native.defaultTimerNote": "Bundan buyon boshlagan chatlaringiz shu taymer bilan boshlanadi. Har bir chatning baribir o‘z taymeri bo‘lishi mumkin.",
   "native.timerNote": "Bu chatdagi xabarlar siz tanlagan vaqtdan eskirgach yo‘qoladi. Yulduzchali xabarlar qoladi. Bu boshqa kishi saqlaydigan narsani emas, shu telefon va boshqa qurilmalaringiz saqlaydigan narsani o‘zgartiradi.",
+  "appearance.pictureList": "Rasm rejimi",
+  "appearance.pictureListSub": "Suhbatlar katta yuzlar sifatida, qatorda uchtadan, ostida ismlar",
 };

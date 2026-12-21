@@ -1242,4 +1242,6 @@ export const fr: Translation<typeof en> = {
   "native.defaultTimer": "Minuteur des messages par défaut",
   "native.defaultTimerNote": "Les discussions que vous commencez désormais démarrent avec ce minuteur. Chaque discussion peut quand même avoir le sien.",
   "native.timerNote": "Les messages de cette discussion disparaissent une fois plus anciens que la durée choisie. Les messages favoris restent. Cela change ce que gardent ce téléphone et vos autres appareils, pas ce que garde l’autre personne.",
+  "appearance.pictureList": "Mode images",
+  "appearance.pictureListSub": "Les discussions en grands visages, trois par ligne, avec le nom dessous",
 };

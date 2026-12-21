@@ -2,7 +2,7 @@
 
 // The browser's side of a plan: making one, changing it, calling it off, reading it, and answering it
 // (app/api/plans, lib/server/plans.ts). Everything sent is sealed with the plan's key first (lib/plans.ts).
-import { guestResponderOf, guestToken, openBytes, planKeepUntil, sealAnswer, sealBytes, sealNote, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import { guestResponderOf, guestToken, openBytes, planKeepUntil, planLookOf, sealAnswer, sealBytes, sealNote, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
 
 export interface PlanWire {
   id: string;
@@ -32,11 +32,11 @@ async function call<T>(url: string, init: RequestInit): Promise<Out<T>> {
 }
 
 export async function makePlan(key: string, plan: PlanBody): Promise<Out<{ id: string }>> {
-  return call("/api/plans", { method: "POST", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan) }) });
+  return call("/api/plans", { method: "POST", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), look: planLookOf(plan) }) });
 }
 
 export async function changePlan(id: string, key: string, plan: PlanBody, note?: PlanNote): Promise<Out<{ version: number }>> {
-  return call(`/api/plans/${id}`, { method: "PUT", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), ...(note ? { note: await sealNote(key, note) } : {}) }) });
+  return call(`/api/plans/${id}`, { method: "PUT", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), look: planLookOf(plan), ...(note ? { note: await sealNote(key, note) } : {}) }) });
 }
 
 export async function callOffPlan(id: string, key?: string, note?: PlanNote): Promise<Out<{ version: number }>> {

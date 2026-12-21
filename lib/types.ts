@@ -871,6 +871,9 @@ export interface Settings {
   allowCameraEffects?: boolean;
   // Settings → Appearance → Haptics: taps you can feel (lib/haptics.ts). On unless turned off. Reduce motion leaves it as it is.
   haptics?: boolean;
+  // Settings → Appearance → Picture mode: the chat list as big faces, three across, with first names under them, for anyone
+  // who finds rows of names and lines hard to read. Off unless turned on.
+  pictureList?: boolean;
   // Settings → Storage and data → Power saving: stickers show their still, video messages don't loop, motion is turned
   // down and surfaces are solid instead of blurred glass. "auto" turns it on while the battery is below 20% and not
   // charging, where the browser says (components/parley/power.tsx).

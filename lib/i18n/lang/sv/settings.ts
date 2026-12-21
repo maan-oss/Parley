@@ -1229,4 +1229,6 @@ export const sv: Translation<typeof en> = {
   "native.defaultTimer": "Standardtimer för meddelanden",
   "native.defaultTimerNote": "Chattar du startar från och med nu börjar med den här timern. Varje chatt kan fortfarande ha sin egen.",
   "native.timerNote": "Meddelanden i den här chatten försvinner när de är äldre än tiden du väljer. Stjärnmärkta meddelanden stannar kvar. Det ändrar vad den här telefonen och dina andra enheter sparar, inte vad den andra personen sparar.",
+  "appearance.pictureList": "Bildläge",
+  "appearance.pictureListSub": "Chattar som stora ansikten, tre i bredd, med namn under",
 };
