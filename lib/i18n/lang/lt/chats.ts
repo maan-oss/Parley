@@ -535,4 +535,5 @@ export const lt: Translation<typeof en> = {
   "plan.shelfFun": "Pramogos ir žaidimai",
   "plan.photosRoom": "Dar galite pridėti: {count}.",
   "plan.photosMore": "Pridėti daugiau",
+  "plan.shelfGradients": "Gradientai",
 };

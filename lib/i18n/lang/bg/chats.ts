@@ -505,4 +505,5 @@ export const bg: Translation<typeof en> = {
   "plan.shelfFun": "Забавления и игри",
   "plan.photosRoom": "Можете да добавите още {count}.",
   "plan.photosMore": "Добавяне на още",
+  "plan.shelfGradients": "Градиенти",
 };

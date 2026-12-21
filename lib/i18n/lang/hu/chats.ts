@@ -505,4 +505,5 @@ export const hu: Translation<typeof en> = {
   "plan.shelfFun": "Szórakozás és játék",
   "plan.photosRoom": "Még {count} adható hozzá.",
   "plan.photosMore": "Továbbiak hozzáadása",
+  "plan.shelfGradients": "Színátmenetek",
 };

@@ -505,4 +505,5 @@ export const az: Translation<typeof en> = {
   "plan.shelfFun": "Əyləncə və oyunlar",
   "plan.photosRoom": "Daha {count} əlavə edə bilərsiniz.",
   "plan.photosMore": "Daha əlavə et",
+  "plan.shelfGradients": "Qradiyentlər",
 };

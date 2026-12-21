@@ -505,4 +505,5 @@ export const ta: Translation<typeof en> = {
   "plan.shelfFun": "கேளிக்கையும் விளையாட்டும்",
   "plan.photosRoom": "நீங்கள் இன்னும் {count} சேர்க்கலாம்.",
   "plan.photosMore": "மேலும் சேர்",
+  "plan.shelfGradients": "கிரேடியன்ட்கள்",
 };

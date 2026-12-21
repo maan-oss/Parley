@@ -505,4 +505,5 @@ export const fa: Translation<typeof en> = {
   "plan.shelfFun": "سرگرمی و بازی",
   "plan.photosRoom": "می‌توانید {count} مورد دیگر اضافه کنید.",
   "plan.photosMore": "افزودن بیشتر",
+  "plan.shelfGradients": "گرادیان‌ها",
 };

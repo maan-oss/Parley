@@ -541,4 +541,5 @@ export const ar: Translation<typeof en> = {
   "plan.shelfFun": "مرح وألعاب",
   "plan.photosRoom": "يمكنك إضافة {count} أخرى.",
   "plan.photosMore": "إضافة المزيد",
+  "plan.shelfGradients": "تدرجات لونية",
 };

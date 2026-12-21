@@ -505,4 +505,5 @@ export const ms: Translation<typeof en> = {
   "plan.shelfFun": "Keseronokan dan permainan",
   "plan.photosRoom": "Anda boleh tambah {count} lagi.",
   "plan.photosMore": "Tambah lagi",
+  "plan.shelfGradients": "Gradien",
 };

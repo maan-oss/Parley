@@ -537,4 +537,5 @@ export const ru: Translation<typeof en> = {
   "plan.shelfFun": "Игры и развлечения",
   "plan.photosRoom": "Можно добавить ещё: {count}.",
   "plan.photosMore": "Добавить ещё",
+  "plan.shelfGradients": "Градиенты",
 };

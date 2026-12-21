@@ -109,7 +109,7 @@ internal const val PLAN_GOING_MAX = 100
 private const val PLAN_SPOTS_MAX = PLAN_GOING_MAX
 
 /** The photographs' own deep colours, shown while each is read (scripts/plan-photos.mjs prints them). */
-private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420, 0xFF2E2C26, 0xFF1E1A16, 0xFF32261E, 0xFF172534, 0xFF32341D, 0xFF383320, 0xFF3A4741, 0xFF2F2115, 0xFF1F142C, 0xFF413831, 0xFF3A352E, 0xFF1D1815, 0xFF1A1716, 0xFF283743, 0xFF46352E, 0xFF141317)
+private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420, 0xFF2E2C26, 0xFF1E1A16, 0xFF32261E, 0xFF172534, 0xFF32341D, 0xFF383320, 0xFF3A4741, 0xFF2F2115, 0xFF1F142C, 0xFF413831, 0xFF3A352E, 0xFF1D1815, 0xFF1A1716, 0xFF283743, 0xFF46352E, 0xFF141317, 0xFF432657, 0xFF7B2E36, 0xFF183376, 0xFF4C2475, 0xFF58140D, 0xFF104C37, 0xFF2A1F58, 0xFF2F3740)
 private fun coverGround(i: Int): Long = PHOTO_GROUNDS.getOrElse(i - 16) { 0xFF2A2A30 }
 
 /** Where the colour backgrounds start. (The numbers before it were drawn scenes, since taken out: see coverShown.) */
@@ -132,7 +132,7 @@ internal val COVER_COLOURS = listOf(
 )
 /** The photographs come after the colours (cover PLAN_PHOTO_FIRST and on): scripts/plan-photos.mjs puts them, and a small copy of each for the shelves, into assets/plan-covers. */
 internal val PLAN_PHOTO_FIRST = PLAN_ART + COVER_COLOURS.size
-internal const val PLAN_PHOTOS = 28
+internal const val PLAN_PHOTOS = 36
 internal val PLAN_COVERS_ALL = PLAN_PHOTO_FIRST + PLAN_PHOTOS
 /**
  * The background a cover number shows (plan-parts.tsx coverShown): the first eight were drawn scenes, taken out, and a plan
@@ -149,6 +149,8 @@ internal val COVER_SHELVES: List<Pair<String, List<Int>>> = listOf(
     "chats.plan.shelfFood" to listOf(17, 26, 38, 39, 32),
     "chats.plan.shelfOutdoors" to listOf(20, 28, 23, 34, 24, 37, 31),
     "chats.plan.shelfFun" to listOf(29, 35, 36, 40, 27, 42),
+    // Soft lights of colour run together, kept as pictures like the photographs.
+    "chats.plan.shelfGradients" to listOf(44, 45, 46, 47, 48, 49, 50, 51),
     "chats.plan.colours" to ((PLAN_ART + 1 until PLAN_ART + COVER_COLOURS.size).toList() + PLAN_ART),
 )
 internal fun coverColours(cover: Int): List<Color>? = COVER_COLOURS.getOrNull(coverShown(cover) - PLAN_ART)?.map { Color(it) }

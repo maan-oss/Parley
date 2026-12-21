@@ -547,4 +547,5 @@ export const ga: Translation<typeof en> = {
   "plan.shelfFun": "Spraoi agus cluichí",
   "plan.photosRoom": "Is féidir {count} eile a chur leis.",
   "plan.photosMore": "Cuir tuilleadh leis",
+  "plan.shelfGradients": "Grádáin",
 };

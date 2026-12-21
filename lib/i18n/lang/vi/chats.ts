@@ -505,4 +505,5 @@ export const vi: Translation<typeof en> = {
   "plan.shelfFun": "Vui chơi và trò chơi",
   "plan.photosRoom": "Bạn có thể thêm {count} ảnh nữa.",
   "plan.photosMore": "Thêm nữa",
+  "plan.shelfGradients": "Chuyển màu",
 };

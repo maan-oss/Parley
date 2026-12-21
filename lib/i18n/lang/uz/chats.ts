@@ -505,4 +505,5 @@ export const uz: Translation<typeof en> = {
   "plan.shelfFun": "Oʻyin-kulgi",
   "plan.photosRoom": "Yana {count} ta qoʻshishingiz mumkin.",
   "plan.photosMore": "Yana qoʻshish",
+  "plan.shelfGradients": "Gradiyentlar",
 };

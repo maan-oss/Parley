@@ -505,4 +505,5 @@ export const ps: Translation<typeof en> = {
   "plan.shelfFun": "ساتېري او لوبې",
   "plan.photosRoom": "تاسو {count} نور زیاتولی شئ.",
   "plan.photosMore": "نور زیات کړئ",
+  "plan.shelfGradients": "ګراډینټونه",
 };

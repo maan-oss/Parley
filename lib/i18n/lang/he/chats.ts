@@ -517,4 +517,5 @@ export const he: Translation<typeof en> = {
   "plan.shelfFun": "כיף ומשחקים",
   "plan.photosRoom": "אפשר להוסיף עוד {count}.",
   "plan.photosMore": "הוספת עוד",
+  "plan.shelfGradients": "מעברי צבע",
 };

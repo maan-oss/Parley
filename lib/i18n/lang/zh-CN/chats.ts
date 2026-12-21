@@ -505,4 +505,5 @@ export const zhCN: Translation<typeof en> = {
   "plan.shelfFun": "娱乐与游戏",
   "plan.photosRoom": "还可以添加 {count} 张。",
   "plan.photosMore": "继续添加",
+  "plan.shelfGradients": "渐变",
 };

@@ -505,4 +505,5 @@ export const pa: Translation<typeof en> = {
   "plan.shelfFun": "ਮੌਜ-ਮਸਤੀ ਅਤੇ ਖੇਡਾਂ",
   "plan.photosRoom": "ਤੁਸੀਂ {count} ਹੋਰ ਜੋੜ ਸਕਦੇ ਹੋ।",
   "plan.photosMore": "ਹੋਰ ਜੋੜੋ",
+  "plan.shelfGradients": "ਗ੍ਰੇਡੀਐਂਟ",
 };

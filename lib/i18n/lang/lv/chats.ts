@@ -523,4 +523,5 @@ export const lv: Translation<typeof en> = {
   "plan.shelfFun": "Izklaide un spēles",
   "plan.photosRoom": "Vēl varat pievienot: {count}.",
   "plan.photosMore": "Pievienot vēl",
+  "plan.shelfGradients": "Krāsu pārejas",
 };

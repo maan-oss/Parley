@@ -505,4 +505,5 @@ export const ko: Translation<typeof en> = {
   "plan.shelfFun": "놀이와 게임",
   "plan.photosRoom": "{count}장 더 추가할 수 있어요.",
   "plan.photosMore": "더 추가",
+  "plan.shelfGradients": "그라데이션",
 };

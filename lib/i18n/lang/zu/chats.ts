@@ -505,4 +505,5 @@ export const zu: Translation<typeof en> = {
   "plan.shelfFun": "Ukuzijabulisa nemidlalo",
   "plan.photosRoom": "Ungangeza okunye okungu-{count}.",
   "plan.photosMore": "Engeza okunye",
+  "plan.shelfGradients": "Ama-gradient",
 };

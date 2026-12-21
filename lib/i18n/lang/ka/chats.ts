@@ -505,4 +505,5 @@ export const ka: Translation<typeof en> = {
   "plan.shelfFun": "გართობა და თამაშები",
   "plan.photosRoom": "კიდევ {count} შეგიძლიათ დაამატოთ.",
   "plan.photosMore": "კიდევ დამატება",
+  "plan.shelfGradients": "გრადიენტები",
 };

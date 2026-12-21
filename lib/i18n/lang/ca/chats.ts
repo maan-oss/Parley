@@ -515,4 +515,5 @@ export const ca: Translation<typeof en> = {
   "plan.shelfFun": "Diversió i jocs",
   "plan.photosRoom": "En pots afegir {count} més.",
   "plan.photosMore": "Afegeix-ne més",
+  "plan.shelfGradients": "Degradats",
 };

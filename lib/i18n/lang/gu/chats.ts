@@ -505,4 +505,5 @@ export const gu: Translation<typeof en> = {
   "plan.shelfFun": "મજા અને રમતો",
   "plan.photosRoom": "તમે હજી {count} ઉમેરી શકો છો.",
   "plan.photosMore": "વધુ ઉમેરો",
+  "plan.shelfGradients": "ગ્રેડિયન્ટ",
 };

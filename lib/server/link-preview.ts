@@ -408,9 +408,64 @@ async function fetchImage(url: string, signal: AbortSignal): Promise<{ src: stri
 }
 
 // Builds the card for one link, or null when the page has nothing to show or can't be fetched safely.
+// ----- A post, as a card of its own -----
+
+// A link to someone's post (on X, or a TikTok) makes a poor card from its page: the page is an app that draws itself, and
+// says little before it has. These sites publish each post's own words for exactly this (oEmbed, an open format), so a post's
+// card says who posted and what they said, the way the post reads, with the site named under it. Asked the same guarded way
+// as any page; a site that doesn't answer leaves the page's own card.
+const POST_SITES: { site: string; link: RegExp; ask: (url: string) => string }[] = [
+  { site: "X", link: /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+/i, ask: (u) => `https://publish.x.com/oembed?omit_script=1&dnt=true&url=${encodeURIComponent(u)}` },
+  { site: "TikTok", link: /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@[^/?#]+\/(?:video|photo)\/\d+/i, ask: (u) => `https://www.tiktok.com/oembed?url=${encodeURIComponent(u)}` },
+];
+
+// What a post's oEmbed answer says, as a card: who posted for its title (with their handle, when the answer names it), what
+// they said under it.
+export function postCardFrom(site: string, url: string, answer: unknown): { preview: LinkPreview; picture?: string } | null {
+  if (!answer || typeof answer !== "object") return null;
+  const a = answer as Record<string, unknown>;
+  const name = clean(typeof a.author_name === "string" ? a.author_name : undefined, 80);
+  if (!name) return null;
+  const handle = typeof a.author_url === "string" ? /\/@?([A-Za-z0-9_.]{1,30})\/?$/.exec(a.author_url)?.[1] : undefined;
+  // X sends the post as a quote in HTML: its words are the first paragraph (line breaks kept as spaces, links as their text).
+  let words = typeof a.title === "string" ? a.title : "";
+  if (!words && typeof a.html === "string") {
+    const para = /<p[^>]*>([\s\S]*?)<\/p>/i.exec(a.html)?.[1] ?? "";
+    words = para.replace(/<br\s*\/?>(?=\S)/gi, " ").replace(/<[^>]+>/g, "");
+  }
+  const said = clean(words, 280);
+  const title = handle && handle.toLowerCase() !== name.toLowerCase() ? `${name} (@${handle})` : name;
+  const preview: LinkPreview = { url, title, site };
+  if (said) preview.description = said;
+  const picture = typeof a.thumbnail_url === "string" && /^https:\/\//i.test(a.thumbnail_url) ? a.thumbnail_url : undefined;
+  return { preview, ...(picture ? { picture } : {}) };
+}
+
+async function postCard(url: string, signal: AbortSignal): Promise<LinkPreview | null> {
+  const from = POST_SITES.find((p) => p.link.test(url));
+  if (!from) return null;
+  const got = await guardedGet(from.ask(url), "application/json", (t) => t === "application/json" || t === "text/json", 64 * 1024, signal).catch(() => null);
+  if (!got) return null;
+  let answer: unknown;
+  try {
+    answer = JSON.parse(got.body.toString("utf8"));
+  } catch {
+    return null;
+  }
+  const card = postCardFrom(from.site, url, answer);
+  if (!card) return null;
+  if (card.picture) {
+    const picture = await fetchImage(card.picture, signal).catch(() => null);
+    if (picture) Object.assign(card.preview, { image: picture.src, w: picture.w, h: picture.h });
+  }
+  return card.preview;
+}
+
 async function buildPreview(url: string): Promise<LinkPreview | null> {
   const signal = AbortSignal.timeout(TIMEOUT_MS * 2);
   try {
+    const post = await postCard(url, signal).catch(() => null);
+    if (post) return post;
     const html = (t: string) => t === "text/html" || t === "application/xhtml+xml";
     let page = await guardedGet(url, "text/html,application/xhtml+xml;q=0.9", html, PAGE_MAX_BYTES, signal).catch(() => null);
     // A bot check's page ("Just a moment…") is not the site's: it makes no card.

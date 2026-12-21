@@ -505,4 +505,5 @@ export const ja: Translation<typeof en> = {
   "plan.shelfFun": "遊びとゲーム",
   "plan.photosRoom": "あと{count}枚追加できます。",
   "plan.photosMore": "さらに追加",
+  "plan.shelfGradients": "グラデーション",
 };

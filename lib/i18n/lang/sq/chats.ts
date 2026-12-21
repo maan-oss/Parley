@@ -505,4 +505,5 @@ export const sq: Translation<typeof en> = {
   "plan.shelfFun": "Argëtim dhe lojëra",
   "plan.photosRoom": "Mund të shtosh edhe {count}.",
   "plan.photosMore": "Shto të tjera",
+  "plan.shelfGradients": "Gradientë",
 };

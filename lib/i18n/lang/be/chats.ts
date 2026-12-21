@@ -545,4 +545,5 @@ export const be: Translation<typeof en> = {
   "plan.shelfFun": "Забавы і гульні",
   "plan.photosRoom": "Можна дадаць яшчэ: {count}.",
   "plan.photosMore": "Дадаць яшчэ",
+  "plan.shelfGradients": "Градыенты",
 };

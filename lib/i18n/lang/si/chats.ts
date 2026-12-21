@@ -505,4 +505,5 @@ export const si: Translation<typeof en> = {
   "plan.shelfFun": "විනෝදය සහ ක්‍රීඩා",
   "plan.photosRoom": "ඔබට තවත් {count}ක් එක් කළ හැක.",
   "plan.photosMore": "තවත් එක් කරන්න",
+  "plan.shelfGradients": "වර්ණ අනුක්‍රම",
 };

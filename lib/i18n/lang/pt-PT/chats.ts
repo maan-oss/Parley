@@ -515,4 +515,5 @@ export const ptPT: Translation<typeof en> = {
   "plan.shelfFun": "Diversão e jogos",
   "plan.photosRoom": "Pode adicionar mais {count}.",
   "plan.photosMore": "Adicionar mais",
+  "plan.shelfGradients": "Gradientes",
 };

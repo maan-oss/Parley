@@ -505,4 +505,5 @@ export const nb: Translation<typeof en> = {
   "plan.shelfFun": "Moro og spill",
   "plan.photosRoom": "Du kan legge til {count} til.",
   "plan.photosMore": "Legg til flere",
+  "plan.shelfGradients": "Fargeoverganger",
 };

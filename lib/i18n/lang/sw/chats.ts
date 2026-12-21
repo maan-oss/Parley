@@ -505,4 +505,5 @@ export const sw: Translation<typeof en> = {
   "plan.shelfFun": "Burudani na michezo",
   "plan.photosRoom": "Unaweza kuongeza {count} zaidi.",
   "plan.photosMore": "Ongeza zaidi",
+  "plan.shelfGradients": "Mchanganyiko wa rangi",
 };

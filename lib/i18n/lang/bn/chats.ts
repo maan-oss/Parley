@@ -505,4 +505,5 @@ export const bn: Translation<typeof en> = {
   "plan.shelfFun": "মজা ও খেলা",
   "plan.photosRoom": "আপনি আরও {count}টি যোগ করতে পারেন।",
   "plan.photosMore": "আরও যোগ করুন",
+  "plan.shelfGradients": "গ্রেডিয়েন্ট",
 };

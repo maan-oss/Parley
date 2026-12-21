@@ -518,4 +518,5 @@ export const en = {
   "plan.shelfFun": "Fun and games",
   "plan.photosRoom": "You can add {count} more.",
   "plan.photosMore": "Add more",
+  "plan.shelfGradients": "Gradients",
 } satisfies Messages;

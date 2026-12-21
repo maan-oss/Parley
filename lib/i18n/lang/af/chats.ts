@@ -505,4 +505,5 @@ export const af: Translation<typeof en> = {
   "plan.shelfFun": "Pret en speletjies",
   "plan.photosRoom": "Jy kan nog {count} byvoeg.",
   "plan.photosMore": "Voeg nog by",
+  "plan.shelfGradients": "Gradiënte",
 };

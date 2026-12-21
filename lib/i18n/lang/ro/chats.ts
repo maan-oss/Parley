@@ -522,4 +522,5 @@ export const ro: Translation<typeof en> = {
   "plan.shelfFun": "Distracție și jocuri",
   "plan.photosRoom": "Mai poți adăuga {count}.",
   "plan.photosMore": "Adaugă mai multe",
+  "plan.shelfGradients": "Degradeuri",
 };

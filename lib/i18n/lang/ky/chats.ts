@@ -505,4 +505,5 @@ export const ky: Translation<typeof en> = {
   "plan.shelfFun": "Оюн-зоок",
   "plan.photosRoom": "Дагы {count} кошо аласыз.",
   "plan.photosMore": "Дагы кошуу",
+  "plan.shelfGradients": "Градиенттер",
 };

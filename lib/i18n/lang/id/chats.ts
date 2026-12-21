@@ -505,4 +505,5 @@ export const id: Translation<typeof en> = {
   "plan.shelfFun": "Seru-seruan dan permainan",
   "plan.photosRoom": "Anda bisa menambahkan {count} lagi.",
   "plan.photosMore": "Tambah lagi",
+  "plan.shelfGradients": "Gradasi",
 };

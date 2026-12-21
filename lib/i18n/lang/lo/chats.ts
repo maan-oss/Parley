@@ -505,4 +505,5 @@ export const lo: Translation<typeof en> = {
   "plan.shelfFun": "ມ່ວນຊື່ນ ແລະ ເກມ",
   "plan.photosRoom": "ທ່ານເພີ່ມໄດ້ອີກ {count}.",
   "plan.photosMore": "ເພີ່ມອີກ",
+  "plan.shelfGradients": "ໄລ່ສີ",
 };

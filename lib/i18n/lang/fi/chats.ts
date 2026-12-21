@@ -505,4 +505,5 @@ export const fi: Translation<typeof en> = {
   "plan.shelfFun": "Hupia ja pelejä",
   "plan.photosRoom": "Voit lisätä vielä {count}.",
   "plan.photosMore": "Lisää enemmän",
+  "plan.shelfGradients": "Liukuvärit",
 };

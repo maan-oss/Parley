@@ -521,4 +521,5 @@ export const sr: Translation<typeof en> = {
   "plan.shelfFun": "Забава и игре",
   "plan.photosRoom": "Можете да додате још {count}.",
   "plan.photosMore": "Додај још",
+  "plan.shelfGradients": "Градијенти",
 };

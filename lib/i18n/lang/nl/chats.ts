@@ -505,4 +505,5 @@ export const nl: Translation<typeof en> = {
   "plan.shelfFun": "Spel en plezier",
   "plan.photosRoom": "Je kunt er nog {count} toevoegen.",
   "plan.photosMore": "Meer toevoegen",
+  "plan.shelfGradients": "Kleurverlopen",
 };

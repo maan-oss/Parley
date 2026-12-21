@@ -505,4 +505,5 @@ export const ha: Translation<typeof en> = {
   "plan.shelfFun": "Nishaɗi da wasanni",
   "plan.photosRoom": "Za ka iya ƙara {count}.",
   "plan.photosMore": "Ƙara wasu",
+  "plan.shelfGradients": "Gauraye-launi",
 };

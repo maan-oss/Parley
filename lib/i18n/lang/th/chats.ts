@@ -505,4 +505,5 @@ export const th: Translation<typeof en> = {
   "plan.shelfFun": "ความสนุกและเกม",
   "plan.photosRoom": "คุณเพิ่มได้อีก {count} รูป",
   "plan.photosMore": "เพิ่มอีก",
+  "plan.shelfGradients": "ไล่ระดับสี",
 };

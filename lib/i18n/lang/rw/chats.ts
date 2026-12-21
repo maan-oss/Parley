@@ -505,4 +505,5 @@ export const rw: Translation<typeof en> = {
   "plan.shelfFun": "Kwidagadura n'imikino",
   "plan.photosRoom": "Ushobora kongeraho izindi {count}.",
   "plan.photosMore": "Ongeraho izindi",
+  "plan.shelfGradients": "Amabara avanze",
 };

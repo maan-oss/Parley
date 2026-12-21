@@ -505,4 +505,5 @@ export const zhTW: Translation<typeof en> = {
   "plan.shelfFun": "娛樂與遊戲",
   "plan.photosRoom": "還可以新增 {count} 張。",
   "plan.photosMore": "繼續新增",
+  "plan.shelfGradients": "漸層",
 };

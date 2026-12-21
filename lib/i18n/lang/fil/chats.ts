@@ -505,4 +505,5 @@ export const fil: Translation<typeof en> = {
   "plan.shelfFun": "Saya at laro",
   "plan.photosRoom": "Makakapagdagdag ka pa ng {count}.",
   "plan.photosMore": "Magdagdag pa",
+  "plan.shelfGradients": "Mga gradient",
 };

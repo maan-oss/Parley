@@ -505,4 +505,5 @@ export const el: Translation<typeof en> = {
   "plan.shelfFun": "Διασκέδαση και παιχνίδια",
   "plan.photosRoom": "Μπορείς να προσθέσεις {count} ακόμη.",
   "plan.photosMore": "Προσθήκη κι άλλων",
+  "plan.shelfGradients": "Διαβαθμίσεις",
 };

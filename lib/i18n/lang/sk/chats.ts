@@ -538,4 +538,5 @@ export const sk: Translation<typeof en> = {
   "plan.shelfFun": "Zábava a hry",
   "plan.photosRoom": "Môžete pridať ešte {count}.",
   "plan.photosMore": "Pridať ďalšie",
+  "plan.shelfGradients": "Prechody",
 };

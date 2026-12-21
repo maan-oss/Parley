@@ -50,7 +50,7 @@ export const PLAN_THUMB_BYTES = 200_000;
 export const PLAN_ART = 8;
 // Photographs come after the colours (scripts/plan-photos.mjs puts them, and a small copy of each, into public/plan-covers).
 export const PLAN_PHOTO_FIRST = 16;
-export const PLAN_PHOTOS = 28;
+export const PLAN_PHOTOS = 36;
 export const PLAN_COVERS = PLAN_PHOTO_FIRST + PLAN_PHOTOS;
 
 // A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).

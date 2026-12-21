@@ -505,4 +505,5 @@ export const te: Translation<typeof en> = {
   "plan.shelfFun": "వినోదం మరియు ఆటలు",
   "plan.photosRoom": "మీరు ఇంకా {count} జోడించవచ్చు.",
   "plan.photosMore": "మరిన్ని జోడించండి",
+  "plan.shelfGradients": "గ్రేడియంట్‌లు",
 };
