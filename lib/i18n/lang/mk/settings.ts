@@ -1256,4 +1256,8 @@ export const mk: Translation<typeof en> = {
   "search.recent": "Неодамнешни",
   "search.clearRecent": "Исчисти",
   "search.suggested": "Предложени",
+  "appearance.colourTheme": "Тема на бои",
+  "appearance.moreColours": "Повеќе бои",
+  "appearance.corners": "Агли на пораките",
+  "appearance.blackAtNight": "Чисто црно ноќе",
 };

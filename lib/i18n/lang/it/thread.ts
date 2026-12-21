@@ -943,4 +943,13 @@ export const it: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} non è ancora arrivato a {place}. Doveva essere lì entro le {time}. La posizione in tempo reale è appena sopra.",
   "checkIn.failed": "Impossibile impostare l’avviso. La tua posizione è ancora condivisa.",
   "liveNow.directions": "Indicazioni per {name}",
+  "effects.title": "Invia con effetto",
+  "effects.hint": "Tieni premuto per gli effetti",
+  "effects.replay": "Riproduci di nuovo {name}",
+  "effects.confetti": "Coriandoli",
+  "effects.hearts": "Cuori",
+  "effects.fireworks": "Fuochi d’artificio",
+  "effects.stars": "Stelle",
+  "effects.balloons": "Palloncini",
+  "effects.snow": "Neve",
 };

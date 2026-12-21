@@ -1256,4 +1256,8 @@ export const nl: Translation<typeof en> = {
   "search.recent": "Recent",
   "search.clearRecent": "Wissen",
   "search.suggested": "Voorgesteld",
+  "appearance.colourTheme": "Kleurthema",
+  "appearance.moreColours": "Meer kleuren",
+  "appearance.corners": "Berichthoeken",
+  "appearance.blackAtNight": "Puur zwart ’s nachts",
 };

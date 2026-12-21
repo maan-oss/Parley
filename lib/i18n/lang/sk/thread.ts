@@ -971,4 +971,13 @@ export const sk: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ešte nedorazil do miesta {place}. Mal tam byť do {time}. Jeho živá poloha je hneď hore.",
   "checkIn.failed": "Ohlásenie sa nepodarilo nastaviť. Poloha sa naďalej zdieľa.",
   "liveNow.directions": "Trasa k {name}",
+  "effects.title": "Odoslať s efektom",
+  "effects.hint": "Podržaním zobrazíte efekty",
+  "effects.replay": "Prehrať {name} znova",
+  "effects.confetti": "Konfety",
+  "effects.hearts": "Srdcia",
+  "effects.fireworks": "Ohňostroj",
+  "effects.stars": "Hviezdy",
+  "effects.balloons": "Balóny",
+  "effects.snow": "Sneh",
 };

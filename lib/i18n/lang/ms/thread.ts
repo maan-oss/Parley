@@ -932,4 +932,13 @@ export const ms: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} belum tiba di {place}. Sepatutnya sudah di sana sebelum {time}. Lokasi langsung ada betul-betul di atas.",
   "checkIn.failed": "Daftar masuk tidak dapat ditetapkan. Lokasi anda masih dikongsi.",
   "liveNow.directions": "Arah ke {name}",
+  "effects.title": "Hantar dengan kesan",
+  "effects.hint": "Tahan untuk kesan",
+  "effects.replay": "Main {name} sekali lagi",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Hati",
+  "effects.fireworks": "Bunga api",
+  "effects.stars": "Bintang",
+  "effects.balloons": "Belon",
+  "effects.snow": "Salji",
 };

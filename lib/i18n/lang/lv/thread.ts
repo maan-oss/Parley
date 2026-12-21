@@ -959,4 +959,13 @@ export const lv: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} vēl nav ieradies {place}. Bija jābūt tur līdz {time}. Tiešraides atrašanās vieta ir tieši augstāk.",
   "checkIn.failed": "Pieteikšanos neizdevās iestatīt. Jūsu atrašanās vieta joprojām tiek kopīgota.",
   "liveNow.directions": "Norādes līdz {name}",
+  "effects.title": "Sūtīt ar efektu",
+  "effects.hint": "Turiet, lai redzētu efektus",
+  "effects.replay": "Atskaņot {name} vēlreiz",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Sirdis",
+  "effects.fireworks": "Salūts",
+  "effects.stars": "Zvaigznes",
+  "effects.balloons": "Baloni",
+  "effects.snow": "Sniegs",
 };

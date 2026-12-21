@@ -1319,4 +1319,8 @@ export const ga: Translation<typeof en> = {
   "search.recent": "Le déanaí",
   "search.clearRecent": "Glan",
   "search.suggested": "Molta",
+  "appearance.colourTheme": "Téama datha",
+  "appearance.moreColours": "Tuilleadh dathanna",
+  "appearance.corners": "Coirnéil teachtaireachtaí",
+  "appearance.blackAtNight": "Dubh glan san oíche",
 };

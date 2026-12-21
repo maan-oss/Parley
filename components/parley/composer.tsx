@@ -1,5 +1,7 @@
 "use client";
 
+import type { EffectName } from "@/lib/effects";
+import { SendEffects } from "./message-effects";
 import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
@@ -1150,13 +1152,33 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   // `checked`: the person has seen the private-number check (send-guard.tsx) and chose Send anyway.
   // `typing`: the box had the keys when Send was pressed (pressing Send leaves them with the box: see the Send button).
+  // Message effects: held Send opens them (message-effects.tsx); the one picked rides on the next submit.
+  const [fx, setFx] = useState<DOMRect | null>(null);
+  const fxTimer = useRef<number | undefined>(undefined);
+  const fxHeld = useRef(false);
+  const effectNext = useRef<EffectName | null>(null);
+  const openEffects = (el: HTMLElement) => {
+    haptic("light");
+    setFx(el.getBoundingClientRect());
+  };
   const submit = (checked = false, typing = typeof document !== "undefined" && document.activeElement === taRef.current) => {
     const body = text.trim();
     if (!body) return;
     // Slow mode: the countdown above the box says how long to wait, and the words stay in the box until then.
     if (!editing && slowWaiting) return;
     // A card number, a one-time code, a password or an ID number asks first, and stays in the box until then.
-    if (!editing && !checked && guard.check(body, () => submit(true, typing))) return;
+    // The effect picked from held Send, if any, goes with this message only.
+    const effect = effectNext.current;
+    effectNext.current = null;
+    if (
+      !editing &&
+      !checked &&
+      guard.check(body, () => {
+        effectNext.current = effect;
+        submit(true, typing);
+      })
+    )
+      return;
     typingNow(null);
     if (editing) {
       // The box goes back to the unsent words it held before the edit (see above).
@@ -1164,7 +1186,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       onCancelEdit();
     } else {
       const from = taRef.current ? textOrigin(taRef.current) : null;
-      const sent = sendTo({ kind: "text", body, meta: withAsk(mentionsFor(body)), replyToId: reply });
+      const sent = sendTo({ kind: "text", body, meta: { ...withAsk(mentionsFor(body)), ...(effect ? { effect } : {}) }, replyToId: reply });
       if (sent) armText(sent, from);
       if (sent && ask) setAsk(chat.id, null);
       // The box's placeholder waits until the words have lifted out of it, then fades back in (lib/send-flight.ts lets it
@@ -2449,13 +2471,39 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   type="button"
                   disabled={!hasWords}
                   aria-label={editing ? t("thread.composer.saveEdit") : t("thread.composer.send")}
+                  title={editing || !keys ? undefined : t("thread.effects.hint")}
                   onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => submit()}
+                  // Held (or right-clicked), Send opens the effects to send the message with.
+                  onPointerDown={(e) => {
+                    if (editing || !hasWords) return;
+                    fxHeld.current = false;
+                    const el = e.currentTarget;
+                    window.clearTimeout(fxTimer.current);
+                    fxTimer.current = window.setTimeout(() => {
+                      fxHeld.current = true;
+                      openEffects(el);
+                    }, 420);
+                  }}
+                  onPointerUp={() => window.clearTimeout(fxTimer.current)}
+                  onPointerLeave={() => window.clearTimeout(fxTimer.current)}
+                  onPointerCancel={() => window.clearTimeout(fxTimer.current)}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    if (editing || !hasWords || fx) return;
+                    openEffects(e.currentTarget);
+                  }}
+                  onClick={() => {
+                    if (fxHeld.current) {
+                      fxHeld.current = false;
+                      return;
+                    }
+                    submit();
+                  }}
                   initial={{ transform: "scale(0.5) rotate(-45deg)", opacity: 0 }}
                   animate={{ transform: "scale(1) rotate(0deg)", opacity: 1 }}
                   exit={{ transform: "scale(0.5) rotate(30deg)", opacity: 0 }}
                   transition={spring}
-                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-opacity active:scale-[0.92] disabled:opacity-45"
+                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-opacity select-none [-webkit-touch-callout:none] active:scale-[0.92] disabled:opacity-45"
                 >
                   {editing ? <Check size={18} strokeWidth={2.2} /> : <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />}
                 </motion.button>
@@ -2523,6 +2571,15 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         />
       )}
       {guard.sheet}
+      <SendEffects
+        anchor={fx}
+        onClose={() => setFx(null)}
+        onPick={(name) => {
+          setFx(null);
+          effectNext.current = name;
+          submit();
+        }}
+      />
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet
         open={sheet === "location"}

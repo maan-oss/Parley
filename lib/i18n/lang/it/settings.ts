@@ -1268,4 +1268,8 @@ export const it: Translation<typeof en> = {
   "search.recent": "Recenti",
   "search.clearRecent": "Cancella",
   "search.suggested": "Suggeriti",
+  "appearance.colourTheme": "Tema colore",
+  "appearance.moreColours": "Altri colori",
+  "appearance.corners": "Angoli dei messaggi",
+  "appearance.blackAtNight": "Nero puro di notte",
 };

@@ -498,8 +498,10 @@ html[data-theme-switch] *::after {
 /* The chat bubble: one plain rounded bubble. The sent colour comes from the chat's stage (bubbleColourStyle, lib/bubbles.ts)
    and overrides --bubble-out and its text. The retired styles below keep their look for chats that already use one. */
 [data-chat-bubble="plain"] {
-  --bubble-radius: 22px;
-  --bubble-corner: 6px;
+  /* Message corners (Settings, Appearance) sets --corners; the corner by the tail stays small, as Telegram's does, and never
+     rounder than the rest. */
+  --bubble-radius: var(--corners, 22px);
+  --bubble-corner: min(6px, var(--corners, 22px));
   --bubble-tail: none;
   --bubble-in: #ffffff;
   /* Sent in ink, the app's one accent, as one flat colour: no light along the top or round the edge (the owner asked for a
@@ -1502,6 +1504,28 @@ html[data-contrast="high"].dark {
     0 22px 48px -22px rgb(0 0 0 / 0.45);
 }
 
+/* A menu that grows out of a button (⋯, a bar's menu, a computer's right-click): Telegram's glass, the page soft behind it,
+   a bright hairline along its top edge and a short deep shadow. Sheets keep menu-surface; a held thing's card stays crisp
+   on its frost. */
+@utility menu-glass {
+  background-color: color-mix(in oklab, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.75),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
+    0 0 0 0.5px rgb(0 0 0 / 0.07),
+    0 18px 44px -16px rgb(0 0 0 / 0.34);
+  &:is(.dark *) {
+    background-color: color-mix(in oklab, var(--surface) 68%, transparent);
+    box-shadow:
+      inset 0 0.5px 0 rgb(255 255 255 / 0.16),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+      0 0 0 0.5px rgb(0 0 0 / 0.45),
+      0 20px 48px -14px rgb(0 0 0 / 0.7);
+  }
+}
+
 /* What stands over the chat itself (the search field and its pills, the pinned card, a held message's reactions and its
    card): a solid face, a hairline edge and a short shadow close under it, crisp against the wallpaper. The long soft shadow
    of glass read there as a grey glow round each one, and over a blurred screen as a smudge. */
@@ -1537,12 +1561,14 @@ html[data-contrast="high"].dark {
    as an iPhone's is, so the lifted message and its card stand out on a soft wash of the chat rather than on a grey murk
    with dark smudges where the pills and buttons were. */
 .held-veil {
-  background-color: color-mix(in oklab, var(--background) 46%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(1.5);
-  backdrop-filter: blur(24px) saturate(1.5);
+  /* Thick enough that a dark bubble next to the held one doesn't show through as a grey smudge with a hard edge (the
+     blur stops at the bubble's own box), thin enough that the chat is still there behind it. */
+  background-color: color-mix(in oklab, var(--background) 82%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4);
+  backdrop-filter: blur(30px) saturate(1.4);
 }
 .dark .held-veil {
-  background-color: rgb(0 0 0 / 0.4);
+  background-color: rgb(0 0 0 / 0.58);
 }
 /* While something is held, a notice at the foot waits under the frost with the rest of the screen, instead of standing
    sharp over it beside the card. */

@@ -932,4 +932,13 @@ export const lo: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ຍັງບໍ່ມາຮອດ {place}. ຄວນຢູ່ທີ່ນັ້ນກ່ອນ {time}. ສະຖານທີ່ສົດຢູ່ຂ້າງເທິງ.",
   "checkIn.failed": "ຕັ້ງການແຈ້ງຮອດບໍ່ໄດ້. ສະຖານທີ່ຂອງທ່ານຍັງຖືກແບ່ງປັນຢູ່.",
   "liveNow.directions": "ເສັ້ນທາງໄປຫາ {name}",
+  "effects.title": "ສົ່ງພ້ອມເອັບເຟັກ",
+  "effects.hint": "ກົດຄ້າງໄວ້ເພື່ອເອັບເຟັກ",
+  "effects.replay": "ຫຼິ້ນ {name} ອີກຄັ້ງ",
+  "effects.confetti": "ເຈ້ຍສີ",
+  "effects.hearts": "ຫົວໃຈ",
+  "effects.fireworks": "ດອກໄມ້ໄຟ",
+  "effects.stars": "ດາວ",
+  "effects.balloons": "ລູກໂປ່ງ",
+  "effects.snow": "ຫິມະ",
 };

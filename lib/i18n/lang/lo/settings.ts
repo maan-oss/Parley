@@ -1256,4 +1256,8 @@ export const lo: Translation<typeof en> = {
   "search.recent": "ລ່າສຸດ",
   "search.clearRecent": "ລຶບ",
   "search.suggested": "ແນະນຳ",
+  "appearance.colourTheme": "ຮູບແບບສີ",
+  "appearance.moreColours": "ສີເພີ່ມເຕີມ",
+  "appearance.corners": "ມູມຂໍ້ຄວາມ",
+  "appearance.blackAtNight": "ສີດຳລ້ວນຕອນກາງຄືນ",
 };

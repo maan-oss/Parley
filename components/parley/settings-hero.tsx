@@ -1,13 +1,12 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { useRouter } from "next/navigation";
-import { AtSign, Ellipsis, LogOut, Pencil, QrCode, Search, UserPlus } from "lucide-react";
+import { AtSign, Ellipsis, LogOut, QrCode, Search, UserPlus, Users } from "lucide-react";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, useIsDesktop, useReduceMotion, type MenuItem } from "./ui";
 import { copyToClipboard } from "@/lib/clipboard";
-import { openAccounts } from "./accounts-store";
+import { openAccounts, useOtherAccounts } from "./accounts-store";
 
 // The top of Settings, as Telegram's: you, large and centred (your photo, your name, your number and username), under
 // floating glass keys rather than a bar: your QR code on the start side, Search and ⋯ on the end.
@@ -68,7 +67,6 @@ function neck(x1: number, y1: number, r1: number, x2: number, y2: number, r2: nu
 export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () => void; qrRef: RefObject<HTMLButtonElement | null>; onSearch: (from: DOMRect) => void; onSignOut: () => void }) {
   const { state, toast } = useApp();
   const { t, dir } = useI18n();
-  const router = useRouter();
   const me = state.me;
   const desktop = useIsDesktop();
   const reduce = useReduceMotion();
@@ -201,15 +199,16 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
     };
   }, [reduce, size, me.name, me.phone, me.handle]);
 
+  // ⋯: your username to copy, your other accounts (or a first one to add), and signing out, as Telegram's keeps them.
+  const { count: accounts } = useOtherAccounts(me.id);
   const items: MenuItem[] = [
-    { key: "edit", label: t("settings.home.editProfile"), icon: Pencil, onSelect: () => router.push("/settings/account", { scroll: false }) },
     {
       key: "copy",
       label: t("settings.home.copyUsername"),
       icon: AtSign,
       onSelect: () => void copyToClipboard(`@${me.handle}`).then((ok) => toast(ok ? t("settings.home.usernameCopied") : t("common.copyFailed"))),
     },
-    ...(!me.guest ? [{ key: "add", label: t("settings.accounts.add"), icon: UserPlus, onSelect: openAccounts }] : []),
+    ...(!me.guest ? [{ key: "add", label: accounts > 1 ? t("settings.accounts.switch") : t("settings.accounts.add"), icon: accounts > 1 ? Users : UserPlus, onSelect: openAccounts }] : []),
     { key: "out", label: t("settings.home.signOut"), icon: LogOut, danger: true, divider: true, onSelect: onSignOut },
   ];
   const glass = "glass relative grid place-items-center text-foreground transition-transform duration-base active:scale-[0.92]";

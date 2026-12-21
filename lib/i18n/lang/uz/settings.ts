@@ -1256,4 +1256,8 @@ export const uz: Translation<typeof en> = {
   "search.recent": "Oxirgilar",
   "search.clearRecent": "Tozalash",
   "search.suggested": "Tavsiya etilganlar",
+  "appearance.colourTheme": "Rang mavzusi",
+  "appearance.moreColours": "Boshqa ranglar",
+  "appearance.corners": "Xabar burchaklari",
+  "appearance.blackAtNight": "Kechasi toza qora",
 };

@@ -1256,4 +1256,8 @@ export const fi: Translation<typeof en> = {
   "search.recent": "Viimeisimmät",
   "search.clearRecent": "Tyhjennä",
   "search.suggested": "Ehdotetut",
+  "appearance.colourTheme": "Väriteema",
+  "appearance.moreColours": "Lisää värejä",
+  "appearance.corners": "Viestien kulmat",
+  "appearance.blackAtNight": "Puhdas musta yöllä",
 };

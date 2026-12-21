@@ -1256,4 +1256,8 @@ export const fa: Translation<typeof en> = {
   "search.recent": "اخیر",
   "search.clearRecent": "پاک کردن",
   "search.suggested": "پیشنهادی",
+  "appearance.colourTheme": "طرح رنگی",
+  "appearance.moreColours": "رنگ‌های بیشتر",
+  "appearance.corners": "گوشه‌های پیام",
+  "appearance.blackAtNight": "سیاه خالص در شب",
 };

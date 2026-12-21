@@ -932,4 +932,13 @@ export const ml: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ഇതുവരെ {place}-ൽ എത്തിയിട്ടില്ല. {time}-നകം അവിടെ എത്തേണ്ടതായിരുന്നു. ലൈവ് ലൊക്കേഷൻ തൊട്ടുമുകളിലുണ്ട്.",
   "checkIn.failed": "ചെക്ക് ഇൻ സജ്ജമാക്കാനായില്ല. നിങ്ങളുടെ ലൊക്കേഷൻ ഇപ്പോഴും പങ്കിടുന്നു.",
   "liveNow.directions": "{name}-ലേക്കുള്ള വഴി",
+  "effects.title": "ഇഫക്റ്റോടെ അയയ്ക്കുക",
+  "effects.hint": "ഇഫക്റ്റുകൾക്ക് അമർത്തിപ്പിടിക്കുക",
+  "effects.replay": "{name} വീണ്ടും പ്ലേ ചെയ്യുക",
+  "effects.confetti": "കോൺഫെറ്റി",
+  "effects.hearts": "ഹൃദയങ്ങൾ",
+  "effects.fireworks": "വെടിക്കെട്ട്",
+  "effects.stars": "നക്ഷത്രങ്ങൾ",
+  "effects.balloons": "ബലൂണുകൾ",
+  "effects.snow": "മഞ്ഞ്",
 };

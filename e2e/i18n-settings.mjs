@@ -210,7 +210,8 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: recovery sheet button “${s.account.createCode}”`, page.getByRole("dialog", { name: s.account.recovery }).getByRole("button", { name: s.account.createCode, exact: true }).waitFor({ timeout: T }));
   await page.keyboard.press("Escape");
   await page.getByRole("dialog", { name: s.account.recovery }).waitFor({ state: "detached", timeout: T }).catch(() => {});
-  await page.getByRole("button", { name: s.account.del }).click();
+  // On a computer the list beside the page has its own Delete account row too: the page's is the last.
+  await page.getByRole("button", { name: s.account.del }).last().click();
   await check(`${lang}: delete account asks first`, page.getByRole("dialog", { name: s.account.delSheet }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Account");
   await page.getByRole("dialog", { name: s.account.delSheet }).getByRole("button", { name: s.account.keep, exact: true }).click();
@@ -306,7 +307,8 @@ async function settingsTour(page, lang, prefix) {
   await page.goto(`${BASE}/settings/accessibility`);
   await check(`${lang}: old Accessibility link shows Appearance preferences`, sectionHeading(s.appearance.title).waitFor({ timeout: T }));
   await check(`${lang}: reduce motion switch`, page.getByRole("switch", { name: s.accessibility.motion }).waitFor({ timeout: T }));
-  await check(`${lang}: text sizes`, page.getByRole("tablist", { name: s.accessibility.size }).getByRole("tab", { name: s.accessibility.larger, exact: true }).waitFor({ timeout: T }));
+  // Text size is a slider now (Telegram's), named in the page's language.
+  await check(`${lang}: text sizes`, page.getByRole("slider", { name: s.accessibility.size }).waitFor({ timeout: T }));
 
   // Your data
   await page.goto(`${BASE}/settings/storage`);

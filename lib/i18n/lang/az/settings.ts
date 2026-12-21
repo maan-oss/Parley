@@ -1256,4 +1256,8 @@ export const az: Translation<typeof en> = {
   "search.recent": "Son",
   "search.clearRecent": "Təmizlə",
   "search.suggested": "Təklif olunan",
+  "appearance.colourTheme": "Rəng mövzusu",
+  "appearance.moreColours": "Daha çox rəng",
+  "appearance.corners": "Mesaj küncləri",
+  "appearance.blackAtNight": "Gecə tam qara",
 };

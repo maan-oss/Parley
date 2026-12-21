@@ -1256,4 +1256,8 @@ export const si: Translation<typeof en> = {
   "search.recent": "මෑත",
   "search.clearRecent": "හිස් කරන්න",
   "search.suggested": "යෝජිත",
+  "appearance.colourTheme": "වර්ණ තේමාව",
+  "appearance.moreColours": "තවත් වර්ණ",
+  "appearance.corners": "පණිවිඩ කොන්",
+  "appearance.blackAtNight": "රාත්‍රියේ පිරිසිදු කළු",
 };

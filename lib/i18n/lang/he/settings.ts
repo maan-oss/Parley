@@ -1273,4 +1273,8 @@ export const he: Translation<typeof en> = {
   "search.recent": "אחרונים",
   "search.clearRecent": "ניקוי",
   "search.suggested": "מוצעים",
+  "appearance.colourTheme": "ערכת צבעים",
+  "appearance.moreColours": "צבעים נוספים",
+  "appearance.corners": "פינות ההודעות",
+  "appearance.blackAtNight": "שחור מלא בלילה",
 };

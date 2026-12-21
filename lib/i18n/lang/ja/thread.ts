@@ -932,4 +932,13 @@ export const ja: Translation<typeof en> = {
   "checkIn.alertPlace": "{name}さんはまだ{place}に到着していません。{time}までに着く予定でした。リアルタイムの位置はすぐ上にあります。",
   "checkIn.failed": "到着の連絡を設定できませんでした。位置情報は引き続き共有されています。",
   "liveNow.directions": "{name}さんへの経路",
+  "effects.title": "エフェクト付きで送信",
+  "effects.hint": "長押しでエフェクト",
+  "effects.replay": "{name}をもう一度再生",
+  "effects.confetti": "紙吹雪",
+  "effects.hearts": "ハート",
+  "effects.fireworks": "花火",
+  "effects.stars": "星",
+  "effects.balloons": "風船",
+  "effects.snow": "雪",
 };

@@ -1256,4 +1256,8 @@ export const th: Translation<typeof en> = {
   "search.recent": "ล่าสุด",
   "search.clearRecent": "ล้าง",
   "search.suggested": "แนะนำ",
+  "appearance.colourTheme": "ธีมสี",
+  "appearance.moreColours": "สีเพิ่มเติม",
+  "appearance.corners": "มุมข้อความ",
+  "appearance.blackAtNight": "ดำสนิทตอนกลางคืน",
 };

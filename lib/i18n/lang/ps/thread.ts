@@ -932,4 +932,13 @@ export const ps: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} لا {place} ته نه دی رسېدلی. باید تر {time} پورې هلته وای. ژوندی ځای یې همدا پورته دی.",
   "checkIn.failed": "د رسېدو خبرتیا نه شوه ټاکل. ستاسو ځای لا هم شریکېږي.",
   "liveNow.directions": "{name} ته لار",
+  "effects.title": "له اغېز سره ولېږئ",
+  "effects.hint": "د اغېزونو لپاره ونیسئ",
+  "effects.replay": "{name} بیا وغږوئ",
+  "effects.confetti": "رنګه کاغذونه",
+  "effects.hearts": "زړونه",
+  "effects.fireworks": "اورلوبې",
+  "effects.stars": "ستوري",
+  "effects.balloons": "پوکڼي",
+  "effects.snow": "واوره",
 };

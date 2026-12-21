@@ -1,3 +1,4 @@
+import type { EffectName } from "./effects";
 import type { Lang } from "./i18n/languages";
 import type { MeetProfile } from "./meet";
 import type { BusinessCard, ChatLabel, ProductCard, QuickReply } from "./business";
@@ -237,6 +238,9 @@ export interface Meta {
   // A note that someone mentioned this person in their status update, sent to their one-to-one chat by the poster's browser
   // when the update is shared, sealed like any message. It shows the update, with View and Reshare while it lasts.
   statusMention?: StatusQuote;
+  // A message effect (lib/effects.ts): confetti, hearts and the like, played once over the chat as it lands. Sealed in the
+  // payload with the rest of the meta, so the server never has it.
+  effect?: EffectName;
   // View once: a photo or video each recipient can open one time. The server refuses the file after that.
   viewOnce?: boolean;
   // Who has opened a view once photo or video. A recipient's copy holds their own open; the sender's holds everyone's.
@@ -786,6 +790,9 @@ export interface Settings {
   // number is proved at sign-up and otherwise kept hidden (lib/server/phone-proof.ts).
   findByNumber?: boolean;
   textScale: 0.9 | 1 | 1.12 | 1.25;
+  // How round message bubbles are (Appearance, Message corners), in points: BUBBLE_CORNERS_MIN to _MAX. Missing is the
+  // bubble's own (22).
+  bubbleCorners?: number;
   reduceMotion: boolean;
   highContrast: boolean;
   notifications: {

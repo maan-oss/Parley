@@ -1256,4 +1256,8 @@ export const et: Translation<typeof en> = {
   "search.recent": "Hiljutised",
   "search.clearRecent": "Tühjenda",
   "search.suggested": "Soovitused",
+  "appearance.colourTheme": "Värviteema",
+  "appearance.moreColours": "Rohkem värve",
+  "appearance.corners": "Sõnumite nurgad",
+  "appearance.blackAtNight": "Puhas must öösel",
 };

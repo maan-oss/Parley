@@ -1256,4 +1256,8 @@ export const bn: Translation<typeof en> = {
   "search.recent": "সাম্প্রতিক",
   "search.clearRecent": "মুছুন",
   "search.suggested": "প্রস্তাবিত",
+  "appearance.colourTheme": "রঙের থিম",
+  "appearance.moreColours": "আরও রং",
+  "appearance.corners": "মেসেজের কোণ",
+  "appearance.blackAtNight": "রাতে খাঁটি কালো",
 };

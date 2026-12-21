@@ -944,4 +944,13 @@ export const ca: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} encara no ha arribat a {place}. Havia de ser-hi abans de les {time}. La seva ubicació en directe és just a sobre.",
   "checkIn.failed": "No s’ha pogut activar l’avís. La teva ubicació encara es comparteix.",
   "liveNow.directions": "Indicacions fins a {name}",
+  "effects.title": "Envia amb efecte",
+  "effects.hint": "Mantén premut per als efectes",
+  "effects.replay": "Torna a reproduir {name}",
+  "effects.confetti": "Confeti",
+  "effects.hearts": "Cors",
+  "effects.fireworks": "Focs artificials",
+  "effects.stars": "Estrelles",
+  "effects.balloons": "Globus",
+  "effects.snow": "Neu",
 };

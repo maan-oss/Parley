@@ -932,4 +932,13 @@ export const pa: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ਅਜੇ {place} ਨਹੀਂ ਪਹੁੰਚੇ। {time} ਤੱਕ ਉੱਥੇ ਹੋਣਾ ਸੀ। ਉਹਨਾਂ ਦਾ ਲਾਈਵ ਟਿਕਾਣਾ ਬਿਲਕੁਲ ਉੱਪਰ ਹੈ।",
   "checkIn.failed": "ਚੈੱਕ ਇਨ ਸੈੱਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਅਜੇ ਵੀ ਸਾਂਝਾ ਹੋ ਰਿਹਾ ਹੈ।",
   "liveNow.directions": "{name} ਤੱਕ ਰਾਹ",
+  "effects.title": "ਇਫੈਕਟ ਨਾਲ ਭੇਜੋ",
+  "effects.hint": "ਇਫੈਕਟਾਂ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ",
+  "effects.replay": "{name} ਫਿਰ ਚਲਾਓ",
+  "effects.confetti": "ਕਨਫੈਟੀ",
+  "effects.hearts": "ਦਿਲ",
+  "effects.fireworks": "ਆਤਿਸ਼ਬਾਜ਼ੀ",
+  "effects.stars": "ਤਾਰੇ",
+  "effects.balloons": "ਗੁਬਾਰੇ",
+  "effects.snow": "ਬਰਫ਼",
 };

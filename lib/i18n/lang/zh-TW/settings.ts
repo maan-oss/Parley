@@ -1256,4 +1256,8 @@ export const zhTW: Translation<typeof en> = {
   "search.recent": "最近",
   "search.clearRecent": "清除",
   "search.suggested": "建議",
+  "appearance.colourTheme": "色彩主題",
+  "appearance.moreColours": "更多顏色",
+  "appearance.corners": "訊息圓角",
+  "appearance.blackAtNight": "夜間純黑",
 };

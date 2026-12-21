@@ -3850,6 +3850,7 @@ function ActionMenuView({
           key="menu"
           layer={layer}
           mode={mode}
+          from={from?.rect ?? null}
           travel={mode === "pull" ? travel : 0}
           onClose={onClose}
           preview={preview}
@@ -4037,9 +4038,21 @@ function rideFrom(el: HTMLElement, travel: number): Animation | null {
 // An iPhone menu card's width.
 const CARD_W = 254;
 
+// A button's box as a clip on a menu card: where the card is the button, before it grows (or after it has gone back). Only for
+// a button-sized control near the card (a ⋯, a bar's key), not a whole row a card was opened from.
+function morphFrom(el: HTMLElement, from: DOMRect | null | undefined): string | null {
+  if (!from || from.width > 120 || from.height > 80) return null;
+  const r = el.getBoundingClientRect();
+  if (!r.width || from.left > r.right + 40 || from.right < r.left - 40 || from.top > r.bottom + 40 || from.bottom < r.top - 60) return null;
+  const round = Math.min(from.width, from.height) / 2;
+  const px = (n: number) => `${Math.round(n)}px`;
+  return `inset(${px(from.top - r.top)} ${px(r.right - from.right)} ${px(r.bottom - from.bottom)} ${px(from.left - r.left)} round ${px(round)})`;
+}
+
 function MenuLayer({
   layer,
   mode,
+  from = null,
   travel = 0,
   onClose,
   preview,
@@ -4053,6 +4066,8 @@ function MenuLayer({
   className?: string;
   layer: string;
   mode: MenuMode;
+  // The control it was opened from: a button's card grows out of it and goes back into it, as Telegram's do.
+  from?: DOMRect | null;
   travel?: number;
   onClose: () => void;
   preview?: ReactNode;
@@ -4106,7 +4121,16 @@ function MenuLayer({
       column.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
       return;
     }
-    if (mode === "pull" || mode === "context") {
+    const button = mode === "pull" ? morphFrom(el, from) : null;
+    if (button) {
+      // Telegram's way: the card is the button growing. Its outline opens out of the button's on a spring with a little give,
+      // a touch of scale from the same point, and the rows come up out of a blur just behind it.
+      const grow = springCss(0.42, 0.16);
+      el.animate([{ clipPath: button }, { clipPath: "inset(0px 0px 0px 0px round 22px)" }], { duration: grow.duration, easing: grow.easing });
+      el.animate([{ transform: "scale(0.86)" }, { transform: "none" }], { duration: grow.duration, easing: grow.easing });
+      for (const part of el.children) (part as HTMLElement).animate([{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)" }], { duration: 240, delay: 50, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+      ride.current = rideFrom(el, travel);
+    } else if (mode === "pull" || mode === "context") {
       // The card unfolds out of the corner it hangs from on a lively spring, and is solid almost at once. From half its size,
       // not a speck: grown from a speck, its words were seen tiny and squeezed for the first few frames.
       const pop = springCss(0.36, 0.14);
@@ -4150,6 +4174,20 @@ function MenuLayer({
     }
     if (lifted.current) lifted.current.animate([now(lifted.current), { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
     const was = now(el);
+    const back = !quiet && mode === "pull" && Math.abs(travelNow.current) < 1 ? morphFrom(el, from) : null;
+    if (back) {
+      // Back into the button it came from: the rows go first, then the outline closes on it.
+      for (const part of el.children) (part as HTMLElement).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" });
+      const shut = el.animate(
+        [
+          { clipPath: "inset(0px 0px 0px 0px round 22px)", transform: was.transform, opacity: 1 },
+          { clipPath: back, transform: "scale(0.9)", opacity: 0.6 },
+        ],
+        { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
+      );
+      void shut.finished.catch(() => {}).then(() => removed());
+      return;
+    }
     const run = quiet || mode === "desktop"
       ? el.animate([was, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
       : mode === "sheet"
@@ -4215,7 +4253,7 @@ function MenuLayer({
       className={cn(
         "pointer-events-auto relative shrink-0 overflow-hidden",
         // A phone's card is crisp on the frosted screen; a computer's menu and a sheet keep the menu's own face.
-        card ? "crisp-face w-[254px] rounded-[20px]" : "menu-surface",
+        mode === "context" ? "crisp-face w-[254px] rounded-[20px]" : mode === "pull" ? "menu-glass w-[254px] rounded-[22px]" : mode === "desktop" ? "menu-glass" : "menu-surface",
         mode === "desktop" && "absolute w-[264px] rounded-[18px] p-1.5",
         mode === "sheet" && "w-full rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)]",
         mode === "pull" && "absolute",

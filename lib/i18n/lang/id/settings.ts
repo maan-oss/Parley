@@ -1256,4 +1256,8 @@ export const id: Translation<typeof en> = {
   "search.recent": "Terbaru",
   "search.clearRecent": "Hapus",
   "search.suggested": "Disarankan",
+  "appearance.colourTheme": "Tema warna",
+  "appearance.moreColours": "Warna lainnya",
+  "appearance.corners": "Sudut pesan",
+  "appearance.blackAtNight": "Hitam pekat di malam hari",
 };

@@ -932,4 +932,13 @@ export const fil: Translation<typeof en> = {
   "checkIn.alertPlace": "Hindi pa dumarating si {name} sa {place}. Dapat ay nandoon na bago mag-{time}. Nasa itaas lang ang live location niya.",
   "checkIn.failed": "Hindi ma-set ang check in. Ibinabahagi pa rin ang lokasyon mo.",
   "liveNow.directions": "Direksiyon papunta kay {name}",
+  "effects.title": "Ipadala nang may effect",
+  "effects.hint": "Pindutin nang matagal para sa effects",
+  "effects.replay": "I-play muli ang {name}",
+  "effects.confetti": "Confetti",
+  "effects.hearts": "Mga puso",
+  "effects.fireworks": "Paputok",
+  "effects.stars": "Mga bituin",
+  "effects.balloons": "Mga lobo",
+  "effects.snow": "Niyebe",
 };

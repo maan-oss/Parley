@@ -932,4 +932,13 @@ export const uz: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} hali {place} ga yetib kelmadi. {time} gacha u yerda bo‘lishi kerak edi. Jonli joylashuvi shu yuqorida.",
   "checkIn.failed": "Yetib borish xabarini sozlab bo‘lmadi. Joylashuvingiz hali ulashilmoqda.",
   "liveNow.directions": "{name} gacha yo‘l",
+  "effects.title": "Effekt bilan yuborish",
+  "effects.hint": "Effektlar uchun bosib turing",
+  "effects.replay": "{name}ni qayta ijro etish",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Yuraklar",
+  "effects.fireworks": "Mushakbozlik",
+  "effects.stars": "Yulduzlar",
+  "effects.balloons": "Sharlar",
+  "effects.snow": "Qor",
 };

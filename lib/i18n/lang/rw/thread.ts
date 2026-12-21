@@ -932,4 +932,13 @@ export const rw: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ntaragera kuri {place}. Yagombaga kuba ahari bitarenze {time}. Aho ari ubu hari hejuru.",
   "checkIn.failed": "Kumenyesha ntibyashobotse. Aho uri biracyasangizwa.",
   "liveNow.directions": "Inzira igana kuri {name}",
+  "effects.title": "Ohereza ufite ingaruka",
+  "effects.hint": "Kanda ukomeze ku ngaruka",
+  "effects.replay": "Ongera ukine {name}",
+  "effects.confetti": "Udupapuro tw’amabara",
+  "effects.hearts": "Imitima",
+  "effects.fireworks": "Ibishashi",
+  "effects.stars": "Inyenyeri",
+  "effects.balloons": "Imipira",
+  "effects.snow": "Urubura",
 };

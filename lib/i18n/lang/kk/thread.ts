@@ -932,4 +932,13 @@ export const kk: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} әлі {place} жеткен жоқ. {time} дейін сонда болуы керек еді. Тірі орны дәл жоғарыда.",
   "checkIn.failed": "Белгі беруді орнату мүмкін болмады. Орныңыз әлі бөлісілуде.",
   "liveNow.directions": "{name} дейін бағыт",
+  "effects.title": "Эффектпен жіберу",
+  "effects.hint": "Эффектілер үшін басып тұрыңыз",
+  "effects.replay": "{name} қайта ойнату",
+  "effects.confetti": "Конфетти",
+  "effects.hearts": "Жүректер",
+  "effects.fireworks": "Отшашу",
+  "effects.stars": "Жұлдыздар",
+  "effects.balloons": "Шарлар",
+  "effects.snow": "Қар",
 };

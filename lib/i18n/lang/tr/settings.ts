@@ -1256,4 +1256,8 @@ export const tr: Translation<typeof en> = {
   "search.recent": "Son",
   "search.clearRecent": "Temizle",
   "search.suggested": "Önerilenler",
+  "appearance.colourTheme": "Renk teması",
+  "appearance.moreColours": "Daha fazla renk",
+  "appearance.corners": "Mesaj köşeleri",
+  "appearance.blackAtNight": "Geceleri saf siyah",
 };

@@ -1,5 +1,7 @@
 "use client";
 
+import { isEffect } from "@/lib/effects";
+import { EffectReplay } from "./message-effects";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
@@ -442,7 +444,9 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
             exit={{ opacity: 0, transform: `translateX(${-14 * sign}px)` }}
             transition={spring}
-            className="grid shrink-0 place-items-center self-center"
+            // Always at the start edge of the chat, whatever the message's length or side: your own messages keep to the
+            // other edge, with the space between.
+            className={cn("grid shrink-0 place-items-center self-center", mine && "me-auto")}
           >
             <PickMark on={picked} />
           </motion.span>
@@ -976,6 +980,7 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
     >
       <span dir={dir} className="flex items-center gap-1">
         {pinned && <Pin size={10} strokeWidth={2.2} aria-label={t("thread.pinned.one")} className="rotate-45 fill-current opacity-80" />}
+        {isEffect(m.meta.effect) && !m.deleted && !dark && <EffectReplay messageId={m.id} name={m.meta.effect} />}
         {m.starred && <Star size={10} className="fill-current opacity-80" />}
         {reminded && <AlarmClock data-reminded size={10.5} strokeWidth={2.4} aria-label={t("chats.reminder.set")} className="opacity-80" />}
         {m.edited && !m.deleted && (

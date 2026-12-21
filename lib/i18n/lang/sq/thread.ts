@@ -932,4 +932,13 @@ export const sq: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ende nuk ka mbërritur në {place}. Duhej të ishte atje deri në {time}. Vendndodhja e drejtpërdrejtë është pak më lart.",
   "checkIn.failed": "Njoftimi nuk u caktua. Vendndodhja jote ende ndahet.",
   "liveNow.directions": "Udhëzime deri te {name}",
+  "effects.title": "Dërgo me efekt",
+  "effects.hint": "Mbaj shtypur për efektet",
+  "effects.replay": "Luaj përsëri {name}",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Zemra",
+  "effects.fireworks": "Fishekzjarre",
+  "effects.stars": "Yje",
+  "effects.balloons": "Balona",
+  "effects.snow": "Borë",
 };

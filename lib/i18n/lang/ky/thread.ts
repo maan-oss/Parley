@@ -932,4 +932,13 @@ export const ky: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} азырынча {place} жетелек. {time} чейин ошол жерде болушу керек эле. Түз жайгашкан жери так жогоруда.",
   "checkIn.failed": "Белги берүү орнотулган жок. Жайгашкан жериңиз дагы эле бөлүшүлүүдө.",
   "liveNow.directions": "{name} чейин жол",
+  "effects.title": "Эффект менен жөнөтүү",
+  "effects.hint": "Эффекттер үчүн басып туруңуз",
+  "effects.replay": "{name} кайра ойнотуу",
+  "effects.confetti": "Конфетти",
+  "effects.hearts": "Жүрөктөр",
+  "effects.fireworks": "Фейерверк",
+  "effects.stars": "Жылдыздар",
+  "effects.balloons": "Шарлар",
+  "effects.snow": "Кар",
 };

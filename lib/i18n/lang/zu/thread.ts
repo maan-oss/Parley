@@ -932,4 +932,13 @@ export const zu: Translation<typeof en> = {
   "checkIn.alertPlace": "U-{name} akakafiki e-{place}. Bekufanele abe khona ngo-{time}. Indawo yakhe ebukhoma ingenhla nje.",
   "checkIn.failed": "Ukubika ukufika akuphumelelanga. Indawo yakho isabelwana ngayo.",
   "liveNow.directions": "Izikhombisi-ndlela eziya ku-{name}",
+  "effects.title": "Thumela ngomphumela",
+  "effects.hint": "Bamba ukuze uthole imiphumela",
+  "effects.replay": "Dlala u-{name} futhi",
+  "effects.confetti": "Amaphepha emibala",
+  "effects.hearts": "Izinhliziyo",
+  "effects.fireworks": "Iziqhumane",
+  "effects.stars": "Izinkanyezi",
+  "effects.balloons": "Amabhaluni",
+  "effects.snow": "Iqhwa",
 };

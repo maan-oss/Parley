@@ -992,4 +992,13 @@ export const uk: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ще не прибув до {place}. Мав бути на місці до {time}. Геопозиція в реальному часі трохи вище.",
   "checkIn.failed": "Не вдалося ввімкнути відмітку. Вашою геопозицією досі діляться.",
   "liveNow.directions": "Маршрут до {name}",
+  "effects.title": "Надіслати з ефектом",
+  "effects.hint": "Утримуйте для ефектів",
+  "effects.replay": "Відтворити {name} ще раз",
+  "effects.confetti": "Конфеті",
+  "effects.hearts": "Серця",
+  "effects.fireworks": "Феєрверк",
+  "effects.stars": "Зірки",
+  "effects.balloons": "Кульки",
+  "effects.snow": "Сніг",
 };

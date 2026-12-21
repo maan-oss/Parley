@@ -932,4 +932,13 @@ export const mr: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} अजून {place} ला पोहोचले नाहीत. {time} पर्यंत तिथे असायला हवे होते. त्यांचे लाइव्ह लोकेशन अगदी वर आहे.",
   "checkIn.failed": "चेक इन सेट करता आले नाही. तुमचे लोकेशन अजूनही शेअर होत आहे.",
   "liveNow.directions": "{name} पर्यंतचा मार्ग",
+  "effects.title": "इफेक्टसह पाठवा",
+  "effects.hint": "इफेक्टसाठी दाबून ठेवा",
+  "effects.replay": "{name} पुन्हा चालवा",
+  "effects.confetti": "कॉन्फेटी",
+  "effects.hearts": "हृदये",
+  "effects.fireworks": "आतषबाजी",
+  "effects.stars": "तारे",
+  "effects.balloons": "फुगे",
+  "effects.snow": "बर्फ",
 };

@@ -1256,4 +1256,8 @@ export const de: Translation<typeof en> = {
   "search.recent": "Zuletzt",
   "search.clearRecent": "Leeren",
   "search.suggested": "Vorschläge",
+  "appearance.colourTheme": "Farbschema",
+  "appearance.moreColours": "Weitere Farben",
+  "appearance.corners": "Nachrichtenecken",
+  "appearance.blackAtNight": "Reines Schwarz bei Nacht",
 };

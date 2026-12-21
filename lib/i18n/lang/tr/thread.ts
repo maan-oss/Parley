@@ -932,4 +932,13 @@ export const tr: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} henüz {place} konumuna varmadı. {time} itibarıyla orada olacaktı. Canlı konumu hemen yukarıda.",
   "checkIn.failed": "Varış bildirimi ayarlanamadı. Konumun hâlâ paylaşılıyor.",
   "liveNow.directions": "{name} için yol tarifi",
+  "effects.title": "Efektle gönder",
+  "effects.hint": "Efektler için basılı tut",
+  "effects.replay": "{name} efektini tekrar oynat",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Kalpler",
+  "effects.fireworks": "Havai fişek",
+  "effects.stars": "Yıldızlar",
+  "effects.balloons": "Balonlar",
+  "effects.snow": "Kar",
 };

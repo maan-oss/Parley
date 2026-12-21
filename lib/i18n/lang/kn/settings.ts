@@ -1256,4 +1256,8 @@ export const kn: Translation<typeof en> = {
   "search.recent": "ಇತ್ತೀಚಿನವು",
   "search.clearRecent": "ತೆರವುಗೊಳಿಸಿ",
   "search.suggested": "ಸೂಚಿಸಲಾದವು",
+  "appearance.colourTheme": "ಬಣ್ಣದ ಥೀಮ್",
+  "appearance.moreColours": "ಇನ್ನಷ್ಟು ಬಣ್ಣಗಳು",
+  "appearance.corners": "ಸಂದೇಶದ ಮೂಲೆಗಳು",
+  "appearance.blackAtNight": "ರಾತ್ರಿ ಸಂಪೂರ್ಣ ಕಪ್ಪು",
 };

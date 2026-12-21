@@ -1298,4 +1298,8 @@ export const lt: Translation<typeof en> = {
   "search.recent": "Naujausi",
   "search.clearRecent": "Išvalyti",
   "search.suggested": "Siūlomi",
+  "appearance.colourTheme": "Spalvų tema",
+  "appearance.moreColours": "Daugiau spalvų",
+  "appearance.corners": "Žinučių kampai",
+  "appearance.blackAtNight": "Gryna juoda naktį",
 };

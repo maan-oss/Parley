@@ -932,4 +932,13 @@ export const ha: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} bai iso {place} ba tukuna. Ya kamata ya kasance can kafin {time}. Wurinsa kai tsaye yana sama.",
   "checkIn.failed": "Ba a iya saita sanarwar isowa ba. Har yanzu ana raba wurinka.",
   "liveNow.directions": "Hanya zuwa {name}",
+  "effects.title": "Aika da tasiri",
+  "effects.hint": "Riƙe don tasirori",
+  "effects.replay": "Sake kunna {name}",
+  "effects.confetti": "Takardun biki",
+  "effects.hearts": "Zukata",
+  "effects.fireworks": "Wasan wuta",
+  "effects.stars": "Taurari",
+  "effects.balloons": "Balan-balan",
+  "effects.snow": "Dusar ƙanƙara",
 };

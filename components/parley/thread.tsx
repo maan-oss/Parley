@@ -1,5 +1,6 @@
 "use client";
 
+import { useMessageEffects } from "./message-effects";
 import dynamic from "next/dynamic";
 
 import { takeUnreadAtOpen } from "@/lib/unread-at-open";
@@ -520,6 +521,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (calls.length === 0 && keys.length === 0) return withPending;
     return [...withPending, ...calls, ...keys].sort((a, b) => a.createdAt - b.createdAt);
   }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner]);
+  // A new message sent with an effect plays it once, as it lands (message-effects.tsx).
+  useMessageEffects(messages, state.me.id);
   // The other person's devices, read as the chat opens, so a first message to them seals without waiting for the list.
   const partnerId = chat?.kind === "direct" ? chat.memberIds.find((id) => id !== state.me.id) : undefined;
   useEffect(() => {

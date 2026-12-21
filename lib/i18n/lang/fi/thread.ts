@@ -932,4 +932,13 @@ export const fi: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ei ole vielä paikassa {place}. Piti olla perillä viimeistään {time}. Reaaliaikainen sijainti on heti yllä.",
   "checkIn.failed": "Ilmoittautumista ei voitu asettaa. Sijaintiasi jaetaan yhä.",
   "liveNow.directions": "Reittiohjeet: {name}",
+  "effects.title": "Lähetä tehosteella",
+  "effects.hint": "Pidä painettuna tehosteita varten",
+  "effects.replay": "Toista {name} uudelleen",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Sydämet",
+  "effects.fireworks": "Ilotulitus",
+  "effects.stars": "Tähdet",
+  "effects.balloons": "Ilmapallot",
+  "effects.snow": "Lumi",
 };

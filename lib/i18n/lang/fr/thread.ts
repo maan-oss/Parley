@@ -946,4 +946,13 @@ export const fr: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} n’est pas encore arrivé à {place}. Devait y être avant {time}. Sa position en direct est juste au-dessus.",
   "checkIn.failed": "L’avis d’arrivée n’a pas pu être réglé. Votre position est toujours partagée.",
   "liveNow.directions": "Itinéraire jusqu’à {name}",
+  "effects.title": "Envoyer avec un effet",
+  "effects.hint": "Maintenez pour les effets",
+  "effects.replay": "Rejouer {name}",
+  "effects.confetti": "Confettis",
+  "effects.hearts": "Cœurs",
+  "effects.fireworks": "Feux d’artifice",
+  "effects.stars": "Étoiles",
+  "effects.balloons": "Ballons",
+  "effects.snow": "Neige",
 };

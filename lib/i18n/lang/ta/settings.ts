@@ -1256,4 +1256,8 @@ export const ta: Translation<typeof en> = {
   "search.recent": "சமீபத்தியவை",
   "search.clearRecent": "அழி",
   "search.suggested": "பரிந்துரைகள்",
+  "appearance.colourTheme": "வண்ணத் தீம்",
+  "appearance.moreColours": "மேலும் வண்ணங்கள்",
+  "appearance.corners": "செய்தி மூலைகள்",
+  "appearance.blackAtNight": "இரவில் முழு கருப்பு",
 };

@@ -455,21 +455,22 @@ const clockText = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
-// Where things sit: the card (square, up to 306 across) and its timer centred between the top buttons and the bottom ones;
-// with the colours open, the card rides up and shrinks into the room above the panel.
-type Lay = { side: number; x: number; y: number; img: number; radius: number; panelTop: number; panelH: number; openY: number; openK: number };
+// Where things sit: the timer just under the top keys, and the card (square, up to 340 across) centred in the room between
+// it and the foot. With the colours open the timer steps aside and the card rides up and shrinks into the room above the panel.
+type Lay = { side: number; x: number; y: number; img: number; radius: number; panelTop: number; panelH: number; openY: number; openK: number; pillTop: number };
 function layout(w: number, h: number, top: number, bottom: number): Lay {
   const pill = 46;
-  const room = bottom - 18 - top;
-  const side = Math.floor(Math.max(150, Math.min(306, w - 96, room - pill - 16)));
-  const y = Math.floor(top + Math.max(8, (room - side - pill) / 2));
+  const below = top + pill;
+  const room = bottom - 18 - below;
+  const side = Math.floor(Math.max(150, Math.min(340, w - 56, room - 8)));
+  const y = Math.floor(below + Math.max(6, (room - side) / 2));
   const panelH = Math.floor(Math.min(440, Math.max(250, h * 0.48)));
   // The panel takes the foot's place: its bottom on the foot's buttons' bottom line.
   const panelTop = bottom + 48 - panelH;
-  const openRoom = panelTop - 10 - top - pill;
+  const openRoom = panelTop - 12 - top;
   const openSide = Math.min(side, Math.max(120, openRoom - 8));
   const openY = Math.floor(top + Math.max(4, (openRoom - openSide) / 2));
-  return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side };
+  return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side, pillTop: top + 4 };
 }
 
 function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { look: Look; colour: string; night: boolean; onColour: (hex: string, at: { x: number; y: number } | null) => void; onNight: (at: { x: number; y: number } | null) => void; onScan: (from: DOMRect | null) => void; onClose: () => void }) {
@@ -700,18 +701,22 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
               {gone && <Dust key={gone.key} shape={gone.shape} ink={look.ink} size={lay.img} onDone={() => setGone(null)} />}
             </div>
           </motion.div>
-          {/* How long the code on screen has left; it changes for a new one as it runs out. */}
-          <motion.div
-            className="absolute inset-x-0 flex justify-center"
-            style={{ top: lay.y + lay.side + 14, opacity: "var(--qr-in, 1)" }}
-            initial={false}
-            animate={open ? { y: lay.openY + lay.side * lay.openK - (lay.y + lay.side) - 4 } : { y: 0 }}
-            transition={spring}
-          >
-            <span data-qr-expires className={cn("rounded-full px-4 py-[5px] text-[14px] font-medium tabular-nums", glassClass)} style={glass} role="timer" aria-live="off">
+          {/* How long the code on screen has left, at the top under the keys; it changes for a new one as it runs out. With the
+              colours open it steps aside for the card. */}
+          <div className="pointer-events-none absolute inset-x-0 flex justify-center" style={{ top: lay.pillTop, opacity: "var(--qr-in, 1)" }}>
+            <motion.span
+              data-qr-expires
+              className={cn("rounded-full px-4 py-[5px] text-[14px] font-medium tabular-nums", glassClass)}
+              style={glass}
+              role="timer"
+              aria-live="off"
+              initial={false}
+              animate={open ? { scale: 0.85, y: -8, filter: "blur(4px)", opacity: 0 } : { scale: 1, y: 0, filter: "blur(0px)", opacity: 1 }}
+              transition={spring}
+            >
               {code ? t("settings.qr.expires", { time: clockText(left) }) : "\u00a0"}
-            </span>
-          </motion.div>
+            </motion.span>
+          </div>
         </>
       )}
 

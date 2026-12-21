@@ -1256,4 +1256,8 @@ export const sv: Translation<typeof en> = {
   "search.recent": "Senaste",
   "search.clearRecent": "Rensa",
   "search.suggested": "Förslag",
+  "appearance.colourTheme": "Färgtema",
+  "appearance.moreColours": "Fler färger",
+  "appearance.corners": "Meddelandehörn",
+  "appearance.blackAtNight": "Helsvart på natten",
 };

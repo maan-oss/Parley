@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import { isEffect } from "../effects";
 import { reservedName } from "../reserved-names";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
@@ -62,7 +63,7 @@ import { profileKeysChanged } from "./profile-keys";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
-import { isBubbleChoice } from "../bubbles";
+import { bubbleCornersOk, isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
 import { findWallpaper, isPhotoWallpaper } from "../look";
 import { isAppIcon, isAppTheme, isChatStyle, isLookChoice, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, isPremiumLook, pinnedChatLimit } from "../billing-rules";
@@ -534,6 +535,8 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   // How many times a message was forwarded travels sealed in its payload (lib/forwarding.ts); the server keeps none in the clear.
   delete out.forwards;
   if (out.viewOnce !== true) delete out.viewOnce;
+  // A message effect is one of the known names, or none (lib/effects.ts).
+  if (out.effect !== undefined && !isEffect(out.effect)) delete out.effect;
   // A video message's mark is a plain true (and only a clip keeps it: see commitInsert).
   if (out.videoNote !== true) delete out.videoNote;
   if (out.mentionAll !== true) delete out.mentionAll;
@@ -1362,6 +1365,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
   if (patch.bubbleDefault !== undefined && !isBubbleChoice(patch.bubbleDefault)) return "settings.unavailable";
+  if (patch.bubbleCorners !== undefined && !bubbleCornersOk(patch.bubbleCorners)) return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
   if (patch.wallpaperPhotos !== undefined && (!Array.isArray(patch.wallpaperPhotos) || patch.wallpaperPhotos.length > 500 || !patch.wallpaperPhotos.every((id) => isPhotoWallpaper(id)))) {
     return "settings.unavailable";

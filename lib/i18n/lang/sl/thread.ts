@@ -996,4 +996,13 @@ export const sl: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} še ni prispel v {place}. Moral bi biti tam do {time}. Lokacija v živo je tik zgoraj.",
   "checkIn.failed": "Javljanja ni bilo mogoče nastaviti. Vaša lokacija se še deli.",
   "liveNow.directions": "Navodila do {name}",
+  "effects.title": "Pošlji z učinkom",
+  "effects.hint": "Pridržite za učinke",
+  "effects.replay": "Znova predvajaj {name}",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Srčki",
+  "effects.fireworks": "Ognjemet",
+  "effects.stars": "Zvezde",
+  "effects.balloons": "Baloni",
+  "effects.snow": "Sneg",
 };

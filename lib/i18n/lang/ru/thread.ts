@@ -992,4 +992,13 @@ export const ru: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ещё не прибыл в {place}. Собирался быть на месте к {time}. Геопозиция в реальном времени чуть выше.",
   "checkIn.failed": "Не удалось включить отметку. Вашей геопозицией всё ещё делятся.",
   "liveNow.directions": "Маршрут до {name}",
+  "effects.title": "Отправить с эффектом",
+  "effects.hint": "Удерживайте для эффектов",
+  "effects.replay": "Воспроизвести {name} снова",
+  "effects.confetti": "Конфетти",
+  "effects.hearts": "Сердечки",
+  "effects.fireworks": "Фейерверк",
+  "effects.stars": "Звёзды",
+  "effects.balloons": "Шарики",
+  "effects.snow": "Снег",
 };

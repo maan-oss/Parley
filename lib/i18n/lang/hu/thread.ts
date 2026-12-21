@@ -932,4 +932,13 @@ export const hu: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} még nem érkezett meg ide: {place}. {time}-ig ott kellett volna lennie. Élő helyzete közvetlenül fent látható.",
   "checkIn.failed": "A bejelentkezést nem sikerült beállítani. A helyzeted továbbra is meg van osztva.",
   "liveNow.directions": "Útvonal ide: {name}",
+  "effects.title": "Küldés effekttel",
+  "effects.hint": "Tartsa lenyomva az effektekhez",
+  "effects.replay": "{name} lejátszása újra",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Szívek",
+  "effects.fireworks": "Tűzijáték",
+  "effects.stars": "Csillagok",
+  "effects.balloons": "Lufik",
+  "effects.snow": "Hó",
 };

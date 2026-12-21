@@ -1273,4 +1273,8 @@ export const ca: Translation<typeof en> = {
   "search.recent": "Recents",
   "search.clearRecent": "Esborra",
   "search.suggested": "Suggeriments",
+  "appearance.colourTheme": "Tema de color",
+  "appearance.moreColours": "Més colors",
+  "appearance.corners": "Cantonades dels missatges",
+  "appearance.blackAtNight": "Negre pur a la nit",
 };

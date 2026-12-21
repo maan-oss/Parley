@@ -1256,4 +1256,8 @@ export const ml: Translation<typeof en> = {
   "search.recent": "സമീപകാലം",
   "search.clearRecent": "മായ്ക്കുക",
   "search.suggested": "നിർദ്ദേശിച്ചവ",
+  "appearance.colourTheme": "നിറ തീം",
+  "appearance.moreColours": "കൂടുതൽ നിറങ്ങൾ",
+  "appearance.corners": "സന്ദേശ കോണുകൾ",
+  "appearance.blackAtNight": "രാത്രി ശുദ്ധ കറുപ്പ്",
 };

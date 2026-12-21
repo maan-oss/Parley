@@ -1256,4 +1256,8 @@ export const rw: Translation<typeof en> = {
   "search.recent": "Ibiheruka",
   "search.clearRecent": "Siba",
   "search.suggested": "Ibisabwe",
+  "appearance.colourTheme": "Insanganyamatsiko y’amabara",
+  "appearance.moreColours": "Amabara menshi",
+  "appearance.corners": "Inguni z’ubutumwa",
+  "appearance.blackAtNight": "Umukara gusa nijoro",
 };

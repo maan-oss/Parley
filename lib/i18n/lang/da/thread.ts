@@ -932,4 +932,13 @@ export const da: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} er ikke ankommet til {place} endnu. Skulle være der senest {time}. Deres live-placering er lige ovenfor.",
   "checkIn.failed": "Tjek ind kunne ikke sættes. Din placering deles stadig.",
   "liveNow.directions": "Rutevejledning til {name}",
+  "effects.title": "Send med effekt",
+  "effects.hint": "Hold for effekter",
+  "effects.replay": "Afspil {name} igen",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Hjerter",
+  "effects.fireworks": "Fyrværkeri",
+  "effects.stars": "Stjerner",
+  "effects.balloons": "Balloner",
+  "effects.snow": "Sne",
 };

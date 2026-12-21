@@ -1256,4 +1256,8 @@ export const te: Translation<typeof en> = {
   "search.recent": "ఇటీవలివి",
   "search.clearRecent": "క్లియర్",
   "search.suggested": "సూచించినవి",
+  "appearance.colourTheme": "రంగు థీమ్",
+  "appearance.moreColours": "మరిన్ని రంగులు",
+  "appearance.corners": "సందేశ మూలలు",
+  "appearance.blackAtNight": "రాత్రి పూర్తి నలుపు",
 };

@@ -1256,4 +1256,8 @@ export const zu: Translation<typeof en> = {
   "search.recent": "Okwakamuva",
   "search.clearRecent": "Sula",
   "search.suggested": "Okuphakanyisiwe",
+  "appearance.colourTheme": "Itimu yombala",
+  "appearance.moreColours": "Eminye imibala",
+  "appearance.corners": "Amakhona emilayezo",
+  "appearance.blackAtNight": "Okumnyama impela ebusuku",
 };

@@ -1256,4 +1256,8 @@ export const af: Translation<typeof en> = {
   "search.recent": "Onlangs",
   "search.clearRecent": "Vee uit",
   "search.suggested": "Voorgestel",
+  "appearance.colourTheme": "Kleurtema",
+  "appearance.moreColours": "Meer kleure",
+  "appearance.corners": "Boodskaphoeke",
+  "appearance.blackAtNight": "Suiwer swart in die nag",
 };

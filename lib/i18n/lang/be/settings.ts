@@ -1306,4 +1306,8 @@ export const be: Translation<typeof en> = {
   "search.recent": "Нядаўнія",
   "search.clearRecent": "Ачысціць",
   "search.suggested": "Прапанаваныя",
+  "appearance.colourTheme": "Каляровая тэма",
+  "appearance.moreColours": "Больш колераў",
+  "appearance.corners": "Вуглы паведамленняў",
+  "appearance.blackAtNight": "Чыста чорны ўначы",
 };

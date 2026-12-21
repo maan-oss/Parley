@@ -1287,4 +1287,8 @@ export const hr: Translation<typeof en> = {
   "search.recent": "Nedavno",
   "search.clearRecent": "Očisti",
   "search.suggested": "Prijedlozi",
+  "appearance.colourTheme": "Tema boja",
+  "appearance.moreColours": "Više boja",
+  "appearance.corners": "Kutovi poruka",
+  "appearance.blackAtNight": "Čisto crna noću",
 };

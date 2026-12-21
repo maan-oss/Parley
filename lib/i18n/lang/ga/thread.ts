@@ -1004,4 +1004,13 @@ export const ga: Translation<typeof en> = {
   "checkIn.alertPlace": "Níl {name} tagtha go {place} fós. Bhí sé/sí le bheith ann faoi {time}. Tá a s(h)uíomh beo díreach thuas.",
   "checkIn.failed": "Níorbh fhéidir an seiceáil isteach a shocrú. Tá do shuíomh fós á roinnt.",
   "liveNow.directions": "Treoracha chuig {name}",
+  "effects.title": "Seol le maisíocht",
+  "effects.hint": "Coinnigh síos le haghaidh maisíochtaí",
+  "effects.replay": "Seinn {name} arís",
+  "effects.confetti": "Coinfití",
+  "effects.hearts": "Croíthe",
+  "effects.fireworks": "Tinte ealaíne",
+  "effects.stars": "Réaltaí",
+  "effects.balloons": "Balúin",
+  "effects.snow": "Sneachta",
 };

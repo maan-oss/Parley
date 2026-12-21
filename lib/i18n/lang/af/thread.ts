@@ -932,4 +932,13 @@ export const af: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} het nog nie by {place} aangekom nie. Hulle wou teen {time} daar wees. Hul lewendige ligging is net hierbo.",
   "checkIn.failed": "Aanmelding kon nie gestel word nie. Jou ligging word steeds gedeel.",
   "liveNow.directions": "Aanwysings na {name}",
+  "effects.title": "Stuur met effek",
+  "effects.hint": "Hou vir effekte",
+  "effects.replay": "Speel {name} weer",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Harte",
+  "effects.fireworks": "Vuurwerke",
+  "effects.stars": "Sterre",
+  "effects.balloons": "Ballonne",
+  "effects.snow": "Sneeu",
 };

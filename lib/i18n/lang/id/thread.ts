@@ -932,4 +932,13 @@ export const id: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} belum tiba di {place}. Seharusnya sudah di sana sebelum {time}. Lokasi langsungnya ada tepat di atas.",
   "checkIn.failed": "Lapor tiba tidak bisa diatur. Lokasimu masih dibagikan.",
   "liveNow.directions": "Petunjuk arah ke {name}",
+  "effects.title": "Kirim dengan efek",
+  "effects.hint": "Tahan untuk efek",
+  "effects.replay": "Putar {name} lagi",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Hati",
+  "effects.fireworks": "Kembang api",
+  "effects.stars": "Bintang",
+  "effects.balloons": "Balon",
+  "effects.snow": "Salju",
 };

@@ -1256,4 +1256,8 @@ export const ko: Translation<typeof en> = {
   "search.recent": "최근",
   "search.clearRecent": "지우기",
   "search.suggested": "추천",
+  "appearance.colourTheme": "색상 테마",
+  "appearance.moreColours": "더 많은 색상",
+  "appearance.corners": "메시지 모서리",
+  "appearance.blackAtNight": "밤에는 완전한 검정",
 };

@@ -1270,4 +1270,8 @@ export const en = {
   "native.timerNote": "Messages in this chat go once they’re older than the time you choose. Starred messages stay. It changes what this phone and your other devices keep, not what the other person keeps.",
   "appearance.pictureList": "Picture mode",
   "appearance.pictureListSub": "Chats as big faces, three across, with names underneath",
+  "appearance.colourTheme": "Colour theme",
+  "appearance.moreColours": "More colours",
+  "appearance.corners": "Message corners",
+  "appearance.blackAtNight": "Pure black at night",
 } satisfies Messages;

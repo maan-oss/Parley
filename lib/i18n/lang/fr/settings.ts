@@ -1269,4 +1269,8 @@ export const fr: Translation<typeof en> = {
   "search.recent": "Récents",
   "search.clearRecent": "Effacer",
   "search.suggested": "Suggestions",
+  "appearance.colourTheme": "Thème de couleur",
+  "appearance.moreColours": "Plus de couleurs",
+  "appearance.corners": "Coins des messages",
+  "appearance.blackAtNight": "Noir pur la nuit",
 };

@@ -1256,4 +1256,8 @@ export const fil: Translation<typeof en> = {
   "search.recent": "Kamakailan",
   "search.clearRecent": "I-clear",
   "search.suggested": "Mungkahi",
+  "appearance.colourTheme": "Kulay na tema",
+  "appearance.moreColours": "Higit pang kulay",
+  "appearance.corners": "Mga sulok ng mensahe",
+  "appearance.blackAtNight": "Purong itim sa gabi",
 };

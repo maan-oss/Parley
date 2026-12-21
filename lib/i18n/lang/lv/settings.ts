@@ -1277,4 +1277,8 @@ export const lv: Translation<typeof en> = {
   "search.recent": "Nesenie",
   "search.clearRecent": "Notīrīt",
   "search.suggested": "Ieteiktie",
+  "appearance.colourTheme": "Krāsu motīvs",
+  "appearance.moreColours": "Vairāk krāsu",
+  "appearance.corners": "Ziņu stūri",
+  "appearance.blackAtNight": "Tīri melns naktī",
 };

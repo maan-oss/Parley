@@ -932,4 +932,13 @@ export const el: Translation<typeof en> = {
   "checkIn.alertPlace": "Ο/Η {name} δεν έχει φτάσει ακόμα στο {place}. Θα ήταν εκεί έως {time}. Η ζωντανή τοποθεσία είναι ακριβώς από πάνω.",
   "checkIn.failed": "Η δήλωση άφιξης δεν ορίστηκε. Η τοποθεσία σας κοινοποιείται ακόμα.",
   "liveNow.directions": "Οδηγίες προς {name}",
+  "effects.title": "Αποστολή με εφέ",
+  "effects.hint": "Κρατήστε πατημένο για εφέ",
+  "effects.replay": "Αναπαραγωγή {name} ξανά",
+  "effects.confetti": "Κομφετί",
+  "effects.hearts": "Καρδιές",
+  "effects.fireworks": "Πυροτεχνήματα",
+  "effects.stars": "Αστέρια",
+  "effects.balloons": "Μπαλόνια",
+  "effects.snow": "Χιόνι",
 };

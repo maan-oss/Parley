@@ -1,5 +1,6 @@
 "use client";
 
+import { AccentRow, CornerGlyph, StopSlider, ThemeCards, type ThemePick } from "./appearance";
 import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
@@ -53,7 +54,7 @@ import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
-import { AUTO_BUBBLE, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
+import { AUTO_BUBBLE, BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
@@ -62,7 +63,6 @@ import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus 
 import { readAppLock } from "@/lib/app-lock";
 import { TONES, previewTone } from "./tone-preview";
 import { ProfileCard } from "./profile-card";
-import { AccountsCardRow } from "./accounts";
 import { SettingsHero } from "./settings-hero";
 import { keptSearch, SettingsSearch, useFoundRow } from "./settings-search";
 import { useOtherAccounts } from "./accounts-store";
@@ -244,14 +244,11 @@ function SettingsHome({ selected }: { selected?: string }) {
       {/* You at the top, large and centred, under a bar with your QR code and Edit (settings-hero.tsx): scrolled, your photo is
           drawn up and away and your name docks in the bar as its title. Your other accounts on this device come next. */}
       <ScrollPage className="relative" edge={false}>
+        {/* The page's name, for a screen reader and the tab: on screen your own name heads the page, as Telegram's does. */}
+        <h1 className="sr-only">{t("settings.title")}</h1>
         <SettingsHero onQr={() => setQr(true)} qrRef={qrButton} onSearch={openSearch} onSignOut={askSignOut} />
-        {!state.me.guest && (
-          <div className="mx-4 mb-6 md:mx-5">
-            <div className="glass overflow-hidden rounded-[24px] [&>button]:border-t-0">
-              <AccountsCardRow />
-            </div>
-          </div>
-        )}
+        {/* Your other accounts, and adding one, are under ⋯ at the top (settings-hero.tsx). */}
+        <div aria-hidden className="h-2" />
         <QrCodeSheet open={qr} onClose={() => setQr(false)} from={() => qrButton.current} />
         <AnimatePresence>{search && <SettingsSearch key="search" from={search.from} area={search.area} restored={search.restored} onClose={() => setSearch(null)} />}</AnimatePresence>
         {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
@@ -2258,39 +2255,56 @@ function AppearanceSection() {
   const [chatColour, setChatColour] = useState(false);
   const plus = usePlusPlace();
   const bubbleNow = s.bubbleDefault || DEFAULT_BUBBLE;
+  const auto = s.theme === "auto" || s.theme === "schedule";
+  const themePick: ThemePick = s.theme === "light" ? "light" : s.theme === "dark" ? (s.darkBlack ? "black" : "dark") : "auto";
+  const pickTheme = (pick: ThemePick) => {
+    if (pick === themePick) return;
+    // Each opens out in a circle from the card (lib/theme.ts reads where the tap was).
+    if (pick === "auto") set({ theme: s.theme === "schedule" ? "schedule" : "auto" });
+    else if (pick === "light") set({ theme: "light" });
+    else set({ theme: "dark", darkBlack: pick === "black" });
+  };
+  // Message corners: the preview follows the finger; the setting is saved where it is let go.
+  const corners = s.bubbleCorners ?? BUBBLE_CORNERS_DEFAULT;
+  const slideCorners = (v: number) => document.documentElement.style.setProperty("--corners", `${v}px`);
+  const cornerStops = Array.from({ length: (BUBBLE_CORNERS_MAX - BUBBLE_CORNERS_MIN) / 2 + 1 }, (_, i) => BUBBLE_CORNERS_MIN + i * 2);
+  const sizes = textSizeOptions(t);
   return (
     <Pad>
-      {/* What the choices below look like, as WhatsApp, Telegram and Signal show it: a message in and one out, on the chat
-          theme, in the chat colour and at the text size picked, changing as they're picked. */}
+      {/* What the choices below look like, as Telegram shows it: messages in and out on the chat theme, in the chat colour,
+          at the text size and with the corners picked, changing as they're picked (and as a slider slides). */}
       <AppearancePreview />
-      <Group title={t("settings.appearance.theme")} plain>
-        <Segmented
-          id="app-theme"
-          label={t("settings.appearance.theme")}
-          options={[
-            { value: "light", label: t("settings.appearance.themeLight") },
-            { value: "dark", label: t("settings.appearance.themeDark") },
-            { value: "auto", label: t("settings.appearance.themeAuto") },
-          ]}
-          value={s.theme === "schedule" ? "auto" : s.theme}
-          onChange={(v) => set({ theme: v })}
+      {/* Telegram's colour themes: each a small chat in its colours, the one in use ringed. Then the chat colours. */}
+      <Group title={t("settings.appearance.colourTheme")} plain>
+        <ThemeCards
+          value={themePick}
+          accent={bubbleNow === "auto" ? null : (bubbleColour(bubbleNow) ?? null)}
+          onPick={pickTheme}
+          label={t("settings.appearance.colourTheme")}
+          labels={{ auto: t("settings.appearance.themeAuto"), light: t("settings.appearance.themeLight"), dark: t("settings.appearance.themeDark"), black: t("settings.appearance.black") }}
         />
+        <div className="mt-4">
+          <AccentRow
+            value={bubbleNow}
+            onPick={(choice) => set({ bubbleDefault: choice as Settings["bubbleDefault"] })}
+            onMore={() => setChatColour(true)}
+            labels={{ auto: t("thread.wallpaper.bubble.auto"), plain: t("settings.appearance.chatColour"), more: t("settings.appearance.moreColours") }}
+          />
+        </div>
       </Group>
-      {/* One card under the choice, always there, so choosing never splits, merges or drops a card: the chat theme stays put,
-          pure black joins it for Dark and Automatic, and Automatic's schedule, then its hours, join at the foot of the card
-          (RowsCard glides them in and out). */}
+      {/* One card, always there: the chat theme, then (for Automatic) pure black at night and the schedule, which glide in and
+          out at its foot. */}
       <Group>
         <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
-        {/* Pure black is for the dark: it shows for Dark and Automatic, and folds away for Light. */}
-        {s.theme !== "light" && (
+        {auto && (
           <Row
             icon={MoonStar}
-            title={t("settings.appearance.black")}
+            title={t("settings.appearance.blackAtNight")}
             chevron={false}
-            trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />}
+            trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.blackAtNight")} />}
           />
         )}
-        {(s.theme === "auto" || s.theme === "schedule") && (
+        {auto && (
           <Row
             icon={Clock3}
             title={t("settings.appearance.schedule")}
@@ -2301,27 +2315,38 @@ function AppearanceSection() {
         )}
         {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
         {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
-      </Group>
-      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
-      <Group title={t("settings.section.chats")}>
-        <Row
-          icon={MessageCircle}
-          title={t("settings.appearance.chatColour")}
-          subtitle={bubbleNow === "auto" ? t("thread.wallpaper.bubble.auto") : (bubbleColour(bubbleNow)?.toUpperCase() ?? t("thread.wallpaper.default"))}
-          onClick={() => setChatColour(true)}
-        />
         {/* Parley Plus's looks, app colours, bubbles and chat header live on its own page. */}
         {plus.shown && <Row icon={Gem} title={t("settings.section.plus")} subtitle={plus.has ? t("settings.plus.rowActive") : undefined} href="/settings/plus" />}
       </Group>
+      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
       <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} startTab="chat" />
-      <Group title={t("settings.a11y.textSize")} plain>
-        <Segmented
-          id="text-scale"
-          label={t("settings.a11y.textSize")}
-          options={textSizeOptions(t)}
-          value={String(s.textScale)}
-          onChange={(v) => set({ textScale: Number(v) as Settings["textScale"] })}
-        />
+      <Group title={t("settings.a11y.textSize")}>
+        <div className="px-4 py-1.5">
+          <StopSlider
+            label={t("settings.a11y.textSize")}
+            values={sizes.map((o) => Number(o.value))}
+            value={s.textScale}
+            valueText={(v) => sizes.find((o) => Number(o.value) === v)?.label ?? ""}
+            onChange={(v) => set({ textScale: v as Settings["textScale"] })}
+            start={<span className="text-[13px] font-semibold">A</span>}
+            end={<span className="text-[21px] font-semibold">A</span>}
+          />
+        </div>
+      </Group>
+      <Group title={t("settings.appearance.corners")}>
+        <div className="px-4 py-1.5">
+          <StopSlider
+            label={t("settings.appearance.corners")}
+            values={cornerStops}
+            value={corners}
+            dots={false}
+            valueText={(v) => format.number(v)}
+            onSlide={slideCorners}
+            onChange={(v) => set({ bubbleCorners: v })}
+            start={<CornerGlyph round={false} />}
+            end={<CornerGlyph round />}
+          />
+        </div>
       </Group>
       <Group title={t("settings.a11y.motion")}>
         <Row icon={Zap} title={t("settings.a11y.reduceMotion")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
@@ -2378,19 +2403,20 @@ function AppearancePreview() {
   const choice = chatBubble(undefined, state.settings.bubbleDefault);
   const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
   const [now] = useState(() => Date.now());
-  const bubble = "max-w-[78%] rounded-[18px] px-3 pt-1.5 pb-1 text-[0.9375rem] leading-snug";
+  // The bubble's own corners (Message corners sets them, live as its slider slides: app/globals.css, --corners).
+  const bubble = "max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1 text-[0.9375rem] leading-snug";
   return (
     <div aria-hidden data-appearance-preview className="relative mb-6 overflow-hidden rounded-[22px] bg-background ring-1 ring-foreground/[0.08]">
       {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}
       <div data-chat-bubble={bubbleShape(choice)} style={look} className="relative flex flex-col gap-1.5 px-3 py-4">
         <div className="flex justify-start">
-          <p className={cn(bubble, "rounded-es-[6px] bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]")}>
+          <p className={cn(bubble, "rounded-es-(--bubble-corner) bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]")}>
             {t("settings.appearance.previewIn").replace(/\p{So}/gu, "").trim()}
             <span suppressHydrationWarning className="ms-2 inline-block translate-y-[3px] text-[0.6875rem] text-muted-foreground tabular-nums">{format.clock(now - 60_000)}</span>
           </p>
         </div>
         <div className="flex justify-end">
-          <p className={cn(bubble, "rounded-ee-[6px] bg-(--bubble-out) text-(--bubble-out-text)")}>
+          <p className={cn(bubble, "rounded-ee-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text)")}>
             {t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim()}
             <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[0.6875rem] tabular-nums opacity-80">
               {format.clock(now)}

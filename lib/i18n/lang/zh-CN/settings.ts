@@ -1256,4 +1256,8 @@ export const zhCN: Translation<typeof en> = {
   "search.recent": "最近",
   "search.clearRecent": "清除",
   "search.suggested": "推荐",
+  "appearance.colourTheme": "颜色主题",
+  "appearance.moreColours": "更多颜色",
+  "appearance.corners": "消息圆角",
+  "appearance.blackAtNight": "夜间纯黑",
 };

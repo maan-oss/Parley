@@ -1256,4 +1256,8 @@ export const ja: Translation<typeof en> = {
   "search.recent": "最近",
   "search.clearRecent": "消去",
   "search.suggested": "おすすめ",
+  "appearance.colourTheme": "カラーテーマ",
+  "appearance.moreColours": "その他の色",
+  "appearance.corners": "メッセージの角",
+  "appearance.blackAtNight": "夜は完全な黒",
 };

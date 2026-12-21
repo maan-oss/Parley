@@ -932,4 +932,13 @@ export const ur: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ابھی {place} نہیں پہنچے۔ انہیں {time} تک وہاں ہونا تھا۔ ان کی لائیو لوکیشن بالکل اوپر ہے۔",
   "checkIn.failed": "چیک اِن سیٹ نہیں ہو سکا۔ آپ کی لوکیشن اب بھی شیئر ہو رہی ہے۔",
   "liveNow.directions": "{name} تک راستہ",
+  "effects.title": "ایفیکٹ کے ساتھ بھیجیں",
+  "effects.hint": "ایفیکٹس کے لیے دبائے رکھیں",
+  "effects.replay": "{name} دوبارہ چلائیں",
+  "effects.confetti": "کنفیٹی",
+  "effects.hearts": "دل",
+  "effects.fireworks": "آتش بازی",
+  "effects.stars": "ستارے",
+  "effects.balloons": "غبارے",
+  "effects.snow": "برف",
 };

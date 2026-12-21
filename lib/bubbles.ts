@@ -15,6 +15,14 @@ export const DEFAULT_BUBBLE: BubbleStyle = "plain";
 
 export const DEFAULT_BUBBLE_COLOUR = "#1f1d1a";
 
+// Message corners (Appearance): how round a bubble is, as Telegram's slider sets it. The plain bubble's own is 22.
+export const BUBBLE_CORNERS_MIN = 4;
+export const BUBBLE_CORNERS_MAX = 24;
+export const BUBBLE_CORNERS_DEFAULT = 22;
+export function bubbleCornersOk(n: unknown): n is number {
+  return typeof n === "number" && Number.isInteger(n) && n >= BUBBLE_CORNERS_MIN && n <= BUBBLE_CORNERS_MAX;
+}
+
 // "Match theme": the plain shape, its outgoing bubbles in the colour of the chat's theme (bubbleAccentStyle, lib/look.ts).
 // Picking a theme sets it; a style or colour picked after that is the person's own.
 export const AUTO_BUBBLE = "auto";

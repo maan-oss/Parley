@@ -1281,4 +1281,8 @@ export const sr: Translation<typeof en> = {
   "search.recent": "Недавно",
   "search.clearRecent": "Обриши",
   "search.suggested": "Предложено",
+  "appearance.colourTheme": "Тема боја",
+  "appearance.moreColours": "Више боја",
+  "appearance.corners": "Углови порука",
+  "appearance.blackAtNight": "Чисто црна ноћу",
 };

@@ -974,4 +974,13 @@ export const cs: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ještě nedorazil do místa {place}. Měl tam být do {time}. Jeho živá poloha je hned nahoře.",
   "checkIn.failed": "Ohlášení se nepodařilo nastavit. Poloha se dál sdílí.",
   "liveNow.directions": "Trasa k {name}",
+  "effects.title": "Odeslat s efektem",
+  "effects.hint": "Podržením zobrazíte efekty",
+  "effects.replay": "Přehrát {name} znovu",
+  "effects.confetti": "Konfety",
+  "effects.hearts": "Srdce",
+  "effects.fireworks": "Ohňostroj",
+  "effects.stars": "Hvězdy",
+  "effects.balloons": "Balonky",
+  "effects.snow": "Sníh",
 };

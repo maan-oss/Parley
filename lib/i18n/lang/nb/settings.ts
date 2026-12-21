@@ -1256,4 +1256,8 @@ export const nb: Translation<typeof en> = {
   "search.recent": "Nylige",
   "search.clearRecent": "Tøm",
   "search.suggested": "Forslag",
+  "appearance.colourTheme": "Fargetema",
+  "appearance.moreColours": "Flere farger",
+  "appearance.corners": "Meldingshjørner",
+  "appearance.blackAtNight": "Helt svart om natten",
 };

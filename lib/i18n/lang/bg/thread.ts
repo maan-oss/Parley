@@ -932,4 +932,13 @@ export const bg: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} още не е пристигнал в {place}. Трябваше да е там до {time}. Местоположението му на живо е точно отгоре.",
   "checkIn.failed": "Отметката не можа да се зададе. Местоположението ви още се споделя.",
   "liveNow.directions": "Упътване до {name}",
+  "effects.title": "Изпрати с ефект",
+  "effects.hint": "Задръжте за ефекти",
+  "effects.replay": "Пусни {name} отново",
+  "effects.confetti": "Конфети",
+  "effects.hearts": "Сърца",
+  "effects.fireworks": "Фойерверки",
+  "effects.stars": "Звезди",
+  "effects.balloons": "Балони",
+  "effects.snow": "Сняг",
 };

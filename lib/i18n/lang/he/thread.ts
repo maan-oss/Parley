@@ -944,4 +944,13 @@ export const he: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} עדיין לא הגיע/ה אל {place}. היה אמור/ה להיות שם עד {time}. המיקום החי ממש למעלה.",
   "checkIn.failed": "לא ניתן להגדיר צ׳ק אין. המיקום שלך עדיין משותף.",
   "liveNow.directions": "הוראות הגעה אל {name}",
+  "effects.title": "שליחה עם אפקט",
+  "effects.hint": "החזיקו לאפקטים",
+  "effects.replay": "הפעלת {name} שוב",
+  "effects.confetti": "קונפטי",
+  "effects.hearts": "לבבות",
+  "effects.fireworks": "זיקוקים",
+  "effects.stars": "כוכבים",
+  "effects.balloons": "בלונים",
+  "effects.snow": "שלג",
 };

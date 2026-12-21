@@ -1256,4 +1256,8 @@ export const vi: Translation<typeof en> = {
   "search.recent": "Gần đây",
   "search.clearRecent": "Xóa",
   "search.suggested": "Gợi ý",
+  "appearance.colourTheme": "Chủ đề màu",
+  "appearance.moreColours": "Thêm màu",
+  "appearance.corners": "Góc tin nhắn",
+  "appearance.blackAtNight": "Đen tuyền vào ban đêm",
 };

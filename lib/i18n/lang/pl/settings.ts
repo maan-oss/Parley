@@ -1306,4 +1306,8 @@ export const pl: Translation<typeof en> = {
   "search.recent": "Ostatnie",
   "search.clearRecent": "Wyczyść",
   "search.suggested": "Sugerowane",
+  "appearance.colourTheme": "Motyw kolorów",
+  "appearance.moreColours": "Więcej kolorów",
+  "appearance.corners": "Rogi wiadomości",
+  "appearance.blackAtNight": "Czysta czerń w nocy",
 };

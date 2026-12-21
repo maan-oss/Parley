@@ -1256,4 +1256,8 @@ export const hi: Translation<typeof en> = {
   "search.recent": "हाल के",
   "search.clearRecent": "साफ़ करें",
   "search.suggested": "सुझाए गए",
+  "appearance.colourTheme": "रंग थीम",
+  "appearance.moreColours": "और रंग",
+  "appearance.corners": "मैसेज के कोने",
+  "appearance.blackAtNight": "रात में पूरा काला",
 };

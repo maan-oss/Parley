@@ -932,4 +932,13 @@ export const te: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ఇంకా {place}కి చేరలేదు. {time}లోగా అక్కడ ఉండాల్సింది. లైవ్ లొకేషన్ పైనే ఉంది.",
   "checkIn.failed": "చెక్ ఇన్ సెట్ కాలేదు. మీ లొకేషన్ ఇంకా పంచుకోబడుతోంది.",
   "liveNow.directions": "{name}కి దారి",
+  "effects.title": "ఎఫెక్ట్‌తో పంపండి",
+  "effects.hint": "ఎఫెక్ట్‌ల కోసం నొక్కి పట్టుకోండి",
+  "effects.replay": "{name} మళ్లీ ప్లే చేయండి",
+  "effects.confetti": "కాన్ఫెట్టి",
+  "effects.hearts": "హృదయాలు",
+  "effects.fireworks": "బాణసంచా",
+  "effects.stars": "నక్షత్రాలు",
+  "effects.balloons": "బెలూన్లు",
+  "effects.snow": "మంచు",
 };

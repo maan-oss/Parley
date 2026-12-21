@@ -943,4 +943,13 @@ export const en = {
   "checkIn.alertPlace": "{name} hasn’t arrived at {place} yet. They meant to be there by {time}. Their live location is just above.",
   "checkIn.failed": "Check in couldn’t be set. Your location is still shared.",
   "liveNow.directions": "Directions to {name}",
+  "effects.title": "Send with effect",
+  "effects.hint": "Hold for effects",
+  "effects.replay": "Play {name} again",
+  "effects.confetti": "Confetti",
+  "effects.hearts": "Hearts",
+  "effects.fireworks": "Fireworks",
+  "effects.stars": "Stars",
+  "effects.balloons": "Balloons",
+  "effects.snow": "Snow",
 } satisfies Messages;

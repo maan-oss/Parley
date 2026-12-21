@@ -1256,4 +1256,8 @@ export const sw: Translation<typeof en> = {
   "search.recent": "Za hivi karibuni",
   "search.clearRecent": "Futa",
   "search.suggested": "Zilizopendekezwa",
+  "appearance.colourTheme": "Mandhari ya rangi",
+  "appearance.moreColours": "Rangi zaidi",
+  "appearance.corners": "Pembe za ujumbe",
+  "appearance.blackAtNight": "Nyeusi kabisa usiku",
 };

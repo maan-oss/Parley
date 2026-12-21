@@ -932,4 +932,13 @@ export const th: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ยังไม่ถึง {place} ตั้งใจจะไปถึงภายใน {time} ตำแหน่งแบบสดอยู่ด้านบน",
   "checkIn.failed": "ตั้งค่าแจ้งถึงไม่ได้ ตำแหน่งของคุณยังแชร์อยู่",
   "liveNow.directions": "เส้นทางไปหา {name}",
+  "effects.title": "ส่งพร้อมเอฟเฟกต์",
+  "effects.hint": "กดค้างเพื่อดูเอฟเฟกต์",
+  "effects.replay": "เล่น {name} อีกครั้ง",
+  "effects.confetti": "กระดาษสี",
+  "effects.hearts": "หัวใจ",
+  "effects.fireworks": "พลุ",
+  "effects.stars": "ดาว",
+  "effects.balloons": "ลูกโป่ง",
+  "effects.snow": "หิมะ",
 };

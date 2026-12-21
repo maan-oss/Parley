@@ -1313,4 +1313,8 @@ export const sl: Translation<typeof en> = {
   "search.recent": "Nedavno",
   "search.clearRecent": "Počisti",
   "search.suggested": "Predlagano",
+  "appearance.colourTheme": "Barvna tema",
+  "appearance.moreColours": "Več barv",
+  "appearance.corners": "Vogali sporočil",
+  "appearance.blackAtNight": "Čisto črna ponoči",
 };

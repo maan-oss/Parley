@@ -1256,4 +1256,8 @@ export const ha: Translation<typeof en> = {
   "search.recent": "Na kwanan nan",
   "search.clearRecent": "Share",
   "search.suggested": "Shawarwari",
+  "appearance.colourTheme": "Jigon launi",
+  "appearance.moreColours": "Ƙarin launuka",
+  "appearance.corners": "Kusurwoyin saƙo",
+  "appearance.blackAtNight": "Baƙi ƙirin da dare",
 };

@@ -932,4 +932,13 @@ export const ko: Translation<typeof en> = {
   "checkIn.alertPlace": "{name}님이 아직 {place}에 도착하지 않았어요. {time}까지 도착할 예정이었어요. 실시간 위치는 바로 위에 있어요.",
   "checkIn.failed": "도착 알림을 설정하지 못했어요. 위치는 계속 공유되고 있어요.",
   "liveNow.directions": "{name}님까지 길찾기",
+  "effects.title": "효과와 함께 보내기",
+  "effects.hint": "길게 눌러 효과 보기",
+  "effects.replay": "{name} 다시 재생",
+  "effects.confetti": "색종이",
+  "effects.hearts": "하트",
+  "effects.fireworks": "불꽃놀이",
+  "effects.stars": "별",
+  "effects.balloons": "풍선",
+  "effects.snow": "눈",
 };

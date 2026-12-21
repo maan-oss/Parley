@@ -1256,4 +1256,8 @@ export const pa: Translation<typeof en> = {
   "search.recent": "ਹਾਲੀਆ",
   "search.clearRecent": "ਸਾਫ਼ ਕਰੋ",
   "search.suggested": "ਸੁਝਾਏ ਗਏ",
+  "appearance.colourTheme": "ਰੰਗ ਥੀਮ",
+  "appearance.moreColours": "ਹੋਰ ਰੰਗ",
+  "appearance.corners": "ਮੈਸੇਜ ਦੇ ਕੋਨੇ",
+  "appearance.blackAtNight": "ਰਾਤ ਨੂੰ ਪੂਰਾ ਕਾਲਾ",
 };

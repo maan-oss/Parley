@@ -115,7 +115,9 @@ async function settled(page) {
 }
 async function openSheet(page) {
   await page.goto(`${BASE}/settings`);
-  await tap(page.locator("[data-accounts-open]"));
+  // Under ⋯ at the top of Settings: Add account, or Switch account once there are two.
+  await tap(page.getByRole("button", { name: "More", exact: true }).first());
+  await tap(page.getByRole("menuitem", { name: /^(Add account|Switch account)$/ }));
   await page.getByRole("dialog", { name: "Accounts" }).waitFor({ timeout: T });
 }
 // Switches from the sheet to the account with this handle, and waits for the page to load into it.

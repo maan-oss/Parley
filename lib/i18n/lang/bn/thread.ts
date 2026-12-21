@@ -932,4 +932,13 @@ export const bn: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} এখনও {place}-এ পৌঁছায়নি। {time}-এর মধ্যে পৌঁছানোর কথা ছিল। তাদের লাইভ লোকেশন ঠিক উপরে।",
   "checkIn.failed": "চেক ইন সেট করা যায়নি। আপনার লোকেশন এখনও শেয়ার হচ্ছে।",
   "liveNow.directions": "{name}-এর দিকনির্দেশ",
+  "effects.title": "ইফেক্টসহ পাঠান",
+  "effects.hint": "ইফেক্টের জন্য চেপে ধরুন",
+  "effects.replay": "{name} আবার চালান",
+  "effects.confetti": "কনফেটি",
+  "effects.hearts": "হার্ট",
+  "effects.fireworks": "আতশবাজি",
+  "effects.stars": "তারা",
+  "effects.balloons": "বেলুন",
+  "effects.snow": "তুষার",
 };

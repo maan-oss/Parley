@@ -932,4 +932,13 @@ export const sv: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} har inte kommit fram till {place} ännu. Skulle vara där senast {time}. Liveplatsen finns precis ovanför.",
   "checkIn.failed": "Det gick inte att ställa in incheckningen. Din plats delas fortfarande.",
   "liveNow.directions": "Vägbeskrivning till {name}",
+  "effects.title": "Skicka med effekt",
+  "effects.hint": "Håll ned för effekter",
+  "effects.replay": "Spela {name} igen",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Hjärtan",
+  "effects.fireworks": "Fyrverkerier",
+  "effects.stars": "Stjärnor",
+  "effects.balloons": "Ballonger",
+  "effects.snow": "Snö",
 };

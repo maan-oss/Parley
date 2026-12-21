@@ -221,13 +221,13 @@ try {
   // ===== Appearance =====
   await check("Pure black at night puts the page on true black", (async () => {
     await A.goto(`${BASE}/settings/appearance`);
-    await A.getByRole("tab", { name: "Dark", exact: true }).click();
-    await A.getByRole("switch", { name: "Pure black", exact: true }).click();
+    // Pure black is one of the colour themes.
+    await A.getByRole("radiogroup", { name: "Colour theme", exact: true }).getByRole("radio", { name: "Pure black", exact: true }).click();
     await A.waitForFunction(() => document.documentElement.classList.contains("black") && getComputedStyle(document.body).backgroundColor === "rgb(0, 0, 0)", null, { timeout: T });
   })());
   await shot(A, "5-black.png");
   await check("Automatic can follow a schedule of your own, with its hours", (async () => {
-    await A.getByRole("tab", { name: "Automatic", exact: true }).click();
+    await A.getByRole("radiogroup", { name: "Colour theme", exact: true }).getByRole("radio", { name: "Automatic", exact: true }).click();
     await A.getByRole("switch", { name: "On a schedule", exact: true }).click();
     // The schedule's row names its hours ("Dark from 10:00 pm to 7:00 am"), and its From and To rows join the card.
     await A.getByText(/^Dark from /).first().waitFor({ timeout: T });

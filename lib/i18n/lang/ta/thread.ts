@@ -932,4 +932,13 @@ export const ta: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} இன்னும் {place} வரவில்லை. {time}க்குள் அங்கு இருக்க வேண்டும். நேரலை இருப்பிடம் மேலேயே உள்ளது.",
   "checkIn.failed": "வருகை அறிவிப்பை அமைக்க முடியவில்லை. உங்கள் இருப்பிடம் இன்னும் பகிரப்படுகிறது.",
   "liveNow.directions": "{name} செல்லும் வழி",
+  "effects.title": "எஃபெக்டுடன் அனுப்பு",
+  "effects.hint": "எஃபெக்டுகளுக்கு அழுத்திப் பிடிக்கவும்",
+  "effects.replay": "{name} மீண்டும் இயக்கு",
+  "effects.confetti": "கான்ஃபெட்டி",
+  "effects.hearts": "இதயங்கள்",
+  "effects.fireworks": "வாணவேடிக்கை",
+  "effects.stars": "நட்சத்திரங்கள்",
+  "effects.balloons": "பலூன்கள்",
+  "effects.snow": "பனி",
 };

@@ -932,4 +932,13 @@ export const fa: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} هنوز به {place} نرسیده است. قرار بود تا {time} آنجا باشد. موقعیت زنده‌اش همین بالاست.",
   "checkIn.failed": "اعلام رسیدن تنظیم نشد. موقعیت شما هنوز هم‌رسانی می‌شود.",
   "liveNow.directions": "مسیر تا {name}",
+  "effects.title": "ارسال با جلوه",
+  "effects.hint": "برای جلوه‌ها نگه دارید",
+  "effects.replay": "پخش دوباره {name}",
+  "effects.confetti": "کاغذ رنگی",
+  "effects.hearts": "قلب‌ها",
+  "effects.fireworks": "آتش‌بازی",
+  "effects.stars": "ستاره‌ها",
+  "effects.balloons": "بادکنک‌ها",
+  "effects.snow": "برف",
 };

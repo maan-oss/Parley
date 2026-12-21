@@ -932,4 +932,13 @@ export const de: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ist noch nicht bei {place} angekommen. Wollte bis {time} da sein. Der Live-Standort ist direkt darüber.",
   "checkIn.failed": "Melden konnte nicht eingerichtet werden. Dein Standort wird weiter geteilt.",
   "liveNow.directions": "Route zu {name}",
+  "effects.title": "Mit Effekt senden",
+  "effects.hint": "Gedrückt halten für Effekte",
+  "effects.replay": "{name} noch einmal abspielen",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Herzen",
+  "effects.fireworks": "Feuerwerk",
+  "effects.stars": "Sterne",
+  "effects.balloons": "Luftballons",
+  "effects.snow": "Schnee",
 };

@@ -932,4 +932,13 @@ export const kn: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ಇನ್ನೂ {place} ತಲುಪಿಲ್ಲ. {time}ರೊಳಗೆ ಅಲ್ಲಿರಬೇಕಿತ್ತು. ಅವರ ಲೈವ್ ಸ್ಥಳ ಮೇಲೆಯೇ ಇದೆ.",
   "checkIn.failed": "ಚೆಕ್ ಇನ್ ಹೊಂದಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸ್ಥಳ ಇನ್ನೂ ಹಂಚಿಕೆಯಾಗುತ್ತಿದೆ.",
   "liveNow.directions": "{name} ಬಳಿಗೆ ದಾರಿ",
+  "effects.title": "ಎಫೆಕ್ಟ್‌ನೊಂದಿಗೆ ಕಳುಹಿಸಿ",
+  "effects.hint": "ಎಫೆಕ್ಟ್‌ಗಳಿಗೆ ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
+  "effects.replay": "{name} ಮತ್ತೆ ಪ್ಲೇ ಮಾಡಿ",
+  "effects.confetti": "ಕಾನ್ಫೆಟ್ಟಿ",
+  "effects.hearts": "ಹೃದಯಗಳು",
+  "effects.fireworks": "ಪಟಾಕಿ",
+  "effects.stars": "ನಕ್ಷತ್ರಗಳು",
+  "effects.balloons": "ಬಲೂನ್‌ಗಳು",
+  "effects.snow": "ಹಿಮ",
 };

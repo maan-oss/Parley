@@ -932,4 +932,13 @@ export const si: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} තවම {place} වෙත පැමිණ නැත. {time}ට පෙර එහි සිටිය යුතු විය. සජීවී ස්ථානය ඉහළින්මයි.",
   "checkIn.failed": "පැමිණීම දැනුම්දීම සැකසිය නොහැකි විය. ඔබේ ස්ථානය තවමත් බෙදාගනී.",
   "liveNow.directions": "{name} වෙත මග",
+  "effects.title": "ප්‍රයෝග සමඟ යවන්න",
+  "effects.hint": "ප්‍රයෝග සඳහා අල්ලාගෙන සිටින්න",
+  "effects.replay": "{name} නැවත වාදනය කරන්න",
+  "effects.confetti": "කොන්ෆෙටි",
+  "effects.hearts": "හදවත්",
+  "effects.fireworks": "මල්වෙඩි",
+  "effects.stars": "තරු",
+  "effects.balloons": "බැලූන්",
+  "effects.snow": "හිම",
 };

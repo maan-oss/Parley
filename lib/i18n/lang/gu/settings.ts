@@ -1257,4 +1257,8 @@ export const gu: Translation<typeof en> = {
   "search.recent": "તાજેતરના",
   "search.clearRecent": "સાફ કરો",
   "search.suggested": "સૂચવેલા",
+  "appearance.colourTheme": "રંગ થીમ",
+  "appearance.moreColours": "વધુ રંગો",
+  "appearance.corners": "મેસેજના ખૂણા",
+  "appearance.blackAtNight": "રાત્રે સંપૂર્ણ કાળું",
 };

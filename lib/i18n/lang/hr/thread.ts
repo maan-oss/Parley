@@ -964,4 +964,13 @@ export const hr: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} još nije stigao u {place}. Trebao je biti ondje do {time}. Lokacija uživo odmah je iznad.",
   "checkIn.failed": "Javljanje nije postavljeno. Lokacija se i dalje dijeli.",
   "liveNow.directions": "Upute do {name}",
+  "effects.title": "Pošalji s efektom",
+  "effects.hint": "Zadržite za efekte",
+  "effects.replay": "Ponovno reproduciraj {name}",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Srca",
+  "effects.fireworks": "Vatromet",
+  "effects.stars": "Zvijezde",
+  "effects.balloons": "Baloni",
+  "effects.snow": "Snijeg",
 };

@@ -1256,4 +1256,8 @@ export const ur: Translation<typeof en> = {
   "search.recent": "حالیہ",
   "search.clearRecent": "صاف کریں",
   "search.suggested": "تجویز کردہ",
+  "appearance.colourTheme": "رنگ تھیم",
+  "appearance.moreColours": "مزید رنگ",
+  "appearance.corners": "پیغام کے کونے",
+  "appearance.blackAtNight": "رات کو خالص سیاہ",
 };

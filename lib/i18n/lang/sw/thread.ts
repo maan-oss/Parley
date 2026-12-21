@@ -932,4 +932,13 @@ export const sw: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} bado hajafika {place}. Alipaswa kuwa huko kabla ya {time}. Mahali alipo moja kwa moja ni juu kidogo.",
   "checkIn.failed": "Ripoti ya kufika haikuweza kuwekwa. Mahali ulipo bado kunashirikiwa.",
   "liveNow.directions": "Maelekezo kwa {name}",
+  "effects.title": "Tuma na madoido",
+  "effects.hint": "Shikilia kwa madoido",
+  "effects.replay": "Cheza {name} tena",
+  "effects.confetti": "Karatasi za rangi",
+  "effects.hearts": "Mioyo",
+  "effects.fireworks": "Fataki",
+  "effects.stars": "Nyota",
+  "effects.balloons": "Puto",
+  "effects.snow": "Theluji",
 };

@@ -932,4 +932,13 @@ export const zhCN: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} 还没到 {place}。原本应在 {time} 前到达。实时位置就在上方。",
   "checkIn.failed": "无法设置到达报平安。你的位置仍在分享。",
   "liveNow.directions": "前往 {name} 的路线",
+  "effects.title": "带特效发送",
+  "effects.hint": "长按选择特效",
+  "effects.replay": "再次播放{name}",
+  "effects.confetti": "彩纸",
+  "effects.hearts": "爱心",
+  "effects.fireworks": "烟花",
+  "effects.stars": "星星",
+  "effects.balloons": "气球",
+  "effects.snow": "雪花",
 };

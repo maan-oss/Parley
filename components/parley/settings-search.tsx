@@ -223,7 +223,7 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
       {/* The page under it gives way. */}
       <div aria-hidden className="absolute inset-0 bg-background" style={{ opacity: "var(--search-in)" }} />
       <div className="relative flex h-[calc(env(safe-area-inset-top)+52px)] shrink-0 items-end gap-2 px-3 pb-1.5 md:px-4">
-        <div ref={field} className="glass flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1.5">
+        <div ref={field} className="glass flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-3.5">
           <Search size={18} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
           <input
             ref={input}
@@ -235,25 +235,6 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
             aria-label={t("settings.search.placeholder")}
             className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
           />
-          <AnimatePresence>
-            {query && (
-              <motion.button
-                type="button"
-                aria-label={t("settings.search.clear")}
-                onClick={() => {
-                  setQuery("");
-                  input.current?.focus();
-                }}
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.12] text-foreground/80"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.5 }}
-                transition={{ type: "spring", visualDuration: 0.25, bounce: 0.3 }}
-              >
-                <X size={14} strokeWidth={2.4} />
-              </motion.button>
-            )}
-          </AnimatePresence>
         </div>
         <button
           type="button"

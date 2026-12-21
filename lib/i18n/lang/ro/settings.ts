@@ -1281,4 +1281,8 @@ export const ro: Translation<typeof en> = {
   "search.recent": "Recente",
   "search.clearRecent": "Șterge",
   "search.suggested": "Sugerate",
+  "appearance.colourTheme": "Temă de culori",
+  "appearance.moreColours": "Mai multe culori",
+  "appearance.corners": "Colțurile mesajelor",
+  "appearance.blackAtNight": "Negru pur noaptea",
 };

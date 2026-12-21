@@ -1326,4 +1326,8 @@ export const ar: Translation<typeof en> = {
   "search.recent": "الأخيرة",
   "search.clearRecent": "مسح",
   "search.suggested": "مقترحة",
+  "appearance.colourTheme": "سمة الألوان",
+  "appearance.moreColours": "المزيد من الألوان",
+  "appearance.corners": "زوايا الرسائل",
+  "appearance.blackAtNight": "أسود خالص ليلًا",
 };

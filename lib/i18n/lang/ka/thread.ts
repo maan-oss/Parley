@@ -936,4 +936,13 @@ export const ka: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} ჯერ არ მისულა {place}-ში. {time}-მდე უნდა ყოფილიყო იქ. მისი ცოცხალი მდებარეობა ზემოთაა.",
   "checkIn.failed": "მისვლის შეტყობინება ვერ დაყენდა. მდებარეობა კვლავ ზიარდება.",
   "liveNow.directions": "მარშრუტი {name}-მდე",
+  "effects.title": "ეფექტით გაგზავნა",
+  "effects.hint": "ეფექტებისთვის დააჭირეთ და გეჭიროთ",
+  "effects.replay": "{name}-ის ხელახლა დაკვრა",
+  "effects.confetti": "კონფეტი",
+  "effects.hearts": "გულები",
+  "effects.fireworks": "ფეიერვერკი",
+  "effects.stars": "ვარსკვლავები",
+  "effects.balloons": "ბუშტები",
+  "effects.snow": "თოვლი",
 };

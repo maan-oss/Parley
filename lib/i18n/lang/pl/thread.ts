@@ -992,4 +992,13 @@ export const pl: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} jeszcze nie dotarł(a) do: {place}. Miał(a) być na miejscu do {time}. Lokalizacja na żywo jest tuż wyżej.",
   "checkIn.failed": "Nie udało się ustawić meldunku. Lokalizacja jest nadal udostępniana.",
   "liveNow.directions": "Trasa do: {name}",
+  "effects.title": "Wyślij z efektem",
+  "effects.hint": "Przytrzymaj, aby wybrać efekt",
+  "effects.replay": "Odtwórz {name} ponownie",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Serca",
+  "effects.fireworks": "Fajerwerki",
+  "effects.stars": "Gwiazdy",
+  "effects.balloons": "Balony",
+  "effects.snow": "Śnieg",
 };

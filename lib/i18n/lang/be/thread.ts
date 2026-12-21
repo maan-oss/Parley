@@ -976,4 +976,13 @@ export const be: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} яшчэ не прыбыў у {place}. Збіраўся быць на месцы да {time}. Яго месца ў рэальным часе вышэй.",
   "checkIn.failed": "Не ўдалося ўключыць адзнаку. Вашым месцам усё яшчэ дзеляцца.",
   "liveNow.directions": "Маршрут да {name}",
+  "effects.title": "Адправіць з эфектам",
+  "effects.hint": "Утрымлівайце для эфектаў",
+  "effects.replay": "Прайграць {name} яшчэ раз",
+  "effects.confetti": "Канфеці",
+  "effects.hearts": "Сэрцы",
+  "effects.fireworks": "Феерверк",
+  "effects.stars": "Зоркі",
+  "effects.balloons": "Паветраныя шары",
+  "effects.snow": "Снег",
 };

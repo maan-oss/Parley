@@ -1256,4 +1256,8 @@ export const hu: Translation<typeof en> = {
   "search.recent": "Legutóbbiak",
   "search.clearRecent": "Törlés",
   "search.suggested": "Javasolt",
+  "appearance.colourTheme": "Színtéma",
+  "appearance.moreColours": "További színek",
+  "appearance.corners": "Üzenetek sarkai",
+  "appearance.blackAtNight": "Tiszta fekete éjjel",
 };

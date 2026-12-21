@@ -932,4 +932,13 @@ export const et: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} pole veel kohta {place} jõudnud. Pidi seal olema hiljemalt {time}. Reaalajas asukoht on kohe üleval.",
   "checkIn.failed": "Kohalejõudmist ei saanud seada. Su asukohta jagatakse endiselt.",
   "liveNow.directions": "Teejuhised kasutajani {name}",
+  "effects.title": "Saada efektiga",
+  "effects.hint": "Hoia efektide jaoks",
+  "effects.replay": "Esita {name} uuesti",
+  "effects.confetti": "Konfetid",
+  "effects.hearts": "Südamed",
+  "effects.fireworks": "Ilutulestik",
+  "effects.stars": "Tähed",
+  "effects.balloons": "Õhupallid",
+  "effects.snow": "Lumi",
 };

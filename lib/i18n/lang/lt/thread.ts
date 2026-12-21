@@ -970,4 +970,13 @@ export const lt: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} dar neatvyko į {place}. Turėjo būti ten iki {time}. Tiesioginė vieta – iškart viršuje.",
   "checkIn.failed": "Atvykimo pranešimo nustatyti nepavyko. Jūsų vieta vis dar bendrinama.",
   "liveNow.directions": "Maršrutas iki {name}",
+  "effects.title": "Siųsti su efektu",
+  "effects.hint": "Palaikykite efektams",
+  "effects.replay": "Paleisti {name} dar kartą",
+  "effects.confetti": "Konfeti",
+  "effects.hearts": "Širdelės",
+  "effects.fireworks": "Fejerverkai",
+  "effects.stars": "Žvaigždės",
+  "effects.balloons": "Balionai",
+  "effects.snow": "Sniegas",
 };

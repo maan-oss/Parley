@@ -1256,4 +1256,8 @@ export const sq: Translation<typeof en> = {
   "search.recent": "Të fundit",
   "search.clearRecent": "Pastro",
   "search.suggested": "Të sugjeruara",
+  "appearance.colourTheme": "Tema e ngjyrave",
+  "appearance.moreColours": "Më shumë ngjyra",
+  "appearance.corners": "Qoshet e mesazheve",
+  "appearance.blackAtNight": "E zezë e pastër natën",
 };

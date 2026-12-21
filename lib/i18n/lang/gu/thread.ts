@@ -932,4 +932,13 @@ export const gu: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} હજી {place} પહોંચ્યા નથી. {time} સુધીમાં ત્યાં હોવાના હતા. તેમનું લાઇવ લોકેશન ઉપર જ છે.",
   "checkIn.failed": "ચેક ઇન સેટ ન થયું. તમારું લોકેશન હજી શેર થઈ રહ્યું છે.",
   "liveNow.directions": "{name} સુધીનો રસ્તો",
+  "effects.title": "ઇફેક્ટ સાથે મોકલો",
+  "effects.hint": "ઇફેક્ટ માટે દબાવી રાખો",
+  "effects.replay": "{name} ફરી ચલાવો",
+  "effects.confetti": "કોન્ફેટી",
+  "effects.hearts": "હૃદય",
+  "effects.fireworks": "ફટાકડા",
+  "effects.stars": "તારા",
+  "effects.balloons": "ફુગ્ગા",
+  "effects.snow": "બરફ",
 };

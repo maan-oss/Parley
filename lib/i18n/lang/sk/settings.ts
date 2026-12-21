@@ -1298,4 +1298,8 @@ export const sk: Translation<typeof en> = {
   "search.recent": "Nedávne",
   "search.clearRecent": "Vymazať",
   "search.suggested": "Navrhované",
+  "appearance.colourTheme": "Farebný motív",
+  "appearance.moreColours": "Ďalšie farby",
+  "appearance.corners": "Rohy správ",
+  "appearance.blackAtNight": "Čisto čierna v noci",
 };

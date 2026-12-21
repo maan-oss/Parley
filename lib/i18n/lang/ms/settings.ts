@@ -1256,4 +1256,8 @@ export const ms: Translation<typeof en> = {
   "search.recent": "Terkini",
   "search.clearRecent": "Kosongkan",
   "search.suggested": "Dicadangkan",
+  "appearance.colourTheme": "Tema warna",
+  "appearance.moreColours": "Lebih banyak warna",
+  "appearance.corners": "Sudut mesej",
+  "appearance.blackAtNight": "Hitam tulen pada waktu malam",
 };

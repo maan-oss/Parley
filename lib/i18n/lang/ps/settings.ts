@@ -1256,4 +1256,8 @@ export const ps: Translation<typeof en> = {
   "search.recent": "وروستي",
   "search.clearRecent": "پاک کړئ",
   "search.suggested": "وړاندیز شوي",
+  "appearance.colourTheme": "د رنګ موضوع",
+  "appearance.moreColours": "نور رنګونه",
+  "appearance.corners": "د پیغام کونجونه",
+  "appearance.blackAtNight": "د شپې خالص تور",
 };

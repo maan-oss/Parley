@@ -1263,4 +1263,8 @@ export const ka: Translation<typeof en> = {
   "search.recent": "ბოლოდროინდელი",
   "search.clearRecent": "გასუფთავება",
   "search.suggested": "შემოთავაზებული",
+  "appearance.colourTheme": "ფერის თემა",
+  "appearance.moreColours": "მეტი ფერი",
+  "appearance.corners": "შეტყობინების კუთხეები",
+  "appearance.blackAtNight": "ღამით სუფთა შავი",
 };

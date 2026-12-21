@@ -932,4 +932,13 @@ export const az: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} hələ {place} çatmayıb. {time} qədər orada olmalı idi. Canlı məkanı yuxarıdadır.",
   "checkIn.failed": "Qeydiyyat qurulmadı. Məkanınız hələ də paylaşılır.",
   "liveNow.directions": "{name} yanına yol",
+  "effects.title": "Effektlə göndər",
+  "effects.hint": "Effektlər üçün basıb saxla",
+  "effects.replay": "{name} yenidən oynat",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Ürəklər",
+  "effects.fireworks": "Fişənglər",
+  "effects.stars": "Ulduzlar",
+  "effects.balloons": "Şarlar",
+  "effects.snow": "Qar",
 };

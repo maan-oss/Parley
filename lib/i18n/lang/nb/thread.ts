@@ -932,4 +932,13 @@ export const nb: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} har ikke kommet frem til {place} ennå. Skulle vært der innen {time}. Sanntidsposisjonen er rett over.",
   "checkIn.failed": "Sjekk inn kunne ikke settes. Posisjonen din deles fortsatt.",
   "liveNow.directions": "Veibeskrivelse til {name}",
+  "effects.title": "Send med effekt",
+  "effects.hint": "Hold for effekter",
+  "effects.replay": "Spill av {name} igjen",
+  "effects.confetti": "Konfetti",
+  "effects.hearts": "Hjerter",
+  "effects.fireworks": "Fyrverkeri",
+  "effects.stars": "Stjerner",
+  "effects.balloons": "Ballonger",
+  "effects.snow": "Snø",
 };

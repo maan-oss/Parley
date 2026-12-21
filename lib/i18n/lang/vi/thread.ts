@@ -932,4 +932,13 @@ export const vi: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} vẫn chưa đến {place}. Lẽ ra phải có mặt trước {time}. Vị trí trực tiếp ở ngay bên trên.",
   "checkIn.failed": "Không đặt được báo đã đến. Vị trí của bạn vẫn đang được chia sẻ.",
   "liveNow.directions": "Chỉ đường đến {name}",
+  "effects.title": "Gửi kèm hiệu ứng",
+  "effects.hint": "Nhấn giữ để chọn hiệu ứng",
+  "effects.replay": "Phát lại {name}",
+  "effects.confetti": "Pháo giấy",
+  "effects.hearts": "Trái tim",
+  "effects.fireworks": "Pháo hoa",
+  "effects.stars": "Ngôi sao",
+  "effects.balloons": "Bóng bay",
+  "effects.snow": "Tuyết",
 };

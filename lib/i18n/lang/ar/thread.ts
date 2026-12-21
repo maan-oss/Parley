@@ -1031,4 +1031,13 @@ export const ar: Translation<typeof en> = {
   "checkIn.alertPlace": "لم يصل {name} إلى {place} بعد. كان يُفترض أن يصل بحلول {time}. موقعه المباشر في الأعلى.",
   "checkIn.failed": "تعذّر ضبط تسجيل الوصول. لا يزال موقعك مُشاركًا.",
   "liveNow.directions": "الاتجاهات إلى {name}",
+  "effects.title": "إرسال مع تأثير",
+  "effects.hint": "اضغط مطولًا للتأثيرات",
+  "effects.replay": "تشغيل {name} مرة أخرى",
+  "effects.confetti": "قصاصات ملونة",
+  "effects.hearts": "قلوب",
+  "effects.fireworks": "ألعاب نارية",
+  "effects.stars": "نجوم",
+  "effects.balloons": "بالونات",
+  "effects.snow": "ثلج",
 };

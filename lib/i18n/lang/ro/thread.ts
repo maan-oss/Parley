@@ -962,4 +962,13 @@ export const ro: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} nu a ajuns încă la {place}. Trebuia să fie acolo până la {time}. Locația în timp real e chiar deasupra.",
   "checkIn.failed": "Confirmarea nu a putut fi setată. Locația ta este încă partajată.",
   "liveNow.directions": "Indicații către {name}",
+  "effects.title": "Trimite cu efect",
+  "effects.hint": "Ține apăsat pentru efecte",
+  "effects.replay": "Redă {name} din nou",
+  "effects.confetti": "Confetti",
+  "effects.hearts": "Inimi",
+  "effects.fireworks": "Artificii",
+  "effects.stars": "Stele",
+  "effects.balloons": "Baloane",
+  "effects.snow": "Zăpadă",
 };

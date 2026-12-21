@@ -932,4 +932,13 @@ export const zhTW: Translation<typeof en> = {
   "checkIn.alertPlace": "{name} 還沒到 {place}。原本應在 {time} 前抵達。即時位置就在上方。",
   "checkIn.failed": "無法設定抵達報平安。你的位置仍在分享。",
   "liveNow.directions": "前往 {name} 的路線",
+  "effects.title": "加上特效傳送",
+  "effects.hint": "長按選擇特效",
+  "effects.replay": "再次播放{name}",
+  "effects.confetti": "彩帶",
+  "effects.hearts": "愛心",
+  "effects.fireworks": "煙火",
+  "effects.stars": "星星",
+  "effects.balloons": "氣球",
+  "effects.snow": "雪花",
 };

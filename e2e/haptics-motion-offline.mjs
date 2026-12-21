@@ -212,18 +212,19 @@ try {
   const touch = await ctxA.newCDPSession(A);
   await touch.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await A.goto(`${BASE}/settings/appearance`);
-  const theme = A.getByRole("tablist", { name: "Theme", exact: true });
-  await check("a segmented control ticks with the selection pattern", (async () => {
-    const got = await felt(A, () => theme.getByRole("tab", { name: "Dark", exact: true }).click());
+  // The colour themes: a choice like any other (radios), each picked with a tick.
+  const theme = A.getByRole("radiogroup", { name: "Colour theme", exact: true });
+  await check("a choice ticks with the selection pattern", (async () => {
+    const got = await felt(A, () => theme.getByRole("radio", { name: "Dark", exact: true }).click());
     if (!got.includes(String(SELECTION))) throw new Error(`felt ${JSON.stringify(got)}`);
   })());
   await check("picking what is already picked doesn't tick", (async () => {
-    const got = await felt(A, () => theme.getByRole("tab", { name: "Dark", exact: true }).click());
+    const got = await felt(A, () => theme.getByRole("radio", { name: "Dark", exact: true }).click());
     if (got.length) throw new Error(`felt ${JSON.stringify(got)}`);
   })());
   await check("Reduce motion leaves haptics on", (async () => {
     await A.getByRole("switch", { name: "Reduce motion", exact: true }).click();
-    const got = await felt(A, () => theme.getByRole("tab", { name: "Light", exact: true }).click());
+    const got = await felt(A, () => theme.getByRole("radio", { name: "Light", exact: true }).click());
     await A.getByRole("switch", { name: "Reduce motion", exact: true }).click();
     if (!got.includes(String(SELECTION))) throw new Error(`felt ${JSON.stringify(got)}`);
   })());
@@ -231,8 +232,8 @@ try {
   await check("Haptics off: nothing is felt", (async () => {
     await hapticsSwitch.click();
     if ((await hapticsSwitch.getAttribute("aria-checked")) !== "false") throw new Error("the switch didn't turn off");
-    const got = await felt(A, () => theme.getByRole("tab", { name: "Dark", exact: true }).click());
-    await theme.getByRole("tab", { name: "Light", exact: true }).click();
+    const got = await felt(A, () => theme.getByRole("radio", { name: "Dark", exact: true }).click());
+    await theme.getByRole("radio", { name: "Light", exact: true }).click();
     if (got.length) throw new Error(`felt ${JSON.stringify(got)}`);
   })());
   await check("Haptics off is kept across a reload", (async () => {

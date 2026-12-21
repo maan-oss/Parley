@@ -1256,4 +1256,8 @@ export const el: Translation<typeof en> = {
   "search.recent": "Πρόσφατα",
   "search.clearRecent": "Εκκαθάριση",
   "search.suggested": "Προτεινόμενα",
+  "appearance.colourTheme": "Χρωματικό θέμα",
+  "appearance.moreColours": "Περισσότερα χρώματα",
+  "appearance.corners": "Γωνίες μηνυμάτων",
+  "appearance.blackAtNight": "Καθαρό μαύρο τη νύχτα",
 };

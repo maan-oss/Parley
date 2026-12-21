@@ -1256,4 +1256,8 @@ export const kk: Translation<typeof en> = {
   "search.recent": "Соңғылар",
   "search.clearRecent": "Тазарту",
   "search.suggested": "Ұсынылғандар",
+  "appearance.colourTheme": "Түс тақырыбы",
+  "appearance.moreColours": "Басқа түстер",
+  "appearance.corners": "Хабар бұрыштары",
+  "appearance.blackAtNight": "Түнде таза қара",
 };
