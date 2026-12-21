@@ -7,13 +7,14 @@ import { Check, Copy, ExternalLink, MessageCircle, Share2 } from "lucide-react";
 import { newPlanKey, planLink, type PlanBody } from "@/lib/plans";
 import { openDirect } from "@/app/actions";
 import type { Id } from "@/lib/types";
+import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Button, Sheet, spring } from "./ui";
 import { ForwardSheet } from "./pickers";
 import { copyText, useCanShare } from "./call-link-store";
 import { PlanForm } from "./plan-form";
-import { PlanCover, dayWords, hoursWords } from "./plan-parts";
+import { PlanCover, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
 import { addPhoto, changePlan, makePlan, sendAnswer } from "./plan-api";
 import { PlanOverlay } from "./plan-view";
 
@@ -90,6 +91,8 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
   const canShare = useCanShare();
   const [copied, setCopied] = useState(false);
   const { plan } = made;
+  // Its maker's own photo for the background, when they chose one.
+  const own = usePlanPhoto(made.id, made.key, plan.photo).url;
   // The form was likely scrolled down to its button (or by the keys): the plan made starts at the top, its title whole and
   // unfaded. The sheet's scroller is the box round its body, not the body.
   const ref = useRef<HTMLDivElement>(null);
@@ -107,11 +110,11 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
   const share = () => void navigator.share({ title: plan.title, url: made.link }).catch(() => {});
   return (
     <div ref={ref} className="flex flex-col gap-4 px-5 pb-6 md:px-6" data-plan-made>
-      <PlanCover cover={plan.cover} className="flex h-[148px] flex-col justify-end rounded-[24px] p-4">
+      <PlanCover cover={plan.cover} photo={own} className="flex h-[148px] flex-col justify-end rounded-[24px] p-4">
         <span className="text-[12.5px] font-semibold opacity-85" suppressHydrationWarning>
           {plan.times.length > 1 ? t("chats.plan.finding") : `${dayWords(first, locale)} · ${hoursWords(plan.times[0], format)}`}
         </span>
-        <span className="line-clamp-2 text-[24px] leading-[1.1] font-bold tracking-[-0.02em] break-words" dir="auto">{plan.title}</span>
+        <span className={cn("line-clamp-2 text-[24px] leading-[1.1] break-words", planFontClass(plan.font))} dir="auto">{plan.title}</span>
       </PlanCover>
       {/* The link itself, whole on one line, to copy. */}
       <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-1.5">

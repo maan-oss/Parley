@@ -395,6 +395,12 @@ html[data-keyboard] [data-status-foot] {
   --border: rgb(255 255 255 / 0.12);
   --input: rgb(255 255 255 / 0.16);
   --ring: rgb(255 255 255 / 0.55);
+  /* Red that reads on the dark ground (the light theme's is too deep for it). */
+  --destructive: #ff6b60;
+  --destructive-foreground: #1a1916;
+  --danger: #ff6b60;
+  --danger-fill: #ff453a;
+  --danger-text: #ffffff;
   --sheen: var(--plan-ground);
   --glass: rgb(255 255 255 / 0.08);
   --field: rgb(255 255 255 / 0.08);

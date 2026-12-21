@@ -510,7 +510,7 @@ object PlanSheet {
     fun open(nav: Navigator) = PlanComposer.open(nav)
 
     fun edit(id: String, key: String, plan: JSONObject, onSaved: () -> Unit) = PlanComposer.edit(id, key, plan, onSaved)
-    fun duplicate(plan: JSONObject) = PlanComposer.duplicate(plan)
+    fun duplicate(plan: JSONObject, photo: androidx.compose.ui.graphics.ImageBitmap? = null) = PlanComposer.duplicate(plan, photo)
 }
 
 /** pickers.tsx ForwardSheet, for one chat: the chats, newest first, found by name; a tap picks one. */
@@ -572,8 +572,16 @@ object PlanComposer {
     }
 
     /** A new plan started from one already made (Apple Invites' Duplicate): its look, words and questions, with the time still to set. */
-    fun duplicate(plan: JSONObject) {
+    fun duplicate(plan: JSONObject, photo: androidx.compose.ui.graphics.ImageBitmap? = null) {
         val d = PlanDraft()
+        // Its maker's own photo comes too: a copy, sent with the new plan as a photo just chosen would be.
+        if (photo != null) runCatching {
+            fun jpeg(b: android.graphics.Bitmap, q: Int) = java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
+            val whole = photo.asAndroidBitmap()
+            val small = android.graphics.Bitmap.createScaledBitmap(whole, 360, (360f * whole.height / whole.width).toInt().coerceAtLeast(1), true)
+            d.photoNew = PlanPhotos.Pick(jpeg(whole, 88), jpeg(small, 80))
+            d.photo = photo
+        }
         d.title = plan.optString("title")
         d.details = plan.optString("details")
         d.place = plan.optString("place")
@@ -919,7 +927,7 @@ object PlanComposer {
                     Column(Modifier.fillMaxWidth().tile()) {
                         Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = if (naming) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
                             val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp, color = Color.White, textAlign = center))
-                            if (d.title.isEmpty()) Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.5f)), align = center)
+                            if (d.title.isEmpty()) Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.4f)), align = center)
                             BasicTextField(
                                 d.title, { if (it.length <= 120) d.title = it.replace('\n', ' ') }, textStyle = style, cursorBrush = SolidColor(Color.White),
                                 keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),

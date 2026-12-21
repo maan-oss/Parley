@@ -371,39 +371,39 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
                             val start = at.optLong("start")
                             val end = if (at.has("end") && !at.isNull("end")) at.optLong("end") else start + 3_600_000L
-                            app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(
-                                app.parley.android.ui.components.MenuItem("google", t("thread.event.calendar.google"), Lucide.calendarDays) {
+                            planMenu(t("thread.event.calendar.title"), t("thread.event.calendar.note"), listOf(
+                                PlanAct(Lucide.calendarDays, t("thread.event.calendar.google")) {
                                     app.parley.android.ui.thread.openGoogleCalendar(context, plan.optString("title"), start, end, "", plan.optString("place"), plan.optString("details"))
                                 },
-                                app.parley.android.ui.components.MenuItem("file", t("thread.event.calendar.file"), Lucide.download) {
+                                PlanAct(Lucide.download, t("thread.event.calendar.file")) {
                                     app.parley.android.ui.thread.saveCalendarFile(context, "plan-$id", plan.optString("title"), start, end, "", plan.optString("place"), "", plan.optString("details"), null)
                                 },
-                            ), title = t("thread.event.calendar.title"), note = t("thread.event.calendar.note")))
+                            ))
                         },
                         contentAlignment = Alignment.Center,
                     ) { Icon(Lucide.calendarPlus, Color.White, size = 19.dp, stroke = 1.9f) }
                     Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("common.more") }.press(scaleTo = 0.92f) {
-                            app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOfNotNull(
-                                app.parley.android.ui.components.MenuItem("share", t("chats.plan.shareLink"), Lucide.share) {
+                            planMenu(plan.optString("title"), null, listOfNotNull(
+                                PlanAct(Lucide.share, t("chats.plan.shareLink")) {
                                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_SUBJECT, plan.optString("title")).putExtra(android.content.Intent.EXTRA_TEXT, link)
                                     runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 },
-                                app.parley.android.ui.components.MenuItem("copy", t("chats.plan.copyLink"), Lucide.link2) {
+                                PlanAct(Lucide.link2, t("chats.plan.copyLink")) {
                                     context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("plan", link))
                                     Toasts.show(t("common.copied"))
                                 },
-                                if (isMaker && !off) app.parley.android.ui.components.MenuItem("edit", t("chats.plan.edit"), Lucide.pencil) { PlanSheet.edit(id, key, plan) { tick++ } } else null,
-                                if (isMaker) app.parley.android.ui.components.MenuItem("duplicate", t("chats.plan.duplicate"), Lucide.copy) { PlanSheet.duplicate(plan) } else null,
-                                if (isMaker && !off) app.parley.android.ui.components.MenuItem("off", t("chats.plan.callOff"), Lucide.ban, danger = true) {
-                                    Confirm.show(t("chats.plan.callOffTitle"), t("chats.plan.callOffText"), t("chats.plan.callOff"), danger = true) {
+                                if (isMaker && !off) PlanAct(Lucide.pencil, t("chats.plan.edit")) { PlanSheet.edit(id, key, plan) { tick++ } } else null,
+                                if (isMaker) PlanAct(Lucide.copy, t("chats.plan.duplicate")) { PlanSheet.duplicate(plan, ownPhoto) } else null,
+                                if (isMaker && !off) PlanAct(Lucide.ban, t("chats.plan.callOff"), danger = true) {
+                                    planConfirm(t("chats.plan.callOffTitle"), t("chats.plan.callOffText"), t("chats.plan.callOff")) {
                                         scope.launch {
                                             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planCallOff(id, key, plan.optString("title"), t("chats.plan.off")) } }
                                             tick++
                                         }
                                     }
                                 } else null,
-                            )))
+                            ))
                         },
                         contentAlignment = Alignment.Center,
                     ) { Icon(Lucide.ellipsis, Color.White, size = 20.dp, stroke = 2.2f) }
@@ -655,7 +655,7 @@ internal fun PlanContent(
             }
         }
         // Scrolled, the top darkens under the buttons so they stay clear of what passes beneath.
-        Box(Modifier.fillMaxWidth().height(top + 76.dp).graphicsLayer { alpha = (scroll.value / 240f).coerceIn(0f, 1f) }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to PlanTint.deep(tint), 0.55f to PlanTint.deep(tint).copy(alpha = 0.82f), 1f to Color.Transparent)))
+        Box(Modifier.fillMaxWidth().height(top + 92.dp).graphicsLayer { alpha = (scroll.value / 200f).coerceIn(0f, 1f) }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to PlanTint.deep(tint), 0.66f to PlanTint.deep(tint).copy(alpha = 0.97f), 1f to Color.Transparent)))
         bar()
         InviteSheets.Host(tint)
     }
@@ -732,6 +732,48 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
             groups.filter { it.third.isNotEmpty() }.forEach { (_, words, them) ->
                 Txt(words + " (" + Fmt.number(them.sumOf { it.heads }) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
                 them.forEach { p -> Line(p.name, if (p.who == me) t("common.you") else p.name, if (p.who == makerId) makerHue else hueOf(p.who), p.plus, p.note) }
+            }
+        }
+    }
+}
+
+/** One thing a plan's menu does. */
+private class PlanAct(val icon: app.parley.android.ui.icons.LineIcon, val label: String, val danger: Boolean = false, val run: () -> Unit)
+
+/**
+ * A plan's menu (what "…" and the calendar button open): a sheet in the plan's own colour like every other on its page, one
+ * group of rows, the one that can't be taken back in red and last.
+ */
+private fun planMenu(title: String, note: String?, acts: List<PlanAct>) {
+    InviteSheets.show(title) { close ->
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (note != null) Txt(note, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
+            Column(Modifier.fillMaxWidth().inviteGroup()) {
+                acts.forEachIndexed { i, a ->
+                    if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 52.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
+                    val ink = if (a.danger) Color(0xFFFF6B60) else Color.White
+                    Row(Modifier.fillMaxWidth().height(54.dp).press(scaleTo = 0.99f) { close(); a.run() }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Icon(a.icon, ink, size = 20.dp, stroke = 1.9f)
+                        Txt(a.label, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = ink, maxLines = 1)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A plan's "are you sure" (calling it off), on the same sheet: what happens, then Cancel beside the thing itself in red. */
+private fun planConfirm(title: String, body: String, label: String, run: () -> Unit) {
+    InviteSheets.show(title) { close ->
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            Txt(body, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.72f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.weight(1f).height(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).press(scaleTo = 0.97f) { close() }, contentAlignment = Alignment.Center) {
+                    Txt(t("common.cancel"), P.type.headline.copy(fontSize = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
+                }
+                Box(Modifier.weight(1f).height(52.dp).clip(CircleShape).background(Color(0xFFFF453A)).press(scaleTo = 0.97f, haptic = true) { close(); run() }, contentAlignment = Alignment.Center) {
+                    Txt(label, P.type.headline.copy(fontSize = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
+                }
             }
         }
     }

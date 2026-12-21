@@ -1544,6 +1544,12 @@ class ScreenShots {
         compose.onAllNodesWithText("Add background").onLast().performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("85b-plan-backgrounds")
+        // The rest of the shelves: illustrated and colours.
+        compose.onNodeWithText("Colours").performScrollTo()
+        compose.mainClock.advanceTimeBy(500)
+        shot("85b2-plan-backgrounds-more")
+        compose.onNodeWithText("Photographs").performScrollTo()
+        compose.mainClock.advanceTimeBy(500)
         compose.onNodeWithContentDescription("Cover 18", substring = true).performClick()
         compose.mainClock.advanceTimeBy(900)
         // Preview asks for what's missing: the time.
@@ -1555,6 +1561,8 @@ class ScreenShots {
         compose.onNodeWithText("Location").performClick()
         compose.mainClock.advanceTimeBy(700)
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Rose garden lawn, City Botanic Gardens")
+        compose.mainClock.advanceTimeBy(300)
+        shot("85f-plan-location")
         compose.onNodeWithText("Done").performClick()
         compose.mainClock.advanceTimeBy(900)
         compose.onNodeWithContentDescription("Add a description.").performScrollTo().performTextInput("Bring a rug. I’ll sort the cheese and something cold to drink.")
@@ -1563,6 +1571,18 @@ class ScreenShots {
         compose.onNodeWithContentDescription("What it is", substring = true).performTextInput("Picnic playlist")
         compose.onNodeWithContentDescription("Add link").performClick()
         compose.mainClock.advanceTimeBy(500)
+        shot("85g-plan-links")
+        // What else a plan can ask: things to bring, a question, who can come.
+        compose.onNodeWithText("Plan settings").performScrollTo()
+        compose.mainClock.advanceTimeBy(500)
+        shot("85h-plan-lower")
+        compose.onNodeWithText("Plan settings").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("85i-plan-settings")
+        compose.onNodeWithText("Done").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst().performTouchInput { swipeDown() }
+        compose.mainClock.advanceTimeBy(600)
         compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst().performTouchInput { swipeDown() }
         compose.mainClock.advanceTimeBy(600)
         shot("85c-plan-styled")
@@ -1581,6 +1601,99 @@ class ScreenShots {
         compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
         repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("87b-plan-page-lower")
+    }
+
+    /** Everything a plan's maker sees on its page: the page with answers in, its menus, sheets, Edit, Duplicate and Call off. */
+    @Test
+    fun plansHost() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val start = java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, 9); set(java.util.Calendar.HOUR_OF_DAY, 19); set(java.util.Calendar.MINUTE, 0) }.timeInMillis
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Mia’s 30th").put("place", "The Terrace, 14 James St").put("details", "It’s a surprise. Be there by 6:45 so we’re all in before she is.")
+            .put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0)
+            .put("bring", org.json.JSONArray(listOf("Cake", "Balloons", "Ice"))).put("cover", 19).put("party", true).put("spots", 12).put("asks", org.json.JSONArray(listOf("Any food allergies?")))
+            .put("links", org.json.JSONArray().put(org.json.JSONObject().put("url", "https://open.spotify.com/playlist/37i9dQZF1DX").put("label", "Party playlist")))
+            .put("news", org.json.JSONArray().put(org.json.JSONObject().put("at", System.currentTimeMillis() - 3_600_000L).put("text", "Parking is behind the building, off Wandoo St.")))
+        val made = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan.toString(), "Lena Brooks") })
+        val id = made.optString("id"); val key = made.optString("key")
+        fun answer(who: Engine, name: String, choice: String, plus: Int, note: String, bring: List<Int> = emptyList()) = runBlocking {
+            who.planAnswer(id, key, org.json.JSONObject().put("name", name).put("choice", choice).put("can", org.json.JSONArray(if (choice == "no") emptyList<Int>() else listOf(0))).put("bring", org.json.JSONArray(bring)).put("plus", plus)
+                .put("replies", org.json.JSONArray(listOf(if (choice == "yes") "None" else ""))).put("note", note).toString())
+        }
+        answer(friend("Ravi Kumar"), "Ravi Kumar", "yes", 1, "Bringing my sister. I’ve got the balloons.", listOf(1))
+        answer(friend("Noor Haddad"), "Noor Haddad", "maybe", 0, "Waiting on my roster, will know Friday.")
+        answer(friend("Tom Becker"), "Tom Becker", "no", 0, "Away that week. Give her a hug from me.")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Send a note").fetchSemanticsNodes().isNotEmpty() }
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(25) }
+        shot("91-host-page")
+        // Down the page a screen at a time, so every tile is seen once.
+        listOf("91b-host-lower", "91c-host-lowest", "91c2-host-foot").forEach { name ->
+            compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp(startY = height * 0.78f, endY = height * 0.3f, durationMillis = 900) }
+            repeat(24) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+            shot(name)
+        }
+        // The two menus at the top, each a sheet in the plan's colour.
+        compose.onAllNodesWithContentDescription("More").onLast().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("91d-host-menu")
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodesWithContentDescription("Add to calendar").onLast().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("91e-host-calendar")
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        repeat(3) {
+            compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeDown() }
+            compose.mainClock.advanceTimeBy(600)
+        }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        // Its maker's two buttons, and the guest list.
+        compose.onNodeWithText("Send a note").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Doors at 6:30. Come up the back stairs so she doesn’t see you.")
+        compose.mainClock.advanceTimeBy(300)
+        shot("91f-host-note")
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithText("Invite guests").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("91g-host-invite")
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodesWithText("Going", substring = true).onFirst().performScrollTo().performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("91h-host-guests")
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
+        // Edit, Duplicate, and Call off.
+        compose.onAllNodesWithContentDescription("More").onLast().performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onNodeWithText("Edit plan").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("91i-host-edit")
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanComposer.dismiss() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodesWithContentDescription("More").onLast().performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onNodeWithText("Duplicate").performClick()
+        compose.mainClock.advanceTimeBy(1500)
+        shot("91j-host-duplicate")
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanComposer.dismiss() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodesWithContentDescription("More").onLast().performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onNodeWithText("Call off").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("91k-host-calloff")
+        compose.onAllNodesWithText("Call off").onLast().performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("This plan is off.").fetchSemanticsNodes().isNotEmpty() }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("91l-host-off")
     }
 
     @Test
@@ -1636,10 +1749,13 @@ class ScreenShots {
         compose.waitUntil(20_000) { compose.onAllNodesWithText("2 Going").fetchSemanticsNodes().isNotEmpty() }
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("90b-plan-answered")
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp(startY = height * 0.78f, endY = height * 0.3f, durationMillis = 900) }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("90b2-plan-middle")
         compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("90c-plan-lower")
-        compose.onNodeWithText("2 Going").performClick()
+        compose.onNodeWithText("2 Going").performScrollTo().performClick()
         repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("90d-plan-guests")
     }

@@ -259,10 +259,10 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       : [
           { key: "share", label: t("chats.plan.shareLink"), icon: Share, onSelect: () => void share() },
           { key: "copy", label: t("chats.plan.copyLink"), icon: Link2, onSelect: () => void copyText(link) },
-          ...(isMaker ? [{ key: "duplicate", label: t("chats.plan.duplicate"), icon: Copy, onSelect: () => setDuplicating(true) }] : []),
           ...(isMaker && !off
             ? [
                 { key: "edit", label: t("chats.plan.edit"), icon: Pencil, onSelect: () => setEditing(true) },
+                { key: "duplicate", label: t("chats.plan.duplicate"), icon: Copy, onSelect: () => setDuplicating(true) },
                 {
                   key: "off",
                   label: t("chats.plan.callOff"),
@@ -279,6 +279,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                 },
               ]
             : []),
+          // A plan that's off can still be started again as a new one.
+          ...(isMaker && off ? [{ key: "duplicate", label: t("chats.plan.duplicate"), icon: Copy, onSelect: () => setDuplicating(true) }] : []),
         ];
   const openMenu = (kind: "calendar" | "more") => (e: React.MouseEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -612,7 +614,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         )}
       </main>
       {footer}
-      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : undefined} note={menu?.kind === "calendar" ? t("thread.event.calendar.note") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
+      <ActionMenu className="invite-sheet" open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : undefined} note={menu?.kind === "calendar" ? t("thread.event.calendar.note") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ReplySheet
         open={replying !== null}
         start={replying ?? "yes"}
@@ -673,6 +675,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       <Sheet open={duplicating} onClose={() => setDuplicating(false)} title={t("chats.menu.newPlan")} className="invite-sheet">
         <PlanForm
           seed={plan}
+          seedPhoto={plan.photo ? own.url : null}
           host={wire.creator}
           submitLabel={t("chats.plan.create")}
           onSubmit={async (next, photo) => {
@@ -693,7 +696,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           }}
         />
       </Sheet>
-      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      <ConfirmSheet className="invite-sheet" state={confirm} onClose={() => setConfirm(null)} />
     </div>
   );
 }

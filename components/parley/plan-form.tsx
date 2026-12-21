@@ -32,6 +32,7 @@ export interface PlanPhotoPick {
 export function PlanForm({
   initial,
   seed,
+  seedPhoto,
   planRef,
   host,
   submitLabel,
@@ -40,6 +41,8 @@ export function PlanForm({
   initial?: PlanBody;
   // A plan to start a new one from (Duplicate): its look, words and questions, with the time still to set.
   seed?: PlanBody;
+  // That plan's own photo, opened (a blob: address): the new plan wears a copy of it.
+  seedPhoto?: string | null;
   // Who's hosting (their name and colour), for the host tile.
   host?: { name: string; hue: number };
   // The plan being changed (its id and key), so its own photo shows while it is.
@@ -86,6 +89,17 @@ export function PlanForm({
       setReadying(false);
     }
   };
+  // Duplicate: the plan it starts from had a photo of its maker's own, so this one starts with a copy (once, when it has opened).
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (!seedPhoto || seeded.current) return;
+    seeded.current = true;
+    void fetch(seedPhoto)
+      .then((r) => r.blob())
+      .then((b) => choosePhoto(new File([b], "background.jpg", { type: b.type || "image/jpeg" })))
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seedPhoto]);
   const chooseCover = (i: number) => {
     setCover(i);
     setPicked(null);

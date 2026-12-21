@@ -3715,11 +3715,14 @@ function ActionMenuView({
   onGrow,
   travel = 0,
   under = false,
+  className,
 }: {
   open: boolean;
   onClose: () => void;
   items: MenuItem[];
   title?: string;
+  // The menu's own look, for one opened over a page that isn't the app's colours (a plan's page: globals.css .invite-sheet).
+  className?: string;
   // The thing a card hangs from is gliding this far (px, down positive) as the card opens (a held message lifted clear of the
   // card): the card starts where that thing starts and rides along with it on the same spring, rather than waiting at its
   // place for it to arrive.
@@ -3854,6 +3857,7 @@ function ActionMenuView({
           // A sheet dims the screen; a held thing's menu blurs it, as an iPhone's does; a button's menu leaves it as it is.
           backdrop={mode === "context" ? "held-veil" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
           label={title ?? t("common.menu")}
+          className={className}
           // It grows out of the corner nearest the point it was opened at.
           menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
         >
@@ -4043,8 +4047,10 @@ function MenuLayer({
   backdrop,
   label,
   menuStyle,
+  className,
   children,
 }: {
+  className?: string;
   layer: string;
   mode: MenuMode;
   travel?: number;
@@ -4214,6 +4220,7 @@ function MenuLayer({
         mode === "sheet" && "w-full rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)]",
         mode === "pull" && "absolute",
         mode === "context" && "origin-top-left rtl:origin-top-right",
+        className,
       )}
     >
       {children}
@@ -5168,13 +5175,15 @@ export const ConfirmSheet = memo(ConfirmSheetView, (a, b) => !a.state && !b.stat
 function ConfirmSheetView({
   state,
   onClose,
+  className,
 }: {
   state: null | { title: string; body: string; label: string; danger?: boolean; run: () => void };
   onClose: () => void;
+  className?: string;
 }) {
   const { t } = useI18n();
   return (
-    <Sheet open={!!state} onClose={onClose} title={state?.title}>
+    <Sheet open={!!state} onClose={onClose} title={state?.title} className={className}>
       <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
         <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state?.body}</p>
         <div className="grid grid-cols-2 gap-2.5">
