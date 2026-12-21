@@ -4,13 +4,12 @@ import { useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { Check, Plus, Receipt, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { CURRENCIES, amountFromText, formatPrice } from "@/lib/money";
+import { CURRENCIES, formatPrice } from "@/lib/money";
+import { AddExpenseSheet, CostIcon, RollingText, SplitSheet, type NewExpense } from "./plan-expense";
 import { splitCosts } from "@/lib/plan-costs";
 import { PLAN_COSTS_MAX, PLAN_COST_CHARS, type PlanAnswer, type PlanBody } from "@/lib/plans";
 import { useI18n } from "./i18n";
-import { AutoHeight, Avatar, Unfold } from "./ui";
-import * as motion from "motion/react-m";
-import { SWAP } from "./plan-news";
+import { Avatar, Unfold } from "./ui";
 import { SelectField } from "./select-field";
 import { TileHead, hueOf } from "./plan-parts";
 import type { PlanPerson } from "./plan-live";
@@ -58,8 +57,7 @@ export function PlanCosts({
   const money = (cents: number) => formatPrice(cents, currency, locale);
   const split = splitCosts(people);
   const [adding, setAdding] = useState(false);
-  const [what, setWhat] = useState("");
-  const [amount, setAmount] = useState("");
+  const [splitting, setSplitting] = useState<number | null>(null);
 
   // Each line keyed by who, what and how much (and which of the same it is), so taking one out leaves the others where they are.
   const seen = new Map<string, number>();
@@ -76,27 +74,17 @@ export function PlanCosts({
   const nameOf = (who: string) => (who === me ? t("common.you") : (people.find((p) => p.who === who)?.answer.name ?? "?"));
   const hue = (who: string) => (who === makerId ? makerHue : hueOf(who));
   const mineCount = mine?.paid?.length ?? 0;
-  const cents = amountFromText(amount, currency);
-  const canAdd = !!what.trim() && cents !== null && mineCount < PLAN_COSTS_MAX;
-
-  // Added, the line comes into the list as the form closes: one movement.
-  const add = () => {
-    if (!canAdd || cents === null) return;
-    onAnswer({ paid: [...(mine?.paid ?? []), { what: what.trim().replace(/\s+/g, " ").slice(0, PLAN_COST_CHARS), cents }] });
-    setWhat("");
-    setAmount("");
-    setAdding(false);
+  // Added, the line comes into the list as the sheet goes down: one movement.
+  const add = (cost: NewExpense) => {
+    if (mineCount >= PLAN_COSTS_MAX) return;
+    onAnswer({ paid: [...(mine?.paid ?? []), { what: cost.what.slice(0, PLAN_COST_CHARS), cents: cost.cents, kind: cost.kind }] });
   };
-  const close = () => {
-    setWhat("");
-    setAmount("");
-    setAdding(false);
-  };
+  const others = people.filter((p) => p.who !== me).map((p) => ({ who: p.who, name: p.answer.name, hue: hue(p.who) }));
+  const splitCost = splitting !== null ? (mine?.paid ?? [])[splitting] : undefined;
   const remove = (i: number) => onAnswer({ paid: (mine?.paid ?? []).filter((_, j) => j !== i) });
   const markPaid = (to: string, n: number) => onAnswer({ settled: [...(mine?.settled ?? []), { to, cents: n }] });
   const undoPaid = (i: number) => onAnswer({ settled: (mine?.settled ?? []).filter((_, j) => j !== i) });
 
-  const field = "h-11 min-w-0 rounded-[14px] bg-foreground/[0.05] px-3.5 text-[15px] outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]";
   const settled = mine?.settled ?? [];
   const settling = split.transfers.length > 0 || settled.length > 0;
   // No gaps between the card's parts: each brings its own room above it, inside what folds, so a part coming or going takes
@@ -109,7 +97,7 @@ export function PlanCosts({
         end={
           split.total > 0 ? (
             <span className="max-w-[55%] truncate text-[13px] font-medium text-muted-foreground tabular-nums" data-plan-costs-total>
-              {split.heads > 1 ? t("chats.plan.costsEach", { total: money(split.total), each: money(split.each) }) : money(split.total)}
+              <RollingText text={split.heads > 1 && split.each ? t("chats.plan.costsEach", { total: money(split.total), each: money(split.each) }) : money(split.total)} />
             </span>
           ) : undefined
         }
@@ -122,16 +110,41 @@ export function PlanCosts({
           {costs.map((c) => (
             <Unfold key={c.key} as="li" className="pt-1.5">
               <div className="flex items-center gap-3 py-1" data-plan-cost={c.who === me ? "mine" : ""}>
-                <Avatar name={c.name} hue={hue(c.who)} size={30} />
+                <span className="relative shrink-0">
+                  <CostIcon kind={c.kind} size={40} />
+                  <span className="absolute -end-1 -bottom-1 rounded-full ring-2 ring-(--glass-face,var(--background))">
+                    <Avatar name={c.name} hue={hue(c.who)} size={18} />
+                  </span>
+                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-medium" dir="auto">
                     {c.what}
                   </span>
-                  <span className="block truncate text-[12.5px] text-muted-foreground" dir="auto">
-                    {nameOf(c.who)}
+                  <span className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-muted-foreground" dir="auto">
+                    <span className="truncate">{nameOf(c.who)}</span>
+                    {c.with?.length ? (
+                      <span className="flex shrink-0 items-center gap-1" data-plan-cost-with>
+                        <span aria-hidden>·</span>
+                        <span className="flex -space-x-1.5">
+                          {c.with.slice(0, 4).map((w) => (
+                            <span key={w} className="rounded-full ring-[1.5px] ring-(--glass-face,var(--background))">
+                              <Avatar name={people.find((p) => p.who === w)?.answer.name ?? "?"} hue={hue(w)} size={15} />
+                            </span>
+                          ))}
+                        </span>
+                        <span>{t("chats.plan.splitN", { count: c.with.length + 1 })}</span>
+                      </span>
+                    ) : null}
                   </span>
                 </span>
-                <span className="shrink-0 text-[15px] font-semibold tabular-nums">{money(c.cents)}</span>
+                <span className="flex shrink-0 flex-col items-end gap-1">
+                  <span className="text-[15px] font-semibold tabular-nums">{money(c.cents)}</span>
+                  {c.who === me && !off && others.length > 0 && (
+                    <button type="button" onClick={() => setSplitting(c.i)} className="inline-flex h-[22px] items-center gap-1 rounded-full bg-foreground px-2 text-[11.5px] font-semibold text-background transition-transform active:scale-95" data-plan-cost-split>
+                      <Plus size={11} strokeWidth={3} aria-hidden /> {t("chats.plan.split")}
+                    </button>
+                  )}
+                </span>
                 {c.who === me && !off && <TinyX label={t("common.delete")} onClick={() => remove(c.i)} data-plan-cost-x />}
               </div>
             </Unfold>
@@ -183,74 +196,51 @@ export function PlanCosts({
       {/* Adding what you paid (a line and an amount, in the plan's currency, which its maker can change), and the way to it,
           one in the other's place. */}
       {mine && !off ? (
-        <>
-          {/* The way to add one, and the form, one in the other's place: faded where they stand while the card eases to its new
-              height. */}
-          <AutoHeight eased className="relative">
-            <AnimatePresence initial={false} mode="popLayout">
-              {adding ? (
-                <motion.div key="add" {...SWAP} className="pt-3 pb-1">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2">
-                      <input
-                        value={what}
-                        onChange={(e) => setWhat(e.target.value.slice(0, PLAN_COST_CHARS))}
-                        onKeyDown={(e) => e.key === "Enter" && add()}
-                        placeholder={t("chats.plan.costWhat")}
-                        aria-label={t("chats.plan.costWhat")}
-                        enterKeyHint="next"
-                        dir="auto"
-                        className={cn(field, "flex-1")}
-                        data-plan-cost-what
-                      />
-                      <TinyX label={t("common.close")} onClick={close} data-plan-cost-close />
-                    </div>
-                    <div className="flex gap-2">
-                      {isMaker ? (
-                        <SelectField
-                          bare
-                          className="h-11 w-[5.5rem] shrink-0 rounded-[14px] bg-foreground/[0.05] px-3 text-[14px] font-semibold transition-colors hover:bg-foreground/[0.08]"
-                          value={currency}
-                          onChange={onCurrency}
-                          label={t("chats.plan.currency")}
-                          display={currency}
-                          options={CURRENCIES.map((c) => ({ value: c, label: c, sub: currencyName(c, locale) }))}
-                        />
-                      ) : (
-                        <span className="grid h-11 w-[4.5rem] shrink-0 place-items-center rounded-[14px] bg-foreground/[0.05] text-[14px] font-semibold text-muted-foreground">{currency}</span>
-                      )}
-                      <input
-                        value={amount}
-                        onChange={(e) => setAmount(e.target.value.slice(0, 16))}
-                        onKeyDown={(e) => e.key === "Enter" && add()}
-                        placeholder={t("chats.plan.costAmount")}
-                        aria-label={t("chats.plan.costAmount")}
-                        inputMode="decimal"
-                        enterKeyHint="done"
-                        dir="ltr"
-                        className={cn(field, "flex-1 tabular-nums")}
-                        data-plan-cost-amount
-                      />
-                      <button type="button" disabled={!canAdd} onClick={add} className="metal h-11 shrink-0 rounded-full px-4 text-[14.5px] font-semibold transition-[opacity,scale] active:scale-[0.96] disabled:opacity-40" data-plan-cost-add>
-                        {t("chats.plan.add")}
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              ) : (
-                mineCount < PLAN_COSTS_MAX && (
-                  <motion.div key="open" {...SWAP} className="flex pt-1.5">
-                    <button type="button" onClick={() => setAdding(true)} className="-ms-2 flex h-10 items-center gap-2 rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-add-cost>
-                      <Plus size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.addCost")}
-                    </button>
-                  </motion.div>
-                )
-              )}
-            </AnimatePresence>
-          </AutoHeight>
-        </>
+        mineCount < PLAN_COSTS_MAX && (
+          <div className="flex pt-1.5">
+            <button type="button" onClick={() => setAdding(true)} className="-ms-2 flex h-10 items-center gap-2 rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-add-cost>
+              <Plus size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.addExpense")}
+            </button>
+          </div>
+        )
       ) : (
         <div className="h-1" />
+      )}
+      <AddExpenseSheet
+        open={adding}
+        onClose={() => setAdding(false)}
+        currency={currency}
+        onSave={add}
+        currencyButton={
+          isMaker ? (
+            <SelectField
+              bare
+              className="h-10 rounded-full bg-foreground/[0.06] px-3 text-[13.5px] font-semibold"
+              value={currency}
+              onChange={onCurrency}
+              label={t("chats.plan.currency")}
+              display={currency}
+              options={CURRENCIES.map((c) => ({ value: c, label: c, sub: currencyName(c, locale) }))}
+            />
+          ) : (
+            <span className="text-[13px] font-semibold text-muted-foreground">{currency}</span>
+          )
+        }
+      />
+      {splitCost && (
+        <SplitSheet
+          open={splitting !== null}
+          onClose={() => setSplitting(null)}
+          title={splitCost.what}
+          cents={splitCost.cents}
+          currency={currency}
+          me={me}
+          meName={mine?.name ?? ""}
+          meHue={hue(me)}
+          people={others}
+          value={splitCost.with ?? []}
+          onSave={(withIds) => onAnswer({ paid: (mine?.paid ?? []).map((c, j) => (j === splitting ? (withIds.length ? { ...c, with: withIds } : { what: c.what, cents: c.cents, ...(c.kind ? { kind: c.kind } : {}) }) : c)) })}
+        />
       )}
     </section>
   );

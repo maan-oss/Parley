@@ -2,6 +2,7 @@
 
 import { isEffect } from "@/lib/effects";
 import { findPlaces } from "@/lib/place-names";
+import { IrisSweep } from "./iris";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
@@ -325,6 +326,28 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   useLayoutEffect(() => {
     launchFlight();
   }, []);
+  // A message that arrives while its sender's typing bubble shows grows out of that bubble: the dots' capsule stretches into
+  // the message, the words fading in as it opens, and the dots go at once (as if they had become the message).
+  const [morphs] = useState(() => !!fresh && !mine && typingLive());
+  const morphFromTyping = useEffectEvent(() => {
+    const el = bubbleRef.current;
+    const from = typingTake();
+    if (!el || !from) return;
+    const to = el.getBoundingClientRect();
+    if (!to.width || !to.height) return;
+    const rtl = dir === "rtl";
+    const dx = rtl ? from.right - to.right : from.left - to.left;
+    const dy = from.bottom - to.bottom;
+    const sx = Math.min(1, from.width / to.width);
+    const sy = Math.min(1, from.height / to.height);
+    el.style.transformOrigin = rtl ? "bottom right" : "bottom left";
+    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: "18px" }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(0.22, 1.2, 0.36, 1)" });
+    const inner = el.firstElementChild as HTMLElement | null;
+    inner?.animate([{ opacity: 0, filter: "blur(4px)" }, { opacity: 0, offset: 0.25 }, { opacity: 1, filter: "blur(0px)" }], { duration: 420, easing: "ease-out" });
+  });
+  useLayoutEffect(() => {
+    if (morphs) morphFromTyping();
+  }, []);
   const reactions = Object.entries(m.reactions).filter(([, users]) => users.length);
   // A customer's words about a catalogue item carry the item, shown over them as a reply's quote is.
   const asked = m.kind === "text" ? readProductCard(m.meta.product) : null;
@@ -501,7 +524,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         // A new message rises in from the bottom with a quick spring, growing out of its tail's corner (where the typing
         // bubble sat, for one that arrives). One still going out rises and fades in briefly, sits a little faded while it
         // goes, and settles to full strength once it has gone.
-        initial={!flies && (fresh || outgoing) ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
+        initial={!flies && !morphs && (fresh || outgoing) ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
         animate={{ opacity: sending ? 0.72 : 1, y: 0, scale: 1 }}
         transition={sending ? SEND_RISE : spring}
         layout={settles ? "position" : false}
@@ -657,6 +680,19 @@ interface OutgoingView {
 }
 const OutgoingCtx = createContext<OutgoingView | null>(null);
 const useOutgoing = () => useContext(OutgoingCtx);
+
+// When a photo or video finishes going up, a sweep of iridescent light passes over it as the veil lifts (iris.tsx).
+function UploadSweep() {
+  const out = useOutgoing();
+  const pending = !!out && !out.error;
+  const [was, setWas] = useState(pending);
+  const [played, setPlayed] = useState(0);
+  if (pending !== was) {
+    setWas(pending);
+    if (!pending && was) setPlayed(Date.now());
+  }
+  return <IrisSweep play={played} duration={1.2} />;
+}
 // Whether the message is pinned in its chat right now, for the pin beside its time.
 const PinnedCtx = createContext(false);
 
@@ -1057,6 +1093,7 @@ function MediaFrame({ m, mine, tail, header, media, veil }: { m: Message; mine: 
         {media}
         {veil}
         {!caption && <Stamp m={m} mine={mine} onMedia />}
+        <UploadSweep />
       </div>
       {caption ? (
         <p dir="auto" className="select-text min-w-full px-2 pt-1.5 pb-1 text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
@@ -3400,11 +3437,27 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
 
 
 
-// The bubble shown while someone is typing. It rises in and folds away when they stop.
+// The typing bubble on screen, if any, so the message it turns into can grow out of it (MessageRowView, morphs).
+let typingEl: HTMLElement | null = null;
+function typingLive() {
+  return !!typingEl?.isConnected && typingEl.getBoundingClientRect().height > 0;
+}
+// Its capsule's place, and it hidden at once: the message takes over from here.
+function typingTake(): DOMRect | null {
+  const el = typingEl;
+  if (!el?.isConnected) return null;
+  const r = el.getBoundingClientRect();
+  const row = el.closest<HTMLElement>("[data-typing-row]");
+  if (row) row.style.visibility = "hidden";
+  return r;
+}
+
+// The bubble shown while someone is typing. It rises in and folds away when they stop, or turns into their message.
 export function TypingBubble({ name, hue, photo, isGroup }: { name?: string; hue?: number; photo?: string; isGroup: boolean }) {
   const { t } = useI18n();
   return (
     <motion.div
+      data-typing-row
       key="typing"
       initial={{ opacity: 0, transform: "translateY(8px) scale(0.96)" }}
       animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
@@ -3416,7 +3469,13 @@ export function TypingBubble({ name, hue, photo, isGroup }: { name?: string; hue
       aria-label={name ? t("thread.typingNamed", { name }) : t("thread.typingSomeone")}
     >
       {isGroup && <div className="w-7 shrink-0">{name && <Avatar name={name} hue={hue ?? 0} photo={photo} size={28} />}</div>}
-      <span className="relative rounded-[18px] rounded-ss-none bg-(--bubble-in) px-3.5 py-3 shadow-[0_1px_1px_rgb(31_29_26/0.07)]">
+      <span
+        ref={(el) => {
+          if (el) typingEl = el;
+          else if (typingEl && !typingEl.isConnected) typingEl = null;
+        }}
+        className="relative rounded-[18px] rounded-ss-none bg-(--bubble-in) px-3.5 py-3 shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
+      >
         <Tail mine={false} />
         <TypingDots />
       </span>

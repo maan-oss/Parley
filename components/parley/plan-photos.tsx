@@ -11,6 +11,7 @@ import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Button, Sheet, Spinner, useLayer } from "./ui";
 import { addPhoto, keepPhotoUrl, keptPhotoUrl, photoUrl, removePhoto } from "./plan-api";
 import { TileHead, hueOf } from "./plan-parts";
+import { PlanAlbum } from "./plan-album";
 import type { PlanPerson } from "./plan-live";
 
 // A plan's photos: everyone who has answered adds theirs from the day, and everyone with the link sees them, in a grid and
@@ -159,6 +160,7 @@ export function PlanPhotos({
   const { t, format } = useI18n();
   const [pending, setPending] = useState<Pending[]>([]);
   const [open, setOpen] = useState<number | null>(null);
+  const [album, setAlbum] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   // Taken off here and on their way off the server: gone from the grid at once.
   const [gone, setGone] = useState<string[]>([]);
@@ -255,7 +257,20 @@ export function PlanPhotos({
   const tile = { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.92 }, transition: { type: "spring" as const, stiffness: 520, damping: 40 } };
   return (
     <section className="glass flex flex-col gap-3.5 rounded-[28px] px-4 py-[18px]" aria-labelledby="plan-photos" data-plan-photos>
-      <TileHead id="plan-photos" icon={Images} className="px-1" end={ordered.length > 0 ? <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{format.number(ordered.length)}</span> : undefined}>
+      <TileHead
+        id="plan-photos"
+        icon={Images}
+        className="px-1"
+        end={
+          ordered.length > 1 ? (
+            <button type="button" onClick={() => setAlbum(true)} className="inline-flex h-8 items-center gap-1 rounded-full bg-foreground/[0.07] ps-3 pe-2 text-[13px] font-semibold tabular-nums transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-95" data-plan-album-open>
+              {t("chats.plan.albumOpen", { count: format.number(ordered.length) })} <ChevronRight size={15} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
+            </button>
+          ) : ordered.length > 0 ? (
+            <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{format.number(ordered.length)}</span>
+          ) : undefined
+        }
+      >
         {t("chats.plan.photos")}
       </TileHead>
       <AutoHeight>
@@ -356,6 +371,16 @@ export function PlanPhotos({
           </Button>
         </div>
       </Sheet>
+      <PlanAlbum
+        open={album}
+        onClose={() => setAlbum(false)}
+        planId={id}
+        planKey={planKey}
+        title={t("chats.plan.album")}
+        photos={ordered}
+        nameOf={(who) => (who === me ? t("common.you") : (people.find((p) => p.who === who)?.answer.name ?? "?"))}
+        hueOf={(who) => (who === makerId ? makerHue : hueOf(who))}
+      />
       <AnimatePresence>
         {open !== null && ordered[open] && (
           <Viewer

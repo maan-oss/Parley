@@ -1,5 +1,7 @@
 "use client";
 
+import { InterestBubbles, InterestGlyph } from "./interest-bubbles";
+
 import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -430,9 +432,7 @@ export const INTEREST_ORDER: string[] = THEMES.flatMap((theme) => theme.items);
 // The themes themselves, for the People screen's filter, which shows one theme's interests at a time.
 export const INTEREST_GROUPS: readonly { label: Key; items: string[] }[] = THEMES;
 
-export function interestEmoji(key: string): string {
-  return EMOJI.get(key) ?? "✨";
-}
+export { InterestGlyph } from "./interest-bubbles";
 
 // Sixty-odd interests in six themes, one theme at a time so the picker stays short: the themes in a row (each with how many
 // of its interests are picked), the chosen theme's interests under it, and a search over all of them, whose matches show
@@ -493,9 +493,7 @@ export function InterestsEditor({ value, onChange, lifted = false, onLift }: { v
                 return (
                   <li key={key} className="border-t border-foreground/[0.07] first:border-t-0">
                     <LiftRow on={on} disabled={!on && full} onClick={() => toggle(key)}>
-                      <span aria-hidden className="w-6 shrink-0 text-center text-[18px] leading-none">
-                        {interestEmoji(key)}
-                      </span>
+                      <InterestGlyph id={key} size={26} />
                       <span className="block min-w-0 flex-1 truncate text-[15px] font-medium">{interestLabel(t, key)}</span>
                     </LiftRow>
                   </li>
@@ -545,18 +543,8 @@ export function InterestsEditor({ value, onChange, lifted = false, onLift }: { v
       </Folding>
       <AutoHeight>
         {shown.length === 0 ? null : (
-          <div ref={block} key={showing} className="flex flex-wrap gap-2 pt-1 pb-1">
-            {shown.map((key) => {
-              const on = value.includes(key);
-              return (
-                <Chip key={key} selected={on} disabled={!on && full} onClick={() => toggle(key)} className="ps-3 pe-3.5">
-                  <span aria-hidden className="text-[15px] leading-none">
-                    {interestEmoji(key)}
-                  </span>
-                  {interestLabel(t, key)}
-                </Chip>
-              );
-            })}
+          <div ref={block} key={showing} className="pt-1 pb-1">
+            <InterestBubbles items={shown} picked={value} full={full} label={(k) => interestLabel(t, k)} onToggle={toggle} />
           </div>
         )}
       </AutoHeight>

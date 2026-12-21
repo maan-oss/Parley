@@ -15,7 +15,7 @@ import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
 import { ActionMenu, Avatar, Button, EASE, Empty, IconButton, PageTitle, Segmented, Sheet, SheetActions, spring, useIsSplit, useNow, useReduceMotion, Skeleton } from "./ui";
 import { SWAP_FADE_MS, swapIn, swapShift } from "./sliding-pill";
 import { PaneRest } from "./pane-rest";
-import { Chip, ChipRow, INTEREST_GROUPS, INTEREST_ORDER, SideScroll, interestEmoji, interestLabel, joinNames } from "./meet-editors";
+import { Chip, ChipRow, INTEREST_GROUPS, INTEREST_ORDER, SideScroll, InterestGlyph, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
 import { FamilyOff, firstName as firstNameOf, useSupervision } from "./family-parts";
@@ -833,9 +833,7 @@ function InterestRows({ label, picked, onPick, t }: { label: string; picked: Int
         <div key={group.label} className="flex w-max gap-2">
           {group.items.map((k) => (
             <Chip key={k} selected={picked === k} onClick={() => onPick(k as Interest)} className="ps-3">
-              <span aria-hidden className="text-[15px] leading-none">
-                {interestEmoji(k)}
-              </span>
+              <InterestGlyph id={k} size={20} />
               {interestLabel(t, k)}
             </Chip>
           ))}

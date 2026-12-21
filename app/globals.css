@@ -6235,3 +6235,30 @@ html[data-message-style="plain"] [data-bubble-face]:not([data-mine]) {
   backdrop-filter: none !important;
   padding-inline: 2px !important;
 }
+
+/* The iridescent sweep (components/parley/iris.tsx): a soft band of lilac, sky, peach and mint, skewed, that blurs what it
+   passes over. Its colours drift along it as it goes, so the light seems to ripple rather than slide. */
+.iris-sweep {
+  background: linear-gradient(100deg, transparent 0%, oklch(0.86 0.09 300 / 0.75) 22%, oklch(0.88 0.08 235 / 0.85) 40%, oklch(0.9 0.08 60 / 0.8) 58%, oklch(0.9 0.08 160 / 0.7) 76%, transparent 100%);
+  background-size: 220% 100%;
+  animation: iris-drift 1.05s linear both;
+  filter: blur(10px) saturate(1.2);
+  mix-blend-mode: soft-light;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transform-origin: center;
+  rotate: -12deg;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 40%, transparent 72%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 40%, transparent 72%);
+}
+.dark .iris-sweep {
+  mix-blend-mode: screen;
+}
+@keyframes iris-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}

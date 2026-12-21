@@ -106,8 +106,17 @@ async function choose(page, loc, attrName) {
 
 // The interests show one theme at a time; a search shows its matches from every theme together.
 async function pickInterest(page, name) {
+  // The theme's interests show as bubbles; one picked swells into its colour and the rest make room.
+  const bubbles = page.locator("[data-interest-bubbles]");
+  await bubbles.first().waitFor({ timeout: T });
+  const first = bubbles.first().locator("[data-interest]").first();
+  await first.click();
+  await page.waitForTimeout(700);
+  await shot(page, `0-interests-${name}.png`);
+  await first.click();
+  await page.waitForTimeout(300);
   await typeText(page.getByPlaceholder("Search interests"), name);
-  await choose(page, page.getByRole("button", { name, exact: true }), "aria-pressed");
+  await choose(page, page.locator(`[data-interest] >> text="${name}"`).locator(".."), "aria-pressed");
 }
 
 // A language leaves the quick picks for the Languages card once it's picked, so the card's "Remove" button is what

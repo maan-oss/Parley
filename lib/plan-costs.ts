@@ -38,18 +38,33 @@ export function splitCosts(people: { who: string; answer: PlanAnswer }[]): Split
   const total = [...paid.values()].reduce((n, c) => n + c, 0);
   const balance = new Map<string, number>();
   if (total === 0) return { total: 0, heads: 0, each: 0, balance, transfers: [] };
+  // A cost split with chosen people (PlanCost.with) is shared by them and whoever paid it, one head each; the rest go in
+  // one pot shared by everyone going.
+  const share = new Map<string, number>();
+  const shareOut = (amount: number, sharing: { who: string; heads: number }[]) => {
+    const heads = sharing.reduce((n, s) => n + s.heads, 0);
+    if (!heads || !amount) return;
+    // Largest remainder: floors first, then the cents left over to the biggest fractions (ties by who, the same everywhere).
+    const exact = sharing.map((s) => ({ who: s.who, exact: (amount * s.heads) / heads }));
+    let left = amount - exact.reduce((n, e) => n + Math.floor(e.exact), 0);
+    const extra = new Set<string>();
+    for (const e of [...exact].sort((a, b) => b.exact - Math.floor(b.exact) - (a.exact - Math.floor(a.exact)) || (a.who < b.who ? -1 : 1))) {
+      if (left <= 0) break;
+      extra.add(e.who);
+      left--;
+    }
+    for (const e of exact) share.set(e.who, (share.get(e.who) ?? 0) + Math.floor(e.exact) + (extra.has(e.who) ? 1 : 0));
+  };
+  let pot = 0;
+  for (const p of people)
+    for (const c of p.answer.paid ?? []) {
+      if (c.with?.length) shareOut(c.cents, [p.who, ...c.with.filter((w) => w !== p.who)].map((who) => ({ who, heads: 1 })));
+      else pot += c.cents;
+    }
   const going = people.filter((p) => p.answer.choice === "yes");
   const sharing = going.length ? going.map((p) => ({ who: p.who, heads: headsOf(p.answer) })) : [...paid.keys()].map((who) => ({ who, heads: 1 }));
   const heads = sharing.reduce((n, s) => n + s.heads, 0);
-  // Largest remainder: floors first, then the cents left over to the biggest fractions (ties by who, the same everywhere).
-  const exact = sharing.map((s) => ({ who: s.who, exact: (total * s.heads) / heads }));
-  const share = new Map(exact.map((e) => [e.who, Math.floor(e.exact)]));
-  let left = total - [...share.values()].reduce((n, c) => n + c, 0);
-  for (const e of [...exact].sort((a, b) => b.exact - Math.floor(b.exact) - (a.exact - Math.floor(a.exact)) || (a.who < b.who ? -1 : 1))) {
-    if (left <= 0) break;
-    share.set(e.who, (share.get(e.who) ?? 0) + 1);
-    left--;
-  }
+  shareOut(pot, sharing);
   const add = (who: string, n: number) => balance.set(who, (balance.get(who) ?? 0) + n);
   for (const [who, n] of paid) add(who, n);
   for (const [who, n] of share) add(who, -n);
@@ -70,7 +85,7 @@ export function splitCosts(people: { who: string; answer: PlanAnswer }[]): Split
     if (owing[i].n === 0) i++;
     if (owed[j].n === 0) j++;
   }
-  return { total, heads, each: Math.floor(total / heads), balance, transfers };
+  return { total, heads, each: heads ? Math.floor(pot / heads) : 0, balance, transfers };
 }
 
 // How someone is paid back, read from what they wrote: a link to open (PayPal.me and the like, with the amount added where the

@@ -44,6 +44,20 @@ B.on("pageerror", (e) => errors.push(`B: ${e.message}`));
 const G = await (await browser.newContext(phone)).newPage();
 G.on("pageerror", (e) => errors.push(`G: ${e.message}`));
 
+// Adds an expense on the plan's own keypad (components/parley/plan-expense.tsx): the amount pressed key by key, what it was
+// typed, then Save, the sheet going down once it says Saved.
+async function addExpense(page, what, amount) {
+  await page.locator("[data-plan-add-cost]").click();
+  const sheet = page.locator("[data-add-expense]");
+  await sheet.waitFor({ timeout: 15000 });
+  for (const k of amount) await sheet.locator(`[data-key="${k}"]`).click();
+  await sheet.locator("[data-expense-what]").fill(what);
+  await page.waitForTimeout(400);
+  await shot(page, `2b-expense-${what}.png`);
+  await sheet.locator("[data-expense-save]").click();
+  await sheet.waitFor({ state: "detached", timeout: 15000 });
+}
+
 async function signUp(p, who) {
   await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
@@ -245,6 +259,38 @@ try {
   await G.locator("[data-plan-photos]").scrollIntoViewIfNeeded();
   await G.waitForTimeout(500);
   await shot(G, "2i-album.png");
+  // The album over the whole screen: held, the photos gather into one; then by person, and one person's one at a time.
+  await G.locator("[data-plan-album-open]").click();
+  await check("the album opens over the page", G.locator("[data-plan-album] [data-album-stage]").waitFor({ timeout: 5000 }));
+  await G.waitForTimeout(900);
+  await shot(G, "2k-album-scatter.png");
+  const gather = G.locator("[data-album-gather]");
+  const gb = await gather.boundingBox();
+  await G.mouse.move(gb.x + gb.width / 2, gb.y + gb.height / 2);
+  await G.mouse.down();
+  await G.waitForTimeout(1500);
+  await G.mouse.up();
+  await G.waitForTimeout(700);
+  await shot(G, "2l-album-gathered.png");
+  await check("held, every photo is gathered and the album offers them all", gather.filter({ hasText: "See all 2 photos" }).waitFor({ timeout: 4000 }));
+  await gather.click();
+  await check("by person", G.locator("[data-album-person]").first().waitFor({ timeout: 4000 }));
+  await G.waitForTimeout(700);
+  await shot(G, "2m-album-people.png");
+  await G.locator("[data-album-person]").first().click();
+  await check("one person's photos, one at a time, with their times to scrub", G.locator("[data-album-ruler]").waitFor({ timeout: 4000 }));
+  await G.waitForTimeout(800);
+  await shot(G, "2n-album-person.png");
+  await G.locator("[data-album-photo]").first().click();
+  await check("a photo tapped fills the screen", G.locator("[data-album-big]").waitFor({ timeout: 4000 }));
+  await G.waitForTimeout(600);
+  await shot(G, "2o-album-big.png");
+  await G.locator("[data-album-big]").click();
+  await G.locator("[data-album-big]").waitFor({ state: "detached", timeout: 4000 });
+  await G.keyboard.press("Escape");
+  await G.waitForTimeout(400);
+  await G.keyboard.press("Escape");
+  await check("and the album closes", G.locator("[data-plan-album]").waitFor({ state: "detached", timeout: 5000 }));
   // Get updates: one tile, the whole of it the row (where this browser can be told of changes at all).
   if ((await G.locator("[data-plan-watch]").count()) === 1) {
     log(await G.locator("[data-plan-watch]").evaluate((el) => el.className.includes("glass") && !el.querySelector(".rounded-2xl, .glass")), "Get updates is one tile, with no second ground inside it");
@@ -347,15 +393,29 @@ try {
   await A.locator("[data-plan-news-post]").click();
   await G.goto(link);
   await check("Gus sees Ann's update", G.locator("[data-plan-news]", { hasText: "Bring a jacket" }).waitFor({ timeout: T }));
-  await G.locator("[data-plan-add-cost]").click();
-  await G.locator("[data-plan-cost-what]").fill("Snacks");
-  await G.locator("[data-plan-cost-amount]").fill("30");
-  await G.locator("[data-plan-cost-add]").click();
+  await addExpense(G, "Snacks", "30");
   await A.reload();
-  await A.locator("[data-plan-add-cost]").click();
-  await A.locator("[data-plan-cost-what]").fill("Pizza");
-  await A.locator("[data-plan-cost-amount]").fill("90");
-  await A.locator("[data-plan-cost-add]").click();
+  await addExpense(A, "Pizza", "90");
+  // Ann splits the pizza with Gus alone: dragged onto it, the cost divides into a bubble each.
+  await A.locator("[data-plan-cost=mine] [data-plan-cost-split]").first().click();
+  const splitSheet = A.locator("[data-split-sheet]");
+  await splitSheet.waitFor({ timeout: 5000 });
+  await A.waitForTimeout(700);
+  await shot(A, "2b-split-empty.png");
+  const gus = splitSheet.locator("[data-split-person]", { hasText: "Gus" });
+  const from = await gus.boundingBox();
+  const to = await splitSheet.locator("[data-split-bubble=me]").boundingBox();
+  await A.mouse.move(from.x + from.width / 2, from.y + 20);
+  await A.mouse.down();
+  for (let i = 1; i <= 12; i++) await A.mouse.move(from.x + from.width / 2 + ((to.x + to.width / 2 - from.x - from.width / 2) * i) / 12, from.y + 20 + ((to.y + to.height / 2 - from.y - 20) * i) / 12);
+  await A.waitForTimeout(150);
+  await shot(A, "2b-split-drag.png");
+  await A.mouse.up();
+  await check("dropped on it, the cost splits in two", splitSheet.locator("[data-split-bubble]").nth(1).waitFor({ timeout: 4000 }));
+  await A.waitForTimeout(900);
+  await shot(A, "2b-split.png");
+  await splitSheet.locator("[data-split-save]").click();
+  await check("the pizza now says it is split two ways", A.locator("[data-plan-cost-with]").first().waitFor({ timeout: 8000 }));
   await check("Ann sees Gus owes her", A.locator("[data-plan-transfer=owed]", { hasText: "Gus" }).waitFor({ timeout: T }));
   await G.reload();
   await check("Gus sees what he owes Ann", G.locator("[data-plan-transfer=mine]", { hasText: "Ann" }).waitFor({ timeout: T }));
