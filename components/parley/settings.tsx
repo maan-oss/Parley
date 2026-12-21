@@ -1,6 +1,8 @@
 "use client";
 
-import { AccentRow, CornerGlyph, StopSlider, ThemeCards, type ThemePick } from "./appearance";
+import { AccentRow, CLASSIC_WALLPAPER, CornerGlyph, NightKey, StopSlider, ThemeCards, useIsDark, type ThemePick } from "./appearance";
+import { TEXT_STEPS } from "@/lib/text-scale";
+import { revealInwardNext } from "@/lib/theme";
 import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
@@ -437,7 +439,7 @@ function SettingsSection({ section }: { section: string }) {
     <>
       <SubHeader
         title={t(title ?? "settings.section.notFound")}
-        trailing={seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
+        trailing={section === "appearance" ? <AppearanceNightKey /> : seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
       />
       <ScrollPage>
         <div ref={found}>{title ? <SectionBody section={section} /> : <BackToSettings />}</div>
@@ -2244,44 +2246,68 @@ function TimeRow({ label, minutes, onChange }: { label: string; minutes: number;
 // Everything about how the app looks and reads, in one place: light or dark, the chat theme (its background and its bubble
 // style), the text size, motion and contrast, and the language. Settings → Accessibility is this same page, for links that
 // still name it.
+// Appearance's key in its header (Telegram's sun and moon): night or day now, whatever Automatic would say. Night floods out of
+// the key; day closes the night back into it.
+function AppearanceNightKey() {
+  const { set } = useSettings();
+  const t = useT();
+  const dark = useIsDark();
+  return (
+    <NightKey
+      dark={dark}
+      label={dark ? t("settings.appearance.toDay") : t("settings.appearance.toNight")}
+      onToggle={() => {
+        if (dark) revealInwardNext();
+        set({ theme: dark ? "light" : "dark" });
+      }}
+    />
+  );
+}
+
 function AppearanceSection() {
   const { s, set } = useSettings();
   const t = useT();
   const { format } = useI18n();
   const [wall, setWall] = useState(false);
+  const [nightSheet, setNightSheet] = useState(false);
   const hours = s.darkHours ?? DEFAULT_DARK_HOURS;
   // A time of day as this device writes it (9:00 pm, 21:00).
   const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
   const [chatColour, setChatColour] = useState(false);
   const plus = usePlusPlace();
   const bubbleNow = s.bubbleDefault || DEFAULT_BUBBLE;
+  const dark = useIsDark();
+  // The theme in use now: by night the dark or the black, by day the plain or Classic (its doodles).
+  const themePick: ThemePick = dark ? (s.darkBlack ? "black" : "night") : s.wallpaperDefault === CLASSIC_WALLPAPER ? "classic" : "day";
   const auto = s.theme === "auto" || s.theme === "schedule";
-  const themePick: ThemePick = s.theme === "light" ? "light" : s.theme === "dark" ? (s.darkBlack ? "black" : "dark") : "auto";
   const pickTheme = (pick: ThemePick) => {
     if (pick === themePick) return;
-    // Each opens out in a circle from the card (lib/theme.ts reads where the tap was).
-    if (pick === "auto") set({ theme: s.theme === "schedule" ? "schedule" : "auto" });
-    else if (pick === "light") set({ theme: "light" });
-    else set({ theme: "dark", darkBlack: pick === "black" });
+    const night = pick === "night" || pick === "black";
+    // Switching between day and night opens out of the card tapped (lib/theme.ts); within Automatic, a card of the side it
+    // is on now keeps Automatic.
+    const theme = auto && night === dark ? s.theme : night ? "dark" : "light";
+    if (night) set({ theme, darkBlack: pick === "black" });
+    else set({ theme, wallpaperDefault: pick === "classic" ? CLASSIC_WALLPAPER : s.wallpaperDefault === CLASSIC_WALLPAPER ? "default" : s.wallpaperDefault });
   };
-  // Message corners: the preview follows the finger; the setting is saved where it is let go.
+  // Text size and Message corners: the preview follows the finger; the setting is saved where it is let go.
   const corners = s.bubbleCorners ?? BUBBLE_CORNERS_DEFAULT;
   const slideCorners = (v: number) => document.documentElement.style.setProperty("--corners", `${v}px`);
   const cornerStops = Array.from({ length: (BUBBLE_CORNERS_MAX - BUBBLE_CORNERS_MIN) / 2 + 1 }, (_, i) => BUBBLE_CORNERS_MIN + i * 2);
-  const sizes = textSizeOptions(t);
+  const preview = () => document.querySelector<HTMLElement>("[data-appearance-preview]");
+  const percent = (v: number) => `${format.number(Math.round(v * 100))}%`;
+  const nightMode = s.theme === "schedule" ? t("settings.appearance.nightScheduled") : s.theme === "auto" ? t("settings.appearance.themeAuto") : s.theme === "dark" ? t("settings.appearance.nightOn") : t("settings.appearance.nightOff");
   return (
     <Pad>
-      {/* What the choices below look like, as Telegram shows it: messages in and out on the chat theme, in the chat colour,
-          at the text size and with the corners picked, changing as they're picked (and as a slider slides). */}
+      {/* Telegram's order: what it looks like, the colour themes and chat colours, the text size, the message corners, then
+          the wallpaper and night mode. The preview changes with each, live as a slider slides. */}
       <AppearancePreview />
-      {/* Telegram's colour themes: each a small chat in its colours, the one in use ringed. Then the chat colours. */}
       <Group title={t("settings.appearance.colourTheme")} plain>
         <ThemeCards
           value={themePick}
           accent={bubbleNow === "auto" ? null : (bubbleColour(bubbleNow) ?? null)}
           onPick={pickTheme}
           label={t("settings.appearance.colourTheme")}
-          labels={{ auto: t("settings.appearance.themeAuto"), light: t("settings.appearance.themeLight"), dark: t("settings.appearance.themeDark"), black: t("settings.appearance.black") }}
+          labels={{ day: t("settings.appearance.themeDay"), classic: t("settings.appearance.themeClassic"), night: t("settings.appearance.themeNight"), black: t("settings.appearance.black") }}
         />
         <div className="mt-4">
           <AccentRow
@@ -2292,42 +2318,18 @@ function AppearanceSection() {
           />
         </div>
       </Group>
-      {/* One card, always there: the chat theme, then (for Automatic) pure black at night and the schedule, which glide in and
-          out at its foot. */}
-      <Group>
-        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
-        {auto && (
-          <Row
-            icon={MoonStar}
-            title={t("settings.appearance.blackAtNight")}
-            chevron={false}
-            trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.blackAtNight")} />}
-          />
-        )}
-        {auto && (
-          <Row
-            icon={Clock3}
-            title={t("settings.appearance.schedule")}
-            subtitle={s.theme === "schedule" ? t("settings.appearance.scheduleSub", { from: clockOf(hours.from), to: clockOf(hours.to) }) : t("settings.appearance.scheduleOff")}
-            chevron={false}
-            trailing={<Switch checked={s.theme === "schedule"} onChange={(v) => set(v ? { theme: "schedule", darkHours: hours } : { theme: "auto" })} label={t("settings.appearance.schedule")} />}
-          />
-        )}
-        {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
-        {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
-        {/* Parley Plus's looks, app colours, bubbles and chat header live on its own page. */}
-        {plus.shown && <Row icon={Gem} title={t("settings.section.plus")} subtitle={plus.has ? t("settings.plus.rowActive") : undefined} href="/settings/plus" />}
-      </Group>
-      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
-      <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} startTab="chat" />
       <Group title={t("settings.a11y.textSize")}>
         <div className="px-4 py-1.5">
           <StopSlider
             label={t("settings.a11y.textSize")}
-            values={sizes.map((o) => Number(o.value))}
+            values={[...TEXT_STEPS]}
             value={s.textScale}
-            valueText={(v) => sizes.find((o) => Number(o.value) === v)?.label ?? ""}
-            onChange={(v) => set({ textScale: v as Settings["textScale"] })}
+            valueText={percent}
+            onSlide={(v) => preview()?.style.setProperty("--pv-scale", String(v))}
+            onChange={(v) => {
+              set({ textScale: v });
+              preview()?.style.removeProperty("--pv-scale");
+            }}
             start={<span className="text-[13px] font-semibold">A</span>}
             end={<span className="text-[21px] font-semibold">A</span>}
           />
@@ -2348,6 +2350,42 @@ function AppearanceSection() {
           />
         </div>
       </Group>
+      <Group>
+        <Row icon={Wallpaper} title={t("settings.appearance.wallpaper")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
+        <Row icon={MoonStar} title={t("settings.appearance.nightMode")} subtitle={nightMode} onClick={() => setNightSheet(true)} />
+        {/* Parley Plus's looks, app colours, bubbles and chat header live on its own page. */}
+        {plus.shown && <Row icon={Gem} title={t("settings.section.plus")} subtitle={plus.has ? t("settings.plus.rowActive") : undefined} href="/settings/plus" />}
+      </Group>
+      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
+      <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} startTab="chat" />
+      {/* Night mode: off, on, with the phone, or on a schedule of its own, with pure black for any of the night. */}
+      <Sheet open={nightSheet} onClose={() => setNightSheet(false)} title={t("settings.appearance.nightMode")}>
+        <div className="flex flex-col gap-4 pb-2">
+          <div className="overflow-hidden rounded-[20px] bg-foreground/[0.04]">
+            <Choices
+              label={t("settings.appearance.nightMode")}
+              value={s.theme}
+              onChange={(v) => set(v === "schedule" ? { theme: "schedule", darkHours: hours } : { theme: v })}
+              options={[
+                { value: "light", label: t("settings.appearance.nightOff") },
+                { value: "dark", label: t("settings.appearance.nightOn") },
+                { value: "auto", label: t("settings.appearance.themeAuto"), sub: t("settings.appearance.themeNote") },
+                { value: "schedule", label: t("settings.appearance.nightScheduled"), sub: t("settings.appearance.scheduleSub", { from: clockOf(hours.from), to: clockOf(hours.to) }) },
+              ]}
+            />
+          </div>
+          <div className="overflow-hidden rounded-[20px] bg-foreground/[0.04]">
+            {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
+            {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
+            <Row
+              icon={MoonStar}
+              title={t("settings.appearance.blackAtNight")}
+              chevron={false}
+              trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.blackAtNight")} />}
+            />
+          </div>
+        </div>
+      </Sheet>
       <Group title={t("settings.a11y.motion")}>
         <Row icon={Zap} title={t("settings.a11y.reduceMotion")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
         <Row
@@ -2404,7 +2442,8 @@ function AppearancePreview() {
   const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
   const [now] = useState(() => Date.now());
   // The bubble's own corners (Message corners sets them, live as its slider slides: app/globals.css, --corners).
-  const bubble = "max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1 text-[0.9375rem] leading-snug";
+  // Its words follow the text size slider while it slides (--pv-scale), before the page itself takes the size.
+  const bubble = "max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1 text-[calc(0.9375rem*var(--pv-scale,1)/var(--text-scale,1))] leading-snug transition-[font-size] duration-150";
   return (
     <div aria-hidden data-appearance-preview className="relative mb-6 overflow-hidden rounded-[22px] bg-background ring-1 ring-foreground/[0.08]">
       {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}

@@ -227,9 +227,10 @@ try {
   })());
   await shot(A, "5-black.png");
   await check("Automatic can follow a schedule of your own, with its hours", (async () => {
-    await A.getByRole("radiogroup", { name: "Colour theme", exact: true }).getByRole("radio", { name: "Automatic", exact: true }).click();
-    await A.getByRole("switch", { name: "On a schedule", exact: true }).click();
-    // The schedule's row names its hours ("Dark from 10:00 pm to 7:00 am"), and its From and To rows join the card.
+    // Night mode, a row that opens its choices (Telegram's): Scheduled names its hours ("Dark from 10:00 pm to 7:00 am"), and
+    // its From and To rows come in under the choices.
+    await A.getByRole("button", { name: /^Night mode/ }).first().click();
+    await A.getByRole("dialog", { name: "Night mode" }).getByRole("radio", { name: /^Scheduled/ }).click();
     await A.getByText(/^Dark from /).first().waitFor({ timeout: T });
     // The page takes the new theme inside a view transition (lib/theme.ts setPageTheme), a frame or so after the row shows.
     let cookie;
@@ -239,6 +240,7 @@ try {
     }
     if (cookie !== "schedule") throw new Error(`the theme cookie is ${cookie}`);
     await A.reload();
+    await A.getByRole("button", { name: /^Night mode/ }).first().click();
     await A.getByText(/^Dark from /).first().waitFor({ timeout: T });
   })());
 

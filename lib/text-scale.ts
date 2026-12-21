@@ -1,0 +1,8 @@
+// The text sizes Appearance's slider stops at (Telegram's is a slider of fine steps, not four buttons). 1 is the app's own
+// size; the setup's Look step offers four of these. The page sets --text-scale to one (lib/theme.ts), and the server reads the
+// saved one for the first paint (lib/server/language.ts).
+export const TEXT_STEPS: readonly number[] = [0.85, 0.9, 0.95, 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4];
+
+export function isTextScale(v: unknown): v is number {
+  return typeof v === "number" && TEXT_STEPS.includes(v);
+}

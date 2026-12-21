@@ -458,6 +458,18 @@ html[data-theme-switch] *::after {
 /* Message bubbles, flat like TikTok's direct messages: a white card received, a bright sent colour, big round corners. The colours and the
    shape are variables, so a bubble style (lib/bubbles.ts) sets them on a chat's stage (data-chat-bubble) and messages.tsx
    reads them. This is Classic, the default. */
+/* The doodle wallpapers' wash (lib/look.ts, DOODLE_WALLPAPERS): light and soft by day, deep at night. */
+:root {
+  --doodle-l: 0.9;
+  --doodle-c: 0.07;
+}
+.dark {
+  --doodle-l: 0.34;
+  --doodle-c: 0.06;
+}
+.dark.black {
+  --doodle-l: 0.24;
+}
 :root {
   --bubble-in: #ffffff;
   --bubble-out: #5bd2ec;
@@ -5546,6 +5558,13 @@ html[data-look-reveal]::view-transition-new(root) {
   /* Held at a dot where it opens until the circle's own animation starts (lib/theme-reveal.ts), so no frame ever shows the
      whole new look at once and then the circle starting over it: that was a flash at the start of each change. */
   clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
+}
+/* Inward (Appearance's day key): the old colours sit on top and close back into the key, the new ones already under them. */
+html[data-look-reveal="in"]::view-transition-old(root) {
+  z-index: 2;
+}
+html[data-look-reveal="in"]::view-transition-new(root) {
+  clip-path: none;
 }
 /* Nothing on the page moves on its own while the new colours open out: a segmented control's thumb, say, would otherwise be
    drawn in the new colours at once, outside the circle. */

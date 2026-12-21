@@ -1,5 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { isEffect } from "../effects";
+import { isTextScale } from "../text-scale";
 import { reservedName } from "../reserved-names";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
@@ -1366,6 +1367,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
   if (patch.bubbleDefault !== undefined && !isBubbleChoice(patch.bubbleDefault)) return "settings.unavailable";
   if (patch.bubbleCorners !== undefined && !bubbleCornersOk(patch.bubbleCorners)) return "settings.unavailable";
+  if (patch.textScale !== undefined && !isTextScale(patch.textScale)) return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
   if (patch.wallpaperPhotos !== undefined && (!Array.isArray(patch.wallpaperPhotos) || patch.wallpaperPhotos.length > 500 || !patch.wallpaperPhotos.every((id) => isPhotoWallpaper(id)))) {
     return "settings.unavailable";

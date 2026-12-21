@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { isTextScale } from "../text-scale";
 import { cookies } from "next/headers";
 import { one } from "./pg";
 import { cookieSecure, currentUserId } from "./accounts";
@@ -20,7 +21,7 @@ export async function accountLanguage(userId: string): Promise<Lang> {
 }
 
 // The text sizes Settings → Appearance offers (Settings["textScale"]).
-const TEXT_SCALES: readonly number[] = [0.9, 1, 1.12, 1.25];
+
 
 // The language, theme and text size this request is drawn in: the signed-in account's settings, else the choices this browser made
 // before (the cookies: the language picked on the welcome screen, the theme the app last drew in), else English and light.
@@ -34,7 +35,7 @@ const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; text
   if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme, textScale: 1, userId, plus: NO_PLUS };
   const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
   const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown; plusLook?: unknown; plusTheme?: unknown; appIcon?: unknown } | null }).settings : undefined;
-  const textScale = TEXT_SCALES.includes(settings?.textScale as number) ? (settings?.textScale as number) : 1;
+  const textScale = isTextScale(settings?.textScale) ? (settings?.textScale as number) : 1;
   const plus: RequestPlus = {
     look: isPlusLook(settings?.plusLook) ? settings.plusLook : "",
     theme: isAppTheme(settings?.plusTheme) && !isCustomAppTheme(settings?.plusTheme) ? settings.plusTheme : DEFAULT_APP_THEME,

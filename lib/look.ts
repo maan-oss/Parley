@@ -402,8 +402,32 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "night-harbour", label: "Night harbour", css: artwork("night-harbour"), accent: tint(80) },
   { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
 ];
+// ----- Doodle wallpapers -----
+// Telegram's best-loved backgrounds: a pattern of small line drawings over a soft three-colour wash. Each set's tile is a
+// file (public/wallpapers/doodles, drawn by scripts/doodle-wallpapers.mjs from lucide's icons), so no pattern weighs on the
+// app's code; the wash is CSS from the theme's doodle tokens (app/globals.css: --doodle-l, --doodle-c), light by day and deep
+// at night, and the warm grey lines sit just off it in both.
+export const DOODLE_SETS = ["travel", "food", "music", "space", "nature", "pets", "love", "games", "sport", "school", "tech", "weather", "party", "sea", "cosy", "city"] as const;
+const DOODLE_HUES: Record<(typeof DOODLE_SETS)[number], [number, number, number]> = {
+  travel: [200, 175, 150], food: [40, 25, 10], music: [285, 260, 230], space: [265, 285, 230], nature: [140, 115, 95], pets: [60, 45, 30],
+  love: [350, 10, 330], games: [230, 200, 290], sport: [25, 45, 60], school: [95, 75, 55], tech: [220, 240, 195], weather: [215, 190, 245],
+  party: [320, 280, 20], sea: [205, 225, 185], cosy: [55, 35, 20], city: [250, 220, 200],
+};
+const wash = ([a, b, c]: [number, number, number]) =>
+  `linear-gradient(160deg, oklch(calc(var(--doodle-l) + 0.035) var(--doodle-c) ${a}), oklch(var(--doodle-l) var(--doodle-c) ${b}) 52%, oklch(calc(var(--doodle-l) - 0.04) var(--doodle-c) ${c}))`;
+export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
+  id: `doodle-${set}`,
+  label: set,
+  css: `url("/wallpapers/doodles/${set}.svg") 0 0 / 384px 384px, ${wash(DOODLE_HUES[set])}`,
+  preview: `url("/wallpapers/doodles/${set}-small.svg") 0 0 / 176px 176px, ${wash(DOODLE_HUES[set])}`,
+  accent: tint(DOODLE_HUES[set][1]),
+}));
+
 export const WALLPAPERS: Wallpaper[] = [
-  ...ARTWORK_WALLPAPERS,
+  ...ARTWORK_WALLPAPERS.slice(0, 1),
+  // Doodles first after the plain page, as Telegram lists its patterns first.
+  ...DOODLE_WALLPAPERS,
+  ...ARTWORK_WALLPAPERS.slice(1),
   ...WALLPAPER_COLOR_IDS.map((id) => ({ id, label: id, css: solid(id), accent: tint(COLOUR_HUE[id]) })),
 ];
 

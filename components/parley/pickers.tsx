@@ -9,7 +9,7 @@ import { startTransition, useEffect, useRef, useState, type PointerEvent as Reac
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { ARTWORK_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
+import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
 import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
@@ -46,6 +46,22 @@ export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, 
 // The themes' names. The artwork and the live pictures are offered; doodles and the colours offered before are still named
 // for a chat set to one (lib/look.ts keeps drawing them).
 const WALLPAPER_NAMES: Record<string, Key> = {
+  "doodle-travel": "settings.wallpaper.doodle.travel",
+  "doodle-food": "settings.wallpaper.doodle.food",
+  "doodle-music": "settings.wallpaper.doodle.music",
+  "doodle-space": "settings.wallpaper.doodle.space",
+  "doodle-nature": "settings.wallpaper.doodle.nature",
+  "doodle-pets": "settings.wallpaper.doodle.pets",
+  "doodle-love": "settings.wallpaper.doodle.love",
+  "doodle-games": "settings.wallpaper.doodle.games",
+  "doodle-sport": "settings.wallpaper.doodle.sport",
+  "doodle-school": "settings.wallpaper.doodle.school",
+  "doodle-tech": "settings.wallpaper.doodle.tech",
+  "doodle-weather": "settings.wallpaper.doodle.weather",
+  "doodle-party": "settings.wallpaper.doodle.party",
+  "doodle-sea": "settings.wallpaper.doodle.sea",
+  "doodle-cosy": "settings.wallpaper.doodle.cosy",
+  "doodle-city": "settings.wallpaper.doodle.city",
   "plus-dawn": "settings.plus.wallpaper.dawn",
   "plus-lagoon": "settings.plus.wallpaper.lagoon",
   "plus-ember": "settings.plus.wallpaper.ember",
@@ -1136,7 +1152,12 @@ export function WallpaperSheet({
             )}
           </ThemeTile>
         </motion.div>
-        {ARTWORK_WALLPAPERS.map(wallTile)}
+        {ARTWORK_WALLPAPERS.slice(0, 1).map(wallTile)}
+        {/* Telegram's doodles first, then the pictures. */}
+        <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.doodles")}</p>
+        {DOODLE_WALLPAPERS.map(wallTile)}
+        <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.pictures")}</p>
+        {ARTWORK_WALLPAPERS.slice(1).map(wallTile)}
         {plus.shown && (
           <>
             <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.plus.wallpapersGroup")}</p>

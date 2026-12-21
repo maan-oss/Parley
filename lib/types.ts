@@ -789,7 +789,8 @@ export interface Settings {
   // Someone who has this account's phone number can find it by that number (contacts, search). Off unless turned on: the
   // number is proved at sign-up and otherwise kept hidden (lib/server/phone-proof.ts).
   findByNumber?: boolean;
-  textScale: 0.9 | 1 | 1.12 | 1.25;
+  // One of TEXT_STEPS (lib/text-scale.ts).
+  textScale: number;
   // How round message bubbles are (Appearance, Message corners), in points: BUBBLE_CORNERS_MIN to _MAX. Missing is the
   // bubble's own (22).
   bubbleCorners?: number;

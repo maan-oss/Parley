@@ -3,7 +3,7 @@
 // Appearance's own controls, after Telegram's: the colour themes as small chat pictures side by side, the chat colours as a
 // row of circles, and sliders for the text size and the message corners that move the preview above them as they slide.
 
-import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -13,17 +13,24 @@ import { useI18n } from "./i18n";
 
 // ----- Colour themes -----
 
-export type ThemePick = "auto" | "light" | "dark" | "black";
+// Telegram's colour themes: two for the day (plain, and Classic with its doodles) and two for the night (dark, and black).
+export type ThemePick = "day" | "classic" | "night" | "black";
+// Classic's doodles (lib/look.ts, DOODLE_WALLPAPERS).
+export const CLASSIC_WALLPAPER = "doodle-travel";
 
 const DAY = { bg: "#f4efe5", inn: "#ffffff", out: DEFAULT_BUBBLE_COLOUR, bar: "rgb(31 29 26 / 0.08)" };
 const NIGHT = { bg: "#1d1c1a", inn: "#2e2c29", out: "#ece6da", bar: "rgb(255 255 255 / 0.1)" };
 const BLACK = { bg: "#000000", inn: "#1c1c1e", out: "#ece6da", bar: "rgb(255 255 255 / 0.1)" };
 
 // A theme as a small chat: two messages in, two out, and the message box, in that theme's colours and the picked chat colour.
-function MiniChat({ look, accent }: { look: typeof DAY; accent: string | null }) {
+function MiniChat({ look, accent, doodle = false }: { look: typeof DAY; accent: string | null; doodle?: boolean }) {
   const out = accent ?? look.out;
+  // Classic's card shows its doodles on its own wash, in the day's colours whatever the page is in now.
+  const bg = doodle
+    ? `url("/wallpapers/doodles/travel-small.svg") 0 0 / 96px 96px, linear-gradient(160deg, oklch(0.935 0.07 200), oklch(0.9 0.07 175) 52%, oklch(0.86 0.07 150))`
+    : look.bg;
   return (
-    <span className="absolute inset-0" style={{ background: look.bg }}>
+    <span className="absolute inset-0" style={{ background: bg }}>
       <span className="absolute start-[9%] top-[12%] h-[11%] w-[58%] rounded-full" style={{ background: look.inn, boxShadow: "0 1px 1px rgb(0 0 0 / 0.06)" }} />
       <span className="absolute start-[9%] top-[27%] h-[11%] w-[40%] rounded-full" style={{ background: look.inn, boxShadow: "0 1px 1px rgb(0 0 0 / 0.06)" }} />
       <span className="absolute end-[9%] top-[46%] h-[11%] w-[52%] rounded-full" style={{ background: out }} />
@@ -34,7 +41,7 @@ function MiniChat({ look, accent }: { look: typeof DAY; accent: string | null })
 }
 
 export function ThemeCards({ value, accent, onPick, label, labels }: { value: ThemePick; accent: string | null; onPick: (pick: ThemePick) => void; label: string; labels: Record<ThemePick, string> }) {
-  const picks: ThemePick[] = ["auto", "light", "dark", "black"];
+  const picks: ThemePick[] = ["day", "classic", "night", "black"];
   const onKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const at = picks.indexOf(value);
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -62,17 +69,7 @@ export function ThemeCards({ value, accent, onPick, label, labels }: { value: Th
           >
             <span className="relative block aspect-[4/5] w-full">
               <span className="absolute inset-0 overflow-hidden rounded-[16px] ring-1 ring-foreground/[0.1] transition-transform duration-200 group-active:scale-[0.95]">
-                {pick === "auto" ? (
-                  <>
-                    <MiniChat look={DAY} accent={accent} />
-                    {/* Day on one side, night on the other, split on the slant. */}
-                    <span className="absolute inset-0" style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}>
-                      <MiniChat look={NIGHT} accent={accent} />
-                    </span>
-                  </>
-                ) : (
-                  <MiniChat look={pick === "light" ? DAY : pick === "dark" ? NIGHT : BLACK} accent={accent} />
-                )}
+                <MiniChat look={pick === "night" ? NIGHT : pick === "black" ? BLACK : DAY} accent={accent} doodle={pick === "classic"} />
               </span>
               {on && (
                 <motion.span
@@ -99,6 +96,52 @@ export function ThemeCards({ value, accent, onPick, label, labels }: { value: Th
         );
       })}
     </div>
+  );
+}
+
+// Whether the page is in its night colours now (Automatic and a schedule decide it themselves).
+export function useIsDark(): boolean {
+  const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.classList.contains("dark"));
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setDark(root.classList.contains("dark"));
+    read();
+    const watch = new MutationObserver(read);
+    watch.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => watch.disconnect();
+  }, []);
+  return dark;
+}
+
+// Appearance's key at the top: a sun by night, a moon by day. Night floods out of it; day pulls the night back into it.
+export function NightKey({ dark, onToggle, label }: { dark: boolean; onToggle: (at: { x: number; y: number }) => void; label: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={dark}
+      data-night-key
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        onToggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
+      className="glass relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.9]"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden>
+        {/* The moon is the sun's disc with a bite taken out by a second circle sliding over it; the rays draw in for the sun. */}
+        <mask id="night-key-bite">
+          <rect width="24" height="24" fill="#fff" />
+          <motion.circle r="6.5" fill="#000" initial={false} animate={dark ? { cx: 26, cy: -2 } : { cx: 16.5, cy: 7.5 }} transition={{ type: "spring", visualDuration: 0.45, bounce: 0.2 }} />
+        </mask>
+        <motion.circle cx="12" cy="12" fill="currentColor" stroke="none" mask="url(#night-key-bite)" initial={false} animate={{ r: dark ? 4.6 : 7.2 }} transition={{ type: "spring", visualDuration: 0.45, bounce: 0.2 }} />
+        <motion.g initial={false} animate={{ opacity: dark ? 1 : 0, scale: dark ? 1 : 0.5, rotate: dark ? 0 : -45 }} style={{ transformOrigin: "12px 12px" }} transition={{ type: "spring", visualDuration: 0.45, bounce: 0.2 }}>
+          {Array.from({ length: 8 }, (_, i) => {
+            const a = (i / 8) * Math.PI * 2;
+            return <line key={i} x1={12 + Math.cos(a) * 7.6} y1={12 + Math.sin(a) * 7.6} x2={12 + Math.cos(a) * 9.8} y2={12 + Math.sin(a) * 9.8} />;
+          })}
+        </motion.g>
+      </svg>
+    </button>
   );
 }
 
