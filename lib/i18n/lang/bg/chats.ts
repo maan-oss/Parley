@@ -494,4 +494,9 @@ export const bg: Translation<typeof en> = {
   "plan.link": "Връзка",
   "plan.photographic": "Фотографии",
   "plan.duplicate": "Дублиране",
+  "plan.placeSearch": "Търсене на място",
+  "plan.placeUse": "Използване на „{place}“",
+  "plan.placeRemove": "Премахване на мястото",
+  "plan.offBy": "{name} отмени този план.",
+  "plan.offYou": "Отменихте този план.",
 };

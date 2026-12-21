@@ -3,7 +3,10 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { openBytes } from "@/lib/plans";
 import { PLAN_ART, PLAN_COVERS, PLAN_PHOTO_FIRST } from "@/lib/plan-rules";
+import { initials } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { UserRound } from "lucide-react";
+import { Avatar } from "./ui";
 import { CHAT_HUES } from "@/lib/hues";
 import type { PlanBody, PlanTime } from "@/lib/plans";
 import type { Formatters } from "@/lib/i18n/format";
@@ -11,11 +14,10 @@ import type { Formatters } from "@/lib/i18n/format";
 // The pieces a plan shows wherever it is: its cover (the sheet that makes it, its page, its card in a chat), its time in words,
 // and a colour for each person answering. Kept small: a plan's page loads this and little else.
 
-// Eight illustrated covers (scripts/plan-covers.mjs draws them into public/plan-covers): dusk over hills, a lagoon under the
-// moon, dunes at golden hour, pines in mist, a city at night, flowers, confetti and string lights. Each is darker at its foot,
-// where the title sits in white, and a shade is laid over that foot as well so the words read on every one. While a picture
-// loads, the cover shows its own deep colour.
-const COVER_GROUNDS = ["#4a1d4a", "#0b3c46", "#8f3a13", "#1f4a30", "#141b2e", "#5e1a35", "#1d164f", "#2c1a10"];
+// A plan's backgrounds: colours (cover PLAN_ART and on) and photographs (PLAN_PHOTO_FIRST and on). The first eight numbers
+// were drawn scenes, since taken out: a plan (or a board) that still names one wears the photograph or colour nearest it.
+const WAS_DRAWN = [20, 25, 11, 10, 9, 24, 16, 17];
+export const coverShown = (cover: number): number => (cover >= 0 && cover < PLAN_ART ? WAS_DRAWN[cover] : cover >= PLAN_ART && cover < PLAN_COVERS ? cover : PLAN_ART);
 
 // The colour backgrounds, after the pictures (cover PLAN_ART and on), each three colours from its head to its foot: the first
 // is the one a new plan wears until its maker chooses (rose into violet into indigo, as Apple Invites starts an invitation),
@@ -33,24 +35,24 @@ export const COVER_COLOURS: readonly (readonly [string, string, string])[] = [
 
 // The colour a plan's page takes from each cover, as Apple Invites tints an invitation from its picture: the lower part of
 // the picture averaged, a little richer, and dark enough for white words (the same sum the app does: PlanTint in Plans.kt).
-const COVER_TINTS = ["#801e53", "#13606a", "#804217", "#4e804d", "#242d4d", "#802845", "#1b105a", "#4e2a0e", "#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#80594d", "#4d3420", "#807e77", "#4b6880", "#80533e", "#2b134d", "#533921", "#4d2b13", "#735f49", "#4d3749", "#805a38", "#4d4b12"];
-export const coverTint = (cover: number): string => COVER_TINTS[cover >= 0 && cover < COVER_TINTS.length ? cover : 0];
+const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#80594d", "#4d3420", "#807e77", "#4b6880", "#80533e", "#2b134d", "#533921", "#4d2b13", "#735f49", "#4d3749", "#805a38", "#4d4b12"];
+export const coverTint = (cover: number): string => COVER_TINTS[coverShown(cover) - PLAN_ART];
 // Whether a cover is a picture kept with the site (an illustration or a photograph), not a colour.
-export const coverIsPicture = (cover: number): boolean => (cover >= 0 && cover < PLAN_ART) || (cover >= PLAN_PHOTO_FIRST && cover < PLAN_COVERS);
+export const coverIsPicture = (cover: number): boolean => coverShown(cover) >= PLAN_PHOTO_FIRST;
 // The photographs' own deep colours, shown while each loads (scripts/plan-photos.mjs prints them).
 const PHOTO_GROUNDS: readonly string[] = ["#776158", "#1c1a19", "#625a50", "#515b64", "#6b5045", "#1c1328", "#322519", "#0f0d0e", "#4f473e", "#1a1618", "#5e4c3a", "#3a3420"];
-const coverGround = (i: number): string => (i < PLAN_ART ? COVER_GROUNDS[i] : (PHOTO_GROUNDS[i - PLAN_PHOTO_FIRST] ?? "#2a2a30"));
+const coverGround = (i: number): string => PHOTO_GROUNDS[i - PLAN_PHOTO_FIRST] ?? "#2a2a30";
 
 // `photo`: the address of the plan's own photo, opened in this page (a blob: address), worn in place of the cover's picture.
 export function coverStyle(cover: number, photo?: string | null, small = false): CSSProperties {
-  const colours = photo ? undefined : COVER_COLOURS[cover - PLAN_ART];
+  const i = coverShown(cover);
+  const colours = photo ? undefined : COVER_COLOURS[i - PLAN_ART];
   if (colours) return { backgroundColor: colours[1], backgroundImage: `linear-gradient(180deg, ${colours[0]}, ${colours[1]} 52%, ${colours[2]})` };
-  const i = coverIsPicture(cover) ? cover : 0;
   // A shelf's small tile wears the small copy and no shade (there are no words on it).
-  if (small) return { backgroundColor: coverGround(i), backgroundImage: `url(/plan-covers/${i >= PLAN_PHOTO_FIRST ? "t" : ""}${i}.webp)`, backgroundSize: "cover", backgroundPosition: "center" };
+  if (small) return { backgroundColor: coverGround(i), backgroundImage: `url(/plan-covers/t${i}.webp)`, backgroundSize: "cover", backgroundPosition: "center" };
   return {
     backgroundColor: coverGround(i),
-    backgroundImage: `linear-gradient(180deg, transparent 40%, rgb(0 0 0 / ${photo || i >= PLAN_PHOTO_FIRST ? 0.3 : 0.38}) 100%), url(${photo ?? `/plan-covers/${i}.webp`})`,
+    backgroundImage: `linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.3) 100%), url(${photo ?? `/plan-covers/${i}.webp`})`,
     backgroundSize: "cover",
     backgroundPosition: "center",
   };
@@ -84,9 +86,8 @@ export function CoverSwatch({ cover, on, label, onPick }: { cover: number; on: b
 }
 
 // The backgrounds as they are shelved in Add background: each kind by its name's key, and its covers in order.
-export const COVER_SHELVES: readonly { name: "chats.plan.photographic" | "chats.plan.illustrated" | "chats.plan.colours"; covers: number[] }[] = [
+export const COVER_SHELVES: readonly { name: "chats.plan.photographic" | "chats.plan.colours"; covers: number[] }[] = [
   { name: "chats.plan.photographic", covers: Array.from({ length: PLAN_COVERS - PLAN_PHOTO_FIRST }, (_, i) => PLAN_PHOTO_FIRST + i) },
-  { name: "chats.plan.illustrated", covers: Array.from({ length: PLAN_ART }, (_, i) => i) },
   { name: "chats.plan.colours", covers: [...Array.from({ length: COVER_COLOURS.length - 1 }, (_, i) => PLAN_ART + 1 + i), PLAN_ART] },
 ];
 
@@ -177,7 +178,7 @@ function tintOf(r: number, g: number, b: number): string {
   return `hsl(${Math.round(h)} ${Math.round(sl * 100)}% ${Math.round(l * 100)}%)`;
 }
 
-async function tintFromImage(url: string): Promise<string | null> {
+export async function tintFromImage(url: string): Promise<string | null> {
   try {
     const img = new Image();
     img.src = url;
@@ -206,7 +207,7 @@ async function tintFromImage(url: string): Promise<string | null> {
 
 // A plan's own photo for its background, opened with its key: a blob: address while the page is open (null until then, or
 // when there is none), and the colour the page takes from it. The small copy first, then the photo itself.
-export function usePlanPhoto(planId: string, planKey: string | null | undefined, photoId: string | undefined): { url: string | null; tint: string | null } {
+export function usePlanPhoto(planId: string, planKey: string | null | undefined, photoId: string | undefined, smallOnly = false): { url: string | null; tint: string | null } {
   const [url, setUrl] = useState<string | null>(null);
   const [tint, setTint] = useState<string | null>(null);
   useEffect(() => {
@@ -225,12 +226,12 @@ export function usePlanPhoto(planId: string, planKey: string | null | undefined,
       setUrl(u);
       if (small) void tintFromImage(u).then((c) => !gone && c && setTint(c));
     };
-    void load(true).then(() => load(false)).catch(() => {});
+    void load(true).then(() => (smallOnly ? undefined : load(false))).catch(() => {});
     return () => {
       gone = true;
       for (const u of made) URL.revokeObjectURL(u);
     };
-  }, [planId, planKey, photoId]);
+  }, [planId, planKey, photoId, smallOnly]);
   return { url, tint };
 }
 
@@ -248,3 +249,39 @@ export const PLAN_FONT_CLASS = [
   "font-mono font-semibold tracking-[-0.04em]",
 ] as const;
 export const planFontClass = (font?: number): string => PLAN_FONT_CLASS[font && font > 0 && font < PLAN_FONT_CLASS.length ? font : 0];
+
+// A person's face on a plan: their photo when the plan carries one, their initials on their colour, and for a name with no
+// letters to take, a plain figure rather than an empty circle.
+export function PlanFace({ name, hue, photo, size }: { name: string; hue: number; photo?: string | null; size: number }) {
+  if (photo) {
+    return (
+      <span className="relative block shrink-0 overflow-hidden rounded-full bg-white/10" style={{ width: size, height: size }} data-plan-face="photo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo} alt="" draggable={false} className="size-full object-cover" />
+      </span>
+    );
+  }
+  if (!initials(name).trim()) {
+    return (
+      <span aria-hidden className="grid shrink-0 place-items-center rounded-full bg-white/16 text-white" style={{ width: size, height: size }} data-plan-face="figure">
+        <UserRound size={Math.round(size * 0.56)} strokeWidth={1.8} />
+      </span>
+    );
+  }
+  return <Avatar name={name} hue={hue} size={size} />;
+}
+
+// Where each face sits when several are gathered, as an iPhone gathers a group's faces at the top of its conversation: two
+// on a slant, three in a triangle, four in a square, five in a ring, and from six one in the middle with the rest round it.
+// Each is [x, y, width], in parts of the gathering's own width, from its middle. (Plans.kt faceCluster has the same.)
+export function clusterLayout(n: number): readonly (readonly [number, number, number])[] {
+  const ring = (count: number, radius: number, d: number, from = -90) => Array.from({ length: count }, (_, k) => [radius * Math.cos(((from + (360 / count) * k) * Math.PI) / 180), radius * Math.sin(((from + (360 / count) * k) * Math.PI) / 180), d] as const);
+  if (n <= 1) return [[0, 0, 0.6]];
+  if (n === 2) return [[-0.17, -0.13, 0.5], [0.2, 0.17, 0.42]];
+  if (n === 3) return [[0, -0.2, 0.44], [-0.24, 0.2, 0.4], [0.24, 0.2, 0.4]];
+  if (n === 4) return [[-0.21, -0.21, 0.39], [0.21, -0.21, 0.39], [-0.21, 0.21, 0.39], [0.21, 0.21, 0.39]];
+  if (n === 5) return ring(5, 0.3, 0.33);
+  if (n === 6) return [[0, 0, 0.36], ...ring(5, 0.355, 0.27)];
+  return [[0, 0, 0.34], ...ring(6, 0.355, 0.26)];
+}
+export const CLUSTER_MAX = 7;

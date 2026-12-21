@@ -495,4 +495,9 @@ export const pt: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Fotografias",
   "plan.duplicate": "Duplicar",
+  "plan.placeSearch": "Buscar um lugar",
+  "plan.placeUse": "Usar “{place}”",
+  "plan.placeRemove": "Remover local",
+  "plan.offBy": "{name} cancelou este plano.",
+  "plan.offYou": "Você cancelou este plano.",
 };

@@ -1119,6 +1119,8 @@ impl Engine {
                     "plan": plan,
                     "people": people,
                     "creator": wire.get("creator").cloned().unwrap_or(json!({})),
+                    // Its photos (each {id, who, at}): the album, and the plan's own pictures among them.
+                    "photos": wire.get("photos").cloned().unwrap_or(json!([])),
                     "me": wire.get("me").cloned().unwrap_or(Value::Null),
                     "cancelled": b(&wire, "cancelled"),
                     "version": wire.get("version").cloned().unwrap_or(json!(0)),
@@ -1911,7 +1913,10 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 94] = [
+        const ALLOWED: [&str; 96] = [
+            // A plan's place found by typing (plan-place.tsx), and a link's own card for a plan's links (plan-form.tsx).
+            "findVenue",
+            "linkPreviewFor",
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",
             "bumpKnock",

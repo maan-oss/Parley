@@ -494,4 +494,9 @@ export const uz: Translation<typeof en> = {
   "plan.link": "Havola",
   "plan.photographic": "Fotosuratlar",
   "plan.duplicate": "Nusxalash",
+  "plan.placeSearch": "Joy qidirish",
+  "plan.placeUse": "“{place}”dan foydalanish",
+  "plan.placeRemove": "Joyni olib tashlash",
+  "plan.offBy": "{name} bu rejani bekor qildi.",
+  "plan.offYou": "Siz bu rejani bekor qildingiz.",
 };

@@ -322,7 +322,7 @@ export async function siteCard(tagline: string) {
 // three answers, Going picked.
 export async function planCard(words: { title: string; button: string; line: string; going: string; maybe: string; cantGo: string; count: string }) {
   const hues = [212, 158, 276, 345];
-  // The plan's first cover itself (dusk over hills, scripts/plan-covers.mjs), with the shade the app lays over its foot.
+  // One of the plan backgrounds (the dinner under string lights), with the shade the app lays over its foot.
   const art = `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "assets/og/plan-cover.jpg"))).toString("base64")}`;
   const cover = `linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.38) 100%)`;
   return draw(

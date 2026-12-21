@@ -494,4 +494,9 @@ export const lo: Translation<typeof en> = {
   "plan.link": "ລິ້ງ",
   "plan.photographic": "ຮູບຖ່າຍ",
   "plan.duplicate": "ສຳເນົາ",
+  "plan.placeSearch": "ຊອກຫາສະຖານທີ່",
+  "plan.placeUse": "ໃຊ້ “{place}”",
+  "plan.placeRemove": "ລຶບສະຖານທີ່",
+  "plan.offBy": "{name} ໄດ້ຍົກເລີກແຜນນີ້.",
+  "plan.offYou": "ທ່ານໄດ້ຍົກເລີກແຜນນີ້.",
 };

@@ -494,4 +494,9 @@ export const fi: Translation<typeof en> = {
   "plan.link": "Linkki",
   "plan.photographic": "Valokuvat",
   "plan.duplicate": "Monista",
+  "plan.placeSearch": "Hae paikkaa",
+  "plan.placeUse": "Käytä ”{place}”",
+  "plan.placeRemove": "Poista sijainti",
+  "plan.offBy": "{name} perui tämän suunnitelman.",
+  "plan.offYou": "Peruit tämän suunnitelman.",
 };

@@ -494,4 +494,9 @@ export const mk: Translation<typeof en> = {
   "plan.link": "Врска",
   "plan.photographic": "Фотографии",
   "plan.duplicate": "Дуплирај",
+  "plan.placeSearch": "Пребарај место",
+  "plan.placeUse": "Користи „{place}“",
+  "plan.placeRemove": "Отстрани локација",
+  "plan.offBy": "{name} го откажа овој план.",
+  "plan.offYou": "Го откажавте овој план.",
 };

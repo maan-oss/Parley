@@ -57,6 +57,14 @@ const giphyList = (prefix, total, offset, limit) => {
   };
 };
 
+const VENUES = [
+  { match: ["stadium", "suncorp"], name: "Suncorp Stadium", rest: "40 Castlemaine Street, Milton, Brisbane", category: "leisure", type: "stadium", addresstype: "leisure", lat: "-27.46480", lon: "153.00950" },
+  { match: ["rooftop", "bar", "wharf"], name: "The Rooftop Bar", rest: "Level 4, Wharf Street, Brisbane City", category: "amenity", type: "bar", addresstype: "amenity", lat: "-27.46610", lon: "153.03010" },
+  { match: ["timezone", "arcade"], name: "Timezone Surfers Paradise", rest: "Cavill Avenue, Surfers Paradise, Gold Coast", category: "leisure", type: "amusement_arcade", addresstype: "leisure", lat: "-28.00270", lon: "153.42980" },
+  { match: ["botanic", "garden", "rose"], name: "City Botanic Gardens", rest: "Alice Street, Brisbane City", category: "leisure", type: "park", addresstype: "leisure", lat: "-27.47550", lon: "153.03010" },
+  { match: ["james", "terrace"], name: "14 James Street", rest: "Fortitude Valley, Brisbane", category: "building", type: "house", addresstype: "building", lat: "-27.45820", lon: "153.03920" },
+];
+
 const json = (res, status, body) => {
   res.writeHead(status, { "Content-Type": "application/json" });
   res.end(JSON.stringify(body));
@@ -123,7 +131,9 @@ const server = http.createServer(async (req, res) => {
       display_name: p.display,
       address: p.address,
     }));
-    return json(res, 200, rows);
+    // Venues for a plan's place (lib/server/geo.ts searchVenues), each with OpenStreetMap's own tag for what it is.
+    const venues = VENUES.filter((v) => v.name.toLowerCase().includes(q) || v.match.some((m) => q.includes(m))).map((v) => ({ lat: v.lat, lon: v.lon, name: v.name, display_name: `${v.name}, ${v.rest}`, category: v.category, type: v.type, addresstype: v.addresstype }));
+    return json(res, 200, [...venues, ...rows]);
   }
 
   if (req.method === "GET" && url.pathname === "/reverse") {

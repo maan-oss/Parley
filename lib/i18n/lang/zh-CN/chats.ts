@@ -494,4 +494,9 @@ export const zhCN: Translation<typeof en> = {
   "plan.link": "链接",
   "plan.photographic": "摄影",
   "plan.duplicate": "复制",
+  "plan.placeSearch": "搜索地点",
+  "plan.placeUse": "使用“{place}”",
+  "plan.placeRemove": "移除地点",
+  "plan.offBy": "{name}取消了这个计划。",
+  "plan.offYou": "你取消了这个计划。",
 };

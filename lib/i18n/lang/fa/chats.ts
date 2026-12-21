@@ -494,4 +494,9 @@ export const fa: Translation<typeof en> = {
   "plan.link": "پیوند",
   "plan.photographic": "عکس‌ها",
   "plan.duplicate": "تکثیر",
+  "plan.placeSearch": "جستجوی مکان",
+  "plan.placeUse": "استفاده از «{place}»",
+  "plan.placeRemove": "حذف مکان",
+  "plan.offBy": "{name} این برنامه را لغو کرد.",
+  "plan.offYou": "شما این برنامه را لغو کردید.",
 };

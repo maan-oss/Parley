@@ -494,4 +494,9 @@ export const et: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Fotod",
   "plan.duplicate": "Dubleeri",
+  "plan.placeSearch": "Otsi kohta",
+  "plan.placeUse": "Kasuta „{place}“",
+  "plan.placeRemove": "Eemalda asukoht",
+  "plan.offBy": "{name} tühistas selle plaani.",
+  "plan.offYou": "Sa tühistasid selle plaani.",
 };

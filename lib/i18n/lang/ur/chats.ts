@@ -494,4 +494,9 @@ export const ur: Translation<typeof en> = {
   "plan.link": "لنک",
   "plan.photographic": "تصاویر",
   "plan.duplicate": "نقل بنائیں",
+  "plan.placeSearch": "جگہ تلاش کریں",
+  "plan.placeUse": "“{place}” استعمال کریں",
+  "plan.placeRemove": "مقام ہٹائیں",
+  "plan.offBy": "{name} نے یہ پلان منسوخ کر دیا۔",
+  "plan.offYou": "آپ نے یہ پلان منسوخ کر دیا۔",
 };

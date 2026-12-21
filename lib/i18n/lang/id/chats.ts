@@ -494,4 +494,9 @@ export const id: Translation<typeof en> = {
   "plan.link": "Tautan",
   "plan.photographic": "Fotografi",
   "plan.duplicate": "Duplikat",
+  "plan.placeSearch": "Cari tempat",
+  "plan.placeUse": "Gunakan “{place}”",
+  "plan.placeRemove": "Hapus lokasi",
+  "plan.offBy": "{name} membatalkan rencana ini.",
+  "plan.offYou": "Anda membatalkan rencana ini.",
 };

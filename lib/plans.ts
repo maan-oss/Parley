@@ -63,6 +63,12 @@ export interface PlanBody {
   links?: PlanLink[];
   // A photo of its maker's own as its background, in place of the cover: one of the plan's photos (by id), sealed like them.
   photo?: string;
+  // Where it is, as found in a search: its name, the rest of its address, what kind of place it is, and its position. `place`
+  // still carries the words (for an older app, a calendar, the card in a chat).
+  where?: PlanPlace;
+  // Its maker's own profile photo (small), as one of the plan's photos (by id): people with the link see who is hosting. Only
+  // put there when its maker shows their photo to everyone.
+  hostPhoto?: string;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
@@ -70,6 +76,22 @@ export interface PlanBody {
 export interface PlanLink {
   url: string;
   label?: string;
+  // The page's own card (its title, site and picture), read once by its maker when the link was added. The picture is one of
+  // the plan's photos (by id), sealed like them, so only people with the plan's key see it.
+  preview?: { title?: string; site?: string; photo?: string };
+}
+
+// What kind of place a plan is at, for the small picture beside it (plan-place.tsx): chosen from a search, or "pin" for
+// words its maker simply typed.
+export const PLACE_KINDS = ["pin", "house", "city", "stadium", "drinks", "food", "play", "show", "park", "water", "hotel", "shop", "school", "worship", "plane", "train", "sight", "gym"] as const;
+export type PlaceKind = (typeof PLACE_KINDS)[number];
+export interface PlanPlace {
+  name: string;
+  // The rest of where it is (street, suburb, city), on a line of its own.
+  detail?: string;
+  kind: PlaceKind;
+  lat?: number;
+  lon?: number;
 }
 
 export const PLAN_FONTS = 4;
@@ -124,6 +146,29 @@ const text = (value: unknown, max: number): string | undefined => {
   return out || undefined;
 };
 
+const photoId = (value: unknown): string | undefined => (typeof value === "string" && /^[A-Za-z0-9_-]{16}$/.test(value) ? value : undefined);
+
+function previewFrom(value: unknown): PlanLink["preview"] {
+  if (!value || typeof value !== "object") return undefined;
+  const p = value as Record<string, unknown>;
+  const title = text(p.title, 140)?.replace(/\s+/g, " ");
+  const site = text(p.site, 60)?.replace(/\s+/g, " ");
+  const photo = photoId(p.photo);
+  return title || photo ? { ...(title ? { title } : {}), ...(site ? { site } : {}), ...(photo ? { photo } : {}) } : undefined;
+}
+
+function placeFrom(value: unknown): PlanPlace | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const p = value as Record<string, unknown>;
+  const name = text(p.name, PLACE_MAX)?.replace(/\s+/g, " ");
+  if (!name) return undefined;
+  const detail = text(p.detail, PLACE_MAX)?.replace(/\s+/g, " ");
+  const kind = (PLACE_KINDS as readonly string[]).includes(p.kind as string) ? (p.kind as PlaceKind) : "pin";
+  const lat = typeof p.lat === "number" && Math.abs(p.lat) <= 90 ? p.lat : undefined;
+  const lon = typeof p.lon === "number" && Math.abs(p.lon) <= 180 ? p.lon : undefined;
+  return { name, ...(detail ? { detail } : {}), kind, ...(lat !== undefined && lon !== undefined ? { lat, lon } : {}) };
+}
+
 const indexes = (value: unknown, under: number): number[] =>
   Array.isArray(value) ? [...new Set(value.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < under))].sort((a, b) => a - b) : [];
 
@@ -151,12 +196,14 @@ export function planFrom(value: unknown): PlanBody | null {
   const links = Array.isArray(v.links)
     ? v.links
         .map((l) => (l && typeof l === "object" ? (l as Record<string, unknown>) : {}))
-        .map((l) => ({ url: typeof l.url === "string" ? l.url.trim().slice(0, 600) : "", label: text(l.label, 60)?.replace(/\s+/g, " ") }))
+        .map((l) => ({ url: typeof l.url === "string" ? l.url.trim().slice(0, 600) : "", label: text(l.label, 60)?.replace(/\s+/g, " "), preview: previewFrom(l.preview) }))
         .filter((l) => /^https:\/\/[^\s/$.?#][^\s]*$/i.test(l.url))
-        .map((l) => (l.label ? l : { url: l.url }))
+        .map((l) => ({ url: l.url, ...(l.label ? { label: l.label } : {}), ...(l.preview ? { preview: l.preview } : {}) }))
         .slice(0, PLAN_LINKS_MAX)
     : [];
-  const photo = typeof v.photo === "string" && /^[A-Za-z0-9_-]{16}$/.test(v.photo) ? v.photo : undefined;
+  const photo = photoId(v.photo);
+  const hostPhoto = photoId(v.hostPhoto);
+  const where = placeFrom(v.where);
   const news = Array.isArray(v.news)
     ? v.news
         .map((n) => (n && typeof n === "object" ? (n as Record<string, unknown>) : {}))
@@ -182,7 +229,26 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(font ? { font } : {}),
     ...(links.length ? { links } : {}),
     ...(photo ? { photo } : {}),
+    ...(where ? { where } : {}),
+    ...(hostPhoto ? { hostPhoto } : {}),
   };
+}
+
+// The plan's photos that are part of the plan itself (its background, its host's face, its links' pictures), not the album.
+export function planOwnPhotos(plan: PlanBody): Set<string> {
+  const out = new Set<string>();
+  if (plan.photo) out.add(plan.photo);
+  if (plan.hostPhoto) out.add(plan.hostPhoto);
+  for (const l of plan.links ?? []) if (l.preview?.photo) out.add(l.preview.photo);
+  return out;
+}
+
+// A link to the place in a maps app: its position when it was found in a search, otherwise its words.
+export function placeMapsUrl(plan: Pick<PlanBody, "place" | "where">): string | null {
+  const w = plan.where;
+  if (w && typeof w.lat === "number" && typeof w.lon === "number") return `https://maps.google.com/?q=${encodeURIComponent([w.name, w.detail].filter(Boolean).join(", "))}&ll=${w.lat},${w.lon}`;
+  const words = w ? [w.name, w.detail].filter(Boolean).join(", ") : plan.place;
+  return words ? `https://maps.google.com/?q=${encodeURIComponent(words)}` : null;
 }
 
 const cents = (value: unknown): number | null => (Number.isInteger(value) && (value as number) > 0 && (value as number) <= PLAN_CENTS_MAX ? (value as number) : null);

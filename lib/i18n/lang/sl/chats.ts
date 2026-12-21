@@ -536,4 +536,9 @@ export const sl: Translation<typeof en> = {
   "plan.link": "Povezava",
   "plan.photographic": "Fotografije",
   "plan.duplicate": "Podvoji",
+  "plan.placeSearch": "Poišči kraj",
+  "plan.placeUse": "Uporabi »{place}«",
+  "plan.placeRemove": "Odstrani lokacijo",
+  "plan.offBy": "{name} je odpovedal(a) ta načrt.",
+  "plan.offYou": "Ta načrt ste odpovedali.",
 };

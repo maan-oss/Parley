@@ -504,4 +504,9 @@ export const ca: Translation<typeof en> = {
   "plan.link": "Enllaç",
   "plan.photographic": "Fotografies",
   "plan.duplicate": "Duplica",
+  "plan.placeSearch": "Cerca un lloc",
+  "plan.placeUse": "Utilitza «{place}»",
+  "plan.placeRemove": "Treu la ubicació",
+  "plan.offBy": "{name} ha cancel·lat aquest pla.",
+  "plan.offYou": "Has cancel·lat aquest pla.",
 };

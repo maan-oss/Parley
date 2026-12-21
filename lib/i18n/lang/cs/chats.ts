@@ -527,4 +527,9 @@ export const cs: Translation<typeof en> = {
   "plan.link": "Odkaz",
   "plan.photographic": "Fotografie",
   "plan.duplicate": "Duplikovat",
+  "plan.placeSearch": "Hledat místo",
+  "plan.placeUse": "Použít „{place}“",
+  "plan.placeRemove": "Odebrat místo",
+  "plan.offBy": "{name} tento plán zrušil(a).",
+  "plan.offYou": "Tento plán jste zrušili.",
 };

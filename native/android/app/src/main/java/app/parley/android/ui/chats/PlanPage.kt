@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -244,6 +245,10 @@ internal class PlanActs(
     val sendNote: () -> Unit,
     val invite: () -> Unit,
     val failed: Boolean,
+    /** Its maker starts it again as a new plan (Duplicate). */
+    val again: () -> Unit = {},
+    /** The plan was read again after a photo was added or taken out. */
+    val refresh: () -> Unit = {},
 )
 
 @Composable
@@ -330,6 +335,8 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         }
         Unit
     }
+    val ownPhoto = PlanPhotos.remember(id, key, plan.optString("photo").takeIf { it.isNotEmpty() })
+    val shownPhoto = ownPhoto
     val acts = PlanActs(
         answer = { answer(it) },
         pickTime = { i ->
@@ -360,10 +367,12 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
             }
         },
         failed = failed,
+        again = { PlanSheet.duplicate(plan, shownPhoto) },
+        refresh = { tick++ },
     )
-    val ownPhoto = PlanPhotos.remember(id, key, plan.optString("photo").takeIf { it.isNotEmpty() })
     Box(Modifier.fillMaxSize()) {
-        PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts) {
+        val album = ready.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty()
+        PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
                 Row(Modifier.height(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.28f)), verticalAlignment = Alignment.CenterVertically) {
@@ -385,7 +394,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                     Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("common.more") }.press(scaleTo = 0.92f) {
                             planMenu(plan.optString("title"), null, listOfNotNull(
-                                PlanAct(Lucide.share, t("chats.plan.shareLink")) {
+                                if (off) null else PlanAct(Lucide.share, t("chats.plan.shareLink")) {
                                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_SUBJECT, plan.optString("title")).putExtra(android.content.Intent.EXTRA_TEXT, link)
                                     runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 },
@@ -426,7 +435,10 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
 internal fun PlanContent(
     plan: JSONObject, makerId: String, makerName: String, makerHue: Int, me: String, people: List<Person>, off: Boolean,
     photo: androidx.compose.ui.graphics.ImageBitmap?, scroll: androidx.compose.foundation.ScrollState, top: androidx.compose.ui.unit.Dp,
-    act: PlanActs?, bar: @Composable () -> Unit,
+    act: PlanActs?,
+    // The plan itself (its id and key), for the pictures it carries, and its photos as the server lists them. A preview has neither.
+    ref: Pair<String, String>? = null, album: List<JSONObject> = emptyList(),
+    bar: @Composable () -> Unit,
 ) {
     val c = P.colors
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -460,6 +472,8 @@ internal fun PlanContent(
         return this.graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 12.dp.toPx() }
     }
     val label = P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp)
+    val hostFace = PlanPhotos.rememberSmall(ref?.first.orEmpty(), ref?.second, plan.optString("hostPhoto").takeIf { it.isNotEmpty() })
+    val hostSrc = remember(makerId) { if (makerId.isEmpty()) "" else runCatching { ParleyApp.instance.repo.person(makerId)?.photo }.getOrNull().orEmpty() }
     val reply = { start: String ->
         if (act != null && !off) replySheet(start, plan.optBoolean("party"), headsMax, mine, full && !imGoing, choices) { act.answer(it) }
     }
@@ -482,8 +496,17 @@ internal fun PlanContent(
             }
 
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 40.dp).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (off) Box(Modifier.fillMaxWidth().tile().enter(1).padding(18.dp), contentAlignment = Alignment.Center) {
-                    Txt(t("chats.plan.off"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
+                // Called off: who by, in their words; and for its maker, the way to start it again.
+                if (off) Column(Modifier.fillMaxWidth().tile().enter(1).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Lucide.calendarOff, accent, size = 22.dp, stroke = 1.8f)
+                    Txt(if (isMaker) t("chats.plan.offYou") else t("chats.plan.offBy", "name" to first(makerName)), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+                    if (isMaker && act != null) Row(
+                        Modifier.padding(top = 12.dp).height(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(scaleTo = 0.96f, haptic = true) { act.again() }.padding(horizontal = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Icon(Lucide.copy, Color.White, size = 16.dp, stroke = 2f)
+                        Txt(t("chats.plan.duplicate"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
+                    }
                 }
 
                 // The reply: one capsule of three. Its maker has Send a Note and Invite Guests in its place.
@@ -525,7 +548,7 @@ internal fun PlanContent(
                 }
 
                 // Finding a time: which work for each person, how many can make each, and (for its maker) picking one.
-                if (times.length() > 1) Column(Modifier.fillMaxWidth().tile().enter(2).padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 8.dp)) {
+                if (times.length() > 1 && !off) Column(Modifier.fillMaxWidth().tile().enter(2).padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 8.dp)) {
                     Txt(t("chats.plan.whichTimes"), label, color = accent, weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp))
                     for (i in 0 until times.length()) {
                         val time = times.getJSONObject(i)
@@ -544,7 +567,6 @@ internal fun PlanContent(
                                     Txt(shortDay(time.optLong("start")), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.Medium, maxLines = 1)
                                     Txt(hoursWords(time) + " · " + t("chats.plan.canMake", "count" to can.size), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                                 }
-                                Faces(can.take(3).map { it.name to hueFor(it) })
                             }
                             if (isMaker && !off && !picked && act != null) Box(Modifier.height(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(scaleTo = 0.95f) { act.pickTime(i) }.padding(horizontal = 13.dp), contentAlignment = Alignment.Center) {
                                 Txt(t("chats.plan.pick"), P.type.caption.copy(fontSize = 12.sp), weight = FontWeight.SemiBold)
@@ -556,7 +578,8 @@ internal fun PlanContent(
 
                 // Who's hosting, what it's about, and what the host has told everyone since.
                 Column(Modifier.fillMaxWidth().tile().enter(2).padding(horizontal = 20.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Avatar(makerName, makerHue, "", 38.dp)
+                    // Their own photo when the plan carries it, or when this account sees it already (a contact); else their initials.
+                    PlanFace(makerName, makerHue, hostFace, 44.dp, src = hostSrc)
                     Txt(t("chats.plan.hostedBy", "name" to makerName), P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
                     plan.optString("details").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), align = TextAlign.Center) }
                     val news = plan.optJSONArray("news")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty().takeLast(3).reversed()
@@ -571,27 +594,34 @@ internal fun PlanContent(
                 val answered = groups[0].third + groups[2].third
                 val said = people.filter { it.note.isNotEmpty() && it.choice.isNotEmpty() }.lastOrNull()
                 Column(
-                    Modifier.fillMaxWidth().tile().enter(3).press(enabled = people.any { it.choice.isNotEmpty() }, scaleTo = 0.99f) { guestList(groups, makerId, makerName, makerHue, me) }.padding(horizontal = 20.dp, vertical = 18.dp),
+                    Modifier.fillMaxWidth().tile().enter(3).press(enabled = people.any { it.choice.isNotEmpty() }, scaleTo = 0.99f) { guestList(groups, makerId, makerName, makerHue, me, hostFace, hostSrc) }.padding(horizontal = 20.dp, vertical = 18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     val counts = groups.filter { it.third.isNotEmpty() }.joinToString("  •  ") { (_, words, them) -> Fmt.number(them.sumOf { it.heads }) + " " + words }
                     Txt(counts.ifEmpty { t("chats.plan.nobody") }, label, color = if (counts.isEmpty()) c.mutedForeground else accent, weight = if (counts.isEmpty()) FontWeight.Normal else FontWeight.SemiBold, align = TextAlign.Center)
-                    if (answered.isNotEmpty()) FaceCluster(answered.map { Triple(it.name, hueFor(it), it.plus) })
-                    if (said != null) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Txt(said.note, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), align = TextAlign.Center, maxLines = 3)
+                    // The host first, then everyone else coming, gathered as an iPhone gathers a group's faces.
+                    if (answered.isNotEmpty()) FaceCluster(answered.sortedByDescending { it.who == makerId }.map { Face(it.name, hueFor(it), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else "") }, PlanTint.deep(tint))
+                    if (said != null && !off) Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Txt(said.note, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), align = TextAlign.Center, maxLines = 2)
                         Txt(if (said.who == me) t("common.you") else said.name, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
                     }
                 }
 
-                // Where: its own words, and the way into Maps.
-                plan.optString("place").takeIf { it.isNotBlank() }?.let { place ->
-                    Column(Modifier.fillMaxWidth().tile().enter(4).padding(horizontal = 20.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                // Where: the kind of place it is, its name and the rest of its address, and the way into Maps.
+                if (!off) plan.optString("place").takeIf { it.isNotBlank() }?.let { place ->
+                    val where = plan.optJSONObject("where")
+                    val detail = where?.optString("detail").orEmpty()
+                    Column(Modifier.fillMaxWidth().tile().enter(4).padding(horizontal = 20.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Txt(t("thread.preview.location"), label, color = accent, weight = FontWeight.SemiBold)
-                        Txt(place, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.Medium, align = TextAlign.Center)
+                        Box(Modifier.padding(vertical = 2.dp)) { PlaceGlyph(where?.optString("kind", "pin") ?: "pin", 52.dp) }
+                        Txt(place, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2)
+                        if (detail.isNotBlank()) Txt(detail, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, align = TextAlign.Center, maxLines = 2)
                         Row(
-                            Modifier.height(38.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(enabled = act != null, scaleTo = 0.96f) {
-                                val q = android.net.Uri.encode(place)
-                                val maps = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:0,0?q=$q")).setPackage("com.google.android.apps.maps").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            Modifier.padding(top = 4.dp).height(38.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(enabled = act != null, scaleTo = 0.96f) {
+                                // Its own point when it was found in a search, so Maps opens on the place and not on a guess at its name.
+                                val q = android.net.Uri.encode(listOf(place, detail).filter { it.isNotBlank() }.joinToString(", "))
+                                val at = if (where != null && where.has("lat") && where.has("lon")) "${where.optDouble("lat")},${where.optDouble("lon")}" else "0,0"
+                                val maps = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:$at?q=$q")).setPackage("com.google.android.apps.maps").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                                 try { context.startActivity(maps) } catch (e: Exception) { app.parley.android.ui.thread.openLink(context, "https://maps.google.com/?q=$q") }
                             }.padding(horizontal = 16.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -602,24 +632,36 @@ internal fun PlanContent(
                     }
                 }
 
-                // Its links, each a tile of its own: what it is, and where it goes.
-                val links = plan.optJSONArray("links")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) }.filter { it.optString("url").startsWith("https://") } }.orEmpty()
+                // Its links, each a tile of its own: the page's own card when it has one (picture, title, site), and where it goes.
+                val links = if (off) emptyList() else plan.optJSONArray("links")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) }.filter { it.optString("url").startsWith("https://") } }.orEmpty()
                 links.forEach { l ->
                     val url = l.optString("url")
                     val words = l.optString("label")
-                    Column(
-                        Modifier.fillMaxWidth().tile().enter(4).press(enabled = act != null, scaleTo = 0.98f) { app.parley.android.ui.thread.openLink(context, url) }.padding(horizontal = 20.dp, vertical = 18.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Txt(t("chats.plan.link"), label, color = accent, weight = FontWeight.SemiBold)
-                        Box(Modifier.padding(vertical = 2.dp).size(56.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.94f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, PlanTint.deep(tint), size = 26.dp, stroke = 2f) }
-                        Txt(words.ifBlank { planLinkHost(url) }, P.type.body.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2)
-                        if (words.isNotBlank()) Txt(planLinkHost(url), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                    val card = l.optJSONObject("preview")
+                    val shotId = card?.optString("photo").orEmpty()
+                    val shot = PlanPhotos.rememberSmall(ref?.first.orEmpty(), ref?.second, shotId.takeIf { it.isNotEmpty() })
+                    val title = words.ifBlank { card?.optString("title")?.takeIf { it.isNotBlank() } ?: planLinkHost(url) }
+                    val site = card?.optString("site")?.takeIf { it.isNotBlank() } ?: planLinkHost(url)
+                    Column(Modifier.fillMaxWidth().tile().enter(4).clip(RoundedCornerShape(28.dp)).press(enabled = act != null, scaleTo = 0.98f) { app.parley.android.ui.thread.openLink(context, url) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (shotId.isNotEmpty()) {
+                            // The picture keeps the tile's shape while it is opened with the key, so nothing jumps when it arrives.
+                            Box(Modifier.fillMaxWidth().aspectRatio(1.91f).background(Color.White.copy(alpha = 0.08f))) {
+                                if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                            }
+                        } else {
+                            Txt(t("chats.plan.link"), label, color = accent, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp))
+                            Box(Modifier.padding(top = 10.dp).size(56.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.94f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, PlanTint.deep(tint), size = 26.dp, stroke = 2f) }
+                        }
+                        Txt(title, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = if (shotId.isNotEmpty()) 14.dp else 8.dp))
+                        Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Icon(Lucide.link2, c.mutedForeground, size = 13.dp, stroke = 2f)
+                            Txt(site, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                        }
                     }
                 }
 
                 // Things to bring: who's bringing what.
-                if (bring.isNotEmpty()) Column(Modifier.fillMaxWidth().tile().enter(5).padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 8.dp)) {
+                if (bring.isNotEmpty() && !off) Column(Modifier.fillMaxWidth().tile().enter(5).padding(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 8.dp)) {
                     Txt(t("chats.plan.bringTitle"), label, color = accent, weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp))
                     bring.forEachIndexed { i, thing ->
                         val others = people.filter { it.who != me && i in it.bring }
@@ -635,7 +677,7 @@ internal fun PlanContent(
                 }
 
                 // Its maker's questions: this person's answer to each, and everyone else's under it.
-                if (asks.isNotEmpty()) Column(Modifier.fillMaxWidth().tile().enter(5).padding(horizontal = 20.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (asks.isNotEmpty() && !off) Column(Modifier.fillMaxWidth().tile().enter(5).padding(horizontal = 20.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Txt(t("chats.plan.questions"), label, color = accent, weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                     asks.forEachIndexed { i, q ->
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -652,6 +694,12 @@ internal fun PlanContent(
                         }
                     }
                 }
+
+                // Photos: everyone who has answered can add theirs, whether they're going or not (plan-photos.tsx).
+                val own = remember(plan.toString()) { planOwnPhotos(plan) }
+                val shared = album.filter { it.optString("id") !in own }
+                val canAdd = act != null && !off && me.isNotEmpty() && (isMaker || mine != null)
+                if (ref != null && (shared.isNotEmpty() || canAdd)) PlanAlbum(ref.first, ref.second, shared, me, isMaker, canAdd, accent, Modifier.enter(6)) { act?.refresh?.invoke() }
             }
         }
         // Scrolled, the top darkens under the buttons so they stay clear of what passes beneath.
@@ -710,28 +758,30 @@ private fun replySheet(start: String, party: Boolean, headsMax: Int, mine: Perso
 }
 
 /** Guest List: the host, then everyone by their answer, each with how many they bring and what they said. */
-private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerId: String, makerName: String, makerHue: Int, me: String) {
+private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerId: String, makerName: String, makerHue: Int, me: String, hostFace: androidx.compose.ui.graphics.ImageBitmap? = null, hostSrc: String = "") {
     InviteSheets.show(t("chats.plan.guestList")) { _ ->
         @Composable
-        fun Line(name: String, shown: String, hue: Int, plus: Int, note: String) {
+        fun Line(name: String, shown: String, hue: Int, plus: Int, note: String, host: Boolean) {
             Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).inviteGroup().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Avatar(name, hue, "", 40.dp)
+                PlanFace(name, hue, if (host) hostFace else null, 40.dp, src = if (host) hostSrc else "")
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Txt(shown, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                         if (plus > 0) Box(Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 2.dp)) { Txt("+" + Fmt.number(plus), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold) }
                     }
-                    if (note.isNotEmpty()) Txt(note, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = Color.White.copy(alpha = 0.62f), maxLines = 3)
+                    if (note.isNotEmpty()) Txt(note, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = Color.White.copy(alpha = 0.62f), maxLines = 2)
                 }
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // Everyone coming gathered at the top, as the tile on the page has them.
             val coming = (groups[0].third + groups[2].third)
-            if (coming.size > 1) FaceCluster(coming.map { Triple(it.name, if (it.who == makerId) makerHue else hueOf(it.who), it.plus) })
+            if (coming.size > 1) Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+                FaceCluster(coming.sortedByDescending { it.who == makerId }.map { Face(it.name, if (it.who == makerId) makerHue else hueOf(it.who), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else "") }, Color(0xFF1D1D21))
+            }
             groups.filter { it.third.isNotEmpty() }.forEach { (_, words, them) ->
                 Txt(words + " (" + Fmt.number(them.sumOf { it.heads }) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
-                them.forEach { p -> Line(p.name, if (p.who == me) t("common.you") else p.name, if (p.who == makerId) makerHue else hueOf(p.who), p.plus, p.note) }
+                them.sortedByDescending { it.who == makerId }.forEach { p -> Line(p.name, if (p.who == me) t("common.you") else p.name, if (p.who == makerId) makerHue else hueOf(p.who), p.plus, p.note, p.who == makerId) }
             }
         }
     }
@@ -779,29 +829,117 @@ private fun planConfirm(title: String, body: String, label: String, run: () -> U
     }
 }
 
+/** One face among those gathered: a name and colour, and their photo when there is one (in hand, or by its address). */
+internal class Face(val name: String, val hue: Int, val photo: androidx.compose.ui.graphics.ImageBitmap? = null, val src: String = "")
+
 /**
- * The faces of everyone coming, gathered as Apple Invites gathers them: the first in the middle and largest, the rest round it
- * at sizes of their own, touching. Past eight, the last bubble counts the rest.
+ * The faces of everyone coming, gathered the way an iPhone gathers a group's at the top of its conversation (Plans.kt
+ * faceSpots): each in a place of its own, the host first, with a fine ring of the ground between two that touch. Past seven,
+ * the last one counts the rest.
  */
 @Composable
-private fun FaceCluster(faces: List<Triple<String, Int, Int>>) {
-    // Where each sits from the middle, and how big (dp): laid out by hand so no two overlap and the group reads as one.
-    val spots = listOf(
-        Triple(0f, 0f, 70f), Triple(-66f, 8f, 50f), Triple(64f, -6f, 54f), Triple(-22f, -58f, 38f),
-        Triple(30f, 56f, 42f), Triple(-40f, 58f, 34f), Triple(26f, -56f, 36f), Triple(-112f, -22f, 32f),
-    )
-    val shown = faces.take(spots.size)
+private fun FaceCluster(faces: List<Face>, ground: Color) {
+    val shown = faces.take(7)
     val more = faces.size - shown.size
-    if (shown.size == 1) { Avatar(shown[0].first, shown[0].second, "", 64.dp); return }
-    val tall = if (shown.size <= 3) 84.dp else 164.dp
-    Box(Modifier.fillMaxWidth().height(tall), contentAlignment = Alignment.Center) {
-        shown.forEachIndexed { i, (name, hue, _) ->
-            val (x, y, size) = spots[i]
-            Box(Modifier.offset(x = x.dp, y = if (shown.size <= 3) 0.dp else y.dp)) {
-                if (i == shown.lastIndex && more > 0) Box(Modifier.size(size.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
-                    Txt("+" + Fmt.number(more + 1), P.type.footnote.copy(fontSize = 12.sp), color = Color.White, weight = FontWeight.SemiBold)
-                } else Avatar(name, hue, "", size.dp)
+    val spots = faceSpots(shown.size)
+    val width = if (shown.size <= 2) 124f else if (shown.size <= 4) 148f else 172f
+    val tall = width * (if (shown.size == 2) 0.82f else if (shown.size == 1) 0.6f else 1f)
+    Box(Modifier.size(width = width.dp, height = tall.dp), contentAlignment = Alignment.Center) {
+        shown.forEachIndexed { i, face ->
+            val (x, y, d) = spots[i]
+            val size = (d * width).dp
+            Box(Modifier.offset(x = (x * width).dp, y = (y * width).dp).size(size + 5.dp).clip(CircleShape).background(ground.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
+                if (i == shown.lastIndex && more > 0) Box(Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
+                    Txt("+" + Fmt.number(more + 1), P.type.footnote.copy(fontSize = (d * width * 0.34f).sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold)
+                } else PlanFace(face.name, face.hue, face.photo, size, src = face.src)
             }
+        }
+    }
+}
+
+/**
+ * A plan's photos (plan-photos.tsx): a grid of everyone's, newest first, and Add photos for anyone who has answered. A
+ * photo opens large on a sheet, where the person who added it (or the plan's maker) can take it out.
+ */
+@Composable
+private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: String, isMaker: Boolean, canAdd: Boolean, accent: Color, modifier: Modifier, onChanged: () -> Unit) {
+    val c = P.colors
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var sending by remember { mutableIntStateOf(0) }
+    var failed by remember { mutableStateOf(false) }
+    val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
+        if (uris.isEmpty()) return@rememberLauncherForActivityResult
+        failed = false
+        sending += uris.size
+        scope.launch {
+            for (uri in uris) {
+                val pick = PlanPhotos.prepare(context, uri)
+                if (pick == null || PlanPhotos.send(id, key, pick) == null) failed = true
+                sending -= 1
+                onChanged()
+            }
+        }
+    }
+    val ordered = photos.sortedByDescending { it.optLong("at") }
+    Column(modifier.fillMaxWidth().tile().padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(t("chats.plan.photos"), P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = accent, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (ordered.isNotEmpty()) Txt(Fmt.number(ordered.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
+        }
+        // Three across, square, with a little space between: the tiles of what is on its way first.
+        val tiles = ordered.size + sending
+        if (tiles > 0) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            (0 until tiles).chunked(3).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    row.forEach { i ->
+                        val p = ordered.getOrNull(i - sending)
+                        val small = PlanPhotos.rememberSmall(id, key, p?.optString("id"))
+                        Box(
+                            Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.08f))
+                                .press(enabled = p != null, scaleTo = 0.97f) { p?.let { albumPhoto(id, key, it.optString("id"), it.optString("who") == me || isMaker, onChanged) } },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (small != null) androidx.compose.foundation.Image(small, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                            else if (p == null) Icon(Lucide.loaderCircle, Color.White.copy(alpha = 0.6f), size = 20.dp, stroke = 2f)
+                        }
+                    }
+                    repeat(3 - row.size) { Box(Modifier.weight(1f)) }
+                }
+            }
+        }
+        if (failed) Txt(t("chats.plan.photoFailed"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        if (canAdd) Row(
+            Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).press(scaleTo = 0.98f, haptic = true) {
+                picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+            },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        ) {
+            Icon(Lucide.imagePlus, Color.White, size = 17.dp, stroke = 2f)
+            Txt(t("chats.plan.addPhotos"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
+        }
+    }
+}
+
+/** One of a plan's photos, large, on a sheet; whoever may take it out has the way to under it. */
+private fun albumPhoto(id: String, key: String, photoId: String, mayRemove: Boolean, onChanged: () -> Unit) {
+    InviteSheets.show(t("chats.plan.photos")) { closeSheet ->
+        val scope = rememberCoroutineScope()
+        val whole = PlanPhotos.remember(id, key, photoId)
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 260.dp, max = 520.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
+                if (whole != null) androidx.compose.foundation.Image(whole, null, Modifier.fillMaxWidth(), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
+            }
+            if (mayRemove) Box(
+                Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f, haptic = true) {
+                    scope.launch {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.planPhotoRemove(id, photoId) } }
+                        onChanged()
+                    }
+                    closeSheet()
+                },
+                contentAlignment = Alignment.Center,
+            ) { Txt(t("common.delete"), P.type.body.copy(fontSize = 17.sp), color = Color(0xFFFF6B60)) }
         }
     }
 }
@@ -839,7 +977,7 @@ internal fun Modifier.planBackdrop(cover: Int, photo: androidx.compose.ui.graphi
     drawRect(tint)
     val colours = if (photo == null) coverColours(cover) else null
     if (colours != null) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(colours), alpha = 0.6f)
-    else (photo ?: PlanCoverArt.thumb(if (coverIsPicture(cover)) cover else 0))?.let { img ->
+    else (photo ?: PlanCoverArt.thumb(coverShown(cover)))?.let { img ->
         // Drawn from a copy a few pixels across, stretched smooth: a blur that costs nothing and looks the same on every phone.
         val tiny = if (photo != null) PlanBlur.ofPhoto(photo) else PlanBlur.of(cover, img)
         drawImage(tiny, srcOffset = androidx.compose.ui.unit.IntOffset.Zero, srcSize = androidx.compose.ui.unit.IntSize(tiny.width, tiny.height), dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), alpha = 0.55f, filterQuality = androidx.compose.ui.graphics.FilterQuality.High)
@@ -882,18 +1020,6 @@ private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @C
         ) { Icon(Lucide.x, Color.White, size = 19.dp, stroke = 2.2f) }
         Spacer(Modifier.weight(1f))
         end()
-    }
-}
-
-/** A few faces of the people who can make a time, overlapping. */
-@Composable
-private fun Faces(faces: List<Pair<String, Int>>) {
-    if (faces.isEmpty()) return
-    val bg = P.colors.background
-    Row {
-        faces.forEachIndexed { i, (name, hue) ->
-            Box(Modifier.offset(x = (-8 * i).dp).border(2.dp, bg, CircleShape)) { Avatar(name, hue, "", 24.dp) }
-        }
     }
 }
 

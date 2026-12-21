@@ -494,4 +494,9 @@ export const pa: Translation<typeof en> = {
   "plan.link": "ਲਿੰਕ",
   "plan.photographic": "ਤਸਵੀਰਾਂ",
   "plan.duplicate": "ਡੁਪਲੀਕੇਟ ਕਰੋ",
+  "plan.placeSearch": "ਕੋਈ ਥਾਂ ਖੋਜੋ",
+  "plan.placeUse": "“{place}” ਵਰਤੋ",
+  "plan.placeRemove": "ਥਾਂ ਹਟਾਓ",
+  "plan.offBy": "{name} ਨੇ ਇਹ ਪਲਾਨ ਰੱਦ ਕਰ ਦਿੱਤਾ।",
+  "plan.offYou": "ਤੁਸੀਂ ਇਹ ਪਲਾਨ ਰੱਦ ਕਰ ਦਿੱਤਾ।",
 };

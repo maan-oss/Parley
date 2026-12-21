@@ -494,4 +494,9 @@ export const th: Translation<typeof en> = {
   "plan.link": "ลิงก์",
   "plan.photographic": "ภาพถ่าย",
   "plan.duplicate": "ทำสำเนา",
+  "plan.placeSearch": "ค้นหาสถานที่",
+  "plan.placeUse": "ใช้ “{place}”",
+  "plan.placeRemove": "ลบสถานที่",
+  "plan.offBy": "{name} ยกเลิกแผนนี้แล้ว",
+  "plan.offYou": "คุณยกเลิกแผนนี้แล้ว",
 };

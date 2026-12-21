@@ -494,4 +494,9 @@ export const zhTW: Translation<typeof en> = {
   "plan.link": "連結",
   "plan.photographic": "攝影",
   "plan.duplicate": "複製",
+  "plan.placeSearch": "搜尋地點",
+  "plan.placeUse": "使用「{place}」",
+  "plan.placeRemove": "移除地點",
+  "plan.offBy": "{name}取消了這個計畫。",
+  "plan.offYou": "你取消了這個計畫。",
 };

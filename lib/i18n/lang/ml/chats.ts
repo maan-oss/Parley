@@ -494,4 +494,9 @@ export const ml: Translation<typeof en> = {
   "plan.link": "ലിങ്ക്",
   "plan.photographic": "ഫോട്ടോഗ്രാഫുകൾ",
   "plan.duplicate": "തനിപ്പകർപ്പെടുക്കുക",
+  "plan.placeSearch": "ഒരു സ്ഥലം തിരയുക",
+  "plan.placeUse": "“{place}” ഉപയോഗിക്കുക",
+  "plan.placeRemove": "സ്ഥലം നീക്കുക",
+  "plan.offBy": "{name} ഈ പ്ലാൻ റദ്ദാക്കി.",
+  "plan.offYou": "നിങ്ങൾ ഈ പ്ലാൻ റദ്ദാക്കി.",
 };

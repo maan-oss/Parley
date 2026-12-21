@@ -38,8 +38,9 @@ export const PLAN_PHOTOS_MAX = 300;
 export const PLAN_PHOTO_BYTES = 4_000_000;
 export const PLAN_THUMB_BYTES = 200_000;
 
-// The covers a plan can wear: illustrated scenes (scripts/plan-covers.mjs draws them into public/plan-covers).
-// The covers: pictures first (0 until PLAN_ART), then colour backgrounds (plan-parts.tsx COVER_COLOURS).
+// The backgrounds a plan can wear: colours (PLAN_ART and on; plan-parts.tsx COVER_COLOURS) and photographs after them. The
+// first eight numbers were drawn scenes, since taken out: a plan that still names one shows a photograph or colour in its
+// place (plan-parts.tsx coverShown), and PLAN_ART keeps its name as where the colours start.
 export const PLAN_ART = 8;
 // Photographs come after the colours (scripts/plan-photos.mjs puts them, and a small copy of each, into public/plan-covers).
 export const PLAN_PHOTO_FIRST = 16;

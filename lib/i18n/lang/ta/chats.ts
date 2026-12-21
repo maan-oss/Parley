@@ -494,4 +494,9 @@ export const ta: Translation<typeof en> = {
   "plan.link": "இணைப்பு",
   "plan.photographic": "புகைப்படங்கள்",
   "plan.duplicate": "நகலெடு",
+  "plan.placeSearch": "இடத்தைத் தேடுங்கள்",
+  "plan.placeUse": "“{place}” பயன்படுத்து",
+  "plan.placeRemove": "இடத்தை அகற்று",
+  "plan.offBy": "{name} இந்தத் திட்டத்தை ரத்து செய்தார்.",
+  "plan.offYou": "நீங்கள் இந்தத் திட்டத்தை ரத்து செய்தீர்கள்.",
 };

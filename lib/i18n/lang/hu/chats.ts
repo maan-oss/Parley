@@ -494,4 +494,9 @@ export const hu: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Fényképek",
   "plan.duplicate": "Megkettőzés",
+  "plan.placeSearch": "Hely keresése",
+  "plan.placeUse": "„{place}” használata",
+  "plan.placeRemove": "Hely eltávolítása",
+  "plan.offBy": "{name} lemondta ezt a tervet.",
+  "plan.offYou": "Lemondtad ezt a tervet.",
 };

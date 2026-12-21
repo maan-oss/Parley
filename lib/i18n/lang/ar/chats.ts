@@ -530,4 +530,9 @@ export const ar: Translation<typeof en> = {
   "plan.link": "رابط",
   "plan.photographic": "صور فوتوغرافية",
   "plan.duplicate": "تكرار",
+  "plan.placeSearch": "ابحث عن مكان",
+  "plan.placeUse": "استخدام «{place}»",
+  "plan.placeRemove": "إزالة الموقع",
+  "plan.offBy": "ألغى {name} هذه الخطة.",
+  "plan.offYou": "لقد ألغيت هذه الخطة.",
 };

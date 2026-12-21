@@ -494,4 +494,9 @@ export const sv: Translation<typeof en> = {
   "plan.link": "Länk",
   "plan.photographic": "Fotografier",
   "plan.duplicate": "Duplicera",
+  "plan.placeSearch": "Sök efter en plats",
+  "plan.placeUse": "Använd ”{place}”",
+  "plan.placeRemove": "Ta bort plats",
+  "plan.offBy": "{name} ställde in den här planen.",
+  "plan.offYou": "Du ställde in den här planen.",
 };

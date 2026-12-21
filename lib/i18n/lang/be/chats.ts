@@ -534,4 +534,9 @@ export const be: Translation<typeof en> = {
   "plan.link": "Спасылка",
   "plan.photographic": "Фотаздымкі",
   "plan.duplicate": "Дубляваць",
+  "plan.placeSearch": "Пошук месца",
+  "plan.placeUse": "Выкарыстаць «{place}»",
+  "plan.placeRemove": "Выдаліць месца",
+  "plan.offBy": "{name} скасаваў(ла) гэты план.",
+  "plan.offYou": "Вы скасавалі гэты план.",
 };

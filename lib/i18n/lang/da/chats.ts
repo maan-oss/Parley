@@ -494,4 +494,9 @@ export const da: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Fotografier",
   "plan.duplicate": "Dupliker",
+  "plan.placeSearch": "Søg efter et sted",
+  "plan.placeUse": "Brug “{place}”",
+  "plan.placeRemove": "Fjern sted",
+  "plan.offBy": "{name} har aflyst denne plan.",
+  "plan.offYou": "Du har aflyst denne plan.",
 };

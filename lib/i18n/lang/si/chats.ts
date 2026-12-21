@@ -494,4 +494,9 @@ export const si: Translation<typeof en> = {
   "plan.link": "සබැඳිය",
   "plan.photographic": "ඡායාරූප",
   "plan.duplicate": "අනුපිටපත් කරන්න",
+  "plan.placeSearch": "ස්ථානයක් සොයන්න",
+  "plan.placeUse": "“{place}” භාවිත කරන්න",
+  "plan.placeRemove": "ස්ථානය ඉවත් කරන්න",
+  "plan.offBy": "{name} මෙම සැලසුම අවලංගු කළා.",
+  "plan.offYou": "ඔබ මෙම සැලසුම අවලංගු කළා.",
 };

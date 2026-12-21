@@ -494,4 +494,9 @@ export const kk: Translation<typeof en> = {
   "plan.link": "Сілтеме",
   "plan.photographic": "Фотосуреттер",
   "plan.duplicate": "Көшірмесін жасау",
+  "plan.placeSearch": "Орын іздеу",
+  "plan.placeUse": "«{place}» пайдалану",
+  "plan.placeRemove": "Орынды алып тастау",
+  "plan.offBy": "{name} бұл жоспарды тоқтатты.",
+  "plan.offYou": "Сіз бұл жоспарды тоқтаттыңыз.",
 };

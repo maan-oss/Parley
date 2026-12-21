@@ -55,6 +55,33 @@ export function unwatchPlan(id: string, endpoint: string): Promise<Out<{ ok: tru
   return call(`/api/plans/${id}/watch`, { method: "DELETE", body: JSON.stringify({ endpoint }) });
 }
 
+// The pictures that go up with a plan (plan-form.tsx PlanShots): each is sent as one of its photos, and the plan as returned
+// names them (its background, its host's face, its links' cards). Null when the background couldn't be sent: the rest are
+// extras, and a plan goes on without one that failed.
+export async function placeShots(
+  id: string,
+  key: string,
+  plan: PlanBody,
+  shots: { background?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; host?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; links?: Record<string, { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }> },
+): Promise<PlanBody | null> {
+  let next = plan;
+  if (shots.background) {
+    const up = await addPhoto(id, key, shots.background.thumb, shots.background.full, true);
+    if (!up.ok) return null;
+    next = { ...next, photo: up.value.id };
+  }
+  if (shots.host) {
+    // A face is small everywhere it is shown: the small copy goes up as both.
+    const up = await addPhoto(id, key, shots.host.thumb, shots.host.thumb, true);
+    if (up.ok) next = { ...next, hostPhoto: up.value.id };
+  }
+  for (const [url, shot] of Object.entries(shots.links ?? {})) {
+    const up = await addPhoto(id, key, shot.thumb, shot.full, true);
+    if (up.ok) next = { ...next, links: (next.links ?? []).map((l) => (l.url === url ? { ...l, preview: { ...l.preview, photo: up.value.id } } : l)) };
+  }
+  return next;
+}
+
 // A photo added: its small copy and the photo, each sealed with the plan's key, as one upload.
 export async function addPhoto(id: string, key: string, thumb: Uint8Array<ArrayBuffer>, photo: Uint8Array<ArrayBuffer>, signedIn: boolean): Promise<Out<{ id: string }>> {
   const small = await sealBytes(key, thumb);

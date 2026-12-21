@@ -1082,7 +1082,7 @@ internal fun settingsSheet(chatId: String, name: String, about: String) {
                     for (i in 0 until 6) {
                         val on = cover == i
                         Box(
-                            Modifier.size(36.dp).then(if (on) Modifier.border(2.dp, c.foreground, CircleShape).padding(3.dp) else Modifier).clip(CircleShape).planCover(i)
+                            Modifier.size(36.dp).then(if (on) Modifier.border(2.dp, c.foreground, CircleShape).padding(3.dp) else Modifier).clip(CircleShape).planCover(i, small = true)
                                 .semantics { role = Role.RadioButton; contentDescription = "${t("groups.board.cover")} ${Fmt.number(i + 1)}" }
                                 .press(scaleTo = 0.92f) { if (!on) run(meta(cover = i), -1, false) },
                         )

@@ -1,4 +1,4 @@
-// The plans' photographic backgrounds (lib/plan-rules.ts PLAN_PHOTOS), shelved after the illustrated and the colour ones.
+// The plans' photographic backgrounds (lib/plan-rules.ts PLAN_PHOTOS), shelved beside the colours.
 // Takes a folder of pictures (taken in name order), and writes each as WebP for the website (public/plan-covers) and the
 // Android app (assets/plan-covers), with a small copy (t<n>.webp) for the shelves in Add background. Prints the colour each
 // page takes from its picture (plan-parts.tsx COVER_TINTS, the same sum as tintOf there) and the colour shown while it loads.
@@ -36,7 +36,7 @@ function tint(r, g, b) {
 const tints = [], grounds = [];
 for (const [k, f] of files.entries()) {
   const n = FIRST + k;
-  // 3:4, as the illustrated ones are, cut from the middle.
+  // 3:4, cut from the middle.
   const src = sharp(path.join(from, f)).rotate().resize(1200, 1600, { fit: "cover", withoutEnlargement: false });
   const full = await src.toBuffer();
   await sharp(full).webp({ quality: 80 }).toFile(path.join(web, `${n}.webp`));

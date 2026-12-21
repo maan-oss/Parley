@@ -494,4 +494,9 @@ export const ps: Translation<typeof en> = {
   "plan.link": "لینک",
   "plan.photographic": "عکسونه",
   "plan.duplicate": "دوه ګونی کړئ",
+  "plan.placeSearch": "ځای ولټوئ",
+  "plan.placeUse": "«{place}» وکاروئ",
+  "plan.placeRemove": "ځای لرې کړئ",
+  "plan.offBy": "{name} دا پلان لغوه کړ.",
+  "plan.offYou": "تاسو دا پلان لغوه کړ.",
 };

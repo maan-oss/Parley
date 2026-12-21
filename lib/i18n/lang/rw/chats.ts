@@ -494,4 +494,9 @@ export const rw: Translation<typeof en> = {
   "plan.link": "Umuyoboro",
   "plan.photographic": "Amafoto",
   "plan.duplicate": "Kopororora",
+  "plan.placeSearch": "Shakisha ahantu",
+  "plan.placeUse": "Koresha “{place}”",
+  "plan.placeRemove": "Kuraho aho biri",
+  "plan.offBy": "{name} yahagaritse iyi gahunda.",
+  "plan.offYou": "Wahagaritse iyi gahunda.",
 };

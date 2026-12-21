@@ -494,4 +494,9 @@ export const fil: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Mga litrato",
   "plan.duplicate": "I-duplicate",
+  "plan.placeSearch": "Maghanap ng lugar",
+  "plan.placeUse": "Gamitin ang “{place}”",
+  "plan.placeRemove": "Alisin ang lokasyon",
+  "plan.offBy": "Kinansela ni {name} ang planong ito.",
+  "plan.offYou": "Kinansela mo ang planong ito.",
 };

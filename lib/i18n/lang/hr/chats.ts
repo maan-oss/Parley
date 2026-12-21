@@ -515,4 +515,9 @@ export const hr: Translation<typeof en> = {
   "plan.link": "Poveznica",
   "plan.photographic": "Fotografije",
   "plan.duplicate": "Dupliciraj",
+  "plan.placeSearch": "Potraži mjesto",
+  "plan.placeUse": "Upotrijebi „{place}”",
+  "plan.placeRemove": "Ukloni lokaciju",
+  "plan.offBy": "{name} je otkazao/la ovaj plan.",
+  "plan.offYou": "Otkazali ste ovaj plan.",
 };

@@ -15,7 +15,7 @@ import { ForwardSheet } from "./pickers";
 import { copyText, useCanShare } from "./call-link-store";
 import { PlanForm } from "./plan-form";
 import { PlanCover, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
-import { addPhoto, changePlan, makePlan, sendAnswer } from "./plan-api";
+import { changePlan, makePlan, placeShots, sendAnswer } from "./plan-api";
 import { PlanOverlay } from "./plan-view";
 
 // New plan, from New chat: the form, then the plan's link to pass on. The link goes wherever people are (any app, any
@@ -56,18 +56,20 @@ export function PlanSheet({ open, onClose }: { open: boolean; onClose: () => voi
             </motion.div>
           ) : (
             <motion.div key="form" exit={{ opacity: 0, transition: { duration: 0.14 } }}>
-              <PlanForm host={{ name: app.state.me.name, hue: app.state.me.hue }} submitLabel={t("chats.plan.create")} onSubmit={async (made0, photo) => {
+              <PlanForm
+                host={{ name: app.state.me.name, hue: app.state.me.hue, photo: app.state.me.photo || null }}
+                // Its host's photo goes on the plan for everyone with the link only when they show it to everyone already.
+                hostFace={app.state.settings.photoVisibility === "everyone" && app.state.me.photo ? app.state.me.photo : null}
+                submitLabel={t("chats.plan.create")}
+                onSubmit={async (made0, shots) => {
                 let plan = made0;
                 const key = newPlanKey();
                 const res = await makePlan(key, plan);
                 if (!res.ok) return false;
-                // Its own photo goes once the plan is there (a photo belongs to a plan), and the plan then names it.
-                if (photo) {
-                  const up = await addPhoto(res.value.id, key, photo.thumb, photo.full, true);
-                  if (up.ok) {
-                    const named = { ...plan, photo: up.value.id };
-                    if ((await changePlan(res.value.id, key, named)).ok) plan = named;
-                  }
+                // Its pictures go once the plan is there (a photo belongs to a plan), and the plan then names them.
+                if (shots.background || shots.host || shots.links) {
+                  const named = await placeShots(res.value.id, key, plan, shots);
+                  if (named && named !== plan && (await changePlan(res.value.id, key, named)).ok) plan = named;
                 }
                 const link = planLink(window.location.origin, res.value.id, key);
                 setMade({ id: res.value.id, key, link, plan });

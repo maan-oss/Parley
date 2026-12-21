@@ -494,4 +494,9 @@ export const ko: Translation<typeof en> = {
   "plan.link": "링크",
   "plan.photographic": "사진",
   "plan.duplicate": "복제",
+  "plan.placeSearch": "장소 검색",
+  "plan.placeUse": "“{place}” 사용",
+  "plan.placeRemove": "위치 삭제",
+  "plan.offBy": "{name} 님이 이 일정을 취소했습니다.",
+  "plan.offYou": "이 일정을 취소했습니다.",
 };

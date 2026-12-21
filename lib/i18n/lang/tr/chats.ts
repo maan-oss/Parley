@@ -494,4 +494,9 @@ export const tr: Translation<typeof en> = {
   "plan.link": "Bağlantı",
   "plan.photographic": "Fotoğraflar",
   "plan.duplicate": "Çoğalt",
+  "plan.placeSearch": "Yer ara",
+  "plan.placeUse": "“{place}” kullan",
+  "plan.placeRemove": "Konumu kaldır",
+  "plan.offBy": "{name} bu planı iptal etti.",
+  "plan.offYou": "Bu planı iptal ettiniz.",
 };

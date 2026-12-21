@@ -524,4 +524,9 @@ export const lt: Translation<typeof en> = {
   "plan.link": "Nuoroda",
   "plan.photographic": "Fotografijos",
   "plan.duplicate": "Dubliuoti",
+  "plan.placeSearch": "Ieškoti vietos",
+  "plan.placeUse": "Naudoti „{place}“",
+  "plan.placeRemove": "Pašalinti vietą",
+  "plan.offBy": "{name} atšaukė šį planą.",
+  "plan.offYou": "Atšaukėte šį planą.",
 };

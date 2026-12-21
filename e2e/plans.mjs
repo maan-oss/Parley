@@ -16,7 +16,8 @@ const R = Date.now().toString(36).slice(-5);
 const ANN = { name: "Ann Plan", handle: `annp${R}`, pw: "plan-pass-1" };
 const BEN = { name: "Ben Plan", handle: `benp${R}`, pw: "plan-pass-2" };
 const TITLE = `Rooftop dinner ${R}`;
-const PLACE = "Level 4, Wharf St";
+// Found by searching (the stand-in for the place lookup knows it as a bar: e2e/mock-services.mjs).
+const PLACE = "The Rooftop Bar";
 const THING = "Dessert";
 const T = 30_000;
 let failed = 0;
@@ -102,7 +103,17 @@ try {
   await sheet.getByRole("button", { name: "Suggest another time", exact: true }).click();
   await check("a second time is added, and the cover says a time is being found", sheet.getByText("Finding a time", { exact: true }).waitFor({ timeout: 3000 }));
   log((await sheet.getByRole("button", { name: "Date: " + "", exact: false }).count()) === 2, "two date cards");
-  await sheet.getByLabel("Location", { exact: true }).fill(PLACE);
+  // Where: searched for, each place with the picture for its kind; picking one puts the sheet away.
+  await sheet.locator("[data-plan-where]").click();
+  const places = A.getByRole("dialog", { name: "Location" });
+  await places.locator("[data-place-search]").fill("rooftop");
+  await check("typing finds places, each with a picture for its kind", places.locator("[data-place-result=drinks]", { hasText: PLACE }).waitFor({ timeout: 8000 }));
+  log((await places.locator("[data-place-typed]").count()) === 1, "what was typed can be used as it is");
+  await A.evaluate(() => document.activeElement?.blur?.());
+  await A.waitForTimeout(400);
+  await shot(A, "0e-place-search.png");
+  await places.locator("[data-place-result=drinks]").click();
+  await check("the place picked is on the plan, with the rest of its address", sheet.locator("[data-plan-where]", { hasText: PLACE }).filter({ hasText: "Wharf Street" }).waitFor({ timeout: 5000 }));
   const item = sheet.getByLabel("Something to bring", { exact: true }).first();
   await item.fill(THING);
   await item.press("Enter");
@@ -113,14 +124,21 @@ try {
     .composite([{ input: Buffer.from('<svg width="1600" height="1000"><circle cx="1100" cy="420" r="180" fill="#ffd98a"/><rect y="640" width="1600" height="360" fill="#1d2738"/></svg>') }])
     .jpeg({ quality: 85 }).toBuffer();
   await sheet.locator("[data-plan-background]").click();
-  await check("Add background shelves the backgrounds by kind", sheet.getByRole("radiogroup", { name: "Illustrated", exact: true }).waitFor({ timeout: 5000 }));
-  await check("photographs are shelved first", sheet.getByRole("radiogroup", { name: "Photographs", exact: true }).getByRole("radio").nth(5).waitFor({ state: "attached", timeout: 5000 }));
+  // Add background is a sheet of its own, over the plan's.
+  const grounds = A.getByRole("dialog", { name: /^(Add|Edit) background$/ });
+  await check("Add background opens over the plan, the backgrounds shelved by kind", grounds.getByRole("radiogroup", { name: "Colours", exact: true }).waitFor({ timeout: 5000 }));
+  await check("photographs are shelved first", grounds.getByRole("radiogroup", { name: "Photographs", exact: true }).getByRole("radio").nth(5).waitFor({ state: "attached", timeout: 5000 }));
+  log((await grounds.getByRole("radiogroup").count()) === 2, "only photographs and colours: no drawn scenes");
+  await A.waitForTimeout(500);
   await shot(A, "0a-backgrounds.png");
-  await sheet.getByRole("radio", { name: "Cover 18", exact: true }).click();
+  await grounds.getByRole("radio", { name: "Cover 18", exact: true }).click();
+  await check("choosing puts the sheet away", grounds.waitFor({ state: "hidden", timeout: 5000 }));
   await check("a photograph is worn as the background", sheet.locator("[data-plan-background]", { hasText: "Edit background" }).waitFor({ timeout: 5000 }));
+  await A.waitForTimeout(500);
   await shot(A, "0a2-photograph.png");
   await sheet.locator("[data-plan-background]").click();
-  await sheet.locator('input[type="file"][accept="image/*"]').first().setInputFiles({ name: "rooftop.jpg", mimeType: "image/jpeg", buffer: photo });
+  await grounds.locator('input[type="file"][accept="image/*"]').first().setInputFiles({ name: "rooftop.jpg", mimeType: "image/jpeg", buffer: photo });
+  await check("choosing a photo puts the sheet away too", grounds.waitFor({ state: "hidden", timeout: 8000 }));
   await check("the photo becomes the background", sheet.locator("[data-plan-background]", { hasText: "Edit background" }).waitFor({ timeout: 8000 }));
   await sheet.getByLabel("What’s the plan?", { exact: true }).focus();
   await sheet.getByRole("radio", { name: "Title style 2", exact: true }).click();
@@ -168,6 +186,8 @@ try {
   await check("its own photo is its background, opened with the key", G.waitForFunction(() => [...document.querySelectorAll("[data-plan-view] div")].some((d) => d.style.backgroundImage.includes("blob:")), null, { timeout: T }));
   log(/serif/i.test(await G.locator("h1", { hasText: TITLE }).evaluate((h) => getComputedStyle(h).fontFamily)), "the name is set in the style its maker chose");
   log((await G.locator("[data-plan-url]").getAttribute("href")) === "https://open.spotify.com/playlist/rooftop", "its link is there for everyone");
+  log((await G.locator("[data-plan-place] [data-place-kind=drinks]").count()) === 1 && /ll=-27\.4661,153\.0301/.test((await G.locator("[data-plan-place] a").getAttribute("href")) ?? ""), "its place shows the picture for a bar, and Maps opens at its point");
+  log((await G.locator("[data-plan-time] [data-avatar]").count()) === 0, "the times carry no faces");
   await shot(G, "2a-guest-photo.png");
   // The reply, as Apple Invites takes one: the answer opens a sheet for a name, how many, a few words, and Send reply.
   await G.locator("[data-plan-choice=yes]").click();
@@ -198,6 +218,13 @@ try {
   await G.locator("[data-plan-time='1'] button[role=checkbox]").click();
   await G.waitForTimeout(800);
   await shot(G, "2-guest.png");
+  // The album: there from the start for anyone who has answered, going or not. Gus adds a photo; it isn't the background.
+  await check("the album is there once he has answered", G.locator("[data-plan-photos] [data-plan-add-photos]").waitFor({ timeout: 8000 }));
+  await G.locator("[data-plan-photo-input]").setInputFiles({ name: "us.jpg", mimeType: "image/jpeg", buffer: photo });
+  await check("his photo is in the album", G.locator("[data-plan-photos] button[aria-label=Photos] img").first().waitFor({ timeout: 15_000 }));
+  await G.locator("[data-plan-photos]").scrollIntoViewIfNeeded();
+  await G.waitForTimeout(500);
+  await shot(G, "2i-album.png");
   await look(async () => { await G.evaluate(() => window.scrollTo(0, 0)); await G.waitForTimeout(300); await whole(G, "2f-guest-whole.png"); });
   const answers = await withDb((db) => db.all("SELECT responder, user_id FROM plan_answers WHERE plan_id = ?", planId));
   log(answers.length === 2 && answers.some((a) => a.responder.startsWith("g_") && a.user_id === null), "the guest's answer is kept under a token, not an account");
@@ -331,9 +358,20 @@ try {
   await A.waitForTimeout(500);
   await shot(A, "3a-calloff.png");
   await A.getByRole("dialog", { name: "Call off this plan?" }).getByRole("button", { name: "Call off", exact: true }).click();
-  await check("Gus sees it's off", G.getByText("This plan is off.", { exact: true }).waitFor({ timeout: 15_000 }));
+  await check("Gus sees it's off, and who called it off", G.getByText("Ann called this plan off.", { exact: true }).waitFor({ timeout: 15_000 }));
+  log((await G.locator("#plan-times, #plan-bring, #plan-asks, [data-plan-place], [data-plan-url]").count()) === 0, "off: the times, what to bring, the place's tile and the links are gone");
+  log((await G.locator("[data-plan-people]").count()) === 1 && (await G.locator("[data-plan-host]").count()) === 1, "off: who hosted and who was coming stay");
   log((await G.locator("[data-plan-choice]").count()) === 0, "and can no longer answer");
   await shot(G, "3-off.png");
+  // Its maker's own page: the same, in their words, with the way to start it again.
+  await check("Ann's page says she called it off, and offers to start it again", A.locator("[data-plan-off]", { hasText: "You called this plan off." }).locator("[data-plan-again]").waitFor({ timeout: 15_000 }));
+  await A.locator("[data-plan-more]").click();
+  await A.waitForTimeout(500);
+  log((await A.getByRole("menuitem", { name: "Share link" }).count()) === 0 && (await A.getByRole("menuitem", { name: "Duplicate" }).count()) === 1, "off: the menu keeps Copy link and Duplicate, and drops Share");
+  await shot(A, "3c-off-host-menu.png");
+  await A.keyboard.press("Escape");
+  await A.waitForTimeout(400);
+  await shot(A, "3d-off-host.png");
   await whole(G, "3b-off-whole.png");
 } catch (e) {
   log(false, "plans run", String(e.message ?? e).split("\n")[0].slice(0, 200));

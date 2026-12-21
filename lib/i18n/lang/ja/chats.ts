@@ -494,4 +494,9 @@ export const ja: Translation<typeof en> = {
   "plan.link": "リンク",
   "plan.photographic": "写真",
   "plan.duplicate": "複製",
+  "plan.placeSearch": "場所を検索",
+  "plan.placeUse": "「{place}」を使用",
+  "plan.placeRemove": "場所を削除",
+  "plan.offBy": "{name}さんがこの予定を中止しました。",
+  "plan.offYou": "この予定を中止しました。",
 };

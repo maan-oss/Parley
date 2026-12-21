@@ -494,4 +494,9 @@ export const gu: Translation<typeof en> = {
   "plan.link": "લિંક",
   "plan.photographic": "ફોટોગ્રાફ",
   "plan.duplicate": "ડુપ્લિકેટ કરો",
+  "plan.placeSearch": "સ્થળ શોધો",
+  "plan.placeUse": "“{place}” વાપરો",
+  "plan.placeRemove": "સ્થળ દૂર કરો",
+  "plan.offBy": "{name}એ આ પ્લાન રદ કર્યો.",
+  "plan.offYou": "તમે આ પ્લાન રદ કર્યો.",
 };

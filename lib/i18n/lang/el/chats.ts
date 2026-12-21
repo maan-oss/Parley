@@ -494,4 +494,9 @@ export const el: Translation<typeof en> = {
   "plan.link": "Σύνδεσμος",
   "plan.photographic": "Φωτογραφίες",
   "plan.duplicate": "Διπλασιασμός",
+  "plan.placeSearch": "Αναζήτηση τοποθεσίας",
+  "plan.placeUse": "Χρήση «{place}»",
+  "plan.placeRemove": "Αφαίρεση τοποθεσίας",
+  "plan.offBy": "Ο χρήστης {name} ακύρωσε αυτό το σχέδιο.",
+  "plan.offYou": "Ακυρώσατε αυτό το σχέδιο.",
 };

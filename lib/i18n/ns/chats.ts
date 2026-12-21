@@ -507,4 +507,9 @@ export const en = {
   "plan.link": "Link",
   "plan.photographic": "Photographs",
   "plan.duplicate": "Duplicate",
+  "plan.placeSearch": "Search for a place",
+  "plan.placeUse": "Use “{place}”",
+  "plan.placeRemove": "Remove location",
+  "plan.offBy": "{name} called this plan off.",
+  "plan.offYou": "You called this plan off.",
 } satisfies Messages;

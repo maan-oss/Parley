@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, type PlanBody } from "@/lib/plans";
+import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Spinner, Switch, Unfold } from "./ui";
+import { Button, Sheet, Spinner, Switch, Unfold } from "./ui";
 import { DateTimeCard } from "./schedule";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
-import { COVER_SHELVES, CoverSwatch, PlanCover, Stepper, coverTint, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
+import { COVER_SHELVES, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
+import { PLACE_ICONS, PlaceSheet } from "./plan-place";
+import { linkPreviewFor } from "@/app/actions";
 
 // The form a plan is made and changed with (plan-sheet.tsx in the app, plan-page.tsx for its maker on its page): its cover
 // with the name on it as it's typed, the time (or a few to choose between), where, what about, and things to bring.
@@ -29,12 +31,21 @@ export interface PlanPhotoPick {
   thumb: Uint8Array<ArrayBuffer>;
 }
 
+// The pictures that go up with a plan once it is made or saved, each sealed as one of its photos: its background, its
+// host's face, and its links' cards (by the link's address). plan-api.ts placeShots sends them and names them in the plan.
+export interface PlanShots {
+  background?: PlanPhotoPick;
+  host?: PlanPhotoPick;
+  links?: Record<string, PlanPhotoPick>;
+}
+
 export function PlanForm({
   initial,
   seed,
   seedPhoto,
   planRef,
   host,
+  hostFace,
   submitLabel,
   onSubmit,
 }: {
@@ -43,19 +54,24 @@ export function PlanForm({
   seed?: PlanBody;
   // That plan's own photo, opened (a blob: address): the new plan wears a copy of it.
   seedPhoto?: string | null;
-  // Who's hosting (their name and colour), for the host tile.
-  host?: { name: string; hue: number };
+  // Who's hosting (their name, colour and photo), for the host tile.
+  host?: { name: string; hue: number; photo?: string | null };
+  // The host's own photo to put on the plan for everyone with the link (an address this page can read), when they show
+  // their photo to everyone. Left out, the plan shows their initials.
+  hostFace?: string | null;
   // The plan being changed (its id and key), so its own photo shows while it is.
   planRef?: { id: string; key: string };
   submitLabel: string;
-  onSubmit: (plan: PlanBody, photo: PlanPhotoPick | null) => Promise<boolean>;
+  onSubmit: (plan: PlanBody, shots: PlanShots) => Promise<boolean>;
 }) {
   const { t, locale, format } = useI18n();
   const [opened] = useState(() => Date.now());
   const from = initial ?? seed;
   const [title, setTitle] = useState(from?.title ?? "");
   const [details, setDetails] = useState(from?.details ?? "");
-  const [place, setPlace] = useState(from?.place ?? "");
+  // Where it is: a place found in a search (its kind gives it a picture), or the words an older plan had.
+  const [where, setWhere] = useState<PlanPlace | null>(from?.where ?? (from?.place ? { name: from.place, kind: "pin" } : null));
+  const [placing, setPlacing] = useState(false);
   const [cover, setCover] = useState(from?.cover ?? PLAN_ART);
   // The background: its own photo (kept as it was, or a new one picked here), or one of the covers.
   const [keepPhoto, setKeepPhoto] = useState(!!initial?.photo);
@@ -70,6 +86,17 @@ export function PlanForm({
   const pickPhoto = useRef<HTMLInputElement>(null);
   const keptUrl = usePlanPhoto(planRef?.id ?? "", planRef?.key, keepPhoto ? initial?.photo : undefined).url;
   const photoUrl = picked?.url ?? (keepPhoto ? keptUrl : null);
+  // The colour the sheet takes from the photo (the cover's own otherwise).
+  const [photoTint, setPhotoTint] = useState<string | null>(null);
+  useEffect(() => {
+    setPhotoTint(null);
+    if (!photoUrl) return;
+    let live = true;
+    void tintFromImage(photoUrl).then((c) => live && setPhotoTint(c));
+    return () => {
+      live = false;
+    };
+  }, [photoUrl]);
   useEffect(() => () => {
     if (picked) URL.revokeObjectURL(picked.url);
   }, [picked]);
@@ -135,7 +162,24 @@ export function PlanForm({
     setLinks((l) => [...l, label ? { url, label } : { url }]);
     setLinkUrl("");
     setLinkLabel("");
+    // Its card (title, site, picture), asked of the server once: the picture is made ready as one of the plan's photos and
+    // goes up with the plan, sealed. A page with no card stays a plain link.
+    void linkPreviewFor(url)
+      .then(async (card) => {
+        if (!card?.title) return;
+        setLinks((all) => all.map((x) => (x.url === url && !x.preview ? { ...x, preview: { title: card.title.slice(0, 140), ...(card.site ? { site: card.site.slice(0, 60) } : {}) } } : x)));
+        if (!card.image) return;
+        const res = await fetch(card.image, { credentials: "same-origin" });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const { prepare } = await import("./plan-photos");
+        const pick = await prepare(new File([blob], "card.jpg", { type: blob.type || "image/jpeg" }));
+        setLinkShots((all) => ({ ...all, [url]: { pick, url: URL.createObjectURL(new Blob([pick.thumb], { type: "image/jpeg" })) } }));
+      })
+      .catch(() => {});
   };
+  // The pictures of links added here, waiting to go up with the plan (by the link's address).
+  const [linkShots, setLinkShots] = useState<Record<string, { pick: PlanPhotoPick; url: string }>>({});
   const [item, setItem] = useState("");
   // Who's coming: others brought along (on for a new plan), a limit on spots, and questions for everyone.
   const [party, setParty] = useState(from ? !!from.party : true);
@@ -153,12 +197,12 @@ export function PlanForm({
   useEffect(() => {
     const root = document.documentElement.style;
     const was = root.getPropertyValue("--plan-sheet");
-    root.setProperty("--plan-sheet", coverTint(cover));
+    root.setProperty("--plan-sheet", (photoUrl && photoTint) || coverTint(cover));
     return () => {
       if (was) root.setProperty("--plan-sheet", was);
       else root.removeProperty("--plan-sheet");
     };
-  }, [cover]);
+  }, [cover, photoUrl, photoTint]);
   const first = times[0]?.start ?? opened;
 
   const addItem = () => {
@@ -186,7 +230,7 @@ export function PlanForm({
       v: 1,
       title: title.trim(),
       ...(details.trim() ? { details: details.trim() } : {}),
-      ...(place.trim() ? { place: place.trim() } : {}),
+      ...(where ? { place: where.name, where } : {}),
       ...((initial?.tz ?? deviceZone()) ? { tz: initial?.tz ?? deviceZone() } : {}),
       times: times.map((x) => ({ start: x.start })),
       fixed: times.length === 1 ? 0 : at >= 0 ? at : null,
@@ -202,7 +246,24 @@ export function PlanForm({
       ...(initial?.news?.length ? { news: initial.news } : {}),
       ...(keepPhoto && !picked && initial?.photo ? { photo: initial.photo } : {}),
     };
-    const ok = await onSubmit(plan, picked?.pick ?? null);
+    // The pictures that go up with it: its background, its links' cards, and its host's face (once: a plan that has one keeps it).
+    const shots: PlanShots = {};
+    if (picked) shots.background = picked.pick;
+    for (const l of links) if (linkShots[l.url] && !l.preview?.photo) (shots.links ??= {})[l.url] = linkShots[l.url].pick;
+    if (initial?.hostPhoto) plan.hostPhoto = initial.hostPhoto;
+    else if (hostFace) {
+      try {
+        const res = await fetch(hostFace, { credentials: "same-origin" });
+        if (res.ok) {
+          const blob = await res.blob();
+          const { prepare } = await import("./plan-photos");
+          shots.host = await prepare(new File([blob], "host.jpg", { type: blob.type || "image/jpeg" }));
+        }
+      } catch {
+        // Its host is shown by their initials.
+      }
+    }
+    const ok = await onSubmit(plan, shots);
     setBusy(false);
     if (!ok) setFailed(true);
   };
@@ -211,52 +272,59 @@ export function PlanForm({
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-3 px-4 pb-4 md:px-5">
-        {/* The background, and the button that adds or changes it (Apple Invites' Add Background). */}
-        <PlanCover cover={cover} photo={photoUrl} className={cn("flex flex-col items-center gap-3 rounded-[26px] transition-[background,height] duration-500", chosen ? "h-[230px] justify-end pb-5" : "h-[190px] justify-center")}>
+        {/* The background, full across the top and melting into the sheet as Apple Invites' does, with the button that adds or
+            changes it. The name's tile rides up over its foot. */}
+        <PlanCover
+          cover={cover}
+          photo={photoUrl}
+          className={cn(
+            "-mx-4 -mb-[58px] flex flex-col items-center gap-3 transition-[background,height] duration-500 [mask-image:linear-gradient(180deg,black_52%,transparent)] md:-mx-5",
+            chosen ? "h-[320px] justify-center pt-6" : "h-[250px] justify-center pb-8",
+          )}
+        >
           {!chosen && (
             <span aria-hidden className="grid size-[62px] place-items-center rounded-full bg-black/16">
               <ImageIcon size={27} strokeWidth={1.8} />
             </span>
           )}
-          <button type="button" onClick={() => setPicking((p) => !p)} aria-expanded={picking} className={cn("flex h-10 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] active:scale-[0.95]", chosen ? "bg-black/34" : "bg-black/16")} data-plan-background>
+          <button type="button" onClick={() => setPicking(true)} aria-haspopup="dialog" className={cn("flex h-10 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] active:scale-[0.95]", chosen ? "bg-black/34" : "bg-black/16")} data-plan-background>
             {readying && <Spinner size={15} />}
             {t(chosen ? "chats.plan.editBackground" : "chats.plan.addBackground")}
           </button>
         </PlanCover>
-        <AnimatePresence initial={false}>
-          {picking && (
-            <Unfold key="backgrounds" className="flex flex-col gap-6 pt-1">
-              {/* Your own first: a white round with the picture inside in colour, named under. */}
-              <div className="flex gap-5 px-1">
-                <button type="button" onClick={() => pickPhoto.current?.click()} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]" data-plan-own-photo>
-                  <span className="grid size-[66px] place-items-center rounded-full bg-white text-[#1e7bf2]">
-                    <Images size={28} strokeWidth={1.9} aria-hidden />
+        {/* Add background: a sheet of its own over this one. Choosing puts it away, and the plan takes the picture and its colour. */}
+        <Sheet open={picking} onClose={() => setPicking(false)} title={t(chosen ? "chats.plan.editBackground" : "chats.plan.addBackground")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(720px,86vh)]">
+          <div className="flex flex-col gap-6 px-4 pb-8 md:px-5" data-plan-backgrounds>
+            {/* Your own first: a white round with the picture inside in colour, named under. */}
+            <div className="flex gap-5 px-1">
+              <button type="button" onClick={() => pickPhoto.current?.click()} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]" data-plan-own-photo>
+                <span className="grid size-[66px] place-items-center rounded-full bg-white text-[#1e7bf2]">
+                  <Images size={28} strokeWidth={1.9} aria-hidden />
+                </span>
+                <span className="text-[15px]">{t("media.attach.photos")}</span>
+              </button>
+              {photoUrl && (
+                <button type="button" onClick={() => chooseCover(cover)} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]">
+                  <span className="grid size-[66px] place-items-center rounded-full bg-foreground/[0.12] text-(--danger)">
+                    <Trash2 size={26} strokeWidth={1.9} aria-hidden />
                   </span>
-                  <span className="text-[15px]">{t("media.attach.photos")}</span>
+                  <span className="text-[15px]">{t("media.photo.remove")}</span>
                 </button>
-                {photoUrl && (
-                  <button type="button" onClick={() => chooseCover(cover)} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]">
-                    <span className="grid size-[66px] place-items-center rounded-full bg-foreground/[0.12] text-[#ff6b60]">
-                      <Trash2 size={26} strokeWidth={1.9} aria-hidden />
-                    </span>
-                    <span className="text-[15px]">{t("media.photo.remove")}</span>
-                  </button>
-                )}
-                <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
-              </div>
-              {COVER_SHELVES.map((shelf) => (
-                <div key={shelf.name} className="flex flex-col gap-2.5">
-                  <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t(shelf.name)}</h3>
-                  <div role="radiogroup" aria-label={t(shelf.name)} className={cn("-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5", shelf.covers.length > 5 ? "grid-rows-2" : "grid-rows-1")} style={{ gridAutoColumns: "max-content" }}>
-                    {shelf.covers.map((i) => (
-                      <CoverSwatch key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => chooseCover(i)} />
-                    ))}
-                  </div>
+              )}
+              <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
+            </div>
+            {COVER_SHELVES.map((shelf) => (
+              <div key={shelf.name} className="flex flex-col gap-2.5">
+                <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t(shelf.name)}</h3>
+                <div role="radiogroup" aria-label={t(shelf.name)} className={cn("-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5", shelf.covers.length > 5 ? "grid-rows-2" : "grid-rows-1")} style={{ gridAutoColumns: "max-content" }}>
+                  {shelf.covers.map((i) => (
+                    <CoverSwatch key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => chooseCover(i)} />
+                  ))}
                 </div>
-              ))}
-            </Unfold>
-          )}
-        </AnimatePresence>
+              </div>
+            ))}
+          </div>
+        </Sheet>
 
         {/* Its name, when and where: one tile, a fine line between each. */}
         <div className="glass flex flex-col rounded-[28px]">
@@ -347,15 +415,20 @@ export function PlanForm({
             )}
           </AnimatePresence>
           <div className="h-px bg-foreground/[0.09]" />
-          <label className="flex flex-col items-center gap-[5px] px-[18px] py-[15px]">
-            <MapPin size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />
-            <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t("thread.preview.location")} aria-label={t("thread.preview.location")} maxLength={160} dir="auto" className="w-full bg-transparent text-center text-[17px] leading-[22px] outline-none placeholder:text-foreground/90 focus:placeholder:text-foreground/40" />
-          </label>
+          <button type="button" onClick={() => setPlacing(true)} aria-haspopup="dialog" className="flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-where>
+            {(() => {
+              const Glyph = PLACE_ICONS[where?.kind ?? "pin"];
+              return <Glyph size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />;
+            })()}
+            <span className={cn("max-w-full truncate text-[17px] leading-[22px]", where && "font-medium")} dir="auto">{where?.name ?? t("thread.preview.location")}</span>
+            {where?.detail && <span className="-mt-0.5 max-w-full truncate text-[13px] leading-[18px] text-muted-foreground" dir="auto">{where.detail}</span>}
+          </button>
+          <PlaceSheet open={placing} onClose={() => setPlacing(false)} value={where} onPick={setWhere} />
         </div>
 
         {/* Who's hosting, and what it's about. */}
         <div className="glass flex flex-col items-center gap-1.5 rounded-[28px] px-[18px] py-[18px] text-center">
-          {host && <Avatar name={host.name} hue={host.hue} size={38} />}
+          {host && <PlanFace name={host.name} hue={host.hue} photo={host.photo ?? hostFace ?? null} size={38} />}
           {host && <p className="pt-0.5 text-[17px] leading-[22px] font-semibold" dir="auto">{t("chats.plan.hostedBy", { name: host.name })}</p>}
           <textarea
             value={details}
@@ -425,10 +498,16 @@ export function PlanForm({
           {links.length > 0 && (
             <ul className="flex flex-col gap-1.5">
               {links.map((l, i) => (
-                <li key={`${i}:${l.url}`} className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[13px]">
-                  <span className="min-w-0 flex-1 truncate" dir="auto">
-                    <span className="font-medium">{l.label ?? new URL(l.url).hostname.replace(/^www\./, "")}</span>
-                    {l.label && <span className="ms-1.5 text-muted-foreground">{new URL(l.url).hostname.replace(/^www\./, "")}</span>}
+                <li key={`${i}:${l.url}`} className="flex min-h-12 items-center gap-2.5 rounded-xl bg-foreground/[0.05] ps-2 pe-1 text-[13px]" data-plan-link-row>
+                  {linkShots[l.url] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={linkShots[l.url].url} alt="" className="size-9 shrink-0 rounded-[9px] object-cover" data-plan-link-shot />
+                  ) : (
+                    <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[9px] bg-foreground/[0.08]"><Link2 size={16} strokeWidth={2} /></span>
+                  )}
+                  <span className="min-w-0 flex-1" dir="auto">
+                    <span className="block truncate font-medium">{l.label ?? l.preview?.title ?? new URL(l.url).hostname.replace(/^www\./, "")}</span>
+                    <span className="block truncate text-muted-foreground">{l.preview?.site ?? new URL(l.url).hostname.replace(/^www\./, "")}</span>
                   </span>
                   <button type="button" aria-label={`${t("common.delete")}: ${l.label ?? l.url}`} onClick={() => setLinks((all) => all.filter((_, j) => j !== i))} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
                     <X size={14} strokeWidth={2.2} aria-hidden />

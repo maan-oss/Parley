@@ -536,4 +536,9 @@ export const uk: Translation<typeof en> = {
   "plan.link": "Посилання",
   "plan.photographic": "Фотографії",
   "plan.duplicate": "Дублювати",
+  "plan.placeSearch": "Пошук місця",
+  "plan.placeUse": "Використати «{place}»",
+  "plan.placeRemove": "Вилучити місце",
+  "plan.offBy": "{name} скасував(ла) цей план.",
+  "plan.offYou": "Ви скасували цей план.",
 };

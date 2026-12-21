@@ -6,16 +6,17 @@ import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
 import { Ban, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, Pencil, Share, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanNews } from "@/lib/plans";
+import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, placeMapsUrl, planLink, planOwnPhotos, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanLink, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
-import { PlanCover, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
-import { addPhoto, callOffPlan, changePlan, makePlan, removePhoto, sendAnswer } from "./plan-api";
-import type { PlanPhotoPick } from "./plan-form";
+import { CLUSTER_MAX, PlanCover, PlanFace, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
+import { callOffPlan, changePlan, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
+import { PlaceGlyph } from "./plan-place";
+import type { PlanShots } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanCosts } from "./plan-costs";
 import { PlanWatch } from "./plan-news";
@@ -83,6 +84,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const [entering, setEntering] = useState(true);
   const ready = live.status === "ready";
   const own = usePlanPhoto(id, planKey, ready ? live.plan.photo : undefined);
+  // Its host's own photo, when the plan carries it.
+  const face = usePlanPhoto(id, planKey, ready ? live.plan.hostPhoto : undefined, true);
   useSheetTint(ready ? (live.plan.photo && own.tint) || coverTint(live.plan.cover) : null);
   useEffect(() => {
     if (!ready) return;
@@ -157,12 +160,12 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const toggle = (list: number[], i: number) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i].sort((a, b) => a - b));
 
   // Its maker's change. A new time (one picked, or moved) is told to everyone who asked to hear, in the maker's words.
-  const save = async (picked: PlanBody, photo: PlanPhotoPick | null = null) => {
+  const save = async (picked: PlanBody, shots: PlanShots = {}) => {
     let next = picked;
-    if (photo) {
-      const up = await addPhoto(id, key, photo.thumb, photo.full, true);
-      if (!up.ok) return false;
-      next = { ...next, photo: up.value.id };
+    if (shots.background || shots.host || shots.links) {
+      const named = await placeShots(id, key, next, shots);
+      if (!named) return false;
+      next = named;
     }
     const was = planTime(plan);
     const now = planTime(next);
@@ -170,8 +173,9 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     const note = moved ? { title: next.title, body: t("chats.plan.noteTime", { when: whenWords(now, locale, format) }) } : undefined;
     const res = await changePlan(id, key, next, note);
     if (!res.ok) return false;
-    // A background photo given up (for another, or for a cover) goes from the plan's photos too.
-    if (plan.photo && plan.photo !== next.photo) void removePhoto(id, plan.photo, true);
+    // A picture of the plan's own given up (its background changed, a link taken out) goes from the plan's photos too.
+    const kept = planOwnPhotos(next);
+    for (const was of planOwnPhotos(plan)) if (!kept.has(was)) void removePhoto(id, was, true);
     setEditing(false);
     live.refresh();
     return true;
@@ -225,7 +229,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const asks = plan.asks ?? [];
   const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
   // Its own photo for the background, when its maker gave it one; it isn't one of the day's photos.
-  const album = wire.photos.filter((p) => p.id !== plan.photo);
+  const ownPhotos = planOwnPhotos(plan);
+  const album = wire.photos.filter((p) => !ownPhotos.has(p.id));
   // The colour the page takes from its background (a cover's own, or its maker's photo's), and that colour's pale and deep sides.
   const tint = (plan.photo && own.tint) || coverTint(plan.cover);
   const look = { ...INVITE_LOOK, "--plan-tint": tint, "--plan-accent": `color-mix(in oklab, ${tint} 32%, white)`, "--plan-deep": `color-mix(in oklab, ${tint} 52%, black)` } as CSSProperties;
@@ -257,7 +262,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           },
         ]
       : [
-          { key: "share", label: t("chats.plan.shareLink"), icon: Share, onSelect: () => void share() },
+          ...(off ? [] : [{ key: "share", label: t("chats.plan.shareLink"), icon: Share, onSelect: () => void share() }]),
           { key: "copy", label: t("chats.plan.copyLink"), icon: Link2, onSelect: () => void copyText(link) },
           ...(isMaker && !off
             ? [
@@ -329,7 +334,15 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-3 pb-10">
         {off && (
           <motion.div {...enter(1)} role="status" className={cn(tile, "items-center px-4 py-[18px] text-center")} data-plan-off>
-            <p className="text-[17px] font-semibold tracking-[-0.01em]">{t("chats.plan.off")}</p>
+            <CalendarOff size={22} strokeWidth={1.8} aria-hidden className="mb-1.5 text-(--plan-accent)" />
+            <p className="text-[17px] leading-snug font-semibold tracking-[-0.01em]" dir="auto">{isMaker ? t("chats.plan.offYou") : t("chats.plan.offBy", { name: first(wire.creator.name) })}</p>
+            {/* Its maker can start it again as a new plan, everything kept but the time. */}
+            {isMaker && (
+              <button type="button" onClick={() => setDuplicating(true)} className="mt-3 flex h-[42px] items-center gap-2 rounded-full bg-white/16 px-5 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]" data-plan-again>
+                <Copy size={16} strokeWidth={2} aria-hidden />
+                {t("chats.plan.duplicate")}
+              </button>
+            )}
           </motion.div>
         )}
 
@@ -392,7 +405,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         )}
 
         {/* Finding a time: which work for each person, how many can make each, and (for its maker) picking one. */}
-        {plan.times.length > 1 && (
+        {plan.times.length > 1 && !off && (
           <motion.section {...enter(2)} className={cn(tile, "gap-1 px-2 pt-4 pb-2")} aria-labelledby="plan-times">
             <h2 id="plan-times" className={cn(label, "pb-1.5")}>{t("chats.plan.whichTimes")}</h2>
             <ul className="flex flex-col">
@@ -419,7 +432,6 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                           {hoursWords(time, format)} · {t("chats.plan.canMake", { count: can.length })}
                         </span>
                       </span>
-                      <Faces people={can} creator={wire.creator} />
                     </button>
                     {isMaker && !off && !picked && (
                       <button type="button" onClick={() => void save({ ...plan, fixed: i })} className="h-8 shrink-0 rounded-full bg-white/16 px-3.5 text-[12px] font-semibold transition-colors hover:bg-white/22" data-plan-pick={i}>
@@ -436,7 +448,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
         {/* Who's hosting, what it's about, and what the host has told everyone since. */}
         <motion.section {...enter(2)} className={cn(tile, "items-center gap-1.5 px-5 py-[18px] text-center")} data-plan-host>
-          <Avatar name={wire.creator.name} hue={wire.creator.hue} size={38} />
+          <PlanFace name={wire.creator.name} hue={wire.creator.hue} photo={face.url} size={44} />
           <h2 className="pt-0.5 text-[16px] leading-snug font-semibold" dir="auto">{t("chats.plan.hostedBy", { name: wire.creator.name })}</h2>
           {plan.details && <p className="text-[16px] leading-[1.4] whitespace-pre-wrap" dir="auto">{plan.details}</p>}
           {news.map((n) => (
@@ -470,51 +482,39 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                 ))}
               </span>
             )}
-            {coming.length > 0 && <FaceCluster faces={coming.map((p) => ({ who: p.who, name: p.answer.name, hue: hueFor(p) }))} />}
-            {said && (
-              <span className="flex flex-col items-center">
-                <span className="line-clamp-3 text-[15px] leading-snug" dir="auto">{said.answer.note}</span>
+            {coming.length > 0 && <FaceCluster faces={coming.map((p) => ({ who: p.who, name: p.answer.name, hue: hueFor(p), photo: p.who === wire.creator.id ? face.url : null }))} />}
+            {said && !off && (
+              <span className="flex max-w-full flex-col items-center">
+                <span className="line-clamp-2 text-[15px] leading-snug [overflow-wrap:anywhere]" dir="auto">{said.answer.note}</span>
                 <span className="text-[13px] text-muted-foreground" dir="auto">{said.who === me ? t("common.you") : said.answer.name}</span>
               </span>
             )}
           </button>
         </motion.section>
 
-        {/* Where: its own words, and the way into Maps. */}
-        {plan.place && (
-          <motion.section {...enter(4)} className={cn(tile, "items-center gap-2.5 px-5 py-[18px] text-center")}>
+        {/* Where: the kind of place it is, its name and the rest of its address, and the way into Maps. */}
+        {plan.place && !off && (
+          <motion.section {...enter(4)} className={cn(tile, "items-center gap-2 px-5 py-[18px] text-center")} data-plan-place>
             <h2 className={label}>{t("thread.preview.location")}</h2>
-            <p className="text-[17px] leading-snug font-medium" dir="auto">{plan.place}</p>
-            <a href={`https://maps.google.com/?q=${encodeURIComponent(plan.place)}`} target="_blank" rel="noopener noreferrer" className="flex h-[38px] items-center gap-[7px] rounded-full bg-white/16 px-4 text-[13px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]">
+            <PlaceGlyph kind={plan.where?.kind ?? "pin"} size={52} className="my-0.5" />
+            <p className="line-clamp-2 text-[17px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{plan.where?.name ?? plan.place}</p>
+            {plan.where?.detail && <p className="-mt-1 line-clamp-2 text-[13px] leading-snug text-muted-foreground" dir="auto">{plan.where.detail}</p>}
+            <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" className="mt-1 flex h-[38px] items-center gap-[7px] rounded-full bg-white/16 px-4 text-[13px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]">
               <MapPin size={15} strokeWidth={2} aria-hidden />
               {t("thread.location.openMaps")}
             </a>
           </motion.section>
         )}
 
-        {/* Its links, each a tile of its own: what it is, and where it goes. */}
-        {plan.links?.map((l, i) => {
-          const host = (() => {
-            try {
-              return new URL(l.url).hostname.replace(/^www\./, "");
-            } catch {
-              return l.url;
-            }
-          })();
-          return (
-            <motion.a {...enter(4)} key={`${i}:${l.url}`} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className={cn(tile, "items-center gap-2 px-5 py-[18px] text-center transition-[scale] active:scale-[0.98]")} data-plan-url={i}>
-              <span className={label}>{t("chats.plan.link")}</span>
-              <span className="my-0.5 grid size-14 place-items-center rounded-[16px] bg-white/94 text-(--plan-deep)">
-                <Link2 size={26} strokeWidth={2} aria-hidden />
-              </span>
-              <span className="line-clamp-2 text-[16px] font-semibold" dir="auto">{l.label ?? host}</span>
-              {l.label && <span className="truncate text-[13px] text-muted-foreground">{host}</span>}
-            </motion.a>
-          );
-        })}
+        {/* Its links, each a tile of its own: the page's own card when it has one (picture, title, site), and where it goes. */}
+        {!off && plan.links?.map((l, i) => (
+          <motion.div {...enter(4)} key={`${i}:${l.url}`}>
+            <LinkTile id={id} planKey={key} link={l} index={i} />
+          </motion.div>
+        ))}
 
         {/* Things to bring: who's bringing what. */}
-        {plan.bring.length > 0 && (
+        {plan.bring.length > 0 && !off && (
           <motion.section {...enter(5)} className={cn(tile, "gap-1 px-3 pt-4 pb-2")} aria-labelledby="plan-bring">
             <h2 id="plan-bring" className={cn(label, "pb-1")}>{t("chats.plan.bringTitle")}</h2>
             <ul className="flex flex-col">
@@ -537,7 +537,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         )}
 
         {/* The questions its maker asked: this person's answer to each, and everyone else's under it. */}
-        {asks.length > 0 && (
+        {asks.length > 0 && !off && (
           <motion.section {...enter(5)} className={cn(tile, "gap-4 px-5 py-[18px]")} aria-labelledby="plan-asks">
             <h2 id="plan-asks" className={label}>{t("chats.plan.questions")}</h2>
             {asks.map((q, i) => {
@@ -572,7 +572,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         )}
 
         {/* Photos from the day, once the day has come (or once there are some). */}
-        {(album.length > 0 || (!!at && openedAt >= at.start - 60 * 60_000)) && (
+        {(album.length > 0 || ((!!mine || isMaker) && !off)) && (
           <motion.div {...enter(6)} className="empty:hidden">
             <PlanPhotos
               id={id}
@@ -654,13 +654,13 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                 </h3>
                 {[...g.people].sort((a, b) => Number(b.who === wire.creator.id) - Number(a.who === wire.creator.id)).map((p) => (
                   <div key={p.who} className="flex min-h-14 items-center gap-3 rounded-2xl bg-foreground/[0.045] px-3 py-2">
-                    <Avatar name={p.answer.name} hue={hueFor(p)} size={38} />
+                    <PlanFace name={p.answer.name} hue={hueFor(p)} photo={p.who === wire.creator.id ? face.url : null} size={38} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className="truncate text-[16px] font-medium" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
                         {!!p.answer.plus && <span className="shrink-0 rounded-full bg-foreground/[0.08] px-2 py-0.5 text-[12px] font-semibold tabular-nums">+{format.number(p.answer.plus)}</span>}
                       </span>
-                      {p.answer.note && <span className="line-clamp-3 text-[13px] leading-snug text-muted-foreground italic" dir="auto">{p.answer.note}</span>}
+                      {p.answer.note && <span className="line-clamp-2 text-[13px] leading-snug text-muted-foreground italic [overflow-wrap:anywhere]" dir="auto">{p.answer.note}</span>}
                     </span>
                   </div>
                 ))}
@@ -669,26 +669,24 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         </div>
       </Sheet>
       <Sheet open={editing} onClose={() => setEditing(false)} title={t("chats.plan.edit")} className="invite-sheet">
-        <PlanForm initial={plan} planRef={{ id, key }} host={wire.creator} submitLabel={t("common.save")} onSubmit={save} />
+        <PlanForm initial={plan} planRef={{ id, key }} host={{ ...wire.creator, photo: face.url }} submitLabel={t("common.save")} onSubmit={save} />
       </Sheet>
       {/* Duplicate: a new plan started from this one, opened as soon as it is made. */}
       <Sheet open={duplicating} onClose={() => setDuplicating(false)} title={t("chats.menu.newPlan")} className="invite-sheet">
         <PlanForm
           seed={plan}
           seedPhoto={plan.photo ? own.url : null}
-          host={wire.creator}
+          host={{ ...wire.creator, photo: face.url }}
+          hostFace={face.url}
           submitLabel={t("chats.plan.create")}
-          onSubmit={async (next, photo) => {
+          onSubmit={async (next, shots) => {
             let made = next;
             const k = newPlanKey();
             const res = await makePlan(k, made);
             if (!res.ok) return false;
-            if (photo) {
-              const up = await addPhoto(res.value.id, k, photo.thumb, photo.full, true);
-              if (up.ok) {
-                const named = { ...made, photo: up.value.id };
-                if ((await changePlan(res.value.id, k, named)).ok) made = named;
-              }
+            if (shots.background || shots.host || shots.links) {
+              const named = await placeShots(res.value.id, k, made, shots);
+              if (named && named !== made && (await changePlan(res.value.id, k, named)).ok) made = named;
             }
             await sendAnswer(res.value.id, k, { name: wire.creator.name, choice: "yes", can: made.times.map((_, i) => i), bring: [] }, true);
             window.location.assign(planLink(window.location.origin, res.value.id, k));
@@ -879,42 +877,74 @@ function NoteSheet({ open, onClose, onPost }: { open: boolean; onClose: () => vo
   );
 }
 
-// The faces of everyone coming, gathered as Apple Invites gathers them: the first in the middle and largest, the rest round
-// it at sizes of their own. Past eight, the last bubble counts the rest. Where each sits (from the middle) is laid out by
-// hand, so no two overlap and the group reads as one.
-const CLUSTER: readonly (readonly [number, number, number])[] = [
-  [0, 0, 70],
-  [-66, 8, 50],
-  [64, -6, 54],
-  [-22, -58, 38],
-  [30, 56, 42],
-  [-40, 58, 34],
-  [26, -56, 36],
-  [-112, -22, 32],
-];
-function FaceCluster({ faces }: { faces: { who: string; name: string; hue: number }[] }) {
+// The faces of everyone coming, gathered the way an iPhone gathers a group's at the top of its conversation (plan-parts.tsx
+// clusterLayout): each in a place of its own, the host first. Past seven, the last one counts the rest.
+function FaceCluster({ faces }: { faces: { who: string; name: string; hue: number; photo?: string | null }[] }) {
   const { format } = useI18n();
-  const shown = faces.slice(0, CLUSTER.length);
+  const shown = faces.slice(0, CLUSTER_MAX);
   const more = faces.length - shown.length;
-  if (shown.length === 1) return <Avatar name={shown[0].name} hue={shown[0].hue} size={64} />;
-  const flat = shown.length <= 3;
+  const spots = clusterLayout(shown.length);
+  // The gathering's own width: a little for one or two, more as it fills.
+  const width = shown.length <= 2 ? 124 : shown.length <= 4 ? 148 : 172;
   return (
-    <span aria-hidden className="relative block w-full" style={{ height: flat ? 84 : 164 }}>
+    <span aria-hidden className="relative block" style={{ width, height: width * (shown.length === 2 ? 0.82 : shown.length === 1 ? 0.6 : 1) }} data-plan-faces={shown.length}>
       {shown.map((p, i) => {
-        const [x, y, size] = CLUSTER[i];
+        const [x, y, d] = spots[i];
+        const size = Math.round(d * width);
         return (
-          <span key={p.who} className="absolute top-1/2 left-1/2" style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${flat ? 0 : y}px))` }}>
+          <span key={p.who} className="absolute top-1/2 left-1/2 rounded-full shadow-[0_0_0_2.5px_color-mix(in_oklab,var(--plan-deep)_70%,transparent)]" style={{ width: size, height: size, transform: `translate(calc(-50% + ${Math.round(x * width)}px), calc(-50% + ${Math.round(y * width)}px))` }}>
             {i === shown.length - 1 && more > 0 ? (
-              <span className="grid place-items-center rounded-full bg-white/20 text-[12px] font-semibold" style={{ width: size, height: size }}>
+              <span className="grid size-full place-items-center rounded-full bg-white/22 font-semibold tabular-nums" style={{ fontSize: Math.round(size * 0.34) }}>
                 +{format.number(more + 1)}
               </span>
             ) : (
-              <Avatar name={p.name} hue={p.hue} size={size} />
+              <PlanFace name={p.name} hue={p.hue} photo={p.photo} size={size} />
             )}
           </span>
         );
       })}
     </span>
+  );
+}
+
+// One of a plan's links: the page's own card when its maker's app read one (its picture across the top, its title, its
+// site), else what its maker called it over a plain glyph. The whole tile opens it.
+function LinkTile({ id, planKey, link, index }: { id: string; planKey: string; link: PlanLink; index: number }) {
+  const { t } = useI18n();
+  const shot = usePlanPhoto(id, planKey, link.preview?.photo, true).url;
+  const host = (() => {
+    try {
+      return new URL(link.url).hostname.replace(/^www\./, "");
+    } catch {
+      return link.url;
+    }
+  })();
+  const title = link.label ?? link.preview?.title ?? host;
+  const site = link.preview?.site ?? host;
+  return (
+    <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="glass flex flex-col overflow-hidden rounded-[28px] text-center transition-[scale] active:scale-[0.98]" data-plan-url={index}>
+      {link.preview?.photo ? (
+        // The picture keeps the tile's shape while it is opened with the key, so nothing jumps when it arrives.
+        <span className="block aspect-[1.91/1] w-full bg-white/8" data-plan-url-shot>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {shot && <img src={shot} alt="" className="size-full object-cover" />}
+        </span>
+      ) : (
+        <span className="flex flex-col items-center gap-2 px-5 pt-[18px]">
+          <span className="text-[15px] font-semibold text-(--plan-accent)">{t("chats.plan.link")}</span>
+          <span className="my-0.5 grid size-14 place-items-center rounded-[16px] bg-white/94 text-(--plan-deep)">
+            <Link2 size={26} strokeWidth={2} aria-hidden />
+          </span>
+        </span>
+      )}
+      <span className={cn("flex flex-col items-center gap-0.5 px-5 pb-[18px]", link.preview?.photo ? "pt-3.5" : "pt-2")}>
+        <span className="line-clamp-2 text-[16px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{title}</span>
+        <span className="flex max-w-full items-center gap-1.5 text-[13px] text-muted-foreground">
+          <Link2 size={13} strokeWidth={2} aria-hidden className="shrink-0" />
+          <span className="truncate">{site}</span>
+        </span>
+      </span>
+    </a>
   );
 }
 
@@ -997,19 +1027,6 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
 }
 
 // A few faces of the people who can make a time, overlapping.
-function Faces({ people, creator }: { people: PlanPerson[]; creator: { id: string; hue: number } }) {
-  if (people.length === 0) return null;
-  return (
-    <span aria-hidden className="flex shrink-0 -space-x-2 rtl:space-x-reverse">
-      {people.slice(0, 3).map((p) => (
-        <span key={p.who} className="rounded-full ring-2 ring-background">
-          <Avatar name={p.answer.name} hue={p.who === creator.id ? creator.hue : hueOf(p.who)} size={24} />
-        </span>
-      ))}
-    </span>
-  );
-}
-
 // Inside the app: the plan over the screen it was opened from (grow-overlay.tsx), growing out of its card in a chat on a phone.
 export function PlanOverlay({ id, planKey, onClose, from }: { id: string; planKey: string; onClose: () => void; from?: () => HTMLElement | null }) {
   return (

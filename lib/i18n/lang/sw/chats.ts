@@ -494,4 +494,9 @@ export const sw: Translation<typeof en> = {
   "plan.link": "Kiungo",
   "plan.photographic": "Picha",
   "plan.duplicate": "Nakili",
+  "plan.placeSearch": "Tafuta mahali",
+  "plan.placeUse": "Tumia “{place}”",
+  "plan.placeRemove": "Ondoa mahali",
+  "plan.offBy": "{name} ameghairi mpango huu.",
+  "plan.offYou": "Umeghairi mpango huu.",
 };

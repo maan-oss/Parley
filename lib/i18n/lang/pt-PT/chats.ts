@@ -504,4 +504,9 @@ export const ptPT: Translation<typeof en> = {
   "plan.link": "Ligação",
   "plan.photographic": "Fotografias",
   "plan.duplicate": "Duplicar",
+  "plan.placeSearch": "Procurar um local",
+  "plan.placeUse": "Usar “{place}”",
+  "plan.placeRemove": "Remover local",
+  "plan.offBy": "{name} cancelou este plano.",
+  "plan.offYou": "Cancelou este plano.",
 };

@@ -536,4 +536,9 @@ export const ga: Translation<typeof en> = {
   "plan.link": "Nasc",
   "plan.photographic": "Grianghraif",
   "plan.duplicate": "Dúblaigh",
+  "plan.placeSearch": "Cuardaigh áit",
+  "plan.placeUse": "Úsáid “{place}”",
+  "plan.placeRemove": "Bain an suíomh",
+  "plan.offBy": "Chuir {name} an plean seo ar ceal.",
+  "plan.offYou": "Chuir tú an plean seo ar ceal.",
 };

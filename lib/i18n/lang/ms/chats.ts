@@ -494,4 +494,9 @@ export const ms: Translation<typeof en> = {
   "plan.link": "Pautan",
   "plan.photographic": "Fotografi",
   "plan.duplicate": "Duplikasi",
+  "plan.placeSearch": "Cari tempat",
+  "plan.placeUse": "Guna “{place}”",
+  "plan.placeRemove": "Alih keluar lokasi",
+  "plan.offBy": "{name} membatalkan rancangan ini.",
+  "plan.offYou": "Anda membatalkan rancangan ini.",
 };

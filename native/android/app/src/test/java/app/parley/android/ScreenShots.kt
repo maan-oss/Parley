@@ -1560,10 +1560,12 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(900)
         compose.onNodeWithText("Location").performClick()
         compose.mainClock.advanceTimeBy(700)
-        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Rose garden lawn, City Botanic Gardens")
+        // Where: searched for as it is typed, each place with the picture for its kind; picking one puts the sheet away.
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("botanic")
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("City Botanic Gardens").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(300)
         shot("85f-plan-location")
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithText("City Botanic Gardens").performClick()
         compose.mainClock.advanceTimeBy(900)
         compose.onNodeWithContentDescription("Add a description.").performScrollTo().performTextInput("Bring a rug. I’ll sort the cheese and something cold to drink.")
         compose.onNodeWithContentDescription("Paste a link", substring = true).performScrollTo().performTextInput("open.spotify.com/playlist/37i9dQZF1DX")
@@ -1603,6 +1605,8 @@ class ScreenShots {
         shot("87b-plan-page-lower")
     }
 
+    private class PlanPhotosPick(val full: ByteArray, val thumb: ByteArray)
+
     /** Everything a plan's maker sees on its page: the page with answers in, its menus, sheets, Edit, Duplicate and Call off. */
     @Test
     fun plansHost() {
@@ -1615,15 +1619,34 @@ class ScreenShots {
             .put("bring", org.json.JSONArray(listOf("Cake", "Balloons", "Ice"))).put("cover", 19).put("party", true).put("spots", 12).put("asks", org.json.JSONArray(listOf("Any food allergies?")))
             .put("links", org.json.JSONArray().put(org.json.JSONObject().put("url", "https://open.spotify.com/playlist/37i9dQZF1DX").put("label", "Party playlist")))
             .put("news", org.json.JSONArray().put(org.json.JSONObject().put("at", System.currentTimeMillis() - 3_600_000L).put("text", "Parking is behind the building, off Wandoo St.")))
+            .put("where", org.json.JSONObject().put("name", "The Terrace").put("detail", "14 James St, Fortitude Valley").put("kind", "drinks").put("lat", -27.4582).put("lon", 153.0392))
+            .put("place", "The Terrace")
         val made = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan.toString(), "Lena Brooks") })
         val id = made.optString("id"); val key = made.optString("key")
+        // Pictures of the plan's own, as its maker's app puts them there: its host's face and its link's card, each sealed as one
+        // of its photos. (The app's own backgrounds stand in for a face and a page's picture.)
+        fun picture(n: Int): PlanPhotosPick {
+            val bmp = ParleyApp.instance.assets.open("plan-covers/$n.webp").use { android.graphics.BitmapFactory.decodeStream(it) }
+            fun jpeg(b: android.graphics.Bitmap) = java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, it) }.toByteArray()
+            return PlanPhotosPick(jpeg(bmp), jpeg(android.graphics.Bitmap.createScaledBitmap(bmp, 360, 480, true)))
+        }
+        fun add(who: Engine, n: Int): String = picture(n).let { p -> org.json.JSONObject(runBlocking { who.planPhotoAdd(id, key, p.full, p.thumb) }).optString("id") }
+        val face = add(repo.engine, 24)
+        val card = add(repo.engine, 22)
+        plan.put("hostPhoto", face)
+        plan.put("links", org.json.JSONArray().put(org.json.JSONObject().put("url", "https://open.spotify.com/playlist/37i9dQZF1DX").put("preview", org.json.JSONObject().put("title", "Party playlist: 30 songs for Mia").put("site", "Spotify").put("photo", card))))
+        org.junit.Assert.assertTrue(org.json.JSONObject(runBlocking { repo.engine.planChange(id, key, plan.toString(), "", "") }).optBoolean("ok"))
         fun answer(who: Engine, name: String, choice: String, plus: Int, note: String, bring: List<Int> = emptyList()) = runBlocking {
             who.planAnswer(id, key, org.json.JSONObject().put("name", name).put("choice", choice).put("can", org.json.JSONArray(if (choice == "no") emptyList<Int>() else listOf(0))).put("bring", org.json.JSONArray(bring)).put("plus", plus)
                 .put("replies", org.json.JSONArray(listOf(if (choice == "yes") "None" else ""))).put("note", note).toString())
         }
-        answer(friend("Ravi Kumar"), "Ravi Kumar", "yes", 1, "Bringing my sister. I’ve got the balloons.", listOf(1))
-        answer(friend("Noor Haddad"), "Noor Haddad", "maybe", 0, "Waiting on my roster, will know Friday.")
+        val ravi = friend("Ravi Kumar"); val noor = friend("Noor Haddad")
+        answer(ravi, "Ravi Kumar", "yes", 1, "Bringing my sister. I’ve got the balloons, and I can pick up the cake on the way if someone sends me the address of the bakery before Friday.", listOf(1))
+        answer(noor, "Noor Haddad", "maybe", 0, "Waiting on my roster, will know Friday.")
         answer(friend("Tom Becker"), "Tom Becker", "no", 0, "Away that week. Give her a hug from me.")
+        listOf("Sam Okafor", "Priya Nair", "Leo Martin", "Hana Sato").forEach { answer(friend(it), it, "yes", 0, "") }
+        // The album: anyone who has answered adds theirs.
+        add(ravi, 21); add(ravi, 23); add(noor, 26)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
         compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
@@ -1631,7 +1654,7 @@ class ScreenShots {
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(25) }
         shot("91-host-page")
         // Down the page a screen at a time, so every tile is seen once.
-        listOf("91b-host-lower", "91c-host-lowest", "91c2-host-foot").forEach { name ->
+        listOf("91b-host-lower", "91c-host-lowest", "91c2-host-foot", "91c3-host-album").forEach { name ->
             compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp(startY = height * 0.78f, endY = height * 0.3f, durationMillis = 900) }
             repeat(24) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
             shot(name)
@@ -1647,7 +1670,7 @@ class ScreenShots {
         shot("91e-host-calendar")
         compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
         compose.mainClock.advanceTimeBy(600)
-        repeat(3) {
+        repeat(4) {
             compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeDown() }
             compose.mainClock.advanceTimeBy(600)
         }
@@ -1691,7 +1714,7 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(900)
         shot("91k-host-calloff")
         compose.onAllNodesWithText("Call off").onLast().performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("This plan is off.").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("You called this plan off.").fetchSemanticsNodes().isNotEmpty() }
         repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("91l-host-off")
     }

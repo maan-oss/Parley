@@ -121,7 +121,7 @@ import { parseCircle, scopeOf } from "@/lib/server/status-audience";
 import { previewForSend } from "@/lib/server/link-preview";
 import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
 import { emptyState, defaultSettings } from "@/lib/defaults";
-import { lookupAllowed, placeAt, searchDestinations, searchPlaces, type Place } from "@/lib/server/geo";
+import { lookupAllowed, placeAt, searchDestinations, searchPlaces, searchVenues, type Place, type Venue } from "@/lib/server/geo";
 import { forgetMeet } from "@/lib/server/meet-profile";
 import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
 import { translateFor, translationOffered, type Translated } from "@/lib/server/translate";
@@ -1776,6 +1776,20 @@ export async function findDestination(query: string, near?: { lat: number; lng: 
   const area = near && Number.isFinite(near.lat) && Number.isFinite(near.lng) && Math.abs(near.lat) <= 90 && Math.abs(near.lng) <= 180 ? { lat: rough(near.lat), lng: rough(near.lng) } : null;
   try {
     return { ok: true, places: await searchDestinations(query, await requestLanguage(), area) };
+  } catch {
+    return failure("meet.placeFailed");
+  }
+}
+
+// Places for where a plan is (plan-place.tsx): what was typed is looked up and dropped. The place picked is sealed in the
+// plan by the app, and never comes back here.
+export async function findVenue(query: string): Promise<Result<{ places: Venue[] }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof query !== "string" || query.trim().length < 2) return { ok: true, places: [] };
+  if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
+  try {
+    return { ok: true, places: await searchVenues(query, await requestLanguage()) };
   } catch {
     return failure("meet.placeFailed");
   }

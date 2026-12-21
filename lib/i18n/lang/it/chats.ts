@@ -501,4 +501,9 @@ export const it: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Fotografie",
   "plan.duplicate": "Duplica",
+  "plan.placeSearch": "Cerca un luogo",
+  "plan.placeUse": "Usa «{place}»",
+  "plan.placeRemove": "Rimuovi luogo",
+  "plan.offBy": "{name} ha annullato questo piano.",
+  "plan.offYou": "Hai annullato questo piano.",
 };

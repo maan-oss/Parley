@@ -494,4 +494,9 @@ export const ky: Translation<typeof en> = {
   "plan.link": "Шилтеме",
   "plan.photographic": "Фотосүрөттөр",
   "plan.duplicate": "Көчүрмөлөө",
+  "plan.placeSearch": "Жер издөө",
+  "plan.placeUse": "«{place}» колдонуу",
+  "plan.placeRemove": "Жайгашкан жерди алып салуу",
+  "plan.offBy": "{name} бул планды жокко чыгарды.",
+  "plan.offYou": "Сиз бул планды жокко чыгардыңыз.",
 };

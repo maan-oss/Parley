@@ -494,4 +494,9 @@ export const ha: Translation<typeof en> = {
   "plan.link": "Hanyar haɗi",
   "plan.photographic": "Hotuna",
   "plan.duplicate": "Kwafa",
+  "plan.placeSearch": "Nemo wuri",
+  "plan.placeUse": "Yi amfani da “{place}”",
+  "plan.placeRemove": "Cire wuri",
+  "plan.offBy": "{name} ya soke wannan shirin.",
+  "plan.offYou": "Ka soke wannan shirin.",
 };

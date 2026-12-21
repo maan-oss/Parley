@@ -494,4 +494,9 @@ export const kn: Translation<typeof en> = {
   "plan.link": "ಲಿಂಕ್",
   "plan.photographic": "ಛಾಯಾಚಿತ್ರಗಳು",
   "plan.duplicate": "ನಕಲು ಮಾಡಿ",
+  "plan.placeSearch": "ಸ್ಥಳವನ್ನು ಹುಡುಕಿ",
+  "plan.placeUse": "“{place}” ಬಳಸಿ",
+  "plan.placeRemove": "ಸ್ಥಳವನ್ನು ತೆಗೆದುಹಾಕಿ",
+  "plan.offBy": "{name} ಈ ಯೋಜನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಿದ್ದಾರೆ.",
+  "plan.offYou": "ನೀವು ಈ ಯೋಜನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಿದ್ದೀರಿ.",
 };

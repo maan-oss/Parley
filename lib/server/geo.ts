@@ -177,3 +177,102 @@ export async function searchDestinations(query: string, lang: string, near: { la
   remember(key, unique);
   return unique;
 }
+
+// ----- Where a plan is (components/parley/plan-place.tsx) -----
+
+// A place for a plan: its name, the rest of its address, its point, and what kind of place it is, so the plan can show a
+// small picture for it (a stadium, a bar, a house). Only the typed text goes to the lookup service; the place picked is
+// sealed in the plan by the app and never comes back here.
+export interface Venue {
+  name: string;
+  detail: string;
+  kind: string;
+  lat: number;
+  lng: number;
+}
+
+// OpenStreetMap's main tag for a place (key and value), and the level of an address Photon found (house, street, city),
+// to one of lib/plans.ts PLACE_KINDS.
+export function venueKind(key: string | undefined, value: string | undefined, level?: string): string {
+  const k = key ?? "";
+  const v = value ?? "";
+  const is = (...all: string[]) => all.includes(v);
+  if ((k === "leisure" && is("stadium", "pitch", "track", "sports_centre", "ice_rink", "golf_course")) || (k === "building" && is("stadium", "grandstand"))) return "stadium";
+  if (k === "amenity" && is("bar", "pub", "nightclub", "biergarten")) return "drinks";
+  if (k === "amenity" && is("restaurant", "cafe", "fast_food", "food_court", "ice_cream")) return "food";
+  if ((k === "leisure" && is("amusement_arcade", "bowling_alley", "escape_game", "miniature_golf", "trampoline_park", "water_park", "adult_gaming_centre", "indoor_play")) || (k === "tourism" && is("theme_park")) || (k === "amenity" && is("casino"))) return "play";
+  if (k === "amenity" && is("cinema", "theatre", "arts_centre", "events_venue", "conference_centre", "community_centre", "music_venue")) return "show";
+  if ((k === "leisure" && is("park", "garden", "nature_reserve", "playground", "dog_park")) || (k === "tourism" && is("picnic_site", "camp_site", "caravan_site")) || (k === "natural" && is("wood", "peak", "tree")) || (k === "landuse" && is("forest", "recreation_ground", "village_green"))) return "park";
+  if ((k === "natural" && is("beach", "water", "bay", "coastline")) || (k === "leisure" && is("beach_resort", "swimming_pool", "marina")) || k === "waterway") return "water";
+  if (k === "tourism" && is("hotel", "hostel", "motel", "guest_house", "apartment", "chalet", "resort")) return "hotel";
+  if (k === "shop" || (k === "amenity" && is("marketplace"))) return "shop";
+  if (k === "amenity" && is("school", "university", "college", "library", "kindergarten")) return "school";
+  if (k === "amenity" && is("place_of_worship")) return "worship";
+  if (k === "aeroway") return "plane";
+  if (k === "railway" || (k === "amenity" && is("bus_station", "ferry_terminal")) || (k === "public_transport" && is("station"))) return "train";
+  if ((k === "tourism" && is("museum", "attraction", "gallery", "viewpoint", "zoo", "aquarium", "artwork")) || k === "historic") return "sight";
+  if (k === "leisure" && is("fitness_centre", "sports_hall", "dance")) return "gym";
+  if (k === "place" && is("city", "town", "village", "suburb", "neighbourhood", "quarter", "borough", "hamlet", "county", "state", "country", "island", "locality")) return "city";
+  if (k === "boundary" || level === "city" || level === "district" || level === "county" || level === "state" || level === "country" || level === "locality") return "city";
+  if (k === "highway" || k === "building" || (k === "place" && is("house")) || level === "house" || level === "street") return "house";
+  return "pin";
+}
+
+const venueCache = new Map<string, { at: number; value: Venue[] }>();
+const exactPoint = (n: number) => Math.round(n * 100_000) / 100_000;
+
+async function photonVenues(base: string, q: string, lang: string): Promise<Venue[]> {
+  const url = new URL(`${base}/api/`);
+  url.searchParams.set("q", q);
+  url.searchParams.set("limit", "8");
+  const short = lang.slice(0, 2).toLowerCase();
+  if (["en", "de", "fr"].includes(short)) url.searchParams.set("lang", short);
+  const res = await fetch(url, { headers: { "User-Agent": "Parley/1.0" }, signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+  if (!res.ok) throw new Error(`photon ${res.status}`);
+  const body = (await res.json()) as { features?: PhotonFeature[] };
+  const out: Venue[] = [];
+  for (const f of body.features ?? []) {
+    const p = f.properties ?? {};
+    const [lng, lat] = f.geometry?.coordinates ?? [NaN, NaN];
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const street = [p.housenumber, p.street].filter(Boolean).join(" ");
+    const name = (p.name?.trim() || street).slice(0, 120);
+    if (!name) continue;
+    const rest = [street, p.district ?? p.locality, p.city, p.state, p.country].filter((x, i, all): x is string => !!x && x !== name && all.indexOf(x) === i);
+    out.push({ name, detail: rest.slice(0, 3).join(", ").slice(0, 140), kind: venueKind(p.osm_key, p.osm_value, p.type), lat: exactPoint(lat), lng: exactPoint(lng) });
+  }
+  return out;
+}
+
+// Places matching what someone typed for a plan (up to six): Photon's as-you-type matches, or Nominatim's when Photon can't
+// answer or finds nothing. Kept by the typed text for a day (an empty answer for a minute).
+export async function searchVenues(query: string, lang: string): Promise<Venue[]> {
+  const q = query.trim().slice(0, 120);
+  const key = `${lang}|${q.toLowerCase()}`;
+  const hit = venueCache.get(key);
+  if (hit && Date.now() - hit.at < (hit.value.length ? TTL_MS : EMPTY_TTL_MS)) return hit.value;
+  let found: Venue[] = [];
+  const photon = PHOTON();
+  if (photon) {
+    try {
+      found = await photonVenues(photon, q, lang);
+    } catch {
+      // Nominatim below.
+    }
+  }
+  if (!found.length) {
+    const rows = (await call("/search", { q, limit: "6" }, lang)) as { lat: string; lon: string; name?: string; display_name: string; category?: string; class?: string; type?: string; addresstype?: string }[];
+    found = rows
+      .map((r) => {
+        const parts = r.display_name.split(",").map((p) => p.trim()).filter(Boolean);
+        const name = (r.name?.trim() || parts[0] || "").slice(0, 120);
+        const level = r.addresstype === "road" ? "street" : r.addresstype === "building" ? "house" : r.addresstype;
+        return { name, detail: parts.filter((p) => p !== name).slice(0, 3).join(", ").slice(0, 140), kind: venueKind(r.category ?? r.class, r.type, level), lat: exactPoint(Number(r.lat)), lng: exactPoint(Number(r.lon)) };
+      })
+      .filter((p) => !!p.name && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180);
+  }
+  const unique = found.filter((p, i) => found.findIndex((o) => o.name === p.name && o.detail === p.detail) === i).slice(0, 6);
+  if (venueCache.size >= MAX_CACHE) venueCache.delete(venueCache.keys().next().value as string);
+  venueCache.set(key, { at: Date.now(), value: unique });
+  return unique;
+}

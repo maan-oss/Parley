@@ -494,4 +494,9 @@ export const vi: Translation<typeof en> = {
   "plan.link": "Liên kết",
   "plan.photographic": "Ảnh chụp",
   "plan.duplicate": "Nhân bản",
+  "plan.placeSearch": "Tìm địa điểm",
+  "plan.placeUse": "Dùng “{place}”",
+  "plan.placeRemove": "Xóa địa điểm",
+  "plan.offBy": "{name} đã hủy kế hoạch này.",
+  "plan.offYou": "Bạn đã hủy kế hoạch này.",
 };

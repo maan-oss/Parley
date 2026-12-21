@@ -494,4 +494,9 @@ export const nl: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Foto's",
   "plan.duplicate": "Dupliceren",
+  "plan.placeSearch": "Zoek een plek",
+  "plan.placeUse": "Gebruik ‘{place}’",
+  "plan.placeRemove": "Locatie verwijderen",
+  "plan.offBy": "{name} heeft dit plan afgezegd.",
+  "plan.offYou": "Je hebt dit plan afgezegd.",
 };

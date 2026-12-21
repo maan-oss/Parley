@@ -494,4 +494,9 @@ export const te: Translation<typeof en> = {
   "plan.link": "లింక్",
   "plan.photographic": "ఛాయాచిత్రాలు",
   "plan.duplicate": "నకిలీ చేయండి",
+  "plan.placeSearch": "ప్రదేశాన్ని వెతకండి",
+  "plan.placeUse": "“{place}” ఉపయోగించండి",
+  "plan.placeRemove": "ప్రదేశాన్ని తీసివేయండి",
+  "plan.offBy": "{name} ఈ ప్లాన్‌ను రద్దు చేశారు.",
+  "plan.offYou": "మీరు ఈ ప్లాన్‌ను రద్దు చేశారు.",
 };

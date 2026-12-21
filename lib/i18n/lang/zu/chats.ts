@@ -494,4 +494,9 @@ export const zu: Translation<typeof en> = {
   "plan.link": "Isixhumanisi",
   "plan.photographic": "Izithombe",
   "plan.duplicate": "Phinda",
+  "plan.placeSearch": "Sesha indawo",
+  "plan.placeUse": "Sebenzisa “{place}”",
+  "plan.placeRemove": "Susa indawo",
+  "plan.offBy": "U-{name} ukhansele lolu hlelo.",
+  "plan.offYou": "Ukhansele lolu hlelo.",
 };

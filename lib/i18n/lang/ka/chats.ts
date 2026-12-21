@@ -494,4 +494,9 @@ export const ka: Translation<typeof en> = {
   "plan.link": "ბმული",
   "plan.photographic": "ფოტოები",
   "plan.duplicate": "დუბლირება",
+  "plan.placeSearch": "ადგილის ძიება",
+  "plan.placeUse": "„{place}“-ის გამოყენება",
+  "plan.placeRemove": "მდებარეობის წაშლა",
+  "plan.offBy": "{name}-მ ეს გეგმა გააუქმა.",
+  "plan.offYou": "თქვენ ეს გეგმა გააუქმეთ.",
 };

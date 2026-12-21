@@ -512,4 +512,9 @@ export const lv: Translation<typeof en> = {
   "plan.link": "Saite",
   "plan.photographic": "Fotogrāfijas",
   "plan.duplicate": "Dublēt",
+  "plan.placeSearch": "Meklēt vietu",
+  "plan.placeUse": "Izmantot “{place}”",
+  "plan.placeRemove": "Noņemt atrašanās vietu",
+  "plan.offBy": "{name} atcēla šo plānu.",
+  "plan.offYou": "Jūs atcēlāt šo plānu.",
 };

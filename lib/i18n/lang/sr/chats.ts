@@ -510,4 +510,9 @@ export const sr: Translation<typeof en> = {
   "plan.link": "Линк",
   "plan.photographic": "Фотографије",
   "plan.duplicate": "Дуплирај",
+  "plan.placeSearch": "Претражи место",
+  "plan.placeUse": "Користи „{place}“",
+  "plan.placeRemove": "Уклони локацију",
+  "plan.offBy": "{name} је отказао/ла овај план.",
+  "plan.offYou": "Отказали сте овај план.",
 };

@@ -526,4 +526,9 @@ export const ru: Translation<typeof en> = {
   "plan.link": "Ссылка",
   "plan.photographic": "Фотографии",
   "plan.duplicate": "Дублировать",
+  "plan.placeSearch": "Поиск места",
+  "plan.placeUse": "Использовать «{place}»",
+  "plan.placeRemove": "Удалить место",
+  "plan.offBy": "{name} отменил(а) этот план.",
+  "plan.offYou": "Вы отменили этот план.",
 };

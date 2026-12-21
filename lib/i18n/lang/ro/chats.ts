@@ -511,4 +511,9 @@ export const ro: Translation<typeof en> = {
   "plan.link": "Link",
   "plan.photographic": "Fotografii",
   "plan.duplicate": "Duplică",
+  "plan.placeSearch": "Caută un loc",
+  "plan.placeUse": "Folosește „{place}”",
+  "plan.placeRemove": "Elimină locația",
+  "plan.offBy": "{name} a anulat acest plan.",
+  "plan.offYou": "Ai anulat acest plan.",
 };

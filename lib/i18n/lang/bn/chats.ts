@@ -494,4 +494,9 @@ export const bn: Translation<typeof en> = {
   "plan.link": "লিংক",
   "plan.photographic": "আলোকচিত্র",
   "plan.duplicate": "প্রতিলিপি করুন",
+  "plan.placeSearch": "একটি জায়গা খুঁজুন",
+  "plan.placeUse": "“{place}” ব্যবহার করুন",
+  "plan.placeRemove": "অবস্থান সরান",
+  "plan.offBy": "{name} এই পরিকল্পনা বাতিল করেছেন।",
+  "plan.offYou": "আপনি এই পরিকল্পনা বাতিল করেছেন।",
 };

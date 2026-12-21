@@ -106,17 +106,11 @@ private const val PLAN_ASKS_MAX = 3
 private const val PLAN_ASK_CHARS = 80
 private const val PLAN_SPOTS_MAX = 500
 
-/**
- * plan-parts.tsx coverStyle: eight illustrated scenes (scripts/plan-covers.mjs draws them into assets/plan-covers), each
- * darker at its foot where the title sits in white, with a shade over that foot too. While a picture is read, its own colour.
- */
-private val COVER_GROUNDS = listOf(0xFF4A1D4A, 0xFF0B3C46, 0xFF8F3A13, 0xFF1F4A30, 0xFF141B2E, 0xFF5E1A35, 0xFF1D164F, 0xFF2C1A10)
-private val COVERS = COVER_GROUNDS.indices.toList()
 /** The photographs' own deep colours, shown while each is read (scripts/plan-photos.mjs prints them). */
 private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420)
-private fun coverGround(i: Int): Long = if (i < 8) COVER_GROUNDS[i] else PHOTO_GROUNDS.getOrElse(i - 16) { 0xFF2A2A30 }
+private fun coverGround(i: Int): Long = PHOTO_GROUNDS.getOrElse(i - 16) { 0xFF2A2A30 }
 
-/** How many of the covers are pictures (0 until PLAN_ART); the rest are colours. */
+/** Where the colour backgrounds start. (The numbers before it were drawn scenes, since taken out: see coverShown.) */
 internal const val PLAN_ART = 8
 
 /**
@@ -138,15 +132,20 @@ internal val COVER_COLOURS = listOf(
 internal val PLAN_PHOTO_FIRST = PLAN_ART + COVER_COLOURS.size
 internal const val PLAN_PHOTOS = 12
 internal val PLAN_COVERS_ALL = PLAN_PHOTO_FIRST + PLAN_PHOTOS
-/** Whether a cover is a picture kept with the app (an illustration or a photograph), not a colour. */
-internal fun coverIsPicture(cover: Int): Boolean = cover in 0 until PLAN_ART || cover in PLAN_PHOTO_FIRST until PLAN_COVERS_ALL
+/**
+ * The background a cover number shows (plan-parts.tsx coverShown): the first eight were drawn scenes, taken out, and a plan
+ * or a board that still names one wears the photograph or colour nearest it. Anything else unknown is the first colour.
+ */
+private val WAS_DRAWN = listOf(20, 25, 11, 10, 9, 24, 16, 17)
+internal fun coverShown(cover: Int): Int = if (cover in 0 until PLAN_ART) WAS_DRAWN[cover] else if (cover in PLAN_ART until PLAN_COVERS_ALL) cover else PLAN_ART
+/** Whether a cover is a photograph kept with the app, not a colour. */
+internal fun coverIsPicture(cover: Int): Boolean = coverShown(cover) >= PLAN_PHOTO_FIRST
 /** The backgrounds as they are shelved in Add Background, as Apple Invites shelves its own: each kind by its name's key, and its covers in order. */
 internal val COVER_SHELVES: List<Pair<String, List<Int>>> = listOf(
     "chats.plan.photographic" to (PLAN_PHOTO_FIRST until PLAN_COVERS_ALL).toList(),
-    "chats.plan.illustrated" to (0 until PLAN_ART).toList(),
     "chats.plan.colours" to ((PLAN_ART + 1 until PLAN_ART + COVER_COLOURS.size).toList() + PLAN_ART),
 )
-internal fun coverColours(cover: Int): List<Color>? = COVER_COLOURS.getOrNull(cover - PLAN_ART)?.map { Color(it) }
+internal fun coverColours(cover: Int): List<Color>? = COVER_COLOURS.getOrNull(coverShown(cover) - PLAN_ART)?.map { Color(it) }
 
 internal object PlanCoverArt {
     // A few whole pictures at a time (a photograph is some megabytes once opened); the small copies for the shelves all stay.
@@ -156,8 +155,8 @@ internal object PlanCoverArt {
     private val small = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>()
     private fun open(name: String) = runCatching { app.parley.android.ParleyApp.instance.assets.open("plan-covers/$name.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull()
     fun of(i: Int): androidx.compose.ui.graphics.ImageBitmap? = synchronized(kept) { kept.getOrPut(i) { open("$i") } }
-    /** The small copy a shelf shows; an illustration has none and is drawn from the whole picture. */
-    fun thumb(i: Int): androidx.compose.ui.graphics.ImageBitmap? = if (i < PLAN_PHOTO_FIRST) of(i) else synchronized(small) { small.getOrPut(i) { open("t$i") } }
+    /** The small copy a shelf shows. */
+    fun thumb(i: Int): androidx.compose.ui.graphics.ImageBitmap? = synchronized(small) { small.getOrPut(i) { open("t$i") } }
 }
 
 /**
@@ -172,7 +171,7 @@ internal object PlanTint {
     fun of(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap?): Color {
         if (photo != null) return synchronized(photos) { photos.getOrPut(photo) { from(photo) } }
         coverColours(cover)?.let { return shaped(it[1], it[2]) }
-        val i = if (coverIsPicture(cover)) cover else 0
+        val i = coverShown(cover)
         return synchronized(art) { art.getOrPut(i) { PlanCoverArt.thumb(i)?.let { from(it) } ?: Color(coverGround(i)) } }
     }
 
@@ -219,7 +218,7 @@ internal fun Modifier.planCover(cover: Int, photo: androidx.compose.ui.graphics.
         drawRect(Brush.verticalGradient(colours))
         return@drawBehind
     }
-    val i = if (coverIsPicture(cover)) cover else 0
+    val i = coverShown(cover)
     drawRect(Color(coverGround(i)))
     (photo ?: if (small) PlanCoverArt.thumb(i) else PlanCoverArt.of(i))?.let { img ->
         // Cropped to fill, from the middle, as CSS background-size: cover.
@@ -229,7 +228,7 @@ internal fun Modifier.planCover(cover: Int, photo: androidx.compose.ui.graphics.
         drawImage(img, srcOffset = androidx.compose.ui.unit.IntOffset((img.width - w) / 2, (img.height - h) / 2), srcSize = androidx.compose.ui.unit.IntSize(w, h), dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
     }
     // A shade over the foot, where words sit in white (a shelf's small tile has none on it, and none of this).
-    if (!small) drawRect(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = if (i >= PLAN_PHOTO_FIRST || photo != null) 0.3f else 0.38f)))
+    if (!small) drawRect(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.3f)))
 }
 
 /** The covers, for a plan's card in a chat (thread/Bubble.kt). */
@@ -340,9 +339,27 @@ private fun LinksCard(d: PlanDraft) {
     val c = P.colors
     var url by remember { mutableStateOf("") }
     var label by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
     val add = {
         planLinkOf(url)?.let { u ->
-            if (d.links.size < PLAN_LINKS_MAX) { d.links.add(u to label.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(60)); url = ""; label = "" }
+            if (d.links.size < PLAN_LINKS_MAX) {
+                d.links.add(u to label.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(60)); url = ""; label = ""
+                // Its card (title, site, picture), asked of the server once (linkPreviewFor): the picture is made ready as one
+                // of the plan's photos and goes up with the plan, sealed. A page with no card stays a plain link.
+                scope.launch {
+                    val repo = ParleyApp.instance.repo
+                    val card = runCatching { repo.action("linkPreviewFor", JSONArray().put(u).toString()) }.getOrNull() ?: return@launch
+                    val title = card.optString("title").take(140)
+                    if (title.isBlank()) return@launch
+                    val site = card.optString("site").take(60)
+                    d.linkCards[u] = LinkCard(title, site)
+                    val image = card.optString("image")
+                    if (image.isEmpty()) return@launch
+                    val bmp = runCatching { repo.picture(image, maxSide = 1280) }.getOrNull() ?: return@launch
+                    val pick = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.pickOf(bmp) }
+                    d.linkCards[u] = LinkCard(title, site, pick = pick, shown = bmp.asImageBitmap())
+                }
+            }
         }
         Unit
     }
@@ -352,12 +369,16 @@ private fun LinksCard(d: PlanDraft) {
             Txt(t("chats.plan.links"), P.type.body.copy(fontSize = 15.sp))
         }
         d.links.forEachIndexed { i, (u, l) ->
-            Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.weight(1f).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(l.ifBlank { planLinkHost(u) }, P.type.body.copy(fontSize = 15.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                    if (l.isNotBlank()) Txt(planLinkHost(u), P.type.body.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+            val card = d.linkCards[u]
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                val shot = card?.shown
+                if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.size(36.dp).clip(RoundedCornerShape(9.dp)), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                else Box(Modifier.size(36.dp).clip(RoundedCornerShape(9.dp)).background(c.foreground.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, c.foreground, size = 16.dp, stroke = 2f) }
+                Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
+                    Txt(l.ifBlank { card?.title ?: planLinkHost(u) }, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1)
+                    Txt(card?.site?.takeIf { it.isNotBlank() } ?: planLinkHost(u), P.type.body.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
                 }
-                Box(Modifier.size(32.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { d.links.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f) }
+                Box(Modifier.size(32.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { d.linkCards.remove(u); d.links.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f) }
             }
         }
         if (d.links.size < PLAN_LINKS_MAX) {
@@ -404,6 +425,79 @@ internal fun planLinkOf(typed: String): String? {
     val host = runCatching { java.net.URI(url).host }.getOrNull() ?: return null
     return if (host.contains('.')) url else null
 }
+/** The picture for each kind of place a plan can be at (lib/plans.ts PLACE_KINDS; plan-place.tsx PLACE_ICONS). */
+internal fun placeIcon(kind: String): LineIcon = when (kind) {
+    "house" -> Lucide.house
+    "city" -> Lucide.buildingComplex
+    "stadium" -> Lucide.trophy
+    "drinks" -> Lucide.martini
+    "food" -> Lucide.utensils
+    "play" -> Lucide.gamepad2
+    "show" -> Lucide.ticket
+    "park" -> Lucide.trees
+    "water" -> Lucide.waves
+    "hotel" -> Lucide.bedDouble
+    "shop" -> Lucide.shoppingBag
+    "school" -> Lucide.graduationCap
+    "worship", "sight" -> Lucide.landmark
+    "plane" -> Lucide.plane
+    "train" -> Lucide.trainFront
+    "gym" -> Lucide.dumbbell
+    else -> Lucide.mapPin
+}
+
+/** That picture in a rounded tile of its own, white on the plan's colour, as Maps sets a place's glyph. */
+@Composable
+internal fun PlaceGlyph(kind: String, size: androidx.compose.ui.unit.Dp = 40.dp) {
+    Box(Modifier.size(size).clip(RoundedCornerShape(percent = 30)).background(Color.White.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+        Icon(placeIcon(kind), Color.White, size = size * 0.5f, stroke = 1.9f)
+    }
+}
+
+/**
+ * A person's face on a plan (plan-parts.tsx PlanFace): their photo when there is one, their initials on their colour, and for
+ * a name with no letters to take, a plain figure rather than an empty circle.
+ */
+@Composable
+internal fun PlanFace(name: String, hue: Int, photo: androidx.compose.ui.graphics.ImageBitmap?, size: androidx.compose.ui.unit.Dp, src: String = "") {
+    when {
+        photo != null -> androidx.compose.foundation.Image(photo, null, Modifier.size(size).clip(CircleShape), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+        src.isNotEmpty() -> app.parley.android.ui.components.Avatar(name, hue, src, size)
+        name.none { it.isLetterOrDigit() } -> Box(Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) { Icon(Lucide.userRound, Color.White, size = size * 0.56f, stroke = 1.8f) }
+        else -> app.parley.android.ui.components.Avatar(name, hue, "", size)
+    }
+}
+
+/**
+ * Where each face sits when several are gathered, as an iPhone gathers a group's faces at the top of its conversation
+ * (plan-parts.tsx clusterLayout): two on a slant, three in a triangle, four in a square, five in a ring, and from six one in
+ * the middle with the rest round it. Each is (x, y, width) in parts of the gathering's own width, from its middle.
+ */
+internal fun faceSpots(n: Int): List<Triple<Float, Float, Float>> {
+    fun ring(count: Int, radius: Float, d: Float) = (0 until count).map { k ->
+        val a = Math.toRadians(-90.0 + 360.0 / count * k)
+        Triple((radius * Math.cos(a)).toFloat(), (radius * Math.sin(a)).toFloat(), d)
+    }
+    return when {
+        n <= 1 -> listOf(Triple(0f, 0f, 0.6f))
+        n == 2 -> listOf(Triple(-0.17f, -0.13f, 0.5f), Triple(0.2f, 0.17f, 0.42f))
+        n == 3 -> listOf(Triple(0f, -0.2f, 0.44f), Triple(-0.24f, 0.2f, 0.4f), Triple(0.24f, 0.2f, 0.4f))
+        n == 4 -> listOf(Triple(-0.21f, -0.21f, 0.39f), Triple(0.21f, -0.21f, 0.39f), Triple(-0.21f, 0.21f, 0.39f), Triple(0.21f, 0.21f, 0.39f))
+        n == 5 -> ring(5, 0.3f, 0.33f)
+        n == 6 -> listOf(Triple(0f, 0f, 0.36f)) + ring(5, 0.355f, 0.27f)
+        else -> listOf(Triple(0f, 0f, 0.34f)) + ring(6, 0.355f, 0.26f)
+    }
+}
+
+/** The plan's photos that are part of the plan itself (lib/plans.ts planOwnPhotos): its background, its host's face, its links' pictures. */
+internal fun planOwnPhotos(plan: JSONObject): Set<String> {
+    val out = HashSet<String>()
+    plan.optString("photo").takeIf { it.isNotEmpty() }?.let { out.add(it) }
+    plan.optString("hostPhoto").takeIf { it.isNotEmpty() }?.let { out.add(it) }
+    plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.optJSONObject("preview")?.optString("photo")?.takeIf { it.isNotEmpty() }?.let { out.add(it) } }
+    return out
+}
+
 internal fun planLinkHost(url: String): String = runCatching { java.net.URI(url).host?.removePrefix("www.") }.getOrNull() ?: url
 
 /**
@@ -462,17 +556,60 @@ internal object PlanPhotos {
         return shown.value
     }
 
+    private val smalls = object : LinkedHashMap<String, androidx.compose.ui.graphics.ImageBitmap>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, androidx.compose.ui.graphics.ImageBitmap>?) = size > 90
+    }
+
+    /** Only a photo's small copy: a face, a link's picture, a tile in the album's grid. Many are kept, as they are little. */
+    @Composable
+    fun rememberSmall(id: String, key: String?, photoId: String?): androidx.compose.ui.graphics.ImageBitmap? {
+        val name = if (photoId.isNullOrEmpty() || key.isNullOrEmpty()) null else "$id/$photoId"
+        val shown = androidx.compose.runtime.produceState(name?.let { synchronized(smalls) { smalls[it] } }, name) {
+            if (name == null) { value = null; return@produceState }
+            if (value != null) return@produceState
+            val engine = app.parley.android.ParleyApp.instance.repo.engine
+            val bytes = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { engine.planPhoto(id, key!!, photoId!!, true) }.getOrNull() }
+            val img = bytes?.takeIf { it.isNotEmpty() }?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { bitmapOf(it) } } ?: return@produceState
+            synchronized(smalls) { smalls[name] = img }
+            value = img
+        }
+        return shown.value
+    }
+
+    /** A picture already in hand (a face, a link's card) made ready to go as one of a plan's photos. */
+    fun pickOf(whole: android.graphics.Bitmap, edge: Int = 1280): Pick {
+        fun jpeg(b: android.graphics.Bitmap, q: Int) = java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
+        fun scaled(b: android.graphics.Bitmap, to: Int): android.graphics.Bitmap {
+            val side = maxOf(b.width, b.height)
+            if (side <= to) return b
+            val k = to.toFloat() / side
+            return android.graphics.Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true)
+        }
+        return Pick(jpeg(scaled(whole, edge), 84), jpeg(scaled(whole, 480), 76))
+    }
+
     /** A photo picked here sent to the plan, sealed with its key: its id, or null when it didn't go. */
     suspend fun send(id: String, key: String, pick: Pick): String? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         runCatching { JSONObject(app.parley.android.ParleyApp.instance.repo.engine.planPhotoAdd(id, key, pick.full, pick.thumb)).optString("id").takeIf { it.isNotEmpty() } }.getOrNull()
     }
 }
 
+/** A link's own card on a plan being made or changed: what its page says it is, and its picture. */
+internal class LinkCard(val title: String, val site: String, val photoId: String? = null, val pick: PlanPhotos.Pick? = null, val shown: androidx.compose.ui.graphics.ImageBitmap? = null)
+
 internal class PlanDraft {
     val opened = System.currentTimeMillis()
     var title by mutableStateOf("")
     var details by mutableStateOf("")
     var place by mutableStateOf("")
+    /** Where it is, as found in a search (lib/plans.ts PlanPlace): the rest of its address, its kind, and its point. */
+    var placeDetail by mutableStateOf("")
+    var placeKind by mutableStateOf("pin")
+    var placeAt by mutableStateOf<Pair<Double, Double>?>(null)
+    /** Its links' own cards, by address: the title and site read for one added here, the picture waiting to go, and the photo a card already has. */
+    val linkCards = androidx.compose.runtime.mutableStateMapOf<String, LinkCard>()
+    /** Its host's photo on the plan, when it has one already. */
+    var hostPhoto: String? = null
     /** A new plan wears the first colour background until its maker chooses one (`chosen`). */
     var cover by mutableIntStateOf(PLAN_ART)
     var chosen by mutableStateOf(false)
@@ -566,6 +703,8 @@ object PlanComposer {
         d.font = plan.optInt("font").coerceIn(0, PLAN_FONTS - 1)
         plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
         d.photoId = plan.optString("photo").takeIf { it.isNotEmpty() }
+        d.hostPhoto = plan.optString("hostPhoto").takeIf { it.isNotEmpty() }
+        readWhere(plan, d, cards = true)
         d.editing = true
         leaving = false
         current = Session(d, null, id, key, plan, onSaved)
@@ -593,6 +732,7 @@ object PlanComposer {
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
         d.font = plan.optInt("font").coerceIn(0, PLAN_FONTS - 1)
         plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
+        readWhere(plan, d, cards = false)
         leaving = false
         current = Session(d, null)
     }
@@ -606,7 +746,7 @@ object PlanComposer {
     private fun draftPlan(d: PlanDraft): JSONObject {
         val plan = JSONObject().put("v", 1).put("title", d.title.trim())
         if (d.details.isNotBlank()) plan.put("details", d.details.trim())
-        if (d.place.isNotBlank()) plan.put("place", d.place.trim())
+        putWhere(plan, d)
         plan.put("tz", java.util.TimeZone.getDefault().id)
         plan.put("times", JSONArray(d.times.map { JSONObject().put("start", it) }))
         plan.put("fixed", if (d.times.size == 1) 0 else JSONObject.NULL)
@@ -628,13 +768,13 @@ object PlanComposer {
         scope.launch {
             val out = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(repo.engine.makePlan(plan.toString(), repo.me.value?.name ?: "")) }.getOrNull() }
             if (out == null) { d.busy = false; d.failed = true; return@launch }
-            // Its own photo goes once the plan is there (a photo belongs to a plan), and the plan then names it.
-            d.photoNew?.let { pick ->
+            // Its pictures go once the plan is there (a photo belongs to a plan), and the plan then names them.
+            run {
                 val id = out.optString("id"); val key = out.optString("key")
-                PlanPhotos.send(id, key, pick)?.let { photoId ->
-                    plan.put("photo", photoId)
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planChange(id, key, plan.toString(), "", "") } }
-                }
+                var named = false
+                d.photoNew?.let { pick -> PlanPhotos.send(id, key, pick)?.let { photoId -> plan.put("photo", photoId); named = true } }
+                if (sendShots(id, key, plan, d)) named = true
+                if (named) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planChange(id, key, plan.toString(), "", "") } }
             }
             d.busy = false
             val link = out.optString("link")
@@ -654,7 +794,73 @@ object PlanComposer {
     /** The name's style and the links, as the plan keeps them (lib/plans.ts planFrom). */
     private fun putLooks(plan: JSONObject, d: PlanDraft) {
         if (d.font > 0) plan.put("font", d.font) else plan.remove("font")
-        if (d.links.isNotEmpty()) plan.put("links", JSONArray(d.links.map { (url, label) -> JSONObject().put("url", url).apply { if (label.isNotBlank()) put("label", label) } })) else plan.remove("links")
+        if (d.links.isNotEmpty()) plan.put("links", JSONArray(d.links.map { (url, label) ->
+            JSONObject().put("url", url).apply {
+                if (label.isNotBlank()) put("label", label)
+                d.linkCards[url]?.let { card ->
+                    val preview = JSONObject()
+                    if (card.title.isNotBlank()) preview.put("title", card.title)
+                    if (card.site.isNotBlank()) preview.put("site", card.site)
+                    card.photoId?.let { preview.put("photo", it) }
+                    if (preview.length() > 0) put("preview", preview)
+                }
+            }
+        })) else plan.remove("links")
+        d.hostPhoto?.let { plan.put("hostPhoto", it) }
+    }
+
+    /** Where it is: the words (for an older app, a calendar, the card in a chat) and the place as it was found. */
+    private fun putWhere(plan: JSONObject, d: PlanDraft) {
+        if (d.place.isBlank()) { plan.remove("place"); plan.remove("where"); return }
+        plan.put("place", d.place.trim())
+        val where = JSONObject().put("name", d.place.trim()).put("kind", d.placeKind)
+        if (d.placeDetail.isNotBlank()) where.put("detail", d.placeDetail.trim())
+        d.placeAt?.let { (lat, lon) -> where.put("lat", lat).put("lon", lon) }
+        plan.put("where", where)
+    }
+
+    /** What a plan already says of where it is and of its links' cards, into a draft (changing it, or starting another from it). */
+    private fun readWhere(plan: JSONObject, d: PlanDraft, cards: Boolean) {
+        val where = plan.optJSONObject("where")
+        if (where != null && where.optString("name") == plan.optString("place")) {
+            d.placeDetail = where.optString("detail")
+            d.placeKind = where.optString("kind", "pin")
+            if (where.has("lat") && where.has("lon")) d.placeAt = where.optDouble("lat") to where.optDouble("lon")
+        }
+        plan.optJSONArray("links")?.let { a ->
+            for (i in 0 until a.length()) {
+                val l = a.optJSONObject(i) ?: continue
+                val p = l.optJSONObject("preview") ?: continue
+                // Another plan's picture stays with that plan: a new one started from it keeps the card's words.
+                d.linkCards[l.optString("url")] = LinkCard(p.optString("title"), p.optString("site"), photoId = if (cards) p.optString("photo").takeIf { it.isNotEmpty() } else null)
+            }
+        }
+    }
+
+    /**
+     * The pictures that go up with a plan once it is there, each sealed as one of its photos (plan-api.ts placeShots): its
+     * links' cards, and its host's face when they show their photo to everyone. True when the plan now names any.
+     */
+    private suspend fun sendShots(id: String, key: String, plan: JSONObject, d: PlanDraft): Boolean {
+        val repo = ParleyApp.instance.repo
+        var changed = false
+        for ((url, card) in d.linkCards.toMap()) {
+            val pick = card.pick ?: continue
+            if (card.photoId != null) continue
+            val photoId = PlanPhotos.send(id, key, pick) ?: continue
+            d.linkCards[url] = LinkCard(card.title, card.site, photoId = photoId, shown = card.shown)
+            changed = true
+        }
+        if (d.hostPhoto == null && repo.settings.value.optString("photoVisibility", "contacts") == "everyone") {
+            val src = repo.me.value?.photo.orEmpty()
+            val face = if (src.isNotEmpty()) runCatching { repo.picture(src, maxSide = 480) }.getOrNull() else null
+            if (face != null) {
+                val pick = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.pickOf(face, 480) }
+                PlanPhotos.send(id, key, PlanPhotos.Pick(pick.thumb, pick.thumb))?.let { d.hostPhoto = it; changed = true }
+            }
+        }
+        if (changed) putLooks(plan, d)
+        return changed
     }
 
     private fun save(s: Session, scope: kotlinx.coroutines.CoroutineScope) {
@@ -663,9 +869,9 @@ object PlanComposer {
         val repo = ParleyApp.instance.repo
         val times = plan.optJSONArray("times")
         d.busy = true; d.failed = false
-        val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("place", d.place.trim()).put("details", d.details.trim())
+        val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("details", d.details.trim())
             .put("bring", JSONArray(d.bring.toList())).put("asks", JSONArray(d.asks.toList())).put("party", d.party)
-        if (d.place.isBlank()) next.remove("place")
+        putWhere(next, d)
         if (d.details.isBlank()) next.remove("details")
         if (d.spots != null) next.put("spots", d.spots) else next.remove("spots")
         val old = (0 until (times?.length() ?: 0)).map { times!!.getJSONObject(it) }
@@ -676,7 +882,6 @@ object PlanComposer {
         val nowAt = if (next.isNull("fixed")) null else d.times.getOrNull(next.optInt("fixed"))
         val moved = nowAt != null && nowAt != keptAt
         putLooks(next, d)
-        val hadPhoto = plan.optString("photo").takeIf { it.isNotEmpty() }
         scope.launch {
             // A new photo goes first; the one it replaces (or one given up for a cover) comes off once the plan is saved.
             val pick = d.photoNew
@@ -685,12 +890,16 @@ object PlanComposer {
                 if (photoId == null) { d.busy = false; d.failed = true; return@launch }
                 next.put("photo", photoId)
             } else if (d.photoId != null) next.put("photo", d.photoId) else next.remove("photo")
+            sendShots(s.id!!, s.key!!, next, d)
             val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { JSONObject(repo.engine.planChange(s.id!!, s.key!!, next.toString(), if (moved) next.optString("title") else "", if (moved) t("chats.plan.noteTime", "when" to whenWords(nowAt!!)) else "")) }.getOrNull()
             }
             d.busy = false
             if (res?.optBoolean("ok") == true) {
-                if (hadPhoto != null && hadPhoto != next.optString("photo")) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planPhotoRemove(s.id!!, hadPhoto) } }
+                // A picture of the plan's own given up (its background changed, a link taken out) goes from its photos too.
+                val kept = planOwnPhotos(next)
+                val gone = planOwnPhotos(plan).filter { it !in kept }
+                if (gone.isNotEmpty()) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { gone.forEach { runCatching { repo.engine.planPhotoRemove(s.id!!, it) } } }
                 close(); s.onSaved?.invoke()
             } else d.failed = true
         }
@@ -774,11 +983,55 @@ object PlanComposer {
     }
 
     /** Location: where, in its maker's own words (a place's name, an address, or both). */
+    /**
+     * Where it is: typed, and looked up as it is typed (app/actions.ts findVenue), each place with the picture for its kind (a
+     * stadium, a bar, an arcade, a house). What was typed can be used as it is, for a place no search knows.
+     */
     private fun pickPlace(d: PlanDraft) {
         var text by mutableStateOf(d.place)
-        InviteSheets.show(t("thread.preview.location"), done = t("common.done"), onDone = { d.place = text.trim() }) { closeSheet ->
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)) {
-                InviteField(text, { text = it }, t("thread.event.place"), lines = 2, max = 160) 
+        var found by mutableStateOf<List<JSONObject>>(emptyList())
+        var looking by mutableStateOf(false)
+        val had = d.place
+        InviteSheets.show(t("thread.preview.location")) { closeSheet ->
+            val pick = { name: String, detail: String, kind: String, at: Pair<Double, Double>? ->
+                d.place = name.take(160); d.placeDetail = detail.take(160); d.placeKind = kind; d.placeAt = at
+                closeSheet()
+            }
+            val q = text.trim()
+            LaunchedEffect(q) {
+                if (q.length < 2 || q == had) { found = emptyList(); looking = false; return@LaunchedEffect }
+                looking = true
+                kotlinx.coroutines.delay(260)
+                val res = runCatching { ParleyApp.instance.repo.action("findVenue", JSONArray().put(q).toString()) }.getOrNull()
+                found = res?.optJSONArray("places")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty()
+                looking = false
+            }
+            Column(Modifier.fillMaxWidth().heightIn(min = 420.dp).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                InviteField(text, { text = it }, t("chats.plan.placeSearch"), max = 160, onDone = { if (q.isNotEmpty()) found.firstOrNull()?.let { p -> pick(p.optString("name"), p.optString("detail"), p.optString("kind", "pin"), p.optDouble("lat") to p.optDouble("lng")) } ?: pick(q, "", "pin", null) })
+                @Composable
+                fun Line(kind: String, name: String, detail: String, onClick: () -> Unit) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).press(scaleTo = 0.99f, onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        PlaceGlyph(kind)
+                        Column(Modifier.weight(1f)) {
+                            Txt(name, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White, maxLines = 1)
+                            if (detail.isNotBlank()) Txt(detail, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), maxLines = 1)
+                        }
+                    }
+                }
+                val typed = q.isNotEmpty() && q != had
+                if (found.isNotEmpty() || typed) Column(Modifier.fillMaxWidth().inviteGroup()) {
+                    found.forEachIndexed { i, p ->
+                        if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 66.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
+                        Line(p.optString("kind", "pin"), p.optString("name"), p.optString("detail")) { pick(p.optString("name"), p.optString("detail"), p.optString("kind", "pin"), p.optDouble("lat") to p.optDouble("lng")) }
+                    }
+                    if (typed) {
+                        if (found.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(start = 66.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
+                        Line("pin", t("chats.plan.placeUse", "place" to q), "") { pick(q, "", "pin", null) }
+                    }
+                }
+                if (had.isNotBlank()) Box(Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f) { pick("", "", "pin", null) }, contentAlignment = Alignment.Center) {
+                    Txt(t("chats.plan.placeRemove"), P.type.body.copy(fontSize = 17.sp), color = Color(0xFFFF6B60))
+                }
             }
         }
     }
@@ -850,13 +1103,14 @@ object PlanComposer {
 
     /** One row of the first tile (Date and Time, Location): its small icon over its words, in the middle, as Apple Invites sets them. */
     @Composable
-    private fun TileRow(icon: LineIcon, label: String, set: Boolean, accent: Color, onClick: () -> Unit) {
+    private fun TileRow(icon: LineIcon, label: String, set: Boolean, accent: Color, under: String = "", onClick: () -> Unit) {
         Column(
             Modifier.fillMaxWidth().press(scaleTo = 0.99f, onClick = onClick).padding(horizontal = 18.dp, vertical = 15.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Icon(icon, accent, size = 20.dp, stroke = 1.8f)
-            Txt(label, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = if (set) 1f else 0.92f), weight = if (set) FontWeight.Medium else FontWeight.Normal, align = androidx.compose.ui.text.style.TextAlign.Center)
+            Txt(label, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = if (set) 1f else 0.92f), weight = if (set) FontWeight.Medium else FontWeight.Normal, align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
+            if (under.isNotBlank()) Txt(under, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1)
         }
     }
 
@@ -950,7 +1204,7 @@ object PlanComposer {
                         Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.09f)))
                         TileRow(Lucide.calendarPlus, if (d.timeSet) d.line else t("chats.plan.dateTime"), d.timeSet, accent) { pickTime(d) }
                         Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.09f)))
-                        TileRow(Lucide.mapPin, d.place.ifBlank { t("thread.preview.location") }, d.place.isNotBlank(), accent) { pickPlace(d) }
+                        TileRow(placeIcon(if (d.place.isBlank()) "pin" else d.placeKind), d.place.ifBlank { t("thread.preview.location") }, d.place.isNotBlank(), accent, d.placeDetail.takeIf { d.place.isNotBlank() }.orEmpty()) { pickPlace(d) }
                     }
                     // Who's hosting, and what it's about.
                     Column(Modifier.fillMaxWidth().tile().padding(horizontal = 18.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -494,4 +494,9 @@ export const hi: Translation<typeof en> = {
   "plan.link": "लिंक",
   "plan.photographic": "तस्वीरें",
   "plan.duplicate": "डुप्लिकेट करें",
+  "plan.placeSearch": "कोई जगह खोजें",
+  "plan.placeUse": "“{place}” इस्तेमाल करें",
+  "plan.placeRemove": "जगह हटाएँ",
+  "plan.offBy": "{name} ने यह प्लान रद्द कर दिया।",
+  "plan.offYou": "आपने यह प्लान रद्द कर दिया।",
 };

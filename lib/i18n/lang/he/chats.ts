@@ -506,4 +506,9 @@ export const he: Translation<typeof en> = {
   "plan.link": "קישור",
   "plan.photographic": "צילומים",
   "plan.duplicate": "שכפול",
+  "plan.placeSearch": "חיפוש מקום",
+  "plan.placeUse": "שימוש ב״{place}״",
+  "plan.placeRemove": "הסרת המיקום",
+  "plan.offBy": "{name} ביטל/ה את התוכנית הזו.",
+  "plan.offYou": "ביטלת את התוכנית הזו.",
 };

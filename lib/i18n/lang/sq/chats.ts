@@ -494,4 +494,9 @@ export const sq: Translation<typeof en> = {
   "plan.link": "Lidhje",
   "plan.photographic": "Fotografi",
   "plan.duplicate": "Dyfisho",
+  "plan.placeSearch": "Kërko një vend",
+  "plan.placeUse": "Përdor “{place}”",
+  "plan.placeRemove": "Hiq vendndodhjen",
+  "plan.offBy": "{name} e anuloi këtë plan.",
+  "plan.offYou": "Ti e anulove këtë plan.",
 };
