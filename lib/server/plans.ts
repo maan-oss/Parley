@@ -13,6 +13,7 @@ import {
   PLAN_NOTES_PER_DAY,
   PLAN_PEOPLE_MAX,
   PLAN_PHOTO_BYTES,
+  PLAN_BYTES_PER_MAKER,
   PLAN_OWN_PHOTOS,
   PLAN_PHOTOS_EACH,
   PLAN_PHOTOS_MAX,
@@ -264,6 +265,8 @@ export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Ar
     // Its maker's own pictures for the plan (its background, map and the like) are photos too, and have room of their own.
     const own = responder === row.creator_id ? PLAN_OWN_PHOTOS : 0;
     if (Number(total?.n ?? 0) >= PLAN_PHOTOS_MAX + PLAN_OWN_PHOTOS || Number(mine?.n ?? 0) >= PLAN_PHOTOS_EACH + own) return false;
+    const held = await one<{ n: number }>("SELECT COALESCE(SUM(p.bytes), 0) AS n FROM plan_photos p JOIN plans q ON q.id = p.plan_id WHERE q.creator_id = ?", [row.creator_id]);
+    if (Number(held?.n ?? 0) + thumb.byteLength + photo.byteLength > PLAN_BYTES_PER_MAKER) return false;
     await run("INSERT INTO plan_photos (plan_id, id, responder, bytes, at) VALUES (?, ?, ?, ?, ?)", [id, photoId, responder, thumb.byteLength + photo.byteLength, Date.now()]);
     await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
     return true;

@@ -41,6 +41,9 @@ export const PLAN_PHOTOS_EACH = 30;
 export const PLAN_PHOTOS_MAX = 600;
 export const PLAN_PHOTOS_PICK = 20;
 export const PLAN_OWN_PHOTOS = 12;
+// All the photos on all the plans one person has made, at any one time (sealed bytes): room for a few big parties' albums,
+// and a ceiling on what one account, with guests' tokens made up at will, could have the server keep.
+export const PLAN_BYTES_PER_MAKER = 2_000_000_000;
 export const PLAN_PHOTO_BYTES = 4_000_000;
 export const PLAN_THUMB_BYTES = 200_000;
 
