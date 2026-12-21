@@ -3,7 +3,10 @@
 // Settings, Appearance (Telegram's order): the preview, the colour themes and chat colours, the text size and message corners,
 // the wallpaper and night mode. Loaded when the page opens (settings.tsx).
 
-import { AccentRow, CLASSIC_WALLPAPER, CornerGlyph, NightKey, StopSlider, ThemeCards, useIsDark, type ThemePick } from "./appearance";
+import { ACCENTS, AccentRow, CLASSIC_WALLPAPER, CornerGlyph, MessageStyleCards, NightKey, StopSlider, THEME_PRESETS, ThemeCards, ThemeChat, useIsDark, type ThemeMode, type ThemePick, type ThemePreset } from "./appearance";
+import { createPortal } from "react-dom";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLayer, useReduceMotion } from "./ui";
 import { TEXT_STEPS } from "@/lib/text-scale";
 import { revealInwardNext } from "@/lib/theme";
 import dynamic from "next/dynamic";
@@ -125,6 +128,9 @@ export function AppearanceSection() {
   // The theme in use now: by night the dark or the black, by day the plain or Classic (its doodles).
   const themePick: ThemePick = dark ? (s.darkBlack ? "black" : "night") : s.wallpaperDefault === CLASSIC_WALLPAPER ? "classic" : "day";
   const auto = s.theme === "auto" || s.theme === "schedule";
+  const [themes, setThemes] = useState(false);
+  const currentPreset = presetFor(s.wallpaperDefault, dark ? (s.darkBlack ? "black" : "night") : "day");
+  const previewWords = usePreviewWords();
   const pickTheme = (pick: ThemePick) => {
     if (pick === themePick) return;
     const night = pick === "night" || pick === "black";
@@ -146,28 +152,35 @@ export function AppearanceSection() {
       {/* Telegram's order: what it looks like, the colour themes and chat colours, the text size, the message corners, then
           the wallpaper and night mode. The preview changes with each, live as a slider slides. */}
       <AppearancePreview />
-      <Group title={t("settings.appearance.colourTheme")} plain>
-        <ThemeCards
-          value={themePick}
-          accent={bubbleNow === "auto" ? null : (bubbleColour(bubbleNow) ?? null)}
-          onPick={pickTheme}
-          label={t("settings.appearance.colourTheme")}
-          labels={{ day: t("settings.appearance.themeDay"), classic: t("settings.appearance.themeClassic"), night: t("settings.appearance.themeNight"), black: t("settings.appearance.black") }}
+      {/* Message style (Telegram's): Bubbles, or Plain. The preview above floods into the new style as it is picked. */}
+      <Group title={t("settings.appearance.messageStyle")} plain>
+        <MessageStyleCards
+          value={s.messageStyle === "plain" ? "plain" : "bubbles"}
+          onPick={(v) => set({ messageStyle: v })}
+          label={t("settings.appearance.messageStyle")}
+          labels={{ bubbles: t("settings.appearance.styleBubbles"), plain: t("settings.appearance.stylePlain") }}
         />
-        <div className="mt-4">
-          <AccentRow
-            value={bubbleNow}
-            onPick={(choice) => set({ bubbleDefault: choice as Settings["bubbleDefault"] })}
-            onMore={() => setChatColour(true)}
-            labels={{ auto: t("thread.wallpaper.bubble.auto"), plain: t("settings.appearance.chatColour"), more: t("settings.appearance.moreColours") }}
-          />
-        </div>
       </Group>
+      {/* Colour theme: the one in use as a small chat, opening its own page (WhatsApp's and Telegram's way). */}
+      <Group title={t("settings.appearance.colourTheme")}>
+        <button type="button" data-colour-theme-open onClick={() => setThemes(true)} className="focus-inset flex w-full items-center gap-4 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.08]">
+          <span className="relative block h-[72px] w-[58px] shrink-0 overflow-hidden rounded-[14px] ring-1 ring-foreground/[0.1]">
+            <ThemeChat small preset={currentPreset} accent={bubbleColour(bubbleNow) ?? null} words={previewWords} plain={s.messageStyle === "plain"} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-medium">{t(`settings.appearance.theme${currentPreset.id[0].toUpperCase()}${currentPreset.id.slice(1)}` as Key)}</span>
+            <span className="block text-[13px] text-muted-foreground">{t("settings.appearance.colourThemeSub")}</span>
+          </span>
+          <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:rotate-180" />
+        </button>
+      </Group>
+      <ThemePage open={themes} onClose={() => setThemes(false)} current={currentPreset} words={previewWords} />
       <Group title={t("settings.a11y.textSize")}>
         <div className="px-4 py-1.5">
           <StopSlider
             label={t("settings.a11y.textSize")}
             values={[...TEXT_STEPS]}
+            dots={false}
             value={s.textScale}
             valueText={percent}
             onSlide={(v) => preview()?.style.setProperty("--pv-scale", String(v))}
@@ -272,34 +285,213 @@ export function AppearanceSection() {
 function AppearancePreview() {
   const { state } = useApp();
   const { t, format } = useI18n();
+  const reduce = useReduceMotion();
   const wall = usePhotoAccent(findWallpaper(state.settings.wallpaperDefault));
   const choice = chatBubble(undefined, state.settings.bubbleDefault);
   const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
   const [now] = useState(() => Date.now());
+  const plain = state.settings.messageStyle === "plain";
   // The bubble's own corners (Message corners sets them, live as its slider slides: app/globals.css, --corners).
   // Its words follow the text size slider while it slides (--pv-scale), before the page itself takes the size.
-  const bubble = "max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1 text-[calc(0.9375rem*var(--pv-scale,1)/var(--text-scale,1))] leading-snug transition-[font-size] duration-150";
+  const size = "text-[calc(0.9375rem*var(--pv-scale,1)/var(--text-scale,1))] leading-snug transition-[font-size] duration-150";
+  const bubble = cn("max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1", size);
+  const theirs = (words: string, at: number) => (
+    <div className="flex justify-start">
+      <p className={plain ? cn("max-w-[86%] px-1", size) : cn(bubble, "rounded-es-(--bubble-corner) bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]")}>
+        {words}
+        <span suppressHydrationWarning className="ms-2 inline-block translate-y-[3px] text-[0.6875rem] text-muted-foreground tabular-nums">{format.clock(now - at)}</span>
+      </p>
+    </div>
+  );
+  const msgs = (
+    <div className="flex flex-col gap-1.5 px-3 py-4">
+      {theirs(t("settings.appearance.previewIn"), 120_000)}
+      {/* Your answer, as a reply to it. */}
+      <div className="flex justify-end">
+        <div className={cn(bubble, "rounded-ee-(--bubble-corner) bg-(--bubble-out) px-2 pt-1.5 text-(--bubble-out-text)")}>
+          <div className="mb-1 rounded-[8px] border-s-[3px] border-current bg-current/10 px-2 py-0.5 text-[0.75rem] leading-snug">
+            <span className="line-clamp-1 opacity-80">{t("settings.appearance.previewIn")}</span>
+          </div>
+          <span className="px-1">{t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim()}</span>
+          <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[0.6875rem] tabular-nums opacity-80">
+            {format.clock(now - 60_000)}
+            <CheckCheck size={14} strokeWidth={2.2} className="text-(--read-on-out)" />
+          </span>
+        </div>
+      </div>
+      {theirs(t("settings.appearance.previewMore"), 0)}
+    </div>
+  );
   return (
     <div aria-hidden data-appearance-preview className="relative mb-6 overflow-hidden rounded-[22px] bg-background ring-1 ring-foreground/[0.08]">
       {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}
-      <div data-chat-bubble={bubbleShape(choice)} style={look} className="relative flex flex-col gap-1.5 px-3 py-4">
-        <div className="flex justify-start">
-          <p className={cn(bubble, "rounded-es-(--bubble-corner) bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]")}>
-            {t("settings.appearance.previewIn").replace(/\p{So}/gu, "").trim()}
-            <span suppressHydrationWarning className="ms-2 inline-block translate-y-[3px] text-[0.6875rem] text-muted-foreground tabular-nums">{format.clock(now - 60_000)}</span>
-          </p>
-        </div>
-        <div className="flex justify-end">
-          <p className={cn(bubble, "rounded-ee-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text)")}>
-            {t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim()}
-            <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[0.6875rem] tabular-nums opacity-80">
-              {format.clock(now)}
-              <CheckCheck size={14} strokeWidth={2.2} className="text-(--read-on-out)" />
-            </span>
-          </p>
-        </div>
+      <div data-chat-bubble={bubbleShape(choice)} style={look} className="relative grid">
+        {/* A change of style floods in over the last: Plain from the foot's middle, Bubbles from its corner on your side. */}
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={plain ? "plain" : "bubbles"}
+            className="[grid-area:1/1]"
+            initial={reduce ? { opacity: 0 } : { clipPath: plain ? "circle(0% at 50% 100%)" : "circle(0% at 100% 100%)" }}
+            animate={reduce ? { opacity: 1 } : { clipPath: plain ? "circle(160% at 50% 100%)" : "circle(160% at 100% 100%)" }}
+            exit={{ opacity: 1, transition: { duration: 0.65 } }}
+            transition={{ duration: 0.65, ease: [0.32, 0.72, 0, 1] }}
+            style={{ background: wall && wall.id !== "default" ? wall.css : "var(--background)" }}
+          >
+            {msgs}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
 }
 
+
+// The theme in use: the one whose wallpaper and side of the day match, or the plain one of that side.
+function presetFor(wallpaper: string, mode: ThemeMode): ThemePreset {
+  return THEME_PRESETS.find((p) => p.mode === mode && p.wallpaper === wallpaper) ?? THEME_PRESETS.find((p) => p.mode === mode && p.wallpaper === "default") ?? THEME_PRESETS[0];
+}
+
+function usePreviewWords() {
+  const { t, format } = useI18n();
+  const [now] = useState(() => Date.now());
+  return {
+    a: t("settings.appearance.previewIn"),
+    b: t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim(),
+    c: t("settings.appearance.previewMore"),
+    time: (offset: number) => format.clock(now - offset),
+  };
+}
+
+// The colour themes' own page: the theme drawn large, Day and Night, the themes to swipe through, the chat colours, and Apply.
+// The preview floods into each theme picked from the foot of its frame.
+function ThemePage({ open, onClose, current, words }: { open: boolean; onClose: () => void; current: ThemePreset; words: ReturnType<typeof usePreviewWords> }) {
+  const { s, set } = useSettings();
+  const t = useT();
+  const reduce = useReduceMotion();
+  const mounted = useMounted();
+  useLayer(open, onClose);
+  const [pick, setPick] = useState(current.id);
+  const [accent, setAccent] = useState<string | null>(bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null);
+  const [side, setSide] = useState<"day" | "night">(current.mode === "day" ? "day" : "night");
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPick(current.id);
+      setSide(current.mode === "day" ? "day" : "night");
+      setAccent(bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null);
+    }
+  }
+  if (!mounted) return null;
+  const preset = THEME_PRESETS.find((p) => p.id === pick) ?? current;
+  const list = THEME_PRESETS.filter((p) => (side === "day" ? p.mode === "day" : p.mode !== "day"));
+  const name = (p: ThemePreset) => t(`settings.appearance.theme${p.id[0].toUpperCase()}${p.id.slice(1)}` as Key);
+  const choose = (p: ThemePreset) => {
+    setPick(p.id);
+    setAccent(p.accent);
+  };
+  const apply = () => {
+    set({ theme: preset.mode === "day" ? "light" : "dark", darkBlack: preset.mode === "black", wallpaperDefault: preset.wallpaper, bubbleDefault: (accent ? `${DEFAULT_BUBBLE}@${accent}` : DEFAULT_BUBBLE) as Settings["bubbleDefault"] });
+    onClose();
+  };
+  const glass = "glass grid size-11 place-items-center rounded-full text-foreground transition-transform active:scale-[0.92]";
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="themes"
+          role="dialog"
+          aria-label={t("settings.appearance.colourTheme")}
+          className="fixed inset-0 z-[45] flex flex-col bg-background"
+          initial={reduce ? { opacity: 0 } : { x: "100%" }}
+          animate={reduce ? { opacity: 1 } : { x: 0 }}
+          exit={reduce ? { opacity: 0 } : { x: "100%" }}
+          transition={{ type: "spring", visualDuration: 0.42, bounce: 0.04 }}
+        >
+          <div className="flex shrink-0 items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2">
+            <button type="button" aria-label={t("common.back")} onClick={onClose} className={glass}>
+              <ChevronLeft size={22} strokeWidth={2} className="rtl:-scale-x-100" />
+            </button>
+            <h1 className="min-w-0 truncate text-[17px] font-semibold">{t("settings.appearance.colourTheme")}</h1>
+            <button type="button" data-theme-apply onClick={apply} className="metal h-11 rounded-full px-5 text-[15px] font-semibold transition-transform active:scale-[0.95]">
+              {t("settings.appearance.apply")}
+            </button>
+          </div>
+          <div className="mx-auto flex min-h-0 w-full max-w-[520px] flex-1 flex-col px-4 pb-[calc(env(safe-area-inset-bottom)+14px)]">
+            <div data-theme-preview className="relative min-h-[220px] flex-1 overflow-hidden rounded-[30px] ring-1 ring-foreground/[0.08] shadow-[0_24px_50px_-30px_rgb(0_0_0/0.5)]">
+              <AnimatePresence initial={false}>
+                <motion.div
+                  key={`${preset.id}|${accent}`}
+                  className="absolute inset-0"
+                  initial={reduce ? { opacity: 0 } : { clipPath: "circle(0% at 50% 100%)" }}
+                  animate={reduce ? { opacity: 1 } : { clipPath: "circle(150% at 50% 100%)" }}
+                  exit={{ opacity: 1, transition: { duration: 0.6 } }}
+                  transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
+                >
+                  <ThemeChat preset={preset} accent={accent} words={words} plain={s.messageStyle === "plain"} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <div className="mt-4 shrink-0">
+              <Segmented
+                id="theme-side"
+                label={t("settings.appearance.colourTheme")}
+                value={side}
+                onChange={(v) => {
+                  setSide(v);
+                  const first = THEME_PRESETS.find((p) => (v === "day" ? p.mode === "day" : p.mode !== "day"));
+                  if (first && (v === "day") !== (preset.mode === "day")) choose(first);
+                }}
+                options={[
+                  { value: "day", label: t("settings.appearance.themeDay") },
+                  { value: "night", label: t("settings.appearance.themeNight") },
+                ]}
+              />
+            </div>
+            <div role="radiogroup" aria-label={t("settings.appearance.colourTheme")} className="no-scrollbar -mx-4 mt-3 flex shrink-0 snap-x gap-3 overflow-x-auto px-4 py-2">
+              {list.map((p, i) => {
+                const on = p.id === pick;
+                return (
+                  <motion.button
+                    key={p.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    data-theme-preset={p.id}
+                    onClick={() => choose(p)}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ type: "spring", visualDuration: 0.35, bounce: 0.2, delay: i * 0.03 }}
+                    className="group flex w-[76px] shrink-0 snap-start flex-col items-center gap-1.5"
+                  >
+                    <span className="relative block h-[100px] w-full">
+                      <span className="absolute inset-0 overflow-hidden rounded-[16px] ring-1 ring-foreground/[0.1] transition-transform group-active:scale-95">
+                        <ThemeChat small preset={p} accent={on ? accent : p.accent} words={words} plain={s.messageStyle === "plain"} />
+                      </span>
+                      {on && <motion.span layoutId="theme-preset-ring" aria-hidden className="absolute -inset-[4px] rounded-[20px] border-2 border-foreground" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.22 }} />}
+                    </span>
+                    <span className={cn("w-full truncate text-center text-[12px]", on ? "font-semibold" : "text-muted-foreground")}>{name(p)}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+            <div className="no-scrollbar -mx-4 mt-1 flex shrink-0 gap-3 overflow-x-auto px-4 py-2" role="radiogroup" aria-label={t("settings.appearance.chatColour")}>
+              {[preset.accent, ...ACCENTS.filter((a) => a !== preset.accent)].map((a, i) => {
+                const on = (accent ?? null) === (a ?? null);
+                const face = a ?? SURFACE_INK[preset.mode];
+                return (
+                  <button key={a ?? `own-${i}`} type="button" role="radio" aria-checked={on} aria-label={a ?? name(preset)} onClick={() => setAccent(a)} className="relative grid size-9 shrink-0 place-items-center rounded-full">
+                    <span className="absolute inset-0 rounded-full transition-transform" style={{ background: face, transform: on ? "scale(0.78)" : undefined }} />
+                    {on && <motion.span layoutId="theme-accent-ring" aria-hidden className="absolute -inset-[1px] rounded-full border-2 border-foreground" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.25 }} />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+const SURFACE_INK: Record<ThemeMode, string> = { day: "#1f1d1a", night: "#ece6da", black: "#ece6da" };

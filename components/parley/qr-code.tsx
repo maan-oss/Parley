@@ -431,8 +431,8 @@ type Code = { token: string; deadline: number };
 const known = new Map<string, Code>();
 // One fetch at a time: Settings warming one and the screen asking as it opens share it, so the code on screen is the one kept.
 let inflight: Promise<Result<Code>> | null = null;
-function fetchCode(id: string): Promise<Result<Code>> {
-  inflight ??= answered(() => myContactCode())
+function fetchCode(id: string, fresh = false): Promise<Result<Code>> {
+  inflight ??= answered(() => myContactCode(fresh))
     .then((res): Result<Code> => {
       if (!res.ok) return res;
       const fresh = { token: res.token, deadline: Date.now() + (res.expiresAt - res.now) };
@@ -502,10 +502,11 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
   const shape = useMemo(() => (url ? qrShape(url, { hole: true, disc: true }) : null), [url]);
   const shapeRef = useRef(shape);
   // A new code: the one before it breaks up into dust as the new one comes in.
-  const next = async () => {
+  const next = async (renew = false) => {
     if (fetching.current) return;
     fetching.current = true;
-    const res = await fetchCode(me.id);
+    if (renew) known.delete(me.id);
+    const res = await fetchCode(me.id, renew);
     fetching.current = false;
     if (!res.ok) return setProblem(res);
     const fresh = { token: res.token, deadline: res.deadline };
@@ -517,7 +518,8 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
     shapeRef.current = shape;
   }, [shape]);
   useEffect(() => {
-    if (!code) void next();
+    // A new code each time the screen opens (the one kept from before shows first and breaks away into it).
+    void next(true);
     const id = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(id);
     // Once, as it opens.
@@ -701,22 +703,6 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
               {gone && <Dust key={gone.key} shape={gone.shape} ink={look.ink} size={lay.img} onDone={() => setGone(null)} />}
             </div>
           </motion.div>
-          {/* How long the code on screen has left, at the top under the keys; it changes for a new one as it runs out. With the
-              colours open it steps aside for the card. */}
-          <div className="pointer-events-none absolute inset-x-0 flex justify-center" style={{ top: lay.pillTop, opacity: "var(--qr-in, 1)" }}>
-            <motion.span
-              data-qr-expires
-              className={cn("rounded-full px-4 py-[5px] text-[14px] font-medium tabular-nums", glassClass)}
-              style={glass}
-              role="timer"
-              aria-live="off"
-              initial={false}
-              animate={open ? { scale: 0.85, y: -8, filter: "blur(4px)", opacity: 0 } : { scale: 1, y: 0, filter: "blur(0px)", opacity: 1 }}
-              transition={spring}
-            >
-              {code ? t("settings.qr.expires", { time: clockText(left) }) : "\u00a0"}
-            </motion.span>
-          </div>
         </>
       )}
 
@@ -890,7 +876,7 @@ function Dust({ shape, ink, size, onDone }: { shape: QrShape; ink: string; size:
     const x = c?.getContext("2d");
     if (!c || !x) return void done.current();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const pad = size * 0.35;
+    const pad = size * 0.6;
     c.width = Math.round((size + pad * 2) * dpr);
     c.height = Math.round((size + pad * 2) * dpr);
     const cell = size / shape.size;
@@ -900,7 +886,7 @@ function Dust({ shape, ink, size, onDone }: { shape: QrShape; ink: string; size:
     for (const [cx, cy] of shape.cells) {
       const wave = (cx + (shape.size - cy)) / (shape.size * 2);
       for (let i = 0; i < 2; i++) {
-        ps.push({ x: pad + (cx + rnd(0.1, 0.9)) * cell, y: pad + (cy + rnd(0.1, 0.9)) * cell, vx: rnd(-6, 34), vy: rnd(-58, -14), s: cell * rnd(0.35, 0.7), delay: wave * 420 + rnd(0, 120), life: rnd(520, 820) });
+        ps.push({ x: pad + (cx + rnd(0.1, 0.9)) * cell, y: pad + (cy + rnd(0.1, 0.9)) * cell, vx: rnd(40, 150), vy: rnd(-170, -60), s: cell * rnd(0.35, 0.7), delay: wave * 380 + rnd(0, 120), life: rnd(620, 950) });
       }
     }
     const t0 = performance.now();
@@ -933,7 +919,7 @@ function Dust({ shape, ink, size, onDone }: { shape: QrShape; ink: string; size:
     // Once, for the code it was given.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const pad = size * 0.35;
+  const pad = size * 0.6;
   return <canvas ref={canvas} aria-hidden className="pointer-events-none absolute" style={{ left: -pad, top: -pad, width: size + pad * 2, height: size + pad * 2 }} />;
 }
 

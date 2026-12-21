@@ -121,7 +121,7 @@ import { parseCircle, scopeOf } from "@/lib/server/status-audience";
 import { previewForSend } from "@/lib/server/link-preview";
 import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
 import { emptyState, defaultSettings } from "@/lib/defaults";
-import { lookupAllowed, mapTiles, placeAt, searchDestinations, searchPlaces, searchVenues, type MapTiles, type Place, type Venue } from "@/lib/server/geo";
+import { lookupAllowed, mapTiles, placeAt, placeCard, searchDestinations, searchPlaces, searchVenues, type MapTiles, type Place, type PlaceCard, type Venue } from "@/lib/server/geo";
 import { forgetMeet } from "@/lib/server/meet-profile";
 import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
 import { translateFor, translationOffered, type Translated } from "@/lib/server/translate";
@@ -1031,11 +1031,11 @@ export async function myContactLink(reset = false): Promise<Result<{ token: stri
 
 // The short-lived code for the QR screen (two minutes), with the server's own clock so the countdown doesn't depend on the
 // device's. Rate-limited, as each call makes a token.
-export async function myContactCode(): Promise<Result<{ token: string; expiresAt: number; now: number }>> {
+export async function myContactCode(fresh = false): Promise<Result<{ token: string; expiresAt: number; now: number }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (!takeTurn(`qrcode:${userId}`, 30, 60_000)) return failure("qr.tooMany");
-  const code = await contactCodeFor(userId);
+  const code = await contactCodeFor(userId, fresh === true);
   return { ok: true, ...code, now: Date.now() };
 }
 
@@ -1800,6 +1800,21 @@ export async function findVenue(query: string): Promise<Result<{ places: Venue[]
   if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
   try {
     return { ok: true, places: await searchVenues(query, await requestLanguage()) };
+  } catch {
+    return failure("meet.placeFailed");
+  }
+}
+
+// A place named in a message, tapped to see whether it's open and how far it is (place-card.tsx). The name and the browser's
+// rough point (about a kilometre) are looked up and dropped.
+export async function lookUpPlace(name: string, near: { lat: number; lng: number } | null): Promise<Result<{ place: PlaceCard | null }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof name !== "string" || name.trim().length < 2) return { ok: true, place: null };
+  const point = near && Number.isFinite(near.lat) && Number.isFinite(near.lng) && Math.abs(near.lat) <= 90 && Math.abs(near.lng) <= 180 ? { lat: Math.round(near.lat * 100) / 100, lng: Math.round(near.lng * 100) / 100 } : null;
+  if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
+  try {
+    return { ok: true, place: await placeCard(name, point) };
   } catch {
     return failure("meet.placeFailed");
   }

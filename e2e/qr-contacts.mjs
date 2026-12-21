@@ -146,10 +146,6 @@ try {
   const code = await codeOf(qr.text);
   log(!!code && code.user_id === adaId && qr.text.startsWith(`${BASE}/add/`), "My code is a QR code of a code of Ada's, read from the picture", qr.text);
   log(!!code && code.expires_at - Date.now() > 100_000 && code.expires_at - Date.now() <= 120_000, "and it runs out in two minutes");
-  const timer = (await sheet.locator("[data-qr-expires]").innerText()).trim();
-  log(/^Expires in [12]:\d\d$/.test(timer), "the screen says how long it has", timer);
-  await A.waitForTimeout(1300);
-  log((await sheet.locator("[data-qr-expires]").innerText()).trim() !== timer, "and counts down");
   fs.writeFileSync(path.join(OUT, "ada-code.png"), qr.png);
   await shot(A, "1-a-my-code-desktop.png");
   // Share: Copy link (the lasting link; Share in the apps), then Reset.
@@ -161,13 +157,14 @@ try {
   const token = await tokenOf(adaId);
   const link = `${BASE}/add/${token}`;
   log(!!token && (await A.evaluate(() => navigator.clipboard.readText()).catch(() => "")) === link, "and Ada's lasting link is on the clipboard");
-  // Showing it again within its time keeps the same code.
+  // Opened again, it shows a new code.
   await A.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached", timeout: T });
   const again = await openMyCode(A);
   await A.waitForTimeout(500);
   const qr2 = await readQr(A, again.locator("[data-my-qr]"));
-  log(qr2.text === qr.text, "the code is the same when shown again", `${qr2.text} vs ${qr.text}`);
+  log(qr2.text !== qr.text && (await codeOf(qr2.text))?.user_id === adaId, "a fresh code each time the screen opens", `${qr2.text} vs ${qr.text}`);
+  log(!(await codeOf(qr.text)), "and the one before it stops working");
   await A.keyboard.press("Escape");
 
   // Ada takes new chats only from her contacts. Ben isn't one, so New chat refuses him.
@@ -179,7 +176,7 @@ try {
   log(!(await directChat(adaId, benId)), "no chat was made");
 
   // ===== 2. The card, and Message =====
-  await B.goto(qr.text);
+  await B.goto(qr2.text);
   await card(B).waitFor({ timeout: T });
   log((await card(B).getByRole("heading", { name: ADA.name }).count()) === 1, "Ben opening the link sees Ada's card");
   log((await card(B).getByText(`@${ADA.handle}`).count()) === 1, "with her username");
@@ -194,49 +191,49 @@ try {
   await A.goto(`${BASE}/chats`);
   await check("Ada gets Ben's message", A.getByText("Hi Ada, I scanned your code").first().waitFor({ timeout: T }));
   // A second visit goes to the same chat.
-  await B.goto(qr.text);
+  await B.goto(qr2.text);
   await card(B).getByRole("button", { name: "Message", exact: true }).click();
   await B.waitForURL(/\/chats\/d_/, { timeout: T });
   await check("opening the link again goes back to the same chat", B.locator("div[id^='m-']").filter({ hasText: "Hi Ada, I scanned your code" }).first().waitFor({ timeout: T }));
 
   // Desktop view of the card.
-  await C.goto(qr.text);
+  await C.goto(qr2.text);
   await card(C).waitFor({ timeout: T });
   await C.waitForTimeout(400);
   await shot(C, "3-c-card-desktop.png");
 
   // ===== 3. Nobody =====
   log(await chooseMessages(A, adaId, "Nobody", "nobody"), "Ada's choice is now Nobody");
-  await C.goto(qr.text);
+  await C.goto(qr2.text);
   await card(C).waitFor({ timeout: T });
   log((await card(C).getByRole("button", { name: "Message", exact: true }).count()) === 0, "under Nobody the card offers no Message");
   await check("and says Ada isn't taking new chats", card(C).getByText(/isn.t taking new chats/).waitFor({ timeout: T }));
   await shot(C, "4-c-card-nobody.png");
   // Ben already shares a chat with her, so his still opens.
-  await B.goto(qr.text);
+  await B.goto(qr2.text);
   log((await card(B).getByRole("button", { name: "Message", exact: true }).count()) === 1, "someone who already chats with her still gets Message");
   log(await chooseMessages(A, adaId, "My contacts", "contacts"), "Ada goes back to My contacts");
 
   // ===== 4. Blocks =====
   await withDb((db) => db.run("INSERT INTO blocks (user_id, blocked_id) VALUES (?, ?)", cyId, adaId));
-  await C.goto(qr.text);
+  await C.goto(qr2.text);
   await card(C).waitFor({ timeout: T });
   log((await card(C).getByRole("button", { name: "Message", exact: true }).count()) === 0, "Cy, who has blocked Ada, gets no Message");
   await check("and is told to unblock first", card(C).getByText(/You've blocked this contact/).waitFor({ timeout: T }));
   await withDb((db) => db.run("DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?", cyId, adaId));
   // A card opened before Ada blocks Cy: the server refuses Message.
-  await C.goto(qr.text);
+  await C.goto(qr2.text);
   await card(C).getByRole("button", { name: "Message", exact: true }).waitFor({ timeout: T });
   await withDb((db) => db.run("INSERT INTO blocks (user_id, blocked_id) VALUES (?, ?)", adaId, cyId));
   await card(C).getByRole("button", { name: "Message", exact: true }).click();
   await check("Message is refused once Ada has blocked Cy", card(C).getByRole("alert").filter({ hasText: /can't reach this person/ }).waitFor({ timeout: T }));
   log(!(await directChat(adaId, cyId)), "and no chat was made between them");
-  await C.goto(qr.text);
+  await C.goto(qr2.text);
   log((await card(C).getByRole("button", { name: "Message", exact: true }).count()) === 0, "the card for someone Ada blocked offers no Message");
   await withDb((db) => db.run("DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?", adaId, cyId));
 
   // ===== 5. Signed out: sign up and come back =====
-  await D.goto(qr.text);
+  await D.goto(qr2.text);
   await card(D).waitFor({ timeout: T });
   await check("someone signed out sees whose code it is", card(D).getByText(/^Ada invited you to Parley\./).waitFor({ timeout: T }));
   log((await card(D).locator("img").count()) === 0, "but no photo and no username");

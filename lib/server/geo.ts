@@ -344,3 +344,85 @@ export async function mapTiles(lat: number, lng: number, zoom: number, w = 960, 
   if (tiles.filter(Boolean).length < Math.ceil(tiles.length * 0.6)) return null;
   return { zoom: z, x, y, cols, rows, px: Math.round((xf - x) * 256), py: Math.round((yf - y) * 256), tiles };
 }
+
+// ----- A place named in a message (components/parley/place-card.tsx) -----
+
+// What a place named in a chat is: its name, kind, street and suburb, its point, and its opening hours as OpenStreetMap
+// writes them ("Mo-Fr 07:00-18:00; Sa 08:00-14:00"), when it has them. Found with Photon near the point the browser gives
+// (rounded by it to about a kilometre), then its hours from Nominatim's details of that same map object. Only the name
+// someone tapped goes to the lookup services, and only when they tap it.
+export interface PlaceCard {
+  name: string;
+  kind: string;
+  detail: string;
+  lat: number;
+  lng: number;
+  hours: string | null;
+}
+const cardCache = new Map<string, { at: number; value: PlaceCard | null }>();
+export async function placeCard(query: string, near: { lat: number; lng: number } | null): Promise<PlaceCard | null> {
+  const q = query.trim().slice(0, 80);
+  const key = `${near ? `${near.lat.toFixed(2)},${near.lng.toFixed(2)}` : "-"}|${q.toLowerCase()}`;
+  const hit = cardCache.get(key);
+  if (hit && Date.now() - hit.at < (hit.value ? TTL_MS : EMPTY_TTL_MS)) return hit.value;
+  // A geocoder of our own (PARLEY_GEOCODER_URL, and the end-to-end tests' stand-in) is Nominatim alone: its search carries the hours.
+  if (!PHOTON()) {
+    const url = new URL(`${BASE()}/search`);
+    url.searchParams.set("q", q);
+    url.searchParams.set("format", "jsonv2");
+    url.searchParams.set("limit", "1");
+    url.searchParams.set("extratags", "1");
+    const res = await fetch(url, { headers: { "User-Agent": "Parley/1.0" }, signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+    const row = res.ok ? ((await res.json()) as { lat: string; lon: string; name?: string; display_name?: string; category?: string; type?: string; addresstype?: string; extratags?: Record<string, string> }[])[0] : undefined;
+    const lat = Number(row?.lat);
+    const lng = Number(row?.lon);
+    let card: PlaceCard | null = null;
+    if (row && Number.isFinite(lat) && Number.isFinite(lng)) {
+      const parts = (row.display_name ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+      const name = row.name || parts[0] || q;
+      const hours = row.extratags?.opening_hours;
+      card = { name: name.slice(0, 120), kind: venueKind(row.category, row.type, row.addresstype), detail: parts.filter((x) => x !== name).slice(0, 2).join(", ").slice(0, 120), lat: exactPoint(lat), lng: exactPoint(lng), hours: typeof hours === "string" ? hours.slice(0, 300) : null };
+    }
+    if (cardCache.size >= MAX_CACHE) cardCache.delete(cardCache.keys().next().value as string);
+    cardCache.set(key, { at: Date.now(), value: card });
+    return card;
+  }
+  const base = PHOTON() ?? "https://photon.komoot.io";
+  const url = new URL(`${base}/api/`);
+  url.searchParams.set("q", q);
+  url.searchParams.set("limit", "1");
+  if (near) {
+    url.searchParams.set("lat", String(near.lat));
+    url.searchParams.set("lon", String(near.lng));
+    url.searchParams.set("location_bias_scale", "0.6");
+  }
+  let card: PlaceCard | null = null;
+  const res = await fetch(url, { headers: { "User-Agent": "Parley/1.0" }, signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+  if (res.ok) {
+    const f = ((await res.json()) as { features?: PhotonFeature[] }).features?.[0];
+    const p = f?.properties ?? {};
+    const [lng, lat] = f?.geometry?.coordinates ?? [NaN, NaN];
+    if (f && Number.isFinite(lat) && Number.isFinite(lng) && p.name) {
+      const street = [p.housenumber, p.street].filter(Boolean).join(" ");
+      card = { name: p.name.slice(0, 120), kind: venueKind(p.osm_key, p.osm_value, p.type), detail: [street, p.district ?? p.locality ?? p.city].filter(Boolean).join(", ").slice(0, 120), lat: exactPoint(lat), lng: exactPoint(lng), hours: null };
+      const type = (p.osm_type ?? "").slice(0, 1).toUpperCase();
+      if (/^[NWR]$/.test(type) && /^\d+$/.test(p.osm_id ?? "")) {
+        try {
+          const look = new URL(`${BASE()}/lookup`);
+          look.searchParams.set("osm_ids", `${type}${p.osm_id}`);
+          look.searchParams.set("extratags", "1");
+          look.searchParams.set("format", "json");
+          const r = await fetch(look, { headers: { "User-Agent": "Parley/1.0" }, signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+          const rows = r.ok ? ((await r.json()) as { extratags?: Record<string, string> }[]) : [];
+          const hours = rows[0]?.extratags?.opening_hours;
+          if (typeof hours === "string") card.hours = hours.slice(0, 300);
+        } catch {
+          // The card shows without hours.
+        }
+      }
+    }
+  }
+  if (cardCache.size >= MAX_CACHE) cardCache.delete(cardCache.keys().next().value as string);
+  cardCache.set(key, { at: Date.now(), value: card });
+  return card;
+}

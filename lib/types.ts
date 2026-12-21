@@ -794,6 +794,8 @@ export interface Settings {
   // How round message bubbles are (Appearance, Message corners), in points: BUBBLE_CORNERS_MIN to _MAX. Missing is the
   // bubble's own (22).
   bubbleCorners?: number;
+  // Telegram's message styles (Appearance): "bubbles", or "plain", messages in drawn without a bubble. Missing is bubbles.
+  messageStyle?: "bubbles" | "plain";
   reduceMotion: boolean;
   highContrast: boolean;
   notifications: {

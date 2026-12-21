@@ -38,8 +38,10 @@ export async function contactLinkFor(userId: string, reset: boolean): Promise<st
 // about to swap it, so a new one is made. A person's spent ones are cleared as the next is made.
 export const CODE_LIFE_MS = 2 * 60_000;
 const CODE_REUSE_MS = 20_000;
-export async function contactCodeFor(userId: string): Promise<{ token: string; expiresAt: number }> {
+export async function contactCodeFor(userId: string, fresh = false): Promise<{ token: string; expiresAt: number }> {
   const now = Date.now();
+  // Opening the screen asks for a fresh one; the earlier ones stop working as it is made.
+  if (fresh) await run("DELETE FROM contact_codes WHERE user_id = ?", [userId]);
   const live = await one<{ token: string; expires_at: number | string }>("SELECT token, expires_at FROM contact_codes WHERE user_id = ? AND expires_at > ? ORDER BY expires_at DESC LIMIT 1", [userId, now + CODE_REUSE_MS]);
   if (live) return { token: live.token, expiresAt: Number(live.expires_at) };
   const token = randomBytes(18).toString("base64url");

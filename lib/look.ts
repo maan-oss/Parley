@@ -408,13 +408,16 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
 // app's code; the wash is CSS from the theme's doodle tokens (app/globals.css: --doodle-l, --doodle-c), light by day and deep
 // at night, and the warm grey lines sit just off it in both.
 export const DOODLE_SETS = ["travel", "food", "music", "space", "nature", "pets", "love", "games", "sport", "school", "tech", "weather", "party", "sea", "cosy", "city"] as const;
-const DOODLE_HUES: Record<(typeof DOODLE_SETS)[number], [number, number, number]> = {
+export const DOODLE_HUES: Record<(typeof DOODLE_SETS)[number], [number, number, number]> = {
   travel: [200, 175, 150], food: [40, 25, 10], music: [285, 260, 230], space: [265, 285, 230], nature: [140, 115, 95], pets: [60, 45, 30],
   love: [350, 10, 330], games: [230, 200, 290], sport: [25, 45, 60], school: [95, 75, 55], tech: [220, 240, 195], weather: [215, 190, 245],
   party: [320, 280, 20], sea: [205, 225, 185], cosy: [55, 35, 20], city: [250, 220, 200],
 };
-const wash = ([a, b, c]: [number, number, number]) =>
-  `linear-gradient(160deg, oklch(calc(var(--doodle-l) + 0.035) var(--doodle-c) ${a}), oklch(var(--doodle-l) var(--doodle-c) ${b}) 52%, oklch(calc(var(--doodle-l) - 0.04) var(--doodle-c) ${c}))`;
+// Telegram's four-point wash: soft pools of the set's three colours (and a fourth between them) in the corners, over the middle one.
+const wash = ([a, b, c]: [number, number, number]) => {
+  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(calc(var(--doodle-l) + ${dl}) calc(var(--doodle-c) + 0.025) ${h}) 0, transparent 58%)`;
+  return `${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(var(--doodle-l) var(--doodle-c) ${b})`;
+};
 export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
   id: `doodle-${set}`,
   label: set,

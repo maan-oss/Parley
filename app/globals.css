@@ -460,8 +460,8 @@ html[data-theme-switch] *::after {
    reads them. This is Classic, the default. */
 /* The doodle wallpapers' wash (lib/look.ts, DOODLE_WALLPAPERS): light and soft by day, deep at night. */
 :root {
-  --doodle-l: 0.9;
-  --doodle-c: 0.07;
+  --doodle-l: 0.89;
+  --doodle-c: 0.05;
 }
 .dark {
   --doodle-l: 0.34;
@@ -6224,4 +6224,14 @@ html[data-settings-search] [data-tab-bar] > div {
 /* Folders step aside while searching, as Telegram's do. */
 [data-search-tab] [data-chat-filters] {
   display: none;
+}
+
+/* Telegram's Plain message style (Settings, Appearance): messages in sit on the page with no bubble, as an AI chat draws them;
+   your own keep theirs. */
+html[data-message-style="plain"] [data-bubble-face]:not([data-mine]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding-inline: 2px !important;
 }

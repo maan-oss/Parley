@@ -2103,7 +2103,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const corners = state.settings.bubbleCorners;
     if (typeof corners === "number") document.documentElement.style.setProperty("--corners", `${corners}px`);
     else document.documentElement.style.removeProperty("--corners");
-  }, [state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, state.settings.bubbleCorners, powerSave]);
+    // Message style (Appearance): Plain draws messages in without a bubble (app/globals.css).
+    document.documentElement.dataset.messageStyle = state.settings.messageStyle === "plain" ? "plain" : "bubbles";
+  }, [state.settings.messageStyle, state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, state.settings.bubbleCorners, powerSave]);
 
   // Haptics (Settings → Appearance): on unless turned off, whatever Reduce motion and Power saving say (lib/haptics.ts). The
   // listener gives every choice in the app (a radio, a tab, a switch) its tick, so no control has to remember to.

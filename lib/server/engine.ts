@@ -1368,6 +1368,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.bubbleDefault !== undefined && !isBubbleChoice(patch.bubbleDefault)) return "settings.unavailable";
   if (patch.bubbleCorners !== undefined && !bubbleCornersOk(patch.bubbleCorners)) return "settings.unavailable";
   if (patch.textScale !== undefined && !isTextScale(patch.textScale)) return "settings.unavailable";
+  if (patch.messageStyle !== undefined && patch.messageStyle !== "bubbles" && patch.messageStyle !== "plain") return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
   if (patch.wallpaperPhotos !== undefined && (!Array.isArray(patch.wallpaperPhotos) || patch.wallpaperPhotos.length > 500 || !patch.wallpaperPhotos.every((id) => isPhotoWallpaper(id)))) {
     return "settings.unavailable";

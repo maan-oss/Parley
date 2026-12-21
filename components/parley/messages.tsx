@@ -1,6 +1,7 @@
 "use client";
 
 import { isEffect } from "@/lib/effects";
+import { findPlaces } from "@/lib/place-names";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
@@ -65,6 +66,8 @@ import { useI18n } from "./i18n";
 import { lazyPart, whenIdle } from "./lazy";
 // A message effect's mark by the time (message-effects.tsx), off a chat's first load.
 const EffectReplay = lazyPart(() => import("./message-effects").then((m) => m.EffectReplay));
+// A place named in a message, and its card (place-card.tsx).
+const PlaceName = lazyPart(() => import("./place-card").then((m) => m.PlaceName));
 import { SaveGlyph, useSaveFile } from "./save-feedback";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import dynamic from "next/dynamic";
@@ -3493,7 +3496,7 @@ function useLongPress(onLong: (x: number, y: number) => void, onTap: ((x: number
 
 // Web addresses stay whole and never break mid-word. The words between them carry WhatsApp's marks (*bold*, _italic_,
 // ~strike~, ```mono```), and a web address is never read for marks.
-function linkify(text: string): ReactNode[] {
+function linkify(text: string, chatId?: string): ReactNode[] {
   const parts = text.split(/(https?:\/\/[^\s]+)/g);
   return parts.map((p, i) =>
     /^https?:\/\//.test(p) ? (
@@ -3501,9 +3504,24 @@ function linkify(text: string): ReactNode[] {
         {p}
       </a>
     ) : (
-      <Fragment key={i}>{formatText(p)}</Fragment>
+      <Fragment key={i}>{chatId ? withPlaces(p, chatId) : formatText(p)}</Fragment>
     ),
   );
+}
+
+// Places named in the words ("at Elmwood Roasters") underlined, each opening its card (place-card.tsx, off a chat's first load).
+function withPlaces(text: string, chatId: string): ReactNode[] {
+  const found = findPlaces(text);
+  if (!found.length) return formatText(text);
+  const out: ReactNode[] = [];
+  let at = 0;
+  found.forEach((f, i) => {
+    if (f.start > at) out.push(<Fragment key={`t${i}`}>{formatText(text.slice(at, f.start))}</Fragment>);
+    out.push(<PlaceName key={`p${i}`} name={f.name} chatId={chatId} />);
+    at = f.end;
+  });
+  if (at < text.length) out.push(<Fragment key="end">{formatText(text.slice(at))}</Fragment>);
+  return out;
 }
 
 // The words with their marks drawn: bold, italic, struck through, or monospace in a small box.
@@ -3599,7 +3617,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // else's name opens your chat with them.
 function RichText({ m, text, state, mine, onOpenContact }: { m: Message; text: string; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
   const labels = mentionLabels(m, state.users);
-  if (!labels.length) return <>{linkify(text)}</>;
+  if (!labels.length) return <>{linkify(text, m.kind === "text" && !m.deleted ? m.chatId : undefined)}</>;
   const byLabel = new Map(labels.map((l) => [l.label, l.id]));
   const pattern = new RegExp(`(https?:\\/\\/[^\\s]+|${labels.map((l) => escapeRe(l.label)).join("|")})`, "g");
   return (
@@ -3607,7 +3625,7 @@ function RichText({ m, text, state, mine, onOpenContact }: { m: Message; text: s
       {text.split(pattern).map((part, i) => {
         if (/^https?:\/\//.test(part)) return <Fragment key={i}>{linkify(part)}</Fragment>;
         const id = byLabel.get(part);
-        if (!id) return <Fragment key={i}>{formatText(part)}</Fragment>;
+        if (!id) return <Fragment key={i}>{m.kind === "text" ? withPlaces(part, m.chatId) : formatText(part)}</Fragment>;
         return <Mention key={i} id={id} label={part} state={state} mine={mine} onOpen={onOpenContact} />;
       })}
     </>

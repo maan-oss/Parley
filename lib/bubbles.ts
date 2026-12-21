@@ -71,7 +71,7 @@ function luminance(hex: string): number {
 const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
 // The text colour that reads on a sent colour: dark on a pale one, white on a deep one.
-function textOn(hex: string): string {
+export function textOn(hex: string): string {
   return luminance(hex) > 0.4 ? "#1d1b18" : "#ffffff";
 }
 

@@ -221,8 +221,12 @@ try {
   // ===== Appearance =====
   await check("Pure black at night puts the page on true black", (async () => {
     await A.goto(`${BASE}/settings/appearance`);
-    // Pure black is one of the colour themes.
-    await A.getByRole("radiogroup", { name: "Colour theme", exact: true }).getByRole("radio", { name: "Pure black", exact: true }).click();
+    // Pure black is one of the colour themes, on their own page: Night, then Pure black, then Apply.
+    await A.locator("[data-colour-theme-open]").click();
+    const page = A.getByRole("dialog", { name: "Colour theme" });
+    await page.getByRole("tab", { name: "Night", exact: true }).click();
+    await page.locator('[data-theme-preset="black"]').click();
+    await page.locator("[data-theme-apply]").click();
     await A.waitForFunction(() => document.documentElement.classList.contains("black") && getComputedStyle(document.body).backgroundColor === "rgb(0, 0, 0)", null, { timeout: T });
   })());
   await shot(A, "5-black.png");

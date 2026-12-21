@@ -94,6 +94,8 @@ const VENUES = [
   { match: ["rooftop", "bar", "wharf"], name: "The Rooftop Bar", rest: "Level 4, Wharf Street, Brisbane City", category: "amenity", type: "bar", addresstype: "amenity", lat: "-27.46610", lon: "153.03010" },
   { match: ["timezone", "arcade"], name: "Timezone Surfers Paradise", rest: "Cavill Avenue, Surfers Paradise, Gold Coast", category: "leisure", type: "amusement_arcade", addresstype: "leisure", lat: "-28.00270", lon: "153.42980" },
   { match: ["botanic", "garden", "rose"], name: "City Botanic Gardens", rest: "Alice Street, Brisbane City", category: "leisure", type: "park", addresstype: "leisure", lat: "-27.47550", lon: "153.03010" },
+  // A café with its hours, for a place named in a message (components/parley/place-card.tsx).
+  { match: ["elmwood", "roasters"], name: "Elmwood Roasters", rest: "88 Edward Street, Brisbane City", category: "amenity", type: "cafe", addresstype: "amenity", lat: "-27.46900", lon: "153.02790", extratags: { opening_hours: "Mo-Su 06:00-23:30" } },
   { match: ["james", "terrace"], name: "14 James Street", rest: "Fortitude Valley, Brisbane", category: "building", type: "house", addresstype: "building", lat: "-27.45820", lon: "153.03920" },
 ];
 
@@ -171,7 +173,7 @@ const server = http.createServer(async (req, res) => {
       address: p.address,
     }));
     // Venues for a plan's place (lib/server/geo.ts searchVenues), each with OpenStreetMap's own tag for what it is.
-    const venues = VENUES.filter((v) => v.name.toLowerCase().includes(q) || v.match.some((m) => q.includes(m))).map((v) => ({ lat: v.lat, lon: v.lon, name: v.name, display_name: `${v.name}, ${v.rest}`, category: v.category, type: v.type, addresstype: v.addresstype }));
+    const venues = VENUES.filter((v) => v.name.toLowerCase().includes(q) || v.match.some((m) => q.includes(m))).map((v) => ({ lat: v.lat, lon: v.lon, name: v.name, display_name: `${v.name}, ${v.rest}`, category: v.category, type: v.type, addresstype: v.addresstype, ...(v.extratags ? { extratags: v.extratags } : {}) }));
     return json(res, 200, [...venues, ...rows]);
   }
 
