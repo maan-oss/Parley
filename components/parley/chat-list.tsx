@@ -176,6 +176,9 @@ const MAX_SHORTCUTS = 6;
 // The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
 const AlertsNotice = lazyPart(() => import("./alerts-notice").then((m) => m.AlertsNotice));
 const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
+// Telegram's search tabs and their panes (search-kinds.tsx), off the list's first load.
+const SearchTabs = lazyPart(() => import("./search-kinds").then((m) => m.SearchTabs));
+const SearchKinds = lazyPart(() => import("./search-kinds").then((m) => m.SearchKinds));
 // Picture mode's faces (chat-faces.tsx), only for those who turn it on.
 const ChatFaces = lazyPart(() => import("./chat-faces").then((m) => m.ChatFaces));
 const EarlierNotice = lazyPart(() => import("./history-share").then((m) => m.EarlierNotice));
@@ -288,6 +291,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const computer = desktop && !touch;
   const now = useNow(30_000);
   const [query, setQuery] = useState("");
+  const [searchTab, setSearchTab] = useState<"chats" | "media" | "links" | "docs" | "audio">("chats");
   const [filter, setFilter] = useState<string>(state.settings.listFilter);
   const [folderSheet, setFolderSheet] = useState<{ open: boolean; folder: ChatFolder | null }>({ open: false, folder: null });
   const [favoritesOpen, setFavoritesOpen] = useState(false);
@@ -320,6 +324,12 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const shownQuery = useDeferredValue(query);
   const q = shownQuery.trim().toLowerCase();
   const searching = q.length > 0;
+  // A new search starts on Chats.
+  if (!searching && searchTab !== "chats") setSearchTab("chats");
+  // The other tabs' code is fetched as a search starts, so a tab opens at once.
+  useEffect(() => {
+    if (searching) void import("./search-kinds");
+  }, [searching]);
   const archivedChats = state.chats.filter((c) => c.archived && !c.locked && !isRequest(c));
   const archivedCount = archivedChats.length;
   const archivedUnread = archivedChats.filter((c) => c.unread > 0).length;
@@ -875,8 +885,17 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         onKeyDown={onListKey}
         onScroll={() => swiped && setSwiped(null)}
         data-page-scroll
+        data-search-tab={searching && view === "chats" ? searchTab : undefined}
         className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
       >
+        {/* Telegram's tabs under the search: Chats, then media, links, files and voice found across every chat. Another tab hides
+            the list's own results (globals.css, data-search-tab) and shows its pane. */}
+        {searching && view === "chats" && <SearchTabs tab={searchTab} onTab={setSearchTab} />}
+        {searching && view === "chats" && searchTab !== "chats" && (
+          <div data-search-keep data-search-pane>
+            <SearchKinds kind={searchTab} query={q} chatIds={scoped.filter((c) => !c.screen).map((c) => c.id)} />
+          </div>
+        )}
         {view === "chats" ? (
           <div className="group/chips relative">
           <div

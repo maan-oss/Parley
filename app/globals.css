@@ -5993,6 +5993,8 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
   .search-away {
     display: grid;
     grid-template-rows: 1fr;
+    /* One column the row's own width: the field and Cancel never push it past the edge. */
+    grid-template-columns: minmax(0, 1fr);
     transition:
       grid-template-rows 280ms cubic-bezier(0.32, 0.72, 0, 1),
       padding-bottom 280ms cubic-bezier(0.32, 0.72, 0, 1),
@@ -6213,4 +6215,13 @@ html[data-settings-search] [data-tab-bar] > div {
 [data-power-save="true"] .edge-blur > i {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* The chat list's search on another tab than Chats (chat-list.tsx): only the tabs and that tab's pane show. */
+[data-search-tab]:not([data-search-tab="chats"]) > :not([data-search-keep]) {
+  display: none !important;
+}
+/* Folders step aside while searching, as Telegram's do. */
+[data-search-tab] [data-chat-filters] {
+  display: none;
 }

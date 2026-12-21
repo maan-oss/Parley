@@ -1,6 +1,6 @@
 "use client";
 
-import { useMessageEffects } from "./message-effects";
+import { useMessageEffects } from "./effects-watch";
 import dynamic from "next/dynamic";
 
 import { takeUnreadAtOpen } from "@/lib/unread-at-open";

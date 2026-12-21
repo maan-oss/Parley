@@ -1,7 +1,6 @@
 "use client";
 
 import type { EffectName } from "@/lib/effects";
-import { SendEffects } from "./message-effects";
 import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
@@ -41,6 +40,8 @@ import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
 import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
 import { lazyPart, useLatch } from "./lazy";
+// Held Send's effects (message-effects.tsx), fetched when first held.
+const SendEffects = lazyPart(() => import("./message-effects").then((m) => m.SendEffects));
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberCheckIn, rememberLiveShare } from "./live-location";
@@ -1157,6 +1158,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const fxTimer = useRef<number | undefined>(undefined);
   const fxHeld = useRef(false);
   const effectNext = useRef<EffectName | null>(null);
+  // Kept mounted once opened, so it closes with its own motion.
+  const fxSeen = useLatch(!!fx);
   const openEffects = (el: HTMLElement) => {
     haptic("light");
     setFx(el.getBoundingClientRect());
@@ -2571,6 +2574,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         />
       )}
       {guard.sheet}
+      {fxSeen && (
       <SendEffects
         anchor={fx}
         onClose={() => setFx(null)}
@@ -2580,6 +2584,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           submit();
         }}
       />
+      )}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <LocationSheet
         open={sheet === "location"}

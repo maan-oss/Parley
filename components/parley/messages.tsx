@@ -1,7 +1,6 @@
 "use client";
 
 import { isEffect } from "@/lib/effects";
-import { EffectReplay } from "./message-effects";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
@@ -63,7 +62,9 @@ import type { ViewerItem } from "./viewer";
 import { ViewOnceViewer } from "./viewer-load";
 import { HeardWords } from "./voice-transcribe";
 import { useI18n } from "./i18n";
-import { whenIdle } from "./lazy";
+import { lazyPart, whenIdle } from "./lazy";
+// A message effect's mark by the time (message-effects.tsx), off a chat's first load.
+const EffectReplay = lazyPart(() => import("./message-effects").then((m) => m.EffectReplay));
 import { SaveGlyph, useSaveFile } from "./save-feedback";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import dynamic from "next/dynamic";

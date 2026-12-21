@@ -1,8 +1,5 @@
 "use client";
 
-import { AccentRow, CLASSIC_WALLPAPER, CornerGlyph, NightKey, StopSlider, ThemeCards, useIsDark, type ThemePick } from "./appearance";
-import { TEXT_STEPS } from "@/lib/text-scale";
-import { revealInwardNext } from "@/lib/theme";
 import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
@@ -111,6 +108,9 @@ const LazyLinkDevice = lazyPart(() => loadDeviceLink().then((m) => m.LinkDeviceS
 const LazyQr = lazyPart(() => loadQr().then((m) => m.QrCodeSheet));
 // Your own link and the apps to send it through (invite.tsx), from Invite a friend.
 const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
+// Appearance (appearance-section.tsx), off Settings' first load.
+const LazyAppearance = lazyPart(() => import("./appearance-section").then((m) => m.AppearanceSection));
+const LazyNightKey = lazyPart(() => import("./appearance-section").then((m) => m.AppearanceNightKey));
 function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet>) {
   return useLatch(props.open) ? <LazyLinkDevice {...props} /> : null;
 }
@@ -121,7 +121,7 @@ const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadD
 
 // ----- Shared helpers -----
 
-function useSettings() {
+export function useSettings() {
   const { state, act, toast } = useApp();
   return {
     s: state.settings,
@@ -142,7 +142,7 @@ export { Choices, SHEET_CARD };
 // A field that is a row of its card (Username, Phone number, Password): no box of its own, the card is its edge.
 const CARD_FIELD = "block h-[54px] bg-transparent px-4 text-[16px] outline-none placeholder:text-muted-foreground/80 disabled:opacity-60";
 
-function Pad({ children }: { children: ReactNode }) {
+export function Pad({ children }: { children: ReactNode }) {
   // The room at the foot is the page's own (ScrollPage). On a computer a section is one
   // calm column in the middle of the pane, as a desktop's own settings are: groups read top to bottom, never side by side.
   return (
@@ -439,7 +439,7 @@ function SettingsSection({ section }: { section: string }) {
     <>
       <SubHeader
         title={t(title ?? "settings.section.notFound")}
-        trailing={section === "appearance" ? <AppearanceNightKey /> : seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
+        trailing={section === "appearance" ? <LazyNightKey /> : seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
       />
       <ScrollPage>
         <div ref={found}>{title ? <SectionBody section={section} /> : <BackToSettings />}</div>
@@ -525,7 +525,7 @@ function SectionBody({ section }: { section: string }) {
       return <NotificationsSection />;
     case "appearance":
     case "accessibility":
-      return <AppearanceSection />;
+      return <LazyAppearance />;
     case "storage":
       return <StorageSection />;
     case "business":
@@ -2240,7 +2240,7 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
 // ----- Appearance preferences -----
 
 // A time of day to pick, as a row: the label, and Parley's own time field (its wheels open in a card under it).
-function TimeRow({ label, minutes, onChange }: { label: string; minutes: number; onChange: (minutes: number) => void }) {
+export function TimeRow({ label, minutes, onChange }: { label: string; minutes: number; onChange: (minutes: number) => void }) {
   return (
     <div className="flex min-h-[56px] items-center justify-between gap-3 px-4 py-2">
       <span className="text-[15.5px] font-medium">{label}</span>
@@ -2252,226 +2252,14 @@ function TimeRow({ label, minutes, onChange }: { label: string; minutes: number;
 // Everything about how the app looks and reads, in one place: light or dark, the chat theme (its background and its bubble
 // style), the text size, motion and contrast, and the language. Settings → Accessibility is this same page, for links that
 // still name it.
-// Appearance's key in its header (Telegram's sun and moon): night or day now, whatever Automatic would say. Night floods out of
-// the key; day closes the night back into it.
-function AppearanceNightKey() {
-  const { set } = useSettings();
-  const t = useT();
-  const dark = useIsDark();
-  return (
-    <NightKey
-      dark={dark}
-      label={dark ? t("settings.appearance.toDay") : t("settings.appearance.toNight")}
-      onToggle={() => {
-        if (dark) revealInwardNext();
-        set({ theme: dark ? "light" : "dark" });
-      }}
-    />
-  );
-}
-
-function AppearanceSection() {
-  const { s, set } = useSettings();
-  const t = useT();
-  const { format } = useI18n();
-  const [wall, setWall] = useState(false);
-  const [nightSheet, setNightSheet] = useState(false);
-  const hours = s.darkHours ?? DEFAULT_DARK_HOURS;
-  // A time of day as this device writes it (9:00 pm, 21:00).
-  const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
-  const [chatColour, setChatColour] = useState(false);
-  const plus = usePlusPlace();
-  const bubbleNow = s.bubbleDefault || DEFAULT_BUBBLE;
-  const dark = useIsDark();
-  // The theme in use now: by night the dark or the black, by day the plain or Classic (its doodles).
-  const themePick: ThemePick = dark ? (s.darkBlack ? "black" : "night") : s.wallpaperDefault === CLASSIC_WALLPAPER ? "classic" : "day";
-  const auto = s.theme === "auto" || s.theme === "schedule";
-  const pickTheme = (pick: ThemePick) => {
-    if (pick === themePick) return;
-    const night = pick === "night" || pick === "black";
-    // Switching between day and night opens out of the card tapped (lib/theme.ts); within Automatic, a card of the side it
-    // is on now keeps Automatic.
-    const theme = auto && night === dark ? s.theme : night ? "dark" : "light";
-    if (night) set({ theme, darkBlack: pick === "black" });
-    else set({ theme, wallpaperDefault: pick === "classic" ? CLASSIC_WALLPAPER : s.wallpaperDefault === CLASSIC_WALLPAPER ? "default" : s.wallpaperDefault });
-  };
-  // Text size and Message corners: the preview follows the finger; the setting is saved where it is let go.
-  const corners = s.bubbleCorners ?? BUBBLE_CORNERS_DEFAULT;
-  const slideCorners = (v: number) => document.documentElement.style.setProperty("--corners", `${v}px`);
-  const cornerStops = Array.from({ length: (BUBBLE_CORNERS_MAX - BUBBLE_CORNERS_MIN) / 2 + 1 }, (_, i) => BUBBLE_CORNERS_MIN + i * 2);
-  const preview = () => document.querySelector<HTMLElement>("[data-appearance-preview]");
-  const percent = (v: number) => `${format.number(Math.round(v * 100))}%`;
-  const nightMode = s.theme === "schedule" ? t("settings.appearance.nightScheduled") : s.theme === "auto" ? t("settings.appearance.themeAuto") : s.theme === "dark" ? t("settings.appearance.nightOn") : t("settings.appearance.nightOff");
-  return (
-    <Pad>
-      {/* Telegram's order: what it looks like, the colour themes and chat colours, the text size, the message corners, then
-          the wallpaper and night mode. The preview changes with each, live as a slider slides. */}
-      <AppearancePreview />
-      <Group title={t("settings.appearance.colourTheme")} plain>
-        <ThemeCards
-          value={themePick}
-          accent={bubbleNow === "auto" ? null : (bubbleColour(bubbleNow) ?? null)}
-          onPick={pickTheme}
-          label={t("settings.appearance.colourTheme")}
-          labels={{ day: t("settings.appearance.themeDay"), classic: t("settings.appearance.themeClassic"), night: t("settings.appearance.themeNight"), black: t("settings.appearance.black") }}
-        />
-        <div className="mt-4">
-          <AccentRow
-            value={bubbleNow}
-            onPick={(choice) => set({ bubbleDefault: choice as Settings["bubbleDefault"] })}
-            onMore={() => setChatColour(true)}
-            labels={{ auto: t("thread.wallpaper.bubble.auto"), plain: t("settings.appearance.chatColour"), more: t("settings.appearance.moreColours") }}
-          />
-        </div>
-      </Group>
-      <Group title={t("settings.a11y.textSize")}>
-        <div className="px-4 py-1.5">
-          <StopSlider
-            label={t("settings.a11y.textSize")}
-            values={[...TEXT_STEPS]}
-            value={s.textScale}
-            valueText={percent}
-            onSlide={(v) => preview()?.style.setProperty("--pv-scale", String(v))}
-            onChange={(v) => {
-              set({ textScale: v });
-              preview()?.style.removeProperty("--pv-scale");
-            }}
-            start={<span className="text-[13px] font-semibold">A</span>}
-            end={<span className="text-[21px] font-semibold">A</span>}
-          />
-        </div>
-      </Group>
-      <Group title={t("settings.appearance.corners")}>
-        <div className="px-4 py-1.5">
-          <StopSlider
-            label={t("settings.appearance.corners")}
-            values={cornerStops}
-            value={corners}
-            dots={false}
-            valueText={(v) => format.number(v)}
-            onSlide={slideCorners}
-            onChange={(v) => set({ bubbleCorners: v })}
-            start={<CornerGlyph round={false} />}
-            end={<CornerGlyph round />}
-          />
-        </div>
-      </Group>
-      <Group>
-        <Row icon={Wallpaper} title={t("settings.appearance.wallpaper")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
-        <Row icon={MoonStar} title={t("settings.appearance.nightMode")} subtitle={nightMode} onClick={() => setNightSheet(true)} />
-        {/* Parley Plus's looks, app colours, bubbles and chat header live on its own page. */}
-        {plus.shown && <Row icon={Gem} title={t("settings.section.plus")} subtitle={plus.has ? t("settings.plus.rowActive") : undefined} href="/settings/plus" />}
-      </Group>
-      <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
-      <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} startTab="chat" />
-      {/* Night mode: off, on, with the phone, or on a schedule of its own, with pure black for any of the night. */}
-      <Sheet open={nightSheet} onClose={() => setNightSheet(false)} title={t("settings.appearance.nightMode")}>
-        <div className="flex flex-col gap-4 pb-2">
-          <div className="overflow-hidden rounded-[20px] bg-foreground/[0.04]">
-            <Choices
-              label={t("settings.appearance.nightMode")}
-              value={s.theme}
-              onChange={(v) => set(v === "schedule" ? { theme: "schedule", darkHours: hours } : { theme: v })}
-              options={[
-                { value: "light", label: t("settings.appearance.nightOff") },
-                { value: "dark", label: t("settings.appearance.nightOn") },
-                { value: "auto", label: t("settings.appearance.themeAuto"), sub: t("settings.appearance.themeNote") },
-                { value: "schedule", label: t("settings.appearance.nightScheduled"), sub: t("settings.appearance.scheduleSub", { from: clockOf(hours.from), to: clockOf(hours.to) }) },
-              ]}
-            />
-          </div>
-          <div className="overflow-hidden rounded-[20px] bg-foreground/[0.04]">
-            {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
-            {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
-            <Row
-              icon={MoonStar}
-              title={t("settings.appearance.blackAtNight")}
-              chevron={false}
-              trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.blackAtNight")} />}
-            />
-          </div>
-        </div>
-      </Sheet>
-      <Group title={t("settings.a11y.motion")}>
-        <Row icon={Zap} title={t("settings.a11y.reduceMotion")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
-        <Row
-          icon={LayoutGrid}
-          title={t("settings.appearance.pictureList")}
-          subtitle={t("settings.appearance.pictureListSub")}
-          chevron={false}
-          trailing={<Switch checked={!!s.pictureList} onChange={(v) => set({ pictureList: v })} label={t("settings.appearance.pictureList")} />}
-        />
-        <Row icon={Contrast} title={t("settings.a11y.highContrast")} chevron={false} trailing={<Switch checked={s.highContrast} onChange={(v) => set({ highContrast: v })} label={t("settings.a11y.highContrast")} />} />
-        {/* Taps you can feel (lib/haptics.ts). Turned on, it ticks at once, so the switch shows what it brings back. Only
-            where there's a touch screen to feel them: a computer with a mouse has nothing to vibrate. */}
-        <Row
-          icon={Vibrate}
-          title={t("settings.a11y.haptics")}
-          chevron={false}
-          className="pointer-fine:hidden"
-          trailing={
-            <Switch
-              checked={s.haptics !== false}
-              onChange={(v) => {
-                if (v) haptic("selection", true);
-                set({ haptics: v });
-              }}
-              label={t("settings.a11y.haptics")}
-            />
-          }
-        />
-      </Group>
-      <Group className="mb-0">
-        <LanguageSetting />
-      </Group>
-    </Pad>
-  );
-}
-
 // The text sizes Appearance preferences offers. The setup's Look step has the same three.
-function textSizeOptions(t: Translate): { value: string; label: string }[] {
+export function textSizeOptions(t: Translate): { value: string; label: string }[] {
   return [
     { value: "0.9", label: t("settings.a11y.sizeSmall") },
     { value: "1", label: t("settings.a11y.sizeDefault") },
     { value: "1.12", label: t("settings.a11y.sizeLarger") },
     { value: "1.25", label: t("settings.a11y.sizeLargest") },
   ];
-}
-
-// What Appearance's choices look like (settings' own preview, as WhatsApp, Telegram and Signal have): a message in and one
-// out on the chat theme, in the chat colour, at the text size picked (the page's own --text-scale), with the read ticks.
-function AppearancePreview() {
-  const { state } = useApp();
-  const { t, format } = useI18n();
-  const wall = usePhotoAccent(findWallpaper(state.settings.wallpaperDefault));
-  const choice = chatBubble(undefined, state.settings.bubbleDefault);
-  const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
-  const [now] = useState(() => Date.now());
-  // The bubble's own corners (Message corners sets them, live as its slider slides: app/globals.css, --corners).
-  // Its words follow the text size slider while it slides (--pv-scale), before the page itself takes the size.
-  const bubble = "max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1 text-[calc(0.9375rem*var(--pv-scale,1)/var(--text-scale,1))] leading-snug transition-[font-size] duration-150";
-  return (
-    <div aria-hidden data-appearance-preview className="relative mb-6 overflow-hidden rounded-[22px] bg-background ring-1 ring-foreground/[0.08]">
-      {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}
-      <div data-chat-bubble={bubbleShape(choice)} style={look} className="relative flex flex-col gap-1.5 px-3 py-4">
-        <div className="flex justify-start">
-          <p className={cn(bubble, "rounded-es-(--bubble-corner) bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]")}>
-            {t("settings.appearance.previewIn").replace(/\p{So}/gu, "").trim()}
-            <span suppressHydrationWarning className="ms-2 inline-block translate-y-[3px] text-[0.6875rem] text-muted-foreground tabular-nums">{format.clock(now - 60_000)}</span>
-          </p>
-        </div>
-        <div className="flex justify-end">
-          <p className={cn(bubble, "rounded-ee-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text)")}>
-            {t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim()}
-            <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[0.6875rem] tabular-nums opacity-80">
-              {format.clock(now)}
-              <CheckCheck size={14} strokeWidth={2.2} className="text-(--read-on-out)" />
-            </span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 // ----- Help -----

@@ -64,7 +64,7 @@ import { chatWallpaperId } from "@/lib/folders";
 
 const SHORTCUT_LIMIT = 6;
 
-type MediaTab = "media" | "docs" | "links" | "audio";
+export type MediaTab = "media" | "docs" | "links" | "audio";
 
 // One line of explanation under a row's name: the rows of a group read alike, a name, a switch and one line.
 // A row's line under its title: one line when it fits, wrapping rather than cut off when it doesn't (a long language).
@@ -1195,13 +1195,13 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
 
 // Links in a chat's messages, newest first, for the gallery's Links tab.
 const LINK = /\bhttps?:\/\/[^\s<>"'”’)]+[^\s<>"'”’).,;:!?]/gi;
-interface SharedLink {
+export interface SharedLink {
   key: string;
   url: string;
   host: string;
   at: number;
 }
-function linksIn(messages: Message[]): SharedLink[] {
+export function linksIn(messages: Message[]): SharedLink[] {
   const out: SharedLink[] = [];
   for (const m of messages) {
     if (m.deleted || (m.kind !== "text" && !m.meta.caption)) continue;
@@ -1252,9 +1252,12 @@ function MediaSheet({
   );
 }
 
-function MediaBody({ initial, photos, photoDates, docs, voices, state, links, onOpenPhoto }: { initial: MediaTab; photos: ViewerItem[]; photoDates: number[]; docs: Message[]; voices: Message[]; state: State; links: SharedLink[]; onOpenPhoto: (index: number) => void }) {
+// `shown` and `bare`: the tab is chosen outside (the chat list's search, search-kinds.tsx), which draws its own tabs and scrolls
+// the page itself.
+export function MediaBody({ initial, photos, photoDates, docs, voices, state, links, onOpenPhoto, shown, bare = false }: { initial: MediaTab; photos: ViewerItem[]; photoDates: number[]; docs: Message[]; voices: Message[]; state: State; links: SharedLink[]; onOpenPhoto: (index: number) => void; shown?: MediaTab; bare?: boolean }) {
   const { t, locale, format } = useI18n();
-  const [tab, setTab] = useState<MediaTab>(initial);
+  const [own, setTab] = useState<MediaTab>(initial);
+  const tab = shown ?? own;
   const month = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
   // Newest month first, newest photo first inside it.
   const months: { label: string; items: { item: ViewerItem; index: number }[] }[] = [];
@@ -1268,7 +1271,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
   const newestVoices = [...voices].reverse();
   return (
     <>
-      <div className="shrink-0 px-5 pb-3">
+      <div className={cn("shrink-0 px-5 pb-3", bare && "hidden")}>
         <Segmented
           id="media-tabs"
           label={t("info.media.title")}
@@ -1282,7 +1285,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ]}
         />
       </div>
-      <div className="scroll-edge min-h-[50dvh] flex-1 overflow-y-auto overscroll-contain px-5 pb-6 md:min-h-0">
+      <div className={bare ? "px-4 pt-1 pb-6 md:px-6" : "scroll-edge min-h-[50dvh] flex-1 overflow-y-auto overscroll-contain px-5 pb-6 md:min-h-0"}>
         {tab === "media" &&
           (months.length === 0 ? (
             <Empty compact icon={ImageIcon} art="photos" title={t("info.media.emptyMedia")} />
