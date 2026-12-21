@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { CalendarPlus, ImagePlus, Link2, MapPin, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UsersRound, X } from "lucide-react";
+import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, type PlanBody } from "@/lib/plans";
+import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, type PlanBody } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { Button, Spinner, Switch, Unfold } from "./ui";
+import { Avatar, Button, Spinner, Switch, Unfold } from "./ui";
 import { DateTimeCard } from "./schedule";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
-import { CoverSwatch, PlanCover, Stepper, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
+import { COVER_SHELVES, CoverSwatch, PlanCover, Stepper, coverTint, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
 
 // The form a plan is made and changed with (plan-sheet.tsx in the app, plan-page.tsx for its maker on its page): its cover
 // with the name on it as it's typed, the time (or a few to choose between), where, what about, and things to bring.
@@ -31,11 +31,17 @@ export interface PlanPhotoPick {
 
 export function PlanForm({
   initial,
+  seed,
   planRef,
+  host,
   submitLabel,
   onSubmit,
 }: {
   initial?: PlanBody;
+  // A plan to start a new one from (Duplicate): its look, words and questions, with the time still to set.
+  seed?: PlanBody;
+  // Who's hosting (their name and colour), for the host tile.
+  host?: { name: string; hue: number };
   // The plan being changed (its id and key), so its own photo shows while it is.
   planRef?: { id: string; key: string };
   submitLabel: string;
@@ -43,16 +49,23 @@ export function PlanForm({
 }) {
   const { t, locale, format } = useI18n();
   const [opened] = useState(() => Date.now());
-  const [title, setTitle] = useState(initial?.title ?? "");
-  const [details, setDetails] = useState(initial?.details ?? "");
-  const [place, setPlace] = useState(initial?.place ?? "");
-  const [cover, setCover] = useState(initial?.cover ?? Math.floor(opened / 1000) % PLAN_COVERS);
+  const from = initial ?? seed;
+  const [title, setTitle] = useState(from?.title ?? "");
+  const [details, setDetails] = useState(from?.details ?? "");
+  const [place, setPlace] = useState(from?.place ?? "");
+  const [cover, setCover] = useState(from?.cover ?? PLAN_ART);
   // The background: its own photo (kept as it was, or a new one picked here), or one of the covers.
   const [keepPhoto, setKeepPhoto] = useState(!!initial?.photo);
   const [picked, setPicked] = useState<{ pick: PlanPhotoPick; url: string } | null>(null);
   const [readying, setReadying] = useState(false);
+  // A new plan wears the first colour background until its maker chooses one, and its time waits to be set (Date and time).
+  const [chosen, setChosen] = useState(!!from);
+  const [picking, setPicking] = useState(false);
+  const [naming, setNaming] = useState(false);
+  const [timeSet, setTimeSet] = useState(!!initial);
+  const [timing, setTiming] = useState(false);
   const pickPhoto = useRef<HTMLInputElement>(null);
-  const keptUrl = usePlanPhoto(planRef?.id ?? "", planRef?.key, keepPhoto ? initial?.photo : undefined);
+  const keptUrl = usePlanPhoto(planRef?.id ?? "", planRef?.key, keepPhoto ? initial?.photo : undefined).url;
   const photoUrl = picked?.url ?? (keepPhoto ? keptUrl : null);
   useEffect(() => () => {
     if (picked) URL.revokeObjectURL(picked.url);
@@ -65,6 +78,8 @@ export function PlanForm({
       const pick = await prepare(file);
       setPicked({ pick, url: URL.createObjectURL(new Blob([pick.full], { type: "image/jpeg" })) });
       setKeepPhoto(false);
+      setChosen(true);
+      setPicking(false);
     } catch {
       setFailed(true);
     } finally {
@@ -75,14 +90,16 @@ export function PlanForm({
     setCover(i);
     setPicked(null);
     setKeepPhoto(false);
+    setChosen(true);
+    setPicking(false);
   };
   // Each time with a key of its own, so a card keeps its place in the list as others come and go.
   const nextKey = useRef(0);
   const keyed = (start: number) => ({ key: nextKey.current++, start });
   const [times, setTimes] = useState(() => (initial ? initial.times.map((x) => keyed(x.start)) : [keyed(Math.ceil((opened + HOUR / 2) / HOUR) * HOUR)]));
-  const [bring, setBring] = useState<string[]>(initial?.bring ?? []);
-  const [font, setFont] = useState(initial?.font ?? 0);
-  const [links, setLinks] = useState<PlanLink[]>(initial?.links ?? []);
+  const [bring, setBring] = useState<string[]>(from?.bring ?? []);
+  const [font, setFont] = useState(from?.font ?? 0);
+  const [links, setLinks] = useState<PlanLink[]>(from?.links ?? []);
   const [linkUrl, setLinkUrl] = useState("");
   const [linkLabel, setLinkLabel] = useState("");
   // A link as typed, made whole ("open.spotify.com/…" is https://open.spotify.com/…); null when it isn't one.
@@ -107,9 +124,9 @@ export function PlanForm({
   };
   const [item, setItem] = useState("");
   // Who's coming: others brought along (on for a new plan), a limit on spots, and questions for everyone.
-  const [party, setParty] = useState(initial ? !!initial.party : true);
-  const [spots, setSpots] = useState<number | null>(initial?.spots ?? null);
-  const [asks, setAsks] = useState<string[]>(initial?.asks ?? []);
+  const [party, setParty] = useState(from ? !!from.party : true);
+  const [spots, setSpots] = useState<number | null>(from?.spots ?? null);
+  const [asks, setAsks] = useState<string[]>(from?.asks ?? []);
   const [ask, setAsk] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -117,7 +134,17 @@ export function PlanForm({
 
   // A time already in the plan stays where it is; one made now must not have passed.
   const past = times.some((x, i) => i >= kept.times && x.start < opened);
-  const valid = title.trim().length > 0 && !past && !busy && !readying;
+  const valid = title.trim().length > 0 && timeSet && !past && !busy && !readying;
+  // The page's sheets take the plan's colour (globals.css .invite-sheet); while this one is open, the colour of what is chosen.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    const was = root.getPropertyValue("--plan-sheet");
+    root.setProperty("--plan-sheet", coverTint(cover));
+    return () => {
+      if (was) root.setProperty("--plan-sheet", was);
+      else root.removeProperty("--plan-sheet");
+    };
+  }, [cover]);
   const first = times[0]?.start ?? opened;
 
   const addItem = () => {
@@ -166,121 +193,170 @@ export function PlanForm({
     if (!ok) setFailed(true);
   };
 
-  const field = "glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";
+  const field = "glass h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground";
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex flex-col gap-3 px-5 pb-4 md:px-6">
-        {/* The cover as people will see it, the name on it as it's typed. */}
-        <PlanCover cover={cover} photo={photoUrl} className="flex h-[148px] flex-col justify-end rounded-[24px] p-4 transition-[background] duration-500">
-          <span className="text-[12.5px] font-semibold opacity-85" suppressHydrationWarning>
-            {times.length > 1 ? t("chats.plan.finding") : `${dayWords(first, locale)} · ${hoursWords({ start: first }, format)}`}
-          </span>
-          <span className={cn("line-clamp-2 text-[24px] leading-[1.1] break-words", planFontClass(font), !title.trim() && "opacity-55")} dir="auto">
-            {title.trim() || t("chats.plan.name")}
-          </span>
-        </PlanCover>
-        <div role="radiogroup" aria-label={t("chats.plan.background")} className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pt-1.5 pb-2 [scrollbar-width:none]">
-          {/* A photo of its maker's own first, as Apple Invites puts it: from the device's photos or its camera. */}
-          <button
-            type="button"
-            role="radio"
-            aria-checked={!!photoUrl}
-            aria-label={t("chats.plan.ownPhoto")}
-            onClick={() => pickPhoto.current?.click()}
-            className={cn(
-              "relative grid h-11 w-[68px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-foreground/[0.07] text-foreground/70 transition-transform active:scale-95",
-              photoUrl && "ring-2 ring-foreground ring-offset-2 ring-offset-(--background)",
-            )}
-            style={photoUrl ? { backgroundImage: `url(${photoUrl})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-          >
-            {readying ? <Spinner className="size-4" /> : !photoUrl && <ImagePlus className="size-[19px]" strokeWidth={1.8} />}
+      <div className="flex flex-col gap-3 px-4 pb-4 md:px-5">
+        {/* The background, and the button that adds or changes it (Apple Invites' Add Background). */}
+        <PlanCover cover={cover} photo={photoUrl} className={cn("flex flex-col items-center gap-3 rounded-[26px] transition-[background,height] duration-500", chosen ? "h-[230px] justify-end pb-5" : "h-[190px] justify-center")}>
+          {!chosen && (
+            <span aria-hidden className="grid size-[62px] place-items-center rounded-full bg-black/16">
+              <ImageIcon size={27} strokeWidth={1.8} />
+            </span>
+          )}
+          <button type="button" onClick={() => setPicking((p) => !p)} aria-expanded={picking} className={cn("flex h-10 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] active:scale-[0.95]", chosen ? "bg-black/34" : "bg-black/16")} data-plan-background>
+            {readying && <Spinner size={15} />}
+            {t(chosen ? "chats.plan.editBackground" : "chats.plan.addBackground")}
           </button>
-          <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
-          {Array.from({ length: PLAN_COVERS }, (_, i) => (
-            <CoverSwatch key={i} cover={i} on={!photoUrl && cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => chooseCover(i)} />
-          ))}
-        </div>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("chats.plan.name")} aria-label={t("chats.plan.name")} maxLength={120} dir="auto" className={field} />
-        {/* The style the name is set in: each choice shows itself. */}
-        <div role="radiogroup" aria-label={t("chats.plan.titleStyle")} className="-mt-0.5 grid grid-cols-4 gap-2">
-          {Array.from({ length: PLAN_FONTS }, (_, i) => (
-            <button
-              key={i}
-              type="button"
-              role="radio"
-              aria-checked={font === i}
-              aria-label={`${t("chats.plan.titleStyle")} ${format.number(i + 1)}`}
-              onClick={() => setFont(i)}
-              className={cn(
-                "glass h-11 rounded-2xl text-[19px] leading-none transition-[transform,box-shadow] active:scale-95",
-                planFontClass(i),
-                font === i ? "shadow-[inset_0_0_0_2px_var(--foreground)]" : "text-foreground/70",
-              )}
-            >
-              Aa
-            </button>
-          ))}
-        </div>
-
-        {/* The time, or a few for people to choose between (the cover then says it is finding one). Each card has room above
-            it for its remove button, so the button is never cut off as a card folds in, and nothing moves when it appears. */}
-        <ul className="-mt-1.5 flex flex-col gap-0.5">
-          <AnimatePresence initial={false}>
-            {times.map((x, i) => (
-              <Unfold key={x.key} as="li" className="relative pt-1.5" data-fold-slide="">
-                <DateTimeCard
-                  value={x.start}
-                  min={Math.min(opened, x.start)}
-                  max={opened + AHEAD}
-                  onChange={(start) => setTimes((all) => all.map((y) => (y.key === x.key ? { ...y, start } : y)))}
-                />
-                {times.length > 1 && i >= kept.times && (
-                  <button
-                    type="button"
-                    aria-label={t("common.delete")}
-                    onClick={() => setTimes((all) => all.filter((y) => y.key !== x.key))}
-                    className="absolute -end-1.5 top-0 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-90"
-                  >
-                    <X size={13} strokeWidth={2.6} aria-hidden />
+        </PlanCover>
+        <AnimatePresence initial={false}>
+          {picking && (
+            <Unfold key="backgrounds" className="flex flex-col gap-6 pt-1">
+              {/* Your own first: a white round with the picture inside in colour, named under. */}
+              <div className="flex gap-5 px-1">
+                <button type="button" onClick={() => pickPhoto.current?.click()} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]" data-plan-own-photo>
+                  <span className="grid size-[66px] place-items-center rounded-full bg-white text-[#1e7bf2]">
+                    <Images size={28} strokeWidth={1.9} aria-hidden />
+                  </span>
+                  <span className="text-[15px]">{t("media.attach.photos")}</span>
+                </button>
+                {photoUrl && (
+                  <button type="button" onClick={() => chooseCover(cover)} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]">
+                    <span className="grid size-[66px] place-items-center rounded-full bg-foreground/[0.12] text-[#ff6b60]">
+                      <Trash2 size={26} strokeWidth={1.9} aria-hidden />
+                    </span>
+                    <span className="text-[15px]">{t("media.photo.remove")}</span>
                   </button>
                 )}
-              </Unfold>
-            ))}
-          </AnimatePresence>
-        </ul>
-        {/* Gone once there are as many times as a plan takes, back as soon as one is taken away. (The column's gap above it
-            is its own, so it folds with it.) */}
-        <AnimatePresence initial={false}>
-          {times.length < PLAN_TIMES_MAX && (
-            <Unfold key="add-time" className="-mt-3 flex pt-3">
-              <button
-                type="button"
-                onClick={() => setTimes((all) => (all.length >= PLAN_TIMES_MAX ? all : [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)]))}
-                className="flex h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium text-foreground/85 transition-[background-color] hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
-              >
-                <CalendarPlus size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
-              </button>
+                <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
+              </div>
+              {COVER_SHELVES.map((shelf) => (
+                <div key={shelf.name} className="flex flex-col gap-2.5">
+                  <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t(shelf.name)}</h3>
+                  <div role="radiogroup" aria-label={t(shelf.name)} className={cn("-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5", shelf.covers.length > 5 ? "grid-rows-2" : "grid-rows-1")} style={{ gridAutoColumns: "max-content" }}>
+                    {shelf.covers.map((i) => (
+                      <CoverSwatch key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => chooseCover(i)} />
+                    ))}
+                  </div>
+                </div>
+              ))}
             </Unfold>
           )}
         </AnimatePresence>
 
-        <label className="glass flex h-12 items-center gap-3 rounded-2xl px-4">
-          <MapPin size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
-          <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t("thread.event.place")} aria-label={t("thread.event.place")} maxLength={160} dir="auto" className="min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-muted-foreground" />
-        </label>
-        <textarea
-          value={details}
-          onChange={(e) => setDetails(e.target.value)}
-          placeholder={t("thread.event.details")}
-          aria-label={t("thread.event.details")}
-          maxLength={600}
-          rows={2}
-          dir="auto"
-          className="glass min-h-12 resize-none rounded-2xl px-4 py-3 text-[15.5px] leading-snug outline-none [field-sizing:content] placeholder:text-muted-foreground"
-        />
+        {/* Its name, when and where: one tile, a fine line between each. */}
+        <div className="glass flex flex-col rounded-[28px]">
+          <div className={cn("flex flex-col gap-3 px-[18px] pt-[22px]", naming ? "pb-3.5" : "pb-[22px]")}>
+            <textarea
+              value={title}
+              onChange={(e) => setTitle(e.target.value.replace(/\n/g, " "))}
+              onFocus={() => setNaming(true)}
+              onBlur={() => setNaming(false)}
+              placeholder={t("chats.plan.name")}
+              aria-label={t("chats.plan.name")}
+              maxLength={120}
+              rows={1}
+              dir="auto"
+              enterKeyHint="done"
+              className={cn("w-full resize-none bg-transparent text-center text-[34px] leading-[1.12] outline-none [field-sizing:content] placeholder:text-foreground/50", planFontClass(font))}
+            />
+            {/* The style the name is set in, there while it is being typed: each choice shows itself. */}
+            <AnimatePresence initial={false}>
+              {naming && (
+                <Unfold key="fonts">
+                  <div role="radiogroup" aria-label={t("chats.plan.titleStyle")} className="grid grid-cols-4 gap-2">
+                    {Array.from({ length: PLAN_FONTS }, (_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        role="radio"
+                        aria-checked={font === i}
+                        aria-label={`${t("chats.plan.titleStyle")} ${format.number(i + 1)}`}
+                        // The field keeps the keys up while a style is tried.
+                        onPointerDown={(e) => e.preventDefault()}
+                        onClick={() => setFont(i)}
+                        className={cn("h-[42px] rounded-[14px] text-[18px] leading-none transition-[background-color,scale] active:scale-95", planFontClass(i), font === i ? "bg-foreground text-background" : "bg-foreground/[0.12]")}
+                      >
+                        Aa
+                      </button>
+                    ))}
+                  </div>
+                </Unfold>
+              )}
+            </AnimatePresence>
+          </div>
+          <div className="h-px bg-foreground/[0.09]" />
+          <button type="button" onClick={() => { setTiming((v) => !v); setTimeSet(true); }} aria-expanded={timing} className="flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-when>
+            <CalendarPlus size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />
+            <span className={cn("text-[17px] leading-[22px]", timeSet && "font-medium")} suppressHydrationWarning>
+              {!timeSet ? t("chats.plan.dateTime") : times.length > 1 ? t("chats.plan.finding") : whenWords({ start: first }, locale, format)}
+            </span>
+          </button>
+          <AnimatePresence initial={false}>
+            {timing && (
+              <Unfold key="times" className="flex flex-col px-3 pb-3">
+                {/* The time, or a few for people to choose between. Each card has room above it for its remove button. */}
+                <ul className="flex flex-col gap-0.5">
+                  <AnimatePresence initial={false}>
+                    {times.map((x, i) => (
+                      <Unfold key={x.key} as="li" className="relative pt-1.5" data-fold-slide="">
+                        <DateTimeCard
+                          value={x.start}
+                          min={Math.min(opened, x.start)}
+                          max={opened + AHEAD}
+                          onChange={(start) => setTimes((all) => all.map((y) => (y.key === x.key ? { ...y, start } : y)))}
+                        />
+                        {times.length > 1 && i >= kept.times && (
+                          <button
+                            type="button"
+                            aria-label={t("common.delete")}
+                            onClick={() => setTimes((all) => all.filter((y) => y.key !== x.key))}
+                            className="absolute -end-1.5 top-0 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-90"
+                          >
+                            <X size={13} strokeWidth={2.6} aria-hidden />
+                          </button>
+                        )}
+                      </Unfold>
+                    ))}
+                  </AnimatePresence>
+                </ul>
+                {times.length < PLAN_TIMES_MAX && (
+                  <button
+                    type="button"
+                    onClick={() => setTimes((all) => (all.length >= PLAN_TIMES_MAX ? all : [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)]))}
+                    className="mt-2 flex h-[52px] items-center gap-2.5 rounded-[18px] bg-foreground/[0.08] px-4 text-[17px] transition-[background-color] hover:bg-foreground/[0.11]"
+                  >
+                    <CalendarPlus size={19} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
+                  </button>
+                )}
+              </Unfold>
+            )}
+          </AnimatePresence>
+          <div className="h-px bg-foreground/[0.09]" />
+          <label className="flex flex-col items-center gap-[5px] px-[18px] py-[15px]">
+            <MapPin size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />
+            <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t("thread.preview.location")} aria-label={t("thread.preview.location")} maxLength={160} dir="auto" className="w-full bg-transparent text-center text-[17px] leading-[22px] outline-none placeholder:text-foreground/90 focus:placeholder:text-foreground/40" />
+          </label>
+        </div>
+
+        {/* Who's hosting, and what it's about. */}
+        <div className="glass flex flex-col items-center gap-1.5 rounded-[28px] px-[18px] py-[18px] text-center">
+          {host && <Avatar name={host.name} hue={host.hue} size={38} />}
+          {host && <p className="pt-0.5 text-[17px] leading-[22px] font-semibold" dir="auto">{t("chats.plan.hostedBy", { name: host.name })}</p>}
+          <textarea
+            value={details}
+            onChange={(e) => setDetails(e.target.value)}
+            placeholder={t("chats.plan.addDescription")}
+            aria-label={t("chats.plan.addDescription")}
+            maxLength={1000}
+            rows={1}
+            dir="auto"
+            className="w-full resize-none bg-transparent text-center text-[17px] leading-[22px] outline-none [field-sizing:content] placeholder:text-foreground/60"
+          />
+        </div>
 
         {/* Things to bring: people say which they'll bring on the plan's page. */}
-        <div className="glass flex flex-col gap-2.5 rounded-[22px] px-4 pt-3 pb-3.5">
+        <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">
           <p className="flex items-center gap-2 text-[15px]">
             <ShoppingBasket size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("chats.plan.bring")}
@@ -288,7 +364,7 @@ export function PlanForm({
           {bring.length > 0 && (
             <ul className="flex flex-wrap gap-1.5">
               {bring.map((b, i) => (
-                <li key={`${i}:${b}`} className="flex h-8 max-w-full items-center gap-1 rounded-full bg-foreground/[0.07] ps-3 pe-1 text-[13.5px] font-medium">
+                <li key={`${i}:${b}`} className="flex h-8 max-w-full items-center gap-1 rounded-full bg-foreground/[0.07] ps-3 pe-1 text-[13px] font-medium">
                   <span className="min-w-0 truncate" dir="auto">{b}</span>
                   {i >= kept.bring ? (
                     <button type="button" aria-label={`${t("common.delete")}: ${b}`} onClick={() => setBring((all) => all.filter((_, j) => j !== i))} className="grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
@@ -317,7 +393,7 @@ export function PlanForm({
                 maxLength={60}
                 enterKeyHint="done"
                 dir="auto"
-                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground"
+                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
               />
               <button type="button" aria-label={t("chats.plan.bringItem")} disabled={!item.trim()} onClick={addItem} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
                 <Plus size={18} strokeWidth={2} aria-hidden />
@@ -327,7 +403,7 @@ export function PlanForm({
         </div>
 
         {/* Links for everyone going: a playlist, tickets, a registry, where to park. */}
-        <div className="glass flex flex-col gap-2.5 rounded-[22px] px-4 pt-3 pb-3.5">
+        <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">
           <p className="flex items-center gap-2 text-[15px]">
             <Link2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("chats.plan.links")}
@@ -335,7 +411,7 @@ export function PlanForm({
           {links.length > 0 && (
             <ul className="flex flex-col gap-1.5">
               {links.map((l, i) => (
-                <li key={`${i}:${l.url}`} className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[14px]">
+                <li key={`${i}:${l.url}`} className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[13px]">
                   <span className="min-w-0 flex-1 truncate" dir="auto">
                     <span className="font-medium">{l.label ?? new URL(l.url).hostname.replace(/^www\./, "")}</span>
                     {l.label && <span className="ms-1.5 text-muted-foreground">{new URL(l.url).hostname.replace(/^www\./, "")}</span>}
@@ -359,7 +435,7 @@ export function PlanForm({
                 autoCorrect="off"
                 spellCheck={false}
                 maxLength={600}
-                className="h-10 min-w-0 rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground"
+                className="h-10 min-w-0 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
               />
               {!!linkUrl.trim() && (
                 <div className="flex items-center gap-2">
@@ -377,7 +453,7 @@ export function PlanForm({
                     maxLength={60}
                     enterKeyHint="done"
                     dir="auto"
-                    className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground"
+                    className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
                   />
                   <button type="button" aria-label={t("chats.plan.addLink")} disabled={!linkOf(linkUrl)} onClick={addLink} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
                     <Plus size={18} strokeWidth={2} aria-hidden />
@@ -389,7 +465,7 @@ export function PlanForm({
         </div>
 
         {/* Who's coming: people bringing others along, a limit on spots, and questions everyone answers. */}
-        <div className="glass flex flex-col rounded-[22px] px-4 py-1">
+        <div className="glass flex flex-col rounded-[24px] px-4 py-1">
           <div className="flex min-h-[52px] items-center gap-3">
             <UsersRound size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.party")}</span>
@@ -410,7 +486,7 @@ export function PlanForm({
           </AnimatePresence>
         </div>
 
-        <div className="glass flex flex-col gap-2.5 rounded-[22px] px-4 pt-3 pb-3.5">
+        <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">
           <p className="flex items-center gap-2 text-[15px]">
             <MessageCircleQuestion size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("chats.plan.ask")}
@@ -420,7 +496,7 @@ export function PlanForm({
               <AnimatePresence initial={false}>
                 {asks.map((a, i) => (
                   <Unfold as="li" key={`${i}:${a}`}>
-                    <span className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[14.5px]">
+                    <span className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[15px]">
                       <span className="min-w-0 flex-1 py-2 leading-snug break-words" dir="auto">{a}</span>
                       {i >= kept.asks ? (
                         <button type="button" aria-label={`${t("common.delete")}: ${a}`} onClick={() => setAsks((all) => all.filter((_, j) => j !== i))} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
@@ -449,7 +525,7 @@ export function PlanForm({
                 maxLength={PLAN_ASK_CHARS}
                 enterKeyHint="done"
                 dir="auto"
-                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground"
+                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
               />
               <button type="button" aria-label={t("chats.plan.ask")} disabled={!ask.trim()} onClick={addAsk} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
                 <Plus size={18} strokeWidth={2} aria-hidden />
@@ -460,7 +536,7 @@ export function PlanForm({
       </div>
       <div className="sheet-bar flex flex-col gap-2">
         {(past || failed) && (
-          <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
+          <p role="alert" className="text-center text-[12px] leading-snug text-(--danger)">
             {failed ? t("chats.plan.failed") : t("thread.event.past")}
           </p>
         )}

@@ -24,7 +24,7 @@ import {
 export * from "./plan-rules";
 
 const TITLE_MAX = 120;
-const DETAILS_MAX = 600;
+const DETAILS_MAX = 1000;
 const PLACE_MAX = 160;
 const ITEM_MAX = 60;
 const NAME_MAX = 40;
@@ -73,6 +73,7 @@ export interface PlanLink {
 }
 
 export const PLAN_FONTS = 4;
+export const PLAN_NOTE_CHARS = 160;
 export const PLAN_LINKS_MAX = 4;
 
 export interface PlanNews {
@@ -110,6 +111,8 @@ export interface PlanAnswer {
   paid?: PlanCost[];
   settled?: PlanSettled[];
   payTo?: string;
+  // A few words for the host and everyone going, given with the reply.
+  note?: string;
 }
 
 // How many people one answer stands for: the person, and whoever they bring.
@@ -210,6 +213,7 @@ export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
         .slice(0, PLAN_SETTLED_MAX)
     : [];
   const payTo = text(v.payTo, PLAN_PAY_CHARS)?.replace(/\s+/g, " ");
+  const note = text(v.note, PLAN_NOTE_CHARS)?.replace(/\s+/g, " ");
   return {
     name,
     choice,
@@ -220,6 +224,7 @@ export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
     ...(paid.length ? { paid } : {}),
     ...(settled.length ? { settled } : {}),
     ...(payTo ? { payTo } : {}),
+    ...(note ? { note } : {}),
   };
 }
 

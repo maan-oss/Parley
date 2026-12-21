@@ -6,7 +6,7 @@ import { CalendarOff, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { headsOf, planTime } from "@/lib/plans";
 import { useI18n } from "./i18n";
-import { PlanCover, dayWords, hoursWords } from "./plan-parts";
+import { PlanCover, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
 import { usePlan } from "./plan-live";
 import { PlanOverlay } from "./plan-view";
 
@@ -26,6 +26,8 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
   const card = useRef<HTMLButtonElement>(null);
   const ready = live.status === "ready" ? live : null;
   const lost = live.status === "gone" || live.status === "badKey";
+  // Its maker's own photo for a background, when there is one (the small copy first, then the photo).
+  const own = usePlanPhoto(id, planKey, ready?.plan.photo).url;
   const at = ready ? planTime(ready.plan) : null;
   const going = ready ? ready.people.filter((p) => p.answer.choice === "yes").reduce((n, p) => n + headsOf(p.answer), 0) : 0;
   // Its maker's latest word, for three days after they posted it, in place of how many are going.
@@ -49,13 +51,14 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
           // Called off, the cover loses its colour and its name is struck through.
           <PlanCover
             cover={ready.plan.cover}
+            photo={own}
             className="flex h-[156px] w-full flex-col justify-end px-3.5 pb-3 transition-[filter] duration-500"
             style={ready.wire.cancelled ? { filter: "saturate(0.25) brightness(0.82)" } : undefined}
           >
             <span className="truncate text-[12.5px] font-semibold opacity-90" suppressHydrationWarning>
               {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
             </span>
-            <span dir="auto" className={cn("line-clamp-2 text-[20px] leading-[1.12] font-bold tracking-[-0.018em] break-words", ready.wire.cancelled && "line-through decoration-2 opacity-80")}>
+            <span dir="auto" className={cn("line-clamp-2 text-[20px] leading-[1.12] break-words", planFontClass(ready.plan.font ?? 0), ready.wire.cancelled && "line-through decoration-2 opacity-80")}>
               {ready.plan.title}
             </span>
           </PlanCover>

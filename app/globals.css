@@ -373,6 +373,52 @@ html[data-keyboard] [data-status-foot] {
   --surface: #23211d;
 }
 
+/* A sheet on a plan's page (plan-view.tsx): dark and in the plan's own colour whatever the app wears, as Apple Invites' sheets
+   sit over an invitation; white words, groups a shade lighter than the sheet, the one filled button white. --plan-sheet is the
+   plan's colour, set on the page while a plan is open. */
+.invite-sheet {
+  --plan-ground: color-mix(in oklab, var(--plan-sheet, #2a2a30) 26%, #1d1d21);
+  --background: var(--plan-ground);
+  --foreground: #ffffff;
+  --card: rgb(255 255 255 / 0.08);
+  --card-foreground: #ffffff;
+  --popover: var(--plan-ground);
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #111111;
+  --secondary: rgb(255 255 255 / 0.1);
+  --secondary-foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.08);
+  --muted-foreground: rgb(255 255 255 / 0.62);
+  --accent: rgb(255 255 255 / 0.1);
+  --accent-foreground: #ffffff;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.16);
+  --ring: rgb(255 255 255 / 0.55);
+  --sheen: var(--plan-ground);
+  --glass: rgb(255 255 255 / 0.08);
+  --field: rgb(255 255 255 / 0.08);
+  --glass-edge: rgb(255 255 255 / 0.06);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-shadow: transparent;
+  --metal-top: #ffffff;
+  --metal-mid: #f3f3f3;
+  --metal-bottom: #dcdcdc;
+  --metal-text: #111111;
+  --chrome-fill: var(--plan-ground);
+  --surface: var(--plan-ground);
+  /* The sheet's own ground, on a phone (--sheet-solid) and as a computer's dialog (--glass-strong). */
+  --sheet-solid: var(--plan-ground);
+  --glass-strong: var(--plan-ground);
+  /* What is in the sheet takes its glass from these (a tile is a little white over the plan's colour). */
+  --sheet-glass: rgb(255 255 255 / 0.08);
+  --sheet-glass-strong: color-mix(in srgb, white 9%, var(--plan-ground));
+  --page-glass: rgb(255 255 255 / 0.08);
+  --page-glass-strong: color-mix(in srgb, white 9%, var(--plan-ground));
+  color: #ffffff;
+  color-scheme: dark;
+}
+
 /* Pure black at night (Settings → Appearance): the page and the bars true black, which an OLED screen leaves unlit, and the
    raised surfaces a few steps above it, neutral rather than warm, so cards still read as cards. The words keep their ivory. */
 :root.dark.black {

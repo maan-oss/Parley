@@ -63,6 +63,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -111,46 +112,139 @@ private const val PLAN_SPOTS_MAX = 500
  */
 private val COVER_GROUNDS = listOf(0xFF4A1D4A, 0xFF0B3C46, 0xFF8F3A13, 0xFF1F4A30, 0xFF141B2E, 0xFF5E1A35, 0xFF1D164F, 0xFF2C1A10)
 private val COVERS = COVER_GROUNDS.indices.toList()
+/** The photographs' own deep colours, shown while each is read (scripts/plan-photos.mjs prints them). */
+private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420)
+private fun coverGround(i: Int): Long = if (i < 8) COVER_GROUNDS[i] else PHOTO_GROUNDS.getOrElse(i - 16) { 0xFF2A2A30 }
+
+/** How many of the covers are pictures (0 until PLAN_ART); the rest are colours. */
+internal const val PLAN_ART = 8
+
+/**
+ * The colour backgrounds (plan-parts.tsx COVER_COLOURS), each three colours from its head to its foot, after the pictures:
+ * cover 8 is the one a new plan wears until its maker chooses (rose into violet into indigo, as Apple Invites starts an
+ * invitation), then blue, green, orange, pink, purple, red and yellow.
+ */
+internal val COVER_COLOURS = listOf(
+    listOf(0xFFF2385A, 0xFFB12C9C, 0xFF4338CA),
+    listOf(0xFF4FACF7, 0xFF2F6FE4, 0xFF1C2F8E),
+    listOf(0xFF5CC97B, 0xFF2A9D6A, 0xFF11574A),
+    listOf(0xFFFFB24A, 0xFFF0742C, 0xFFB5391B),
+    listOf(0xFFFF86B8, 0xFFE0477E, 0xFF8C2A63),
+    listOf(0xFFB796F7, 0xFF7B4EDC, 0xFF3A2390),
+    listOf(0xFFFF7163, 0xFFD8352D, 0xFF7C1721),
+    listOf(0xFFFFD766, 0xFFEFA72C, 0xFFB26713),
+)
+/** The photographs come after the colours (cover PLAN_PHOTO_FIRST and on): scripts/plan-photos.mjs puts them, and a small copy of each for the shelves, into assets/plan-covers. */
+internal val PLAN_PHOTO_FIRST = PLAN_ART + COVER_COLOURS.size
+internal const val PLAN_PHOTOS = 12
+internal val PLAN_COVERS_ALL = PLAN_PHOTO_FIRST + PLAN_PHOTOS
+/** Whether a cover is a picture kept with the app (an illustration or a photograph), not a colour. */
+internal fun coverIsPicture(cover: Int): Boolean = cover in 0 until PLAN_ART || cover in PLAN_PHOTO_FIRST until PLAN_COVERS_ALL
+/** The backgrounds as they are shelved in Add Background, as Apple Invites shelves its own: each kind by its name's key, and its covers in order. */
+internal val COVER_SHELVES: List<Pair<String, List<Int>>> = listOf(
+    "chats.plan.photographic" to (PLAN_PHOTO_FIRST until PLAN_COVERS_ALL).toList(),
+    "chats.plan.illustrated" to (0 until PLAN_ART).toList(),
+    "chats.plan.colours" to ((PLAN_ART + 1 until PLAN_ART + COVER_COLOURS.size).toList() + PLAN_ART),
+)
+internal fun coverColours(cover: Int): List<Color>? = COVER_COLOURS.getOrNull(cover - PLAN_ART)?.map { Color(it) }
 
 internal object PlanCoverArt {
-    private val kept = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>()
-    fun of(i: Int): androidx.compose.ui.graphics.ImageBitmap? = synchronized(kept) {
-        kept.getOrPut(i) {
-            runCatching { app.parley.android.ParleyApp.instance.assets.open("plan-covers/$i.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull()
-        }
+    // A few whole pictures at a time (a photograph is some megabytes once opened); the small copies for the shelves all stay.
+    private val kept = object : LinkedHashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>(8, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, androidx.compose.ui.graphics.ImageBitmap?>?) = size > 5
+    }
+    private val small = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>()
+    private fun open(name: String) = runCatching { app.parley.android.ParleyApp.instance.assets.open("plan-covers/$name.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull()
+    fun of(i: Int): androidx.compose.ui.graphics.ImageBitmap? = synchronized(kept) { kept.getOrPut(i) { open("$i") } }
+    /** The small copy a shelf shows; an illustration has none and is drawn from the whole picture. */
+    fun thumb(i: Int): androidx.compose.ui.graphics.ImageBitmap? = if (i < PLAN_PHOTO_FIRST) of(i) else synchronized(small) { small.getOrPut(i) { open("t$i") } }
+}
+
+/**
+ * The colour a plan's page takes from its background, as Apple Invites tints an invitation from its photo: the lower part of
+ * the picture averaged, a little richer, and kept dark enough for white words. `accent` is that colour's pale side, for the
+ * small labels over the tiles; `deep` its dark side, for the foot of the page.
+ */
+internal object PlanTint {
+    private val art = HashMap<Int, Color>()
+    private val photos = java.util.WeakHashMap<androidx.compose.ui.graphics.ImageBitmap, Color>()
+
+    fun of(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap?): Color {
+        if (photo != null) return synchronized(photos) { photos.getOrPut(photo) { from(photo) } }
+        coverColours(cover)?.let { return shaped(it[1], it[2]) }
+        val i = if (coverIsPicture(cover)) cover else 0
+        return synchronized(art) { art.getOrPut(i) { PlanCoverArt.thumb(i)?.let { from(it) } ?: Color(coverGround(i)) } }
+    }
+
+    private fun shaped(a: Color, b: Color): Color = hsv(androidx.compose.ui.graphics.lerp(a, b, 0.5f))
+
+    private fun from(img: androidx.compose.ui.graphics.ImageBitmap): Color = runCatching {
+        val small = android.graphics.Bitmap.createScaledBitmap(img.asAndroidBitmap().let { if (it.config == android.graphics.Bitmap.Config.HARDWARE) it.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else it }, 8, 8, true)
+        var r = 0; var g = 0; var b = 0; var n = 0
+        for (y in 3 until 8) for (x in 0 until 8) { val p = small.getPixel(x, y); r += (p shr 16) and 255; g += (p shr 8) and 255; b += p and 255; n++ }
+        hsv(Color(r / n, g / n, b / n))
+    }.getOrDefault(Color(0xFF2A2A30))
+
+    private fun hsv(c: Color): Color {
+        val f = FloatArray(3)
+        android.graphics.Color.RGBToHSV((c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt(), f)
+        // A grey picture stays grey; any other is made a little richer. Never so light that white words fade on it.
+        if (f[1] > 0.07f) f[1] = (f[1] * 1.2f + 0.1f).coerceAtMost(0.82f)
+        f[2] = f[2].coerceIn(0.30f, 0.50f)
+        return Color(android.graphics.Color.HSVToColor(f))
+    }
+
+    private fun shifted(c: Color, s: Float, v: Float): Color {
+        val f = FloatArray(3)
+        android.graphics.Color.RGBToHSV((c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt(), f)
+        f[1] = (f[1] * s).coerceIn(0f, 1f); f[2] = v
+        return Color(android.graphics.Color.HSVToColor(f))
+    }
+    fun accent(tint: Color): Color = shifted(tint, 0.38f, 1f)
+    fun deep(tint: Color): Color {
+        val f = FloatArray(3)
+        android.graphics.Color.RGBToHSV((tint.red * 255).toInt(), (tint.green * 255).toInt(), (tint.blue * 255).toInt(), f)
+        f[2] = f[2] * 0.5f
+        return Color(android.graphics.Color.HSVToColor(f))
     }
 }
 
-internal fun Modifier.planCover(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap? = null): Modifier = this.drawBehind {
-    val i = if (cover in COVER_GROUNDS.indices) cover else 0
-    drawRect(Color(COVER_GROUNDS[i]))
-    (photo ?: PlanCoverArt.of(i))?.let { img ->
+/** A tile on a plan's page, as Apple Invites draws them: a shade darker than the page, a fine pale line round it. */
+internal fun Modifier.tile(shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp)): Modifier =
+    this.clip(shape).background(Color.Black.copy(alpha = 0.2f)).border(1.dp, Color.White.copy(alpha = 0.11f), shape)
+
+internal fun Modifier.planCover(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap? = null, small: Boolean = false): Modifier = this.drawBehind {
+    val colours = if (photo == null) coverColours(cover) else null
+    if (colours != null) {
+        drawRect(Brush.verticalGradient(colours))
+        return@drawBehind
+    }
+    val i = if (coverIsPicture(cover)) cover else 0
+    drawRect(Color(coverGround(i)))
+    (photo ?: if (small) PlanCoverArt.thumb(i) else PlanCoverArt.of(i))?.let { img ->
         // Cropped to fill, from the middle, as CSS background-size: cover.
         val scale = maxOf(size.width / img.width, size.height / img.height)
         val w = (size.width / scale).toInt().coerceAtMost(img.width)
         val h = (size.height / scale).toInt().coerceAtMost(img.height)
         drawImage(img, srcOffset = androidx.compose.ui.unit.IntOffset((img.width - w) / 2, (img.height - h) / 2), srcSize = androidx.compose.ui.unit.IntSize(w, h), dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
     }
-    drawRect(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.38f)))
+    // A shade over the foot, where words sit in white (a shelf's small tile has none on it, and none of this).
+    if (!small) drawRect(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = if (i >= PLAN_PHOTO_FIRST || photo != null) 0.3f else 0.38f)))
 }
 
 /** The covers, for a plan's card in a chat (thread/Bubble.kt). */
 internal object PlanLook {
-    fun Modifier.cover(cover: Int): Modifier = this.planCover(cover)
+    fun Modifier.cover(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap? = null): Modifier = this.planCover(cover, photo)
+    /** The plan's own photo for its background, for a card in a chat (the small copy is enough there). */
+    @Composable
+    fun photo(id: String, key: String, plan: JSONObject): androidx.compose.ui.graphics.ImageBitmap? = PlanPhotos.remember(id, key, plan.optString("photo").takeIf { it.isNotEmpty() })
 }
 
 /** "Saturday 14 December" */
 internal fun dayWords(at: Long): String = android.icu.text.DateFormat.getInstanceForSkeleton("EEEEdMMMM", Fmt.javaLocale).format(java.util.Date(at))
 
-/** A plan's cover with its line and title, as the form shows it while it's made and the sheet once it is. */
-@Composable
-private fun PlanCover(cover: Int, line: String, title: String, faint: Boolean) {
-    Column(Modifier.fillMaxWidth().height(148.dp).clip(RoundedCornerShape(24.dp)).planCover(cover).padding(16.dp), verticalArrangement = Arrangement.Bottom) {
-        val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.28f), Offset(0f, 1f), 24f)
-        Txt(line, P.type.footnote.copy(fontSize = 12.5.sp, shadow = shade), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.SemiBold, maxLines = 1)
-        Txt(title, P.type.largeTitle.copy(fontSize = 24.sp, lineHeight = 26.4.sp, letterSpacing = (-0.48).sp, shadow = shade), color = Color.White.copy(alpha = if (faint) 0.55f else 1f), weight = FontWeight.Bold, maxLines = 2)
-    }
-}
+/** "Wed, 16 Sept, 6:00 pm": a day and a time on one line, as the place writes them (the cover's line under a plan's name). */
+internal fun whenWords(at: Long): String = android.icu.text.DateFormat.getInstanceForSkeleton("EEEdMMMjm", Fmt.javaLocale).format(java.util.Date(at))
 
 /** A glass field of one line, with an icon before it if it has one. */
 @Composable
@@ -207,7 +301,7 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
         val words = item.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(chars)
         if (words.isNotEmpty() && items.size < max) { items.add(words); item = "" }
     }
-    Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().tile(RoundedCornerShape(24.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(icon, c.mutedForeground, size = 17.dp, stroke = 1.8f)
             Txt(title, P.type.body.copy(fontSize = 15.sp))
@@ -216,7 +310,7 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
             if (chips) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 items.forEachIndexed { i, b ->
                     Row(Modifier.height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Txt(b, P.type.subhead.copy(fontSize = 13.5.sp), weight = FontWeight.Medium, maxLines = 1)
+                        Txt(b, P.type.subhead.copy(fontSize = 13.sp), weight = FontWeight.Medium, maxLines = 1)
                         Box(Modifier.size(24.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") + ": " + b }.press(scaleTo = 0.9f) { items.removeAt(i) }, contentAlignment = Alignment.Center) {
                             Icon(Lucide.x, c.mutedForeground, size = 13.dp, stroke = 2.2f)
                         }
@@ -225,7 +319,7 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
             } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 items.forEachIndexed { i, a ->
                     Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Txt(a, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+                        Txt(a, P.type.body.copy(fontSize = 15.sp, lineHeight = 19.sp), modifier = Modifier.weight(1f).padding(vertical = 8.dp))
                         Box(Modifier.size(32.dp).clip(CircleShape).press(scaleTo = 0.9f) { items.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f) }
                     }
                 }
@@ -252,7 +346,7 @@ private fun LinksCard(d: PlanDraft) {
         }
         Unit
     }
-    Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().tile(RoundedCornerShape(24.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Lucide.link2, c.mutedForeground, size = 17.dp, stroke = 1.8f)
             Txt(t("chats.plan.links"), P.type.body.copy(fontSize = 15.sp))
@@ -260,8 +354,8 @@ private fun LinksCard(d: PlanDraft) {
         d.links.forEachIndexed { i, (u, l) ->
             Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Row(Modifier.weight(1f).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(l.ifBlank { planLinkHost(u) }, P.type.body.copy(fontSize = 14.5.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                    if (l.isNotBlank()) Txt(planLinkHost(u), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, maxLines = 1)
+                    Txt(l.ifBlank { planLinkHost(u) }, P.type.body.copy(fontSize = 15.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    if (l.isNotBlank()) Txt(planLinkHost(u), P.type.body.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                 }
                 Box(Modifier.size(32.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { d.links.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f) }
             }
@@ -286,7 +380,7 @@ private fun LinksCard(d: PlanDraft) {
 private fun SwitchLine(icon: LineIcon, title: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Icon(icon, P.colors.mutedForeground, size = 17.dp, stroke = 1.8f)
-        Txt(title, P.type.body.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
+        Txt(title, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), modifier = Modifier.weight(1f))
         Box(Modifier.semantics { contentDescription = title }.press(scaleTo = 0.96f) { onChange(!on) }) { app.parley.android.ui.settings.Toggle(on) }
     }
 }
@@ -379,7 +473,13 @@ internal class PlanDraft {
     var title by mutableStateOf("")
     var details by mutableStateOf("")
     var place by mutableStateOf("")
-    var cover by mutableIntStateOf(((opened / 1000) % COVERS.size).toInt())
+    /** A new plan wears the first colour background until its maker chooses one (`chosen`). */
+    var cover by mutableIntStateOf(PLAN_ART)
+    var chosen by mutableStateOf(false)
+    /** Whether its time has been set: a new plan's waits to be (Date and Time), though one is kept ready. */
+    var timeSet by mutableStateOf(false)
+    /** Looking at it as guests will, before it is made. */
+    var previewing by mutableStateOf(false)
     val times = mutableStateListOf(((opened + HOUR / 2 + HOUR - 1) / HOUR) * HOUR)
     val bring = mutableStateListOf<String>()
     val asks = mutableStateListOf<String>()
@@ -399,222 +499,18 @@ internal class PlanDraft {
     /** Editing a plan already made: times already past may stay. */
     var editing = false
     val past get() = !editing && times.any { it < opened }
-    val valid get() = title.isNotBlank() && !past && !busy && !readying
-    val line get() = if (times.size > 1) t("chats.plan.finding") else (times.firstOrNull() ?: opened).let { dayWords(it) + " · " + Fmt.clock(it) }
+    val valid get() = title.isNotBlank() && timeSet && !past && !busy && !readying
+    val line get() = if (times.size > 1) t("chats.plan.finding") else whenWords(times.firstOrNull() ?: opened)
 }
 
-/** New plan, from New chat: the form, then the plan's link to pass on. A copy of the link goes into the chat with yourself. */
+/** New plan, from New chat, and its maker's Edit: both open the composer (PlanComposer), as Apple Invites makes an invitation. */
 object PlanSheet {
-    internal data class Made(val id: String, val key: String, val link: String, val title: String, val cover: Int, val line: String)
+    internal data class Made(val id: String, val key: String, val link: String, val title: String, val cover: Int, val line: String, val font: Int, val photo: androidx.compose.ui.graphics.ImageBitmap?)
 
     fun open(nav: Navigator) = PlanComposer.open(nav)
 
-    /** The drawer this used to be, kept for nothing but its parts (Foot, MadeView) that the composer shares. */
-    @Suppress("unused")
-    private fun openAsDrawer(nav: Navigator) {
-        val d = PlanDraft()
-        var spec: app.parley.android.ui.components.SheetSpec? = null
-        spec = app.parley.android.ui.components.SheetSpec(t("chats.menu.newPlan"), footer = { _ -> if (d.made == null) Foot(d) }) { close ->
-            // Made, the drawer's own name says so (plan-sheet.tsx): "Your plan is ready" in place of New plan.
-            androidx.compose.runtime.LaunchedEffect(d.made) { if (d.made != null) spec?.title = t("chats.plan.ready") }
-            AnimatedContent(d.made as Made?, transitionSpec = { (fadeIn(tween(260)) + slideInVertically(androidx.compose.animation.core.spring(dampingRatio = 0.86f, stiffness = 380f)) { 14 * it / 100 }).togetherWith(fadeOut(tween(140))) }, label = "plan") { m ->
-                if (m == null) Form(d) else MadeView(m, nav, close)
-            }
-        }
-        Sheets.show(spec)
-    }
-
-    /** Its maker's Edit (plan-view.tsx): the same form, filled in with the plan, and Save. A time moved is told to everyone
-     * who asked to hear. */
     fun edit(id: String, key: String, plan: JSONObject, onSaved: () -> Unit) = PlanComposer.edit(id, key, plan, onSaved)
-
-    @Suppress("unused")
-    private fun editAsDrawer(id: String, key: String, plan: JSONObject, onSaved: () -> Unit) {
-        val d = PlanDraft()
-        d.title = plan.optString("title")
-        d.details = plan.optString("details")
-        d.place = plan.optString("place")
-        d.cover = plan.optInt("cover")
-        d.party = plan.optBoolean("party")
-        d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
-        val times = plan.optJSONArray("times")
-        d.times.clear()
-        for (i in 0 until (times?.length() ?: 0)) d.times.add(times!!.getJSONObject(i).optLong("start"))
-        plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
-        plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
-        d.editing = true
-        Sheets.show(t("chats.plan.edit"), footer = { close ->
-            val repo = ParleyApp.instance.repo
-            val scope = rememberCoroutineScope()
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (d.failed) Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.danger, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                Button(t("common.save"), Modifier.fillMaxWidth(), enabled = d.title.isNotBlank() && !d.busy, busy = d.busy) {
-                    d.busy = true; d.failed = false
-                    val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("place", d.place.trim()).put("details", d.details.trim())
-                        .put("bring", JSONArray(d.bring.toList())).put("asks", JSONArray(d.asks.toList())).put("party", d.party)
-                    if (d.place.isBlank()) next.remove("place")
-                    if (d.details.isBlank()) next.remove("details")
-                    if (d.spots != null) next.put("spots", d.spots) else next.remove("spots")
-                    // The times as now set; those kept keep their ends, and a time picked stays picked while it's still there.
-                    val old = (0 until (times?.length() ?: 0)).map { times!!.getJSONObject(it) }
-                    next.put("times", JSONArray(d.times.map { at -> old.firstOrNull { it.optLong("start") == at } ?: JSONObject().put("start", at) }))
-                    val wasFixed = if (plan.isNull("fixed")) -1 else plan.optInt("fixed", -1)
-                    val keptAt = old.getOrNull(wasFixed)?.optLong("start")
-                    next.put("fixed", when { d.times.size == 1 -> 0; keptAt != null && keptAt in d.times -> d.times.indexOf(keptAt); else -> JSONObject.NULL })
-                    val nowAt = if (next.isNull("fixed")) null else d.times.getOrNull(next.optInt("fixed"))
-                    val moved = nowAt != null && nowAt != keptAt
-                    scope.launch {
-                        val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                            runCatching { JSONObject(repo.engine.planChange(id, key, next.toString(), if (moved) next.optString("title") else "", if (moved) t("chats.plan.noteTime", "when" to dayWords(nowAt!!) + " · " + Fmt.clock(nowAt)) else "")) }.getOrNull()
-                        }
-                        d.busy = false
-                        if (res?.optBoolean("ok") == true) { close(); onSaved() } else d.failed = true
-                    }
-                }
-            }
-        }) { _ -> Form(d) }
-    }
-
-    /** The sheet's foot: what is wrong, if anything, and Create plan. */
-    @Composable
-    private fun Foot(d: PlanDraft) {
-        val c = P.colors
-        val repo = ParleyApp.instance.repo
-        val scope = rememberCoroutineScope()
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (d.past || d.failed) Txt(if (d.failed) t("chats.plan.failed") else t("thread.event.past"), P.type.footnote.copy(fontSize = 12.5.sp), color = c.danger, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
-            Button(t("chats.plan.create"), Modifier.fillMaxWidth(), enabled = d.valid, busy = d.busy) {
-                d.busy = true; d.failed = false
-                val plan = JSONObject().put("v", 1).put("title", d.title.trim())
-                if (d.details.isNotBlank()) plan.put("details", d.details.trim())
-                if (d.place.isNotBlank()) plan.put("place", d.place.trim())
-                plan.put("tz", java.util.TimeZone.getDefault().id)
-                plan.put("times", JSONArray(d.times.map { JSONObject().put("start", it) }))
-                plan.put("fixed", if (d.times.size == 1) 0 else JSONObject.NULL)
-                plan.put("bring", JSONArray(d.bring.toList()))
-                plan.put("cover", d.cover)
-                if (d.party) plan.put("party", true)
-                d.spots?.let { plan.put("spots", it) }
-                if (d.asks.isNotEmpty()) plan.put("asks", JSONArray(d.asks.toList()))
-                plan.put("currency", runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode }.getOrDefault("AUD"))
-                val line = d.line
-                scope.launch {
-                    val out = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                        runCatching { JSONObject(repo.engine.makePlan(plan.toString(), repo.me.value?.name ?: "")) }.getOrNull()
-                    }
-                    d.busy = false
-                    if (out == null) { d.failed = true; return@launch }
-                    val link = out.optString("link")
-                    // A copy goes into the chat with yourself, so it can be found again.
-                    repo.me.value?.id?.let { me ->
-                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                            runCatching {
-                                val self = repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == me }?.id ?: repo.openDirect(me)
-                                self?.let { repo.send(it, link, null) }
-                            }
-                        }
-                    }
-                    d.made = Made(out.optString("id"), out.optString("key"), link, d.title.trim(), d.cover, line)
-                }
-            }
-        }
-    }
-
-    @Composable
-    private fun Form(d: PlanDraft) {
-        val c = P.colors
-        val opened = d.opened
-        val times = d.times
-        val first = times.firstOrNull() ?: opened
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            PlanCover(d.cover, d.line, d.title.trim().ifEmpty { t("chats.plan.name") }, faint = d.title.isBlank())
-            // The covers as little pictures in a row to slide through (Apple Invites' backgrounds), the chosen one ringed.
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                COVERS.indices.forEach { i ->
-                    val on = d.cover == i
-                    val k by animateFloatAsState(if (on) 1.04f else 1f, label = "swatch")
-                    val ring = c.foreground
-                    val tile = RoundedCornerShape(12.dp)
-                    Box(
-                        Modifier.padding(4.dp).width(68.dp).height(44.dp).graphicsLayer { scaleX = k; scaleY = k }
-                            .drawBehind { if (on) drawRoundRect(ring, topLeft = Offset(-3.5.dp.toPx(), -3.5.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width + 7.dp.toPx(), size.height + 7.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(15.5.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx())) }
-                            .clip(tile).planCover(i).border(1.dp, Color.White.copy(alpha = 0.14f), tile)
-                            .semantics { contentDescription = t("chats.plan.cover") + " " + Fmt.number(i + 1) }.press(scaleTo = 0.92f) { d.cover = i },
-                    )
-                }
-            }
-            // Its name, where and what it's about as the app's own fields: the name of each rises into the outline when typed in.
-            app.parley.android.ui.auth.FloatField(d.title, { if (it.length <= 120) d.title = it }, t("chats.plan.name"), capitalize = true)
-            times.forEachIndexed { i, at ->
-                Box(Modifier.padding(top = 6.dp)) {
-                    app.parley.android.ui.updates.DateTimeCard(at, minOf(opened, at), opened + 365L * 24 * HOUR) { v -> times[i] = v }
-                    if (times.size > 1) Box(
-                        Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp).size(24.dp).clip(CircleShape).background(c.foreground)
-                            .semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { times.removeAt(i) },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.x, c.background, size = 13.dp, stroke = 2.6f) }
-                }
-            }
-            AnimatedVisibility(times.size < PLAN_TIMES_MAX, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                Row(Modifier.height(44.dp).clip(CircleShape).press(scaleTo = 0.97f) { if (times.size < PLAN_TIMES_MAX) times.add((times.lastOrNull() ?: first) + 24 * HOUR) }.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(Lucide.calendarPlus, c.foreground.copy(alpha = 0.85f), size = 17.dp, stroke = 1.9f)
-                    Txt(t("chats.plan.addTime"), P.type.body.copy(fontSize = 14.5.sp), color = c.foreground.copy(alpha = 0.85f), weight = FontWeight.Medium)
-                }
-            }
-            app.parley.android.ui.auth.FloatField(d.place, { if (it.length <= 160) d.place = it }, t("thread.event.place"), capitalize = true)
-            app.parley.android.ui.auth.FloatField(d.details, { if (it.length <= 600) d.details = it }, t("thread.event.details"), lines = 3, capitalize = true)
-            AddList(Lucide.shoppingBasket, t("chats.plan.bring"), t("chats.plan.bringItem"), d.bring, PLAN_BRING_MAX, 60, chips = true)
-            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 4.dp)) {
-                SwitchLine(Lucide.usersRound, t("chats.plan.party"), d.party) { d.party = it }
-                Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                SwitchLine(Lucide.ticket, t("chats.plan.spots"), d.spots != null) { d.spots = if (it) 10 else null }
-                AnimatedVisibility(d.spots != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                    Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End) { Stepper(d.spots ?: 10, 2, PLAN_SPOTS_MAX) { d.spots = it } }
-                }
-            }
-            AddList(Lucide.messageCircleQuestion, t("chats.plan.ask"), t("chats.plan.askHint"), d.asks, PLAN_ASKS_MAX, PLAN_ASK_CHARS, chips = false)
-        }
-    }
-
-    @Composable
-    internal fun MadeView(m: Made, nav: Navigator, close: () -> Unit) {
-        val c = P.colors
-        val context = androidx.compose.ui.platform.LocalContext.current
-        var copied by remember { mutableStateOf(false) }
-        val scope = rememberCoroutineScope()
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            // The cover lands with a little spring, as the plan is made.
-            val pop = remember { androidx.compose.animation.core.Animatable(0.94f) }
-            androidx.compose.runtime.LaunchedEffect(Unit) { pop.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 320f)) }
-            Box(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }) { PlanCover(m.cover, m.line, m.title, faint = false) }
-            Row(Modifier.fillMaxWidth().height(48.dp).glass(c, RoundedCornerShape(16.dp)).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt(m.link, P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f))
-                Row(
-                    Modifier.height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.07f)).press(scaleTo = 0.96f) {
-                        val cm = context.getSystemService(android.content.ClipboardManager::class.java)
-                        cm?.setPrimaryClip(android.content.ClipData.newPlainText("plan", m.link))
-                        copied = true
-                        scope.launch { kotlinx.coroutines.delay(1800); copied = false }
-                    }.padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Icon(if (copied) Lucide.check else Lucide.copy, c.foreground, size = 15.dp, stroke = if (copied) 2.4f else 2f)
-                    Txt(if (copied) t("common.copied") else t("chats.plan.copyLink"), P.type.subhead.copy(fontSize = 13.5.sp), weight = FontWeight.SemiBold)
-                }
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(t("chats.plan.shareLink"), Modifier.fillMaxWidth(), icon = Lucide.share2) {
-                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_SUBJECT, m.title).putExtra(android.content.Intent.EXTRA_TEXT, m.link)
-                    context.startActivity(android.content.Intent.createChooser(send, null))
-                }
-                Button(t("chats.plan.sendInChat"), Modifier.fillMaxWidth(), ButtonKind.Glass, icon = Lucide.messageCircle) { chatPicker(t("chats.plan.sendInChat")) { chat -> ParleyApp.instance.repo.send(chat.id, m.link, null); Toasts.show(t("calls.link.sentTo", "name" to chat.name)); close() } }
-                Button(t("chats.plan.open"), Modifier.fillMaxWidth(), ButtonKind.Glass, icon = Lucide.externalLink) {
-                    PlanOverlay.show(m.id, m.key, null)
-                    close()
-                }
-            }
-        }
-    }
+    fun duplicate(plan: JSONObject) = PlanComposer.duplicate(plan)
 }
 
 /** pickers.tsx ForwardSheet, for one chat: the chats, newest first, found by name; a tap picks one. */
@@ -630,7 +526,7 @@ internal fun chatPicker(title: String, onPick: (uniffi.parley_core.ChatRow) -> U
             shown.forEach { chat ->
                 Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { close(); onPick(chat) }.padding(horizontal = 20.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     app.parley.android.ui.components.Avatar(chat.name, chat.hue, chat.photo, 44.dp)
-                    Txt(chat.name, P.type.bodyMedium.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                    Txt(chat.name, P.type.bodyMedium.copy(fontSize = 15.sp), maxLines = 1, modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -658,6 +554,8 @@ object PlanComposer {
         d.details = plan.optString("details")
         d.place = plan.optString("place")
         d.cover = plan.optInt("cover")
+        d.chosen = true
+        d.timeSet = true
         d.party = plan.optBoolean("party")
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         val times = plan.optJSONArray("times")
@@ -673,14 +571,31 @@ object PlanComposer {
         current = Session(d, null, id, key, plan, onSaved)
     }
 
+    /** A new plan started from one already made (Apple Invites' Duplicate): its look, words and questions, with the time still to set. */
+    fun duplicate(plan: JSONObject) {
+        val d = PlanDraft()
+        d.title = plan.optString("title")
+        d.details = plan.optString("details")
+        d.place = plan.optString("place")
+        d.cover = plan.optInt("cover").takeIf { it in 0 until PLAN_COVERS_ALL } ?: PLAN_ART
+        d.chosen = true
+        d.party = plan.optBoolean("party")
+        d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
+        plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
+        plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
+        d.font = plan.optInt("font").coerceIn(0, PLAN_FONTS - 1)
+        plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
+        leaving = false
+        current = Session(d, null)
+    }
+
     private fun close() { leaving = true }
 
     /** Gone at once, with no way out drawn (a test starting afresh). */
-    fun dismiss() { current = null; leaving = false }
+    fun dismiss() { current = null; leaving = false; InviteSheets.clear() }
 
-    private fun create(d: PlanDraft, scope: kotlinx.coroutines.CoroutineScope) {
-        val repo = ParleyApp.instance.repo
-        d.busy = true; d.failed = false
+    /** The plan as the draft has it (lib/plans.ts PlanBody): what is made, and what Preview shows. */
+    private fun draftPlan(d: PlanDraft): JSONObject {
         val plan = JSONObject().put("v", 1).put("title", d.title.trim())
         if (d.details.isNotBlank()) plan.put("details", d.details.trim())
         if (d.place.isNotBlank()) plan.put("place", d.place.trim())
@@ -694,6 +609,13 @@ object PlanComposer {
         if (d.asks.isNotEmpty()) plan.put("asks", JSONArray(d.asks.toList()))
         putLooks(plan, d)
         plan.put("currency", runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode }.getOrDefault("AUD"))
+        return plan
+    }
+
+    private fun create(d: PlanDraft, scope: kotlinx.coroutines.CoroutineScope) {
+        val repo = ParleyApp.instance.repo
+        d.busy = true; d.failed = false
+        val plan = draftPlan(d)
         val line = d.line
         scope.launch {
             val out = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(repo.engine.makePlan(plan.toString(), repo.me.value?.name ?: "")) }.getOrNull() }
@@ -717,7 +639,7 @@ object PlanComposer {
                     }
                 }
             }
-            d.made = PlanSheet.Made(out.optString("id"), out.optString("key"), link, d.title.trim(), d.cover, line)
+            d.made = PlanSheet.Made(out.optString("id"), out.optString("key"), link, d.title.trim(), d.cover, line, d.font, d.photo)
         }
     }
 
@@ -756,7 +678,7 @@ object PlanComposer {
                 next.put("photo", photoId)
             } else if (d.photoId != null) next.put("photo", d.photoId) else next.remove("photo")
             val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                runCatching { JSONObject(repo.engine.planChange(s.id!!, s.key!!, next.toString(), if (moved) next.optString("title") else "", if (moved) t("chats.plan.noteTime", "when" to dayWords(nowAt!!) + " · " + Fmt.clock(nowAt)) else "")) }.getOrNull()
+                runCatching { JSONObject(repo.engine.planChange(s.id!!, s.key!!, next.toString(), if (moved) next.optString("title") else "", if (moved) t("chats.plan.noteTime", "when" to whenWords(nowAt!!)) else "")) }.getOrNull()
             }
             d.busy = false
             if (res?.optBoolean("ok") == true) {
@@ -766,40 +688,104 @@ object PlanComposer {
         }
     }
 
-    /** The backgrounds to choose from, as Apple Invites lays them out: a photo of your own first (from the camera or your
-     * photos), then the illustrated covers, two to a row, the chosen one ringed. */
+    /**
+     * Add Background, as Apple Invites lays it out: a photo of your own first (your photos, or the camera), as round buttons;
+     * then the backgrounds to choose from, each kind a row of tall tiles that slides sideways. With a photo on, a line to take
+     * it off.
+     */
     private fun pickBackground(d: PlanDraft, onCamera: () -> Unit, onPhotos: () -> Unit) {
-        app.parley.android.ui.components.Sheets.show(t("chats.plan.background")) { closeSheet ->
-            val c = P.colors
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    listOf(Triple(Lucide.camera, t("media.photo.take"), onCamera), Triple(Lucide.imagePlus, t("media.photo.gallery"), onPhotos)).forEach { (icon, label, go) ->
-                        Column(
-                            Modifier.weight(1f).height(86.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.07f))
-                                .press(scaleTo = 0.97f) { closeSheet(); go() }.padding(12.dp),
-                            verticalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Icon(icon, c.foreground, size = 22.dp, stroke = 1.8f)
-                            Txt(label, P.type.subhead.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
+        InviteSheets.show(t(if (d.chosen) "chats.plan.editBackground" else "chats.plan.addBackground")) { closeSheet ->
+            val choose = { i: Int -> d.cover = i; d.chosen = true; d.photo = null; d.photoNew = null; d.photoId = null; closeSheet() }
+            Column(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
+                // Your own first: white rounds with the picture inside in colour, named under, as Apple Invites has them.
+                Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                    listOf(Triple(Lucide.images, t("media.attach.photos"), onPhotos) to Color(0xFF1E7BF2), Triple(Lucide.camera, t("media.attach.camera"), onCamera) to Color(0xFF34B3D9)).forEach { (one, ink) ->
+                        val (icon, words, go) = one
+                        Column(Modifier.widthIn(min = 68.dp).press(scaleTo = 0.94f) { closeSheet(); go() }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Box(Modifier.size(66.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(icon, ink, size = 28.dp, stroke = 1.9f) }
+                            Txt(words, P.type.subhead.copy(fontSize = 15.sp), color = Color.White, maxLines = 1)
+                        }
+                    }
+                    if (d.photo != null) Column(Modifier.widthIn(min = 68.dp).press(scaleTo = 0.94f) { choose(d.cover) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(66.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) { Icon(Lucide.trash, Color(0xFFFF6B60), size = 26.dp, stroke = 1.9f) }
+                        Txt(t("media.photo.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, maxLines = 1)
+                    }
+                }
+                COVER_SHELVES.forEach { (name, covers) ->
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Txt(t(name), P.type.headline.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp), color = Color.White, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 20.dp))
+                        // Two rows that slide sideways together, tall tiles, as Apple Invites shelves its backgrounds.
+                        val rows = if (covers.size > 5) covers.chunked((covers.size + 1) / 2) else listOf(covers)
+                        Column(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            rows.forEach { row ->
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    row.forEach { i ->
+                                        val on = d.chosen && d.photo == null && d.cover == i
+                                        Box(
+                                            Modifier.size(width = 104.dp, height = 156.dp)
+                                                .drawBehind { if (on) drawRoundRect(Color.White, topLeft = Offset(-4.dp.toPx(), -4.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width + 8.dp.toPx(), size.height + 8.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx())) }
+                                                .clip(RoundedCornerShape(14.dp)).planCover(i, small = true).press(scaleTo = 0.97f) { choose(i) }
+                                                .semantics { contentDescription = t("chats.plan.cover") + " " + Fmt.number(i + 1); selected = on },
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
-                val ownOn = d.photo != null
-                COVERS.indices.chunked(2).forEach { pair ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        pair.forEach { i ->
-                            val on = !ownOn && d.cover == i
-                            val tile = RoundedCornerShape(18.dp)
-                            Box(
-                                Modifier.weight(1f).aspectRatio(1.5f)
-                                    .drawBehind { if (on) drawRoundRect(c.foreground, topLeft = Offset(-4.dp.toPx(), -4.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width + 8.dp.toPx(), size.height + 8.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(22.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx())) }
-                                    .clip(tile).planCover(i).press(scaleTo = 0.97f) {
-                                        d.cover = i; d.photo = null; d.photoNew = null; d.photoId = null
-                                        closeSheet()
-                                    }
-                                    .semantics { contentDescription = t("chats.plan.cover") + " " + Fmt.number(i + 1) },
-                            )
-                        }
+            }
+        }
+    }
+
+    /** Date and Time: the time, or a few for people to choose between. Any change counts as its time being set, and so does Done. */
+    private fun pickTime(d: PlanDraft) {
+        InviteSheets.show(t("chats.plan.dateTime"), done = t("common.done"), onDone = { d.timeSet = true }) { _ ->
+            val c = P.colors
+            val opened = d.opened
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                d.times.forEachIndexed { i, at ->
+                    Box {
+                        app.parley.android.ui.updates.DateTimeCard(at, minOf(opened, at), opened + 365L * 24 * HOUR) { v -> d.times[i] = v; d.timeSet = true }
+                        if (d.times.size > 1) Box(
+                            Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp).size(24.dp).clip(CircleShape).background(c.foreground)
+                                .semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { d.times.removeAt(i) },
+                            contentAlignment = Alignment.Center,
+                        ) { Icon(Lucide.x, c.background, size = 13.dp, stroke = 2.6f) }
+                    }
+                }
+                if (d.times.size < PLAN_TIMES_MAX) Row(
+                    Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f) { d.times.add((d.times.lastOrNull() ?: opened) + 24 * HOUR); d.timeSet = true }.padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(Lucide.calendarPlus, Color.White, size = 19.dp, stroke = 1.9f)
+                    Txt(t("chats.plan.addTime"), P.type.body.copy(fontSize = 17.sp), color = Color.White)
+                }
+                if (d.past) Txt(t("thread.event.past"), P.type.footnote.copy(fontSize = 13.sp), color = Color(0xFFFF8A80), modifier = Modifier.padding(horizontal = 16.dp))
+            }
+        }
+    }
+
+    /** Location: where, in its maker's own words (a place's name, an address, or both). */
+    private fun pickPlace(d: PlanDraft) {
+        var text by mutableStateOf(d.place)
+        InviteSheets.show(t("thread.preview.location"), done = t("common.done"), onDone = { d.place = text.trim() }) { closeSheet ->
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)) {
+                InviteField(text, { text = it }, t("thread.event.place"), lines = 2, max = 160) 
+            }
+        }
+    }
+
+    /** Who's coming: people bringing others along, and a limit on spots (Apple Invites' Event Settings). */
+    private fun pickSettings(d: PlanDraft) {
+        InviteSheets.show(t("chats.plan.settings"), done = t("common.done")) { _ ->
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
+                    SwitchLine(Lucide.usersRound, t("chats.plan.party"), d.party) { d.party = it }
+                }
+                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
+                    SwitchLine(Lucide.ticket, t("chats.plan.spots"), d.spots != null) { d.spots = if (it) 10 else null }
+                    AnimatedVisibility(d.spots != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End) { Stepper(d.spots ?: 10, 2, PLAN_SPOTS_MAX) { d.spots = it } }
                     }
                 }
             }
@@ -815,17 +801,54 @@ object PlanComposer {
             if (!leaving) shown.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.9f, stiffness = 320f))
             else { shown.animateTo(0f, tween(240)); current = null; leaving = false }
         }
-        androidx.activity.compose.BackHandler { close() }
+        androidx.activity.compose.BackHandler { if (s.d.previewing && s.d.made == null) s.d.previewing = false else close() }
         androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides invitePalette(base)) {
             Box(
                 Modifier.fillMaxSize().graphicsLayer { alpha = shown.value.coerceIn(0f, 1f); translationY = (1f - shown.value) * 60.dp.toPx() }
                     .planBackdrop(s.d.cover, s.d.photo).pointerInput(Unit) { detectTapGestures { } },
             ) {
-                val m = s.d.made as PlanSheet.Made?
-                AnimatedContent(m, transitionSpec = { fadeIn(tween(260)).togetherWith(fadeOut(tween(160))) }, label = "composer") { made ->
-                    if (made == null) Editor(s) else Ready(made, s.nav)
+                val step = when { s.d.made != null -> 2; s.d.previewing -> 1; else -> 0 }
+                AnimatedContent(step, transitionSpec = { fadeIn(tween(260)).togetherWith(fadeOut(tween(160))) }, label = "composer") { at ->
+                    when (at) {
+                        0 -> Editor(s)
+                        1 -> Preview(s)
+                        else -> (s.d.made as PlanSheet.Made?)?.let { Ready(it, s.nav) }
+                    }
                 }
+                InviteSheets.Host(PlanTint.of(s.d.cover, s.d.photo))
             }
+        }
+    }
+
+    /** A round glass button on the picture (close, back). */
+    @Composable
+    private fun RoundOnCover(icon: LineIcon, label: String, onClick: () -> Unit) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.28f)).semantics { contentDescription = label }.press(scaleTo = 0.94f, onClick = onClick), contentAlignment = Alignment.Center) {
+            Icon(icon, Color.White, size = 19.dp, stroke = 2.2f)
+        }
+    }
+
+    /** The white pill at the top right (Preview, Next, Done), with a spinner while it works. */
+    @Composable
+    private fun PillOnCover(label: String, enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
+        Box(
+            Modifier.height(40.dp).clip(CircleShape).background(if (enabled) Color.White else Color.White.copy(alpha = 0.3f)).press(scaleTo = 0.95f, onClick = onClick).padding(horizontal = 18.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (busy) Spinner(Color(0xFF111111), 16.dp)
+            else Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = if (enabled) Color(0xFF111111) else Color.White.copy(alpha = 0.75f), weight = FontWeight.Bold)
+        }
+    }
+
+    /** One row of the first tile (Date and Time, Location): its small icon over its words, in the middle, as Apple Invites sets them. */
+    @Composable
+    private fun TileRow(icon: LineIcon, label: String, set: Boolean, accent: Color, onClick: () -> Unit) {
+        Column(
+            Modifier.fillMaxWidth().press(scaleTo = 0.99f, onClick = onClick).padding(horizontal = 18.dp, vertical = 15.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            Icon(icon, accent, size = 20.dp, stroke = 1.8f)
+            Txt(label, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White.copy(alpha = if (set) 1f else 0.92f), weight = if (set) FontWeight.Medium else FontWeight.Normal, align = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 
@@ -835,9 +858,9 @@ object PlanComposer {
         val c = P.colors
         val scope = rememberCoroutineScope()
         val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        val opened = d.opened
-        val first = d.times.firstOrNull() ?: opened
         val context = androidx.compose.ui.platform.LocalContext.current
+        val me = ParleyApp.instance.repo.me.value
+        val accent = PlanTint.accent(PlanTint.of(d.cover, d.photo))
         // The plan's own photo as it has it, opened, while no other has been picked here.
         val kept = PlanPhotos.remember(s.id ?: "", s.key, if (d.photoNew == null) d.photoId else null)
         LaunchedEffect(kept) { if (kept != null && d.photoNew == null && d.photoId != null) d.photo = kept }
@@ -845,7 +868,11 @@ object PlanComposer {
             d.readying = true
             scope.launch {
                 val pick = PlanPhotos.prepare(context, uri)
-                if (pick != null) { d.photoNew = pick; d.photo = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.bitmapOf(pick.full) } } else d.failed = true
+                if (pick != null) {
+                    d.photoNew = pick
+                    d.photo = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.bitmapOf(pick.full) }
+                    d.chosen = true
+                } else d.failed = true
                 d.readying = false
             }
             Unit
@@ -861,120 +888,207 @@ object PlanComposer {
             Unit
         }
         val choose = { photos.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+        var naming by remember { mutableStateOf(false) }
+        val center = androidx.compose.ui.text.style.TextAlign.Center
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding()) {
-                // The invitation itself: the picture, its name typed on it, and when.
+                // The background, and the button that adds or changes it.
                 Box {
                     Box(Modifier.matchParentSize().fadeFoot().planCover(d.cover, d.photo))
                     Column(
-                        Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 64.dp, bottom = 18.dp),
-                        verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally,
+                        Modifier.fillMaxWidth().height(if (d.chosen) 330.dp + top else 250.dp + top).padding(top = top + 56.dp, bottom = 26.dp),
+                        verticalArrangement = if (d.chosen) Arrangement.Bottom else Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Row(
-                            Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.26f)).press(scaleTo = 0.95f) { pickBackground(d, shoot, choose) }.padding(start = 12.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
-                        ) {
-                            if (d.readying) app.parley.android.ui.components.Spinner(Color.White, 16.dp) else Icon(Lucide.image, Color.White, size = 16.dp, stroke = 2f)
-                            Txt(t("chats.plan.background"), P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold)
+                        if (!d.chosen) {
+                            Box(Modifier.size(62.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.16f)).press(scaleTo = 0.94f) { pickBackground(d, shoot, choose) }, contentAlignment = Alignment.Center) {
+                                Icon(Lucide.image, Color.White, size = 27.dp, stroke = 1.8f)
+                            }
+                            Spacer(Modifier.height(12.dp))
                         }
-                        Spacer(Modifier.height(28.dp))
-                        val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
-                        Box(contentAlignment = Alignment.Center) {
-                            val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 36.sp, lineHeight = 38.sp, letterSpacing = (-0.9).sp, color = Color.White, textAlign = androidx.compose.ui.text.style.TextAlign.Center, shadow = shade))
-                            if (d.title.isEmpty()) Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.55f)), align = androidx.compose.ui.text.style.TextAlign.Center)
+                        Row(
+                            Modifier.height(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = if (d.chosen) 0.34f else 0.16f)).press(scaleTo = 0.95f) { pickBackground(d, shoot, choose) }.padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (d.readying) Spinner(Color.White, 15.dp)
+                            Txt(t(if (d.chosen) "chats.plan.editBackground" else "chats.plan.addBackground"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+                Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 40.dp).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Its name, when and where: one tile, a fine line between each.
+                    Column(Modifier.fillMaxWidth().tile()) {
+                        Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = if (naming) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
+                            val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp, color = Color.White, textAlign = center))
+                            if (d.title.isEmpty()) Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.5f)), align = center)
                             BasicTextField(
                                 d.title, { if (it.length <= 120) d.title = it.replace('\n', ' ') }, textStyle = style, cursorBrush = SolidColor(Color.White),
                                 keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.plan.name") },
+                                modifier = Modifier.fillMaxWidth().onFocusChanged { naming = it.isFocused }.semantics { contentDescription = t("chats.plan.name") },
                             )
                         }
-                        Txt(d.line, P.type.body.copy(fontSize = 16.sp, shadow = shade), color = Color.White, weight = FontWeight.SemiBold, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-                        if (d.place.isNotBlank()) Txt(d.place, P.type.body.copy(fontSize = 15.sp, shadow = shade), color = Color.White.copy(alpha = 0.82f), align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
-                    }
-                }
-                Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 40.dp).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    // The style the name is set in: each choice shows itself.
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (i in 0 until PLAN_FONTS) {
-                            val on = d.font == i
-                            Box(
-                                Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (on) 0.92f else 0.11f))
-                                    .press(scaleTo = 0.95f) { d.font = i }.semantics { contentDescription = t("chats.plan.titleStyle") + " " + Fmt.number(i + 1); selected = on },
-                                contentAlignment = Alignment.Center,
-                            ) { Txt("Aa", planTitleStyle(i, P.type.body.copy(fontSize = 19.sp, letterSpacing = (-0.4).sp)), color = if (on) Color(0xFF111111) else Color.White.copy(alpha = 0.85f)) }
-                        }
-                    }
-                    // When: one time, or a few for people to choose between.
-                    Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp), shadow = false).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        d.times.forEachIndexed { i, at ->
-                            Box {
-                                app.parley.android.ui.updates.DateTimeCard(at, minOf(opened, at), opened + 365L * 24 * HOUR) { v -> d.times[i] = v }
-                                if (d.times.size > 1) Box(
-                                    Modifier.align(Alignment.TopEnd).offset(x = 6.dp, y = (-6).dp).size(24.dp).clip(CircleShape).background(c.foreground)
-                                        .semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { d.times.removeAt(i) },
-                                    contentAlignment = Alignment.Center,
-                                ) { Icon(Lucide.x, c.background, size = 13.dp, stroke = 2.6f) }
+                        // The style the name is set in, there while it is being typed: each choice shows itself.
+                        AnimatedVisibility(naming, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                for (i in 0 until PLAN_FONTS) {
+                                    val on = d.font == i
+                                    Box(
+                                        Modifier.weight(1f).height(42.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = if (on) 0.94f else 0.12f))
+                                            .press(scaleTo = 0.95f) { d.font = i }.semantics { contentDescription = t("chats.plan.titleStyle") + " " + Fmt.number(i + 1); selected = on },
+                                        contentAlignment = Alignment.Center,
+                                    ) { Txt("Aa", planTitleStyle(i, P.type.body.copy(fontSize = 17.sp, letterSpacing = (-0.4).sp)), color = if (on) Color(0xFF111111) else Color.White.copy(alpha = 0.88f)) }
+                                }
                             }
                         }
-                        if (d.times.size < PLAN_TIMES_MAX) Row(Modifier.height(40.dp).clip(CircleShape).press(scaleTo = 0.97f) { d.times.add((d.times.lastOrNull() ?: first) + 24 * HOUR) }.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Icon(Lucide.calendarPlus, c.foreground.copy(alpha = 0.85f), size = 17.dp, stroke = 1.9f)
-                            Txt(t("chats.plan.addTime"), P.type.body.copy(fontSize = 14.5.sp), color = c.foreground.copy(alpha = 0.85f), weight = FontWeight.Medium)
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.09f)))
+                        TileRow(Lucide.calendarPlus, if (d.timeSet) d.line else t("chats.plan.dateTime"), d.timeSet, accent) { pickTime(d) }
+                        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.09f)))
+                        TileRow(Lucide.mapPin, d.place.ifBlank { t("thread.preview.location") }, d.place.isNotBlank(), accent) { pickPlace(d) }
+                    }
+                    // Who's hosting, and what it's about.
+                    Column(Modifier.fillMaxWidth().tile().padding(horizontal = 18.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        app.parley.android.ui.components.Avatar(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty(), 38.dp)
+                        Txt(t("chats.plan.hostedBy", "name" to (me?.name.orEmpty())), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, align = center, modifier = Modifier.padding(top = 2.dp))
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            val style = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = Color.White, textAlign = center)
+                            if (d.details.isEmpty()) Txt(t("chats.plan.addDescription"), style.copy(color = Color.White.copy(alpha = 0.6f)), align = center)
+                            BasicTextField(
+                                d.details, { if (it.length <= 1000) d.details = it }, textStyle = style, cursorBrush = SolidColor(Color.White),
+                                keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences),
+                                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.plan.addDescription") },
+                            )
                         }
                     }
-                    // Where, and a note from whoever is hosting.
-                    app.parley.android.ui.auth.FloatField(d.place, { if (it.length <= 160) d.place = it }, t("thread.event.place"), capitalize = true)
-                    app.parley.android.ui.auth.FloatField(d.details, { if (it.length <= 600) d.details = it }, t("chats.plan.note"), lines = 3, capitalize = true)
-                    AddList(Lucide.shoppingBasket, t("chats.plan.bring"), t("chats.plan.bringItem"), d.bring, PLAN_BRING_MAX, 60, chips = true)
                     LinksCard(d)
-                    Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp), shadow = false).padding(horizontal = 16.dp, vertical = 4.dp)) {
-                        SwitchLine(Lucide.usersRound, t("chats.plan.party"), d.party) { d.party = it }
-                        Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                        SwitchLine(Lucide.ticket, t("chats.plan.spots"), d.spots != null) { d.spots = if (it) 10 else null }
-                        AnimatedVisibility(d.spots != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                            Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End) { Stepper(d.spots ?: 10, 2, PLAN_SPOTS_MAX) { d.spots = it } }
-                        }
-                    }
+                    AddList(Lucide.shoppingBasket, t("chats.plan.bring"), t("chats.plan.bringItem"), d.bring, PLAN_BRING_MAX, 60, chips = true)
                     AddList(Lucide.messageCircleQuestion, t("chats.plan.ask"), t("chats.plan.askHint"), d.asks, PLAN_ASKS_MAX, PLAN_ASK_CHARS, chips = false)
+                    // Who's coming (people bringing others, a limit on spots): one row into its own sheet.
+                    Row(
+                        Modifier.fillMaxWidth().height(56.dp).tile(RoundedCornerShape(22.dp)).press(scaleTo = 0.99f) { pickSettings(d) }.padding(horizontal = 18.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Icon(Lucide.slidersHorizontal, accent, size = 18.dp, stroke = 1.9f)
+                        Txt(t("chats.plan.settings"), P.type.body.copy(fontSize = 16.sp), color = Color.White, modifier = Modifier.weight(1f))
+                        Icon(Lucide.chevronRight, Color.White.copy(alpha = 0.5f), size = 17.dp, stroke = 2f)
+                    }
                     // How long it lasts and what it holds, said plainly once.
-                    Txt(t("chats.plan.limits"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp))
+                    Txt(t("chats.plan.limits"), P.type.footnote.copy(fontSize = 12.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.6f), align = center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp))
                 }
             }
-            // Cancel and Create (or Save) at the top, on the picture, as an iPhone sheet has them: always there, never on the keys.
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.height(38.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.26f)).press(scaleTo = 0.95f) { close() }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-                    Txt(t("common.cancel"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
-                }
+            // Close, and Preview (a plan being changed: Done), on the picture: always there, never on the keys.
+            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = top + 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                RoundOnCover(Lucide.x, t("common.close")) { close() }
                 Spacer(Modifier.weight(1f))
-                val ok = if (d.editing) d.title.isNotBlank() && !d.busy else d.valid
-                Box(
-                    Modifier.height(38.dp).clip(CircleShape).background(if (ok) Color.White else Color.White.copy(alpha = 0.28f)).press(scaleTo = 0.95f, enabled = ok) {
-                        if (s.plan != null) save(s, scope) else create(d, scope)
-                    }.padding(horizontal = 18.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (d.busy) app.parley.android.ui.components.Spinner(Color(0xFF111111), 16.dp)
-                    else Txt(if (d.editing) t("common.save") else t("chats.plan.createShort"), P.type.subhead.copy(fontSize = 15.sp), color = if (ok) Color(0xFF111111) else Color.White.copy(alpha = 0.7f), weight = FontWeight.Bold)
+                if (d.editing) PillOnCover(t("common.done"), d.title.isNotBlank() && !d.busy && !d.readying, d.busy) { if (d.title.isNotBlank() && !d.busy && !d.readying) save(s, scope) }
+                else PillOnCover(t("chats.plan.preview"), d.valid, false) {
+                    // What's still missing is asked for, rather than a button that does nothing.
+                    when {
+                        d.title.isBlank() -> Toasts.show(t("chats.plan.name"))
+                        !d.timeSet || d.past -> pickTime(d)
+                        d.valid -> d.previewing = true
+                    }
                 }
             }
-            if (d.past || d.failed) Box(Modifier.align(Alignment.TopCenter).padding(top = top + 56.dp).clip(CircleShape).background(c.danger).padding(horizontal = 14.dp, vertical = 7.dp)) {
-                Txt(if (d.failed) t("chats.plan.failed") else t("thread.event.past"), P.type.footnote.copy(fontSize = 12.5.sp), color = Color.White, weight = FontWeight.SemiBold)
+            if (d.failed) Box(Modifier.align(Alignment.TopCenter).padding(top = top + 60.dp).clip(CircleShape).background(c.danger).padding(horizontal = 14.dp, vertical = 7.dp)) {
+                Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 12.sp), color = Color.White, weight = FontWeight.SemiBold)
             }
         }
     }
 
-    /** Made: the invitation as guests will get it, and the ways to send it. */
+    /** Preview: the plan as its guests will open it, nothing on it live; Back to change it, Next to make it. */
+    @Composable
+    private fun Preview(s: Session) {
+        val d = s.d
+        val scope = rememberCoroutineScope()
+        val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val me = ParleyApp.instance.repo.me.value
+        val plan = remember(d) { draftPlan(d) }
+        val going = remember(d) { JSONObject().put("name", me?.name.orEmpty()).put("choice", "yes").put("can", JSONArray(d.times.indices.toList())).put("bring", JSONArray()) }
+        Box(Modifier.fillMaxSize()) {
+            PlanContent(
+                plan = plan, makerId = me?.id.orEmpty(), makerName = me?.name.orEmpty(), makerHue = me?.hue ?: 0, me = "", people = listOf(Person(me?.id.orEmpty(), going)),
+                off = false, photo = d.photo, scroll = rememberScrollState(), top = top, act = null,
+            ) {
+                Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = top + 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RoundOnCover(Lucide.chevronLeft, t("common.back")) { d.previewing = false }
+                    Spacer(Modifier.weight(1f))
+                    PillOnCover(t("common.next"), !d.busy, d.busy) { if (!d.busy) create(d, scope) }
+                }
+            }
+            if (d.failed) Box(Modifier.align(Alignment.TopCenter).padding(top = top + 60.dp).clip(CircleShape).background(P.colors.danger).padding(horizontal = 14.dp, vertical = 7.dp)) {
+                Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 12.sp), color = Color.White, weight = FontWeight.SemiBold)
+            }
+        }
+    }
+
+    /** Made: the invitation as a card, and the ways to send its link (Apple Invites' Invite Guests). */
     @Composable
     private fun Ready(m: PlanSheet.Made, nav: Navigator?) {
         val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = top + 20.dp).navigationBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt(t("chats.plan.ready"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 32.sp), weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Box(Modifier.height(38.dp).clip(CircleShape).background(Color.White).press(scaleTo = 0.95f) { close() }.padding(horizontal = 18.dp), contentAlignment = Alignment.Center) {
-                    Txt(t("common.done"), P.type.subhead.copy(fontSize = 15.sp), color = Color(0xFF111111), weight = FontWeight.Bold)
+        Box(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = top + 62.dp, bottom = 32.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // The card lands with a little spring, as the plan is made.
+                val pop = remember { androidx.compose.animation.core.Animatable(0.9f) }
+                LaunchedEffect(Unit) { pop.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.58f, stiffness = 300f)) }
+                val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 14f)
+                Column(
+                    Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }.size(width = 190.dp, height = 280.dp).clip(RoundedCornerShape(24.dp)).planCover(m.cover, m.photo)
+                        .drawBehind { drawRect(Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.5f))) }.padding(14.dp),
+                    verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Txt(m.title, planTitleStyle(m.font, P.type.headline.copy(fontSize = 20.sp, lineHeight = 22.sp, letterSpacing = (-0.3).sp, shadow = shade)), color = Color.White, align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 3)
+                    Txt(m.line, P.type.caption.copy(fontSize = 11.sp, shadow = shade), color = Color.White.copy(alpha = 0.9f), align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
+                }
+                Txt(t("chats.plan.ready"), P.type.largeTitle.copy(fontSize = 22.sp, lineHeight = 28.sp), color = Color.White, weight = FontWeight.Bold, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 22.dp, start = 24.dp, end = 24.dp))
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp).fillMaxWidth().tile().padding(vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    InviteActions(m.id, m.key, m.link, m.title) { close() }
+                }
+                Row(
+                    Modifier.padding(top = 14.dp).height(48.dp).tile(CircleShape).press(scaleTo = 0.97f) { PlanOverlay.show(m.id, m.key, null); close() }.padding(horizontal = 22.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Txt(t("chats.plan.open"), P.type.body.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
                 }
             }
-            Spacer(Modifier.height(8.dp))
-            if (nav != null) PlanSheet.MadeView(m, nav) { close() }
+            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = top + 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                RoundOnCover(Lucide.x, t("common.close")) { close() }
+            }
+        }
+    }
+}
+
+/**
+ * The ways to pass a plan's link on, as Apple Invites' "Invite with Public Link" sets them: a row of round buttons, each
+ * named under it. Used where a plan has just been made and from its maker's Invite Guests.
+ */
+@Composable
+internal fun InviteActions(id: String, key: String, link: String, title: String, heading: Boolean = true, onDone: () -> Unit) {
+    val c = P.colors
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var copied by remember { mutableStateOf(false) }
+    if (heading) Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(Lucide.link, c.mutedForeground, size = 19.dp, stroke = 2f)
+        Txt(t("chats.plan.inviteGuests"), P.type.headline.copy(fontSize = 20.sp, lineHeight = 25.sp), weight = FontWeight.Bold)
+    }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+        @Composable
+        fun One(icon: LineIcon, label: String, onClick: () -> Unit) {
+            Column(Modifier.widthIn(min = 76.dp, max = 92.dp).press(scaleTo = 0.94f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                Box(Modifier.size(54.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 22.dp, stroke = 1.9f) }
+                Txt(label, P.type.footnote.copy(fontSize = 12.sp, lineHeight = 15.sp), align = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
+            }
+        }
+        One(Lucide.messageCircle, t("chats.plan.sendInChat")) {
+            chatPicker(t("chats.plan.sendInChat")) { chat -> ParleyApp.instance.repo.send(chat.id, link, null); Toasts.show(t("calls.link.sentTo", "name" to chat.name)); onDone() }
+        }
+        One(Lucide.share, t("chats.plan.shareLink")) {
+            val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_SUBJECT, title).putExtra(android.content.Intent.EXTRA_TEXT, link)
+            runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        }
+        One(if (copied) Lucide.check else Lucide.link2, if (copied) t("common.copied") else t("chats.plan.copyLink")) {
+            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("plan", link))
+            copied = true
+            scope.launch { kotlinx.coroutines.delay(1800); copied = false }
         }
     }
 }

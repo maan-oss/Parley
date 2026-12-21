@@ -39,7 +39,12 @@ export const PLAN_PHOTO_BYTES = 4_000_000;
 export const PLAN_THUMB_BYTES = 200_000;
 
 // The covers a plan can wear: illustrated scenes (scripts/plan-covers.mjs draws them into public/plan-covers).
-export const PLAN_COVERS = 8;
+// The covers: pictures first (0 until PLAN_ART), then colour backgrounds (plan-parts.tsx COVER_COLOURS).
+export const PLAN_ART = 8;
+// Photographs come after the colours (scripts/plan-photos.mjs puts them, and a small copy of each, into public/plan-covers).
+export const PLAN_PHOTO_FIRST = 16;
+export const PLAN_PHOTOS = 12;
+export const PLAN_COVERS = PLAN_PHOTO_FIRST + PLAN_PHOTOS;
 
 // A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).
 export const PLAN_LINK_RE = /https?:\/\/([^\s/]+)\/plan\/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})/;

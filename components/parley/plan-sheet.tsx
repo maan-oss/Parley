@@ -40,7 +40,7 @@ export function PlanSheet({ open, onClose }: { open: boolean; onClose: () => voi
   };
   return (
     <>
-      <Sheet open={open && !picking} onClose={close} title={made ? t("chats.plan.ready") : t("chats.menu.newPlan")}>
+      <Sheet open={open && !picking} onClose={close} title={made ? t("chats.plan.ready") : t("chats.menu.newPlan")} className="invite-sheet">
         <AnimatePresence initial={false} mode="popLayout">
           {made ? (
             <motion.div key="made" initial={{ opacity: 0, transform: "translateY(14px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring}>
@@ -55,7 +55,7 @@ export function PlanSheet({ open, onClose }: { open: boolean; onClose: () => voi
             </motion.div>
           ) : (
             <motion.div key="form" exit={{ opacity: 0, transition: { duration: 0.14 } }}>
-              <PlanForm submitLabel={t("chats.plan.create")} onSubmit={async (made0, photo) => {
+              <PlanForm host={{ name: app.state.me.name, hue: app.state.me.hue }} submitLabel={t("chats.plan.create")} onSubmit={async (made0, photo) => {
                 let plan = made0;
                 const key = newPlanKey();
                 const res = await makePlan(key, plan);

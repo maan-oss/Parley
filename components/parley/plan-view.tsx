@@ -1,24 +1,24 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { AnimatePresence, LayoutGroup } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
-import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, ExternalLink, Link2, MapPin, Share2 } from "lucide-react";
+import { Ban, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, Pencil, Share, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_NEWS_MAX, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanNews } from "@/lib/plans";
+import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { AutoHeight, Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useReduceMotion } from "./ui";
+import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
-import { PlanCover, coverStyle, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto } from "./plan-parts";
-import { addPhoto, callOffPlan, changePlan, removePhoto, sendAnswer } from "./plan-api";
+import { PlanCover, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
+import { addPhoto, callOffPlan, changePlan, makePlan, removePhoto, sendAnswer } from "./plan-api";
 import type { PlanPhotoPick } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanCosts } from "./plan-costs";
-import { PlanUpdates, PlanWatch } from "./plan-news";
+import { PlanWatch } from "./plan-news";
 import { PlanPhotos } from "./plan-photos";
 import { GrowOverlay } from "./grow-overlay";
 
@@ -30,7 +30,6 @@ import { GrowOverlay } from "./grow-overlay";
 const PlanForm = lazyPart(() => import("./plan-form").then((m) => m.PlanForm));
 
 const first = (name: string) => name.trim().split(/\s+/)[0] ?? name;
-const PEOPLE_MOVE = { type: "spring" as const, stiffness: 420, damping: 38 };
 
 // `planKey`: the key from the link, null when the link has none, undefined until the page has read it.
 // The plan page's own look (Apple Invites'): white words, dark frosted glass, a white pill for what's chosen. Set as the
@@ -44,11 +43,11 @@ const INVITE_LOOK = {
   "--border": "rgb(255 255 255 / 0.14)",
   "--input": "rgb(255 255 255 / 0.16)",
   "--field": "rgb(255 255 255 / 0.11)",
-  "--glass": "rgb(255 255 255 / 0.12)",
-  "--glass-strong": "rgb(255 255 255 / 0.14)",
-  "--page-glass": "rgb(255 255 255 / 0.11)",
-  "--page-glass-strong": "rgb(255 255 255 / 0.13)",
-  "--glass-line": "rgb(255 255 255 / 0.14)",
+  "--glass": "rgb(0 0 0 / 0.2)",
+  "--glass-strong": "rgb(0 0 0 / 0.26)",
+  "--page-glass": "rgb(0 0 0 / 0.2)",
+  "--page-glass-strong": "rgb(0 0 0 / 0.26)",
+  "--glass-line": "rgb(255 255 255 / 0.11)",
   "--glass-shadow": "transparent",
   "--surface": "#1c1c1f",
   "--popover": "#1c1c1f",
@@ -65,12 +64,17 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const live = usePlan(id, planKey);
   const reduce = useReduceMotion();
   const [guestName, setGuestName] = useState("");
-  const [askName, setAskName] = useState(false);
   const [sendFailed, setSendFailed] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [duplicating, setDuplicating] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
-  const [copied, setCopied] = useState(false);
   const [burst, setBurst] = useState(0);
+  // The reply being given (the sheet it's given in), the menus at the top, and the host's and the guests' sheets.
+  const [replying, setReplying] = useState<PlanChoice | null>(null);
+  const [menu, setMenu] = useState<null | { kind: "calendar" | "more"; x: number; y: number }>(null);
+  const [noting, setNoting] = useState(false);
+  const [inviting, setInviting] = useState(false);
+  const [listing, setListing] = useState(false);
   // When the page was opened: whether the plan's day has come (its photos show from then).
   const [openedAt] = useState(() => Date.now());
   useEffect(() => setGuestName(keptGuestName()), []);
@@ -78,7 +82,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   // their part of the plan has been read) is simply there: starting it hidden left it hidden when its animation never ran.
   const [entering, setEntering] = useState(true);
   const ready = live.status === "ready";
-  const ownPhoto = usePlanPhoto(id, planKey, ready ? live.plan.photo : undefined);
+  const own = usePlanPhoto(id, planKey, ready ? live.plan.photo : undefined);
+  useSheetTint(ready ? (live.plan.photo && own.tint) || coverTint(live.plan.cover) : null);
   useEffect(() => {
     if (!ready) return;
     const id = window.setTimeout(() => setEntering(false), 900);
@@ -126,19 +131,26 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const at = planTime(plan);
   const link = typeof window === "undefined" ? "" : planLink(window.location.origin, id, key);
 
-  // This person's answer changed: shown at once, then sent.
-  const answer = async (change: Partial<PlanAnswer>) => {
+  // This person's answer changed: shown at once, then sent. Someone not signed in has given their name with their reply
+  // (`as`); until they have, there is nothing to put an answer under, and the reply sheet opens to ask.
+  const answer = async (change: Partial<PlanAnswer>, as?: string) => {
     if (off) return;
-    if (!name) {
-      setAskName(true);
+    const who = (as ?? name).trim();
+    if (!who) {
+      setReplying(mine?.choice ?? "yes");
       return;
     }
-    setAskName(false);
     setSendFailed(false);
-    if (!signedIn) keepGuestName(name);
+    if (!signedIn) {
+      keepGuestName(who);
+      setGuestName(who);
+    }
     // Everything of the answer so far is kept (what they paid, their replies, how many they bring), with the change over it.
-    const next: PlanAnswer = { choice: null, can: [], bring: [], ...mine, name, ...change };
+    const next: PlanAnswer = { choice: null, can: [], bring: [], ...mine, name: who, ...change };
     if (next.payTo === undefined) delete next.payTo;
+    if (!next.note) delete next.note;
+    // Going, as Apple Invites cheers a yes: a moment of confetti (none with reduced motion).
+    if (next.choice === "yes" && mine?.choice !== "yes" && !reduce) setBurst((n) => n + 1);
     const ok = await live.submit(me, next, async (a) => (await sendAnswer(id, key, a, signedIn)).ok);
     if (!ok) setSendFailed(true);
   };
@@ -155,7 +167,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     const was = planTime(plan);
     const now = planTime(next);
     const moved = !!now && (!was || was.start !== now.start || was.end !== now.end);
-    const note = moved ? { title: next.title, body: t("chats.plan.noteTime", { when: `${dayWords(now.start, locale)} · ${hoursWords(now, format)}` }) } : undefined;
+    const note = moved ? { title: next.title, body: t("chats.plan.noteTime", { when: whenWords(now, locale, format) }) } : undefined;
     const res = await changePlan(id, key, next, note);
     if (!res.ok) return false;
     // A background photo given up (for another, or for a cover) goes from the plan's photos too.
@@ -184,10 +196,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       await navigator.share({ title: plan.title, url: link }).catch(() => {});
       return;
     }
-    if (await copyText(link)) {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    }
+    await copyText(link);
   };
 
   const enter = (i: number) =>
@@ -197,8 +206,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
   const choices: { value: PlanChoice; label: string }[] = [
     { value: "yes", label: t("thread.event.going") },
-    { value: "maybe", label: t("thread.event.maybe") },
     { value: "no", label: t("thread.event.cantGo") },
+    { value: "maybe", label: t("thread.event.maybe") },
   ];
   const groups = choices.map((c) => {
     const them = people.filter((p) => p.answer.choice === c.value);
@@ -217,214 +226,180 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
   // Its own photo for the background, when its maker gave it one; it isn't one of the day's photos.
   const album = wire.photos.filter((p) => p.id !== plan.photo);
-  const card = "flex flex-col rounded-[24px] border border-white/14 bg-white/[0.11] px-4 py-3.5 backdrop-blur-xl";
-  const heading = "text-[15.5px] font-semibold";
+  // The colour the page takes from its background (a cover's own, or its maker's photo's), and that colour's pale and deep sides.
+  const tint = (plan.photo && own.tint) || coverTint(plan.cover);
+  const look = { ...INVITE_LOOK, "--plan-tint": tint, "--plan-accent": `color-mix(in oklab, ${tint} 32%, white)`, "--plan-deep": `color-mix(in oklab, ${tint} 52%, black)` } as CSSProperties;
+  const tile = "glass flex flex-col rounded-[28px]";
+  const label = "text-center text-[15px] font-semibold text-(--plan-accent)";
+  const hueFor = (p: PlanPerson) => (p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who));
+  // Who's coming, the host first: the faces gathered in the guests tile, and the latest thing one of them said.
+  const coming = [...groups[0].people, ...groups[2].people].sort((a, b) => Number(b.who === wire.creator.id) - Number(a.who === wire.creator.id));
+  const said = [...people].reverse().find((p) => p.answer.note && p.answer.choice);
+  const counts = groups.filter((g) => g.people.length > 0);
+  const news = [...(plan.news ?? [])].slice(-3).reverse();
+  const event: CalendarEvent | null = at ? { id: `plan-${id}`, title: plan.title, startsAt: at.start, endsAt: at.end ?? at.start + EVENT_LENGTH_MS, place: plan.place, details: plan.details, note: "" } : null;
+  const menuItems: MenuItem[] =
+    menu?.kind === "calendar" && event
+      ? [
+          { key: "google", label: t("thread.event.calendar.google"), icon: CalendarDays, onSelect: () => window.open(googleCalendarUrl(event), "_blank", "noopener,noreferrer") },
+          {
+            key: "file",
+            label: t("thread.event.calendar.file"),
+            icon: Download,
+            onSelect: () => {
+              const href = URL.createObjectURL(new Blob([icsFor(event)], { type: "text/calendar;charset=utf-8" }));
+              const a = document.createElement("a");
+              a.href = href;
+              a.download = icsName(plan.title);
+              a.click();
+              window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+            },
+          },
+        ]
+      : [
+          { key: "share", label: t("chats.plan.shareLink"), icon: Share, onSelect: () => void share() },
+          { key: "copy", label: t("chats.plan.copyLink"), icon: Link2, onSelect: () => void copyText(link) },
+          ...(isMaker ? [{ key: "duplicate", label: t("chats.plan.duplicate"), icon: Copy, onSelect: () => setDuplicating(true) }] : []),
+          ...(isMaker && !off
+            ? [
+                { key: "edit", label: t("chats.plan.edit"), icon: Pencil, onSelect: () => setEditing(true) },
+                {
+                  key: "off",
+                  label: t("chats.plan.callOff"),
+                  icon: Ban,
+                  danger: true,
+                  onSelect: () =>
+                    setConfirm({
+                      title: t("chats.plan.callOffTitle"),
+                      body: t("chats.plan.callOffText"),
+                      label: t("chats.plan.callOff"),
+                      danger: true,
+                      run: () => void callOffPlan(id, key, { title: plan.title, body: t("chats.plan.off") }).then(() => live.refresh()),
+                    }),
+                },
+              ]
+            : []),
+        ];
+  const openMenu = (kind: "calendar" | "more") => (e: React.MouseEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setMenu({ kind, x: r.right, y: r.bottom + 6 });
+  };
+  const onTop = "grid h-10 w-[46px] place-items-center text-white transition-[background-color,scale] hover:bg-white/10 active:scale-[0.92]";
 
   return (
-    // As Apple Invites opens an invitation: the page wears the plan's cover, whatever the app's theme. The cover full and tall
-    // at the top, melting into the same picture blurred and dimmed behind everything; light words on dark frosted glass;
-    // the chosen answer a white pill (INVITE_LOOK).
-    <div className="relative isolate flex min-h-dvh flex-col text-foreground" style={INVITE_LOOK} data-plan-view={id}>
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-[#0e0e10]">
-        <div className="absolute inset-[-12%] scale-110 blur-[60px] saturate-150" style={coverStyle(plan.cover, ownPhoto)} />
-        <div className="absolute inset-0 bg-black/45" />
+    // As Apple Invites lays an invitation out, whatever the app's theme: the picture full and tall at the top, melting into
+    // the colour the page takes from it; the name large in the middle, when and where under it; the reply as one capsule of
+    // three (for its maker: Send a note and Invite guests); then tiles, each with its words in the middle.
+    <div className="relative isolate flex min-h-dvh flex-col text-foreground" style={look} data-plan-view={id}>
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-(--plan-tint)">
+        <div className="absolute inset-[-12%] scale-110 opacity-55 blur-[60px] saturate-150" style={coverStyle(plan.cover, own.url)} />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-tint)_45%,transparent)_40%,color-mix(in_oklab,var(--plan-deep)_90%,transparent))]" />
       </div>
       {burst > 0 && <Confetti key={burst} />}
       <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
-        <PlanCover cover={plan.cover} photo={ownPhoto} className="flex min-h-[430px] flex-col items-center justify-end px-6 pt-[calc(env(safe-area-inset-top)+68px)] pb-6 text-center [mask-image:linear-gradient(180deg,black_55%,transparent)] md:min-h-[380px] md:rounded-[28px] md:[mask-image:none]">
+        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] [mask-image:linear-gradient(180deg,black_55%,transparent)] md:min-h-[400px] md:rounded-[28px]", off && "opacity-85")}>
           <span />
         </PlanCover>
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-6 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
-          <motion.div {...enter(0)} className="flex flex-col items-center gap-1.5">
-            <span className="flex items-center gap-2 rounded-full bg-black/25 py-1 ps-1 pe-3 text-[13px] font-semibold backdrop-blur-md">
-              <Avatar name={wire.creator.name} hue={wire.creator.hue} size={22} />
-              <span className="truncate">{t("chats.plan.by", { name: first(wire.creator.name) })}</span>
-            </span>
-            <h1 className={cn("mt-1.5 text-[36px] leading-[1.05] text-balance break-words", planFontClass(plan.font), off && "line-through decoration-2 opacity-80")} dir="auto">
-              {plan.title}
-            </h1>
-            <span className="text-[16px] font-semibold" suppressHydrationWarning>
-              {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
-            </span>
-            {plan.place?.trim() && <span className="line-clamp-2 text-[15px] opacity-85" dir="auto">{plan.place}</span>}
-          </motion.div>
-        </div>
+        <motion.div {...enter(0)} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
+          <h1 className={cn("pb-[5px] text-[34px] leading-[1.08] text-balance break-words", planFontClass(plan.font), off && "line-through decoration-2 opacity-80")} dir="auto">
+            {plan.title}
+          </h1>
+          <span className="text-[16px] leading-snug opacity-95" suppressHydrationWarning>
+            {at ? whenWords(at, locale, format) : t("chats.plan.finding")}
+          </span>
+          {plan.place?.trim() && <span className="line-clamp-2 text-[16px] leading-snug opacity-95" dir="auto">{plan.place}</span>}
+        </motion.div>
         <TopBar onBack={onBack}>
-          <button type="button" onClick={() => void share()} aria-label={t("chats.plan.shareLink")} className="flex h-10 items-center gap-1.5 rounded-full bg-black/25 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-black/35 active:scale-[0.95]" data-plan-share>
-            {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Share2 size={16} strokeWidth={2} aria-hidden />}
-            <span aria-live="polite">{copied ? t("common.copied") : t("common.share")}</span>
-          </button>
+          {/* Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off). */}
+          <div className="flex h-10 items-center overflow-hidden rounded-full bg-black/28 backdrop-blur-md">
+            {event && !off && (
+              <button type="button" onClick={openMenu("calendar")} aria-label={t("thread.event.calendar.action")} aria-haspopup="menu" className={onTop} data-plan-calendar>
+                <CalendarPlus size={19} strokeWidth={1.9} aria-hidden />
+              </button>
+            )}
+            <button type="button" onClick={openMenu("more")} aria-label={t("common.more")} aria-haspopup="menu" className={onTop} data-plan-more>
+              <Ellipsis size={20} strokeWidth={2.2} aria-hidden />
+            </button>
+          </div>
         </TopBar>
       </div>
 
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-4 pb-10">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-3 pb-10">
         {off && (
-          <motion.div {...enter(1)} role="status" className="glass flex flex-col items-center rounded-[22px] px-4 py-4 text-center" data-plan-off>
+          <motion.div {...enter(1)} role="status" className={cn(tile, "items-center px-4 py-[18px] text-center")} data-plan-off>
             <p className="text-[17px] font-semibold tracking-[-0.01em]">{t("chats.plan.off")}</p>
           </motion.div>
         )}
 
-        {/* What its maker has said since (and, for them, a way to say something). */}
-        <PlanUpdates news={plan.news ?? []} maker={wire.creator} isMaker={isMaker} off={off} onPost={postNews} onRemove={removeNews} />
-
-        {/* When: the cover already says it, so here only what it is where they are (if that's elsewhere) and the way into a
-            calendar. */}
-        {at && !off && (
-          <motion.div {...enter(1)} className="flex flex-col gap-1.5">
-            <CalendarChips plan={plan} at={at.start} end={at.end} id={id} />
-            {theirs && (
-              <p className="px-1 text-center text-[12.5px] text-muted-foreground" suppressHydrationWarning>
-                {t("thread.event.theirTime", { time: theirs.time, place: theirs.place, name: first(wire.creator.name) })}
-              </p>
-            )}
+        {/* The reply: one capsule of three. Its maker has Send a note and Invite guests in its place. */}
+        {!off && isMaker && (
+          <motion.div {...enter(1)} className="grid grid-cols-2 gap-2.5">
+            <button type="button" onClick={() => setNoting(true)} className="glass flex h-[68px] flex-col items-center justify-center gap-[3px] rounded-full transition-[scale] active:scale-[0.97]" data-plan-news-open>
+              <Megaphone size={19} strokeWidth={1.9} aria-hidden className="text-(--plan-accent)" />
+              <span className="truncate text-[15px] font-semibold">{t("chats.plan.sendNote")}</span>
+            </button>
+            <button type="button" onClick={() => setInviting(true)} className="glass flex h-[68px] flex-col items-center justify-center gap-[3px] rounded-full transition-[scale] active:scale-[0.97]" data-plan-invite>
+              <Share size={19} strokeWidth={1.9} aria-hidden className="text-(--plan-accent)" />
+              <span className="truncate text-[15px] font-semibold">{t("chats.plan.inviteGuests")}</span>
+            </button>
           </motion.div>
         )}
-
-        {/* Where, and what it's about. */}
-        {(plan.place || plan.details) && (
-          <motion.section {...enter(1)} className={cn(card, "gap-3")}>
-            {plan.place && (
-              <Row icon={<MapPin size={18} strokeWidth={1.8} />}>
-                <a href={`https://maps.google.com/?q=${encodeURIComponent(plan.place)}`} target="_blank" rel="noopener noreferrer" className="block text-[15.5px] font-medium underline decoration-foreground/25 underline-offset-[3px]" dir="auto">
-                  {plan.place}
-                </a>
-              </Row>
-            )}
-            {plan.details && <p className="text-[15px] leading-relaxed whitespace-pre-wrap" dir="auto">{plan.details}</p>}
-          </motion.section>
-        )}
-
-        {/* Its links, each a tile that opens it: a playlist, tickets, a registry. */}
-        {!!plan.links?.length && (
-          <motion.section {...enter(1)} className={cn(card, "gap-0 py-1.5")} aria-label={t("chats.plan.links")}>
-            {plan.links.map((l, i) => {
-              const host = (() => {
-                try {
-                  return new URL(l.url).hostname.replace(/^www\./, "");
-                } catch {
-                  return l.url;
-                }
-              })();
-              return (
-                <a
-                  key={`${i}:${l.url}`}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  className={cn("flex min-h-[54px] items-center gap-3 py-2", i > 0 && "border-t border-white/10")}
-                  data-plan-url={i}
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-white/14">
-                    <Link2 size={17} strokeWidth={1.9} aria-hidden />
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-[15.5px] font-medium" dir="auto">{l.label ?? host}</span>
-                    {l.label && <span className="truncate text-[13px] text-muted-foreground">{host}</span>}
-                  </span>
-                  <ExternalLink size={16} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
-                </a>
-              );
-            })}
-          </motion.section>
-        )}
-
-        {/* Are you in? Someone not signed in gives a name first (kept in this browser for the next plan). */}
-        {!off && (
-          <motion.section {...enter(2)} className={cn(card, "gap-3")} aria-labelledby="plan-question">
-            <div className="flex items-center justify-between gap-3">
-              <h2 id="plan-question" className={heading}>{t("chats.plan.question")}</h2>
-              {left !== null && (
-                <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-semibold tabular-nums", full ? "bg-(--danger)/10 text-(--danger)" : "bg-foreground/[0.06]")} data-plan-spots>
-                  {full ? t("chats.plan.full") : t("chats.plan.spotsLeft", { count: left })}
-                </span>
-              )}
-            </div>
-            {!signedIn && (
-              <div className="flex flex-col gap-1.5">
-                {/* Who's answering: their name, and the face it makes, as everyone will see them on the plan. */}
-                <label className={cn("flex h-14 items-center gap-3 rounded-2xl bg-foreground/[0.05] ps-2.5 pe-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--ring)]", askName && "shadow-[0_0_0_2px_var(--danger)]")}>
-                  <Avatar name={guestName.trim() || "?"} hue={hueOf(me)} size={36} glyph={guestName.trim() ? undefined : "?"} />
-                <input
-                  value={guestName}
-                  onChange={(e) => {
-                    setGuestName(e.target.value);
-                    setAskName(false);
-                  }}
-                  onBlur={() => {
-                    // A name changed after answering goes with the answer.
-                    if (mine && guestName.trim() && guestName.trim() !== mine.name) void answer({});
-                  }}
-                  placeholder={t("chats.plan.yourName")}
-                  aria-label={t("chats.plan.yourName")}
-                  aria-invalid={askName || undefined}
-                  maxLength={40}
-                  autoComplete="name"
-                  enterKeyHint="done"
-                  dir="auto"
-                  className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-muted-foreground"
-                  data-plan-name
-                />
-                </label>
-                <p role={askName ? "alert" : undefined} className={cn("px-1 text-[12.5px] leading-snug transition-colors", askName ? "text-(--danger)" : "text-muted-foreground")}>
-                  {askName ? t("chats.plan.nameFirst") : t("chats.plan.nameWhy")}
-                </p>
-              </div>
-            )}
-            <ChoiceRow chosen={mine?.choice ?? ""} labelledBy="plan-question" className="grid grid-cols-3 gap-2">
-              {choices.map((c) => {
+        {!off && !isMaker && (
+          <motion.div {...enter(1)} className="flex flex-col items-center gap-2">
+            <div role="radiogroup" aria-label={t("chats.plan.question")} className="glass flex h-[68px] w-full items-center rounded-full p-[5px]">
+              {choices.map((c, i) => {
                 const on = mine?.choice === c.value;
+                const shut = c.value === "yes" && full && !imGoing;
+                const Icon = c.value === "yes" ? CircleCheck : c.value === "no" ? CircleX : CircleHelp;
+                const ink = c.value === "yes" ? "text-[#1f9d49]" : c.value === "no" ? "text-[#d5443c]" : "text-[#b47a0c]";
+                // A fine line between two that aren't chosen, as a segmented control has.
+                const line = i > 0 && !on && mine?.choice !== choices[i - 1].value;
                 return (
                   <button
                     key={c.value}
                     type="button"
                     role="radio"
                     aria-checked={on}
-                    data-pill-on={on ? "" : undefined}
                     data-plan-choice={c.value}
-                    disabled={c.value === "yes" && full && !imGoing}
-                    onClick={() => {
-                      // Going, as Apple Invites cheers a yes: a moment of confetti from the button (none with reduced motion).
-                      if (c.value === "yes" && !imGoing && name && !reduce) setBurst((n) => n + 1);
-                      void answer(c.value === "yes" && !imGoing && mine?.plus ? { choice: c.value, plus: Math.min(mine.plus, headsMax - 1) } : { choice: c.value });
-                    }}
-                    className={cn(choiceChip(on), "h-12 px-2 text-[15px] font-semibold disabled:opacity-45")}
+                    disabled={shut}
+                    onClick={() => setReplying(c.value)}
+                    className={cn(
+                      "relative flex h-full min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-full text-[15px] font-semibold transition-[background-color,scale] active:scale-[0.96] disabled:opacity-45",
+                      on ? cn("bg-[#f6f4ee]", ink) : "text-white",
+                      line && "before:absolute before:start-0 before:top-1/2 before:h-[30px] before:w-px before:-translate-y-1/2 before:bg-white/14",
+                    )}
                   >
-                    {c.value === "yes" && full && !imGoing ? t("chats.plan.full") : c.label}
+                    <Icon size={19} strokeWidth={1.9} aria-hidden className={on ? "" : "opacity-90"} />
+                    <span className="max-w-full truncate px-1">{shut ? t("chats.plan.full") : c.label}</span>
                   </button>
                 );
               })}
-            </ChoiceRow>
-            {/* How many are coming: shown once they're going (or might), when the plan asks. */}
-            <AnimatePresence initial={false}>
-              {plan.party && (mine?.choice === "yes" || mine?.choice === "maybe") && (
-                <Unfold key="party">
-                  <div className="flex items-center justify-between gap-3 rounded-2xl bg-foreground/[0.045] py-2 ps-4 pe-2" data-plan-party>
-                    <span className="min-w-0">
-                      <span className="block text-[15px] font-medium">{t("chats.plan.howMany")}</span>
-                      <span className="block truncate text-[13px] text-muted-foreground">{myHeads > 1 ? t("chats.plan.withMore", { count: myHeads - 1 }) : t("chats.plan.justYou")}</span>
-                    </span>
-                    <Stepper value={myHeads} min={1} max={Math.max(myHeads, headsMax)} onChange={(n) => void answer({ plus: n - 1 })} fewer={t("chats.plan.fewer")} more={t("chats.plan.more")} />
-                  </div>
-                </Unfold>
-              )}
-            </AnimatePresence>
-            {sendFailed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
-            {/* Once they've answered: hearing about changes with the page closed. */}
-            {mine && !isMaker && <PlanWatch id={id} planKey={key} signedIn={signedIn} />}
-          </motion.section>
+            </div>
+            {left !== null && (
+              <span className="text-[13px] tabular-nums opacity-80" data-plan-spots>
+                {full ? t("chats.plan.full") : t("chats.plan.spotsLeft", { count: left })}
+              </span>
+            )}
+            {sendFailed && <p role="alert" className="text-center text-[13px]">{t("chats.plan.failed")}</p>}
+          </motion.div>
+        )}
+        {at && !off && theirs && (
+          <p className="px-1 text-center text-[12px] text-muted-foreground" suppressHydrationWarning>
+            {t("thread.event.theirTime", { time: theirs.time, place: theirs.place, name: first(wire.creator.name) })}
+          </p>
         )}
 
         {/* Finding a time: which work for each person, how many can make each, and (for its maker) picking one. */}
         {plan.times.length > 1 && (
-          <motion.section {...enter(3)} className={cn(card, "gap-1 px-2 pb-2")} aria-labelledby="plan-times">
-            <h2 id="plan-times" className={cn(heading, "px-2 pb-1")}>{t("chats.plan.whichTimes")}</h2>
+          <motion.section {...enter(2)} className={cn(tile, "gap-1 px-2 pt-4 pb-2")} aria-labelledby="plan-times">
+            <h2 id="plan-times" className={cn(label, "pb-1.5")}>{t("chats.plan.whichTimes")}</h2>
             <ul className="flex flex-col">
               {plan.times.map((time, i) => {
                 const can = people.filter((p) => p.answer.can.includes(i));
                 const ticked = !!mine?.can.includes(i);
                 const picked = plan.fixed === i;
                 return (
-                  <li key={i} className={cn("flex items-center gap-3 rounded-[16px] px-2 py-2", picked && "bg-foreground/[0.06]")} data-plan-time={i}>
+                  <li key={i} className={cn("flex items-center gap-3 rounded-[18px] px-2 py-2", picked && "bg-white/10")} data-plan-time={i}>
                     <button
                       type="button"
                       role="checkbox"
@@ -433,7 +408,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                       onClick={() => void answer({ can: toggle(mine?.can ?? [], i) })}
                       className="flex min-w-0 flex-1 items-center gap-3 text-start"
                     >
-                      <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-200", ticked ? "metal" : "shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--foreground)_30%,transparent)]")}>
+                      <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-200", ticked ? "metal" : "shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.4)]")}>
                         {ticked && <Check size={14} strokeWidth={3} />}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -445,7 +420,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                       <Faces people={can} creator={wire.creator} />
                     </button>
                     {isMaker && !off && !picked && (
-                      <button type="button" onClick={() => void save({ ...plan, fixed: i })} className="h-8 shrink-0 rounded-full bg-foreground/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-foreground/[0.11]" data-plan-pick={i}>
+                      <button type="button" onClick={() => void save({ ...plan, fixed: i })} className="h-8 shrink-0 rounded-full bg-white/16 px-3.5 text-[12px] font-semibold transition-colors hover:bg-white/22" data-plan-pick={i}>
                         {t("chats.plan.pick")}
                       </button>
                     )}
@@ -457,10 +432,89 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           </motion.section>
         )}
 
+        {/* Who's hosting, what it's about, and what the host has told everyone since. */}
+        <motion.section {...enter(2)} className={cn(tile, "items-center gap-1.5 px-5 py-[18px] text-center")} data-plan-host>
+          <Avatar name={wire.creator.name} hue={wire.creator.hue} size={38} />
+          <h2 className="pt-0.5 text-[16px] leading-snug font-semibold" dir="auto">{t("chats.plan.hostedBy", { name: wire.creator.name })}</h2>
+          {plan.details && <p className="text-[16px] leading-[1.4] whitespace-pre-wrap" dir="auto">{plan.details}</p>}
+          {news.map((n) => (
+            <div key={n.at} className="flex flex-col items-center gap-0.5 pt-1" data-plan-news>
+              <span aria-hidden className="my-2 h-px w-9 bg-white/22" />
+              <p className="text-[15px] leading-snug whitespace-pre-wrap" dir="auto">{n.text}</p>
+              <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground" suppressHydrationWarning>
+                {whenWords({ start: n.at }, locale, format)}
+                {isMaker && !off && (
+                  <button type="button" onClick={() => void removeNews(n.at)} aria-label={t("common.delete")} className="grid size-6 place-items-center rounded-full hover:bg-white/10">
+                    <X size={12} strokeWidth={2.4} aria-hidden />
+                  </button>
+                )}
+              </span>
+            </div>
+          ))}
+        </motion.section>
+
+        {/* Who's coming: how many of each, their faces together, and the latest thing one of them said. It opens the list. */}
+        <motion.section {...enter(3)} data-plan-people>
+          <button type="button" disabled={answeredCount === 0} onClick={() => setListing(true)} className={cn(tile, "w-full items-center gap-2.5 px-5 py-[18px] text-center transition-[scale] enabled:active:scale-[0.99]")}>
+            {counts.length === 0 ? (
+              <span className="text-[15px] leading-snug text-muted-foreground">{t("chats.plan.nobody")}</span>
+            ) : (
+              <span className={label} data-plan-counts>
+                {counts.map((g, i) => (
+                  <span key={g.value} data-plan-count={g.value}>
+                    {i > 0 && <span aria-hidden className="px-2 opacity-70">•</span>}
+                    {format.number(g.heads)} {g.label}
+                  </span>
+                ))}
+              </span>
+            )}
+            {coming.length > 0 && <FaceCluster faces={coming.map((p) => ({ who: p.who, name: p.answer.name, hue: hueFor(p) }))} />}
+            {said && (
+              <span className="flex flex-col items-center">
+                <span className="line-clamp-3 text-[15px] leading-snug" dir="auto">{said.answer.note}</span>
+                <span className="text-[13px] text-muted-foreground" dir="auto">{said.who === me ? t("common.you") : said.answer.name}</span>
+              </span>
+            )}
+          </button>
+        </motion.section>
+
+        {/* Where: its own words, and the way into Maps. */}
+        {plan.place && (
+          <motion.section {...enter(4)} className={cn(tile, "items-center gap-2.5 px-5 py-[18px] text-center")}>
+            <h2 className={label}>{t("thread.preview.location")}</h2>
+            <p className="text-[17px] leading-snug font-medium" dir="auto">{plan.place}</p>
+            <a href={`https://maps.google.com/?q=${encodeURIComponent(plan.place)}`} target="_blank" rel="noopener noreferrer" className="flex h-[38px] items-center gap-[7px] rounded-full bg-white/16 px-4 text-[13px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]">
+              <MapPin size={15} strokeWidth={2} aria-hidden />
+              {t("thread.location.openMaps")}
+            </a>
+          </motion.section>
+        )}
+
+        {/* Its links, each a tile of its own: what it is, and where it goes. */}
+        {plan.links?.map((l, i) => {
+          const host = (() => {
+            try {
+              return new URL(l.url).hostname.replace(/^www\./, "");
+            } catch {
+              return l.url;
+            }
+          })();
+          return (
+            <motion.a {...enter(4)} key={`${i}:${l.url}`} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className={cn(tile, "items-center gap-2 px-5 py-[18px] text-center transition-[scale] active:scale-[0.98]")} data-plan-url={i}>
+              <span className={label}>{t("chats.plan.link")}</span>
+              <span className="my-0.5 grid size-14 place-items-center rounded-[16px] bg-white/94 text-(--plan-deep)">
+                <Link2 size={26} strokeWidth={2} aria-hidden />
+              </span>
+              <span className="line-clamp-2 text-[16px] font-semibold" dir="auto">{l.label ?? host}</span>
+              {l.label && <span className="truncate text-[13px] text-muted-foreground">{host}</span>}
+            </motion.a>
+          );
+        })}
+
         {/* Things to bring: who's bringing what. */}
         {plan.bring.length > 0 && (
-          <motion.section {...enter(4)} className={cn(card, "gap-1 px-2 pb-2")} aria-labelledby="plan-bring">
-            <h2 id="plan-bring" className={cn(heading, "px-2 pb-1")}>{t("chats.plan.bringTitle")}</h2>
+          <motion.section {...enter(5)} className={cn(tile, "gap-1 px-3 pt-4 pb-2")} aria-labelledby="plan-bring">
+            <h2 id="plan-bring" className={cn(label, "pb-1")}>{t("chats.plan.bringTitle")}</h2>
             <ul className="flex flex-col">
               {plan.bring.map((thing, i) => {
                 const by = people.filter((p) => p.answer.bring.includes(i));
@@ -482,8 +536,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
         {/* The questions its maker asked: this person's answer to each, and everyone else's under it. */}
         {asks.length > 0 && (
-          <motion.section {...enter(4)} className={cn(card, "gap-4")} aria-labelledby="plan-asks">
-            <h2 id="plan-asks" className={heading}>{t("chats.plan.questions")}</h2>
+          <motion.section {...enter(5)} className={cn(tile, "gap-4 px-5 py-[18px]")} aria-labelledby="plan-asks">
+            <h2 id="plan-asks" className={label}>{t("chats.plan.questions")}</h2>
             {asks.map((q, i) => {
               const others = people.filter((p) => p.who !== me && p.answer.replies?.[i]?.trim());
               return (
@@ -500,8 +554,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                   {others.length > 0 && (
                     <ul className="flex flex-col gap-1.5">
                       {others.map((p) => (
-                        <li key={p.who} className="flex items-start gap-2 text-[14px] leading-snug">
-                          <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={22} />
+                        <li key={p.who} className="flex items-start gap-2 text-[13px] leading-snug">
+                          <Avatar name={p.answer.name} hue={hueFor(p)} size={22} />
                           <span className="min-w-0 pt-0.5 break-words" dir="auto">
                             <span className="font-semibold">{first(p.answer.name)}</span> {p.answer.replies![i]}
                           </span>
@@ -514,47 +568,6 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
             })}
           </motion.section>
         )}
-
-        {/* Who has answered, by answer. A person changing their answer moves across to the new group, and the card takes its
-            new height with what is under it sliding (AutoHeight), rather than everything jumping. */}
-        <motion.section {...enter(5)} className={card} data-plan-people>
-          <AutoHeight>
-            <LayoutGroup id={`plan-people-${id}`}>
-              <div className="flex flex-col gap-3">
-                {answeredCount === 0 ? (
-                  <motion.p key="nobody" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="text-[14.5px] leading-snug text-muted-foreground">
-                    {t("chats.plan.nobody")}
-                  </motion.p>
-                ) : (
-                  groups
-                    .filter((g) => g.people.length > 0)
-                    .map((g) => (
-                      <motion.div key={g.value} layout={reduce ? false : "position"} transition={PEOPLE_MOVE} className="flex flex-col gap-2" data-plan-group={g.value}>
-                        <motion.h2 initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className="text-[13px] font-semibold text-muted-foreground">
-                          {g.label} · {format.number(g.heads)}
-                        </motion.h2>
-                        <ul className="flex flex-wrap gap-1.5">
-                          {g.people.map((p) => (
-                            <motion.li
-                              key={p.who}
-                              layoutId={reduce ? undefined : `plan-person-${p.who}`}
-                              layout={reduce ? false : "position"}
-                              transition={PEOPLE_MOVE}
-                              className="flex h-8 max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] ps-1 pe-3 text-[13.5px] font-medium"
-                            >
-                              <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={24} />
-                              <span className="truncate" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
-                              {!!p.answer.plus && <span className="shrink-0 text-muted-foreground tabular-nums">+{format.number(p.answer.plus)}</span>}
-                            </motion.li>
-                          ))}
-                        </ul>
-                      </motion.div>
-                    ))
-                )}
-              </div>
-            </LayoutGroup>
-          </AutoHeight>
-        </motion.section>
 
         {/* Photos from the day, once the day has come (or once there are some). */}
         {(album.length > 0 || (!!at && openedAt >= at.start - 60 * 60_000)) && (
@@ -591,32 +604,314 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           />
         </motion.div>
 
-        {isMaker && !off && (
-          <motion.div {...enter(7)} className="grid grid-cols-2 gap-2 pt-1">
-            <Button variant="glass" onClick={() => setEditing(true)} data-plan-edit>{t("chats.plan.edit")}</Button>
-            <Button
-              variant="danger"
-              onClick={() =>
-                setConfirm({
-                  title: t("chats.plan.callOffTitle"),
-                  body: t("chats.plan.callOffText"),
-                  label: t("chats.plan.callOff"),
-                  danger: true,
-                  run: () => void callOffPlan(id, key, { title: plan.title, body: t("chats.plan.off") }).then(() => live.refresh()),
-                })
-              }
-            >
-              {t("chats.plan.callOff")}
-            </Button>
-          </motion.div>
+        {/* Once they've answered: hearing about changes with the page closed. */}
+        {mine && !isMaker && !off && (
+          <div className={cn(tile, "px-4 py-3")}>
+            <PlanWatch id={id} planKey={key} signedIn={signedIn} />
+          </div>
         )}
       </main>
       {footer}
-      <Sheet open={editing} onClose={() => setEditing(false)} title={t("chats.plan.edit")}>
-        <PlanForm initial={plan} planRef={{ id, key }} submitLabel={t("common.save")} onSubmit={save} />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : undefined} note={menu?.kind === "calendar" ? t("thread.event.calendar.note") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
+      <ReplySheet
+        open={replying !== null}
+        start={replying ?? "yes"}
+        onClose={() => setReplying(null)}
+        choices={choices}
+        mine={mine}
+        party={!!plan.party}
+        headsMax={headsMax}
+        full={full && !imGoing}
+        askName={!signedIn}
+        name={guestName}
+        hue={hueOf(me)}
+        onSend={(change, as) => {
+          setReplying(null);
+          void answer(change, as);
+        }}
+      />
+      <NoteSheet open={noting} onClose={() => setNoting(false)} onPost={async (text) => !!(await postNews(text))} />
+      <Sheet open={inviting} onClose={() => setInviting(false)} title={t("chats.plan.inviteGuests")} className="invite-sheet">
+        <div className="grid grid-cols-2 gap-2.5 px-5 pb-6 md:px-6">
+          <Button variant="glass" onClick={() => void share()} data-plan-share>
+            <Share size={16} aria-hidden /> {t("chats.plan.shareLink")}
+          </Button>
+          <Button variant="glass" onClick={() => void copyText(link).then(() => setInviting(false))} data-plan-copy>
+            <Link2 size={16} aria-hidden /> {t("chats.plan.copyLink")}
+          </Button>
+        </div>
+      </Sheet>
+      <Sheet open={listing} onClose={() => setListing(false)} title={t("chats.plan.guestList")} className="invite-sheet">
+        <div className="flex flex-col gap-2 px-4 pb-6 md:px-5">
+          {groups
+            .filter((g) => g.people.length > 0)
+            .map((g) => (
+              <div key={g.value} className="flex flex-col gap-2" data-plan-group={g.value}>
+                <h3 className="px-1.5 pt-2 text-[13px] font-semibold text-muted-foreground">
+                  {g.label} · {format.number(g.heads)}
+                </h3>
+                {[...g.people].sort((a, b) => Number(b.who === wire.creator.id) - Number(a.who === wire.creator.id)).map((p) => (
+                  <div key={p.who} className="flex min-h-14 items-center gap-3 rounded-2xl bg-foreground/[0.045] px-3 py-2">
+                    <Avatar name={p.answer.name} hue={hueFor(p)} size={38} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="truncate text-[16px] font-medium" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
+                        {!!p.answer.plus && <span className="shrink-0 rounded-full bg-foreground/[0.08] px-2 py-0.5 text-[12px] font-semibold tabular-nums">+{format.number(p.answer.plus)}</span>}
+                      </span>
+                      {p.answer.note && <span className="line-clamp-3 text-[13px] leading-snug text-muted-foreground italic" dir="auto">{p.answer.note}</span>}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+        </div>
+      </Sheet>
+      <Sheet open={editing} onClose={() => setEditing(false)} title={t("chats.plan.edit")} className="invite-sheet">
+        <PlanForm initial={plan} planRef={{ id, key }} host={wire.creator} submitLabel={t("common.save")} onSubmit={save} />
+      </Sheet>
+      {/* Duplicate: a new plan started from this one, opened as soon as it is made. */}
+      <Sheet open={duplicating} onClose={() => setDuplicating(false)} title={t("chats.menu.newPlan")} className="invite-sheet">
+        <PlanForm
+          seed={plan}
+          host={wire.creator}
+          submitLabel={t("chats.plan.create")}
+          onSubmit={async (next, photo) => {
+            let made = next;
+            const k = newPlanKey();
+            const res = await makePlan(k, made);
+            if (!res.ok) return false;
+            if (photo) {
+              const up = await addPhoto(res.value.id, k, photo.thumb, photo.full, true);
+              if (up.ok) {
+                const named = { ...made, photo: up.value.id };
+                if ((await changePlan(res.value.id, k, named)).ok) made = named;
+              }
+            }
+            await sendAnswer(res.value.id, k, { name: wire.creator.name, choice: "yes", can: made.times.map((_, i) => i), bring: [] }, true);
+            window.location.assign(planLink(window.location.origin, res.value.id, k));
+            return true;
+          }}
+        />
       </Sheet>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
+  );
+}
+
+// The plan's colour, told to the page while the plan is open: its sheets (globals.css .invite-sheet) are drawn outside the
+// plan's own part of the page, and take the colour from here.
+function useSheetTint(tint: string | null) {
+  useEffect(() => {
+    if (!tint) return;
+    document.documentElement.style.setProperty("--plan-sheet", tint);
+    return () => {
+      document.documentElement.style.removeProperty("--plan-sheet");
+    };
+  }, [tint]);
+}
+
+// The reply, as Apple Invites takes one: the answer (still changeable here), a name from someone not signed in, how many are
+// coming when the plan lets people bring others, a few words for the host and everyone going, and Send reply.
+function ReplySheet({
+  open,
+  start,
+  onClose,
+  choices,
+  mine,
+  party,
+  headsMax,
+  full,
+  askName,
+  name,
+  hue,
+  onSend,
+}: {
+  open: boolean;
+  start: PlanChoice;
+  onClose: () => void;
+  choices: { value: PlanChoice; label: string }[];
+  mine: PlanAnswer | null;
+  party: boolean;
+  headsMax: number;
+  full: boolean;
+  askName: boolean;
+  name: string;
+  hue: number;
+  onSend: (change: Partial<PlanAnswer>, as?: string) => void;
+}) {
+  const { t } = useI18n();
+  const [choice, setChoice] = useState<PlanChoice>(start);
+  const [heads, setHeads] = useState(1);
+  const [note, setNote] = useState("");
+  const [who, setWho] = useState("");
+  const [missing, setMissing] = useState(false);
+  // Opened: it starts from the answer tapped and whatever this person had said before.
+  const [was, setWas] = useState(false);
+  if (open !== was) {
+    setWas(open);
+    if (open) {
+      setChoice(start);
+      setHeads(Math.min(mine ? headsOf(mine) : 1, Math.max(1, headsMax)));
+      setNote(mine?.note ?? "");
+      setWho(name);
+      setMissing(false);
+    }
+  }
+  const send = () => {
+    if (askName && !who.trim()) return setMissing(true);
+    onSend({ choice, plus: party && choice !== "no" ? heads - 1 : 0, note: note.trim().slice(0, PLAN_NOTE_CHARS) }, askName ? who.trim() : undefined);
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("chats.plan.question")} className="invite-sheet">
+      <div className="flex flex-col gap-3 px-4 pb-5 md:px-5" data-plan-reply-sheet>
+        {/* The answer, the same capsule of three as on the page: it can still be changed here. */}
+        <div role="radiogroup" aria-label={t("chats.plan.question")} className="flex h-16 rounded-full bg-foreground/[0.08] p-[5px]">
+          {choices.map((c) => {
+            const on = choice === c.value;
+            const shut = c.value === "yes" && full;
+            const Icon = c.value === "yes" ? CircleCheck : c.value === "no" ? CircleX : CircleHelp;
+            const ink = c.value === "yes" ? "text-[#1f9d49]" : c.value === "no" ? "text-[#d5443c]" : "text-[#b47a0c]";
+            return (
+              <button key={c.value} type="button" role="radio" aria-checked={on} disabled={shut} onClick={() => setChoice(c.value)} className={cn("flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[15px] font-semibold transition-[background-color,scale] active:scale-[0.96] disabled:opacity-40", on && cn("bg-[#f6f4ee]", ink))} data-plan-pick-choice={c.value}>
+                <Icon size={18} strokeWidth={1.9} aria-hidden />
+                <span className="max-w-full truncate">{c.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        {askName && (
+          <div className="flex flex-col gap-1.5">
+            {/* Who's answering: their name, and the face it makes, as everyone will see them on the plan. */}
+            <label className={cn("flex h-14 items-center gap-3 rounded-2xl bg-foreground/[0.05] ps-2.5 pe-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--ring)]", missing && "shadow-[0_0_0_2px_var(--danger)]")}>
+              <Avatar name={who.trim() || "?"} hue={hue} size={36} glyph={who.trim() ? undefined : "?"} />
+              <input
+                value={who}
+                onChange={(e) => {
+                  setWho(e.target.value);
+                  setMissing(false);
+                }}
+                placeholder={t("chats.plan.yourName")}
+                aria-label={t("chats.plan.yourName")}
+                aria-invalid={missing || undefined}
+                maxLength={40}
+                autoComplete="name"
+                enterKeyHint="done"
+                dir="auto"
+                className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+                data-plan-name
+              />
+            </label>
+            <p role={missing ? "alert" : undefined} className={cn("px-1 text-[12px] leading-snug transition-colors", missing ? "text-(--danger)" : "text-muted-foreground")}>
+              {missing ? t("chats.plan.nameFirst") : t("chats.plan.nameWhy")}
+            </p>
+          </div>
+        )}
+        <AnimatePresence initial={false}>
+          {party && choice !== "no" && (
+            <Unfold key="party">
+              <div className="flex items-center justify-between gap-3 rounded-[18px] bg-foreground/[0.045] py-2 ps-4 pe-2" data-plan-party>
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-medium">{t("chats.plan.howMany")}</span>
+                  <span className="block truncate text-[13px] text-muted-foreground">{heads > 1 ? t("chats.plan.withMore", { count: heads - 1 }) : t("chats.plan.justYou")}</span>
+                </span>
+                <Stepper value={heads} min={1} max={Math.max(heads, headsMax)} onChange={setHeads} fewer={t("chats.plan.fewer")} more={t("chats.plan.more")} />
+              </div>
+            </Unfold>
+          )}
+        </AnimatePresence>
+        <textarea
+          value={note}
+          onChange={(e) => setNote(e.target.value.slice(0, PLAN_NOTE_CHARS))}
+          placeholder={t("chats.plan.addMessage")}
+          aria-label={t("chats.plan.addMessage")}
+          rows={2}
+          dir="auto"
+          className="min-h-[72px] resize-none rounded-2xl bg-foreground/[0.05] px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+          data-plan-note
+        />
+        <Button onClick={send} className="w-full" data-plan-send>
+          {t("chats.plan.sendReply")}
+        </Button>
+      </div>
+    </Sheet>
+  );
+}
+
+// Send a note: a few words from the host to everyone, shown under what the plan is about and told to whoever asked to hear.
+function NoteSheet({ open, onClose, onPost }: { open: boolean; onClose: () => void; onPost: (text: string) => Promise<boolean> }) {
+  const { t } = useI18n();
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const post = async () => {
+    const words = text.trim();
+    if (!words || busy) return;
+    setBusy(true);
+    setFailed(false);
+    const ok = await onPost(words);
+    setBusy(false);
+    if (!ok) return setFailed(true);
+    setText("");
+    onClose();
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("chats.plan.sendNote")} className="invite-sheet">
+      <div className="flex flex-col gap-3 px-4 pb-5 md:px-5">
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value.slice(0, PLAN_NEWS_CHARS))}
+          placeholder={t("chats.plan.updateHint")}
+          aria-label={t("chats.plan.updateHint")}
+          rows={3}
+          dir="auto"
+          className="min-h-[96px] resize-none rounded-2xl bg-foreground/[0.05] px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+          data-plan-news-text
+        />
+        {failed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
+        <Button onClick={() => void post()} disabled={!text.trim() || busy} className="w-full" data-plan-news-post>
+          {t("chats.plan.sendNote")}
+        </Button>
+      </div>
+    </Sheet>
+  );
+}
+
+// The faces of everyone coming, gathered as Apple Invites gathers them: the first in the middle and largest, the rest round
+// it at sizes of their own. Past eight, the last bubble counts the rest. Where each sits (from the middle) is laid out by
+// hand, so no two overlap and the group reads as one.
+const CLUSTER: readonly (readonly [number, number, number])[] = [
+  [0, 0, 70],
+  [-66, 8, 50],
+  [64, -6, 54],
+  [-22, -58, 38],
+  [30, 56, 42],
+  [-40, 58, 34],
+  [26, -56, 36],
+  [-112, -22, 32],
+];
+function FaceCluster({ faces }: { faces: { who: string; name: string; hue: number }[] }) {
+  const { format } = useI18n();
+  const shown = faces.slice(0, CLUSTER.length);
+  const more = faces.length - shown.length;
+  if (shown.length === 1) return <Avatar name={shown[0].name} hue={shown[0].hue} size={64} />;
+  const flat = shown.length <= 3;
+  return (
+    <span aria-hidden className="relative block w-full" style={{ height: flat ? 84 : 164 }}>
+      {shown.map((p, i) => {
+        const [x, y, size] = CLUSTER[i];
+        return (
+          <span key={p.who} className="absolute top-1/2 left-1/2" style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${flat ? 0 : y}px))` }}>
+            {i === shown.length - 1 && more > 0 ? (
+              <span className="grid place-items-center rounded-full bg-white/20 text-[12px] font-semibold" style={{ width: size, height: size }}>
+                +{format.number(more + 1)}
+              </span>
+            ) : (
+              <Avatar name={p.name} hue={p.hue} size={size} />
+            )}
+          </span>
+        );
+      })}
+    </span>
   );
 }
 
@@ -669,7 +964,7 @@ function BringButton({ on, onClick }: { on: boolean; onClick: () => void }) {
       aria-pressed={on}
       aria-label={t("chats.plan.illBring")}
       onClick={onClick}
-      className={cn("relative isolate grid h-9 shrink-0 overflow-hidden rounded-full bg-foreground/[0.07] px-3.5 text-[13.5px] font-semibold transition-[background-color,scale] active:scale-[0.96]", !on && "hover:bg-foreground/[0.11]")}
+      className={cn("relative isolate grid h-9 shrink-0 overflow-hidden rounded-full bg-foreground/[0.07] px-3.5 text-[13px] font-semibold transition-[background-color,scale] active:scale-[0.96]", !on && "hover:bg-foreground/[0.11]")}
     >
       <span aria-hidden className={cn("metal absolute inset-0 -z-10 rounded-full transition-opacity duration-200", on ? "opacity-100" : "opacity-0")} />
       <span aria-hidden className={cn(face, "text-(--metal-text)", on ? "opacity-100" : "translate-y-1.5 opacity-0")}>
@@ -687,22 +982,13 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
   return (
     <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
       {onBack ? (
-        <button type="button" onClick={onBack} aria-label={t("common.back")} className="grid size-10 place-items-center rounded-full bg-black/25 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-black/35 active:scale-[0.94] rtl:-scale-x-100">
-          <ArrowLeft size={20} strokeWidth={2} aria-hidden />
+        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-10 place-items-center rounded-full bg-black/28 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
+          <X size={19} strokeWidth={2.2} aria-hidden />
         </button>
       ) : (
         <span className="ps-2 text-[17px] font-bold tracking-[-0.02em] text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.3)]">Parley</span>
       )}
       {children}
-    </div>
-  );
-}
-
-function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <div className="flex items-start gap-3">
-      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-foreground/[0.06] text-muted-foreground">{icon}</span>
-      <div className="min-w-0 flex-1 pt-0.5">{children}</div>
     </div>
   );
 }
@@ -718,32 +1004,6 @@ function Faces({ people, creator }: { people: PlanPerson[]; creator: { id: strin
         </span>
       ))}
     </span>
-  );
-}
-
-// Add to calendar, made on this device: Google Calendar's page, or a calendar file for any other app. The plan's link
-// isn't put in either (its key would go with it).
-function CalendarChips({ plan, at, end, id }: { plan: PlanBody; at: number; end?: number; id: string }) {
-  const { t } = useI18n();
-  const event: CalendarEvent = { id: `plan-${id}`, title: plan.title, startsAt: at, endsAt: end ?? at + EVENT_LENGTH_MS, place: plan.place, details: plan.details, note: "" };
-  const download = () => {
-    const href = URL.createObjectURL(new Blob([icsFor(event)], { type: "text/calendar;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = href;
-    a.download = icsName(plan.title);
-    a.click();
-    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
-  };
-  const chip = "glass inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13.5px] font-semibold whitespace-nowrap transition-[background-color,scale] hover:bg-foreground/[0.065] active:scale-[0.97] [&>span]:truncate";
-  return (
-    <div className="flex gap-2">
-      <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={chip} data-calendar-google>
-        <CalendarDays size={15} aria-hidden className="shrink-0" /> <span>{t("thread.event.calendar.google")}</span>
-      </a>
-      <button type="button" onClick={download} className={chip} data-calendar-file>
-        <Download size={15} aria-hidden className="shrink-0" /> <span>{t("thread.event.calendar.file")}</span>
-      </button>
-    </div>
   );
 }
 

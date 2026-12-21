@@ -77,11 +77,12 @@ try {
   await check("New plan opens its sheet", sheet.waitFor({ timeout: T }));
   log((await A.evaluate(() => document.activeElement?.tagName)) !== "INPUT", "the keyboard isn't brought up by itself");
   await sheet.getByLabel("What’s the plan?", { exact: true }).fill(TITLE);
-  log((await sheet.locator(".line-clamp-2").first().innerText()).includes(TITLE), "the cover shows the name as it's typed");
+  log(await sheet.locator("[data-plan-submit]").isDisabled(), "it can't be made until its time is set");
+  await sheet.locator("[data-plan-when]").click();
   await sheet.getByRole("button", { name: "Suggest another time", exact: true }).click();
   await check("a second time is added, and the cover says a time is being found", sheet.getByText("Finding a time", { exact: true }).waitFor({ timeout: 3000 }));
   log((await sheet.getByRole("button", { name: "Date: " + "", exact: false }).count()) === 2, "two date cards");
-  await sheet.getByLabel("Place (optional)", { exact: true }).fill(PLACE);
+  await sheet.getByLabel("Location", { exact: true }).fill(PLACE);
   const item = sheet.getByLabel("Something to bring", { exact: true }).first();
   await item.fill(THING);
   await item.press("Enter");
@@ -91,8 +92,17 @@ try {
   const photo = await sharp({ create: { width: 1600, height: 1000, channels: 3, background: { r: 214, g: 92, b: 70 } } })
     .composite([{ input: Buffer.from('<svg width="1600" height="1000"><circle cx="1100" cy="420" r="180" fill="#ffd98a"/><rect y="640" width="1600" height="360" fill="#1d2738"/></svg>') }])
     .jpeg({ quality: 85 }).toBuffer();
+  await sheet.locator("[data-plan-background]").click();
+  await check("Add background shelves the backgrounds by kind", sheet.getByRole("radiogroup", { name: "Illustrated", exact: true }).waitFor({ timeout: 5000 }));
+  await check("photographs are shelved first", sheet.getByRole("radiogroup", { name: "Photographs", exact: true }).getByRole("radio").nth(5).waitFor({ state: "attached", timeout: 5000 }));
+  await shot(A, "0a-backgrounds.png");
+  await sheet.getByRole("radio", { name: "Cover 18", exact: true }).click();
+  await check("a photograph is worn as the background", sheet.locator("[data-plan-background]", { hasText: "Edit background" }).waitFor({ timeout: 5000 }));
+  await shot(A, "0a2-photograph.png");
+  await sheet.locator("[data-plan-background]").click();
   await sheet.locator('input[type="file"][accept="image/*"]').first().setInputFiles({ name: "rooftop.jpg", mimeType: "image/jpeg", buffer: photo });
-  await check("the photo becomes the background", sheet.locator('[role=radio][aria-label="Your photo"][aria-checked=true]').waitFor({ timeout: 8000 }));
+  await check("the photo becomes the background", sheet.locator("[data-plan-background]", { hasText: "Edit background" }).waitFor({ timeout: 8000 }));
+  await sheet.getByLabel("What’s the plan?", { exact: true }).focus();
   await sheet.getByRole("radio", { name: "Title style 2", exact: true }).click();
   await sheet.getByLabel("Paste a link: playlist, tickets, registry", { exact: true }).fill("open.spotify.com/playlist/rooftop");
   await sheet.getByLabel("What it is (optional)", { exact: true }).fill("Dinner playlist");
@@ -129,19 +139,26 @@ try {
   log(/serif/i.test(await G.locator("h1", { hasText: TITLE }).evaluate((h) => getComputedStyle(h).fontFamily)), "the name is set in the style its maker chose");
   log((await G.locator("[data-plan-url]").getAttribute("href")) === "https://open.spotify.com/playlist/rooftop", "its link is there for everyone");
   await shot(G, "2a-guest-photo.png");
+  // The reply, as Apple Invites takes one: the answer opens a sheet for a name, how many, a few words, and Send reply.
   await G.locator("[data-plan-choice=yes]").click();
-  await check("answering with no name asks for one first", G.getByText("Add your name first, so people know who’s answering.").waitFor({ timeout: 3000 }));
-  log((await G.evaluate(() => document.activeElement?.hasAttribute("data-plan-name"))) !== true, "and doesn't put the keyboard up for it");
-  await G.locator("[data-plan-name]").fill("Gus Guest");
-  await G.locator("[data-plan-choice=yes]").click();
-  await check("Gus is going", G.locator("[data-plan-group=yes]", { hasText: "You" }).waitFor({ timeout: T }));
+  const reply = G.locator("[data-plan-reply-sheet]");
+  await check("answering opens the reply", reply.waitFor({ timeout: 5000 }));
+  await reply.locator("[data-plan-send]").click();
+  await check("sending with no name asks for one first", G.getByText("Add your name first, so people know who’s answering.").waitFor({ timeout: 3000 }));
+  await reply.locator("[data-plan-name]").fill("Gus Guest");
+  // A new plan lets people say how many are coming: Gus brings one more, and that stays as the rest of the answer changes.
+  await reply.locator("[data-plan-party]").getByRole("button", { name: "More", exact: true }).click();
+  await check("Gus says one more is coming with him", reply.locator("[data-plan-party]", { hasText: "You and 1 more" }).waitFor({ timeout: 5000 }));
+  await reply.locator("[data-plan-note]").fill("Bringing my sister");
+  await shot(G, "2c-reply.png");
+  await reply.locator("[data-plan-send]").click();
+  await check("Gus is going, and the capsule says so", G.locator("[data-plan-choice=yes][aria-checked=true]").waitFor({ timeout: T }));
+  await check("with one more, counted in who's going", G.locator("[data-plan-count=yes]", { hasText: "3 Going" }).waitFor({ timeout: T }));
+  await check("what he said shows with who's coming", G.locator("[data-plan-people]", { hasText: "Bringing my sister" }).waitFor({ timeout: 5000 }));
   await G.locator("[data-plan-time='0'] button[role=checkbox]").click();
   await check("Gus ticks the first time", G.locator("[data-plan-time='0'] button[aria-checked=true]").waitFor({ timeout: 5000 }));
   await G.locator("[data-plan-thing='0'] button").click();
   await check("and takes the thing to bring", G.locator("[data-plan-thing='0'] button[aria-pressed=true]").waitFor({ timeout: 5000 }));
-  // A new plan lets people say how many are coming: Gus brings one more, and that stays as the rest of the answer changes.
-  await G.locator("[data-plan-party]").getByRole("button", { name: "More", exact: true }).click();
-  await check("Gus says one more is coming with him", G.locator("[data-plan-party]", { hasText: "You and 1 more" }).waitFor({ timeout: 5000 }));
   await G.locator("[data-plan-time='1'] button[role=checkbox]").click();
   await G.waitForTimeout(600);
   await G.locator("[data-plan-time='1'] button[role=checkbox]").click();
@@ -152,12 +169,19 @@ try {
 
   // ----- 3. Ann opens it, sees Gus, and picks the time -----
   await A.goto(link);
-  await check("Ann sees Gus going", A.locator("[data-plan-group=yes]", { hasText: "Gus Guest" }).waitFor({ timeout: T }));
-  await check("with one more, counted in who's going", A.locator("[data-plan-group=yes]", { hasText: "Going · 3" }).filter({ hasText: "+1" }).waitFor({ timeout: 5000 }));
+  await check("Ann sees three going", A.locator("[data-plan-count=yes]", { hasText: "3 Going" }).waitFor({ timeout: T }));
+  log((await A.locator("[data-plan-choice]").count()) === 0 && (await A.locator("[data-plan-invite]").count()) === 1, "its maker has Send a note and Invite guests where the reply is");
+  await A.locator("[data-plan-people] button").click();
+  await check("the guest list has Gus, with one more and what he said", A.locator("[data-plan-group=yes]", { hasText: "Gus Guest" }).filter({ hasText: "+1" }).filter({ hasText: "Bringing my sister" }).waitFor({ timeout: 5000 }));
+  await shot(A, "2d-guests.png");
+  await A.keyboard.press("Escape");
+  await A.locator("[data-plan-group]").first().waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
   await check("and that Gus is bringing it", A.locator("[data-plan-thing='0']", { hasText: "Gus" }).waitFor({ timeout: 5000 }));
   await A.locator("[data-plan-pick='0']").click();
   await check("Gus sees the time set", G.locator("h1 + span").filter({ hasNotText: "Finding a time" }).waitFor({ timeout: 15_000 }));
-  log((await G.locator("[data-calendar-google]").count()) === 1, "and can add it to a calendar");
+  await G.locator("[data-plan-calendar]").click();
+  await check("and can add it to a calendar", G.getByText("Google Calendar", { exact: true }).waitFor({ timeout: 5000 }));
+  await G.keyboard.press("Escape");
 
   // ----- 4. Ben gets the link in a chat and answers there, as himself -----
   await A.goto(`${BASE}/new/chat`);
@@ -175,9 +199,11 @@ try {
   await check("it opens over the chat", B.locator(`[data-plan-view="${planId}"]`).waitFor({ timeout: T }));
   log((await B.locator("[data-plan-name]").count()) === 0, "signed in, no name is asked for");
   await B.locator("[data-plan-choice=maybe]").click();
+  await B.locator("[data-plan-send]").click();
+  await check("Ben's Maybe is in", B.locator("[data-plan-choice=maybe][aria-checked=true]").waitFor({ timeout: T }));
   await check("Ann sees Ben's Maybe", A.locator(`[data-plan-card="${planId}"]`).waitFor({ timeout: 2000 }).then(async () => {
     await A.goto(link);
-    await A.locator("[data-plan-group=maybe]", { hasText: "Ben Plan" }).waitFor({ timeout: T });
+    await A.locator("[data-plan-count=maybe]", { hasText: "1 Maybe" }).waitFor({ timeout: T });
   }));
   await B.keyboard.press("Escape");
   await check("Escape closes it back to the chat", B.locator(`[data-plan-view="${planId}"]`).waitFor({ state: "detached", timeout: 5000 }));
@@ -217,7 +243,17 @@ try {
   // ----- 6. Called off -----
   await G.goto(link);
   await G.locator("h1", { hasText: TITLE }).waitFor({ timeout: T });
-  await A.getByRole("button", { name: "Call off", exact: true }).click();
+  // Duplicate: a new plan started from this one, its name kept and its time still to set.
+  await A.locator("[data-plan-more]").click();
+  await A.getByRole("menuitem", { name: "Duplicate" }).or(A.getByRole("button", { name: "Duplicate", exact: true })).first().click();
+  const copy = A.getByRole("dialog", { name: "New plan" });
+  await check("Duplicate opens a new plan with this one's name", copy.getByLabel("What’s the plan?", { exact: true }).waitFor({ timeout: 5000 }));
+  log((await copy.getByLabel("What’s the plan?", { exact: true }).inputValue()) === TITLE && (await copy.locator("[data-plan-submit]").isDisabled()), "the name is kept, and it waits for a time");
+  await shot(A, "2e-duplicate.png");
+  await A.keyboard.press("Escape");
+  await copy.waitFor({ state: "hidden", timeout: 5000 });
+  await A.locator("[data-plan-more]").click();
+  await A.getByRole("menuitem", { name: "Call off" }).or(A.getByRole("button", { name: "Call off", exact: true })).first().click();
   await A.getByRole("dialog", { name: "Call off this plan?" }).getByRole("button", { name: "Call off", exact: true }).click();
   await check("Gus sees it's off", G.getByText("This plan is off.", { exact: true }).waitFor({ timeout: 15_000 }));
   log((await G.locator("[data-plan-choice]").count()) === 0, "and can no longer answer");

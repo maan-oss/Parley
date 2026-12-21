@@ -1534,33 +1534,53 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onNodeWithText("New plan").performClick()
         compose.mainClock.advanceTimeBy(800)
-        // The composer: the name typed onto the cover itself.
+        // The composer, as Apple Invites makes an invitation: Add background, then the name, when and where in one tile.
+        shot("85-plan-new")
         compose.onNodeWithContentDescription("What’s the plan?").performTextInput("Picnic at the Botanic Gardens")
         compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithContentDescription("Title style 2").performClick()
+        compose.mainClock.advanceTimeBy(300)
         shot("85-plan-form")
-        compose.onNodeWithText("Background").performClick()
+        compose.onAllNodesWithText("Add background").onLast().performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("85b-plan-backgrounds")
-        compose.onNodeWithContentDescription("Cover 4", substring = true).performClick()
+        compose.onNodeWithContentDescription("Cover 18", substring = true).performClick()
         compose.mainClock.advanceTimeBy(900)
-        compose.onNodeWithContentDescription("Title style 2").performClick()
+        // Preview asks for what's missing: the time.
+        compose.onNodeWithText("Date and time").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("85e-plan-time")
+        compose.onNodeWithText("Done").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        compose.onNodeWithText("Location").performClick()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Rose garden lawn, City Botanic Gardens")
+        compose.onNodeWithText("Done").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        compose.onNodeWithContentDescription("Add a description.").performScrollTo().performTextInput("Bring a rug. I’ll sort the cheese and something cold to drink.")
         compose.onNodeWithContentDescription("Paste a link", substring = true).performScrollTo().performTextInput("open.spotify.com/playlist/37i9dQZF1DX")
         compose.mainClock.advanceTimeBy(500)
         compose.onNodeWithContentDescription("What it is", substring = true).performTextInput("Picnic playlist")
         compose.onNodeWithContentDescription("Add link").performClick()
         compose.mainClock.advanceTimeBy(500)
-        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeDown() }
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onFirst().performTouchInput { swipeDown() }
         compose.mainClock.advanceTimeBy(600)
         shot("85c-plan-styled")
-        compose.onNodeWithText("Create").performClick()
+        compose.onNodeWithText("Preview").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("85d-plan-preview")
+        compose.onNodeWithText("Next").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Copy link").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(800)
         shot("86-plan-made")
-        // Open plan: the plan's own page, over everything.
+        // Open plan: the plan's own page, over everything. Its maker has Send a note and Invite guests where the reply is.
         compose.onNodeWithText("Open plan").performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Are you in?").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Send a note").fetchSemanticsNodes().isNotEmpty() }
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("87-plan-page")
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("87b-plan-page-lower")
     }
 
     @Test
@@ -1603,14 +1623,25 @@ class ScreenShots {
         repeat(5) { compose.mainClock.advanceTimeBy(32); Thread.sleep(30) }
         shot("89-plan-growing")
         compose.mainClock.autoAdvance = true
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Are you in?").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Hosted by Ravi Kumar").fetchSemanticsNodes().isNotEmpty() }
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         shot("90-plan-open")
+        // The reply, as Apple Invites takes one: the answer, how many, a few words, Send reply.
         compose.onAllNodesWithText("Going").onFirst().performClick()
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Going · ", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Send reply").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(600)
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Bringing my housemate. Can’t wait!")
+        shot("90a-plan-reply")
+        compose.onNodeWithText("Send reply").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("2 Going").fetchSemanticsNodes().isNotEmpty() }
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("90b-plan-answered")
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("90c-plan-lower")
+        compose.onNodeWithText("2 Going").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("90d-plan-guests")
     }
 
     @Test

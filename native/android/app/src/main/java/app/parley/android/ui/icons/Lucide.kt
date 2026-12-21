@@ -47,6 +47,7 @@ object Lucide {
     val chevronsUpDown = LineIcon("chevrons-up-down", "m7 15 5 5 5-5", "m7 9 5-5 5 5")
     val circleAlert = LineIcon("circle-alert", "M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0", "M12,8L12,12", "M12,16L12.01,16")
     val circleCheck = LineIcon("circle-check", "M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0", "m16 9-5.5 5.5L8 12")
+    val circleX = LineIcon("circle-x", "M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0", "m15 9-6 6", "m9 9 6 6")
     val circleDashed = LineIcon("circle-dashed", "M10.1 2.182a10 10 0 0 1 3.8 0", "M13.9 21.818a10 10 0 0 1-3.8 0", "M17.609 3.721a10 10 0 0 1 2.69 2.7", "M2.182 13.9a10 10 0 0 1 0-3.8", "M20.279 17.609a10 10 0 0 1-2.7 2.69", "M21.818 10.1a10 10 0 0 1 0 3.8", "M3.721 6.391a10 10 0 0 1 2.7-2.69", "M6.391 20.279a10 10 0 0 1-2.69-2.7")
     val circleQuestionMark = LineIcon("circle-question-mark", "M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0", "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", "M12 17h.01")
     val circleSlash = LineIcon("circle-slash", "M2,12a10,10 0 1,0 20,0a10,10 0 1,0 -20,0", "M9,15L15,9")

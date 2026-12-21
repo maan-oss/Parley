@@ -1253,7 +1253,7 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
             val fixed = if (plan.isNull("fixed")) -1 else plan.optInt("fixed", -1)
             val at = times?.optJSONObject(if (fixed >= 0) fixed else if (times.length() == 1) 0 else -1)?.optLong("start")
             Column(
-                Modifier.fillMaxWidth().height(156.dp).planCoverOf(plan.optInt("cover")).graphicsLayer { if (off) alpha = 0.82f }.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+                Modifier.fillMaxWidth().height(156.dp).planCoverOf(plan.optInt("cover"), app.parley.android.ui.chats.PlanLook.photo(id, key, plan)).graphicsLayer { if (off) alpha = 0.82f }.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.Bottom,
             ) {
                 val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.28f), androidx.compose.ui.geometry.Offset(0f, 1f), 24f)
@@ -1278,4 +1278,4 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
     }
 }
 
-private fun Modifier.planCoverOf(cover: Int): Modifier = with(app.parley.android.ui.chats.PlanLook) { this@planCoverOf.cover(cover) }
+private fun Modifier.planCoverOf(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap? = null): Modifier = with(app.parley.android.ui.chats.PlanLook) { this@planCoverOf.cover(cover, photo) }
