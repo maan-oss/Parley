@@ -174,4 +174,5 @@ export const sq: Translation<typeof en> = {
   "native.createNote": "Kushdo në Parley mund ta gjejë dhe ta ndjekë. Ndjekësit shohin postimet e tua, jo numrin apo profilin tënd.",
   "native.making": "Po krijohet…",
   "info.similar": "Kanale të ngjashme",
+  "info.calendar": "Kalendari",
 };

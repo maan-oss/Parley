@@ -174,4 +174,5 @@ export const az: Translation<typeof en> = {
   "native.createNote": "Parley-də hər kəs onu tapıb izləyə bilər. İzləyicilər nömrənizi və ya profilinizi deyil, paylaşımlarınızı görür.",
   "native.making": "Yaradılır…",
   "info.similar": "Oxşar kanallar",
+  "info.calendar": "Təqvim",
 };

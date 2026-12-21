@@ -89,7 +89,7 @@ export function PostCard({
     ...(mayChange && onDelete ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: onDelete }] : []),
   ];
   return (
-    <motion.article initial={fresh ? { opacity: 0, transform: "translateY(8px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
+    <motion.article data-channel-post={post.id} initial={fresh ? { opacity: 0, transform: "translateY(8px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
       <header className="flex items-center gap-2.5">
         <ChannelAvatar name={name} hue={hue} size={30} />
         <span className="min-w-0 flex-1 truncate text-[14px] font-semibold" dir="auto">

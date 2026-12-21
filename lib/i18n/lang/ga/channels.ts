@@ -195,4 +195,5 @@ export const ga: Translation<typeof en> = {
   "native.createNote": "Is féidir le duine ar bith ar Parley é a aimsiú agus a leanúint. Feiceann leantóirí do phostálacha, ní d’uimhir ná do phróifíl.",
   "native.making": "Á dhéanamh…",
   "info.similar": "Cainéil chosúla",
+  "info.calendar": "Féilire",
 };

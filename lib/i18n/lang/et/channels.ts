@@ -174,4 +174,5 @@ export const et: Translation<typeof en> = {
   "native.createNote": "Igaüks Parleys saab selle leida ja seda jälgida. Jälgijad näevad sinu postitusi, mitte sinu numbrit ega profiili.",
   "native.making": "Loon…",
   "info.similar": "Sarnased kanalid",
+  "info.calendar": "Kalender",
 };

@@ -188,4 +188,5 @@ export const sk: Translation<typeof en> = {
   "native.createNote": "Ktokoľvek na Parley ho môže nájsť a sledovať. Sledovatelia vidia vaše príspevky, nie vaše číslo ani profil.",
   "native.making": "Vytvára sa…",
   "info.similar": "Podobné kanály",
+  "info.calendar": "Kalendár",
 };

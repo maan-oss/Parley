@@ -188,4 +188,5 @@ export const uk: Translation<typeof en> = {
   "native.createNote": "Будь-хто в Parley може знайти його й підписатися. Підписники бачать ваші дописи, а не ваш номер чи профіль.",
   "native.making": "Створення…",
   "info.similar": "Схожі канали",
+  "info.calendar": "Календар",
 };

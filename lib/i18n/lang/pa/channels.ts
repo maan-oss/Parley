@@ -174,4 +174,5 @@ export const pa: Translation<typeof en> = {
   "native.createNote": "Parley 'ਤੇ ਕੋਈ ਵੀ ਇਸਨੂੰ ਲੱਭ ਕੇ ਫ਼ਾਲੋ ਕਰ ਸਕਦਾ ਹੈ। ਫ਼ਾਲੋਅਰ ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ ਦੇਖਦੇ ਹਨ, ਤੁਹਾਡਾ ਨੰਬਰ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ।",
   "native.making": "ਬਣਾ ਰਹੇ ਹਾਂ…",
   "info.similar": "ਮਿਲਦੇ-ਜੁਲਦੇ ਚੈਨਲ",
+  "info.calendar": "ਕੈਲੰਡਰ",
 };

@@ -174,4 +174,5 @@ export const da: Translation<typeof en> = {
   "native.createNote": "Alle på Parley kan finde og følge den. Følgere ser dine opslag, ikke dit nummer eller din profil.",
   "native.making": "Opretter…",
   "info.similar": "Lignende kanaler",
+  "info.calendar": "Kalender",
 };

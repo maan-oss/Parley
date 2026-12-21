@@ -181,4 +181,5 @@ export const ca: Translation<typeof en> = {
   "native.createNote": "Qualsevol persona a Parley el pot trobar i seguir. Els seguidors veuen les teves publicacions, no el teu número ni el teu perfil.",
   "native.making": "S’està creant…",
   "info.similar": "Canals similars",
+  "info.calendar": "Calendari",
 };

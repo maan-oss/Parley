@@ -188,4 +188,5 @@ export const pl: Translation<typeof en> = {
   "native.createNote": "Każdy w Parley może go znaleźć i obserwować. Obserwujący widzą twoje posty, a nie twój numer ani profil.",
   "native.making": "Tworzenie…",
   "info.similar": "Podobne kanały",
+  "info.calendar": "Kalendarz",
 };

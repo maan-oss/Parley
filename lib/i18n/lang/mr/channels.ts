@@ -174,4 +174,5 @@ export const mr: Translation<typeof en> = {
   "native.createNote": "Parley वर कोणीही ते शोधून फॉलो करू शकते. फॉलोअर्सना तुमच्या पोस्ट दिसतात, तुमचा नंबर किंवा प्रोफाइल नाही.",
   "native.making": "तयार करत आहे…",
   "info.similar": "तत्सम चॅनेल",
+  "info.calendar": "कॅलेंडर",
 };

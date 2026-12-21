@@ -174,4 +174,5 @@ export const lo: Translation<typeof en> = {
   "native.createNote": "ທຸກຄົນໃນ Parley ສາມາດຊອກຫາ ແລະ ຕິດຕາມມັນໄດ້. ຜູ້ຕິດຕາມເຫັນໂພສຂອງທ່ານ, ບໍ່ແມ່ນເບີ ຫຼື ໂປຣໄຟລ໌ຂອງທ່ານ.",
   "native.making": "ກຳລັງສ້າງ…",
   "info.similar": "ຊ່ອງທີ່ຄ້າຍກັນ",
+  "info.calendar": "ປະຕິທິນ",
 };

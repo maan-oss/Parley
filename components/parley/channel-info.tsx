@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { BarChart3, ChevronLeft, Link as LinkIcon, MessageCircle, ShieldCheck, UserPlus, X } from "lucide-react";
+import { BarChart3, CalendarDays, ChevronLeft, Link as LinkIcon, MessageCircle, ShieldCheck, UserPlus, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence } from "motion/react";
@@ -9,7 +9,7 @@ import * as motion from "motion/react-m";
 import { ProfileHero } from "./settings-hero";
 import { channelAdmins, findChannelFollowers, setChannelAdmin, setChannelComments } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
-import { CHANNEL_ADMINS_MAX, canPost, type ChannelInfo, type ChannelPerson, type ChannelView } from "@/lib/channel";
+import { CHANNEL_ADMINS_MAX, canPost, type ChannelInfo, type ChannelPerson, type ChannelPost, type ChannelView } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton, useLayer, useMounted, useReduceMotion } from "./ui";
@@ -26,6 +26,7 @@ export function ChannelInfoSheet({
   open,
   channel,
   similar = [],
+  posts = null,
   onClose,
   onCopyLink,
   onInsights,
@@ -34,6 +35,7 @@ export function ChannelInfoSheet({
   open: boolean;
   channel: Channel;
   similar?: ChannelInfo[];
+  posts?: ChannelPost[] | null;
   onClose: () => void;
   onCopyLink: () => void;
   onInsights: () => void;
@@ -79,6 +81,7 @@ export function ChannelInfoSheet({
             />
             <div className="mx-auto w-full max-w-[640px] pb-[calc(env(safe-area-inset-bottom)+24px)]">
               <InfoBody channel={channel} bare onCopyLink={onCopyLink} onInsights={onInsights} onCommentsChange={onCommentsChange} />
+              {posts && posts.length > 0 && <CalendarRow posts={posts} onPick={onClose} />}
               <SimilarChannels channels={similar} onOpen={onClose} />
             </div>
           </div>
@@ -86,6 +89,90 @@ export function ChannelInfoSheet({
       )}
     </AnimatePresence>,
     document.body,
+  );
+}
+
+// Telegram's calendar of a channel: each month a grid of days, a day that had posts showing the first post's picture (or a
+// dot for words alone), newest month first. A day picked closes the page and brings that day's first post into view.
+function CalendarRow({ posts, onPick }: { posts: ChannelPost[]; onPick: () => void }) {
+  const { t, locale } = useI18n();
+  const [open, setOpen] = useState(false);
+  const days = new Map<string, ChannelPost>();
+  for (const p of [...posts].sort((a, b) => a.at - b.at)) {
+    const d = new Date(p.at);
+    const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const had = days.get(key);
+    if (!had || (!had.media && p.media)) days.set(key, p);
+  }
+  const months: { y: number; m: number }[] = [];
+  for (const p of posts) {
+    const d = new Date(p.at);
+    if (!months.some((x) => x.y === d.getFullYear() && x.m === d.getMonth())) months.push({ y: d.getFullYear(), m: d.getMonth() });
+  }
+  months.sort((a, b) => b.y - a.y || b.m - a.m);
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+  // Monday first, as most of the world's calendars start.
+  const heads = Array.from({ length: 7 }, (_, i) => weekday.format(new Date(2024, 0, 1 + i)));
+  const go = (post: ChannelPost) => {
+    setOpen(false);
+    onPick();
+    window.setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`[data-channel-post="${CSS.escape(post.id)}"]`);
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      el?.animate([{ boxShadow: "0 0 0 0 transparent" }, { boxShadow: "0 0 0 3px var(--foreground)" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1400, easing: "ease-out" });
+    }, 420);
+  };
+  return (
+    <>
+      <div className="px-4">
+        <Group>
+          <Row icon={CalendarDays} title={t("channels.info.calendar")} onClick={() => setOpen(true)} />
+        </Group>
+      </div>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("channels.info.calendar")}>
+        <div className="flex flex-col gap-6 px-4 pb-6">
+          {months.map(({ y, m }) => {
+            const first = new Date(y, m, 1);
+            const lead = (first.getDay() + 6) % 7;
+            const count = new Date(y, m + 1, 0).getDate();
+            return (
+              <section key={`${y}-${m}`}>
+                <h3 suppressHydrationWarning className="px-1 pb-2 text-[15px] font-semibold capitalize">{monthName.format(first)}</h3>
+                <div className="grid grid-cols-7 gap-1 text-center">
+                  {heads.map((h, i) => (
+                    <span key={i} className="pb-1 text-[11px] font-medium text-muted-foreground">{h}</span>
+                  ))}
+                  {Array.from({ length: lead }, (_, i) => (
+                    <span key={`l${i}`} />
+                  ))}
+                  {Array.from({ length: count }, (_, i) => {
+                    const post = days.get(`${y}-${m}-${i + 1}`);
+                    if (!post) return <span key={i} className="grid aspect-square place-items-center text-[13px] text-muted-foreground/70 tabular-nums">{i + 1}</span>;
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        data-calendar-day={i + 1}
+                        onClick={() => go(post)}
+                        className="relative grid aspect-square place-items-center overflow-hidden rounded-full text-[13px] font-semibold tabular-nums transition-transform active:scale-90"
+                        style={post.media ? { background: `url("/media/${encodeURIComponent(post.media)}") center / cover` } : undefined}
+                      >
+                        {post.media ? (
+                          <span className="absolute inset-0 grid place-items-center bg-black/30 text-white">{i + 1}</span>
+                        ) : (
+                          <span className="grid size-full place-items-center rounded-full bg-foreground/[0.1]">{i + 1}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </Sheet>
+    </>
   );
 }
 

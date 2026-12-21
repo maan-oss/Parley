@@ -174,4 +174,5 @@ export const bn: Translation<typeof en> = {
   "native.createNote": "Parley-এ যে কেউ এটি খুঁজে ফলো করতে পারেন। ফলোয়াররা আপনার পোস্ট দেখেন, আপনার নম্বর বা প্রোফাইল নয়।",
   "native.making": "তৈরি হচ্ছে…",
   "info.similar": "একই ধরনের চ্যানেল",
+  "info.calendar": "ক্যালেন্ডার",
 };

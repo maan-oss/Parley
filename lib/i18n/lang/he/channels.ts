@@ -181,4 +181,5 @@ export const he: Translation<typeof en> = {
   "native.createNote": "כל אחד ב-Parley יכול למצוא אותו ולעקוב אחריו. העוקבים רואים את הפוסטים שלך, לא את המספר או הפרופיל שלך.",
   "native.making": "יוצרים…",
   "info.similar": "ערוצים דומים",
+  "info.calendar": "לוח שנה",
 };

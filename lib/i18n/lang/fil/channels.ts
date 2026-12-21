@@ -174,4 +174,5 @@ export const fil: Translation<typeof en> = {
   "native.createNote": "Mahahanap at masusundan ito ng sinuman sa Parley. Nakikita ng mga follower ang iyong mga post, hindi ang iyong numero o profile.",
   "native.making": "Ginagawa…",
   "info.similar": "Mga katulad na channel",
+  "info.calendar": "Kalendaryo",
 };

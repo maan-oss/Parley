@@ -174,4 +174,5 @@ export const sw: Translation<typeof en> = {
   "native.createNote": "Mtu yeyote kwenye Parley anaweza kuipata na kuifuata. Wafuasi huona machapisho yako, si namba wala wasifu wako.",
   "native.making": "Inaunda…",
   "info.similar": "Chaneli zinazofanana",
+  "info.calendar": "Kalenda",
 };

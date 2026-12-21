@@ -179,4 +179,5 @@ export const fr: Translation<typeof en> = {
   "native.createNote": "Tout le monde sur Parley peut la trouver et la suivre. Les abonnés voient vos publications, pas votre numéro ni votre profil.",
   "native.making": "Création…",
   "info.similar": "Chaînes similaires",
+  "info.calendar": "Calendrier",
 };

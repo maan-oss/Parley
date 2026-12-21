@@ -174,4 +174,5 @@ export const bg: Translation<typeof en> = {
   "native.createNote": "Всеки в Parley може да го намери и последва. Последователите виждат публикациите ви, а не номера или профила ви.",
   "native.making": "Създава се…",
   "info.similar": "Подобни канали",
+  "info.calendar": "Календар",
 };

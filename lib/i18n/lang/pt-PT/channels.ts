@@ -181,4 +181,5 @@ export const ptPT: Translation<typeof en> = {
   "native.createNote": "Qualquer pessoa no Parley o pode encontrar e seguir. Os seguidores veem as suas publicações, não o seu número nem o seu perfil.",
   "native.making": "A criar…",
   "info.similar": "Canais semelhantes",
+  "info.calendar": "Calendário",
 };

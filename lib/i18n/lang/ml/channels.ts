@@ -174,4 +174,5 @@ export const ml: Translation<typeof en> = {
   "native.createNote": "Parley-യിൽ ആർക്കും ഇത് കണ്ടെത്തി ഫോളോ ചെയ്യാം. ഫോളോവേഴ്സ് നിങ്ങളുടെ പോസ്റ്റുകൾ കാണും, നിങ്ങളുടെ നമ്പറോ പ്രൊഫൈലോ അല്ല.",
   "native.making": "സൃഷ്ടിക്കുന്നു…",
   "info.similar": "സമാന ചാനലുകൾ",
+  "info.calendar": "കലണ്ടർ",
 };

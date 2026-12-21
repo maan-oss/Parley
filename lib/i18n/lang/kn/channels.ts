@@ -174,4 +174,5 @@ export const kn: Translation<typeof en> = {
   "native.createNote": "Parley ಯಲ್ಲಿ ಯಾರಾದರೂ ಅದನ್ನು ಹುಡುಕಿ ಫಾಲೋ ಮಾಡಬಹುದು. ಫಾಲೋವರ್‌ಗಳು ನಿಮ್ಮ ಪೋಸ್ಟ್‌ಗಳನ್ನು ನೋಡುತ್ತಾರೆ, ನಿಮ್ಮ ನಂಬರ್ ಅಥವಾ ಪ್ರೊಫೈಲ್ ಅಲ್ಲ.",
   "native.making": "ರಚಿಸಲಾಗುತ್ತಿದೆ…",
   "info.similar": "ಇದೇ ರೀತಿಯ ಚಾನಲ್‌ಗಳು",
+  "info.calendar": "ಕ್ಯಾಲೆಂಡರ್",
 };

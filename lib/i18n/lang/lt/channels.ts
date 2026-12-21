@@ -188,4 +188,5 @@ export const lt: Translation<typeof en> = {
   "native.createNote": "Bet kas „Parley“ gali jį rasti ir sekti. Sekėjai mato jūsų įrašus, o ne numerį ar profilį.",
   "native.making": "Kuriama…",
   "info.similar": "Panašūs kanalai",
+  "info.calendar": "Kalendorius",
 };

@@ -174,4 +174,5 @@ export const el: Translation<typeof en> = {
   "native.createNote": "Οποιοσδήποτε στο Parley μπορεί να το βρει και να το ακολουθήσει. Οι ακόλουθοι βλέπουν τις αναρτήσεις σας, όχι τον αριθμό ή το προφίλ σας.",
   "native.making": "Δημιουργία…",
   "info.similar": "Παρόμοια κανάλια",
+  "info.calendar": "Ημερολόγιο",
 };

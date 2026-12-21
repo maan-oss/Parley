@@ -174,4 +174,5 @@ export const sv: Translation<typeof en> = {
   "native.createNote": "Vem som helst på Parley kan hitta och följa den. Följare ser dina inlägg, inte ditt nummer eller din profil.",
   "native.making": "Skapar …",
   "info.similar": "Liknande kanaler",
+  "info.calendar": "Kalender",
 };

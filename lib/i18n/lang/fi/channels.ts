@@ -174,4 +174,5 @@ export const fi: Translation<typeof en> = {
   "native.createNote": "Kuka tahansa Parleyssa voi löytää sen ja seurata sitä. Seuraajat näkevät julkaisusi, eivät numeroasi tai profiiliasi.",
   "native.making": "Luodaan…",
   "info.similar": "Samankaltaiset kanavat",
+  "info.calendar": "Kalenteri",
 };

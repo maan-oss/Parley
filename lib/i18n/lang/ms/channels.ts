@@ -174,4 +174,5 @@ export const ms: Translation<typeof en> = {
   "native.createNote": "Sesiapa di Parley boleh menemui dan mengikutinya. Pengikut melihat siaran anda, bukan nombor atau profil anda.",
   "native.making": "Mencipta…",
   "info.similar": "Saluran serupa",
+  "info.calendar": "Kalendar",
 };

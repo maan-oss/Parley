@@ -174,4 +174,5 @@ export const zhCN: Translation<typeof en> = {
   "native.createNote": "Parley 上的任何人都可以找到并关注它。关注者看到的是你的帖子，而不是你的号码或个人资料。",
   "native.making": "正在创建…",
   "info.similar": "相似频道",
+  "info.calendar": "日历",
 };

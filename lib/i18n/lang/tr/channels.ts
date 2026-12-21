@@ -174,4 +174,5 @@ export const tr: Translation<typeof en> = {
   "native.createNote": "Parley’de herkes onu bulup takip edebilir. Takipçiler numaranı veya profilini değil, gönderilerini görür.",
   "native.making": "Oluşturuluyor…",
   "info.similar": "Benzer kanallar",
+  "info.calendar": "Takvim",
 };

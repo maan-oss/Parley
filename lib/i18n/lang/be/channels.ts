@@ -188,4 +188,5 @@ export const be: Translation<typeof en> = {
   "native.createNote": "Любы ў Parley можа знайсці яго і падпісацца. Падпісчыкі бачаць вашы допісы, а не ваш нумар ці профіль.",
   "native.making": "Ствараецца…",
   "info.similar": "Падобныя каналы",
+  "info.calendar": "Каляндар",
 };

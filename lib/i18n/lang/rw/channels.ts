@@ -174,4 +174,5 @@ export const rw: Translation<typeof en> = {
   "native.createNote": "Umuntu wese kuri Parley ashobora kuyibona no kuyikurikira. Abayikurikira babona ibyo ushyiraho, si nimero yawe cyangwa umwirondoro wawe.",
   "native.making": "Kurikora…",
   "info.similar": "Imiyoboro isa",
+  "info.calendar": "Kalendari",
 };

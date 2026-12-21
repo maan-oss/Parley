@@ -174,4 +174,5 @@ export const mk: Translation<typeof en> = {
   "native.createNote": "Секој на Parley може да го најде и следи. Следбениците ги гледаат вашите објави, не вашиот број или профил.",
   "native.making": "Се создава…",
   "info.similar": "Слични канали",
+  "info.calendar": "Календар",
 };

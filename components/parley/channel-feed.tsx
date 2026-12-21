@@ -621,6 +621,7 @@ export function ChannelFeed({ id }: { id: string }) {
         open={info}
         channel={channel}
         similar={view?.similar}
+        posts={posts}
         onClose={() => setInfo(false)}
         onCopyLink={() => void copyLink()}
         onInsights={() => setInsights(true)}

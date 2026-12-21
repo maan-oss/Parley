@@ -174,4 +174,5 @@ export const ps: Translation<typeof en> = {
   "native.createNote": "په Parley کې هر څوک یې موندلی او تعقیبولی شي. تعقیبوونکي ستاسو پوسټونه ویني، نه ستاسو شمېره یا پروفایل.",
   "native.making": "جوړېږي…",
   "info.similar": "ورته چینلونه",
+  "info.calendar": "جنتري",
 };

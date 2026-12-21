@@ -174,4 +174,5 @@ export const ko: Translation<typeof en> = {
   "native.createNote": "Parley의 누구나 찾아서 팔로우할 수 있습니다. 팔로워에게는 게시물만 보이고 전화번호나 프로필은 보이지 않습니다.",
   "native.making": "만드는 중…",
   "info.similar": "비슷한 채널",
+  "info.calendar": "캘린더",
 };

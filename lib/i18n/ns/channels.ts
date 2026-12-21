@@ -192,4 +192,5 @@ export const en = {
   "native.createNote": "Anyone on Parley can find and follow it. Followers see your posts, not your number or profile.",
   "native.making": "Making it…",
   "info.similar": "Similar channels",
+  "info.calendar": "Calendar",
 } satisfies Messages;

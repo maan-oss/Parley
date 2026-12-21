@@ -174,4 +174,5 @@ export const zhTW: Translation<typeof en> = {
   "native.createNote": "Parley 上的任何人都可以找到並追蹤它。追蹤者看到的是你的貼文，而不是你的號碼或個人檔案。",
   "native.making": "正在建立…",
   "info.similar": "相似頻道",
+  "info.calendar": "日曆",
 };

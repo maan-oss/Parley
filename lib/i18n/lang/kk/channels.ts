@@ -174,4 +174,5 @@ export const kk: Translation<typeof en> = {
   "native.createNote": "Parley-дегі кез келген адам оны тауып, бақылай алады. Бақылаушылар нөміріңізді не профиліңізді емес, жазбаларыңызды көреді.",
   "native.making": "Жасалуда…",
   "info.similar": "Ұқсас арналар",
+  "info.calendar": "Күнтізбе",
 };

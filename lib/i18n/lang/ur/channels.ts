@@ -174,4 +174,5 @@ export const ur: Translation<typeof en> = {
   "native.createNote": "Parley پر کوئی بھی اسے ڈھونڈ کر فالو کر سکتا ہے۔ فالورز آپ کی پوسٹس دیکھتے ہیں، آپ کا نمبر یا پروفائل نہیں۔",
   "native.making": "بنایا جا رہا ہے…",
   "info.similar": "ملتے جلتے چینلز",
+  "info.calendar": "کیلنڈر",
 };
