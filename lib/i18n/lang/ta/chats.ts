@@ -499,4 +499,10 @@ export const ta: Translation<typeof en> = {
   "plan.placeRemove": "இடத்தை அகற்று",
   "plan.offBy": "{name} இந்தத் திட்டத்தை ரத்து செய்தார்.",
   "plan.offYou": "நீங்கள் இந்தத் திட்டத்தை ரத்து செய்தீர்கள்.",
+  "plan.shelfParty": "கொண்டாட்டங்கள்",
+  "plan.shelfFood": "உணவும் பானமும்",
+  "plan.shelfOutdoors": "வெளிப்புறம்",
+  "plan.shelfFun": "கேளிக்கையும் விளையாட்டும்",
+  "plan.photosRoom": "நீங்கள் இன்னும் {count} சேர்க்கலாம்.",
+  "plan.photosMore": "மேலும் சேர்",
 };

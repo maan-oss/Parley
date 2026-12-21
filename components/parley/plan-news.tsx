@@ -217,7 +217,9 @@ async function subscribe(id: string): Promise<PushSubscription | "blocked" | nul
   return ok && had ? had : reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
 }
 
-export function PlanWatch({ id, planKey, signedIn }: { id: string; planKey: string; signedIn: boolean }) {
+// One tile, the whole of it the row: a bell, what it does in two lines, and its switch. Nothing inside it has a ground of
+// its own (`className` is the page's tile).
+export function PlanWatch({ id, planKey, signedIn, className }: { id: string; planKey: string; signedIn: boolean; className?: string }) {
   const { t, lang } = useI18n();
   const [on, setOn] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -260,19 +262,19 @@ export function PlanWatch({ id, planKey, signedIn }: { id: string; planKey: stri
     }
   };
   return (
-    <div className="flex flex-col gap-1" data-plan-watch={on ? "on" : "off"}>
-      <div className="flex items-center gap-3 rounded-2xl bg-foreground/[0.045] py-2.5 ps-3.5 pe-3">
-        <span aria-hidden className={cn("grid size-8 shrink-0 place-items-center rounded-full transition-colors", on ? "metal" : "bg-foreground/[0.07]")}>
-          {on ? <BellRing size={16} strokeWidth={2} /> : <Bell size={16} strokeWidth={2} />}
+    <div className={cn(className, "gap-2 px-5 py-[18px]")} data-plan-watch={on ? "on" : "off"}>
+      <div className="flex items-center gap-3.5">
+        <span aria-hidden className={cn("grid size-11 shrink-0 place-items-center rounded-full transition-colors", on ? "metal" : "bg-white/14")}>
+          {on ? <BellRing size={20} strokeWidth={1.9} /> : <Bell size={20} strokeWidth={1.9} />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-medium">{t("chats.plan.notifyMe")}</span>
-          <span className="block text-[12.5px] leading-snug text-muted-foreground">{on ? t("chats.plan.notifyOn") : t("chats.plan.notifyOff")}</span>
+          <span className="block text-[17px] leading-[22px] font-semibold">{t("chats.plan.notifyMe")}</span>
+          <span className="block text-[13px] leading-[18px] text-muted-foreground">{on ? t("chats.plan.notifyOn") : t("chats.plan.notifyOff")}</span>
         </span>
         <Switch checked={on} onChange={(v) => void turn(v)} label={t("chats.plan.notifyMe")} disabled={busy} />
       </div>
       {blocked && (
-        <p role="alert" className="px-1 text-[12.5px] leading-snug text-(--danger)">
+        <p role="alert" className="text-[13px] leading-snug text-(--danger)">
           {t("chats.plan.notifyBlocked")}
         </p>
       )}

@@ -499,4 +499,10 @@ export const fa: Translation<typeof en> = {
   "plan.placeRemove": "حذف مکان",
   "plan.offBy": "{name} این برنامه را لغو کرد.",
   "plan.offYou": "شما این برنامه را لغو کردید.",
+  "plan.shelfParty": "جشن‌ها",
+  "plan.shelfFood": "خوراکی و نوشیدنی",
+  "plan.shelfOutdoors": "فضای باز",
+  "plan.shelfFun": "سرگرمی و بازی",
+  "plan.photosRoom": "می‌توانید {count} مورد دیگر اضافه کنید.",
+  "plan.photosMore": "افزودن بیشتر",
 };

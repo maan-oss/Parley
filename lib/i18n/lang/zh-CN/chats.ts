@@ -499,4 +499,10 @@ export const zhCN: Translation<typeof en> = {
   "plan.placeRemove": "移除地点",
   "plan.offBy": "{name}取消了这个计划。",
   "plan.offYou": "你取消了这个计划。",
+  "plan.shelfParty": "庆祝",
+  "plan.shelfFood": "美食与饮品",
+  "plan.shelfOutdoors": "户外",
+  "plan.shelfFun": "娱乐与游戏",
+  "plan.photosRoom": "还可以添加 {count} 张。",
+  "plan.photosMore": "继续添加",
 };

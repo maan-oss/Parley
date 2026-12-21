@@ -499,4 +499,10 @@ export const id: Translation<typeof en> = {
   "plan.placeRemove": "Hapus lokasi",
   "plan.offBy": "{name} membatalkan rencana ini.",
   "plan.offYou": "Anda membatalkan rencana ini.",
+  "plan.shelfParty": "Perayaan",
+  "plan.shelfFood": "Makanan dan minuman",
+  "plan.shelfOutdoors": "Luar ruangan",
+  "plan.shelfFun": "Seru-seruan dan permainan",
+  "plan.photosRoom": "Anda bisa menambahkan {count} lagi.",
+  "plan.photosMore": "Tambah lagi",
 };

@@ -276,3 +276,66 @@ export async function searchVenues(query: string, lang: string): Promise<Venue[]
   venueCache.set(key, { at: Date.now(), value: unique });
   return unique;
 }
+
+// A small map of where a plan is (components/parley/plan-map.ts draws it, once, in its maker's app; the picture is then
+// sealed with the plan like its other photos, so a guest's phone asks nobody for a map). Six map tiles around the point,
+// three across and two down, from OpenStreetMap's tile server, or the one PARLEY_TILE_URL names ("https://…/{z}/{x}/{y}.png").
+// Kept here for a week, as the tile server asks of anything that uses it.
+export interface MapTiles {
+  zoom: number;
+  // Tile numbers of the top-left one, and the point's place in the six laid together (in pixels, each tile 256 square).
+  x: number;
+  y: number;
+  px: number;
+  py: number;
+  // PNGs in reading order, base64. A tile that couldn't be had is an empty string.
+  tiles: string[];
+}
+
+// (A stand-in for the place lookups, PARLEY_GEOCODER_URL, is asked for the tiles too, at /tile, unless they have a place of their own.)
+const TILES = () => process.env.PARLEY_TILE_URL ?? (process.env.PARLEY_GEOCODER_URL ? `${BASE()}/tile/{z}/{x}/{y}.png` : "https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+const TILE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const TILE_CACHE_MAX = 600;
+const tileCache = new Map<string, { at: number; png: string }>();
+
+async function tile(z: number, x: number, y: number): Promise<string> {
+  const n = 2 ** z;
+  if (y < 0 || y >= n) return "";
+  const key = `${z}/${((x % n) + n) % n}/${y}`;
+  const hit = tileCache.get(key);
+  if (hit && Date.now() - hit.at < TILE_TTL_MS) return hit.png;
+  try {
+    const [zz, xx, yy] = key.split("/");
+    const res = await fetch(TILES().replace("{z}", zz).replace("{x}", xx).replace("{y}", yy), {
+      headers: { "User-Agent": "Parley/1.0 (parleymessenger.com)" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cache: "no-store",
+    });
+    if (!res.ok) return "";
+    const bytes = Buffer.from(await res.arrayBuffer());
+    // A PNG, and no bigger than a map tile is.
+    if (bytes.byteLength < 67 || bytes.byteLength > 400_000 || bytes.readUInt32BE(0) !== 0x89504e47) return "";
+    const png = bytes.toString("base64");
+    if (tileCache.size >= TILE_CACHE_MAX) tileCache.delete(tileCache.keys().next().value as string);
+    tileCache.set(key, { at: Date.now(), png });
+    return png;
+  } catch {
+    return "";
+  }
+}
+
+export async function mapTiles(lat: number, lng: number, zoom: number): Promise<MapTiles | null> {
+  const z = Math.max(3, Math.min(17, Math.round(zoom)));
+  const n = 2 ** z;
+  const xf = ((lng + 180) / 360) * n;
+  const rad = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
+  const yf = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+  // The point's own tile in the middle column, and in whichever row puts it nearer the middle.
+  const x = Math.floor(xf) - 1;
+  const y = Math.floor(yf - 0.5);
+  const wanted: Promise<string>[] = [];
+  for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) wanted.push(tile(z, x + col, y + row));
+  const tiles = await Promise.all(wanted);
+  if (tiles.filter(Boolean).length < 4) return null;
+  return { zoom: z, x, y, px: Math.round((xf - x) * 256), py: Math.round((yf - y) * 256), tiles };
+}

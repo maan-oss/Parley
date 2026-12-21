@@ -532,4 +532,10 @@ export const sk: Translation<typeof en> = {
   "plan.placeRemove": "Odstrániť miesto",
   "plan.offBy": "{name} zrušil(a) tento plán.",
   "plan.offYou": "Tento plán ste zrušili.",
+  "plan.shelfParty": "Oslavy",
+  "plan.shelfFood": "Jedlo a pitie",
+  "plan.shelfOutdoors": "Vonku",
+  "plan.shelfFun": "Zábava a hry",
+  "plan.photosRoom": "Môžete pridať ešte {count}.",
+  "plan.photosMore": "Pridať ďalšie",
 };

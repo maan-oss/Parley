@@ -4,23 +4,26 @@ import { useEffect, useRef, useState, type TouchEvent as ReactTouchEvent } from 
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, ChevronRight, Download, ImagePlus, Trash2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, ImagePlus, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_THUMB_BYTES } from "@/lib/plans";
+import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_PHOTOS_PICK, PLAN_THUMB_BYTES } from "@/lib/plans";
 import { useI18n } from "./i18n";
-import { AutoHeight, Avatar, Spinner, useLayer } from "./ui";
+import { AutoHeight, Avatar, Button, Sheet, Spinner, useLayer } from "./ui";
 import { addPhoto, keepPhotoUrl, keptPhotoUrl, photoUrl, removePhoto } from "./plan-api";
 import { hueOf } from "./plan-parts";
 import type { PlanPerson } from "./plan-live";
 
 // A plan's photos: everyone who has answered adds theirs from the day, and everyone with the link sees them, in a grid and
-// one at a time. Each photo is made smaller in the browser that adds it (its details, a place among them, are left behind
+// one at a time. Photos picked wait in a drawer first (the ones chosen, each with a way to take it back out, room for more,
+// and how many more will fit), and go when Add is pressed. Each photo is made smaller in the browser that adds it (its details, a place among them, are left behind
 // with the original), then sealed with the plan's key with a small copy for the grid, so the server keeps pictures it can't
 // see (lib/server/plans.ts). Shown once the plan's time has come, or once there are photos.
 
 type Photo = { id: string; who: string; at: number };
 // A photo on its way up (`id` once the server has it, until the plan read again lists it).
 type Pending = { tmp: string; url: string; id?: string };
+// A photo picked and waiting in the drawer.
+type Picked = { key: string; file: File; url: string };
 
 // The picture in `file`, opened once, the right way up. Tried three ways, as phones hand over photos in more ways than one
 // browser opens: with its own orientation read, plainly, and through an <img> (which some browsers open where the first two
@@ -160,6 +163,8 @@ export function PlanPhotos({
   // Taken off here and on their way off the server: gone from the grid at once.
   const [gone, setGone] = useState<string[]>([]);
   const pick = useRef<HTMLInputElement>(null);
+  // The drawer of photos picked and not yet added (null while it is put away).
+  const [picks, setPicks] = useState<Picked[] | null>(null);
   // Newest first, in the grid and one at a time alike.
   const ordered = [...photos].reverse().filter((p) => !gone.includes(p.id));
   // A photo just sent keeps the key of the tile it was sent from (`keys`), so the tile turns into it in place; its tile on
@@ -222,6 +227,29 @@ export function PlanPhotos({
     await Promise.all([work(), work()]);
   };
 
+  // Into the drawer: pictures only, and no more than fit (so many at a time, and the room this person and the plan have left).
+  // (A photo picked in the Android app can come with no type at all: it is taken, and one that isn't a picture fails to
+  // open and says so.)
+  const cap = Math.min(room, PLAN_PHOTOS_PICK);
+  const takeIn = (files: File[]) => {
+    const list = files.filter((f) => f.type.startsWith("image/") || f.type === "");
+    if (!list.length) return;
+    setProblem(null);
+    setPicks((now) => {
+      const have = now ?? [];
+      return [...have, ...list.slice(0, Math.max(0, cap - have.length)).map((file) => ({ key: `p${Math.random().toString(36).slice(2)}`, file, url: URL.createObjectURL(file) }))];
+    });
+  };
+  const putAway = () => {
+    for (const p of picks ?? []) URL.revokeObjectURL(p.url);
+    setPicks(null);
+  };
+  const sendPicks = () => {
+    const files = (picks ?? []).map((p) => p.file);
+    putAway();
+    void add(files);
+  };
+
   const adding = canAdd && room > 0;
   if (ordered.length === 0 && waiting.length === 0 && !adding) return null;
   const tile = { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.92 }, transition: { type: "spring" as const, stiffness: 520, damping: 40 } };
@@ -278,10 +306,59 @@ export function PlanPhotos({
         onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = "";
-          void add(files);
+          takeIn(files);
         }}
         data-plan-photo-input
       />
+      {/* The drawer: what was picked, three across, each with its way back out; a tile to pick more while more fit; and Add. */}
+      <Sheet
+        open={picks !== null}
+        onClose={putAway}
+        title={t("chats.plan.addPhotos")}
+        description={t("chats.plan.photosRoom", { count: Math.max(0, room - (picks?.length ?? 0)) })}
+        layer="z-[60]"
+        className="invite-sheet"
+      >
+        <div className="flex flex-col gap-4 px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] md:px-5" data-plan-picks>
+          <div className="grid grid-cols-3 gap-1.5">
+            <AnimatePresence initial={false} mode="popLayout">
+              {(picks ?? []).map((p) => (
+                <motion.div key={p.key} layout="position" {...tile} className="relative aspect-square overflow-hidden rounded-[14px] bg-foreground/[0.06]" data-plan-pick>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.url} alt="" draggable={false} className="size-full object-cover" />
+                  <button
+                    type="button"
+                    aria-label={t("calls.remove.remove")}
+                    onClick={() => {
+                      URL.revokeObjectURL(p.url);
+                      setPicks((now) => (now ?? []).filter((x) => x.key !== p.key));
+                    }}
+                    className="absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-[scale,background-color] after:absolute after:-inset-2 hover:bg-black/70 active:scale-90"
+                    data-plan-pick-x
+                  >
+                    <X size={13} strokeWidth={2.8} aria-hidden />
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {(picks?.length ?? 0) < cap && (
+              <button
+                type="button"
+                onClick={() => pick.current?.click()}
+                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-white/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-white/12 active:scale-[0.97]"
+                data-plan-pick-more
+              >
+                <Plus size={22} strokeWidth={1.9} aria-hidden />
+                {t("chats.plan.photosMore")}
+              </button>
+            )}
+          </div>
+          <Button onClick={sendPicks} disabled={!picks?.length} className="w-full gap-2.5" data-plan-picks-send>
+            {t("chats.plan.addPhotos")}
+            {!!picks?.length && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-black/14 px-1.5 text-[13px] tabular-nums">{format.number(picks.length)}</span>}
+          </Button>
+        </div>
+      </Sheet>
       <AnimatePresence>
         {open !== null && ordered[open] && (
           <Viewer

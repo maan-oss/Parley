@@ -499,4 +499,10 @@ export const th: Translation<typeof en> = {
   "plan.placeRemove": "ลบสถานที่",
   "plan.offBy": "{name} ยกเลิกแผนนี้แล้ว",
   "plan.offYou": "คุณยกเลิกแผนนี้แล้ว",
+  "plan.shelfParty": "งานฉลอง",
+  "plan.shelfFood": "อาหารและเครื่องดื่ม",
+  "plan.shelfOutdoors": "กลางแจ้ง",
+  "plan.shelfFun": "ความสนุกและเกม",
+  "plan.photosRoom": "คุณเพิ่มได้อีก {count} รูป",
+  "plan.photosMore": "เพิ่มอีก",
 };

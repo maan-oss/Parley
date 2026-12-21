@@ -1913,9 +1913,11 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 96] = [
-            // A plan's place found by typing (plan-place.tsx), and a link's own card for a plan's links (plan-form.tsx).
+        const ALLOWED: [&str; 97] = [
+            // A plan's place found by typing (plan-place.tsx), the tiles for its small map (plan-map.ts), and a link's own
+            // card for a plan's links (plan-form.tsx).
             "findVenue",
+            "placeMap",
             "linkPreviewFor",
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",

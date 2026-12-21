@@ -499,4 +499,10 @@ export const kn: Translation<typeof en> = {
   "plan.placeRemove": "ಸ್ಥಳವನ್ನು ತೆಗೆದುಹಾಕಿ",
   "plan.offBy": "{name} ಈ ಯೋಜನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಿದ್ದಾರೆ.",
   "plan.offYou": "ನೀವು ಈ ಯೋಜನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಿದ್ದೀರಿ.",
+  "plan.shelfParty": "ಸಂಭ್ರಮಗಳು",
+  "plan.shelfFood": "ಊಟ ಮತ್ತು ಪಾನೀಯ",
+  "plan.shelfOutdoors": "ಹೊರಾಂಗಣ",
+  "plan.shelfFun": "ಮೋಜು ಮತ್ತು ಆಟಗಳು",
+  "plan.photosRoom": "ನೀವು ಇನ್ನೂ {count} ಸೇರಿಸಬಹುದು.",
+  "plan.photosMore": "ಇನ್ನಷ್ಟು ಸೇರಿಸಿ",
 };

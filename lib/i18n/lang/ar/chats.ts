@@ -535,4 +535,10 @@ export const ar: Translation<typeof en> = {
   "plan.placeRemove": "إزالة الموقع",
   "plan.offBy": "ألغى {name} هذه الخطة.",
   "plan.offYou": "لقد ألغيت هذه الخطة.",
+  "plan.shelfParty": "احتفالات",
+  "plan.shelfFood": "طعام وشراب",
+  "plan.shelfOutdoors": "في الهواء الطلق",
+  "plan.shelfFun": "مرح وألعاب",
+  "plan.photosRoom": "يمكنك إضافة {count} أخرى.",
+  "plan.photosMore": "إضافة المزيد",
 };

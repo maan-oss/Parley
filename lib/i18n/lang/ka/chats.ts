@@ -499,4 +499,10 @@ export const ka: Translation<typeof en> = {
   "plan.placeRemove": "მდებარეობის წაშლა",
   "plan.offBy": "{name}-მ ეს გეგმა გააუქმა.",
   "plan.offYou": "თქვენ ეს გეგმა გააუქმეთ.",
+  "plan.shelfParty": "ზეიმები",
+  "plan.shelfFood": "საჭმელი და სასმელი",
+  "plan.shelfOutdoors": "ღია ცის ქვეშ",
+  "plan.shelfFun": "გართობა და თამაშები",
+  "plan.photosRoom": "კიდევ {count} შეგიძლიათ დაამატოთ.",
+  "plan.photosMore": "კიდევ დამატება",
 };

@@ -499,4 +499,10 @@ export const et: Translation<typeof en> = {
   "plan.placeRemove": "Eemalda asukoht",
   "plan.offBy": "{name} tühistas selle plaani.",
   "plan.offYou": "Sa tühistasid selle plaani.",
+  "plan.shelfParty": "Peod",
+  "plan.shelfFood": "Söök ja jook",
+  "plan.shelfOutdoors": "Õues",
+  "plan.shelfFun": "Lõbu ja mängud",
+  "plan.photosRoom": "Saad lisada veel {count}.",
+  "plan.photosMore": "Lisa veel",
 };

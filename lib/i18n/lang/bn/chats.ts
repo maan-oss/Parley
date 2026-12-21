@@ -499,4 +499,10 @@ export const bn: Translation<typeof en> = {
   "plan.placeRemove": "অবস্থান সরান",
   "plan.offBy": "{name} এই পরিকল্পনা বাতিল করেছেন।",
   "plan.offYou": "আপনি এই পরিকল্পনা বাতিল করেছেন।",
+  "plan.shelfParty": "উদযাপন",
+  "plan.shelfFood": "খাবার ও পানীয়",
+  "plan.shelfOutdoors": "বাইরে",
+  "plan.shelfFun": "মজা ও খেলা",
+  "plan.photosRoom": "আপনি আরও {count}টি যোগ করতে পারেন।",
+  "plan.photosMore": "আরও যোগ করুন",
 };

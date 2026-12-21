@@ -512,4 +512,10 @@ export const en = {
   "plan.placeRemove": "Remove location",
   "plan.offBy": "{name} called this plan off.",
   "plan.offYou": "You called this plan off.",
+  "plan.shelfParty": "Celebrations",
+  "plan.shelfFood": "Food and drink",
+  "plan.shelfOutdoors": "Outdoors",
+  "plan.shelfFun": "Fun and games",
+  "plan.photosRoom": "You can add {count} more.",
+  "plan.photosMore": "Add more",
 } satisfies Messages;

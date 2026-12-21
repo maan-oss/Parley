@@ -499,4 +499,10 @@ export const zu: Translation<typeof en> = {
   "plan.placeRemove": "Susa indawo",
   "plan.offBy": "U-{name} ukhansele lolu hlelo.",
   "plan.offYou": "Ukhansele lolu hlelo.",
+  "plan.shelfParty": "Imigubho",
+  "plan.shelfFood": "Ukudla neziphuzo",
+  "plan.shelfOutdoors": "Ngaphandle",
+  "plan.shelfFun": "Ukuzijabulisa nemidlalo",
+  "plan.photosRoom": "Ungangeza okunye okungu-{count}.",
+  "plan.photosMore": "Engeza okunye",
 };

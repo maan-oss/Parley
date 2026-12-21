@@ -509,4 +509,10 @@ export const ca: Translation<typeof en> = {
   "plan.placeRemove": "Treu la ubicació",
   "plan.offBy": "{name} ha cancel·lat aquest pla.",
   "plan.offYou": "Has cancel·lat aquest pla.",
+  "plan.shelfParty": "Celebracions",
+  "plan.shelfFood": "Menjar i beguda",
+  "plan.shelfOutdoors": "Aire lliure",
+  "plan.shelfFun": "Diversió i jocs",
+  "plan.photosRoom": "En pots afegir {count} més.",
+  "plan.photosMore": "Afegeix-ne més",
 };

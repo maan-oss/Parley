@@ -499,4 +499,10 @@ export const ps: Translation<typeof en> = {
   "plan.placeRemove": "ځای لرې کړئ",
   "plan.offBy": "{name} دا پلان لغوه کړ.",
   "plan.offYou": "تاسو دا پلان لغوه کړ.",
+  "plan.shelfParty": "جشنونه",
+  "plan.shelfFood": "خواړه او څښاک",
+  "plan.shelfOutdoors": "په آزاده هوا کې",
+  "plan.shelfFun": "ساتېري او لوبې",
+  "plan.photosRoom": "تاسو {count} نور زیاتولی شئ.",
+  "plan.photosMore": "نور زیات کړئ",
 };

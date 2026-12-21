@@ -520,4 +520,10 @@ export const hr: Translation<typeof en> = {
   "plan.placeRemove": "Ukloni lokaciju",
   "plan.offBy": "{name} je otkazao/la ovaj plan.",
   "plan.offYou": "Otkazali ste ovaj plan.",
+  "plan.shelfParty": "Proslave",
+  "plan.shelfFood": "Hrana i piće",
+  "plan.shelfOutdoors": "Na otvorenom",
+  "plan.shelfFun": "Zabava i igre",
+  "plan.photosRoom": "Možete dodati još {count}.",
+  "plan.photosMore": "Dodaj još",
 };

@@ -499,4 +499,10 @@ export const si: Translation<typeof en> = {
   "plan.placeRemove": "ස්ථානය ඉවත් කරන්න",
   "plan.offBy": "{name} මෙම සැලසුම අවලංගු කළා.",
   "plan.offYou": "ඔබ මෙම සැලසුම අවලංගු කළා.",
+  "plan.shelfParty": "සැමරුම්",
+  "plan.shelfFood": "කෑම සහ බීම",
+  "plan.shelfOutdoors": "එළිමහනේ",
+  "plan.shelfFun": "විනෝදය සහ ක්‍රීඩා",
+  "plan.photosRoom": "ඔබට තවත් {count}ක් එක් කළ හැක.",
+  "plan.photosMore": "තවත් එක් කරන්න",
 };

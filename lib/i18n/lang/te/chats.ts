@@ -499,4 +499,10 @@ export const te: Translation<typeof en> = {
   "plan.placeRemove": "ప్రదేశాన్ని తీసివేయండి",
   "plan.offBy": "{name} ఈ ప్లాన్‌ను రద్దు చేశారు.",
   "plan.offYou": "మీరు ఈ ప్లాన్‌ను రద్దు చేశారు.",
+  "plan.shelfParty": "వేడుకలు",
+  "plan.shelfFood": "ఆహారం మరియు పానీయాలు",
+  "plan.shelfOutdoors": "ఆరుబయట",
+  "plan.shelfFun": "వినోదం మరియు ఆటలు",
+  "plan.photosRoom": "మీరు ఇంకా {count} జోడించవచ్చు.",
+  "plan.photosMore": "మరిన్ని జోడించండి",
 };

@@ -499,4 +499,10 @@ export const rw: Translation<typeof en> = {
   "plan.placeRemove": "Kuraho aho biri",
   "plan.offBy": "{name} yahagaritse iyi gahunda.",
   "plan.offYou": "Wahagaritse iyi gahunda.",
+  "plan.shelfParty": "Ibirori",
+  "plan.shelfFood": "Ibiryo n'ibinyobwa",
+  "plan.shelfOutdoors": "Hanze",
+  "plan.shelfFun": "Kwidagadura n'imikino",
+  "plan.photosRoom": "Ushobora kongeraho izindi {count}.",
+  "plan.photosMore": "Ongeraho izindi",
 };

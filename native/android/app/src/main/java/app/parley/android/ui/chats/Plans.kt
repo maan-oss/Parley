@@ -104,10 +104,12 @@ private const val PLAN_TIMES_MAX = 5
 private const val PLAN_BRING_MAX = 10
 private const val PLAN_ASKS_MAX = 3
 private const val PLAN_ASK_CHARS = 80
-private const val PLAN_SPOTS_MAX = 500
+/** A plan holds a hundred people at most (lib/plan-rules.ts PLAN_GOING_MAX): everyone going, with whoever they bring. */
+internal const val PLAN_GOING_MAX = 100
+private const val PLAN_SPOTS_MAX = PLAN_GOING_MAX
 
 /** The photographs' own deep colours, shown while each is read (scripts/plan-photos.mjs prints them). */
-private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420)
+private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420, 0xFF2E2C26, 0xFF1E1A16, 0xFF32261E, 0xFF172534, 0xFF32341D, 0xFF383320, 0xFF3A4741, 0xFF2F2115, 0xFF1F142C, 0xFF413831, 0xFF3A352E, 0xFF1D1815, 0xFF1A1716, 0xFF283743, 0xFF46352E, 0xFF141317)
 private fun coverGround(i: Int): Long = PHOTO_GROUNDS.getOrElse(i - 16) { 0xFF2A2A30 }
 
 /** Where the colour backgrounds start. (The numbers before it were drawn scenes, since taken out: see coverShown.) */
@@ -130,7 +132,7 @@ internal val COVER_COLOURS = listOf(
 )
 /** The photographs come after the colours (cover PLAN_PHOTO_FIRST and on): scripts/plan-photos.mjs puts them, and a small copy of each for the shelves, into assets/plan-covers. */
 internal val PLAN_PHOTO_FIRST = PLAN_ART + COVER_COLOURS.size
-internal const val PLAN_PHOTOS = 12
+internal const val PLAN_PHOTOS = 28
 internal val PLAN_COVERS_ALL = PLAN_PHOTO_FIRST + PLAN_PHOTOS
 /**
  * The background a cover number shows (plan-parts.tsx coverShown): the first eight were drawn scenes, taken out, and a plan
@@ -142,7 +144,11 @@ internal fun coverShown(cover: Int): Int = if (cover in 0 until PLAN_ART) WAS_DR
 internal fun coverIsPicture(cover: Int): Boolean = coverShown(cover) >= PLAN_PHOTO_FIRST
 /** The backgrounds as they are shelved in Add Background, as Apple Invites shelves its own: each kind by its name's key, and its covers in order. */
 internal val COVER_SHELVES: List<Pair<String, List<Int>>> = listOf(
-    "chats.plan.photographic" to (PLAN_PHOTO_FIRST until PLAN_COVERS_ALL).toList(),
+    // The photographs by the sort of plan they suit (their numbers are the order they were added in, not this one).
+    "chats.plan.shelfParty" to listOf(16, 19, 18, 30, 25, 22, 21, 33, 41, 43),
+    "chats.plan.shelfFood" to listOf(17, 26, 38, 39, 32),
+    "chats.plan.shelfOutdoors" to listOf(20, 28, 23, 34, 24, 37, 31),
+    "chats.plan.shelfFun" to listOf(29, 35, 36, 40, 27, 42),
     "chats.plan.colours" to ((PLAN_ART + 1 until PLAN_ART + COVER_COLOURS.size).toList() + PLAN_ART),
 )
 internal fun coverColours(cover: Int): List<Color>? = COVER_COLOURS.getOrNull(coverShown(cover) - PLAN_ART)?.map { Color(it) }
@@ -494,8 +500,79 @@ internal fun planOwnPhotos(plan: JSONObject): Set<String> {
     val out = HashSet<String>()
     plan.optString("photo").takeIf { it.isNotEmpty() }?.let { out.add(it) }
     plan.optString("hostPhoto").takeIf { it.isNotEmpty() }?.let { out.add(it) }
+    plan.optJSONObject("where")?.optString("map")?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
     plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.optJSONObject("preview")?.optString("photo")?.takeIf { it.isNotEmpty() }?.let { out.add(it) } }
     return out
+}
+
+/**
+ * A plan's small map (components/parley/plan-map.ts): six map tiles Parley's server hands over (app/actions.ts placeMap)
+ * laid together and cut twice as wide as tall, the place at its middle. Drawn once, by its maker's app, as the place is
+ * picked; it then goes up sealed as one of the plan's photos, so a guest's phone asks no map service anything.
+ */
+internal object PlaceMaps {
+    private const val W = 480
+    private const val H = 240
+    private val scope = kotlinx.coroutines.MainScope()
+
+    suspend fun draw(lat: Double, lon: Double, wide: Boolean): android.graphics.Bitmap? {
+        val res = ParleyApp.instance.repo.action("placeMap", JSONArray().put(lat).put(lon).put(wide).toString()) ?: return null
+        val map = res.optJSONObject("map") ?: return null
+        val tiles = map.optJSONArray("tiles") ?: return null
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            runCatching {
+                val out = android.graphics.Bitmap.createBitmap(W, H, android.graphics.Bitmap.Config.ARGB_8888)
+                val canvas = android.graphics.Canvas(out)
+                // A tile that didn't come leaves the map's own ground colour.
+                canvas.drawColor(0xFFF2EFE9.toInt())
+                val left = map.optInt("px") - W / 2
+                val top = map.optInt("py") - H / 2
+                for (i in 0 until tiles.length()) {
+                    val png = tiles.optString(i)
+                    if (png.isEmpty()) continue
+                    val bytes = android.util.Base64.decode(png, android.util.Base64.DEFAULT)
+                    val tile = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: continue
+                    canvas.drawBitmap(tile, ((i % 3) * 256 - left).toFloat(), ((i / 3) * 256 - top).toFloat(), null)
+                }
+                out
+            }.getOrNull()
+        }
+    }
+
+    /** The map for the place a draft now has, drawn in the background; what it had for another place is let go. */
+    fun drawFor(d: PlanDraft) {
+        d.mapJob?.cancel()
+        d.placeMap = null; d.mapPick = null; d.mapShown = null
+        val at = d.placeAt ?: return
+        if (d.place.isBlank()) return
+        d.mapJob = scope.launch {
+            val bmp = draw(at.first, at.second, d.placeKind == "city") ?: return@launch
+            val pick = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.pickOf(bmp, W) }
+            d.mapPick = PlanPhotos.Pick(pick.full, pick.full)
+            d.mapShown = bmp.asImageBitmap()
+        }
+    }
+}
+
+/**
+ * The small map as it is shown (plan-place.tsx PlaceMap): the picture, the place's own picture as its pin in the plan's
+ * colour, and whose map it is in the corner, as OpenStreetMap's licence asks.
+ */
+@Composable
+internal fun PlaceMapView(map: androidx.compose.ui.graphics.ImageBitmap, kind: String, tint: Color, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().aspectRatio(2f).clip(RoundedCornerShape(16.dp)).background(Color(0xFFF2EFE9)), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Image(map, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+        // The pin stands on the place: its round above the middle, its point at it.
+        Column(Modifier.offset(y = (-22).dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(43.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(38.dp).clip(CircleShape).background(tint), contentAlignment = Alignment.Center) { Icon(placeIcon(kind), Color.White, size = 19.dp, stroke = 2f) }
+            }
+            Box(Modifier.offset(y = (-5).dp).size(9.dp).graphicsLayer { rotationZ = 45f }.background(Color.White))
+        }
+        Box(Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 4.dp).clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = 0.75f)).padding(horizontal = 6.dp)) {
+            Txt("© OpenStreetMap", P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 15.sp), color = Color.Black.copy(alpha = 0.65f), weight = FontWeight.Medium, maxLines = 1)
+        }
+    }
 }
 
 internal fun planLinkHost(url: String): String = runCatching { java.net.URI(url).host?.removePrefix("www.") }.getOrNull() ?: url
@@ -606,6 +683,11 @@ internal class PlanDraft {
     var placeDetail by mutableStateOf("")
     var placeKind by mutableStateOf("pin")
     var placeAt by mutableStateOf<Pair<Double, Double>?>(null)
+    /** Its small map (PlaceMaps): the photo a plan already has for it, or one drawn here for a place just picked, waiting to go. */
+    var placeMap by mutableStateOf<String?>(null)
+    var mapPick: PlanPhotos.Pick? = null
+    var mapShown by mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)
+    var mapJob: kotlinx.coroutines.Job? = null
     /** Its links' own cards, by address: the title and site read for one added here, the picture waiting to go, and the photo a card already has. */
     val linkCards = androidx.compose.runtime.mutableStateMapOf<String, LinkCard>()
     /** Its host's photo on the plan, when it has one already. */
@@ -815,7 +897,7 @@ object PlanComposer {
         plan.put("place", d.place.trim())
         val where = JSONObject().put("name", d.place.trim()).put("kind", d.placeKind)
         if (d.placeDetail.isNotBlank()) where.put("detail", d.placeDetail.trim())
-        d.placeAt?.let { (lat, lon) -> where.put("lat", lat).put("lon", lon) }
+        d.placeAt?.let { (lat, lon) -> where.put("lat", lat).put("lon", lon); d.placeMap?.let { where.put("map", it) } }
         plan.put("where", where)
     }
 
@@ -826,6 +908,8 @@ object PlanComposer {
             d.placeDetail = where.optString("detail")
             d.placeKind = where.optString("kind", "pin")
             if (where.has("lat") && where.has("lon")) d.placeAt = where.optDouble("lat") to where.optDouble("lon")
+            // Another plan's map stays with that plan: a new one started from it draws its own.
+            if (cards) d.placeMap = where.optString("map").takeIf { it.isNotEmpty() } else PlaceMaps.drawFor(d)
         }
         plan.optJSONArray("links")?.let { a ->
             for (i in 0 until a.length()) {
@@ -851,6 +935,11 @@ object PlanComposer {
             d.linkCards[url] = LinkCard(card.title, card.site, photoId = photoId, shown = card.shown)
             changed = true
         }
+        // Its map, for a place picked here: one still being drawn is waited for, a few seconds at most.
+        if (d.placeAt != null && d.placeMap == null) {
+            kotlinx.coroutines.withTimeoutOrNull(5000) { d.mapJob?.join() }
+            d.mapPick?.let { pick -> PlanPhotos.send(id, key, pick)?.let { d.placeMap = it; changed = true } }
+        }
         if (d.hostPhoto == null && repo.settings.value.optString("photoVisibility", "contacts") == "everyone") {
             val src = repo.me.value?.photo.orEmpty()
             val face = if (src.isNotEmpty()) runCatching { repo.picture(src, maxSide = 480) }.getOrNull() else null
@@ -859,7 +948,7 @@ object PlanComposer {
                 PlanPhotos.send(id, key, PlanPhotos.Pick(pick.thumb, pick.thumb))?.let { d.hostPhoto = it; changed = true }
             }
         }
-        if (changed) putLooks(plan, d)
+        if (changed) { putLooks(plan, d); putWhere(plan, d) }
         return changed
     }
 
@@ -995,6 +1084,7 @@ object PlanComposer {
         InviteSheets.show(t("thread.preview.location")) { closeSheet ->
             val pick = { name: String, detail: String, kind: String, at: Pair<Double, Double>? ->
                 d.place = name.take(160); d.placeDetail = detail.take(160); d.placeKind = kind; d.placeAt = at
+                PlaceMaps.drawFor(d)
                 closeSheet()
             }
             val q = text.trim()
@@ -1205,6 +1295,11 @@ object PlanComposer {
                         TileRow(Lucide.calendarPlus, if (d.timeSet) d.line else t("chats.plan.dateTime"), d.timeSet, accent) { pickTime(d) }
                         Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.09f)))
                         TileRow(placeIcon(if (d.place.isBlank()) "pin" else d.placeKind), d.place.ifBlank { t("thread.preview.location") }, d.place.isNotBlank(), accent, d.placeDetail.takeIf { d.place.isNotBlank() }.orEmpty()) { pickPlace(d) }
+                        // Its small map, once drawn (or the one the plan has).
+                        val keptMap = PlanPhotos.remember(s.id ?: "", s.key, d.placeMap)
+                        (d.mapShown ?: keptMap)?.takeIf { d.place.isNotBlank() }?.let { map ->
+                            PlaceMapView(map, d.placeKind, PlanTint.of(d.cover, d.photo), Modifier.padding(start = 18.dp, end = 18.dp, bottom = 16.dp))
+                        }
                     }
                     // Who's hosting, and what it's about.
                     Column(Modifier.fillMaxWidth().tile().padding(horizontal = 18.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1268,7 +1363,7 @@ object PlanComposer {
         Box(Modifier.fillMaxSize()) {
             PlanContent(
                 plan = plan, makerId = me?.id.orEmpty(), makerName = me?.name.orEmpty(), makerHue = me?.hue ?: 0, me = "", people = listOf(Person(me?.id.orEmpty(), going)),
-                off = false, photo = d.photo, scroll = rememberScrollState(), top = top, act = null,
+                off = false, photo = d.photo, scroll = rememberScrollState(), top = top, act = null, placeMap = d.mapShown,
             ) {
                 Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = top + 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     RoundOnCover(Lucide.chevronLeft, t("common.back")) { d.previewing = false }

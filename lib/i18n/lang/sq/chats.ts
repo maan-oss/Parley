@@ -499,4 +499,10 @@ export const sq: Translation<typeof en> = {
   "plan.placeRemove": "Hiq vendndodhjen",
   "plan.offBy": "{name} e anuloi këtë plan.",
   "plan.offYou": "Ti e anulove këtë plan.",
+  "plan.shelfParty": "Festime",
+  "plan.shelfFood": "Ushqim dhe pije",
+  "plan.shelfOutdoors": "Në natyrë",
+  "plan.shelfFun": "Argëtim dhe lojëra",
+  "plan.photosRoom": "Mund të shtosh edhe {count}.",
+  "plan.photosMore": "Shto të tjera",
 };

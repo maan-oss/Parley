@@ -499,4 +499,10 @@ export const ur: Translation<typeof en> = {
   "plan.placeRemove": "مقام ہٹائیں",
   "plan.offBy": "{name} نے یہ پلان منسوخ کر دیا۔",
   "plan.offYou": "آپ نے یہ پلان منسوخ کر دیا۔",
+  "plan.shelfParty": "جشن",
+  "plan.shelfFood": "کھانا پینا",
+  "plan.shelfOutdoors": "کھلی فضا میں",
+  "plan.shelfFun": "تفریح اور کھیل",
+  "plan.photosRoom": "آپ مزید {count} شامل کر سکتے ہیں۔",
+  "plan.photosMore": "مزید شامل کریں",
 };

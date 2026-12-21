@@ -67,7 +67,7 @@ export function PlanSheet({ open, onClose }: { open: boolean; onClose: () => voi
                 const res = await makePlan(key, plan);
                 if (!res.ok) return false;
                 // Its pictures go once the plan is there (a photo belongs to a plan), and the plan then names them.
-                if (shots.background || shots.host || shots.links) {
+                if (shots.background || shots.host || shots.links || shots.map) {
                   const named = await placeShots(res.value.id, key, plan, shots);
                   if (named && named !== plan && (await changePlan(res.value.id, key, named)).ok) plan = named;
                 }

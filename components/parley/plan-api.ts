@@ -62,7 +62,7 @@ export async function placeShots(
   id: string,
   key: string,
   plan: PlanBody,
-  shots: { background?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; host?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; links?: Record<string, { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }> },
+  shots: { background?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; host?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; links?: Record<string, { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }>; map?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> } },
 ): Promise<PlanBody | null> {
   let next = plan;
   if (shots.background) {
@@ -78,6 +78,10 @@ export async function placeShots(
   for (const [url, shot] of Object.entries(shots.links ?? {})) {
     const up = await addPhoto(id, key, shot.thumb, shot.full, true);
     if (up.ok) next = { ...next, links: (next.links ?? []).map((l) => (l.url === url ? { ...l, preview: { ...l.preview, photo: up.value.id } } : l)) };
+  }
+  if (shots.map && next.where) {
+    const up = await addPhoto(id, key, shots.map.thumb, shots.map.full, true);
+    if (up.ok) next = { ...next, where: { ...next.where, map: up.value.id } };
   }
   return next;
 }

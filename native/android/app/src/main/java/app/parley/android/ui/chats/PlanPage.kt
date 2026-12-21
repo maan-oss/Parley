@@ -438,6 +438,8 @@ internal fun PlanContent(
     act: PlanActs?,
     // The plan itself (its id and key), for the pictures it carries, and its photos as the server lists them. A preview has neither.
     ref: Pair<String, String>? = null, album: List<JSONObject> = emptyList(),
+    // The place's small map as just drawn, for a plan not yet made (a preview).
+    placeMap: androidx.compose.ui.graphics.ImageBitmap? = null,
     bar: @Composable () -> Unit,
 ) {
     val c = P.colors
@@ -459,11 +461,13 @@ internal fun PlanContent(
     val groups = choices.map { (value, label) -> Triple(value, label, people.filter { it.choice == value }.sortedByDescending { it.who == makerId }) }
     val goingHeads = groups[0].third.sumOf { it.heads }
     val spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
-    val left = spots?.let { it - goingHeads }
-    val full = left != null && left <= 0
+    // A plan whose maker set no limit still holds PLAN_GOING_MAX; the spots left are said once its maker set one, or few are.
+    val left = (spots ?: PLAN_GOING_MAX) - goingHeads
+    val full = left <= 0
+    val saysLeft = spots != null || left <= 10
     val imGoing = mine?.choice == "yes"
     val myHeads = mine?.heads ?: 1
-    val headsMax = 1 + minOf(50, if (left == null) 50 else maxOf(0, left + (if (imGoing) myHeads else 0) - 1))
+    val headsMax = 1 + minOf(9, maxOf(0, left + (if (imGoing) myHeads else 0) - 1))
     // Each part rises in a beat after the one before (enter(i) on the website).
     @Composable
     fun Modifier.enter(i: Int): Modifier {
@@ -543,7 +547,7 @@ internal fun PlanContent(
                             }
                         }
                     }
-                    if (left != null) Txt(if (full) t("chats.plan.full") else t("chats.plan.spotsLeft", "count" to left), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.8f))
+                    if (saysLeft) Txt(if (full) t("chats.plan.full") else t("chats.plan.spotsLeft", "count" to left), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.8f))
                     if (act?.failed == true) Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, align = TextAlign.Center)
                 }
 
@@ -613,7 +617,10 @@ internal fun PlanContent(
                     val detail = where?.optString("detail").orEmpty()
                     Column(Modifier.fillMaxWidth().tile().enter(4).padding(horizontal = 20.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Txt(t("thread.preview.location"), label, color = accent, weight = FontWeight.SemiBold)
-                        Box(Modifier.padding(vertical = 2.dp)) { PlaceGlyph(where?.optString("kind", "pin") ?: "pin", 52.dp) }
+                        val kind = where?.optString("kind", "pin") ?: "pin"
+                        val map = PlanPhotos.remember(ref?.first.orEmpty(), ref?.second, where?.optString("map")?.takeIf { it.isNotEmpty() }) ?: placeMap
+                        if (map != null) PlaceMapView(map, kind, tint, Modifier.padding(vertical = 4.dp))
+                        else Box(Modifier.padding(vertical = 2.dp)) { PlaceGlyph(kind, 52.dp) }
                         Txt(place, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2)
                         if (detail.isNotBlank()) Txt(detail, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, align = TextAlign.Center, maxLines = 2)
                         Row(
@@ -868,16 +875,19 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     val scope = rememberCoroutineScope()
     var sending by remember { mutableIntStateOf(0) }
     var failed by remember { mutableStateOf(false) }
-    val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
-        if (uris.isEmpty()) return@rememberLauncherForActivityResult
-        failed = false
-        sending += uris.size
-        scope.launch {
-            for (uri in uris) {
-                val pick = PlanPhotos.prepare(context, uri)
-                if (pick == null || PlanPhotos.send(id, key, pick) == null) failed = true
-                sending -= 1
-                onChanged()
+    // How many more this person can add: their own thirty, and the room the plan has left.
+    val room = minOf(PLAN_PHOTOS_EACH - photos.count { it.optString("who") == me }, PLAN_PHOTOS_MAX - photos.size) - sending
+    val add: (List<android.net.Uri>) -> Unit = { uris ->
+        if (uris.isNotEmpty()) {
+            failed = false
+            sending += uris.size
+            scope.launch {
+                for (uri in uris) {
+                    val pick = PlanPhotos.prepare(context, uri)
+                    if (pick == null || PlanPhotos.send(id, key, pick) == null) failed = true
+                    sending -= 1
+                    onChanged()
+                }
             }
         }
     }
@@ -909,10 +919,8 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
             }
         }
         if (failed) Txt(t("chats.plan.photoFailed"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-        if (canAdd) Row(
-            Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).press(scaleTo = 0.98f, haptic = true) {
-                picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
-            },
+        if (canAdd && room > 0) Row(
+            Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).press(scaleTo = 0.98f, haptic = true) { albumPicker(room, add) },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
             Icon(Lucide.imagePlus, Color.White, size = 17.dp, stroke = 2f)

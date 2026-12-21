@@ -541,4 +541,10 @@ export const uk: Translation<typeof en> = {
   "plan.placeRemove": "Вилучити місце",
   "plan.offBy": "{name} скасував(ла) цей план.",
   "plan.offYou": "Ви скасували цей план.",
+  "plan.shelfParty": "Свята",
+  "plan.shelfFood": "Їжа та напої",
+  "plan.shelfOutdoors": "На природі",
+  "plan.shelfFun": "Ігри та розваги",
+  "plan.photosRoom": "Можна додати ще: {count}.",
+  "plan.photosMore": "Додати ще",
 };

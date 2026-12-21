@@ -499,4 +499,10 @@ export const kk: Translation<typeof en> = {
   "plan.placeRemove": "Орынды алып тастау",
   "plan.offBy": "{name} бұл жоспарды тоқтатты.",
   "plan.offYou": "Сіз бұл жоспарды тоқтаттыңыз.",
+  "plan.shelfParty": "Мерекелер",
+  "plan.shelfFood": "Тамақ пен сусын",
+  "plan.shelfOutdoors": "Таза ауада",
+  "plan.shelfFun": "Ойын-сауық",
+  "plan.photosRoom": "Тағы {count} қоса аласыз.",
+  "plan.photosMore": "Тағы қосу",
 };

@@ -499,4 +499,10 @@ export const pa: Translation<typeof en> = {
   "plan.placeRemove": "ਥਾਂ ਹਟਾਓ",
   "plan.offBy": "{name} ਨੇ ਇਹ ਪਲਾਨ ਰੱਦ ਕਰ ਦਿੱਤਾ।",
   "plan.offYou": "ਤੁਸੀਂ ਇਹ ਪਲਾਨ ਰੱਦ ਕਰ ਦਿੱਤਾ।",
+  "plan.shelfParty": "ਜਸ਼ਨ",
+  "plan.shelfFood": "ਖਾਣਾ-ਪੀਣਾ",
+  "plan.shelfOutdoors": "ਖੁੱਲ੍ਹੇ ਵਿੱਚ",
+  "plan.shelfFun": "ਮੌਜ-ਮਸਤੀ ਅਤੇ ਖੇਡਾਂ",
+  "plan.photosRoom": "ਤੁਸੀਂ {count} ਹੋਰ ਜੋੜ ਸਕਦੇ ਹੋ।",
+  "plan.photosMore": "ਹੋਰ ਜੋੜੋ",
 };

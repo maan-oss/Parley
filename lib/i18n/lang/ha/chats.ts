@@ -499,4 +499,10 @@ export const ha: Translation<typeof en> = {
   "plan.placeRemove": "Cire wuri",
   "plan.offBy": "{name} ya soke wannan shirin.",
   "plan.offYou": "Ka soke wannan shirin.",
+  "plan.shelfParty": "Bukukuwa",
+  "plan.shelfFood": "Abinci da abin sha",
+  "plan.shelfOutdoors": "A waje",
+  "plan.shelfFun": "Nishaɗi da wasanni",
+  "plan.photosRoom": "Za ka iya ƙara {count}.",
+  "plan.photosMore": "Ƙara wasu",
 };

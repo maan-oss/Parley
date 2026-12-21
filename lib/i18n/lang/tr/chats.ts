@@ -499,4 +499,10 @@ export const tr: Translation<typeof en> = {
   "plan.placeRemove": "Konumu kaldır",
   "plan.offBy": "{name} bu planı iptal etti.",
   "plan.offYou": "Bu planı iptal ettiniz.",
+  "plan.shelfParty": "Kutlamalar",
+  "plan.shelfFood": "Yeme içme",
+  "plan.shelfOutdoors": "Açık hava",
+  "plan.shelfFun": "Eğlence ve oyun",
+  "plan.photosRoom": "{count} tane daha ekleyebilirsiniz.",
+  "plan.photosMore": "Daha fazla ekle",
 };

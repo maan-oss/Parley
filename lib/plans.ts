@@ -92,6 +92,8 @@ export interface PlanPlace {
   kind: PlaceKind;
   lat?: number;
   lon?: number;
+  // A small map of where it is, as one of the plan's sealed photos (drawn once by its maker's app: plan-map.ts).
+  map?: string;
 }
 
 export const PLAN_FONTS = 4;
@@ -166,7 +168,8 @@ function placeFrom(value: unknown): PlanPlace | undefined {
   const kind = (PLACE_KINDS as readonly string[]).includes(p.kind as string) ? (p.kind as PlaceKind) : "pin";
   const lat = typeof p.lat === "number" && Math.abs(p.lat) <= 90 ? p.lat : undefined;
   const lon = typeof p.lon === "number" && Math.abs(p.lon) <= 180 ? p.lon : undefined;
-  return { name, ...(detail ? { detail } : {}), kind, ...(lat !== undefined && lon !== undefined ? { lat, lon } : {}) };
+  const map = lat !== undefined && lon !== undefined ? photoId(p.map) : undefined;
+  return { name, ...(detail ? { detail } : {}), kind, ...(lat !== undefined && lon !== undefined ? { lat, lon } : {}), ...(map ? { map } : {}) };
 }
 
 const indexes = (value: unknown, under: number): number[] =>
@@ -239,6 +242,7 @@ export function planOwnPhotos(plan: PlanBody): Set<string> {
   const out = new Set<string>();
   if (plan.photo) out.add(plan.photo);
   if (plan.hostPhoto) out.add(plan.hostPhoto);
+  if (plan.where?.map) out.add(plan.where.map);
   for (const l of plan.links ?? []) if (l.preview?.photo) out.add(l.preview.photo);
   return out;
 }

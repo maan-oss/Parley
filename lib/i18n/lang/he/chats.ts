@@ -511,4 +511,10 @@ export const he: Translation<typeof en> = {
   "plan.placeRemove": "הסרת המיקום",
   "plan.offBy": "{name} ביטל/ה את התוכנית הזו.",
   "plan.offYou": "ביטלת את התוכנית הזו.",
+  "plan.shelfParty": "חגיגות",
+  "plan.shelfFood": "אוכל ושתייה",
+  "plan.shelfOutdoors": "בחוץ",
+  "plan.shelfFun": "כיף ומשחקים",
+  "plan.photosRoom": "אפשר להוסיף עוד {count}.",
+  "plan.photosMore": "הוספת עוד",
 };

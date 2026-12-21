@@ -499,4 +499,10 @@ export const lo: Translation<typeof en> = {
   "plan.placeRemove": "ລຶບສະຖານທີ່",
   "plan.offBy": "{name} ໄດ້ຍົກເລີກແຜນນີ້.",
   "plan.offYou": "ທ່ານໄດ້ຍົກເລີກແຜນນີ້.",
+  "plan.shelfParty": "ການສະຫຼອງ",
+  "plan.shelfFood": "ອາຫານ ແລະ ເຄື່ອງດື່ມ",
+  "plan.shelfOutdoors": "ກາງແຈ້ງ",
+  "plan.shelfFun": "ມ່ວນຊື່ນ ແລະ ເກມ",
+  "plan.photosRoom": "ທ່ານເພີ່ມໄດ້ອີກ {count}.",
+  "plan.photosMore": "ເພີ່ມອີກ",
 };

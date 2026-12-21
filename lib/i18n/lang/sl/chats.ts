@@ -541,4 +541,10 @@ export const sl: Translation<typeof en> = {
   "plan.placeRemove": "Odstrani lokacijo",
   "plan.offBy": "{name} je odpovedal(a) ta načrt.",
   "plan.offYou": "Ta načrt ste odpovedali.",
+  "plan.shelfParty": "Praznovanja",
+  "plan.shelfFood": "Hrana in pijača",
+  "plan.shelfOutdoors": "Na prostem",
+  "plan.shelfFun": "Zabava in igre",
+  "plan.photosRoom": "Dodate lahko še {count}.",
+  "plan.photosMore": "Dodaj več",
 };

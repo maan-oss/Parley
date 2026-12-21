@@ -499,4 +499,10 @@ export const nl: Translation<typeof en> = {
   "plan.placeRemove": "Locatie verwijderen",
   "plan.offBy": "{name} heeft dit plan afgezegd.",
   "plan.offYou": "Je hebt dit plan afgezegd.",
+  "plan.shelfParty": "Feesten",
+  "plan.shelfFood": "Eten en drinken",
+  "plan.shelfOutdoors": "Buiten",
+  "plan.shelfFun": "Spel en plezier",
+  "plan.photosRoom": "Je kunt er nog {count} toevoegen.",
+  "plan.photosMore": "Meer toevoegen",
 };

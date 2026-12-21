@@ -64,6 +64,27 @@ export function PlaceGlyph({ kind, size = 40, className }: { kind: PlaceKind; si
   );
 }
 
+// The small map of where a plan is (plan-map.ts), with the place's own picture as its pin: the map twice as wide as tall,
+// the place at its middle. The map is OpenStreetMap's, and says so in its corner, as its licence asks.
+export function PlaceMap({ src, kind, className }: { src: string; kind: PlaceKind; className?: string }) {
+  const Icon = PLACE_ICONS[kind] ?? MapPin;
+  return (
+    <span className={cn("relative block aspect-[2/1] overflow-hidden rounded-[16px] bg-[#f2efe9] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]", className)} data-place-map>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" draggable={false} className="size-full object-cover" />
+      <span aria-hidden className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center drop-shadow-[0_3px_6px_rgb(0_0_0/0.28)]">
+        <span className="grid size-[38px] place-items-center rounded-full bg-(--plan-tint,#3b3b46) text-white shadow-[0_0_0_2.5px_white]">
+          <Icon size={19} strokeWidth={2} />
+        </span>
+        <span className="-mt-[3px] size-[9px] rotate-45 bg-white" />
+      </span>
+      <span className="absolute end-1.5 bottom-1 rounded-[5px] bg-white/75 px-1.5 text-[9.5px] leading-[15px] font-medium text-black/65" dir="ltr">
+        © OpenStreetMap
+      </span>
+    </span>
+  );
+}
+
 export function PlaceSheet({ open, onClose, value, onPick }: { open: boolean; onClose: () => void; value: PlanPlace | null; onPick: (place: PlanPlace | null) => void }) {
   const { t } = useI18n();
   const [typed, setTyped] = useState("");

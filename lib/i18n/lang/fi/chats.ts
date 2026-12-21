@@ -499,4 +499,10 @@ export const fi: Translation<typeof en> = {
   "plan.placeRemove": "Poista sijainti",
   "plan.offBy": "{name} perui tämän suunnitelman.",
   "plan.offYou": "Peruit tämän suunnitelman.",
+  "plan.shelfParty": "Juhlat",
+  "plan.shelfFood": "Ruoka ja juoma",
+  "plan.shelfOutdoors": "Ulkona",
+  "plan.shelfFun": "Hupia ja pelejä",
+  "plan.photosRoom": "Voit lisätä vielä {count}.",
+  "plan.photosMore": "Lisää enemmän",
 };

@@ -499,4 +499,10 @@ export const ko: Translation<typeof en> = {
   "plan.placeRemove": "위치 삭제",
   "plan.offBy": "{name} 님이 이 일정을 취소했습니다.",
   "plan.offYou": "이 일정을 취소했습니다.",
+  "plan.shelfParty": "축하",
+  "plan.shelfFood": "음식과 음료",
+  "plan.shelfOutdoors": "야외",
+  "plan.shelfFun": "놀이와 게임",
+  "plan.photosRoom": "{count}장 더 추가할 수 있어요.",
+  "plan.photosMore": "더 추가",
 };

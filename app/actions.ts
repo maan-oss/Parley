@@ -121,7 +121,7 @@ import { parseCircle, scopeOf } from "@/lib/server/status-audience";
 import { previewForSend } from "@/lib/server/link-preview";
 import { changePin, checkPin, lockChat as lockChatEngine, lockState, removeChatLock, unlockChat as unlockChatEngine, type PinResult as PinOutcome } from "@/lib/server/chat-lock";
 import { emptyState, defaultSettings } from "@/lib/defaults";
-import { lookupAllowed, placeAt, searchDestinations, searchPlaces, searchVenues, type Place, type Venue } from "@/lib/server/geo";
+import { lookupAllowed, mapTiles, placeAt, searchDestinations, searchPlaces, searchVenues, type MapTiles, type Place, type Venue } from "@/lib/server/geo";
 import { forgetMeet } from "@/lib/server/meet-profile";
 import { answerRequest, cancelRequest, hideSuggestion, incomingCount, requestsFor, sendRequest, suggestionsFor, type Scope } from "@/lib/server/meet";
 import { translateFor, translationOffered, type Translated } from "@/lib/server/translate";
@@ -1793,6 +1793,17 @@ export async function findVenue(query: string): Promise<Result<{ places: Venue[]
   } catch {
     return failure("meet.placeFailed");
   }
+}
+
+// The map tiles around a place picked for a plan, for its maker's app to draw the plan's small map from (plan-map.ts).
+// The point is the one the search above handed out; it is used for this and dropped.
+export async function placeMap(lat: number, lng: number, wide?: boolean): Promise<Result<{ map: MapTiles }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85 || Math.abs(lng) > 180) return failure("meet.placeFailed");
+  if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
+  const map = await mapTiles(lat, lng, wide ? 11 : 16);
+  return map ? { ok: true, map } : failure("meet.placeFailed");
 }
 
 export async function meetPeople(scope: Scope, interest?: string): Promise<PersonCard[]> {

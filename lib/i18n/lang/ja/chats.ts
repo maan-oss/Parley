@@ -499,4 +499,10 @@ export const ja: Translation<typeof en> = {
   "plan.placeRemove": "場所を削除",
   "plan.offBy": "{name}さんがこの予定を中止しました。",
   "plan.offYou": "この予定を中止しました。",
+  "plan.shelfParty": "お祝い",
+  "plan.shelfFood": "食事とドリンク",
+  "plan.shelfOutdoors": "アウトドア",
+  "plan.shelfFun": "遊びとゲーム",
+  "plan.photosRoom": "あと{count}枚追加できます。",
+  "plan.photosMore": "さらに追加",
 };

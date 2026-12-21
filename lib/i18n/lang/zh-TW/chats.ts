@@ -499,4 +499,10 @@ export const zhTW: Translation<typeof en> = {
   "plan.placeRemove": "移除地點",
   "plan.offBy": "{name}取消了這個計畫。",
   "plan.offYou": "你取消了這個計畫。",
+  "plan.shelfParty": "慶祝",
+  "plan.shelfFood": "美食與飲品",
+  "plan.shelfOutdoors": "戶外",
+  "plan.shelfFun": "娛樂與遊戲",
+  "plan.photosRoom": "還可以新增 {count} 張。",
+  "plan.photosMore": "繼續新增",
 };

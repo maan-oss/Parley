@@ -14,6 +14,7 @@
 // request is noted, as what reached it (address, query, cookie, referrer, user agent, forwarded-for), at /__giphy/log,
 // so a test can check that only Parley's server asked and that nothing of the person came along; POST
 // /__giphy/reset forgets them.
+import zlib from "node:zlib";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -56,6 +57,37 @@ const giphyList = (prefix, total, offset, limit) => {
     meta: { status: 200, msg: "OK" },
   };
 };
+
+// A map tile, drawn here: pale ground, white streets every so often, a park and a strip of water, so a plan's small map
+// has something that reads as a map. A PNG made by hand (a 256 square of RGB rows, deflated), the same for a given tile.
+const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+const crc = (buf) => { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+const chunk = (type, data) => { const len = Buffer.alloc(4); len.writeUInt32BE(data.length); const body = Buffer.concat([Buffer.from(type), data]); const sum = Buffer.alloc(4); sum.writeUInt32BE(crc(body)); return Buffer.concat([len, body, sum]); };
+const tileCache = new Map();
+function mapTile(x, y) {
+  const key = `${x & 3}/${y & 3}`;
+  if (tileCache.has(key)) return tileCache.get(key);
+  const S = 256, raw = Buffer.alloc(S * (S * 3 + 1));
+  const sx = (x & 3) * 37, sy = (y & 3) * 53;
+  for (let j = 0; j < S; j++) {
+    raw[j * (S * 3 + 1)] = 0;
+    for (let i = 0; i < S; i++) {
+      const u = i + sx, v = j + sy;
+      let c = [242, 239, 233];
+      if (u % 256 > 150 && u % 256 < 236 && v % 256 > 24 && v % 256 < 104) c = [200, 230, 190];
+      if ((u + v * 0.6) % 512 > 470) c = [170, 211, 223];
+      const road = u % 96 < 9 || v % 80 < 9, edge = u % 96 === 0 || u % 96 === 8 || v % 80 === 0 || v % 80 === 8;
+      if (road) c = edge ? [214, 209, 200] : [255, 255, 255];
+      if (v % 240 > 110 && v % 240 < 124) c = [252, 214, 164];
+      const o = j * (S * 3 + 1) + 1 + i * 3;
+      raw[o] = c[0]; raw[o + 1] = c[1]; raw[o + 2] = c[2];
+    }
+  }
+  const head = Buffer.alloc(13); head.writeUInt32BE(S, 0); head.writeUInt32BE(S, 4); head[8] = 8; head[9] = 2;
+  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", head), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
+  tileCache.set(key, png);
+  return png;
+}
 
 const VENUES = [
   { match: ["stadium", "suncorp"], name: "Suncorp Stadium", rest: "40 Castlemaine Street, Milton, Brisbane", category: "leisure", type: "stadium", addresstype: "leisure", lat: "-27.46480", lon: "153.00950" },
@@ -121,6 +153,13 @@ const server = http.createServer(async (req, res) => {
     if (!file) return json(res, 404, { message: "not found" });
     res.writeHead(200, { "Content-Type": file.type, "Content-Length": file.body.length });
     return res.end(file.body);
+  }
+
+  const tileAt = req.method === "GET" ? /^\/tile\/(\d+)\/(\d+)\/(\d+)\.png$/.exec(url.pathname) : null;
+  if (tileAt) {
+    const png = mapTile(Number(tileAt[2]), Number(tileAt[3]));
+    res.writeHead(200, { "Content-Type": "image/png", "Content-Length": png.length });
+    return res.end(png);
   }
 
   if (req.method === "GET" && url.pathname === "/search") {

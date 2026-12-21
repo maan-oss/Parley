@@ -500,4 +500,10 @@ export const fr: Translation<typeof en> = {
   "plan.placeRemove": "Supprimer le lieu",
   "plan.offBy": "{name} a annulé ce plan.",
   "plan.offYou": "Vous avez annulé ce plan.",
+  "plan.shelfParty": "Fêtes",
+  "plan.shelfFood": "À table",
+  "plan.shelfOutdoors": "En plein air",
+  "plan.shelfFun": "Jeux et sorties",
+  "plan.photosRoom": "Vous pouvez encore en ajouter {count}.",
+  "plan.photosMore": "En ajouter",
 };

@@ -517,4 +517,10 @@ export const lv: Translation<typeof en> = {
   "plan.placeRemove": "Noņemt atrašanās vietu",
   "plan.offBy": "{name} atcēla šo plānu.",
   "plan.offYou": "Jūs atcēlāt šo plānu.",
+  "plan.shelfParty": "Svinības",
+  "plan.shelfFood": "Ēdieni un dzērieni",
+  "plan.shelfOutdoors": "Brīvā dabā",
+  "plan.shelfFun": "Izklaide un spēles",
+  "plan.photosRoom": "Vēl varat pievienot: {count}.",
+  "plan.photosMore": "Pievienot vēl",
 };

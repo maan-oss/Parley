@@ -35,12 +35,12 @@ export const COVER_COLOURS: readonly (readonly [string, string, string])[] = [
 
 // The colour a plan's page takes from each cover, as Apple Invites tints an invitation from its picture: the lower part of
 // the picture averaged, a little richer, and dark enough for white words (the same sum the app does: PlanTint in Plans.kt).
-const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#80594d", "#4d3420", "#807e77", "#4b6880", "#80533e", "#2b134d", "#533921", "#4d2b13", "#735f49", "#4d3749", "#805a38", "#4d4b12"];
+const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#80594d", "#4d3420", "#807e77", "#4b6880", "#80533e", "#2b134d", "#533921", "#4d2b13", "#735f49", "#4d3749", "#805a38", "#4d4b12", "#4d4322", "#4d3a2a", "#4d2b1d", "#163457", "#50551d", "#53471c", "#336661", "#5e3918", "#35194d", "#4d3f34", "#5b4935", "#4d2e25", "#4d301a", "#1e4156", "#4d3628", "#4d3644"];
 export const coverTint = (cover: number): string => COVER_TINTS[coverShown(cover) - PLAN_ART];
 // Whether a cover is a picture kept with the site (an illustration or a photograph), not a colour.
 export const coverIsPicture = (cover: number): boolean => coverShown(cover) >= PLAN_PHOTO_FIRST;
 // The photographs' own deep colours, shown while each loads (scripts/plan-photos.mjs prints them).
-const PHOTO_GROUNDS: readonly string[] = ["#776158", "#1c1a19", "#625a50", "#515b64", "#6b5045", "#1c1328", "#322519", "#0f0d0e", "#4f473e", "#1a1618", "#5e4c3a", "#3a3420"];
+const PHOTO_GROUNDS: readonly string[] = ["#776158", "#1c1a19", "#625a50", "#515b64", "#6b5045", "#1c1328", "#322519", "#0f0d0e", "#4f473e", "#1a1618", "#5e4c3a", "#3a3420", "#2e2c26", "#1e1a16", "#32261e", "#172534", "#32341d", "#383320", "#3a4741", "#2f2115", "#1f142c", "#413831", "#3a352e", "#1d1815", "#1a1716", "#283743", "#46352e", "#141317"];
 const coverGround = (i: number): string => PHOTO_GROUNDS[i - PLAN_PHOTO_FIRST] ?? "#2a2a30";
 
 // `photo`: the address of the plan's own photo, opened in this page (a blob: address), worn in place of the cover's picture.
@@ -85,9 +85,13 @@ export function CoverSwatch({ cover, on, label, onPick }: { cover: number; on: b
   );
 }
 
-// The backgrounds as they are shelved in Add background: each kind by its name's key, and its covers in order.
-export const COVER_SHELVES: readonly { name: "chats.plan.photographic" | "chats.plan.colours"; covers: number[] }[] = [
-  { name: "chats.plan.photographic", covers: Array.from({ length: PLAN_COVERS - PLAN_PHOTO_FIRST }, (_, i) => PLAN_PHOTO_FIRST + i) },
+// The backgrounds as they are shelved in Add background: each kind by its name's key, and its covers in order. The
+// photographs are shelved by the sort of plan they suit (their numbers are the order they were added in, not this one).
+export const COVER_SHELVES: readonly { name: "chats.plan.shelfParty" | "chats.plan.shelfFood" | "chats.plan.shelfOutdoors" | "chats.plan.shelfFun" | "chats.plan.colours"; covers: number[] }[] = [
+  { name: "chats.plan.shelfParty", covers: [16, 19, 18, 30, 25, 22, 21, 33, 41, 43] },
+  { name: "chats.plan.shelfFood", covers: [17, 26, 38, 39, 32] },
+  { name: "chats.plan.shelfOutdoors", covers: [20, 28, 23, 34, 24, 37, 31] },
+  { name: "chats.plan.shelfFun", covers: [29, 35, 36, 40, 27, 42] },
   { name: "chats.plan.colours", covers: [...Array.from({ length: COVER_COLOURS.length - 1 }, (_, i) => PLAN_ART + 1 + i), PLAN_ART] },
 ];
 

@@ -499,4 +499,10 @@ export const sv: Translation<typeof en> = {
   "plan.placeRemove": "Ta bort plats",
   "plan.offBy": "{name} ställde in den här planen.",
   "plan.offYou": "Du ställde in den här planen.",
+  "plan.shelfParty": "Firanden",
+  "plan.shelfFood": "Mat och dryck",
+  "plan.shelfOutdoors": "Utomhus",
+  "plan.shelfFun": "Skoj och spel",
+  "plan.photosRoom": "Du kan lägga till {count} till.",
+  "plan.photosMore": "Lägg till fler",
 };

@@ -114,6 +114,10 @@ try {
   await shot(A, "0e-place-search.png");
   await places.locator("[data-place-result=drinks]").click();
   await check("the place picked is on the plan, with the rest of its address", sheet.locator("[data-plan-where]", { hasText: PLACE }).filter({ hasText: "Wharf Street" }).waitFor({ timeout: 5000 }));
+  await check("and a small map of it is drawn under its name", sheet.locator("[data-plan-where] [data-place-map] img").waitFor({ timeout: 8000 }));
+  await sheet.locator("[data-plan-where]").scrollIntoViewIfNeeded();
+  await A.waitForTimeout(400);
+  await shot(A, "0f-place-map.png");
   const item = sheet.getByLabel("Something to bring", { exact: true }).first();
   await item.fill(THING);
   await item.press("Enter");
@@ -127,8 +131,9 @@ try {
   // Add background is a sheet of its own, over the plan's.
   const grounds = A.getByRole("dialog", { name: /^(Add|Edit) background$/ });
   await check("Add background opens over the plan, the backgrounds shelved by kind", grounds.getByRole("radiogroup", { name: "Colours", exact: true }).waitFor({ timeout: 5000 }));
-  await check("photographs are shelved first", grounds.getByRole("radiogroup", { name: "Photographs", exact: true }).getByRole("radio").nth(5).waitFor({ state: "attached", timeout: 5000 }));
-  log((await grounds.getByRole("radiogroup").count()) === 2, "only photographs and colours: no drawn scenes");
+  await check("photographs are shelved first, by the sort of plan they suit", grounds.getByRole("radiogroup", { name: "Celebrations", exact: true }).getByRole("radio").nth(9).waitFor({ state: "attached", timeout: 5000 }));
+  log((await grounds.getByRole("radiogroup").count()) === 5, "four shelves of photographs and one of colours: no drawn scenes");
+  log((await grounds.getByRole("radiogroup").getByRole("radio").count()) === 36, "twenty-eight photographs and eight colours");
   await A.waitForTimeout(500);
   await shot(A, "0a-backgrounds.png");
   await grounds.getByRole("radio", { name: "Cover 18", exact: true }).click();
@@ -186,7 +191,9 @@ try {
   await check("its own photo is its background, opened with the key", G.waitForFunction(() => [...document.querySelectorAll("[data-plan-view] div")].some((d) => d.style.backgroundImage.includes("blob:")), null, { timeout: T }));
   log(/serif/i.test(await G.locator("h1", { hasText: TITLE }).evaluate((h) => getComputedStyle(h).fontFamily)), "the name is set in the style its maker chose");
   log((await G.locator("[data-plan-url]").getAttribute("href")) === "https://open.spotify.com/playlist/rooftop", "its link is there for everyone");
-  log((await G.locator("[data-plan-place] [data-place-kind=drinks]").count()) === 1 && /ll=-27\.4661,153\.0301/.test((await G.locator("[data-plan-place] a").getAttribute("href")) ?? ""), "its place shows the picture for a bar, and Maps opens at its point");
+  log(/ll=-27\.4661,153\.0301/.test((await G.locator("[data-plan-place] a").first().getAttribute("href")) ?? ""), "Maps opens at its place's own point");
+  await check("its place shows a small map, opened with the key, with nothing asked of a map service", G.locator("[data-plan-place] [data-place-map] img").waitFor({ timeout: T }));
+  log((await G.locator("[data-plan-place] [data-place-map]", { hasText: "OpenStreetMap" }).count()) === 1, "the map says whose it is");
   log((await G.locator("[data-plan-time] [data-avatar]").count()) === 0, "the times carry no faces");
   await shot(G, "2a-guest-photo.png");
   // The reply, as Apple Invites takes one: the answer opens a sheet for a name, how many, a few words, and Send reply.
@@ -220,11 +227,31 @@ try {
   await shot(G, "2-guest.png");
   // The album: there from the start for anyone who has answered, going or not. Gus adds a photo; it isn't the background.
   await check("the album is there once he has answered", G.locator("[data-plan-photos] [data-plan-add-photos]").waitFor({ timeout: 8000 }));
-  await G.locator("[data-plan-photo-input]").setInputFiles({ name: "us.jpg", mimeType: "image/jpeg", buffer: photo });
-  await check("his photo is in the album", G.locator("[data-plan-photos] button[aria-label=Photos] img").first().waitFor({ timeout: 15_000 }));
+  // Picked photos wait in a drawer: taken back out, more added, and nothing sent until Add.
+  const other = await sharp({ create: { width: 1200, height: 1200, channels: 3, background: { r: 52, g: 120, b: 160 } } }).jpeg({ quality: 85 }).toBuffer();
+  await G.locator("[data-plan-photo-input]").setInputFiles([{ name: "us.jpg", mimeType: "image/jpeg", buffer: photo }, { name: "sky.jpg", mimeType: "image/jpeg", buffer: other }, { name: "sky2.jpg", mimeType: "image/jpeg", buffer: other }]);
+  const picks = G.locator("[data-plan-picks]");
+  await check("the photos picked wait in a drawer", picks.locator("[data-plan-pick]").nth(2).waitFor({ timeout: 5000 }));
+  log(await G.getByText("You can add 27 more.", { exact: true }).isVisible(), "which says how many more will fit");
+  log((await G.locator("[data-plan-photos] [data-plan-photo-pending]").count()) === 0, "and nothing is sent yet");
+  await G.waitForTimeout(500);
+  await shot(G, "2h-album-drawer.png");
+  await picks.locator("[data-plan-pick-x]").nth(2).click();
+  await check("one is taken back out", G.getByText("You can add 28 more.", { exact: true }).waitFor({ timeout: 5000 }));
+  log((await picks.locator("[data-plan-pick-more]").count()) === 1, "there is a way to pick more");
+  await picks.locator("[data-plan-picks-send]").click();
+  await check("Add puts the drawer away", picks.waitFor({ state: "hidden", timeout: 5000 }));
+  await check("his photos are in the album", G.locator("[data-plan-photos] button[aria-label=Photos] img").nth(1).waitFor({ timeout: 20_000 }));
   await G.locator("[data-plan-photos]").scrollIntoViewIfNeeded();
   await G.waitForTimeout(500);
   await shot(G, "2i-album.png");
+  // Get updates: one tile, the whole of it the row (where this browser can be told of changes at all).
+  if ((await G.locator("[data-plan-watch]").count()) === 1) {
+    log(await G.locator("[data-plan-watch]").evaluate((el) => el.className.includes("glass") && !el.querySelector(".rounded-2xl, .glass")), "Get updates is one tile, with no second ground inside it");
+    await G.locator("[data-plan-watch]").scrollIntoViewIfNeeded();
+    await G.waitForTimeout(400);
+    await shot(G, "2j-updates.png");
+  }
   await look(async () => { await G.evaluate(() => window.scrollTo(0, 0)); await G.waitForTimeout(300); await whole(G, "2f-guest-whole.png"); });
   const answers = await withDb((db) => db.all("SELECT responder, user_id FROM plan_answers WHERE plan_id = ?", planId));
   log(answers.length === 2 && answers.some((a) => a.responder.startsWith("g_") && a.user_id === null), "the guest's answer is kept under a token, not an account");

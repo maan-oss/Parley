@@ -499,4 +499,10 @@ export const el: Translation<typeof en> = {
   "plan.placeRemove": "Αφαίρεση τοποθεσίας",
   "plan.offBy": "Ο χρήστης {name} ακύρωσε αυτό το σχέδιο.",
   "plan.offYou": "Ακυρώσατε αυτό το σχέδιο.",
+  "plan.shelfParty": "Γιορτές",
+  "plan.shelfFood": "Φαγητό και ποτό",
+  "plan.shelfOutdoors": "Στην ύπαιθρο",
+  "plan.shelfFun": "Διασκέδαση και παιχνίδια",
+  "plan.photosRoom": "Μπορείς να προσθέσεις {count} ακόμη.",
+  "plan.photosMore": "Προσθήκη κι άλλων",
 };

@@ -499,4 +499,10 @@ export const mr: Translation<typeof en> = {
   "plan.placeRemove": "ठिकाण काढा",
   "plan.offBy": "{name} यांनी हा प्लॅन रद्द केला.",
   "plan.offYou": "तुम्ही हा प्लॅन रद्द केला.",
+  "plan.shelfParty": "उत्सव",
+  "plan.shelfFood": "खाणे-पिणे",
+  "plan.shelfOutdoors": "मोकळ्या हवेत",
+  "plan.shelfFun": "मजा आणि खेळ",
+  "plan.photosRoom": "तुम्ही आणखी {count} जोडू शकता.",
+  "plan.photosMore": "आणखी जोडा",
 };

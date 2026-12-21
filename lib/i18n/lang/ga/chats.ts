@@ -541,4 +541,10 @@ export const ga: Translation<typeof en> = {
   "plan.placeRemove": "Bain an suíomh",
   "plan.offBy": "Chuir {name} an plean seo ar ceal.",
   "plan.offYou": "Chuir tú an plean seo ar ceal.",
+  "plan.shelfParty": "Ceiliúradh",
+  "plan.shelfFood": "Bia agus deoch",
+  "plan.shelfOutdoors": "Amuigh faoin aer",
+  "plan.shelfFun": "Spraoi agus cluichí",
+  "plan.photosRoom": "Is féidir {count} eile a chur leis.",
+  "plan.photosMore": "Cuir tuilleadh leis",
 };

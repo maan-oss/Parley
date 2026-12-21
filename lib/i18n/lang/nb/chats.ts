@@ -499,4 +499,10 @@ export const nb: Translation<typeof en> = {
   "plan.placeRemove": "Fjern sted",
   "plan.offBy": "{name} avlyste denne planen.",
   "plan.offYou": "Du avlyste denne planen.",
+  "plan.shelfParty": "Feiringer",
+  "plan.shelfFood": "Mat og drikke",
+  "plan.shelfOutdoors": "Utendørs",
+  "plan.shelfFun": "Moro og spill",
+  "plan.photosRoom": "Du kan legge til {count} til.",
+  "plan.photosMore": "Legg til flere",
 };

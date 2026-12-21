@@ -529,4 +529,10 @@ export const lt: Translation<typeof en> = {
   "plan.placeRemove": "Pašalinti vietą",
   "plan.offBy": "{name} atšaukė šį planą.",
   "plan.offYou": "Atšaukėte šį planą.",
+  "plan.shelfParty": "Šventės",
+  "plan.shelfFood": "Maistas ir gėrimai",
+  "plan.shelfOutdoors": "Gamtoje",
+  "plan.shelfFun": "Pramogos ir žaidimai",
+  "plan.photosRoom": "Dar galite pridėti: {count}.",
+  "plan.photosMore": "Pridėti daugiau",
 };

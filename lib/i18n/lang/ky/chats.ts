@@ -499,4 +499,10 @@ export const ky: Translation<typeof en> = {
   "plan.placeRemove": "Жайгашкан жерди алып салуу",
   "plan.offBy": "{name} бул планды жокко чыгарды.",
   "plan.offYou": "Сиз бул планды жокко чыгардыңыз.",
+  "plan.shelfParty": "Майрамдар",
+  "plan.shelfFood": "Тамак-аш жана суусундук",
+  "plan.shelfOutdoors": "Таза абада",
+  "plan.shelfFun": "Оюн-зоок",
+  "plan.photosRoom": "Дагы {count} кошо аласыз.",
+  "plan.photosMore": "Дагы кошуу",
 };

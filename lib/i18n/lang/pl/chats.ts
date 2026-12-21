@@ -541,4 +541,10 @@ export const pl: Translation<typeof en> = {
   "plan.placeRemove": "Usuń lokalizację",
   "plan.offBy": "{name} odwołał(a) ten plan.",
   "plan.offYou": "Odwołano ten plan.",
+  "plan.shelfParty": "Uroczystości",
+  "plan.shelfFood": "Jedzenie i picie",
+  "plan.shelfOutdoors": "Na świeżym powietrzu",
+  "plan.shelfFun": "Zabawa i gry",
+  "plan.photosRoom": "Możesz dodać jeszcze: {count}.",
+  "plan.photosMore": "Dodaj więcej",
 };

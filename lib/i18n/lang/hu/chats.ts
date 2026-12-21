@@ -499,4 +499,10 @@ export const hu: Translation<typeof en> = {
   "plan.placeRemove": "Hely eltávolítása",
   "plan.offBy": "{name} lemondta ezt a tervet.",
   "plan.offYou": "Lemondtad ezt a tervet.",
+  "plan.shelfParty": "Ünneplések",
+  "plan.shelfFood": "Étel és ital",
+  "plan.shelfOutdoors": "Szabadban",
+  "plan.shelfFun": "Szórakozás és játék",
+  "plan.photosRoom": "Még {count} adható hozzá.",
+  "plan.photosMore": "Továbbiak hozzáadása",
 };

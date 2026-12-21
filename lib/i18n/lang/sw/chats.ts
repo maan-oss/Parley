@@ -499,4 +499,10 @@ export const sw: Translation<typeof en> = {
   "plan.placeRemove": "Ondoa mahali",
   "plan.offBy": "{name} ameghairi mpango huu.",
   "plan.offYou": "Umeghairi mpango huu.",
+  "plan.shelfParty": "Sherehe",
+  "plan.shelfFood": "Chakula na vinywaji",
+  "plan.shelfOutdoors": "Nje",
+  "plan.shelfFun": "Burudani na michezo",
+  "plan.photosRoom": "Unaweza kuongeza {count} zaidi.",
+  "plan.photosMore": "Ongeza zaidi",
 };

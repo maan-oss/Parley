@@ -499,4 +499,10 @@ export const vi: Translation<typeof en> = {
   "plan.placeRemove": "Xóa địa điểm",
   "plan.offBy": "{name} đã hủy kế hoạch này.",
   "plan.offYou": "Bạn đã hủy kế hoạch này.",
+  "plan.shelfParty": "Tiệc mừng",
+  "plan.shelfFood": "Ăn uống",
+  "plan.shelfOutdoors": "Ngoài trời",
+  "plan.shelfFun": "Vui chơi và trò chơi",
+  "plan.photosRoom": "Bạn có thể thêm {count} ảnh nữa.",
+  "plan.photosMore": "Thêm nữa",
 };

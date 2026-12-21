@@ -499,4 +499,10 @@ export const mk: Translation<typeof en> = {
   "plan.placeRemove": "Отстрани локација",
   "plan.offBy": "{name} го откажа овој план.",
   "plan.offYou": "Го откажавте овој план.",
+  "plan.shelfParty": "Прослави",
+  "plan.shelfFood": "Храна и пијалаци",
+  "plan.shelfOutdoors": "На отворено",
+  "plan.shelfFun": "Забава и игри",
+  "plan.photosRoom": "Може да додадете уште {count}.",
+  "plan.photosMore": "Додај уште",
 };

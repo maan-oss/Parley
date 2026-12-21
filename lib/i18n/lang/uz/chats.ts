@@ -499,4 +499,10 @@ export const uz: Translation<typeof en> = {
   "plan.placeRemove": "Joyni olib tashlash",
   "plan.offBy": "{name} bu rejani bekor qildi.",
   "plan.offYou": "Siz bu rejani bekor qildingiz.",
+  "plan.shelfParty": "Bayramlar",
+  "plan.shelfFood": "Taom va ichimlik",
+  "plan.shelfOutdoors": "Ochiq havoda",
+  "plan.shelfFun": "Oʻyin-kulgi",
+  "plan.photosRoom": "Yana {count} ta qoʻshishingiz mumkin.",
+  "plan.photosMore": "Yana qoʻshish",
 };

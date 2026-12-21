@@ -13,6 +13,7 @@ import {
   PLAN_NOTES_PER_DAY,
   PLAN_PEOPLE_MAX,
   PLAN_PHOTO_BYTES,
+  PLAN_OWN_PHOTOS,
   PLAN_PHOTOS_EACH,
   PLAN_PHOTOS_MAX,
   PLAN_THUMB_BYTES,
@@ -260,7 +261,9 @@ export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Ar
     await one("SELECT id FROM plans WHERE id = ? FOR UPDATE", [id]);
     const total = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_photos WHERE plan_id = ?", [id]);
     const mine = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_photos WHERE plan_id = ? AND responder = ?", [id, responder]);
-    if (Number(total?.n ?? 0) >= PLAN_PHOTOS_MAX || Number(mine?.n ?? 0) >= PLAN_PHOTOS_EACH) return false;
+    // Its maker's own pictures for the plan (its background, map and the like) are photos too, and have room of their own.
+    const own = responder === row.creator_id ? PLAN_OWN_PHOTOS : 0;
+    if (Number(total?.n ?? 0) >= PLAN_PHOTOS_MAX + PLAN_OWN_PHOTOS || Number(mine?.n ?? 0) >= PLAN_PHOTOS_EACH + own) return false;
     await run("INSERT INTO plan_photos (plan_id, id, responder, bytes, at) VALUES (?, ?, ?, ?, ?)", [id, photoId, responder, thumb.byteLength + photo.byteLength, Date.now()]);
     await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
     return true;

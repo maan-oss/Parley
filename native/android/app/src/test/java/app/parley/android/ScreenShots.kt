@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.click
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -1544,11 +1545,11 @@ class ScreenShots {
         compose.onAllNodesWithText("Add background").onLast().performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("85b-plan-backgrounds")
-        // The rest of the shelves: illustrated and colours.
+        // The rest of the shelves: the photographs by the sort of plan they suit, then colours.
         compose.onNodeWithText("Colours").performScrollTo()
         compose.mainClock.advanceTimeBy(500)
         shot("85b2-plan-backgrounds-more")
-        compose.onNodeWithText("Photographs").performScrollTo()
+        compose.onNodeWithText("Food and drink").performScrollTo()
         compose.mainClock.advanceTimeBy(500)
         compose.onNodeWithContentDescription("Cover 18", substring = true).performClick()
         compose.mainClock.advanceTimeBy(900)
@@ -1567,6 +1568,10 @@ class ScreenShots {
         shot("85f-plan-location")
         compose.onNodeWithText("City Botanic Gardens").performClick()
         compose.mainClock.advanceTimeBy(900)
+        // Its small map is drawn as the place is picked, and shows under its name.
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("© OpenStreetMap").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(300)
+        shot("85f2-plan-map")
         compose.onNodeWithContentDescription("Add a description.").performScrollTo().performTextInput("Bring a rug. I’ll sort the cheese and something cold to drink.")
         compose.onNodeWithContentDescription("Paste a link", substring = true).performScrollTo().performTextInput("open.spotify.com/playlist/37i9dQZF1DX")
         compose.mainClock.advanceTimeBy(500)
@@ -1634,6 +1639,12 @@ class ScreenShots {
         val face = add(repo.engine, 24)
         val card = add(repo.engine, 22)
         plan.put("hostPhoto", face)
+        // Its small map, drawn the way its maker's app draws one as the place is picked (the server's tiles, laid together).
+        val mapBmp = runBlocking { app.parley.android.ui.chats.PlaceMaps.draw(-27.4582, 153.0392, false) }
+        org.junit.Assert.assertNotNull("the place's map is drawn from the server's tiles", mapBmp)
+        val mapJpeg = java.io.ByteArrayOutputStream().also { mapBmp!!.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
+        val mapId = org.json.JSONObject(runBlocking { repo.engine.planPhotoAdd(id, key, mapJpeg, mapJpeg) }).optString("id")
+        plan.getJSONObject("where").put("map", mapId)
         plan.put("links", org.json.JSONArray().put(org.json.JSONObject().put("url", "https://open.spotify.com/playlist/37i9dQZF1DX").put("preview", org.json.JSONObject().put("title", "Party playlist: 30 songs for Mia").put("site", "Spotify").put("photo", card))))
         org.junit.Assert.assertTrue(org.json.JSONObject(runBlocking { repo.engine.planChange(id, key, plan.toString(), "", "") }).optBoolean("ok"))
         fun answer(who: Engine, name: String, choice: String, plus: Int, note: String, bring: List<Int> = emptyList()) = runBlocking {
@@ -1659,6 +1670,14 @@ class ScreenShots {
             repeat(24) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
             shot(name)
         }
+        // Add photos: a drawer of its own, which says how many more will fit, and sends nothing until Add.
+        compose.onAllNodesWithText("Add photos").onLast().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        compose.onNodeWithTag("plan-album-picker").assertExists()
+        compose.onNodeWithText("You can add 30 more.").assertExists()
+        shot("91c4-host-album-drawer")
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear() }
+        compose.mainClock.advanceTimeBy(600)
         // The two menus at the top, each a sheet in the plan's colour.
         compose.onAllNodesWithContentDescription("More").onLast().performClick()
         compose.mainClock.advanceTimeBy(900)

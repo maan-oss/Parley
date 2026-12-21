@@ -506,4 +506,10 @@ export const it: Translation<typeof en> = {
   "plan.placeRemove": "Rimuovi luogo",
   "plan.offBy": "{name} ha annullato questo piano.",
   "plan.offYou": "Hai annullato questo piano.",
+  "plan.shelfParty": "Feste",
+  "plan.shelfFood": "Cibo e bevande",
+  "plan.shelfOutdoors": "All'aperto",
+  "plan.shelfFun": "Giochi e divertimento",
+  "plan.photosRoom": "Puoi aggiungerne altre {count}.",
+  "plan.photosMore": "Aggiungi altre",
 };

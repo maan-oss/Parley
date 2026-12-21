@@ -4,8 +4,10 @@ export const PLAN_ID_RE = /^[A-Za-z0-9_-]{22}$/;
 // Sealed sizes the server takes: a whole plan (its updates in it), and one person's answer (what they paid, and paid back).
 export const PLAN_BODY_MAX = 20_000;
 export const PLAN_ANSWER_MAX = 6_000;
-// People who can answer one plan.
-export const PLAN_PEOPLE_MAX = 300;
+// A plan holds a hundred people at most: everyone going, with whoever they bring (PLAN_GOING_MAX; its maker can set fewer
+// spots). The server can't read an answer, so it counts everyone who answered, going or not, and stops at twice that.
+export const PLAN_GOING_MAX = 100;
+export const PLAN_PEOPLE_MAX = 200;
 // A plan is kept until a month after its last time, and never more than about thirteen months from now.
 export const PLAN_KEEP_AFTER_MS = 30 * 86_400_000;
 export const PLAN_KEEP_MAX_MS = 400 * 86_400_000;
@@ -16,7 +18,7 @@ export const PLAN_BRING_MAX = 10;
 // can be limited to.
 export const PLAN_ASKS_MAX = 3;
 export const PLAN_PLUS_MAX = 9;
-export const PLAN_SPOTS_MAX = 500;
+export const PLAN_SPOTS_MAX = PLAN_GOING_MAX;
 // Costs: what one person paid (a line each), what they have paid others back, the most one amount can be (in a currency's
 // smallest unit: a million dollars, ten lakh rupees), and how long a line and someone's payment details are.
 export const PLAN_COSTS_MAX = 12;
@@ -32,9 +34,13 @@ export const PLAN_NOTE_MAX = 1_500;
 export const PLAN_NOTES_PER_DAY = 20;
 // Browsers that can ask to hear about one plan.
 export const PLAN_WATCHERS_MAX = 600;
-// Photos: how many one person can add, how many a plan holds, and the sealed size of a photo and of its small copy.
+// Photos: how many one person can add, how many a plan holds, how many are picked at a time, and the sealed size of a
+// photo and of its small copy. (A plan's own pictures, its background, host's face, map and links' cards, are photos too:
+// PLAN_OWN_PHOTOS is the room the server leaves its maker for them on top of their thirty.)
 export const PLAN_PHOTOS_EACH = 30;
-export const PLAN_PHOTOS_MAX = 300;
+export const PLAN_PHOTOS_MAX = 600;
+export const PLAN_PHOTOS_PICK = 20;
+export const PLAN_OWN_PHOTOS = 12;
 export const PLAN_PHOTO_BYTES = 4_000_000;
 export const PLAN_THUMB_BYTES = 200_000;
 
@@ -44,7 +50,7 @@ export const PLAN_THUMB_BYTES = 200_000;
 export const PLAN_ART = 8;
 // Photographs come after the colours (scripts/plan-photos.mjs puts them, and a small copy of each, into public/plan-covers).
 export const PLAN_PHOTO_FIRST = 16;
-export const PLAN_PHOTOS = 12;
+export const PLAN_PHOTOS = 28;
 export const PLAN_COVERS = PLAN_PHOTO_FIRST + PLAN_PHOTOS;
 
 // A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).

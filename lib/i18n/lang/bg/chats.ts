@@ -499,4 +499,10 @@ export const bg: Translation<typeof en> = {
   "plan.placeRemove": "Премахване на мястото",
   "plan.offBy": "{name} отмени този план.",
   "plan.offYou": "Отменихте този план.",
+  "plan.shelfParty": "Празненства",
+  "plan.shelfFood": "Храна и напитки",
+  "plan.shelfOutdoors": "На открито",
+  "plan.shelfFun": "Забавления и игри",
+  "plan.photosRoom": "Можете да добавите още {count}.",
+  "plan.photosMore": "Добавяне на още",
 };

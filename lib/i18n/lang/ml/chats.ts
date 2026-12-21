@@ -499,4 +499,10 @@ export const ml: Translation<typeof en> = {
   "plan.placeRemove": "സ്ഥലം നീക്കുക",
   "plan.offBy": "{name} ഈ പ്ലാൻ റദ്ദാക്കി.",
   "plan.offYou": "നിങ്ങൾ ഈ പ്ലാൻ റദ്ദാക്കി.",
+  "plan.shelfParty": "ആഘോഷങ്ങൾ",
+  "plan.shelfFood": "ഭക്ഷണവും പാനീയവും",
+  "plan.shelfOutdoors": "പുറത്ത്",
+  "plan.shelfFun": "വിനോദവും കളികളും",
+  "plan.photosRoom": "നിങ്ങൾക്ക് {count} എണ്ണം കൂടി ചേർക്കാം.",
+  "plan.photosMore": "കൂടുതൽ ചേർക്കുക",
 };

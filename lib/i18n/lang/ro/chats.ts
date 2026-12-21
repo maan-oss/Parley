@@ -516,4 +516,10 @@ export const ro: Translation<typeof en> = {
   "plan.placeRemove": "Elimină locația",
   "plan.offBy": "{name} a anulat acest plan.",
   "plan.offYou": "Ai anulat acest plan.",
+  "plan.shelfParty": "Sărbători",
+  "plan.shelfFood": "Mâncare și băutură",
+  "plan.shelfOutdoors": "În aer liber",
+  "plan.shelfFun": "Distracție și jocuri",
+  "plan.photosRoom": "Mai poți adăuga {count}.",
+  "plan.photosMore": "Adaugă mai multe",
 };

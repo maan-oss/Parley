@@ -6,7 +6,7 @@ import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
 import { Ban, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, Pencil, Share, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, placeMapsUrl, planLink, planOwnPhotos, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanLink, type PlanNews } from "@/lib/plans";
+import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_GOING_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, placeMapsUrl, planLink, planOwnPhotos, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanLink, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
@@ -15,7 +15,7 @@ import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useRedu
 import { copyText } from "./call-link-store";
 import { CLUSTER_MAX, PlanCover, PlanFace, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
 import { callOffPlan, changePlan, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
-import { PlaceGlyph } from "./plan-place";
+import { PlaceGlyph, PlaceMap } from "./plan-place";
 import type { PlanShots } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanCosts } from "./plan-costs";
@@ -86,6 +86,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const own = usePlanPhoto(id, planKey, ready ? live.plan.photo : undefined);
   // Its host's own photo, when the plan carries it.
   const face = usePlanPhoto(id, planKey, ready ? live.plan.hostPhoto : undefined, true);
+  // The small map of where it is, when its maker's app drew one.
+  const placeMap = usePlanPhoto(id, planKey, ready ? live.plan.where?.map : undefined);
   useSheetTint(ready ? (live.plan.photo && own.tint) || coverTint(live.plan.cover) : null);
   useEffect(() => {
     if (!ready) return;
@@ -162,7 +164,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   // Its maker's change. A new time (one picked, or moved) is told to everyone who asked to hear, in the maker's words.
   const save = async (picked: PlanBody, shots: PlanShots = {}) => {
     let next = picked;
-    if (shots.background || shots.host || shots.links) {
+    if (shots.background || shots.host || shots.links || shots.map) {
       const named = await placeShots(id, key, next, shots);
       if (!named) return false;
       next = named;
@@ -220,12 +222,14 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const answeredCount = groups.reduce((n, g) => n + g.people.length, 0);
   // Spots: everyone going counts, with whoever they bring. Full, Going is closed to anyone not going already.
   const goingHeads = groups[0].heads;
-  const left = plan.spots ? plan.spots - goingHeads : null;
-  const full = left !== null && left <= 0;
+  // (A plan whose maker set no limit still holds PLAN_GOING_MAX; the spots left are said once its maker set one, or few are.)
+  const left = (plan.spots ?? PLAN_GOING_MAX) - goingHeads;
+  const full = left <= 0;
+  const saysLeft = !!plan.spots || left <= 10;
   const myHeads = mine ? headsOf(mine) : 1;
   const imGoing = mine?.choice === "yes";
   // The most this person can make it (themselves and others): the plan's own limit, and the spots there are for them.
-  const headsMax = 1 + Math.min(PLAN_PLUS_MAX, left === null ? PLAN_PLUS_MAX : Math.max(0, left + (imGoing ? myHeads : 0) - 1));
+  const headsMax = 1 + Math.min(PLAN_PLUS_MAX, Math.max(0, left + (imGoing ? myHeads : 0) - 1));
   const asks = plan.asks ?? [];
   const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
   // Its own photo for the background, when its maker gave it one; it isn't one of the day's photos.
@@ -390,7 +394,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                 );
               })}
             </div>
-            {left !== null && (
+            {saysLeft && (
               <span className="text-[13px] tabular-nums opacity-80" data-plan-spots>
                 {full ? t("chats.plan.full") : t("chats.plan.spotsLeft", { count: left })}
               </span>
@@ -496,7 +500,13 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         {plan.place && !off && (
           <motion.section {...enter(4)} className={cn(tile, "items-center gap-2 px-5 py-[18px] text-center")} data-plan-place>
             <h2 className={label}>{t("thread.preview.location")}</h2>
-            <PlaceGlyph kind={plan.where?.kind ?? "pin"} size={52} className="my-0.5" />
+            {placeMap.url && plan.where ? (
+              <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={t("thread.location.openMaps")} className="my-1 block w-full transition-[scale] active:scale-[0.985]">
+                <PlaceMap src={placeMap.url} kind={plan.where.kind} />
+              </a>
+            ) : (
+              <PlaceGlyph kind={plan.where?.kind ?? "pin"} size={52} className="my-0.5" />
+            )}
             <p className="line-clamp-2 text-[17px] leading-snug font-semibold [overflow-wrap:anywhere]" dir="auto">{plan.where?.name ?? plan.place}</p>
             {plan.where?.detail && <p className="-mt-1 line-clamp-2 text-[13px] leading-snug text-muted-foreground" dir="auto">{plan.where.detail}</p>}
             <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" className="mt-1 flex h-[38px] items-center gap-[7px] rounded-full bg-white/16 px-4 text-[13px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]">
@@ -608,9 +618,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
         {/* Once they've answered: hearing about changes with the page closed. */}
         {mine && !isMaker && !off && (
-          <div className={cn(tile, "px-4 py-3")}>
-            <PlanWatch id={id} planKey={key} signedIn={signedIn} />
-          </div>
+          <PlanWatch id={id} planKey={key} signedIn={signedIn} className={tile} />
         )}
       </main>
       {footer}
@@ -684,7 +692,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
             const k = newPlanKey();
             const res = await makePlan(k, made);
             if (!res.ok) return false;
-            if (shots.background || shots.host || shots.links) {
+            if (shots.background || shots.host || shots.links || shots.map) {
               const named = await placeShots(res.value.id, k, made, shots);
               if (named && named !== made && (await changePlan(res.value.id, k, named)).ok) made = named;
             }

@@ -509,4 +509,10 @@ export const ptPT: Translation<typeof en> = {
   "plan.placeRemove": "Remover local",
   "plan.offBy": "{name} cancelou este plano.",
   "plan.offYou": "Cancelou este plano.",
+  "plan.shelfParty": "Celebrações",
+  "plan.shelfFood": "Comida e bebida",
+  "plan.shelfOutdoors": "Ao ar livre",
+  "plan.shelfFun": "Diversão e jogos",
+  "plan.photosRoom": "Pode adicionar mais {count}.",
+  "plan.photosMore": "Adicionar mais",
 };

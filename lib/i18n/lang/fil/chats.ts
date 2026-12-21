@@ -499,4 +499,10 @@ export const fil: Translation<typeof en> = {
   "plan.placeRemove": "Alisin ang lokasyon",
   "plan.offBy": "Kinansela ni {name} ang planong ito.",
   "plan.offYou": "Kinansela mo ang planong ito.",
+  "plan.shelfParty": "Mga pagdiriwang",
+  "plan.shelfFood": "Pagkain at inumin",
+  "plan.shelfOutdoors": "Sa labas",
+  "plan.shelfFun": "Saya at laro",
+  "plan.photosRoom": "Makakapagdagdag ka pa ng {count}.",
+  "plan.photosMore": "Magdagdag pa",
 };

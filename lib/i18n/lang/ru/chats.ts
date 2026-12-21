@@ -531,4 +531,10 @@ export const ru: Translation<typeof en> = {
   "plan.placeRemove": "Удалить место",
   "plan.offBy": "{name} отменил(а) этот план.",
   "plan.offYou": "Вы отменили этот план.",
+  "plan.shelfParty": "Праздники",
+  "plan.shelfFood": "Еда и напитки",
+  "plan.shelfOutdoors": "На природе",
+  "plan.shelfFun": "Игры и развлечения",
+  "plan.photosRoom": "Можно добавить ещё: {count}.",
+  "plan.photosMore": "Добавить ещё",
 };

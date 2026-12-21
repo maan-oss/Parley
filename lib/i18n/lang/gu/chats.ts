@@ -499,4 +499,10 @@ export const gu: Translation<typeof en> = {
   "plan.placeRemove": "સ્થળ દૂર કરો",
   "plan.offBy": "{name}એ આ પ્લાન રદ કર્યો.",
   "plan.offYou": "તમે આ પ્લાન રદ કર્યો.",
+  "plan.shelfParty": "ઉજવણીઓ",
+  "plan.shelfFood": "ખાણી-પીણી",
+  "plan.shelfOutdoors": "ખુલ્લામાં",
+  "plan.shelfFun": "મજા અને રમતો",
+  "plan.photosRoom": "તમે હજી {count} ઉમેરી શકો છો.",
+  "plan.photosMore": "વધુ ઉમેરો",
 };

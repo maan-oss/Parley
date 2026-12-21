@@ -12,7 +12,8 @@ import { DateTimeCard } from "./schedule";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { COVER_SHELVES, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
-import { PLACE_ICONS, PlaceSheet } from "./plan-place";
+import { PLACE_ICONS, PlaceMap, PlaceSheet } from "./plan-place";
+import { drawPlaceMap } from "./plan-map";
 import { linkPreviewFor } from "@/app/actions";
 
 // The form a plan is made and changed with (plan-sheet.tsx in the app, plan-page.tsx for its maker on its page): its cover
@@ -37,6 +38,8 @@ export interface PlanShots {
   background?: PlanPhotoPick;
   host?: PlanPhotoPick;
   links?: Record<string, PlanPhotoPick>;
+  // The small map of where it is (plan-map.ts).
+  map?: PlanPhotoPick;
 }
 
 export function PlanForm({
@@ -70,8 +73,40 @@ export function PlanForm({
   const [title, setTitle] = useState(from?.title ?? "");
   const [details, setDetails] = useState(from?.details ?? "");
   // Where it is: a place found in a search (its kind gives it a picture), or the words an older plan had.
-  const [where, setWhere] = useState<PlanPlace | null>(from?.where ?? (from?.place ? { name: from.place, kind: "pin" } : null));
+  // (Another plan's map stays with that plan: one started from it draws its own.)
+  const [where, setWhere] = useState<PlanPlace | null>(() => {
+    const had = from?.where;
+    if (!had) return from?.place ? { name: from.place, kind: "pin" } : null;
+    if (initial) return had;
+    const { map: _theirs, ...rest } = had;
+    void _theirs;
+    return rest;
+  });
   const [placing, setPlacing] = useState(false);
+  // The small map of a place found in a search: drawn as the place is picked, shown under its name here, and sent up with
+  // the plan. A place the plan already had keeps the map it had.
+  const [mapShot, setMapShot] = useState<{ at: string; pick: PlanPhotoPick; url: string } | null>(null);
+  const mapWork = useRef<Promise<void> | null>(null);
+  const mapDrawn = useRef<{ at: string; pick: PlanPhotoPick } | null>(null);
+  const mapAt = where && typeof where.lat === "number" && typeof where.lon === "number" && !where.map ? `${where.lat},${where.lon}` : null;
+  useEffect(() => {
+    if (!mapAt || !where) return;
+    let live = true;
+    mapWork.current = drawPlaceMap(where.lat as number, where.lon as number, where.kind === "city")
+      .then((jpeg) => {
+        if (!live || !jpeg) return;
+        mapDrawn.current = { at: mapAt, pick: { full: jpeg, thumb: jpeg } };
+        setMapShot({ at: mapAt, pick: mapDrawn.current.pick, url: URL.createObjectURL(new Blob([jpeg], { type: "image/jpeg" })) });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+    // (The place's own point is what it is drawn from.)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapAt]);
+  const keptMap = usePlanPhoto(planRef?.id ?? "", planRef?.key, where?.map).url;
+  const mapUrl = where?.map ? keptMap : mapShot && mapShot.at === mapAt ? mapShot.url : null;
   const [cover, setCover] = useState(from?.cover ?? PLAN_ART);
   // The background: its own photo (kept as it was, or a new one picked here), or one of the covers.
   const [keepPhoto, setKeepPhoto] = useState(!!initial?.photo);
@@ -249,6 +284,9 @@ export function PlanForm({
     // The pictures that go up with it: its background, its links' cards, and its host's face (once: a plan that has one keeps it).
     const shots: PlanShots = {};
     if (picked) shots.background = picked.pick;
+    // Its map, if the place was picked a moment ago and is still being drawn: waited for, a few seconds at most.
+    if (mapAt && mapDrawn.current?.at !== mapAt && mapWork.current) await Promise.race([mapWork.current, new Promise((r) => setTimeout(r, 5000))]);
+    if (mapAt && mapDrawn.current?.at === mapAt) shots.map = mapDrawn.current.pick;
     for (const l of links) if (linkShots[l.url] && !l.preview?.photo) (shots.links ??= {})[l.url] = linkShots[l.url].pick;
     if (initial?.hostPhoto) plan.hostPhoto = initial.hostPhoto;
     else if (hostFace) {
@@ -422,6 +460,7 @@ export function PlanForm({
             })()}
             <span className={cn("max-w-full truncate text-[17px] leading-[22px]", where && "font-medium")} dir="auto">{where?.name ?? t("thread.preview.location")}</span>
             {where?.detail && <span className="-mt-0.5 max-w-full truncate text-[13px] leading-[18px] text-muted-foreground" dir="auto">{where.detail}</span>}
+            {where && mapUrl && <PlaceMap src={mapUrl} kind={where.kind} className="mt-2 w-full" />}
           </button>
           <PlaceSheet open={placing} onClose={() => setPlacing(false)} value={where} onPick={setWhere} />
         </div>
