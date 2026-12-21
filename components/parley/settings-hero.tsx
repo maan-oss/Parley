@@ -120,6 +120,7 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
           </div>
         }
       />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
     </>
   );
 }
