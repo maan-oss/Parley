@@ -523,4 +523,12 @@ export const it: Translation<typeof en> = {
   "front.sharedWith": "Quello che avete condiviso",
   "front.empty": "I piani, le foto e i link che vi mandate si raccolgono qui.",
   "front.open": "Condivisi",
+  "front.plans": "Piani",
+  "front.plansEmpty": "Qui compaiono i piani creati in questa chat.",
+  "plan.ogInvited": "Sei invitato",
+  "plan.way.title": "In arrivo",
+  "plan.way.none": "Nessuno condivide ancora il proprio percorso fin qui.",
+  "plan.way.share": "Condividi il mio percorso fin lì",
+  "plan.way.toGo": "Mancano {distance}",
+  "plan.way.arrived": "Arrivato alle {time}",
 };

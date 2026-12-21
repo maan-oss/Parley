@@ -262,4 +262,11 @@ export const ja: Translation<typeof en> = {
   "board.public.get": "Parleyを入手",
   "board.public.footer": "Parleyはプライベートなメッセンジャーです。グループはメモ、リスト、リンク、日付を一番上のボードに置いています。",
   "board.public.makeOwn": "グループのボードを作る",
+  "board.notices": "お知らせ",
+  "board.comingUp": "予定",
+  "board.lists": "リスト",
+  "board.notes": "メモ",
+  "board.links": "リンク",
+  "board.earlier": "過ぎた日付（{count}）",
+  "board.addTitle": "追加するもの",
 };

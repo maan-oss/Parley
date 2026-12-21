@@ -115,9 +115,10 @@ try {
   await sheet.locator("[data-board-save]").click();
   await check("the note is on the board", A.locator('[data-board-card="note"]').waitFor({ timeout: T }));
 
+  // Add opens a drawer of the four kinds as tiles; a tile opens Add to board on that kind.
   await A.locator("[data-board-add]").click();
+  await A.locator('[data-board-start="list"]').click();
   await sheet.waitFor({ timeout: T });
-  await sheet.locator('[data-board-kind="list"]').click();
   await sheet.getByLabel("List name", { exact: true }).fill("Who’s bringing what");
   for (const line of ["Balls", "Bibs", "Cones", "Water"]) {
     const row = sheet.locator("[data-board-row]").last();
@@ -128,18 +129,20 @@ try {
   await sheet.locator("[data-board-save]").click();
   await check("the list is on the board", A.locator('[data-board-card="list"]').waitFor({ timeout: T }));
 
+  // Add opens a drawer of the four kinds as tiles; a tile opens Add to board on that kind.
   await A.locator("[data-board-add]").click();
+  await A.locator('[data-board-start="link"]').click();
   await sheet.waitFor({ timeout: T });
-  await sheet.locator('[data-board-kind="link"]').click();
   await sheet.getByLabel("Link", { exact: true }).fill("maps.google.com/?q=Victoria+Park+Brisbane");
   await sheet.getByLabel("Name (optional)", { exact: true }).fill("Victoria Park, pitch 3");
   await sheet.locator('[data-board-tone="3"]').click();
   await sheet.locator("[data-board-save]").click();
   await check("the link is on the board", A.locator('[data-board-card="link"]').waitFor({ timeout: T }));
 
+  // Add opens a drawer of the four kinds as tiles; a tile opens Add to board on that kind.
   await A.locator("[data-board-add]").click();
+  await A.locator('[data-board-start="date"]').click();
   await sheet.waitFor({ timeout: T });
-  await sheet.locator('[data-board-kind="date"]').click();
   await sheet.getByLabel("What’s on", { exact: true }).fill("Grand final");
   await sheet.getByLabel("Place (optional)", { exact: true }).fill("Victoria Park");
   await sheet.locator('[data-board-tone="4"]').click();

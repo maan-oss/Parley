@@ -274,4 +274,11 @@ export const lv: Translation<typeof en> = {
   "board.public.get": "Iegūt Parley",
   "board.public.footer": "Parley ir privāta ziņapmaiņas lietotne. Grupas tur savas piezīmes, sarakstus, saites un datumus uz dēļa augšā.",
   "board.public.makeOwn": "Izveidojiet dēli savai grupai",
+  "board.notices": "Paziņojumi",
+  "board.comingUp": "Gaidāms",
+  "board.lists": "Saraksti",
+  "board.notes": "Piezīmes",
+  "board.links": "Saites",
+  "board.earlier": "Pagājušie datumi ({count})",
+  "board.addTitle": "Ko pievienot",
 };

@@ -532,4 +532,12 @@ export const sr: Translation<typeof en> = {
   "front.sharedWith": "Шта сте вас двоје поделили",
   "front.empty": "Планови, фотографије и везе које једно другом шаљете скупљају се овде.",
   "front.open": "Подељено",
+  "front.plans": "Планови",
+  "front.plansEmpty": "Овде се приказују планови направљени у овом ћаскању.",
+  "plan.ogInvited": "Позвани сте",
+  "plan.way.title": "На путу",
+  "plan.way.none": "Још нико не дели пут довде.",
+  "plan.way.share": "Подели мој пут дотле",
+  "plan.way.toGo": "Још {distance}",
+  "plan.way.arrived": "Стигао у {time}",
 };

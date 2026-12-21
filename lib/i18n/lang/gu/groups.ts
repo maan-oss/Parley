@@ -262,4 +262,11 @@ export const gu: Translation<typeof en> = {
   "board.public.get": "Parley મેળવો",
   "board.public.footer": "Parley એક ખાનગી મેસેન્જર છે. ગ્રુપ તેમની નોંધો, યાદીઓ, લિંક અને તારીખો ટોચ પરના બોર્ડ પર રાખે છે.",
   "board.public.makeOwn": "તમારા ગ્રુપ માટે બોર્ડ બનાવો",
+  "board.notices": "સૂચનાઓ",
+  "board.comingUp": "આવનારું",
+  "board.lists": "યાદીઓ",
+  "board.notes": "નોંધો",
+  "board.links": "લિંક",
+  "board.earlier": "ગયેલી તારીખો ({count})",
+  "board.addTitle": "શું ઉમેરવું",
 };

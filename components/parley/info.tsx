@@ -6,7 +6,7 @@ import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AtSign, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
+import { AtSign, CalendarDays, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
@@ -41,6 +41,7 @@ import { bubbleName } from "./theme-bubbles";
 import { retrySealedImage } from "./sealed-retry";
 import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
+import { ChatPlansSheet, useChatPlans } from "./chat-front";
 import { JoinRequestsSheet } from "./join-requests";
 import { BoardTile } from "./board-view";
 import { VoiceNote, mediaItems } from "./messages";
@@ -87,6 +88,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [wall, setWall] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [viewer, setViewer] = useState<{ items: ViewerItem[]; start: number } | null>(null);
+  const [plansOpen, setPlansOpen] = useState(false);
+  const chatPlans = useChatPlans(chat);
   const [starredOpen, setStarredOpen] = useState(false);
   const [more, setMore] = useState<{ x: number; y: number } | null>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
@@ -673,6 +676,10 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               </div>
             )}
           </div>
+          {/* The plans made in this chat (chat-front.tsx), each opening as its card, the way Media, links and docs opens. */}
+          {chatPlans.length > 0 && (
+            <Row icon={CalendarDays} title={t("chats.front.plans")} value={format.number(chatPlans.length)} onClick={() => setPlansOpen(true)} />
+          )}
           {/* Opens over the info in a sheet, as Media, links and docs does. */}
           <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : undefined} onClick={() => setStarredOpen(true)} />
         </Group>
@@ -959,6 +966,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <RefusedSheet result={refused} onClose={() => setRefused(null)} />
       <AnimatePresence>
         <JoinRequestsSheet open={requestsOpen} onClose={() => setRequestsOpen(false)} chat={chat} />
+        <ChatPlansSheet chat={chat} open={plansOpen} onClose={() => setPlansOpen(false)} />
         {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} canSave={!chat.advancedPrivacy} />}
         {isGroup && (
           <BannerToneSheet

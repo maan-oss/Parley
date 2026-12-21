@@ -516,4 +516,12 @@ export const fa: Translation<typeof en> = {
   "front.sharedWith": "آنچه شما دو نفر هم‌رسانی کرده‌اید",
   "front.empty": "برنامه‌ها، عکس‌ها و پیوندهایی که برای هم می‌فرستید اینجا جمع می‌شوند.",
   "front.open": "هم‌رسانی‌شده",
+  "front.plans": "برنامه‌ها",
+  "front.plansEmpty": "برنامه‌هایی که در این گفتگو ساخته شده‌اند اینجا نشان داده می‌شوند.",
+  "plan.ogInvited": "شما دعوت شده‌اید",
+  "plan.way.title": "در راه",
+  "plan.way.none": "هنوز کسی مسیرش تا اینجا را هم‌رسانی نمی‌کند.",
+  "plan.way.share": "هم‌رسانی مسیرم تا آنجا",
+  "plan.way.toGo": "{distance} مانده",
+  "plan.way.arrived": "ساعت {time} رسید",
 };

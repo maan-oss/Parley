@@ -516,4 +516,12 @@ export const rw: Translation<typeof en> = {
   "front.sharedWith": "Ibyo mwembi mwasangiye",
   "front.empty": "Imigambi, amafoto n’imiyoboro mwohererezanya biteranira hano.",
   "front.open": "Byasangiwe",
+  "front.plans": "Imigambi",
+  "front.plansEmpty": "Imigambi yakozwe muri iki kiganiro igaragara hano.",
+  "plan.ogInvited": "Waratumiwe",
+  "plan.way.title": "Mu nzira",
+  "plan.way.none": "Nta muntu urasangiza inzira ye aza hano.",
+  "plan.way.share": "Sangiza inzira yanjye ngerayo",
+  "plan.way.toGo": "Hasigaye {distance}",
+  "plan.way.arrived": "Yahageze saa {time}",
 };

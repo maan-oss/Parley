@@ -267,4 +267,11 @@ export const ptPT: Translation<typeof en> = {
   "board.public.get": "Obter o Parley",
   "board.public.footer": "O Parley é um serviço de mensagens privado. Os grupos guardam as notas, listas, ligações e datas num mural no topo.",
   "board.public.makeOwn": "Crie um mural para o seu grupo",
+  "board.notices": "Avisos",
+  "board.comingUp": "Em breve",
+  "board.lists": "Listas",
+  "board.notes": "Notas",
+  "board.links": "Ligações",
+  "board.earlier": "Datas passadas ({count})",
+  "board.addTitle": "O que adicionar",
 };

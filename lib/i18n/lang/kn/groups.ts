@@ -262,4 +262,11 @@ export const kn: Translation<typeof en> = {
   "board.public.get": "Parley ಪಡೆಯಿರಿ",
   "board.public.footer": "Parley ಒಂದು ಖಾಸಗಿ ಮೆಸೆಂಜರ್. ಗುಂಪುಗಳು ತಮ್ಮ ಟಿಪ್ಪಣಿಗಳು, ಪಟ್ಟಿಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ದಿನಾಂಕಗಳನ್ನು ಮೇಲಿನ ಬೋರ್ಡ್‌ನಲ್ಲಿ ಇಡುತ್ತವೆ.",
   "board.public.makeOwn": "ನಿಮ್ಮ ಗುಂಪಿಗೆ ಬೋರ್ಡ್ ಮಾಡಿ",
+  "board.notices": "ಸೂಚನೆಗಳು",
+  "board.comingUp": "ಮುಂಬರುವುದು",
+  "board.lists": "ಪಟ್ಟಿಗಳು",
+  "board.notes": "ಟಿಪ್ಪಣಿಗಳು",
+  "board.links": "ಲಿಂಕ್‌ಗಳು",
+  "board.earlier": "ಕಳೆದ ದಿನಾಂಕಗಳು ({count})",
+  "board.addTitle": "ಏನು ಸೇರಿಸಬೇಕು",
 };

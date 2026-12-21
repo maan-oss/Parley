@@ -516,4 +516,12 @@ export const el: Translation<typeof en> = {
   "front.sharedWith": "Όσα έχετε μοιραστεί οι δύο σας",
   "front.empty": "Τα σχέδια, οι φωτογραφίες και οι σύνδεσμοι που στέλνετε ο ένας στον άλλον συγκεντρώνονται εδώ.",
   "front.open": "Κοινόχρηστα",
+  "front.plans": "Σχέδια",
+  "front.plansEmpty": "Εδώ εμφανίζονται τα σχέδια που φτιάχτηκαν σε αυτή τη συνομιλία.",
+  "plan.ogInvited": "Είστε καλεσμένοι",
+  "plan.way.title": "Καθ’ οδόν",
+  "plan.way.none": "Κανείς δεν μοιράζεται ακόμα τη διαδρομή του ως εδώ.",
+  "plan.way.share": "Κοινοποίηση της διαδρομής μου",
+  "plan.way.toGo": "Απομένουν {distance}",
+  "plan.way.arrived": "Έφτασε στις {time}",
 };

@@ -516,4 +516,12 @@ export const lo: Translation<typeof en> = {
   "front.sharedWith": "ສິ່ງທີ່ທ່ານສອງແບ່ງປັນ",
   "front.empty": "ແຜນ, ຮູບ ແລະ ລິ້ງທີ່ສົ່ງຫາກັນຈະມາລວມຢູ່ບ່ອນນີ້.",
   "front.open": "ແບ່ງປັນແລ້ວ",
+  "front.plans": "ແຜນ",
+  "front.plansEmpty": "ແຜນທີ່ສ້າງໃນແຊັດນີ້ຈະສະແດງຢູ່ບ່ອນນີ້.",
+  "plan.ogInvited": "ທ່ານໄດ້ຮັບເຊີນ",
+  "plan.way.title": "ກຳລັງມາ",
+  "plan.way.none": "ຍັງບໍ່ມີໃຜແບ່ງປັນເສັ້ນທາງມາທີ່ນີ້ເທື່ອ.",
+  "plan.way.share": "ແບ່ງປັນເສັ້ນທາງຂອງຂ້ອຍໄປທີ່ນັ້ນ",
+  "plan.way.toGo": "ອີກ {distance}",
+  "plan.way.arrived": "ມາຮອດເວລາ {time}",
 };

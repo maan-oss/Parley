@@ -262,4 +262,11 @@ export const pa: Translation<typeof en> = {
   "board.public.get": "Parley ਲਓ",
   "board.public.footer": "Parley ਇੱਕ ਨਿੱਜੀ ਮੈਸੇਂਜਰ ਹੈ। ਗਰੁੱਪ ਆਪਣੇ ਨੋਟ, ਸੂਚੀਆਂ, ਲਿੰਕ ਅਤੇ ਤਾਰੀਖਾਂ ਸਭ ਤੋਂ ਉੱਪਰ ਇੱਕ ਬੋਰਡ ’ਤੇ ਰੱਖਦੇ ਹਨ।",
   "board.public.makeOwn": "ਆਪਣੇ ਗਰੁੱਪ ਲਈ ਬੋਰਡ ਬਣਾਓ",
+  "board.notices": "ਸੂਚਨਾਵਾਂ",
+  "board.comingUp": "ਆਉਣ ਵਾਲਾ",
+  "board.lists": "ਸੂਚੀਆਂ",
+  "board.notes": "ਨੋਟ",
+  "board.links": "ਲਿੰਕ",
+  "board.earlier": "ਬੀਤੀਆਂ ਤਾਰੀਖਾਂ ({count})",
+  "board.addTitle": "ਕੀ ਜੋੜਨਾ ਹੈ",
 };

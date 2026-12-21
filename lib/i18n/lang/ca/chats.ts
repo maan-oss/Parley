@@ -526,4 +526,12 @@ export const ca: Translation<typeof en> = {
   "front.sharedWith": "El que heu compartit tots dos",
   "front.empty": "Els plans, les fotos i els enllaços que us envieu es reuneixen aquí.",
   "front.open": "Compartit",
+  "front.plans": "Plans",
+  "front.plansEmpty": "Aquí surten els plans fets en aquest xat.",
+  "plan.ogInvited": "Estàs convidat",
+  "plan.way.title": "De camí",
+  "plan.way.none": "Encara ningú no comparteix el camí fins aquí.",
+  "plan.way.share": "Compartir el meu camí fins allà",
+  "plan.way.toGo": "Falten {distance}",
+  "plan.way.arrived": "Ha arribat a les {time}",
 };

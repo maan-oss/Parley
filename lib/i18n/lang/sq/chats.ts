@@ -516,4 +516,12 @@ export const sq: Translation<typeof en> = {
   "front.sharedWith": "Çfarë keni ndarë ju të dy",
   "front.empty": "Planet, fotot dhe lidhjet që i dërgoni njëri-tjetrit mblidhen këtu.",
   "front.open": "E ndarë",
+  "front.plans": "Plane",
+  "front.plansEmpty": "Këtu shfaqen planet e bëra në këtë bisedë.",
+  "plan.ogInvited": "Je i ftuar",
+  "plan.way.title": "Në rrugë",
+  "plan.way.none": "Askush nuk po ndan ende rrugën deri këtu.",
+  "plan.way.share": "Ndaj rrugën time deri atje",
+  "plan.way.toGo": "Edhe {distance}",
+  "plan.way.arrived": "Mbërriti në {time}",
 };

@@ -534,4 +534,12 @@ export const lv: Translation<typeof en> = {
   "front.sharedWith": "Ko jūs abi esat kopīgojuši",
   "front.empty": "Plāni, fotoattēli un saites, ko sūtāt viens otram, sakrājas šeit.",
   "front.open": "Kopīgots",
+  "front.plans": "Plāni",
+  "front.plansEmpty": "Šajā tērzēšanā izveidotie plāni redzami šeit.",
+  "plan.ogInvited": "Jūs esat uzaicināts",
+  "plan.way.title": "Ceļā",
+  "plan.way.none": "Vēl neviens nedalās ar ceļu līdz šejienei.",
+  "plan.way.share": "Dalīties ar manu ceļu turp",
+  "plan.way.toGo": "Vēl {distance}",
+  "plan.way.arrived": "Ieradās {time}",
 };

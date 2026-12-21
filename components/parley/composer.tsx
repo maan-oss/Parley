@@ -9,7 +9,7 @@ import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffec
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -41,7 +41,8 @@ import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useI
 import { lazyPart, useLatch } from "./lazy";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
-import { rememberLiveShare } from "./live-location";
+import { rememberCheckIn, rememberLiveShare } from "./live-location";
+import { LOCATION_ANSWER, LOCATION_GO } from "./location-ask";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadAhead, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
@@ -386,6 +387,30 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue">(null);
   // An event begun from a time in a message (a chip, thread.tsx): its name and time filled in.
   const [eventDraft, setEventDraft] = useState<{ title: string; at: number } | null>(null);
+  // The ask for where they are being answered (location-ask.tsx): the answer goes as a reply to it.
+  const [askFor, setAskFor] = useState<string | null>(null);
+  // A plan's place to share the way to (plan-way.tsx): the sheet opens on "Until I arrive" there.
+  const [goTo, setGoTo] = useState<LiveDest | null>(null);
+  useEffect(() => {
+    const go = (e: Event) => {
+      const d = (e as CustomEvent<{ chatId: string; dest: LiveDest }>).detail;
+      if (d.chatId !== chat.id) return;
+      setGoTo(d.dest);
+      setSheet("location");
+    };
+    window.addEventListener(LOCATION_GO, go);
+    return () => window.removeEventListener(LOCATION_GO, go);
+  }, [chat.id]);
+  useEffect(() => {
+    const answer = (e: Event) => {
+      const d = (e as CustomEvent<{ chatId: string; askId: string }>).detail;
+      if (d.chatId !== chat.id) return;
+      setAskFor(d.askId);
+      setSheet("location");
+    };
+    window.addEventListener(LOCATION_ANSWER, answer);
+    return () => window.removeEventListener(LOCATION_ANSWER, answer);
+  }, [chat.id]);
   useEffect(() => {
     const begin = (e: Event) => {
       const d = (e as CustomEvent<{ chatId: string; title: string; at: number }>).detail;
@@ -1724,15 +1749,33 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // carries the name of the place the sheet found for it, when it found one.
   const sendPin = (pos: { lat: number; lng: number; place?: string }) => {
     setSheet(null);
-    sendTo({ kind: "location", meta: { place: pos.place || "My current location", lat: pos.lat, lng: pos.lng }, replyToId: reply });
+    sendTo({ kind: "location", meta: { place: pos.place || "My current location", lat: pos.lat, lng: pos.lng }, replyToId: askFor ?? reply });
+    setAskFor(null);
     onCancelReply();
   };
-  const shareLive = (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => {
+  // Asking where they are (location-ask.tsx): a card in the chat with a way for them to answer in one tap.
+  const askLocation = () => {
+    sendTo({ kind: "text", body: t("thread.askLocation.body"), meta: { locAsk: 1 } });
+  };
+  const shareLive = (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest, checkIn?: number) => {
     setSheet(null);
     // The share's own key: the message carries it to the people it is sent to, and each position is sealed with it. A
     // destination ("Until I arrive") is sealed in the message like the first position.
-    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: liveFrom(ms), key: newKey(), ...(dest ? { dest } : {}) }, replyToId: reply });
+    const id = sendTo({ kind: "location", meta: { place: "Live location", lat: pos.lat, lng: pos.lng, live: liveFrom(ms), key: newKey(), ...(dest ? { dest } : {}) }, replyToId: askFor ?? reply });
+    setAskFor(null);
     if (id) rememberLiveShare(id);
+    // Check in: the message that tells them you haven't arrived, sealed now and held by the server until its time, as a reply
+    // to the share so it sits with the map. Arriving takes it back (live-location.tsx).
+    if (id && dest && checkIn) {
+      const first = state.me.name.split(" ")[0] || state.me.name;
+      const body = dest.name
+        ? t("thread.checkIn.alertPlace", { name: first, place: dest.name, time: format.clock(checkIn) })
+        : t("thread.checkIn.alert", { name: first, time: format.clock(checkIn) });
+      void scheduleSend(chat.id, { kind: "text", body, replyToId: id }, checkIn).then((res) => {
+        if (res.ok && res.id) rememberCheckIn(id, res.id);
+        else toast(t("thread.checkIn.failed"));
+      });
+    }
     onCancelReply();
   };
 
@@ -1757,6 +1800,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         ]
       : []),
     { key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") },
+    // Ask where they are (WhatsApp is testing the same; KakaoTalk asks the other person to agree before a map shows anyone).
+    ...(!broadcast ? [{ key: "askLocation", label: t("thread.askLocation.menu"), icon: LocateFixed, run: askLocation }] : []),
     { key: "contact", label: t("thread.preview.contact"), icon: Contact, run: () => setSheet("contact") },
     { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => void pickDocument() },
     { key: "scan", label: t("media.attach.scan"), icon: ScanLine, run: () => setScanning(true) },
@@ -2479,7 +2524,20 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       )}
       {guard.sheet}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
-      <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
+      <LocationSheet
+        open={sheet === "location"}
+        onClose={() => {
+          setSheet(null);
+          setAskFor(null);
+          setGoTo(null);
+        }}
+        onSendPin={sendPin}
+        onShareLive={(...args) => {
+          setGoTo(null);
+          shareLive(...args);
+        }}
+        preset={goTo}
+      />
       {sheetsUsed.maker && <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(made) => void sendMadeSticker(made)} />}
       {sheetsUsed.gif && <GifMaker file={gifVideo} onClose={() => setGifVideo(null)} onDone={sendMadeGif} />}
       {sheetsUsed.pack && <StickerPackSheet open={packOpen} onClose={() => setPackOpen(false)} onSend={sendStickerPack} />}

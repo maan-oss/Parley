@@ -288,4 +288,11 @@ export const uk: Translation<typeof en> = {
   "board.public.get": "Завантажити Parley",
   "board.public.footer": "Parley — приватний месенджер. Групи тримають нотатки, списки, посилання й дати на дошці вгорі.",
   "board.public.makeOwn": "Зробіть дошку для своєї групи",
+  "board.notices": "Оголошення",
+  "board.comingUp": "Незабаром",
+  "board.lists": "Списки",
+  "board.notes": "Нотатки",
+  "board.links": "Посилання",
+  "board.earlier": "Минулі дати ({count})",
+  "board.addTitle": "Що додати",
 };

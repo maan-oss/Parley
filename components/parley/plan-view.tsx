@@ -23,6 +23,14 @@ import { PlanWatch } from "./plan-news";
 import { PlanPhotos } from "./plan-photos";
 import { GrowOverlay } from "./grow-overlay";
 
+// On the plan's day: who is on their way, on the live map (loaded only then).
+const PlanOnTheWay = lazyPart(() => import("./plan-way").then((m) => m.PlanOnTheWay));
+// From four hours before a plan starts until an hour after it ends.
+function onTheDay(at: { start: number; end?: number }): boolean {
+  const now = Date.now();
+  return now >= at.start - 4 * 3_600_000 && now <= (at.end ?? at.start + 3 * 3_600_000) + 3_600_000;
+}
+
 // A plan's page: its cover with the name, when and where, the question (Going, Maybe, Can't go), the times to choose between
 // while it's finding one, the things to bring, and who has answered. Anyone with the link sees the same page, signed in or
 // not; its maker also changes it, picks the time and can call it off. It stays up to date while it's open (plan-live.ts).
@@ -60,7 +68,7 @@ const INVITE_LOOK = {
   colorScheme: "dark",
 } as CSSProperties;
 
-export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey: string | null | undefined; onBack?: () => void; footer?: ReactNode }) {
+export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; planKey: string | null | undefined; onBack?: () => void; footer?: ReactNode; chatId?: string }) {
   const { t, locale, format } = useI18n();
   const live = usePlan(id, planKey);
   const reduce = useReduceMotion();
@@ -514,6 +522,11 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                 {plan.where?.detail && <p className="line-clamp-2 text-[13px] leading-snug text-muted-foreground" dir="auto">{plan.where.detail}</p>}
               </div>
             </div>
+            {/* On the day, opened from a chat: who in that chat is on their way here, on the live map, and a way to share
+                yours (plan-way.tsx). */}
+            {chatId && plan.where?.lat !== undefined && plan.where.lon !== undefined && at && onTheDay(at) && (
+              <PlanOnTheWay chatId={chatId} dest={{ lat: plan.where.lat, lng: plan.where.lon, name: plan.where.name }} />
+            )}
             <div className="px-4 pt-3.5 pb-4">
               <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/16 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.98]" data-plan-directions>
                 <Navigation size={16} strokeWidth={2} aria-hidden />
@@ -1042,11 +1055,11 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
 }
 
 // A few faces of the people who can make a time, overlapping.
-// Inside the app: the plan over the screen it was opened from (grow-overlay.tsx), growing out of its card in a chat on a phone.
-export function PlanOverlay({ id, planKey, onClose, from }: { id: string; planKey: string; onClose: () => void; from?: () => HTMLElement | null }) {
+// Inside the app: the plan pushed in from the side over the screen it was opened from (grow-overlay.tsx), as the board is.
+export function PlanOverlay({ id, planKey, onClose, from, chatId }: { id: string; planKey: string; onClose: () => void; from?: () => HTMLElement | null; chatId?: string }) {
   return (
-    <GrowOverlay onClose={onClose} from={from}>
-      <PlanView id={id} planKey={planKey} onBack={onClose} />
+    <GrowOverlay onClose={onClose} from={from} side>
+      <PlanView id={id} planKey={planKey} onBack={onClose} chatId={chatId} />
     </GrowOverlay>
   );
 }

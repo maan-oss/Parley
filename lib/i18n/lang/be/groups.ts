@@ -287,4 +287,11 @@ export const be: Translation<typeof en> = {
   "board.public.get": "Атрымаць Parley",
   "board.public.footer": "Parley — прыватны мэсэнджар. Групы трымаюць нататкі, спісы, спасылкі і даты на дошцы ўверсе.",
   "board.public.makeOwn": "Зрабіце дошку для сваёй групы",
+  "board.notices": "Аб’явы",
+  "board.comingUp": "Наперадзе",
+  "board.lists": "Спісы",
+  "board.notes": "Нататкі",
+  "board.links": "Спасылкі",
+  "board.earlier": "Мінулыя даты ({count})",
+  "board.addTitle": "Што дадаць",
 };

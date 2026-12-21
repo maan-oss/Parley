@@ -262,4 +262,11 @@ export const ko: Translation<typeof en> = {
   "board.public.get": "Parley 받기",
   "board.public.footer": "Parley는 비공개 메신저예요. 그룹은 메모, 목록, 링크, 날짜를 맨 위 보드에 둬요.",
   "board.public.makeOwn": "내 그룹의 보드 만들기",
+  "board.notices": "공지",
+  "board.comingUp": "다가오는 일정",
+  "board.lists": "목록",
+  "board.notes": "메모",
+  "board.links": "링크",
+  "board.earlier": "지난 날짜 ({count})",
+  "board.addTitle": "무엇을 추가할까요",
 };

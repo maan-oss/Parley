@@ -280,4 +280,11 @@ export const sk: Translation<typeof en> = {
   "board.public.get": "Získať Parley",
   "board.public.footer": "Parley je súkromný messenger. Skupiny majú poznámky, zoznamy, odkazy a dátumy na nástenke hore.",
   "board.public.makeOwn": "Urobte nástenku pre svoju skupinu",
+  "board.notices": "Oznamy",
+  "board.comingUp": "Čoskoro",
+  "board.lists": "Zoznamy",
+  "board.notes": "Poznámky",
+  "board.links": "Odkazy",
+  "board.earlier": "Minulé dátumy ({count})",
+  "board.addTitle": "Čo pridať",
 };

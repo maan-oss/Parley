@@ -516,4 +516,12 @@ export const ps: Translation<typeof en> = {
   "front.sharedWith": "هغه څه چې تاسو دواړو شریک کړي",
   "front.empty": "هغه پلانونه، عکسونه او لینکونه چې یو بل ته یې لېږئ دلته راټولېږي.",
   "front.open": "شریک شوي",
+  "front.plans": "پلانونه",
+  "front.plansEmpty": "په دې چیټ کې جوړ شوي پلانونه دلته ښکاري.",
+  "plan.ogInvited": "تاسو بلل شوي یاست",
+  "plan.way.title": "په لاره کې",
+  "plan.way.none": "تر اوسه هیڅوک تر دې ځایه خپله لار نه شریکوي.",
+  "plan.way.share": "تر هغه ځایه زما لار شریکه کړئ",
+  "plan.way.toGo": "نور {distance}",
+  "plan.way.arrived": "په {time} ورسېد",
 };

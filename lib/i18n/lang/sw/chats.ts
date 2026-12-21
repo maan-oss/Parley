@@ -516,4 +516,12 @@ export const sw: Translation<typeof en> = {
   "front.sharedWith": "Mlichoshiriki ninyi wawili",
   "front.empty": "Mipango, picha na viungo mnavyotumiana hukusanyika hapa.",
   "front.open": "Vilivyoshirikiwa",
+  "front.plans": "Mipango",
+  "front.plansEmpty": "Mipango iliyofanywa kwenye gumzo hili inaonekana hapa.",
+  "plan.ogInvited": "Umealikwa",
+  "plan.way.title": "Njiani",
+  "plan.way.none": "Hakuna anayeshiriki njia yake kuja hapa bado.",
+  "plan.way.share": "Shiriki njia yangu kwenda huko",
+  "plan.way.toGo": "Zimebaki {distance}",
+  "plan.way.arrived": "Amefika saa {time}",
 };

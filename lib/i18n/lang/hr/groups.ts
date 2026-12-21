@@ -275,4 +275,11 @@ export const hr: Translation<typeof en> = {
   "board.public.get": "Preuzmi Parley",
   "board.public.footer": "Parley je privatni messenger. Grupe drže bilješke, popise, poveznice i datume na ploči na vrhu.",
   "board.public.makeOwn": "Napravite ploču za svoju grupu",
+  "board.notices": "Obavijesti",
+  "board.comingUp": "Uskoro",
+  "board.lists": "Popisi",
+  "board.notes": "Bilješke",
+  "board.links": "Poveznice",
+  "board.earlier": "Prošli datumi ({count})",
+  "board.addTitle": "Što dodati",
 };

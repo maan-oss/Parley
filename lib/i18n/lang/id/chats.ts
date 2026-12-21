@@ -516,4 +516,12 @@ export const id: Translation<typeof en> = {
   "front.sharedWith": "Yang kalian berdua bagikan",
   "front.empty": "Rencana, foto, dan tautan yang kalian kirim satu sama lain terkumpul di sini.",
   "front.open": "Dibagikan",
+  "front.plans": "Rencana",
+  "front.plansEmpty": "Rencana yang dibuat di chat ini muncul di sini.",
+  "plan.ogInvited": "Kamu diundang",
+  "plan.way.title": "Dalam perjalanan",
+  "plan.way.none": "Belum ada yang membagikan perjalanannya ke sini.",
+  "plan.way.share": "Bagikan perjalanan saya ke sana",
+  "plan.way.toGo": "{distance} lagi",
+  "plan.way.arrived": "Tiba pukul {time}",
 };

@@ -262,4 +262,11 @@ export const vi: Translation<typeof en> = {
   "board.public.get": "Tải Parley",
   "board.public.footer": "Parley là ứng dụng nhắn tin riêng tư. Các nhóm giữ ghi chú, danh sách, liên kết và ngày trên một bảng ở trên cùng.",
   "board.public.makeOwn": "Tạo bảng cho nhóm của bạn",
+  "board.notices": "Thông báo",
+  "board.comingUp": "Sắp tới",
+  "board.lists": "Danh sách",
+  "board.notes": "Ghi chú",
+  "board.links": "Liên kết",
+  "board.earlier": "Ngày đã qua ({count})",
+  "board.addTitle": "Thêm gì",
 };

@@ -263,4 +263,11 @@ export const es: Translation<typeof en> = {
   "board.public.get": "Descargar Parley",
   "board.public.footer": "Parley es una app de mensajería privada. Los grupos tienen sus notas, listas, enlaces y fechas en un tablón arriba del todo.",
   "board.public.makeOwn": "Haz un tablón para tu grupo",
+  "board.notices": "Avisos",
+  "board.comingUp": "Próximamente",
+  "board.lists": "Listas",
+  "board.notes": "Notas",
+  "board.links": "Enlaces",
+  "board.earlier": "Fechas pasadas ({count})",
+  "board.addTitle": "Qué añadir",
 };

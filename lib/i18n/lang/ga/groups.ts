@@ -298,4 +298,11 @@ export const ga: Translation<typeof en> = {
   "board.public.get": "Faigh Parley",
   "board.public.footer": "Is teachtaire príobháideach é Parley. Coinníonn grúpaí a nótaí, liostaí, naisc agus dátaí ar chlár ag an mbarr.",
   "board.public.makeOwn": "Déan clár do do ghrúpa",
+  "board.notices": "Fógraí",
+  "board.comingUp": "Le teacht",
+  "board.lists": "Liostaí",
+  "board.notes": "Nótaí",
+  "board.links": "Naisc",
+  "board.earlier": "Dátaí a chuaigh thart ({count})",
+  "board.addTitle": "Cad ba mhaith leat a chur leis",
 };

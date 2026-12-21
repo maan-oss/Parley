@@ -516,4 +516,12 @@ export const vi: Translation<typeof en> = {
   "front.sharedWith": "Những gì hai bạn đã chia sẻ",
   "front.empty": "Kế hoạch, ảnh và liên kết hai bạn gửi cho nhau được gom về đây.",
   "front.open": "Đã chia sẻ",
+  "front.plans": "Kế hoạch",
+  "front.plansEmpty": "Các kế hoạch tạo trong cuộc trò chuyện này hiện ở đây.",
+  "plan.ogInvited": "Bạn được mời",
+  "plan.way.title": "Đang đến",
+  "plan.way.none": "Chưa ai chia sẻ đường đến đây.",
+  "plan.way.share": "Chia sẻ đường tôi đến đó",
+  "plan.way.toGo": "Còn {distance}",
+  "plan.way.arrived": "Đã đến lúc {time}",
 };

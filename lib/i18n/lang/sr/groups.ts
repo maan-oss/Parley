@@ -275,4 +275,11 @@ export const sr: Translation<typeof en> = {
   "board.public.get": "Набави Parley",
   "board.public.footer": "Parley је приватни месинџер. Групе држе своје белешке, спискове, линкове и датуме на табли на врху.",
   "board.public.makeOwn": "Направите таблу за своју групу",
+  "board.notices": "Обавештења",
+  "board.comingUp": "Ускоро",
+  "board.lists": "Спискови",
+  "board.notes": "Белешке",
+  "board.links": "Везе",
+  "board.earlier": "Прошли датуми ({count})",
+  "board.addTitle": "Шта додати",
 };

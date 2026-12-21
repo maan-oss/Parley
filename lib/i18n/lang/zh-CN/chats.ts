@@ -516,4 +516,12 @@ export const zhCN: Translation<typeof en> = {
   "front.sharedWith": "你们俩分享过的",
   "front.empty": "你们互相发送的计划、照片和链接都汇集在这里。",
   "front.open": "共享",
+  "front.plans": "计划",
+  "front.plansEmpty": "在此聊天中创建的计划会显示在这里。",
+  "plan.ogInvited": "你受到了邀请",
+  "plan.way.title": "在路上",
+  "plan.way.none": "还没有人分享来这里的路线。",
+  "plan.way.share": "分享我去那里的路线",
+  "plan.way.toGo": "还有 {distance}",
+  "plan.way.arrived": "{time} 到达",
 };

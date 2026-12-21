@@ -262,4 +262,11 @@ export const ml: Translation<typeof en> = {
   "board.public.get": "Parley നേടുക",
   "board.public.footer": "Parley ഒരു സ്വകാര്യ മെസഞ്ചറാണ്. ഗ്രൂപ്പുകൾ അവയുടെ കുറിപ്പുകൾ, ലിസ്റ്റുകൾ, ലിങ്കുകൾ, തീയതികൾ എന്നിവ മുകളിലെ ബോർഡിൽ സൂക്ഷിക്കുന്നു.",
   "board.public.makeOwn": "നിങ്ങളുടെ ഗ്രൂപ്പിനായി ഒരു ബോർഡ് ഉണ്ടാക്കുക",
+  "board.notices": "അറിയിപ്പുകൾ",
+  "board.comingUp": "വരാനിരിക്കുന്നത്",
+  "board.lists": "പട്ടികകൾ",
+  "board.notes": "കുറിപ്പുകൾ",
+  "board.links": "ലിങ്കുകൾ",
+  "board.earlier": "കഴിഞ്ഞ തീയതികൾ ({count})",
+  "board.addTitle": "എന്ത് ചേർക്കണം",
 };

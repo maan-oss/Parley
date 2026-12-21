@@ -528,4 +528,12 @@ export const he: Translation<typeof en> = {
   "front.sharedWith": "מה ששיתפתם שניכם",
   "front.empty": "תוכניות, תמונות וקישורים שאתם שולחים זה לזה נאספים כאן.",
   "front.open": "משותף",
+  "front.plans": "תוכניות",
+  "front.plansEmpty": "תוכניות שנוצרו בצ׳אט הזה מופיעות כאן.",
+  "plan.ogInvited": "הוזמנת",
+  "plan.way.title": "בדרך",
+  "plan.way.none": "עדיין אף אחד לא משתף את הדרך לכאן.",
+  "plan.way.share": "שיתוף הדרך שלי לשם",
+  "plan.way.toGo": "עוד {distance}",
+  "plan.way.arrived": "הגיע ב-{time}",
 };

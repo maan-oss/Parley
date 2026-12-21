@@ -262,4 +262,11 @@ export const sv: Translation<typeof en> = {
   "board.public.get": "Skaffa Parley",
   "board.public.footer": "Parley är en privat meddelandeapp. Grupper har sina anteckningar, listor, länkar och datum på en tavla högst upp.",
   "board.public.makeOwn": "Gör en tavla för din grupp",
+  "board.notices": "Anslag",
+  "board.comingUp": "Kommande",
+  "board.lists": "Listor",
+  "board.notes": "Anteckningar",
+  "board.links": "Länkar",
+  "board.earlier": "Tidigare datum ({count})",
+  "board.addTitle": "Vad vill du lägga till",
 };

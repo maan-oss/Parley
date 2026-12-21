@@ -516,4 +516,12 @@ export const bg: Translation<typeof en> = {
   "front.sharedWith": "Какво сте споделили двамата",
   "front.empty": "Плановете, снимките и връзките, които си пращате, се събират тук.",
   "front.open": "Споделено",
+  "front.plans": "Планове",
+  "front.plansEmpty": "Плановете, създадени в този чат, се показват тук.",
+  "plan.ogInvited": "Поканени сте",
+  "plan.way.title": "На път",
+  "plan.way.none": "Още никой не споделя пътя си насам.",
+  "plan.way.share": "Сподели пътя ми дотам",
+  "plan.way.toGo": "Остават {distance}",
+  "plan.way.arrived": "Пристигна в {time}",
 };

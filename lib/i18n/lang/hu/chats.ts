@@ -516,4 +516,12 @@ export const hu: Translation<typeof en> = {
   "front.sharedWith": "Amit ketten megosztottatok",
   "front.empty": "Az egymásnak küldött tervek, fotók és linkek itt gyűlnek össze.",
   "front.open": "Megosztott",
+  "front.plans": "Tervek",
+  "front.plansEmpty": "Az ebben a csevegésben készült tervek itt jelennek meg.",
+  "plan.ogInvited": "Meghívtak",
+  "plan.way.title": "Úton",
+  "plan.way.none": "Még senki sem osztja meg az ide vezető útját.",
+  "plan.way.share": "Utam megosztása odáig",
+  "plan.way.toGo": "Még {distance}",
+  "plan.way.arrived": "Megérkezett: {time}",
 };

@@ -262,4 +262,11 @@ export const fi: Translation<typeof en> = {
   "board.public.get": "Hanki Parley",
   "board.public.footer": "Parley on yksityinen viestisovellus. Ryhmät pitävät muistiinpanonsa, listansa, linkkinsä ja päivänsä taululla ylälaidassa.",
   "board.public.makeOwn": "Tee taulu ryhmällesi",
+  "board.notices": "Tiedotteet",
+  "board.comingUp": "Tulossa",
+  "board.lists": "Listat",
+  "board.notes": "Muistiinpanot",
+  "board.links": "Linkit",
+  "board.earlier": "Menneet päivät ({count})",
+  "board.addTitle": "Mitä lisätään",
 };

@@ -262,4 +262,11 @@ export const th: Translation<typeof en> = {
   "board.public.get": "รับ Parley",
   "board.public.footer": "Parley เป็นแอปส่งข้อความส่วนตัว กลุ่มต่าง ๆ เก็บโน้ต รายการ ลิงก์ และวันที่ไว้บนบอร์ดด้านบนสุด",
   "board.public.makeOwn": "สร้างบอร์ดให้กลุ่มของคุณ",
+  "board.notices": "ประกาศ",
+  "board.comingUp": "ที่กำลังจะมา",
+  "board.lists": "รายการ",
+  "board.notes": "โน้ต",
+  "board.links": "ลิงก์",
+  "board.earlier": "วันที่ผ่านมา ({count})",
+  "board.addTitle": "จะเพิ่มอะไร",
 };

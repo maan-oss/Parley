@@ -262,4 +262,11 @@ export const de: Translation<typeof en> = {
   "board.public.get": "Parley holen",
   "board.public.footer": "Parley ist ein privater Messenger. Gruppen halten Notizen, Listen, Links und Termine auf einer Pinnwand ganz oben fest.",
   "board.public.makeOwn": "Mach eine Pinnwand für deine Gruppe",
+  "board.notices": "Hinweise",
+  "board.comingUp": "Demnächst",
+  "board.lists": "Listen",
+  "board.notes": "Notizen",
+  "board.links": "Links",
+  "board.earlier": "Vergangene Termine ({count})",
+  "board.addTitle": "Was hinzufügen",
 };

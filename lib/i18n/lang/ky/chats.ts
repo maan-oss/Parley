@@ -516,4 +516,12 @@ export const ky: Translation<typeof en> = {
   "front.sharedWith": "Экөөңүз бөлүшкөндөр",
   "front.empty": "Бири-бириңизге жөнөткөн пландар, сүрөттөр жана шилтемелер ушул жерге чогулат.",
   "front.open": "Бөлүшүлгөн",
+  "front.plans": "Пландар",
+  "front.plansEmpty": "Бул чатта түзүлгөн пландар ушул жерде көрүнөт.",
+  "plan.ogInvited": "Сиз чакырылдыңыз",
+  "plan.way.title": "Жолдо",
+  "plan.way.none": "Азырынча эч ким бул жерге жолун бөлүшкөн жок.",
+  "plan.way.share": "Ал жакка жолумду бөлүшүү",
+  "plan.way.toGo": "Дагы {distance}",
+  "plan.way.arrived": "{time} жетти",
 };

@@ -7,10 +7,10 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useState } from "react";
-import { LocateFixed, Radio } from "lucide-react";
+import { LocateFixed, Navigation, Radio } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { metersBetween } from "@/lib/message-meta";
-import type { LatLng } from "@/lib/google-maps";
+import { mapsLink, phoneMapsLink, type LatLng } from "@/lib/google-maps";
 import type { Id, Message, State, User } from "@/lib/types";
 import type { Translate } from "@/lib/i18n";
 import type { Formatters } from "@/lib/i18n/format";
@@ -143,8 +143,8 @@ function LiveNowBody({ chatId }: { chatId: Id }) {
 
   return (
     <div className="flex flex-col gap-3 px-5 pb-5" data-live-now={chatId}>
-      <div className="relative h-[240px] md:h-[280px]">
-        <LiveMap id={chatId} people={people} here={mine ? null : you} focus={shown} />
+      <div className="relative h-[min(44dvh,360px)] md:h-[320px]">
+        <LiveMap id={chatId} people={people} here={mine ? null : you} focus={shown} onPick={(key) => setFocus(key === shown ? null : key)} />
         {shown && (
           <button
             type="button"
@@ -167,14 +167,14 @@ function LiveNowBody({ chatId }: { chatId: Id }) {
             const left = dest && at ? metersBetween(at, dest) : null;
             const on = shown === m.id;
             return (
-              <motion.li key={m.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0, transition: { ...fadeFast, delay: stagger(i) } }} exit={{ opacity: 0 }} className="border-b border-foreground/[0.06] last:border-b-0">
+              <motion.li key={m.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0, transition: { ...fadeFast, delay: stagger(i) } }} exit={{ opacity: 0 }} className="flex items-center border-b border-foreground/[0.06] last:border-b-0">
                 <button
                   type="button"
                   aria-pressed={on}
                   disabled={!at}
                   data-live-now-row={m.id}
                   onClick={() => setFocus(on ? null : m.id)}
-                  className={cn("flex min-h-[64px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] disabled:opacity-60", on && "bg-foreground/[0.06]")}
+                  className={cn("flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] disabled:opacity-60", on && "bg-foreground/[0.06]")}
                 >
                   <AvatarPin user={who} size={38} ripple={on} />
                   <span className="min-w-0 flex-1">
@@ -198,6 +198,19 @@ function LiveNowBody({ chatId }: { chatId: Id }) {
                     {t("thread.liveNow.until", { time: format.clock(m.meta.live?.until ?? 0) })}
                   </span>
                 </button>
+                {/* Directions to them, in the phone's maps app. */}
+                {!me && at && (
+                  <a
+                    href={phoneMapsLink(at, who?.name) ?? mapsLink(at)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("thread.liveNow.directions", { name: who?.name ?? "" })}
+                    className="me-3 grid size-10 shrink-0 place-items-center rounded-full bg-foreground/[0.07] transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.94]"
+                    data-live-now-directions={m.id}
+                  >
+                    <Navigation size={17} strokeWidth={2} aria-hidden />
+                  </a>
+                )}
               </motion.li>
             );
           })}

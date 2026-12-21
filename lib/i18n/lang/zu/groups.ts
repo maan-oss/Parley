@@ -262,4 +262,11 @@ export const zu: Translation<typeof en> = {
   "board.public.get": "Thola i-Parley",
   "board.public.footer": "I-Parley iyisithumeli semilayezo esiyimfihlo. Amaqembu agcina amanothi, uhlu, izixhumanisi nezinsuku zawo ebhodini eliphezulu.",
   "board.public.makeOwn": "Yenzela iqembu lakho ibhodi",
+  "board.notices": "Izaziso",
+  "board.comingUp": "Okuzayo",
+  "board.lists": "Uhlu",
+  "board.notes": "Amanothi",
+  "board.links": "Izixhumanisi",
+  "board.earlier": "Izinsuku ezedlule ({count})",
+  "board.addTitle": "Yini ozoyengeza",
 };

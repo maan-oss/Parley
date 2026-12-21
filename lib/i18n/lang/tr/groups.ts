@@ -262,4 +262,11 @@ export const tr: Translation<typeof en> = {
   "board.public.get": "Parley'yi edin",
   "board.public.footer": "Parley özel bir mesajlaşma uygulamasıdır. Gruplar notlarını, listelerini, bağlantılarını ve tarihlerini en üstteki bir panoda tutar.",
   "board.public.makeOwn": "Grubunuz için bir pano yapın",
+  "board.notices": "Duyurular",
+  "board.comingUp": "Yaklaşanlar",
+  "board.lists": "Listeler",
+  "board.notes": "Notlar",
+  "board.links": "Bağlantılar",
+  "board.earlier": "Geçmiş tarihler ({count})",
+  "board.addTitle": "Ne eklensin",
 };

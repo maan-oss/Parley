@@ -262,4 +262,11 @@ export const ur: Translation<typeof en> = {
   "board.public.get": "Parley حاصل کریں",
   "board.public.footer": "Parley ایک نجی میسنجر ہے۔ گروپ اپنے نوٹ، فہرستیں، لنک اور تاریخیں سب سے اوپر ایک بورڈ پر رکھتے ہیں۔",
   "board.public.makeOwn": "اپنے گروپ کے لیے بورڈ بنائیں",
+  "board.notices": "اعلانات",
+  "board.comingUp": "آنے والا",
+  "board.lists": "فہرستیں",
+  "board.notes": "نوٹس",
+  "board.links": "لنکس",
+  "board.earlier": "گزری تاریخیں ({count})",
+  "board.addTitle": "کیا شامل کریں",
 };

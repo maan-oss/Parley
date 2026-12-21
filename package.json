@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/i18n-json.mjs && node scripts/keep-screens.mjs && node scripts/presence-fix.mjs && next build && node scripts/build-files.mjs && node scripts/precompress.mjs",
+    "build": "node scripts/i18n-json.mjs && node scripts/keep-screens.mjs && node scripts/presence-fix.mjs && tsc --noEmit -p . && next build && node scripts/build-files.mjs && node scripts/precompress.mjs",
     "postinstall": "node scripts/keep-screens.mjs && node scripts/presence-fix.mjs",
     "start": "next start",
     "lint": "eslint",
@@ -56,6 +56,7 @@
     "libphonenumber-js": "1.13.15",
     "linkedom": "0.18.15",
     "lucide-react": "^1.55.0",
+    "maplibre-gl": "6.23.0",
     "mediabunny": "1.61.3",
     "mediasoup": "3.34.0",
     "mediasoup-client": "3.24.5",

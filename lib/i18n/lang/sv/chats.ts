@@ -516,4 +516,12 @@ export const sv: Translation<typeof en> = {
   "front.sharedWith": "Det ni två har delat",
   "front.empty": "Planer, bilder och länkar ni skickar till varandra samlas här.",
   "front.open": "Delat",
+  "front.plans": "Planer",
+  "front.plansEmpty": "Planer som gjorts i den här chatten visas här.",
+  "plan.ogInvited": "Du är inbjuden",
+  "plan.way.title": "På väg",
+  "plan.way.none": "Ingen delar ännu sin väg hit.",
+  "plan.way.share": "Dela min väg dit",
+  "plan.way.toGo": "{distance} kvar",
+  "plan.way.arrived": "Kom fram {time}",
 };

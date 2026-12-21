@@ -262,4 +262,11 @@ export const ms: Translation<typeof en> = {
   "board.public.get": "Dapatkan Parley",
   "board.public.footer": "Parley ialah aplikasi pesanan peribadi. Kumpulan menyimpan nota, senarai, pautan dan tarikh mereka pada papan di bahagian atas.",
   "board.public.makeOwn": "Buat papan untuk kumpulan anda",
+  "board.notices": "Notis",
+  "board.comingUp": "Akan datang",
+  "board.lists": "Senarai",
+  "board.notes": "Nota",
+  "board.links": "Pautan",
+  "board.earlier": "Tarikh lalu ({count})",
+  "board.addTitle": "Apa yang hendak ditambah",
 };

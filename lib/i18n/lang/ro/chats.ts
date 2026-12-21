@@ -533,4 +533,12 @@ export const ro: Translation<typeof en> = {
   "front.sharedWith": "Ce ați distribuit voi doi",
   "front.empty": "Planurile, fotografiile și linkurile pe care vi le trimiteți se adună aici.",
   "front.open": "Distribuite",
+  "front.plans": "Planuri",
+  "front.plansEmpty": "Aici apar planurile făcute în această conversație.",
+  "plan.ogInvited": "Ești invitat",
+  "plan.way.title": "Pe drum",
+  "plan.way.none": "Încă nimeni nu-și partajează drumul până aici.",
+  "plan.way.share": "Partajează-mi drumul până acolo",
+  "plan.way.toGo": "Mai sunt {distance}",
+  "plan.way.arrived": "A ajuns la {time}",
 };

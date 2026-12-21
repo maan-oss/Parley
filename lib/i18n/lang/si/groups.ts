@@ -262,4 +262,11 @@ export const si: Translation<typeof en> = {
   "board.public.get": "Parley ලබාගන්න",
   "board.public.footer": "Parley පෞද්ගලික පණිවිඩ යෙදුමකි. කණ්ඩායම් ඔවුන්ගේ සටහන්, ලැයිස්තු, සබැඳි සහ දින ඉහළින් ඇති පුවරුවක තබා ගනී.",
   "board.public.makeOwn": "ඔබේ කණ්ඩායමට පුවරුවක් හදන්න",
+  "board.notices": "දැන්වීම්",
+  "board.comingUp": "ඉදිරියට",
+  "board.lists": "ලැයිස්තු",
+  "board.notes": "සටහන්",
+  "board.links": "සබැඳි",
+  "board.earlier": "පසුගිය දින ({count})",
+  "board.addTitle": "එක් කළ යුත්තේ කුමක්ද",
 };

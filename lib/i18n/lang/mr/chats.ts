@@ -516,4 +516,12 @@ export const mr: Translation<typeof en> = {
   "front.sharedWith": "तुम्ही दोघांनी काय शेअर केले",
   "front.empty": "एकमेकांना पाठवलेले प्लॅन, फोटो आणि लिंक इथे जमा होतात.",
   "front.open": "शेअर केलेले",
+  "front.plans": "प्लॅन",
+  "front.plansEmpty": "या चॅटमध्ये बनवलेले प्लॅन इथे दिसतात.",
+  "plan.ogInvited": "तुम्हाला आमंत्रण आहे",
+  "plan.way.title": "वाटेत",
+  "plan.way.none": "अजून कोणी इथपर्यंतचा मार्ग शेअर करत नाही.",
+  "plan.way.share": "तिथपर्यंतचा माझा मार्ग शेअर करा",
+  "plan.way.toGo": "अजून {distance}",
+  "plan.way.arrived": "{time} वाजता पोहोचले",
 };

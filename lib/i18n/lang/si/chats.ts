@@ -516,4 +516,12 @@ export const si: Translation<typeof en> = {
   "front.sharedWith": "ඔබ දෙදෙනා බෙදාගත් දේ",
   "front.empty": "එකිනෙකාට යවන සැලසුම්, ඡායාරූප සහ සබැඳි මෙහි එකතු වේ.",
   "front.open": "බෙදාගත්",
+  "front.plans": "සැලසුම්",
+  "front.plansEmpty": "මෙම කතාබහේ සාදන ලද සැලසුම් මෙහි පෙන්වයි.",
+  "plan.ogInvited": "ඔබට ආරාධනා කර ඇත",
+  "plan.way.title": "මගදී",
+  "plan.way.none": "තවම කවුරුත් මෙතෙක් එන මග බෙදාගන්නේ නැත.",
+  "plan.way.share": "එතැනට මගේ මග බෙදාගන්න",
+  "plan.way.toGo": "තව {distance}",
+  "plan.way.arrived": "{time}ට පැමිණියා",
 };

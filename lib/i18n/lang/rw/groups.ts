@@ -262,4 +262,11 @@ export const rw: Translation<typeof en> = {
   "board.public.get": "Shaka Parley",
   "board.public.footer": "Parley ni porogaramu yo kohererezanya ubutumwa bwite. Amatsinda abika inyandiko, intonde, amahuza n’amatariki byayo ku kibaho cyo hejuru.",
   "board.public.makeOwn": "Kora ikibaho cy’itsinda ryawe",
+  "board.notices": "Amatangazo",
+  "board.comingUp": "Ibiri imbere",
+  "board.lists": "Urutonde",
+  "board.notes": "Inyandiko",
+  "board.links": "Imiyoboro",
+  "board.earlier": "Amatariki yashize ({count})",
+  "board.addTitle": "Icyo kongeramo",
 };

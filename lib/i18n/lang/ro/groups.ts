@@ -274,4 +274,11 @@ export const ro: Translation<typeof en> = {
   "board.public.get": "Ia Parley",
   "board.public.footer": "Parley e o aplicație de mesagerie privată. Grupurile își țin notele, listele, linkurile și datele pe un panou sus.",
   "board.public.makeOwn": "Fă un panou pentru grupul tău",
+  "board.notices": "Anunțuri",
+  "board.comingUp": "Urmează",
+  "board.lists": "Liste",
+  "board.notes": "Notițe",
+  "board.links": "Linkuri",
+  "board.earlier": "Date trecute ({count})",
+  "board.addTitle": "Ce adaugi",
 };

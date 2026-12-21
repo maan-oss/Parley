@@ -517,4 +517,12 @@ export const fr: Translation<typeof en> = {
   "front.sharedWith": "Ce que vous avez partagé tous les deux",
   "front.empty": "Les plans, photos et liens que vous vous envoyez se rassemblent ici.",
   "front.open": "Partagé",
+  "front.plans": "Plans",
+  "front.plansEmpty": "Les plans créés dans cette discussion apparaissent ici.",
+  "plan.ogInvited": "Vous êtes invité",
+  "plan.way.title": "En route",
+  "plan.way.none": "Personne ne partage encore son trajet jusqu’ici.",
+  "plan.way.share": "Partager mon trajet jusque-là",
+  "plan.way.toGo": "Encore {distance}",
+  "plan.way.arrived": "Arrivé à {time}",
 };

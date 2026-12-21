@@ -558,4 +558,12 @@ export const sl: Translation<typeof en> = {
   "front.sharedWith": "Kar sta delila vidva",
   "front.empty": "Načrti, fotografije in povezave, ki si jih pošiljata, se zbirajo tukaj.",
   "front.open": "Deljeno",
+  "front.plans": "Načrti",
+  "front.plansEmpty": "Tukaj so načrti, narejeni v tem klepetu.",
+  "plan.ogInvited": "Povabljeni ste",
+  "plan.way.title": "Na poti",
+  "plan.way.none": "Še nihče ne deli poti do sem.",
+  "plan.way.share": "Deli mojo pot do tja",
+  "plan.way.toGo": "Še {distance}",
+  "plan.way.arrived": "Prispel ob {time}",
 };

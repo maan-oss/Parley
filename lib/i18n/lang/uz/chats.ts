@@ -516,4 +516,12 @@ export const uz: Translation<typeof en> = {
   "front.sharedWith": "Ikkingiz ulashganlar",
   "front.empty": "Bir-biringizga yuborgan rejalar, rasmlar va havolalar shu yerda yig‘iladi.",
   "front.open": "Ulashilgan",
+  "front.plans": "Rejalar",
+  "front.plansEmpty": "Bu suhbatda tuzilgan rejalar shu yerda ko‘rinadi.",
+  "plan.ogInvited": "Siz taklif qilindingiz",
+  "plan.way.title": "Yo‘lda",
+  "plan.way.none": "Hali hech kim bu yerga yo‘lini ulashmayapti.",
+  "plan.way.share": "U yergacha yo‘limni ulashish",
+  "plan.way.toGo": "Yana {distance}",
+  "plan.way.arrived": "{time} da yetib keldi",
 };

@@ -262,4 +262,11 @@ export const nl: Translation<typeof en> = {
   "board.public.get": "Parley downloaden",
   "board.public.footer": "Parley is een privéchat-app. Groepen houden hun notities, lijsten, links en datums op een prikbord bovenaan.",
   "board.public.makeOwn": "Maak een prikbord voor je groep",
+  "board.notices": "Mededelingen",
+  "board.comingUp": "Binnenkort",
+  "board.lists": "Lijsten",
+  "board.notes": "Notities",
+  "board.links": "Links",
+  "board.earlier": "Eerdere datums ({count})",
+  "board.addTitle": "Wat toevoegen",
 };

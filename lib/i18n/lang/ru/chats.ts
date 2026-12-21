@@ -548,4 +548,12 @@ export const ru: Translation<typeof en> = {
   "front.sharedWith": "Чем вы делились друг с другом",
   "front.empty": "Здесь собираются планы, фото и ссылки, которые вы отправляете друг другу.",
   "front.open": "Общее",
+  "front.plans": "Планы",
+  "front.plansEmpty": "Здесь показаны планы, созданные в этом чате.",
+  "plan.ogInvited": "Вас пригласили",
+  "plan.way.title": "В пути",
+  "plan.way.none": "Пока никто не делится дорогой сюда.",
+  "plan.way.share": "Поделиться дорогой туда",
+  "plan.way.toGo": "Осталось {distance}",
+  "plan.way.arrived": "Прибыл в {time}",
 };

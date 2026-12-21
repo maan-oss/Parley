@@ -516,4 +516,12 @@ export const hi: Translation<typeof en> = {
   "front.sharedWith": "आप दोनों ने क्या शेयर किया",
   "front.empty": "एक-दूसरे को भेजे प्लान, फ़ोटो और लिंक यहाँ इकट्ठा होते हैं।",
   "front.open": "शेयर किया गया",
+  "front.plans": "प्लान",
+  "front.plansEmpty": "इस चैट में बने प्लान यहाँ दिखते हैं।",
+  "plan.ogInvited": "आपको न्योता है",
+  "plan.way.title": "रास्ते में",
+  "plan.way.none": "अभी कोई यहाँ तक का रास्ता शेयर नहीं कर रहा।",
+  "plan.way.share": "वहाँ तक मेरा रास्ता शेयर करें",
+  "plan.way.toGo": "अभी {distance}",
+  "plan.way.arrived": "{time} बजे पहुँचे",
 };

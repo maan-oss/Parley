@@ -262,4 +262,11 @@ export const mr: Translation<typeof en> = {
   "board.public.get": "Parley मिळवा",
   "board.public.footer": "Parley हा खाजगी मेसेंजर आहे. ग्रुप त्यांच्या नोंदी, याद्या, लिंक आणि तारखा सर्वात वरच्या बोर्डवर ठेवतात.",
   "board.public.makeOwn": "तुमच्या ग्रुपसाठी बोर्ड बनवा",
+  "board.notices": "सूचना",
+  "board.comingUp": "येणारे",
+  "board.lists": "याद्या",
+  "board.notes": "नोंदी",
+  "board.links": "लिंक",
+  "board.earlier": "गेलेल्या तारखा ({count})",
+  "board.addTitle": "काय जोडायचे",
 };

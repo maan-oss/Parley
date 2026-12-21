@@ -516,4 +516,12 @@ export const bn: Translation<typeof en> = {
   "front.sharedWith": "আপনারা দুজন যা শেয়ার করেছেন",
   "front.empty": "একে অপরকে পাঠানো প্ল্যান, ছবি আর লিঙ্ক এখানে জমা হয়।",
   "front.open": "শেয়ার করা",
+  "front.plans": "প্ল্যান",
+  "front.plansEmpty": "এই চ্যাটে বানানো প্ল্যান এখানে দেখা যায়।",
+  "plan.ogInvited": "আপনাকে আমন্ত্রণ জানানো হয়েছে",
+  "plan.way.title": "পথে",
+  "plan.way.none": "এখনও কেউ এখানে আসার পথ শেয়ার করছে না।",
+  "plan.way.share": "সেখানে আমার পথ শেয়ার করুন",
+  "plan.way.toGo": "আর {distance}",
+  "plan.way.arrived": "{time}-এ পৌঁছেছে",
 };

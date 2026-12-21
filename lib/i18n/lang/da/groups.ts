@@ -262,4 +262,11 @@ export const da: Translation<typeof en> = {
   "board.public.get": "Hent Parley",
   "board.public.footer": "Parley er en privat beskedtjeneste. Grupper har deres noter, lister, links og datoer på en tavle øverst.",
   "board.public.makeOwn": "Lav en tavle til din gruppe",
+  "board.notices": "Opslag",
+  "board.comingUp": "Kommer snart",
+  "board.lists": "Lister",
+  "board.notes": "Noter",
+  "board.links": "Links",
+  "board.earlier": "Tidligere datoer ({count})",
+  "board.addTitle": "Hvad vil du tilføje",
 };

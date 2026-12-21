@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, ArrowUpRight, CalendarDays, CalendarPlus, Check, Download, Ellipsis, Globe, MapPin, Pencil, Pin, PinOff, Plus, Share2, SlidersHorizontal, StickyNote, Trash2, Copy } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronDown, Megaphone, type LucideIcon, CalendarPlus, Check, Download, Ellipsis, Globe, MapPin, Pencil, Pin, PinOff, Plus, Share2, SlidersHorizontal, StickyNote, Trash2, Copy } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { mayInGroup } from "@/lib/groups";
 import type { Chat, User } from "@/lib/types";
@@ -11,12 +11,12 @@ import { boardItemText, boardLink, defaultCover, type BoardItem, type BoardKind 
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { ActionMenu, Avatar, Button, ConfirmSheet, PickMark, useReduceMotion, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, Button, ConfirmSheet, PickMark, Sheet, useReduceMotion, type MenuItem } from "./ui";
 import { PlanCover } from "./plan-parts";
 import { copyText } from "./call-link-store";
 import { lazyPart } from "./lazy";
 import { GrowOverlay } from "./grow-overlay";
-import { ChatShelves } from "./chat-front";
+import { PlansStrip, useChatPlans } from "./chat-front";
 import { BOARD_ICONS } from "./board-icons";
 import { boardOrder, pinOnBoard, removeFromBoard, setBoardFace, tickOnBoard, useGroupBoard, type BoardEntry, type BoardOpen } from "./board-live";
 
@@ -107,6 +107,41 @@ export interface BoardFace {
   faces?: User[];
 }
 
+// The board's things by section (BoardPage): pinned notices newest pin first; dates still to come soonest first; lists, notes and
+// links newest first; dates gone, most recent first.
+function shelvesOf(items: BoardEntry[], now: number) {
+  const { pinned, rest } = boardOrder(items);
+  const whenOf = (e: BoardEntry) => e.item.when ?? 0;
+  const over = (e: BoardEntry) => (e.item.end ?? whenOf(e) + EVENT_LENGTH_MS) < now;
+  const dates = rest.filter((e) => e.item.kind === "date");
+  return {
+    notices: pinned,
+    coming: dates.filter((e) => !over(e)).sort((a, b) => whenOf(a) - whenOf(b)),
+    gone: dates.filter(over).sort((a, b) => whenOf(b) - whenOf(a)),
+    lists: rest.filter((e) => e.item.kind === "list"),
+    notes: rest.filter((e) => e.item.kind === "note"),
+    links: rest.filter((e) => e.item.kind === "link"),
+  };
+}
+
+// A section of the board: its mark in a small round and its name at the start, how many at the end, as a plan's tiles are
+// headed (plan-parts.tsx TileHead).
+function Shelf({ icon: Icon, title, count, id, children }: { icon: LucideIcon; title: string; count?: number; id: string; children: ReactNode }) {
+  const { format } = useI18n();
+  return (
+    <section className="mb-7" aria-label={title} data-board-shelf={id}>
+      <div className="mb-3 flex items-center gap-2.5 ps-0.5">
+        <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
+          <Icon size={15} strokeWidth={2.1} />
+        </span>
+        <h2 className="min-w-0 flex-1 truncate text-[17px] leading-[22px] font-semibold tracking-[-0.012em]">{title}</h2>
+        {count !== undefined && count > 1 && <span className="shrink-0 pe-1 text-[13.5px] font-medium text-muted-foreground tabular-nums">{format.number(count)}</span>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 // The page itself, as members and people outside both see it: the cover with the group's face, a line under it, and the wall.
 export function BoardPage({
   face,
@@ -118,8 +153,11 @@ export function BoardPage({
   foot,
   footer,
   onBack,
+  comingUp,
   hideMembers = false,
 }: {
+  // The group's plans (chat-front.tsx PlansStrip), at the head of Coming up.
+  comingUp?: ReactNode;
   hideMembers?: boolean;
   face: BoardFace;
   top?: ReactNode;
@@ -133,8 +171,9 @@ export function BoardPage({
 }) {
   const { t } = useI18n();
   const reduce = useReduceMotion();
-  const { pinned, rest } = useMemo(() => boardOrder(entries ?? []), [entries]);
-  const [left, right] = useMemo(() => columns(rest), [rest]);
+  const [now] = useState(() => Date.now());
+  const shelves = useMemo(() => shelvesOf(entries ?? [], now), [entries, now]);
+  const noteCols = useMemo(() => columns(shelves.notes), [shelves.notes]);
   return (
     <div className="flex min-h-dvh flex-col" data-board-page>
       <div className="relative mx-auto w-full max-w-[640px] md:px-4 md:pt-6">
@@ -205,19 +244,16 @@ export function BoardPage({
           empty
         ) : (
           <LayoutGroup>
-            {pinned.length > 0 && (
-              <>
-                <p className="mb-3.5 flex items-center gap-1.5 ps-1 text-[12.5px] font-semibold text-muted-foreground">
-                  <Pin size={13} strokeWidth={2.2} aria-hidden />
-                  {t("groups.board.pinned")}
-                </p>
-                {/* Pinned things side by side, swiped along with the thumb (one pinned is the width of the page), as a chat's
-                    notices are at the top of a group in KakaoTalk. */}
-                <div className={cn("mb-[18px]", pinned.length > 1 && "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none]")} data-board-pinned>
+            {/* The board in sections, always in this order, so the eye learns where things are: what the admins pinned as
+                notices (swiped sideways, as KakaoTalk's notices are), what's coming up (the group's plans and dates, soonest
+                first), the lists, the notes, the links, and dates already gone, folded away at the foot. */}
+            {shelves.notices.length > 0 && (
+              <Shelf icon={Megaphone} title={t("groups.board.notices")} count={shelves.notices.length} id="notices">
+                <div className={cn(shelves.notices.length > 1 && "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-2.5 pb-1 [scrollbar-width:none]")} data-board-pinned>
                   <AnimatePresence initial={false}>
-                    {pinned.map((e, i) =>
-                      pinned.length > 1 ? (
-                        <div key={e.id} className="w-[86%] shrink-0 snap-start">
+                    {shelves.notices.map((e, i) =>
+                      shelves.notices.length > 1 ? (
+                        <div key={e.id} className="w-[84%] max-w-[420px] shrink-0 snap-start">
                           {card(e, true, i)}
                         </div>
                       ) : (
@@ -226,16 +262,53 @@ export function BoardPage({
                     )}
                   </AnimatePresence>
                 </div>
-              </>
+              </Shelf>
             )}
-            <div className="grid grid-cols-2 items-start gap-3" data-board-wall>
-              <div className="flex min-w-0 flex-col gap-3">
-                <AnimatePresence initial={false}>{left.map((e, i) => card(e, false, pinned.length + i * 2))}</AnimatePresence>
-              </div>
-              <div className="flex min-w-0 flex-col gap-3">
-                <AnimatePresence initial={false}>{right.map((e, i) => card(e, false, pinned.length + i * 2 + 1))}</AnimatePresence>
-              </div>
-            </div>
+            {(shelves.coming.length > 0 || comingUp) && (
+              <Shelf icon={CalendarDays} title={t("groups.board.comingUp")} id="coming">
+                {comingUp}
+                {shelves.coming.length > 0 && (
+                  <div className={cn("flex flex-col gap-3", comingUp && "mt-3")}>
+                    <AnimatePresence initial={false}>{shelves.coming.map((e, i) => card(e, true, i))}</AnimatePresence>
+                  </div>
+                )}
+              </Shelf>
+            )}
+            {shelves.lists.length > 0 && (
+              <Shelf icon={BOARD_ICONS.list} title={t("groups.board.lists")} count={shelves.lists.length} id="lists">
+                <div className="flex flex-col gap-3">
+                  <AnimatePresence initial={false}>{shelves.lists.map((e, i) => card(e, true, i))}</AnimatePresence>
+                </div>
+              </Shelf>
+            )}
+            {shelves.notes.length > 0 && (
+              <Shelf icon={BOARD_ICONS.note} title={t("groups.board.notes")} count={shelves.notes.length} id="notes">
+                <div className="grid grid-cols-2 items-start gap-3" data-board-wall>
+                  <div className="flex min-w-0 flex-col gap-3">
+                    <AnimatePresence initial={false}>{noteCols[0].map((e, i) => card(e, false, i * 2))}</AnimatePresence>
+                  </div>
+                  <div className="flex min-w-0 flex-col gap-3">
+                    <AnimatePresence initial={false}>{noteCols[1].map((e, i) => card(e, false, i * 2 + 1))}</AnimatePresence>
+                  </div>
+                </div>
+              </Shelf>
+            )}
+            {shelves.links.length > 0 && (
+              <Shelf icon={BOARD_ICONS.link} title={t("groups.board.links")} count={shelves.links.length} id="links">
+                <div className="grid grid-cols-2 items-start gap-3">
+                  <AnimatePresence initial={false}>{shelves.links.map((e, i) => card(e, false, i))}</AnimatePresence>
+                </div>
+              </Shelf>
+            )}
+            {shelves.gone.length > 0 && (
+              <details className="group/gone mt-1 mb-2" data-board-gone>
+                <summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded-full px-1 text-[14px] font-semibold text-muted-foreground select-none [&::-webkit-details-marker]:hidden">
+                  <ChevronDown size={16} strokeWidth={2.2} aria-hidden className="transition-transform duration-200 group-open/gone:rotate-180" />
+                  {t("groups.board.earlier", { count: shelves.gone.length })}
+                </summary>
+                <div className="mt-2 flex flex-col gap-3">{shelves.gone.map((e, i) => card(e, true, i))}</div>
+              </details>
+            )}
           </LayoutGroup>
         )}
         {footer}
@@ -531,6 +604,7 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
   const [menu, setMenu] = useState<null | { entry: BoardEntry; x: number; y: number }>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [copied, setCopied] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [now] = useState(() => Date.now());
   const board: BoardOpen | null = live.status === "ready" ? live.board : null;
   const entries = live.status === "ready" ? live.board.items : live.status === "none" ? [] : live.status === "loading" ? null : [];
@@ -642,13 +716,10 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
       </button>
     </div>
   ) : null;
-  // The group's link to its board, then what has been shared in the group (plans, photos, links), above the board's own things.
-  const under = (
-    <>
-      {linkRow}
-      <ChatShelves chat={chat} />
-    </>
-  );
+  const under = linkRow;
+  // The plans made in the group's chat lead its Coming up.
+  const plans = useChatPlans(chat);
+  const comingUp = plans.length > 0 ? <PlansStrip plans={plans} chatId={chat.id} /> : undefined;
 
   const locked = live.status === "locked" || live.status === "error";
   const empty = locked ? (
@@ -665,6 +736,7 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
         face={{ name: chat.name, about: chat.description || undefined, photo: chat.photo, hue: chat.hue, cover: board?.meta?.cover ?? defaultCover(chat.id), members: chat.memberCount ?? chat.memberIds.length, faces }}
         top={top}
         under={under}
+        comingUp={comingUp}
         entries={entries}
         onBack={onBack}
         empty={empty}
@@ -684,7 +756,7 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
         foot={
           !chat.exited && !locked && entries && entries.length > 0 ? (
             <div className="pointer-events-none sticky bottom-0 flex justify-center bg-gradient-to-t from-background via-background/80 to-transparent pt-10 pb-[calc(env(safe-area-inset-bottom)+18px)]">
-              <button type="button" onClick={() => setCompose({ kind: "note" })} className="metal metal-sheen pointer-events-auto flex h-12 items-center gap-2 rounded-full ps-4 pe-5 text-[15px] font-semibold transition-[scale] active:scale-[0.96]" data-board-add>
+              <button type="button" onClick={() => setAdding(true)} className="metal metal-sheen pointer-events-auto flex h-12 items-center gap-2 rounded-full ps-4 pe-5 text-[15px] font-semibold transition-[scale] active:scale-[0.96]" data-board-add>
                 <Plus size={19} strokeWidth={2.3} aria-hidden />
                 {t("groups.board.add")}
               </button>
@@ -692,6 +764,16 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
           ) : null
         }
       />
+      {/* Add: the four kinds laid out as tiles, the drawer a plan's backgrounds come in. */}
+      <Sheet open={adding} onClose={() => setAdding(false)} title={t("groups.board.addTitle")} className="md:max-w-[460px]">
+        <KindTiles
+          className="pb-3"
+          onAdd={(kind) => {
+            setAdding(false);
+            setCompose({ kind });
+          }}
+        />
+      </Sheet>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? items(menu.entry) : []} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       {compose && <BoardCompose key={compose.n} chat={chat} kind={compose.kind} entry={compose.entry} onClose={() => setComposeState((c) => (c?.n === compose.n ? null : c))} onFailed={failed} />}
@@ -717,6 +799,18 @@ function PaperStack() {
 // An empty board: the four kinds of thing it holds, each a way to add the first.
 function BoardEmpty({ onAdd }: { onAdd: (kind: BoardKind) => void }) {
   const { t } = useI18n();
+  return (
+    <div className="flex flex-col items-center pt-4 pb-6 text-center" data-board-empty>
+      <h2 className="text-[19px] font-semibold tracking-[-0.015em]">{t("groups.board.emptyTitle")}</h2>
+      <p className="mt-1 max-w-[330px] text-[14.5px] leading-snug text-muted-foreground">{t("groups.board.tileEmpty")}</p>
+      <KindTiles onAdd={onAdd} className="mt-5 max-w-[420px]" />
+    </div>
+  );
+}
+
+// The four kinds as paper tiles, two by two: on an empty board, and in the drawer Add opens.
+function KindTiles({ onAdd, className }: { onAdd: (kind: BoardKind) => void; className?: string }) {
+  const { t } = useI18n();
   const reduce = useReduceMotion();
   const kinds: { kind: BoardKind; tone: number }[] = [
     { kind: "note", tone: 1 },
@@ -725,10 +819,8 @@ function BoardEmpty({ onAdd }: { onAdd: (kind: BoardKind) => void }) {
     { kind: "date", tone: 4 },
   ];
   return (
-    <div className="flex flex-col items-center pt-4 pb-6 text-center" data-board-empty>
-      <h2 className="text-[19px] font-semibold tracking-[-0.015em]">{t("groups.board.emptyTitle")}</h2>
-      <p className="mt-1 max-w-[330px] text-[14.5px] leading-snug text-muted-foreground">{t("groups.board.tileEmpty")}</p>
-      <div className="mt-5 grid w-full max-w-[420px] grid-cols-2 gap-3">
+    <div className={cn("w-full", className)}>
+      <div className="grid w-full grid-cols-2 gap-3">
         {kinds.map(({ kind, tone }, i) => {
           const Icon = BOARD_ICONS[kind];
           return (

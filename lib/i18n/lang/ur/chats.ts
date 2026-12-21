@@ -516,4 +516,12 @@ export const ur: Translation<typeof en> = {
   "front.sharedWith": "آپ دونوں نے کیا شیئر کیا",
   "front.empty": "ایک دوسرے کو بھیجے گئے پلان، تصاویر اور لنکس یہاں جمع ہوتے ہیں۔",
   "front.open": "شیئر کردہ",
+  "front.plans": "پلان",
+  "front.plansEmpty": "اس چیٹ میں بنے پلان یہاں دکھائی دیتے ہیں۔",
+  "plan.ogInvited": "آپ کو دعوت ہے",
+  "plan.way.title": "راستے میں",
+  "plan.way.none": "ابھی کوئی یہاں تک کا راستہ شیئر نہیں کر رہا۔",
+  "plan.way.share": "وہاں تک میرا راستہ شیئر کریں",
+  "plan.way.toGo": "ابھی {distance}",
+  "plan.way.arrived": "{time} پر پہنچے",
 };

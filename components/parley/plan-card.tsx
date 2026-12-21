@@ -17,12 +17,12 @@ import { PlanOverlay } from "./plan-view";
 // The cover is most of the card; what's under it (how many are going, Open plan) is a small line at its foot.
 export const PLAN_CARD_HEIGHT = 188;
 
-export function PlanCard({ id, planKey, mine, className }: { id: string; planKey: string; mine: boolean; className?: string }) {
+export function PlanCard({ id, planKey, mine, className, chatId }: { id: string; planKey: string; mine: boolean; className?: string; chatId?: string }) {
   const { t, locale, format } = useI18n();
   const live = usePlan(id, planKey, 30_000);
   const [open, setOpen] = useState(false);
   const [now] = useState(() => Date.now());
-  // The plan grows out of the card, and goes back into it (plan-view.tsx, PlanOverlay).
+  // The plan comes in from the side over the chat, and goes back out the same way (plan-view.tsx, PlanOverlay).
   const card = useRef<HTMLButtonElement>(null);
   const ready = live.status === "ready" ? live : null;
   const lost = live.status === "gone" || live.status === "badKey";
@@ -79,7 +79,7 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
           )}
         </span>
       </button>
-      <AnimatePresence>{open && <PlanOverlay key="plan" id={id} planKey={planKey} onClose={() => setOpen(false)} from={() => card.current} />}</AnimatePresence>
+      <AnimatePresence>{open && <PlanOverlay key="plan" id={id} planKey={planKey} chatId={chatId} onClose={() => setOpen(false)} from={() => card.current} />}</AnimatePresence>
     </>
   );
 }

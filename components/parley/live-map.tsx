@@ -13,6 +13,10 @@ import { MAP_ID, boundsOf, mapsApi, mapsEnabled, type GMap, type GMarker, type L
 import type { User } from "@/lib/types";
 import { MapArt } from "./map-art";
 import { layOut } from "./live-points";
+import { lazyPart } from "./lazy";
+
+// The real map, loaded only when one is opened.
+const PeopleMap = lazyPart(() => import("./people-map").then((m) => m.PeopleMap));
 import { Avatar, useReduceMotion } from "./ui";
 
 // A Google marker is changed in place (its position, or taken off its map), outside React's state.
@@ -138,8 +142,24 @@ export interface LivePerson {
 // Everyone sharing in a chat on one map. `focus` names the person the map is centred on (a tap on their row); with no
 // focus it frames them all, and `here` (your own position, when known and you aren't sharing) with them. `id` (the chat)
 // keeps the drawn map the same drawing while people come and go.
-export function LiveMap({ id, people, here, focus, className }: { id: string; people: LivePerson[]; here: LatLng | null; focus: string | null; className?: string }) {
-  return mapsEnabled ? <GoogleLiveMap people={people} here={here} focus={focus} className={className} /> : <DrawnLiveMap id={id} people={people} here={here} focus={focus} className={className} />;
+export function LiveMap({ id, people, here, focus, className, onPick }: { id: string; people: LivePerson[]; here: LatLng | null; focus: string | null; className?: string; onPick?: (key: string) => void }) {
+  if (mapsEnabled) return <GoogleLiveMap people={people} here={here} focus={focus} className={className} />;
+  // The real map (people-map.tsx), with the destination everyone shares, or the chosen person's; the drawn map stands in
+  // where a browser can't draw it.
+  const chosen = focus ? people.find((p) => p.key === focus) : undefined;
+  const dests = people.flatMap((p) => (p.dest ? [p.dest] : []));
+  const dest = chosen?.dest ?? (dests.length && dests.every((d) => d.lat === dests[0].lat && d.lng === dests[0].lng) ? dests[0] : null);
+  return (
+    <PeopleMap
+      people={people.map((p) => ({ key: p.key, user: p.user, point: p.point, label: p.label }))}
+      here={here}
+      dest={dest}
+      focus={focus}
+      onPick={onPick}
+      className={cn("h-full rounded-[18px]", className)}
+      fallback={<DrawnLiveMap id={id} people={people} here={here} focus={focus} className={className} />}
+    />
+  );
 }
 
 function DrawnLiveMap({ id, people, here, focus, className }: { id: string; people: LivePerson[]; here: LatLng | null; focus: string | null; className?: string }) {

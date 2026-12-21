@@ -516,4 +516,12 @@ export const ta: Translation<typeof en> = {
   "front.sharedWith": "நீங்கள் இருவரும் பகிர்ந்தவை",
   "front.empty": "ஒருவருக்கொருவர் அனுப்பும் திட்டங்கள், படங்கள், இணைப்புகள் இங்கே சேரும்.",
   "front.open": "பகிர்ந்தவை",
+  "front.plans": "திட்டங்கள்",
+  "front.plansEmpty": "இந்த உரையாடலில் உருவான திட்டங்கள் இங்கே தெரியும்.",
+  "plan.ogInvited": "நீங்கள் அழைக்கப்பட்டுள்ளீர்கள்",
+  "plan.way.title": "வழியில்",
+  "plan.way.none": "இன்னும் யாரும் இங்கு வரும் வழியைப் பகிரவில்லை.",
+  "plan.way.share": "அங்கு செல்லும் என் வழியைப் பகிர்",
+  "plan.way.toGo": "இன்னும் {distance}",
+  "plan.way.arrived": "{time}க்கு வந்தார்",
 };

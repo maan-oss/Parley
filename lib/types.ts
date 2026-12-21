@@ -258,6 +258,8 @@ export interface Meta {
   dest?: LiveDest;
   // The note a share posts when the sharer arrives (a location message at the destination). Sealed in its payload.
   arrived?: Arrival;
+  // A text that asks the people in the chat where they are (location-ask.tsx): drawn as a card with a way to answer.
+  locAsk?: 1;
   // The content key of a message's sealed parts, as its payload carries it (base64). Set in the browser only: the server
   // never keeps it.
   key?: string;

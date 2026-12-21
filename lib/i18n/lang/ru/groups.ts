@@ -284,4 +284,11 @@ export const ru: Translation<typeof en> = {
   "board.public.get": "Скачать Parley",
   "board.public.footer": "Parley — приватный мессенджер. Группы держат заметки, списки, ссылки и даты на доске наверху.",
   "board.public.makeOwn": "Сделайте доску для своей группы",
+  "board.notices": "Объявления",
+  "board.comingUp": "Скоро",
+  "board.lists": "Списки",
+  "board.notes": "Заметки",
+  "board.links": "Ссылки",
+  "board.earlier": "Прошедшие даты ({count})",
+  "board.addTitle": "Что добавить",
 };

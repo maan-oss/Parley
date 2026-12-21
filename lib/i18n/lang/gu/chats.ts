@@ -516,4 +516,12 @@ export const gu: Translation<typeof en> = {
   "front.sharedWith": "તમે બંનેએ શું શેર કર્યું છે",
   "front.empty": "એકબીજાને મોકલેલા પ્લાન, ફોટા અને લિંક અહીં ભેગા થાય છે.",
   "front.open": "શેર કરેલું",
+  "front.plans": "પ્લાન",
+  "front.plansEmpty": "આ ચેટમાં બનેલા પ્લાન અહીં દેખાય છે.",
+  "plan.ogInvited": "તમને આમંત્રણ છે",
+  "plan.way.title": "રસ્તામાં",
+  "plan.way.none": "હજી કોઈ અહીં આવવાનો રસ્તો શેર કરતું નથી.",
+  "plan.way.share": "ત્યાં સુધીનો મારો રસ્તો શેર કરો",
+  "plan.way.toGo": "હજી {distance}",
+  "plan.way.arrived": "{time} વાગ્યે પહોંચ્યા",
 };

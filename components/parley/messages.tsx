@@ -45,6 +45,7 @@ import { mapsEnabled } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
 import { guardLink } from "./link-open";
 import { PLAN_LINK_RE } from "@/lib/plan-rules";
+import { LocationAsk } from "./location-ask";
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
@@ -95,6 +96,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
   switch (m.kind) {
     case "text":
       if (m.meta.statusMention) return t("thread.preview.statusMention");
+      if (m.meta.locAsk) return t("thread.askLocation.preview");
       return plainMarks(m.body);
     case "image":
       return m.meta.gif ? t("thread.preview.gif") : t("thread.preview.photo");
@@ -1176,7 +1178,7 @@ function Content({
           {plan ? (
             <>
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
-              <PlanCard id={plan.id} planKey={plan.key} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />
+              <PlanCard id={plan.id} planKey={plan.key} mine={mine} chatId={m.chatId} className={!hasHeader ? tailCorner(mine) : undefined} />
               {/* The link alone needs no words under the card: only the time and ticks. */}
               {m.body.trim() === plan.link ? (
                 <div className="flex justify-end px-[9px] pt-1">
@@ -3594,6 +3596,7 @@ function TextBody(props: { m: Message; state: State; mine: boolean; onOpenContac
 function TextBodyInner({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  if (m.meta.locAsk) return <LocationAsk m={m} mine={mine} stamp={<Stamp m={m} mine={mine} />} />;
   const parts = splitCodeBlocks(m.body);
   if (!parts.some((p) => p.code)) {
     const long = m.body.length > LONG_TEXT;

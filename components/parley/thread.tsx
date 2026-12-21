@@ -18,7 +18,7 @@ import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, LayoutGrid, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -386,7 +386,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [wallOpen, setWallOpen] = useState(false);
   // The group's board (board-view.tsx), over the chat.
   const [boardOpen, setBoardOpen] = useState(false);
-  const [frontOpen, setFrontOpen] = useState(false);
   // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
   const [cryptoOpen, setCryptoOpen] = useState(false);
   // A group member's profile, opened from their picture beside their messages.
@@ -1243,8 +1242,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       : []),
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
     ...(hasBoard(chat) ? [{ key: "board", label: t("groups.board.title"), icon: StickyNote, onSelect: () => setBoardOpen(true) }] : []),
-    // A one-to-one chat's front page: the plans, photos and links the two of you have sent, in one place.
-    ...(!isGroup && !selfChat ? [{ key: "front", label: t("chats.front.open"), icon: LayoutGrid, onSelect: () => setFrontOpen(true) }] : []),
     ...(groupCallExtras.items.length
       ? [{ key: "calls", label: t("calls.log.options"), icon: Phone, onSelect: () => {}, children: groupCallExtras.items.map((x) => ({ ...x, divider: false })) }]
       : []),
@@ -2221,7 +2218,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
       <AnimatePresence>{boardOpen && <BoardOverlay key="board" chat={chat} onClose={() => setBoardOpen(false)} />}</AnimatePresence>
-      <AnimatePresence>{frontOpen && <DirectFront key="front" chat={chat} onClose={() => setFrontOpen(false)} />}</AnimatePresence>
       {chat.kind === "direct" && partner && !selfChat && (
         <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />
       )}
@@ -2272,7 +2268,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // Someone's profile, from their picture beside their messages in a group.
 const PersonSheet = lazyPart(() => import("./person-sheet").then((m) => m.PersonSheet));
 const BoardOverlay = lazyPart(() => import("./board-view").then((m) => m.BoardOverlay));
-const DirectFront = lazyPart(() => import("./chat-front").then((m) => m.DirectFront));
 // A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in.
 const hasBoard = (chat: Chat) => chat.kind === "group" && chat.nameCipher !== undefined && !chat.exited;
 

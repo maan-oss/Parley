@@ -516,4 +516,12 @@ export const th: Translation<typeof en> = {
   "front.sharedWith": "สิ่งที่คุณสองคนแชร์กัน",
   "front.empty": "แผน รูปภาพ และลิงก์ที่ส่งหากันจะมารวมไว้ที่นี่",
   "front.open": "ที่แชร์",
+  "front.plans": "แผน",
+  "front.plansEmpty": "แผนที่สร้างในแชทนี้จะแสดงที่นี่",
+  "plan.ogInvited": "คุณได้รับเชิญ",
+  "plan.way.title": "กำลังเดินทาง",
+  "plan.way.none": "ยังไม่มีใครแชร์เส้นทางมาที่นี่",
+  "plan.way.share": "แชร์เส้นทางของฉันไปที่นั่น",
+  "plan.way.toGo": "อีก {distance}",
+  "plan.way.arrived": "ถึงเวลา {time}",
 };

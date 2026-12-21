@@ -262,4 +262,11 @@ export const nb: Translation<typeof en> = {
   "board.public.get": "Skaff Parley",
   "board.public.footer": "Parley er en privat meldingsapp. Grupper har notatene, listene, lenkene og datoene sine på en tavle øverst.",
   "board.public.makeOwn": "Lag en tavle for gruppen din",
+  "board.notices": "Oppslag",
+  "board.comingUp": "Kommer",
+  "board.lists": "Lister",
+  "board.notes": "Notater",
+  "board.links": "Lenker",
+  "board.earlier": "Tidligere datoer ({count})",
+  "board.addTitle": "Hva vil du legge til",
 };

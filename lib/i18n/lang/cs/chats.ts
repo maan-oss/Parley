@@ -549,4 +549,12 @@ export const cs: Translation<typeof en> = {
   "front.sharedWith": "Co jste si vy dva sdíleli",
   "front.empty": "Plány, fotky a odkazy, které si posíláte, se shromažďují tady.",
   "front.open": "Sdílené",
+  "front.plans": "Plány",
+  "front.plansEmpty": "Tady se zobrazují plány vytvořené v tomto chatu.",
+  "plan.ogInvited": "Jste pozváni",
+  "plan.way.title": "Na cestě",
+  "plan.way.none": "Zatím nikdo nesdílí cestu sem.",
+  "plan.way.share": "Sdílet mou cestu tam",
+  "plan.way.toGo": "Zbývá {distance}",
+  "plan.way.arrived": "Dorazil v {time}",
 };

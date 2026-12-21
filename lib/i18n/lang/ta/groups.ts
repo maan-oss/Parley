@@ -262,4 +262,11 @@ export const ta: Translation<typeof en> = {
   "board.public.get": "Parley ஐப் பெறு",
   "board.public.footer": "Parley ஒரு தனிப்பட்ட மெசஞ்சர். குழுக்கள் தங்கள் குறிப்புகள், பட்டியல்கள், இணைப்புகள், தேதிகளை மேலே உள்ள பலகையில் வைக்கின்றன.",
   "board.public.makeOwn": "உங்கள் குழுவுக்கு ஒரு பலகை உருவாக்குங்கள்",
+  "board.notices": "அறிவிப்புகள்",
+  "board.comingUp": "வரவிருப்பவை",
+  "board.lists": "பட்டியல்கள்",
+  "board.notes": "குறிப்புகள்",
+  "board.links": "இணைப்புகள்",
+  "board.earlier": "கடந்த தேதிகள் ({count})",
+  "board.addTitle": "எதைச் சேர்க்க வேண்டும்",
 };

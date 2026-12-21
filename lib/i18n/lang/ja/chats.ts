@@ -516,4 +516,12 @@ export const ja: Translation<typeof en> = {
   "front.sharedWith": "ふたりで共有したもの",
   "front.empty": "送り合ったプラン、写真、リンクがここに集まります。",
   "front.open": "共有",
+  "front.plans": "プラン",
+  "front.plansEmpty": "このチャットで作ったプランがここに表示されます。",
+  "plan.ogInvited": "招待されています",
+  "plan.way.title": "向かっている人",
+  "plan.way.none": "まだ誰もここまでの道のりを共有していません。",
+  "plan.way.share": "そこまでの道のりを共有",
+  "plan.way.toGo": "あと{distance}",
+  "plan.way.arrived": "{time}に到着",
 };

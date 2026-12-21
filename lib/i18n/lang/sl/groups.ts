@@ -288,4 +288,11 @@ export const sl: Translation<typeof en> = {
   "board.public.get": "Prenesi Parley",
   "board.public.footer": "Parley je zasebni sporočilnik. Skupine imajo opombe, sezname, povezave in datume na deski na vrhu.",
   "board.public.makeOwn": "Naredite desko za svojo skupino",
+  "board.notices": "Obvestila",
+  "board.comingUp": "Kmalu",
+  "board.lists": "Seznami",
+  "board.notes": "Zapiski",
+  "board.links": "Povezave",
+  "board.earlier": "Pretekli datumi ({count})",
+  "board.addTitle": "Kaj dodati",
 };

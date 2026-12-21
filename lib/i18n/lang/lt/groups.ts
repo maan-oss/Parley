@@ -279,4 +279,11 @@ export const lt: Translation<typeof en> = {
   "board.public.get": "Gauti „Parley“",
   "board.public.footer": "„Parley“ yra privati žinučių programa. Grupės savo pastabas, sąrašus, nuorodas ir datas laiko lentoje viršuje.",
   "board.public.makeOwn": "Sukurkite lentą savo grupei",
+  "board.notices": "Skelbimai",
+  "board.comingUp": "Artėja",
+  "board.lists": "Sąrašai",
+  "board.notes": "Užrašai",
+  "board.links": "Nuorodos",
+  "board.earlier": "Praėjusios datos ({count})",
+  "board.addTitle": "Ką pridėti",
 };

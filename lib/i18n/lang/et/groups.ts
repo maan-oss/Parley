@@ -262,4 +262,11 @@ export const et: Translation<typeof en> = {
   "board.public.get": "Hangi Parley",
   "board.public.footer": "Parley on privaatne sõnumirakendus. Grupid hoiavad oma märkmeid, nimekirju, linke ja kuupäevi ülaosas tahvlil.",
   "board.public.makeOwn": "Tee oma grupile tahvel",
+  "board.notices": "Teated",
+  "board.comingUp": "Tulekul",
+  "board.lists": "Loendid",
+  "board.notes": "Märkmed",
+  "board.links": "Lingid",
+  "board.earlier": "Möödunud kuupäevad ({count})",
+  "board.addTitle": "Mida lisada",
 };

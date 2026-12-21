@@ -74,6 +74,10 @@ const nextConfig: NextConfig = {
     config.resolve.fallback = { ...config.resolve.fallback, fs: false, path: false, crypto: false };
     return config;
   },
+  // The type check runs as its own step before `next build` (package.json "build"), so the two don't hold their memory at
+  // once: together they no longer fit in 8 GB once the map's library (maplibre-gl) and its types came in. A type error still
+  // stops the build, at that step.
+  typescript: { ignoreBuildErrors: true },
   // Source maps for the browser's code only when asked for (a local profiling build), never in a release.
   productionBrowserSourceMaps: process.env.PARLEY_SOURCEMAPS === "1",
   experimental: {

@@ -267,4 +267,11 @@ export const ca: Translation<typeof en> = {
   "board.public.get": "Obtén Parley",
   "board.public.footer": "Parley és un missatger privat. Els grups tenen les notes, llistes, enllaços i dates en un tauler a dalt de tot.",
   "board.public.makeOwn": "Fes un tauler per al teu grup",
+  "board.notices": "Avisos",
+  "board.comingUp": "Properament",
+  "board.lists": "Llistes",
+  "board.notes": "Notes",
+  "board.links": "Enllaços",
+  "board.earlier": "Dates passades ({count})",
+  "board.addTitle": "Què vols afegir",
 };

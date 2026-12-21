@@ -264,4 +264,11 @@ export const fr: Translation<typeof en> = {
   "board.public.get": "Obtenir Parley",
   "board.public.footer": "Parley est une messagerie privée. Les groupes gardent leurs notes, listes, liens et dates sur un tableau tout en haut.",
   "board.public.makeOwn": "Créez un tableau pour votre groupe",
+  "board.notices": "Annonces",
+  "board.comingUp": "À venir",
+  "board.lists": "Listes",
+  "board.notes": "Notes",
+  "board.links": "Liens",
+  "board.earlier": "Dates passées ({count})",
+  "board.addTitle": "Que voulez-vous ajouter",
 };

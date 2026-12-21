@@ -262,4 +262,11 @@ export const af: Translation<typeof en> = {
   "board.public.get": "Kry Parley",
   "board.public.footer": "Parley is ’n private boodskapper. Groepe hou hul notas, lyste, skakels en datums op ’n bord bo-aan.",
   "board.public.makeOwn": "Maak ’n bord vir jou groep",
+  "board.notices": "Kennisgewings",
+  "board.comingUp": "Wat kom",
+  "board.lists": "Lyste",
+  "board.notes": "Notas",
+  "board.links": "Skakels",
+  "board.earlier": "Vorige datums ({count})",
+  "board.addTitle": "Wat om by te voeg",
 };

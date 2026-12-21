@@ -262,4 +262,11 @@ export const fa: Translation<typeof en> = {
   "board.public.get": "دریافت Parley",
   "board.public.footer": "Parley یک پیام‌رسان خصوصی است. گروه‌ها یادداشت‌ها، فهرست‌ها، پیوندها و تاریخ‌هایشان را روی تابلویی در بالا نگه می‌دارند.",
   "board.public.makeOwn": "برای گروهتان یک تابلو بسازید",
+  "board.notices": "اطلاعیه‌ها",
+  "board.comingUp": "پیش رو",
+  "board.lists": "فهرست‌ها",
+  "board.notes": "یادداشت‌ها",
+  "board.links": "پیوندها",
+  "board.earlier": "تاریخ‌های گذشته ({count})",
+  "board.addTitle": "چه چیزی اضافه شود",
 };

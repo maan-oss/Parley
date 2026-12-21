@@ -516,4 +516,12 @@ export const fil: Translation<typeof en> = {
   "front.sharedWith": "Ang naibahagi ninyong dalawa",
   "front.empty": "Dito naiipon ang mga plano, larawan at link na ipinapadala ninyo sa isa’t isa.",
   "front.open": "Ibinahagi",
+  "front.plans": "Mga plano",
+  "front.plansEmpty": "Dito lumalabas ang mga planong ginawa sa chat na ito.",
+  "plan.ogInvited": "Inimbitahan ka",
+  "plan.way.title": "Papunta na",
+  "plan.way.none": "Wala pang nagbabahagi ng daan nila papunta rito.",
+  "plan.way.share": "Ibahagi ang daan ko papunta roon",
+  "plan.way.toGo": "{distance} pa",
+  "plan.way.arrived": "Dumating nang {time}",
 };

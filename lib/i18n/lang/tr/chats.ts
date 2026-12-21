@@ -516,4 +516,12 @@ export const tr: Translation<typeof en> = {
   "front.sharedWith": "İkinizin paylaştıkları",
   "front.empty": "Birbirinize gönderdiğiniz planlar, fotoğraflar ve bağlantılar burada toplanır.",
   "front.open": "Paylaşılan",
+  "front.plans": "Planlar",
+  "front.plansEmpty": "Bu sohbette yapılan planlar burada görünür.",
+  "plan.ogInvited": "Davetlisin",
+  "plan.way.title": "Yolda",
+  "plan.way.none": "Henüz kimse buraya gelen yolunu paylaşmıyor.",
+  "plan.way.share": "Oraya yolumu paylaş",
+  "plan.way.toGo": "{distance} kaldı",
+  "plan.way.arrived": "{time} itibarıyla vardı",
 };

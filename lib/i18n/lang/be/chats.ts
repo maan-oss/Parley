@@ -556,4 +556,12 @@ export const be: Translation<typeof en> = {
   "front.sharedWith": "Што вы абодва адпраўлялі",
   "front.empty": "Тут збіраюцца планы, фота і спасылкі, якія вы адпраўляеце адно аднаму.",
   "front.open": "Агульнае",
+  "front.plans": "Планы",
+  "front.plansEmpty": "Тут паказваюцца планы, створаныя ў гэтым чаце.",
+  "plan.ogInvited": "Вас запрасілі",
+  "plan.way.title": "У дарозе",
+  "plan.way.none": "Пакуль ніхто не дзеліцца дарогай сюды.",
+  "plan.way.share": "Падзяліцца дарогай туды",
+  "plan.way.toGo": "Засталося {distance}",
+  "plan.way.arrived": "Прыбыў у {time}",
 };

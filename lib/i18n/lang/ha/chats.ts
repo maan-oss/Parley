@@ -516,4 +516,12 @@ export const ha: Translation<typeof en> = {
   "front.sharedWith": "Abin da ku biyu kuka raba",
   "front.empty": "Shirye-shirye, hotuna da hanyoyin haɗi da kuke aika wa juna suna taruwa a nan.",
   "front.open": "An raba",
+  "front.plans": "Shirye-shirye",
+  "front.plansEmpty": "Shirye-shiryen da aka yi a wannan hira suna nan.",
+  "plan.ogInvited": "An gayyace ka",
+  "plan.way.title": "A hanya",
+  "plan.way.none": "Babu wanda ke raba hanyarsa zuwa nan tukuna.",
+  "plan.way.share": "Raba hanyata zuwa can",
+  "plan.way.toGo": "Saura {distance}",
+  "plan.way.arrived": "Ya iso da {time}",
 };

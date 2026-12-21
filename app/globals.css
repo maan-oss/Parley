@@ -5972,3 +5972,14 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
     transition: none;
   }
 }
+
+/* The live map (people-map.tsx): a face is tapped, the credit sits small in the corner in the app's own type. */
+.people-map .people-map-pin {
+  cursor: pointer;
+}
+.people-map .maplibregl-ctrl-attrib {
+  font: 500 10.5px/1.4 var(--font-sans, inherit);
+}
+.people-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  margin: 8px;
+}

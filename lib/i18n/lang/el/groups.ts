@@ -262,4 +262,11 @@ export const el: Translation<typeof en> = {
   "board.public.get": "Απόκτησε το Parley",
   "board.public.footer": "Το Parley είναι μια ιδιωτική εφαρμογή μηνυμάτων. Οι ομάδες κρατούν σημειώσεις, λίστες, συνδέσμους και ημερομηνίες σε έναν πίνακα στην κορυφή.",
   "board.public.makeOwn": "Φτιάξε πίνακα για την ομάδα σου",
+  "board.notices": "Ανακοινώσεις",
+  "board.comingUp": "Έρχονται",
+  "board.lists": "Λίστες",
+  "board.notes": "Σημειώσεις",
+  "board.links": "Σύνδεσμοι",
+  "board.earlier": "Παλαιότερες ημερομηνίες ({count})",
+  "board.addTitle": "Τι να προσθέσετε",
 };

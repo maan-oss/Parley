@@ -262,4 +262,11 @@ export const fil: Translation<typeof en> = {
   "board.public.get": "Kunin ang Parley",
   "board.public.footer": "Ang Parley ay pribadong messenger. Inilalagay ng mga grupo ang kanilang mga tala, listahan, link at petsa sa isang board sa itaas.",
   "board.public.makeOwn": "Gumawa ng board para sa grupo mo",
+  "board.notices": "Mga paunawa",
+  "board.comingUp": "Paparating",
+  "board.lists": "Mga listahan",
+  "board.notes": "Mga tala",
+  "board.links": "Mga link",
+  "board.earlier": "Mga nakaraang petsa ({count})",
+  "board.addTitle": "Ano ang idadagdag",
 };

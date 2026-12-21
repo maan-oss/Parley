@@ -558,4 +558,12 @@ export const ga: Translation<typeof en> = {
   "front.sharedWith": "An méid atá roinnte agaibh beirt",
   "front.empty": "Bailítear anseo na pleananna, na grianghraif agus na naisc a sheolann sibh chuig a chéile.",
   "front.open": "Roinnte",
+  "front.plans": "Pleananna",
+  "front.plansEmpty": "Taispeántar anseo na pleananna a rinneadh sa chomhrá seo.",
+  "plan.ogInvited": "Tá cuireadh agat",
+  "plan.way.title": "Ar an mbealach",
+  "plan.way.none": "Níl aon duine ag roinnt a mbealaigh anseo fós.",
+  "plan.way.share": "Roinn mo bhealach ann",
+  "plan.way.toGo": "{distance} fágtha",
+  "plan.way.arrived": "Tháinig ag {time}",
 };

@@ -262,4 +262,11 @@ export const lo: Translation<typeof en> = {
   "board.public.get": "ຮັບ Parley",
   "board.public.footer": "Parley ແມ່ນແອັບສົ່ງຂໍ້ຄວາມສ່ວນຕົວ. ກຸ່ມເກັບບັນທຶກ, ລາຍການ, ລິ້ງ ແລະ ວັນທີໄວ້ໃນກະດານເທິງສຸດ.",
   "board.public.makeOwn": "ສ້າງກະດານໃຫ້ກຸ່ມຂອງທ່ານ",
+  "board.notices": "ປະກາດ",
+  "board.comingUp": "ທີ່ກຳລັງມາ",
+  "board.lists": "ລາຍການ",
+  "board.notes": "ບັນທຶກ",
+  "board.links": "ລິ້ງ",
+  "board.earlier": "ວັນທີທີ່ຜ່ານມາ ({count})",
+  "board.addTitle": "ເພີ່ມຫຍັງ",
 };

@@ -516,4 +516,12 @@ export const ka: Translation<typeof en> = {
   "front.sharedWith": "რაც ორმა გაგიზიარებიათ",
   "front.empty": "ერთმანეთისთვის გაგზავნილი გეგმები, ფოტოები და ბმულები აქ გროვდება.",
   "front.open": "გაზიარებული",
+  "front.plans": "გეგმები",
+  "front.plansEmpty": "ამ ჩატში შექმნილი გეგმები აქ ჩანს.",
+  "plan.ogInvited": "მოწვეული ხართ",
+  "plan.way.title": "გზაში",
+  "plan.way.none": "ჯერ არავინ აზიარებს აქამდე გზას.",
+  "plan.way.share": "ჩემი გზის გაზიარება იქამდე",
+  "plan.way.toGo": "დარჩა {distance}",
+  "plan.way.arrived": "მივიდა {time}-ზე",
 };

@@ -262,4 +262,11 @@ export const zhTW: Translation<typeof en> = {
   "board.public.get": "取得 Parley",
   "board.public.footer": "Parley 是一款私密通訊應用程式。群組把便條、清單、連結和日期放在最上方的看板上。",
   "board.public.makeOwn": "為你的群組建立看板",
+  "board.notices": "公告",
+  "board.comingUp": "即將到來",
+  "board.lists": "清單",
+  "board.notes": "便條",
+  "board.links": "連結",
+  "board.earlier": "過去的日期（{count}）",
+  "board.addTitle": "新增什麼",
 };

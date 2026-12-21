@@ -262,4 +262,11 @@ export const ha: Translation<typeof en> = {
   "board.public.get": "Samu Parley",
   "board.public.footer": "Parley manhajar saƙo ce ta sirri. Rukunai suna ajiye bayanansu, jerinsu, mahaɗansu da kwanakinsu a allo a sama.",
   "board.public.makeOwn": "Yi allo don rukuninka",
+  "board.notices": "Sanarwa",
+  "board.comingUp": "Mai zuwa",
+  "board.lists": "Jerin abubuwa",
+  "board.notes": "Bayanai",
+  "board.links": "Hanyoyin haɗi",
+  "board.earlier": "Kwanakin da suka wuce ({count})",
+  "board.addTitle": "Me za a ƙara",
 };

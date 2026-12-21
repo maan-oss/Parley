@@ -516,4 +516,12 @@ export const ko: Translation<typeof en> = {
   "front.sharedWith": "두 사람이 나눈 것",
   "front.empty": "서로 보낸 약속, 사진, 링크가 여기에 모입니다.",
   "front.open": "공유됨",
+  "front.plans": "약속",
+  "front.plansEmpty": "이 채팅에서 만든 약속이 여기에 표시됩니다.",
+  "plan.ogInvited": "초대받았어요",
+  "plan.way.title": "오는 중",
+  "plan.way.none": "아직 이곳으로 오는 길을 공유한 사람이 없어요.",
+  "plan.way.share": "가는 길 공유하기",
+  "plan.way.toGo": "{distance} 남음",
+  "plan.way.arrived": "{time}에 도착",
 };

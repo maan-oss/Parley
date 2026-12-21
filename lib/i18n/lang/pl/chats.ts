@@ -558,4 +558,12 @@ export const pl: Translation<typeof en> = {
   "front.sharedWith": "Co wy dwoje udostępniliście",
   "front.empty": "Plany, zdjęcia i linki, które sobie wysyłacie, zbierają się tutaj.",
   "front.open": "Udostępnione",
+  "front.plans": "Plany",
+  "front.plansEmpty": "Tu widać plany zrobione w tym czacie.",
+  "plan.ogInvited": "Masz zaproszenie",
+  "plan.way.title": "W drodze",
+  "plan.way.none": "Jeszcze nikt nie udostępnia drogi tutaj.",
+  "plan.way.share": "Udostępnij moją drogę tam",
+  "plan.way.toGo": "Zostało {distance}",
+  "plan.way.arrived": "Dotarł o {time}",
 };

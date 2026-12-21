@@ -288,4 +288,11 @@ export const pl: Translation<typeof en> = {
   "board.public.get": "Pobierz Parley",
   "board.public.footer": "Parley to prywatny komunikator. Grupy trzymają notatki, listy, linki i daty na tablicy na górze.",
   "board.public.makeOwn": "Zrób tablicę dla swojej grupy",
+  "board.notices": "Ogłoszenia",
+  "board.comingUp": "Wkrótce",
+  "board.lists": "Listy",
+  "board.notes": "Notatki",
+  "board.links": "Linki",
+  "board.earlier": "Minione daty ({count})",
+  "board.addTitle": "Co dodać",
 };

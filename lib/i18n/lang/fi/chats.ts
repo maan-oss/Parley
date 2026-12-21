@@ -516,4 +516,12 @@ export const fi: Translation<typeof en> = {
   "front.sharedWith": "Mitä olette jakaneet keskenänne",
   "front.empty": "Toisillenne lähettämänne suunnitelmat, kuvat ja linkit kerääntyvät tänne.",
   "front.open": "Jaetut",
+  "front.plans": "Suunnitelmat",
+  "front.plansEmpty": "Tässä keskustelussa tehdyt suunnitelmat näkyvät täällä.",
+  "plan.ogInvited": "Sinut on kutsuttu",
+  "plan.way.title": "Matkalla",
+  "plan.way.none": "Kukaan ei vielä jaa matkaansa tänne.",
+  "plan.way.share": "Jaa matkani sinne",
+  "plan.way.toGo": "{distance} jäljellä",
+  "plan.way.arrived": "Perillä klo {time}",
 };

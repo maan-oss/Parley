@@ -516,4 +516,12 @@ export const pa: Translation<typeof en> = {
   "front.sharedWith": "ਤੁਸੀਂ ਦੋਵਾਂ ਨੇ ਕੀ ਸਾਂਝਾ ਕੀਤਾ",
   "front.empty": "ਇੱਕ-ਦੂਜੇ ਨੂੰ ਭੇਜੇ ਪਲਾਨ, ਫ਼ੋਟੋਆਂ ਅਤੇ ਲਿੰਕ ਇੱਥੇ ਇਕੱਠੇ ਹੁੰਦੇ ਹਨ।",
   "front.open": "ਸਾਂਝਾ ਕੀਤਾ",
+  "front.plans": "ਪਲਾਨ",
+  "front.plansEmpty": "ਇਸ ਚੈਟ ਵਿੱਚ ਬਣੇ ਪਲਾਨ ਇੱਥੇ ਦਿਸਦੇ ਹਨ।",
+  "plan.ogInvited": "ਤੁਹਾਨੂੰ ਸੱਦਾ ਹੈ",
+  "plan.way.title": "ਰਾਹ ਵਿੱਚ",
+  "plan.way.none": "ਅਜੇ ਕੋਈ ਇੱਥੇ ਤੱਕ ਦਾ ਰਾਹ ਸਾਂਝਾ ਨਹੀਂ ਕਰ ਰਿਹਾ।",
+  "plan.way.share": "ਉੱਥੇ ਤੱਕ ਮੇਰਾ ਰਾਹ ਸਾਂਝਾ ਕਰੋ",
+  "plan.way.toGo": "ਅਜੇ {distance}",
+  "plan.way.arrived": "{time} ਵਜੇ ਪਹੁੰਚੇ",
 };

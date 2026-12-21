@@ -273,4 +273,11 @@ export const en = {
   "board.public.get": "Get Parley",
   "board.public.footer": "Parley is a private messenger. Groups keep their notes, lists, links and dates on a board at the top.",
   "board.public.makeOwn": "Make a board for your group",
+  "board.notices": "Notices",
+  "board.comingUp": "Coming up",
+  "board.lists": "Lists",
+  "board.notes": "Notes",
+  "board.links": "Links",
+  "board.earlier": "Past dates ({count})",
+  "board.addTitle": "What to add",
 } satisfies Messages;

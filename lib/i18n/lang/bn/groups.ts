@@ -262,4 +262,11 @@ export const bn: Translation<typeof en> = {
   "board.public.get": "Parley নিন",
   "board.public.footer": "Parley একটি ব্যক্তিগত মেসেঞ্জার। গ্রুপগুলো তাদের নোট, তালিকা, লিঙ্ক আর তারিখ উপরের একটি বোর্ডে রাখে।",
   "board.public.makeOwn": "আপনার গ্রুপের জন্য একটি বোর্ড বানান",
+  "board.notices": "নোটিশ",
+  "board.comingUp": "আসছে",
+  "board.lists": "তালিকা",
+  "board.notes": "নোট",
+  "board.links": "লিঙ্ক",
+  "board.earlier": "আগের তারিখ ({count})",
+  "board.addTitle": "কী যোগ করবেন",
 };

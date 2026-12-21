@@ -262,4 +262,11 @@ export const hu: Translation<typeof en> = {
   "board.public.get": "Parley letöltése",
   "board.public.footer": "A Parley egy privát üzenetküldő. A csoportok a jegyzeteiket, listáikat, linkjeiket és dátumaikat egy táblán tartják legfelül.",
   "board.public.makeOwn": "Készíts táblát a csoportodnak",
+  "board.notices": "Közlemények",
+  "board.comingUp": "Hamarosan",
+  "board.lists": "Listák",
+  "board.notes": "Jegyzetek",
+  "board.links": "Linkek",
+  "board.earlier": "Elmúlt dátumok ({count})",
+  "board.addTitle": "Mit adsz hozzá",
 };

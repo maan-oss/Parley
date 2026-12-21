@@ -516,4 +516,12 @@ export const ml: Translation<typeof en> = {
   "front.sharedWith": "നിങ്ങൾ രണ്ടുപേരും പങ്കിട്ടത്",
   "front.empty": "പരസ്പരം അയയ്ക്കുന്ന പ്ലാനുകളും ഫോട്ടോകളും ലിങ്കുകളും ഇവിടെ ഒന്നിച്ചുകൂടും.",
   "front.open": "പങ്കിട്ടത്",
+  "front.plans": "പ്ലാനുകൾ",
+  "front.plansEmpty": "ഈ ചാറ്റിൽ ഉണ്ടാക്കിയ പ്ലാനുകൾ ഇവിടെ കാണാം.",
+  "plan.ogInvited": "നിങ്ങളെ ക്ഷണിച്ചിരിക്കുന്നു",
+  "plan.way.title": "വഴിയിൽ",
+  "plan.way.none": "ഇതുവരെ ആരും ഇങ്ങോട്ടുള്ള വഴി പങ്കിടുന്നില്ല.",
+  "plan.way.share": "അങ്ങോട്ടുള്ള എന്റെ വഴി പങ്കിടുക",
+  "plan.way.toGo": "ഇനി {distance}",
+  "plan.way.arrived": "{time}-ന് എത്തി",
 };

@@ -262,4 +262,11 @@ export const ps: Translation<typeof en> = {
   "board.public.get": "Parley ترلاسه کړئ",
   "board.public.footer": "Parley یو شخصي مسنجر دی. ګروپونه خپل یادښتونه، لېستونه، لېنکونه او نېټې په سر کې په یوه تخته ساتي.",
   "board.public.makeOwn": "خپل ګروپ ته تخته جوړه کړئ",
+  "board.notices": "خبرتیاوې",
+  "board.comingUp": "راتلونکی",
+  "board.lists": "لېستونه",
+  "board.notes": "یادښتونه",
+  "board.links": "لینکونه",
+  "board.earlier": "تېرې نېټې ({count})",
+  "board.addTitle": "څه اضافه کړئ",
 };

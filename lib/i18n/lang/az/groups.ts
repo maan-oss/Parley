@@ -262,4 +262,11 @@ export const az: Translation<typeof en> = {
   "board.public.get": "Parley-i əldə et",
   "board.public.footer": "Parley şəxsi mesajlaşma tətbiqidir. Qruplar qeydlərini, siyahılarını, keçidlərini və tarixlərini yuxarıdakı lövhədə saxlayır.",
   "board.public.makeOwn": "Qrupunuz üçün lövhə yaradın",
+  "board.notices": "Elanlar",
+  "board.comingUp": "Qarşıda",
+  "board.lists": "Siyahılar",
+  "board.notes": "Qeydlər",
+  "board.links": "Keçidlər",
+  "board.earlier": "Keçmiş tarixlər ({count})",
+  "board.addTitle": "Nə əlavə edilsin",
 };

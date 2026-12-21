@@ -516,4 +516,12 @@ export const da: Translation<typeof en> = {
   "front.sharedWith": "Det, I to har delt",
   "front.empty": "Planer, billeder og links, I sender til hinanden, samles her.",
   "front.open": "Delt",
+  "front.plans": "Planer",
+  "front.plansEmpty": "Planer lavet i denne chat vises her.",
+  "plan.ogInvited": "Du er inviteret",
+  "plan.way.title": "På vej",
+  "plan.way.none": "Ingen deler endnu deres vej hertil.",
+  "plan.way.share": "Del min vej derhen",
+  "plan.way.toGo": "{distance} tilbage",
+  "plan.way.arrived": "Ankom kl. {time}",
 };

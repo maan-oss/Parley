@@ -262,4 +262,11 @@ export const zhCN: Translation<typeof en> = {
   "board.public.get": "获取 Parley",
   "board.public.footer": "Parley 是一款私密通讯应用。群组把便签、清单、链接和日期放在最上方的看板上。",
   "board.public.makeOwn": "为你的群组建一个看板",
+  "board.notices": "公告",
+  "board.comingUp": "即将到来",
+  "board.lists": "清单",
+  "board.notes": "便签",
+  "board.links": "链接",
+  "board.earlier": "过去的日期（{count}）",
+  "board.addTitle": "添加什么",
 };

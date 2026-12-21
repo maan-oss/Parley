@@ -516,4 +516,12 @@ export const kn: Translation<typeof en> = {
   "front.sharedWith": "ನೀವಿಬ್ಬರೂ ಹಂಚಿಕೊಂಡದ್ದು",
   "front.empty": "ಪರಸ್ಪರ ಕಳುಹಿಸಿದ ಯೋಜನೆಗಳು, ಫೋಟೋಗಳು ಮತ್ತು ಲಿಂಕ್‌ಗಳು ಇಲ್ಲಿ ಸೇರುತ್ತವೆ.",
   "front.open": "ಹಂಚಿಕೊಂಡದ್ದು",
+  "front.plans": "ಯೋಜನೆಗಳು",
+  "front.plansEmpty": "ಈ ಚಾಟ್‌ನಲ್ಲಿ ಮಾಡಿದ ಯೋಜನೆಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.",
+  "plan.ogInvited": "ನಿಮಗೆ ಆಹ್ವಾನವಿದೆ",
+  "plan.way.title": "ದಾರಿಯಲ್ಲಿ",
+  "plan.way.none": "ಇನ್ನೂ ಯಾರೂ ಇಲ್ಲಿಗೆ ಬರುವ ದಾರಿ ಹಂಚಿಕೊಳ್ಳುತ್ತಿಲ್ಲ.",
+  "plan.way.share": "ಅಲ್ಲಿಗೆ ನನ್ನ ದಾರಿ ಹಂಚಿಕೊಳ್ಳಿ",
+  "plan.way.toGo": "ಇನ್ನೂ {distance}",
+  "plan.way.arrived": "{time}ಕ್ಕೆ ತಲುಪಿದರು",
 };

@@ -529,4 +529,12 @@ export const en = {
   "front.sharedWith": "What the two of you have shared",
   "front.empty": "Plans, photos and links you send each other gather here.",
   "front.open": "Shared",
+  "front.plans": "Plans",
+  "front.plansEmpty": "Plans made in this chat show here.",
+  "plan.ogInvited": "You’re invited",
+  "plan.way.title": "On the way",
+  "plan.way.none": "No one is sharing their way here yet.",
+  "plan.way.share": "Share my way there",
+  "plan.way.toGo": "{distance} to go",
+  "plan.way.arrived": "Arrived at {time}",
 } satisfies Messages;

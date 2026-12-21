@@ -51,7 +51,7 @@ function whenWords(at: number, tz?: string): string {
   try {
     const day = new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: tz }).format(at);
     const time = new Intl.DateTimeFormat("en-AU", { hour: "numeric", minute: "2-digit", timeZone: tz }).format(at).replace(/\s?([ap])\.?m\.?/i, " $1m");
-    return `${day} · ${time}`;
+    return `${day} at ${time}`;
   } catch {
     return "";
   }
@@ -62,7 +62,18 @@ const initialOf = (name: string) => {
   return /[\p{Script=Latin}\p{Script=Devanagari}\p{Script=Gujarati}\d]/u.test(ch) ? ch.toUpperCase() : "";
 };
 
-export async function drawPlanCard(look: PlanLook, host: string, hue: number, words: { invited: string; line: string; button: string }): Promise<Buffer> {
+type CardWords = { invited: string; youre: string; line: string; button: string };
+
+// Parley's mark in white, for the top of the card over the picture.
+const LOGO_WHITE = `data:image/svg+xml;base64,${Buffer.from(Buffer.from(LOGO_DATA_URL.split(",")[1], "base64").toString().replace('fill="#000"', 'fill="#fff"')).toString("base64")}`;
+// Lucide's calendar, in white, before the day and time.
+const CALENDAR = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>').toString("base64")}`;
+
+// The card, 1200 by 630: the plan's background full bleed, darkened at the top for Parley's mark and at the foot for the words.
+// At the foot, from the top down: who invited you with their initial, the plan's name large (or "You're invited" when the host
+// keeps the name private), and when, after a calendar mark (or a line saying what the link opens). Everything sits on one
+// left edge, 72 in from the card's edge, as an invitation is laid out.
+export async function drawPlanCard(look: PlanLook, host: string, hue: number, words: CardWords): Promise<Buffer> {
   const cover = look.cover;
   const photo = cover !== undefined && cover >= PLAN_PHOTO_FIRST ? await coverJpeg(cover) : null;
   const colours = cover !== undefined && cover >= PLAN_ART && cover < PLAN_PHOTO_FIRST ? PLAN_COVER_COLOURS[cover - PLAN_ART] : null;
@@ -73,10 +84,11 @@ export async function drawPlanCard(look: PlanLook, host: string, hue: number, wo
       : look.tint
         ? `linear-gradient(160deg, ${shade(look.tint, 1.7)} 0%, ${shade(look.tint, 1.05)} 55%, ${shade(look.tint, 0.55)} 100%)`
         : "linear-gradient(160deg, #f2385a 0%, #b12c9c 52%, #4338ca 100%)";
-  const title = look.title ?? words.invited;
-  const when = look.when ? whenWords(look.when, look.tz) : "";
-  const under = look.title ? [words.invited, when].filter(Boolean).join("  ·  ") : words.line;
-  const big = title.length > 34 ? 60 : 72;
+  const named = !!look.title;
+  const title = look.title ?? words.youre;
+  const when = named && look.when ? whenWords(look.when, look.tz) : "";
+  const big = title.length > 40 ? 58 : title.length > 24 ? 68 : 80;
+  const initial = initialOf(host);
   const res = new ImageResponse(
     (
       <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", ...(ground ? { backgroundImage: ground } : {}), backgroundColor: "#2a2a30", fontFamily: "Inter, Noto Sans Devanagari, Noto Sans Gujarati", color: "#fff" }}>
@@ -84,28 +96,36 @@ export async function drawPlanCard(look: PlanLook, host: string, hue: number, wo
           // eslint-disable-next-line @next/next/no-img-element -- drawn by Satori, not the browser
           <img src={photo} alt="" width={OG_SIZE.width} height={OG_SIZE.height} style={{ position: "absolute", top: 0, left: 0, width: OG_SIZE.width, height: OG_SIZE.height, objectFit: "cover" }} />
         )}
-        {/* Dark at the foot, where the words are, as the plan's own page melts its picture into its colour. */}
-        <div style={{ display: "flex", position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.30) 58%, rgba(0,0,0,0.72) 100%)" }} />
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", width: "100%", height: "100%", padding: "0 80px 70px", gap: 18, position: "relative" }}>
-          <span style={{ fontSize: big, fontWeight: 700, letterSpacing: -2, lineHeight: 1.04, maxWidth: 1000, textShadow: "0 2px 24px rgba(0,0,0,0.35)" }}>{title}</span>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <div style={{ display: "flex", width: 54, height: 54, borderRadius: 999, alignItems: "center", justifyContent: "center", backgroundImage: `linear-gradient(135deg, hsl(${hue}, 70%, 62%), hsl(${hue + 40}, 65%, 42%))`, boxShadow: "0 0 0 3px rgba(255,255,255,0.9)" }}>
-              <span style={{ fontSize: 24, fontWeight: 700 }}>{initialOf(host)}</span>
-            </div>
-            <span style={{ fontSize: 30, fontWeight: 500, color: "rgba(255,255,255,0.88)", maxWidth: 780 }}>{under}</span>
-          </div>
-        </div>
-        {/* Whose link it is, small at the top: Parley's mark on frosted white, and the way in. */}
-        <div style={{ display: "flex", position: "absolute", top: 56, left: 80, alignItems: "center", gap: 12, padding: "10px 20px 10px 14px", borderRadius: 999, background: "rgba(255,255,255,0.9)", color: "#1f1d1a" }}>
+        <div style={{ display: "flex", position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.42) 66%, rgba(0,0,0,0.78) 100%)" }} />
+        {/* Parley's mark and name, top left. */}
+        <div style={{ display: "flex", position: "absolute", top: 60, left: 72, alignItems: "center", gap: 14 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- drawn by Satori, not the browser */}
-          <img src={LOGO_DATA_URL} width={26} height={30} alt="" />
-          <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: -0.4 }}>{words.button}</span>
+          <img src={LOGO_WHITE} width={32} height={36} alt="" />
+          <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.6 }}>Parley</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", width: "100%", height: "100%", padding: "0 72px 66px", position: "relative" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", width: 56, height: 56, borderRadius: 999, alignItems: "center", justifyContent: "center", backgroundImage: `linear-gradient(135deg, hsl(${hue}, 72%, 64%), hsl(${hue + 36}, 66%, 44%))`, border: "3px solid rgba(255,255,255,0.92)" }}>
+              <span style={{ fontSize: 24, fontWeight: 700, marginTop: -1 }}>{initial}</span>
+            </div>
+            <span style={{ fontSize: 30, fontWeight: 500, color: "rgba(255,255,255,0.94)" }}>{words.invited}</span>
+          </div>
+          <span style={{ marginTop: 22, fontSize: big, fontWeight: 700, letterSpacing: big >= 80 ? -2.8 : -2, lineHeight: 1.03, maxWidth: 1040 }}>{title}</span>
+          {when ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 22 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- drawn by Satori, not the browser */}
+              <img src={CALENDAR} width={30} height={30} alt="" />
+              <span style={{ fontSize: 30, fontWeight: 500, color: "rgba(255,255,255,0.92)" }}>{when}</span>
+            </div>
+          ) : (
+            <span style={{ marginTop: 20, fontSize: 28, fontWeight: 500, color: "rgba(255,255,255,0.86)", maxWidth: 900 }}>{words.line}</span>
+          )}
         </div>
       </div>
     ),
     { ...OG_SIZE, fonts: await loadFonts() },
   );
-  return sharp(Buffer.from(await res.arrayBuffer())).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+  return sharp(Buffer.from(await res.arrayBuffer())).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
 }
 
 // ----- Kept, by plan and look -----
@@ -114,7 +134,7 @@ const kept = new Map<string, Promise<Buffer | null>>();
 const KEEP = 400;
 export const lookKey = (id: string, look: PlanLook, host: string) => `${id}|${host}|${JSON.stringify(look)}`;
 
-export function planCardFor(id: string, look: PlanLook, host: string, hue: number, words: { invited: string; line: string; button: string }): Promise<Buffer | null> {
+export function planCardFor(id: string, look: PlanLook, host: string, hue: number, words: CardWords): Promise<Buffer | null> {
   const key = lookKey(id, look, host);
   let got = kept.get(key);
   if (!got) {

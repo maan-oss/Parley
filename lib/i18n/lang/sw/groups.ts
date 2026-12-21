@@ -262,4 +262,11 @@ export const sw: Translation<typeof en> = {
   "board.public.get": "Pata Parley",
   "board.public.footer": "Parley ni programu ya ujumbe ya faragha. Vikundi huweka madokezo, orodha, viungo na tarehe zao kwenye ubao juu.",
   "board.public.makeOwn": "Tengeneza ubao kwa kikundi chako",
+  "board.notices": "Matangazo",
+  "board.comingUp": "Zinazokuja",
+  "board.lists": "Orodha",
+  "board.notes": "Madokezo",
+  "board.links": "Viungo",
+  "board.earlier": "Tarehe zilizopita ({count})",
+  "board.addTitle": "Nini cha kuongeza",
 };

@@ -516,4 +516,12 @@ export const zhTW: Translation<typeof en> = {
   "front.sharedWith": "你們倆分享過的",
   "front.empty": "你們互相傳送的計畫、相片和連結都會集中在這裡。",
   "front.open": "共享",
+  "front.plans": "計畫",
+  "front.plansEmpty": "在此聊天中建立的計畫會顯示在這裡。",
+  "plan.ogInvited": "你受到邀請",
+  "plan.way.title": "在路上",
+  "plan.way.none": "還沒有人分享來這裡的路線。",
+  "plan.way.share": "分享我去那裡的路線",
+  "plan.way.toGo": "還有 {distance}",
+  "plan.way.arrived": "{time} 抵達",
 };

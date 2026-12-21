@@ -516,4 +516,12 @@ export const af: Translation<typeof en> = {
   "front.sharedWith": "Wat julle twee gedeel het",
   "front.empty": "Planne, foto’s en skakels wat julle vir mekaar stuur, kom hier bymekaar.",
   "front.open": "Gedeel",
+  "front.plans": "Planne",
+  "front.plansEmpty": "Planne wat in hierdie klets gemaak is, wys hier.",
+  "plan.ogInvited": "Jy is genooi",
+  "plan.way.title": "Op pad",
+  "plan.way.none": "Niemand deel nog hul pad hierheen nie.",
+  "plan.way.share": "Deel my pad soontoe",
+  "plan.way.toGo": "Nog {distance}",
+  "plan.way.arrived": "Aangekom om {time}",
 };

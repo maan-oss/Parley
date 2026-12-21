@@ -262,4 +262,11 @@ export const ky: Translation<typeof en> = {
   "board.public.get": "Parley алуу",
   "board.public.footer": "Parley — жеке мессенжер. Топтор жазууларын, тизмелерин, шилтемелерин жана күндөрүн башындагы тактада кармашат.",
   "board.public.makeOwn": "Тобуңуз үчүн такта түзүңүз",
+  "board.notices": "Жарыялар",
+  "board.comingUp": "Алдыда",
+  "board.lists": "Тизмелер",
+  "board.notes": "Жазуулар",
+  "board.links": "Шилтемелер",
+  "board.earlier": "Өткөн күндөр ({count})",
+  "board.addTitle": "Эмне кошуу керек",
 };

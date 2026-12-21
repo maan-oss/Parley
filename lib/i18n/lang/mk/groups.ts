@@ -262,4 +262,11 @@ export const mk: Translation<typeof en> = {
   "board.public.get": "Земи Parley",
   "board.public.footer": "Parley е приватен месинџер. Групите ги чуваат белешките, списоците, врските и датумите на табла најгоре.",
   "board.public.makeOwn": "Направете табла за вашата група",
+  "board.notices": "Известувања",
+  "board.comingUp": "Претстои",
+  "board.lists": "Списоци",
+  "board.notes": "Белешки",
+  "board.links": "Врски",
+  "board.earlier": "Минати датуми ({count})",
+  "board.addTitle": "Што да додадете",
 };

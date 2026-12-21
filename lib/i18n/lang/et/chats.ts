@@ -516,4 +516,12 @@ export const et: Translation<typeof en> = {
   "front.sharedWith": "Mida te kahekesi jaganud olete",
   "front.empty": "Plaanid, fotod ja lingid, mida teineteisele saadate, kogunevad siia.",
   "front.open": "Jagatud",
+  "front.plans": "Plaanid",
+  "front.plansEmpty": "Siin on selles vestluses tehtud plaanid.",
+  "plan.ogInvited": "Oled kutsutud",
+  "plan.way.title": "Teel",
+  "plan.way.none": "Keegi ei jaga veel oma teed siia.",
+  "plan.way.share": "Jaga minu teed sinna",
+  "plan.way.toGo": "Jäänud {distance}",
+  "plan.way.arrived": "Jõudis kell {time}",
 };

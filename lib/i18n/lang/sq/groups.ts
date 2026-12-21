@@ -262,4 +262,11 @@ export const sq: Translation<typeof en> = {
   "board.public.get": "Merr Parley",
   "board.public.footer": "Parley është një aplikacion privat mesazhesh. Grupet i mbajnë shënimet, listat, lidhjet dhe datat në një tabelë në krye.",
   "board.public.makeOwn": "Bëj një tabelë për grupin tënd",
+  "board.notices": "Njoftime",
+  "board.comingUp": "Së shpejti",
+  "board.lists": "Lista",
+  "board.notes": "Shënime",
+  "board.links": "Lidhje",
+  "board.earlier": "Data të kaluara ({count})",
+  "board.addTitle": "Çfarë të shtosh",
 };

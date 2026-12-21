@@ -516,4 +516,12 @@ export const te: Translation<typeof en> = {
   "front.sharedWith": "మీరిద్దరూ పంచుకున్నవి",
   "front.empty": "ఒకరికొకరు పంపుకునే ప్లాన్‌లు, ఫోటోలు, లింక్‌లు ఇక్కడ చేరతాయి.",
   "front.open": "పంచుకున్నవి",
+  "front.plans": "ప్లాన్‌లు",
+  "front.plansEmpty": "ఈ చాట్‌లో చేసిన ప్లాన్‌లు ఇక్కడ కనిపిస్తాయి.",
+  "plan.ogInvited": "మీకు ఆహ్వానం ఉంది",
+  "plan.way.title": "దారిలో",
+  "plan.way.none": "ఇంకా ఎవరూ ఇక్కడికి వచ్చే దారిని పంచుకోవడం లేదు.",
+  "plan.way.share": "అక్కడికి నా దారి పంచుకో",
+  "plan.way.toGo": "ఇంకా {distance}",
+  "plan.way.arrived": "{time}కి చేరారు",
 };

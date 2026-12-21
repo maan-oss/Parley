@@ -3,7 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
-import { Check, ExternalLink, Flag, MapPin, MapPinOff, MapPinPlus, Radio, X } from "lucide-react";
+import { Check, Minus, Plus, ShieldCheck, ExternalLink, Flag, MapPin, MapPinOff, MapPinPlus, Radio, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { findDestination, placeAtSpot } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
@@ -12,10 +12,14 @@ import { roundCoord } from "@/lib/meet";
 import { mapsApi, mapsEnabled, placeCoords, suggestPlaces, type LatLng, type PlaceOption } from "@/lib/google-maps";
 import { hasNativePlugin } from "@/lib/native/plugin";
 import type { LiveDest } from "@/lib/types";
-import { Button, IconButton, Reveal, SlideThumb, Spinner, useReduceMotion, useThumbSlide } from "./ui";
+import { Button, IconButton, Switch, Reveal, SlideThumb, Spinner, useReduceMotion, useThumbSlide } from "./ui";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { GoogleMap, MapsAnchor, usePlaceName } from "./google-map";
 import { DestFlag, DrawnTrail } from "./live-map";
+import { lazyPart } from "./lazy";
+
+// The real map, loaded when the sheet first shows a spot.
+const PeopleMap = lazyPart(() => import("./people-map").then((m) => m.PeopleMap));
 import { useApp } from "./provider";
 import { PickerSheet, SearchField } from "./pickers";
 import { useI18n } from "./i18n";
@@ -87,16 +91,19 @@ export function LocationSheet({
   onClose,
   onSendPin,
   onShareLive,
+  preset,
 }: {
   open: boolean;
   onClose: () => void;
   onSendPin: (pos: { lat: number; lng: number; place?: string }) => void;
-  onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => void;
+  onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest, checkIn?: number) => void;
+  // Opened to share the way to somewhere already known (a plan's place, plan-way.tsx): live, until arriving there.
+  preset?: LiveDest | null;
 }) {
   const { t } = useI18n();
   return (
-    <PickerSheet open={open} onClose={onClose} title={t("thread.location.share")}>
-      <LocationBody onSendPin={onSendPin} onShareLive={onShareLive} />
+    <PickerSheet open={open} onClose={onClose} title={t("thread.location.share")} layer={preset ? "z-[60]" : undefined}>
+      <LocationBody key={preset ? `${preset.lat},${preset.lng}` : "free"} onSendPin={onSendPin} onShareLive={onShareLive} preset={preset ?? null} />
     </PickerSheet>
   );
 }
@@ -115,6 +122,14 @@ const MODE_LABEL = {
   pin: "thread.location.mode.pin",
 } as const satisfies Record<LocationMode, Key>;
 const SAME_SPOT = 1e-7;
+
+// Check in's first time: long enough to get there at a walk's pace or better (12 minutes a kilometre), plus a quarter of an
+// hour, never under half an hour, on the next five minutes.
+function suggestedBy(meters: number | null): number {
+  const minutes = Math.max(30, Math.round(((meters ?? 3_000) / 1000) * 12) + 15);
+  const at = Date.now() + minutes * 60_000;
+  return Math.ceil(at / 300_000) * 300_000;
+}
 
 // "Until I arrive" in the Live mode: a destination found by search or dropped as a pin on the map.
 type LiveChoice = number | "arrive";
@@ -154,7 +169,7 @@ function noteAsked() {
   }
 }
 
-function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => void }) {
+function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | null; onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest, checkIn?: number) => void }) {
   const { t, locale, lang, format } = useI18n();
   const { state } = useApp();
   const still = useReduceMotion();
@@ -164,9 +179,11 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
     return known ? { status: "ok", lat: known.lat, lng: known.lng, accuracy: known.accuracy } : { status: "locating" };
   });
   const [attempt, setAttempt] = useState(0);
-  const [length, setLength] = useState<LiveChoice>(LIVE_DURATIONS[0].ms);
+  const [length, setLength] = useState<LiveChoice>(preset ? "arrive" : LIVE_DURATIONS[0].ms);
   // "Until I arrive": the destination, the search for one, and a pin being dropped for one on the map (Google only).
-  const [dest, setDest] = useState<LiveDest | null>(null);
+  const [dest, setDest] = useState<LiveDest | null>(preset ?? null);
+  // Check in: when they're told if you haven't arrived (ms), or off.
+  const [checkIn, setCheckIn] = useState<number | null>(null);
   const [destQuery, setDestQuery] = useState("");
   const [destFound, setDestFound] = useState<DestOption[] | null>(null);
   const [destFailed, setDestFailed] = useState(false);
@@ -177,7 +194,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   const [step, setStep] = useState<"pick" | "background">("pick");
   const [checking, setChecking] = useState(false);
   const native = hasNativePlugin("ParleyLocation", "android");
-  const [mode, setMode] = useState<LocationMode>("current");
+  const [mode, setMode] = useState<LocationMode>(preset ? "live" : "current");
   // The name found by the server for a square, by its key (no Maps key). A key that doesn't match the current spot's means it's being looked up.
   const [place, setPlace] = useState<{ key: string; label: string | null } | null>(null);
   // Where the pin is in pinned-spot mode: wherever the map was last left. Until the map is moved, it is where you are.
@@ -374,7 +391,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   const share = (asked = false) => {
     if (!pos) return;
     const ms = length === "arrive" ? UNTIL_ARRIVAL_MS : length;
-    const go = () => onShareLive(pos, ms, length === "arrive" && dest ? dest : undefined);
+    const go = () => onShareLive(pos, ms, length === "arrive" && dest ? dest : undefined, length === "arrive" && dest && checkIn !== null ? checkIn : undefined);
     const long = length === "arrive" || ms >= UNTIL_ARRIVAL_MS;
     if (!native || !long || asked || askedLately()) return go();
     setChecking(true);
@@ -489,6 +506,17 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
             )}
             {(!mapsEnabled || !shown || (who && !showDest && mode !== "pin")) && <PinMark waiting={!shown} who={mode === "pin" ? null : (who ?? null)} />}
           </MapArt>
+        )}
+        {/* Without a Maps key, the real map (people-map.tsx) over the drawn one once the spot is known: you, and where you're going. */}
+        {!mapsEnabled && shown && mode !== "pin" && (
+          <PeopleMap
+            people={[{ key: "me", user: me, point: shown }]}
+            here={null}
+            dest={showDest ? dest : null}
+            focus={null}
+            quiet
+            className="absolute inset-0 h-full w-full rounded-[22px]"
+          />
         )}
         {mapsEnabled && shown && arriving && destPin && destAt ? (
           <GoogleMap key="dest-pin" center={destAt} interactive movable onMoved={moveDestTo} className="absolute inset-0 h-full w-full bg-transparent dark:bg-transparent" />
@@ -677,6 +705,30 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                 )}
               </AnimatePresence>
 
+              {/* Check in (as iPhone's Messages has it): if you haven't arrived by a time, they're told. The message is sealed
+                  now and held by the server, which can't read it; arriving takes it back before it goes, so if the phone
+                  dies or loses signal on the way, it still goes. */}
+              {length === "arrive" && dest && !alreadyThere && (
+                <div className="mt-3 rounded-[18px] bg-foreground/[0.05] px-3.5 py-3" data-check-in>
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.08]">
+                      <ShieldCheck size={16} strokeWidth={2} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[14.5px] font-medium">{t("thread.checkIn.title")}</span>
+                      <span className="block text-[12.5px] leading-snug text-muted-foreground">{t("thread.checkIn.sub")}</span>
+                    </span>
+                    <Switch checked={checkIn !== null} onChange={(on) => setCheckIn(on ? suggestedBy(destAway) : null)} label={t("thread.checkIn.title")} />
+                  </div>
+                  {checkIn !== null && (
+                    <div className="mt-3 flex items-center gap-2 ps-11">
+                      <span suppressHydrationWarning className="min-w-0 flex-1 text-[14px] font-medium">{t("thread.checkIn.by", { time: format.clock(checkIn) })}</span>
+                      <IconButton label={t("thread.checkIn.earlier")} icon={Minus} tone="ghost" size="sm" iconSize={16} disabled={checkIn - 15 * 60_000 < Date.now() + 10 * 60_000} onClick={() => setCheckIn(checkIn - 15 * 60_000)} />
+                      <IconButton label={t("thread.checkIn.later")} icon={Plus} tone="ghost" size="sm" iconSize={16} disabled={checkIn + 15 * 60_000 > Date.now() + 12 * 3_600_000} onClick={() => setCheckIn(checkIn + 15 * 60_000)} />
+                    </div>
+                  )}
+                </div>
+              )}
               <Button className="mt-3 w-full" disabled={!pos || checking || (length === "arrive" && (!dest || alreadyThere))} onClick={() => share()}>
                 {checking && <Spinner size={15} />}
                 {length === "arrive" ? t("thread.location.shareUntilArrive") : t("thread.location.shareLive")}

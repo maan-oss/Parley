@@ -267,4 +267,11 @@ export const he: Translation<typeof en> = {
   "board.public.get": "להורדת Parley",
   "board.public.footer": "Parley היא אפליקציית הודעות פרטית. קבוצות שומרות פתקים, רשימות, קישורים ותאריכים על לוח בראש הקבוצה.",
   "board.public.makeOwn": "צרו לוח לקבוצה שלכם",
+  "board.notices": "הודעות",
+  "board.comingUp": "בקרוב",
+  "board.lists": "רשימות",
+  "board.notes": "פתקים",
+  "board.links": "קישורים",
+  "board.earlier": "תאריכים שעברו ({count})",
+  "board.addTitle": "מה להוסיף",
 };

@@ -262,4 +262,11 @@ export const bg: Translation<typeof en> = {
   "board.public.get": "Изтегли Parley",
   "board.public.footer": "Parley е личен месинджър. Групите държат бележките, списъците, връзките и датите си на табло най-горе.",
   "board.public.makeOwn": "Направете табло за своята група",
+  "board.notices": "Обявления",
+  "board.comingUp": "Предстоящо",
+  "board.lists": "Списъци",
+  "board.notes": "Бележки",
+  "board.links": "Връзки",
+  "board.earlier": "Минали дати ({count})",
+  "board.addTitle": "Какво да добавите",
 };

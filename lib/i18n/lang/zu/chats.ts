@@ -516,4 +516,12 @@ export const zu: Translation<typeof en> = {
   "front.sharedWith": "Enikwabelene ngakho nobabili",
   "front.empty": "Izinhlelo, izithombe nezixhumanisi enithumelelana zona ziqoqana lapha.",
   "front.open": "Okwabelwe",
+  "front.plans": "Izinhlelo",
+  "front.plansEmpty": "Izinhlelo ezenziwe kule ngxoxo zivela lapha.",
+  "plan.ogInvited": "Uyamenywa",
+  "plan.way.title": "Endleleni",
+  "plan.way.none": "Akekho okwabelana ngendlela yakhe eza lapha okwamanje.",
+  "plan.way.share": "Yabelana ngendlela yami eya lapho",
+  "plan.way.toGo": "Kusele {distance}",
+  "plan.way.arrived": "Ufike ngo-{time}",
 };

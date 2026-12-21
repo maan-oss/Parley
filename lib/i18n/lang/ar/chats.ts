@@ -552,4 +552,12 @@ export const ar: Translation<typeof en> = {
   "front.sharedWith": "ما تشاركتماه",
   "front.empty": "تجتمع هنا الخطط والصور والروابط التي ترسلانها لبعضكما.",
   "front.open": "المشترك",
+  "front.plans": "الخطط",
+  "front.plansEmpty": "تظهر هنا الخطط التي أُنشئت في هذه الدردشة.",
+  "plan.ogInvited": "أنت مدعو",
+  "plan.way.title": "في الطريق",
+  "plan.way.none": "لا أحد يشارك طريقه إلى هنا بعد.",
+  "plan.way.share": "شارك طريقي إلى هناك",
+  "plan.way.toGo": "باقٍ {distance}",
+  "plan.way.arrived": "وصل في {time}",
 };

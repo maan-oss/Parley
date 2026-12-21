@@ -262,4 +262,11 @@ export const uz: Translation<typeof en> = {
   "board.public.get": "Parleyni olish",
   "board.public.footer": "Parley — shaxsiy messenjer. Guruhlar eslatmalari, ro‘yxatlari, havolalari va sanalarini tepadagi doskada saqlaydi.",
   "board.public.makeOwn": "Guruhingiz uchun doska yarating",
+  "board.notices": "E’lonlar",
+  "board.comingUp": "Oldinda",
+  "board.lists": "Ro‘yxatlar",
+  "board.notes": "Qaydlar",
+  "board.links": "Havolalar",
+  "board.earlier": "O‘tgan sanalar ({count})",
+  "board.addTitle": "Nima qo‘shiladi",
 };

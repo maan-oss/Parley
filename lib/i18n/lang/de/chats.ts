@@ -516,4 +516,12 @@ export const de: Translation<typeof en> = {
   "front.sharedWith": "Was ihr beide geteilt habt",
   "front.empty": "Pläne, Fotos und Links, die ihr euch schickt, sammeln sich hier.",
   "front.open": "Geteilt",
+  "front.plans": "Pläne",
+  "front.plansEmpty": "Hier erscheinen die Pläne aus diesem Chat.",
+  "plan.ogInvited": "Du bist eingeladen",
+  "plan.way.title": "Unterwegs",
+  "plan.way.none": "Noch teilt niemand seinen Weg hierher.",
+  "plan.way.share": "Meinen Weg dorthin teilen",
+  "plan.way.toGo": "Noch {distance}",
+  "plan.way.arrived": "Angekommen um {time}",
 };

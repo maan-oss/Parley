@@ -287,4 +287,11 @@ export const ar: Translation<typeof en> = {
   "board.public.get": "احصل على Parley",
   "board.public.footer": "Parley تطبيق مراسلة خاص. تحتفظ المجموعات بملاحظاتها وقوائمها وروابطها وتواريخها على لوحة في الأعلى.",
   "board.public.makeOwn": "أنشئ لوحة لمجموعتك",
+  "board.notices": "الإشعارات",
+  "board.comingUp": "القادم",
+  "board.lists": "القوائم",
+  "board.notes": "الملاحظات",
+  "board.links": "الروابط",
+  "board.earlier": "تواريخ سابقة ({count})",
+  "board.addTitle": "ما الذي تريد إضافته",
 };

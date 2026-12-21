@@ -262,4 +262,11 @@ export const te: Translation<typeof en> = {
   "board.public.get": "Parley పొందండి",
   "board.public.footer": "Parley ఒక ప్రైవేట్ మెసెంజర్. గ్రూప్‌లు తమ నోట్‌లు, జాబితాలు, లింక్‌లు, తేదీలను పైన ఉన్న బోర్డ్‌లో ఉంచుతాయి.",
   "board.public.makeOwn": "మీ గ్రూప్ కోసం బోర్డ్ చేయండి",
+  "board.notices": "ప్రకటనలు",
+  "board.comingUp": "రాబోయేవి",
+  "board.lists": "జాబితాలు",
+  "board.notes": "గమనికలు",
+  "board.links": "లింక్‌లు",
+  "board.earlier": "గడిచిన తేదీలు ({count})",
+  "board.addTitle": "ఏమి జోడించాలి",
 };

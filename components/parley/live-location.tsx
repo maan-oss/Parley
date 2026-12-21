@@ -56,6 +56,22 @@ export function forgetLiveShare(id: string) {
   writeList(LIVE_SHARES_KEY, readShares().filter((x) => x !== id));
 }
 
+// Check in (location-sheet.tsx): the held message that tells them if a share with a destination hasn't arrived by its time,
+// by share: "share id|held message id". Arriving, or stopping the share, takes the message back before it goes.
+const CHECK_INS_KEY = "parley.checkIns";
+export function rememberCheckIn(shareId: string, heldId: string) {
+  writeList(CHECK_INS_KEY, [...readList(CHECK_INS_KEY).filter((x) => !x.startsWith(`${shareId}|`)), `${shareId}|${heldId}`]);
+}
+export function takeBackCheckIn(shareId: string) {
+  const all = readList(CHECK_INS_KEY);
+  const mine = all.filter((x) => x.startsWith(`${shareId}|`));
+  if (!mine.length) return;
+  writeList(CHECK_INS_KEY, all.filter((x) => !x.startsWith(`${shareId}|`)));
+  void import("@/app/actions").then(({ cancelScheduledMessage }) => {
+    for (const x of mine) void cancelScheduledMessage(x.slice(shareId.length + 1));
+  });
+}
+
 // Whether this browser can keep the screen on while it shares (the share sheet says so).
 export function canKeepScreenOn(): boolean {
   return typeof navigator !== "undefined" && "wakeLock" in navigator;
@@ -126,7 +142,11 @@ export function LiveLocationSharer() {
     for (const id of ids) {
       const m = findMessage(stateRef.current, id);
       if (!m || liveState(m.meta, now) !== "live" || arrived.current.has(id)) {
-        if (m && m.meta.live && (m.meta.live.ended || now >= m.meta.live.until)) forgetLiveShare(id);
+        if (m && m.meta.live && (m.meta.live.ended || now >= m.meta.live.until)) {
+          forgetLiveShare(id);
+          // Stopped by hand before arriving: they aren't told later that you didn't arrive.
+          if (m.meta.live.ended && !arrived.current.has(id)) takeBackCheckIn(id);
+        }
         continue;
       }
       const prev = last.current.get(id) ?? { lat: m.meta.lat ?? 0, lng: m.meta.lng ?? 0, at: m.meta.live?.at ?? 0 };
@@ -174,6 +194,7 @@ export function LiveLocationSharer() {
       }
       act({ type: "liveStop", messageId: id, at: now });
       forgetLiveShare(id);
+      takeBackCheckIn(id);
       setEpoch((e) => e + 1);
     });
   });

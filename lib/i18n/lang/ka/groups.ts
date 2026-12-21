@@ -262,4 +262,11 @@ export const ka: Translation<typeof en> = {
   "board.public.get": "Parley-ის მიღება",
   "board.public.footer": "Parley პირადი მესენჯერია. ჯგუფები თავიანთ ჩანაწერებს, სიებს, ბმულებს და თარიღებს თავში, დაფაზე ინახავენ.",
   "board.public.makeOwn": "შექმენით დაფა თქვენი ჯგუფისთვის",
+  "board.notices": "განცხადებები",
+  "board.comingUp": "მომავალი",
+  "board.lists": "სიები",
+  "board.notes": "ჩანაწერები",
+  "board.links": "ბმულები",
+  "board.earlier": "წარსული თარიღები ({count})",
+  "board.addTitle": "რა დაემატოს",
 };

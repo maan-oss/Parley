@@ -546,4 +546,12 @@ export const lt: Translation<typeof en> = {
   "front.sharedWith": "Ką judu pasidalijote",
   "front.empty": "Planai, nuotraukos ir nuorodos, kuriuos siunčiate vienas kitam, kaupiasi čia.",
   "front.open": "Bendrinama",
+  "front.plans": "Planai",
+  "front.plansEmpty": "Čia rodomi šiame pokalbyje sukurti planai.",
+  "plan.ogInvited": "Esate pakviesti",
+  "plan.way.title": "Kelyje",
+  "plan.way.none": "Kol kas niekas nesidalija keliu čia.",
+  "plan.way.share": "Dalintis mano keliu ten",
+  "plan.way.toGo": "Liko {distance}",
+  "plan.way.arrived": "Atvyko {time}",
 };

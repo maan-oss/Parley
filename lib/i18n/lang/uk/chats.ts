@@ -558,4 +558,12 @@ export const uk: Translation<typeof en> = {
   "front.sharedWith": "Чим ви ділилися одне з одним",
   "front.empty": "Тут збираються плани, фото й посилання, які ви надсилаєте одне одному.",
   "front.open": "Спільне",
+  "front.plans": "Плани",
+  "front.plansEmpty": "Тут показано плани, створені в цьому чаті.",
+  "plan.ogInvited": "Вас запросили",
+  "plan.way.title": "У дорозі",
+  "plan.way.none": "Поки ніхто не ділиться дорогою сюди.",
+  "plan.way.share": "Поділитися дорогою туди",
+  "plan.way.toGo": "Залишилось {distance}",
+  "plan.way.arrived": "Прибув о {time}",
 };
