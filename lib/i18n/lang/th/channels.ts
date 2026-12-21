@@ -175,4 +175,6 @@ export const th: Translation<typeof en> = {
   "native.making": "กำลังสร้าง…",
   "info.similar": "ช่องที่คล้ายกัน",
   "info.calendar": "ปฏิทิน",
+  "info.qr": "คิวอาร์โค้ด",
+  "info.qrShare": "แชร์ลิงก์",
 };

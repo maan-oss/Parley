@@ -175,4 +175,6 @@ export const ur: Translation<typeof en> = {
   "native.making": "بنایا جا رہا ہے…",
   "info.similar": "ملتے جلتے چینلز",
   "info.calendar": "کیلنڈر",
+  "info.qr": "QR کوڈ",
+  "info.qrShare": "لنک شیئر کریں",
 };

@@ -175,4 +175,6 @@ export const de: Translation<typeof en> = {
   "native.making": "Wird erstellt …",
   "info.similar": "Ähnliche Kanäle",
   "info.calendar": "Kalender",
+  "info.qr": "QR-Code",
+  "info.qrShare": "Link teilen",
 };

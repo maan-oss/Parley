@@ -175,4 +175,6 @@ export const sv: Translation<typeof en> = {
   "native.making": "Skapar …",
   "info.similar": "Liknande kanaler",
   "info.calendar": "Kalender",
+  "info.qr": "QR-kod",
+  "info.qrShare": "Dela länk",
 };

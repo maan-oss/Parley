@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { BarChart3, CalendarDays, ChevronLeft, Link as LinkIcon, MessageCircle, ShieldCheck, UserPlus, X } from "lucide-react";
+import { BarChart3, CalendarDays, ChevronLeft, Link as LinkIcon, MessageCircle, QrCode, ShieldCheck, UserPlus, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ProfileHero } from "./settings-hero";
+import { qrShape } from "@/lib/qr-shape";
+import { cn } from "@/lib/cn";
 import { channelAdmins, findChannelFollowers, setChannelAdmin, setChannelComments } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
 import { CHANNEL_ADMINS_MAX, canPost, type ChannelInfo, type ChannelPerson, type ChannelPost, type ChannelView } from "@/lib/channel";
@@ -47,6 +49,7 @@ export function ChannelInfoSheet({
   const mounted = useMounted();
   if (!mounted) return null;
   const glass = "glass pointer-events-auto grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.92]";
+  const [qr, setQr] = useState(false);
   // Telegram's channel page: a page of its own sliding in, the channel large at its top under floating keys, drawn up into the
   // bar as it scrolls (settings-hero.tsx), then what you can do, what it is about, its admins and channels like it.
   return createPortal(
@@ -74,11 +77,17 @@ export function ChannelInfoSheet({
                 </button>
               }
               end={
-                <button type="button" aria-label={t("channels.feed.copyLink")} onClick={onCopyLink} className={glass}>
-                  <LinkIcon size={19} strokeWidth={1.9} />
-                </button>
+                <span className="flex gap-2">
+                  <button type="button" aria-label={t("channels.info.qr")} onClick={() => setQr(true)} className={glass} data-channel-qr-open>
+                    <QrCode size={19} strokeWidth={1.9} />
+                  </button>
+                  <button type="button" aria-label={t("channels.feed.copyLink")} onClick={onCopyLink} className={glass}>
+                    <LinkIcon size={19} strokeWidth={1.9} />
+                  </button>
+                </span>
               }
             />
+            <ChannelQr open={qr} onClose={() => setQr(false)} channel={channel} />
             <div className="mx-auto w-full max-w-[640px] pb-[calc(env(safe-area-inset-bottom)+24px)]">
               <InfoBody channel={channel} bare onCopyLink={onCopyLink} onInsights={onInsights} onCommentsChange={onCommentsChange} />
               {posts && posts.length > 0 && <CalendarRow posts={posts} onPick={onClose} />}
@@ -95,14 +104,16 @@ export function ChannelInfoSheet({
 // Telegram's calendar of a channel: each month a grid of days, a day that had posts showing the first post's picture (or a
 // dot for words alone), newest month first. A day picked closes the page and brings that day's first post into view.
 function CalendarRow({ posts, onPick }: { posts: ChannelPost[]; onPick: () => void }) {
-  const { t, locale } = useI18n();
+  const { t, locale, format } = useI18n();
   const [open, setOpen] = useState(false);
-  const days = new Map<string, ChannelPost>();
+  // A day picked: its posts listed under its month, each with the start of its words (a channel that posts mostly text
+  // reads by its words, not its pictures), and tapping one goes to it.
+  const [day, setDay] = useState<string | null>(null);
+  const byDay = new Map<string, ChannelPost[]>();
   for (const p of [...posts].sort((a, b) => a.at - b.at)) {
     const d = new Date(p.at);
     const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-    const had = days.get(key);
-    if (!had || (!had.media && p.media)) days.set(key, p);
+    byDay.set(key, [...(byDay.get(key) ?? []), p]);
   }
   const months: { y: number; m: number }[] = [];
   for (const p of posts) {
@@ -131,11 +142,12 @@ function CalendarRow({ posts, onPick }: { posts: ChannelPost[]; onPick: () => vo
         </Group>
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("channels.info.calendar")}>
-        <div className="flex flex-col gap-6 px-4 pb-6">
+        <div className="flex flex-col gap-6 px-4 pb-6" data-channel-calendar>
           {months.map(({ y, m }) => {
             const first = new Date(y, m, 1);
             const lead = (first.getDay() + 6) % 7;
             const count = new Date(y, m + 1, 0).getDate();
+            const pickedHere = day?.startsWith(`${y}-${m}-`) ? (byDay.get(day) ?? []) : [];
             return (
               <section key={`${y}-${m}`}>
                 <h3 suppressHydrationWarning className="px-1 pb-2 text-[15px] font-semibold capitalize">{monthName.format(first)}</h3>
@@ -147,26 +159,45 @@ function CalendarRow({ posts, onPick }: { posts: ChannelPost[]; onPick: () => vo
                     <span key={`l${i}`} />
                   ))}
                   {Array.from({ length: count }, (_, i) => {
-                    const post = days.get(`${y}-${m}-${i + 1}`);
-                    if (!post) return <span key={i} className="grid aspect-square place-items-center text-[13px] text-muted-foreground/70 tabular-nums">{i + 1}</span>;
+                    const key = `${y}-${m}-${i + 1}`;
+                    const list = byDay.get(key);
+                    if (!list) return <span key={i} className="grid aspect-square place-items-center text-[13px] text-muted-foreground/70 tabular-nums">{i + 1}</span>;
+                    const pic = list.find((p) => p.media);
+                    const on = day === key;
                     return (
                       <button
                         key={i}
                         type="button"
+                        aria-pressed={on}
                         data-calendar-day={i + 1}
-                        onClick={() => go(post)}
-                        className="relative grid aspect-square place-items-center overflow-hidden rounded-full text-[13px] font-semibold tabular-nums transition-transform active:scale-90"
-                        style={post.media ? { background: `url("/media/${encodeURIComponent(post.media)}") center / cover` } : undefined}
+                        onClick={() => setDay(on ? null : key)}
+                        className={cn("relative grid aspect-square place-items-center overflow-hidden rounded-full text-[13px] font-semibold tabular-nums transition-[scale,box-shadow] active:scale-90", on && "shadow-[0_0_0_2.5px_var(--foreground)]")}
+                        style={pic ? { background: `url("/media/${encodeURIComponent(pic.media!)}") center / cover` } : undefined}
                       >
-                        {post.media ? (
-                          <span className="absolute inset-0 grid place-items-center bg-black/30 text-white">{i + 1}</span>
-                        ) : (
-                          <span className="grid size-full place-items-center rounded-full bg-foreground/[0.1]">{i + 1}</span>
-                        )}
+                        {pic ? <span className="absolute inset-0 grid place-items-center bg-black/30 text-white">{i + 1}</span> : <span className="grid size-full place-items-center rounded-full bg-foreground/[0.1]">{i + 1}</span>}
+                        {list.length > 1 && <span className="absolute end-0.5 top-0.5 grid h-[15px] min-w-[15px] place-items-center rounded-full bg-foreground px-1 text-[9.5px] leading-none font-bold text-background">{list.length}</span>}
                       </button>
                     );
                   })}
                 </div>
+                {pickedHere.length > 0 && (
+                  <ul className="mt-3 flex flex-col gap-1.5" data-calendar-posts>
+                    {pickedHere.map((p) => (
+                      <li key={p.id}>
+                        <button type="button" onClick={() => go(p)} className="flex w-full items-center gap-3 rounded-[18px] bg-foreground/[0.045] p-2.5 text-start transition-colors hover:bg-foreground/[0.07]">
+                          {p.media ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={`/media/${encodeURIComponent(p.media)}`} alt="" className="size-12 shrink-0 rounded-[12px] object-cover" />
+                          ) : null}
+                          <span className="min-w-0 flex-1">
+                            <span dir="auto" className="line-clamp-2 text-[14.5px] leading-snug">{p.body || p.poll?.question || "\u00a0"}</span>
+                            <span suppressHydrationWarning className="block text-[12px] text-muted-foreground">{format.clock(p.at)}</span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </section>
             );
           })}
@@ -426,5 +457,58 @@ function FollowerPicker({ channelId, onAdded }: { channelId: string; onAdded: (p
         <p className="px-1 pt-6 text-center text-[14px] text-muted-foreground">{needle ? t("channels.info.noFollowerMatch") : t("channels.info.noFollowers")}</p>
       )}
     </div>
+  );
+}
+
+// A channel's own QR code: its link drawn in round dots on a card of its colour, with its mark in the middle, to show to
+// someone or save. Scanned, it opens the channel (anyone can follow it from there, a link-only one included).
+function ChannelQr({ open, onClose, channel }: { open: boolean; onClose: () => void; channel: Channel }) {
+  const { t } = useI18n();
+  const { toast } = useApp();
+  const url = typeof window === "undefined" ? "" : `${window.location.origin}/channels/${channel.id}`;
+  const shape = open && url ? qrShape(url, { hole: true, disc: true }) : null;
+  const h = channel.hue;
+  const share = async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: channel.name, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        toast(t("channels.feed.linkCopied"));
+      }
+    } catch {
+      // Closed without sharing.
+    }
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("channels.info.qr")} layer="z-[60]">
+      <div className="flex flex-col items-center gap-4 px-5 pb-6" data-channel-qr>
+        <div className="relative w-full max-w-[320px] overflow-hidden rounded-[32px] p-6 shadow-[0_24px_50px_-26px_rgb(0_0_0/0.55)]" style={{ background: `radial-gradient(120% 90% at 20% 10%, oklch(0.78 0.13 ${h}), oklch(0.52 0.16 ${(h + 40) % 360}))` }}>
+          <div className="relative aspect-square w-full rounded-[22px] bg-white p-4">
+            {shape && (
+              <svg viewBox={`0 0 ${shape.size} ${shape.size}`} className="size-full" aria-label={url}>
+                <defs>
+                  <linearGradient id="cqr" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor={`oklch(0.42 0.16 ${h})`} />
+                    <stop offset="1" stopColor={`oklch(0.36 0.16 ${(h + 40) % 360})`} />
+                  </linearGradient>
+                </defs>
+                <path d={shape.path} fill="url(#cqr)" />
+              </svg>
+            )}
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="rounded-full bg-white p-1.5">
+                <ChannelAvatar name={channel.name} hue={channel.hue} size={52} official={channel.official} />
+              </span>
+            </span>
+          </div>
+          <p dir="auto" className="mt-4 truncate text-center text-[19px] font-bold text-white">
+            {channel.name}
+          </p>
+        </div>
+        <button type="button" onClick={() => void share()} className="metal h-12 w-full max-w-[320px] rounded-full text-[15.5px] font-semibold active:scale-[0.98]" data-channel-qr-share>
+          {t("channels.info.qrShare")}
+        </button>
+      </div>
+    </Sheet>
   );
 }

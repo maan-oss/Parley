@@ -175,4 +175,6 @@ export const hi: Translation<typeof en> = {
   "native.making": "बनाया जा रहा है…",
   "info.similar": "मिलते-जुलते चैनल",
   "info.calendar": "कैलेंडर",
+  "info.qr": "QR कोड",
+  "info.qrShare": "लिंक शेयर करें",
 };

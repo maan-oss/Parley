@@ -182,4 +182,6 @@ export const ptPT: Translation<typeof en> = {
   "native.making": "A criar…",
   "info.similar": "Canais semelhantes",
   "info.calendar": "Calendário",
+  "info.qr": "Código QR",
+  "info.qrShare": "Partilhar link",
 };

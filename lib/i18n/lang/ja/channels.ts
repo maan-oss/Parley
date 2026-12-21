@@ -175,4 +175,6 @@ export const ja: Translation<typeof en> = {
   "native.making": "作成中…",
   "info.similar": "似ているチャンネル",
   "info.calendar": "カレンダー",
+  "info.qr": "QRコード",
+  "info.qrShare": "リンクを共有",
 };

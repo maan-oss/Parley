@@ -175,4 +175,6 @@ export const bn: Translation<typeof en> = {
   "native.making": "তৈরি হচ্ছে…",
   "info.similar": "একই ধরনের চ্যানেল",
   "info.calendar": "ক্যালেন্ডার",
+  "info.qr": "QR কোড",
+  "info.qrShare": "লিংক শেয়ার করুন",
 };

@@ -198,4 +198,6 @@ export const ar: Translation<typeof en> = {
   "native.making": "جارٍ إنشاؤها…",
   "info.similar": "قنوات مشابهة",
   "info.calendar": "التقويم",
+  "info.qr": "رمز QR",
+  "info.qrShare": "مشاركة الرابط",
 };

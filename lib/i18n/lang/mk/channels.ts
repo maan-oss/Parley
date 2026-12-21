@@ -175,4 +175,6 @@ export const mk: Translation<typeof en> = {
   "native.making": "Се создава…",
   "info.similar": "Слични канали",
   "info.calendar": "Календар",
+  "info.qr": "QR код",
+  "info.qrShare": "Сподели врска",
 };

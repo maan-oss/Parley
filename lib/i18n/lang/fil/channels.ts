@@ -175,4 +175,6 @@ export const fil: Translation<typeof en> = {
   "native.making": "Ginagawa…",
   "info.similar": "Mga katulad na channel",
   "info.calendar": "Kalendaryo",
+  "info.qr": "QR code",
+  "info.qrShare": "Ibahagi ang link",
 };

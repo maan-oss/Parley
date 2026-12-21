@@ -175,4 +175,6 @@ export const af: Translation<typeof en> = {
   "native.making": "Maak dit…",
   "info.similar": "Soortgelyke kanale",
   "info.calendar": "Kalender",
+  "info.qr": "QR-kode",
+  "info.qrShare": "Deel skakel",
 };

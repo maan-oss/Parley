@@ -175,4 +175,6 @@ export const sw: Translation<typeof en> = {
   "native.making": "Inaunda…",
   "info.similar": "Chaneli zinazofanana",
   "info.calendar": "Kalenda",
+  "info.qr": "Msimbo wa QR",
+  "info.qrShare": "Shiriki kiungo",
 };

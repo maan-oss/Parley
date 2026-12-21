@@ -175,4 +175,6 @@ export const rw: Translation<typeof en> = {
   "native.making": "Kurikora…",
   "info.similar": "Imiyoboro isa",
   "info.calendar": "Kalendari",
+  "info.qr": "Kode ya QR",
+  "info.qrShare": "Sangiza umurongo",
 };

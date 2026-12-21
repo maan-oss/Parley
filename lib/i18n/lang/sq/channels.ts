@@ -175,4 +175,6 @@ export const sq: Translation<typeof en> = {
   "native.making": "Po krijohet…",
   "info.similar": "Kanale të ngjashme",
   "info.calendar": "Kalendari",
+  "info.qr": "Kodi QR",
+  "info.qrShare": "Ndaj lidhjen",
 };

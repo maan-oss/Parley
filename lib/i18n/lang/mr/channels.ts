@@ -175,4 +175,6 @@ export const mr: Translation<typeof en> = {
   "native.making": "तयार करत आहे…",
   "info.similar": "तत्सम चॅनेल",
   "info.calendar": "कॅलेंडर",
+  "info.qr": "QR कोड",
+  "info.qrShare": "लिंक शेअर करा",
 };

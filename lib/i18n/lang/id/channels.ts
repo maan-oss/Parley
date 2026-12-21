@@ -175,4 +175,6 @@ export const id: Translation<typeof en> = {
   "native.making": "Membuat…",
   "info.similar": "Kanal serupa",
   "info.calendar": "Kalender",
+  "info.qr": "Kode QR",
+  "info.qrShare": "Bagikan tautan",
 };

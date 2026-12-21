@@ -175,4 +175,6 @@ export const ta: Translation<typeof en> = {
   "native.making": "உருவாக்குகிறது…",
   "info.similar": "ஒத்த சேனல்கள்",
   "info.calendar": "நாட்காட்டி",
+  "info.qr": "QR குறியீடு",
+  "info.qrShare": "இணைப்பைப் பகிர்",
 };

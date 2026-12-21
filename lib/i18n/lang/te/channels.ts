@@ -175,4 +175,6 @@ export const te: Translation<typeof en> = {
   "native.making": "సృష్టిస్తోంది…",
   "info.similar": "ఇలాంటి ఛానెల్‌లు",
   "info.calendar": "క్యాలెండర్",
+  "info.qr": "QR కోడ్",
+  "info.qrShare": "లింక్ షేర్ చేయండి",
 };

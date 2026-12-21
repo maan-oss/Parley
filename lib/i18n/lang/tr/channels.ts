@@ -175,4 +175,6 @@ export const tr: Translation<typeof en> = {
   "native.making": "Oluşturuluyor…",
   "info.similar": "Benzer kanallar",
   "info.calendar": "Takvim",
+  "info.qr": "QR kodu",
+  "info.qrShare": "Bağlantıyı paylaş",
 };

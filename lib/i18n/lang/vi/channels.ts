@@ -175,4 +175,6 @@ export const vi: Translation<typeof en> = {
   "native.making": "Đang tạo…",
   "info.similar": "Kênh tương tự",
   "info.calendar": "Lịch",
+  "info.qr": "Mã QR",
+  "info.qrShare": "Chia sẻ liên kết",
 };

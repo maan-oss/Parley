@@ -175,4 +175,6 @@ export const et: Translation<typeof en> = {
   "native.making": "Loon…",
   "info.similar": "Sarnased kanalid",
   "info.calendar": "Kalender",
+  "info.qr": "QR-kood",
+  "info.qrShare": "Jaga linki",
 };

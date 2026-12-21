@@ -175,4 +175,6 @@ export const fi: Translation<typeof en> = {
   "native.making": "Luodaan…",
   "info.similar": "Samankaltaiset kanavat",
   "info.calendar": "Kalenteri",
+  "info.qr": "QR-koodi",
+  "info.qrShare": "Jaa linkki",
 };

@@ -175,4 +175,6 @@ export const nl: Translation<typeof en> = {
   "native.making": "Bezig met maken…",
   "info.similar": "Vergelijkbare kanalen",
   "info.calendar": "Kalender",
+  "info.qr": "QR-code",
+  "info.qrShare": "Link delen",
 };

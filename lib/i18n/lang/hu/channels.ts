@@ -175,4 +175,6 @@ export const hu: Translation<typeof en> = {
   "native.making": "Létrehozás…",
   "info.similar": "Hasonló csatornák",
   "info.calendar": "Naptár",
+  "info.qr": "QR-kód",
+  "info.qrShare": "Link megosztása",
 };

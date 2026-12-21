@@ -175,4 +175,6 @@ export const az: Translation<typeof en> = {
   "native.making": "Yaradılır…",
   "info.similar": "Oxşar kanallar",
   "info.calendar": "Təqvim",
+  "info.qr": "QR kodu",
+  "info.qrShare": "Keçidi paylaş",
 };

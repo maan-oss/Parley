@@ -189,4 +189,6 @@ export const cs: Translation<typeof en> = {
   "native.making": "Vytváří se…",
   "info.similar": "Podobné kanály",
   "info.calendar": "Kalendář",
+  "info.qr": "QR kód",
+  "info.qrShare": "Sdílet odkaz",
 };

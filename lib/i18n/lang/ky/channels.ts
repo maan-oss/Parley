@@ -175,4 +175,6 @@ export const ky: Translation<typeof en> = {
   "native.making": "Түзүлүүдө…",
   "info.similar": "Окшош каналдар",
   "info.calendar": "Календарь",
+  "info.qr": "QR коду",
+  "info.qrShare": "Шилтемени бөлүшүү",
 };

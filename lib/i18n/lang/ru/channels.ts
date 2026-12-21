@@ -189,4 +189,6 @@ export const ru: Translation<typeof en> = {
   "native.making": "Создание…",
   "info.similar": "Похожие каналы",
   "info.calendar": "Календарь",
+  "info.qr": "QR-код",
+  "info.qrShare": "Поделиться ссылкой",
 };

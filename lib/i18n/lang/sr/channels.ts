@@ -182,4 +182,6 @@ export const sr: Translation<typeof en> = {
   "native.making": "Pravi se…",
   "info.similar": "Слични канали",
   "info.calendar": "Календар",
+  "info.qr": "QR кôд",
+  "info.qrShare": "Подели везу",
 };

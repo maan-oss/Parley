@@ -180,4 +180,6 @@ export const es: Translation<typeof en> = {
   "native.making": "Creando…",
   "info.similar": "Canales similares",
   "info.calendar": "Calendario",
+  "info.qr": "Código QR",
+  "info.qrShare": "Compartir enlace",
 };

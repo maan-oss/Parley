@@ -175,4 +175,6 @@ export const ko: Translation<typeof en> = {
   "native.making": "만드는 중…",
   "info.similar": "비슷한 채널",
   "info.calendar": "캘린더",
+  "info.qr": "QR 코드",
+  "info.qrShare": "링크 공유",
 };

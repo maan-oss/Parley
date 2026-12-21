@@ -182,4 +182,6 @@ export const ro: Translation<typeof en> = {
   "native.making": "Se creează…",
   "info.similar": "Canale similare",
   "info.calendar": "Calendar",
+  "info.qr": "Cod QR",
+  "info.qrShare": "Distribuie linkul",
 };

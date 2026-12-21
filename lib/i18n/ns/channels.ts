@@ -193,4 +193,6 @@ export const en = {
   "native.making": "Making it…",
   "info.similar": "Similar channels",
   "info.calendar": "Calendar",
+  "info.qr": "QR code",
+  "info.qrShare": "Share link",
 } satisfies Messages;

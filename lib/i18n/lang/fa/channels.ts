@@ -175,4 +175,6 @@ export const fa: Translation<typeof en> = {
   "native.making": "در حال ساخت…",
   "info.similar": "کانال‌های مشابه",
   "info.calendar": "تقویم",
+  "info.qr": "کد QR",
+  "info.qrShare": "اشتراک پیوند",
 };

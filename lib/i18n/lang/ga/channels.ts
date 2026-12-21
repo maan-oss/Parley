@@ -196,4 +196,6 @@ export const ga: Translation<typeof en> = {
   "native.making": "Á dhéanamh…",
   "info.similar": "Cainéil chosúla",
   "info.calendar": "Féilire",
+  "info.qr": "Cód QR",
+  "info.qrShare": "Comhroinn an nasc",
 };

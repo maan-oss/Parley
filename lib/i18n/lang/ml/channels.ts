@@ -175,4 +175,6 @@ export const ml: Translation<typeof en> = {
   "native.making": "സൃഷ്ടിക്കുന്നു…",
   "info.similar": "സമാന ചാനലുകൾ",
   "info.calendar": "കലണ്ടർ",
+  "info.qr": "QR കോഡ്",
+  "info.qrShare": "ലിങ്ക് പങ്കിടുക",
 };

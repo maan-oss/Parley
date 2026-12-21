@@ -175,4 +175,6 @@ export const pa: Translation<typeof en> = {
   "native.making": "ਬਣਾ ਰਹੇ ਹਾਂ…",
   "info.similar": "ਮਿਲਦੇ-ਜੁਲਦੇ ਚੈਨਲ",
   "info.calendar": "ਕੈਲੰਡਰ",
+  "info.qr": "QR ਕੋਡ",
+  "info.qrShare": "ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ",
 };

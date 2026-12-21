@@ -182,4 +182,6 @@ export const ca: Translation<typeof en> = {
   "native.making": "S’està creant…",
   "info.similar": "Canals similars",
   "info.calendar": "Calendari",
+  "info.qr": "Codi QR",
+  "info.qrShare": "Comparteix l’enllaç",
 };

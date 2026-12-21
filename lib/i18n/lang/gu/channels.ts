@@ -175,4 +175,6 @@ export const gu: Translation<typeof en> = {
   "native.making": "બનાવી રહ્યા છીએ…",
   "info.similar": "સમાન ચેનલ",
   "info.calendar": "કૅલેન્ડર",
+  "info.qr": "QR કોડ",
+  "info.qrShare": "લિંક શેર કરો",
 };

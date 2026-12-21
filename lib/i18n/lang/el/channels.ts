@@ -175,4 +175,6 @@ export const el: Translation<typeof en> = {
   "native.making": "Δημιουργία…",
   "info.similar": "Παρόμοια κανάλια",
   "info.calendar": "Ημερολόγιο",
+  "info.qr": "Κωδικός QR",
+  "info.qrShare": "Κοινοποίηση συνδέσμου",
 };

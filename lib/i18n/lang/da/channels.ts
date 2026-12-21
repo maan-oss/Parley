@@ -175,4 +175,6 @@ export const da: Translation<typeof en> = {
   "native.making": "Opretter…",
   "info.similar": "Lignende kanaler",
   "info.calendar": "Kalender",
+  "info.qr": "QR-kode",
+  "info.qrShare": "Del link",
 };

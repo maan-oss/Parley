@@ -175,4 +175,6 @@ export const ps: Translation<typeof en> = {
   "native.making": "جوړېږي…",
   "info.similar": "ورته چینلونه",
   "info.calendar": "جنتري",
+  "info.qr": "QR کوډ",
+  "info.qrShare": "لینک شریک کړئ",
 };

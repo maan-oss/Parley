@@ -175,4 +175,6 @@ export const zhCN: Translation<typeof en> = {
   "native.making": "正在创建…",
   "info.similar": "相似频道",
   "info.calendar": "日历",
+  "info.qr": "二维码",
+  "info.qrShare": "分享链接",
 };

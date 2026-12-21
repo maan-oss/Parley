@@ -175,4 +175,6 @@ export const ha: Translation<typeof en> = {
   "native.making": "Ana ƙirƙira…",
   "info.similar": "Tashoshi masu kama",
   "info.calendar": "Kalanda",
+  "info.qr": "Lambar QR",
+  "info.qrShare": "Raba hanyar haɗi",
 };

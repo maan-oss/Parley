@@ -175,4 +175,6 @@ export const bg: Translation<typeof en> = {
   "native.making": "Създава се…",
   "info.similar": "Подобни канали",
   "info.calendar": "Календар",
+  "info.qr": "QR код",
+  "info.qrShare": "Сподели връзката",
 };

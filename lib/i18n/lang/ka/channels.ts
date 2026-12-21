@@ -175,4 +175,6 @@ export const ka: Translation<typeof en> = {
   "native.making": "იქმნება…",
   "info.similar": "მსგავსი არხები",
   "info.calendar": "კალენდარი",
+  "info.qr": "QR კოდი",
+  "info.qrShare": "ბმულის გაზიარება",
 };

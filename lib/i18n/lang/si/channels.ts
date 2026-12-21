@@ -175,4 +175,6 @@ export const si: Translation<typeof en> = {
   "native.making": "සාදමින්…",
   "info.similar": "සමාන නාලිකා",
   "info.calendar": "දින දර්ශනය",
+  "info.qr": "QR කේතය",
+  "info.qrShare": "සබැඳිය බෙදාගන්න",
 };

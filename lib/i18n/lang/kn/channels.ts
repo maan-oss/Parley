@@ -175,4 +175,6 @@ export const kn: Translation<typeof en> = {
   "native.making": "ರಚಿಸಲಾಗುತ್ತಿದೆ…",
   "info.similar": "ಇದೇ ರೀತಿಯ ಚಾನಲ್‌ಗಳು",
   "info.calendar": "ಕ್ಯಾಲೆಂಡರ್",
+  "info.qr": "QR ಕೋಡ್",
+  "info.qrShare": "ಲಿಂಕ್ ಹಂಚಿ",
 };

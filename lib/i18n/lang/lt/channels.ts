@@ -189,4 +189,6 @@ export const lt: Translation<typeof en> = {
   "native.making": "Kuriama…",
   "info.similar": "Panašūs kanalai",
   "info.calendar": "Kalendorius",
+  "info.qr": "QR kodas",
+  "info.qrShare": "Bendrinti nuorodą",
 };

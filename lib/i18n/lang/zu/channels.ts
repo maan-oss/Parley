@@ -175,4 +175,6 @@ export const zu: Translation<typeof en> = {
   "native.making": "Iyakha…",
   "info.similar": "Iziteshi ezifanayo",
   "info.calendar": "Ikhalenda",
+  "info.qr": "Ikhodi ye-QR",
+  "info.qrShare": "Yabelana ngelinki",
 };

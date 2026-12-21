@@ -182,4 +182,6 @@ export const lv: Translation<typeof en> = {
   "native.making": "Izveido…",
   "info.similar": "Līdzīgi kanāli",
   "info.calendar": "Kalendārs",
+  "info.qr": "QR kods",
+  "info.qrShare": "Kopīgot saiti",
 };

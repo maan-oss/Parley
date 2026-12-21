@@ -189,4 +189,6 @@ export const sk: Translation<typeof en> = {
   "native.making": "Vytvára sa…",
   "info.similar": "Podobné kanály",
   "info.calendar": "Kalendár",
+  "info.qr": "QR kód",
+  "info.qrShare": "Zdieľať odkaz",
 };

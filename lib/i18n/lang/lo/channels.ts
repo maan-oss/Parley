@@ -175,4 +175,6 @@ export const lo: Translation<typeof en> = {
   "native.making": "ກຳລັງສ້າງ…",
   "info.similar": "ຊ່ອງທີ່ຄ້າຍກັນ",
   "info.calendar": "ປະຕິທິນ",
+  "info.qr": "ລະຫັດ QR",
+  "info.qrShare": "ແບ່ງປັນລິ້ງ",
 };
