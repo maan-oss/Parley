@@ -154,11 +154,12 @@ try {
     await B2.goto(chatUrl);
     await B2.getByText(SECOND, { exact: false }).first().waitFor({ timeout: T });
   })());
-  await check("Ada's chat says Ben's safety number changed, and the verification no longer stands", (async () => {
+  // A new sign-in says so in its own words (thread.keyNew); a changed key on the same device says the number changed.
+  await check("Ada's chat says Ben signed in on a new device, and the verification no longer stands", (async () => {
     const line = A.locator("[data-key-notice]");
     await line.waitFor({ timeout: T });
     const text = (await line.innerText()).trim();
-    if (!text.includes("Ben’s safety number changed")) throw new Error(text);
+    if (!text.includes("Ben signed in on a new device") && !text.includes("Ben’s safety number changed")) throw new Error(text);
     await A.waitForTimeout(600);
     await shot(A, "safety-line.png");
     await line.click();

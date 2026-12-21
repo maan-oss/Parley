@@ -45,6 +45,7 @@ import {
   Noto_Sans_Thai,
   Oswald,
   Inter,
+  Nunito,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
 import { requestAccount, requestLanguage, requestPlus, requestTextScale, requestTheme } from "@/lib/server/language";
@@ -126,6 +127,9 @@ const statusHand = Caveat({ variable: "--font-status-hand", subsets: ["latin"], 
 const statusCondensed = Oswald({ variable: "--font-status-condensed", subsets: ["latin"], weight: ["600"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
 const statusMono = JetBrains_Mono({ variable: "--font-status-mono", subsets: ["latin"], weight: ["700"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
 const statusFaces = [statusSerif, statusHand, statusCondensed, statusMono].map((f) => f.variable).join(" ");
+// The rounded face of the username under your QR code (Settings → QR code), where the device has no rounded face of its own.
+// Not preloaded: fetched only when that screen shows.
+const roundedFace = Nunito({ variable: "--font-rounded", subsets: ["latin"], weight: ["800"], display: "swap", preload: false, adjustFontFallback: false, fallback: [] });
 
 // The same faces for the Indian scripts, so Hindi, Gujarati, Tamil, Bengali and the rest change with the face too rather than all
 // falling back to the plain sans: a serif (Noto Serif), a hand (Kalam for Devanagari, and Ek Type's rounded Baloo for the other
@@ -279,7 +283,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased${theme === "dark" ? " dark" : ""}`}
+      className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} ${roundedFace.variable} h-full antialiased${theme === "dark" ? " dark" : ""}`}
       style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light", ...(textScale !== 1 ? { "--text-scale": String(textScale) } : null) } as CSSProperties}
       data-theme={theme}
       data-plus-look={plus.look || undefined}

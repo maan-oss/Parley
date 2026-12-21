@@ -118,7 +118,7 @@ async function openMyCode(page) {
   await page.getByRole("button", { name: "QR code", exact: true }).first().click();
   const sheet = page.getByRole("dialog", { name: "QR code" });
   await sheet.waitFor({ timeout: T });
-  await sheet.locator("[data-my-qr] svg[role=img]").waitFor({ timeout: T });
+  await sheet.locator("[data-my-qr] [role=img]").waitFor({ timeout: T });
   return sheet;
 }
 
@@ -242,7 +242,7 @@ try {
   await C.goto(`${BASE}/settings`);
   await C.getByRole("button", { name: "QR code", exact: true }).first().click();
   const cSheet = C.getByRole("dialog", { name: "QR code" });
-  await cSheet.getByRole("tab", { name: "Scan code", exact: true }).click();
+  await cSheet.getByRole("button", { name: "Scan code", exact: true }).click();
   await cSheet.locator("video").waitFor({ timeout: T });
   await C.waitForTimeout(900);
   await shot(C, "6-c-scan-desktop.png");
@@ -261,12 +261,12 @@ try {
   await B.getByRole("button", { name: /Scan QR code/ }).click();
   const bSheet = B.getByRole("dialog", { name: "QR code" });
   await bSheet.waitFor({ timeout: T });
-  log((await bSheet.getByRole("tab", { name: "Scan code", exact: true }).getAttribute("aria-selected")) === "true", "New chat's Scan QR code opens the sheet on Scan code");
+  log((await bSheet.getByRole("heading", { name: "Scan QR code", exact: true }).count()) === 1, "New chat's Scan QR code opens straight on the scanner");
   await bSheet.locator("video").waitFor({ timeout: T });
   await B.waitForTimeout(900);
   await shot(B, "8-b-scan-phone.png");
-  await bSheet.getByRole("tab", { name: "My code", exact: true }).click();
-  await bSheet.locator("[data-my-qr] svg[role=img]").waitFor({ timeout: T });
+  await bSheet.getByRole("button", { name: "My code", exact: true }).click();
+  await bSheet.locator("[data-my-qr] [role=img]").waitFor({ timeout: T });
   await B.waitForTimeout(500);
   await shot(B, "9-b-my-code-phone.png");
   const benQr = await readQr(B, bSheet.locator("[data-my-qr]"));

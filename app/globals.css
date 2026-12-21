@@ -5983,3 +5983,67 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
 .people-map .maplibregl-ctrl-attrib.maplibregl-compact {
   margin: 8px;
 }
+
+/* Settings → QR code (qr-code.tsx): the backdrop's four colours and the code's darkening, registered as colours so a change of
+   backdrop (or of its light and dark) glides, the backdrop and the code and username cut from it moving together. */
+@property --qr-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3d3027;
+}
+@property --qr-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c08a4e;
+}
+@property --qr-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b1714;
+}
+@property --qr-d {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #80533a;
+}
+@property --qr-dim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(0 0 0 / 0.32);
+}
+/* A change crosses over in 0.3s, a beat after the tap, as Telegram's screen does. */
+.qr-scene {
+  transition:
+    --qr-a 0.3s linear 0.05s,
+    --qr-b 0.3s linear 0.05s,
+    --qr-c 0.3s linear 0.05s,
+    --qr-d 0.3s linear 0.05s,
+    --qr-dim 0.3s linear 0.05s;
+}
+/* The code's place while it's being fetched: a soft light passing across. */
+.qr-shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: qr-shimmer 1.3s linear infinite;
+}
+@keyframes qr-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qr-scene {
+    transition: none;
+  }
+  .qr-shimmer {
+    animation: none;
+  }
+}
+/* The username under the code: a rounded face (Apple's own where there is one, else Nunito). */
+.qr-handle {
+  font-family: ui-rounded, var(--font-rounded), var(--font-stack, sans-serif);
+  letter-spacing: 0.01em;
+}

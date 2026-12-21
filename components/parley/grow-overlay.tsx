@@ -24,7 +24,7 @@ const SHRINK = springCss(0.34, 0);
 // An iPhone's push: its curve and length, in and out.
 const PUSH = { duration: 420, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
 const POP = { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
-export function GrowOverlay({ onClose, from, children, className, side = false }: { onClose: () => void; from?: () => HTMLElement | null; children: ReactNode; className?: string; side?: boolean }) {
+export function GrowOverlay({ onClose, from, children, className, side = false, label }: { onClose: () => void; from?: () => HTMLElement | null; children: ReactNode; className?: string; side?: boolean; label?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const reduce = useReduceMotion();
@@ -181,6 +181,7 @@ export function GrowOverlay({ onClose, from, children, className, side = false }
       tabIndex={-1}
       role="dialog"
       aria-modal
+      aria-label={label}
       className={cn("app-canvas fixed inset-0 z-50 overflow-y-auto overscroll-contain outline-none", side && "shadow-[-12px_0_40px_-8px_rgb(0_0_0/0.28)] rtl:shadow-[12px_0_40px_-8px_rgb(0_0_0/0.28)]", !present && "pointer-events-none", className)}
     >
       {children}

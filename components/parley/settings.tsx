@@ -48,7 +48,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
+import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -63,6 +63,7 @@ import { readAppLock } from "@/lib/app-lock";
 import { TONES, previewTone } from "./tone-preview";
 import { ProfileCard } from "./profile-card";
 import { AccountsCardRow } from "./accounts";
+import { SettingsHero } from "./settings-hero";
 import { useOtherAccounts } from "./accounts-store";
 import { announceSpace, forgetAllSpaces, pageAccount, retireSpace, spaced } from "@/lib/account-space";
 import { arrivalFor, keepArrival } from "@/lib/switch-veil";
@@ -186,13 +187,17 @@ function SettingsHome({ selected }: { selected?: string }) {
   const [signingOut, setSigningOut] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [qr, setQr] = useState(false);
+  const qrButton = useRef<HTMLButtonElement>(null);
   const [inviting, setInviting] = useState(false);
   // Kept mounted once opened, so closing it slides it away instead of cutting it off.
   const inviteSeen = useLatch(inviting);
-  // On a phone the page opens on your profile, as WhatsApp's Settings does: the title is for the desktop's column.
-  const desktop = useIsDesktop();
   // How many accounts are signed in on this device: signing out then moves to the next one.
   const accountCount = useOtherAccounts(state.me.id).count;
+  // Your QR code's link, fetched while Settings sits idle, so the code is on the card as its screen opens.
+  useEffect(() => {
+    if (state.me.guest) return;
+    return whenIdle(() => loadQr().then((m) => m.warmMyCode(state.me.id)), 900);
+  }, [state.me.id, state.me.guest]);
   // Plus's pictures, fetched while Settings sits idle, so its page opens with them all there.
   useEffect(() => {
     if (!plus.shown) return;
@@ -212,30 +217,21 @@ function SettingsHome({ selected }: { selected?: string }) {
 
   return (
     <>
-      {/* The title sits above the list on every size, as the other tabs' titles do; the profile card still comes first. */}
-      <PageTitle title={t("settings.title")} />
-      <ScrollPage>
-        {/* Who is signed in, at a glance. Account is its own row below; the QR code beside the name is your own code to
-            share, and the camera to scan someone else's (as WhatsApp puts it). */}
-        <div className="mx-4 md:mx-5">
-          <div className="glass overflow-hidden rounded-[24px]">
-            <div className={cn("flex items-center gap-4", desktop ? "p-4" : "p-5")}>
-              <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={desktop ? 64 : 76} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[18px] leading-tight font-semibold"><bdi>{state.me.name}</bdi></span>
-                <span className="mt-1 block truncate text-[14px] text-muted-foreground"><bdi>{state.me.about || t("settings.home.aboutEmpty")}</bdi></span>
-                <span className="mt-0.5 block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{state.me.handle}</bdi></span>
-              </span>
-              <IconButton label={t("settings.qr.open")} icon={QrCode} tone="ghost" className="-me-1 self-center" onClick={() => setQr(true)} />
+      {/* You at the top, large and centred, under a bar with your QR code and Edit (settings-hero.tsx): scrolled, your photo is
+          drawn up and away and your name docks in the bar as its title. Your other accounts on this device come next. */}
+      <ScrollPage className="relative" edge={false}>
+        <SettingsHero onQr={() => setQr(true)} qrRef={qrButton} />
+        {!state.me.guest && (
+          <div className="mx-4 mb-6 md:mx-5">
+            <div className="glass overflow-hidden rounded-[24px] [&>button]:border-t-0">
+              <AccountsCardRow />
             </div>
-            {/* Your other accounts on this device, or adding one, without signing out of this one (accounts.tsx). */}
-            {!state.me.guest && <AccountsCardRow />}
           </div>
-        </div>
-        <QrCodeSheet open={qr} onClose={() => setQr(false)} />
+        )}
+        <QrCodeSheet open={qr} onClose={() => setQr(false)} from={() => qrButton.current} />
         {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
 
-        <div className="mt-6 flex flex-col px-4 md:px-5">
+        <div className="flex flex-col px-4 md:px-5">
           <Group>
             {row("account", User)}
             {plus.shown && row("plus", Gem, plus.has ? t("settings.plus.rowActive") : undefined)}
