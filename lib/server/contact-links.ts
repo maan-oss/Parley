@@ -22,6 +22,8 @@ export async function contactLinkFor(userId: string, reset: boolean): Promise<st
   return tx(async () => {
     const row = await one<{ token: string }>("SELECT token FROM contact_links WHERE user_id = ?", [userId]);
     if (row && !reset) return row.token;
+    // A reset also ends any screen code still running, so nothing made before it opens the card.
+    if (reset) await run("DELETE FROM contact_codes WHERE user_id = ?", [userId]);
     const token = randomBytes(18).toString("base64url");
     await run(
       "INSERT INTO contact_links (user_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at",
@@ -31,10 +33,28 @@ export async function contactLinkFor(userId: string, reset: boolean): Promise<st
   });
 }
 
-// Whose link this is, while it works.
+// The code on the QR screen: a token of its own that opens the same card for two minutes. Asked again while one still has
+// a while to run (the screen opened again, another device), it is the same one; with less than that left the screen is
+// about to swap it, so a new one is made. A person's spent ones are cleared as the next is made.
+export const CODE_LIFE_MS = 2 * 60_000;
+const CODE_REUSE_MS = 20_000;
+export async function contactCodeFor(userId: string): Promise<{ token: string; expiresAt: number }> {
+  const now = Date.now();
+  const live = await one<{ token: string; expires_at: number | string }>("SELECT token, expires_at FROM contact_codes WHERE user_id = ? AND expires_at > ? ORDER BY expires_at DESC LIMIT 1", [userId, now + CODE_REUSE_MS]);
+  if (live) return { token: live.token, expiresAt: Number(live.expires_at) };
+  const token = randomBytes(18).toString("base64url");
+  const expiresAt = now + CODE_LIFE_MS;
+  await run("DELETE FROM contact_codes WHERE user_id = ? AND expires_at < ?", [userId, now]);
+  await run("INSERT INTO contact_codes (token, user_id, expires_at) VALUES (?, ?, ?)", [token, userId, expiresAt]);
+  return { token, expiresAt };
+}
+
+// Whose link (or unexpired screen code) this is, while it works.
 export async function contactLinkOwner(token: string): Promise<string | undefined> {
   if (typeof token !== "string" || !TOKEN.test(token)) return undefined;
-  return (await one<{ user_id: string }>("SELECT user_id FROM contact_links WHERE token = ?", [token]))?.user_id;
+  const link = await one<{ user_id: string }>("SELECT user_id FROM contact_links WHERE token = ?", [token]);
+  if (link) return link.user_id;
+  return (await one<{ user_id: string }>("SELECT user_id FROM contact_codes WHERE token = ? AND expires_at > ?", [token, Date.now()]))?.user_id;
 }
 
 // What the card says can happen: "open" offers Message. The rest say why not.

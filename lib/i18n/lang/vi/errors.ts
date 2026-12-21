@@ -485,4 +485,5 @@ export const vi: Translation<typeof en> = {
   "auth.oauthFailed": "Đăng nhập không thành công. Hãy thử lại.",
   "auth.oauthTwoStep": "Tài khoản này có xác minh hai bước. Hãy đăng nhập bằng tên người dùng và mật khẩu.",
   "auth.oauthTaken": "Tài khoản đó đã có tài khoản Parley. Hãy đăng nhập bằng tài khoản đó.",
+  "qr.tooMany": "Quá nhiều mã mới cùng lúc. Hãy thử lại sau một phút.",
 };

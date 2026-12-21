@@ -20,7 +20,7 @@ export function QrPlate({ value, label, center }: { value: string; label: string
       </svg>
       {shape.hole > 0 && (
         <div aria-hidden className="absolute inset-0 grid place-items-center">
-          <div className="grid place-items-center rounded-full" style={{ width: `${((shape.hole - 1.2) / dim) * 100}%`, aspectRatio: "1" }}>
+          <div className="grid place-items-center rounded-full" style={{ width: `${((shape.hole - 1.4) / dim) * 100}%`, aspectRatio: "1" }}>
             {center}
           </div>
         </div>

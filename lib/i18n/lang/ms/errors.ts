@@ -485,4 +485,5 @@ export const ms: Translation<typeof en> = {
   "auth.oauthFailed": "Log masuk itu tidak berjaya. Cuba lagi.",
   "auth.oauthTwoStep": "Akaun ini mempunyai pengesahan dua langkah. Log masuk dengan nama pengguna dan kata laluan anda.",
   "auth.oauthTaken": "Akaun itu sudah mempunyai akaun Parley. Log masuk dengannya sahaja.",
+  "qr.tooMany": "Terlalu banyak kod baharu serentak. Cuba lagi dalam seminit.",
 };

@@ -62,12 +62,12 @@ try {
   await thread().getByText("charlie line", { exact: false }).first().waitFor({ timeout: T });
   log(true, "a three-line message is sent");
 
-  // Edit it from its menu: on a phone a long touch on the bubble opens the menu, and Edit is in it.
+  // Edit it from its menu: on a phone a tap on the bubble opens the menu (a hold picks it), and Edit is in it.
   const bubble = thread().getByText("charlie line", { exact: false }).last();
   const box = await bubble.boundingBox();
   const at = { pointerType: "touch", isPrimary: true, clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
   await bubble.dispatchEvent("pointerdown", at);
-  await A.waitForTimeout(900);
+  await A.waitForTimeout(80);
   await bubble.dispatchEvent("pointerup", at);
   // The click a lifting finger can cause is dropped for a moment after a long press (lib/swallow-click.ts); a real tap
   // on the menu comes later than that.
@@ -116,7 +116,7 @@ try {
   const lbox = await longBubble.boundingBox();
   const lat = { pointerType: "touch", isPrimary: true, clientX: lbox.x + lbox.width / 2, clientY: lbox.y + lbox.height / 2 };
   await longBubble.dispatchEvent("pointerdown", lat);
-  await A.waitForTimeout(900);
+  await A.waitForTimeout(80);
   await longBubble.dispatchEvent("pointerup", lat);
   await A.waitForTimeout(400);
   await A.getByText("Edit", { exact: true }).last().click({ timeout: T });

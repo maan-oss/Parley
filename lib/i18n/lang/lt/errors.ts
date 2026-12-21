@@ -492,4 +492,5 @@ export const lt: Translation<typeof en> = {
   "auth.oauthFailed": "Prisijungti nepavyko. Bandykite dar kartą.",
   "auth.oauthTwoStep": "Šioje paskyroje įjungtas patvirtinimas dviem veiksmais. Prisijunkite naudotojo vardu ir slaptažodžiu.",
   "auth.oauthTaken": "Ši paskyra jau turi Parley paskyrą. Prisijunkite ja.",
+  "qr.tooMany": "Per daug naujų kodų vienu metu. Bandykite po minutės.",
 };

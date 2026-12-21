@@ -379,6 +379,7 @@ export const en = {
   "contacts.cantBlock": "That person can't be blocked.",
   "bump.gone": "That bump has expired. Bump the phones again.",
   "qr.invalid": "This QR code isn’t valid anymore. Ask for a new one.",
+  "qr.tooMany": "Too many new codes at once. Try again in a minute.",
   "qr.ownCode": "This is your own QR code.",
   "qr.notParley": "That QR code isn’t a Parley code.",
   "qr.noCode": "No QR code was found in that photo. Try one where the code is sharp and fills more of the picture.",

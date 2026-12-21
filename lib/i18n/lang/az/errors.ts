@@ -485,4 +485,5 @@ export const az: Translation<typeof en> = {
   "auth.oauthFailed": "Bu giriş alınmadı. Yenidən cəhd edin.",
   "auth.oauthTwoStep": "Bu hesabda iki addımlı təsdiq var. İstifadəçi adınız və parolunuzla daxil olun.",
   "auth.oauthTaken": "Bu hesabın artıq Parley hesabı var. Əvəzində onunla daxil olun.",
+  "qr.tooMany": "Bir anda çox yeni kod. Bir dəqiqədən sonra yenidən cəhd edin.",
 };

@@ -64,6 +64,7 @@ import { TONES, previewTone } from "./tone-preview";
 import { ProfileCard } from "./profile-card";
 import { AccountsCardRow } from "./accounts";
 import { SettingsHero } from "./settings-hero";
+import { keptSearch, SettingsSearch, useFoundRow } from "./settings-search";
 import { useOtherAccounts } from "./accounts-store";
 import { announceSpace, forgetAllSpaces, pageAccount, retireSpace, spaced } from "@/lib/account-space";
 import { arrivalFor, keepArrival } from "@/lib/switch-veil";
@@ -188,6 +189,19 @@ function SettingsHome({ selected }: { selected?: string }) {
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [qr, setQr] = useState(false);
   const qrButton = useRef<HTMLButtonElement>(null);
+  // Settings' search (settings-search.tsx): open over the list, and still open, with what was typed, on coming back to it
+  // from a result.
+  const [search, setSearch] = useState<null | { from: DOMRect | null; area: DOMRect; restored: boolean }>(null);
+  const areaOf = () => document.querySelector("[data-settings-hero]")?.closest("[data-scroll-page]")?.getBoundingClientRect() ?? null;
+  const openSearch = (from: DOMRect) => {
+    const area = areaOf();
+    if (area) setSearch({ from, area, restored: false });
+  };
+  useEffect(() => {
+    if (!keptSearch().open) return;
+    const area = areaOf();
+    if (area) setSearch({ from: null, area, restored: true });
+  }, []);
   const [inviting, setInviting] = useState(false);
   // Kept mounted once opened, so closing it slides it away instead of cutting it off.
   const inviteSeen = useLatch(inviting);
@@ -210,6 +224,16 @@ function SettingsHome({ selected }: { selected?: string }) {
     setSigningOut(true);
     await signOutHere();
   };
+  const askSignOut = () => {
+    if (signingOut) return;
+    setConfirm({
+      title: t("settings.home.signOutTitle"),
+      body: accountCount > 1 ? t("settings.home.signOutBodyOthers") : t("settings.home.signOutBody"),
+      label: t("settings.home.signOutAction"),
+      danger: true,
+      run: () => void logout(),
+    });
+  };
 
   const row = (section: string, icon: LucideIcon, subtitle?: ReactNode) => (
     <Row icon={icon} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={(selected && SECTION_PARENTS[selected]) === section || selected === section} />
@@ -220,7 +244,7 @@ function SettingsHome({ selected }: { selected?: string }) {
       {/* You at the top, large and centred, under a bar with your QR code and Edit (settings-hero.tsx): scrolled, your photo is
           drawn up and away and your name docks in the bar as its title. Your other accounts on this device come next. */}
       <ScrollPage className="relative" edge={false}>
-        <SettingsHero onQr={() => setQr(true)} qrRef={qrButton} />
+        <SettingsHero onQr={() => setQr(true)} qrRef={qrButton} onSearch={openSearch} onSignOut={askSignOut} />
         {!state.me.guest && (
           <div className="mx-4 mb-6 md:mx-5">
             <div className="glass overflow-hidden rounded-[24px] [&>button]:border-t-0">
@@ -229,6 +253,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           </div>
         )}
         <QrCodeSheet open={qr} onClose={() => setQr(false)} from={() => qrButton.current} />
+        <AnimatePresence>{search && <SettingsSearch key="search" from={search.from} area={search.area} restored={search.restored} onClose={() => setSearch(null)} />}</AnimatePresence>
         {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
 
         <div className="flex flex-col px-4 md:px-5">
@@ -264,16 +289,7 @@ function SettingsHome({ selected }: { selected?: string }) {
               title={signingOut ? t("settings.home.signingOut") : t("settings.home.signOut")}
               danger
               chevron={false}
-              onClick={() => {
-                if (signingOut) return;
-                setConfirm({
-                  title: t("settings.home.signOutTitle"),
-                  body: accountCount > 1 ? t("settings.home.signOutBodyOthers") : t("settings.home.signOutBody"),
-                  label: t("settings.home.signOutAction"),
-                  danger: true,
-                  run: () => void logout(),
-                });
-              }}
+              onClick={askSignOut}
             />
             {/* Where people look for it first: the same password sheet as Account's own row. */}
             <DeleteAccountRow />
@@ -394,6 +410,9 @@ export function SettingsPicker() {
 function SettingsSection({ section }: { section: string }) {
   const t = useT();
   const { state } = useApp();
+  // A row picked in Settings' search, brought into view and lit once the page is in (settings-search.tsx).
+  const found = useRef<HTMLDivElement>(null);
+  useFoundRow(found, section);
   const title = Object.hasOwn(SECTION_TITLES, section) ? SECTION_TITLES[section] : undefined;
   // The encryption note is the lock in the title row, top right, never on a card. Family always has it; Account has it when
   // the profile is sealed.
@@ -424,7 +443,7 @@ function SettingsSection({ section }: { section: string }) {
         trailing={seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
       />
       <ScrollPage>
-        {title ? <SectionBody section={section} /> : <BackToSettings />}
+        <div ref={found}>{title ? <SectionBody section={section} /> : <BackToSettings />}</div>
       </ScrollPage>
     </>
   );

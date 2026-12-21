@@ -680,6 +680,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   }, [windowStart, windowEnd, current.extra]);
 
   const picked = pick?.chatId === chatId ? pick.ids : null;
+  // Which way the count rolls: up as picks are added, down as they go.
+  const [pickCount, setPickCount] = useState(0);
+  const [pickRise, setPickRise] = useState(1);
+  if ((picked?.length ?? 0) !== pickCount) {
+    setPickRise((picked?.length ?? 0) > pickCount ? 1 : -1);
+    setPickCount(picked?.length ?? 0);
+  }
   const pickedMsgs = useMemo(() => (picked ? messages.filter((m) => picked.includes(m.id) && !m.deleted) : []), [picked, messages]);
 
   useEffect(() => {
@@ -1481,8 +1488,23 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
               >
                 <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
-                <p className="min-w-0 flex-1 truncate text-[17px] font-semibold tabular-nums" aria-live="polite">
-                  {t("chats.selected", { count: picked.length })}
+                {/* The count alone, rolling as it changes (Telegram's way), so the keys beside it always have room; the
+                    words are there for a screen reader. */}
+                <p className="relative h-6 min-w-0 flex-1 overflow-hidden text-[19px] leading-6 font-semibold tabular-nums" aria-live="polite">
+                  <span className="sr-only">{t("chats.selected", { count: picked.length })}</span>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <motion.span
+                      key={picked.length}
+                      aria-hidden
+                      className="absolute start-1 top-0"
+                      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: pickRise * 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: pickRise * -14 }}
+                      transition={{ type: "spring", duration: 0.32, bounce: 0.2 }}
+                    >
+                      {picked.length}
+                    </motion.span>
+                  </AnimatePresence>
                 </p>
                 {!safety && (
                   <PickActions
@@ -1499,6 +1521,17 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     onStar={starPicked}
                     onCopy={copyPicked}
                     onForward={() => setForwardMsgs(pickedMsgs)}
+                    onMore={
+                      pickedMsgs.length === 1
+                        ? () => {
+                            const m = pickedMsgs[0];
+                            const bubble = document.querySelector<HTMLElement>(`[data-message="${CSS.escape(m.id)}"]`);
+                            const r = bubble?.getBoundingClientRect();
+                            endPick();
+                            setFocus({ message: m, x: r ? r.left + r.width / 2 : window.innerWidth / 2, y: r ? r.bottom : window.innerHeight / 2, showMenu: true, bubble, rect: r ?? null, at: Date.now() });
+                          }
+                        : undefined
+                    }
                     onDelete={() => {
                       const at = now ?? nowAtMount;
                       setDeleting({ messages: pickedMsgs, everyone: pickedMsgs.length > 0 && pickedMsgs.every((m) => everyoneOk(m, at)), fromPick: true });
@@ -2919,7 +2952,9 @@ function PickActions({
   onCopy,
   onForward,
   onDelete,
+  onMore,
 }: {
+  onMore?: () => void;
   canReply: boolean;
   canStar: boolean;
   allStarred: boolean;
@@ -2937,6 +2972,8 @@ function PickActions({
     canStar && { key: "star", label: allStarred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: allStarred ? StarOff : Star, run: onStar },
     hasText && { key: "copy", label: t("common.copy"), icon: Copy, run: onCopy },
     canForward && { key: "forward", label: t("thread.msg.forward"), icon: Forward, run: onForward },
+    // One message picked (a hold picks it): everything its menu has, as a tap on it would show.
+    onMore && { key: "more", label: t("common.more"), icon: Ellipsis, run: onMore },
   ].filter(Boolean) as { key: string; label: string; icon: typeof Reply; run: () => void }[];
   return (
     <div className="flex shrink-0 items-center gap-2">

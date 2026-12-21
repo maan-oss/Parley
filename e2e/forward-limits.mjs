@@ -91,6 +91,15 @@ const sheet = (page) => page.getByRole("dialog", { name: "Forward to" });
 const row = (page, name) => sheet(page).locator("button[role=checkbox], button[role=radio]").filter({ hasText: name }).first();
 
 // A finger held on an element, as the message list sees it: a touch pointer going down and, a moment later, up.
+// A tap on a bubble with a finger: its menu (a hold picks it instead).
+async function tap(page, locator) {
+  const box = await locator.boundingBox();
+  const at = { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
+  await locator.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, ...at });
+  await page.waitForTimeout(80);
+  await locator.dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true, ...at });
+  await page.waitForTimeout(400);
+}
 async function longPress(page, locator, ms = 700) {
   const box = await locator.boundingBox();
   const at = { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
@@ -295,8 +304,8 @@ try {
   await openChatWith(C, EVE);
   await C.goto(chats[CY.handle]);
   await bubble(C, NEWS).waitFor({ timeout: T });
-  // On a phone the menu opens with a long press.
-  await longPress(C, bubble(C, NEWS));
+  // On a phone the menu opens with a tap.
+  await tap(C, bubble(C, NEWS));
   await C.getByRole("menuitem", { name: "Forward", exact: true }).waitFor({ timeout: T });
   // Folded under More in the short menu.
   await C.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});

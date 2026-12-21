@@ -329,7 +329,12 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const inert = m.deleted;
   // A swipe that can't reply (a chat you can't write in, a broadcast list) doesn't pull the bubble at all.
   const noSwipe = inert || !replyable;
-  const press = useLongPress((x0, y0) => onFocus(x0, y0, true, bubbleRef.current), desktop || picking || inert);
+  // Held: picking starts with this message (a menu is a tap away instead). Tapped: its menu.
+  const press = useLongPress(
+    () => onPick(),
+    (x0, y0) => onFocus(x0, y0, true, bubbleRef.current),
+    desktop || picking || inert || !!outgoing,
+  );
   const replyRef = useRef(onReply);
   useEffect(() => {
     replyRef.current = onReply;
@@ -469,8 +474,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         onPointerDown={press.onPointerDown}
         onPointerUp={press.onPointerUp}
         onPointerMove={press.onPointerMove}
-        onPointerLeave={press.onPointerUp}
-        onPointerCancel={press.onPointerUp}
+        onPointerLeave={() => press.onPointerUp()}
+        onPointerCancel={() => press.onPointerUp()}
         onContextMenu={(e) => {
           // On a phone a long press on a photo or a video would bring up the browser's own image menu in place of the
           // message's: the hold is the message's, whatever is in it.
@@ -3434,26 +3439,48 @@ function HoverTools({ onReact, onMenu }: { onReact: (r: DOMRect) => void; onMenu
   );
 }
 
-function useLongPress(onLong: (x: number, y: number) => void, disabled: boolean) {
+// A finger on a message, as Telegram's Android app has it: held (a third of a second), it starts picking messages with this one
+// picked; a tap on the bubble (not on a photo, a link or a button in it) opens its menu, the message lifting out with its
+// reactions. With a mouse neither: the right button and the hover keys do that.
+const PRESSABLE = "a, button, input, textarea, select, video, audio, [role=button], [role=slider], [role=link], [data-chip], [contenteditable]";
+function useLongPress(onLong: (x: number, y: number) => void, onTap: ((x: number, y: number) => void) | null, disabled: boolean) {
   const timer = useRef<number | undefined>(undefined);
-  const start = useRef<{ x: number; y: number } | null>(null);
+  const start = useRef<{ x: number; y: number; at: number; long: boolean; moved: boolean; target: EventTarget | null } | null>(null);
   return {
     onPointerDown: (e: ReactPointerEvent) => {
       if (disabled || e.pointerType === "mouse") return;
-      start.current = { x: e.clientX, y: e.clientY };
+      start.current = { x: e.clientX, y: e.clientY, at: performance.now(), long: false, moved: false, target: e.target };
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
+        if (!start.current) return;
+        start.current.long = true;
         haptic("light");
-        // The menu opens under the finger; the finger lifting must not tap one of its rows.
+        // The finger lifting must not also tap what is under it.
         swallowNextClick();
-        onLong(start.current?.x ?? 0, start.current?.y ?? 0);
+        onLong(start.current.x, start.current.y);
         // A third of a second, as a phone's own long press: at 420 ms the hold felt like waiting before anything happened.
       }, 340);
     },
-    onPointerUp: () => window.clearTimeout(timer.current),
+    onPointerUp: (e?: ReactPointerEvent) => {
+      window.clearTimeout(timer.current);
+      const s = start.current;
+      start.current = null;
+      if (!s || s.long || s.moved || !onTap || !e || e.type !== "pointerup") return;
+      if (performance.now() - s.at > 340) return;
+      // A tap on something of its own (a photo, a link, a button, a chip) is that thing's.
+      if (s.target instanceof Element && s.target.closest(PRESSABLE)) return;
+      // Words being picked out are the browser's.
+      if (window.getSelection()?.toString()) return;
+      // The menu opens under the finger; the click that follows must not tap one of its rows.
+      swallowNextClick(true);
+      onTap(s.x, s.y);
+    },
     onPointerMove: (e: ReactPointerEvent) => {
       if (!start.current) return;
-      if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 10) window.clearTimeout(timer.current);
+      if (Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 10) {
+        start.current.moved = true;
+        window.clearTimeout(timer.current);
+      }
     },
   };
 }

@@ -603,6 +603,15 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL
   );
 
+  -- Short-lived contact codes (lib/server/contact-links.ts): the code on Settings → QR code's screen, good for two minutes
+  -- and replaced as it runs out, so a photo of the screen stops working soon after. It opens the same card as the link.
+  CREATE TABLE IF NOT EXISTS contact_codes (
+    token TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at BIGINT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS contact_codes_user ON contact_codes (user_id, expires_at);
+
   -- Device links (lib/server/device-link.ts): a code shown on a signed-in browser that lets a new browser sign in once
   -- it is approved there. Codes, QR tokens and the new browser's secret are kept as hashes.
   CREATE TABLE IF NOT EXISTS device_links (

@@ -500,4 +500,5 @@ export const ga: Translation<typeof en> = {
   "auth.oauthFailed": "Níor oibrigh an síniú isteach sin. Bain triail eile as.",
   "auth.oauthTwoStep": "Tá fíorú dhá chéim ar an gcuntas seo. Sínigh isteach le d'ainm úsáideora agus do phasfhocal.",
   "auth.oauthTaken": "Tá cuntas Parley ag an gcuntas sin cheana. Sínigh isteach leis sin ina ionad.",
+  "qr.tooMany": "An iomarca cód nua in éineacht. Bain triail eile as i gceann nóiméid.",
 };

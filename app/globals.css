@@ -6047,3 +6047,65 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
   font-family: ui-rounded, var(--font-rounded), var(--font-stack, sans-serif);
   letter-spacing: 0.01em;
 }
+
+/* Settings' search (settings-search.tsx): the tab bar steps down while it is open, and a row a search picked is lit for a
+   moment on its page. */
+[data-tab-bar] > div {
+  transition: translate 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+html[data-settings-search] [data-tab-bar] > div {
+  translate: 0 calc(100% + 40px);
+}
+.settings-found {
+  animation: settings-found 1.8s cubic-bezier(0.32, 0.72, 0, 1);
+  border-radius: 16px;
+}
+@keyframes settings-found {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  18%,
+  60% {
+    background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+}
+
+/* A "saved" notice's picture (ui.tsx, ToastPill): the arrow drops into the tray, which gives a little as it lands. */
+.toast-saved-arrow {
+  animation: toast-saved-arrow 620ms cubic-bezier(0.32, 0.72, 0, 1) 160ms both;
+}
+.toast-saved-tray {
+  transform-origin: 12px 20px;
+  animation: toast-saved-tray 420ms cubic-bezier(0.32, 0.72, 0, 1) 520ms both;
+}
+@keyframes toast-saved-arrow {
+  0% {
+    transform: translateY(-9px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(1.5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes toast-saved-tray {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  40% {
+    transform: scaleY(0.82);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-saved-arrow,
+  .toast-saved-tray {
+    animation: none;
+  }
+}

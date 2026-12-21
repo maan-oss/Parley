@@ -485,4 +485,5 @@ export const ja: Translation<typeof en> = {
   "auth.oauthFailed": "ログインできませんでした。もう一度お試しください。",
   "auth.oauthTwoStep": "このアカウントは2段階認証を使っています。ユーザー名とパスワードでログインしてください。",
   "auth.oauthTaken": "そのアカウントにはすでにParleyアカウントがあります。そちらでログインしてください。",
+  "qr.tooMany": "新しいコードが多すぎます。1分後にもう一度お試しください。",
 };

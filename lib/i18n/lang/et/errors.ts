@@ -485,4 +485,5 @@ export const et: Translation<typeof en> = {
   "auth.oauthFailed": "See sisselogimine ei õnnestunud. Proovi uuesti.",
   "auth.oauthTwoStep": "Sellel kontol on kaheastmeline kinnitamine. Logi sisse kasutajanime ja parooliga.",
   "auth.oauthTaken": "Sellel kontol on juba Parley konto. Logi selle asemel sellega sisse.",
+  "qr.tooMany": "Liiga palju uusi koode korraga. Proovi minuti pärast uuesti.",
 };

@@ -485,4 +485,5 @@ export const de: Translation<typeof en> = {
   "auth.oauthFailed": "Diese Anmeldung hat nicht geklappt. Versuch es noch einmal.",
   "auth.oauthTwoStep": "Dieses Konto hat die Bestätigung in zwei Schritten. Melde dich mit Benutzernamen und Passwort an.",
   "auth.oauthTaken": "Zu diesem Konto gibt es schon ein Parley-Konto. Melde dich stattdessen damit an.",
+  "qr.tooMany": "Zu viele neue Codes auf einmal. Versuche es in einer Minute erneut.",
 };

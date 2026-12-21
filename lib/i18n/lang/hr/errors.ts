@@ -492,4 +492,5 @@ export const hr: Translation<typeof en> = {
   "auth.oauthFailed": "Prijava nije uspjela. Pokušaj ponovno.",
   "auth.oauthTwoStep": "Ovaj račun ima potvrdu u dva koraka. Prijavi se korisničkim imenom i lozinkom.",
   "auth.oauthTaken": "Taj račun već ima Parley račun. Prijavi se njime.",
+  "qr.tooMany": "Previše novih kodova odjednom. Pokušaj ponovno za minutu.",
 };

@@ -265,6 +265,8 @@ try {
 
   // ----- 3. Your GIFs: from a chat, and sent back from there -----
   await longPress(B, B.locator("[data-gif-message] button").last());
+  // A hold picks it; the picked bar's More has its menu.
+  await B.getByRole("button", { name: "More", exact: true }).last().click();
   // Short menus: a GIF's own actions are folded under More.
   await B.getByRole("menu").getByRole("menuitem").first().waitFor({ timeout: T });
   const moreRow = B.getByRole("menu").getByRole("menuitem", { name: "More", exact: true });

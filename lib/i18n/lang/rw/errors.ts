@@ -485,4 +485,5 @@ export const rw: Translation<typeof en> = {
   "auth.oauthFailed": "Kwinjira ntibyakunze. Ongera ugerageze.",
   "auth.oauthTwoStep": "Iyi konti ifite igenzura ry'intambwe ebyiri. Injira ukoresheje izina ry'ukoresha n'ijambo ry'ibanga.",
   "auth.oauthTaken": "Iyo konti isanzwe ifite konti ya Parley. Injira ukoresheje iyo.",
+  "qr.tooMany": "Kode nshya nyinshi icyarimwe. Ongera ugerageze nyuma y'umunota.",
 };

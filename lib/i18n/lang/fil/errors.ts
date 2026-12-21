@@ -485,4 +485,5 @@ export const fil: Translation<typeof en> = {
   "auth.oauthFailed": "Hindi gumana ang sign-in na iyon. Subukang muli.",
   "auth.oauthTwoStep": "May two-step verification ang account na ito. Mag-sign in gamit ang username at password mo.",
   "auth.oauthTaken": "May Parley account na ang account na iyon. Iyon na lang ang gamitin sa pag-sign in.",
+  "qr.tooMany": "Masyadong maraming bagong code nang sabay. Subukan ulit pagkalipas ng isang minuto.",
 };

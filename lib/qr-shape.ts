@@ -8,15 +8,15 @@ import QRCode from "qrcode";
 // - Where three dark modules wrap round a light one's corner (beside, above and the diagonal between), the light corner gets
 //   a small inward curve, so the inside of an L is soft too.
 // - The three finder marks are drawn whole: a rounded ring with a rounded dot inside it.
-// - `hole`: an odd number of modules left clear in the middle (about three tenths of the code across) for a picture or a
+// - `hole`: an odd number of modules left clear in the middle (about a fifth of the code across) for a picture or a
 //   mark; the code's error correction (level Q, a quarter of it) restores what it covers. With `disc`, a round disc filling
 //   that space is part of the shape, to put a mark on.
 // A long value (45 modules or more, version 7 and up) has an alignment mark in the middle, so it keeps the middle clear of
 // nothing: no hole.
-export type QrShape = { size: number; path: string; hole: number; h0: number };
+export type QrShape = { size: number; path: string; hole: number; h0: number; cells: [number, number][] };
 
-const R = 1 / 3; // a dark module's round corner
-const F = 1 / 4; // a light corner's inward curve
+const R = 1 / 2; // a dark module's round corner: a lone module is a dot, a run has round ends
+const F = 0.32; // a light corner's inward curve
 const n3 = (v: number) => +v.toFixed(3);
 
 export function qrShape(value: string, { hole: wantHole = false, disc = false }: { hole?: boolean; disc?: boolean } = {}): QrShape | null {
@@ -29,7 +29,7 @@ export function qrShape(value: string, { hole: wantHole = false, disc = false }:
   const size = m.size;
   let hole = 0;
   if (wantHole && size < 45) {
-    hole = Math.min(23, Math.round(size * 0.3));
+    hole = Math.min(17, Math.round(size * 0.22));
     if (hole % 2 === 0) hole += 1;
   }
   const h0 = Math.floor((size - hole) / 2);
@@ -39,6 +39,9 @@ export function qrShape(value: string, { hole: wantHole = false, disc = false }:
   const dark = (x: number, y: number) => x >= 0 && y >= 0 && x < size && y < size && !!m.data[y * size + x] && !blocked(x, y);
 
   const parts: string[] = [];
+  // Every dark module (the finder marks' included), for an effect that breaks the code into its pieces.
+  const cells: [number, number][] = [];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (m.data[y * size + x] && !(hole > 0 && x >= h0 && x < h1 && y >= h0 && y < h1)) cells.push([x, y]);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       if (blocked(x, y)) continue;
@@ -82,14 +85,14 @@ export function qrShape(value: string, { hole: wantHole = false, disc = false }:
     [size - 7, 0],
     [0, size - 7],
   ]) {
-    parts.push(roundRect(ox, oy, 7, 2.35, true), roundRect(ox + 1, oy + 1, 5, 1.5, false), roundRect(ox + 2, oy + 2, 3, 1.05, true));
+    parts.push(roundRect(ox, oy, 7, 2.6, true), roundRect(ox + 1, oy + 1, 5, 1.7, false), roundRect(ox + 2, oy + 2, 3, 1.15, true));
   }
   if (hole && disc) {
     const c = size / 2;
-    const r = (hole - 1.2) / 2;
+    const r = (hole - 1.4) / 2;
     parts.push(`M${n3(c - r)} ${n3(c)}A${n3(r)} ${n3(r)} 0 1 1 ${n3(c + r)} ${n3(c)}A${n3(r)} ${n3(r)} 0 1 1 ${n3(c - r)} ${n3(c)}z`);
   }
-  return { size, path: parts.join(""), hole, h0 };
+  return { size, path: parts.join(""), hole, h0, cells };
 }
 
 function roundRect(x: number, y: number, s: number, r: number, clockwise: boolean): string {

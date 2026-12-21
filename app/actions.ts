@@ -153,7 +153,7 @@ import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { identityFromProof, looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
-import { contactLinkCard, contactLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
+import { contactCodeFor, contactLinkCard, contactLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
 // so a converted screen can show it in the person's language (lib/i18n/errors.ts).
@@ -1027,6 +1027,16 @@ export async function myContactLink(reset = false): Promise<Result<{ token: stri
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   return { ok: true, token: await contactLinkFor(userId, reset === true) };
+}
+
+// The short-lived code for the QR screen (two minutes), with the server's own clock so the countdown doesn't depend on the
+// device's. Rate-limited, as each call makes a token.
+export async function myContactCode(): Promise<Result<{ token: string; expiresAt: number; now: number }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (!takeTurn(`qrcode:${userId}`, 30, 60_000)) return failure("qr.tooMany");
+  const code = await contactCodeFor(userId);
+  return { ok: true, ...code, now: Date.now() };
 }
 
 // Message, on the card a contact link opens: the one-to-one chat with the link's owner. Allowed under their "My contacts"

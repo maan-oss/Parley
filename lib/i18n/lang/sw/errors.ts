@@ -485,4 +485,5 @@ export const sw: Translation<typeof en> = {
   "auth.oauthFailed": "Kuingia huko hakukufanikiwa. Jaribu tena.",
   "auth.oauthTwoStep": "Akaunti hii ina uthibitishaji wa hatua mbili. Ingia kwa jina lako la mtumiaji na nenosiri.",
   "auth.oauthTaken": "Akaunti hiyo tayari ina akaunti ya Parley. Ingia kwa hiyo badala yake.",
+  "qr.tooMany": "Misimbo mipya mingi kwa wakati mmoja. Jaribu tena baada ya dakika moja.",
 };

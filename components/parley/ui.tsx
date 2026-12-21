@@ -4839,7 +4839,9 @@ export function Toasts() {
   // when the window changes size.
   const count = toasts.length;
   // "Copied", in each of the ways Parley says it: that notice draws a tick as it comes, so what was done reads at a glance.
-  const copiedWords = new Set([t("common.copied"), t("calls.link.copied"), t("channels.post.copied"), t("info.share.copied"), t("info.share.usernameCopied"), t("settings.chatBackup.copied"), t("channels.feed.linkCopied")]);
+  const copiedWords = new Set([t("common.copied"), t("calls.link.copied"), t("channels.post.copied"), t("info.share.copied"), t("info.share.usernameCopied"), t("settings.chatBackup.copied"), t("channels.feed.linkCopied"), t("settings.qr.copied"), t("settings.home.usernameCopied")]);
+  // "Saved", the same way: a tray takes an arrow as it lands.
+  const savedWords = new Set([t("settings.qr.imageSaved")]);
   const pathname = usePathname();
   const showing = useRef(false);
   useLayoutEffect(() => {
@@ -4963,16 +4965,20 @@ export function Toasts() {
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
-          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} done={copiedWords.has(toast.text)} closeLabel={t("common.close")} onDismiss={dismissToast} />
+          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} done={copiedWords.has(toast.text)} saved={savedWords.has(toast.text)} closeLabel={t("common.close")} onDismiss={dismissToast} />
         ))}
       </AnimatePresence>
     </div>
   );
 }
 
-function ToastPill({ id, text, ms, done, closeLabel, onDismiss }: { id: string; text: string; ms: number; done: boolean; closeLabel: string; onDismiss: (id: string) => void }) {
+// A notice arrives as Telegram's do: a dot appears where it will stand and swells into the pill, overshooting a little, as
+// its words come into focus inside it; it goes back to a dot as it leaves. A notice that something was saved or copied draws
+// its own small picture as it lands (a tray taking an arrow, a tick).
+function ToastPill({ id, text, ms, done, saved, closeLabel, onDismiss }: { id: string; text: string; ms: number; done: boolean; saved: boolean; closeLabel: string; onDismiss: (id: string) => void }) {
   const [paused, setPaused] = useState(false);
   const left = useRef(ms);
+  const reduce = useReduceMotion();
   useEffect(() => {
     if (paused) return;
     const started = Date.now();
@@ -4982,41 +4988,62 @@ function ToastPill({ id, text, ms, done, closeLabel, onDismiss }: { id: string; 
       left.current = Math.max(800, left.current - (Date.now() - started));
     };
   }, [paused, id, onDismiss]);
+  const swell = { type: "spring", visualDuration: 0.5, bounce: 0.3 } as const;
   return (
     <motion.div
       layout="position"
-      initial={{ opacity: 0, y: 14, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      // It leaves the way it came in, down the 14 px it rose by, so a toast that goes reads as moving out, not just dimming.
-      exit={{ opacity: 0, y: 14, scale: 0.96, transition: fadeFast }}
-      transition={spring}
+      initial={reduce ? { opacity: 0 } : { width: 12, height: 12, opacity: 0, y: 8 }}
+      animate={reduce ? { opacity: 1 } : { width: "auto", height: "auto", opacity: 1, y: 0 }}
+      exit={reduce ? { opacity: 0, transition: fadeFast } : { width: 12, height: 12, opacity: 0, y: 6, transition: { type: "spring", visualDuration: 0.32, bounce: 0, opacity: { duration: 0.18, delay: 0.12 } } }}
+      transition={{ ...swell, opacity: { duration: 0.12 } }}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       data-page-vars
+      data-toast
       // Solid white, like the menus: it reads the same over any chat or page. One line when it fits, two or more when
       // it doesn't, never cut off.
-      className={cn("menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 rounded-[20px] py-1.5 pe-1.5 text-[14px] font-medium", done ? "ps-2" : "ps-4")}
+      className="menu-surface pointer-events-auto overflow-hidden rounded-[22px]"
     >
-      {done && (
-        // A small ink disc whose tick is drawn in, stroke by stroke, a beat after the pill lands.
-        <span aria-hidden className="toast-done me-1.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground text-background">
-          <svg viewBox="0 0 24 24" className="size-[13px]" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
-            <path pathLength={1} d="M5.5 12.6l4.3 4.2L18.5 7.6" />
-          </svg>
-        </span>
-      )}
-      <span className="min-w-0 flex-1 py-1 leading-snug [overflow-wrap:anywhere]">{text}</span>
-      <button
-        type="button"
-        aria-label={closeLabel}
-        title={closeLabel}
-        onClick={() => onDismiss(id)}
-        className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-fast hover:bg-foreground/[0.07] hover:text-foreground"
+      <motion.div
+        className={cn("flex w-max max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 py-1.5 pe-1.5 text-[14px] font-medium", done || saved ? "ps-2" : "ps-4")}
+        initial={reduce ? false : { opacity: 0, filter: "blur(8px)", scale: 0.9 }}
+        animate={{ opacity: 1, filter: "blur(0px)", scale: 1, transitionEnd: { filter: "none" } }}
+        exit={reduce ? undefined : { opacity: 0, filter: "blur(6px)", transition: { duration: 0.14 } }}
+        transition={{ duration: 0.34, delay: 0.08, ease: [0.32, 0.72, 0, 1] }}
       >
-        <X size={15} strokeWidth={2} />
-      </button>
+        {done && (
+          // A small ink disc whose tick is drawn in, stroke by stroke, a beat after the pill lands.
+          <span aria-hidden className="toast-done me-1.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground text-background">
+            <svg viewBox="0 0 24 24" className="size-[13px]" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
+              <path pathLength={1} d="M5.5 12.6l4.3 4.2L18.5 7.6" />
+            </svg>
+          </span>
+        )}
+        {saved && !done && (
+          // A tray taking an arrow: the arrow drops in and the tray gives a little as it lands.
+          <span aria-hidden className="toast-saved me-1.5 grid size-[24px] shrink-0 place-items-center">
+            <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <g className="toast-saved-arrow">
+                <path d="M12 3.5v10" />
+                <path d="M7.8 9.6 12 13.8l4.2-4.2" />
+              </g>
+              <path className="toast-saved-tray" d="M4 14.5v3.2A2.3 2.3 0 0 0 6.3 20h11.4a2.3 2.3 0 0 0 2.3-2.3v-3.2" />
+            </svg>
+          </span>
+        )}
+        <span className="min-w-0 flex-1 py-1 leading-snug [overflow-wrap:anywhere]">{text}</span>
+        <button
+          type="button"
+          aria-label={closeLabel}
+          title={closeLabel}
+          onClick={() => onDismiss(id)}
+          className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-fast hover:bg-foreground/[0.07] hover:text-foreground"
+        >
+          <X size={15} strokeWidth={2} />
+        </button>
+      </motion.div>
     </motion.div>
   );
 }

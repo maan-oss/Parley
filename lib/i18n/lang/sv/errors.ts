@@ -485,4 +485,5 @@ export const sv: Translation<typeof en> = {
   "auth.oauthFailed": "Inloggningen fungerade inte. Försök igen.",
   "auth.oauthTwoStep": "Det här kontot har tvåstegsverifiering. Logga in med ditt användarnamn och lösenord.",
   "auth.oauthTaken": "Det kontot har redan ett Parley-konto. Logga in med det i stället.",
+  "qr.tooMany": "För många nya koder på en gång. Försök igen om en minut.",
 };

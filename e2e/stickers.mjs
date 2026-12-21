@@ -232,6 +232,8 @@ try {
   await check("Escape closes the panel", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
 
   await longPress(B, bSticker);
+  // A hold picks it; the picked bar's More has its menu.
+  await B.getByRole("button", { name: "More", exact: true }).last().click();
   const msgMenu = B.getByRole("menu");
   // Short menus: a sticker's own actions are folded under More.
   const moreRow = msgMenu.getByRole("menuitem", { name: "More", exact: true });

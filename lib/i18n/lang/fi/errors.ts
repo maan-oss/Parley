@@ -485,4 +485,5 @@ export const fi: Translation<typeof en> = {
   "auth.oauthFailed": "Kirjautuminen ei onnistunut. Yritä uudelleen.",
   "auth.oauthTwoStep": "Tilillä on kaksivaiheinen vahvistus. Kirjaudu käyttäjänimellä ja salasanalla.",
   "auth.oauthTaken": "Tilillä on jo Parley-tili. Kirjaudu sillä.",
+  "qr.tooMany": "Liian monta uutta koodia kerralla. Yritä uudelleen minuutin kuluttua.",
 };

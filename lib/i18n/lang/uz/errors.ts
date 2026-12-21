@@ -485,4 +485,5 @@ export const uz: Translation<typeof en> = {
   "auth.oauthFailed": "Kirish amalga oshmadi. Qayta urinib ko‘ring.",
   "auth.oauthTwoStep": "Bu hisobda ikki bosqichli tasdiqlash bor. Foydalanuvchi nomi va parol bilan kiring.",
   "auth.oauthTaken": "Bu hisobning Parley hisobi allaqachon bor. Uning o‘rniga u bilan kiring.",
+  "qr.tooMany": "Bir vaqtda juda ko‘p yangi kod. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
 };

@@ -485,4 +485,5 @@ export const es: Translation<typeof en> = {
   "auth.oauthFailed": "Ese inicio de sesión no funcionó. Inténtalo de nuevo.",
   "auth.oauthTwoStep": "Esta cuenta tiene verificación en dos pasos. Inicia sesión con tu nombre de usuario y contraseña.",
   "auth.oauthTaken": "Esa cuenta ya tiene una cuenta de Parley. Inicia sesión con ella.",
+  "qr.tooMany": "Demasiados códigos nuevos a la vez. Inténtalo de nuevo en un minuto.",
 };

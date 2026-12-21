@@ -485,4 +485,5 @@ export const da: Translation<typeof en> = {
   "auth.oauthFailed": "Det login virkede ikke. Prøv igen.",
   "auth.oauthTwoStep": "Denne konto har totrinsbekræftelse. Log ind med dit brugernavn og din adgangskode.",
   "auth.oauthTaken": "Den konto har allerede en Parley-konto. Log ind med den i stedet.",
+  "qr.tooMany": "For mange nye koder på én gang. Prøv igen om et minut.",
 };

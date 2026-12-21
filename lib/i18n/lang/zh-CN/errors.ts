@@ -485,4 +485,5 @@ export const zhCN: Translation<typeof en> = {
   "auth.oauthFailed": "登录未成功，请重试。",
   "auth.oauthTwoStep": "此账号已开启两步验证，请用用户名和密码登录。",
   "auth.oauthTaken": "该账号已关联 Parley 账号，请改用它登录。",
+  "qr.tooMany": "一次生成的新码太多。请一分钟后再试。",
 };

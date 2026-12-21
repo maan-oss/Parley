@@ -75,6 +75,12 @@ async function fillSignUp(page, who) {
 
 const userIdOf = (handle) => withDb(async (db) => (await db.one("SELECT id FROM users WHERE handle = ?", handle))?.id);
 const tokenOf = (userId) => withDb(async (db) => (await db.one("SELECT token FROM contact_links WHERE user_id = ?", userId))?.token);
+// Whose short-lived screen code this is, and how long it had (contact_codes, lib/server/contact-links.ts).
+const codeOf = (url) =>
+  withDb(async (db) => {
+    const token = /\/add\/([A-Za-z0-9_-]+)$/.exec(url ?? "")?.[1];
+    return token ? await db.one("SELECT user_id, expires_at FROM contact_codes WHERE token = ?", token) : undefined;
+  });
 const directChat = (a, b) => withDb(async (db) => !!(await db.one("SELECT 1 FROM chats WHERE id = ?", `d_${[a, b].sort().join("_")}`)));
 
 // Who can message you, set on the privacy screen and waited for until the server holds it.
@@ -133,27 +139,35 @@ try {
   const cyId = await userIdOf(CY.handle);
 
   // ===== 1. My code =====
+  // The code on screen is a short-lived one of Ada's (two minutes); the lasting link is what Copy link gives.
   const sheet = await openMyCode(A);
   await A.waitForTimeout(500);
-  const token = await tokenOf(adaId);
-  const link = `${BASE}/add/${token}`;
   const qr = await readQr(A, sheet.locator("[data-my-qr]"));
-  log(!!token && qr.text === link, "My code is a QR code of Ada's own contact link, read from the picture", `${qr.text} vs ${link}`);
+  const code = await codeOf(qr.text);
+  log(!!code && code.user_id === adaId && qr.text.startsWith(`${BASE}/add/`), "My code is a QR code of a code of Ada's, read from the picture", qr.text);
+  log(!!code && code.expires_at - Date.now() > 100_000 && code.expires_at - Date.now() <= 120_000, "and it runs out in two minutes");
+  const timer = (await sheet.locator("[data-qr-expires]").innerText()).trim();
+  log(/^Expires in [12]:\d\d$/.test(timer), "the screen says how long it has", timer);
+  await A.waitForTimeout(1300);
+  log((await sheet.locator("[data-qr-expires]").innerText()).trim() !== timer, "and counts down");
   fs.writeFileSync(path.join(OUT, "ada-code.png"), qr.png);
   await shot(A, "1-a-my-code-desktop.png");
-  // The card's … menu: Copy link (and Share in the apps), then Reset.
-  await sheet.getByRole("button", { name: "More", exact: true }).click();
+  // Share: Copy link (the lasting link; Share in the apps), then Reset.
+  await sheet.getByRole("button", { name: "Share", exact: true }).click();
   const qrMenu = A.getByRole("menu");
-  log((await qrMenu.getByRole("menuitem", { name: "Copy link", exact: true }).count()) === 1 && (await qrMenu.getByRole("menuitem", { name: "Share", exact: true }).count()) === 0, "My code offers Copy link (no share sheet in this browser)");
+  log((await qrMenu.getByRole("menuitem", { name: "Copy link", exact: true }).count()) === 1 && (await qrMenu.getByRole("menuitem", { name: "Share link", exact: true }).count()) === 0, "Share offers Copy link (no share sheet in this browser)");
   await qrMenu.getByRole("menuitem", { name: "Copy link", exact: true }).click();
   await check("Copy link says so", A.getByText("Link copied", { exact: true }).first().waitFor({ timeout: T }));
-  log((await A.evaluate(() => navigator.clipboard.readText()).catch(() => "")) === link, "and the link is on the clipboard");
-  // Showing it again keeps the same code.
+  const token = await tokenOf(adaId);
+  const link = `${BASE}/add/${token}`;
+  log(!!token && (await A.evaluate(() => navigator.clipboard.readText()).catch(() => "")) === link, "and Ada's lasting link is on the clipboard");
+  // Showing it again within its time keeps the same code.
   await A.keyboard.press("Escape");
   await sheet.waitFor({ state: "detached", timeout: T });
   const again = await openMyCode(A);
+  await A.waitForTimeout(500);
   const qr2 = await readQr(A, again.locator("[data-my-qr]"));
-  log(qr2.text === link, "the code is the same when shown again");
+  log(qr2.text === qr.text, "the code is the same when shown again", `${qr2.text} vs ${qr.text}`);
   await A.keyboard.press("Escape");
 
   // Ada takes new chats only from her contacts. Ben isn't one, so New chat refuses him.
@@ -242,7 +256,7 @@ try {
   await C.goto(`${BASE}/settings`);
   await C.getByRole("button", { name: "QR code", exact: true }).first().click();
   const cSheet = C.getByRole("dialog", { name: "QR code" });
-  await cSheet.getByRole("button", { name: "Scan code", exact: true }).click();
+  await cSheet.getByRole("button", { name: "Scan QR", exact: true }).click();
   await cSheet.locator("video").waitFor({ timeout: T });
   await C.waitForTimeout(900);
   await shot(C, "6-c-scan-desktop.png");
@@ -251,6 +265,10 @@ try {
   await cSheet.locator("input[data-qr-photo]").setInputFiles(other);
   await check("a QR code from another site is refused", cSheet.getByRole("alert").filter({ hasText: "That QR code isn’t a Parley code." }).waitFor({ timeout: T }));
   await shot(C, "7-c-scan-not-parley.png");
+  // A fresh picture of Ada's code (the first has had time to run out).
+  const adaNow = await openMyCode(A);
+  fs.writeFileSync(path.join(OUT, "ada-code.png"), (await readQr(A, adaNow.locator("[data-my-qr]"))).png);
+  await A.keyboard.press("Escape");
   await cSheet.locator("input[data-qr-photo]").setInputFiles(path.join(OUT, "ada-code.png"));
   // Her card shows in the sheet, in the scanner's place: the app isn't left for the link's own page.
   await check("Scan from a photo of Ada's code shows her card in the sheet", cSheet.locator("[data-scanned-card]").getByText(ADA.name, { exact: true }).waitFor({ timeout: T }));
@@ -270,22 +288,31 @@ try {
   await B.waitForTimeout(500);
   await shot(B, "9-b-my-code-phone.png");
   const benQr = await readQr(B, bSheet.locator("[data-my-qr]"));
-  log(benQr.text === `${BASE}/add/${await tokenOf(benId)}`, "Ben's own code holds his own link");
+  log((await codeOf(benQr.text))?.user_id === benId, "Ben's own code is his");
   await B.keyboard.press("Escape").catch(() => {});
 
   // ===== 7. Reset =====
   const resetSheet = await openMyCode(A);
-  await resetSheet.getByRole("button", { name: "More", exact: true }).click();
+  await A.waitForTimeout(500);
+  const beforeReset = (await readQr(A, resetSheet.locator("[data-my-qr]"))).text;
+  await resetSheet.getByRole("button", { name: "Share", exact: true }).click();
   await A.getByRole("menu").getByRole("menuitem", { name: "Reset QR code", exact: true }).click();
   const confirm = A.getByRole("dialog", { name: "Reset your QR code?" });
   await confirm.waitFor({ timeout: T });
   await shot(A, "10-a-reset-confirm.png");
   await confirm.getByRole("button", { name: "Reset", exact: true }).click();
   await check("Reset says it's done", A.getByText("QR code reset", { exact: true }).first().waitFor({ timeout: T }));
-  await A.waitForTimeout(400);
-  const fresh = await readQr(A, resetSheet.locator("[data-my-qr]"));
+  await A.waitForTimeout(1600);
+  const afterReset = (await readQr(A, resetSheet.locator("[data-my-qr]"))).text;
+  log(!!afterReset && afterReset !== beforeReset && (await codeOf(afterReset))?.user_id === adaId, "the code on screen is a new one after Reset", afterReset);
+  log(!(await codeOf(beforeReset)), "and the one before it no longer works");
   const newLink = `${BASE}/add/${await tokenOf(adaId)}`;
-  log(fresh.text === newLink && fresh.text !== link, "after Reset the code holds a new link", `${fresh.text}`);
+  await resetSheet.getByRole("button", { name: "Share", exact: true }).click();
+  await A.getByRole("menu").getByRole("menuitem", { name: "Copy link", exact: true }).click();
+  await A.waitForTimeout(300);
+  const copied = await A.evaluate(() => navigator.clipboard.readText()).catch(() => "");
+  log(copied === newLink && copied !== link, "after Reset Copy link gives a new link", copied);
+  await A.keyboard.press("Escape").catch(() => {});
   await B.goto(link);
   await check("the old link shows the error page", B.getByText("This QR code isn’t valid anymore").waitFor({ timeout: T }));
   log((await B.locator("[data-contact-card]").count()) === 0, "with no card");

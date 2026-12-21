@@ -493,4 +493,5 @@ export const lv: Translation<typeof en> = {
   "auth.oauthFailed": "Pierakstīties neizdevās. Mēģini vēlreiz.",
   "auth.oauthTwoStep": "Šim kontam ir divpakāpju verifikācija. Pierakstieties ar lietotājvārdu un paroli.",
   "auth.oauthTaken": "Šim kontam jau ir Parley konts. Pierakstieties ar to.",
+  "qr.tooMany": "Pārāk daudz jaunu kodu vienlaikus. Mēģiniet vēlreiz pēc minūtes.",
 };

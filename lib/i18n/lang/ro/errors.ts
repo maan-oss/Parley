@@ -494,4 +494,5 @@ export const ro: Translation<typeof en> = {
   "auth.oauthFailed": "Conectarea nu a reușit. Încearcă din nou.",
   "auth.oauthTwoStep": "Acest cont are verificare în doi pași. Conectează-te cu numele de utilizator și parola.",
   "auth.oauthTaken": "Acel cont are deja un cont Parley. Conectează-te cu el.",
+  "qr.tooMany": "Prea multe coduri noi deodată. Încearcă din nou peste un minut.",
 };

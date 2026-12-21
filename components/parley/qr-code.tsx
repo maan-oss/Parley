@@ -1,20 +1,16 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { AnimatePresence, animate, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, Copy, Download, Ellipsis, Flashlight, FlashlightOff, Image as ImageIcon, MessageCircle, QrCode, RotateCw, ScanQrCode, Share2, X } from "lucide-react";
-import { contactCard, myContactLink, openContactLink } from "@/app/actions";
+import { ChevronLeft, Copy, Download, Flashlight, FlashlightOff, Image as ImageIcon, MessageCircle, Palette, QrCode, RotateCw, ScanQrCode, Share2, X } from "lucide-react";
+import { contactCard, myContactCode, myContactLink, openContactLink, type Result } from "@/app/actions";
 import type { ContactLinkCard } from "@/lib/server/contact-links";
 import { useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { qrMaskUrl, qrShape } from "@/lib/qr-shape";
-import { MOTIFS } from "@/lib/look";
-import { hueGradient } from "@/lib/hues";
-import { initials } from "@/lib/format";
-import type { Key } from "@/lib/i18n";
+import { qrShape, type QrShape } from "@/lib/qr-shape";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { cn } from "@/lib/cn";
@@ -30,15 +26,17 @@ import { blockedBy, ensureDevice } from "./permission-store";
 // photo and panel come in over its second. Closing runs it back into the button. Opened from anywhere else (New chat), the
 // screen fades up with the panel rising from the bottom.
 //
-// My code: the code of your contact link (/add/<token>; the rules are in lib/server/contact-links.ts) on a white card over a
-// coloured backdrop, your photo resting on the card's top edge and your username under the code. The code and the username
-// are cut out of the backdrop itself, darkened, so they carry its colours; a mark sits in the code's middle. Underneath, a
-// panel picks the backdrop (seven, each with a light and a dark version, remembered on this device) and shares the whole
-// card as a picture. Scan code is a button there.
+// My code (laid out as Telegram's Android screen): close and Scan QR at the top; the code alone on a white card, rounder
+// than a printed one, in a deep shade of the screen's colour, and under it how long it has left. The code on screen is a
+// short-lived one (two minutes, lib/server/contact-links.ts) and is replaced as it runs out, the old one breaking up into
+// dust. At the foot: Share (the picture, the lasting link, Copy link, Reset), the colours and day or night in the middle,
+// and Save picture. The colours grow out of their button as a panel of plain colours; a colour picked, or day and night,
+// opens across the screen in a circle (from the card, or from the button).
 //
-// Scan code: the camera fills the screen, darkened round a square frame whose four corners draw in as it opens. When a code
-// is seen, the frame springs onto it and the rest goes darker; then their card comes up from the bottom (Message), or what
-// was wrong. A photo button reads a code from a picture, and a flashlight button shows where the camera has one.
+// Scan: the Scan QR pill grows into the scanner and it shrinks back into the pill. The camera fills the screen, darkened
+// round a square frame whose four corners draw in as it opens. When a code is seen, the frame springs onto it and the rest
+// goes darker; then their card comes up from the bottom (Message), or what was wrong. A photo button reads a code from a
+// picture, and the flashlight button lights the camera's lamp where it has one.
 //
 // New chat opens straight on Scan code.
 
@@ -67,35 +65,74 @@ export function parleyPath(text: string): string | null {
   return null;
 }
 
-// ----- The backdrops -----
+// ----- The colours -----
 
-// Four colours each, laid as soft overlapping glows (MESH), light and dark. The light ones are deep enough that, darkened
-// for the code, they read as clearly as ink on the white card. The Plus scenes' drawn motifs (lib/look.ts) lie over five of
-// them, faintly.
-type QrTheme = { id: string; name: Key | ""; day: [string, string, string, string]; night: [string, string, string, string]; motif?: keyof typeof MOTIFS };
-const QR_THEMES: QrTheme[] = [
-  { id: "parley", name: "", day: ["#3d3027", "#c08a4e", "#1b1714", "#80533a"], night: ["#1e1814", "#5a3d22", "#0e0c0a", "#3a2618"] },
-  { id: "lagoon", name: "settings.plus.wallpaper.lagoon", day: ["#1f9d8f", "#3ab0cc", "#1d5f9e", "#4fb79a"], night: ["#0d3d3a", "#12445a", "#0b2547", "#164a3c"], motif: "lagoon" },
-  { id: "dawn", name: "settings.plus.wallpaper.dawn", day: ["#ec8448", "#dc5278", "#e7a447", "#b24779"], night: ["#6b2e1f", "#5c1f3a", "#6e4a1c", "#3d1a33"], motif: "dawn" },
-  { id: "moss", name: "settings.plus.wallpaper.moss", day: ["#5a8a48", "#86a852", "#2f6450", "#988f4c"], night: ["#1f3319", "#33421c", "#10261e", "#3b381c"], motif: "moss" },
-  { id: "nocturne", name: "settings.plus.wallpaper.nocturne", day: ["#5040a8", "#8458c9", "#263a86", "#a463bd"], night: ["#1d1640", "#2f1f4d", "#0f1736", "#3a1f45"], motif: "nocturne" },
-  { id: "ember", name: "settings.plus.wallpaper.ember", day: ["#dc5436", "#b0302d", "#e88738", "#7a2a3b"], night: ["#5a1f16", "#4a1414", "#5e3414", "#2e0f17"], motif: "ember" },
-  { id: "blossom", name: "settings.plus.wallpaper.blossom", day: ["#d9709a", "#b94f86", "#e58fab", "#8f4c90"], night: ["#4d1f2f", "#45193a", "#5a2b38", "#321838"], motif: "blossom" },
+// The backdrop's colours, as Telegram's picker has them: a grid of plain colours in rows by family, each a soft gradient.
+// The screen takes the colour as a glow lighter in the middle and deeper at the edges, the code is drawn in a deep shade of
+// it on the white card (deep enough to read as clearly as ink: QR_INK checks it), and at night the backdrop darkens.
+const COLOURS = [
+  "#1c1c1e", "#3a3d41", "#3c4650", "#46506b", "#7d8590", "#9aa0aa",
+  "#d66f91", "#c9373f", "#e5484d", "#c8502f", "#e8643c", "#b8774a",
+  "#e08a5c", "#d0823f", "#cf8a2e", "#d69a12", "#a77b2c", "#9b8a45",
+  "#c9a035", "#b09a35", "#8faa45", "#5aa55a", "#63a45e", "#4cbf6c",
+  "#47b07a", "#4fb08f", "#3bb59a", "#1aa3a0", "#2ca5e0", "#4f72c9",
+  "#2f8de0", "#7f7ee3", "#8b78e8", "#a37ad8", "#8e5ab8", "#a64fd8",
+  "#4f3f37", "#8a5240", "#a07e70", "#998b70", "#b36a7b", "#7a5a8a",
+  "#2e5a3e", "#2a4d7a", "#5b3f8c", "#7a2f4a", "#1f6f6f", "#6b6b2a",
 ];
-const MESH =
-  "radial-gradient(115% 80% at 0% 0%, var(--qr-a) 0%, transparent 62%), radial-gradient(105% 75% at 100% 12%, var(--qr-b) 0%, transparent 60%), radial-gradient(120% 85% at 100% 100%, var(--qr-c) 0%, transparent 62%), radial-gradient(115% 85% at 0% 92%, var(--qr-d) 0%, transparent 64%), linear-gradient(160deg, var(--qr-a), var(--qr-c))";
-// The same glows for a picture (Share), in canvas terms: [x, y, width %, height %, colour, how far it reaches].
-const GLOWS: [number, number, number, number, number, number][] = [
-  [0, 0.92, 1.15, 0.85, 3, 0.64],
-  [1, 1, 1.2, 0.85, 2, 0.62],
-  [1, 0.12, 1.05, 0.75, 1, 0.6],
-  [0, 0, 1.15, 0.8, 0, 0.62],
-];
-const DIM_DAY = 0.32;
-const DIM_NIGHT = 0.5;
-const THEME_KEY = "parley.qrTheme";
+const DEFAULT_COLOUR = "#4f72c9";
+const COLOUR_KEY = "parley.qrColour";
 const NIGHT_KEY = "parley.qrNight";
-const vars = (c: QrTheme["day"], night: boolean) => ({ "--qr-a": c[0], "--qr-b": c[1], "--qr-c": c[2], "--qr-d": c[3], "--qr-dim": `rgb(0 0 0 / ${night ? DIM_NIGHT : DIM_DAY})` }) as CSSProperties;
+
+function toHsl(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16);
+  const r = ((n >> 16) & 255) / 255;
+  const g = ((n >> 8) & 255) / 255;
+  const b = (n & 255) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l * 100];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s * 100, l * 100];
+}
+const hsl = (h: number, s: number, l: number) => `hsl(${h.toFixed(1)} ${Math.min(100, Math.max(0, s)).toFixed(1)}% ${Math.min(100, Math.max(0, l)).toFixed(1)}%)`;
+function luminance(h: number, s: number, l: number): number {
+  // HSL to sRGB, then relative luminance.
+  const S = s / 100;
+  const L = l / 100;
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = S * Math.min(L, 1 - L);
+  const f = (n: number) => L - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const lin = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(f(0)) + 0.7152 * lin(f(8)) + 0.0722 * lin(f(4));
+}
+// Everything the screen draws from one colour.
+type Look = { base: string; light: string; deep: string; ink: string; glass: string; glassText: string; swatch: string };
+function lookFor(hex: string, night: boolean): Look {
+  const [h, s, l] = toHsl(hex);
+  const grey = s < 12;
+  // The code: the colour made deeper and richer until it reads as clearly as ink on white (luminance 0.2 or less).
+  let il = Math.min(48, l * 0.78);
+  const is = grey ? s : Math.min(95, s * 1.2 + 8);
+  while (luminance(h, is, il) > 0.2 && il > 12) il -= 2;
+  const ink = hsl(h, is, il);
+  const base = night ? hsl(h, s * 0.7, Math.max(10, l * 0.42)) : hsl(h, s * 0.85, Math.min(68, l + 4));
+  const light = night ? hsl(h, s * 0.6, Math.max(14, l * 0.55)) : hsl(h, s * 0.75, Math.min(78, l + 14));
+  const deep = night ? hsl(h, s * 0.7, Math.max(6, l * 0.28)) : hsl(h, s * 0.9, Math.max(20, l - 10));
+  return {
+    base,
+    light,
+    deep,
+    ink,
+    glass: night ? "rgb(255 255 255 / 0.1)" : "rgb(255 255 255 / 0.2)",
+    glassText: "#ffffff",
+    swatch: `linear-gradient(135deg, ${hsl(h, s, Math.min(80, l + 9))}, ${hsl(h, s, Math.max(8, l - 9))})`,
+  };
+}
+const backdrop = (o: Look) => `radial-gradient(120% 75% at 50% 40%, ${o.light} 0%, ${o.base} 45%, ${o.deep} 100%)`;
 function readStored(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -257,179 +294,293 @@ function QrOverlay({ onClose, from, label, children }: { onClose: () => void; fr
   );
 }
 
-// The two views. The one it opened on is underneath; the other is pushed over it from the side, as a phone pushes its next
-// screen (the one under it drifting back a little), and goes back the way it came.
-const PUSH = { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const };
-const POP = { duration: 0.32, ease: [0.32, 0.72, 0, 1] as const };
+// The two views. My code is underneath; Scan grows out of its Scan QR pill over it, and goes back into the pill. Opened on
+// Scan (New chat), the scanner is the screen and My code comes in over it.
 function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
-  const [view, setView] = useState<QrTab>(first);
-  const [themeId, setThemeId] = useState(() => readStored(THEME_KEY) ?? "parley");
+  const [colour, setColour] = useState(() => {
+    const kept = readStored(COLOUR_KEY);
+    return kept && COLOURS.includes(kept) ? kept : DEFAULT_COLOUR;
+  });
   const [night, setNight] = useState(() => {
     const kept = readStored(NIGHT_KEY);
     return kept ? kept === "1" : typeof document !== "undefined" && document.documentElement.classList.contains("dark");
   });
-  const theme = QR_THEMES.find((x) => x.id === themeId) ?? QR_THEMES[0];
-  const reduce = useReduceMotion();
-  const { dir } = useI18n();
-  const side = dir === "rtl" ? -1 : 1;
-  const pushed = (k: QrTab) => k !== first;
-  const motionFor = (k: QrTab) =>
-    reduce
-      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.16 } }
-      : pushed(k)
-        ? { initial: { x: `${side * 100}%` }, animate: { x: "0%", transition: PUSH }, exit: { x: `${side * 100}%`, transition: POP } }
-        : { initial: { x: `${side * -30}%`, filter: "brightness(0.8)" }, animate: { x: "0%", filter: "brightness(1)", transition: POP }, exit: { x: `${side * -30}%`, filter: "brightness(0.8)", transition: PUSH } };
+  const look = useMemo(() => lookFor(colour, night), [colour, night]);
+  const [scan, setScan] = useState<null | { from: DOMRect | null }>(first === "scan" ? { from: null } : null);
+  const [mine, setMine] = useState(first === "mine");
+  // A new colour, or day and night, opens out in a circle from where it was asked for (lib/theme-reveal.ts).
+  const reveal = (at: { x: number; y: number } | null, change: () => void) => {
+    void import("@/lib/theme-reveal").then(
+      (m) => m.circleReveal(at, () => flushSync(change)),
+      () => change(),
+    );
+  };
   return (
-    <div className="qr-scene absolute inset-0 overflow-hidden" style={vars(night ? theme.night : theme.day, night)}>
-      <AnimatePresence initial={false}>
-        {view === "mine" ? (
-          <motion.div key="mine" className={cn("absolute inset-0", pushed("mine") && "z-10 shadow-[-12px_0_40px_-8px_rgb(0_0_0/0.35)]")} {...motionFor("mine")}>
-            <MyCode
-              theme={theme}
-              night={night}
-              onTheme={(id) => {
-                setThemeId(id);
-                store(THEME_KEY, id);
-              }}
-              onNight={() => {
-                setNight(!night);
-                store(NIGHT_KEY, night ? "0" : "1");
-              }}
-              onScan={() => setView("scan")}
-              onClose={onClose}
-            />
-          </motion.div>
-        ) : (
-          <motion.div key="scan" className={cn("absolute inset-0", pushed("scan") && "z-10 shadow-[-12px_0_40px_-8px_rgb(0_0_0/0.35)]")} {...motionFor("scan")}>
-            <ScanCode back={first === "mine"} onMine={() => setView("mine")} onClose={onClose} />
-          </motion.div>
+    <div className="absolute inset-0 overflow-hidden">
+      <div aria-hidden className="absolute inset-0" style={{ background: backdrop(look), opacity: "var(--qr-bg, 1)" }} />
+      {mine && (
+        <MyCode
+          look={look}
+          colour={colour}
+          night={night}
+          onColour={(hex, at) =>
+            reveal(at, () => {
+              setColour(hex);
+              store(COLOUR_KEY, hex);
+            })
+          }
+          onNight={(at) =>
+            reveal(at, () => {
+              setNight(!night);
+              store(NIGHT_KEY, night ? "0" : "1");
+            })
+          }
+          onScan={(from) => setScan({ from })}
+          onClose={onClose}
+        />
+      )}
+      <AnimatePresence>
+        {scan && (
+          <ScanLayer
+            key="scan"
+            from={scan.from}
+            back={first === "mine"}
+            onBack={() => setScan(null)}
+            onMine={() => {
+              setMine(true);
+              setScan(null);
+            }}
+            onClose={onClose}
+          />
         )}
       </AnimatePresence>
     </div>
   );
 }
 
+// The scanner growing out of the Scan QR pill: the pill's dark glass swells into the screen, its corners easing out, and the
+// camera comes up inside; back, it shrinks into the pill again.
+function ScanLayer({ from, back, onBack, onMine, onClose }: { from: DOMRect | null; back: boolean; onBack: () => void; onMine: () => void; onClose: () => void }) {
+  const { t } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
+  const label = useRef<HTMLDivElement>(null);
+  const [present, safeToRemove] = usePresence();
+  const reduce = useReduceMotion();
+  const at = useRef(0);
+  const clock = useRef<{ stop: () => void } | null>(null);
+  const paint = (t: number) => {
+    at.current = t;
+    const el = ref.current;
+    if (!el) return;
+    if (!from) {
+      el.style.opacity = String(Math.min(1, Math.max(0, t)));
+      return;
+    }
+    const W = el.clientWidth;
+    const H = el.clientHeight;
+    const fill = Math.max(t, 0);
+    const edge = lead(fill);
+    const minX = mix(from.left, 0, edge);
+    const maxX = mix(from.right, W, edge);
+    const minY = mix(from.top, 0, edge);
+    const maxY = mix(from.bottom, H, fill);
+    const cap = Math.max(0, Math.min(maxX - minX, maxY - minY) / 2);
+    const round = Math.min(cap, mix(from.height / 2, 0, Math.min(fill, 1)));
+    el.style.clipPath = `inset(${minY.toFixed(1)}px ${(W - maxX).toFixed(1)}px ${(H - maxY).toFixed(1)}px ${minX.toFixed(1)}px round ${round.toFixed(1)}px)`;
+    el.style.setProperty("--scan-in", smooth(ramp(t, 0.3, 0.8)).toFixed(3));
+    if (label.current) {
+      label.current.style.opacity = String(1 - smooth(ramp(fill, 0, 0.3)));
+      label.current.style.transform = `translate3d(${(maxX - from.right).toFixed(1)}px, ${(minY - from.top).toFixed(1)}px, 0)`;
+    }
+  };
+  useLayoutEffect(() => {
+    paint(reduce ? 1 : 0);
+    if (reduce) return;
+    clock.current = animate(0, 1, { type: "spring", visualDuration: 0.46, bounce: 0.16, onUpdate: paint });
+    return () => clock.current?.stop();
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (present) return;
+    clock.current?.stop();
+    if (reduce) return void safeToRemove?.();
+    clock.current = animate(at.current, 0, { type: "spring", visualDuration: 0.38, bounce: 0.08, onUpdate: paint, onComplete: () => safeToRemove?.() });
+    // Once, as it goes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [present]);
+  return (
+    <div ref={ref} className={cn("absolute inset-0 z-20 bg-black", !present && "pointer-events-none")} style={{ "--scan-in": from ? 0 : 1 } as CSSProperties}>
+      <div className="absolute inset-0" style={{ opacity: "var(--scan-in, 1)" }}>
+        <ScanCode back={back} onBack={onBack} onMine={onMine} onClose={onClose} />
+      </div>
+      {from && (
+        <div ref={label} aria-hidden className="pointer-events-none absolute flex items-center justify-center gap-2 text-[15px] font-semibold text-white" style={{ left: from.left, top: from.top, width: from.width, height: from.height }}>
+          <ScanQrCode size={18} strokeWidth={1.9} /> {t("settings.qr.scanShort")}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ----- My code -----
 
-// Where everything sits, from the screen's size and the room the panel leaves: the card centred in the space above the panel
-// with the photo resting 70% above its top edge (scaled down together on a short screen), the code in the card's upper square
-// with the same margin on its sides and top, the username in the band under it.
-type Lay = { avatar: number; cardX: number; cardY: number; cardW: number; cardH: number; img: number; imgX: number; imgY: number; font: number; radius: number };
-function layout(w: number, h: number, top: number, bottom: number, textLength: number): Lay {
-  let avatar = 100;
-  let inset = 45;
-  let img = 220;
-  let font = textLength > 18 ? 16 : textLength > 12 ? 22 : 24;
-  if (w <= 320) {
-    avatar = 70;
-    inset = 55;
-    img = 160;
-    font = textLength > 12 ? 18 : 20;
-  } else if (w <= 375) {
-    font = textLength > 18 ? 15 : textLength > 12 ? 21 : 23;
-  }
-  let cardW = Math.min(300, w - inset * 2);
-  img = Math.min(img, cardW - 60);
-  const margin = 16;
-  const room = h - bottom - top - margin * 2;
-  let block = Math.floor(cardW * 1.1) + Math.floor(avatar * 0.7);
-  let k = 1;
-  if (block > room) {
-    k = Math.max(0.5, room / block);
-    cardW = Math.floor(cardW * k);
-    avatar = Math.floor(avatar * k);
-    img = Math.floor(img * k);
-    font = Math.floor(font * k);
-    block = Math.floor(cardW * 1.1) + Math.floor(avatar * 0.7);
-  }
-  const cardH = Math.floor(cardW * 1.1);
-  const cardX = Math.floor((w - cardW) / 2);
-  const cardY = Math.floor(top + margin + Math.max(0, (room - block) / 2) + avatar * 0.7);
-  const imgX = Math.floor((cardW - img) / 2);
-  return { avatar, cardX, cardY, cardW, cardH, img, imgX, imgY: imgX, font, radius: Math.round(42 * k) };
-}
-
-// The last token this tab saw for each account, so the code shows at once when the screen opens again; it is checked with
-// the server each time. Settings fetches it while it sits idle (warmMyCode), so the code is there as the screen opens.
-const known = new Map<string, string>();
-let warming: Promise<unknown> | null = null;
-export function warmMyCode(id: string): Promise<unknown> {
-  if (known.has(id)) return Promise.resolve();
-  warming ??= answered(() => myContactLink(false))
-    .then((res) => {
-      if (res.ok) known.set(id, res.token);
+// The last code this tab saw for each account, while it still has time left, so it shows at once when the screen opens
+// again. Settings fetches one while it sits idle (warmMyCode), so the code is there as the screen opens.
+type Code = { token: string; deadline: number };
+const known = new Map<string, Code>();
+// One fetch at a time: Settings warming one and the screen asking as it opens share it, so the code on screen is the one kept.
+let inflight: Promise<Result<Code>> | null = null;
+function fetchCode(id: string): Promise<Result<Code>> {
+  inflight ??= answered(() => myContactCode())
+    .then((res): Result<Code> => {
+      if (!res.ok) return res;
+      const fresh = { token: res.token, deadline: Date.now() + (res.expiresAt - res.now) };
+      known.set(id, fresh);
+      return { ok: true, ...fresh };
     })
-    .finally(() => (warming = null));
-  return warming;
+    .finally(() => (inflight = null));
+  return inflight;
+}
+export function warmMyCode(id: string): Promise<unknown> {
+  const have = known.get(id);
+  if (have && have.deadline - Date.now() > 40_000) return Promise.resolve();
+  return fetchCode(id);
+}
+// The lasting link (for a saved or shared picture, and Copy link): a code that runs out in two minutes is no use in a photo.
+const lasting = new Map<string, string>();
+
+const clockText = (ms: number) => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};
+
+// Where things sit: the card (square, up to 306 across) and its timer centred between the top buttons and the bottom ones;
+// with the colours open, the card rides up and shrinks into the room above the panel.
+type Lay = { side: number; x: number; y: number; img: number; radius: number; panelTop: number; panelH: number; openY: number; openK: number };
+function layout(w: number, h: number, top: number, bottom: number): Lay {
+  const pill = 46;
+  const room = bottom - 18 - top;
+  const side = Math.floor(Math.max(150, Math.min(306, w - 96, room - pill - 16)));
+  const y = Math.floor(top + Math.max(8, (room - side - pill) / 2));
+  const panelH = Math.floor(Math.min(440, Math.max(250, h * 0.48)));
+  // The panel takes the foot's place: its bottom on the foot's buttons' bottom line.
+  const panelTop = bottom + 48 - panelH;
+  const openRoom = panelTop - 10 - top - pill;
+  const openSide = Math.min(side, Math.max(120, openRoom - 8));
+  const openY = Math.floor(top + Math.max(4, (openRoom - openSide) / 2));
+  return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side };
 }
 
-function MyCode({ theme, night, onTheme, onNight, onScan, onClose }: { theme: QrTheme; night: boolean; onTheme: (id: string) => void; onNight: () => void; onScan: () => void; onClose: () => void }) {
+function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { look: Look; colour: string; night: boolean; onColour: (hex: string, at: { x: number; y: number } | null) => void; onNight: (at: { x: number; y: number } | null) => void; onScan: (from: DOMRect | null) => void; onClose: () => void }) {
   const { state, toast } = useApp();
   const { t, dir, errorText } = useI18n();
   const me = state.me;
+  const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const text = useRef<HTMLParagraphElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const capsule = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number; top: number; bottom: number } | null>(null);
-  const [textH, setTextH] = useState(0);
-  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const [token, setToken] = useState<string | null>(() => known.get(me.id) ?? null);
+  const [code, setCode] = useState<Code | null>(() => {
+    const kept = known.get(me.id);
+    return kept && kept.deadline - Date.now() > 8000 ? kept : null;
+  });
+  const [gone, setGone] = useState<{ key: string; shape: QrShape } | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState<null | DOMRect>(null);
+  const fetching = useRef(false);
   const [native] = useState(() => typeof navigator !== "undefined" && typeof navigator.share === "function");
+
+  const url = code ? `${typeof window !== "undefined" ? window.location.origin : ""}/add/${code.token}` : null;
+  const shape = useMemo(() => (url ? qrShape(url, { hole: true, disc: true }) : null), [url]);
+  const shapeRef = useRef(shape);
+  // A new code: the one before it breaks up into dust as the new one comes in.
+  const next = async () => {
+    if (fetching.current) return;
+    fetching.current = true;
+    const res = await fetchCode(me.id);
+    fetching.current = false;
+    if (!res.ok) return setProblem(res);
+    const fresh = { token: res.token, deadline: res.deadline };
+    if (shapeRef.current && !reduce) setGone({ key: fresh.token, shape: shapeRef.current });
+    setProblem(null);
+    setCode(fresh);
+  };
   useEffect(() => {
-    let live = true;
-    void answered(() => myContactLink(false)).then((res) => {
-      if (!live) return;
-      if (!res.ok) return setProblem(res);
-      known.set(me.id, res.token);
-      setToken(res.token);
-    });
-    return () => {
-      live = false;
-    };
-  }, [me.id]);
-  // The screen's size and the bars' (offset sizes, which the screen's opening scale doesn't change).
+    shapeRef.current = shape;
+  }, [shape]);
+  useEffect(() => {
+    if (!code) void next();
+    const id = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const left = code ? code.deadline - now : 0;
+  // As the time runs out (a second before, as Telegram's does), the next code.
+  useEffect(() => {
+    if (code && left <= 1000 && !problem) void next();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code?.token, left <= 1000]);
+
   useLayoutEffect(() => {
     const measure = () => {
       const el = root.current;
       if (!el) return;
-      setBox({ w: el.offsetWidth, h: el.offsetHeight, top: bar.current?.offsetHeight ?? 56, bottom: panel.current ? el.offsetHeight - panel.current.offsetTop : 300 });
+      setBox({ w: el.offsetWidth, h: el.offsetHeight, top: bar.current ? bar.current.offsetHeight : 64, bottom: foot.current ? foot.current.offsetTop : el.offsetHeight - 80 });
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (root.current) ro.observe(root.current);
-    if (panel.current) ro.observe(panel.current);
     return () => ro.disconnect();
   }, []);
-  const url = token ? `${window.location.origin}/add/${token}` : null;
-  const shape = useMemo(() => (url ? qrShape(url, { hole: true, disc: true }) : null), [url]);
-  const mask = useMemo(() => (shape ? qrMaskUrl(shape) : ""), [shape]);
-  const handle = `@${me.handle}`.toUpperCase();
-  const lay = box ? layout(box.w, box.h, box.top, box.bottom, handle.length) : null;
-  useLayoutEffect(() => {
-    if (text.current) setTextH(text.current.offsetHeight);
-  }, [lay?.font, lay?.cardW, handle]);
-
-  const copy = () => {
-    if (url) void copyToClipboard(url).then((ok) => toast(ok ? t("settings.qr.copied") : t("common.copyFailed")));
+  const lay = box ? layout(box.w, box.h, box.top, box.bottom) : null;
+  const cardCentre = () => {
+    const r = card.current?.getBoundingClientRect();
+    return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
   };
-  const shareLink = () => {
-    if (url) void navigator.share({ title: me.name, text: t("settings.qr.shareText", { name: me.name }), url }).catch(() => {});
+  const centreOf = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  };
+
+  // The lasting link, for a picture, Copy link and Share link.
+  const link = async () => {
+    const have = lasting.get(me.id);
+    if (have) return `${window.location.origin}/add/${have}`;
+    const res = await answered(() => myContactLink(false));
+    if (!res.ok) {
+      toast(errorText(res));
+      return null;
+    }
+    lasting.set(me.id, res.token);
+    return `${window.location.origin}/add/${res.token}`;
+  };
+  const copy = async () => {
+    const l = await link();
+    if (l) toast((await copyToClipboard(l)) ? t("settings.qr.copied") : t("common.copyFailed"));
+  };
+  const shareLink = async () => {
+    const l = await link();
+    if (l) void navigator.share({ title: me.name, text: t("settings.qr.shareText", { name: me.name }), url: l }).catch(() => {});
   };
   const reset = async () => {
     setBusy(true);
     const res = await answered(() => myContactLink(true));
     setBusy(false);
     if (!res.ok) return toast(errorText(res));
-    known.set(me.id, res.token);
-    setToken(res.token);
+    lasting.set(me.id, res.token);
+    // The code on screen ended with the reset: the next one takes its place, the old breaking into dust.
+    known.delete(me.id);
+    void next();
     toast(t("settings.qr.resetDone"));
   };
-  // The card as a picture, as it is on the screen (backdrop, card, photo, code, username): shared as a file where the device
-  // can, else saved.
   const canShareFiles = useMemo(() => {
     try {
       return typeof navigator !== "undefined" && !!navigator.canShare?.({ files: [new File([""], "x.png", { type: "image/png" })] });
@@ -437,229 +588,183 @@ function MyCode({ theme, night, onTheme, onNight, onScan, onClose }: { theme: Qr
       return false;
     }
   }, []);
-  const shareImage = async () => {
-    if (!url || !shape || !lay || !root.current) return;
+  // The picture: the card on its colour, holding the lasting link.
+  const picture = async (): Promise<File | null> => {
+    const l = await link();
+    const s = l ? qrShape(l, { hole: true, disc: true }) : null;
+    if (!s) return null;
+    const blob = await drawCard(s, look);
+    return new File([blob], `parley-${me.handle}.png`, { type: "image/png" });
+  };
+  const save = async () => {
     setBusy(true);
     try {
-      const blob = await drawCard({
-        shape,
-        colours: night ? theme.night : theme.day,
-        dim: night ? DIM_NIGHT : DIM_DAY,
-        handle,
-        name: me.name,
-        hue: me.hue,
-        photo: root.current.querySelector<HTMLImageElement>("[data-qr-avatar] img"),
-        font: text.current ? getComputedStyle(text.current).fontFamily : "sans-serif",
-      });
-      const file = new File([blob], `parley-${me.handle}.png`, { type: "image/png" });
-      if (canShareFiles) {
-        await navigator.share({ files: [file], title: me.name, text: t("settings.qr.shareText", { name: me.name }) }).catch(() => {});
-      } else {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        toast(t("settings.qr.imageSaved"));
-      }
+      const file = await picture();
+      if (!file) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast(t("settings.qr.imageSaved"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const sharePicture = async () => {
+    setBusy(true);
+    try {
+      const file = await picture();
+      if (file) await navigator.share({ files: [file], title: me.name, text: t("settings.qr.shareText", { name: me.name }) }).catch(() => {});
     } finally {
       setBusy(false);
     }
   };
   const items: MenuItem[] = [
-    { key: "copy", label: t("settings.qr.copyLink"), icon: Copy, onSelect: copy },
-    ...(native ? [{ key: "share", label: t("common.share"), icon: Share2, onSelect: shareLink }] : []),
+    ...(canShareFiles ? [{ key: "picture", label: t("settings.qr.shareImage"), icon: ImageIcon, onSelect: () => void sharePicture() }] : []),
+    ...(native ? [{ key: "share", label: t("settings.qr.shareLink"), icon: Share2, onSelect: () => void shareLink() }] : []),
+    { key: "copy", label: t("settings.qr.copyLink"), icon: Copy, onSelect: () => void copy() },
     { key: "reset", label: t("settings.qr.reset"), icon: RotateCw, danger: true, divider: true, onSelect: () => setConfirm(true) },
   ];
-  const fill = (x: number, y: number): CSSProperties => (box ? { backgroundImage: `linear-gradient(var(--qr-dim), var(--qr-dim)), ${MESH}`, backgroundSize: `${box.w}px ${box.h}px`, backgroundPosition: `${-x}px ${-y}px`, backgroundRepeat: "no-repeat" } : {});
-  const textW = lay ? lay.cardW - Math.floor(lay.imgX * 1.2) : 0;
-  const textX = lay ? Math.floor((lay.cardW - textW) / 2) : 0;
-  const textY = lay ? lay.imgY + lay.img + Math.floor((lay.cardH - lay.imgY - lay.img - textH) / 2) - 5 : 0;
-  const glass = "bg-black/[0.16] text-white backdrop-blur-xl backdrop-saturate-150 hover:bg-black/[0.24]";
 
-  // The panel can be pulled down to close the screen, as a sheet is: past 110 points, or flicked, it goes.
-  const drag = useRef<{ y: number; t: number; id: number; on: boolean } | null>(null);
-  const setDrag = (px: number) => panel.current?.style.setProperty("--qr-drag", `${px.toFixed(1)}px`);
-  const panelDown = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest("button, a, [role=radio], [data-qr-tiles]")) return;
-    drag.current = { y: e.clientY, t: performance.now(), id: e.pointerId, on: false };
+  const glass: CSSProperties = {
+    background: look.glass,
+    color: look.glassText,
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.35)",
   };
-  const panelMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
-    const dy = e.clientY - d.y;
-    if (!d.on) {
-      if (Math.abs(dy) < 6) return;
-      d.on = true;
-      panel.current?.setPointerCapture?.(e.pointerId);
-    }
-    setDrag(dy > 0 ? dy : -Math.sqrt(-dy) * 2);
-  };
-  const panelUp = (e: React.PointerEvent) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d?.on) return;
-    const dy = e.clientY - d.y;
-    const speed = dy / Math.max(1, performance.now() - d.t);
-    if (dy > 110 || speed > 0.6) return onClose();
-    animate(dy > 0 ? dy : 0, 0, { type: "spring", visualDuration: 0.35, bounce: 0.2, onUpdate: setDrag });
-  };
-  // Telegram's sheet takes the light or dark of the colours too, not only the backdrop.
-  const ink = night ? "#ffffff" : "#1f1d1a";
-  const sheet = night ? "#1c1b1a" : "#ffffff";
+  const glassClass = "backdrop-blur-xl backdrop-saturate-150 transition-[transform,background-color] duration-200 active:scale-[0.94]";
+  const shown = !open;
+  const spring = { type: "spring", visualDuration: 0.42, bounce: 0.14 } as const;
 
   return (
-    <div ref={root} className="absolute inset-0 select-none">
-      {/* The backdrop, painting into the growing card as the screen opens; its motif fades from one to the next. */}
-      <div aria-hidden className="absolute inset-0" style={{ backgroundImage: MESH, opacity: "var(--qr-bg, 1)" }}>
-        <AnimatePresence initial={false}>
-          {theme.motif && (
-            <motion.div
-              key={theme.motif}
-              className="pointer-events-none absolute inset-0"
-              style={{ background: MOTIFS[theme.motif], mixBlendMode: "soft-light" }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: night ? 0.55 : 0.75 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, delay: 0.05, ease: "linear" }}
-            />
-          )}
-        </AnimatePresence>
+    <div
+      ref={root}
+      className="absolute inset-0 select-none"
+      onClick={(e) => {
+        // A tap outside the open colours closes them.
+        if (open && !(e.target as HTMLElement).closest("[data-qr-colours]")) setOpen(null);
+      }}
+    >
+      <div ref={bar} className="absolute inset-x-0 top-0 flex h-[calc(env(safe-area-inset-top)+68px)] items-end justify-between px-4 pb-2" style={{ opacity: "var(--qr-in, 1)" }}>
+        <button type="button" aria-label={t("common.close")} onClick={onClose} className={cn("grid size-12 place-items-center rounded-full", glassClass)} style={glass}>
+          <X size={22} strokeWidth={2} />
+        </button>
+        <button
+          type="button"
+          onClick={(e) => onScan(e.currentTarget.getBoundingClientRect())}
+          className={cn("flex h-12 items-center gap-2 rounded-full px-[18px] text-[16px] font-semibold", glassClass)}
+          style={glass}
+        >
+          <ScanQrCode size={20} strokeWidth={1.9} aria-hidden /> {t("settings.qr.scanShort")}
+        </button>
       </div>
 
-      <div className="absolute inset-0" style={{ opacity: "var(--qr-in, 1)", transform: "translate3d(0, calc((1 - var(--qr-in, 1)) * 18px), 0)" }}>
-        <div ref={bar} className="absolute inset-x-0 top-0 flex h-[calc(env(safe-area-inset-top)+56px)] items-end justify-end px-4 pb-1.5">
-          <button
-            type="button"
-            aria-label={t("common.more")}
-            aria-haspopup="menu"
-            disabled={!url || busy}
-            className={cn("grid size-11 place-items-center rounded-full transition active:scale-[0.92] disabled:opacity-50", glass)}
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-            }}
+      {lay && (
+        <>
+          <motion.div
+            ref={card}
+            data-my-qr
+            className="absolute bg-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]"
+            style={{ left: lay.x, top: lay.y, width: lay.side, height: lay.side, borderRadius: lay.radius, transformOrigin: "50% 0%", opacity: "var(--qr-in, 1)" }}
+            initial={false}
+            animate={open ? { y: lay.openY - lay.y, scale: lay.openK } : { y: 0, scale: 1 }}
+            transition={spring}
           >
-            <Ellipsis size={21} strokeWidth={1.9} />
+            <div className="absolute" style={{ left: (lay.side - lay.img) / 2, top: (lay.side - lay.img) / 2, width: lay.img, height: lay.img }}>
+              {shape ? (
+                <motion.div key={code!.token} className="absolute inset-0" initial={gone ? { opacity: 0, scale: 0.96 } : false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, delay: gone ? 0.25 : 0 }}>
+                  <svg viewBox={`0 0 ${shape.size} ${shape.size}`} role="img" aria-label={t("settings.qr.codeLabel", { name: me.name })} className="absolute inset-0 size-full" shapeRendering="geometricPrecision">
+                    <path d={shape.path} fill={look.ink} style={{ transition: "fill 0.3s linear" }} />
+                  </svg>
+                  <motion.img
+                    src="/logo-white.svg"
+                    alt=""
+                    aria-hidden
+                    draggable={false}
+                    className="absolute top-1/2 left-1/2"
+                    style={{ width: ((shape.hole - 1.4) / shape.size) * lay.img * 0.52, x: "-50%", y: "-54%" }}
+                    initial={{ scale: 0.3, rotate: -35, opacity: 0 }}
+                    animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                    transition={{ type: "spring", visualDuration: 0.5, bounce: 0.45, delay: 0.15 }}
+                  />
+                </motion.div>
+              ) : problem ? (
+                <p role="alert" className="absolute inset-0 grid place-items-center px-2 text-center text-[13.5px] leading-relaxed text-[#c4352b]">
+                  {errorText(problem)}
+                </p>
+              ) : (
+                <div className="absolute inset-0 overflow-hidden rounded-[18px] bg-black/[0.05]">
+                  <div className="qr-shimmer absolute inset-0" />
+                </div>
+              )}
+              {gone && <Dust key={gone.key} shape={gone.shape} ink={look.ink} size={lay.img} onDone={() => setGone(null)} />}
+            </div>
+          </motion.div>
+          {/* How long the code on screen has left; it changes for a new one as it runs out. */}
+          <motion.div
+            className="absolute inset-x-0 flex justify-center"
+            style={{ top: lay.y + lay.side + 14, opacity: "var(--qr-in, 1)" }}
+            initial={false}
+            animate={open ? { y: lay.openY + lay.side * lay.openK - (lay.y + lay.side) - 4 } : { y: 0 }}
+            transition={spring}
+          >
+            <span data-qr-expires className={cn("rounded-full px-4 py-[5px] text-[14px] font-medium tabular-nums", glassClass)} style={glass} role="timer" aria-live="off">
+              {code ? t("settings.qr.expires", { time: clockText(left) }) : "\u00a0"}
+            </span>
+          </motion.div>
+        </>
+      )}
+
+      {/* The foot: Share on one side, Save picture on the other, and in the middle the colours and day or night. */}
+      <motion.div
+        ref={foot}
+        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-4 pb-[max(16px,env(safe-area-inset-bottom))]"
+        style={{ opacity: "var(--qr-in, 1)" }}
+        initial={false}
+        animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 10 }}
+        transition={{ duration: 0.2 }}
+      >
+        <button
+          type="button"
+          aria-label={t("common.share")}
+          aria-haspopup="menu"
+          disabled={busy}
+          className={cn("grid size-12 place-items-center rounded-full disabled:opacity-60", glassClass)}
+          style={glass}
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            setMenu({ x: dir === "rtl" ? r.right - 264 : r.left, y: r.top - 8 - 46 * items.length });
+          }}
+        >
+          <Share2 size={21} strokeWidth={1.9} />
+        </button>
+        <div ref={capsule} className={cn("flex h-12 items-center gap-1 rounded-full px-1.5", "backdrop-blur-xl backdrop-saturate-150")} style={glass}>
+          <button type="button" aria-label={t("settings.qr.colours")} aria-expanded={!!open} onClick={() => capsule.current && setOpen(capsule.current.getBoundingClientRect())} className="grid size-10 place-items-center rounded-full transition active:scale-[0.9]">
+            <Palette size={21} strokeWidth={1.9} />
+          </button>
+          <button type="button" aria-label={night ? t("settings.qr.light") : t("settings.qr.dark")} onClick={(e) => onNight(centreOf(e.currentTarget))} className="grid size-10 place-items-center rounded-full transition active:scale-[0.9]">
+            <DayNight night={night} />
           </button>
         </div>
+        <button type="button" aria-label={t("settings.qr.saveImage")} disabled={busy} onClick={() => void save()} className={cn("grid size-12 place-items-center rounded-full disabled:opacity-60", glassClass)} style={glass}>
+          <Download size={21} strokeWidth={1.9} />
+        </button>
+      </motion.div>
 
-        {lay && (
-          <>
-            <div
-              data-my-qr
-              className="absolute bg-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)]"
-              style={{ left: lay.cardX, top: lay.cardY, width: lay.cardW, height: lay.cardH, borderRadius: lay.radius }}
-            >
-              <div className="absolute" style={{ left: lay.imgX, top: lay.imgY, width: lay.img, height: lay.img }}>
-                {/* A new code (after Reset) crossfades with the old one. */}
-                <AnimatePresence initial={false}>
-                  {shape ? (
-                    <motion.div key={token} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                      <div
-                        role="img"
-                        aria-label={t("settings.qr.codeLabel", { name: me.name })}
-                        className="absolute inset-0"
-                        style={{ ...fill(lay.cardX + lay.imgX, lay.cardY + lay.imgY), WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }}
-                      />
-                      {/* The mark in the middle of the code: Parley's, white on the disc, landing with a little turn. */}
-                      <motion.img
-                        src="/logo-white.svg"
-                        alt=""
-                        aria-hidden
-                        draggable={false}
-                        className="absolute top-1/2 left-1/2"
-                        style={{ width: ((shape.hole - 1.2) / shape.size) * lay.img * 0.5, x: "-50%", y: "-54%" }}
-                        initial={{ scale: 0.3, rotate: -35, opacity: 0 }}
-                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                        transition={{ type: "spring", visualDuration: 0.5, bounce: 0.45, delay: 0.12 }}
-                      />
-                    </motion.div>
-                  ) : problem ? (
-                    <motion.p key="problem" role="alert" className="absolute inset-0 grid place-items-center px-2 text-center text-[13.5px] leading-relaxed text-[#c4352b]" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      {errorText(problem)}
-                    </motion.p>
-                  ) : (
-                    <motion.div key="wait" className="absolute inset-0 overflow-hidden rounded-[22px] bg-black/[0.05]" exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-                      <div className="qr-shimmer absolute inset-0" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-              <p
-                ref={text}
-                dir="ltr"
-                className="qr-handle absolute line-clamp-2 text-center leading-[1.15] font-extrabold break-all text-transparent"
-                style={{ left: textX, top: textY, width: textW, fontSize: lay.font, ...fill(lay.cardX + textX, lay.cardY + textY), WebkitBackgroundClip: "text", backgroundClip: "text" }}
-              >
-                {handle}
-              </p>
-            </div>
-            <div data-qr-avatar className="absolute" style={{ left: Math.floor((box!.w - lay.avatar) / 2), top: lay.cardY - Math.floor(lay.avatar * 0.7) }}>
-              <Avatar name={me.name} hue={me.hue} photo={me.photo} size={lay.avatar} />
-            </div>
-          </>
+      <AnimatePresence>
+        {open && lay && box && (
+          <ColourPanel
+            key="colours"
+            from={open}
+            root={root.current}
+            top={lay.panelTop}
+            height={lay.panelH}
+            colour={colour}
+            look={look}
+            onPick={(hex) => onColour(hex, cardCentre())}
+          />
         )}
-      </div>
-
-      {/* The panel, floating a little in from the edges: close, the colours' light or dark, the colours, Share and Scan. It
-          rises in as the screen opens, can be pulled down to close it, and takes the colours' light or dark itself. */}
-      <div
-        ref={panel}
-        className="absolute inset-x-[6px] bottom-[6px] flex justify-center md:bottom-4"
-        style={{ transform: "translate3d(0, calc((1 - var(--qr-in, 1)) * (100% + 24px) + var(--qr-drag, 0px)), 0)" }}
-        onPointerDown={panelDown}
-        onPointerMove={panelMove}
-        onPointerUp={panelUp}
-        onPointerCancel={panelUp}
-      >
-        <div
-          className="w-full max-w-[440px] rounded-t-[38px] rounded-b-[44px] pb-[max(20px,env(safe-area-inset-bottom))] shadow-[0_-10px_40px_-20px_rgb(0_0_0/0.35)] transition-[background-color,color] duration-300 ease-linear md:rounded-[38px] md:pb-5"
-          style={{ backgroundColor: sheet, color: ink }}
-        >
-          <div className="relative h-[66px] touch-none">
-            <button
-              type="button"
-              aria-label={t("common.close")}
-              onClick={onClose}
-              className="absolute top-4 left-4 grid size-11 place-items-center rounded-full transition active:scale-[0.92]"
-              style={{ backgroundColor: night ? "rgb(255 255 255 / 0.1)" : "rgb(0 0 0 / 0.055)" }}
-            >
-              <X size={21} strokeWidth={2} />
-            </button>
-            <h2 className="absolute inset-x-[76px] top-[36px] -translate-y-1/2 truncate text-center text-[17px] font-semibold">{t("settings.qr.title")}</h2>
-            <button
-              type="button"
-              aria-label={night ? t("settings.qr.light") : t("settings.qr.dark")}
-              onClick={onNight}
-              className="absolute top-4 right-4 grid size-11 place-items-center rounded-full transition active:scale-[0.92]"
-              style={{ backgroundColor: night ? "rgb(255 255 255 / 0.1)" : "rgb(0 0 0 / 0.055)" }}
-            >
-              <DayNight night={night} />
-            </button>
-          </div>
-          <Tiles theme={theme} night={night} ink={ink} sheet={sheet} onPick={onTheme} label={t("settings.qr.colours")} />
-          <div className="mt-[14px] flex flex-col gap-2 px-5">
-            <button
-              type="button"
-              disabled={!url || busy}
-              onClick={() => void shareImage()}
-              className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full text-[17px] font-semibold transition-[transform,background-color,color,opacity] duration-300 active:scale-[0.98] disabled:opacity-60"
-              style={{ backgroundColor: ink, color: sheet }}
-            >
-              {canShareFiles ? <Share2 size={19} aria-hidden /> : <Download size={19} aria-hidden />} {canShareFiles ? t("settings.qr.shareImage") : t("settings.qr.saveImage")}
-            </button>
-            <button
-              type="button"
-              onClick={onScan}
-              className="flex h-[52px] w-full items-center justify-center gap-1.5 rounded-full text-[17px] font-semibold transition-[transform,background-color] duration-300 active:scale-[0.98]"
-              style={{ backgroundColor: night ? "rgb(255 255 255 / 0.1)" : "rgb(31 29 26 / 0.07)" }}
-            >
-              <ScanQrCode size={19} aria-hidden /> {t("settings.qr.scan")}
-            </button>
-          </div>
-        </div>
-      </div>
+      </AnimatePresence>
 
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
       <ConfirmSheet
@@ -668,6 +773,163 @@ function MyCode({ theme, night, onTheme, onNight, onScan, onClose }: { theme: Qr
       />
     </div>
   );
+}
+
+// The colours, grown out of the middle button: its glass swells into a panel above the foot, the grid sharpening into view
+// as it opens; it shrinks back into the button as it closes. The chosen one is ringed in white.
+function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: DOMRect; root: HTMLElement | null; top: number; height: number; colour: string; look: Look; onPick: (hex: string) => void }) {
+  const { t } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const [present, safeToRemove] = usePresence();
+  const reduce = useReduceMotion();
+  const at = useRef(0);
+  const clock = useRef<{ stop: () => void } | null>(null);
+  // The button's place inside the panel's own box.
+  const rel = () => {
+    const box = ref.current?.getBoundingClientRect();
+    if (!box) return null;
+    return { l: from.left - box.left, r: box.right - from.right, t: from.top - box.top, b: box.bottom - from.bottom, w: box.width, h: box.height };
+  };
+  const paint = (t: number) => {
+    at.current = t;
+    const el = ref.current;
+    const o = rel();
+    if (!el || !o) return;
+    const p = Math.max(0, t);
+    const e = lead(Math.min(p, 1.2));
+    const l = mix(o.l, 0, e);
+    const r = mix(o.r, 0, e);
+    const tp = mix(o.t, 0, e);
+    const b = mix(o.b, 0, p);
+    const round = mix(from.height / 2, 42, Math.min(1, p));
+    el.style.clipPath = `inset(${tp.toFixed(1)}px ${r.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round ${round.toFixed(1)}px)`;
+    if (grid.current) {
+      const c = smooth(ramp(t, 0.25, 0.85));
+      grid.current.style.opacity = c.toFixed(3);
+      grid.current.style.filter = c < 1 ? `blur(${((1 - c) * 10).toFixed(1)}px)` : "";
+    }
+  };
+  useLayoutEffect(() => {
+    // The chosen colour in view.
+    const on = grid.current?.querySelector<HTMLElement>("[aria-checked=true]");
+    if (on && grid.current) grid.current.scrollTop = Math.max(0, on.offsetTop - grid.current.clientHeight / 2 + on.offsetHeight / 2);
+    paint(reduce ? 1 : 0);
+    if (reduce) return;
+    clock.current = animate(0, 1, { type: "spring", visualDuration: 0.44, bounce: 0.16, onUpdate: paint });
+    return () => clock.current?.stop();
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (present) return;
+    clock.current?.stop();
+    if (reduce) return void safeToRemove?.();
+    clock.current = animate(at.current, 0, { type: "spring", visualDuration: 0.34, bounce: 0, onUpdate: paint, onComplete: () => safeToRemove?.() });
+    // Once, as it goes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [present]);
+  void root;
+  return (
+    <div
+      ref={ref}
+      data-qr-colours
+      className={cn("absolute inset-x-[10px] backdrop-blur-2xl backdrop-saturate-150", !present && "pointer-events-none")}
+      style={{ top, height, background: look.glass, boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.3)" }}
+    >
+      <div
+        ref={grid}
+        role="radiogroup"
+        aria-label={t("settings.qr.colours")}
+        className="no-scrollbar h-full overflow-y-auto overscroll-contain px-[14px] py-[18px] [mask-image:linear-gradient(to_bottom,transparent_0,#000_20px,#000_calc(100%-20px),transparent_100%)]"
+      >
+        <div className="grid grid-cols-6 gap-x-[10px] gap-y-[14px]">
+          {COLOURS.map((hex) => {
+            const on = hex === colour;
+            const sw = lookFor(hex, false).swatch;
+            return (
+              <button
+                key={hex}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                aria-label={hex}
+                onClick={() => onPick(hex)}
+                className="relative aspect-square w-full rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08),0_4px_10px_-6px_rgb(0_0_0/0.4)] transition-transform duration-150 active:scale-90"
+                style={{ background: sw }}
+              >
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-[5px] rounded-full border-[2.5px] border-white"
+                  initial={false}
+                  animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.6 }}
+                  transition={{ type: "spring", visualDuration: 0.3, bounce: 0.3 }}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The code breaking into dust: each of its modules lets go as small specks that drift up and to the side and fade, a wave
+// running across it from the bottom corner, while the new code comes in under it.
+function Dust({ shape, ink, size, onDone }: { shape: QrShape; ink: string; size: number; onDone: () => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    const c = canvas.current;
+    const x = c?.getContext("2d");
+    if (!c || !x) return void done.current();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const pad = size * 0.35;
+    c.width = Math.round((size + pad * 2) * dpr);
+    c.height = Math.round((size + pad * 2) * dpr);
+    const cell = size / shape.size;
+    type P = { x: number; y: number; vx: number; vy: number; s: number; delay: number; life: number };
+    const ps: P[] = [];
+    const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+    for (const [cx, cy] of shape.cells) {
+      const wave = (cx + (shape.size - cy)) / (shape.size * 2);
+      for (let i = 0; i < 2; i++) {
+        ps.push({ x: pad + (cx + rnd(0.1, 0.9)) * cell, y: pad + (cy + rnd(0.1, 0.9)) * cell, vx: rnd(-6, 34), vy: rnd(-58, -14), s: cell * rnd(0.35, 0.7), delay: wave * 420 + rnd(0, 120), life: rnd(520, 820) });
+      }
+    }
+    const t0 = performance.now();
+    let raf = 0;
+    const frame = (now: number) => {
+      const t = now - t0;
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      x.clearRect(0, 0, c.width, c.height);
+      x.fillStyle = ink;
+      let alive = false;
+      for (const p of ps) {
+        const k = (t - p.delay) / p.life;
+        if (k >= 1) continue;
+        alive = true;
+        if (k <= 0) {
+          x.globalAlpha = 1;
+          x.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+          continue;
+        }
+        const e = 1 - Math.pow(1 - k, 2);
+        x.globalAlpha = 1 - k;
+        const s = p.s * (1 - k * 0.5);
+        x.fillRect(p.x + p.vx * e - s / 2, p.y + p.vy * e - s / 2, s, s);
+      }
+      if (alive) raf = requestAnimationFrame(frame);
+      else done.current();
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+    // Once, for the code it was given.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const pad = size * 0.35;
+  return <canvas ref={canvas} aria-hidden className="pointer-events-none absolute" style={{ left: -pad, top: -pad, width: size + pad * 2, height: size + pad * 2 }} />;
 }
 
 // The day-and-night button: a moon by day (to go dark), a sun by night. The moon's bite slides off as it shrinks to the sun's
@@ -700,178 +962,57 @@ function DayNight({ night }: { night: boolean }) {
   );
 }
 
-// The colours, in a row that scrolls sideways: each a small picture of its backdrop with a white card on it. The chosen one is
-// ringed (a gap of the panel's colour, then a line), its card gives a little bounce, and the row glides it into the middle.
-function Tiles({ theme, night, ink, sheet, onPick, label }: { theme: QrTheme; night: boolean; ink: string; sheet: string; onPick: (id: string) => void; label: string }) {
-  const { t } = useI18n();
-  const row = useRef<HTMLDivElement>(null);
-  const first = useRef(true);
-  useEffect(() => {
-    const el = row.current;
-    const tile = el?.querySelector<HTMLElement>(`[data-qr-tile="${theme.id}"]`);
-    if (!el || !tile) return;
-    const left = tile.offsetLeft - (el.clientWidth - tile.offsetWidth) / 2;
-    el.scrollTo({ left, behavior: first.current ? "instant" : "smooth" });
-    first.current = false;
-  }, [theme.id]);
-  return (
-    <div ref={row} data-qr-tiles role="radiogroup" aria-label={label} className="no-scrollbar flex h-[120px] touch-pan-x items-center gap-2 overflow-x-auto px-4">
-      {QR_THEMES.map((x) => {
-        const on = x.id === theme.id;
-        const c = night ? x.night : x.day;
-        return (
-          <button
-            key={x.id}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            aria-label={x.name ? t(x.name) : "Parley"}
-            data-qr-tile={x.id}
-            onClick={() => onPick(x.id)}
-            className="relative grid h-[108px] w-[82px] shrink-0 place-items-center rounded-[14px] outline-none transition-[box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-offset-2"
-            style={{
-              ...vars(c, night),
-              backgroundImage: MESH,
-              boxShadow: on ? `0 0 0 3px ${sheet}, 0 0 0 5px ${ink}` : `inset 0 0 0 1px rgb(255 255 255 / 0.12)`,
-            }}
-          >
-            {x.motif && <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[14px] opacity-70 mix-blend-soft-light" style={{ background: MOTIFS[x.motif] }} />}
-            <motion.span
-              className="relative grid size-[40px] place-items-center rounded-[11px] bg-white shadow-[0_8px_14px_-8px_rgb(0_0_0/0.55)]"
-              initial={false}
-              animate={on ? { scale: [1, 1.38, 1], rotate: [0, -6, 0] } : { scale: 1, rotate: 0 }}
-              transition={on ? { duration: 0.7, times: [0, 0.38, 1], ease: [0.32, 0.72, 0, 1] } : { duration: 0.2 }}
-            >
-              {TILE_QR && (
-                <svg viewBox={`0 0 ${TILE_QR.size} ${TILE_QR.size}`} className="size-[29px]" aria-hidden>
-                  <path d={TILE_QR.path} fill={c[2]} />
-                </svg>
-              )}
-            </motion.span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-// A small QR code for the tiles, the same for every one: only its colours change.
-const TILE_QR = qrShape("parley", { hole: false });
-
-// The card drawn as a picture, 1080 by 1440: the backdrop, the white card, the code and username filled with the darkened
-// backdrop, the mark, and the photo (or the initials on their colour) resting on the card.
-async function drawCard(o: { shape: NonNullable<ReturnType<typeof qrShape>>; colours: QrTheme["day"]; dim: number; handle: string; name: string; hue: number; photo: HTMLImageElement | null; font: string }): Promise<Blob> {
+// The picture (Save picture, Share picture): the card on its colour, as the screen shows it, 1080 by 1920, holding the
+// lasting link.
+async function drawCard(shape: QrShape, look: Look): Promise<Blob> {
   const W = 1080;
-  const H = 1440;
-  const bg = document.createElement("canvas");
-  bg.width = W;
-  bg.height = H;
-  const b = bg.getContext("2d")!;
-  // The base: the first colour to the third along a line at 160 degrees, then the glows over it.
-  const a = (160 * Math.PI) / 180;
-  const len = Math.abs(W * Math.sin(a)) + Math.abs(H * Math.cos(a));
-  const dx = (Math.sin(a) * len) / 2;
-  const dy = (-Math.cos(a) * len) / 2;
-  const lin = b.createLinearGradient(W / 2 - dx, H / 2 - dy, W / 2 + dx, H / 2 + dy);
-  lin.addColorStop(0, o.colours[0]);
-  lin.addColorStop(1, o.colours[2]);
-  b.fillStyle = lin;
-  b.fillRect(0, 0, W, H);
-  for (const [x, y, rw, rh, c, reach] of GLOWS) {
-    const rx = rw * W;
-    const ry = rh * H;
-    b.save();
-    b.translate(x * W, y * H);
-    b.scale(1, ry / rx);
-    const g = b.createRadialGradient(0, 0, 0, 0, 0, rx);
-    g.addColorStop(0, o.colours[c]);
-    g.addColorStop(reach, `${o.colours[c]}00`);
-    b.fillStyle = g;
-    b.fillRect(-x * W, (-y * H * rx) / ry, W, (H * rx) / ry);
-    b.restore();
-  }
-  const ink = document.createElement("canvas");
-  ink.width = W;
-  ink.height = H;
-  const i = ink.getContext("2d")!;
-  i.drawImage(bg, 0, 0);
-  i.fillStyle = `rgb(0 0 0 / ${o.dim})`;
-  i.fillRect(0, 0, W, H);
-
+  const H = 1920;
   const c = document.createElement("canvas");
   c.width = W;
   c.height = H;
   const x = c.getContext("2d")!;
-  x.drawImage(bg, 0, 0);
-  const cardW = 760;
-  const cardH = Math.round(cardW * 1.1);
-  const avatar = 250;
-  const cardX = (W - cardW) / 2;
-  const cardY = Math.round((H - cardH - avatar * 0.7) / 2 + avatar * 0.7);
+  // The colour: lighter in the middle, deeper at the edges (an ellipse, as the screen's).
+  x.fillStyle = look.deep;
+  x.fillRect(0, 0, W, H);
   x.save();
-  x.shadowColor = "rgb(0 0 0 / 0.3)";
+  x.translate(W / 2, H * 0.4);
+  x.scale(1.2 * W, 0.75 * H);
+  const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, look.light);
+  g.addColorStop(0.45, look.base);
+  g.addColorStop(1, look.deep);
+  x.fillStyle = g;
+  x.fillRect(-1, -1, 2, 2);
+  x.restore();
+  const side = 800;
+  const cx = (W - side) / 2;
+  const cy = (H - side) / 2;
+  x.save();
+  x.shadowColor = "rgb(0 0 0 / 0.25)";
   x.shadowBlur = 80;
-  x.shadowOffsetY = 40;
+  x.shadowOffsetY = 36;
   x.fillStyle = "#fff";
   x.beginPath();
-  x.roundRect(cardX, cardY, cardW, cardH, 106);
+  x.roundRect(cx, cy, side, side, 92);
   x.fill();
   x.restore();
-  const img = 556;
-  const imgX = cardX + (cardW - img) / 2;
-  const imgY = cardY + (cardW - img) / 2;
-  const k = img / o.shape.size;
-  const inked = x.createPattern(ink, "no-repeat")!;
+  const img = Math.round(side * 0.673);
+  const ix = cx + (side - img) / 2;
+  const iy = cy + (side - img) / 2;
+  const k = img / shape.size;
   x.save();
-  x.setTransform(k, 0, 0, k, imgX, imgY);
-  x.fillStyle = inked;
-  inked.setTransform(new DOMMatrix([1 / k, 0, 0, 1 / k, -imgX / k, -imgY / k]));
-  x.fill(new Path2D(o.shape.path));
+  x.setTransform(k, 0, 0, k, ix, iy);
+  x.fillStyle = look.ink;
+  x.fill(new Path2D(shape.path));
   x.restore();
-  inked.setTransform(new DOMMatrix());
-  // The mark.
   const logo = new Image();
   logo.src = "/logo-white.svg";
   await logo.decode().catch(() => {});
   if (logo.naturalWidth) {
-    const lw = ((o.shape.hole - 1.2) / o.shape.size) * img * 0.5;
+    const lw = ((shape.hole - 1.4) / shape.size) * img * 0.52;
     const lh = (lw * logo.naturalHeight) / logo.naturalWidth;
-    x.drawImage(logo, W / 2 - lw / 2, imgY + img / 2 - lh * 0.54, lw, lh);
+    x.drawImage(logo, W / 2 - lw / 2, iy + img / 2 - lh * 0.54, lw, lh);
   }
-  // The username, as large as fits.
-  let size = 62;
-  x.textAlign = "center";
-  x.textBaseline = "middle";
-  do {
-    x.font = `800 ${size}px ${o.font}`;
-    size -= 2;
-  } while (x.measureText(o.handle).width > cardW - 120 && size > 28);
-  x.fillStyle = inked;
-  x.fillText(o.handle, W / 2, imgY + img + (cardY + cardH - imgY - img) / 2 - 10);
-  // The photo, or the initials on their colour.
-  const ax = W / 2 - avatar / 2;
-  const ay = cardY - avatar * 0.7;
-  x.save();
-  x.beginPath();
-  x.arc(W / 2, ay + avatar / 2, avatar / 2, 0, Math.PI * 2);
-  x.clip();
-  if (o.photo?.complete && o.photo.naturalWidth) {
-    const s = Math.max(avatar / o.photo.naturalWidth, avatar / o.photo.naturalHeight);
-    const pw = o.photo.naturalWidth * s;
-    const ph = o.photo.naturalHeight * s;
-    x.drawImage(o.photo, ax + (avatar - pw) / 2, ay + (avatar - ph) / 2, pw, ph);
-  } else {
-    const m = /hsl\(([\d.]+) ([\d.]+)% ([\d.]+)%\), hsl\(([\d.]+) ([\d.]+)% ([\d.]+)%\)/.exec(hueGradient(o.hue));
-    const g = x.createLinearGradient(ax, ay, ax + avatar, ay + avatar);
-    g.addColorStop(0, m ? `hsl(${m[1]} ${m[2]}% ${m[3]}%)` : "#888");
-    g.addColorStop(1, m ? `hsl(${m[4]} ${m[5]}% ${m[6]}%)` : "#555");
-    x.fillStyle = g;
-    x.fillRect(ax, ay, avatar, avatar);
-    x.fillStyle = "#fff";
-    x.font = `600 ${Math.round(avatar * 0.36)}px ${o.font}`;
-    x.fillText(initials(o.name), W / 2, ay + avatar / 2 + 2);
-  }
-  x.restore();
   return new Promise((done, fail) => c.toBlob((blob) => (blob ? done(blob) : fail(new Error("no picture"))), "image/png"));
 }
 
@@ -891,9 +1032,9 @@ const ARM = 24;
 const REST_DARK = 0.5;
 const FOCUS_DARK = 0.8;
 
-function ScanCode({ back, onMine, onClose }: { back: boolean; onMine: () => void; onClose: () => void }) {
+function ScanCode({ back, onBack, onMine, onClose }: { back: boolean; onBack: () => void; onMine: () => void; onClose: () => void }) {
   const { t, errorText } = useI18n();
-  const { sync } = useApp();
+  const { sync, toast } = useApp();
   const router = useAppRouter();
   const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -1207,12 +1348,12 @@ function ScanCode({ back, onMine, onClose }: { back: boolean; onMine: () => void
       </svg>
 
       {/* The bar: back to My code (or close), and My code from New chat. */}
-      <div className="absolute inset-x-0 top-0 flex h-[calc(env(safe-area-inset-top)+56px)] items-end justify-between px-3 pb-1.5">
-        <button type="button" aria-label={back ? t("common.back") : t("common.close")} onClick={back ? onMine : onClose} className={cn("grid size-11 place-items-center rounded-full transition active:scale-[0.92]", glass)}>
+      <div className="absolute inset-x-0 top-0 flex h-[calc(env(safe-area-inset-top)+68px)] items-end justify-between px-4 pb-2">
+        <button type="button" aria-label={back ? t("common.back") : t("common.close")} onClick={back ? onBack : onClose} className={cn("grid size-12 place-items-center rounded-full transition active:scale-[0.92]", glass)}>
           {back ? <ChevronLeft size={24} strokeWidth={2} className="rtl:-scale-x-100" /> : <X size={21} strokeWidth={2} />}
         </button>
         {!back && (
-          <button type="button" onClick={onMine} className={cn("flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition active:scale-[0.96]", glass)}>
+          <button type="button" onClick={onMine} className={cn("flex h-12 items-center gap-2 rounded-full px-[18px] text-[16px] font-semibold transition active:scale-[0.96]", glass)}>
             <QrCode size={18} strokeWidth={1.9} aria-hidden /> {t("settings.qr.mine")}
           </button>
         )}
@@ -1220,7 +1361,7 @@ function ScanCode({ back, onMine, onClose }: { back: boolean; onMine: () => void
 
       {frame && (
         <motion.div className="pointer-events-none absolute inset-x-0 px-8 text-center" style={{ bottom: size!.h - frame.y + 34 }} animate={{ opacity: controls ? 1 : 0 }} transition={{ duration: 0.2 }}>
-          <h2 className="text-[26px] leading-tight font-bold tracking-[-0.01em]">{t("settings.qr.scanTitle")}</h2>
+          <h2 className="text-[22px] leading-tight font-semibold tracking-[-0.01em]">{t("settings.qr.scanTitle")}</h2>
           <p className="mx-auto mt-2 max-w-[300px] text-[15px] leading-snug text-white/80" role="status">
             {phase === "starting" ? t("calls.device.startingCamera") : t("settings.qr.pointCamera")}
           </p>
@@ -1232,15 +1373,21 @@ function ScanCode({ back, onMine, onClose }: { back: boolean; onMine: () => void
         </p>
       )}
       {frame && (
-        <motion.div className="absolute inset-x-0 flex justify-center gap-6" style={{ top: Math.min(frame.y + frame.h + 56, size!.h - 72 - 28) }} animate={{ opacity: controls ? 1 : 0, y: controls ? 0 : 12 }} transition={{ duration: 0.22 }}>
-          <button type="button" aria-label={t("settings.qr.fromPhoto")} disabled={reading || !controls} onClick={() => file.current?.click()} className={cn("grid size-[72px] place-items-center rounded-full transition active:scale-[0.92]", glass)}>
-            <ImageIcon size={28} strokeWidth={1.7} />
+        <motion.div className="absolute inset-x-0 flex justify-center gap-7" style={{ top: Math.min(frame.y + frame.h + 44, size!.h - 56 - 28) }} animate={{ opacity: controls ? 1 : 0, y: controls ? 0 : 12 }} transition={{ duration: 0.22 }}>
+          <button type="button" aria-label={t("settings.qr.fromPhoto")} disabled={reading || !controls} onClick={() => file.current?.click()} className={cn("grid size-14 place-items-center rounded-full transition active:scale-[0.92]", glass)}>
+            <ImageIcon size={23} strokeWidth={1.8} />
           </button>
-          {torch !== null && (
-            <button type="button" aria-label={torch ? t("settings.qr.torchOff") : t("settings.qr.torchOn")} aria-pressed={torch} disabled={!controls} onClick={() => void flip()} className={cn("grid size-[72px] place-items-center rounded-full transition active:scale-[0.92]", torch ? "bg-white text-black" : glass)}>
-              {torch ? <FlashlightOff size={28} strokeWidth={1.7} /> : <Flashlight size={28} strokeWidth={1.7} />}
-            </button>
-          )}
+          {/* The flashlight is always there; a camera without one says so when it's pressed. */}
+          <button
+            type="button"
+            aria-label={torch ? t("settings.qr.torchOff") : t("settings.qr.torchOn")}
+            aria-pressed={!!torch}
+            disabled={!controls}
+            onClick={() => (torch === null ? toast(t("settings.qr.noTorch")) : void flip())}
+            className={cn("grid size-14 place-items-center rounded-full transition-[transform,background-color,color] duration-200 active:scale-[0.92]", torch ? "bg-white text-black" : glass, torch === null && "opacity-70")}
+          >
+            {torch ? <FlashlightOff size={23} strokeWidth={1.8} /> : <Flashlight size={23} strokeWidth={1.8} />}
+          </button>
         </motion.div>
       )}
       <input

@@ -485,4 +485,5 @@ export const hu: Translation<typeof en> = {
   "auth.oauthFailed": "A bejelentkezés nem sikerült. Próbáld újra.",
   "auth.oauthTwoStep": "Ezen a fiókon kétlépcsős azonosítás van. Jelentkezz be felhasználónévvel és jelszóval.",
   "auth.oauthTaken": "Ehhez a fiókhoz már tartozik Parley-fiók. Jelentkezz be inkább azzal.",
+  "qr.tooMany": "Túl sok új kód egyszerre. Próbáld újra egy perc múlva.",
 };

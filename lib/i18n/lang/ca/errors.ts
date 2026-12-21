@@ -485,4 +485,5 @@ export const ca: Translation<typeof en> = {
   "auth.oauthFailed": "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
   "auth.oauthTwoStep": "Aquest compte té la verificació en dos passos. Inicia la sessió amb el nom d'usuari i la contrasenya.",
   "auth.oauthTaken": "Aquest compte ja té un compte de Parley. Inicia la sessió amb ell.",
+  "qr.tooMany": "Massa codis nous alhora. Torna-ho a provar d’aquí a un minut.",
 };

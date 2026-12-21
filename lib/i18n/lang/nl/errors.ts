@@ -485,4 +485,5 @@ export const nl: Translation<typeof en> = {
   "auth.oauthFailed": "Inloggen is niet gelukt. Probeer het opnieuw.",
   "auth.oauthTwoStep": "Dit account gebruikt verificatie in twee stappen. Log in met je gebruikersnaam en wachtwoord.",
   "auth.oauthTaken": "Dat account heeft al een Parley-account. Log daarmee in.",
+  "qr.tooMany": "Te veel nieuwe codes tegelijk. Probeer het over een minuut opnieuw.",
 };

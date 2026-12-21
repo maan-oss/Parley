@@ -503,4 +503,5 @@ export const pl: Translation<typeof en> = {
   "auth.oauthFailed": "Logowanie się nie udało. Spróbuj ponownie.",
   "auth.oauthTwoStep": "To konto ma weryfikację dwuetapową. Zaloguj się nazwą użytkownika i hasłem.",
   "auth.oauthTaken": "To konto ma już konto Parley. Zaloguj się nim.",
+  "qr.tooMany": "Zbyt wiele nowych kodów naraz. Spróbuj ponownie za minutę.",
 };
