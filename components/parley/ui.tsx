@@ -5188,11 +5188,29 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       }
     };
     place();
-    const ro = new ResizeObserver(place);
+    // Telegram's scroll edge behind the title and the search (globals.css, .edge-blur): what scrolls up under them blurs and
+    // washes into the page's colour, once the list has moved.
+    const pocket = document.createElement("div");
+    pocket.className = "edge-blur";
+    pocket.setAttribute("aria-hidden", "true");
+    pocket.dataset.tabEdge = "";
+    pocket.innerHTML = "<i></i><i></i><i></i>";
+    if (getComputedStyle(col).position === "static") col.style.position = "relative";
+    col.prepend(pocket);
+    const edge = () => {
+      pocket.style.height = `${Math.max(0, room) + 18}px`;
+      pocket.toggleAttribute("data-on", phone.matches && box.scrollTop > 4);
+    };
+    edge();
+    const ro = new ResizeObserver(() => {
+      place();
+      edge();
+    });
     for (const k of above()) ro.observe(k);
     // Shown again after being hidden, the title is as it was left.
     let was = miniEl.hasAttribute("data-morph-on");
     const look = () => {
+      edge();
       const now = phone.matches && (was ? box.scrollTop > 8 : box.scrollTop > 24);
       if (now === was) return;
       was = now;
@@ -5209,6 +5227,7 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       box.removeEventListener("scroll", look);
       phone.removeEventListener("change", media);
       afterGone(el, () => {
+        pocket.remove();
         ownPad.delete(box);
         outer.style.marginTop = "";
         outer.style.isolation = "";

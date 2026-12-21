@@ -2385,13 +2385,15 @@ body {
   [data-float] > [data-scroll-page] {
     padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
     scroll-padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
-    -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px));
-    mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px));
+    /* Only the very top fades away: under the keys the page is blurred and tinted by the header's edge (.edge-blur), as
+       Telegram's bars are, rather than simply gone. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px));
+    mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px));
   }
   @supports (animation-timeline: scroll()) {
     [data-float] > [data-scroll-page].edge-top {
-      -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px), #000 calc(100% - var(--scroll-more)), transparent);
-      mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px), #000 calc(100% - var(--scroll-more)), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px), #000 calc(100% - var(--scroll-more)), transparent);
+      mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px), #000 calc(100% - var(--scroll-more)), transparent);
       animation: scroll-more-out linear both;
       animation-timeline: scroll(self block);
       animation-range: calc(100% - 28px) 100%;
@@ -6153,4 +6155,62 @@ html[data-settings-search] [data-tab-bar] > div {
   .toast-saved-tray {
     animation: none;
   }
+}
+
+/* Telegram's scroll edge: what passes up under a floating header is blurred more the higher it goes and washed toward the page's
+   colour, in three layers of blur, each masked to fade out lower down. Behind the header's keys (a child at z -1 of the header). */
+.edge-blur {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: calc(100% + 26px);
+  z-index: -1;
+  pointer-events: none;
+  /* Only once the page has scrolled: at the top nothing is under the keys, and the first row isn't touched. */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease-out, visibility 0s 0.25s;
+}
+/* A tab's own (ui.tsx, PageTitle): over the list, under its title and search. */
+.edge-blur[data-tab-edge] {
+  z-index: 1;
+  height: 0;
+}
+.edge-blur[data-tab-edge][data-on],
+[data-float][data-scrolled] .edge-blur {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s ease-out, visibility 0s;
+}
+.edge-blur > i {
+  position: absolute;
+  inset: 0;
+}
+.edge-blur > i:nth-child(1) {
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.edge-blur > i:nth-child(2) {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
+}
+.edge-blur > i:nth-child(3) {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 60%);
+}
+.edge-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 78%, transparent), color-mix(in oklab, var(--background) 40%, transparent) 60%, transparent);
+}
+[data-power-save="true"] .edge-blur > i {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

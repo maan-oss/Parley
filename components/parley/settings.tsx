@@ -458,7 +458,13 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   const parent = back ? /^\/settings\/([^/?#]+)$/.exec(back)?.[1] : undefined;
   const parentTitle = parent && Object.hasOwn(SECTION_TITLES, parent) ? t(SECTION_TITLES[parent]) : undefined;
   return (
-    <header className={SUB_HEADER}>
+    <header className={cn(SUB_HEADER, "isolate")}>
+      {/* The scroll edge under the floating keys (globals.css). */}
+      <div aria-hidden className="edge-blur">
+        <i />
+        <i />
+        <i />
+      </div>
       <IconButton label={backLabel ?? t("settings.back")} icon={BackChevron} mirror tone="ghost" className={back && !parentTitle ? undefined : "split:hidden"} onClick={onBack ?? (() => goBack(router, back ?? "/settings"))} />
       {parent && parentTitle && <Crumb href={`/settings/${parent}`} label={parentTitle} />}
       <h1 className={cn(SUB_TITLE, "max-md:overflow-visible md:text-[26px] md:leading-none md:tracking-[-0.02em]")}>
