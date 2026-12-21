@@ -366,4 +366,8 @@ export const hi: Translation<typeof en> = {
   "editor.hdTooLong": "HD में {seconds} सेकंड तक आता है",
   "photo.movingPlus": "चलती प्रोफ़ाइल फ़ोटो Parley Plus के साथ मिलती हैं।",
   "attach.allPhotos": "सभी फ़ोटो",
+  "viewOnce.textTitle": "एक बार देखने वाला संदेश",
+  "viewOnce.textNoun": "संदेश",
+  "viewOnce.openText": "एक बार देखने वाला संदेश खोलें",
+  "viewOnce.tapToClose": "बंद करने के लिए कहीं भी टैप करें",
 };

@@ -955,4 +955,7 @@ export const tr: Translation<typeof en> = {
   "place.shareEta": "Varış süresini paylaş",
   "place.eta": "{place} yolundayım, yaklaşık {min} dk",
   "place.etaSent": "Varış süresi gönderildi",
+  "send.silent": "Sessiz gönder",
+  "send.viewOnce": "Bir kez görüntülenecek şekilde gönder",
+  "pinned.reorder": "Sıralamak için sürükle",
 };

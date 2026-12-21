@@ -955,4 +955,7 @@ export const hi: Translation<typeof en> = {
   "place.shareEta": "पहुँचने का समय भेजें",
   "place.eta": "{place} जा रहा हूँ, लगभग {min} मिनट",
   "place.etaSent": "पहुँचने का समय भेजा गया",
+  "send.silent": "बिना आवाज़ भेजें",
+  "send.viewOnce": "एक बार देखने के लिए भेजें",
+  "pinned.reorder": "क्रम बदलने के लिए खींचें",
 };

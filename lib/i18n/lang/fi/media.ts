@@ -366,4 +366,8 @@ export const fi: Translation<typeof en> = {
   "editor.hdTooLong": "HD:hen mahtuu enintään {seconds} sekuntia",
   "photo.movingPlus": "Liikkuvat profiilikuvat kuuluvat Parley Plusiin.",
   "attach.allPhotos": "Kaikki kuvat",
+  "viewOnce.textTitle": "Kertakatseltava viesti",
+  "viewOnce.textNoun": "Viesti",
+  "viewOnce.openText": "Avaa kertakatseltava viesti",
+  "viewOnce.tapToClose": "Sulje napauttamalla mihin tahansa",
 };

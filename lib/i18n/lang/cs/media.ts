@@ -374,4 +374,8 @@ export const cs: Translation<typeof en> = {
   "editor.hdTooLong": "HD se vejde do {seconds} sekund",
   "photo.movingPlus": "Pohyblivé profilové fotky jsou součástí Parley Plus.",
   "attach.allPhotos": "Všechny fotky",
+  "viewOnce.textTitle": "Zpráva k jednorázovému zobrazení",
+  "viewOnce.textNoun": "Zpráva",
+  "viewOnce.openText": "Otevřít zprávu k jednorázovému zobrazení",
+  "viewOnce.tapToClose": "Klepnutím kamkoli zavřete",
 };

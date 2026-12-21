@@ -366,4 +366,8 @@ export const sv: Translation<typeof en> = {
   "editor.hdTooLong": "HD rymmer upp till {seconds} sekunder",
   "photo.movingPlus": "Rörliga profilbilder ingår i Parley Plus.",
   "attach.allPhotos": "Alla bilder",
+  "viewOnce.textTitle": "Meddelande för visning en gång",
+  "viewOnce.textNoun": "Meddelande",
+  "viewOnce.openText": "Öppna meddelande för visning en gång",
+  "viewOnce.tapToClose": "Tryck var som helst för att stänga",
 };

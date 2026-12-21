@@ -367,4 +367,8 @@ export const fr: Translation<typeof en> = {
   "editor.hdTooLong": "En HD, jusqu’à {seconds} secondes",
   "photo.movingPlus": "Les photos de profil animées sont incluses dans Parley Plus.",
   "attach.allPhotos": "Toutes les photos",
+  "viewOnce.textTitle": "Message à vue unique",
+  "viewOnce.textNoun": "Message",
+  "viewOnce.openText": "Ouvrir le message à vue unique",
+  "viewOnce.tapToClose": "Touchez n’importe où pour fermer",
 };

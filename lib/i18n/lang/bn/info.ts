@@ -410,4 +410,11 @@ export const bn: Translation<typeof en> = {
   "native.thisMonth": "এই মাস",
   "native.addCount_other": "{count} জনকে যোগ করুন",
   "encryption.scanCode": "কোড স্ক্যান করুন",
+  "exit.quiet": "চুপচাপ ছাড়ুন",
+  "exit.quietText": "শুধু গ্রুপের অ্যাডমিনরা দেখবেন আপনি চলে গেছেন।",
+  "exit.quietAction": "চুপচাপ ছাড়ুন",
+  "profile.mute": "{name}-কে মিউট করুন",
+  "profile.unmute": "{name}-কে আনমিউট করুন",
+  "profile.muted": "{name}-এর বার্তা চুপচাপ আসবে",
+  "profile.unmuted": "{name} আনমিউট হয়েছে",
 };

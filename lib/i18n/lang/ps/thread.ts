@@ -955,4 +955,7 @@ export const ps: Translation<typeof en> = {
   "place.shareEta": "د رسېدو وخت شریک کړئ",
   "place.eta": "{place} ته روان یم، شاوخوا {min} دقیقې",
   "place.etaSent": "د رسېدو وخت ولېږل شو",
+  "send.silent": "بې غږه ولېږئ",
+  "send.viewOnce": "د یو ځل لیدو لپاره ولېږئ",
+  "pinned.reorder": "د ترتیب لپاره یې کش کړئ",
 };

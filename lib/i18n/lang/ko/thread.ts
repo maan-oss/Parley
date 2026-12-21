@@ -955,4 +955,7 @@ export const ko: Translation<typeof en> = {
   "place.shareEta": "도착 시간 공유",
   "place.eta": "{place}에 가는 중, 약 {min}분",
   "place.etaSent": "도착 시간을 보냈어요",
+  "send.silent": "소리 없이 보내기",
+  "send.viewOnce": "한 번만 보기로 보내기",
+  "pinned.reorder": "끌어서 순서 바꾸기",
 };

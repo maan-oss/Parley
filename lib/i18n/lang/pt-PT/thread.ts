@@ -967,4 +967,7 @@ export const ptPT: Translation<typeof en> = {
   "place.shareEta": "Partilhar hora de chegada",
   "place.eta": "A caminho de {place}, cerca de {min} min",
   "place.etaSent": "Hora de chegada enviada",
+  "send.silent": "Enviar sem som",
+  "send.viewOnce": "Enviar para ver uma vez",
+  "pinned.reorder": "Arraste para reordenar",
 };

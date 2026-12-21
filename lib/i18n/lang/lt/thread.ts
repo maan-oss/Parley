@@ -993,4 +993,7 @@ export const lt: Translation<typeof en> = {
   "place.shareEta": "Bendrinti atvykimo laiką",
   "place.eta": "Važiuoju į {place}, apie {min} min",
   "place.etaSent": "Atvykimo laikas išsiųstas",
+  "send.silent": "Siųsti be garso",
+  "send.viewOnce": "Siųsti peržiūrai vieną kartą",
+  "pinned.reorder": "Vilkite, kad pakeistumėte tvarką",
 };

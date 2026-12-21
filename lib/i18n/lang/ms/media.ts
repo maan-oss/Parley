@@ -366,4 +366,8 @@ export const ms: Translation<typeof en> = {
   "editor.hdTooLong": "HD muat sehingga {seconds} saat",
   "photo.movingPlus": "Foto profil bergerak disertakan dengan Parley Plus.",
   "attach.allPhotos": "Semua foto",
+  "viewOnce.textTitle": "Mesej lihat sekali",
+  "viewOnce.textNoun": "Mesej",
+  "viewOnce.openText": "Buka mesej lihat sekali",
+  "viewOnce.tapToClose": "Ketik di mana-mana untuk tutup",
 };

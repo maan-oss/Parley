@@ -366,4 +366,8 @@ export const pa: Translation<typeof en> = {
   "editor.hdTooLong": "HD ਵਿੱਚ {seconds} ਸਕਿੰਟ ਤੱਕ ਆਉਂਦਾ ਹੈ",
   "photo.movingPlus": "ਹਿੱਲਦੀਆਂ ਪ੍ਰੋਫਾਈਲ ਫ਼ੋਟੋਆਂ Parley Plus ਨਾਲ ਮਿਲਦੀਆਂ ਹਨ।",
   "attach.allPhotos": "ਸਾਰੀਆਂ ਫ਼ੋਟੋਆਂ",
+  "viewOnce.textTitle": "ਇੱਕ ਵਾਰ ਦੇਖਣ ਵਾਲਾ ਸੁਨੇਹਾ",
+  "viewOnce.textNoun": "ਸੁਨੇਹਾ",
+  "viewOnce.openText": "ਇੱਕ ਵਾਰ ਦੇਖਣ ਵਾਲਾ ਸੁਨੇਹਾ ਖੋਲ੍ਹੋ",
+  "viewOnce.tapToClose": "ਬੰਦ ਕਰਨ ਲਈ ਕਿਤੇ ਵੀ ਟੈਪ ਕਰੋ",
 };

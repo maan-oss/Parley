@@ -446,4 +446,11 @@ export const ga: Translation<typeof en> = {
   "native.thisMonth": "An mhí seo",
   "native.addCount_other": "Cuir {count} duine leis",
   "encryption.scanCode": "Scan an cód",
+  "exit.quiet": "Fág go ciúin",
+  "exit.quietText": "Ní fheiceann ach riarthóirí an ghrúpa gur fhág tú.",
+  "exit.quietAction": "Fág go ciúin",
+  "profile.mute": "Balbhaigh {name}",
+  "profile.unmute": "Díbhalbhaigh {name}",
+  "profile.muted": "Tiocfaidh teachtaireachtaí ó {name} go ciúin",
+  "profile.unmuted": "Níl {name} balbhaithe a thuilleadh",
 };

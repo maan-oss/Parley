@@ -451,4 +451,11 @@ export const ar: Translation<typeof en> = {
   "native.thisMonth": "هذا الشهر",
   "native.addCount_other": "إضافة {count} أشخاص",
   "encryption.scanCode": "مسح الرمز",
+  "exit.quiet": "المغادرة بهدوء",
+  "exit.quietText": "يرى مشرفو المجموعة فقط أنك غادرت.",
+  "exit.quietAction": "المغادرة بهدوء",
+  "profile.mute": "كتم {name}",
+  "profile.unmute": "إلغاء كتم {name}",
+  "profile.muted": "ستصل رسائل {name} بهدوء",
+  "profile.unmuted": "تم إلغاء كتم {name}",
 };

@@ -987,4 +987,7 @@ export const hr: Translation<typeof en> = {
   "place.shareEta": "Podijeli vrijeme dolaska",
   "place.eta": "Na putu sam do {place}, oko {min} min",
   "place.etaSent": "Vrijeme dolaska poslano",
+  "send.silent": "Pošalji bez zvuka",
+  "send.viewOnce": "Pošalji za jednokratni pregled",
+  "pinned.reorder": "Povucite za promjenu redoslijeda",
 };

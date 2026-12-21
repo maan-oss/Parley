@@ -429,4 +429,11 @@ export const hr: Translation<typeof en> = {
   "native.thisMonth": "Ovaj mjesec",
   "native.addCount_other": "Dodaj {count} osoba",
   "encryption.scanCode": "Skeniraj kôd",
+  "exit.quiet": "Izađi tiho",
+  "exit.quietText": "Samo administratori grupe vide da ste otišli.",
+  "exit.quietAction": "Izađi tiho",
+  "profile.mute": "Utišaj {name}",
+  "profile.unmute": "Uključi {name}",
+  "profile.muted": "Poruke od {name} stizat će tiho",
+  "profile.unmuted": "{name} više nije utišan",
 };

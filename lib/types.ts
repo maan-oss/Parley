@@ -243,6 +243,8 @@ export interface Meta {
   effect?: EffectName;
   // View once: a photo or video each recipient can open one time. The server refuses the file after that.
   viewOnce?: boolean;
+  // Sent without sound: its alert comes quietly, with no tone or buzz.
+  silent?: boolean;
   // Who has opened a view once photo or video. A recipient's copy holds their own open; the sender's holds everyone's.
   openedBy?: Id[];
   // Mentions in a group: the people named with @, checked against the group by the server. Admins can mention everyone.
@@ -426,6 +428,9 @@ export interface Chat {
   // Whether this person lets Parley's server translate this chat's messages when their device can't: their answer to the
   // question asked the first time (components/parley/translation.tsx). Missing until they have answered.
   serverTranslate?: boolean;
+  // The order this person put the chat's pinned messages in (All pinned messages, dragged). Pins not in it come first, newest
+  // first; ids no longer pinned are ignored.
+  pinOrder?: Id[];
   // Advanced chat privacy: export, forwarding and saving media are off in this chat, for everyone in it.
   advancedPrivacy?: boolean;
   // A group that approves new members: people who join with the invite link wait for an admin.
@@ -796,6 +801,10 @@ export interface Settings {
   bubbleCorners?: number;
   // Telegram's message styles (Appearance): "bubbles", or "plain", messages in drawn without a bubble. Missing is bubbles.
   messageStyle?: "bubbles" | "plain";
+  // People whose messages make no sound and no alert for this account (muted from their profile), a mention by name aside.
+  quietPeople?: Id[];
+  // In groups, alert only for a mention of this person or a reply to one of their messages (Settings → Notifications).
+  groupsMentionsOnly?: boolean;
   reduceMotion: boolean;
   highContrast: boolean;
   notifications: {

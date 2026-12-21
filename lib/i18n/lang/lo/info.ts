@@ -410,4 +410,11 @@ export const lo: Translation<typeof en> = {
   "native.thisMonth": "ເດືອນນີ້",
   "native.addCount_other": "ເພີ່ມ {count} ຄົນ",
   "encryption.scanCode": "ສະແກນລະຫັດ",
+  "exit.quiet": "ອອກແບບງຽບໆ",
+  "exit.quietText": "ມີແຕ່ແອັດມິນກຸ່ມທີ່ເຫັນວ່າທ່ານອອກ.",
+  "exit.quietAction": "ອອກແບບງຽບໆ",
+  "profile.mute": "ປິດສຽງ {name}",
+  "profile.unmute": "ເປີດສຽງ {name}",
+  "profile.muted": "ຂໍ້ຄວາມຈາກ {name} ຈະມາແບບງຽບ",
+  "profile.unmuted": "ເປີດສຽງ {name} ແລ້ວ",
 };

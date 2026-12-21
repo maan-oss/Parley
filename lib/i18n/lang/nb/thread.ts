@@ -955,4 +955,7 @@ export const nb: Translation<typeof en> = {
   "place.shareEta": "Del ankomsttid",
   "place.eta": "På vei til {place}, ca. {min} min",
   "place.etaSent": "Ankomsttid sendt",
+  "send.silent": "Send uten lyd",
+  "send.viewOnce": "Send for visning én gang",
+  "pinned.reorder": "Dra for å endre rekkefølge",
 };

@@ -410,4 +410,11 @@ export const nb: Translation<typeof en> = {
   "native.thisMonth": "Denne måneden",
   "native.addCount_other": "Legg til {count} personer",
   "encryption.scanCode": "Skann kode",
+  "exit.quiet": "Forlat stille",
+  "exit.quietText": "Bare gruppens administratorer ser at du gikk.",
+  "exit.quietAction": "Forlat stille",
+  "profile.mute": "Demp {name}",
+  "profile.unmute": "Opphev demping av {name}",
+  "profile.muted": "Meldinger fra {name} kommer uten lyd",
+  "profile.unmuted": "{name} er ikke lenger dempet",
 };

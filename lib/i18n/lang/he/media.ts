@@ -368,4 +368,8 @@ export const he: Translation<typeof en> = {
   "editor.hdTooLong": "ב-HD נכנסות עד {seconds} שניות",
   "photo.movingPlus": "תמונות פרופיל זזות כלולות ב-Parley Plus.",
   "attach.allPhotos": "כל התמונות",
+  "viewOnce.textTitle": "הודעה לצפייה חד־פעמית",
+  "viewOnce.textNoun": "הודעה",
+  "viewOnce.openText": "פתיחת הודעה לצפייה חד־פעמית",
+  "viewOnce.tapToClose": "הקישו בכל מקום כדי לסגור",
 };

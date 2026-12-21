@@ -410,4 +410,11 @@ export const hu: Translation<typeof en> = {
   "native.thisMonth": "Ebben a hónapban",
   "native.addCount_other": "{count} személy hozzáadása",
   "encryption.scanCode": "Kód beolvasása",
+  "exit.quiet": "Csendes kilépés",
+  "exit.quietText": "Csak a csoport adminjai látják, hogy kiléptél.",
+  "exit.quietAction": "Csendes kilépés",
+  "profile.mute": "{name} némítása",
+  "profile.unmute": "{name} némításának feloldása",
+  "profile.muted": "{name} üzenetei hang nélkül jönnek",
+  "profile.unmuted": "{name} némítása feloldva",
 };

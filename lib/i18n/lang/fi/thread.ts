@@ -955,4 +955,7 @@ export const fi: Translation<typeof en> = {
   "place.shareEta": "Jaa saapumisaika",
   "place.eta": "Matkalla paikkaan {place}, noin {min} min",
   "place.etaSent": "Saapumisaika lähetetty",
+  "send.silent": "Lähetä ilman ääntä",
+  "send.viewOnce": "Lähetä kertakatseltavana",
+  "pinned.reorder": "Järjestä vetämällä",
 };

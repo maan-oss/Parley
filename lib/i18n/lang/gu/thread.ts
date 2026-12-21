@@ -955,4 +955,7 @@ export const gu: Translation<typeof en> = {
   "place.shareEta": "પહોંચવાનો સમય શેર કરો",
   "place.eta": "{place} જઈ રહ્યો છું, લગભગ {min} મિનિટ",
   "place.etaSent": "પહોંચવાનો સમય મોકલ્યો",
+  "send.silent": "અવાજ વગર મોકલો",
+  "send.viewOnce": "એકવાર જોવા માટે મોકલો",
+  "pinned.reorder": "ક્રમ બદલવા ખેંચો",
 };

@@ -410,4 +410,11 @@ export const ha: Translation<typeof en> = {
   "native.thisMonth": "Wannan watan",
   "native.addCount_other": "Ƙara mutane {count}",
   "encryption.scanCode": "Duba lambar",
+  "exit.quiet": "Fita a hankali",
+  "exit.quietText": "Masu kula da rukunin kaɗai za su ga ka fita.",
+  "exit.quietAction": "Fita a hankali",
+  "profile.mute": "Kashe sautin {name}",
+  "profile.unmute": "Dawo da sautin {name}",
+  "profile.muted": "Saƙonnin {name} za su zo ba sauti",
+  "profile.unmuted": "An dawo da sautin {name}",
 };

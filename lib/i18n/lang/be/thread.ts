@@ -999,4 +999,7 @@ export const be: Translation<typeof en> = {
   "place.shareEta": "Падзяліцца ETA",
   "place.eta": "Еду ў {place}, каля {min} хв",
   "place.etaSent": "ETA адпраўлена",
+  "send.silent": "Адправіць без гуку",
+  "send.viewOnce": "Адправіць для аднаго прагляду",
+  "pinned.reorder": "Перацягніце, каб змяніць парадак",
 };

@@ -25,6 +25,10 @@ import {
   setReaction,
   viewFor,
   votePoll,
+  managedChannelsFor,
+  setVisibility,
+  clearPosts,
+  deleteChannel,
   type Result,
 } from "@/lib/server/channels";
 import { addComment, deleteComment, threadFor, watchThread } from "@/lib/server/channel-comments";
@@ -253,4 +257,31 @@ export async function sendScheduledChannelPostNow(id: string): Promise<Result> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   return sendScheduledNow(me, String(id));
+}
+
+export async function managedChannels(): Promise<Result<{ channels: Awaited<ReturnType<typeof managedChannelsFor>> }>> {
+  const userId = await signedIn();
+  if (!userId) return failure("session.signInAgain");
+  return { ok: true, channels: await managedChannelsFor(userId) };
+}
+
+export async function setChannelVisibility(channelId: string, visibility: string): Promise<Result> {
+  const userId = await signedIn();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof channelId !== "string" || typeof visibility !== "string") return failure("channels.invalid");
+  return setVisibility(userId, channelId, visibility);
+}
+
+export async function clearChannelPosts(channelId: string): Promise<Result> {
+  const userId = await signedIn();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof channelId !== "string") return failure("channels.notFound");
+  return clearPosts(userId, channelId);
+}
+
+export async function deleteChannelAction(channelId: string): Promise<Result> {
+  const userId = await signedIn();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof channelId !== "string") return failure("channels.notFound");
+  return deleteChannel(userId, channelId);
 }

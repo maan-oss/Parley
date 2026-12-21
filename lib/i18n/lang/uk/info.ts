@@ -436,4 +436,11 @@ export const uk: Translation<typeof en> = {
   "native.thisMonth": "Цього місяця",
   "native.addCount_other": "Додати {count} осіб",
   "encryption.scanCode": "Сканувати код",
+  "exit.quiet": "Вийти тихо",
+  "exit.quietText": "Що ви вийшли, побачать лише адміністратори групи.",
+  "exit.quietAction": "Вийти тихо",
+  "profile.mute": "Вимкнути звук {name}",
+  "profile.unmute": "Увімкнути звук {name}",
+  "profile.muted": "Повідомлення від {name} надходитимуть без звуку",
+  "profile.unmuted": "Звук {name} увімкнено",
 };

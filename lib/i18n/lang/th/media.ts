@@ -366,4 +366,8 @@ export const th: Translation<typeof en> = {
   "editor.hdTooLong": "HD ใส่ได้สูงสุด {seconds} วินาที",
   "photo.movingPlus": "รูปโปรไฟล์เคลื่อนไหวมาพร้อมกับ Parley Plus",
   "attach.allPhotos": "รูปภาพทั้งหมด",
+  "viewOnce.textTitle": "ข้อความดูครั้งเดียว",
+  "viewOnce.textNoun": "ข้อความ",
+  "viewOnce.openText": "เปิดข้อความดูครั้งเดียว",
+  "viewOnce.tapToClose": "แตะที่ใดก็ได้เพื่อปิด",
 };

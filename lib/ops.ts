@@ -41,11 +41,11 @@ export type Op =
   | { type: "liveStop"; messageId: Id; at: number }
   // Your own settings for one chat. `locked` is set by the server only, after the PIN is checked.
   | { type: "older"; chatId: Id; messages: Message[]; more: boolean }
-  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "bubble" | "disappearing" | "unread" | "autoTranslate" | "serverTranslate" | "tone" | "vibrate" | "ringtone" | "mediaDownload">> }
+  | { type: "chat"; chatId: Id; patch: Partial<Pick<Chat, "pinned" | "archived" | "mutedUntil" | "locked" | "draft" | "draftCipher" | "wallpaper" | "bubble" | "disappearing" | "unread" | "autoTranslate" | "serverTranslate" | "tone" | "vibrate" | "ringtone" | "mediaDownload" | "pinOrder">> }
   | { type: "read"; chatId: Id }
   | { type: "clear"; chatId: Id }
   | { type: "newChat"; chat: Chat; messages: Message[] }
-  | { type: "exit"; chatId: Id; userId: Id; message: Message | null }
+  | { type: "exit"; chatId: Id; userId: Id; message: Message | null; quiet?: boolean }
   // A message request or a group's safety card starts (screen) or ends (null). Sent by the server only: a browser that
   // sends one is refused, and Accept, Stay and replying go through the server (lib/server/screening.ts).
   // `met`: a message request was said yes to (Chat.met), kept in the person's copy.
@@ -358,7 +358,9 @@ function reduceOp(state: State, op: Op): State {
     case "viewOnceOpened":
       return mapMessage(state, op.messageId, (m) => {
         if (!m.meta.viewOnce || m.meta.openedBy?.includes(op.userId)) return m;
-        return { ...m, meta: { ...m.meta, openedBy: [...(m.meta.openedBy ?? []), op.userId] } };
+        // View once words leave the opener's own copy once seen; the sender keeps theirs.
+        const gone = m.kind === "text" && op.userId === state.me.id && m.senderId !== state.me.id;
+        return { ...m, ...(gone ? { body: "" } : {}), meta: { ...m.meta, openedBy: [...(m.meta.openedBy ?? []), op.userId] } };
       });
 
     case "linkPreview":

@@ -70,13 +70,18 @@ export function ChannelFeed({ id }: { id: string }) {
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
   const [poll, setPoll] = useState<ChannelPollDraft | null>(null);
-  const [pollSheet, setPollSheet] = useState(false);
+  const [pollSheet, setPollSheet] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("compose") === "poll");
   const [attach, setAttach] = useState<{ x: number; y: number } | null>(null);
   const [scheduling, setScheduling] = useState(false);
   const [editingBooked, setEditingBooked] = useState<ScheduledChannelPost | null>(null);
   const [bookedBusy, setBookedBusy] = useState<string | null>(null);
   const [info, setInfo] = useState(false);
-  const [insights, setInsights] = useState(false);
+  // Opened from Settings → Your channels: straight to its statistics, or to a new poll.
+  const [insights, setInsights] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("insights") === "1");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.has("insights") || q.has("compose")) window.history.replaceState(window.history.state, "", window.location.pathname);
+  }, []);
   const [commentsFor, setCommentsFor] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // The refusal itself, not its words, so it follows a change of language.

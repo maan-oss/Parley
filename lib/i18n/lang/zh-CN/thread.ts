@@ -955,4 +955,7 @@ export const zhCN: Translation<typeof en> = {
   "place.shareEta": "分享到达时间",
   "place.eta": "正在去 {place}，大约 {min} 分钟",
   "place.etaSent": "已发送到达时间",
+  "send.silent": "无声发送",
+  "send.viewOnce": "以阅后即焚发送",
+  "pinned.reorder": "拖动以排序",
 };

@@ -959,4 +959,7 @@ export const ka: Translation<typeof en> = {
   "place.shareEta": "მისვლის დროის გაზიარება",
   "place.eta": "მივდივარ {place}-ში, დაახლ. {min} წთ",
   "place.etaSent": "მისვლის დრო გაიგზავნა",
+  "send.silent": "გაგზავნა ხმის გარეშე",
+  "send.viewOnce": "ერთხელ სანახავად გაგზავნა",
+  "pinned.reorder": "გადაათრიეთ თანმიმდევრობისთვის",
 };

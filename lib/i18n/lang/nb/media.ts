@@ -366,4 +366,8 @@ export const nb: Translation<typeof en> = {
   "editor.hdTooLong": "HD rommer opptil {seconds} sekunder",
   "photo.movingPlus": "Profilbilder i bevegelse følger med Parley Plus.",
   "attach.allPhotos": "Alle bilder",
+  "viewOnce.textTitle": "Melding for visning én gang",
+  "viewOnce.textNoun": "Melding",
+  "viewOnce.openText": "Åpne melding for visning én gang",
+  "viewOnce.tapToClose": "Trykk hvor som helst for å lukke",
 };

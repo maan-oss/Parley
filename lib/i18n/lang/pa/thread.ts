@@ -955,4 +955,7 @@ export const pa: Translation<typeof en> = {
   "place.shareEta": "ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਸਾਂਝਾ ਕਰੋ",
   "place.eta": "{place} ਆ ਰਿਹਾ ਹਾਂ, ਲਗਭਗ {min} ਮਿੰਟ",
   "place.etaSent": "ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਭੇਜਿਆ",
+  "send.silent": "ਬਿਨਾਂ ਆਵਾਜ਼ ਭੇਜੋ",
+  "send.viewOnce": "ਇੱਕ ਵਾਰ ਦੇਖਣ ਲਈ ਭੇਜੋ",
+  "pinned.reorder": "ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਖਿੱਚੋ",
 };

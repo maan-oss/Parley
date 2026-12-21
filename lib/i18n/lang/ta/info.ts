@@ -410,4 +410,11 @@ export const ta: Translation<typeof en> = {
   "native.thisMonth": "இந்த மாதம்",
   "native.addCount_other": "{count} பேரைச் சேர்",
   "encryption.scanCode": "குறியீட்டை ஸ்கேன் செய்",
+  "exit.quiet": "அமைதியாக வெளியேறு",
+  "exit.quietText": "நீங்கள் வெளியேறியது குழு நிர்வாகிகளுக்கு மட்டும் தெரியும்.",
+  "exit.quietAction": "அமைதியாக வெளியேறு",
+  "profile.mute": "{name} ஒலியடக்கு",
+  "profile.unmute": "{name} ஒலியடக்கத்தை நீக்கு",
+  "profile.muted": "{name} செய்திகள் ஒலியின்றி வரும்",
+  "profile.unmuted": "{name} ஒலியடக்கம் நீக்கப்பட்டது",
 };

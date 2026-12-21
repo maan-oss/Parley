@@ -410,4 +410,11 @@ export const kn: Translation<typeof en> = {
   "native.thisMonth": "ಈ ತಿಂಗಳು",
   "native.addCount_other": "{count} ಜನರನ್ನು ಸೇರಿಸಿ",
   "encryption.scanCode": "ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+  "exit.quiet": "ಸದ್ದಿಲ್ಲದೆ ಬಿಡಿ",
+  "exit.quietText": "ನೀವು ಹೋದದ್ದು ಗುಂಪಿನ ಅಡ್ಮಿನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ.",
+  "exit.quietAction": "ಸದ್ದಿಲ್ಲದೆ ಬಿಡಿ",
+  "profile.mute": "{name} ಮ್ಯೂಟ್ ಮಾಡಿ",
+  "profile.unmute": "{name} ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ",
+  "profile.muted": "{name} ಸಂದೇಶಗಳು ಸದ್ದಿಲ್ಲದೆ ಬರುತ್ತವೆ",
+  "profile.unmuted": "{name} ಅನ್‌ಮ್ಯೂಟ್ ಆಯಿತು",
 };

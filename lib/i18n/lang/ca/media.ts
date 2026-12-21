@@ -368,4 +368,8 @@ export const ca: Translation<typeof en> = {
   "editor.hdTooLong": "En HD hi caben fins a {seconds} segons",
   "photo.movingPlus": "Les fotos de perfil en moviment venen amb Parley Plus.",
   "attach.allPhotos": "Totes les fotos",
+  "viewOnce.textTitle": "Missatge per veure un cop",
+  "viewOnce.textNoun": "Missatge",
+  "viewOnce.openText": "Obre el missatge per veure un cop",
+  "viewOnce.tapToClose": "Toca a qualsevol lloc per tancar",
 };

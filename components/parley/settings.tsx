@@ -8,7 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, LayoutGrid, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, CheckCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
+import { Bell, LayoutGrid, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, CheckCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusBackdrop, PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
@@ -110,6 +110,7 @@ const LazyQr = lazyPart(() => loadQr().then((m) => m.QrCodeSheet));
 const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
 // Appearance (appearance-section.tsx), off Settings' first load.
 const LazyAppearance = lazyPart(() => import("./appearance-section").then((m) => m.AppearanceSection));
+const ManagedChannelsRow = lazyPart(() => import("./channel-manage").then((m) => m.ManagedChannelsRow));
 const LazyNightKey = lazyPart(() => import("./appearance-section").then((m) => m.AppearanceNightKey));
 function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet>) {
   return useLatch(props.open) ? <LazyLinkDevice {...props} /> : null;
@@ -1625,6 +1626,7 @@ function ChatsSection() {
           one row whose title says it all has no label over it: the label would only say the row's title again. */}
       <Group>
         <ChatBackupRow />
+        <ManagedChannelsRow Row={(p) => <Row {...p} />} />
       </Group>
       <Group title={t("settings.chats.newChats")}>
         <Row
@@ -1942,7 +1944,16 @@ function NotificationsSection() {
           />
         </Group>
       )}
-      <Group title={t("settings.notify.sendFor")}>{kinds.map(toggle)}</Group>
+      <Group title={t("settings.notify.sendFor")}>
+        {kinds.map(toggle)}
+        <Row
+          icon={AtSign}
+          title={t("settings.notify.mentionsOnly")}
+          subtitle={t("settings.notify.mentionsOnlySub")}
+          chevron={false}
+          trailing={<Switch checked={!!s.groupsMentionsOnly} onChange={(v) => set({ groupsMentionsOnly: v })} label={t("settings.notify.mentionsOnly")} />}
+        />
+      </Group>
       <Group title={t("settings.notify.style")}>{style.map(toggle)}</Group>
       <Group title={t("settings.notify.tone")} className="mb-0">
         <div role="radiogroup" aria-label={t("settings.notify.tone")} className={cn("divide-y divide-foreground/[0.07] transition-opacity", !s.notifications.sounds && "opacity-60")}>

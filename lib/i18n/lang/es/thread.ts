@@ -966,4 +966,7 @@ export const es: Translation<typeof en> = {
   "place.shareEta": "Compartir hora de llegada",
   "place.eta": "De camino a {place}, unos {min} min",
   "place.etaSent": "Hora de llegada enviada",
+  "send.silent": "Enviar sin sonido",
+  "send.viewOnce": "Enviar para ver una vez",
+  "pinned.reorder": "Arrastra para reordenar",
 };

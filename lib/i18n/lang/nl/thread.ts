@@ -955,4 +955,7 @@ export const nl: Translation<typeof en> = {
   "place.shareEta": "Aankomsttijd delen",
   "place.eta": "Onderweg naar {place}, ongeveer {min} min",
   "place.etaSent": "Aankomsttijd verstuurd",
+  "send.silent": "Versturen zonder geluid",
+  "send.viewOnce": "Versturen voor eenmalig bekijken",
+  "pinned.reorder": "Sleep om te herschikken",
 };

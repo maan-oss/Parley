@@ -366,4 +366,8 @@ export const lo: Translation<typeof en> = {
   "editor.hdTooLong": "HD ໃສ່ໄດ້ເຖິງ {seconds} ວິນາທີ",
   "photo.movingPlus": "ຮູບໂປຣໄຟລ໌ເຄື່ອນໄຫວມາພ້ອມກັບ Parley Plus.",
   "attach.allPhotos": "ຮູບທັງໝົດ",
+  "viewOnce.textTitle": "ຂໍ້ຄວາມເບິ່ງເທື່ອດຽວ",
+  "viewOnce.textNoun": "ຂໍ້ຄວາມ",
+  "viewOnce.openText": "ເປີດຂໍ້ຄວາມເບິ່ງເທື່ອດຽວ",
+  "viewOnce.tapToClose": "ແຕະບ່ອນໃດກໍໄດ້ເພື່ອປິດ",
 };

@@ -955,4 +955,7 @@ export const lo: Translation<typeof en> = {
   "place.shareEta": "ແບ່ງປັນເວລາຮອດ",
   "place.eta": "ກຳລັງໄປ {place}, ປະມານ {min} ນາທີ",
   "place.etaSent": "ສົ່ງເວລາຮອດແລ້ວ",
+  "send.silent": "ສົ່ງແບບບໍ່ມີສຽງ",
+  "send.viewOnce": "ສົ່ງໃຫ້ເບິ່ງເທື່ອດຽວ",
+  "pinned.reorder": "ລາກເພື່ອຈັດລຳດັບ",
 };

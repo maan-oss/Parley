@@ -366,4 +366,8 @@ export const ky: Translation<typeof en> = {
   "editor.hdTooLong": "HD'ге {seconds} секундга чейин батат",
   "photo.movingPlus": "Кыймылдаган профиль сүрөттөрү Parley Plus менен келет.",
   "attach.allPhotos": "Бардык сүрөттөр",
+  "viewOnce.textTitle": "Бир жолу көрүлүүчү билдирүү",
+  "viewOnce.textNoun": "Билдирүү",
+  "viewOnce.openText": "Бир жолу көрүлүүчү билдирүүнү ачуу",
+  "viewOnce.tapToClose": "Жабуу үчүн каалаган жерди басыңыз",
 };

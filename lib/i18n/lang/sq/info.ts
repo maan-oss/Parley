@@ -410,4 +410,11 @@ export const sq: Translation<typeof en> = {
   "native.thisMonth": "Këtë muaj",
   "native.addCount_other": "Shto {count} persona",
   "encryption.scanCode": "Skano kodin",
+  "exit.quiet": "Largohu në heshtje",
+  "exit.quietText": "Vetëm administratorët e grupit shohin që u largove.",
+  "exit.quietAction": "Largohu në heshtje",
+  "profile.mute": "Hesht {name}",
+  "profile.unmute": "Hiq heshtjen për {name}",
+  "profile.muted": "Mesazhet nga {name} do vijnë pa zë",
+  "profile.unmuted": "{name} nuk është më i heshtur",
 };

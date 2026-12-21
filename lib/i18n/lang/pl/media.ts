@@ -378,4 +378,8 @@ export const pl: Translation<typeof en> = {
   "editor.hdTooLong": "W HD mieści się do {seconds} sekund",
   "photo.movingPlus": "Ruchome zdjęcia profilowe są dostępne z Parley Plus.",
   "attach.allPhotos": "Wszystkie zdjęcia",
+  "viewOnce.textTitle": "Wiadomość do jednorazowego obejrzenia",
+  "viewOnce.textNoun": "Wiadomość",
+  "viewOnce.openText": "Otwórz wiadomość do jednorazowego obejrzenia",
+  "viewOnce.tapToClose": "Dotknij gdziekolwiek, aby zamknąć",
 };

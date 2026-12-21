@@ -366,4 +366,8 @@ export const sq: Translation<typeof en> = {
   "editor.hdTooLong": "HD nxë deri në {seconds} sekonda",
   "photo.movingPlus": "Fotot e profilit me lëvizje vijnë me Parley Plus.",
   "attach.allPhotos": "Të gjitha fotot",
+  "viewOnce.textTitle": "Mesazh për t’u parë një herë",
+  "viewOnce.textNoun": "Mesazh",
+  "viewOnce.openText": "Hap mesazhin për t’u parë një herë",
+  "viewOnce.tapToClose": "Prek kudo për ta mbyllur",
 };

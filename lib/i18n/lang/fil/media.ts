@@ -366,4 +366,8 @@ export const fil: Translation<typeof en> = {
   "editor.hdTooLong": "Kasya sa HD ang hanggang {seconds} segundo",
   "photo.movingPlus": "Kasama sa Parley Plus ang mga gumagalaw na profile photo.",
   "attach.allPhotos": "Lahat ng larawan",
+  "viewOnce.textTitle": "View once na mensahe",
+  "viewOnce.textNoun": "Mensahe",
+  "viewOnce.openText": "Buksan ang view once na mensahe",
+  "viewOnce.tapToClose": "I-tap kahit saan para isara",
 };

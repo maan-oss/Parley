@@ -378,4 +378,8 @@ export const ar: Translation<typeof en> = {
   "editor.hdTooLong": "تتسع جودة HD حتى {seconds} ثانية",
   "photo.movingPlus": "الصور المتحركة للملف الشخصي متاحة مع Parley Plus.",
   "attach.allPhotos": "كل الصور",
+  "viewOnce.textTitle": "رسالة للعرض مرة واحدة",
+  "viewOnce.textNoun": "رسالة",
+  "viewOnce.openText": "فتح رسالة العرض مرة واحدة",
+  "viewOnce.tapToClose": "اضغط في أي مكان للإغلاق",
 };

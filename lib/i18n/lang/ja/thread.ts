@@ -955,4 +955,7 @@ export const ja: Translation<typeof en> = {
   "place.shareEta": "到着予定を共有",
   "place.eta": "{place}に向かっています、あと約{min}分",
   "place.etaSent": "到着予定を送信しました",
+  "send.silent": "サウンドなしで送信",
+  "send.viewOnce": "1回だけ表示で送信",
+  "pinned.reorder": "ドラッグして並べ替え",
 };

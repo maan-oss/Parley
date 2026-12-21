@@ -410,4 +410,11 @@ export const zu: Translation<typeof en> = {
   "native.thisMonth": "Le nyanga",
   "native.addCount_other": "Engeza abantu abangu-{count}",
   "encryption.scanCode": "Skena ikhodi",
+  "exit.quiet": "Phuma buthule",
+  "exit.quietText": "Abaphathi beqembu kuphela abazobona ukuthi uphumile.",
+  "exit.quietAction": "Phuma buthule",
+  "profile.mute": "Thulisa {name}",
+  "profile.unmute": "Susa ukuthula ku-{name}",
+  "profile.muted": "Imilayezo evela ku-{name} izofika ngaphandle komsindo",
+  "profile.unmuted": "{name} akasathulisiwe",
 };

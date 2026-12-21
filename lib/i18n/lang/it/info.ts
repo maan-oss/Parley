@@ -414,4 +414,11 @@ export const it: Translation<typeof en> = {
   "native.thisMonth": "Questo mese",
   "native.addCount_other": "Aggiungi {count} persone",
   "encryption.scanCode": "Scansiona codice",
+  "exit.quiet": "Esci in silenzio",
+  "exit.quietText": "Solo gli admin del gruppo vedono che sei uscito.",
+  "exit.quietAction": "Esci in silenzio",
+  "profile.mute": "Silenzia {name}",
+  "profile.unmute": "Riattiva {name}",
+  "profile.muted": "I messaggi di {name} arriveranno senza suono",
+  "profile.unmuted": "{name} non è più silenziato",
 };

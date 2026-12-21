@@ -416,4 +416,11 @@ export const ka: Translation<typeof en> = {
   "native.thisMonth": "ამ თვეში",
   "native.addCount_other": "{count} ადამიანის დამატება",
   "encryption.scanCode": "კოდის სკანირება",
+  "exit.quiet": "ჩუმად გასვლა",
+  "exit.quietText": "მხოლოდ ჯგუფის ადმინები დაინახავენ, რომ წახვედით.",
+  "exit.quietAction": "ჩუმად გასვლა",
+  "profile.mute": "{name}-ის დადუმება",
+  "profile.unmute": "{name}-ის ხმის ჩართვა",
+  "profile.muted": "{name}-ის შეტყობინებები ჩუმად მოვა",
+  "profile.unmuted": "{name} აღარ არის დადუმებული",
 };

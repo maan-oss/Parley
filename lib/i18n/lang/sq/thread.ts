@@ -955,4 +955,7 @@ export const sq: Translation<typeof en> = {
   "place.shareEta": "Ndaj kohën e mbërritjes",
   "place.eta": "Jam rrugës për {place}, rreth {min} min",
   "place.etaSent": "Koha e mbërritjes u dërgua",
+  "send.silent": "Dërgo pa zë",
+  "send.viewOnce": "Dërgo për t’u parë një herë",
+  "pinned.reorder": "Tërhiq për ta rirenditur",
 };

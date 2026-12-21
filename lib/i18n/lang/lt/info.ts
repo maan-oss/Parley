@@ -429,4 +429,11 @@ export const lt: Translation<typeof en> = {
   "native.thisMonth": "Šį mėnesį",
   "native.addCount_other": "Pridėti {count} žmones",
   "encryption.scanCode": "Nuskaityti kodą",
+  "exit.quiet": "Išeiti tyliai",
+  "exit.quietText": "Kad išėjote, matys tik grupės administratoriai.",
+  "exit.quietAction": "Išeiti tyliai",
+  "profile.mute": "Nutildyti {name}",
+  "profile.unmute": "Įjungti {name} garsą",
+  "profile.muted": "{name} žinutės ateis tyliai",
+  "profile.unmuted": "{name} nebėra nutildytas",
 };

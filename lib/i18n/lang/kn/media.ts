@@ -366,4 +366,8 @@ export const kn: Translation<typeof en> = {
   "editor.hdTooLong": "HD ಯಲ್ಲಿ {seconds} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ ಹಿಡಿಯುತ್ತದೆ",
   "photo.movingPlus": "ಚಲಿಸುವ ಪ್ರೊಫೈಲ್ ಫೋಟೋಗಳು Parley Plus ಜೊತೆ ಬರುತ್ತವೆ.",
   "attach.allPhotos": "ಎಲ್ಲ ಫೋಟೋಗಳು",
+  "viewOnce.textTitle": "ಒಮ್ಮೆ ನೋಡುವ ಸಂದೇಶ",
+  "viewOnce.textNoun": "ಸಂದೇಶ",
+  "viewOnce.openText": "ಒಮ್ಮೆ ನೋಡುವ ಸಂದೇಶ ತೆರೆಯಿರಿ",
+  "viewOnce.tapToClose": "ಮುಚ್ಚಲು ಎಲ್ಲಾದರೂ ಟ್ಯಾಪ್ ಮಾಡಿ",
 };

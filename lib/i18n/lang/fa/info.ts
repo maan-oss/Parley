@@ -410,4 +410,11 @@ export const fa: Translation<typeof en> = {
   "native.thisMonth": "این ماه",
   "native.addCount_other": "افزودن {count} نفر",
   "encryption.scanCode": "اسکن کد",
+  "exit.quiet": "بی‌صدا ترک کنید",
+  "exit.quietText": "فقط مدیران گروه می‌بینند که رفته‌اید.",
+  "exit.quietAction": "بی‌صدا ترک کنید",
+  "profile.mute": "بی‌صدا کردن {name}",
+  "profile.unmute": "باصدا کردن {name}",
+  "profile.muted": "پیام‌های {name} بی‌صدا می‌آیند",
+  "profile.unmuted": "{name} دیگر بی‌صدا نیست",
 };

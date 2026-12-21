@@ -366,4 +366,8 @@ export const te: Translation<typeof en> = {
   "editor.hdTooLong": "HDలో {seconds} సెకన్ల వరకు సరిపోతుంది",
   "photo.movingPlus": "కదిలే ప్రొఫైల్ ఫోటోలు Parley Plus‌తో వస్తాయి.",
   "attach.allPhotos": "అన్ని ఫోటోలు",
+  "viewOnce.textTitle": "ఒక్కసారి చూసే సందేశం",
+  "viewOnce.textNoun": "సందేశం",
+  "viewOnce.openText": "ఒక్కసారి చూసే సందేశాన్ని తెరవండి",
+  "viewOnce.tapToClose": "మూసివేయడానికి ఎక్కడైనా ట్యాప్ చేయండి",
 };

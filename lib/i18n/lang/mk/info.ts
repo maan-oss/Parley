@@ -410,4 +410,11 @@ export const mk: Translation<typeof en> = {
   "native.thisMonth": "Овој месец",
   "native.addCount_other": "Додај {count} лица",
   "encryption.scanCode": "Скенирај код",
+  "exit.quiet": "Излези тивко",
+  "exit.quietText": "Само администраторите на групата гледаат дека си заминал.",
+  "exit.quietAction": "Излези тивко",
+  "profile.mute": "Исклучи го звукот на {name}",
+  "profile.unmute": "Вклучи го звукот на {name}",
+  "profile.muted": "Пораките од {name} ќе доаѓаат тивко",
+  "profile.unmuted": "Звукот на {name} е вклучен",
 };

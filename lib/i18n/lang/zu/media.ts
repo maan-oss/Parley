@@ -366,4 +366,8 @@ export const zu: Translation<typeof en> = {
   "editor.hdTooLong": "I-HD ingena kufika kumasekhondi angu-{seconds}",
   "photo.movingPlus": "Izithombe zephrofayela ezinyakazayo ziza ne-Parley Plus.",
   "attach.allPhotos": "Zonke izithombe",
+  "viewOnce.textTitle": "Umlayezo obukwa kanye",
+  "viewOnce.textNoun": "Umlayezo",
+  "viewOnce.openText": "Vula umlayezo obukwa kanye",
+  "viewOnce.tapToClose": "Thepha noma kuphi ukuze uvale",
 };

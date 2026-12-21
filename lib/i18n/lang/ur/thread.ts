@@ -955,4 +955,7 @@ export const ur: Translation<typeof en> = {
   "place.shareEta": "پہنچنے کا وقت شیئر کریں",
   "place.eta": "{place} آ رہا ہوں، تقریباً {min} منٹ",
   "place.etaSent": "پہنچنے کا وقت بھیج دیا",
+  "send.silent": "بغیر آواز کے بھیجیں",
+  "send.viewOnce": "ایک بار دیکھنے کے لیے بھیجیں",
+  "pinned.reorder": "ترتیب بدلنے کے لیے گھسیٹیں",
 };

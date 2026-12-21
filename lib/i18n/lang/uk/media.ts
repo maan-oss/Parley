@@ -378,4 +378,8 @@ export const uk: Translation<typeof en> = {
   "editor.hdTooLong": "У HD вміщується до {seconds} секунд",
   "photo.movingPlus": "Рухомі фото профілю доступні з Parley Plus.",
   "attach.allPhotos": "Усі фото",
+  "viewOnce.textTitle": "Повідомлення для одного перегляду",
+  "viewOnce.textNoun": "Повідомлення",
+  "viewOnce.openText": "Відкрити повідомлення для одного перегляду",
+  "viewOnce.tapToClose": "Торкніться будь-де, щоб закрити",
 };

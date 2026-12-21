@@ -366,4 +366,8 @@ export const hu: Translation<typeof en> = {
   "editor.hdTooLong": "HD-ben legfeljebb {seconds} másodperc fér el",
   "photo.movingPlus": "A mozgó profilképek a Parley Plus részei.",
   "attach.allPhotos": "Összes fotó",
+  "viewOnce.textTitle": "Egyszer megtekinthető üzenet",
+  "viewOnce.textNoun": "Üzenet",
+  "viewOnce.openText": "Egyszer megtekinthető üzenet megnyitása",
+  "viewOnce.tapToClose": "Koppints bárhová a bezáráshoz",
 };

@@ -955,4 +955,7 @@ export const th: Translation<typeof en> = {
   "place.shareEta": "แชร์เวลาถึง",
   "place.eta": "กำลังไป {place} อีกประมาณ {min} นาที",
   "place.etaSent": "ส่งเวลาถึงแล้ว",
+  "send.silent": "ส่งแบบไม่มีเสียง",
+  "send.viewOnce": "ส่งแบบดูครั้งเดียว",
+  "pinned.reorder": "ลากเพื่อจัดลำดับ",
 };

@@ -966,4 +966,7 @@ export const pt: Translation<typeof en> = {
   "place.shareEta": "Compartilhar previsão de chegada",
   "place.eta": "A caminho de {place}, cerca de {min} min",
   "place.etaSent": "Previsão de chegada enviada",
+  "send.silent": "Enviar sem som",
+  "send.viewOnce": "Enviar para ver uma vez",
+  "pinned.reorder": "Arraste para reordenar",
 };

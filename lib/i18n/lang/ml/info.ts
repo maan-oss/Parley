@@ -410,4 +410,11 @@ export const ml: Translation<typeof en> = {
   "native.thisMonth": "ഈ മാസം",
   "native.addCount_other": "{count} ആളുകളെ ചേർക്കുക",
   "encryption.scanCode": "കോഡ് സ്കാൻ ചെയ്യുക",
+  "exit.quiet": "നിശ്ശബ്ദമായി വിടുക",
+  "exit.quietText": "നിങ്ങൾ പോയത് ഗ്രൂപ്പ് അഡ്മിൻമാർ മാത്രം കാണും.",
+  "exit.quietAction": "നിശ്ശബ്ദമായി വിടുക",
+  "profile.mute": "{name} മ്യൂട്ട് ചെയ്യുക",
+  "profile.unmute": "{name} അൺമ്യൂട്ട് ചെയ്യുക",
+  "profile.muted": "{name}-ന്റെ സന്ദേശങ്ങൾ ശബ്ദമില്ലാതെ വരും",
+  "profile.unmuted": "{name} അൺമ്യൂട്ട് ചെയ്തു",
 };

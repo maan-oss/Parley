@@ -955,4 +955,7 @@ export const zhTW: Translation<typeof en> = {
   "place.shareEta": "分享抵達時間",
   "place.eta": "正在前往 {place}，大約 {min} 分鐘",
   "place.etaSent": "已傳送抵達時間",
+  "send.silent": "無聲傳送",
+  "send.viewOnce": "以閱後即焚傳送",
+  "pinned.reorder": "拖曳以排序",
 };

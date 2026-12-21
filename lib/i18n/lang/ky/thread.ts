@@ -955,4 +955,7 @@ export const ky: Translation<typeof en> = {
   "place.shareEta": "Келүү убактысын бөлүшүү",
   "place.eta": "{place} бара жатам, болжол менен {min} мүн",
   "place.etaSent": "Келүү убактысы жөнөтүлдү",
+  "send.silent": "Үнсүз жөнөтүү",
+  "send.viewOnce": "Бир жолу көрүүгө жөнөтүү",
+  "pinned.reorder": "Тартипти өзгөртүү үчүн сүйрөңүз",
 };

@@ -1335,6 +1335,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       // A muted chat makes no sound and shows no alert until its mute runs out.
       // Being named, or reached through a role you hold, gets through a mute; @everyone does not (as on the server).
       if (isMuted(chat) && mention !== "direct" && mention !== "role") return;
+      if (s.settings.quietPeople?.includes(m.senderId) && mention !== "direct") return;
+      // Groups set to mentions and replies only.
+      if (chat.kind !== "direct" && s.settings.groupsMentionsOnly && !mention && !(m.replyToId && s.messages[chat.id]?.find((x) => x.id === m.replyToId)?.senderId === s.me.id)) return;
       const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;
       if (!enabled) return;
       // A note that someone mentioned you in their status update is quiet when Status is off (Settings → Notifications).
@@ -1344,8 +1347,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       const watching = !document.hidden && window.location.pathname.startsWith(`/chats/${chat.id}`);
       const tone = toneFor(chat, s.settings, s.folders);
       // `toned` also keeps the desktop alert quiet: it has played its own tone, or the chat (or its list) is set to Silent.
-      const toned = (s.settings.notifications.sounds && !watching && tone ? playTone(tone) : false) || silentChat(chat, s.folders);
-      const pattern = vibrationFor(chat, s.folders);
+      // A message sent without sound (its sender held Send and chose so) alerts quietly: no tone, no buzz.
+      const hushed = m.meta.silent === true;
+      const toned = (s.settings.notifications.sounds && !watching && tone && !hushed ? playTone(tone) : false) || hushed || silentChat(chat, s.folders);
+      const pattern = hushed ? null : vibrationFor(chat, s.folders);
       if (pattern && !watching && !document.hidden) vibrate(pattern);
       // A locked chat's alert names neither the chat nor the sender, and shows no text.
       if (chat.locked) return showAlert("Parley", t(lang, "chats.alert.locked"), "locked-chats", toned);

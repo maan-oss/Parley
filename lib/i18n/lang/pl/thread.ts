@@ -1015,4 +1015,7 @@ export const pl: Translation<typeof en> = {
   "place.shareEta": "Udostępnij czas dotarcia",
   "place.eta": "Jestem w drodze do {place}, ok. {min} min",
   "place.etaSent": "Czas dotarcia wysłany",
+  "send.silent": "Wyślij bez dźwięku",
+  "send.viewOnce": "Wyślij do jednorazowego obejrzenia",
+  "pinned.reorder": "Przeciągnij, aby zmienić kolejność",
 };

@@ -366,4 +366,8 @@ export const ps: Translation<typeof en> = {
   "editor.hdTooLong": "HD تر {seconds} ثانیو پورې ځایږي",
   "photo.movingPlus": "خوځنده پروفایل انځورونه له Parley Plus سره راځي.",
   "attach.allPhotos": "ټول انځورونه",
+  "viewOnce.textTitle": "د یو ځل لیدو پیغام",
+  "viewOnce.textNoun": "پیغام",
+  "viewOnce.openText": "د یو ځل لیدو پیغام پرانیزئ",
+  "viewOnce.tapToClose": "د بندولو لپاره هر ځای ټک وکړئ",
 };

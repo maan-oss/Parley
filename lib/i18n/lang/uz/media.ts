@@ -366,4 +366,8 @@ export const uz: Translation<typeof en> = {
   "editor.hdTooLong": "HD {seconds} soniyagacha sig‘adi",
   "photo.movingPlus": "Harakatlanuvchi profil rasmlari Parley Plus bilan keladi.",
   "attach.allPhotos": "Barcha suratlar",
+  "viewOnce.textTitle": "Bir marta ko‘riladigan xabar",
+  "viewOnce.textNoun": "Xabar",
+  "viewOnce.openText": "Bir marta ko‘riladigan xabarni ochish",
+  "viewOnce.tapToClose": "Yopish uchun istalgan joyga bosing",
 };

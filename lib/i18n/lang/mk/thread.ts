@@ -955,4 +955,7 @@ export const mk: Translation<typeof en> = {
   "place.shareEta": "Сподели време на пристигнување",
   "place.eta": "На пат сум кон {place}, околу {min} мин",
   "place.etaSent": "Времето на пристигнување е испратено",
+  "send.silent": "Испрати без звук",
+  "send.viewOnce": "Испрати за еднократен преглед",
+  "pinned.reorder": "Повлечете за преуредување",
 };

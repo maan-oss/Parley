@@ -39,7 +39,7 @@ import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { findChips, type Chip } from "@/lib/chips";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
+import { useLayer, Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
 import { TypingDots } from "./activity";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
@@ -97,7 +97,7 @@ const ENGLISH = translator("en");
 // `t` is the reader's language; callers not yet converted get English.
 export function previewBody(m: Message, t: Translate = ENGLISH) {
   if (m.deleted) return t("thread.preview.deleted");
-  if (m.meta.viewOnce) return m.kind === "video" ? t("media.viewOnce.videoTitle") : t("media.viewOnce.photoTitle");
+  if (m.meta.viewOnce) return m.kind === "video" ? t("media.viewOnce.videoTitle") : m.kind === "text" ? t("media.viewOnce.textTitle") : t("media.viewOnce.photoTitle");
   if (m.kind === "location" && m.meta.live) return t("thread.preview.live");
   if (m.kind === "location" && m.meta.arrived) return m.meta.place ? t("thread.preview.arrivedAt", { place: m.meta.place }) : t("thread.preview.arrived");
   switch (m.kind) {
@@ -1193,6 +1193,8 @@ function Content({
 
   switch (m.kind) {
     case "text": {
+      // Words sent view once: a card to open them, once.
+      if (m.meta.viewOnce && !m.deleted) return <ViewOnceBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} senderName={senderName} />;
       // A note that someone mentioned you in their status update, with View and Reshare while it lasts.
       if (m.meta.statusMention) {
         return (
@@ -3943,7 +3945,9 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState<{ url: string; kind: "image" | "video" } | null>(null);
   const video = m.kind === "video";
-  const noun = isVideoNote(m) ? t("thread.preview.videoNote") : video ? t("thread.preview.video") : t("thread.preview.photo");
+  const isText = m.kind === "text";
+  const [words, setWords] = useState<string | null>(null);
+  const noun = isText ? t("media.viewOnce.textNoun") : isVideoNote(m) ? t("thread.preview.videoNote") : video ? t("thread.preview.video") : t("thread.preview.photo");
   const openedBy = m.meta.openedBy ?? [];
   const opened = mine ? openedBy.length > 0 : openedBy.includes(state.me.id);
   const chat = state.chats.find((c) => c.id === m.chatId);
@@ -3952,10 +3956,17 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const open = async () => {
     if (busy || opened || mine) return;
     setBusy(true);
+    // The words are kept from this copy before opening, which takes them out of it.
+    const said = isText ? m.body : null;
     const res = await answered(() => openViewOnceMessage(m.id));
     if (!res.ok) {
       setBusy(false);
       return toast(errorText(res));
+    }
+    if (res.kind === "text") {
+      setBusy(false);
+      setWords(said ?? "");
+      return;
     }
     const url = await fetchObjectUrl(res.src);
     setBusy(false);
@@ -4007,7 +4018,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       {header && <div className="px-0.5">{header}</div>}
       <div data-view-once-bubble={m.id} className="flex w-[228px] max-w-full flex-col">
         {live ? (
-          <button type="button" data-view-once={m.id} onClick={() => void open()} disabled={busy} aria-label={video ? t("media.viewOnce.openVideo") : t("media.viewOnce.openPhoto")} className="group/once flex min-w-0 items-center gap-3 rounded-[12px] text-start">
+          <button type="button" data-view-once={m.id} onClick={() => void open()} disabled={busy} aria-label={isText ? t("media.viewOnce.openText") : video ? t("media.viewOnce.openVideo") : t("media.viewOnce.openPhoto")} className="group/once flex min-w-0 items-center gap-3 rounded-[12px] text-start">
             {face}
           </button>
         ) : (
@@ -4019,10 +4030,46 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       </div>
       {mounted &&
         createPortal(
-          <AnimatePresence>{shown && <ViewOnceViewer key="once" src={shown.url} kind={shown.kind} round={isVideoNote(m)} senderId={m.senderId} at={m.createdAt} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}</AnimatePresence>,
+          <AnimatePresence>
+            {shown && <ViewOnceViewer key="once" src={shown.url} kind={shown.kind as "image" | "video"} round={isVideoNote(m)} senderId={m.senderId} at={m.createdAt} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}
+            {words !== null && <ViewOnceWords key="words" words={words} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={() => setWords(null)} />}
+          </AnimatePresence>,
           document.body,
         )}
     </Bubble>
+  );
+}
+
+// View once words, over everything: they come in out of a blur, can't be selected or copied, and are gone once closed.
+function ViewOnceWords({ words, sub, onClose }: { words: string; sub: string; onClose: () => void }) {
+  const { t } = useI18n();
+  const reduce = useReduceMotion();
+  useLayer(true, onClose);
+  return (
+    <motion.div
+      role="dialog"
+      aria-label={t("media.viewOnce.textTitle")}
+      data-view-once-words
+      className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-black/80 px-8 text-white backdrop-blur-2xl select-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <motion.p
+        dir="auto"
+        className="max-h-[70dvh] max-w-[560px] overflow-y-auto text-center text-[24px] leading-[1.35] font-semibold [overflow-wrap:anywhere] whitespace-pre-wrap"
+        initial={reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(14px)", scale: 0.94 }}
+        animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+        exit={reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(18px)", scale: 1.04 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {words}
+      </motion.p>
+      <p className="mt-6 text-[13px] text-white/55">{sub}</p>
+      <p className="absolute bottom-[calc(env(safe-area-inset-bottom)+24px)] text-[13px] text-white/55">{t("media.viewOnce.tapToClose")}</p>
+    </motion.div>
   );
 }
 

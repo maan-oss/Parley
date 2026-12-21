@@ -366,4 +366,8 @@ export const ko: Translation<typeof en> = {
   "editor.hdTooLong": "HD는 {seconds}초까지 가능",
   "photo.movingPlus": "움직이는 프로필 사진은 Parley Plus에 포함돼요.",
   "attach.allPhotos": "모든 사진",
+  "viewOnce.textTitle": "한 번만 보는 메시지",
+  "viewOnce.textNoun": "메시지",
+  "viewOnce.openText": "한 번만 보는 메시지 열기",
+  "viewOnce.tapToClose": "아무 곳이나 탭하면 닫혀요",
 };

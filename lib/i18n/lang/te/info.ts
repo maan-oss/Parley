@@ -410,4 +410,11 @@ export const te: Translation<typeof en> = {
   "native.thisMonth": "ఈ నెల",
   "native.addCount_other": "{count} మందిని జోడించండి",
   "encryption.scanCode": "కోడ్ స్కాన్ చేయండి",
+  "exit.quiet": "నిశ్శబ్దంగా వదిలివేయండి",
+  "exit.quietText": "మీరు వెళ్లినట్లు గ్రూప్ అడ్మిన్‌లకు మాత్రమే కనిపిస్తుంది.",
+  "exit.quietAction": "నిశ్శబ్దంగా వదిలివేయండి",
+  "profile.mute": "{name}ని మ్యూట్ చేయండి",
+  "profile.unmute": "{name}ని అన్‌మ్యూట్ చేయండి",
+  "profile.muted": "{name} సందేశాలు శబ్దం లేకుండా వస్తాయి",
+  "profile.unmuted": "{name} అన్‌మ్యూట్ అయ్యారు",
 };

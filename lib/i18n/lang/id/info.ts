@@ -410,4 +410,11 @@ export const id: Translation<typeof en> = {
   "native.thisMonth": "Bulan ini",
   "native.addCount_other": "Tambahkan {count} orang",
   "encryption.scanCode": "Pindai kode",
+  "exit.quiet": "Keluar diam-diam",
+  "exit.quietText": "Hanya admin grup yang melihat kamu keluar.",
+  "exit.quietAction": "Keluar diam-diam",
+  "profile.mute": "Bisukan {name}",
+  "profile.unmute": "Bunyikan {name}",
+  "profile.muted": "Pesan dari {name} akan datang tanpa suara",
+  "profile.unmuted": "{name} tidak dibisukan lagi",
 };

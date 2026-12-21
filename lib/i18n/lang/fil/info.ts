@@ -410,4 +410,11 @@ export const fil: Translation<typeof en> = {
   "native.thisMonth": "Ngayong buwan",
   "native.addCount_other": "Magdagdag ng {count} tao",
   "encryption.scanCode": "I-scan ang code",
+  "exit.quiet": "Umalis nang tahimik",
+  "exit.quietText": "Mga admin lang ng grupo ang makakakita na umalis ka.",
+  "exit.quietAction": "Umalis nang tahimik",
+  "profile.mute": "I-mute si {name}",
+  "profile.unmute": "I-unmute si {name}",
+  "profile.muted": "Darating nang tahimik ang mga mensahe ni {name}",
+  "profile.unmuted": "Na-unmute si {name}",
 };

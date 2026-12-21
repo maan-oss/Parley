@@ -982,4 +982,7 @@ export const lv: Translation<typeof en> = {
   "place.shareEta": "Kopīgot ierašanās laiku",
   "place.eta": "Esmu ceļā uz {place}, apm. {min} min",
   "place.etaSent": "Ierašanās laiks nosūtīts",
+  "send.silent": "Sūtīt bez skaņas",
+  "send.viewOnce": "Sūtīt vienreizējai skatīšanai",
+  "pinned.reorder": "Velciet, lai mainītu secību",
 };

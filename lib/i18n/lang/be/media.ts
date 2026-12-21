@@ -381,4 +381,8 @@ export const be: Translation<typeof en> = {
   "editor.hdTooLong": "HD змяшчаецца да {seconds} секунд",
   "photo.movingPlus": "Рухомыя фота профілю даступныя з Parley Plus.",
   "attach.allPhotos": "Усе фота",
+  "viewOnce.textTitle": "Паведамленне для аднаго прагляду",
+  "viewOnce.textNoun": "Паведамленне",
+  "viewOnce.openText": "Адкрыць паведамленне для аднаго прагляду",
+  "viewOnce.tapToClose": "Націсніце дзе-небудзь, каб закрыць",
 };

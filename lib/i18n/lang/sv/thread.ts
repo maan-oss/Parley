@@ -955,4 +955,7 @@ export const sv: Translation<typeof en> = {
   "place.shareEta": "Dela ankomsttid",
   "place.eta": "På väg till {place}, ungefär {min} min",
   "place.etaSent": "Ankomsttid skickad",
+  "send.silent": "Skicka utan ljud",
+  "send.viewOnce": "Skicka för visning en gång",
+  "pinned.reorder": "Dra för att ändra ordning",
 };

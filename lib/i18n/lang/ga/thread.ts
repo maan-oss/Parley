@@ -1027,4 +1027,7 @@ export const ga: Translation<typeof en> = {
   "place.shareEta": "Comhroinn ETA",
   "place.eta": "Ar mo bhealach go {place}, timpeall {min} nóim",
   "place.etaSent": "ETA seolta",
+  "send.silent": "Seol gan fuaim",
+  "send.viewOnce": "Seol le féachaint uair amháin",
+  "pinned.reorder": "Tarraing le hathordú",
 };

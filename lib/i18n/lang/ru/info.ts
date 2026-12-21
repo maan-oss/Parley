@@ -436,4 +436,11 @@ export const ru: Translation<typeof en> = {
   "native.thisMonth": "В этом месяце",
   "native.addCount_other": "Добавить {count} человек",
   "encryption.scanCode": "Сканировать код",
+  "exit.quiet": "Выйти тихо",
+  "exit.quietText": "То, что вы вышли, увидят только администраторы группы.",
+  "exit.quietAction": "Выйти тихо",
+  "profile.mute": "Заглушить {name}",
+  "profile.unmute": "Включить звук {name}",
+  "profile.muted": "Сообщения от {name} будут приходить без звука",
+  "profile.unmuted": "Звук {name} включён",
 };

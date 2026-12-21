@@ -7,7 +7,7 @@ import { takeUnreadAtOpen } from "@/lib/unread-at-open";
 import { JUMP_EVENT, goBack, useAppRouter } from "./app-nav";
 import { EDIT_WINDOW_MS, MAX_PINS, UNSEND_WINDOW_MS, type PinFor } from "@/lib/message-policy";
 import { isPinMessage, pinChange, pinnedNow } from "@/lib/pins";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, Reorder, useDragControls } from "motion/react";
 import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -17,9 +17,9 @@ import { livingSceneOf } from "./living-scene";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
-import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote, GripVertical } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -885,6 +885,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const now = useNow(60_000);
   // Pinned messages that are still pinned, newest pin first. The banner shows the latest one.
   const chatMessages = chat ? state.messages[chat.id] : undefined;
+  const order = chat?.pinOrder;
   const pinnedList = useMemo(() => {
     const list = chatMessages ?? [];
     const pins = pinnedNow(list, now ?? nowAtMount);
@@ -892,8 +893,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     return list
       .filter((m) => pins.has(m.id))
       .map((m) => ({ ...m, pinnedAt: pins.get(m.id)!.at, pinnedUntil: pins.get(m.id)!.until }))
-      .sort((a, b) => b.pinnedAt - a.pinnedAt);
-  }, [chatMessages, now, nowAtMount]);
+      .sort((a, b) => {
+        // This person's own order first (All pinned messages, dragged), then newest pin first.
+        const ia = order?.indexOf(a.id) ?? -1;
+        const ib = order?.indexOf(b.id) ?? -1;
+        if (ia !== ib) return ia === -1 ? -1 : ib === -1 ? 1 : ia - ib;
+        return b.pinnedAt - a.pinnedAt;
+      });
+  }, [chatMessages, now, nowAtMount, order]);
   // Pinning and unpinning send a pin message, sealed to the chat like any other, so the server never learns which message it is.
   const sendPin = useCallback(
     (target: Id, value: boolean, span?: PinFor) => {
@@ -2250,6 +2257,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         onClose={() => setPinsOpen(false)}
         onJump={(id) => jump(id)}
         onUnpin={(id) => sendPin(id, false)}
+        onReorder={(ids) => act({ type: "chat", chatId: chat.id, patch: { pinOrder: ids } })}
       />
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       <WallpaperSheet open={wallOpen} onClose={() => setWallOpen(false)} chat={chat} />
@@ -3171,17 +3179,27 @@ function PinnedBar({ pins, state, compact = false, onJump, onList }: { pins: Mes
 
 // Every pinned message, newest pin first: who sent it, a line of it and how long it stays. A tap goes to it; Unpin
 // takes it off the top.
-function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { open: boolean; pins: Message[]; state: State; canUnpin: boolean; onClose: () => void; onJump: (id: Id) => void; onUnpin: (id: Id) => void }) {
+function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin, onReorder }: { open: boolean; pins: Message[]; state: State; canUnpin: boolean; onClose: () => void; onJump: (id: Id) => void; onUnpin: (id: Id) => void; onReorder: (ids: Id[]) => void }) {
   const { t, format } = useI18n();
+  // Dragged by the handle at the end of each row: the order is this person's own, kept with the chat.
+  const [ids, setIds] = useState<Id[]>(() => pins.map((p) => p.id));
+  const key = pins.map((p) => p.id).join(",");
+  const [seenKey, setSeenKey] = useState(key);
+  if (seenKey !== key) {
+    setSeenKey(key);
+    setIds(pins.map((p) => p.id));
+  }
+  const byId = new Map(pins.map((p) => [p.id, p]));
+  const shown = ids.map((id) => byId.get(id)).filter((p): p is Message => !!p);
   return (
     <Sheet open={open && pins.length > 0} onClose={onClose} title={t("thread.pinned.all")}>
-      <ul role="list" className="flex flex-col px-3 pb-6">
-        {pins.map((p) => {
+      <Reorder.Group as="ul" axis="y" values={ids} onReorder={setIds} role="list" className="flex flex-col px-3 pb-6">
+        {shown.map((p) => {
           const own = p.senderId === state.me.id;
           const who = own ? state.me : state.users[p.senderId];
           const thumb = quoteThumb(p);
           return (
-            <li key={p.id} className="flex items-center gap-1">
+            <PinRow key={p.id} id={p.id} reorderable={pins.length > 1} onDrop={() => onReorder(ids)}>
               <button
                 type="button"
                 onClick={() => {
@@ -3204,11 +3222,42 @@ function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { 
                 )}
               </button>
               {canUnpin && <IconButton label={t("thread.msg.unpin")} icon={PinOff} tone="ghost" size="sm" className="text-muted-foreground" onClick={() => onUnpin(p.id)} />}
-            </li>
+            </PinRow>
           );
         })}
-      </ul>
+      </Reorder.Group>
     </Sheet>
+  );
+}
+
+// One pinned message in the list, lifted and moved by its handle.
+function PinRow({ id, reorderable, onDrop, children }: { id: Id; reorderable: boolean; onDrop: () => void; children: ReactNode }) {
+  const { t } = useI18n();
+  const controls = useDragControls();
+  return (
+    <Reorder.Item
+      value={id}
+      dragListener={false}
+      dragControls={controls}
+      onDragEnd={onDrop}
+      whileDrag={{ scale: 1.03, boxShadow: "0 18px 36px -18px rgb(0 0 0 / 0.45)", zIndex: 2 }}
+      className="relative flex items-center gap-1 rounded-2xl bg-(--sheet-bg,var(--background))"
+      data-pin-row={id}
+    >
+      {children}
+      {reorderable && (
+        <span
+          role="button"
+          tabIndex={-1}
+          aria-label={t("thread.pinned.reorder")}
+          onPointerDown={(e) => controls.start(e)}
+          className="grid size-9 shrink-0 cursor-grab touch-none place-items-center text-muted-foreground active:cursor-grabbing"
+          data-pin-handle
+        >
+          <GripVertical size={18} strokeWidth={2} aria-hidden />
+        </span>
+      )}
+    </Reorder.Item>
   );
 }
 

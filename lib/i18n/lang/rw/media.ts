@@ -366,4 +366,8 @@ export const rw: Translation<typeof en> = {
   "editor.hdTooLong": "HD ikwirwamo kugeza ku masegonda {seconds}",
   "photo.movingPlus": "Amafoto y’umwirondoro agenda aza na Parley Plus.",
   "attach.allPhotos": "Amafoto yose",
+  "viewOnce.textTitle": "Ubutumwa burebwa rimwe",
+  "viewOnce.textNoun": "Ubutumwa",
+  "viewOnce.openText": "Fungura ubutumwa burebwa rimwe",
+  "viewOnce.tapToClose": "Kanda aho ari ho hose ngo ufunge",
 };

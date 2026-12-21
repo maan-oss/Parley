@@ -429,4 +429,11 @@ export const cs: Translation<typeof en> = {
   "native.thisMonth": "Tento měsíc",
   "native.addCount_other": "Přidat {count} lidí",
   "encryption.scanCode": "Naskenovat kód",
+  "exit.quiet": "Odejít potichu",
+  "exit.quietText": "Že jste odešli, uvidí jen správci skupiny.",
+  "exit.quietAction": "Odejít potichu",
+  "profile.mute": "Ztlumit {name}",
+  "profile.unmute": "Zrušit ztlumení {name}",
+  "profile.muted": "Zprávy od {name} přijdou potichu",
+  "profile.unmuted": "{name} už není ztlumen",
 };

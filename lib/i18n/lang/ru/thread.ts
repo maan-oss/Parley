@@ -1015,4 +1015,7 @@ export const ru: Translation<typeof en> = {
   "place.shareEta": "Поделиться временем прибытия",
   "place.eta": "Еду в {place}, примерно {min} мин",
   "place.etaSent": "Время прибытия отправлено",
+  "send.silent": "Отправить без звука",
+  "send.viewOnce": "Отправить для одного просмотра",
+  "pinned.reorder": "Перетащите, чтобы изменить порядок",
 };

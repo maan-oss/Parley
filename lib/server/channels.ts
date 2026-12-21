@@ -584,6 +584,49 @@ export async function setCommentsOn(viewer: string, channelId: string, on: boole
   return { ok: true };
 }
 
+// The owner's own changes to the whole channel: who can find it, wiping its posts, and deleting it.
+async function ownerOf(viewer: string, channelId: string): Promise<Failure | null> {
+  if (!CHANNEL_ID.test(channelId)) return failure("channels.notFound");
+  const place = await placeIn(viewer, channelId);
+  if (!place) return failure("channels.notFound");
+  if (place.role !== "owner") return failure("channels.ownerOnly");
+  return null;
+}
+
+export async function setVisibility(viewer: string, channelId: string, visibility: string): Promise<Result> {
+  const refused = await ownerOf(viewer, channelId);
+  if (refused) return refused;
+  if (!isChannelVisibility(visibility)) return failure("channels.invalid");
+  await run("UPDATE channels SET visibility = ? WHERE id = ?", [visibility, channelId]);
+  return { ok: true };
+}
+
+// Every post (and with them their comments, reactions and votes) gone; the channel and its followers stay.
+export async function clearPosts(viewer: string, channelId: string): Promise<Result> {
+  const refused = await ownerOf(viewer, channelId);
+  if (refused) return refused;
+  await run("DELETE FROM channel_posts WHERE channel_id = ?", [channelId]);
+  return { ok: true };
+}
+
+// The channel itself gone, for everyone: posts, follows, admins and all go with it (their tables cascade).
+export async function deleteChannel(viewer: string, channelId: string): Promise<Result> {
+  const refused = await ownerOf(viewer, channelId);
+  if (refused) return refused;
+  await run("DELETE FROM channels WHERE id = ?", [channelId]);
+  return { ok: true };
+}
+
+// The channels this person owns or runs, for Settings: their name, colour, follower count, their part in it, and who
+// can find it.
+export async function managedChannelsFor(viewer: string): Promise<{ id: string; name: string; hue: number; role: "owner" | "admin"; followers: number; visibility: string; comments: boolean }[]> {
+  const rows = await all<{ id: string; name: string; hue: number | string; owner_id: string; visibility: string; comments: boolean; followers: number | string }>(
+    "SELECT c.id, c.name, c.hue, c.owner_id, c.visibility, c.comments, (SELECT COUNT(*) FROM channel_follows f WHERE f.channel_id = c.id) AS followers FROM channels c WHERE c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a JOIN channel_follows f ON f.channel_id = a.channel_id AND f.user_id = a.user_id WHERE a.channel_id = c.id AND a.user_id = ?) ORDER BY c.name",
+    [viewer, viewer],
+  );
+  return rows.map((r) => ({ id: r.id, name: r.name, hue: Number(r.hue), role: r.owner_id === viewer ? "owner" : "admin", followers: Number(r.followers), visibility: r.visibility, comments: !!r.comments }));
+}
+
 // ----- Posting -----
 
 // Posts to a channel, by its owner or an admin. Returns the post as the poster sees it.

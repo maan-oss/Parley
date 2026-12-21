@@ -955,4 +955,7 @@ export const kn: Translation<typeof en> = {
   "place.shareEta": "ತಲುಪುವ ಸಮಯ ಹಂಚಿ",
   "place.eta": "{place}ಗೆ ಬರುತ್ತಿದ್ದೇನೆ, ಸುಮಾರು {min} ನಿಮಿ",
   "place.etaSent": "ತಲುಪುವ ಸಮಯ ಕಳುಹಿಸಲಾಗಿದೆ",
+  "send.silent": "ಶಬ್ದವಿಲ್ಲದೆ ಕಳುಹಿಸಿ",
+  "send.viewOnce": "ಒಮ್ಮೆ ನೋಡಲು ಕಳುಹಿಸಿ",
+  "pinned.reorder": "ಕ್ರಮ ಬದಲಿಸಲು ಎಳೆಯಿರಿ",
 };

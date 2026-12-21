@@ -378,4 +378,8 @@ export const en = {
   "editor.hdTooLong": "HD fits up to {seconds} seconds",
   "photo.movingPlus": "Moving profile photos come with Parley Plus.",
   "attach.allPhotos": "All photos",
+  "viewOnce.textTitle": "View once message",
+  "viewOnce.textNoun": "Message",
+  "viewOnce.openText": "Open view once message",
+  "viewOnce.tapToClose": "Tap anywhere to close",
 } satisfies Messages;

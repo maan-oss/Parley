@@ -366,4 +366,8 @@ export const ka: Translation<typeof en> = {
   "editor.hdTooLong": "HD-ში ეტევა {seconds} წამამდე",
   "photo.movingPlus": "მოძრავი პროფილის ფოტოები Parley Plus-ს მოჰყვება.",
   "attach.allPhotos": "ყველა ფოტო",
+  "viewOnce.textTitle": "ერთხელ სანახავი შეტყობინება",
+  "viewOnce.textNoun": "შეტყობინება",
+  "viewOnce.openText": "ერთხელ სანახავი შეტყობინების გახსნა",
+  "viewOnce.tapToClose": "დასახურად შეეხეთ ნებისმიერ ადგილს",
 };

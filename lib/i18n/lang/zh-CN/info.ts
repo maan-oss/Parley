@@ -410,4 +410,11 @@ export const zhCN: Translation<typeof en> = {
   "native.thisMonth": "本月",
   "native.addCount_other": "添加 {count} 人",
   "encryption.scanCode": "扫描二维码",
+  "exit.quiet": "悄悄退出",
+  "exit.quietText": "只有群管理员会看到你已退出。",
+  "exit.quietAction": "悄悄退出",
+  "profile.mute": "将 {name} 静音",
+  "profile.unmute": "取消 {name} 的静音",
+  "profile.muted": "来自 {name} 的消息将静音送达",
+  "profile.unmuted": "已取消 {name} 的静音",
 };

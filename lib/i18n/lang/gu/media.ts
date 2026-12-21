@@ -366,4 +366,8 @@ export const gu: Translation<typeof en> = {
   "editor.hdTooLong": "HD માં {seconds} સેકન્ડ સુધી સમાય",
   "photo.movingPlus": "હલતા પ્રોફાઇલ ફોટા Parley Plus સાથે મળે છે.",
   "attach.allPhotos": "બધા ફોટા",
+  "viewOnce.textTitle": "એકવાર જોવાનો સંદેશ",
+  "viewOnce.textNoun": "સંદેશ",
+  "viewOnce.openText": "એકવાર જોવાનો સંદેશ ખોલો",
+  "viewOnce.tapToClose": "બંધ કરવા ક્યાંય પણ ટૅપ કરો",
 };

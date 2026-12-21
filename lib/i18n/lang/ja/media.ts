@@ -366,4 +366,8 @@ export const ja: Translation<typeof en> = {
   "editor.hdTooLong": "HDは{seconds}秒まで",
   "photo.movingPlus": "動くプロフィール写真は Parley Plus で使えます。",
   "attach.allPhotos": "すべての写真",
+  "viewOnce.textTitle": "1回だけ表示のメッセージ",
+  "viewOnce.textNoun": "メッセージ",
+  "viewOnce.openText": "1回だけ表示のメッセージを開く",
+  "viewOnce.tapToClose": "どこかをタップして閉じる",
 };

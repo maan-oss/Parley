@@ -417,4 +417,11 @@ export const ca: Translation<typeof en> = {
   "native.thisMonth": "Aquest mes",
   "native.addCount_other": "Afegeix {count} persones",
   "encryption.scanCode": "Escaneja el codi",
+  "exit.quiet": "Surt en silenci",
+  "exit.quietText": "Només els administradors del grup veuen que has sortit.",
+  "exit.quietAction": "Surt en silenci",
+  "profile.mute": "Silencia {name}",
+  "profile.unmute": "Deixa de silenciar {name}",
+  "profile.muted": "Els missatges de {name} arribaran sense so",
+  "profile.unmuted": "{name} ja no està silenciat",
 };

@@ -410,4 +410,11 @@ export const pa: Translation<typeof en> = {
   "native.thisMonth": "ਇਸ ਮਹੀਨੇ",
   "native.addCount_other": "{count} ਲੋਕਾਂ ਨੂੰ ਜੋੜੋ",
   "encryption.scanCode": "ਕੋਡ ਸਕੈਨ ਕਰੋ",
+  "exit.quiet": "ਚੁੱਪਚਾਪ ਛੱਡੋ",
+  "exit.quietText": "ਸਿਰਫ਼ ਗਰੁੱਪ ਐਡਮਿਨ ਵੇਖਣਗੇ ਕਿ ਤੁਸੀਂ ਚਲੇ ਗਏ।",
+  "exit.quietAction": "ਚੁੱਪਚਾਪ ਛੱਡੋ",
+  "profile.mute": "{name} ਨੂੰ ਮਿਊਟ ਕਰੋ",
+  "profile.unmute": "{name} ਨੂੰ ਅਨਮਿਊਟ ਕਰੋ",
+  "profile.muted": "{name} ਦੇ ਸੁਨੇਹੇ ਬਿਨਾਂ ਆਵਾਜ਼ ਆਉਣਗੇ",
+  "profile.unmuted": "{name} ਅਨਮਿਊਟ ਹੋਏ",
 };

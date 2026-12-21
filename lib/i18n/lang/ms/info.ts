@@ -410,4 +410,11 @@ export const ms: Translation<typeof en> = {
   "native.thisMonth": "Bulan ini",
   "native.addCount_other": "Tambah {count} orang",
   "encryption.scanCode": "Imbas kod",
+  "exit.quiet": "Keluar senyap",
+  "exit.quietText": "Hanya admin kumpulan nampak anda keluar.",
+  "exit.quietAction": "Keluar senyap",
+  "profile.mute": "Senyapkan {name}",
+  "profile.unmute": "Nyahsenyap {name}",
+  "profile.muted": "Mesej daripada {name} akan datang senyap",
+  "profile.unmuted": "{name} dinyahsenyap",
 };

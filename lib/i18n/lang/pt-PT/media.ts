@@ -368,4 +368,8 @@ export const ptPT: Translation<typeof en> = {
   "editor.hdTooLong": "Em HD cabem até {seconds} segundos",
   "photo.movingPlus": "As fotografias de perfil em movimento vêm com o Parley Plus.",
   "attach.allPhotos": "Todas as fotografias",
+  "viewOnce.textTitle": "Mensagem de visualização única",
+  "viewOnce.textNoun": "Mensagem",
+  "viewOnce.openText": "Abrir mensagem de visualização única",
+  "viewOnce.tapToClose": "Toque em qualquer lado para fechar",
 };

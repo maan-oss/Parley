@@ -1158,6 +1158,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const fxTimer = useRef<number | undefined>(undefined);
   const fxHeld = useRef(false);
   const effectNext = useRef<EffectName | null>(null);
+  // Held Send's "Send without sound": the next message alerts quietly.
+  const silentNext = useRef(false);
+  // And "Send as view once": the words open once for each person, then go.
+  const onceNext = useRef(false);
   // Kept mounted once opened, so it closes with its own motion.
   const fxSeen = useLatch(!!fx);
   const openEffects = (el: HTMLElement) => {
@@ -1173,11 +1177,17 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     // The effect picked from held Send, if any, goes with this message only.
     const effect = effectNext.current;
     effectNext.current = null;
+    const hush = silentNext.current;
+    silentNext.current = false;
+    const once = onceNext.current;
+    onceNext.current = false;
     if (
       !editing &&
       !checked &&
       guard.check(body, () => {
         effectNext.current = effect;
+        silentNext.current = hush;
+        onceNext.current = once;
         submit(true, typing);
       })
     )
@@ -1189,7 +1199,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       onCancelEdit();
     } else {
       const from = taRef.current ? textOrigin(taRef.current) : null;
-      const sent = sendTo({ kind: "text", body, meta: { ...withAsk(mentionsFor(body)), ...(effect ? { effect } : {}) }, replyToId: reply });
+      const sent = sendTo({ kind: "text", body, meta: { ...withAsk(mentionsFor(body)), ...(effect ? { effect } : {}), ...(hush ? { silent: true } : {}), ...(once ? { viewOnce: true } : {}) }, replyToId: reply });
       if (sent) armText(sent, from);
       if (sent && ask) setAsk(chat.id, null);
       // The box's placeholder waits until the words have lifted out of it, then fades back in (lib/send-flight.ts lets it
@@ -2583,6 +2593,20 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           effectNext.current = name;
           submit();
         }}
+        onSilent={() => {
+          setFx(null);
+          silentNext.current = true;
+          submit();
+        }}
+        onViewOnce={
+          editing || broadcast
+            ? undefined
+            : () => {
+                setFx(null);
+                onceNext.current = true;
+                submit();
+              }
+        }
       />
       )}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />

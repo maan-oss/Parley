@@ -966,4 +966,7 @@ export const en = {
   "place.shareEta": "Share ETA",
   "place.eta": "On my way to {place}, about {min} min",
   "place.etaSent": "ETA sent",
+  "send.silent": "Send without sound",
+  "send.viewOnce": "Send as view once",
+  "pinned.reorder": "Drag to reorder",
 } satisfies Messages;

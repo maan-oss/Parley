@@ -967,4 +967,7 @@ export const he: Translation<typeof en> = {
   "place.shareEta": "שיתוף זמן הגעה",
   "place.eta": "בדרך ל־{place}, בערך {min} דק׳",
   "place.etaSent": "זמן ההגעה נשלח",
+  "send.silent": "שליחה בלי צליל",
+  "send.viewOnce": "שליחה לצפייה חד־פעמית",
+  "pinned.reorder": "גררו כדי לסדר מחדש",
 };

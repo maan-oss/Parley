@@ -366,4 +366,8 @@ export const af: Translation<typeof en> = {
   "editor.hdTooLong": "HD pas tot {seconds} sekondes",
   "photo.movingPlus": "Bewegende profielfoto’s kom met Parley Plus.",
   "attach.allPhotos": "Alle foto's",
+  "viewOnce.textTitle": "Kyk-een-keer-boodskap",
+  "viewOnce.textNoun": "Boodskap",
+  "viewOnce.openText": "Maak kyk-een-keer-boodskap oop",
+  "viewOnce.tapToClose": "Tik enige plek om toe te maak",
 };

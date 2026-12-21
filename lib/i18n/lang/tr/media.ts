@@ -366,4 +366,8 @@ export const tr: Translation<typeof en> = {
   "editor.hdTooLong": "HD en fazla {seconds} saniyeye sığar",
   "photo.movingPlus": "Hareketli profil fotoğrafları Parley Plus ile gelir.",
   "attach.allPhotos": "Tüm fotoğraflar",
+  "viewOnce.textTitle": "Bir kez görüntülenen mesaj",
+  "viewOnce.textNoun": "Mesaj",
+  "viewOnce.openText": "Bir kez görüntülenen mesajı aç",
+  "viewOnce.tapToClose": "Kapatmak için herhangi bir yere dokun",
 };

@@ -410,4 +410,11 @@ export const ps: Translation<typeof en> = {
   "native.thisMonth": "دا میاشت",
   "native.addCount_other": "{count} کسان زیات کړئ",
   "encryption.scanCode": "کوډ سکن کړئ",
+  "exit.quiet": "په چوپتیا ووځئ",
+  "exit.quietText": "یوازې د ډلې مدیران وینې چې تاسې ووتلئ.",
+  "exit.quietAction": "په چوپتیا ووځئ",
+  "profile.mute": "{name} چوپ کړئ",
+  "profile.unmute": "{name} غږیز کړئ",
+  "profile.muted": "د {name} پیغامونه به بې غږه راځي",
+  "profile.unmuted": "{name} نور چوپ نه دی",
 };

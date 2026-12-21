@@ -955,4 +955,7 @@ export const bn: Translation<typeof en> = {
   "place.shareEta": "পৌঁছানোর সময় শেয়ার",
   "place.eta": "{place}-এ যাচ্ছি, প্রায় {min} মিনিট",
   "place.etaSent": "পৌঁছানোর সময় পাঠানো হয়েছে",
+  "send.silent": "শব্দ ছাড়া পাঠান",
+  "send.viewOnce": "একবার দেখার জন্য পাঠান",
+  "pinned.reorder": "সাজাতে টেনে আনুন",
 };

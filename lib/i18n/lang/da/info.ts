@@ -410,4 +410,11 @@ export const da: Translation<typeof en> = {
   "native.thisMonth": "Denne måned",
   "native.addCount_other": "Tilføj {count} personer",
   "encryption.scanCode": "Scan kode",
+  "exit.quiet": "Forlad stille",
+  "exit.quietText": "Kun gruppens administratorer kan se, at du forlod den.",
+  "exit.quietAction": "Forlad stille",
+  "profile.mute": "Slå {name} fra",
+  "profile.unmute": "Slå {name} til",
+  "profile.muted": "Beskeder fra {name} kommer lydløst",
+  "profile.unmuted": "{name} er slået til igen",
 };

@@ -410,4 +410,11 @@ export const ky: Translation<typeof en> = {
   "native.thisMonth": "Ушул ай",
   "native.addCount_other": "{count} адам кошуу",
   "encryption.scanCode": "Кодду сканерлөө",
+  "exit.quiet": "Үнсүз чыгуу",
+  "exit.quietText": "Чыкканыңызды топтун админдери гана көрөт.",
+  "exit.quietAction": "Үнсүз чыгуу",
+  "profile.mute": "{name} үнүн өчүрүү",
+  "profile.unmute": "{name} үнүн күйгүзүү",
+  "profile.muted": "{name} билдирүүлөрү үнсүз келет",
+  "profile.unmuted": "{name} үнү күйгүзүлдү",
 };

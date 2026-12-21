@@ -955,4 +955,7 @@ export const fa: Translation<typeof en> = {
   "place.shareEta": "اشتراک زمان رسیدن",
   "place.eta": "در راه {place} هستم، حدود {min} دقیقه",
   "place.etaSent": "زمان رسیدن ارسال شد",
+  "send.silent": "ارسال بدون صدا",
+  "send.viewOnce": "ارسال برای یک‌بار دیدن",
+  "pinned.reorder": "برای جابه‌جایی بکشید",
 };

@@ -955,4 +955,7 @@ export const sw: Translation<typeof en> = {
   "place.shareEta": "Shiriki muda wa kufika",
   "place.eta": "Niko njiani kwenda {place}, kama dak {min}",
   "place.etaSent": "Muda wa kufika umetumwa",
+  "send.silent": "Tuma bila sauti",
+  "send.viewOnce": "Tuma ionekane mara moja",
+  "pinned.reorder": "Buruta kupanga upya",
 };

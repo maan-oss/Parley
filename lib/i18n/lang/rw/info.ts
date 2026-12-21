@@ -410,4 +410,11 @@ export const rw: Translation<typeof en> = {
   "native.thisMonth": "Uku kwezi",
   "native.addCount_other": "Ongeramo abantu {count}",
   "encryption.scanCode": "Sikana kode",
+  "exit.quiet": "Sohoka bucece",
+  "exit.quietText": "Abayobozi b’itsinda gusa ni bo babona ko wasohotse.",
+  "exit.quietAction": "Sohoka bucece",
+  "profile.mute": "Cecekesha {name}",
+  "profile.unmute": "Garura ijwi rya {name}",
+  "profile.muted": "Ubutumwa bwa {name} buzaza nta jwi",
+  "profile.unmuted": "{name} ntacecekeshejwe",
 };

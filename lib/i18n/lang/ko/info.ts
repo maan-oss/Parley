@@ -410,4 +410,11 @@ export const ko: Translation<typeof en> = {
   "native.thisMonth": "이번 달",
   "native.addCount_other": "{count}명 추가",
   "encryption.scanCode": "코드 스캔",
+  "exit.quiet": "조용히 나가기",
+  "exit.quietText": "나간 사실은 그룹 관리자만 볼 수 있어요.",
+  "exit.quietAction": "조용히 나가기",
+  "profile.mute": "{name} 알림 끄기",
+  "profile.unmute": "{name} 알림 켜기",
+  "profile.muted": "{name}의 메시지가 소리 없이 와요",
+  "profile.unmuted": "{name} 알림을 켰어요",
 };

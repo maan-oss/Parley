@@ -366,4 +366,8 @@ export const nl: Translation<typeof en> = {
   "editor.hdTooLong": "In HD past tot {seconds} seconden",
   "photo.movingPlus": "Bewegende profielfoto’s horen bij Parley Plus.",
   "attach.allPhotos": "Alle foto's",
+  "viewOnce.textTitle": "Bericht voor eenmalig bekijken",
+  "viewOnce.textNoun": "Bericht",
+  "viewOnce.openText": "Bericht voor eenmalig bekijken openen",
+  "viewOnce.tapToClose": "Tik ergens om te sluiten",
 };

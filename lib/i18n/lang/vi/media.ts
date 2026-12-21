@@ -366,4 +366,8 @@ export const vi: Translation<typeof en> = {
   "editor.hdTooLong": "HD chứa được tối đa {seconds} giây",
   "photo.movingPlus": "Ảnh hồ sơ chuyển động có trong Parley Plus.",
   "attach.allPhotos": "Tất cả ảnh",
+  "viewOnce.textTitle": "Tin nhắn xem một lần",
+  "viewOnce.textNoun": "Tin nhắn",
+  "viewOnce.openText": "Mở tin nhắn xem một lần",
+  "viewOnce.tapToClose": "Chạm vào bất kỳ đâu để đóng",
 };

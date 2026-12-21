@@ -955,4 +955,7 @@ export const zu: Translation<typeof en> = {
   "place.shareEta": "Yabelana ngesikhathi sokufika",
   "place.eta": "Ngisendleleni eya e-{place}, cishe imiz {min}",
   "place.etaSent": "Isikhathi sokufika sithunyelwe",
+  "send.silent": "Thumela ngaphandle komsindo",
+  "send.viewOnce": "Thumela ukuze kubukwe kanye",
+  "pinned.reorder": "Hudula ukuze uhlele kabusha",
 };

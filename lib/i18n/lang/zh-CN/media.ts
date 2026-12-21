@@ -366,4 +366,8 @@ export const zhCN: Translation<typeof en> = {
   "editor.hdTooLong": "高清最长可容纳 {seconds} 秒",
   "photo.movingPlus": "动态头像需要 Parley Plus。",
   "attach.allPhotos": "所有照片",
+  "viewOnce.textTitle": "阅后即焚消息",
+  "viewOnce.textNoun": "消息",
+  "viewOnce.openText": "打开阅后即焚消息",
+  "viewOnce.tapToClose": "轻触任意处关闭",
 };

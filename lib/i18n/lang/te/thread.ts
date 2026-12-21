@@ -955,4 +955,7 @@ export const te: Translation<typeof en> = {
   "place.shareEta": "చేరే సమయం పంచుకోండి",
   "place.eta": "{place}కి వస్తున్నా, సుమారు {min} ని",
   "place.etaSent": "చేరే సమయం పంపబడింది",
+  "send.silent": "శబ్దం లేకుండా పంపండి",
+  "send.viewOnce": "ఒక్కసారి చూడటానికి పంపండి",
+  "pinned.reorder": "క్రమం మార్చడానికి లాగండి",
 };

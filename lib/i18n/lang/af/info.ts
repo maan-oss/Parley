@@ -410,4 +410,11 @@ export const af: Translation<typeof en> = {
   "native.thisMonth": "Hierdie maand",
   "native.addCount_other": "Voeg {count} mense by",
   "encryption.scanCode": "Skandeer kode",
+  "exit.quiet": "Verlaat stil",
+  "exit.quietText": "Net die groep se admins sien dat jy weg is.",
+  "exit.quietAction": "Verlaat stil",
+  "profile.mute": "Demp {name}",
+  "profile.unmute": "Ontdemp {name}",
+  "profile.muted": "Boodskappe van {name} kom stil",
+  "profile.unmuted": "{name} is ontdemp",
 };

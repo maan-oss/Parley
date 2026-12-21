@@ -372,4 +372,8 @@ export const lv: Translation<typeof en> = {
   "editor.hdTooLong": "HD ietilpst līdz {seconds} sekundēm",
   "photo.movingPlus": "Kustīgi profila attēli ir pieejami ar Parley Plus.",
   "attach.allPhotos": "Visi foto",
+  "viewOnce.textTitle": "Vienreiz skatāma ziņa",
+  "viewOnce.textNoun": "Ziņa",
+  "viewOnce.openText": "Atvērt vienreiz skatāmu ziņu",
+  "viewOnce.tapToClose": "Pieskarieties jebkur, lai aizvērtu",
 };

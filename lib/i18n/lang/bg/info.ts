@@ -410,4 +410,11 @@ export const bg: Translation<typeof en> = {
   "native.thisMonth": "Този месец",
   "native.addCount_other": "Добавяне на {count} души",
   "encryption.scanCode": "Сканиране на кода",
+  "exit.quiet": "Напусни тихо",
+  "exit.quietText": "Само администраторите на групата виждат, че сте напуснали.",
+  "exit.quietAction": "Напусни тихо",
+  "profile.mute": "Заглуши {name}",
+  "profile.unmute": "Включи {name}",
+  "profile.muted": "Съобщенията от {name} ще идват тихо",
+  "profile.unmuted": "{name} вече не е заглушен",
 };

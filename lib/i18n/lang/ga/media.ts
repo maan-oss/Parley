@@ -384,4 +384,8 @@ export const ga: Translation<typeof en> = {
   "editor.hdTooLong": "Luíonn HD le suas le {seconds} soicind",
   "photo.movingPlus": "Tagann grianghraif phróifíle ghluaiste le Parley Plus.",
   "attach.allPhotos": "Gach grianghraf",
+  "viewOnce.textTitle": "Teachtaireacht le féachaint uair amháin",
+  "viewOnce.textNoun": "Teachtaireacht",
+  "viewOnce.openText": "Oscail an teachtaireacht le féachaint uair amháin",
+  "viewOnce.tapToClose": "Tapáil áit ar bith le dúnadh",
 };

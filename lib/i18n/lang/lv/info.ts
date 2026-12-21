@@ -423,4 +423,11 @@ export const lv: Translation<typeof en> = {
   "native.thisMonth": "Šomēnes",
   "native.addCount_other": "Pievienot {count} personas",
   "encryption.scanCode": "Skenēt kodu",
+  "exit.quiet": "Iziet klusi",
+  "exit.quietText": "Ka izgājāt, redzēs tikai grupas administratori.",
+  "exit.quietAction": "Iziet klusi",
+  "profile.mute": "Apklusināt {name}",
+  "profile.unmute": "Ieslēgt {name} skaņu",
+  "profile.muted": "{name} ziņas nāks klusi",
+  "profile.unmuted": "{name} vairs nav apklusināts",
 };

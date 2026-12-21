@@ -366,4 +366,8 @@ export const bg: Translation<typeof en> = {
   "editor.hdTooLong": "HD побира до {seconds} секунди",
   "photo.movingPlus": "Движещите се профилни снимки идват с Parley Plus.",
   "attach.allPhotos": "Всички снимки",
+  "viewOnce.textTitle": "Съобщение за еднократен преглед",
+  "viewOnce.textNoun": "Съобщение",
+  "viewOnce.openText": "Отвори съобщението за еднократен преглед",
+  "viewOnce.tapToClose": "Докоснете където и да е, за да затворите",
 };

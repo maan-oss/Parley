@@ -410,4 +410,11 @@ export const fi: Translation<typeof en> = {
   "native.thisMonth": "Tässä kuussa",
   "native.addCount_other": "Lisää {count} henkilöä",
   "encryption.scanCode": "Skannaa koodi",
+  "exit.quiet": "Poistu hiljaa",
+  "exit.quietText": "Vain ryhmän ylläpitäjät näkevät, että lähdit.",
+  "exit.quietAction": "Poistu hiljaa",
+  "profile.mute": "Mykistä {name}",
+  "profile.unmute": "Poista mykistys: {name}",
+  "profile.muted": "Viestit käyttäjältä {name} tulevat äänettä",
+  "profile.unmuted": "{name} ei ole enää mykistetty",
 };

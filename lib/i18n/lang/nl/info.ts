@@ -410,4 +410,11 @@ export const nl: Translation<typeof en> = {
   "native.thisMonth": "Deze maand",
   "native.addCount_other": "{count} personen toevoegen",
   "encryption.scanCode": "Code scannen",
+  "exit.quiet": "Stil verlaten",
+  "exit.quietText": "Alleen de beheerders van de groep zien dat je weg bent.",
+  "exit.quietAction": "Stil verlaten",
+  "profile.mute": "{name} dempen",
+  "profile.unmute": "{name} niet meer dempen",
+  "profile.muted": "Berichten van {name} komen zonder geluid",
+  "profile.unmuted": "{name} is niet meer gedempt",
 };

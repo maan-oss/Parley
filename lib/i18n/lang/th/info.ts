@@ -410,4 +410,11 @@ export const th: Translation<typeof en> = {
   "native.thisMonth": "เดือนนี้",
   "native.addCount_other": "เพิ่ม {count} คน",
   "encryption.scanCode": "สแกนโค้ด",
+  "exit.quiet": "ออกแบบเงียบๆ",
+  "exit.quietText": "เฉพาะแอดมินกลุ่มที่เห็นว่าคุณออก",
+  "exit.quietAction": "ออกแบบเงียบๆ",
+  "profile.mute": "ปิดเสียง {name}",
+  "profile.unmute": "เปิดเสียง {name}",
+  "profile.muted": "ข้อความจาก {name} จะมาแบบไม่มีเสียง",
+  "profile.unmuted": "เปิดเสียง {name} แล้ว",
 };

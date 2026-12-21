@@ -4,7 +4,7 @@
 // about line, as much as their privacy choices let this account see, and a way to message them. Someone who keeps their photo
 // or about line to their contacts shows as a private profile rather than an empty one. Nothing is opened or made by looking.
 import { useEffect, useState } from "react";
-import { Lock, MessageCircle } from "lucide-react";
+import { Bell, BellOff, Lock, MessageCircle } from "lucide-react";
 import type { Id, User } from "@/lib/types";
 import { profileOf } from "@/app/actions";
 import { useI18n } from "./i18n";
@@ -13,7 +13,7 @@ import { EditablePhoto, ViewableBanner } from "./profile-photo";
 import { Button, Sheet } from "./ui";
 
 export function PersonSheet({ person, onClose, onMessage, layer }: { person: { id: Id; name: string } | null; onClose: () => void; onMessage: (id: Id) => void; layer?: string }) {
-  const { state } = useApp();
+  const { state, act, toast } = useApp();
   const { t } = useI18n();
   const [found, setFound] = useState<{ id: Id; user: User; private: boolean } | null>(null);
   const id = person?.id;
@@ -33,6 +33,7 @@ export function PersonSheet({ person, onClose, onMessage, layer }: { person: { i
   const name = user?.name ?? person?.name ?? "";
   const first = name.split(" ")[0] || name;
   const hidden = found && found.id === id ? found.private : false;
+  const quiet = !!id && !!state.settings.quietPeople?.includes(id);
   return (
     <Sheet open={!!person} onClose={onClose} title={name} bare layer={layer}>
       <div data-person-sheet className="flex flex-col px-4 pb-5">
@@ -71,6 +72,24 @@ export function PersonSheet({ person, onClose, onMessage, layer }: { person: { i
           <Button className="mt-5 w-full" onClick={() => onMessage(id)}>
             <MessageCircle size={17} strokeWidth={2} aria-hidden /> {t("status.story.message", { name: first })}
           </Button>
+        )}
+        {/* Muted from here: their messages, in any chat, come without a sound or an alert, unless they name you. Only on this
+            account; they aren't told. */}
+        {id && id !== state.me.id && (
+          <button
+            type="button"
+            aria-pressed={quiet}
+            onClick={() => {
+              const now = state.settings.quietPeople ?? [];
+              act({ type: "settings", patch: { quietPeople: quiet ? now.filter((x) => x !== id) : [...now, id] } });
+              toast(quiet ? t("info.profile.unmuted", { name: first }) : t("info.profile.muted", { name: first }));
+            }}
+            className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-semibold text-foreground/85 transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
+            data-person-quiet={quiet ? "on" : "off"}
+          >
+            {quiet ? <Bell size={17} strokeWidth={2} aria-hidden /> : <BellOff size={17} strokeWidth={2} aria-hidden />}
+            {quiet ? t("info.profile.unmute", { name: first }) : t("info.profile.mute", { name: first })}
+          </button>
         )}
       </div>
     </Sheet>

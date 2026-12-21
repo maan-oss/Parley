@@ -366,4 +366,8 @@ export const si: Translation<typeof en> = {
   "editor.hdTooLong": "HD වලට තත්පර {seconds} දක්වා ගැළපේ",
   "photo.movingPlus": "චලනය වන පැතිකඩ ඡායාරූප Parley Plus සමඟ ලැබේ.",
   "attach.allPhotos": "සියලු ඡායාරූප",
+  "viewOnce.textTitle": "එක් වරක් බලන පණිවිඩය",
+  "viewOnce.textNoun": "පණිවිඩය",
+  "viewOnce.openText": "එක් වරක් බලන පණිවිඩය විවෘත කරන්න",
+  "viewOnce.tapToClose": "වසා දැමීමට ඕනෑම තැනක තට්ටු කරන්න",
 };

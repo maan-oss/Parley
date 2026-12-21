@@ -373,4 +373,8 @@ export const lt: Translation<typeof en> = {
   "editor.hdTooLong": "HD telpa iki {seconds} sekundžių",
   "photo.movingPlus": "Judančios profilio nuotraukos yra su Parley Plus.",
   "attach.allPhotos": "Visos nuotraukos",
+  "viewOnce.textTitle": "Vienkartinės peržiūros žinutė",
+  "viewOnce.textNoun": "Žinutė",
+  "viewOnce.openText": "Atidaryti vienkartinės peržiūros žinutę",
+  "viewOnce.tapToClose": "Bakstelėkite bet kur, kad uždarytumėte",
 };

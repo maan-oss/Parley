@@ -5,7 +5,7 @@
 // opens (fetched once the app is idle, so that is at once), so the chat list doesn't carry them.
 import { useAppRouter } from "./app-nav";
 import { useEffect, useState, type ComponentProps } from "react";
-import { Archive, BellOff, Download, Eraser, Flag, LogOut, Trash2, UserX, type LucideIcon } from "lucide-react";
+import { Archive, BellOff, Download, Eraser, Flag, LogOut, Trash2, UserX, VolumeX, type LucideIcon } from "lucide-react";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, State } from "@/lib/types";
 import { openLockedChats } from "@/app/actions";
@@ -221,6 +221,22 @@ export function useChatDecisions({ onGone }: { onGone?: (chat: Chat) => void } =
         intro,
         choices: [
           { key: "exit", icon: LogOut, title: t("info.exit.action"), text: t("info.exit.onlyText"), action: t("info.exit.action"), danger: true, run: exit },
+          ...(chat.kind === "group"
+            ? [
+                {
+                  key: "exitQuiet",
+                  icon: VolumeX,
+                  title: t("info.exit.quiet"),
+                  text: t("info.exit.quietText"),
+                  action: t("info.exit.quietAction"),
+                  danger: true,
+                  run: () => {
+                    act({ type: "exit", chatId: chat.id, userId: state.me.id, message: null, quiet: true });
+                    toast(t("info.exit.done", { name: chat.name }));
+                  },
+                },
+              ]
+            : []),
           { key: "exitDelete", icon: Trash2, title: t("info.exit.delete"), text: t("info.exit.deleteText"), action: t("info.exit.delete"), danger: true, run: () => removeChat(chat) },
           reportChoice(chat, "exit", "info.exit.report", "info.exit.reportText"),
           ...(isMuted(chat) ? [] : [{ key: "mute", icon: BellOff, title: t("info.exit.mute"), text: t("info.exit.muteText"), action: t("info.exit.muteAction"), run: () => mute.toggle(chat) }]),

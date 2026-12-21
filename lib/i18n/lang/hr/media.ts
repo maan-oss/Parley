@@ -372,4 +372,8 @@ export const hr: Translation<typeof en> = {
   "editor.hdTooLong": "HD stane do {seconds} sekundi",
   "photo.movingPlus": "Pokretne profilne fotografije dolaze uz Parley Plus.",
   "attach.allPhotos": "Sve fotografije",
+  "viewOnce.textTitle": "Poruka za jednokratni pregled",
+  "viewOnce.textNoun": "Poruka",
+  "viewOnce.openText": "Otvori poruku za jednokratni pregled",
+  "viewOnce.tapToClose": "Dodirnite bilo gdje za zatvaranje",
 };

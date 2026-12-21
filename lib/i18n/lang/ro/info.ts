@@ -423,4 +423,11 @@ export const ro: Translation<typeof en> = {
   "native.thisMonth": "Luna aceasta",
   "native.addCount_other": "Adaugă {count} persoane",
   "encryption.scanCode": "Scanează codul",
+  "exit.quiet": "Ieși discret",
+  "exit.quietText": "Doar administratorii grupului văd că ai plecat.",
+  "exit.quietAction": "Ieși discret",
+  "profile.mute": "Dezactivează sunetul pentru {name}",
+  "profile.unmute": "Activează sunetul pentru {name}",
+  "profile.muted": "Mesajele de la {name} vor veni fără sunet",
+  "profile.unmuted": "{name} nu mai e pe silențios",
 };

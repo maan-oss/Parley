@@ -410,4 +410,11 @@ export const tr: Translation<typeof en> = {
   "native.thisMonth": "Bu ay",
   "native.addCount_other": "{count} kişi ekle",
   "encryption.scanCode": "Kodu tara",
+  "exit.quiet": "Sessizce ayrıl",
+  "exit.quietText": "Ayrıldığını yalnızca grup yöneticileri görür.",
+  "exit.quietAction": "Sessizce ayrıl",
+  "profile.mute": "{name} sessize al",
+  "profile.unmute": "{name} sesini aç",
+  "profile.muted": "{name} mesajları sessiz gelecek",
+  "profile.unmuted": "{name} artık sessizde değil",
 };

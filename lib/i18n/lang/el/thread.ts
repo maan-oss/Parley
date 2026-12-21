@@ -955,4 +955,7 @@ export const el: Translation<typeof en> = {
   "place.shareEta": "Κοινοποίηση ώρας άφιξης",
   "place.eta": "Έρχομαι στο {place}, περίπου {min} λ.",
   "place.etaSent": "Η ώρα άφιξης στάλθηκε",
+  "send.silent": "Αποστολή χωρίς ήχο",
+  "send.viewOnce": "Αποστολή για μία προβολή",
+  "pinned.reorder": "Σύρετε για αναδιάταξη",
 };

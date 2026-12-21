@@ -372,4 +372,8 @@ export const ru: Translation<typeof en> = {
   "editor.hdTooLong": "В HD помещается до {seconds} секунд",
   "photo.movingPlus": "Анимированные фото профиля доступны с Parley Plus.",
   "attach.allPhotos": "Все фото",
+  "viewOnce.textTitle": "Сообщение для одного просмотра",
+  "viewOnce.textNoun": "Сообщение",
+  "viewOnce.openText": "Открыть сообщение для одного просмотра",
+  "viewOnce.tapToClose": "Нажмите где угодно, чтобы закрыть",
 };

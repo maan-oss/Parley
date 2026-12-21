@@ -410,4 +410,11 @@ export const el: Translation<typeof en> = {
   "native.thisMonth": "Αυτόν τον μήνα",
   "native.addCount_other": "Προσθήκη {count} ατόμων",
   "encryption.scanCode": "Σάρωση κωδικού",
+  "exit.quiet": "Αποχώρηση αθόρυβα",
+  "exit.quietText": "Μόνο οι διαχειριστές της ομάδας βλέπουν ότι φύγατε.",
+  "exit.quietAction": "Αποχώρηση αθόρυβα",
+  "profile.mute": "Σίγαση {name}",
+  "profile.unmute": "Κατάργηση σίγασης {name}",
+  "profile.muted": "Τα μηνύματα από {name} θα έρχονται αθόρυβα",
+  "profile.unmuted": "Η σίγαση για {name} καταργήθηκε",
 };

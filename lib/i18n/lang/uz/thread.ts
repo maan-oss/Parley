@@ -955,4 +955,7 @@ export const uz: Translation<typeof en> = {
   "place.shareEta": "Yetib borish vaqtini ulashish",
   "place.eta": "{place} ga ketyapman, taxminan {min} daq",
   "place.etaSent": "Yetib borish vaqti yuborildi",
+  "send.silent": "Ovozsiz yuborish",
+  "send.viewOnce": "Bir marta ko‘rish uchun yuborish",
+  "pinned.reorder": "Tartibni o‘zgartirish uchun torting",
 };

@@ -410,4 +410,11 @@ export const vi: Translation<typeof en> = {
   "native.thisMonth": "Tháng này",
   "native.addCount_other": "Thêm {count} người",
   "encryption.scanCode": "Quét mã",
+  "exit.quiet": "Rời đi lặng lẽ",
+  "exit.quietText": "Chỉ quản trị viên nhóm thấy bạn đã rời đi.",
+  "exit.quietAction": "Rời đi lặng lẽ",
+  "profile.mute": "Tắt tiếng {name}",
+  "profile.unmute": "Bật tiếng {name}",
+  "profile.muted": "Tin nhắn từ {name} sẽ đến không âm thanh",
+  "profile.unmuted": "Đã bật tiếng {name}",
 };

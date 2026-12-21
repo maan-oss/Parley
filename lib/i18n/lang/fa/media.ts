@@ -366,4 +366,8 @@ export const fa: Translation<typeof en> = {
   "editor.hdTooLong": "HD تا {seconds} ثانیه جا می‌شود",
   "photo.movingPlus": "عکس‌های نمایه متحرک با Parley Plus ارائه می‌شوند.",
   "attach.allPhotos": "همهٔ عکس‌ها",
+  "viewOnce.textTitle": "پیام یک‌بار دیدنی",
+  "viewOnce.textNoun": "پیام",
+  "viewOnce.openText": "باز کردن پیام یک‌بار دیدنی",
+  "viewOnce.tapToClose": "برای بستن هر جا ضربه بزنید",
 };

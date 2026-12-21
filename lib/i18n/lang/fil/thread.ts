@@ -955,4 +955,7 @@ export const fil: Translation<typeof en> = {
   "place.shareEta": "Ibahagi ang ETA",
   "place.eta": "Papunta na sa {place}, mga {min} min",
   "place.etaSent": "Naipadala ang ETA",
+  "send.silent": "Ipadala nang walang tunog",
+  "send.viewOnce": "Ipadala bilang view once",
+  "pinned.reorder": "I-drag para ayusin",
 };

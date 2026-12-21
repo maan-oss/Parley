@@ -410,4 +410,11 @@ export const gu: Translation<typeof en> = {
   "native.thisMonth": "આ મહિને",
   "native.addCount_other": "{count} લોકોને ઉમેરો",
   "encryption.scanCode": "કોડ સ્કેન કરો",
+  "exit.quiet": "ચૂપચાપ છોડો",
+  "exit.quietText": "તમે ગયા તે માત્ર ગ્રૂપના એડમિન જોશે.",
+  "exit.quietAction": "ચૂપચાપ છોડો",
+  "profile.mute": "{name}ને મ્યૂટ કરો",
+  "profile.unmute": "{name}ને અનમ્યૂટ કરો",
+  "profile.muted": "{name}ના સંદેશ ચૂપચાપ આવશે",
+  "profile.unmuted": "{name} અનમ્યૂટ થયા",
 };

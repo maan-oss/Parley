@@ -955,4 +955,7 @@ export const de: Translation<typeof en> = {
   "place.shareEta": "Ankunftszeit teilen",
   "place.eta": "Bin unterwegs zu {place}, etwa {min} Min.",
   "place.etaSent": "Ankunftszeit gesendet",
+  "send.silent": "Ohne Ton senden",
+  "send.viewOnce": "Zum einmaligen Ansehen senden",
+  "pinned.reorder": "Zum Umsortieren ziehen",
 };

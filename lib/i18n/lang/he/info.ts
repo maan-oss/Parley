@@ -416,4 +416,11 @@ export const he: Translation<typeof en> = {
   "native.thisMonth": "החודש",
   "native.addCount_other": "הוספת {count} אנשים",
   "encryption.scanCode": "סריקת הקוד",
+  "exit.quiet": "יציאה בשקט",
+  "exit.quietText": "רק מנהלי הקבוצה רואים שיצאת.",
+  "exit.quietAction": "יציאה בשקט",
+  "profile.mute": "השתקת {name}",
+  "profile.unmute": "ביטול השתקת {name}",
+  "profile.muted": "הודעות מ־{name} יגיעו בשקט",
+  "profile.unmuted": "ההשתקה של {name} בוטלה",
 };

@@ -955,4 +955,7 @@ export const et: Translation<typeof en> = {
   "place.shareEta": "Jaga saabumisaega",
   "place.eta": "Olen teel {place}, umbes {min} min",
   "place.etaSent": "Saabumisaeg saadetud",
+  "send.silent": "Saada helita",
+  "send.viewOnce": "Saada ühekordseks vaatamiseks",
+  "pinned.reorder": "Lohista järjestuse muutmiseks",
 };

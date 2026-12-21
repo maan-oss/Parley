@@ -366,4 +366,8 @@ export const id: Translation<typeof en> = {
   "editor.hdTooLong": "HD muat hingga {seconds} detik",
   "photo.movingPlus": "Foto profil bergerak tersedia dengan Parley Plus.",
   "attach.allPhotos": "Semua foto",
+  "viewOnce.textTitle": "Pesan sekali lihat",
+  "viewOnce.textNoun": "Pesan",
+  "viewOnce.openText": "Buka pesan sekali lihat",
+  "viewOnce.tapToClose": "Ketuk di mana saja untuk menutup",
 };

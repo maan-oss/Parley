@@ -955,4 +955,7 @@ export const ta: Translation<typeof en> = {
   "place.shareEta": "வருகை நேரத்தைப் பகிர்",
   "place.eta": "{place} வருகிறேன், சுமார் {min} நிமி",
   "place.etaSent": "வருகை நேரம் அனுப்பப்பட்டது",
+  "send.silent": "ஒலியின்றி அனுப்பு",
+  "send.viewOnce": "ஒருமுறை பார்க்க அனுப்பு",
+  "pinned.reorder": "வரிசை மாற்ற இழுக்கவும்",
 };

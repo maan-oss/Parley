@@ -224,7 +224,7 @@ export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "pe
 // that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
 // no draft. Returns the patch to apply, or null when the draft is malformed.
 type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
-const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate", "ringtone", "mediaDownload"]);
+const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate", "ringtone", "mediaDownload", "pinOrder"]);
 async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
   const kept: ChatPatch = { ...patch };
   delete kept.draft;
@@ -536,6 +536,8 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   // How many times a message was forwarded travels sealed in its payload (lib/forwarding.ts); the server keeps none in the clear.
   delete out.forwards;
   if (out.viewOnce !== true) delete out.viewOnce;
+  // Sent without sound: a plain true, or nothing.
+  if (out.silent !== true) delete out.silent;
   // A message effect is one of the known names, or none (lib/effects.ts).
   if (out.effect !== undefined && !isEffect(out.effect)) delete out.effect;
   // A video message's mark is a plain true (and only a clip keeps it: see commitInsert).
@@ -744,6 +746,12 @@ async function alertFacts(chatId: string, sender: string, people: string[]): Pro
   ];
 }
 
+// Whether a message replies to one of `userId`'s own messages in the chat.
+function repliesTo(list: Message[] | undefined, message: Message, userId: string): boolean {
+  if (!message.replyToId || !list) return false;
+  return list.find((m) => m.id === message.replyToId)?.senderId === userId;
+}
+
 // The buzz of a role or @everyone alert, when the chat has none of its own: three long pulses, so it isn't mistaken for a name.
 const ROLE_VIBRATE = [180, 90, 180, 90, 180];
 
@@ -761,6 +769,10 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   const mention = mentionsUser(message, recipient);
   // Being named, or reached through a role you hold, gets through a muted group. @everyone does not.
   if (isMuted(chat) && mention !== "direct" && mention !== "role") return;
+  // Someone muted from their profile: quiet, unless they name you.
+  if (doc.settings.quietPeople?.includes(message.senderId) && mention !== "direct") return;
+  // Groups set to mentions and replies only: anything else waits quietly in the list.
+  if (chat.kind !== "direct" && doc.settings.groupsMentionsOnly && !mention && !repliesTo(doc.messages[chatId], message, recipient)) return;
   const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
   if (!enabled) return;
   // A note that someone mentioned them in a status update alerts only when Status is on (Settings → Notifications).
@@ -781,7 +793,8 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   const sealedText = message.kind === "text" && !message.body.trim();
   const text = doc.settings.notifications.previews && !sealedText ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
   // The chat's own sound and vibration: quiet when it is set to Silent (lib/chat-sound.ts).
-  const feel = alertFeel(chat, doc.folders);
+  // A message sent without sound (meta.silent) still alerts, quietly.
+  const feel = message.meta.silent === true ? { silent: true } : alertFeel(chat, doc.folders);
   if (mention) {
     const me = doc.me.name;
     // A role or everyone alert is told apart from a name: its own title, and a longer buzz unless the chat has its own.
@@ -974,7 +987,7 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
   if (mentions) return failure(mentions);
   // Slow mode: the last check, so a send refused for another reason doesn't use up the member's wait.
   if (!(await claimSlowSlot(actor, row))) return failure("groups.slowMode");
-  if (message.meta.viewOnce && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
+  if (message.meta.viewOnce && message.kind !== "text" && !(await registerViewOnce(mediaIdOf(message.meta.src)!, message.id, row.id, actor))) return failure("media.viewOnceAlreadySent");
   // The one sealed copy of a group message, kept before it goes to anyone.
   if (group && !(await keepGroupMessage(message, group))) return failure("sync.failed");
   // Replying to a message request accepts it, and writing in a group on its safety card is choosing to stay.
@@ -1017,8 +1030,13 @@ const mediaIdOf = (src: string | undefined) => (src ? (/^\/media\/([A-Za-z0-9_-]
 // so nothing of it shows before it is opened.
 async function checkViewOnce(actor: string, message: Message): Promise<ErrorCode | null> {
   if (!message.meta.viewOnce) return null;
-  if (message.kind !== "image" && message.kind !== "video") return "media.viewOnceOnlyMedia";
   if (message.forwarded) return "media.viewOnceForward";
+  // Words can go view once too: shown once to each person, then gone from their copy (lib/ops.ts, viewOnceOpened).
+  if (message.kind === "text") {
+    delete message.meta.preview;
+    return null;
+  }
+  if (message.kind !== "image" && message.kind !== "video") return "media.viewOnceOnlyMedia";
   const id = mediaIdOf(message.meta.src);
   const owner = id ? await one<{ owner_id: string }>("SELECT owner_id FROM media WHERE id = ?", [id]) : undefined;
   if (!id || owner?.owner_id !== actor) return "media.photoNotUploaded";
@@ -1238,23 +1256,26 @@ async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" 
 
 // Opens a view once photo or video, once. Records the open (so the media route serves the file this one
 // time), and tells the opener's other devices and the sender. A second open is refused, on any device.
-export async function openViewOnce(actor: string, messageId: string): Promise<Result & { src?: string; kind?: "image" | "video" }> {
+export async function openViewOnce(actor: string, messageId: string): Promise<Result & { src?: string; kind?: "image" | "video" | "text" }> {
   try {
-    return await tx(async (): Promise<Result & { src?: string; kind?: "image" | "video" }> => {
+    return await tx(async (): Promise<Result & { src?: string; kind?: "image" | "video" | "text" }> => {
       const own = await readDoc(actor);
       const found = own ? findMessage(own, messageId) : null;
       if (!found || found.message.deleted || !found.message.meta.viewOnce) return failure("media.viewOnceGone");
       const m = found.message;
       if (m.senderId === actor) return failure("media.viewOnceOwn");
       if (!(await isMember(found.chatId, actor))) return failure("chats.notMember");
-      const row = await viewOnceByMessage(messageId);
-      if (!row || row.chat_id !== found.chatId || `/media/${row.media_id}` !== m.meta.src) return failure("media.viewOnceGone");
+      if (m.kind !== "text") {
+        const row = await viewOnceByMessage(messageId);
+        if (!row || row.chat_id !== found.chatId || `/media/${row.media_id}` !== m.meta.src) return failure("media.viewOnceGone");
+      }
       if (await hasOpened(messageId, actor)) return failure("media.viewOnceOpened");
       const at = Date.now();
       await recordOpen(messageId, actor, at);
       const op: Op = { type: "viewOnceOpened", messageId, userId: actor, at };
       await send(actor, [op]);
       if (await isMember(found.chatId, m.senderId)) await send(m.senderId, [op]);
+      if (m.kind === "text") return { ok: true as const, src: "", kind: "text" as const };
       return { ok: true as const, src: m.meta.src!, kind: m.kind === "video" ? ("video" as const) : ("image" as const) };
     });
   } catch (err) {
@@ -1369,6 +1390,8 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.bubbleCorners !== undefined && !bubbleCornersOk(patch.bubbleCorners)) return "settings.unavailable";
   if (patch.textScale !== undefined && !isTextScale(patch.textScale)) return "settings.unavailable";
   if (patch.messageStyle !== undefined && patch.messageStyle !== "bubbles" && patch.messageStyle !== "plain") return "settings.unavailable";
+  if (patch.groupsMentionsOnly !== undefined && typeof patch.groupsMentionsOnly !== "boolean") return "settings.unavailable";
+  if (patch.quietPeople !== undefined && (!Array.isArray(patch.quietPeople) || patch.quietPeople.length > 500 || patch.quietPeople.some((x) => typeof x !== "string" || x.length > 64))) return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
   if (patch.wallpaperPhotos !== undefined && (!Array.isArray(patch.wallpaperPhotos) || patch.wallpaperPhotos.length > 500 || !patch.wallpaperPhotos.every((id) => isPhotoWallpaper(id)))) {
     return "settings.unavailable";
@@ -2090,7 +2113,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       return commitMembers(actor, op);
 
     case "exit":
-      return leaveChat(actor, op.chatId);
+      return leaveChat(actor, op.chatId, op.quiet === true);
 
     case "pin": {
       // Pins are shared: everyone in the chat gets the same change. A pin lasts a day, a week or a month (the
@@ -2182,6 +2205,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       }
       // A bubble style is one of the presets (lib/bubbles.ts), or "default" for the one in Settings.
       if (patch.bubble !== undefined && patch.bubble !== "default" && !isBubbleChoice(patch.bubble)) delete patch.bubble;
+      if (patch.pinOrder !== undefined && (!Array.isArray(patch.pinOrder) || patch.pinOrder.length > 60 || patch.pinOrder.some((x) => typeof x !== "string" || x.length > 100))) delete patch.pinOrder;
       // The answer about translating on Parley's server is a plain yes or no.
       if (patch.serverTranslate !== undefined && typeof patch.serverTranslate !== "boolean") delete patch.serverTranslate;
       await send(actor, [{ ...op, patch }], clientId);
@@ -3101,7 +3125,8 @@ async function historyFor(chatId: string, excludeUser: string): Promise<Message[
   return [];
 }
 
-export async function leaveChat(actor: string, chatId: string): Promise<Result> {
+// `quiet`: left without a line in the chat for everyone; only the group's admins are told.
+export async function leaveChat(actor: string, chatId: string, quiet = false): Promise<Result> {
   const row = await chatRow(chatId);
   if (!row) return failure("chats.gone");
   if (row.kind === "direct") return failure("groups.leaveDirect");
@@ -3118,8 +3143,9 @@ export async function leaveChat(actor: string, chatId: string): Promise<Result> 
   const crowned = heir ? systemMessage(chatId, heir, { key: "nowAdmin" }) : null;
   // Leaving can end being someone's contact, so both sides get their view of each other again.
   await send(actor, [{ type: "exit", chatId, userId: actor, message: withLine(sys, { key: "leftYou" }) }, ...(await usersOp(actor, remaining))]);
+  const told = quiet ? new Set(await adminsOf(chatId)) : null;
   await eachAtOnce(remaining, FAN_OUT, async (m) => {
-    const ops: Op[] = [...(await usersOp(m, [actor])), { type: "memberDelta", chatId, add: [], remove: [actor], message: sys }];
+    const ops: Op[] = [...(await usersOp(m, [actor])), { type: "memberDelta", chatId, add: [], remove: [actor], message: told && !told.has(m) ? null : sys }];
     if (heir) ops.push({ type: "admin", chatId, userId: heir, value: true, message: m === heir ? crowned : null });
     await send(m, ops);
   });

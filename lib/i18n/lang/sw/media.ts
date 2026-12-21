@@ -366,4 +366,8 @@ export const sw: Translation<typeof en> = {
   "editor.hdTooLong": "HD inatosha hadi sekunde {seconds}",
   "photo.movingPlus": "Picha za wasifu zinazosonga zinakuja na Parley Plus.",
   "attach.allPhotos": "Picha zote",
+  "viewOnce.textTitle": "Ujumbe wa kuonekana mara moja",
+  "viewOnce.textNoun": "Ujumbe",
+  "viewOnce.openText": "Fungua ujumbe wa kuonekana mara moja",
+  "viewOnce.tapToClose": "Gusa popote kufunga",
 };

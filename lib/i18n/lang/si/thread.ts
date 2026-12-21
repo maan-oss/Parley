@@ -955,4 +955,7 @@ export const si: Translation<typeof en> = {
   "place.shareEta": "පැමිණෙන වේලාව බෙදාගන්න",
   "place.eta": "{place} වෙත එමින්, මිනි {min} පමණ",
   "place.etaSent": "පැමිණෙන වේලාව යැව්වා",
+  "send.silent": "ශබ්දයෙන් තොරව යවන්න",
+  "send.viewOnce": "එක් වරක් බැලීමට යවන්න",
+  "pinned.reorder": "පිළිවෙළ වෙනස් කිරීමට අදින්න",
 };

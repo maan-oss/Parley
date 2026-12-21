@@ -955,4 +955,7 @@ export const vi: Translation<typeof en> = {
   "place.shareEta": "Chia sẻ giờ đến",
   "place.eta": "Đang đến {place}, khoảng {min} phút",
   "place.etaSent": "Đã gửi giờ đến",
+  "send.silent": "Gửi không âm thanh",
+  "send.viewOnce": "Gửi dạng xem một lần",
+  "pinned.reorder": "Kéo để sắp xếp",
 };

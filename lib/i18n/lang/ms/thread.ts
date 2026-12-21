@@ -955,4 +955,7 @@ export const ms: Translation<typeof en> = {
   "place.shareEta": "Kongsi anggaran tiba",
   "place.eta": "Dalam perjalanan ke {place}, kira-kira {min} min",
   "place.etaSent": "Anggaran tiba dihantar",
+  "send.silent": "Hantar tanpa bunyi",
+  "send.viewOnce": "Hantar untuk lihat sekali",
+  "pinned.reorder": "Seret untuk susun semula",
 };

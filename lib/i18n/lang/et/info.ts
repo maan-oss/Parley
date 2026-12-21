@@ -410,4 +410,11 @@ export const et: Translation<typeof en> = {
   "native.thisMonth": "See kuu",
   "native.addCount_other": "Lisa {count} inimest",
   "encryption.scanCode": "Skanni kood",
+  "exit.quiet": "Lahku vaikselt",
+  "exit.quietText": "Ainult grupi adminid näevad, et lahkusid.",
+  "exit.quietAction": "Lahku vaikselt",
+  "profile.mute": "Vaigista {name}",
+  "profile.unmute": "Lõpeta {name} vaigistus",
+  "profile.muted": "Sõnumid kasutajalt {name} tulevad vaikselt",
+  "profile.unmuted": "{name} pole enam vaigistatud",
 };

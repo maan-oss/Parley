@@ -419,4 +419,11 @@ export const en = {
   "native.thisMonth": "This month",
   "native.addCount_other": "Add {count} people",
   "encryption.scanCode": "Scan code",
+  "exit.quiet": "Leave quietly",
+  "exit.quietText": "Only the group’s admins see that you left.",
+  "exit.quietAction": "Leave quietly",
+  "profile.mute": "Mute {name}",
+  "profile.unmute": "Unmute {name}",
+  "profile.muted": "Messages from {name} will come quietly",
+  "profile.unmuted": "{name} is unmuted",
 } satisfies Messages;

@@ -955,4 +955,7 @@ export const bg: Translation<typeof en> = {
   "place.shareEta": "Сподели ETA",
   "place.eta": "На път съм към {place}, около {min} мин",
   "place.etaSent": "ETA е изпратено",
+  "send.silent": "Изпрати без звук",
+  "send.viewOnce": "Изпрати за еднократен преглед",
+  "pinned.reorder": "Плъзнете, за да пренаредите",
 };

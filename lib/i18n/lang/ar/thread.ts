@@ -1054,4 +1054,7 @@ export const ar: Translation<typeof en> = {
   "place.shareEta": "مشاركة وقت الوصول",
   "place.eta": "في طريقي إلى {place}، حوالي {min} د",
   "place.etaSent": "تم إرسال وقت الوصول",
+  "send.silent": "إرسال بدون صوت",
+  "send.viewOnce": "إرسال للعرض مرة واحدة",
+  "pinned.reorder": "اسحب لإعادة الترتيب",
 };

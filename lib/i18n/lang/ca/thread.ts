@@ -967,4 +967,7 @@ export const ca: Translation<typeof en> = {
   "place.shareEta": "Comparteix l’ETA",
   "place.eta": "De camí a {place}, uns {min} min",
   "place.etaSent": "ETA enviada",
+  "send.silent": "Envia sense so",
+  "send.viewOnce": "Envia per veure un cop",
+  "pinned.reorder": "Arrossega per reordenar",
 };

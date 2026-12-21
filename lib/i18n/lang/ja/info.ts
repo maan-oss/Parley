@@ -410,4 +410,11 @@ export const ja: Translation<typeof en> = {
   "native.thisMonth": "今月",
   "native.addCount_other": "{count}人を追加",
   "encryption.scanCode": "コードをスキャン",
+  "exit.quiet": "静かに退出",
+  "exit.quietText": "退出したことはグループの管理者にだけ表示されます。",
+  "exit.quietAction": "静かに退出",
+  "profile.mute": "{name}をミュート",
+  "profile.unmute": "{name}のミュートを解除",
+  "profile.muted": "{name}からのメッセージは音なしで届きます",
+  "profile.unmuted": "{name}のミュートを解除しました",
 };

@@ -366,4 +366,8 @@ export const da: Translation<typeof en> = {
   "editor.hdTooLong": "HD rummer op til {seconds} sekunder",
   "photo.movingPlus": "Profilbilleder i bevægelse følger med Parley Plus.",
   "attach.allPhotos": "Alle billeder",
+  "viewOnce.textTitle": "Besked til visning én gang",
+  "viewOnce.textNoun": "Besked",
+  "viewOnce.openText": "Åbn besked til visning én gang",
+  "viewOnce.tapToClose": "Tryk hvor som helst for at lukke",
 };

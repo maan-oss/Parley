@@ -434,4 +434,11 @@ export const be: Translation<typeof en> = {
   "native.thisMonth": "Гэты месяц",
   "native.addCount_other": "Дадаць {count} чалавек",
   "encryption.scanCode": "Сканіраваць код",
+  "exit.quiet": "Выйсці ціха",
+  "exit.quietText": "Толькі адміністратары групы ўбачаць, што вы выйшлі.",
+  "exit.quietAction": "Выйсці ціха",
+  "profile.mute": "Заглушыць {name}",
+  "profile.unmute": "Уключыць {name}",
+  "profile.muted": "Паведамленні ад {name} будуць прыходзіць ціха",
+  "profile.unmuted": "{name} больш не заглушаны",
 };

@@ -366,4 +366,8 @@ export const ta: Translation<typeof en> = {
   "editor.hdTooLong": "HD-யில் {seconds} வினாடிகள் வரை பொருந்தும்",
   "photo.movingPlus": "நகரும் சுயவிவரப் படங்கள் Parley Plus உடன் கிடைக்கும்.",
   "attach.allPhotos": "எல்லாப் படங்களும்",
+  "viewOnce.textTitle": "ஒருமுறை பார்க்கும் செய்தி",
+  "viewOnce.textNoun": "செய்தி",
+  "viewOnce.openText": "ஒருமுறை பார்க்கும் செய்தியைத் திற",
+  "viewOnce.tapToClose": "மூட எங்கும் தட்டவும்",
 };

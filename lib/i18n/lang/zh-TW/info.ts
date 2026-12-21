@@ -410,4 +410,11 @@ export const zhTW: Translation<typeof en> = {
   "native.thisMonth": "本月",
   "native.addCount_other": "新增 {count} 人",
   "encryption.scanCode": "掃描條碼",
+  "exit.quiet": "悄悄退出",
+  "exit.quietText": "只有群組管理員會看到你已退出。",
+  "exit.quietAction": "悄悄退出",
+  "profile.mute": "將 {name} 設為靜音",
+  "profile.unmute": "取消 {name} 的靜音",
+  "profile.muted": "來自 {name} 的訊息將靜音送達",
+  "profile.unmuted": "已取消 {name} 的靜音",
 };

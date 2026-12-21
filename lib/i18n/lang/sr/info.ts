@@ -423,4 +423,11 @@ export const sr: Translation<typeof en> = {
   "native.thisMonth": "Ovog meseca",
   "native.addCount_other": "Dodaj {count} osoba",
   "encryption.scanCode": "Скенирај код",
+  "exit.quiet": "Изађи тихо",
+  "exit.quietText": "Само администратори групе виде да сте отишли.",
+  "exit.quietAction": "Изађи тихо",
+  "profile.mute": "Утишај {name}",
+  "profile.unmute": "Укључи звук за {name}",
+  "profile.muted": "Поруке од {name} стизаће тихо",
+  "profile.unmuted": "{name} више није утишан",
 };

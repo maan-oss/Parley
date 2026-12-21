@@ -955,4 +955,7 @@ export const rw: Translation<typeof en> = {
   "place.shareEta": "Sangiza igihe uzagerayo",
   "place.eta": "Ndi mu nzira njya {place}, nk’iminota {min}",
   "place.etaSent": "Igihe uzagerayo cyoherejwe",
+  "send.silent": "Ohereza nta jwi",
+  "send.viewOnce": "Ohereza ngo urebwe rimwe",
+  "pinned.reorder": "Kurura uhindure urutonde",
 };

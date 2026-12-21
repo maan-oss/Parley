@@ -366,4 +366,8 @@ export const el: Translation<typeof en> = {
   "editor.hdTooLong": "Το HD χωράει έως {seconds} δευτερόλεπτα",
   "photo.movingPlus": "Οι κινούμενες φωτογραφίες προφίλ έρχονται με το Parley Plus.",
   "attach.allPhotos": "Όλες οι φωτογραφίες",
+  "viewOnce.textTitle": "Μήνυμα μίας προβολής",
+  "viewOnce.textNoun": "Μήνυμα",
+  "viewOnce.openText": "Άνοιγμα μηνύματος μίας προβολής",
+  "viewOnce.tapToClose": "Πατήστε οπουδήποτε για κλείσιμο",
 };

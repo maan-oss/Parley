@@ -955,4 +955,7 @@ export const af: Translation<typeof en> = {
   "place.shareEta": "Deel ETA",
   "place.eta": "Op pad na {place}, sowat {min} min",
   "place.etaSent": "ETA gestuur",
+  "send.silent": "Stuur sonder klank",
+  "send.viewOnce": "Stuur as kyk-een-keer",
+  "pinned.reorder": "Sleep om te herrangskik",
 };

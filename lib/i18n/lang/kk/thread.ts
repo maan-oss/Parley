@@ -955,4 +955,7 @@ export const kk: Translation<typeof en> = {
   "place.shareEta": "Келу уақытын бөлісу",
   "place.eta": "{place} жолындамын, шамамен {min} мин",
   "place.etaSent": "Келу уақыты жіберілді",
+  "send.silent": "Дыбыссыз жіберу",
+  "send.viewOnce": "Бір рет көруге жіберу",
+  "pinned.reorder": "Ретін өзгерту үшін сүйреңіз",
 };

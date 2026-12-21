@@ -994,4 +994,7 @@ export const sk: Translation<typeof en> = {
   "place.shareEta": "Zdieľať čas príchodu",
   "place.eta": "Som na ceste do {place}, asi {min} min",
   "place.etaSent": "Čas príchodu odoslaný",
+  "send.silent": "Odoslať bez zvuku",
+  "send.viewOnce": "Odoslať na jednorazové zobrazenie",
+  "pinned.reorder": "Potiahnutím zmeníte poradie",
 };

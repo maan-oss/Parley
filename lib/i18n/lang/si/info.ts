@@ -410,4 +410,11 @@ export const si: Translation<typeof en> = {
   "native.thisMonth": "මේ මාසය",
   "native.addCount_other": "පුද්ගලයන් {count} එක් කරන්න",
   "encryption.scanCode": "කේතය ස්කෑන් කරන්න",
+  "exit.quiet": "නිහඬව ඉවත් වන්න",
+  "exit.quietText": "ඔබ ගිය බව දකින්නේ කණ්ඩායමේ පරිපාලකයින් පමණි.",
+  "exit.quietAction": "නිහඬව ඉවත් වන්න",
+  "profile.mute": "{name} නිහඬ කරන්න",
+  "profile.unmute": "{name} නිහඬ කිරීම ඉවත් කරන්න",
+  "profile.muted": "{name}ගේ පණිවිඩ නිහඬව එයි",
+  "profile.unmuted": "{name} නිහඬ කිරීම ඉවත් විය",
 };

@@ -366,4 +366,8 @@ export const zhTW: Translation<typeof en> = {
   "editor.hdTooLong": "HD 最長可容納 {seconds} 秒",
   "photo.movingPlus": "動態大頭貼需要 Parley Plus。",
   "attach.allPhotos": "所有相片",
+  "viewOnce.textTitle": "閱後即焚訊息",
+  "viewOnce.textNoun": "訊息",
+  "viewOnce.openText": "打開閱後即焚訊息",
+  "viewOnce.tapToClose": "輕觸任意處關閉",
 };

@@ -372,4 +372,8 @@ export const ro: Translation<typeof en> = {
   "editor.hdTooLong": "În HD încap până la {seconds} secunde",
   "photo.movingPlus": "Fotografiile de profil animate vin cu Parley Plus.",
   "attach.allPhotos": "Toate fotografiile",
+  "viewOnce.textTitle": "Mesaj pentru o singură vizualizare",
+  "viewOnce.textNoun": "Mesaj",
+  "viewOnce.openText": "Deschide mesajul pentru o singură vizualizare",
+  "viewOnce.tapToClose": "Atinge oriunde pentru a închide",
 };

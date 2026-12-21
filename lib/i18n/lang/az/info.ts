@@ -410,4 +410,11 @@ export const az: Translation<typeof en> = {
   "native.thisMonth": "Bu ay",
   "native.addCount_other": "{count} nəfər əlavə et",
   "encryption.scanCode": "Kodu skan et",
+  "exit.quiet": "Sakitcə çıx",
+  "exit.quietText": "Çıxdığını yalnız qrupun adminləri görür.",
+  "exit.quietAction": "Sakitcə çıx",
+  "profile.mute": "{name} səssizə al",
+  "profile.unmute": "{name} səssizdən çıxar",
+  "profile.muted": "{name} mesajları səssiz gələcək",
+  "profile.unmuted": "{name} səssizdən çıxarıldı",
 };

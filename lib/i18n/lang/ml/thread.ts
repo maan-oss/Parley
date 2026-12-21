@@ -955,4 +955,7 @@ export const ml: Translation<typeof en> = {
   "place.shareEta": "എത്തുന്ന സമയം പങ്കിടുക",
   "place.eta": "{place}-ലേക്ക് വരുന്നു, ഏകദേശം {min} മിനിറ്റ്",
   "place.etaSent": "എത്തുന്ന സമയം അയച്ചു",
+  "send.silent": "ശബ്ദമില്ലാതെ അയയ്ക്കുക",
+  "send.viewOnce": "ഒരിക്കൽ കാണാൻ അയയ്ക്കുക",
+  "pinned.reorder": "ക്രമം മാറ്റാൻ വലിക്കുക",
 };

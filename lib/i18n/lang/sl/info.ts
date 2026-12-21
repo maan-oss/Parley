@@ -442,4 +442,11 @@ export const sl: Translation<typeof en> = {
   "native.thisMonth": "Ta mesec",
   "native.addCount_other": "Dodaj {count} oseb",
   "encryption.scanCode": "Skeniraj kodo",
+  "exit.quiet": "Odidi tiho",
+  "exit.quietText": "Da ste odšli, vidijo le skrbniki skupine.",
+  "exit.quietAction": "Odidi tiho",
+  "profile.mute": "Utišaj {name}",
+  "profile.unmute": "Vklopi zvok za {name}",
+  "profile.muted": "Sporočila od {name} bodo prihajala tiho",
+  "profile.unmuted": "{name} ni več utišan",
 };

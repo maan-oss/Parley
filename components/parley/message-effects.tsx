@@ -1,5 +1,8 @@
 "use client";
 
+import { BellOff } from "lucide-react";
+import { ViewOnceIcon } from "./ui";
+
 // Message effects, after Telegram's: hold Send (or right-click it) and pick one, and the message goes out with it. It
 // plays once over the chat as the message lands, on both sides, and its small mark by the time plays it again. Every
 // effect is drawn here from plain shapes on one canvas laid over the page for two or three seconds, then removed.
@@ -378,7 +381,7 @@ export function playMessageEffect(messageId: string, name: EffectName, reduce: b
 
 // The panel held Send opens: the effects in a row on glass above the button, growing out of it. A tap sends the message
 // with that effect.
-export function SendEffects({ anchor, onPick, onClose }: { anchor: DOMRect | null; onPick: (name: EffectName) => void; onClose: () => void }) {
+export function SendEffects({ anchor, onPick, onSilent, onViewOnce, onClose }: { anchor: DOMRect | null; onPick: (name: EffectName) => void; onSilent?: () => void; onViewOnce?: () => void; onClose: () => void }) {
   const t = useT();
   const reduce = useReduceMotion();
   const panel = useRef<HTMLDivElement>(null);
@@ -424,6 +427,34 @@ export function SendEffects({ anchor, onPick, onClose }: { anchor: DOMRect | nul
           style={{ position: "fixed", right, bottom, width, transformOrigin: `${originX}px 100%`, zIndex: 70 }}
           className="glass-strong rounded-[26px] px-3 pt-2.5 pb-3 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]"
         >
+          {onSilent && (
+            <button
+              type="button"
+              data-send-silent
+              onClick={() => {
+                haptic("light");
+                onSilent();
+              }}
+              className="focus-ring mb-2 flex h-11 w-full items-center gap-3 rounded-2xl px-2.5 text-start text-[15px] font-medium transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
+            >
+              <BellOff size={19} strokeWidth={1.9} aria-hidden className="text-muted-foreground" />
+              {t("thread.send.silent")}
+            </button>
+          )}
+          {onViewOnce && (
+            <button
+              type="button"
+              data-send-view-once
+              onClick={() => {
+                haptic("light");
+                onViewOnce();
+              }}
+              className="focus-ring -mt-1 mb-2 flex h-11 w-full items-center gap-3 rounded-2xl px-2.5 text-start text-[15px] font-medium transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
+            >
+              <ViewOnceIcon size={19} />
+              {t("thread.send.viewOnce")}
+            </button>
+          )}
           <p className="px-1.5 pb-2 text-[13px] font-semibold text-muted-foreground">{t("thread.effects.title")}</p>
           <div className="grid grid-cols-6 gap-1">
             {EFFECTS.map((name, i) => (

@@ -410,4 +410,11 @@ export const uz: Translation<typeof en> = {
   "native.thisMonth": "Shu oy",
   "native.addCount_other": "{count} kishini qo‘shish",
   "encryption.scanCode": "Kodni skanerlash",
+  "exit.quiet": "Jimgina chiqish",
+  "exit.quietText": "Chiqqaningizni faqat guruh adminlari ko‘radi.",
+  "exit.quietAction": "Jimgina chiqish",
+  "profile.mute": "{name} ovozini o‘chirish",
+  "profile.unmute": "{name} ovozini yoqish",
+  "profile.muted": "{name} xabarlari ovozsiz keladi",
+  "profile.unmuted": "{name} ovozi yoqildi",
 };

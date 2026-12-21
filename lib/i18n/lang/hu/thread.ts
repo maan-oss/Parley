@@ -955,4 +955,7 @@ export const hu: Translation<typeof en> = {
   "place.shareEta": "Érkezési idő megosztása",
   "place.eta": "Úton vagyok ide: {place}, kb. {min} perc",
   "place.etaSent": "Érkezési idő elküldve",
+  "send.silent": "Küldés hang nélkül",
+  "send.viewOnce": "Küldés egyszeri megtekintésre",
+  "pinned.reorder": "Húzd az átrendezéshez",
 };

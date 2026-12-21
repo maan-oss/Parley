@@ -955,4 +955,7 @@ export const ha: Translation<typeof en> = {
   "place.shareEta": "Raba lokacin isowa",
   "place.eta": "Ina hanyar zuwa {place}, kusan minti {min}",
   "place.etaSent": "An aika lokacin isowa",
+  "send.silent": "Aika ba tare da sauti ba",
+  "send.viewOnce": "Aika don kallo sau ɗaya",
+  "pinned.reorder": "Ja don sake tsarawa",
 };

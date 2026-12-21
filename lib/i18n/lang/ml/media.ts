@@ -366,4 +366,8 @@ export const ml: Translation<typeof en> = {
   "editor.hdTooLong": "HD-യിൽ {seconds} സെക്കൻഡ് വരെ ഉൾക്കൊള്ളും",
   "photo.movingPlus": "ചലിക്കുന്ന പ്രൊഫൈൽ ഫോട്ടോകൾ Parley Plus-നൊപ്പം ലഭിക്കും.",
   "attach.allPhotos": "എല്ലാ ഫോട്ടോകളും",
+  "viewOnce.textTitle": "ഒരിക്കൽ കാണാവുന്ന സന്ദേശം",
+  "viewOnce.textNoun": "സന്ദേശം",
+  "viewOnce.openText": "ഒരിക്കൽ കാണാവുന്ന സന്ദേശം തുറക്കുക",
+  "viewOnce.tapToClose": "അടയ്ക്കാൻ എവിടെയെങ്കിലും ടാപ്പ് ചെയ്യുക",
 };

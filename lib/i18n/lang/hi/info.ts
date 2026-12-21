@@ -410,4 +410,11 @@ export const hi: Translation<typeof en> = {
   "native.thisMonth": "इस महीने",
   "native.addCount_other": "{count} लोगों को जोड़ें",
   "encryption.scanCode": "कोड स्कैन करें",
+  "exit.quiet": "चुपचाप छोड़ें",
+  "exit.quietText": "सिर्फ़ ग्रुप के एडमिन देखेंगे कि आप चले गए।",
+  "exit.quietAction": "चुपचाप छोड़ें",
+  "profile.mute": "{name} को म्यूट करें",
+  "profile.unmute": "{name} को अनम्यूट करें",
+  "profile.muted": "{name} के संदेश बिना आवाज़ आएँगे",
+  "profile.unmuted": "{name} अनम्यूट हुए",
 };

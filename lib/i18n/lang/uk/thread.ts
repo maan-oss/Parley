@@ -1015,4 +1015,7 @@ export const uk: Translation<typeof en> = {
   "place.shareEta": "Поділитися часом прибуття",
   "place.eta": "Їду до {place}, приблизно {min} хв",
   "place.etaSent": "Час прибуття надіслано",
+  "send.silent": "Надіслати без звуку",
+  "send.viewOnce": "Надіслати для одного перегляду",
+  "pinned.reorder": "Перетягніть, щоб змінити порядок",
 };

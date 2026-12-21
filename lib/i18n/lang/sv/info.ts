@@ -410,4 +410,11 @@ export const sv: Translation<typeof en> = {
   "native.thisMonth": "Den här månaden",
   "native.addCount_other": "Lägg till {count} personer",
   "encryption.scanCode": "Skanna kod",
+  "exit.quiet": "Lämna tyst",
+  "exit.quietText": "Bara gruppens administratörer ser att du lämnade.",
+  "exit.quietAction": "Lämna tyst",
+  "profile.mute": "Stäng av ljud för {name}",
+  "profile.unmute": "Slå på ljud för {name}",
+  "profile.muted": "Meddelanden från {name} kommer utan ljud",
+  "profile.unmuted": "{name} är inte längre ljudlös",
 };

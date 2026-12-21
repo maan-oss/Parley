@@ -366,4 +366,8 @@ export const ha: Translation<typeof en> = {
   "editor.hdTooLong": "HD yana ɗaukar har zuwa daƙiƙa {seconds}",
   "photo.movingPlus": "Hotunan bayanin martaba masu motsi suna zuwa tare da Parley Plus.",
   "attach.allPhotos": "Duk hotuna",
+  "viewOnce.textTitle": "Saƙon kallo sau ɗaya",
+  "viewOnce.textNoun": "Saƙo",
+  "viewOnce.openText": "Buɗe saƙon kallo sau ɗaya",
+  "viewOnce.tapToClose": "Taɓa ko’ina don rufewa",
 };

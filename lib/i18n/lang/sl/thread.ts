@@ -1019,4 +1019,7 @@ export const sl: Translation<typeof en> = {
   "place.shareEta": "Deli čas prihoda",
   "place.eta": "Na poti v {place}, približno {min} min",
   "place.etaSent": "Čas prihoda poslan",
+  "send.silent": "Pošlji brez zvoka",
+  "send.viewOnce": "Pošlji za enkraten ogled",
+  "pinned.reorder": "Povlecite za spremembo vrstnega reda",
 };

@@ -410,4 +410,11 @@ export const sw: Translation<typeof en> = {
   "native.thisMonth": "Mwezi huu",
   "native.addCount_other": "Ongeza watu {count}",
   "encryption.scanCode": "Changanua msimbo",
+  "exit.quiet": "Ondoka kimya",
+  "exit.quietText": "Wasimamizi wa kikundi pekee wataona umeondoka.",
+  "exit.quietAction": "Ondoka kimya",
+  "profile.mute": "Nyamazisha {name}",
+  "profile.unmute": "Rejesha sauti ya {name}",
+  "profile.muted": "Ujumbe kutoka kwa {name} utakuja bila sauti",
+  "profile.unmuted": "{name} hajanyamazishwa tena",
 };

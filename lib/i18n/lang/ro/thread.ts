@@ -985,4 +985,7 @@ export const ro: Translation<typeof en> = {
   "place.shareEta": "Trimite ora sosirii",
   "place.eta": "Sunt pe drum spre {place}, cam {min} min",
   "place.etaSent": "Ora sosirii a fost trimisă",
+  "send.silent": "Trimite fără sunet",
+  "send.viewOnce": "Trimite pentru o singură vizualizare",
+  "pinned.reorder": "Trage pentru a reordona",
 };
