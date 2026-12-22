@@ -402,6 +402,24 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "night-harbour", label: "Night harbour", css: artwork("night-harbour"), accent: tint(80) },
   { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
 ];
+// Glass, to go with the glass the app is drawn in: ribbed glass, clear sheets one over another, folds of light and overlapping
+// rounds over soft colour, eight light and four deep (drawn by design/wallpapers/glass).
+// A light one changes to its own night picture with the theme (app/globals.css, --wp-glass-…).
+const glass = (id: string) => ({ css: `linear-gradient(var(--wp-photo-dim), var(--wp-photo-dim)), var(--wp-${id}) center / cover no-repeat`, preview: `linear-gradient(var(--wp-photo-dim), var(--wp-photo-dim)), var(--wp-${id}-small) center / cover no-repeat` });
+export const GLASS_WALLPAPERS: Wallpaper[] = [
+  { id: "glass-mist", label: "mist", ...glass("glass-mist"), accent: tint(225) },
+  { id: "glass-peach", label: "peach", ...glass("glass-peach"), accent: tint(50) },
+  { id: "glass-lilac", label: "lilac", ...glass("glass-lilac"), accent: tint(300) },
+  { id: "glass-sky", label: "sky", ...glass("glass-sky"), accent: tint(250) },
+  { id: "glass-rose", label: "rose", ...glass("glass-rose"), accent: tint(5) },
+  { id: "glass-pearl", label: "pearl", ...glass("glass-pearl"), accent: tint(80) },
+  { id: "glass-lagoon", label: "lagoon", ...glass("glass-lagoon"), accent: tint(205) },
+  { id: "glass-citrus", label: "citrus", ...glass("glass-citrus"), accent: tint(95) },
+  { id: "glass-midnight", label: "midnight", css: artwork("glass-midnight"), accent: tint(265) },
+  { id: "glass-violet", label: "violet", css: artwork("glass-violet"), accent: tint(290) },
+  { id: "glass-ember", label: "ember", css: artwork("glass-ember"), accent: tint(45) },
+  { id: "glass-forest", label: "forest", css: artwork("glass-forest"), accent: tint(160) },
+];
 // A background over a colour under it. One that ends in a colour of its own (the doodles' wash) is whole already: a second
 // colour after it would make the browser throw the whole background away.
 export const onPage = (css: string, under = "var(--background)"): string => (/(^|, )oklch\((?!.*, ).*$/.test(css) ? css : `${css}, ${under}`);
@@ -413,17 +431,17 @@ export const onPage = (css: string, under = "var(--background)"): string => (/(^
 // at night, and the warm grey lines sit just off it in both.
 export const DOODLE_SETS = ["travel", "food", "music", "space", "nature", "pets", "love", "games", "sport", "school", "tech", "weather", "party", "sea", "cosy", "city"] as const;
 export const DOODLE_HUES: Record<(typeof DOODLE_SETS)[number], [number, number, number]> = {
-  travel: [200, 175, 150], food: [40, 25, 10], music: [285, 260, 230], space: [265, 285, 230], nature: [140, 115, 95], pets: [60, 45, 30],
-  love: [350, 10, 330], games: [230, 200, 290], sport: [25, 45, 60], school: [95, 75, 55], tech: [220, 240, 195], weather: [215, 190, 245],
-  party: [320, 280, 20], sea: [205, 225, 185], cosy: [55, 35, 20], city: [250, 220, 200],
+  travel: [185, 165, 140], food: [40, 25, 10], music: [310, 290, 270], space: [280, 300, 255], nature: [140, 120, 100], pets: [60, 45, 30],
+  love: [350, 10, 330], games: [270, 300, 240], sport: [25, 45, 60], school: [95, 75, 55], tech: [255, 235, 280], weather: [235, 215, 255],
+  party: [330, 290, 30], sea: [215, 200, 180], cosy: [55, 35, 20], city: [240, 265, 220],
 };
 // Telegram's four-point wash: soft pools of the set's three colours (and a fourth between them) in the corners, over the middle one.
 const wash = ([a, b, c]: [number, number, number]) => {
-  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(calc(var(--doodle-l) + ${dl}) calc(var(--doodle-c) + 0.025) ${h}) 0, transparent 58%)`;
+  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(calc(var(--doodle-l) + ${dl}) calc(var(--doodle-c) + 0.012) ${h}) 0, transparent 58%)`;
   return `${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(var(--doodle-l) var(--doodle-c) ${b})`;
 };
 const doodles = (set: string, size: string, px: number) =>
-  `url("/wallpapers/doodles/${set}${size}.svg") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.svg") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
+  `url("/wallpapers/doodles/${set}${size}.svg?v=3") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.svg?v=3") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
 export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
   id: `doodle-${set}`,
   label: set,
@@ -434,6 +452,7 @@ export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
 
 export const WALLPAPERS: Wallpaper[] = [
   ...ARTWORK_WALLPAPERS.slice(0, 1),
+  ...GLASS_WALLPAPERS,
   // Doodles first after the plain page, as Telegram lists its patterns first.
   ...DOODLE_WALLPAPERS,
   ...ARTWORK_WALLPAPERS.slice(1),

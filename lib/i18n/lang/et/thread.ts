@@ -968,11 +968,4 @@ export const et: Translation<typeof en> = {
   "slowMode.on": "Aeglane režiim on sees, oota {time}",
   "search.asList": "Näita loendina",
   "search.asChat": "Näita vestlusena",
-  "lookShare.send": "Jaga: {name}",
-  "lookShare.sendGroup": "Jaga grupiga",
-  "lookShare.body": "Siin on teema meie vestlusele.",
-  "lookShare.by": "{name} jagas teemat",
-  "lookShare.yours": "Jagasid teemat",
-  "lookShare.use": "Kasuta seda teemat",
-  "lookShare.preview": "Vestluse teema",
 };

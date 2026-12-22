@@ -968,11 +968,4 @@ export const th: Translation<typeof en> = {
   "slowMode.on": "โหมดช้าเปิดอยู่ รอ {time}",
   "search.asList": "แสดงเป็นรายการ",
   "search.asChat": "แสดงเป็นแชท",
-  "lookShare.send": "แชร์กับ {name}",
-  "lookShare.sendGroup": "แชร์กับกลุ่ม",
-  "lookShare.body": "นี่คือธีมสำหรับแชทของเรา",
-  "lookShare.by": "{name} แชร์ธีม",
-  "lookShare.yours": "คุณแชร์ธีม",
-  "lookShare.use": "ใช้ธีมนี้",
-  "lookShare.preview": "ธีมแชท",
 };

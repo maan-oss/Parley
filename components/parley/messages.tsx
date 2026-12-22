@@ -50,8 +50,6 @@ import { VideoNoteBubble } from "./video-note";
 import { guardLink } from "./link-open";
 import { PLAN_LINK_RE } from "@/lib/plan-rules";
 import { LocationAsk } from "./location-ask";
-const LookCard = lazyPart(() => import("./look-share").then((m) => m.LookCard));
-const UseLook = lazyPart(() => import("./look-share").then((m) => m.UseLook));
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
@@ -107,7 +105,6 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "text":
       if (m.meta.statusMention) return t("thread.preview.statusMention");
       if (m.meta.locAsk) return t("thread.askLocation.preview");
-      if (m.meta.look) return t("thread.lookShare.preview");
       return plainMarks(m.body);
     case "image":
       return m.meta.gif ? t("thread.preview.gif") : t("thread.preview.photo");
@@ -1319,11 +1316,6 @@ function Content({
             <>
               <PhotoMedia m={m} items={items} mine={mine} onOpen={open} />
               {m.meta.gif && <GifBadge />}
-              {m.meta.look && !mine && (
-                <div className="px-1 pt-1.5">
-                  <UseLook m={m} mine={mine} />
-                </div>
-              )}
             </>
           }
           veil={<UploadVeil label={m.kind === "album" ? t("media.sending.photos", { count: items.length }) : undefined} />}
@@ -3770,7 +3762,6 @@ function TextBody(props: { m: Message; state: State; mine: boolean; onOpenContac
 function TextBodyInner({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  if (m.meta.look) return <LookCard m={m} mine={mine} stamp={<Stamp m={m} mine={mine} />} />;
   if (m.meta.locAsk) return <LocationAsk m={m} mine={mine} stamp={<Stamp m={m} mine={mine} />} />;
   const parts = splitCodeBlocks(m.body);
   if (!parts.some((p) => p.code)) {

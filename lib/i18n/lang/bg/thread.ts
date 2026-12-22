@@ -968,11 +968,4 @@ export const bg: Translation<typeof en> = {
   "slowMode.on": "Бавният режим е включен, изчакай {time}",
   "search.asList": "Показване като списък",
   "search.asChat": "Показване като чат",
-  "lookShare.send": "Споделяне с {name}",
-  "lookShare.sendGroup": "Споделяне с групата",
-  "lookShare.body": "Ето тема за нашия чат.",
-  "lookShare.by": "{name} сподели тема",
-  "lookShare.yours": "Споделихте тема",
-  "lookShare.use": "Използване на тази тема",
-  "lookShare.preview": "Тема на чата",
 };

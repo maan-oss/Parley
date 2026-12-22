@@ -1,5 +1,4 @@
-// What the other messengers added late in 2026, as Parley has it: a chat theme shared with the people in the chat and taken with
-// one tap (a built-in look, then a photo), a poll's question changed after sending, a new group from an existing one, every
+// What the other messengers added late in 2026, as Parley has it: a poll's question changed after sending, a new group from an existing one, every
 // followed channel's posts in one list, marks drawn in posts and descriptions, and every plan and event in one place.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -7,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
-const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "shared-looks");
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "late-2026");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const ANN = { name: "Ann Look", handle: `annl${R}`, pw: "look-pass-1" };
@@ -69,62 +68,6 @@ await say(A, "Hello");
 await B.goto(direct);
 await B.getByRole("button", { name: /^(Accept|Add)/ }).first().click({ timeout: 6000 }).catch(() => {});
 await composer(B).waitFor({ timeout: T });
-
-const openTheme = async () => {
-  await A.goto(`${direct}/info`);
-  await A.getByText("Theme", { exact: true }).first().tap();
-  await A.locator("[data-look-send]").waitFor({ timeout: T });
-};
-await check("Ann sets a theme and shares it; Ben sees it as a small chat and takes it with one tap", async () => {
-  await openTheme();
-  await A.locator('[data-theme-tile="doodle-sea"]').tap();
-  await A.locator("[data-wallpaper-set]").tap();
-  await A.waitForTimeout(700);
-  await shot(A, "01-share");
-  await A.locator("[data-look-send]").tap();
-  await A.goto(direct);
-  await A.locator("[data-look-share]").getByText("You shared a theme").waitFor({ timeout: T });
-  await A.waitForTimeout(800);
-  await shot(A, "02-sent");
-  const card = B.locator("[data-look-share]");
-  await card.getByText("Ann shared a theme").waitFor({ timeout: T });
-  await shot(B, "03-got");
-  await card.locator("[data-look-use]").tap();
-  await card.locator('[data-look-use="used"]').waitFor({ timeout: T });
-  await B.waitForTimeout(900);
-  await shot(B, "04-taken");
-  await B.waitForTimeout(1200);
-  await B.reload();
-  await B.locator('[data-look-use="used"]').waitFor({ timeout: T });
-});
-await check("A photo as the theme goes as a photo, and becomes Ben's background too", async () => {
-  await openTheme();
-  const pic = await A.evaluate(async () => {
-    const c = document.createElement("canvas");
-    c.width = 900;
-    c.height = 1900;
-    const g = c.getContext("2d");
-    const l = g.createLinearGradient(0, 0, 900, 1900);
-    l.addColorStop(0, "#3b6ea5");
-    l.addColorStop(1, "#f0b37e");
-    g.fillStyle = l;
-    g.fillRect(0, 0, 900, 1900);
-    return c.toDataURL("image/jpeg", 0.9);
-  });
-  await A.getByRole("dialog").locator('input[type=file]').first().setInputFiles({ name: "sky.jpg", mimeType: "image/jpeg", buffer: Buffer.from(pic.split(",")[1], "base64") });
-  await A.waitForTimeout(1200);
-  await A.getByRole("dialog").last().getByRole("button").last().tap();
-  await A.waitForTimeout(2500);
-  await A.locator("[data-look-send]").tap();
-  const use = B.locator('[data-look-use=""]');
-  await use.waitFor({ timeout: 40_000 });
-  await use.scrollIntoViewIfNeeded();
-  await shot(B, "05-photo-got");
-  await use.tap();
-  await B.locator("[data-look-use=used]").last().waitFor({ timeout: T });
-  await B.waitForTimeout(1200);
-  await shot(B, "06-photo-taken");
-});
 
 let group = "";
 await check("A new group starts with everyone from another one", async () => {

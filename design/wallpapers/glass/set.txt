@@ -1,0 +1,12 @@
+glass-mist 0 0.4 0 dfeaf2 f3e6e4 eef0f6 d3e3ea f6efe6
+glass-peach 0 2.1 0 ffe3cf ffc9c0 fff0df f7d3dc ffe9c9
+glass-midnight 0 1.2 1 1b2a5c 0e1430 2f3f8f 1a1238 0a1a3a
+glass-lagoon 1 0.6 0 c9eef0 a9dbe8 e2f6ef 8fcbe0 d6eef8
+glass-lilac 1 2.4 0 e8dcfa f7dbee dfe6fb cbbcf0 f9e8f2
+glass-ember 1 4.0 1 7a2413 3a0f24 c4561f 220a1a 8a2f12
+glass-pearl 2 0.9 0 f4efe6 efe3dd fbf8f2 e3e6ea f2ebdf
+glass-rose 2 2.8 0 ffdfe3 f9c6d3 fff0ec f3cfe4 ffe2d2
+glass-forest 2 4.4 1 0f4034 08262c 1c6b50 061a1c 145240
+glass-sky 3 0.5 0 cfe4fb e6f0fd b5d3f7 dff1f8 c9d8fa
+glass-citrus 3 2.0 0 fff1b8 ffdcae f4f6c8 ffe9d0 e0efc2
+glass-violet 3 3.3 1 2c1a5a 14102e 5a34a4 0f0c22 3a1f6a

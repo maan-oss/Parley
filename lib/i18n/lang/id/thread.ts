@@ -968,11 +968,4 @@ export const id: Translation<typeof en> = {
   "slowMode.on": "Mode lambat aktif, tunggu {time}",
   "search.asList": "Tampilkan sebagai daftar",
   "search.asChat": "Tampilkan sebagai obrolan",
-  "lookShare.send": "Bagikan ke {name}",
-  "lookShare.sendGroup": "Bagikan ke grup",
-  "lookShare.body": "Ini tema untuk chat kita.",
-  "lookShare.by": "{name} membagikan tema",
-  "lookShare.yours": "Anda membagikan tema",
-  "lookShare.use": "Pakai tema ini",
-  "lookShare.preview": "Tema chat",
 };

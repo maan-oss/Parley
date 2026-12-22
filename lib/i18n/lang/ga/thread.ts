@@ -1040,11 +1040,4 @@ export const ga: Translation<typeof en> = {
   "slowMode.on": "Tá an mód mall ar siúl, fan {time}",
   "search.asList": "Taispeáin mar liosta",
   "search.asChat": "Taispeáin mar chomhrá",
-  "lookShare.send": "Comhroinn le {name}",
-  "lookShare.sendGroup": "Comhroinn leis an ngrúpa",
-  "lookShare.body": "Seo téama dár gcomhrá.",
-  "lookShare.by": "Chomhroinn {name} téama",
-  "lookShare.yours": "Chomhroinn tú téama",
-  "lookShare.use": "Úsáid an téama seo",
-  "lookShare.preview": "Téama an chomhrá",
 };

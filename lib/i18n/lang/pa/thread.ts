@@ -968,11 +968,4 @@ export const pa: Translation<typeof en> = {
   "slowMode.on": "ਸਲੋ ਮੋਡ ਚਾਲੂ ਹੈ, {time} ਉਡੀਕੋ",
   "search.asList": "ਸੂਚੀ ਵਜੋਂ ਦਿਖਾਓ",
   "search.asChat": "ਚੈਟ ਵਜੋਂ ਦਿਖਾਓ",
-  "lookShare.send": "{name} ਨਾਲ ਸਾਂਝੀ ਕਰੋ",
-  "lookShare.sendGroup": "ਗਰੁੱਪ ਨਾਲ ਸਾਂਝੀ ਕਰੋ",
-  "lookShare.body": "ਸਾਡੀ ਚੈਟ ਲਈ ਇਹ ਥੀਮ।",
-  "lookShare.by": "{name} ਨੇ ਥੀਮ ਸਾਂਝੀ ਕੀਤੀ",
-  "lookShare.yours": "ਤੁਸੀਂ ਥੀਮ ਸਾਂਝੀ ਕੀਤੀ",
-  "lookShare.use": "ਇਹ ਥੀਮ ਵਰਤੋ",
-  "lookShare.preview": "ਚੈਟ ਥੀਮ",
 };

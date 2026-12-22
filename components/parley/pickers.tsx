@@ -9,7 +9,7 @@ import { startTransition, useEffect, useRef, useState, type PointerEvent as Reac
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
+import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, GLASS_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
 import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
@@ -22,7 +22,6 @@ import { lazyPart } from "./lazy";
 import { warmWallpaper } from "./wallpaper-ready";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
-import { useShareLook } from "./look-share";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
@@ -78,6 +77,18 @@ const WALLPAPER_NAMES: Record<string, Key> = {
   "cherry-blossom": "thread.wallpaper.cherryBlossom",
   "night-harbour": "thread.wallpaper.nightHarbour",
   "lavender-clouds": "thread.wallpaper.lavenderClouds",
+  "glass-mist": "thread.wallpaper.fog",
+  "glass-peach": "thread.wallpaper.peach",
+  "glass-lilac": "thread.wallpaper.lavender",
+  "glass-sky": "thread.wallpaper.sky",
+  "glass-rose": "thread.wallpaper.rose",
+  "glass-pearl": "thread.wallpaper.pearl",
+  "glass-lagoon": "settings.plus.wallpaper.lagoon",
+  "glass-citrus": "thread.wallpaper.butter",
+  "glass-midnight": "status.bg.midnight",
+  "glass-violet": "status.bg.violet",
+  "glass-ember": "thread.wallpaper.ember",
+  "glass-forest": "thread.wallpaper.bubble.forest",
   "misty-pines": "thread.wallpaper.mistyPines",
   "open-ocean": "thread.wallpaper.openOcean",
   "cream-marble": "thread.wallpaper.creamMarble",
@@ -1043,9 +1054,6 @@ export function WallpaperSheet({
   };
   // A background tapped shows over the whole screen first (wallpaper-preview.tsx), and is set from there.
   const [previewing, setPreviewing] = useState<string | null>(null);
-  const shareLook = useShareLook();
-  const partnerId = chat?.kind === "direct" ? chat.memberIds.find((id) => id !== state.me.id) : undefined;
-  const sharesWith = chat && !chat.exited && (chat.kind === "group" || (partnerId && !state.users[partnerId]?.isMe)) ? { chat, name: partnerId ? (state.users[partnerId]?.name ?? "").split(" ")[0] : "" } : null;
   const stopSelecting = () => {
     setSelecting(false);
     setPicked([]);
@@ -1167,7 +1175,9 @@ export function WallpaperSheet({
           </ThemeTile>
         </motion.div>
         {ARTWORK_WALLPAPERS.slice(0, 1).map(wallTile)}
-        {/* Telegram's doodles first, then the pictures. */}
+        {/* The glass first, then the doodles, then the pictures. */}
+        <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("thread.wallpaper.bubble.glass")}</p>
+        {GLASS_WALLPAPERS.map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.doodles")}</p>
         {DOODLE_WALLPAPERS.map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.pictures")}</p>
@@ -1185,7 +1195,7 @@ export function WallpaperSheet({
   const choices = previewing
     ? [
         ...photos.map((id) => ({ id, name: t("settings.wallpaper.photo"), background: `url("${wallpaperPhoto(id) ?? ""}") center / cover no-repeat, var(--background)` })),
-        ...[...ARTWORK_WALLPAPERS.slice(0, 1), ...DOODLE_WALLPAPERS, ...ARTWORK_WALLPAPERS.slice(1), ...(plus.shown && !plusLocked ? PLUS_WALLPAPERS : [])].map((w) => {
+        ...[...ARTWORK_WALLPAPERS.slice(0, 1), ...GLASS_WALLPAPERS, ...DOODLE_WALLPAPERS, ...ARTWORK_WALLPAPERS.slice(1), ...(plus.shown && !plusLocked ? PLUS_WALLPAPERS : [])].map((w) => {
           const real = findWallpaper(w.id === "default" && chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : w.id);
           return { id: w.id, name: label(w.id), background: real && real.css !== "none" ? onPage(real.css) : "var(--background)", css: real?.css };
         }),
@@ -1247,23 +1257,6 @@ export function WallpaperSheet({
       }}
       title={t("thread.wallpaper.title")}
       layer={layer}
-      footer={
-        // The look this chat has now, offered to the people in it.
-        sharesWith && (
-          <Button
-            className="w-full"
-            variant="glass"
-            disabled={selecting}
-            data-look-send
-            onClick={() => {
-              void shareLook(sharesWith.chat, chatWallpaperId({ ...sharesWith.chat, wallpaper: active }, state.settings.wallpaperDefault, state.folders), bubbleEffective);
-              onClose();
-            }}
-          >
-            {sharesWith.name ? t("thread.lookShare.send", { name: sharesWith.name }) : t("thread.lookShare.sendGroup")}
-          </Button>
-        )
-      }
     >
       {picker.input}
       {!backgroundOnly && <div className="mb-4">

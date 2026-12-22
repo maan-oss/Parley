@@ -968,11 +968,4 @@ export const lo: Translation<typeof en> = {
   "slowMode.on": "ໂໝດຊ້າເປີດຢູ່, ລໍຖ້າ {time}",
   "search.asList": "ສະແດງເປັນລາຍການ",
   "search.asChat": "ສະແດງເປັນແຊັດ",
-  "lookShare.send": "ແບ່ງປັນກັບ {name}",
-  "lookShare.sendGroup": "ແບ່ງປັນກັບກຸ່ມ",
-  "lookShare.body": "ນີ້ແມ່ນຮູບແບບສຳລັບແຊັດຂອງເຮົາ.",
-  "lookShare.by": "{name} ແບ່ງປັນຮູບແບບ",
-  "lookShare.yours": "ທ່ານແບ່ງປັນຮູບແບບ",
-  "lookShare.use": "ໃຊ້ຮູບແບບນີ້",
-  "lookShare.preview": "ຫົວຂໍ້ແຊັດ",
 };

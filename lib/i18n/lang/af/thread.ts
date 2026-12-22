@@ -968,11 +968,4 @@ export const af: Translation<typeof en> = {
   "slowMode.on": "Stadige modus is aan, wag {time}",
   "search.asList": "Wys as lys",
   "search.asChat": "Wys as klets",
-  "lookShare.send": "Deel met {name}",
-  "lookShare.sendGroup": "Deel met die groep",
-  "lookShare.body": "Hier is 'n tema vir ons klets.",
-  "lookShare.by": "{name} het 'n tema gedeel",
-  "lookShare.yours": "Jy het 'n tema gedeel",
-  "lookShare.use": "Gebruik hierdie tema",
-  "lookShare.preview": "Kletstema",
 };

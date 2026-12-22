@@ -968,11 +968,4 @@ export const zu: Translation<typeof en> = {
   "slowMode.on": "Imodi ehamba kancane ivuliwe, linda {time}",
   "search.asList": "Bonisa njengohlu",
   "search.asChat": "Bonisa njengengxoxo",
-  "lookShare.send": "Yabelana no-{name}",
-  "lookShare.sendGroup": "Yabelana neqembu",
-  "lookShare.body": "Nansi itimu yengxoxo yethu.",
-  "lookShare.by": "{name} wabelane ngetimu",
-  "lookShare.yours": "Wabelane ngetimu",
-  "lookShare.use": "Sebenzisa le timu",
-  "lookShare.preview": "Itimu yengxoxo",
 };

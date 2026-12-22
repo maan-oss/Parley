@@ -464,8 +464,8 @@ html[data-theme-switch] *::after {
    the page is black and only the doodles carry the colours: the night tile is black with the doodles cut out of it, over the
    same pools turned bright. Of the two tiles one has no size, so it isn't drawn. */
 :root {
-  --doodle-l: 0.89;
-  --doodle-c: 0.075;
+  --doodle-l: 0.915;
+  --doodle-c: 0.048;
   --doodle-day: 1;
   --doodle-night: 0;
 }
@@ -862,6 +862,23 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-plus-blossom-b: #f0c3d6;
   --wp-plus-blossom-c: #fff3f8;
   --wp-photo-dim: transparent;
+  /* A light glass wallpaper has a deep one of its own for the night: the same shapes, lit the other way. */
+  --wp-glass-mist: url("/wallpapers/glass-mist.webp");
+  --wp-glass-mist-small: url("/wallpapers/thumbs/glass-mist.webp");
+  --wp-glass-peach: url("/wallpapers/glass-peach.webp");
+  --wp-glass-peach-small: url("/wallpapers/thumbs/glass-peach.webp");
+  --wp-glass-lilac: url("/wallpapers/glass-lilac.webp");
+  --wp-glass-lilac-small: url("/wallpapers/thumbs/glass-lilac.webp");
+  --wp-glass-sky: url("/wallpapers/glass-sky.webp");
+  --wp-glass-sky-small: url("/wallpapers/thumbs/glass-sky.webp");
+  --wp-glass-rose: url("/wallpapers/glass-rose.webp");
+  --wp-glass-rose-small: url("/wallpapers/thumbs/glass-rose.webp");
+  --wp-glass-pearl: url("/wallpapers/glass-pearl.webp");
+  --wp-glass-pearl-small: url("/wallpapers/thumbs/glass-pearl.webp");
+  --wp-glass-lagoon: url("/wallpapers/glass-lagoon.webp");
+  --wp-glass-lagoon-small: url("/wallpapers/thumbs/glass-lagoon.webp");
+  --wp-glass-citrus: url("/wallpapers/glass-citrus.webp");
+  --wp-glass-citrus-small: url("/wallpapers/thumbs/glass-citrus.webp");
   /* A theme's tint for the sent bubbles that match it (lib/look.ts tint), and the words and read ticks on it. */
   --tint-l: 0.9;
   --tint-c: 0.06;
@@ -909,6 +926,22 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-plus-blossom-b: #2a1422;
   --wp-plus-blossom-c: #74304b;
   --wp-photo-dim: rgb(0 0 0 / 0.38);
+  --wp-glass-mist: url("/wallpapers/glass-mist-night.webp");
+  --wp-glass-mist-small: url("/wallpapers/thumbs/glass-mist-night.webp");
+  --wp-glass-peach: url("/wallpapers/glass-peach-night.webp");
+  --wp-glass-peach-small: url("/wallpapers/thumbs/glass-peach-night.webp");
+  --wp-glass-lilac: url("/wallpapers/glass-lilac-night.webp");
+  --wp-glass-lilac-small: url("/wallpapers/thumbs/glass-lilac-night.webp");
+  --wp-glass-sky: url("/wallpapers/glass-sky-night.webp");
+  --wp-glass-sky-small: url("/wallpapers/thumbs/glass-sky-night.webp");
+  --wp-glass-rose: url("/wallpapers/glass-rose-night.webp");
+  --wp-glass-rose-small: url("/wallpapers/thumbs/glass-rose-night.webp");
+  --wp-glass-pearl: url("/wallpapers/glass-pearl-night.webp");
+  --wp-glass-pearl-small: url("/wallpapers/thumbs/glass-pearl-night.webp");
+  --wp-glass-lagoon: url("/wallpapers/glass-lagoon-night.webp");
+  --wp-glass-lagoon-small: url("/wallpapers/thumbs/glass-lagoon-night.webp");
+  --wp-glass-citrus: url("/wallpapers/glass-citrus-night.webp");
+  --wp-glass-citrus-small: url("/wallpapers/thumbs/glass-citrus-night.webp");
   --tint-l: 0.4;
   --tint-c: 0.05;
   --tint-text: #f2ede3;

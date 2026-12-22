@@ -968,11 +968,4 @@ export const zhTW: Translation<typeof en> = {
   "slowMode.on": "慢速模式已開啟，請等待 {time}",
   "search.asList": "以清單顯示",
   "search.asChat": "以聊天顯示",
-  "lookShare.send": "分享給{name}",
-  "lookShare.sendGroup": "分享給群組",
-  "lookShare.body": "這是我們聊天的主題。",
-  "lookShare.by": "{name}分享了一個主題",
-  "lookShare.yours": "你分享了一個主題",
-  "lookShare.use": "使用此主題",
-  "lookShare.preview": "聊天主題",
 };

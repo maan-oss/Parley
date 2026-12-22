@@ -968,11 +968,4 @@ export const vi: Translation<typeof en> = {
   "slowMode.on": "Chế độ chậm đang bật, chờ {time}",
   "search.asList": "Hiện dạng danh sách",
   "search.asChat": "Hiện dạng đoạn chat",
-  "lookShare.send": "Chia sẻ với {name}",
-  "lookShare.sendGroup": "Chia sẻ với nhóm",
-  "lookShare.body": "Đây là chủ đề cho cuộc trò chuyện của chúng ta.",
-  "lookShare.by": "{name} đã chia sẻ một chủ đề",
-  "lookShare.yours": "Bạn đã chia sẻ một chủ đề",
-  "lookShare.use": "Dùng chủ đề này",
-  "lookShare.preview": "Chủ đề trò chuyện",
 };

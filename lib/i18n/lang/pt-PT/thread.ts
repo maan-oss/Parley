@@ -980,11 +980,4 @@ export const ptPT: Translation<typeof en> = {
   "slowMode.on": "O modo lento está ativo, aguarda {time}",
   "search.asList": "Ver como lista",
   "search.asChat": "Ver como conversa",
-  "lookShare.send": "Partilhar com {name}",
-  "lookShare.sendGroup": "Partilhar com o grupo",
-  "lookShare.body": "Aqui está um tema para a nossa conversa.",
-  "lookShare.by": "{name} partilhou um tema",
-  "lookShare.yours": "Partilhou um tema",
-  "lookShare.use": "Usar este tema",
-  "lookShare.preview": "Tema da conversa",
 };

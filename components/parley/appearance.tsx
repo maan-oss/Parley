@@ -236,7 +236,7 @@ export const THEME_PRESETS: ThemePreset[] = [
 ];
 
 const SURFACE: Record<ThemeMode, { bg: string; inBg: string; inText: string; muted: string; glass: string; ink: string; l: number; c: number }> = {
-  day: { bg: "#f4efe5", inBg: "#ffffff", inText: "#1d1b18", muted: "rgb(29 27 24 / 0.5)", glass: "rgb(255 255 255 / 0.82)", ink: DEFAULT_BUBBLE_COLOUR, l: 0.89, c: 0.075 },
+  day: { bg: "#f4efe5", inBg: "#ffffff", inText: "#1d1b18", muted: "rgb(29 27 24 / 0.5)", glass: "rgb(255 255 255 / 0.82)", ink: DEFAULT_BUBBLE_COLOUR, l: 0.915, c: 0.048 },
   night: { bg: "#1d1c1a", inBg: "#2e2c29", inText: "#f3efe6", muted: "rgb(243 239 230 / 0.5)", glass: "rgb(46 44 41 / 0.86)", ink: "#ece6da", l: 0.66, c: 0.15 },
   black: { bg: "#000000", inBg: "#1c1c1e", inText: "#f2f2f2", muted: "rgb(242 242 242 / 0.5)", glass: "rgb(28 28 30 / 0.9)", ink: "#ece6da", l: 0.66, c: 0.15 },
 };
@@ -248,8 +248,8 @@ export function themeBackground(p: { mode: ThemeMode; wallpaper: string }, tile 
   const hues = set ? DOODLE_HUES[set] : null;
   if (!set || !hues) return s.bg;
   const [a, b, c] = hues;
-  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(${s.l + dl} ${s.c + 0.025} ${h}) 0, transparent 58%)`;
-  return `url("/wallpapers/doodles/${set}${tile < 200 ? "-small" : ""}${p.mode === "day" ? "" : "-night"}.svg") 0 0 / ${tile}px ${tile}px, ${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(${s.l} ${s.c} ${b})`;
+  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(${s.l + dl} ${s.c + 0.012} ${h}) 0, transparent 58%)`;
+  return `url("/wallpapers/doodles/${set}${tile < 200 ? "-small" : ""}${p.mode === "day" ? "" : "-night"}.svg?v=3") 0 0 / ${tile}px ${tile}px, ${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(${s.l} ${s.c} ${b})`;
 }
 
 // A theme as a swatch: its background with one thick bubble received and one sent, and nothing else (Telegram's).

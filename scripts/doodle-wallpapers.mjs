@@ -28,7 +28,10 @@ export const SETS = {
 const n = (v) => +v;
 function toPath([tag, a]) {
   switch (tag) {
-    case "path": return a.d;
+    // Each part of an icon starts from its own origin, so a part that opens with a small "m" means a place on the grid. Joined to
+    // the parts before it, that "m" would count from where they ended, and the palm tree flew apart: it is made a big one, with
+    // what follows its first point kept as lines from there.
+    case "path": return a.d.replace(/^\s*m\s*(-?\d*\.?\d+)[\s,]*(-?\d*\.?\d+)(\s*[-\d.])?/, (_, x, y, more) => `M${x} ${y}${more ? `l${more.trim()}` : ""}`);
     case "circle": { const cx = n(a.cx), cy = n(a.cy), r = n(a.r); return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; }
     case "ellipse": { const cx = n(a.cx), cy = n(a.cy), rx = n(a.rx), ry = n(a.ry); return `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0`; }
     case "line": return `M${a.x1} ${a.y1}L${a.x2} ${a.y2}`;
@@ -56,8 +59,8 @@ async function shapesOf(name) {
 const circle = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
 const SPARKS = ["M12 8.5v7 M8.5 12h7", circle(12, 12, 1.6), "M12 7.5l1.2 3.3 3.3 1.2-3.3 1.2L12 16.5l-1.2-3.3L7.5 12l3.3-1.2z"];
 const TILE = 384;
-const GRID = 8;
-const SIZE = 26;
+const GRID = 9;
+const SIZE = 29;
 function tile(shapes, seed0, shown) {
   let seed = seed0;
   const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -82,16 +85,16 @@ function tile(shapes, seed0, shown) {
       const y = (row + 0.5) * cell + (random() - 0.5) * cell * 0.22;
       place(order[col % order.length], x, y, SIZE * (0.9 + random() * 0.2), (random() - 0.5) * 50);
       const sx = x + cell * 0.5 + (random() - 0.5) * 6, sy = y + cell * 0.5 + (random() - 0.5) * 6;
-      if (random() < 0.65) place(shapes.length + Math.floor(random() * SPARKS.length), sx, sy, 10 + random() * 3, random() * 90);
+      if (random() < 0.8) place(shapes.length + Math.floor(random() * SPARKS.length), sx, sy, 10 + random() * 3, random() * 90);
     }
   }
   const defs = [...shapes, ...SPARKS].map((d, i) => `<path id="d${i}" transform="translate(-12 -12)" d="${d}"/>`).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}" viewBox="0 0 ${TILE} ${TILE}"><g fill="none" stroke="rgb(122,112,98)" stroke-opacity="0.3" stroke-width="${((1.3 * TILE) / shown).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"><defs>${defs}</defs>${marks.join("")}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}" viewBox="0 0 ${TILE} ${TILE}"><g fill="none" stroke="rgb(74,66,54)" stroke-opacity="0.2" stroke-width="${(((shown < TILE ? 1 : 1.65) * TILE) / shown).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"><defs>${defs}</defs>${marks.join("")}</g></svg>`;
 }
 // The night tile: black with the doodles cut out of it, so whatever colours lie under it show only through the lines.
 const night = (svg) =>
   svg
-    .replace(/stroke="rgb\(122,112,98\)" stroke-opacity="0\.3"/, 'stroke="#000" stroke-opacity="0.72"')
+    .replace(/stroke="rgb\(74,66,54\)" stroke-opacity="0\.2"/, 'stroke="#000" stroke-opacity="0.72"')
     .replace(/(viewBox="[^"]+">)(<g[\s\S]*<\/g>)<\/svg>$/, `$1<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" fill="#fff"/>$2</mask><rect width="${TILE}" height="${TILE}" fill="#000" mask="url(#cut)"/></svg>`);
 fs.mkdirSync(OUT, { recursive: true });
 let i = 0;

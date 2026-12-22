@@ -995,11 +995,4 @@ export const lv: Translation<typeof en> = {
   "slowMode.on": "Lēnais režīms ir ieslēgts, gaidi {time}",
   "search.asList": "Rādīt kā sarakstu",
   "search.asChat": "Rādīt kā sarunu",
-  "lookShare.send": "Kopīgot ar {name}",
-  "lookShare.sendGroup": "Kopīgot ar grupu",
-  "lookShare.body": "Lūk, motīvs mūsu tērzēšanai.",
-  "lookShare.by": "{name} kopīgoja motīvu",
-  "lookShare.yours": "Tu kopīgoji motīvu",
-  "lookShare.use": "Izmantot šo motīvu",
-  "lookShare.preview": "Tērzēšanas motīvs",
 };

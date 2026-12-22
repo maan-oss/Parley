@@ -968,11 +968,4 @@ export const mr: Translation<typeof en> = {
   "slowMode.on": "स्लो मोड चालू आहे, {time} थांबा",
   "search.asList": "यादीप्रमाणे दाखवा",
   "search.asChat": "चॅटप्रमाणे दाखवा",
-  "lookShare.send": "{name} यांच्यासोबत शेअर करा",
-  "lookShare.sendGroup": "ग्रुपसोबत शेअर करा",
-  "lookShare.body": "आपल्या चॅटसाठी ही थीम.",
-  "lookShare.by": "{name} यांनी थीम शेअर केली",
-  "lookShare.yours": "तुम्ही थीम शेअर केली",
-  "lookShare.use": "ही थीम वापरा",
-  "lookShare.preview": "चॅटची थीम",
 };

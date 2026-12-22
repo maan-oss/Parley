@@ -968,11 +968,4 @@ export const sq: Translation<typeof en> = {
   "slowMode.on": "Modaliteti i ngadaltë është aktiv, prit {time}",
   "search.asList": "Shfaq si listë",
   "search.asChat": "Shfaq si bisedë",
-  "lookShare.send": "Ndaj me {name}",
-  "lookShare.sendGroup": "Ndaj me grupin",
-  "lookShare.body": "Ja një temë për bisedën tonë.",
-  "lookShare.by": "{name} ndau një temë",
-  "lookShare.yours": "Ndave një temë",
-  "lookShare.use": "Përdor këtë temë",
-  "lookShare.preview": "Tema e bisedës",
 };

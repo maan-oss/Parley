@@ -968,11 +968,4 @@ export const zhCN: Translation<typeof en> = {
   "slowMode.on": "慢速模式已开启，请等待 {time}",
   "search.asList": "以列表显示",
   "search.asChat": "以聊天显示",
-  "lookShare.send": "分享给{name}",
-  "lookShare.sendGroup": "分享给群组",
-  "lookShare.body": "这是我们聊天的主题。",
-  "lookShare.by": "{name}分享了一个主题",
-  "lookShare.yours": "你分享了一个主题",
-  "lookShare.use": "使用此主题",
-  "lookShare.preview": "聊天主题",
 };

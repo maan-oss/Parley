@@ -968,11 +968,4 @@ export const te: Translation<typeof en> = {
   "slowMode.on": "స్లో మోడ్ ఆన్‌లో ఉంది, {time} ఆగండి",
   "search.asList": "జాబితాగా చూపు",
   "search.asChat": "చాట్‌గా చూపు",
-  "lookShare.send": "{name}తో షేర్ చేయండి",
-  "lookShare.sendGroup": "గ్రూప్‌తో షేర్ చేయండి",
-  "lookShare.body": "మన చాట్ కోసం ఒక థీమ్.",
-  "lookShare.by": "{name} ఒక థీమ్ షేర్ చేశారు",
-  "lookShare.yours": "మీరు ఒక థీమ్ షేర్ చేశారు",
-  "lookShare.use": "ఈ థీమ్ ఉపయోగించండి",
-  "lookShare.preview": "చాట్ థీమ్",
 };

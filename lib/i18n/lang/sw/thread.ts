@@ -968,11 +968,4 @@ export const sw: Translation<typeof en> = {
   "slowMode.on": "Hali ya polepole imewashwa, subiri {time}",
   "search.asList": "Onyesha kama orodha",
   "search.asChat": "Onyesha kama gumzo",
-  "lookShare.send": "Shiriki na {name}",
-  "lookShare.sendGroup": "Shiriki na kikundi",
-  "lookShare.body": "Hii hapa mandhari ya gumzo letu.",
-  "lookShare.by": "{name} ameshiriki mandhari",
-  "lookShare.yours": "Umeshiriki mandhari",
-  "lookShare.use": "Tumia mandhari hii",
-  "lookShare.preview": "Mandhari ya mazungumzo",
 };

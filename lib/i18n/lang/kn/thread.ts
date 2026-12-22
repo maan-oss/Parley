@@ -968,11 +968,4 @@ export const kn: Translation<typeof en> = {
   "slowMode.on": "ಸ್ಲೋ ಮೋಡ್ ಆನ್ ಆಗಿದೆ, {time} ಕಾಯಿರಿ",
   "search.asList": "ಪಟ್ಟಿಯಾಗಿ ತೋರಿಸಿ",
   "search.asChat": "ಚಾಟ್ ಆಗಿ ತೋರಿಸಿ",
-  "lookShare.send": "{name} ಜೊತೆ ಹಂಚಿಕೊಳ್ಳಿ",
-  "lookShare.sendGroup": "ಗುಂಪಿನೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ",
-  "lookShare.body": "ನಮ್ಮ ಚಾಟ್‌ಗೆ ಒಂದು ಥೀಮ್.",
-  "lookShare.by": "{name} ಥೀಮ್ ಹಂಚಿಕೊಂಡಿದ್ದಾರೆ",
-  "lookShare.yours": "ನೀವು ಥೀಮ್ ಹಂಚಿಕೊಂಡಿದ್ದೀರಿ",
-  "lookShare.use": "ಈ ಥೀಮ್ ಬಳಸಿ",
-  "lookShare.preview": "ಚಾಟ್ ಥೀಮ್",
 };

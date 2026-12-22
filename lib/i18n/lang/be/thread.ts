@@ -1012,11 +1012,4 @@ export const be: Translation<typeof en> = {
   "slowMode.on": "Павольны рэжым уключаны, пачакайце {time}",
   "search.asList": "Паказаць спісам",
   "search.asChat": "Паказаць як чат",
-  "lookShare.send": "Падзяліцца з {name}",
-  "lookShare.sendGroup": "Падзяліцца з групай",
-  "lookShare.body": "Вось тэма для нашага чата.",
-  "lookShare.by": "{name} падзяліўся тэмай",
-  "lookShare.yours": "Вы падзяліліся тэмай",
-  "lookShare.use": "Выкарыстаць гэту тэму",
-  "lookShare.preview": "Тэма чата",
 };

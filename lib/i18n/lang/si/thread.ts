@@ -968,11 +968,4 @@ export const si: Translation<typeof en> = {
   "slowMode.on": "මන්දගාමී ප්‍රකාරය සක්‍රීයයි, {time} රැඳෙන්න",
   "search.asList": "ලැයිස්තුවක් ලෙස පෙන්වන්න",
   "search.asChat": "කතාබස් ලෙස පෙන්වන්න",
-  "lookShare.send": "{name} සමඟ බෙදාගන්න",
-  "lookShare.sendGroup": "සමූහය සමඟ බෙදාගන්න",
-  "lookShare.body": "අපේ කතාබහට තේමාවක්.",
-  "lookShare.by": "{name} තේමාවක් බෙදා ගත්තා",
-  "lookShare.yours": "ඔබ තේමාවක් බෙදා ගත්තා",
-  "lookShare.use": "මෙම තේමාව භාවිත කරන්න",
-  "lookShare.preview": "චැට් තේමාව",
 };

@@ -571,9 +571,9 @@ try {
   const themes = A.getByRole("dialog", { name: "Theme" });
   await check("the background grid is the upload tile, then Default and the pictures, in order", (async () => {
     const all = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
-    // The doodles come right after Default.
-    const ids = all.filter((id) => !id.startsWith("doodle-"));
-    if (all.slice(2, 18).some((id) => !id.startsWith("doodle-"))) throw new Error(all.join());
+    // The glass comes right after Default, then the doodles.
+    const ids = all.filter((id) => !/^(glass|doodle)-/.test(id));
+    if (all.slice(2, 14).some((id) => !id.startsWith("glass-")) || all.slice(14, 30).some((id) => !id.startsWith("doodle-"))) throw new Error(all.join());
     const want = "photo,default,misty-pines,open-ocean,cream-marble,linen-paper,rainy-night,desert-dunes,ink-mountains,plum-silk,watercolour-wash,milky-way-lake,northern-lights,autumn-birches,pastel-terrazzo,monstera-shadow,sleepy-otter,paper-boats,moss-hillside,tangerine-dunes,blue-tiles,cherry-blossom,night-harbour,lavender-clouds";
     // Parley Plus's own pictures follow the free ones.
     const rest = ids.join().slice(want.length).split(",").filter(Boolean);

@@ -968,11 +968,4 @@ export const el: Translation<typeof en> = {
   "slowMode.on": "Η αργή λειτουργία είναι ενεργή, περίμενε {time}",
   "search.asList": "Εμφάνιση ως λίστα",
   "search.asChat": "Εμφάνιση ως συνομιλία",
-  "lookShare.send": "Κοινοποίηση σε {name}",
-  "lookShare.sendGroup": "Κοινοποίηση στην ομάδα",
-  "lookShare.body": "Ένα θέμα για τη συνομιλία μας.",
-  "lookShare.by": "Κοινοποίηση θέματος από {name}",
-  "lookShare.yours": "Κοινοποιήσατε ένα θέμα",
-  "lookShare.use": "Χρήση αυτού του θέματος",
-  "lookShare.preview": "Θέμα συνομιλίας",
 };

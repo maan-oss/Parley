@@ -968,11 +968,4 @@ export const az: Translation<typeof en> = {
   "slowMode.on": "Yavaş rejim açıqdır, {time} gözlə",
   "search.asList": "Siyahı kimi göstər",
   "search.asChat": "Söhbət kimi göstər",
-  "lookShare.send": "{name} ilə paylaş",
-  "lookShare.sendGroup": "Qrupla paylaş",
-  "lookShare.body": "Söhbətimiz üçün bir mövzu.",
-  "lookShare.by": "{name} mövzu paylaşdı",
-  "lookShare.yours": "Siz mövzu paylaşdınız",
-  "lookShare.use": "Bu mövzunu istifadə et",
-  "lookShare.preview": "Söhbət mövzusu",
 };

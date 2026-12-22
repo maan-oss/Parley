@@ -968,11 +968,4 @@ export const ko: Translation<typeof en> = {
   "slowMode.on": "느린 모드 켜짐, {time} 기다리세요",
   "search.asList": "목록으로 보기",
   "search.asChat": "채팅으로 보기",
-  "lookShare.send": "{name}님과 공유",
-  "lookShare.sendGroup": "그룹과 공유",
-  "lookShare.body": "우리 채팅에 쓸 테마예요.",
-  "lookShare.by": "{name}님이 테마를 공유했습니다",
-  "lookShare.yours": "테마를 공유했습니다",
-  "lookShare.use": "이 테마 사용",
-  "lookShare.preview": "채팅 테마",
 };

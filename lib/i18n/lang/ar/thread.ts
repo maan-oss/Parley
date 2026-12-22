@@ -1067,11 +1067,4 @@ export const ar: Translation<typeof en> = {
   "slowMode.on": "الوضع البطيء مفعّل، انتظر {time}",
   "search.asList": "عرض كقائمة",
   "search.asChat": "عرض كدردشة",
-  "lookShare.send": "مشاركة مع {name}",
-  "lookShare.sendGroup": "مشاركة مع المجموعة",
-  "lookShare.body": "هذا مظهر لدردشتنا.",
-  "lookShare.by": "شارك {name} مظهرًا",
-  "lookShare.yours": "شاركت مظهرًا",
-  "lookShare.use": "استخدام هذا المظهر",
-  "lookShare.preview": "سمة الدردشة",
 };

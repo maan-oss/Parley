@@ -968,11 +968,4 @@ export const ja: Translation<typeof en> = {
   "slowMode.on": "低速モードがオンです。{time}待ってください",
   "search.asList": "リストで表示",
   "search.asChat": "チャットで表示",
-  "lookShare.send": "{name}さんと共有",
-  "lookShare.sendGroup": "グループと共有",
-  "lookShare.body": "このチャットのテーマです。",
-  "lookShare.by": "{name}さんがテーマを共有しました",
-  "lookShare.yours": "テーマを共有しました",
-  "lookShare.use": "このテーマを使う",
-  "lookShare.preview": "チャットのテーマ",
 };

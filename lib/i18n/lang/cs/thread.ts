@@ -1010,11 +1010,4 @@ export const cs: Translation<typeof en> = {
   "slowMode.on": "Pomalý režim je zapnutý, počkej {time}",
   "search.asList": "Zobrazit jako seznam",
   "search.asChat": "Zobrazit jako chat",
-  "lookShare.send": "Sdílet s {name}",
-  "lookShare.sendGroup": "Sdílet se skupinou",
-  "lookShare.body": "Tady je motiv pro náš chat.",
-  "lookShare.by": "{name} sdílí motiv",
-  "lookShare.yours": "Sdíleli jste motiv",
-  "lookShare.use": "Použít tento motiv",
-  "lookShare.preview": "Motiv chatu",
 };
