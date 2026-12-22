@@ -319,13 +319,13 @@ export function ChatBackupPage() {
               </div>
               {backup && (
                 <dl className="grid grid-cols-2 gap-2.5">
-                  <div className="rounded-[18px] bg-foreground/[0.045] px-4 py-3">
+                  <div className="rounded-[18px] glass-tile px-4 py-3">
                     <dt className="text-[12.5px] text-muted-foreground">{t("settings.chatBackup.lastBackup")}</dt>
                     <dd className="mt-0.5 text-[15px] leading-snug font-semibold tabular-nums" suppressHydrationWarning>
                       {when(backup.madeAt)}
                     </dd>
                   </div>
-                  <div className="rounded-[18px] bg-foreground/[0.045] px-4 py-3">
+                  <div className="rounded-[18px] glass-tile px-4 py-3">
                     <dt className="text-[12.5px] text-muted-foreground">{t("settings.chatBackup.size")}</dt>
                     <dd className="mt-0.5 text-[15px] leading-snug font-semibold tabular-nums">{f.bytes(backup.size)}</dd>
                   </div>

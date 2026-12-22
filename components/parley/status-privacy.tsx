@@ -62,7 +62,7 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
     void fetchContacts(state.me.id).catch(() => {});
   }, [state.me.id]);
   const named = (ids: Id[]) => who(ids, state.users, t, locale);
-  const card = inSheet ? "rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" : "glass rounded-[22px]";
+  const card = inSheet ? "rounded-[20px] glass-tile" : "glass rounded-[22px]";
   const note = cn("pt-2.5 text-[13px] leading-relaxed text-muted-foreground", inSheet ? "px-1 pt-3" : "px-4");
 
   const options: { value: StatusAudience; label: string; sub?: string; picks: boolean }[] = [
@@ -101,7 +101,7 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
         aria-label={t("status.privacy.question")}
         className={cn(
           "divide-y divide-foreground/[0.07] overflow-hidden",
-          inSheet ? "rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" : "glass rounded-[22px]",
+          inSheet ? "rounded-[20px] glass-tile" : "glass rounded-[22px]",
         )}
       >
         {options.map((o) => {

@@ -417,7 +417,7 @@ export function PollResults({ sticker, tally, users }: { sticker: Extract<Status
   const total = tally.length;
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
   return (
-    <section aria-label={t("status.sticker.results")} className="mb-4 rounded-[22px] bg-foreground/[0.04] p-3.5" data-poll-results>
+    <section aria-label={t("status.sticker.results")} className="mb-4 rounded-[22px] glass-tile p-3.5" data-poll-results>
       <p dir="auto" className="mb-2.5 px-0.5 text-[15px] leading-snug font-semibold">
         <BarChart3 size={15} className="me-1.5 inline align-[-2px] text-muted-foreground" aria-hidden />
         {sticker.question}

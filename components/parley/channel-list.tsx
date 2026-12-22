@@ -227,7 +227,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             <div className={cn(bare && "hidden", !loaded && "invisible")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
             {/* The same card as the ones to find under it, so every mark and every name stands on one line down the page. */}
-            <div ref={followingGlideRef} data-hover-glide="pill" className={cn("inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]", !following.length && "hidden")}>
+            <div ref={followingGlideRef} data-hover-glide="pill" className={cn("inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] glass p-1", !following.length && "hidden")}>
               {following.map((c) => (
                 <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
               ))}
@@ -237,7 +237,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
             {/* Channels to find sit on one card, as they do under Updates and as Communities' do. */}
             {discover.length > 0 && (
-              <div ref={discoverGlideRef} data-hover-glide="pill" className="inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+              <div ref={discoverGlideRef} data-hover-glide="pill" className="inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] glass p-1">
                 {discover.map((c) => (
                   <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={c.id === selectedId} />
                 ))}
@@ -318,7 +318,7 @@ export function ChannelsShelf() {
           transition={spring}
           className="flex flex-col gap-2.5 px-4"
         >
-          <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+          <div className="inset-rows relative overflow-hidden rounded-[22px] glass p-1">
             {/* A channel followed from the list below opens into this card, and the line saying there are none closes up,
                 rather than either jumping. */}
             <KeptPresence initial={false}>
@@ -349,7 +349,7 @@ export function ChannelsShelf() {
               {discover.length > 0 && (
                 // The last thing on the page, so it only fades in and out: nothing under it to push, and its shadow isn't clipped.
                 <motion.div key="discover" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0 }} transition={spring}>
-                  <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+                  <div className="inset-rows relative overflow-hidden rounded-[22px] glass p-1">
                     <KeptPresence initial={false}>
                       {discover.map((c) => (
                         <ShelfRow key={c.id}>

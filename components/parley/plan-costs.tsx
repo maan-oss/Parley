@@ -166,7 +166,7 @@ export function PlanCosts({
       <AnimatePresence initial={false}>
         {settling && (
           <Unfold key="settle" className="pt-2.5">
-            <div className="flex flex-col gap-1.5 rounded-[16px] bg-foreground/[0.045] p-1.5" data-plan-settle>
+            <div className="flex flex-col gap-1.5 rounded-[16px] glass-tile p-1.5" data-plan-settle>
               {split.transfers.map((x) => {
                 const fromMe = x.from === me;
                 const toMe = x.to === me;
@@ -178,7 +178,7 @@ export function PlanCosts({
                     <span className={cn("shrink-0 text-[14.5px] tabular-nums", fromMe || toMe ? "font-semibold" : "text-muted-foreground")}>{money(x.cents)}</span>
                     {fromMe && (
                       <span className="flex w-full gap-2">
-                        <button type="button" onClick={() => markPaid(x.to, x.cents)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.07] px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.97]" data-plan-mark-paid>
+                        <button type="button" onClick={() => markPaid(x.to, x.cents)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full glass-tile px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.97]" data-plan-mark-paid>
                           <Check size={14} strokeWidth={2.4} aria-hidden /> {t("chats.plan.markPaid")}
                         </button>
                       </span>
@@ -243,7 +243,7 @@ export function PlanCosts({
           isMaker ? (
             <SelectField
               bare
-              className="h-10 rounded-full bg-foreground/[0.06] px-3 text-[13.5px] font-semibold"
+              className="h-10 rounded-full glass-tile px-3 text-[13.5px] font-semibold"
               value={currency}
               onChange={onCurrency}
               label={t("chats.plan.currency")}

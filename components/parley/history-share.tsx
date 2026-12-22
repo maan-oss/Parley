@@ -247,7 +247,7 @@ export function EarlierNotice() {
           transition={spring}
           className="pointer-events-auto menu-surface flex w-full max-w-[420px] items-center gap-3 rounded-[22px] py-2 ps-2.5 pe-1.5 text-[13.5px] leading-snug font-medium"
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full glass-tile">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
                 key={wait === "arriving" ? "turn" : wait === "arrived" ? "tick" : "device"}

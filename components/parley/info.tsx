@@ -812,7 +812,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             {!blocked && (
               <Row
                 leading={
-                  <span data-row-avatar className="grid size-[42px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
+                  <span data-row-avatar className="grid size-[42px] shrink-0 place-items-center rounded-full glass-tile">
                     <Users size={20} strokeWidth={1.8} />
                   </span>
                 }

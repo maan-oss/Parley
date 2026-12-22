@@ -156,7 +156,7 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
             type="button"
             disabled={picked.length === 0}
             onClick={() => call("voice")}
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-foreground/[0.08] text-[15.5px] font-semibold transition-[transform,opacity] active:scale-[0.98] disabled:opacity-40"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full glass-tile text-[15.5px] font-semibold transition-[transform,opacity] active:scale-[0.98] disabled:opacity-40"
           >
             <Phone size={18} strokeWidth={2} aria-hidden />
             {t("calls.voice")}

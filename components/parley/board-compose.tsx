@@ -361,7 +361,7 @@ export function BoardSettings({ chat, onClose }: { chat: Chat; onClose: () => vo
                         </Button>
                       </div>
                       {mayInvite && (
-                        <div className="flex items-center gap-3 rounded-[16px] bg-foreground/[0.04] py-2.5 ps-3 pe-2.5">
+                        <div className="flex items-center gap-3 rounded-[16px] glass-tile py-2.5 ps-3 pe-2.5">
                           <UserPlus size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
                           <span className="min-w-0 flex-1 text-[14px] leading-snug">{t("groups.board.joinSwitch")}</span>
                           <Switch checked={!!board.meta?.join} disabled={busy} onChange={(on) => void setJoin(on)} label={t("groups.board.joinSwitch")} />

@@ -138,7 +138,7 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
         animate={leaving ? { opacity: 0, transform: "translateY(-10px) scale(0.96)" } : { opacity: 1, transform: "translateY(0px) scale(1)" }}
         transition={leaving ? { duration: 0.22, ease: [0.4, 0, 1, 1] } : spring}
         data-contact-card
-        className="relative w-full max-w-[384px] overflow-hidden rounded-[32px] bg-card text-center shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_30px_70px_-34px_rgb(31_29_26/0.55),0_0_0_1px_rgb(31_29_26/0.06)] dark:shadow-[0_30px_70px_-34px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.07)]"
+        className="relative w-full max-w-[384px] overflow-hidden rounded-[32px] glass text-center dark:shadow-[0_30px_70px_-34px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.07)]"
       >
         {/* Their colour across the top, with Parley's mark pressed into it, as a calling card. */}
         <div aria-hidden className="relative h-[104px] overflow-hidden" style={{ backgroundImage: hueGradient(hue) }}>

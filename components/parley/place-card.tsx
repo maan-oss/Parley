@@ -182,7 +182,7 @@ function PlacePop({ name, chatId, at, onClose }: { name: string; chatId: string;
                     [CarFront, drive ?? 0, t("thread.place.byCar")],
                   ] as const
                 ).map(([Icon, min, how]) => (
-                  <div key={how} className="flex items-center gap-2.5 rounded-[18px] bg-foreground/[0.05] px-3.5 py-3">
+                  <div key={how} className="flex items-center gap-2.5 rounded-[18px] glass-tile px-3.5 py-3">
                     <Icon size={21} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
                     <span className="min-w-0">
                       <span className="block truncate text-[19px] leading-none font-semibold tracking-[-0.01em] tabular-nums">{t("thread.place.min", { min: format.number(min) })}</span>
@@ -205,7 +205,7 @@ function PlacePop({ name, chatId, at, onClose }: { name: string; chatId: string;
                     <span className="truncate">{t("thread.place.directions")}</span>
                   </button>
                   {walk !== null && (
-                    <button type="button" onClick={shareEta} className="flex h-[50px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-foreground/[0.08] px-4 text-[15.5px] font-semibold transition-transform active:scale-[0.97]">
+                    <button type="button" onClick={shareEta} className="flex h-[50px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full glass-tile px-4 text-[15.5px] font-semibold transition-transform active:scale-[0.97]">
                       <Send size={18} strokeWidth={2.4} aria-hidden className="shrink-0" />
                       <span className="truncate">{t("thread.place.shareEta")}</span>
                     </button>

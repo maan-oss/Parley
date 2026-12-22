@@ -211,7 +211,7 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
       <div ref={listRef} className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-[calc(env(safe-area-inset-top)+66px)] md:px-5">
         <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col">
           {post && (
-            <div className="overflow-hidden rounded-[22px] bg-foreground/[0.05]">
+            <div className="overflow-hidden rounded-[22px] glass-tile">
               {post.media && !post.video && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={`/media/${encodeURIComponent(post.media)}`} alt="" className="block max-h-[320px] w-full object-cover" />

@@ -232,12 +232,12 @@ export function BoardPage({
         {entries === null ? (
           <div className="grid grid-cols-2 items-start gap-3" aria-busy>
             <div className="flex flex-col gap-3">
-              <div className="skeleton-bar h-28 rounded-[20px] bg-foreground/[0.05]" />
-              <div className="skeleton-bar h-40 rounded-[20px] bg-foreground/[0.05]" />
+              <div className="skeleton-bar h-28 rounded-[20px] glass-tile" />
+              <div className="skeleton-bar h-40 rounded-[20px] glass-tile" />
             </div>
             <div className="flex flex-col gap-3">
-              <div className="skeleton-bar h-36 rounded-[20px] bg-foreground/[0.05]" />
-              <div className="skeleton-bar h-24 rounded-[20px] bg-foreground/[0.05]" />
+              <div className="skeleton-bar h-36 rounded-[20px] glass-tile" />
+              <div className="skeleton-bar h-24 rounded-[20px] glass-tile" />
             </div>
           </div>
         ) : entries.length === 0 ? (

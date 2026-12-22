@@ -249,7 +249,7 @@ export function ScheduledUpdates({ mine }: { mine: Status[] }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ ...spring, delay: firstShow ? stagger(i, 0.04) : 0 }}
-                className="flex items-center gap-0.5 rounded-[22px] bg-card p-2 pe-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]"
+                className="flex items-center gap-0.5 rounded-[22px] glass p-2 pe-1"
                 data-scheduled-update={r.status.id}
               >
                 <button

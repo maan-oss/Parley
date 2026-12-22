@@ -161,7 +161,7 @@ export function StatusArchiveScreen() {
       </ScrollPage>
       <Sheet open={settingsOpen} onClose={() => setSettingsOpen(false)} title={t("status.archive.settings")}>
         <div className="px-4 pb-5">
-          <ArchiveSetting inSheet heading={false} card="rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" note="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground" />
+          <ArchiveSetting inSheet heading={false} card="rounded-[20px] glass-tile" note="px-1 pt-3 text-[13px] leading-relaxed text-muted-foreground" />
         </div>
       </Sheet>
       <AnimatePresence>

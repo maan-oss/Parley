@@ -45,9 +45,9 @@ function LobbySchedule({ startsAt, now, media, creator, mine, url }: { startsAt:
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(href), 1000);
   };
-  const chip = "inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.1] sm:h-9";
+  const chip = "inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full glass-tile px-3 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.1] sm:h-9";
   return (
-    <div data-lobby-scheduled className="mt-4 w-full rounded-[20px] bg-foreground/[0.045] p-3.5 text-start">
+    <div data-lobby-scheduled className="mt-4 w-full rounded-[20px] glass-tile p-3.5 text-start">
       <div className="flex items-center gap-3">
         <span className="metal grid size-10 shrink-0 place-items-center rounded-[13px]" aria-hidden>
           <CalendarClock size={18} strokeWidth={1.8} />
@@ -205,7 +205,7 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
 
           {view.approval && !view.mine && !view.locked && <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{t("calls.lobby.needsApproval", { name: first(view.creator.name) })}</p>}
           {view.locked && (
-            <p role="status" data-lobby-locked className="mt-3 flex items-start gap-2 rounded-2xl bg-foreground/[0.05] px-3.5 py-2.5 text-start text-[13.5px] leading-relaxed">
+            <p role="status" data-lobby-locked className="mt-3 flex items-start gap-2 rounded-2xl glass-tile px-3.5 py-2.5 text-start text-[13.5px] leading-relaxed">
               <LockKeyhole size={15} strokeWidth={2.2} className="mt-[3px] shrink-0" aria-hidden />
               {t("calls.lobby.locked", { name: first(view.creator.name) })}
             </p>

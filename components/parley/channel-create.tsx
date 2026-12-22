@@ -237,7 +237,7 @@ export function ChannelTypeEditor({ visibility, onVisibility, link, onLink, onOk
               aria-checked={on}
               data-channel-type={c.value}
               onClick={() => onVisibility(c.value)}
-              className={cn("flex min-h-[128px] flex-col items-start rounded-[24px] p-4 text-start transition-[background-color,box-shadow,transform] duration-base active:scale-[0.98]", on ? "bg-foreground/[0.07] shadow-[inset_0_0_0_2px_var(--foreground)]" : "bg-foreground/[0.04]")}
+              className={cn("flex min-h-[128px] flex-col items-start rounded-[24px] glass-tile p-4 text-start transition-[background-color,box-shadow,transform] duration-base active:scale-[0.98]", on ? "shadow-[inset_0_0_0_2px_var(--foreground)]" : "")}
             >
               <c.icon size={24} strokeWidth={1.7} aria-hidden />
               <span className="mt-auto block pt-4 text-[17px] font-semibold">{c.title}</span>
@@ -251,7 +251,7 @@ export function ChannelTypeEditor({ visibility, onVisibility, link, onLink, onOk
           <Unfold key="link" className="overflow-hidden">
             <div className="pt-6">
               <h4 className="pb-2 text-[15px] font-semibold">{t("channels.create.link")}</h4>
-              <label data-search-field className="flex h-14 items-center rounded-[18px] bg-foreground/[0.05] px-4 text-[16px]" dir="ltr">
+              <label data-search-field className="flex h-14 items-center rounded-[18px] glass-tile px-4 text-[16px]" dir="ltr">
                 <span className="text-muted-foreground">{typeof window === "undefined" ? "" : window.location.host}/c/</span>
                 <input
                   value={link}

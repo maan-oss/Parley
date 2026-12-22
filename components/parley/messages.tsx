@@ -1215,7 +1215,7 @@ function Content({
   if (m.meta.undecryptable) {
     return (
       <Bubble mine={mine} tail={tail} className="px-3 pt-1.5 pb-1.5">
-        <p dir="auto" className="text-[15px] leading-snug italic text-muted-foreground">{t("thread.waiting")}</p>
+        <p dir="auto" className="text-[15px] leading-snug italic opacity-80">{t("thread.waiting")}</p>
         <AskAgain id={m.id} mine={mine} />
         <Stamp m={m} mine={mine} inline />
       </Bubble>

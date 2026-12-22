@@ -155,7 +155,7 @@ export function RemindMessageSheet({ message, onClose, suggested, onEvent }: { m
     >
       {message && (
         // What the reminder is for: the message, as a quote.
-        <div className="mb-3 flex items-start gap-2.5 rounded-[18px] bg-foreground/[0.045] px-3.5 py-2.5">
+        <div className="mb-3 flex items-start gap-2.5 rounded-[18px] glass-tile px-3.5 py-2.5">
           <span aria-hidden className="mt-0.5 h-9 w-[3px] shrink-0 rounded-full bg-foreground/25" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[13px] font-semibold">{sender}</span>
@@ -169,7 +169,7 @@ export function RemindMessageSheet({ message, onClose, suggested, onEvent }: { m
           <span suppressHydrationWarning>{t("chats.reminder.setFor", { when: reminderWhen(current.at, openedAt, t, format) })}</span>
         </p>
       )}
-      <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+      <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] glass-tile">
         {openedAt > 0 &&
           suggested &&
           suggested > openedAt + MIN &&
@@ -310,7 +310,7 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
   return (
     <PickerSheet open={!!message} onClose={onClose} title={t("thread.event.remind.title")}>
       {message && (
-        <div className="mb-3 flex items-center gap-3 rounded-[18px] bg-foreground/[0.045] px-3.5 py-2.5">
+        <div className="mb-3 flex items-center gap-3 rounded-[18px] glass-tile px-3.5 py-2.5">
           <span className="metal grid size-9 shrink-0 place-items-center rounded-[11px]">
             <CalendarDays size={17} aria-hidden />
           </span>
@@ -320,7 +320,7 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
           </span>
         </div>
       )}
-      <ul role="radiogroup" aria-label={t("thread.event.remind.title")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+      <ul role="radiogroup" aria-label={t("thread.event.remind.title")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] glass-tile">
         {EVENT_REMINDERS.map((before) => {
           const on = current?.content.before === before;
           const past = now !== null && startsAt - before * MIN < now + 30_000;

@@ -582,7 +582,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
             chosen chats scroll with the list. */}
         {limit.reason && (
           <div className="px-5">
-          <p data-forward-limit={limit.reason} className="flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+          <p data-forward-limit={limit.reason} className="flex items-start gap-2.5 rounded-2xl glass-tile px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
             {limit.reason === "many" ? <ForwardedManyIcon size={15} className="mt-0.5 shrink-0 rtl:-scale-x-100" /> : <Forward size={15} aria-hidden className="mt-0.5 shrink-0 rtl:-scale-x-100" />}
             {limit.reason === "many" ? t("thread.forward.manyNote") : t("thread.forward.forwardedNote")}
           </p>
@@ -1155,7 +1155,7 @@ export function WallpaperSheet({
               </span>
             ) : (
               <span className="absolute inset-0 grid place-items-center text-foreground/80">
-                <span className="grid size-9 place-items-center rounded-full bg-foreground/[0.08] transition-colors duration-base group-hover:bg-foreground/[0.12]">
+                <span className="grid size-9 place-items-center rounded-full glass-tile transition-colors duration-base group-hover:bg-foreground/[0.12]">
                   <ImagePlus size={18} strokeWidth={1.8} />
                 </span>
               </span>

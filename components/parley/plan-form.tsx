@@ -449,7 +449,7 @@ export function PlanForm({
                   <button
                     type="button"
                     onClick={() => setTimes((all) => (all.length >= PLAN_TIMES_MAX ? all : [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)]))}
-                    className="mt-2 flex h-[52px] items-center gap-2.5 rounded-[18px] bg-foreground/[0.08] px-4 text-[17px] transition-[background-color] hover:bg-foreground/[0.11]"
+                    className="mt-2 flex h-[52px] items-center gap-2.5 rounded-[18px] glass-tile px-4 text-[17px] transition-[background-color] hover:bg-foreground/[0.11]"
                   >
                     <CalendarPlus size={19} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
                   </button>

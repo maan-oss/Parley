@@ -954,7 +954,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
             </div>
           ))}
           {Array.from({ length: uploading }, (_, i) => (
-            <div key={`up-${i}`} role="status" aria-label={t("settings.business.items.uploading")} className="grid size-[88px] shrink-0 place-items-center rounded-[16px] bg-foreground/[0.05]">
+            <div key={`up-${i}`} role="status" aria-label={t("settings.business.items.uploading")} className="grid size-[88px] shrink-0 place-items-center rounded-[16px] glass-tile">
               <Spinner />
             </div>
           ))}

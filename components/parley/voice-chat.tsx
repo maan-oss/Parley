@@ -276,7 +276,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
               disabled={!!joining || busyElsewhere}
               aria-label={t("group-call.voiceChat.listenLabel")}
               title={busyElsewhere ? t("group-call.voiceChat.busy") : t("group-call.voiceChat.listenLabel")}
-              className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-foreground/[0.08] px-3.5 text-[14px] font-semibold transition-[transform,background-color,opacity] hover:bg-foreground/[0.12] active:scale-[0.96] disabled:opacity-50 sm:h-9"
+              className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full glass-tile px-3.5 text-[14px] font-semibold transition-[transform,background-color,opacity] hover:bg-foreground/[0.12] active:scale-[0.96] disabled:opacity-50 sm:h-9"
             >
               <Headphones size={16} aria-hidden />
               {joining === "listen" ? t("group-call.voiceChat.joining") : t("group-call.voiceChat.listen")}
@@ -475,7 +475,7 @@ function NextToSpeak({ peer, waiting, onInvite, onLower }: { peer: GroupPeer; wa
   const minutes = now && peer.handAt ? Math.max(0, Math.floor((now - peer.handAt) / 60_000)) : 0;
   return (
     <motion.div {...cardMotion} className="overflow-hidden">
-      <div data-next-to-speak className="mx-3 mt-0.5 mb-2.5 flex items-center gap-3 rounded-[18px] bg-foreground/[0.05] p-2.5 ps-3">
+      <div data-next-to-speak className="mx-3 mt-0.5 mb-2.5 flex items-center gap-3 rounded-[18px] glass-tile p-2.5 ps-3">
         <span className="relative shrink-0">
           <Avatar name={name} hue={u?.hue ?? 200} photo={u?.photo} size={36} />
           <span className="absolute -end-1 -top-1 grid size-[18px] place-items-center rounded-full bg-[#f5b400] text-[#1f1d1a] ring-2 ring-(--glass-strong)" aria-hidden>
@@ -496,7 +496,7 @@ function NextToSpeak({ peer, waiting, onInvite, onLower }: { peer: GroupPeer; wa
             {t("group-call.voiceChat.invite")}
           </button>
         ) : (
-          <button type="button" onClick={onLower} aria-label={t("group-call.voiceChat.lowerName", { name: firstName(name) })} className="h-11 shrink-0 rounded-full bg-foreground/[0.08] px-3.5 text-[14px] font-semibold transition-[transform,background-color] hover:bg-foreground/[0.12] active:scale-[0.96] sm:h-9">
+          <button type="button" onClick={onLower} aria-label={t("group-call.voiceChat.lowerName", { name: firstName(name) })} className="h-11 shrink-0 rounded-full glass-tile px-3.5 text-[14px] font-semibold transition-[transform,background-color] hover:bg-foreground/[0.12] active:scale-[0.96] sm:h-9">
             {t("group-call.voiceChat.lower")}
           </button>
         )}

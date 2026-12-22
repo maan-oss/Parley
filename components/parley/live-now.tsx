@@ -205,7 +205,7 @@ function LiveNowBody({ chatId }: { chatId: Id }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t("thread.liveNow.directions", { name: who?.name ?? "" })}
-                    className="me-3 grid size-10 shrink-0 place-items-center rounded-full bg-foreground/[0.07] transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.94]"
+                    className="me-3 grid size-10 shrink-0 place-items-center rounded-full glass-tile transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.94]"
                     data-live-now-directions={m.id}
                   >
                     <Navigation size={17} strokeWidth={2} aria-hidden />

@@ -1002,7 +1002,7 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
               disabled={k.off}
               onClick={() => onPick({ kind: k.kind })}
               data-tray={k.kind}
-              className="inline-flex h-11 items-center gap-2.5 rounded-full bg-foreground/[0.06] ps-1.5 pe-4 text-[14.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-foreground/[0.1] active:scale-[0.97] disabled:opacity-40 focus-light"
+              className="inline-flex h-11 items-center gap-2.5 rounded-full glass-tile ps-1.5 pe-4 text-[14.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-foreground/[0.1] active:scale-[0.97] disabled:opacity-40 focus-light"
             >
               <span aria-hidden className="grid size-8 place-items-center [&>svg]:size-8">
                 {k.sign}

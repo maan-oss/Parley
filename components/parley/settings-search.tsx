@@ -195,7 +195,7 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
         className="group relative"
       >
         <button type="button" onClick={() => pick(it)} className="flex min-h-[58px] w-full items-center gap-3.5 rounded-[18px] px-3 py-2 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.08]">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-foreground/80">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full glass-tile text-foreground/80">
             <Icon size={18} strokeWidth={1.8} />
           </span>
           <span className="min-w-0 flex-1">

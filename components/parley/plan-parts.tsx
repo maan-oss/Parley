@@ -133,7 +133,7 @@ export function theirTimeWords(plan: PlanBody, at: number, locale: string): { ti
 // A number between two others, told with − and + (how many spots, how many are coming). The number in the middle changes in
 // place, sliding the way it went; held at an end, that end's key is dimmed.
 export function Stepper({ value, min, max, onChange, fewer, more, children }: { value: number; min: number; max: number; onChange: (n: number) => void; fewer: string; more: string; children?: ReactNode }) {
-  const key = "grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.07] transition-[background-color,opacity,scale] hover:bg-foreground/[0.11] active:scale-90 disabled:opacity-35 disabled:active:scale-100";
+  const key = "grid size-9 shrink-0 place-items-center rounded-full glass-tile transition-[background-color,opacity,scale] hover:bg-foreground/[0.11] active:scale-90 disabled:opacity-35 disabled:active:scale-100";
   return (
     <div className="flex items-center gap-1.5">
       <button type="button" aria-label={fewer} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className={key}>

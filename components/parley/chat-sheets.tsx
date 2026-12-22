@@ -978,7 +978,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
         <AnimatePresence initial={false} mode="popLayout">
         {lines.length === 0 ? (
           <motion.div key="empty" initial={{ opacity: 0, transform: "scale(0.97)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.97)" }} transition={spring} className="glass flex flex-col items-center gap-2 rounded-[20px] px-6 py-8 text-center">
-            <span className="grid size-12 place-items-center rounded-[16px] bg-foreground/[0.06] text-muted-foreground">
+            <span className="grid size-12 place-items-center rounded-[16px] glass-tile text-muted-foreground">
               <FileText size={22} strokeWidth={1.6} />
             </span>
             <p className="text-[15px] font-semibold">{t("info.export.emptyTitle")}</p>

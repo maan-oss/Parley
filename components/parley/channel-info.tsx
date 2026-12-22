@@ -550,7 +550,7 @@ export function CalendarSheet({ open, onClose, posts, onPick }: { open: boolean;
                   <ul className="mt-3 flex flex-col gap-1.5" data-calendar-posts>
                     {pickedHere.map((p) => (
                       <li key={p.id}>
-                        <button type="button" onClick={() => onPick(p)} className="flex w-full items-center gap-3 rounded-[18px] bg-foreground/[0.045] p-2.5 text-start transition-colors hover:bg-foreground/[0.07]">
+                        <button type="button" onClick={() => onPick(p)} className="flex w-full items-center gap-3 rounded-[18px] glass-tile p-2.5 text-start transition-colors hover:bg-foreground/[0.07]">
                           {p.media ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={`/media/${encodeURIComponent(p.media)}`} alt="" className="size-12 shrink-0 rounded-[12px] object-cover" />

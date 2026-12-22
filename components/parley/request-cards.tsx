@@ -190,7 +190,7 @@ export function GroupSafetyCard({ chat }: { chat: Chat }) {
           ))}
         </ul>
 
-        <p className="mt-4 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-3 text-[12.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 flex items-start gap-2.5 rounded-2xl glass-tile px-3.5 py-3 text-[12.5px] leading-relaxed text-muted-foreground">
           <ShieldAlert size={15} className="mt-0.5 shrink-0" aria-hidden />
           {t("groups.safety.warning")}
         </p>

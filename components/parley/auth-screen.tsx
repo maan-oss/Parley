@@ -855,7 +855,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       foot={
         <>
           {mode === "in" && !needsCode && (
-            <button type="button" data-to="up" onClick={() => switchMode("up")} className={cn("flex h-12 w-full items-center justify-center rounded-full bg-foreground/[0.055] text-[15.5px] font-semibold transition-[background-color,scale] duration-150 hover:bg-foreground/[0.09] active:scale-[0.98]", moved === -1 && "[animation:enter-rise_420ms_var(--ease-out)_120ms_both]", entering && "[animation:auth-rise_440ms_var(--ease-out)_120ms_both]")}>
+            <button type="button" data-to="up" onClick={() => switchMode("up")} className={cn("flex h-12 w-full items-center justify-center rounded-full glass-tile text-[15.5px] font-semibold transition-[background-color,scale] duration-150 hover:bg-foreground/[0.09] active:scale-[0.98]", moved === -1 && "[animation:enter-rise_420ms_var(--ease-out)_120ms_both]", entering && "[animation:auth-rise_440ms_var(--ease-out)_120ms_both]")}>
               {t("auth.mode.signUp")}
             </button>
           )}

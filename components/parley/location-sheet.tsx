@@ -651,7 +651,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
                   <Reveal key="dest">
                     <div className="flex flex-col gap-2 pt-3">
                       {dest ? (
-                        <div className="flex items-center gap-3 rounded-[16px] bg-foreground/[0.05] py-2 ps-2.5 pe-1.5" data-live-dest-chosen>
+                        <div className="flex items-center gap-3 rounded-[16px] glass-tile py-2 ps-2.5 pe-1.5" data-live-dest-chosen>
                           <DestFlag size={34} />
                           <span className="min-w-0 flex-1">
                             <span dir="auto" className="block truncate text-[14.5px] font-medium">{dest.name ?? t("thread.location.destPinned")}</span>
@@ -689,7 +689,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
                                 onClick={() => pickDest(option)}
                                 className="flex w-full items-center gap-3 rounded-[16px] px-2.5 py-2 text-start transition-colors hover:bg-foreground/[0.065]"
                               >
-                                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]"><MapPin size={16} strokeWidth={1.8} /></span>
+                                <span className="grid size-9 shrink-0 place-items-center rounded-full glass-tile"><MapPin size={16} strokeWidth={1.8} /></span>
                                 <span className="min-w-0 flex-1">
                                   <span dir="auto" className="block truncate text-[14.5px] font-medium">{option.name}</span>
                                   {option.detail && <span dir="auto" className="block truncate text-[12.5px] text-muted-foreground">{option.detail}</span>}
@@ -709,7 +709,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
                   now and held by the server, which can't read it; arriving takes it back before it goes, so if the phone
                   dies or loses signal on the way, it still goes. */}
               {length === "arrive" && dest && !alreadyThere && (
-                <div className="mt-3 rounded-[18px] bg-foreground/[0.05] px-3.5 py-3" data-check-in>
+                <div className="mt-3 rounded-[18px] glass-tile px-3.5 py-3" data-check-in>
                   <div className="flex items-center gap-3">
                     <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.08]">
                       <ShieldCheck size={16} strokeWidth={2} />
@@ -755,7 +755,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
                       onClick={() => pick(option)}
                       className={cn("flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-start transition-colors", on ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]"><MapPin size={16} strokeWidth={1.8} /></span>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full glass-tile"><MapPin size={16} strokeWidth={1.8} /></span>
                       <span className="min-w-0 flex-1">
                         <span dir="auto" className="block truncate text-[14.5px] font-medium">{option.name}</span>
                         {option.detail && <span dir="auto" className="block truncate text-[12.5px] text-muted-foreground">{option.detail}</span>}

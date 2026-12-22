@@ -126,7 +126,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
           <span suppressHydrationWarning>{t("calls.callback.setFor", { when: reminderWhen(current.at, openedAt, t, format) })}</span>
         </p>
       )}
-      <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+      <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] glass-tile">
         {openedAt > 0 &&
           quickTimes(openedAt).map((q) => (
             <li key={q.key}>

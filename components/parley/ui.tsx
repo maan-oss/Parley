@@ -521,7 +521,7 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
       <div className="flex flex-col">
         {list.map((i) => (
           <div key={i} className="flex items-center gap-3.5 px-4 py-2.5">
-            <span className="skeleton-bar size-11 shrink-0 rounded-full bg-foreground/[0.075]" />
+            <span className="skeleton-bar size-11 shrink-0 rounded-full glass-tile" />
             <span className="flex min-w-0 flex-1 flex-col gap-2">
               <span className={cn(SK, "h-3")} style={{ width: `${SK_W[i % 8]}%` }} />
               <span className={cn(SK, "h-2.5 opacity-70")} style={{ width: `${SK_W[(i + 3) % 8] + 14}%` }} />
@@ -534,15 +534,15 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
     body = (
       <div className="flex flex-col gap-3 px-4">
         {list.map((i) => (
-          <div key={i} className="rounded-[24px] bg-foreground/[0.035] p-4">
+          <div key={i} className="rounded-[24px] glass-tile p-4">
             <div className="flex items-center gap-3">
-              <span className="skeleton-bar size-12 shrink-0 rounded-full bg-foreground/[0.075]" />
+              <span className="skeleton-bar size-12 shrink-0 rounded-full glass-tile" />
               <span className="flex min-w-0 flex-1 flex-col gap-2">
                 <span className={cn(SK, "h-3")} style={{ width: `${SK_W[i % 8]}%` }} />
                 <span className={cn(SK, "h-2.5 opacity-70")} style={{ width: `${SK_W[(i + 2) % 8]}%` }} />
               </span>
             </div>
-            <span className="mt-4 block h-24 rounded-[16px] bg-foreground/[0.06]" />
+            <span className="mt-4 block h-24 rounded-[16px] glass-tile" />
           </div>
         ))}
       </div>
@@ -551,7 +551,7 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
     body = (
       <div className="flex flex-col gap-2.5 px-3 py-4">
         {list.map((i) => (
-          <span key={i} className={cn("block h-9 rounded-[18px] bg-foreground/[0.07]", i % 3 === 1 ? "self-end" : "self-start")} style={{ width: `${SK_W[(i * 3) % 8] + 6}%` }} />
+          <span key={i} className={cn("block h-9 rounded-[18px] glass-tile", i % 3 === 1 ? "self-end" : "self-start")} style={{ width: `${SK_W[(i * 3) % 8] + 6}%` }} />
         ))}
       </div>
     );
@@ -567,7 +567,7 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
     body = (
       <div className="grid grid-cols-2 gap-3 px-4">
         {list.map((i) => (
-          <div key={i} className="flex flex-col gap-3 rounded-[20px] bg-foreground/[0.035] p-4">
+          <div key={i} className="flex flex-col gap-3 rounded-[20px] glass-tile p-4">
             <span className={cn(SK, "h-2.5")} style={{ width: `${SK_W[i % 8]}%` }} />
             <span className={cn(SK, "h-6 w-1/2")} />
           </div>
@@ -578,10 +578,10 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
     body = (
       <div className="flex w-full max-w-[560px] flex-col gap-6 px-5 pt-6">
         <span className={cn(SK, "h-7 w-2/5")} />
-        <div className="flex flex-col gap-1 rounded-[24px] bg-foreground/[0.035] py-2">
+        <div className="flex flex-col gap-1 rounded-[24px] glass-tile py-2">
           {list.map((i) => (
             <div key={i} className="flex items-center gap-3.5 px-4 py-2.5">
-              <span className="skeleton-bar size-9 shrink-0 rounded-full bg-foreground/[0.075]" />
+              <span className="skeleton-bar size-9 shrink-0 rounded-full glass-tile" />
               <span className={cn(SK, "h-3")} style={{ width: `${SK_W[i % 8]}%` }} />
             </div>
           ))}
@@ -591,7 +591,7 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
   else
     body = (
       <div className="flex size-full flex-col items-center justify-center gap-4">
-        <span className={cn("block rounded-[24px] bg-foreground/[0.075]", kind === "qr" ? "aspect-square w-[min(240px,70%)]" : "size-full min-h-24")} />
+        <span className={cn("block rounded-[24px] glass-tile", kind === "qr" ? "aspect-square w-[min(240px,70%)]" : "size-full min-h-24")} />
         {label && kind === "qr" && <span className="text-[13.5px] text-muted-foreground">{label}</span>}
       </div>
     );
@@ -1239,7 +1239,7 @@ export function RadioMark({ on, group, fill = "metal", className }: { on: boolea
 }
 
 // A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
-export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]";
+export const SHEET_CARD = "overflow-hidden rounded-[20px] glass-tile";
 
 // One choice of a few, each with a line saying what it does, and at its end the round mark every single choice in Parley
 // has: an empty ring, filled with a tick for the one picked. Settings and Chat info both
@@ -2542,7 +2542,7 @@ export function LockChip({ label, title, text, inline = false }: { label: string
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={title}>
         <div className="flex flex-col items-center gap-2.5 px-5 pt-1 pb-6 text-center">
-          <span aria-hidden className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-foreground/85">
+          <span aria-hidden className="grid size-14 place-items-center rounded-full glass-tile text-foreground/85">
             <Lock size={24} strokeWidth={1.8} />
           </span>
           <p className="max-w-[340px] text-[15px] leading-relaxed text-muted-foreground">{text}</p>

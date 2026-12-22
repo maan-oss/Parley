@@ -244,7 +244,7 @@ function Blocks({ nodes, onLink, inPre = false }: { nodes: ReaderNode[]; onLink:
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
-            className="my-6 h-auto max-w-full rounded-[16px] bg-foreground/[0.04]"
+            className="my-6 h-auto max-w-full rounded-[16px] glass-tile"
             style={n.w && n.h ? { aspectRatio: `${n.w} / ${n.h}`, width: n.w < 560 ? n.w : "100%" } : { width: "100%" }}
           />
         );
@@ -454,7 +454,7 @@ function PageCard({ view, onOpen }: { view: LinkView; onOpen: () => void }) {
   const { t } = useI18n();
   return (
     <div className="mx-auto flex w-full max-w-[480px] flex-col px-5 pt-8 pb-12">
-      <div className="overflow-hidden rounded-[22px] bg-card shadow-[0_18px_40px_-26px_rgb(0_0_0/0.5)] ring-1 ring-foreground/[0.06]">
+      <div className="overflow-hidden rounded-[22px] glass shadow-[0_18px_40px_-26px_rgb(0_0_0/0.5)]">
         {view.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={revealWhenLoaded} src={view.image} alt="" className="aspect-[1.91/1] w-full bg-foreground/[0.04] object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
@@ -476,7 +476,7 @@ function Failed({ onRetry, onOpen }: { onRetry: () => void; onOpen: () => void }
   const { t } = useI18n();
   return (
     <div className="mx-auto flex w-full max-w-[400px] flex-col items-center px-6 pt-24 pb-12 text-center">
-      <span className="grid size-16 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
+      <span className="grid size-16 place-items-center rounded-full glass-tile text-muted-foreground">
         <Globe size={28} strokeWidth={1.6} aria-hidden />
       </span>
       <p className="mt-5 text-[18px] font-semibold">{t("thread.browser.failed")}</p>
@@ -519,7 +519,7 @@ function DangerCard({ view, onBack, onShow }: { view: LinkView; onBack: () => vo
       </motion.span>
       <h2 className="mt-5 text-[22px] leading-tight font-semibold tracking-[-0.01em]">{t("thread.linkCheck.danger")}</h2>
       <p dir="ltr" className="mt-1 text-[14px] [overflow-wrap:anywhere] text-muted-foreground">{view.host}</p>
-      <Reasons signals={view.check.signals} className="mt-7 w-full rounded-[18px] bg-foreground/[0.035] px-4 py-3.5" />
+      <Reasons signals={view.check.signals} className="mt-7 w-full rounded-[18px] glass-tile px-4 py-3.5" />
       <Button className="mt-7 w-full" onClick={onBack}>
         {t("thread.linkCheck.goBack")}
       </Button>
@@ -662,7 +662,7 @@ function ScanSheet({
         <p dir="ltr" className="mt-0.5 max-w-full truncate text-[13.5px] text-muted-foreground">
           {view?.host ?? safeHost(href)}
         </p>
-        <ol className="mt-5 w-full overflow-hidden rounded-[18px] bg-foreground/[0.04] py-1 text-start">
+        <ol className="mt-5 w-full overflow-hidden rounded-[18px] glass-tile py-1 text-start">
           {STEPS.map((step, i) => (
             <li key={step} className="flex items-center gap-3 px-4 py-[9px]">
               <StepMark state={stepState(i)} />

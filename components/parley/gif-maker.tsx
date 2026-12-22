@@ -136,7 +136,7 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
     <div className="flex flex-col gap-4" data-gif-maker>
       {/* The preview is the clip's own shape, as large as the sheet allows, so nothing frames it but its rounded corners. */}
       <div
-        className="relative mx-auto overflow-hidden rounded-[22px] bg-foreground/[0.06] [transform:translateZ(0)]"
+        className="relative mx-auto overflow-hidden rounded-[22px] glass-tile [transform:translateZ(0)]"
         style={{ aspectRatio: `${shape.w} / ${shape.h}`, width: `min(100%, calc(40dvh * ${shape.w / shape.h}))` }}
       >
         <video

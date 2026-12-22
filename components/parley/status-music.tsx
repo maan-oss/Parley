@@ -249,7 +249,7 @@ export function MusicSheet({ open, initial, onClose, onDone, placeable = false }
             <div
               ref={strip}
               data-music-strip
-              className="relative h-[68px] touch-none select-none rounded-[16px] bg-foreground/[0.05] px-2"
+              className="relative h-[68px] touch-none select-none rounded-[16px] glass-tile px-2"
               onPointerDown={(e) => {
                 if (!pick) return;
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -299,7 +299,7 @@ export function MusicSheet({ open, initial, onClose, onDone, placeable = false }
             </div>
             {/* Its record on the update, or the song with only its name in the top bar. */}
             {placeable && (
-              <div className="flex items-center gap-3 rounded-[16px] bg-foreground/[0.05] px-4 py-3">
+              <div className="flex items-center gap-3 rounded-[16px] glass-tile px-4 py-3">
                 <span className="min-w-0 flex-1 text-[15px] font-medium">{t("status.music.show")}</span>
                 <Switch checked={pick.shown !== false} onChange={(v) => setPick({ ...pick, shown: v })} label={t("status.music.show")} />
               </div>

@@ -139,7 +139,7 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
         aria-label={title}
         data-chat-risk={risk.kind}
       >
-        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-3 rounded-[22px] bg-(--surface) p-3.5 shadow-[0_0_0_1px_var(--glass-line),0_10px_30px_-16px_var(--glass-shadow)]">
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-3 rounded-[22px] glass p-3.5 shadow-[0_0_0_1px_var(--glass-line),0_10px_30px_-16px_var(--glass-shadow)]">
           <div className="flex items-start gap-3">
             <span className="metal grid size-9 shrink-0 place-items-center rounded-full">
               <Icon size={16} />

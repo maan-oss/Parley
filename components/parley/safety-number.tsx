@@ -99,13 +99,13 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
           {state.phase === "loading" && tab === "code" && (
             <div role="status" aria-label={t("info.encryption.working")} className="flex flex-col gap-4">
               <div className="skeleton-bar mx-auto aspect-square w-[min(220px,60vw)] rounded-[22px] bg-foreground/[0.06]" />
-              <div className="grid grid-cols-3 gap-x-4 gap-y-2.5 rounded-2xl bg-foreground/[0.04] px-4 py-4">
+              <div className="grid grid-cols-3 gap-x-4 gap-y-2.5 rounded-2xl glass-tile px-4 py-4">
                 {Array.from({ length: 12 }, (_, i) => (
                   <span key={i} className="skeleton-bar mx-auto my-[3px] h-[18px] w-[62%] rounded-full bg-foreground/[0.07]" />
                 ))}
               </div>
               <span className="skeleton-bar h-[13px] w-[86%] rounded-full bg-foreground/[0.07]" />
-              <span className="skeleton-bar h-11 w-full rounded-full bg-foreground/[0.06]" />
+              <span className="skeleton-bar h-11 w-full rounded-full glass-tile" />
             </div>
           )}
           {state.phase === "loading" && tab === "scan" && (
@@ -120,7 +120,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
               <div className="mx-auto aspect-square w-[min(220px,60vw)] rounded-[22px] p-2 shadow-[0_22px_44px_-24px_rgb(0_0_0/0.5)] ring-1 ring-foreground/10" data-safety-qr>
                 <QrPlate value={safetyQr(digits)} label={t("info.encryption.qrLabel", { name })} />
               </div>
-              <div dir="ltr" data-safety-digits className="grid grid-cols-3 gap-x-4 gap-y-2.5 rounded-2xl bg-foreground/[0.04] px-4 py-4 text-center text-[18px] font-medium tracking-[0.04em] tabular-nums">
+              <div dir="ltr" data-safety-digits className="grid grid-cols-3 gap-x-4 gap-y-2.5 rounded-2xl glass-tile px-4 py-4 text-center text-[18px] font-medium tracking-[0.04em] tabular-nums">
                 {groups.map((group, i) => (
                   <span key={i}>{group}</span>
                 ))}
@@ -377,7 +377,7 @@ export function GroupEncryptionSheet({ open, onClose }: { open: boolean; onClose
     <Sheet open={open} onClose={onClose} title={t("info.encryption.title")}>
       <div className="flex flex-col gap-5 px-5 pb-6">
         <div className="flex flex-col items-center gap-2.5 pt-1 text-center">
-          <span aria-hidden className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-foreground/85">
+          <span aria-hidden className="grid size-14 place-items-center rounded-full glass-tile text-foreground/85">
             <Lock size={24} strokeWidth={1.8} />
           </span>
           <p className="max-w-[320px] text-[16.5px] leading-snug font-semibold tracking-tight text-balance">{t("info.encryption.groupTitle")}</p>

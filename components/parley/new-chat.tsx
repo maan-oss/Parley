@@ -53,13 +53,13 @@ export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }
 
 // The ways to start something, together in one card at the top, as WhatsApp groups New group, New contact and New community:
 // each icon in a round mark the size of the people's pictures below, so icons, names and words line up down the sheet.
-const CARD = "inset-rows relative mx-4 overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] md:mx-6";
+const CARD = "inset-rows relative mx-4 overflow-hidden rounded-[22px] glass md:mx-6";
 const ROW = "group flex min-h-[58px] w-full items-center gap-3.5 px-4 py-2 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0";
 const HEADING = "search-tight px-8 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-10";
 function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIcon; title: string; subtitle?: string; href?: string; onClick?: () => void }) {
   const body = (
     <>
-      <span aria-hidden data-row-avatar="" className="grid size-[42px] shrink-0 place-items-center rounded-full bg-foreground/[0.065] text-foreground">
+      <span aria-hidden data-row-avatar="" className="grid size-[42px] shrink-0 place-items-center rounded-full glass-tile text-foreground">
         <Icon size={19} strokeWidth={1.9} />
       </span>
       <span className="min-w-0 flex-1">

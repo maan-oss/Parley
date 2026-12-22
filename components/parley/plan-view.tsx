@@ -122,8 +122,8 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
           {onBack && <TopBar onBack={onBack} />}
         </div>
         <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-4">
-          <div className="skeleton-bar h-24 rounded-[22px] bg-foreground/[0.05]" />
-          <div className="skeleton-bar h-32 rounded-[22px] bg-foreground/[0.05]" />
+          <div className="skeleton-bar h-24 rounded-[22px] glass-tile" />
+          <div className="skeleton-bar h-32 rounded-[22px] glass-tile" />
         </div>
         {live.status === "error" && (
           <div className="mx-auto mt-4 flex flex-col items-center gap-2">
@@ -682,7 +682,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
                   {g.label} · {format.number(g.heads)}
                 </h3>
                 {[...g.people].sort((a, b) => Number(b.who === wire.creator.id) - Number(a.who === wire.creator.id)).map((p) => (
-                  <div key={p.who} className="flex min-h-14 items-center gap-3 rounded-2xl bg-foreground/[0.045] px-3 py-2">
+                  <div key={p.who} className="flex min-h-14 items-center gap-3 rounded-2xl glass-tile px-3 py-2">
                     <PlanFace name={p.answer.name} hue={hueFor(p)} photo={p.who === wire.creator.id ? face.url : null} size={38} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
@@ -812,7 +812,7 @@ function ReplySheet({
         {askName && (
           <div className="flex flex-col gap-1.5">
             {/* Who's answering: their name, and the face it makes, as everyone will see them on the plan. */}
-            <label className={cn("flex h-14 items-center gap-3 rounded-2xl bg-foreground/[0.05] ps-2.5 pe-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--ring)]", missing && "shadow-[0_0_0_2px_var(--danger)]")}>
+            <label className={cn("flex h-14 items-center gap-3 rounded-2xl glass-tile ps-2.5 pe-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--ring)]", missing && "shadow-[0_0_0_2px_var(--danger)]")}>
               <Avatar name={who.trim() || "?"} hue={hue} size={36} glyph={who.trim() ? undefined : "?"} />
               <input
                 value={who}
@@ -839,7 +839,7 @@ function ReplySheet({
         <AnimatePresence initial={false}>
           {party && choice !== "no" && (
             <Unfold key="party">
-              <div className="flex items-center justify-between gap-3 rounded-[18px] bg-foreground/[0.045] py-2 ps-4 pe-2" data-plan-party>
+              <div className="flex items-center justify-between gap-3 rounded-[18px] glass-tile py-2 ps-4 pe-2" data-plan-party>
                 <span className="min-w-0">
                   <span className="block text-[15px] font-medium">{t("chats.plan.howMany")}</span>
                   <span className="block truncate text-[13px] text-muted-foreground">{heads > 1 ? t("chats.plan.withMore", { count: heads - 1 }) : t("chats.plan.justYou")}</span>
@@ -856,7 +856,7 @@ function ReplySheet({
           aria-label={t("chats.plan.addMessage")}
           rows={2}
           dir="auto"
-          className="min-h-[72px] resize-none rounded-2xl bg-foreground/[0.05] px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+          className="min-h-[72px] resize-none rounded-2xl glass-tile px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
           data-plan-note
         />
         <Button onClick={send} className="w-full" data-plan-send>
@@ -894,7 +894,7 @@ function NoteSheet({ open, onClose, onPost }: { open: boolean; onClose: () => vo
           aria-label={t("chats.plan.updateHint")}
           rows={3}
           dir="auto"
-          className="min-h-[96px] resize-none rounded-2xl bg-foreground/[0.05] px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+          className="min-h-[96px] resize-none rounded-2xl glass-tile px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
           data-plan-news-text
         />
         {failed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
@@ -1026,7 +1026,7 @@ function BringButton({ on, onClick }: { on: boolean; onClick: () => void }) {
       aria-pressed={on}
       aria-label={t("chats.plan.illBring")}
       onClick={onClick}
-      className={cn("relative isolate grid h-9 shrink-0 overflow-hidden rounded-full bg-foreground/[0.07] px-3.5 text-[13px] font-semibold transition-[background-color,scale] active:scale-[0.96]", !on && "hover:bg-foreground/[0.11]")}
+      className={cn("relative isolate grid h-9 shrink-0 overflow-hidden rounded-full glass-tile px-3.5 text-[13px] font-semibold transition-[background-color,scale] active:scale-[0.96]", !on && "hover:bg-foreground/[0.11]")}
     >
       <span aria-hidden className={cn("metal absolute inset-0 -z-10 rounded-full transition-opacity duration-200", on ? "opacity-100" : "opacity-0")} />
       <span aria-hidden className={cn(face, "text-(--metal-text)", on ? "opacity-100" : "translate-y-1.5 opacity-0")}>

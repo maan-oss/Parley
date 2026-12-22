@@ -203,7 +203,7 @@ export function NewBroadcast() {
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col px-3 md:px-5">
-            <p className="mb-3 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+            <p className="mb-3 flex items-start gap-2.5 rounded-2xl glass-tile px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
               <Megaphone size={14} className="mt-0.5 shrink-0" />
               {t("groups.broadcast.intro")}
             </p>

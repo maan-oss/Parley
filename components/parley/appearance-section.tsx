@@ -198,7 +198,7 @@ export function AppearanceSection() {
       {/* Night mode: off, on, with the phone, or on a schedule of its own, with pure black for any of the night. */}
       <Sheet open={nightSheet} onClose={() => setNightSheet(false)} title={t("settings.appearance.nightMode")}>
         <div className="flex flex-col gap-4 pb-2">
-          <div className="overflow-hidden rounded-[20px] bg-foreground/[0.04]">
+          <div className="overflow-hidden rounded-[20px] glass-tile">
             <Choices
               label={t("settings.appearance.nightMode")}
               value={s.theme}
@@ -211,7 +211,7 @@ export function AppearanceSection() {
               ]}
             />
           </div>
-          <div className="overflow-hidden rounded-[20px] bg-foreground/[0.04]">
+          <div className="overflow-hidden rounded-[20px] glass-tile">
             {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
             {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
             <Row

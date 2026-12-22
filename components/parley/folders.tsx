@@ -117,7 +117,7 @@ function FolderSteps({ onClose }: { onClose: () => void }) {
                     const Icon = IDEA_ICONS[k];
                     const on = name === word;
                     return (
-                      <button key={k} type="button" aria-pressed={on} onClick={() => setName(word)} data-folder-idea={k} className={cn("flex h-[104px] flex-col items-start justify-between rounded-[24px] p-4 text-start text-[17px] font-semibold transition-[background-color,box-shadow,scale] active:scale-[0.97]", on ? "bg-foreground/[0.07] shadow-[inset_0_0_0_2px_var(--foreground)]" : "bg-foreground/[0.045]")}>
+                      <button key={k} type="button" aria-pressed={on} onClick={() => setName(word)} data-folder-idea={k} className={cn("flex h-[104px] flex-col items-start justify-between rounded-[24px] glass-tile p-4 text-start text-[17px] font-semibold transition-[background-color,box-shadow,scale] active:scale-[0.97]", on ? "shadow-[inset_0_0_0_2px_var(--foreground)]" : "")}>
                         <Icon size={25} strokeWidth={1.7} aria-hidden />
                         {word}
                       </button>

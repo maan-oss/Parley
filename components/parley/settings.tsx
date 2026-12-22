@@ -1504,7 +1504,7 @@ function DevicesSection() {
             <span className="sr-only">{t("common.loading")}</span>
             {Array.from({ length: rows.devices }, (_, i) => (
               <div key={i} aria-hidden className="invisible">
-                <Row leading={<span className="size-10 shrink-0 rounded-full bg-foreground/[0.06]" />} title={"\u00A0"} subtitle={"\u00A0"} chevron={false} />
+                <Row leading={<span className="size-10 shrink-0 rounded-full glass-tile" />} title={"\u00A0"} subtitle={"\u00A0"} chevron={false} />
               </div>
             ))}
           </>

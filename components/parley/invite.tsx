@@ -70,11 +70,17 @@ function TelegramMark() {
   );
 }
 
-// Apple's Messages: the green bubble.
+// iMessage: a bubble in the green of a phone's messages, lighter at the top, its tail curling out of the lower left.
 function MessagesMark() {
   return (
-    <svg viewBox="2 2 20 20" width="32" height="32" aria-hidden>
-      <path fill="#34C759" d="M12 3.4c-5 0-9 3.3-9 7.4 0 2.6 1.6 4.8 4 6.1-.2 1.2-.9 2.2-1.8 3 1.8-.1 3.5-.8 4.7-1.8.7.1 1.4.2 2.1.2 5 0 9-3.3 9-7.5s-4-7.4-9-7.4Z" />
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden>
+      <defs>
+        <linearGradient id="invite-im" x1="16" y1="3" x2="16" y2="28.5" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#67F07A" />
+          <stop offset="1" stopColor="#0BBF2C" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#invite-im)" d="M16 3.2C8.400 3.200 2.200 8.200 2.200 14.500c0 3.700 2.200 7 5.600 9.100.5.300.7.800.5 1.300-.4 1.100-1.200 2.100-2.200 2.800-.4.300-.2.900.3.900 2.300 0 4.400-.8 6-2.200.4-.4 1-.6 1.600-.5.700.1 1.300.1 2 .1 7.600 0 13.800-5.100 13.800-11.500S23.600 3.200 16 3.200Z" />
     </svg>
   );
 }
@@ -163,7 +169,7 @@ export function ShareLinkPanel({ url, message, lead, who, className }: { url: st
             type="button"
             disabled={!url}
             onClick={() => url && x.run(message(url), url)}
-            className="flex h-[68px] min-w-0 last:odd:col-span-2 sm:last:odd:col-span-1 items-center gap-3 rounded-[24px] bg-foreground/[0.055] ps-4 pe-3 text-start transition-[background-color,transform] duration-200 hover:bg-foreground/[0.09] active:scale-[0.96] disabled:opacity-40"
+            className="flex h-[68px] min-w-0 last:odd:col-span-2 sm:last:odd:col-span-1 items-center gap-3 rounded-[24px] glass-tile ps-4 pe-3 text-start transition-[background-color,transform] duration-200 hover:bg-foreground/[0.09] active:scale-[0.96] disabled:opacity-40"
           >
             <span className="grid size-8 shrink-0 place-items-center">{x.mark}</span>
             {/* Up to two lines, so a longer name ("Send in a chat") reads whole rather than cut off. */}

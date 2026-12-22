@@ -88,7 +88,7 @@ function SiteSettings({ device }: { device: Device }) {
   const mic = device === "mic";
   const Icon = mic ? Mic : Camera;
   return (
-    <div aria-hidden className="mt-1 w-full max-w-[300px] rounded-[18px] bg-foreground/[0.04] p-2.5 text-start">
+    <div aria-hidden className="mt-1 w-full max-w-[300px] rounded-[18px] glass-tile p-2.5 text-start">
       <div className="flex items-center gap-2 rounded-full bg-background px-3 py-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
         <span className="grid size-6 place-items-center rounded-full bg-foreground/[0.08]">
           <SlidersHorizontal size={13} strokeWidth={2.2} />

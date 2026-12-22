@@ -474,7 +474,7 @@ export function UpdatesScreen() {
   // On a phone, in the spirit of WhatsApp's page: your own card first, then one list of the people with something new, each a
   // row with their picture in a ring and their newest update small at the end, then the ones already seen in a list that folds
   // away, then the muted ones folded, then channels. Holding a row (or a right-click) gives its menu.
-  const card = "inset-rows relative overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]";
+  const card = "inset-rows relative overflow-hidden rounded-[22px] glass";
   const rows = (list: Person[], section: "recent" | "seen" | "quiet") => (
     <KeptPresence initial={false} mode="popLayout">
       {list.map((p) => (
@@ -926,7 +926,7 @@ function MyStatusCard({
     // The row is the button: its hover and press fill it edge to edge.
     // (The whole card lights under the pointer, its + included, in one solid shade of the card: lit only round the words, the
     // light stopped short of the + and read as part of a button.)
-    <div className="relative flex items-center rounded-[24px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] has-[>button:active]:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]">
+    <div className="relative flex items-center rounded-[24px] glass transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] has-[>button:active]:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]">
       <button
         type="button"
         onClick={press}
@@ -984,10 +984,10 @@ function ArchiveRow() {
       onClick={() => router.push("/updates/archive")}
       aria-label={`${t("status.archive.title")}, ${t("status.archive.count", { count: kept.length })}`}
       data-archive-row
-      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] active:scale-[0.98] active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]"
+      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] glass px-3 py-2 text-start transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] active:scale-[0.98] active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]"
     >
       {/* The archive's own mark, as a settings row has one; what is in it is said under its name. */}
-      <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-foreground/80">
+      <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full glass-tile text-foreground/80">
         <Archive size={20} strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1">

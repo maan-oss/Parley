@@ -436,7 +436,7 @@ function PlaceRow({ icon: Icon, title, sub, bytes, href }: { icon: LucideIcon; t
     <Row
       title={
         <span className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Icon size={18} strokeWidth={1.8} /></span>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full glass-tile"><Icon size={18} strokeWidth={1.8} /></span>
           <span className="min-w-0 flex-1">
             <span className="block truncate">{title}</span>
             {sub && <span className="block text-[13px] font-normal text-muted-foreground">{sub}</span>}

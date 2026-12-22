@@ -2097,7 +2097,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       {o.user ? (
                         <Avatar name={o.user.name} hue={o.user.hue} photo={o.user.photo} size={34} />
                       ) : o.id.startsWith("tag:") ? (
-                        <span className="grid size-[34px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Tag size={16} /></span>
+                        <span className="grid size-[34px] shrink-0 place-items-center rounded-full glass-tile"><Tag size={16} /></span>
                       ) : (
                         <span className="metal grid size-[34px] shrink-0 place-items-center rounded-full"><AtSign size={16} /></span>
                       )}
@@ -2297,7 +2297,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                     const hue = own ? state.me.hue : (state.users[target.senderId]?.hue ?? 0);
                     const thumb = editing ? null : quoteThumb(target, replyPart);
                     return (
-                      <div data-reply-quote className="mb-1 flex items-center gap-2.5 overflow-hidden rounded-[19px] bg-foreground/[0.05] py-1.5 ps-2 pe-1" style={{ "--nh": hue } as CSSProperties}>
+                      <div data-reply-quote className="mb-1 flex items-center gap-2.5 overflow-hidden rounded-[19px] glass-tile py-1.5 ps-2 pe-1" style={{ "--nh": hue } as CSSProperties}>
                         <span className="w-[3px] shrink-0 self-stretch rounded-full" style={{ background: editing ? "var(--dusk)" : hueGradient(hue) }} />
                         <div className="min-w-0 flex-1 py-0.5">
                           <p className={cn("flex items-center gap-1.5 text-[12.5px] leading-tight font-semibold", !editing && "name-ink")}>
@@ -2783,7 +2783,7 @@ function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove
               exit={{ opacity: 0, scale: 0.6 }}
               transition={{ type: "spring", visualDuration: 0.36, bounce: 0.16 }}
               style={{ transformOrigin: dir === "rtl" ? "100% 100%" : "0% 100%" }}
-              className={cn("relative shrink-0 overflow-hidden rounded-[20px] bg-foreground/[0.06]", one ? "w-full" : "h-[128px]")}
+              className={cn("relative shrink-0 overflow-hidden rounded-[20px] glass-tile", one ? "w-full" : "h-[128px]")}
             >
               <button type="button" onClick={() => one && onOpen(p)} aria-label={t("thread.tray.photo", { index: i + 1, total: count })} className="block size-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -2804,7 +2804,7 @@ function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove
           ))}
         </AnimatePresence>
         {!one && count < max && (
-          <button type="button" data-tray-add onClick={onAdd} aria-label={t("thread.tray.add")} className="grid h-[128px] w-[72px] shrink-0 place-items-center rounded-[20px] bg-foreground/[0.06] active:scale-[0.96]">
+          <button type="button" data-tray-add onClick={onAdd} aria-label={t("thread.tray.add")} className="grid h-[128px] w-[72px] shrink-0 place-items-center rounded-[20px] glass-tile active:scale-[0.96]">
             <Plus size={24} strokeWidth={1.8} />
           </button>
         )}

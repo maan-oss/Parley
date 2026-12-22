@@ -50,8 +50,8 @@ export function NewSignInCard() {
     <AnimatePresence initial={false}>
       {s && (
         <motion.div key={s.id} data-new-sign-in initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }} className="overflow-hidden">
-          <div role="status" className="mx-4 mb-3 flex items-center gap-3 rounded-[20px] bg-card py-3 ps-3.5 pe-1.5 ring-1 ring-foreground/[0.08] md:mx-3">
-            <span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
+          <div role="status" className="mx-4 mb-3 flex items-center gap-3 rounded-[20px] glass py-3 ps-3.5 pe-1.5 md:mx-3">
+            <span className="grid size-[38px] shrink-0 place-items-center rounded-full glass-tile">
               <ShieldAlert size={19} strokeWidth={1.9} aria-hidden />
             </span>
             <span className="min-w-0 flex-1">

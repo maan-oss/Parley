@@ -41,7 +41,7 @@ export function RemoveMemberSheet({ person, onClose }: { person: Removing | null
       {p && (
         <div className="flex flex-col gap-3 px-5 pb-6 md:px-6" data-remove-member>
           <p className="text-[15px] leading-relaxed text-muted-foreground">{t("info.member.removeBody", { name: p.name })}</p>
-          <label className="flex items-start gap-3 rounded-[20px] bg-foreground/[0.05] p-3">
+          <label className="flex items-start gap-3 rounded-[20px] glass-tile p-3">
             <Avatar name={p.name} hue={p.hue} photo={p.photo} size={36} />
             <textarea
               value={note}

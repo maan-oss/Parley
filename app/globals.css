@@ -1053,6 +1053,10 @@ html[data-carry]::before {
    covered most of the screen's top and read as a white wash over the header. No logo behind the content. */
 @utility app-canvas {
   background-color: var(--background);
+  /* Two wide, faint pools of light and shade, so the glass over the page has something to be clear against. */
+  background-image:
+    radial-gradient(130% 42% at 12% -4%, color-mix(in oklab, var(--sheen) 90%, transparent), transparent 70%),
+    radial-gradient(90% 46% at 108% 78%, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 72%);
   @media (width >= 48rem) {
     background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
   }
@@ -1061,13 +1065,39 @@ html[data-carry]::before {
 /* Glass: a translucent surface with a blur, a fine line round it and a soft shadow. No bright line inside its top edge: on
    a button, a chip or a round icon that line showed as a white strip across the top as soon as the face darkened under a
    pointer. The large panels that keep one (a dialog) set it themselves. */
+/* The light a pane of glass catches: bright along its top edge, thin round the rest, and a hairline of shade outside it. Every
+   glass surface wears this one rim, so a card, a key, a menu and a sheet read as cut from the same sheet of glass. */
+:root {
+  --rim: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 0 0 0.5px rgb(255 255 255 / 0.55), 0 0 0 0.5px rgb(31 29 26 / 0.08);
+  --sheen-glass: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.1) 46%, rgb(255 255 255 / 0.24));
+  --tile-glass: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.2));
+}
+:root.dark,
+.invite-sheet {
+  --rim: inset 0 1px 0 rgb(255 255 255 / 0.15), inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.4);
+  --sheen-glass: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.008) 46%, rgb(255 255 255 / 0.02));
+  --tile-glass: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.025));
+}
+html[data-contrast="high"] {
+  --rim: inset 0 0 0 1px var(--glass-line);
+}
+/* A smaller piece of glass on a card or a page (a tile, a round key, a pill to press): a breath of the ink under a light from
+   above, with the rim. It never blurs: it lies on a flat ground, where a blur costs a layer and shows nothing. */
+@utility glass-tile {
+  background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+  background-image: var(--tile-glass);
+  box-shadow: var(--rim), 0 6px 14px -10px var(--glass-shadow);
+}
 @utility glass {
   background-color: var(--glass);
+  background-image: var(--sheen-glass);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
   backdrop-filter: blur(24px) saturate(1.5);
-  border: 1px solid var(--glass-line);
+  border: 1px solid transparent;
+  background-clip: border-box;
+  background-origin: border-box;
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.05),
+    var(--rim),
     0 18px 40px -20px var(--glass-shadow);
 }
 
@@ -1135,9 +1165,10 @@ html[data-carry]::before {
   background-image: linear-gradient(180deg, var(--metal-top) 0%, var(--metal-mid) 55%, var(--metal-bottom) 100%);
   color: var(--metal-text);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 0 rgb(0 0 0 / 0.3),
-    0 2px 6px -3px rgb(0 0 0 / 0.18);
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.16),
+    0 0 0 0.5px rgb(0 0 0 / 0.12),
+    0 8px 18px -10px rgb(0 0 0 / 0.4);
 }
 
 /* The round mark of a pick (ui.tsx PickMark): an empty ring; picked, the disc fills it from its middle with a little give and
@@ -1320,7 +1351,7 @@ html[data-reduce-motion="true"] :is(.pick-mark, .pick-tick-only) :is(.pick-ring,
 :root {
   --read: #3d6df2;
   --read-text: #ffffff;
-  --glass-strong: rgb(251 248 242 / 0.88);
+  --glass-strong: rgb(251 248 242 / 0.76);
   /* The phone tab bar's lens while it is held: clear glass over the bar. */
   --lens-glass: linear-gradient(180deg, rgb(255 255 255 / 0.99), rgb(253 252 249 / 0.97));
   /* Its shadow and the light along its top edge: a bright rim on white glass. On the dark glass the rim is all but gone, as a
@@ -1335,7 +1366,7 @@ html[data-reduce-motion="true"] :is(.pick-mark, .pick-tick-only) :is(.pick-ring,
 :root.dark {
   --read: #7ea2ff;
   --read-text: #10131a;
-  --glass-strong: rgb(36 34 30 / 0.9);
+  --glass-strong: rgb(36 34 30 / 0.76);
   --lens-glass: linear-gradient(180deg, rgb(104 100 94 / 0.99), rgb(76 73 68 / 0.99));
   --lens-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.3);
   --lens-shadow-sm: 0 8px 20px -8px rgb(0 0 0 / 0.55), 0 1px 4px -1px rgb(0 0 0 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.3);
@@ -1375,6 +1406,26 @@ html[data-reduce-motion="true"] *::after {
     background-color: var(--sheet-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+  /* Its top is glass all the same: the page shows through behind the title, softened, and is gone by the time the content
+     starts. Only that strip is blurred, a small part of the screen, so the sheet still moves as one picture. */
+  [role="dialog"].glass-strong[data-sheet-panel] {
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, color-mix(in srgb, var(--sheet-solid) 66%, transparent), var(--sheet-solid) 120px);
+  }
+  [role="dialog"].glass-strong[data-sheet-panel]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 120px;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(24px) saturate(1.8);
+    backdrop-filter: blur(24px) saturate(1.8);
+  }
+  html[data-power-save="true"] [role="dialog"].glass-strong[data-sheet-panel] {
+    background-color: var(--sheet-solid);
+    background-image: none;
   }
 }
 /* The same for everything in a phone's sheet: its cards, fields and pills are drawn solid, in the colour their glass shows
@@ -1506,11 +1557,12 @@ html[data-contrast="high"].dark {
 /* Stronger surface for sheets, toasts, and the composer. Blur is the same on every platform. */
 @utility glass-strong {
   background-color: var(--glass-strong);
-  -webkit-backdrop-filter: blur(28px) saturate(1.6);
-  backdrop-filter: blur(28px) saturate(1.6);
-  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid transparent;
+  background-origin: border-box;
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.05),
+    var(--rim),
     0 24px 50px -28px var(--glass-shadow);
 }
 
@@ -1550,6 +1602,7 @@ html[data-contrast="high"].dark {
    card): a solid face, a hairline edge and a short shadow close under it, crisp against the wallpaper. The long soft shadow
    of glass read there as a grey glow round each one, and over a blurred screen as a smudge. */
 @utility crisp-face {
+  background-image: var(--sheen-glass);
   /* Glass, as iOS draws it: what is behind shows through softened and a little brighter, with a light rim along the top edge. */
   background-color: color-mix(in srgb, var(--surface) 70%, transparent);
   -webkit-backdrop-filter: blur(18px) saturate(1.8);
@@ -2425,12 +2478,12 @@ body {
     border-radius: 9999px;
   }
   /* The back arrow stands on its own glass from the start, as a chat's does. */
-  [data-float] > .sub-header > button {
+  .sub-header > button {
     @apply crisp-face;
     border: 0;
   }
-  [data-float] > .sub-header > button:first-of-type:not(h1 ~ button) {
-    margin-inline: 4px 6px;
+  .sub-header > button:first-of-type:not(h1 ~ button) {
+    margin-inline: 4px 14px;
   }
   [data-float][data-scrolled] > .sub-header .float-title {
     background-color: var(--field);
@@ -4979,7 +5032,7 @@ label.glass:has(> input, > textarea) {
 /* A step-in screen's header on a phone (shell.tsx, titleMorph): the big name beside the back arrow, in the same row. */
 .sub-header > .big-title {
   position: absolute;
-  inset-inline-start: 52px;
+  inset-inline-start: 60px;
   inset-inline-end: 7.5rem;
   top: calc(env(safe-area-inset-top) + 10px);
   height: 40px;
@@ -5001,7 +5054,7 @@ label.glass:has(> input, > textarea) {
 }
 .sub-header > .big-sub {
   position: absolute;
-  inset-inline-start: 53px;
+  inset-inline-start: 60px;
   inset-inline-end: 7.5rem;
   top: calc(env(safe-area-inset-top) + 50px);
   display: flex;
@@ -5055,6 +5108,7 @@ label.glass:has(> input, > textarea) {
 :is(button, a, [role="button"]).glass-strong,
 .solid-face {
   background-color: var(--field);
+  background-image: var(--sheen-glass);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

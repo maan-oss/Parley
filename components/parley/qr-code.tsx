@@ -1436,7 +1436,7 @@ function ScanCode({ back, onBack, onMine, onClose }: { back: boolean; onBack: ()
               </div>
             ) : (
               <div className="glass-strong flex w-full max-w-[420px] flex-col items-center rounded-[32px] px-6 pt-6 pb-4 text-center">
-                <span className="grid size-14 place-items-center rounded-full bg-foreground/[0.07]">
+                <span className="grid size-14 place-items-center rounded-full glass-tile">
                   <ScanQrCode size={26} strokeWidth={1.6} aria-hidden />
                 </span>
                 <p role="alert" className="mt-4 text-[16px] leading-relaxed font-medium">

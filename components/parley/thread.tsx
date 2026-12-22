@@ -2904,7 +2904,7 @@ function FocusLayer({
                   transition={{ ...spring, delay: 0.17 }}
                   onClick={onMore}
                   aria-label={t("thread.react.more")}
-                  className="hit-area relative grid size-[40px] place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-[0.92]"
+                  className="hit-area relative grid size-[40px] place-items-center rounded-full glass-tile text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-[0.92]"
                 >
                   <Plus size={20} strokeWidth={1.9} />
                 </motion.button>

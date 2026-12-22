@@ -58,8 +58,8 @@ export function PersonSheet({ person, onClose, onMessage, layer }: { person: { i
           )}
         </div>
         {hidden && (
-          <div className="mt-5 flex items-center gap-3 rounded-[18px] bg-foreground/[0.05] px-4 py-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
+          <div className="mt-5 flex items-center gap-3 rounded-[18px] glass-tile px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full glass-tile">
               <Lock size={17} strokeWidth={2} aria-hidden />
             </span>
             <span className="min-w-0">

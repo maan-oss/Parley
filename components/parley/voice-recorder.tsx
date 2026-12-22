@@ -404,7 +404,7 @@ export function LockedBar({ elapsed, levels, onDelete, onStop }: { elapsed: numb
       <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full bg-foreground/[0.055] ps-3 pe-1">
+      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full glass-tile ps-3 pe-1">
         <RedDot />
         <span className="w-10 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
         <LiveWave levels={levels} className="h-8 text-foreground/70" />
@@ -470,7 +470,7 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
       <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full bg-foreground/[0.055] ps-1 pe-3">
+      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full glass-tile ps-1 pe-3">
       <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.09] transition-[background-color,transform] hover:bg-foreground/[0.13] active:scale-[0.92]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">

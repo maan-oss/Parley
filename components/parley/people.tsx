@@ -630,7 +630,7 @@ function PersonView({
 
 function Note({ text }: { text: string }) {
   return (
-    <blockquote dir="auto" className="mt-3.5 rounded-[16px] bg-foreground/[0.04] px-3.5 py-2.5 text-[14.5px] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
+    <blockquote dir="auto" className="mt-3.5 rounded-[16px] glass-tile px-3.5 py-2.5 text-[14.5px] leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap">
       {text}
     </blockquote>
   );
