@@ -487,4 +487,7 @@ export const ptPT: Translation<typeof en> = {
   "auth.oauthTaken": "Essa conta já tem uma conta Parley. Inicie sessão com ela.",
   "qr.tooMany": "Demasiados códigos novos de uma vez. Tente novamente dentro de um minuto.",
   "channels.videoTooLong": "Esse vídeo é demasiado longo. Tente um com menos de um minuto.",
+  "channels.slowWait": "O modo lento está ativo, aguarda {seconds} s",
+  "channels.linkShape": "Usa a–z, 0–9 e _, com pelo menos 5 caracteres.",
+  "channels.linkTaken": "Essa ligação já está ocupada.",
 };

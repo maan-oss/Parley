@@ -487,4 +487,7 @@ export const et: Translation<typeof en> = {
   "auth.oauthTaken": "Sellel kontol on juba Parley konto. Logi selle asemel sellega sisse.",
   "qr.tooMany": "Liiga palju uusi koode korraga. Proovi minuti pärast uuesti.",
   "channels.videoTooLong": "See video on liiga pikk. Proovi alla minutilist.",
+  "channels.slowWait": "Aeglane režiim on sees, oota {seconds} s",
+  "channels.linkShape": "Kasuta a–z, 0–9 ja _, vähemalt 5 märki.",
+  "channels.linkTaken": "See link on juba võetud.",
 };

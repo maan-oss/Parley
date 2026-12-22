@@ -1432,7 +1432,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
 
       {/* The foot: the controls, the keys after the call, or the way back to the chat. While the group's picture is in the
           middle it is as tall as the ring's keys, so the picture holds its place from the ring into the call. */}
-      <div data-call-keys className={cn("relative z-20 flex shrink-0 flex-col justify-end", (!inCall || solo) && "min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)]")}>
+      <div data-call-keys className={cn("relative z-20 flex shrink-0 flex-col justify-end", (!inCall || solo) && "min-h-[calc(max(16px,env(safe-area-inset-bottom))+162px)] md:min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)]")}>
         {inCall && <GroupControls onPeople={() => setPeople(true)} layout={layout} onLayout={setLayout} />}
         {ended && <EndedActions onDone={done} again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined} />}
         {(elsewhere || nothingHere) && !ended && (

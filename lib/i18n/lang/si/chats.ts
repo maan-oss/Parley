@@ -574,4 +574,6 @@ export const si: Translation<typeof en> = {
   "folders.idea.work": "වැඩ",
   "folders.idea.college": "විද්‍යාලය",
   "new.bySeen": "අවසන් වරට දුටුවේ",
+  "sendingPhoto": "ඡායාරූපයක් යවමින්",
+  "sendingFile": "ගොනුවක් යවමින්",
 };

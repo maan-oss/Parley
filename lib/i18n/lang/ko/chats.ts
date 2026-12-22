@@ -574,4 +574,6 @@ export const ko: Translation<typeof en> = {
   "folders.idea.work": "직장",
   "folders.idea.college": "대학교",
   "new.bySeen": "마지막 접속",
+  "sendingPhoto": "사진 보내는 중",
+  "sendingFile": "파일 보내는 중",
 };

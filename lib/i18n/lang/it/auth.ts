@@ -79,4 +79,11 @@ export const it: Translation<typeof en> = {
   "oauth.google": "Continua con Google",
   "oauth.apple": "Continua con Apple",
   "oauth.or": "oppure",
+  "field.firstName": "Nome",
+  "field.lastName": "Cognome",
+  "phone.country": "Paese",
+  "phone.pickCountry": "Scegli il tuo paese",
+  "phone.search": "Cerca paesi",
+  "phone.none": "Nessun paese trovato",
+  "phone.code": "Prefisso internazionale",
 };

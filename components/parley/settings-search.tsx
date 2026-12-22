@@ -2,12 +2,12 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, animate, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Bell, CircleHelp, Compass, Database, Gem, Lock, MessageCircle, Palette, Search, ShieldCheck, ShieldHouse, Smartphone, Store, User, X, type LucideIcon } from "lucide-react";
 import { useI18n } from "./i18n";
-import { useLayer, useReduceMotion } from "./ui";
+import { useIsSplit, useLayer, useReduceMotion } from "./ui";
 import { SECTION_TITLES } from "./settings-sections";
 import { SETTINGS_ROWS } from "./settings-search-rows";
 import { cn } from "@/lib/cn";
@@ -89,6 +89,10 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
   const { t } = useI18n();
   const router = useRouter();
   const reduce = useReduceMotion();
+  // A result opened on a phone stands over the list, and so over the search: out of the way while it is open, and as it was
+  // left on coming back.
+  const split = useIsSplit();
+  const away = usePathname() !== "/settings" && !split;
   const [present, safeToRemove] = usePresence();
   const root = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -104,10 +108,10 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
   }, [present]);
 
   // The field: from the glass with Search in it to the width of the top, on a spring; back again as it closes.
-  const at = useRef(0);
+  const at = useRef({ p: 0, dy: 0 }).current;
   const clock = useRef<{ stop: () => void } | null>(null);
   const paint = (p: number) => {
-    at.current = p;
+    at.p = p;
     const f = field.current;
     const r = root.current;
     if (!f || !r) return;
@@ -118,7 +122,13 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
     const l = Math.max(0, from.left - box.left);
     const rr = Math.max(0, box.right - from.right);
     const k = Math.max(0, p);
+    // The key's own height too: the search keys stand a little higher than the field comes to rest.
+    const dy = (from.top + from.height / 2 - (box.top + box.height / 2 - at.dy)) * (1 - k);
+    at.dy = dy;
     f.style.clipPath = `inset(0px ${(rr * (1 - k)).toFixed(1)}px 0px ${(l * (1 - k)).toFixed(1)}px round 22px)`;
+    f.style.transform = dy ? `translateY(${dy.toFixed(1)}px)` : "";
+    // What is in it comes along from the key rather than waiting under the clip.
+    for (const c of f.children) (c as HTMLElement).style.transform = k < 1 ? `translateX(${((l - 4) * (1 - k)).toFixed(1)}px)` : "";
   };
   useLayoutEffect(() => {
     if (restored || reduce) {
@@ -127,7 +137,7 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
       return;
     }
     paint(0);
-    clock.current = animate(0, 1, { type: "spring", visualDuration: 0.42, bounce: 0.18, onUpdate: paint });
+    clock.current = animate(0, 1, { type: "spring", visualDuration: 0.4, bounce: 0, onUpdate: paint });
     // Typing starts at once: the keyboard comes up with the field.
     input.current?.focus({ preventScroll: true });
     return () => clock.current?.stop();
@@ -138,7 +148,7 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
     if (present) return;
     clock.current?.stop();
     if (reduce) return void safeToRemove?.();
-    clock.current = animate(at.current, 0, { type: "spring", visualDuration: 0.3, bounce: 0, onUpdate: paint, onComplete: () => safeToRemove?.() });
+    clock.current = animate(at.p, 0, { type: "spring", visualDuration: 0.3, bounce: 0, onUpdate: paint, onComplete: () => safeToRemove?.() });
     // Once, as it goes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [present]);
@@ -217,12 +227,13 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
       ref={root}
       role="dialog"
       aria-label={t("settings.search.title")}
-      className={cn("fixed z-40 flex flex-col", !present && "pointer-events-none")}
+      inert={away}
+      className={cn("fixed z-40 flex flex-col transition-opacity duration-200", (!present || away) && "pointer-events-none", away && "opacity-0")}
       style={{ left: area.left, top: area.top, width: area.width, height: area.height, "--search-in": 0 } as React.CSSProperties}
     >
       {/* The page under it gives way. */}
       <div aria-hidden className="absolute inset-0 bg-background" style={{ opacity: "var(--search-in)" }} />
-      <div className="relative flex h-[calc(env(safe-area-inset-top)+52px)] shrink-0 items-end gap-2 px-3 pb-1.5 md:px-4">
+      <div className="relative flex h-[calc(env(safe-area-inset-top)+66px)] shrink-0 items-end gap-2 ps-3 pe-4 pb-2.5 md:px-4">
         <div ref={field} className="glass flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-3.5">
           <Search size={18} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
           <input

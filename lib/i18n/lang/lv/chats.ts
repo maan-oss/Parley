@@ -592,4 +592,6 @@ export const lv: Translation<typeof en> = {
   "folders.idea.work": "Darbs",
   "folders.idea.college": "Studijas",
   "new.bySeen": "Pēdējoreiz redzēts",
+  "sendingPhoto": "sūta fotoattēlu",
+  "sendingFile": "sūta failu",
 };

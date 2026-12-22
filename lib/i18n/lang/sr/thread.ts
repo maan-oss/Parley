@@ -994,4 +994,8 @@ export const sr: Translation<typeof en> = {
   "send.silentLate": "Касно је: {name} се неће пробудити",
   "send.viewOnceSub": "Нестаје из ћаскања после гледања",
   "event.pin": "Закачи у ћаскању док се не заврши",
+  "intro.short": "Шифровано",
+  "slowMode.on": "Спори режим је укључен, сачекај {time}",
+  "search.asList": "Прикажи као листу",
+  "search.asChat": "Прикажи као ћаскање",
 };

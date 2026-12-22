@@ -15,6 +15,7 @@ import { openDirect } from "@/app/actions";
 import type { Key } from "@/lib/i18n";
 import { answered } from "@/lib/i18n/errors";
 import type { Id } from "@/lib/types";
+import { answerFlight } from "./call-answer";
 import { AnswerButtons, answerWhenShown, CallHalo, CallHeader, CallSheet, SheetAction, useRingBeats, VideoOffPill } from "./call-screen";
 import { callGlow } from "./call-light";
 import { ScreenedWords } from "./call-screening";
@@ -148,6 +149,8 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
   const [answered, setAnswered] = useState(false);
   const accept = () => {
     if (answered) return;
+    // The key itself becomes the call's End key (call-answer.ts).
+    answerFlight(document.querySelector<HTMLElement>('[data-call-key="answer"]'));
     setAnswered(true);
     onAccept({ camera: !videoOff });
   };
@@ -277,7 +280,7 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
           {reason && choices}
         </div>
       </div>
-      <div data-call-keys className={cn("relative z-20 flex min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)] justify-center px-6 pt-2 pb-[max(32px,env(safe-area-inset-bottom))] transition-opacity duration-200", answered && "pointer-events-none opacity-0")}>
+      <div data-call-keys className={cn("relative z-20 flex min-h-[calc(max(16px,env(safe-area-inset-bottom))+162px)] items-end justify-center px-6 pt-2 pb-[max(32px,env(safe-area-inset-bottom))] transition-opacity duration-200", answered && "pointer-events-none opacity-0")}>
         <AnswerButtons video={video && !videoOff} onDecline={onDecline} onAccept={accept} onMessage={canReply ? () => setReplying(true) : undefined} declineLabel={declineLabel} acceptLabel={acceptLabel} />
       </div>
       {canReply && (

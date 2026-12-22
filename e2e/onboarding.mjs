@@ -19,13 +19,8 @@ const BEN = { name: "Ben Onboard", handle: `beno${R}`, pw: "setup-pass-2" };
 const CY = { name: "Cy Onboard", handle: `cyo${R}`, pw: "setup-pass-3" };
 const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-pass-4" };
 const NAME2 = "Ada Lovelace";
-const TOTAL = 4; // name (and photo), your people (your link), chats (optional import), alerts
+const TOTAL = 3; // your people (your link), chats (optional import), alerts; a replay starts with the name and photo
 const NAME_Q = "What should people call you?";
-// A first run has just been asked the name, so its first screen greets by it and asks for the photo instead.
-// The first setup screen greets by the name just given, over its heading: the profile, to be made now.
-const HELLO = (first) => `Nice to meet you, ${first}.`;
-const PROFILE = "Your profile";
-const greeted = (page, first) => page.getByText(HELLO(first), { exact: true }).waitFor({ timeout: T });
 const PEOPLE_Q = "Bring your people over";
 const CHATS_Q = "Bring in your chats?";
 const ALERTS_Q = "Get alerts?";
@@ -64,11 +59,12 @@ async function waitDoc(handle, test, label) {
 
 // ----- Pages -----
 
-async function createAccount(page, who) {
+async function createAccount(page, who, pictures) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
+  if (pictures) await pictures();
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -98,8 +94,8 @@ const progress = (page) => page.locator('section[aria-label^="Set up Parley"] [r
 // A new account's theme is light. The app is white only, so it stays light (the setup never changes it).
 const button = (page, name) => page.getByRole("button", { name, exact: true });
 
-async function atStep(page, n, title) {
-  await progress(page).and(page.locator(`[aria-valuetext="Step ${n} of ${TOTAL}"]`)).waitFor({ timeout: T });
+async function atStep(page, n, title, total = TOTAL) {
+  await progress(page).and(page.locator(`[aria-valuetext="Step ${n} of ${total}"]`)).waitFor({ timeout: T });
   await heading(page).filter({ hasText: title }).waitFor({ timeout: T });
   await page.waitForTimeout(450);
 }
@@ -150,20 +146,29 @@ watch("B", B);
 watch("C", C);
 
 try {
-  // 1. A new account lands on the setup after the recovery code, not on Chats. Its first screen asks for a name.
-  await createAccount(A, ADA);
+  // 1. The photo is chosen on the name's own screen, through the cropper, before there is an account; it is Ada's as soon as
+  // there is one. Setup opens after the recovery code, on her people.
+  await createAccount(A, ADA, async () => {
+    await A.locator('[data-signup-input="photo"]').setInputFiles({ name: "me.png", mimeType: "image/png", buffer: await makePhoto(A) });
+    const cropper = A.getByRole("dialog", { name: "Profile photo: move and scale" });
+    await cropper.waitFor({ timeout: T });
+    await cropper.getByLabel("Zoom", { exact: true }).fill("1.4");
+    await A.waitForTimeout(300);
+    await cropper.getByRole("button", { name: "Save photo", exact: true }).click();
+    await cropper.waitFor({ state: "detached", timeout: T });
+    log((await A.getByRole("button", { name: "Change profile photo" }).locator("img").count()) === 1, "a photo chosen while making the account shows on the name's screen");
+    await shot(A, "1-desktop-name.png");
+  });
   await A.waitForURL("**/setup", { timeout: T });
-  await atStep(A, 1, PROFILE);
-  await greeted(A, "Ada");
-  log(true, "after the recovery code, a new account opens on the setup's first screen, which greets by the name just given");
-  log((await A.getByText("Add a photo, so people know it’s you.", { exact: true }).count()) === 1, "and asks for a photo");
-  await shot(A, "1-desktop-name.png");
+  await atStep(A, 1, PEOPLE_Q);
+  log(true, "after the recovery code, a new account opens on the setup's first screen");
+  const photoSrc = photoOf(await waitDoc(ADA.handle, (d) => !!photoOf(d), "Ada's photo"));
+  log(!!photoSrc, "and the photo chosen before is saved to it");
 
   // 2. Ben skips everything on his phone and lands on Chats, with nothing changed.
   await createAccount(B, BEN);
   await B.waitForURL("**/setup", { timeout: T });
-  await atStep(B, 1, PROFILE);
-  await greeted(B, "Ben");
+  await atStep(B, 1, PEOPLE_Q);
   await shot(B, "2-phone-name.png");
   await button(B, "Skip setup").click();
   await check("Skip setup on the first screen lands on Chats", B.waitForURL("**/chats", { timeout: T }));
@@ -173,35 +178,12 @@ try {
   await B.reload();
   log(await staysOn(B, "/chats"), "after a reload Ben stays on Chats, with no setup");
 
-  // 3. Ada's photo, on the name screen: it's saved at once, through the cropper.
-  await button(A, "Change profile photo").click();
-  const chooser = A.waitForEvent("filechooser", { timeout: T });
-  await A.getByRole("menuitem", { name: /^Upload (new )?photo$/ }).click();
-  await (await chooser).setFiles({ name: "me.png", mimeType: "image/png", buffer: await makePhoto(A) });
-  const cropper = A.getByRole("dialog", { name: "Profile photo: move and scale" });
-  await cropper.waitFor({ timeout: T });
-  await cropper.getByLabel("Zoom", { exact: true }).fill("1.4");
-  await A.waitForTimeout(300);
-  await cropper.getByRole("button", { name: "Save photo", exact: true }).click();
-  await cropper.waitFor({ state: "detached", timeout: T });
-  await check(
-    "a photo uploaded on the name screen shows at once",
-    A.waitForFunction(() => {
-      const img = document.querySelector('button[aria-label="View profile photo"] img');
-      return !!img && img.complete && img.naturalWidth === 512;
-    }, null, { timeout: T }),
-  );
-  const photoDoc = (await waitDoc(ADA.handle, (d) => !!photoOf(d), "Ada's photo"));
-  const photoSrc = photoOf(photoDoc);
-  await A.waitForTimeout(300);
-  await shot(A, "3-desktop-name-photo.png");
+  // 3. Ada goes through it.
   await button(A, "Next").click();
-  await atStep(A, 2, PEOPLE_Q);
-  await button(A, "Skip").click();
-  await atStep(A, 3, CHATS_Q);
+  await atStep(A, 2, CHATS_Q);
   await shot(A, "4-desktop-chats.png");
   await button(A, "Skip").click();
-  await atStep(A, 4, ALERTS_Q);
+  await atStep(A, 3, ALERTS_Q);
   const adaMid = await docOf(ADA.handle);
   log(adaMid.me.about === "" && adaMid.settings.lastSeen === "everyone" && meetUntouched(await userOf(ADA.handle)), "the setup asks nothing about the about line, privacy or Meet people, so they keep their defaults");
 
@@ -239,37 +221,22 @@ try {
   // 7. Cy leaves partway. The next visit opens the setup again, with what was saved kept.
   await createAccount(C, CY);
   await C.waitForURL("**/setup", { timeout: T });
-  await atStep(C, 1, PROFILE);
-  await greeted(C, "Cy");
-  // An empty name isn't saved. The field shakes and says why, and Next stays pressable.
-  await C.getByLabel("Name", { exact: true }).fill("");
+  await atStep(C, 1, PEOPLE_Q);
   await button(C, "Next").click();
-  const blocked = (await C.getByRole("alert").filter({ hasText: "Add your name" }).count()) === 1 && !(await button(C, "Next").isDisabled());
-  log(blocked, "an empty name isn't saved: Next says why, and stays pressable");
-  await C.getByLabel("Name", { exact: true }).fill("Cy Partway");
-  await shot(C, "6-phone-name.png");
-  await button(C, "Next").click();
-  await atStep(C, 2, PEOPLE_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 3, CHATS_Q);
-  await waitDoc(CY.handle, (d) => d.me.name === "Cy Partway", "Cy's name");
+  await atStep(C, 2, CHATS_Q);
   await shot(C, "7-phone-chats.png");
   await C.close();
   C = await ctxC.newPage();
   watch("C", C);
   await C.goto(`${BASE}/chats`);
   await check("leaving partway brings the setup back on the next visit", C.waitForURL("**/setup", { timeout: T }));
-  await atStep(C, 1, PROFILE);
-  await greeted(C, "Cy");
-  log((await C.getByLabel("Name", { exact: true }).inputValue()) === "Cy Partway", "the setup starts again with the name saved before leaving");
+  await atStep(C, 1, PEOPLE_Q);
 
   // 8. Skip on the import screen keeps nothing from it, and goes on to alerts.
   await button(C, "Next").click();
-  await atStep(C, 2, PEOPLE_Q);
+  await atStep(C, 2, CHATS_Q);
   await button(C, "Skip").click();
-  await atStep(C, 3, CHATS_Q);
-  await button(C, "Skip").click();
-  await atStep(C, 4, ALERTS_Q);
+  await atStep(C, 3, ALERTS_Q);
   // Cy's browser hasn't allowed notifications. The screen says so plainly, and the setup carries on.
   await button(C, "Get alerts").click();
   await check(
@@ -284,7 +251,7 @@ try {
   await shot(C, "10-phone-all-set.png");
   await check("Open chats after refused alerts lands on Chats", C.waitForURL("**/chats", { timeout: T }));
   const cyDoc = await waitDoc(CY.handle, (d) => d.onboarding === "done", "Cy done");
-  log(cyDoc.me.name === "Cy Partway" && cyDoc.me.about === "" && cyDoc.settings.lastSeen === "everyone" && cyDoc.settings.theme === "light" && !(await isDark(C)), "skipped screens leave the profile, privacy and theme as they were");
+  log(cyDoc.me.name === CY.name && cyDoc.me.about === "" && cyDoc.settings.lastSeen === "everyone" && cyDoc.settings.theme === "light" && !(await isDark(C)), "skipped screens leave the profile, privacy and theme as they were");
   await C.waitForTimeout(500);
   await shot(C, "9-phone-chats.png");
 
@@ -294,26 +261,30 @@ try {
   // Help no longer lists the setup; its address still replays it.
   await A.goto(`${BASE}/setup`);
   await A.waitForURL("**/setup", { timeout: T });
-  await atStep(A, 1, NAME_Q);
+  await atStep(A, 1, NAME_Q, 4);
   log((await button(A, "Close setup").count()) === 1, "the replay opens with a way to close it");
   await shot(A, "10-desktop-replay.png");
   const name = await A.getByLabel("Name", { exact: true }).inputValue();
   const hasPhoto = await A.locator('button[aria-label="View profile photo"] img').count();
   log(name === ADA.name && hasPhoto === 1, "the replay shows the current name and photo", name);
+  // An empty name isn't saved. The field shakes and says why, and Next stays pressable.
+  await A.getByLabel("Name", { exact: true }).fill("");
+  await button(A, "Next").click();
+  log((await A.getByRole("alert").filter({ hasText: "Add your name" }).count()) === 1 && !(await button(A, "Next").isDisabled()), "an empty name isn't saved: Next says why, and stays pressable");
   await A.getByLabel("Name", { exact: true }).fill(NAME2);
   await button(A, "Next").click();
-  await atStep(A, 2, PEOPLE_Q);
+  await atStep(A, 2, PEOPLE_Q, 4);
   await button(A, "Skip").click();
-  await atStep(A, 3, CHATS_Q);
+  await atStep(A, 3, CHATS_Q, 4);
   await button(A, "Skip").click();
-  await atStep(A, 4, ALERTS_Q);
+  await atStep(A, 4, ALERTS_Q, 4);
   log((await A.getByText("Alerts are on for messages and calls", { exact: true }).count()) === 1, "the replay shows alerts already on");
   await shot(A, "11-desktop-replay-alerts.png");
   await button(A, "Finish").click();
   await check("finishing the replay goes back to Settings → Help", A.waitForURL("**/settings/help", { timeout: T }));
   const after = await waitDoc(ADA.handle, (d) => d.me.name === NAME2, "Ada's new name");
   log(JSON.stringify(after.settings) === JSON.stringify(before.settings), "finishing the replay leaves every setting as it was");
-  log(after.me.about === before.me.about && photoOf(after) === photoSrc, "and the about line and photo too");
+  log(after.me.about === before.me.about && photoOf(after) === photoOf(before), "and the about line and photo too");
 
   // 10. An account from before the setup existed signs in straight to Chats.
   const ctxD = await browser.newContext(desk);

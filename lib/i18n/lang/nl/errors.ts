@@ -487,4 +487,7 @@ export const nl: Translation<typeof en> = {
   "auth.oauthTaken": "Dat account heeft al een Parley-account. Log daarmee in.",
   "qr.tooMany": "Te veel nieuwe codes tegelijk. Probeer het over een minuut opnieuw.",
   "channels.videoTooLong": "Die video is te lang. Probeer er een van minder dan een minuut.",
+  "channels.slowWait": "Langzame modus staat aan, wacht {seconds} s",
+  "channels.linkShape": "Gebruik a–z, 0–9 en _, minstens 5 tekens.",
+  "channels.linkTaken": "Die link is al bezet.",
 };

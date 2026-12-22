@@ -487,4 +487,7 @@ export const th: Translation<typeof en> = {
   "auth.oauthTaken": "บัญชีนั้นมีบัญชี Parley อยู่แล้ว เข้าสู่ระบบด้วยบัญชีนั้นแทน",
   "qr.tooMany": "มีโค้ดใหม่มากเกินไปในครั้งเดียว ลองใหม่ในอีกหนึ่งนาที",
   "channels.videoTooLong": "วิดีโอยาวเกินไป ลองคลิปที่สั้นกว่าหนึ่งนาที",
+  "channels.slowWait": "โหมดช้าเปิดอยู่ รอ {seconds} วิ",
+  "channels.linkShape": "ใช้ a–z, 0–9 และ _ อย่างน้อย 5 ตัว",
+  "channels.linkTaken": "ลิงก์นี้มีคนใช้แล้ว",
 };

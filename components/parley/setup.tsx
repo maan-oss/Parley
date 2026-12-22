@@ -4,12 +4,15 @@ import { InvitePanel } from "./invite";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { Bell, BellOff, CalendarClock, Camera, Check, ChevronLeft, CircleAlert, ImagePlus, MessageCircle, Minus, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { PhoneGlyph as Phone } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
-import { useApp, useCalmMotion } from "./provider";
+import { uid, useApp, useCalmMotion } from "./provider";
+import { dataUrlToBlob, uploadBlob } from "./upload";
+import { photoPath } from "@/lib/photo-path";
+import { takeSignupLook } from "@/lib/signup-look";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
 import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
@@ -23,11 +26,13 @@ import { EASE_CSS } from "./motion";
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
 // Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
 
-// Four screens, as a messenger's first run should be: who you are, bringing your people over (Parley has no phone numbers,
+// As a messenger's first run should be: who you are (only when it is replayed), bringing your people over (Parley has no phone numbers,
 // so friends come by your link), the chats you already have, and alerts. Everything else (about line, privacy, Meet people,
 // looks) has sensible defaults and lives in Settings.
-const STEPS = ["name", "people", "chats", "alerts"] as const;
-type StepKey = (typeof STEPS)[number];
+const ALL_STEPS = ["name", "people", "chats", "alerts"] as const;
+type StepKey = (typeof ALL_STEPS)[number];
+// A first run comes straight from making the account, which asked for the name and pictures (auth-screen.tsx).
+const FIRST_RUN: readonly StepKey[] = ["people", "chats", "alerts"];
 
 const NAME_MAX = 40;
 
@@ -59,14 +64,15 @@ const SCREEN: Variants = {
 };
 
 export function Setup({ next }: { next: string | null }) {
-  const { state, act, flush } = useApp();
-  const { t } = useI18n();
+  const { state, act, flush, toast } = useApp();
+  const { t, errorText } = useI18n();
   const router = useRouter();
   const deviceReduce = usePrefersReducedMotion();
   const calm = useCalmMotion();
   const reduce = calm || deviceReduce;
   // Fixed when the page opens: finishing the first run turns the account to "done" before leaving.
   const [firstRun] = useState(() => state.onboarding === "pending");
+  const STEPS: readonly StepKey[] = firstRun ? FIRST_RUN : ALL_STEPS;
   const [step, setStep] = useState(0);
   const [moved, setMoved] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -76,6 +82,26 @@ export function Setup({ next }: { next: string | null }) {
   const [progressAt, setProgressAt] = useState<DOMRect | null>(null);
   // Set once the page starts to leave, so the beat's timer and the button can't both leave.
   const left = useRef(false);
+  // The photo and banner chosen while making the account go up now that there is an account to hold them.
+  const looked = useRef(false);
+  const saveLook = useEffectEvent(async () => {
+    const look = takeSignupLook(state.me.handle);
+    if (!look) return;
+    const seal = !!state.me.sealed;
+    for (const what of ["photo", "banner"] as const) {
+      const data = look[what];
+      if (!data) continue;
+      const id = uid();
+      const res = await uploadBlob(id, await dataUrlToBlob(data), seal ? { encrypt: true, once: true } : {});
+      if (!res.ok) toast(errorText(res));
+      else act({ type: what, src: what === "photo" ? photoPath(id, false) : `/media/${id}` });
+    }
+  });
+  useEffect(() => {
+    if (!firstRun || looked.current) return;
+    looked.current = true;
+    void saveLook();
+  }, [firstRun]);
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
@@ -98,8 +124,6 @@ export function Setup({ next }: { next: string | null }) {
   const asking = key === "alerts" && (alerts.status.kind === "checking" || alerts.status.kind === "ready" || alerts.status.kind === "busy");
   const asksBrowser = asking && alerts.anyOn;
   const name = nameEdit ?? state.me.name;
-  // The first name the account was made with, fixed when the page opens, for a first run's greeting.
-  const [greet] = useState(() => (firstRun ? (state.me.name.trim().split(/\s+/)[0] ?? "") || null : null));
   const nameMissing = !name.trim();
 
   const go = (to: number) => {
@@ -162,7 +186,7 @@ export function Setup({ next }: { next: string | null }) {
   };
 
   const body: Record<StepKey, ReactNode> = {
-    name: <NameStep focus={moved} greet={greet} name={name} nameMissing={nameMissing} tries={nameTries} onName={setNameEdit} onEnter={onNext} />,
+    name: <NameStep focus={moved} name={name} nameMissing={nameMissing} tries={nameTries} onName={setNameEdit} onEnter={onNext} />,
     people: <PeopleStep focus={moved} />,
     chats: <ChatsStep focus={moved} flow={imports} />,
     alerts: <AlertsStep focus={moved} alerts={alerts} />,
@@ -425,7 +449,7 @@ function TextField({ id, label, value, onChange, onEnter, max, invalid, describe
 
 // ----- 1. Name (and a photo, which is optional) -----
 
-function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: { focus: boolean; greet: string | null; name: string; nameMissing: boolean; tries: number; onName: (v: string) => void; onEnter: () => void }) {
+function NameStep({ focus, name, nameMissing, tries, onName, onEnter }: { focus: boolean; name: string; nameMissing: boolean; tries: number; onName: (v: string) => void; onEnter: () => void }) {
   const { state, act, toast } = useApp();
   const t = useT();
   const showError = nameMissing && tries > 0;
@@ -434,11 +458,7 @@ function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: {
   const shown = name.trim() || state.me.name;
   return (
     <>
-      {/* A first run greets by the name just given, then says plainly what this screen is: the profile, to be made now.
-          A replay asks the name. Everything on the card below can be changed, and says so in words, not only with a
-          camera mark: a child setting up took the first version for a welcome page. */}
-      {greet && <p className="mb-1.5 text-[15px] font-medium text-muted-foreground md:text-[17px]">{t("setup.name.greet", { name: greet })}</p>}
-      <StepHead title={greet ? t("chats.nav.profile") : t("setup.name.title")} reason={t("setup.name.photoReason")} focus={focus} />
+      <StepHead title={t("setup.name.title")} reason={t("setup.name.photoReason")} focus={focus} />
       {/* Portrait: the profile as it will show, on a card: the banner with the photo over its lower edge, the photo's own
           button, then the name. A short window: the photo beside the name, and no banner. */}
       <div className="glass rounded-[30px] p-2.5 pb-5 [@media(max-height:560px)]:grid [@media(max-height:560px)]:grid-cols-[auto_minmax(0,1fr)] [@media(max-height:560px)]:items-start [@media(max-height:560px)]:gap-x-5 [@media(max-height:560px)]:p-4">
@@ -513,7 +533,7 @@ function PeopleStep({ focus }: { focus: boolean }) {
   const t = useT();
   return (
     <>
-      <StepHead title={t("settings.invite.title")} reason={t("settings.invite.reason")} focus={focus} />
+      <StepHead title={t("settings.invite.title")} focus={focus} />
       <InvitePanel />
     </>
   );

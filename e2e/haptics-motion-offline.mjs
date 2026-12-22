@@ -91,7 +91,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -279,6 +279,7 @@ try {
   const strip = A.getByRole("slider", { name: "Photo from the motion", exact: true });
   await check("the send preview shows the clip's frames under the photo, Motion on", (async () => {
     await photoInput.setInputFiles(PHOTO);
+    await A.locator("[data-tray-id] button").first().click({ timeout: T });
     await A.locator("[data-motion-strip]").waitFor({ timeout: T });
     await A.waitForFunction(() => document.querySelectorAll("[data-motion-strip] img").length >= 9, null, { timeout: T });
     if ((await A.locator("[data-motion-toggle]").getAttribute("data-motion-toggle")) !== "on") throw new Error("Motion isn't on");
@@ -296,6 +297,7 @@ try {
   let picked = null;
   await check("a drag along the frames shows each moment on the photo and ticks frame by frame; lifting picks it", (async () => {
     await photoInput.setInputFiles(PHOTO);
+    await A.locator("[data-tray-id] button").first().click({ timeout: T });
     await A.waitForFunction(() => document.querySelectorAll("[data-motion-strip] img").length >= 9, null, { timeout: T });
     const box = await strip.boundingBox();
     const y = box.y + box.height / 2;
@@ -373,8 +375,8 @@ try {
   })());
   await check("offline, a photo waits too: sealed and kept on the device, with its clock", (async () => {
     await photoInput.setInputFiles(await greyPng(A, "grey.png"));
-    await A.getByLabel("Caption", { exact: true }).fill(W.caption);
-    await A.getByRole("button", { name: "Send photo", exact: true }).click();
+    await A.getByPlaceholder("Add a caption").fill(W.caption);
+    await A.getByRole("button", { name: "Send", exact: true }).click();
     await A.locator("[data-upload-veil=waiting]").waitFor({ timeout: T });
     for (let i = 0; i < 40; i++) {
       const w = await waitingOnDevice(A);

@@ -964,4 +964,8 @@ export const hu: Translation<typeof en> = {
   "send.silentLate": "Késő van: {name} nem ébred fel rá",
   "send.viewOnceSub": "Megnézés után eltűnik a csevegésből",
   "event.pin": "Kitűzés a csevegésben, amíg véget ér",
+  "intro.short": "Titkosítva",
+  "slowMode.on": "A lassú mód be van kapcsolva, várj: {time}",
+  "search.asList": "Megjelenítés listaként",
+  "search.asChat": "Megjelenítés csevegésként",
 };

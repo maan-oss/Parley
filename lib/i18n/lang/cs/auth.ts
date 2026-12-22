@@ -79,4 +79,11 @@ export const cs: Translation<typeof en> = {
   "oauth.google": "Pokračovat přes Google",
   "oauth.apple": "Pokračovat přes Apple",
   "oauth.or": "nebo",
+  "field.firstName": "Jméno",
+  "field.lastName": "Příjmení",
+  "phone.country": "Země",
+  "phone.pickCountry": "Vyber svou zemi",
+  "phone.search": "Hledat země",
+  "phone.none": "Žádná země nenalezena",
+  "phone.code": "Předvolba země",
 };

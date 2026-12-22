@@ -574,4 +574,6 @@ export const rw: Translation<typeof en> = {
   "folders.idea.work": "Akazi",
   "folders.idea.college": "Kaminuza",
   "new.bySeen": "Aheruka kuboneka",
+  "sendingPhoto": "arimo kohereza ifoto",
+  "sendingFile": "arimo kohereza dosiye",
 };

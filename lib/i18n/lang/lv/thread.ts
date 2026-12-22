@@ -991,4 +991,8 @@ export const lv: Translation<typeof en> = {
   "send.silentLate": "Ir vēls: {name} netiks pamodināts",
   "send.viewOnceSub": "Pazūd no čata pēc apskates",
   "event.pin": "Piespraust čatā, līdz tas beidzas",
+  "intro.short": "Šifrēta",
+  "slowMode.on": "Lēnais režīms ir ieslēgts, gaidi {time}",
+  "search.asList": "Rādīt kā sarakstu",
+  "search.asChat": "Rādīt kā sarunu",
 };

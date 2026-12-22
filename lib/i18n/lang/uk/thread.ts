@@ -1024,4 +1024,8 @@ export const uk: Translation<typeof en> = {
   "send.silentLate": "Уже пізно: {name} не прокинеться",
   "send.viewOnceSub": "Зникне з чату після перегляду",
   "event.pin": "Закріпити в чаті до завершення",
+  "intro.short": "Зашифровано",
+  "slowMode.on": "Повільний режим увімкнено, зачекайте {time}",
+  "search.asList": "Показати списком",
+  "search.asChat": "Показати як чат",
 };

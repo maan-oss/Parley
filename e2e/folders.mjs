@@ -28,7 +28,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -89,7 +89,11 @@ try {
   let body = await listed(A);
   log(body.includes(BO.name) && body.includes(CY.name), "both chats are in All");
   await openMenu(A, "New folder");
+  // A step at a time: its name, what goes in by itself, then the chats.
   await A.getByLabel("Folder name", { exact: true }).fill("Work");
+  await A.getByRole("dialog").getByRole("button", { name: "Next", exact: true }).click();
+  await A.getByRole("switch", { name: "All groups" }).waitFor({ timeout: T });
+  await A.getByRole("dialog").getByRole("button", { name: "Next", exact: true }).click();
   await A.getByRole("checkbox", { name: new RegExp(BO.name) }).click();
   await A.getByRole("button", { name: "Save", exact: true }).click();
   await A.getByRole("tab", { name: "Work", exact: true }).waitFor({ timeout: T });

@@ -574,4 +574,6 @@ export const zhCN: Translation<typeof en> = {
   "folders.idea.work": "工作",
   "folders.idea.college": "大学",
   "new.bySeen": "最后上线",
+  "sendingPhoto": "正在发送照片",
+  "sendingFile": "正在发送文件",
 };

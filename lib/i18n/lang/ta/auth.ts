@@ -79,4 +79,11 @@ export const ta: Translation<typeof en> = {
   "oauth.google": "Google மூலம் தொடரவும்",
   "oauth.apple": "Apple மூலம் தொடரவும்",
   "oauth.or": "அல்லது",
+  "field.firstName": "முதல் பெயர்",
+  "field.lastName": "கடைசி பெயர்",
+  "phone.country": "நாடு",
+  "phone.pickCountry": "உங்கள் நாட்டைத் தேர்வுசெய்யவும்",
+  "phone.search": "நாடுகளைத் தேடவும்",
+  "phone.none": "நாடு எதுவும் இல்லை",
+  "phone.code": "நாட்டுக் குறியீடு",
 };

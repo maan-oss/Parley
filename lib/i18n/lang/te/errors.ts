@@ -487,4 +487,7 @@ export const te: Translation<typeof en> = {
   "auth.oauthTaken": "ఆ ఖాతాకు ఇప్పటికే Parley ఖాతా ఉంది. దానితోనే సైన్ ఇన్ చేయండి.",
   "qr.tooMany": "ఒకేసారి చాలా కొత్త కోడ్‌లు. ఒక నిమిషం తర్వాత మళ్లీ ప్రయత్నించండి.",
   "channels.videoTooLong": "ఆ వీడియో చాలా పొడవుగా ఉంది. నిమిషం కంటే తక్కువది ప్రయత్నించండి.",
+  "channels.slowWait": "స్లో మోడ్ ఆన్‌లో ఉంది, {seconds} సె ఆగండి",
+  "channels.linkShape": "a–z, 0–9, _ వాడండి, కనీసం 5 అక్షరాలు.",
+  "channels.linkTaken": "ఆ లింక్ ఇప్పటికే తీసుకున్నారు.",
 };

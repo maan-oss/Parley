@@ -79,4 +79,11 @@ export const ur: Translation<typeof en> = {
   "oauth.google": "Google کے ساتھ جاری رکھیں",
   "oauth.apple": "Apple کے ساتھ جاری رکھیں",
   "oauth.or": "یا",
+  "field.firstName": "پہلا نام",
+  "field.lastName": "خاندانی نام",
+  "phone.country": "ملک",
+  "phone.pickCountry": "اپنا ملک چنیں",
+  "phone.search": "ملک تلاش کریں",
+  "phone.none": "کوئی ملک نہیں ملا",
+  "phone.code": "ملک کا کوڈ",
 };

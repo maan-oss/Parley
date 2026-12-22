@@ -38,7 +38,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -334,6 +334,8 @@ try {
   const cyThread = await openChatWith(C, { ...ADA, handle: NEW_HANDLE });
   await C.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await makePhoto(C));
   // One photo opens the photo editor first; send it from there.
+  // A photo waits in the message box; a tap on it opens the editor.
+  await C.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   await C.getByRole("dialog", { name: "Edit photo" }).getByRole("button", { name: "Send photo", exact: true }).click();
   await C.locator('button[aria-label="Open photo"]').first().waitFor({ timeout: T });
   await A.goto(cyChat);

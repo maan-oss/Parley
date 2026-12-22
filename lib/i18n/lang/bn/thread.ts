@@ -964,4 +964,8 @@ export const bn: Translation<typeof en> = {
   "send.silentLate": "রাত হয়েছে: {name}-এর ঘুম ভাঙবে না",
   "send.viewOnceSub": "দেখার পর চ্যাট থেকে চলে যায়",
   "event.pin": "শেষ না হওয়া পর্যন্ত চ্যাটে পিন করুন",
+  "intro.short": "এনক্রিপ্টেড",
+  "slowMode.on": "স্লো মোড চালু, {time} অপেক্ষা করুন",
+  "search.asList": "তালিকা হিসেবে দেখান",
+  "search.asChat": "চ্যাট হিসেবে দেখান",
 };

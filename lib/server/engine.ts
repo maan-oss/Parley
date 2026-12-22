@@ -2963,7 +2963,8 @@ export async function inviteLinkFor(
     // A link made before the group was encrypted has no key kept outside the server, so it is replaced.
     const usable = !!existing && (!sealed || existing.link_cipher !== null);
     if (existing && usable && !reset) return { ok: true, token: existing.token, linkCipher: existing.link_cipher ?? undefined };
-    const token = randomBytes(18).toString("base64url");
+    // Twelve letters: short enough to read out, and far past guessing.
+    const token = randomBytes(9).toString("base64url");
     const keyCipher = sealed && keys ? keys.keyCipher : null;
     const linkCipher = sealed && keys ? keys.linkCipher : null;
     await run(

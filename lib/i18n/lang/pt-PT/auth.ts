@@ -79,4 +79,11 @@ export const ptPT: Translation<typeof en> = {
   "oauth.google": "Continuar com a Google",
   "oauth.apple": "Continuar com a Apple",
   "oauth.or": "ou",
+  "field.firstName": "Nome próprio",
+  "field.lastName": "Apelido",
+  "phone.country": "País",
+  "phone.pickCountry": "Escolhe o teu país",
+  "phone.search": "Procurar países",
+  "phone.none": "Nenhum país encontrado",
+  "phone.code": "Indicativo do país",
 };

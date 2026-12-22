@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
-import { cameBack, releaseLeaving, useAppRouter, useInPlaceLinks } from "./app-nav";
+import { movedBack, cameBack, releaseLeaving, useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type CSSProperties } from "react";
@@ -484,7 +484,7 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
     // Going back (Chats from Communities or from Channels opened from its shortcut, Updates from its archive) brings the
     // earlier screen in from the start the same short way every time, so a screen that slid in also slides back out of view.
-    const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : at >= 0 || (!tabs && depth(pathname) < depth(prev)) ? "back" : "forward";
+    const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : movedBack() ? "back" : "forward";
     screenEnter(mainRef.current, direction, dir === "rtl", reduce);
   }, [pathname, split, reduce, dir, mainRef]);
 }
@@ -1194,8 +1194,9 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
   // animation per layer, with its own first frame, set off now: the phone runs it by itself, on time and smooth however busy the
   // page is drawing the tapped screen. (A sink stacked on the running lift, starting from wherever that had got to, could only
   // be run by the page, frame by frame, and stuttered and snapped back to the pill while the new screen drew.)
+  // Held, the pill keeps its size and place, as WhatsApp's and Telegram's do: it only follows the finger.
   const swell = (on: boolean, after = 0) => {
-    if (still) return;
+    if (still || on || !swellRun.current.length) return;
     if (on) placeLens(lens.get());
     const timing = on ? LENS_SWELL : LENS_SETTLE;
     const layers = [
@@ -1268,31 +1269,8 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
       swellRun.current.push(glass.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { ...sinkFade, fill: "forwards" }));
     }
   };
-  // Pulled along, the glass stretches in the way it is going, more the faster it goes and when pulled past either end, and
-  // eases back as it slows. Set straight on the two stretch layers each frame of the drag.
+  // How fast the finger is going, so a flick lands the way it was thrown.
   const jelly = useRef({ v: 0, x: 0, t: 0, over: 0, frame: 0 });
-  const stretch = (sx: number) => {
-    const sy = 1 - (sx - 1) * 0.42;
-    for (const el of [lensJelly.current, inkJelly.current]) {
-      if (!el) continue;
-      el.style.transition = "none";
-      el.style.scale = `${sx} ${sy}`;
-    }
-    // What is seen through the glass isn't stretched with it.
-    const c = inkCounter.current;
-    if (c) {
-      c.style.transition = "none";
-      c.style.scale = `${1 / sx} ${1 / sy}`;
-    }
-  };
-  const jellyLoop = (frameAt: number) => {
-    const j = jelly.current;
-    // With no new move for a moment, the speed dies away.
-    if (frameAt - j.t > 34) j.v *= 0.82;
-    // Moving, it stretches the way it goes; resting against an end, it is its own shape.
-    stretch(j.over > 0 ? 1 : 1 + Math.min(0.14, Math.abs(j.v) * 0.04));
-    j.frame = requestAnimationFrame(jellyLoop);
-  };
   const jellyEnd = () => {
     cancelAnimationFrame(jelly.current.frame);
     jelly.current.frame = 0;
@@ -1345,7 +1323,6 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
       press.onPointerCancel();
       e.currentTarget.setPointerCapture(e.pointerId);
       jelly.current = { v: 0, x: e.clientX, t: performance.now(), over: 0, frame: 0 };
-      if (!still) jelly.current.frame = requestAnimationFrame(jellyLoop);
     }
     const j = jelly.current;
     const now = performance.now();

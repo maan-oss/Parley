@@ -262,7 +262,7 @@ export function CallButton({ label, icon: Icon, on, pressed, expanded, disabled,
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "grid size-[52px] shrink-0 place-items-center rounded-full transition-[transform,background-color,color,opacity] duration-200 active:scale-[0.92] focus-light disabled:opacity-35 md:size-14",
+        "grid size-[60px] shrink-0 place-items-center rounded-full transition-[transform,background-color,color,opacity] duration-200 active:scale-[0.92] focus-light disabled:opacity-35 md:size-14",
         on ? "bg-white text-(--call-stage)" : "bg-(--call-key) text-(--call-ink) hover:bg-(--call-key-hover)",
         badge && "relative",
       )}
@@ -285,24 +285,30 @@ export function HangUp({ size }: { size: number }) {
 // The red key that ends a call, or leaves a group call. It sits last on the island.
 export function EndButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
-      title={label}
-      className="grid size-[52px] shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-[transform,background-color] duration-200 hover:bg-(--call-end-hover) active:scale-[0.92] focus-light md:size-14"
-    >
-      <HangUp size={23} />
-    </button>
+    <>
+      {/* On a phone it is a wide key on a row of its own, in the middle under the others. */}
+      <span aria-hidden className="h-0 basis-full md:hidden" />
+      <button
+        type="button"
+        data-call-end
+        onClick={onClick}
+        aria-label={label}
+        title={label}
+        className="grid h-[68px] w-[172px] shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-[transform,background-color] duration-200 hover:bg-(--call-end-hover) active:scale-[0.95] focus-light md:size-14"
+      >
+        <HangUp size={26} />
+      </button>
+    </>
   );
 }
 
-// The call's controls: WhatsApp's island, a black rounded bar floating over the foot of the screen. It fades with the
+// The call's controls: on a phone, round keys in a row with End, wide, under them; on a computer, a black rounded bar floating
+// over the foot of the screen. It fades with the
 // rest of the chrome while a picture fills the screen.
 export function ControlBar({ hidden, children }: { hidden?: boolean; children: ReactNode }) {
   return (
     <div className={cn("relative z-20 flex justify-center px-3 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] transition-[opacity,transform] duration-300", hidden && "pointer-events-none translate-y-3 opacity-0")}>
-      <div className="flex items-center gap-3.5 rounded-[26px] bg-(--call-island) px-3.5 py-3 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06] backdrop-blur-xl md:gap-4 md:px-4">{children}</div>
+      <div data-call-controls className="flex items-center gap-x-5 gap-y-[11px] max-md:w-full max-md:max-w-[340px] max-md:flex-wrap max-md:justify-center md:gap-4 md:rounded-[26px] md:bg-(--call-island) md:px-4 md:py-3 md:shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] md:ring-1 md:ring-white/[0.06] md:backdrop-blur-xl">{children}</div>
     </div>
   );
 }
@@ -816,7 +822,7 @@ export function CallNotices({ items, lifted = false, onDismiss, before }: { item
     <div
       className={cn(
         "pointer-events-none absolute inset-x-0 z-[15] flex flex-col items-center px-3",
-        lifted ? "bottom-[calc(max(16px,env(safe-area-inset-bottom))+198px)] md:bottom-[calc(max(16px,env(safe-area-inset-bottom))+214px)]" : "bottom-[calc(max(16px,env(safe-area-inset-bottom))+96px)]",
+        lifted ? "bottom-[calc(max(16px,env(safe-area-inset-bottom))+272px)] md:bottom-[calc(max(16px,env(safe-area-inset-bottom))+214px)]" : "bottom-[calc(max(16px,env(safe-area-inset-bottom))+170px)] md:bottom-[calc(max(16px,env(safe-area-inset-bottom))+96px)]",
       )}
     >
       <p role="status" aria-live="polite" className="sr-only">
@@ -954,12 +960,13 @@ export function ProblemNote({ problem, onDismiss, className }: { problem: Proble
 }
 
 // A round key with its name under it, for the moments a call asks for a choice: answering, and after it ends.
-export function LabelledKey({ label, tone, onClick, className, children }: { label: string; tone: "end" | "accept" | "key" | "light"; onClick: () => void; className?: string; children: ReactNode }) {
+export function LabelledKey({ label, tone, onClick, className, mark, children }: { label: string; tone: "end" | "accept" | "key" | "light"; onClick: () => void; className?: string; mark?: string; children: ReactNode }) {
   return (
     <div className="flex w-[96px] flex-col items-center gap-2.5">
       <button
         type="button"
         onClick={onClick}
+        data-call-key={mark}
         aria-label={label}
         className={cn(
           "grid size-[68px] place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-[0.92] focus-light",
@@ -1056,7 +1063,7 @@ export function AnswerButtons({ video, onDecline, onAccept, onMessage, declineLa
       <LabelledKey label={decline} tone="end" onClick={onDecline}>
         <HangUp size={30} />
       </LabelledKey>
-      <LabelledKey label={accept} tone="accept" onClick={onAccept} className="call-answer">
+      <LabelledKey label={accept} tone="accept" onClick={onAccept} className="call-answer" mark="answer">
         <Accept size={29} fill="currentColor" strokeWidth={1.4} aria-hidden />
       </LabelledKey>
       {onMessage && (
@@ -1525,7 +1532,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const ringing = onThisCall && (call.phase === "outgoing" || call.phase === "incoming");
   const pill = live && call.error && call.error !== closed ? call.error : null;
   // Below the top bar, and above the controls (which are taller while they show).
-  const selfBottom = desktop ? "124px" : "calc(env(safe-area-inset-bottom) + 132px)";
+  const selfBottom = desktop ? "124px" : "calc(max(16px, env(safe-area-inset-bottom)) + 176px)";
   const ownPicture = call.sharing ? call.screenStream : call.localStream;
   const ownMirror = !call.sharing && call.facing === "user";
   // Your own picture fills the screen while theirs isn't on (a video call ringing, or your camera just turned on in a voice
@@ -1749,8 +1756,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       </div>
 
       {/* A hand the other person raised, and the reactions, at the foot of the screen on the start side, as WhatsApp shows them. */}
-      <AnimatePresence>{active && call.remoteHand && <RaisedHand key="hand" label={t("calls.notice.hand", { name: firstName })} className="bottom-[calc(env(safe-area-inset-bottom)+120px)]" />}</AnimatePresence>
-      {onThisCall && <FloatingReactions reactions={call.reactions} className={cn("start-3 md:start-5", active && call.remoteHand ? "bottom-[calc(env(safe-area-inset-bottom)+186px)]" : "bottom-[calc(env(safe-area-inset-bottom)+112px)]")} />}
+      <AnimatePresence>{active && call.remoteHand && <RaisedHand key="hand" label={t("calls.notice.hand", { name: firstName })} className="bottom-[calc(env(safe-area-inset-bottom)+194px)] md:bottom-[calc(env(safe-area-inset-bottom)+120px)]" />}</AnimatePresence>
+      {onThisCall && <FloatingReactions reactions={call.reactions} className={cn("start-3 md:start-5", active && call.remoteHand ? "bottom-[calc(env(safe-area-inset-bottom)+260px)] md:bottom-[calc(env(safe-area-inset-bottom)+186px)]" : "bottom-[calc(env(safe-area-inset-bottom)+186px)] md:bottom-[calc(env(safe-area-inset-bottom)+112px)]")} />}
 
       {active && call.media === "voice" && switchAsk.on && !switchAsk.dismissed && !call.cameraOn && !call.sharing && (
         <Reveal>
@@ -1791,7 +1798,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       <AutoHeight eased className="relative z-20 shrink-0">
         {/* As tall as the keys after a call (and the ring's), so the person's picture above stays where it is from the ring
             to the end. */}
-        <div data-call-keys className="flex min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)] flex-col justify-end">
+        <div data-call-keys className="flex min-h-[calc(max(16px,env(safe-area-inset-bottom))+162px)] flex-col justify-end md:min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)]">
           <AnimatePresence initial={false} mode="popLayout">
             {live && !incoming ? (
               // The old keys clear quickly, before the new are much in: the two rows were seen over each other for a moment.

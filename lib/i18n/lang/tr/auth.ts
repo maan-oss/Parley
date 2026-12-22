@@ -79,4 +79,11 @@ export const tr: Translation<typeof en> = {
   "oauth.google": "Google ile devam et",
   "oauth.apple": "Apple ile devam et",
   "oauth.or": "veya",
+  "field.firstName": "Ad",
+  "field.lastName": "Soyad",
+  "phone.country": "Ülke",
+  "phone.pickCountry": "Ülkeni seç",
+  "phone.search": "Ülke ara",
+  "phone.none": "Ülke bulunamadı",
+  "phone.code": "Ülke kodu",
 };

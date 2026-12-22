@@ -30,6 +30,11 @@ import {
   setVisibility,
   clearPosts,
   deleteChannel,
+  editChannel,
+  linkRefusal,
+  removeSubscriber,
+  setKeep,
+  subscribersOf,
   type Result,
 } from "@/lib/server/channels";
 import { addComment, deleteComment, threadFor, watchThread } from "@/lib/server/channel-comments";
@@ -92,7 +97,7 @@ export async function channelView(channelId: string): Promise<Result<{ view: Cha
   return { ok: true, view };
 }
 
-export async function createChannelAction(input: { name: string; description: string; visibility: string }): Promise<Result<{ channelId: string }>> {
+export async function createChannelAction(input: { name: string; description: string; visibility: string; link?: string; photo?: string }): Promise<Result<{ channelId: string }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   if (await channelsOff(me)) return failure("family.channelsOff");
@@ -100,7 +105,42 @@ export async function createChannelAction(input: { name: string; description: st
     name: typeof input?.name === "string" ? input.name : "",
     description: typeof input?.description === "string" ? input.description : "",
     visibility: typeof input?.visibility === "string" ? input.visibility : "",
+    link: typeof input?.link === "string" ? input.link : "",
+    photo: typeof input?.photo === "string" ? input.photo : "",
   });
+}
+
+// Whether a public address is free for a channel (its own counts as free), as it is typed.
+export async function checkChannelLink(link: string, channelId?: string): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return (await linkRefusal(String(link).trim(), typeof channelId === "string" ? channelId : null)) ?? { ok: true };
+}
+
+// The owner's changes to the channel's name, description, picture and public address.
+export async function editChannelAction(channelId: string, input: { name?: string; description?: string; photo?: string; link?: string }): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  const text = (v: unknown) => (typeof v === "string" ? v : undefined);
+  return editChannel(me, String(channelId), { name: text(input?.name), description: text(input?.description), photo: text(input?.photo), link: text(input?.link) });
+}
+
+export async function setChannelKeep(channelId: string, seconds: number): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return setKeep(me, String(channelId), Number(seconds));
+}
+
+export async function channelSubscribers(channelId: string, query: string): Promise<Result<{ people: ChannelPerson[]; total: number }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return subscribersOf(me, String(channelId), String(query ?? ""));
+}
+
+export async function removeChannelSubscriber(channelId: string, userId: string): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return removeSubscriber(me, String(channelId), String(userId));
 }
 
 export async function followChannelAction(channelId: string, follow: boolean): Promise<Result> {

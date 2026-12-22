@@ -79,4 +79,11 @@ export const ru: Translation<typeof en> = {
   "oauth.google": "Продолжить с Google",
   "oauth.apple": "Продолжить с Apple",
   "oauth.or": "или",
+  "field.firstName": "Имя",
+  "field.lastName": "Фамилия",
+  "phone.country": "Страна",
+  "phone.pickCountry": "Выберите страну",
+  "phone.search": "Поиск стран",
+  "phone.none": "Страна не найдена",
+  "phone.code": "Код страны",
 };

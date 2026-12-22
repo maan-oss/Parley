@@ -79,4 +79,11 @@ export const th: Translation<typeof en> = {
   "oauth.google": "ดำเนินการต่อด้วย Google",
   "oauth.apple": "ดำเนินการต่อด้วย Apple",
   "oauth.or": "หรือ",
+  "field.firstName": "ชื่อ",
+  "field.lastName": "นามสกุล",
+  "phone.country": "ประเทศ",
+  "phone.pickCountry": "เลือกประเทศของคุณ",
+  "phone.search": "ค้นหาประเทศ",
+  "phone.none": "ไม่พบประเทศ",
+  "phone.code": "รหัสประเทศ",
 };

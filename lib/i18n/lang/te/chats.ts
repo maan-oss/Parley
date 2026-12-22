@@ -574,4 +574,6 @@ export const te: Translation<typeof en> = {
   "folders.idea.work": "పని",
   "folders.idea.college": "కాలేజ్",
   "new.bySeen": "చివరిసారి చూసింది",
+  "sendingPhoto": "ఫోటో పంపుతున్నారు",
+  "sendingFile": "ఫైల్ పంపుతున్నారు",
 };

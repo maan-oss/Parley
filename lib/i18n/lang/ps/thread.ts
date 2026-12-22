@@ -964,4 +964,8 @@ export const ps: Translation<typeof en> = {
   "send.silentLate": "ناوخته ده: {name} به ویښ نشي",
   "send.viewOnceSub": "له لیدو وروسته له چټ ورکېږي",
   "event.pin": "تر پای پورې یې په چټ کې ونښلوئ",
+  "intro.short": "کوډ شوی",
+  "slowMode.on": "ورو حالت فعال دی، {time} صبر وکړئ",
+  "search.asList": "د لېست په بڼه ښودل",
+  "search.asChat": "د خبرو اترو په بڼه ښودل",
 };

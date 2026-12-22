@@ -996,4 +996,8 @@ export const hr: Translation<typeof en> = {
   "send.silentLate": "Kasno je: {name} se neće probuditi",
   "send.viewOnceSub": "Nestaje iz chata nakon gledanja",
   "event.pin": "Prikvači u chatu dok ne završi",
+  "intro.short": "Šifrirano",
+  "slowMode.on": "Spori način je uključen, pričekaj {time}",
+  "search.asList": "Prikaži kao popis",
+  "search.asChat": "Prikaži kao razgovor",
 };

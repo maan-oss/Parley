@@ -79,4 +79,11 @@ export const rw: Translation<typeof en> = {
   "oauth.google": "Komeza ukoresheje Google",
   "oauth.apple": "Komeza ukoresheje Apple",
   "oauth.or": "cyangwa",
+  "field.firstName": "Izina",
+  "field.lastName": "Irindi zina",
+  "phone.country": "Igihugu",
+  "phone.pickCountry": "Hitamo igihugu cyawe",
+  "phone.search": "Shakisha ibihugu",
+  "phone.none": "Nta gihugu cyabonetse",
+  "phone.code": "Kode y’igihugu",
 };

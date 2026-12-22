@@ -964,4 +964,8 @@ export const de: Translation<typeof en> = {
   "send.silentLate": "Es ist spät: {name} wird nicht geweckt",
   "send.viewOnceSub": "Verschwindet nach dem Ansehen",
   "event.pin": "Im Chat anheften, bis es vorbei ist",
+  "intro.short": "Verschlüsselt",
+  "slowMode.on": "Langsamer Modus ist an, warte {time}",
+  "search.asList": "Als Liste anzeigen",
+  "search.asChat": "Als Chat anzeigen",
 };

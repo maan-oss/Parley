@@ -133,7 +133,7 @@ async function signUp(page, who) {
   await tap(page.getByRole("button", { name: "Create account", exact: true }));
   // One question a screen; each screen's button goes on to the next, and the last (the optional phone number) makes the account.
   const next = () => page.locator("form button[type=submit]").click();
-  await typeText(page.getByLabel("Your name", { exact: true }), who.name);
+  await typeText(page.getByLabel("First name", { exact: true }), who.name);
   await next();
   await typeText(page.getByLabel("Username", { exact: true }), who.handle);
   await next();

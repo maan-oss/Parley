@@ -42,12 +42,12 @@ try {
   const next = () => page.locator("form button[type=submit]").click();
   const onStep = (n) => page.locator(`[role="progressbar"][aria-valuenow="${n}"]`).waitFor({ timeout: T });
   // The answers asked for (the date's calendar has a hidden date field of its own behind its button, left out).
-  const inputs = () => page.locator("form input:not([aria-hidden=true])").evaluateAll((els) => els.map((e) => e.id).join(","));
+  const inputs = () => page.locator("form input:not([aria-hidden=true]):not([type=file])").evaluateAll((els) => els.map((e) => e.id).join(","));
   // A right answer is shown by nothing being said about it: no hint and no message under it (the fields carry no ticks).
   const settled = (id) => page.waitForFunction((x) => !!document.querySelector(`#auth-${x}`) && !document.querySelector(`#auth-${x}-hint`) && !document.querySelector(`#auth-${x}-error`), id, { timeout: T });
 
   // 1. The first screen asks for the name, and nothing else.
-  log((await inputs()) === "auth-name", "creating an account asks one thing a screen, the name first", await inputs());
+  log((await inputs()) === "auth-name,auth-lastName", "creating an account asks one thing a screen, the name (with its pictures) first", await inputs());
   await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "What’s your name?", exact: true }).waitFor({ timeout: T }));
   await check("the progress says this is the first of four", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="4"]').waitFor({ timeout: T }));
   await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-name", null, { timeout: T }));
@@ -56,7 +56,7 @@ try {
   log(!(await hasError(page, "name")), "a field that only has the cursor isn't flagged");
 
   // 3. A name counts its letters once it's near its limit, says so at the limit, and takes no more.
-  const nameField = page.getByLabel("Your name", { exact: true });
+  const nameField = page.getByLabel("First name", { exact: true });
   await nameField.fill("x".repeat(30));
   await check("a name near its limit shows how much of it is used", page.getByText("30/40", { exact: true }).waitFor({ timeout: T }));
   await nameField.fill("x".repeat(39));
@@ -78,9 +78,11 @@ try {
   log(shook, "an answer refused on Next shakes");
   await check("Next with no name flags it", errorUnder(page, "name").waitFor({ timeout: T }));
   const focused = await page.evaluate(() => document.activeElement?.id);
-  log(focused === "auth-name" && (await inputs()) === "auth-name", "the answer keeps the cursor and the screen stays", `focused ${focused}`);
+  log(focused === "auth-name" && (await inputs()) === "auth-name,auth-lastName", "the answer keeps the cursor and the screen stays", `focused ${focused}`);
   await shot(page, "2-signup-empty-sent.png");
-  await nameField.fill(ANA.name);
+  const [firstName, ...others] = ANA.name.split(" ");
+  await nameField.fill(firstName);
+  await page.getByLabel("Last name", { exact: true }).fill(others.join(" "));
   await nameField.press("Enter");
   await check("Enter goes on to the username", onStep(2));
 
@@ -145,7 +147,7 @@ try {
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
   // 6. A full account: the recovery code comes back, and can be downloaded as a text file that holds it.
-  await page.getByLabel("Your name", { exact: true }).fill(ANA.name);
+  await page.getByLabel("First name", { exact: true }).fill(ANA.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
   await page.locator("form button[type=submit]").click();

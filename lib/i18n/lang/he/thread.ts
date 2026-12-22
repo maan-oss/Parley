@@ -976,4 +976,8 @@ export const he: Translation<typeof en> = {
   "send.silentLate": "מאוחר: {name} לא יתעורר",
   "send.viewOnceSub": "נעלם מהצ׳אט אחרי הצפייה",
   "event.pin": "הצמדה בצ׳אט עד שיסתיים",
+  "intro.short": "מוצפן",
+  "slowMode.on": "המצב האיטי פועל, יש להמתין {time}",
+  "search.asList": "הצגה כרשימה",
+  "search.asChat": "הצגה כצ׳אט",
 };

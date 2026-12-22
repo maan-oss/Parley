@@ -964,4 +964,8 @@ export const zu: Translation<typeof en> = {
   "send.silentLate": "Sekuhlwile: u-{name} ngeke avuswe",
   "send.viewOnceSub": "Iyanyamalala engxoxweni uma seyibonwe",
   "event.pin": "Phina engxoxweni kuze kuphele",
+  "intro.short": "Kubetheliwe",
+  "slowMode.on": "Imodi ehamba kancane ivuliwe, linda {time}",
+  "search.asList": "Bonisa njengohlu",
+  "search.asChat": "Bonisa njengengxoxo",
 };

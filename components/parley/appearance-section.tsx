@@ -317,14 +317,14 @@ function themePatch(p: ThemePreset, accent: string | null, bubble: string | unde
 
 function ThemeCard({ preset, accent, style, on, ring, name, onPick }: { preset: ThemePreset; accent: string | null; style: MessageStyle; on: boolean; ring: string; name: string; onPick: () => void }) {
   return (
-    <button type="button" role="radio" aria-checked={on} data-theme-preset={preset.id} onClick={onPick} className="group flex w-[82px] shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-none">
-      <span className="relative block h-[62px] w-full">
-        <span className="absolute inset-0 overflow-hidden rounded-[16px] ring-1 ring-foreground/[0.1] transition-transform group-active:scale-95">
-          <ThemeSwatch preset={preset} accent={accent} style={style} />
+    <button type="button" role="radio" aria-checked={on} data-theme-preset={preset.id} onClick={onPick} className="group flex w-[116px] shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-none">
+      <span className="relative block h-[136px] w-full">
+        <span className="absolute inset-0 overflow-hidden rounded-[22px] ring-1 ring-foreground/[0.08] transition-transform group-active:scale-[0.96]">
+          <ThemeSwatch tall preset={preset} accent={accent} style={style} />
         </span>
-        {on && <motion.span layoutId={ring} aria-hidden className="absolute -inset-[4px] rounded-[20px] border-2 border-foreground" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.22 }} />}
+        {on && <motion.span layoutId={ring} aria-hidden className="absolute -inset-[4px] rounded-[26px] border-[2.5px] border-foreground" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.22 }} />}
       </span>
-      <span className={cn("w-full truncate text-center text-[12.5px]", on ? "font-semibold" : "text-muted-foreground")}>{name}</span>
+      <span className={cn("w-full truncate text-center text-[14px]", on ? "font-semibold" : "text-muted-foreground")}>{name}</span>
     </button>
   );
 }

@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-m";
-import { ChevronRight, Copy, Eye, MessageCircle, MoreHorizontal, Pencil, Plus, Trash2, Volume2, VolumeX } from "lucide-react";
+import { ChevronRight, Copy, Eye, MessageCircle, Pencil, Plus, Trash2, Volume2, VolumeX } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
-import { CHANNEL_EDIT_WINDOW_MS, canPost, reactionRow, type ChannelPost, type ChannelRole, type Reaction } from "@/lib/channel";
-import { ActionMenu, fade, popSpring, useNow, useReduceMotion, type MenuItem } from "./ui";
+import { haptic } from "@/lib/haptics";
+import { CHANNEL_EDIT_WINDOW_MS, CHANNEL_QUICK_REACTIONS, canPost, type ChannelPost, type ChannelRole } from "@/lib/channel";
+import { ActionMenu, popSpring, useNow, useReduceMotion, type MenuItem } from "./ui";
 import { useI18n } from "./i18n";
-import { ChannelAvatar, LinkedText } from "./channel-parts";
+import { LinkedText } from "./channel-parts";
 import { ChannelPollView } from "./channel-poll";
 
 // A reaction's count. It pops when it changes, and not when it first shows.
@@ -23,33 +24,16 @@ function Count({ n }: { n: number }) {
   );
 }
 
-function ReactionButton({ reaction, onPress }: { reaction: Reaction; onPress: () => void }) {
-  const counted = reaction.count > 0;
-  return (
-    <button
-      type="button"
-      aria-pressed={reaction.mine}
-      onClick={onPress}
-      className={cn(
-        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[14px] transition-[background-color,transform] duration-fast active:scale-[0.92]",
-        reaction.mine ? "bg-foreground/[0.13] ring-1 ring-foreground/25" : "bg-foreground/[0.05] hover:bg-foreground/[0.09]",
-        !counted && "opacity-70",
-      )}
-    >
-      <span>{reaction.emoji}</span>
-      {counted && <Count n={reaction.count} />}
-    </button>
-  );
-}
-
-// One post: the channel's name and when, the words, a picture, a poll, the reactions, and the row that opens its comments
-// (while the channel has comments on). A new post eases in (8 px and its opacity, 0.2 s); a post that was already there when
-// the feed first showed stays still. Its menu copies the words, and edits them (for 30 days) or deletes the post: the owner
-// on any post, an admin on their own. The owner and admins also see how many followers have seen it.
+// One post, as a message in a chat has it: a bubble with its picture edge to edge at the top, its words, its reactions and, in
+// the corner, how many saw it and when; the way into its comments is the bubble's foot. The first of a run carries the
+// channel's name. A tap (or holding it) opens its menu: the quick reactions, then what can be done with it. Its words can be
+// changed for 30 days: the owner any post, an admin or editor their own.
 export function PostCard({
   post,
   name,
   hue,
+  first,
+  last,
   fresh,
   role = null,
   commentsOn = false,
@@ -64,116 +48,163 @@ export function PostCard({
   post: ChannelPost;
   name: string;
   hue: number;
+  // The first and the last of a run of posts close together.
+  first: boolean;
+  last: boolean;
   fresh: boolean;
   role?: ChannelRole;
   commentsOn?: boolean;
   onReact: (emoji: string) => void;
   onAdd: () => void;
   onVote?: (choices: number[]) => void;
-  onComments?: () => void;
+  onComments?: (from: DOMRect) => void;
   onEdit?: () => void;
   onDelete?: () => void;
   onCopied?: () => void;
 }) {
   const { t, format } = useI18n();
-  const { quick, more } = reactionRow(post.reactions);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const face = useRef<HTMLDivElement>(null);
+  const held = useRef({ timer: 0, at: 0, x: 0, y: 0 });
+  useEffect(() => () => window.clearTimeout(held.current.timer), []);
   // Posts can be changed for 30 days; the clock is read after the page is up and once a minute.
   const now = useNow(60_000);
   const staff = canPost(role);
   const mayChange = role === "owner" || ((role === "admin" || role === "editor") && !!post.byMe);
   const editable = mayChange && onEdit && (now === null || now - post.at < CHANNEL_EDIT_WINDOW_MS);
   const items: MenuItem[] = [
+    ...(role !== null
+      ? [
+          ...CHANNEL_QUICK_REACTIONS.map((emoji) => ({ key: `r-${emoji}`, label: emoji, emoji: true, strip: true, onSelect: () => onReact(emoji) })),
+          { key: "more", label: t("channels.post.addReaction"), icon: Plus, bare: true, strip: true, onSelect: onAdd },
+        ]
+      : []),
     ...(post.body ? [{ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(post.body).then(() => onCopied?.()) }] : []),
     ...(editable && onEdit ? [{ key: "edit", label: t("channels.post.edit"), icon: Pencil, onSelect: onEdit }] : []),
     ...(mayChange && onDelete ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: onDelete }] : []),
   ];
-  return (
-    <motion.article data-channel-post={post.id} initial={fresh ? { opacity: 0, transform: "translateY(8px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
-      <header className="flex items-center gap-2.5">
-        <ChannelAvatar name={name} hue={hue} size={30} />
-        <span className="min-w-0 flex-1 truncate text-[14px] font-semibold" dir="auto">
-          {name}
+  const openMenu = (x: number, y: number) => {
+    if (items.length) setMenu({ x: Math.max(12, x - 120), y });
+  };
+  const reactions = post.reactions.filter((r) => r.count > 0);
+  const stamp = (
+    <span className="inline-flex items-center gap-1 text-[11.5px] leading-none whitespace-nowrap tabular-nums">
+      {staff && post.views !== undefined && (
+        <span data-post-views className="me-1 inline-flex items-center gap-1" aria-label={t("channels.post.views", { count: post.views })}>
+          <Eye size={13} strokeWidth={2} aria-hidden />
+          {format.number(post.views)}
         </span>
-        <time dateTime={new Date(post.at).toISOString()} suppressHydrationWarning className="shrink-0 text-[12px] text-muted-foreground tabular-nums">
-          {post.editedAt ? t("channels.post.editedAt", { time: format.listTime(post.at) }) : format.listTime(post.at)}
-        </time>
-        {items.length > 0 && (
+      )}
+      <time dateTime={new Date(post.at).toISOString()} suppressHydrationWarning>
+        {post.editedAt ? t("channels.post.editedAt", { time: format.clock(post.at) }) : format.clock(post.at)}
+      </time>
+    </span>
+  );
+  // A picture with no words under it carries the time on itself.
+  const bare = !!post.media && !post.body && !post.poll && !reactions.length;
+  return (
+    <motion.article
+      data-channel-post={post.id}
+      initial={fresh ? { opacity: 0, transform: "translateY(18px) scale(0.96)" } : false}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
+      transition={{ type: "spring", visualDuration: 0.32, bounce: 0.12 }}
+      className={cn("flex origin-bottom-left", first ? "pt-2" : "pt-[3px]")}
+    >
+      <div
+        ref={face}
+        className={cn("relative max-w-[min(88%,460px)] min-w-[120px] overflow-hidden rounded-[20px] bg-(--bubble-in) text-foreground outline-none [box-shadow:var(--bubble-in-shadow)] focus-visible:ring-2 focus-visible:ring-foreground/40", post.media || post.poll ? "w-full" : "w-fit", last && "rounded-es-[7px]")}
+        onPointerDown={(e) => {
+          held.current = { timer: 0, at: performance.now(), x: e.clientX, y: e.clientY };
+          if (e.pointerType === "mouse" || (e.target as HTMLElement).closest("a, button, input")) return;
+          const { clientX, clientY } = e;
+          held.current.timer = window.setTimeout(() => {
+            held.current.at = 0;
+            haptic("light");
+            openMenu(clientX, clientY);
+          }, 380);
+        }}
+        onPointerMove={(e) => Math.hypot(e.clientX - held.current.x, e.clientY - held.current.y) > 8 && window.clearTimeout(held.current.timer)}
+        onPointerCancel={() => window.clearTimeout(held.current.timer)}
+        onPointerUp={() => window.clearTimeout(held.current.timer)}
+        onClick={(e) => {
+          if (!held.current.at || (e.target as HTMLElement).closest("a, button, input")) return;
+          if (window.getSelection()?.toString()) return;
+          openMenu(e.clientX, e.clientY);
+        }}
+        // From a keyboard: the post takes the focus, and Enter or Space opens the same menu under it.
+        role="group"
+        aria-label={name}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          const r = e.currentTarget.getBoundingClientRect();
+          openMenu(r.left + 24, r.bottom - 12);
+        }}
+        onContextMenu={(e) => {
+          if ((e.target as HTMLElement).closest("a")) return;
+          e.preventDefault();
+          openMenu(e.clientX, e.clientY);
+        }}
+      >
+        {post.media && post.video && <ChannelVideo src={`/media/${encodeURIComponent(post.media)}`} label={t("channels.post.video", { name })} />}
+        {post.media && !post.video && (
+          // Pictures are served by the media route, the same as other uploads, so they skip next/image.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/media/${encodeURIComponent(post.media)}`} alt={t("channels.post.picture", { name })} loading="lazy" decoding="async" draggable={false} className="block max-h-[480px] min-h-[120px] w-full bg-foreground/[0.05] object-cover" />
+        )}
+        <div className={cn("px-3.5", bare ? "" : "pt-2 pb-2")}>
+          {first && !bare && (
+            <p dir="auto" className="truncate pb-0.5 text-[13.5px] font-semibold" style={{ color: `color-mix(in oklab, hsl(${hue} 62% 46%) 74%, var(--foreground))` }} data-post-name>
+              {name}
+            </p>
+          )}
+          {post.body && (
+            <p dir="auto" className="text-[16px] leading-[1.36] break-words whitespace-pre-wrap [overflow-wrap:anywhere]">
+              <LinkedText text={post.body} />
+              {/* The room the time takes in the corner of the last line. */}
+              {!reactions.length && !post.poll && <span aria-hidden className={cn("inline-block h-3", staff ? "w-[104px]" : post.editedAt ? "w-[108px]" : "w-[62px]")} />}
+            </p>
+          )}
+          {post.poll && (
+            <div className="pt-1 pb-1">
+              <ChannelPollView poll={post.poll} canVote={role !== null && !!onVote} staff={staff} onVote={(choices) => onVote?.(choices)} />
+            </div>
+          )}
+          {reactions.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1.5 pe-[64px]">
+              {reactions.map((r) => (
+                <button
+                  key={r.emoji}
+                  type="button"
+                  aria-pressed={r.mine}
+                  onClick={() => onReact(r.emoji)}
+                  className={cn("emoji-pop inline-flex h-[30px] items-center gap-1 rounded-full px-2.5 text-[13.5px] font-medium transition-[background-color,color,transform] duration-fast active:scale-[0.9]", r.mine ? "bg-foreground text-background" : "bg-foreground/[0.07]")}
+                >
+                  <span className="emoji-text text-[15px] leading-none">{r.emoji}</span>
+                  <Count n={r.count} />
+                </button>
+              ))}
+            </div>
+          )}
+          <span className={cn("pointer-events-none absolute end-3 inline-flex", bare ? "bottom-2.5 rounded-full bg-black/45 px-2 py-1 text-white backdrop-blur-sm" : "text-muted-foreground", !bare && (commentsOn && onComments ? "bottom-[49px]" : "bottom-2"), bare && commentsOn && onComments && "bottom-[51px]")}>{stamp}</span>
+          {post.poll && !reactions.length && <span aria-hidden className="block h-3.5" />}
+        </div>
+        {commentsOn && onComments && (
+          // The foot of the bubble: how many comments, and the way into them.
           <button
             type="button"
-            aria-label={t("channels.post.menu")}
-            title={t("channels.post.menu")}
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setMenu({ x: r.right, y: r.bottom });
-            }}
-            className="-me-1.5 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+            onClick={() => face.current && onComments(face.current.getBoundingClientRect())}
+            data-post-comments={post.comments}
+            className="flex h-[41px] w-full items-center gap-2 border-t border-foreground/[0.08] px-3.5 text-start text-[14.5px] font-medium transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.08]"
           >
-            <MoreHorizontal size={17} strokeWidth={1.9} aria-hidden />
+            <MessageCircle size={17} strokeWidth={1.9} aria-hidden className="shrink-0" />
+            <span className="min-w-0 flex-1 truncate">{post.comments > 0 ? t("channels.post.comments", { count: post.comments }) : t("channels.comments.leave")}</span>
+            <ChevronRight size={17} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
           </button>
         )}
-      </header>
-      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
-      {post.body && (
-        <p dir="auto" className="mt-3 text-[15px] leading-relaxed break-words whitespace-pre-wrap">
-          <LinkedText text={post.body} />
-        </p>
-      )}
-      {post.media && post.video && (
-        <ChannelVideo src={`/media/${encodeURIComponent(post.media)}`} label={t("channels.post.video", { name })} />
-      )}
-      {post.media && !post.video && (
-        // Pictures are served by the media route, the same as other uploads, so they skip next/image.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={`/media/${encodeURIComponent(post.media)}`}
-          alt={t("channels.post.picture", { name })}
-          loading="lazy"
-          decoding="async"
-          className="mt-3 max-h-[480px] w-full rounded-[16px] bg-foreground/[0.05] object-contain"
-        />
-      )}
-      {post.poll && (
-        <div className="mt-3 rounded-[18px] bg-foreground/[0.04] px-4 pt-3.5 pb-3">
-          <ChannelPollView poll={post.poll} canVote={role !== null && !!onVote} staff={staff} onVote={(choices) => onVote?.(choices)} />
-        </div>
-      )}
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        {quick.map((r) => (
-          <ReactionButton key={r.emoji} reaction={r} onPress={() => onReact(r.emoji)} />
-        ))}
-        {more.map((r) => (
-          <ReactionButton key={r.emoji} reaction={r} onPress={() => onReact(r.emoji)} />
-        ))}
-        <button
-          type="button"
-          onClick={onAdd}
-          aria-label={t("channels.post.addReaction")}
-          title={t("channels.post.addReaction")}
-          className="grid size-8 place-items-center rounded-full bg-foreground/[0.05] text-muted-foreground transition-colors hover:bg-foreground/[0.09] hover:text-foreground"
-        >
-          <Plus size={15} strokeWidth={1.9} aria-hidden />
-        </button>
-        {staff && post.views !== undefined && (
-          <span data-post-views className="ms-auto inline-flex items-center gap-1 text-[12.5px] text-muted-foreground tabular-nums" aria-label={t("channels.post.views", { count: post.views })}>
-            <Eye size={14} strokeWidth={1.9} aria-hidden />
-            {format.number(post.views)}
-          </span>
-        )}
       </div>
-      {commentsOn && onComments && (
-        // The foot of the card: the comment count, and the way into the thread.
-        <button
-          type="button"
-          onClick={onComments}
-          data-post-comments={post.comments}
-          className="-mx-4 mt-3 -mb-4 flex min-h-12 items-center gap-2.5 rounded-b-[22px] border-t border-foreground/[0.07] px-4 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] md:-mx-5 md:-mb-5 md:px-5"
-        >
-          <MessageCircle size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
-          <span className="min-w-0 flex-1 truncate">{post.comments > 0 ? t("channels.post.comments", { count: post.comments }) : t("channels.post.comment")}</span>
-          <ChevronRight size={17} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
-        </button>
-      )}
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t("channels.post.menu")} />
     </motion.article>
   );
 }
@@ -207,7 +238,7 @@ function ChannelVideo({ src, label }: { src: string; label: string }) {
         setMuted((m) => !m);
         void video.current?.play().catch(() => {});
       }}
-      className="relative mt-3 block w-full overflow-hidden rounded-[18px] bg-black"
+      className="relative block w-full overflow-hidden bg-black"
       data-channel-video
     >
       <video

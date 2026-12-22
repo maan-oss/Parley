@@ -501,4 +501,7 @@ export const sl: Translation<typeof en> = {
   "auth.oauthTaken": "Ta račun že ima račun Parley. Prijavite se z njim.",
   "qr.tooMany": "Preveč novih kod naenkrat. Poskusite znova čez minuto.",
   "channels.videoTooLong": "Videoposnetek je predolg. Poskusite s krajšim od minute.",
+  "channels.slowWait": "Počasni način je vklopljen, počakaj {seconds} s",
+  "channels.linkShape": "Uporabi a–z, 0–9 in _, vsaj 5 znakov.",
+  "channels.linkTaken": "Ta povezava je že zasedena.",
 };

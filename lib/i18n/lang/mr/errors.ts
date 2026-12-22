@@ -487,4 +487,7 @@ export const mr: Translation<typeof en> = {
   "auth.oauthTaken": "त्या खात्याचे Parley खाते आधीच आहे. त्यानेच साइन इन करा.",
   "qr.tooMany": "एकाच वेळी खूप नवीन कोड. एका मिनिटाने पुन्हा प्रयत्न करा.",
   "channels.videoTooLong": "हा व्हिडिओ खूप मोठा आहे. एका मिनिटापेक्षा लहान वापरून पहा.",
+  "channels.slowWait": "स्लो मोड चालू आहे, {seconds} से. थांबा",
+  "channels.linkShape": "a–z, 0–9 आणि _ वापरा, किमान 5 अक्षरे.",
+  "channels.linkTaken": "ही लिंक आधीच घेतली आहे.",
 };

@@ -574,4 +574,6 @@ export const ms: Translation<typeof en> = {
   "folders.idea.work": "Kerja",
   "folders.idea.college": "Kolej",
   "new.bySeen": "Kali terakhir dilihat",
+  "sendingPhoto": "menghantar foto",
+  "sendingFile": "menghantar fail",
 };

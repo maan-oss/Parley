@@ -496,4 +496,7 @@ export const cs: Translation<typeof en> = {
   "auth.oauthTaken": "K tomuto účtu už existuje účet Parley. Přihlaste se raději jím.",
   "qr.tooMany": "Příliš mnoho nových kódů najednou. Zkuste to znovu za minutu.",
   "channels.videoTooLong": "Video je moc dlouhé. Zkuste kratší než minutu.",
+  "channels.slowWait": "Pomalý režim je zapnutý, počkej {seconds} s",
+  "channels.linkShape": "Použij a–z, 0–9 a _, aspoň 5 znaků.",
+  "channels.linkTaken": "Tento odkaz je už zabraný.",
 };

@@ -499,4 +499,7 @@ export const be: Translation<typeof en> = {
   "auth.oauthTaken": "Да гэтага акаўнта ўжо прывязаны акаўнт Parley. Увайдзіце з яго дапамогай.",
   "qr.tooMany": "Занадта шмат новых кодаў адразу. Паспрабуйце праз хвіліну.",
   "channels.videoTooLong": "Відэа занадта доўгае. Паспрабуйце карацейшае за хвіліну.",
+  "channels.slowWait": "Павольны рэжым уключаны, пачакайце {seconds} с",
+  "channels.linkShape": "Выкарыстоўвайце a–z, 0–9 і _, не менш за 5 сімвалаў.",
+  "channels.linkTaken": "Гэтая спасылка ўжо занятая.",
 };

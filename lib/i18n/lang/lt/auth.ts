@@ -79,4 +79,11 @@ export const lt: Translation<typeof en> = {
   "oauth.google": "Tęsti su Google",
   "oauth.apple": "Tęsti su Apple",
   "oauth.or": "arba",
+  "field.firstName": "Vardas",
+  "field.lastName": "Pavardė",
+  "phone.country": "Šalis",
+  "phone.pickCountry": "Pasirink savo šalį",
+  "phone.search": "Ieškoti šalių",
+  "phone.none": "Šalių nerasta",
+  "phone.code": "Šalies kodas",
 };

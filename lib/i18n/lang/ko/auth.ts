@@ -79,4 +79,11 @@ export const ko: Translation<typeof en> = {
   "oauth.google": "Google로 계속하기",
   "oauth.apple": "Apple로 계속하기",
   "oauth.or": "또는",
+  "field.firstName": "이름",
+  "field.lastName": "성",
+  "phone.country": "국가",
+  "phone.pickCountry": "국가 선택",
+  "phone.search": "국가 검색",
+  "phone.none": "국가를 찾을 수 없음",
+  "phone.code": "국가 번호",
 };

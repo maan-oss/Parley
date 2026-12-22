@@ -10,7 +10,7 @@ import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffec
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -39,7 +39,7 @@ import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
+import { Unfold, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
 import { lazyPart, useLatch } from "./lazy";
 // Held Send's effects (message-effects.tsx), fetched when first held.
 const SendEffects = lazyPart(() => import("./message-effects").then((m) => m.SendEffects));
@@ -48,7 +48,6 @@ import { VideoSend } from "./video-send";
 import { rememberCheckIn, rememberLiveShare } from "./live-location";
 import { LOCATION_ANSWER, LOCATION_GO } from "./location-ask";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadAhead, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
-import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
 import { planVideo } from "@/lib/media/video-plan";
 import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
@@ -452,8 +451,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   if ((stickerPhoto && !sheetsUsed.maker) || (gifVideo && !sheetsUsed.gif) || (packOpen && !sheetsUsed.pack)) {
     setSheetsUsed({ maker: sheetsUsed.maker || !!stickerPhoto, gif: sheetsUsed.gif || !!gifVideo, pack: sheetsUsed.pack || packOpen });
   }
-  // The photo tray: several photos chosen at once, before they go (PhotoTray).
+  // The photos chosen, in the message box itself over the words (InlinePhotos), and whether they go in HD.
   const [tray, setTray] = useState<TrayPhoto[] | null>(null);
+  const [trayHd, setTrayHd] = useState<boolean | null>(null);
+  const hd = trayHd ?? state.settings.mediaQuality === "hd";
   // The @ list in a group: where the "@" is, what has been typed after it, and which row is picked.
   const [mention, setMention] = useState<{ start: number; query: string } | null>(null);
   const [mentionIndex, setMentionIndex] = useState(0);
@@ -796,7 +797,20 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       return;
     }
     armNext(chat.id, placeOrigin());
-    sendWithUpload(chat.id, withQuote(input), job, cleanup);
+    // While it goes up, the others in the chat see that a photo (or a file) is on its way.
+    const kind: TypingKind | null = input.kind === "voice" || input.meta?.videoNote ? null : input.kind === "image" || input.kind === "album" || input.kind === "video" ? "sendingPhoto" : "sendingFile";
+    const told: UploadJob = async (report, signal) => {
+      if (!kind) return job(report, signal);
+      typingNow(kind);
+      const again = window.setInterval(() => typingNow(kind), 2600);
+      try {
+        return await job(report, signal);
+      } finally {
+        window.clearInterval(again);
+        typingNow(null);
+      }
+    };
+    sendWithUpload(chat.id, withQuote(input), told, cleanup);
     onCancelReply();
   };
 
@@ -1171,7 +1185,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   };
   const submit = (checked = false, typing = typeof document !== "undefined" && document.activeElement === taRef.current) => {
     const body = text.trim();
-    if (!body) return;
+    if (!body && !tray) return;
     // Slow mode: the countdown above the box says how long to wait, and the words stay in the box until then.
     if (!editing && slowWaiting) return;
     // A card number, a one-time code, a password or an ID number asks first, and stays in the box until then.
@@ -1194,7 +1208,18 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     )
       return;
     typingNow(null);
-    if (editing) {
+    if (tray && !editing) {
+      // The photos go with the words under them as their caption. One to be seen once goes by the editor, which seals it so.
+      if (once && tray.length === 1) return setEditor({ file: tray[0].file, viewOnce: true, seed: text });
+      sendPhotos(tray, body, hd ? "hd" : "standard");
+      setTray(null);
+      setTrayHd(null);
+      onCancelReply();
+      window.clearTimeout(draftTimer.current);
+      pendingDraft.current = null;
+      if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
+      setText("");
+    } else if (editing) {
       // The box goes back to the unsent words it held before the edit (see above).
       act({ type: "edit", messageId: editing.id, body });
       onCancelEdit();
@@ -1339,17 +1364,13 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     if (clips.length <= 1) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   };
 
-  // Photos chosen in the gallery or taken with the camera. One opens the editor (crop, turn, view once). Several open the
-  // tray, where more can be added, any can be taken out, and they go together as one album with a caption. While the tray
-  // is open, photos chosen again join it. The words in the box stay where they are: a photo's caption is written with it.
+  // Photos chosen in the gallery, taken with the camera or pasted go into the message box, over the words, which become their
+  // caption. More can be added and any taken out; one on its own opens the editor at a tap (crop, draw, view once). Several go
+  // together as one album.
   const onImages = (files: FileList | File[]) => {
     const all = Array.from(files).filter((f) => f.type.startsWith("image/"));
     if (!all.length) return;
     setPanel(null);
-    if (!tray && all.length === 1) {
-      setEditor({ file: all[0], viewOnce: false, seed: "" });
-      return;
-    }
     const have = tray?.length ?? 0;
     const room = Math.max(0, MAX_PHOTOS - have);
     if (all.length > room) toast(t("errors.media.tooManyPhotos", { max: MAX_PHOTOS }));
@@ -1409,7 +1430,18 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         if (items.length < picked.length) toast(t("errors.media.someSkipped"));
         const withCaption = cap ? { caption: cap } : {};
         const kept = thumbs.filter((_, i) => results[i] !== null);
-        if (items.length === 1) return { ok: true, kind: "image", meta: { ...items[0], ...withCaption, ...(kept[0] ? { thumb: kept[0] } : {}) } };
+        if (items.length === 1) {
+          // A motion photo sent straight from the box takes its clip along, as it does from the editor with Motion on. A clip
+          // that can't go leaves a plain photo.
+          let clip: { motionClip?: string; motionCover?: number } = {};
+          const found = picked.length === 1 ? await import("@/lib/media/motion-photo").then((m) => m.motionPhotoOf(picked[0].file)).catch(() => null) : null;
+          if (found && !signal.aborted) {
+            const cid = mediaIdFor(found.clip);
+            const cr = await uploadMessageBlob(cid, found.clip, { signal });
+            if (cr.ok) clip = { motionClip: `/media/${cid}`, ...(found.stillAt !== null ? { motionCover: Math.round(found.stillAt * 1000) / 1000 } : {}) };
+          }
+          return { ok: true, kind: "image", meta: { ...items[0], ...withCaption, ...(kept[0] ? { thumb: kept[0] } : {}), ...clip } };
+        }
         const first = kept.slice(0, 4);
         return { ok: true, kind: "album", meta: { items, ...withCaption, ...(first.every(Boolean) ? { thumbs: first as string[] } : {}) } };
       },
@@ -1419,11 +1451,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   // Previews are let go once the tray has faded away, so nothing on it blanks while it goes.
   const letGo = (urls: string[]) => window.setTimeout(() => urls.forEach((u) => URL.revokeObjectURL(u)), 600);
-  const closeTray = () => {
-    if (tray) letGo(tray.map((p) => p.url));
-    setTray(null);
-    requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
-  };
 
   // A clip up to 4 GB with its caption, from VideoSend, with its still frame (and a tiny picture of it) made here. In
   // standard quality it is made smaller before it goes, and in HD too when it's larger than HD (lib/media/video-plan.ts); a
@@ -1523,14 +1550,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const closeEditor = useCallback(() => {
     setEditor(null);
     requestAnimationFrame(() => taRef.current?.focus());
-  }, []);
+  }, [setEditor]);
   // The editor reports its problems as codes. A photo that can't be read can't be edited, so the editor closes.
   const editorError = useCallback(
     (problem: PhotoEditorError) => {
       toast(errorText(problem));
       if (problem.code === "media.photoUnreadable") setEditor(null);
     },
-    [toast, errorText],
+    [toast, errorText, setEditor],
   );
 
   // A photo in the editor goes up ahead of Send (upload.ts uploadAhead): Send then finds it there.
@@ -1543,6 +1570,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     const clip = photo.motion?.clip ?? null;
     const cover = photo.motion?.cover;
     setEditor(null);
+    if (tray) letGo(tray.map((p) => p.url));
+    setTray(null);
     if (seed) {
       setText("");
       if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
@@ -1906,7 +1935,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     );
   }
 
-  const hasWords = !!text.trim() || !!editing;
+  const hasWords = !!text.trim() || !!editing || !!tray;
   const reviewing = recState.phase === "review";
   const voiceBusy = recording || reviewing || noteOn;
   const emojiOpen = panel === "emoji";
@@ -2223,7 +2252,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         <div className="relative z-20 flex items-end gap-2">
           {/* Attach: its own round button at the start of the dock, the same height as the pill beside it. */}
           <AnimatePresence initial={false} mode="popLayout">
-            {!voiceBusy && !wordsOnly && (
+            {!voiceBusy && !wordsOnly && !tray && (
               <motion.button
                 key="attach-button"
                 type="button"
@@ -2300,6 +2329,28 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       </div>
                     );
                   })()}
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <AnimatePresence initial={false}>
+              {tray && !editing && (
+                <motion.div key="photos" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
+                  <InlinePhotos
+                    items={tray}
+                    max={MAX_PHOTOS}
+                    hd={hd}
+                    onHd={() => setTrayHd(!hd)}
+                    onAdd={() => gallery.open()}
+                    onOpen={(p) => setEditor({ file: p.file, viewOnce: false, seed: text })}
+                    onMeasure={(id, w, h) => setTray((items) => items?.map((p) => (p.id === id && (p.w !== w || p.h !== h) ? { ...p, w, h } : p)) ?? null)}
+                    onRemove={(id) => {
+                      const gone = tray.find((p) => p.id === id);
+                      if (gone) letGo([gone.url]);
+                      const rest = tray.filter((p) => p.id !== id);
+                      setTray(rest.length ? rest : null);
+                      if (!rest.length) setTrayHd(null);
+                    }}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -2440,7 +2491,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       setAsk(chat.id, null);
                     }
                   }}
-                  placeholder={editing ? t("thread.composer.editPlaceholder") : t("thread.composer.placeholder")}
+                  placeholder={editing ? t("thread.composer.editPlaceholder") : tray ? t("thread.tray.caption") : t("thread.composer.placeholder")}
                   aria-label={t("thread.composer.placeholder")}
                   dir="auto"
                   className="max-h-[168px] min-h-10 min-w-0 flex-1 resize-none [field-sizing:content] bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
@@ -2642,29 +2693,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       {sheetsUsed.gif && <GifMaker file={gifVideo} onClose={() => setGifVideo(null)} onDone={sendMadeGif} />}
       {sheetsUsed.pack && <StickerPackSheet open={packOpen} onClose={() => setPackOpen(false)} onSend={sendStickerPack} />}
       <AnimatePresence>
-        {tray && (
-          <PhotoTray
-            key="tray"
-            items={tray}
-            max={MAX_PHOTOS}
-            onAdd={() => gallery.open()}
-            onMeasure={(id, w, h) => setTray((items) => items?.map((p) => (p.id === id && (p.w !== w || p.h !== h) ? { ...p, w, h } : p)) ?? null)}
-            onRemove={(id) => {
-              const gone = tray.find((p) => p.id === id);
-              if (gone) letGo([gone.url]);
-              const rest = tray.filter((p) => p.id !== id);
-              setTray(rest.length ? rest : null);
-            }}
-            onClose={closeTray}
-            initialQuality={state.settings.mediaQuality}
-            onSend={(caption, quality) => {
-              sendPhotos(tray, caption, quality);
-              setTray(null);
-            }}
-          />
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
         {scanning && (
           <DocScanner
             key="scanner"
@@ -2729,242 +2757,69 @@ export interface TrayPhoto {
   h: number;
 }
 
-// Several photos before they go: the one being looked at large, the rest in a strip under it with a tile to add more,
-// and a caption for them all. The strip, a swipe, the arrows or the arrow keys move between them, and each change is
-// one short cross-fade and slide. The tray comes up in a single motion with no bounce, and the thumbnails of added
-// photos fade and grow in place.
-function PhotoTray({
-  items,
-  max,
-  onAdd,
-  onMeasure,
-  onRemove,
-  onClose,
-  onSend,
-  initialQuality = "standard",
-}: {
-  items: TrayPhoto[];
-  max: number;
-  onAdd: () => void;
-  onMeasure: (id: string, w: number, h: number) => void;
-  onRemove: (id: string) => void;
-  onClose: () => void;
-  onSend: (caption: string, quality: MediaQuality) => void;
-  initialQuality?: MediaQuality;
-}) {
-  const mounted = useMounted();
+// The photos in the message box, over the words: one large, as it will go (a tap opens the editor), or several in a row to
+// swipe, with a tile at its end for more. Each grows into its place out of the corner the + was in.
+function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove }: { items: TrayPhoto[]; max: number; hd: boolean; onHd: () => void; onAdd: () => void; onOpen: (p: TrayPhoto) => void; onMeasure: (id: string, w: number, h: number) => void; onRemove: (id: string) => void }) {
   const { t, dir } = useI18n();
-  const sign = dir === "rtl" ? -1 : 1;
-  const [caption, setCaption] = useState("");
-  const [hd, setHd] = useState(initialQuality === "hd");
-  const [hint, showHint] = useQualityHint();
-  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
-  // Which way the last move went (1 on, -1 back), so the photos slide the way the person moved.
-  const [step, setStep] = useState(0);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const counted = useRef(items.length);
-  useLayer(true, onClose, rootRef);
-  const index = Math.max(0, items.findIndex((p) => p.id === activeId));
-  const current = items[index];
   const count = items.length;
-
-  const go = (to: number) => {
-    if (to < 0 || to >= count || to === index) return;
-    setStep(to > index ? 1 : -1);
-    setActiveId(items[to].id);
-  };
-  const remove = () => {
-    if (!current) return;
-    const next = items[index + 1] ?? items[index - 1];
-    if (next) {
-      setStep(items[index + 1] ? 1 : -1);
-      setActiveId(next.id);
-    }
-    onRemove(current.id);
-  };
-  const send = () => onSend(caption, hd ? "hd" : "standard");
-
-  // The strip keeps the photo being looked at in view, and shows the end of the strip when photos are added.
+  const strip = useRef<HTMLDivElement>(null);
+  const counted = useRef(count);
   useEffect(() => {
-    stripRef.current?.querySelector<HTMLElement>(`[data-tray-id="${CSS.escape(activeId)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-  }, [activeId]);
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (strip && count > counted.current) strip.querySelector<HTMLElement>("[data-tray-add]")?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    if (strip.current && count > counted.current) strip.current.scrollTo({ left: strip.current.scrollWidth * (dir === "rtl" ? -1 : 1), behavior: "smooth" });
     counted.current = count;
-  }, [count]);
-
-  if (!mounted || !current) return null;
-  return createPortal(
-    <motion.div
-      ref={rootRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={t("thread.preview.photos", { count })}
-      tabIndex={-1}
-      data-photo-tray
-      className="fixed inset-0 z-[60] flex flex-col bg-[#0c0c0b] text-white outline-none"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={fade}
-      onKeyDown={(e) => {
-        if (e.target instanceof HTMLInputElement) return;
-        if (e.key === "ArrowRight") go(index + sign);
-        else if (e.key === "ArrowLeft") go(index - sign);
-      }}
-    >
-      <motion.div
-        className="flex min-h-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
-        initial={{ transform: "translateY(28px)" }}
-        animate={{ transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-        exit={{ transform: "translateY(16px)" }}
-        transition={{ duration: 0.34, ease: EASE }}
-      >
-        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pt-2.5 pb-2 md:px-5">
-          <span className="flex justify-start">
-            <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92]">
-              <X size={20} strokeWidth={1.8} />
-            </button>
-          </span>
-          <p className="min-w-0 truncate text-center text-[15px] font-semibold" aria-live="polite">
-            {t("thread.preview.photos", { count })}
-          </p>
-          <span className="flex justify-end gap-2">
-            <HdButton
-              hd={hd}
-              className={hd ? undefined : "glass-dark"}
-              onToggle={() => {
-                showHint(hd ? "standard" : "hd");
-                setHd((v) => !v);
-              }}
-            />
-            <button type="button" onClick={remove} aria-label={t("thread.tray.remove")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92]">
-              <Trash2 size={18} strokeWidth={1.8} />
-            </button>
-          </span>
-        </header>
-
-        <div className="relative min-h-0 flex-1 overflow-hidden">
-          <QualityHint quality={hint} className="absolute inset-x-0 top-2 z-[3]" />
-          <AnimatePresence initial={false} custom={step * sign}>
-            <motion.img
-              data-flight-source="solid"
-              key={current.id}
-              src={current.url}
-              alt={t("thread.tray.photo", { index: index + 1, total: count })}
-              custom={step * sign}
-              variants={{
-                enter: (d: number) => ({ opacity: 0, x: 44 * d }),
-                center: { opacity: 1, x: 0 },
-                exit: (d: number) => ({ opacity: 0, x: -44 * d }),
-              }}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.26, ease: EASE }}
-              drag={count > 1 ? "x" : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.18}
-              onDragEnd={(_, info) => {
-                if (info.offset.x * sign < -60) go(index + 1);
-                else if (info.offset.x * sign > 60) go(index - 1);
-              }}
-              draggable={false}
-              className="absolute inset-0 m-auto max-h-full max-w-full touch-pan-y object-contain px-3 py-2 select-none md:px-20"
-            />
-          </AnimatePresence>
-          {count > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={() => go(index - 1)}
-                disabled={index === 0}
-                aria-label={t("thread.tray.previous")}
-                className="glass-dark absolute start-4 top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full transition-opacity disabled:opacity-0 md:grid"
-              >
-                <ChevronLeft size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
+  }, [count, dir]);
+  const one = count === 1;
+  return (
+    <div data-photo-tray className="relative pb-1">
+      <div ref={strip} className="no-scrollbar flex gap-1.5 overflow-x-auto" role="group" aria-label={t("thread.preview.photos", { count })}>
+        <AnimatePresence initial mode="popLayout">
+          {items.map((p, i) => (
+            <motion.div
+              key={p.id}
+              layout="position"
+              data-tray-id={p.id}
+              initial={{ opacity: 0, scale: 0.25 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.6 }}
+              transition={{ type: "spring", visualDuration: 0.36, bounce: 0.16 }}
+              style={{ transformOrigin: dir === "rtl" ? "100% 100%" : "0% 100%" }}
+              className={cn("relative shrink-0 overflow-hidden rounded-[20px] bg-foreground/[0.06]", one ? "w-full" : "h-[128px]")}
+            >
+              <button type="button" onClick={() => one && onOpen(p)} aria-label={t("thread.tray.photo", { index: i + 1, total: count })} className="block size-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  data-flight-source={i === 0 ? "solid" : undefined}
+                  src={p.url}
+                  alt=""
+                  draggable={false}
+                  onLoad={(e) => onMeasure(p.id, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
+                  className={cn("block object-cover", one ? "h-[min(34dvh,300px)] w-full" : "h-full w-auto max-w-[190px] min-w-[84px]")}
+                  style={one ? undefined : { aspectRatio: `${p.w} / ${p.h}` }}
+                />
               </button>
-              <button
-                type="button"
-                onClick={() => go(index + 1)}
-                disabled={index === count - 1}
-                aria-label={t("thread.tray.next")}
-                className="glass-dark absolute end-4 top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full transition-opacity disabled:opacity-0 md:grid"
-              >
-                <ChevronRight size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
+              <button type="button" onClick={() => onRemove(p.id)} aria-label={t("thread.tray.remove")} className="hit-area absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm active:scale-90">
+                <X size={16} strokeWidth={2.2} />
               </button>
-            </>
-          )}
-        </div>
-
-        <div className="mx-auto w-full max-w-[720px] px-3 pt-3 pb-3 md:px-5">
-          <div ref={stripRef} className="no-scrollbar flex gap-2 overflow-x-auto px-0.5 py-1" role="group" aria-label={t("thread.preview.photos", { count })}>
-            {items.map((p, i) => (
-              <motion.button
-                key={p.id}
-                type="button"
-                data-tray-id={p.id}
-                onClick={() => go(i)}
-                aria-label={t("thread.tray.show", { index: i + 1, total: count })}
-                aria-current={i === index}
-                initial={{ opacity: 0, transform: "scale(0.86)" }}
-                animate={{ opacity: 1, transform: "scale(1)" }}
-                transition={{ duration: 0.22, ease: EASE }}
-                className="relative size-14 shrink-0 rounded-[12px]"
-              >
-                <span className="absolute inset-0 overflow-hidden rounded-[12px] bg-white/10">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.url}
-                    alt=""
-                    draggable={false}
-                    onLoad={(e) => onMeasure(p.id, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
-                    className={cn("size-full object-cover transition-opacity duration-200", i === index ? "opacity-100" : "opacity-55 hover:opacity-85")}
-                  />
-                </span>
-                {i === index && <motion.span layoutId="tray-ring" aria-hidden className="pointer-events-none absolute inset-0 rounded-[12px] ring-2 ring-white ring-inset" transition={{ duration: 0.22, ease: EASE }} />}
-              </motion.button>
-            ))}
-            {count < max && (
-              <button
-                type="button"
-                data-tray-add
-                onClick={onAdd}
-                aria-label={t("thread.tray.add")}
-                className="grid size-14 shrink-0 place-items-center rounded-[12px] border border-dashed border-white/35 text-white/85 transition-colors hover:bg-white/10 active:scale-[0.96]"
-              >
-                <Plus size={22} strokeWidth={1.8} />
-              </button>
-            )}
-          </div>
-          <div className="mt-3 flex items-end gap-2">
-            <label className="glass-dark flex min-h-12 min-w-0 flex-1 items-center rounded-[24px] px-4">
-              <input
-                value={caption}
-                onChange={(e) => setCaption(e.target.value)}
-                maxLength={1000}
-                dir="auto"
-                placeholder={t("thread.tray.caption")}
-                aria-label={t("thread.tray.caption")}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                    e.preventDefault();
-                    send();
-                  }
-                }}
-                className="min-w-0 flex-1 bg-transparent py-3 text-start text-[15px] text-white outline-none placeholder:text-white/55"
-              />
-            </label>
-            <button type="button" onClick={send} aria-label={t("thread.composer.send")} className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92]">
-              <Send size={20} strokeWidth={2} className="rtl:-scale-x-100" />
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>,
-    document.body,
+            </motion.div>
+          ))}
+        </AnimatePresence>
+        {!one && count < max && (
+          <button type="button" data-tray-add onClick={onAdd} aria-label={t("thread.tray.add")} className="grid h-[128px] w-[72px] shrink-0 place-items-center rounded-[20px] bg-foreground/[0.06] active:scale-[0.96]">
+            <Plus size={24} strokeWidth={1.8} />
+          </button>
+        )}
+      </div>
+      <div className="absolute start-2 bottom-3 flex gap-1.5">
+        <button type="button" onClick={onHd} aria-pressed={hd} aria-label="HD" className={cn("h-7 rounded-full px-2.5 text-[12px] font-bold backdrop-blur-sm active:scale-90", hd ? "bg-white text-black" : "bg-black/50 text-white")}>
+          HD
+        </button>
+        {one && (
+          <button type="button" data-tray-add onClick={onAdd} aria-label={t("thread.tray.add")} className="grid size-7 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm active:scale-90">
+            <Plus size={17} strokeWidth={2.2} />
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 

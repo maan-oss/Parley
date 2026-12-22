@@ -79,4 +79,11 @@ export const zu: Translation<typeof en> = {
   "oauth.google": "Qhubeka nge-Google",
   "oauth.apple": "Qhubeka nge-Apple",
   "oauth.or": "noma",
+  "field.firstName": "Igama",
+  "field.lastName": "Isibongo",
+  "phone.country": "Izwe",
+  "phone.pickCountry": "Khetha izwe lakho",
+  "phone.search": "Sesha amazwe",
+  "phone.none": "Alikho izwe elitholakele",
+  "phone.code": "Ikhodi yezwe",
 };

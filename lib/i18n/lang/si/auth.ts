@@ -79,4 +79,11 @@ export const si: Translation<typeof en> = {
   "oauth.google": "Google සමඟ ඉදිරියට",
   "oauth.apple": "Apple සමඟ ඉදිරියට",
   "oauth.or": "හෝ",
+  "field.firstName": "මුල් නම",
+  "field.lastName": "වාසගම",
+  "phone.country": "රට",
+  "phone.pickCountry": "ඔබේ රට තෝරන්න",
+  "phone.search": "රටවල් සොයන්න",
+  "phone.none": "රටක් හමු නොවීය",
+  "phone.code": "රටේ කේතය",
 };

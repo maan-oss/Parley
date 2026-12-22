@@ -574,4 +574,6 @@ export const hu: Translation<typeof en> = {
   "folders.idea.work": "Munka",
   "folders.idea.college": "Egyetem",
   "new.bySeen": "Utoljára itt",
+  "sendingPhoto": "fotót küld",
+  "sendingFile": "fájlt küld",
 };

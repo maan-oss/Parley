@@ -50,7 +50,7 @@ function snapList(row: HTMLElement | null): ListSnap | null {
     const r = el.getBoundingClientRect();
     if (!r.height && !r.width) continue;
     at.set(el, r.top);
-    if (el.matches("[data-search-aside]")) asides.set(el, r.top - top + list.scrollTop);
+    if (el.matches("[data-search-aside]")) asides.set(el, r.top - top + list.scrollTop - (parseFloat(list.style.paddingTop) || 0));
   }
   return { list, scrolled: list.scrollTop, at, asides };
 }
@@ -225,58 +225,80 @@ type BarProps = {
   autoFocus?: boolean;
   // The room above the lifted field: the status bar's on a screen, a little in a sheet.
   liftPad?: string;
+  // Stays put when the list scrolls (a sheet whose field takes the title's place).
+  stays?: boolean;
   // Room kept at the field's end while it isn't lifted (a sheet's close beside it, once its title has tucked away).
   reserve?: number;
 };
-// Whether the search under a phone's title is put away: the list under it scrolled past its own height puts it away; back at
-// the top, a pull down of a little more (a finger, or a wheel turned up) brings it back. A computer keeps it there.
-function useAwayOnScroll(row: RefObject<HTMLDivElement | null>, may: boolean): boolean {
-  const split = useIsSplit();
-  const [away, setAway] = useState(false);
-  const live = !split && may;
-  useEffect(() => {
-    if (!live) return;
-    const list = listOf(row.current);
-    if (!list) return;
-    const height = () => row.current?.offsetHeight ?? 56;
-    let gone = false;
-    let startY: number | null = null;
-    const put = (next: boolean) => {
-      if (next === gone) return;
-      gone = next;
-      setAway(next);
+// The field under a phone's large title goes away as an iPhone's does: it is part of what scrolls. The list runs up under the
+// row with the row's height as room at its top, and the row moves with the list's own scrolling for just that height, slipping
+// under the title, so the first thing a scroll does is take the search away, and only a list back at its top brings it back.
+// There is nothing to be in the wrong state: where the row stands is only ever where the list is. Let go halfway, it settles
+// one way or the other. A computer keeps it there.
+function useScrollsAway(row: RefObject<HTMLDivElement | null>, live: boolean) {
+  useLayoutEffect(() => {
+    const el = row.current;
+    const list = listOf(el);
+    const under = el?.parentElement?.querySelector<HTMLElement>(":scope > [data-search-moves]");
+    if (!live || !el || !list || !under) return;
+    let height = 0;
+    let settle = 0;
+    let touching = false;
+    const place = () => {
+      const s = Math.min(list.scrollTop, height);
+      el.style.transform = s ? `translate3d(0, ${-s}px, 0)` : "";
+      el.style.clipPath = s > 0 ? `inset(${s}px 0 -20px 0)` : "";
+      el.style.opacity = s > 0 ? String(Math.max(0, 1 - (s / height) * 1.25)) : "";
+      el.style.pointerEvents = s > height * 0.6 ? "none" : "";
+      el.inert = height > 0 && s >= height;
+    };
+    const measure = () => {
+      if (!el.offsetHeight) return;
+      height = el.offsetHeight;
+      under.style.marginTop = `${-height}px`;
+      list.style.paddingTop = `${height}px`;
+      list.style.scrollPaddingTop = `${height}px`;
+      place();
+    };
+    const rest = () => {
+      const s = list.scrollTop;
+      if (touching || s <= 0 || s >= height) return;
+      list.scrollTo({ top: s > height / 2 ? height : 0, behavior: motionReduced() ? "auto" : "smooth" });
     };
     const onScroll = () => {
-      if (list.scrollTop > height() + 8) put(true);
+      place();
+      window.clearTimeout(settle);
+      settle = window.setTimeout(rest, 110);
     };
-    const onStart = (e: TouchEvent) => {
-      startY = list.scrollTop <= 0 ? e.touches[0].clientY : null;
+    const down = () => {
+      touching = true;
     };
-    const onMove = (e: TouchEvent) => {
-      if (startY === null || !gone) return;
-      if (list.scrollTop > 0) {
-        startY = null;
-        return;
-      }
-      if (e.touches[0].clientY - startY > 36) put(false);
+    const up = () => {
+      touching = false;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(rest, 110);
     };
-    const onWheel = (e: WheelEvent) => {
-      if (gone && list.scrollTop <= 0 && e.deltaY < -4) put(false);
-    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
     list.addEventListener("scroll", onScroll, { passive: true });
-    list.addEventListener("touchstart", onStart, { passive: true });
-    list.addEventListener("touchmove", onMove, { passive: true });
-    list.addEventListener("wheel", onWheel, { passive: true });
+    list.addEventListener("touchstart", down, { passive: true });
+    list.addEventListener("touchend", up, { passive: true });
+    list.addEventListener("touchcancel", up, { passive: true });
     return () => {
+      ro.disconnect();
+      window.clearTimeout(settle);
       list.removeEventListener("scroll", onScroll);
-      list.removeEventListener("touchstart", onStart);
-      list.removeEventListener("touchmove", onMove);
-      list.removeEventListener("wheel", onWheel);
-      // Lifted for a search, or moved to a computer's width: it comes back showing.
-      setAway(false);
+      list.removeEventListener("touchstart", down);
+      list.removeEventListener("touchend", up);
+      list.removeEventListener("touchcancel", up);
+      under.style.marginTop = "";
+      list.style.paddingTop = "";
+      list.style.scrollPaddingTop = "";
+      el.style.transform = el.style.clipPath = el.style.opacity = el.style.pointerEvents = "";
+      el.inert = false;
     };
   }, [live, row]);
-  return live && away;
 }
 
 export function SearchBar({ fold, ...rest }: BarProps & { fold: SearchFold }) {
@@ -297,8 +319,9 @@ function SearchBarView({
   autoFocus,
   liftPad = "pt-[calc(env(safe-area-inset-top)+8px)]",
   reserve = 0,
+  stays = false,
 }: BarProps & { on: boolean; onLift: () => void; onDrop: () => void; rowRef: RefObject<HTMLDivElement | null> }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const own = useRef<HTMLInputElement>(null);
   const field = inputRef ?? own;
   const cancel = useRef<HTMLButtonElement>(null);
@@ -322,16 +345,15 @@ function SearchBarView({
     field.current?.blur();
     onDrop();
   };
-  const away = useAwayOnScroll(rowRef, !on && !value);
+  const split = useIsSplit();
+  useScrollsAway(rowRef, !split && !on && !value && !stays);
   return (
-    // On a phone, as iPhone's search under a large title: it folds away up under the title once the list is scrolled past it,
-    // and stays away at the top of the list until the list is pulled down a little further (useAwayOnScroll).
-    <div ref={rowRef} data-search-away={away ? "" : undefined} className={cn("search-away relative z-[1] shrink-0", className, on && liftPad)}>
-      <div className="relative flex items-center">
+    <div ref={rowRef} className={cn("relative z-[1] shrink-0", className, on && liftPad)}>
+      <div className="relative flex items-center overflow-x-clip [overflow-clip-margin:4px]">
         <label
           data-search-field
-          className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full px-4 transition-[margin] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
-          style={{ marginInlineEnd: on ? room : reserve }}
+          className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full px-4"
+          style={{ marginInlineEnd: on ? room : reserve, transition: `margin ${LONG}ms ${CURVE}` }}
         >
           <Search size={17} className="shrink-0 text-muted-foreground" />
           <input
@@ -388,13 +410,10 @@ function SearchBarView({
           aria-hidden={!on || undefined}
           onPointerDown={(e) => e.preventDefault()}
           onClick={stop}
-          // It slides in on the field's own curve as the field draws in to make room, and its words come up only as that room
-          // opens (a beat later, never over the field's end); going, they fade at once, before the field grows back over them.
-          className={cn(
-            "absolute end-0 h-11 px-0.5 text-[16px] font-medium whitespace-nowrap text-foreground transition-[opacity,translate] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] split:hidden",
-            on ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-4 opacity-0 rtl:-translate-x-4",
-          )}
-          style={{ transitionDuration: on ? "300ms, 380ms" : "140ms, 380ms", transitionDelay: on ? "110ms, 0ms" : "0ms, 0ms" }}
+          // It rides on the field's own end: as the field draws in by just its width, it comes in from the edge beside it, on the
+          // same curve, and goes back out the same way.
+          className={cn("absolute end-0 h-11 px-0.5 text-[16px] font-medium whitespace-nowrap text-foreground split:hidden", !on && "pointer-events-none")}
+          style={{ transform: `translateX(${on ? 0 : (dir === "rtl" ? -1 : 1) * (room + 6)}px)`, opacity: on ? 1 : 0, transition: `transform ${LONG}ms ${CURVE}, opacity ${LONG}ms ${CURVE}` }}
         >
           {t("common.cancel")}
         </button>

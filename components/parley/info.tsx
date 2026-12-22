@@ -7,7 +7,8 @@ import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AtSign, CalendarDays, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, MessageSquareWarning, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
+import { AtSign, CalendarDays, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, MessageSquareWarning, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, X, type LucideIcon } from "lucide-react";
+import { HERO_FADE, HERO_KEY, ProfileHero } from "./settings-hero";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
@@ -32,7 +33,7 @@ import { useApp, useGroupView } from "./provider";
 import { ScrollPage } from "./shell";
 import { groupCallHref } from "./call-href";
 import { ContactCardRows, ContactEditSheet } from "./contact-edit";
-import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
+import { Unfold, BackChevron, Avatar, ActionMenu, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
 import { morphToChat } from "./chat-morph";
 import { StarredList } from "./starred";
@@ -106,15 +107,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // Everyone sharing their live location in this chat now, and the sheet with their map (live-now.tsx).
   const liveShares = useLiveSharesIn(chatId);
   const [liveOpen, setLiveOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const infoRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const page = infoRef.current?.querySelector<HTMLElement>(":scope > [data-scroll-page]");
-    if (!page) return;
-    const on = () => setScrolled(page.scrollTop > 6);
-    page.addEventListener("scroll", on, { passive: true });
-    return () => page.removeEventListener("scroll", on);
-  }, [chatId, chat === undefined]);
   const [safety, setSafety] = useState(false);
   const [sharing, setSharing] = useState(false);
   // The group's invite link while its sheet is open.
@@ -463,7 +455,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       },
     },
   ];
-  const title = isGroup ? (chat.kind === "announcement" ? t("info.channelInfo") : t("info.groupInfo")) : t("info.contactInfo");
 
   const mediaCount = photos.length + docs.length + links.length + voices.length;
   // The four latest, as WhatsApp shows them; the rest are a tap away in the gallery.
@@ -471,91 +462,82 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const disappearingOn = chat.disappearing !== "off";
 
   return (
-    <section ref={infoRef} className={cn("relative flex min-h-0 flex-col bg-background md:bg-transparent", className)} aria-label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}>
-      {/* On a phone the header floats over the page as every step-in page's does (shell.tsx, ScrollPage): no band; the name big
-          beside the back arrow at the top, and once scrolled the small name on its capsule in the middle, the buttons on their
-          own faces. On a computer it is a bar, solid with a hairline once something is beneath it. */}
-      <header
-        className={cn(
-          // On a computer it is exactly as tall as the chat's header beside it, so the two lines under them meet as one.
-          "sub-header z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-1.5 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:ps-2.5 md:pe-2 md:py-0",
-          // Beside the chat its line is always there, carrying on the chat header's line.
-          scrolled ? "md:bg-(--surface) md:shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent trio:bg-(--surface) trio:shadow-[0_1px_0_var(--glass-line)]",
-        )}
-      >
-        {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}
-        <IconButton
-          label={t("info.backToChat")}
-          icon={BackChevron}
-          mirror
-          tone="ghost"
-          className="trio:hidden"
-          onClick={() => morphToChat(chat.id, () => goBack(router, `/chats/${chat.id}`), matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true")}
-        />
-        {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
-        <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
-        <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
-        <IconButton label={t("common.more")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
-      </header>
+    <section className={cn("relative flex min-h-0 flex-col bg-background md:bg-transparent", className)} aria-label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}>
       <ScrollPage edge={false} className="pb-[calc(env(safe-area-inset-bottom)+40px)] md:pb-10 [&_.group:active]:scale-100">
-
-      {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
-          (tap to see it whole), the chat's own colour otherwise. Whoever may edit a group's info changes its banner from the
-          band, and its colour from the band's menu. */}
-      {/* On a computer or a tablet the band is the page's picture: nearly the pane's width, and taller than a banner's own
-          three to one, so it shows the middle of the banner large (opened, it shows whole). */}
-      <div className="px-4 pt-1 md:px-3">
-        {isGroup && canEditPhoto ? (
-          <motion.div initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} data-info-banner={banner ? "photo" : "tone"}>
-            <EditableBanner
-              name={chat.name}
-              hue={bandHue}
-              banner={banner}
-              seal={isEncryptedGroup(chat)}
-              // A group's banner goes up as an encrypted file for an encrypted group (lib/e2e/group.ts), as its photo does.
-              onSave={(src) => {
-                act({ type: "chatBanner", chatId: chat.id, src });
-                toast(src ? t("settings.profile.bannerUpdated") : t("settings.profile.bannerRemoved"));
-              }}
-              extra={[{ key: "colour", label: t("info.banner.colour"), icon: Palette, onSelect: () => setToneOpen(true) }]}
-              pickRef={bannerPick}
-              className="aspect-[3/1] rounded-[24px] md:aspect-[9/4] md:rounded-[28px]"
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={spring}
-            className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)] md:aspect-[9/4] md:rounded-[28px]"
-            style={banner ? undefined : { background: bannerTone(bandHue) }}
-            data-info-banner={banner ? "photo" : "tone"}
+      {/* The picture, name and what goes with it at the top, as every profile page has them (settings-hero.tsx): the banner
+          (or the chat's own colour) behind, the keys floating over it. Whoever may edit a group's info changes its banner
+          from the banner itself, and its colour from the banner's menu. */}
+      <ProfileHero
+        photoMark={chat.id}
+        nameMark={chat.id}
+        name={chat.name}
+        cover={(selfChat ? state.me.photo || chat.photo : chat.photo) || undefined}
+        start={
+          <>
+            {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}
+            <button
+              type="button"
+              aria-label={t("info.backToChat")}
+              className={cn(HERO_KEY, "trio:hidden")}
+              onClick={() => morphToChat(chat.id, () => goBack(router, `/chats/${chat.id}`), matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true")}
+            >
+              <BackChevron size={22} className="rtl:-scale-x-100" />
+            </button>
+            <button type="button" aria-label={t("info.backToChat")} className={cn(HERO_KEY, "hidden trio:grid")} onClick={() => goBack(router, `/chats/${chat.id}`)}>
+              <X size={20} strokeWidth={2} />
+            </button>
+          </>
+        }
+        end={
+          <button
+            type="button"
+            aria-label={t("common.more")}
+            aria-haspopup="menu"
+            className={HERO_KEY}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+            }}
           >
-            {banner ? (
-              <button type="button" data-photo={`banner-${banner}`} onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
+            <Ellipsis size={20} strokeWidth={1.9} />
+          </button>
+        }
+        backdrop={
+          <div data-info-banner={banner ? "photo" : "tone"} className="size-full">
+            {isGroup && canEditPhoto ? (
+              <EditableBanner
+                name={chat.name}
+                hue={bandHue}
+                banner={banner}
+                seal={isEncryptedGroup(chat)}
+                // A group's banner goes up as an encrypted file for an encrypted group (lib/e2e/group.ts), as its photo does.
+                onSave={(src) => {
+                  act({ type: "chatBanner", chatId: chat.id, src });
+                  toast(src ? t("settings.profile.bannerUpdated") : t("settings.profile.bannerRemoved"));
+                }}
+                extra={[{ key: "colour", label: t("info.banner.colour"), icon: Palette, onSelect: () => setToneOpen(true) }]}
+                pickRef={bannerPick}
+                className="h-full"
+                backdrop
+              />
+            ) : banner ? (
+              <button type="button" data-photo={`banner-${banner}`} onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className={cn("focus-inset block size-full", HERO_FADE)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} onError={retrySealedImage} />
               </button>
             ) : (
-              <button ref={band} type="button" data-band-tone onPointerDown={() => void loadExpand()} onClick={() => setBandOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full" style={{ background: bannerTone(bandHue) }} />
+              <button ref={band} type="button" data-band-tone onPointerDown={() => void loadExpand()} onClick={() => setBandOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className={cn("focus-inset block size-full", HERO_FADE)} style={{ background: bannerTone(bandHue) }} />
             )}
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
-          </motion.div>
-        )}
-      </div>
-
-      {/* The photo over the band's lower edge, then the name and what goes with it, close under one another as one block.
-          (Only the photo takes the pointer over the band: the rest of this block's top lies across the band's foot.) */}
-      <div className="pointer-events-none -mt-[52px] flex flex-col items-center px-6 pb-6 text-center md:-mt-[56px] [&>*]:pointer-events-auto">
-        {/* data-photo-above: it stands over the band, so it stays in front as the band's picture lifts off to open (viewer.tsx). */}
-        <div data-info-avatar={chat.id} data-photo-above className="relative rounded-full ring-[5px] ring-background">
+          </div>
+        }
+        avatar={(size) => (
           <EditablePhoto
             still
             // Message yourself shows you, your own picture or initials, as the chat list and the chat's header do.
             name={selfChat ? state.me.name : chat.name}
             hue={chat.hue}
             photo={selfChat ? state.me.photo || chat.photo : chat.photo}
-            size={104}
+            size={size}
             online={!!partner?.online}
             canEdit={canEditPhoto}
             subject={chat.kind === "announcement" ? "channel" : isGroup ? "group" : "profile"}
@@ -567,32 +549,32 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               toast(src ? t("info.photo.updated") : t("info.photo.removed"));
             }}
           />
-        </div>
-        <div className="mt-2.5 flex max-w-full items-center justify-center gap-1.5 md:mt-2">
-          {/* A spacer as wide as the edit button keeps the name in the middle. */}
-          {canEditText && <span aria-hidden className="size-8 shrink-0" />}
-          <h2 data-info-name={chat.id} className="min-w-0 truncate text-[24px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{chat.name}</h2>
-          {canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="bar" size="sm" iconSize={14} className="text-muted-foreground" onClick={() => setEditText("name")} />}
-        </div>
-        <p className="mt-0.5 text-[14.5px] leading-[1.3] text-muted-foreground">
-          {isGroup
-            ? chat.kind === "announcement"
-              ? t("info.subtitle.channel", { count: channelCount })
-              : t("info.subtitle.group", { count: members.length })
-            : shareUser
-              ? <bdi dir="ltr">@{shareUser.handle}</bdi>
-              : ""}
-        </p>
-        {/* Named by the person: their own name, as their profile has it, under the one given them. */}
-        {partner?.profileName && <p className="mt-px text-[13px] leading-[1.3] text-muted-foreground" dir="auto">~ {partner.profileName}</p>}
-        {partner && <p suppressHydrationWarning className="mt-px text-[12.5px] leading-[1.3] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
-        {partner?.business && <div className="mt-2"><BusinessPill card={partner.business} /></div>}
+        )}
+        after={canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="bar" size="sm" iconSize={14} className="shrink-0 text-muted-foreground" onClick={() => setEditText("name")} />}
+        line={
+          <>
+            <p>
+              {isGroup ? (
+                chat.kind === "announcement" ? t("info.subtitle.channel", { count: channelCount }) : t("info.subtitle.group", { count: members.length })
+              ) : shareUser ? (
+                <bdi dir="ltr">@{shareUser.handle}</bdi>
+              ) : (
+                ""
+              )}
+            </p>
+            {/* Named by the person: their own name, as their profile has it, under the one given them. */}
+            {partner?.profileName && <p className="mt-0.5 text-[13px]" dir="auto">~ {partner.profileName}</p>}
+            {partner && <p suppressHydrationWarning className="mt-0.5 text-[13px]">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
+          </>
+        }
+      >
+        {partner?.business && <div className="mt-2.5"><BusinessPill card={partner.business} /></div>}
         {community && (
-          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.065]">
+          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.065]">
             <Users size={14} /> {t("info.partOf", { name: community.name })}
           </Link>
         )}
-      </div>
+      </ProfileHero>
 
       <div className={cn("grid gap-2.5 px-4 pb-5 md:px-5", actions.length === 4 ? "grid-cols-4" : actions.length === 3 ? "grid-cols-3" : actions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
         {actions.map((b) => (
@@ -1181,7 +1163,7 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
       </div>
 
       {/* The link with Copy beside it, and the same six ways to send it as every link in Parley, Send in a chat first. */}
-      <ShareLinkPanel url={url} message={() => inviteText(chat, url, lang)} lead={{ key: "chat", label: t("info.share.send"), tile: "metal", mark: <Send size={26} className="rtl:-scale-x-100" />, run: () => setPicking(true) }} />
+      <ShareLinkPanel url={url} message={() => inviteText(chat, url, lang)} lead={{ key: "chat", label: t("info.share.send"), mark: <Send size={26} className="rtl:-scale-x-100" />, run: () => setPicking(true) }} />
 
       <div className="flex flex-col items-center gap-1 pt-1">
         <Button variant="danger" size="sm" disabled={busy} onClick={() => void reset()}>

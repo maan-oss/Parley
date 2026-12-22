@@ -574,4 +574,6 @@ export const vi: Translation<typeof en> = {
   "folders.idea.work": "Công việc",
   "folders.idea.college": "Đại học",
   "new.bySeen": "Lần cuối truy cập",
+  "sendingPhoto": "đang gửi ảnh",
+  "sendingFile": "đang gửi tệp",
 };

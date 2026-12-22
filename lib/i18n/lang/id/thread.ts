@@ -964,4 +964,8 @@ export const id: Translation<typeof en> = {
   "send.silentLate": "Sudah larut: {name} tidak akan terbangun",
   "send.viewOnceSub": "Hilang dari chat setelah dilihat",
   "event.pin": "Sematkan di chat sampai selesai",
+  "intro.short": "Terenkripsi",
+  "slowMode.on": "Mode lambat aktif, tunggu {time}",
+  "search.asList": "Tampilkan sebagai daftar",
+  "search.asChat": "Tampilkan sebagai obrolan",
 };

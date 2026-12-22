@@ -964,4 +964,8 @@ export const el: Translation<typeof en> = {
   "send.silentLate": "Είναι αργά: δεν θα ξυπνήσει ο χρήστης {name}",
   "send.viewOnceSub": "Φεύγει από τη συνομιλία μόλις το δουν",
   "event.pin": "Καρφίτσωμα στη συνομιλία μέχρι να τελειώσει",
+  "intro.short": "Κρυπτογραφημένο",
+  "slowMode.on": "Η αργή λειτουργία είναι ενεργή, περίμενε {time}",
+  "search.asList": "Εμφάνιση ως λίστα",
+  "search.asChat": "Εμφάνιση ως συνομιλία",
 };

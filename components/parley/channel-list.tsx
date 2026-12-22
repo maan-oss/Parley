@@ -37,7 +37,7 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
       data-glide-row={selected ? "off" : ""}
       className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07]")}
     >
-      <ChannelAvatar name={channel.name} hue={channel.hue} size={46} official={channel.official} />
+      <span data-row-channel className="shrink-0"><ChannelAvatar name={channel.name} hue={channel.hue} photo={channel.photo} size={46} official={channel.official} /></span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -79,7 +79,7 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
   return (
     <div data-glide-row={selected ? "off" : ""} className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
       <Link scroll={false} data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
-        <ChannelAvatar name={channel.name} hue={channel.hue} size={46} official={channel.official} />
+        <span data-row-channel className="shrink-0"><ChannelAvatar name={channel.name} hue={channel.hue} photo={channel.photo} size={46} official={channel.official} /></span>
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 items-center gap-1.5">
             <span className="truncate text-[15px] font-medium" dir="auto">
@@ -87,7 +87,7 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
             </span>
             {channel.official && <AssistantBadge />}
           </span>
-          <span className="block truncate text-[13px] text-muted-foreground" dir="auto">
+          <span className="mt-0.5 block truncate text-[13.5px] text-muted-foreground" dir="auto">
             {channel.description || t("channels.followers", { count: channel.followers })}
           </span>
         </span>
@@ -117,7 +117,7 @@ export async function warmChannels(): Promise<void> {
 export function ChannelList({ selectedId }: { selectedId?: string }) {
   const pathname = useAreaPathname(/^\/(?:channels|updates)(?:\/|$)/);
   // On a computer, one tint under the pointer for each list, gliding from row to row (useHoverGlide).
-  const followingGlideRef = useHoverGlide<HTMLDivElement>();
+  const followingGlideRef = useHoverGlide<HTMLDivElement>(4, 4);
   const discoverGlideRef = useHoverGlide<HTMLDivElement>(4, 4);
   const { toast } = useApp();
   const { t, errorText } = useI18n();
@@ -175,7 +175,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
   const q = query.trim().toLowerCase();
   const matches = (name: string) => !q || name.toLowerCase().includes(q);
   const following = (overview?.following ?? []).filter((c) => matches(c.name));
-  const discover = (overview?.discover ?? []).filter((c) => matches(c.name));
+  const discover = (overview?.discover ?? []).filter((c) => matches(c.name) || (!!q && !!c.link?.toLowerCase().includes(q.replace(/^.*\/c\//, ""))));
   const loaded = overview !== null;
   const followingEmpty = loaded && !q && overview.following.length === 0;
   const discoverEmpty = loaded && !q && overview.discover.length === 0;
@@ -226,7 +226,8 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             {/* Out of sight until the list is in, so the sections don't settle into place on screen as it arrives. */}
             <div className={cn(bare && "hidden", !loaded && "invisible")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
-            <div ref={followingGlideRef} data-hover-glide="pill" className="relative isolate flex flex-col gap-0.5">
+            {/* The same card as the ones to find under it, so every mark and every name stands on one line down the page. */}
+            <div ref={followingGlideRef} data-hover-glide="pill" className={cn("inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]", !following.length && "hidden")}>
               {following.map((c) => (
                 <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
               ))}

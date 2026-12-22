@@ -38,7 +38,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -287,6 +287,8 @@ try {
   const chooser = A.waitForEvent("filechooser", { timeout: T });
   await A.getByRole("button", { name: "Gallery", exact: true }).click();
   await (await chooser).setFiles({ name: "broadcast.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  // A photo waits in the message box; a tap on it opens the editor.
+  await A.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   await A.getByRole("button", { name: "Send photo" }).waitFor({ timeout: T });
   log((await A.getByRole("dialog", { name: "Edit photo" }).getByRole("button", { name: "View once" }).count()) === 0, "the photo editor offers no view once for a broadcast list");
   await A.getByRole("button", { name: "Send photo" }).click();

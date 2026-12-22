@@ -130,7 +130,7 @@ export function LanguagePicker({ value, onPick, fit = false, scroll = false }: {
   return (
     <div className={scroll ? "flex min-h-0 flex-1 flex-col" : undefined}>
       <div className={cn(fit ? "px-1.5 pt-1.5 pb-1" : "px-4 pb-2 pt-1", scroll && "shrink-0")}>
-        <div className="relative">
+        <div data-search-field className="relative">
           <Search aria-hidden size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
@@ -140,7 +140,6 @@ export function LanguagePicker({ value, onPick, fit = false, scroll = false }: {
             aria-label={t("common.languageSearch")}
             autoComplete="off"
             spellCheck={false}
-            data-search-field
             className={cn(
               "search-field w-full ps-10 pe-4 text-[15px] outline-none placeholder:text-muted-foreground focus:border-foreground/15 focus:bg-(--surface)",
               fit ? "h-11 rounded-full" : "h-10 rounded-full",

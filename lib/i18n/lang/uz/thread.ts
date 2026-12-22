@@ -964,4 +964,8 @@ export const uz: Translation<typeof en> = {
   "send.silentLate": "Kech bo‘ldi: {name} uyg‘onmaydi",
   "send.viewOnceSub": "Ko‘rilgach chatdan yo‘qoladi",
   "event.pin": "Tugaguncha chatda qadab qo‘yish",
+  "intro.short": "Shifrlangan",
+  "slowMode.on": "Sekin rejim yoqilgan, {time} kuting",
+  "search.asList": "Ro‘yxat sifatida ko‘rsatish",
+  "search.asChat": "Suhbat sifatida ko‘rsatish",
 };

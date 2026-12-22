@@ -79,4 +79,11 @@ export const ka: Translation<typeof en> = {
   "oauth.google": "გაგრძელება Google-ით",
   "oauth.apple": "გაგრძელება Apple-ით",
   "oauth.or": "ან",
+  "field.firstName": "სახელი",
+  "field.lastName": "გვარი",
+  "phone.country": "ქვეყანა",
+  "phone.pickCountry": "აირჩიე შენი ქვეყანა",
+  "phone.search": "ქვეყნების ძიება",
+  "phone.none": "ქვეყანა ვერ მოიძებნა",
+  "phone.code": "ქვეყნის კოდი",
 };

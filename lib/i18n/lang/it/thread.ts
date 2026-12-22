@@ -975,4 +975,8 @@ export const it: Translation<typeof en> = {
   "send.silentLate": "È tardi: {name} non verrà svegliato",
   "send.viewOnceSub": "Sparisce dalla chat dopo la visione",
   "event.pin": "Fissa nella chat finché non è finito",
+  "intro.short": "Crittografata",
+  "slowMode.on": "La modalità lenta è attiva, attendi {time}",
+  "search.asList": "Mostra come elenco",
+  "search.asChat": "Mostra come chat",
 };

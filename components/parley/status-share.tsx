@@ -26,6 +26,20 @@ interface ShareChoiceValue {
   setChoice: (next: Partial<ShareChoice>) => void;
 }
 
+// Who the next update opened is for, set by a screen that sends someone to the composer (a channel's page, Add story).
+// It lapses, and closing the camera drops it, so an update made later is never shared there by surprise.
+let nextChoice: Partial<ShareChoice> | null = null;
+let nextUntil = 0;
+export function shareNextWith(choice: Partial<ShareChoice> | null) {
+  nextChoice = choice;
+  nextUntil = Date.now() + 180_000;
+}
+function takeNext(): ShareChoice {
+  const c = Date.now() < nextUntil ? { ...USUAL, ...nextChoice } : USUAL;
+  nextChoice = null;
+  return c;
+}
+
 const Ctx = createContext<ShareChoiceValue>({ choice: USUAL, setChoice: () => {} });
 
 // `open`: whether a composer is open. When it closes, the choice goes back to the usual.
@@ -34,7 +48,7 @@ export function ShareChoiceProvider({ open, children }: { open: boolean; childre
   const [wasOpen, setWasOpen] = useState(open);
   if (wasOpen !== open) {
     setWasOpen(open);
-    if (!open) set(USUAL);
+    set(open ? takeNext() : USUAL);
   }
   const value = useMemo<ShareChoiceValue>(() => ({ choice, setChoice: (next) => set((c) => ({ ...c, ...next })) }), [choice]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

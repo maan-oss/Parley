@@ -123,8 +123,9 @@ export interface GroupKeyRow {
   entry: { t: 0 | 1; b: string };
 }
 
-// "recording" is a voice message, "recordingVideo" a video message.
-export type TypingKind = "typing" | "recording" | "recordingVideo";
+// "recording" is a voice message, "recordingVideo" a video message; "sendingPhoto" and "sendingFile" are files on their way up.
+export const TYPING_KINDS = ["typing", "recording", "recordingVideo", "sendingPhoto", "sendingFile"] as const;
+export type TypingKind = (typeof TYPING_KINDS)[number];
 
 // Bump to share (lib/server/bump.ts). "matched": the other phone was bumped against this one. Its card is the
 // other person's, as their privacy allows, and `id` is what accepting the card sends back.

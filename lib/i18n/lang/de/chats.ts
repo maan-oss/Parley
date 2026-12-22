@@ -574,4 +574,6 @@ export const de: Translation<typeof en> = {
   "folders.idea.work": "Arbeit",
   "folders.idea.college": "Uni",
   "new.bySeen": "Zuletzt online",
+  "sendingPhoto": "sendet ein Foto",
+  "sendingFile": "sendet eine Datei",
 };

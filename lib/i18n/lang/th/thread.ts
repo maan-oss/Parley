@@ -964,4 +964,8 @@ export const th: Translation<typeof en> = {
   "send.silentLate": "ดึกแล้ว: {name} จะไม่ถูกปลุก",
   "send.viewOnceSub": "หายจากแชตเมื่อดูแล้ว",
   "event.pin": "ปักหมุดในแชตจนกว่าจะจบ",
+  "intro.short": "เข้ารหัสแล้ว",
+  "slowMode.on": "โหมดช้าเปิดอยู่ รอ {time}",
+  "search.asList": "แสดงเป็นรายการ",
+  "search.asChat": "แสดงเป็นแชท",
 };

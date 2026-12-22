@@ -487,4 +487,7 @@ export const zhTW: Translation<typeof en> = {
   "auth.oauthTaken": "該帳號已連結 Parley 帳號，請改用它登入。",
   "qr.tooMany": "一次產生太多新代碼。請一分鐘後再試。",
   "channels.videoTooLong": "影片太長了。請試試一分鐘以內的。",
+  "channels.slowWait": "慢速模式已開啟，請等待 {seconds} 秒",
+  "channels.linkShape": "請使用 a–z、0–9 和 _，至少 5 個字元。",
+  "channels.linkTaken": "該連結已被使用。",
 };

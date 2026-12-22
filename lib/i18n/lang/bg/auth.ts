@@ -79,4 +79,11 @@ export const bg: Translation<typeof en> = {
   "oauth.google": "Продължаване с Google",
   "oauth.apple": "Продължаване с Apple",
   "oauth.or": "или",
+  "field.firstName": "Име",
+  "field.lastName": "Фамилия",
+  "phone.country": "Държава",
+  "phone.pickCountry": "Избери държавата си",
+  "phone.search": "Търсене на държави",
+  "phone.none": "Няма намерена държава",
+  "phone.code": "Код на държавата",
 };

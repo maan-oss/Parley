@@ -62,7 +62,7 @@ async function signUp(page, who) {
 }
 
 async function fillSignUp(page, who) {
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -74,7 +74,8 @@ async function fillSignUp(page, who) {
 }
 
 const userIdOf = (handle) => withDb(async (db) => (await db.one("SELECT id FROM users WHERE handle = ?", handle))?.id);
-const tokenOf = (userId) => withDb(async (db) => (await db.one("SELECT token FROM contact_links WHERE user_id = ?", userId))?.token);
+// The lasting link as it is given out: its short form (eight letters).
+const tokenOf = (userId) => withDb(async (db) => (await db.one("SELECT short FROM contact_links WHERE user_id = ?", userId))?.short);
 // Whose short-lived screen code this is, and how long it had (contact_codes, lib/server/contact-links.ts).
 const codeOf = (url) =>
   withDb(async (db) => {
@@ -241,7 +242,7 @@ try {
   await shot(D, "5-d-card-signed-out-phone.png");
   await card(D).getByRole("button", { name: "Create account", exact: true }).click();
   await D.waitForURL(/\/welcome\?new=1/, { timeout: T });
-  await D.getByLabel("Your name", { exact: true }).waitFor({ timeout: T });
+  await D.getByLabel("First name", { exact: true }).waitFor({ timeout: T });
   await fillSignUp(D, DEE);
   await D.waitForURL("**/setup**", { timeout: T });
   await D.getByRole("button", { name: "Skip setup", exact: true }).click();

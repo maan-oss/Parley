@@ -574,4 +574,6 @@ export const pa: Translation<typeof en> = {
   "folders.idea.work": "ਕੰਮ",
   "folders.idea.college": "ਕਾਲਜ",
   "new.bySeen": "ਆਖ਼ਰੀ ਵਾਰ ਵੇਖਿਆ",
+  "sendingPhoto": "ਫੋਟੋ ਭੇਜ ਰਹੇ ਹਨ",
+  "sendingFile": "ਫਾਈਲ ਭੇਜ ਰਹੇ ਹਨ",
 };

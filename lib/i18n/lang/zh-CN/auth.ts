@@ -79,4 +79,11 @@ export const zhCN: Translation<typeof en> = {
   "oauth.google": "使用 Google 继续",
   "oauth.apple": "使用 Apple 继续",
   "oauth.or": "或",
+  "field.firstName": "名字",
+  "field.lastName": "姓氏",
+  "phone.country": "国家/地区",
+  "phone.pickCountry": "选择你的国家/地区",
+  "phone.search": "搜索国家/地区",
+  "phone.none": "未找到国家/地区",
+  "phone.code": "国家/地区代码",
 };

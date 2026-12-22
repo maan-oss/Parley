@@ -494,4 +494,7 @@ export const hr: Translation<typeof en> = {
   "auth.oauthTaken": "Taj račun već ima Parley račun. Prijavi se njime.",
   "qr.tooMany": "Previše novih kodova odjednom. Pokušaj ponovno za minutu.",
   "channels.videoTooLong": "Taj je video predug. Pokušajte s kraćim od minute.",
+  "channels.slowWait": "Spori način je uključen, pričekaj {seconds} s",
+  "channels.linkShape": "Koristi a–z, 0–9 i _, najmanje 5 znakova.",
+  "channels.linkTaken": "Ta je poveznica zauzeta.",
 };

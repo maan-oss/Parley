@@ -487,4 +487,7 @@ export const ps: Translation<typeof en> = {
   "auth.oauthTaken": "دا حساب دمخه د Parley حساب لري. پر ځای یې په هغه ننوځئ.",
   "qr.tooMany": "په یو وخت کې ډېر نوي کوډونه. یوه دقیقه وروسته بیا هڅه وکړئ.",
   "channels.videoTooLong": "دا ویډیو ډېره اوږده ده. له یوې دقیقې لنډه وازمایئ.",
+  "channels.slowWait": "ورو حالت فعال دی، {seconds} ثانیې صبر وکړئ",
+  "channels.linkShape": "a–z، 0–9 او _ وکاروئ، لږ تر لږه 5 توري.",
+  "channels.linkTaken": "دا لېنک نیول شوی دی.",
 };

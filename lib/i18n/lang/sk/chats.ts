@@ -607,4 +607,6 @@ export const sk: Translation<typeof en> = {
   "folders.idea.work": "Práca",
   "folders.idea.college": "Škola",
   "new.bySeen": "Naposledy online",
+  "sendingPhoto": "posiela fotku",
+  "sendingFile": "posiela súbor",
 };

@@ -10,8 +10,9 @@ import { springTo } from "./motion-lazy";
 import { haptic } from "@/lib/haptics";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
+import type { TypingKind } from "@/lib/protocol";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
-import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, FileUp, Image as ImageIcon, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { supplySrc, useFileSupply } from "@/lib/file-supply";
@@ -41,7 +42,6 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { findChips, type Chip } from "@/lib/chips";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { useLayer, Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
-import { TypingDots } from "./activity";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { Tail } from "./bubble-tail";
@@ -717,7 +717,7 @@ function UploadSweep() {
   const [played, setPlayed] = useState(0);
   if (pending !== was) {
     setWas(pending);
-    if (!pending && was) setPlayed(Date.now());
+    if (!pending && was) setPlayed((n) => n + 1);
   }
   return <IrisSweep play={played} duration={1.2} />;
 }
@@ -3475,31 +3475,55 @@ function typingTake(): DOMRect | null {
 }
 
 // The bubble shown while someone is typing. It rises in and folds away when they stop, or turns into their message.
-export function TypingBubble({ name, hue, photo, isGroup }: { name?: string; hue?: number; photo?: string; isGroup: boolean }) {
-  const { t } = useI18n();
+export function TypingBubble({ kind, line, name, hue, photo, isGroup }: { kind: TypingKind; line: string; name?: string; hue?: number; photo?: string; isGroup: boolean }) {
+  const still = useReduceMotion();
+  const Icon = kind === "sendingPhoto" ? ImageIcon : kind === "sendingFile" ? FileUp : Mic;
   return (
     <motion.div
-      data-typing-row
+      data-typing-row={kind}
       key="typing"
       initial={{ opacity: 0, transform: "translateY(8px) scale(0.96)" }}
       animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
       exit={{ opacity: 0, transform: "translateY(4px) scale(0.96)", transition: fadeFast }}
       transition={spring}
-      className="mt-3 flex items-end gap-2"
+      className={cn("act mt-3 flex items-end gap-2", still && "act-still")}
       role="status"
       aria-live="polite"
-      aria-label={name ? t("thread.typingNamed", { name }) : t("thread.typingSomeone")}
+      aria-label={line}
     >
-      {isGroup && <div className="w-7 shrink-0">{name && <Avatar name={name} hue={hue ?? 0} photo={photo} size={28} />}</div>}
-      <span
-        ref={(el) => {
-          if (el) typingEl = el;
-          else if (typingEl && !typingEl.isConnected) typingEl = null;
-        }}
-        className="relative rounded-[18px] rounded-ss-none bg-(--bubble-in) px-3.5 py-3 shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
-      >
-        <Tail mine={false} />
-        <TypingDots />
+      {isGroup && <div className="w-7 shrink-0 pb-5">{name && <Avatar name={name} hue={hue ?? 0} photo={photo} size={28} />}</div>}
+      <span className="flex min-w-0 flex-col items-start gap-1">
+        <span
+          ref={(el) => {
+            if (el) typingEl = el;
+            else if (typingEl && !typingEl.isConnected) typingEl = null;
+          }}
+          className="relative flex h-[42px] items-center gap-2.5 rounded-[21px] rounded-ss-none bg-(--bubble-in) px-3.5 shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
+        >
+          <Tail mine={false} />
+          {kind === "typing" ? (
+            <span aria-hidden className="flex items-center gap-[5px] px-0.5">
+              {[0, 1, 2].map((i) => (
+                <i key={i} className="act-dot" style={{ animationDelay: `${i * 150}ms` }} />
+              ))}
+            </span>
+          ) : (
+            <>
+              <span aria-hidden className="act-ink grid size-[26px] place-items-center rounded-full text-white">
+                {kind === "recordingVideo" ? <Video size={15} strokeWidth={2.3} /> : <Icon size={14} strokeWidth={2.4} />}
+              </span>
+              {/* The bars breathe out from the middle, each a little after the one inside it. */}
+              <span aria-hidden className="flex h-[22px] items-center gap-[3px]">
+                {[7, 12, 18, 11, 21, 14, 19, 10, 6].map((h, i) => (
+                  <i key={i} className="act-bar" style={{ height: h, animationDelay: `${Math.abs(i - 4) * 110}ms` }} />
+                ))}
+              </span>
+            </>
+          )}
+        </span>
+        <span aria-hidden dir="auto" className="act-line max-w-full truncate px-1 text-[12.5px] font-medium">
+          {line}
+        </span>
       </span>
     </motion.div>
   );

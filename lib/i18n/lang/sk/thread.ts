@@ -1003,4 +1003,8 @@ export const sk: Translation<typeof en> = {
   "send.silentLate": "Je neskoro: {name} sa nezobudí",
   "send.viewOnceSub": "Po pozretí zmizne z četu",
   "event.pin": "Pripnúť v čete, kým sa neskončí",
+  "intro.short": "Šifrované",
+  "slowMode.on": "Pomalý režim je zapnutý, počkaj {time}",
+  "search.asList": "Zobraziť ako zoznam",
+  "search.asChat": "Zobraziť ako chat",
 };

@@ -80,4 +80,11 @@ export const gu: Translation<typeof en> = {
   "oauth.google": "Google સાથે ચાલુ રાખો",
   "oauth.apple": "Apple સાથે ચાલુ રાખો",
   "oauth.or": "અથવા",
+  "field.firstName": "નામ",
+  "field.lastName": "અટક",
+  "phone.country": "દેશ",
+  "phone.pickCountry": "તમારો દેશ પસંદ કરો",
+  "phone.search": "દેશ શોધો",
+  "phone.none": "કોઈ દેશ મળ્યો નહીં",
+  "phone.code": "દેશનો કોડ",
 };

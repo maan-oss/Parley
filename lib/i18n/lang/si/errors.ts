@@ -487,4 +487,7 @@ export const si: Translation<typeof en> = {
   "auth.oauthTaken": "එම ගිණුමට දැනටමත් Parley ගිණුමක් ඇත. ඒ වෙනුවට එයින් පුරනය වන්න.",
   "qr.tooMany": "එකවර නව කේත බොහොමයක්. මිනිත්තුවකින් නැවත උත්සාහ කරන්න.",
   "channels.videoTooLong": "එම වීඩියෝව දිග වැඩියි. විනාඩියකට අඩු එකක් උත්සාහ කරන්න.",
+  "channels.slowWait": "මන්දගාමී ප්‍රකාරය සක්‍රීයයි, තත්පර {seconds}ක් රැඳෙන්න",
+  "channels.linkShape": "a–z, 0–9 සහ _ භාවිත කරන්න, අවම අකුරු 5ක්.",
+  "channels.linkTaken": "එම සබැඳිය ගෙන ඇත.",
 };

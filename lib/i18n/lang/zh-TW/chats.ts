@@ -574,4 +574,6 @@ export const zhTW: Translation<typeof en> = {
   "folders.idea.work": "工作",
   "folders.idea.college": "大學",
   "new.bySeen": "上次上線",
+  "sendingPhoto": "正在傳送照片",
+  "sendingFile": "正在傳送檔案",
 };

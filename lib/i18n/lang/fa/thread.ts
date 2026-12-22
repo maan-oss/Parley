@@ -964,4 +964,8 @@ export const fa: Translation<typeof en> = {
   "send.silentLate": "دیروقت است: {name} بیدار نمی‌شود",
   "send.viewOnceSub": "پس از دیدن از گفتگو می‌رود",
   "event.pin": "سنجاق در گفتگو تا پایان",
+  "intro.short": "رمزنگاری‌شده",
+  "slowMode.on": "حالت آهسته روشن است، {time} صبر کن",
+  "search.asList": "نمایش به شکل فهرست",
+  "search.asChat": "نمایش به شکل گفتگو",
 };

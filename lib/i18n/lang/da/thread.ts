@@ -964,4 +964,8 @@ export const da: Translation<typeof en> = {
   "send.silentLate": "Det er sent: {name} bliver ikke vækket",
   "send.viewOnceSub": "Væk fra chatten, når det er set",
   "event.pin": "Fastgør i chatten, til det er slut",
+  "intro.short": "Krypteret",
+  "slowMode.on": "Langsom tilstand er slået til, vent {time}",
+  "search.asList": "Vis som liste",
+  "search.asChat": "Vis som chat",
 };

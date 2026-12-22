@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent } from "react";
 import * as motion from "motion/react-m";
-import { CalendarSearch, ChevronDown, ChevronUp, List, MessageSquare } from "lucide-react";
+import { CalendarSearch, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 
@@ -58,11 +58,6 @@ export function SearchFoot({ query, count, at, onStep, listing, onListing, onDat
       transition={{ type: "spring", visualDuration: 0.3, bounce: 0.12 }}
       className="pointer-events-auto mx-auto flex w-full max-w-[800px] items-center gap-2 px-3 pt-1 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-5"
     >
-      {onDate && (
-        <button type="button" aria-label={t("thread.search.byDate")} title={t("thread.search.byDate")} onClick={onDate} className={key}>
-          <CalendarSearch size={20} strokeWidth={1.9} aria-hidden />
-        </button>
-      )}
       <button
         type="button"
         data-search-list
@@ -74,7 +69,7 @@ export function SearchFoot({ query, count, at, onStep, listing, onListing, onDat
         <span aria-live="polite" className={cn("truncate tabular-nums", !count && "text-muted-foreground")}>
           {!count ? (words ? t("thread.pdf.find.none") : t("settings.search.placeholder")) : listing ? t("thread.search.found", { count }) : t("thread.pdf.find.count", { n: format.number(at + 1), count: format.number(count) })}
         </span>
-        {onListing && count > 0 && <span aria-hidden className="text-muted-foreground">{listing ? <MessageSquare size={16} strokeWidth={2} /> : <List size={17} strokeWidth={2} />}</span>}
+        {onListing && count > 0 && <span className="truncate font-semibold">{listing ? t("thread.search.asChat") : t("thread.search.asList")}</span>}
       </button>
       {!listing && (
         <>
@@ -85,6 +80,11 @@ export function SearchFoot({ query, count, at, onStep, listing, onListing, onDat
             <ChevronDown size={22} strokeWidth={2} aria-hidden />
           </button>
         </>
+      )}
+      {onDate && (
+        <button type="button" aria-label={t("thread.search.byDate")} title={t("thread.search.byDate")} onClick={onDate} className={key}>
+          <CalendarSearch size={20} strokeWidth={1.9} aria-hidden />
+        </button>
       )}
     </motion.div>
   );

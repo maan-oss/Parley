@@ -574,4 +574,6 @@ export const ka: Translation<typeof en> = {
   "folders.idea.work": "სამსახური",
   "folders.idea.college": "უნივერსიტეტი",
   "new.bySeen": "ბოლოს ნანახი",
+  "sendingPhoto": "აგზავნის ფოტოს",
+  "sendingFile": "აგზავნის ფაილს",
 };

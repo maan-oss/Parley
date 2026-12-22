@@ -31,7 +31,7 @@ import { dropTextDraft } from "./status-draft";
 import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } from "./status-pending";
 import type { VoiceTake } from "./status-voice";
 import { CloseMark, UpdateThumb, useStatusTime } from "./status-bits";
-import { ShareChoiceProvider } from "./status-share";
+import { ShareChoiceProvider, shareNextWith } from "./status-share";
 import { lazyPart, whenIdle } from "./lazy";
 import { StoryRing, describeStatus } from "./status-strip";
 import { useI18n } from "./i18n";
@@ -381,9 +381,13 @@ export function UpdatesScreen() {
     const compose = params.get("compose");
     const story = params.get("story");
     const id = params.get("reshare") ?? params.get("view");
-    if (compose === "text" || story) {
+    if (compose === "text" || compose === "camera" || story) {
       asked.current = true;
       router.replace("/updates");
+      if (compose === "camera") {
+        window.setTimeout(openCamera, 0);
+        return;
+      }
       if (compose === "text") {
         window.setTimeout(() => setCompose({ mode: "text" }), 0);
         return;
@@ -750,7 +754,10 @@ export function UpdatesScreen() {
       {/* Who gets the update and when it goes, chosen in whichever composer is open, and let go when it closes. */}
       <StoryCamera
         open={camera}
-        onClose={() => setCamera(false)}
+        onClose={() => {
+          setCamera(false);
+          shareNextWith(null);
+        }}
         onPhoto={fromCamera}
         onVideo={fromCamera}
         onGallery={() => media.open()}

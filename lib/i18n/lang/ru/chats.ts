@@ -606,4 +606,6 @@ export const ru: Translation<typeof en> = {
   "folders.idea.work": "Работа",
   "folders.idea.college": "Учёба",
   "new.bySeen": "Последний визит",
+  "sendingPhoto": "отправляет фото",
+  "sendingFile": "отправляет файл",
 };

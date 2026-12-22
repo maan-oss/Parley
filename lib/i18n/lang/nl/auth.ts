@@ -79,4 +79,11 @@ export const nl: Translation<typeof en> = {
   "oauth.google": "Doorgaan met Google",
   "oauth.apple": "Doorgaan met Apple",
   "oauth.or": "of",
+  "field.firstName": "Voornaam",
+  "field.lastName": "Achternaam",
+  "phone.country": "Land",
+  "phone.pickCountry": "Kies je land",
+  "phone.search": "Landen zoeken",
+  "phone.none": "Geen land gevonden",
+  "phone.code": "Landcode",
 };

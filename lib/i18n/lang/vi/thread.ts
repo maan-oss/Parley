@@ -964,4 +964,8 @@ export const vi: Translation<typeof en> = {
   "send.silentLate": "Đã khuya: {name} sẽ không bị đánh thức",
   "send.viewOnceSub": "Biến mất khỏi cuộc trò chuyện sau khi xem",
   "event.pin": "Ghim trong cuộc trò chuyện đến khi kết thúc",
+  "intro.short": "Đã mã hóa",
+  "slowMode.on": "Chế độ chậm đang bật, chờ {time}",
+  "search.asList": "Hiện dạng danh sách",
+  "search.asChat": "Hiện dạng đoạn chat",
 };

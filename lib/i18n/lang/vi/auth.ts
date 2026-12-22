@@ -79,4 +79,11 @@ export const vi: Translation<typeof en> = {
   "oauth.google": "Tiếp tục với Google",
   "oauth.apple": "Tiếp tục với Apple",
   "oauth.or": "hoặc",
+  "field.firstName": "Tên",
+  "field.lastName": "Họ",
+  "phone.country": "Quốc gia",
+  "phone.pickCountry": "Chọn quốc gia của bạn",
+  "phone.search": "Tìm quốc gia",
+  "phone.none": "Không tìm thấy quốc gia nào",
+  "phone.code": "Mã quốc gia",
 };

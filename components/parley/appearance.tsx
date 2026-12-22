@@ -253,16 +253,28 @@ export function themeBackground(p: { mode: ThemeMode; wallpaper: string }, tile 
 }
 
 // A theme as a swatch: its background with one thick bubble received and one sent, and nothing else (Telegram's).
-export function ThemeSwatch({ preset, accent, style = "bubbles" }: { preset: ThemePreset; accent: string | null; style?: MessageStyle }) {
+export function ThemeSwatch({ preset, accent, style = "bubbles", tall = false }: { preset: ThemePreset; accent: string | null; style?: MessageStyle; tall?: boolean }) {
   const s = SURFACE[preset.mode];
   const out = accent ?? preset.accent ?? s.ink;
   const c = { bg: s.bg, in: s.inBg, inText: s.inText, out, outText: textOn(out) };
   // Plain has no bubble for what comes in; a swatch has no words to show it by, so it keeps a faint one.
   const face = (mine: boolean) => ({ ...messageFace(style === "plain" ? "bubbles" : style, mine, c), ...(style === "plain" && !mine ? { opacity: 0.55 } : null), padding: 0 });
   return (
-    <span aria-hidden className="absolute inset-0 block" style={{ background: themeBackground(preset, 120) }}>
-      <span className="absolute start-[11%] top-[17%] h-[27%] w-[62%] rounded-[999px]" style={face(false)} />
-      <span className="absolute end-[11%] bottom-[17%] h-[27%] w-[62%] rounded-[999px]" style={face(true)} />
+    <span aria-hidden className="absolute inset-0 block" style={{ background: themeBackground(preset, tall ? 220 : 120) }}>
+      {tall ? (
+        // A little chat: two in, two out.
+        <span className="absolute inset-x-[9%] inset-y-[9%] flex flex-col justify-end gap-[6px]">
+          <span className="h-[18px] w-[58%] self-start rounded-[9px]" style={{ ...face(false), borderRadius: 9 }} />
+          <span className="h-[28px] w-[74%] self-start rounded-[11px]" style={{ ...face(false), borderRadius: 11 }} />
+          <span className="h-[18px] w-[52%] self-end rounded-[9px]" style={{ ...face(true), borderRadius: 9 }} />
+          <span className="h-[28px] w-[70%] self-end rounded-[11px]" style={{ ...face(true), borderRadius: 11 }} />
+        </span>
+      ) : (
+        <>
+          <span className="absolute start-[11%] top-[17%] h-[27%] w-[62%] rounded-[999px]" style={face(false)} />
+          <span className="absolute end-[11%] bottom-[17%] h-[27%] w-[62%] rounded-[999px]" style={face(true)} />
+        </>
+      )}
     </span>
   );
 }
@@ -323,7 +335,7 @@ export function MessageStyleCards({ value, onPick, labels, label, preset, accent
         const on = value === o;
         const face = (mine: boolean) => ({ borderRadius: "13px", paddingInline: "10px", paddingBlock: "4px", ...messageFace(o, mine, c) });
         return (
-          <button key={o} type="button" role="radio" aria-checked={on} data-message-style={o} onClick={() => onPick(o)} className="group flex w-[104px] shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-none">
+          <button key={o} type="button" role="radio" aria-checked={on} aria-label={labels[o]} data-message-style={o} onClick={() => onPick(o)} className="group flex w-[104px] shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-none">
             <span className="relative block h-[92px] w-full">
               <span className="absolute inset-0 flex flex-col justify-center gap-1.5 overflow-hidden rounded-[18px] px-2.5 text-[15px] leading-[1.25] font-medium ring-1 ring-foreground/[0.1] transition-transform group-active:scale-[0.96]" style={{ background: themeBackground(preset, 176) }}>
                 <span className="self-start" style={face(false)}>

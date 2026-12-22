@@ -964,4 +964,8 @@ export const sw: Translation<typeof en> = {
   "send.silentLate": "Ni usiku: {name} hataamshwa",
   "send.viewOnceSub": "Hutoweka kwenye gumzo ikishaonekana",
   "event.pin": "Bandika kwenye gumzo hadi iishe",
+  "intro.short": "Imesimbwa",
+  "slowMode.on": "Hali ya polepole imewashwa, subiri {time}",
+  "search.asList": "Onyesha kama orodha",
+  "search.asChat": "Onyesha kama gumzo",
 };

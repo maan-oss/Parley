@@ -6,10 +6,12 @@ import type { NextConfig } from "next";
 // Inline scripts are still allowed: a nonce for each page would need every page drawn per request, while Parley's pages are
 // drawn ahead (cacheComponents) and kept on the device for opening offline (public/sw-core.js). React escapes everything
 // people write, and no page puts raw HTML from people on the page, which is what that would guard against.
+// Google's reCAPTCHA and sign-in helper are let in by their own paths alone: Firebase asks for them as it texts a sign-up code
+// or opens Google's or Apple's sign-in (lib/phone-sms.ts), and neither worked in a browser without them.
 const MAPS = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ? " 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com" : "";
 // The development server evaluates its modules.
 const DEV = process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : "";
-const SCRIPT_POLICY = `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${MAPS}${DEV}; worker-src 'self' blob:`;
+const SCRIPT_POLICY = `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://apis.google.com${MAPS}${DEV}; worker-src 'self' blob:`;
 
 const nextConfig: NextConfig = {
   // Set for a build made to test face unlock with a still photo as the camera (components/parley/face-setup.tsx); "0" in every

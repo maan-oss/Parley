@@ -16,7 +16,8 @@ const LINK_MIN_MS = 3_600_000;
 // How long a link made for a set time keeps working after that time, for a call that runs on.
 const AFTER_START_MS = 6 * 3_600_000;
 const ID = /^cl_[A-Za-z0-9-]{8,64}$/;
-const TOKEN = /^[A-Za-z0-9_-]{32,128}$/;
+// Twelve letters (72 bits), short enough to read in a message; links made before are 43 and still work.
+const TOKEN = /^[A-Za-z0-9_-]{12,128}$/;
 
 export interface CallLinkRow {
   id: string;
@@ -76,7 +77,7 @@ export function checkedStart(now: number, startsAt: unknown): number | null {
   return startsAt >= now - 10 * 60_000 && startsAt <= now + LINK_MAX_MS ? Math.round(startsAt) : null;
 }
 export async function insertLink(creatorId: string, media: CallMedia, approval = false, until?: number, plan: LinkPlan = {}): Promise<{ row: CallLinkRow; token: string }> {
-  const token = randomToken();
+  const token = randomToken().slice(0, 12);
   const now = Date.now();
   const startsAt = checkedStart(now, plan.startsAt);
   const expiresAt = linkExpiry(now, until, { expiresAt: plan.expiresAt, startsAt: startsAt ?? undefined });

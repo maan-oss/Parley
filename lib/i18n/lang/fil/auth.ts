@@ -79,4 +79,11 @@ export const fil: Translation<typeof en> = {
   "oauth.google": "Magpatuloy gamit ang Google",
   "oauth.apple": "Magpatuloy gamit ang Apple",
   "oauth.or": "o",
+  "field.firstName": "Pangalan",
+  "field.lastName": "Apelyido",
+  "phone.country": "Bansa",
+  "phone.pickCountry": "Piliin ang bansa mo",
+  "phone.search": "Maghanap ng bansa",
+  "phone.none": "Walang nahanap na bansa",
+  "phone.code": "Code ng bansa",
 };

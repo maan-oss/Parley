@@ -964,4 +964,8 @@ export const bg: Translation<typeof en> = {
   "send.silentLate": "Късно е: {name} няма да се събуди",
   "send.viewOnceSub": "Изчезва от чата след преглед",
   "event.pin": "Закачи в чата, докато приключи",
+  "intro.short": "Шифровано",
+  "slowMode.on": "Бавният режим е включен, изчакай {time}",
+  "search.asList": "Показване като списък",
+  "search.asChat": "Показване като чат",
 };

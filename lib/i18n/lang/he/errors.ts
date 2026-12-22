@@ -487,4 +487,7 @@ export const he: Translation<typeof en> = {
   "auth.oauthTaken": "לחשבון הזה כבר יש חשבון Parley. כדאי להיכנס איתו.",
   "qr.tooMany": "יותר מדי קודים חדשים בבת אחת. אפשר לנסות שוב בעוד דקה.",
   "channels.videoTooLong": "הסרטון ארוך מדי. נסו סרטון של פחות מדקה.",
+  "channels.slowWait": "המצב האיטי פועל, יש להמתין {seconds} שנ׳",
+  "channels.linkShape": "יש להשתמש ב-a–z,‏ 0–9 ו-_, לפחות 5 תווים.",
+  "channels.linkTaken": "הקישור הזה תפוס.",
 };

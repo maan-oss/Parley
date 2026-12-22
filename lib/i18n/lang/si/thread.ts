@@ -964,4 +964,8 @@ export const si: Translation<typeof en> = {
   "send.silentLate": "රෑ වෙලා: {name} අවදි නොවේ",
   "send.viewOnceSub": "දුටු පසු චැට් එකෙන් නැති වේ",
   "event.pin": "අවසන් වන තුරු චැට් එකේ අමුණන්න",
+  "intro.short": "සංකේතනය කළ",
+  "slowMode.on": "මන්දගාමී ප්‍රකාරය සක්‍රීයයි, {time} රැඳෙන්න",
+  "search.asList": "ලැයිස්තුවක් ලෙස පෙන්වන්න",
+  "search.asChat": "කතාබස් ලෙස පෙන්වන්න",
 };

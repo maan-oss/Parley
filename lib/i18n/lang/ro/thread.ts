@@ -994,4 +994,8 @@ export const ro: Translation<typeof en> = {
   "send.silentLate": "E târziu: {name} nu va fi trezit",
   "send.viewOnceSub": "Dispare din chat după ce e văzut",
   "event.pin": "Fixează în chat până se termină",
+  "intro.short": "Criptat",
+  "slowMode.on": "Modul lent este activ, așteaptă {time}",
+  "search.asList": "Arată ca o listă",
+  "search.asChat": "Arată ca o conversație",
 };

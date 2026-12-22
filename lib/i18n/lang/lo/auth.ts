@@ -79,4 +79,11 @@ export const lo: Translation<typeof en> = {
   "oauth.google": "ສືບຕໍ່ດ້ວຍ Google",
   "oauth.apple": "ສືບຕໍ່ດ້ວຍ Apple",
   "oauth.or": "ຫຼື",
+  "field.firstName": "ຊື່",
+  "field.lastName": "ນາມສະກຸນ",
+  "phone.country": "ປະເທດ",
+  "phone.pickCountry": "ເລືອກປະເທດຂອງທ່ານ",
+  "phone.search": "ຊອກຫາປະເທດ",
+  "phone.none": "ບໍ່ພົບປະເທດ",
+  "phone.code": "ລະຫັດປະເທດ",
 };

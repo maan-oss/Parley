@@ -487,4 +487,7 @@ export const tr: Translation<typeof en> = {
   "auth.oauthTaken": "O hesabın zaten bir Parley hesabı var. Onunla giriş yap.",
   "qr.tooMany": "Aynı anda çok fazla yeni kod. Bir dakika sonra tekrar deneyin.",
   "channels.videoTooLong": "Video çok uzun. Bir dakikadan kısa birini dene.",
+  "channels.slowWait": "Yavaş mod açık, {seconds} sn bekle",
+  "channels.linkShape": "a–z, 0–9 ve _ kullan, en az 5 karakter.",
+  "channels.linkTaken": "Bu bağlantı alınmış.",
 };

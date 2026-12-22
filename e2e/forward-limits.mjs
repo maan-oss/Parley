@@ -45,7 +45,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -197,7 +197,7 @@ try {
     return file;
   });
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(paths);
-  await A.getByLabel("Add a caption", { exact: true }).fill(CAPTION);
+  await A.getByPlaceholder("Add a caption").fill(CAPTION);
   await A.getByRole("button", { name: "Send", exact: true }).last().click();
   await bubble(A, CAPTION).waitFor({ timeout: 60000 });
   await A.waitForTimeout(1500);

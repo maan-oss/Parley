@@ -79,4 +79,11 @@ export const az: Translation<typeof en> = {
   "oauth.google": "Google ilə davam et",
   "oauth.apple": "Apple ilə davam et",
   "oauth.or": "və ya",
+  "field.firstName": "Ad",
+  "field.lastName": "Soyad",
+  "phone.country": "Ölkə",
+  "phone.pickCountry": "Ölkəni seç",
+  "phone.search": "Ölkə axtar",
+  "phone.none": "Ölkə tapılmadı",
+  "phone.code": "Ölkə kodu",
 };

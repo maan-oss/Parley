@@ -2,6 +2,7 @@ import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
 import { AuthScreen } from "@/components/parley/auth-screen";
 import { HELLO_COOKIE } from "@/lib/first-run";
+import { phoneProofConfig } from "@/lib/server/phone-proof";
 import { APP_MARK } from "@/lib/session-policy";
 
 // Not redirected on the server: creating an account sets the session cookie, which re-renders this page,
@@ -20,5 +21,5 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
   // starts from it.
   const inApp = ((await headers()).get("user-agent") ?? "").includes(APP_MARK);
   const seen = (await cookies()).get(HELLO_COOKIE)?.value === "1";
-  return <AuthScreen linkToken={token} create={fresh === "1"} endedNote={ended === "1"} seen={seen} inApp={inApp} />;
+  return <AuthScreen linkToken={token} create={fresh === "1"} endedNote={ended === "1"} seen={seen} inApp={inApp} proof={phoneProofConfig()} />;
 }

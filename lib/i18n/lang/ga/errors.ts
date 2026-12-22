@@ -502,4 +502,7 @@ export const ga: Translation<typeof en> = {
   "auth.oauthTaken": "Tá cuntas Parley ag an gcuntas sin cheana. Sínigh isteach leis sin ina ionad.",
   "qr.tooMany": "An iomarca cód nua in éineacht. Bain triail eile as i gceann nóiméid.",
   "channels.videoTooLong": "Tá an físeán sin rófhada. Bain triail as ceann faoi bhun nóiméid.",
+  "channels.slowWait": "Tá an mód mall ar siúl, fan {seconds} s",
+  "channels.linkShape": "Úsáid a–z, 0–9 agus _, 5 charachtar ar a laghad.",
+  "channels.linkTaken": "Tá an nasc sin tógtha.",
 };

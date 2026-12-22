@@ -79,4 +79,11 @@ export const nb: Translation<typeof en> = {
   "oauth.google": "Fortsett med Google",
   "oauth.apple": "Fortsett med Apple",
   "oauth.or": "eller",
+  "field.firstName": "Fornavn",
+  "field.lastName": "Etternavn",
+  "phone.country": "Land",
+  "phone.pickCountry": "Velg landet ditt",
+  "phone.search": "Søk etter land",
+  "phone.none": "Fant ikke noe land",
+  "phone.code": "Landskode",
 };

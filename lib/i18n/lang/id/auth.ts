@@ -79,4 +79,11 @@ export const id: Translation<typeof en> = {
   "oauth.google": "Lanjutkan dengan Google",
   "oauth.apple": "Lanjutkan dengan Apple",
   "oauth.or": "atau",
+  "field.firstName": "Nama depan",
+  "field.lastName": "Nama belakang",
+  "phone.country": "Negara",
+  "phone.pickCountry": "Pilih negaramu",
+  "phone.search": "Cari negara",
+  "phone.none": "Negara tidak ditemukan",
+  "phone.code": "Kode negara",
 };

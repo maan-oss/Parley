@@ -12,7 +12,7 @@ import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, useIsSplit, FitText, useHoverGlide, PickMark } from "./ui";
+import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, useIsSplit, useHoverGlide, PickMark } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { KeptPresence } from "./kept-presence";
@@ -20,7 +20,7 @@ import { ContactSheet, SearchField, useDirectory } from "./pickers";
 import { ScheduleForm, ScheduleSheet, UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
 import { groupCallHref } from "./call-href";
-import { CallLinkEntry, CallLinkPane, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
+import { CallLinkEntry, CallLinkPane, CallLinkSheet, linkStatus } from "./call-link";
 import { copyText, readKnownLink } from "./call-link-store";
 import { RemindSheet, reminderWhen } from "./call-reminders";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
@@ -73,8 +73,6 @@ export function CallsScreen() {
     setInfo(null);
     setPane((p) => ({ kind: "schedule", call, n: (p?.n ?? 0) + 1 }));
   };
-  // What the space beside the log shows now, so the shortcut for it is lit.
-  const shows = !split ? null : info ? "info" : pane ? (pane.kind === "link" ? (pane.id ? "link-open" : "link") : "schedule") : "call";
 
   // Missed means calls that came in and weren't answered, as in WhatsApp: not my own calls that went unanswered.
   // A voice chat shows in Calls only for the people who joined it, and is never a missed call: it rang no one.
@@ -168,6 +166,8 @@ export function CallsScreen() {
   };
 
   const headerItems: MenuItem[] = [
+    { key: "call", label: t("calls.shortcuts.call"), icon: Phone, onSelect: startCall },
+    { key: "link", label: t("calls.link.new"), icon: Link2, onSelect: () => openLink(null) },
     { key: "schedule", label: t("calls.header.schedule"), icon: CalendarClock, onSelect: () => openSchedule(null) },
     { key: "fav", label: t("calls.menu.manageFavorites"), icon: Star, onSelect: () => setFavPick(true), divider: true },
     ...(state.calls.length
@@ -224,15 +224,10 @@ export function CallsScreen() {
               data-search-aside=""
               data-aside-away={fold.on ? "" : undefined}
             >
-        {/* The row of shortcuts: call someone, schedule a call, then the favourites, then a way to pick them. Parley has no
-            phone numbers, so there is no keypad: people are called by who they are. */}
+        {/* Your favourites, a tap from a call, when there are some. Calling someone, scheduling and picking favourites are in the
+            … and the + at the top, on a computer as on a phone. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
-        {/* On a phone, Call and Schedule are the + and … at the top (as the app has them), so the row is only the favourites,
-            and only when there are some. */}
-        <div role="group" aria-label={t("calls.shortcuts.label")} className={cn("no-scrollbar mt-2 -mb-3 gap-2 overflow-x-auto px-4 pt-3 pb-4 md:flex md:justify-start md:gap-4 md:px-6", favorites.length > 0 ? "flex" : "hidden")}>
-          {/* On a computer each opens its form beside the log, and stays lit while it is there. */}
-          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} on={shows === "call"} className="max-md:hidden" />
-          <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => openSchedule(null)} on={shows === "schedule"} className="max-md:hidden" />
+        <div role="group" aria-label={t("calls.shortcuts.label")} className={cn("no-scrollbar mt-2 -mb-3 gap-2 overflow-x-auto px-4 pt-3 pb-4 md:gap-4 md:px-6", favorites.length > 0 ? "flex" : "hidden")}>
           {/* A favourite added or taken off grows in or shrinks away where it is, and the ones after it slide along. A right-click
               (or a long press) on one offers calling them by video, or taking them off. */}
           <AnimatePresence initial={false} mode="popLayout">
@@ -257,13 +252,8 @@ export function CallsScreen() {
                 <span className="w-full truncate text-center text-[12.5px] font-medium">{u.name.split(" ")[0]}</span>
               </motion.button>
             ))}
-            <motion.div key="pick" layout="position" transition={FAV_MOVE} className="shrink-0 max-md:hidden">
-              <Shortcut icon={Star} label={t("calls.shortcuts.favorites")} onClick={() => setFavPick(true)} />
-            </motion.div>
           </AnimatePresence>
         </div>
-
-        <NewCallLinkRow onClick={() => openLink(null)} on={shows === "link"} />
 
         {ongoing.length > 0 && (
           <>
@@ -544,19 +534,6 @@ function PaneForm({ title, onClose, children }: { title: string; onClose: () => 
 
 // A favourite coming, going or moving along the row: a smooth spring, no bounce.
 const FAV_MOVE = { type: "spring", visualDuration: 0.3, bounce: 0 } as const;
-
-// One of the round shortcuts at the top of Calls, with its name under it, the size of a favourite's picture.
-function Shortcut({ icon: Icon, label, onClick, on = false, className }: { icon: typeof Phone; label: string; onClick: () => void; on?: boolean; className?: string }) {
-  return (
-    <button type="button" onClick={onClick} aria-pressed={on || undefined} className={cn("group flex w-[76px] shrink-0 flex-col items-center gap-1.5", className)}>
-      {/* A soft filled circle with no outline, as the title bar's buttons are; in metal while what it opens is beside the log. */}
-      <span className={cn("grid size-[60px] place-items-center rounded-full transition-[transform,background-color] duration-200 group-active:scale-[0.96]", on ? "metal" : "bg-foreground/[0.065] text-foreground group-hover:bg-foreground/[0.1] group-active:bg-foreground/[0.13]")}>
-        <Icon size={23} strokeWidth={1.9} aria-hidden />
-      </span>
-      <FitText min={0.72} className="w-full text-center text-[12.5px] font-medium">{label}</FitText>
-    </button>
-  );
-}
 
 // Beside the log on a computer: who to call. A search by name or username, then your favourites and the people you know,
 // each with a voice and a video key, so a call is one press from here.

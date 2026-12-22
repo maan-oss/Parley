@@ -574,4 +574,6 @@ export const gu: Translation<typeof en> = {
   "folders.idea.work": "કામ",
   "folders.idea.college": "કૉલેજ",
   "new.bySeen": "છેલ્લે જોયા",
+  "sendingPhoto": "ફોટો મોકલે છે",
+  "sendingFile": "ફાઇલ મોકલે છે",
 };

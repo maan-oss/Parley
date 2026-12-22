@@ -574,4 +574,6 @@ export const ur: Translation<typeof en> = {
   "folders.idea.work": "کام",
   "folders.idea.college": "کالج",
   "new.bySeen": "آخری بار دیکھا گیا",
+  "sendingPhoto": "تصویر بھیج رہے ہیں",
+  "sendingFile": "فائل بھیج رہے ہیں",
 };

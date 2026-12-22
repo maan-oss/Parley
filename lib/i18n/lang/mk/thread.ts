@@ -964,4 +964,8 @@ export const mk: Translation<typeof en> = {
   "send.silentLate": "Доцна е: {name} нема да се разбуди",
   "send.viewOnceSub": "Исчезнува од разговорот по гледање",
   "event.pin": "Закачи во разговорот додека не заврши",
+  "intro.short": "Шифрирано",
+  "slowMode.on": "Бавниот режим е вклучен, почекај {time}",
+  "search.asList": "Прикажи како список",
+  "search.asChat": "Прикажи како разговор",
 };

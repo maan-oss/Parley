@@ -968,4 +968,8 @@ export const ka: Translation<typeof en> = {
   "send.silentLate": "გვიანია: {name} არ გაიღვიძებს",
   "send.viewOnceSub": "ნახვის შემდეგ ჩატიდან ქრება",
   "event.pin": "ჩატში მიმაგრება დასრულებამდე",
+  "intro.short": "დაშიფრულია",
+  "slowMode.on": "ნელი რეჟიმი ჩართულია, დაელოდე {time}",
+  "search.asList": "სიად ჩვენება",
+  "search.asChat": "ჩატად ჩვენება",
 };

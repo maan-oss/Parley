@@ -43,7 +43,7 @@ import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./pr
 import { usePinChat } from "./pin-limit";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
+import { BackChevron, useRootMark, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -52,7 +52,6 @@ import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type M
 import { useLocalTranscripts } from "./voice-words";
 import { useDirectory } from "./directory";
 import { openDirect } from "@/app/actions";
-import dynamic from "next/dynamic";
 // Loaded after the list: it says nothing until a server answer arrives anyway.
 import { answered } from "@/lib/i18n/errors";
 import { startedChat } from "./app-nav";
@@ -190,17 +189,8 @@ const AddToFolderSheet = lazyPart(() => loadFolders().then((m) => m.AddToFolderS
 const LabelChatSheet = lazyPart(() => import("./label-sheets").then((m) => m.LabelChatSheet));
 // The selection's header actions load with the first selection (or once idle, below).
 const loadSelect = () => import("./chat-select");
-// The long-press preview, and broadcast lists for the few who keep any.
+// Broadcast lists for the few who keep any.
 const BroadcastSection = lazyPart(() => import("./broadcast-list").then((m) => m.BroadcastSection));
-// A hold of a row lifts it with its last messages. The code is fetched soon after the list is up (below) and again as a
-// finger goes down, and the menu opens only once it is here (openMenuFor), so the card never comes up empty and then
-// fills in: a hold right after the app opens used to lift a blank card for a third of a second.
-let Peek: typeof import("./chat-peek").ChatPeek | null = null;
-const loadPeek = () =>
-  import("./chat-peek").then((m) => {
-    Peek = m.ChatPeek;
-    return m;
-  });
 const SelectHeaderActions = lazyPart(() => loadSelect().then((m) => m.SelectHeaderActions));
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
   return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
@@ -275,7 +265,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // Kept mounted once opened, so closing it slides it away instead of cutting it off.
   const inviteSeen = useLatch(inviting);
   usePreloadChatSheets();
-  useEffect(() => whenIdle(() => Promise.all([loadThread(), loadPeek()]), 800), []);
+  useEffect(() => whenIdle(() => Promise.all([loadThread()] ), 800), []);
   // And what a chat fetches in its first seconds (its info page, the sticker and GIF tabs' code), while the list is at rest:
   // left to the first chat opened, a few hundred kilobytes of code arrived and ran just as the person began to use it.
   useEffect(() => whenIdle(() => Promise.all([import("./info"), import("./gif-panel"), import("./sticker-panel"), import("./invite")]), 3200), []);
@@ -512,11 +502,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
   const openMenuFor = (chat: Chat, x: number, y: number) => {
     setSwiped(null);
-    if (Peek) return setMenu({ chat, x, y });
-    // The preview's code is still on its way (a hold the moment the app opens): the menu waits the moment it takes, so the
-    // card comes up whole. Should it not come (offline, not kept), the menu opens without it.
-    const open = () => setMenu({ chat, x, y });
-    void loadPeek().then(open, open);
+    setMenu({ chat, x, y });
   };
 
   const toggleShortcut = (chatId: string) => {
@@ -689,12 +675,14 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
   // The rows are memo'd (ChatRow) and keep the functions they were drawn with, so what a row calls goes through `latest`:
   // this render's functions and chats, set after each render, so a row drawn earlier still acts on the current chat.
-  const latest = useRef({ actionsFor, openMenuFor, togglePick, markRead, chat: (id: Id) => state.chats.find((c) => c.id === id) });
+  // While chats are being chosen the tab bar steps away (globals.css).
+  useRootMark("data-selecting", selecting);
+  const latest = useRef({ actionsFor, openMenuFor, togglePick, markRead, selectKey, chat: (id: Id) => state.chats.find((c) => c.id === id) });
   useLayoutEffect(() => {
-    latest.current = { actionsFor, openMenuFor, togglePick, markRead, chat: (id: Id) => state.chats.find((c) => c.id === id) };
+    latest.current = { actionsFor, openMenuFor, togglePick, markRead, selectKey, chat: (id: Id) => state.chats.find((c) => c.id === id) };
   });
   // A row's functions, made once per chat: each looks the chat up again when it runs.
-  const rowFns = useRef(new Map<Id, Pick<RowProps, "onSwipe" | "onMenu" | "actions" | "markRead"> & { toggle: () => void }>());
+  const rowFns = useRef(new Map<Id, Pick<RowProps, "onSwipe" | "onMenu" | "onHold" | "actions" | "markRead"> & { toggle: () => void }>());
   const fnsFor = (id: Id) => {
     let fns = rowFns.current.get(id);
     if (!fns) {
@@ -704,6 +692,10 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       };
       fns = {
         onSwipe: (on: boolean) => setSwiped((cur) => (on ? id : cur === id ? null : cur)),
+        onHold: () => {
+          setSwiped(null);
+          setSelection({ key: latest.current.selectKey, picked: new Set([id]) });
+        },
         onMenu: (x: number, y: number) => {
           const chat = latest.current.chat(id);
           if (chat) latest.current.openMenuFor(chat, x, y);
@@ -761,6 +753,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       open: swiped === chat.id,
       onSwipe: fns.onSwipe,
       onMenu: fns.onMenu,
+      onHold: fns.onHold,
       select: selecting ? { picked: picked.has(chat.id), toggle: fns.toggle } : undefined,
       actions: fns.actions,
       typers: (typing[chat.id] ?? []).flatMap((x) => {
@@ -1009,7 +1002,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                 {s.badge}
               </button>
             ))}
-            <div aria-hidden className="ms-[80px] h-px bg-foreground/[0.07] md:ms-[84px]" />
+            <div aria-hidden className="mx-5 mt-0.5 h-px bg-foreground/[0.07] md:mx-6" />
           </div>
         </Folding>
 
@@ -1216,9 +1209,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         items={menu ? chatItems(menu.chat) : []}
         anchor={menu ? { x: menu.x, y: menu.y } : null}
         title={menu?.chat.name}
-        // Held on a phone, the chat lifts over the list with its last messages: a look that marks nothing read.
-        preview={menu && Peek ? <Peek chat={menu.chat} state={state} /> : undefined}
-        onPreview={menu ? () => router.push(`/chats/${menu.chat.id}`) : undefined}
       />
     </aside>
   );
@@ -1634,6 +1624,7 @@ function ChatRowView({
   open,
   onSwipe,
   onMenu,
+  onHold,
   actions,
   typers,
   locale,
@@ -1664,6 +1655,8 @@ function ChatRowView({
   open: boolean;
   onSwipe: (open: boolean) => void;
   onMenu: (x: number, y: number) => void;
+  // Held with a finger: choosing starts, with this chat chosen.
+  onHold: () => void;
   actions: RowActions;
   typers: { name: string; kind: TypingKind }[];
   locale: string;
@@ -1771,11 +1764,8 @@ function ChatRowView({
     held.current = false;
     if (selecting) return;
     if (e.pointerType === "mouse") return;
-    const target = e.currentTarget as HTMLElement;
     cancelPress();
     setHolding(true);
-    // The lifted preview's code, should the idle fetch not have come yet: a hold takes longer than it does to arrive.
-    void loadPeek().catch(() => {});
     press.current = {
       x: e.clientX,
       y: e.clientY,
@@ -1784,10 +1774,9 @@ function ChatRowView({
         press.current = null;
         setHolding(false);
         haptic("light");
-        // The menu comes up under the finger: lifting it must not tap one of the menu's rows.
+        // Lifting the finger must not take the chat back off.
         swallowNextClick();
-        const r = target.getBoundingClientRect();
-        onMenu(r.left + 24, r.bottom);
+        onHold();
       }, 460),
     };
   };
@@ -1899,7 +1888,7 @@ function ChatRowView({
           className={cn(
             // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
             // against it (the name near the picture's top, the last message under it), as a phone's list reads.
-            "relative flex items-center gap-3 px-4 py-2.5 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-6 md:py-2.5",
+            "relative flex items-center gap-3 px-4 py-[7px] outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-6 md:py-2.5",
             "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:active:bg-transparent",
           )}
         >

@@ -35,7 +35,8 @@ async function photoAllowed(viewer: string, id: string): Promise<boolean> {
     );
     if (!allowed) return false;
   }
-  const chat =await one<{ id: string }>("SELECT id FROM chats WHERE photo = ?", [id]);
+  // A channel's own picture is seen by anyone who can see the channel (its name is, by anyone with its address).
+  const chat = await one<{ id: string }>("SELECT id FROM chats WHERE photo = ?", [id]);
   if (chat) {
     const member = await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [chat.id, viewer]);
     const invite = await one("SELECT 1 FROM invites WHERE chat_id = ?", [chat.id]);

@@ -505,4 +505,7 @@ export const pl: Translation<typeof en> = {
   "auth.oauthTaken": "To konto ma już konto Parley. Zaloguj się nim.",
   "qr.tooMany": "Zbyt wiele nowych kodów naraz. Spróbuj ponownie za minutę.",
   "channels.videoTooLong": "Ten film jest za długi. Spróbuj krótszego niż minuta.",
+  "channels.slowWait": "Tryb powolny jest włączony, poczekaj {seconds} s",
+  "channels.linkShape": "Użyj a–z, 0–9 i _, co najmniej 5 znaków.",
+  "channels.linkTaken": "Ten link jest zajęty.",
 };

@@ -79,4 +79,11 @@ export const ky: Translation<typeof en> = {
   "oauth.google": "Google менен улантуу",
   "oauth.apple": "Apple менен улантуу",
   "oauth.or": "же",
+  "field.firstName": "Аты",
+  "field.lastName": "Фамилиясы",
+  "phone.country": "Өлкө",
+  "phone.pickCountry": "Өлкөңүздү тандаңыз",
+  "phone.search": "Өлкөлөрдү издөө",
+  "phone.none": "Өлкө табылган жок",
+  "phone.code": "Өлкө коду",
 };

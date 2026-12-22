@@ -45,7 +45,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -172,7 +172,7 @@ try {
   await A.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   const files = await photos(A, 3);
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(files);
-  await A.getByLabel("Add a caption", { exact: true }).waitFor({ timeout: T });
+  await A.getByPlaceholder("Add a caption").waitFor({ timeout: T });
   await A.getByRole("button", { name: "Send", exact: true }).last().click();
   await check("Ben replies to the album's second photo from the viewer, and the quote shows that photo", (async () => {
     await B.goto(`${BASE}${chatPath}`);

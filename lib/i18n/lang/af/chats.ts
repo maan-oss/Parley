@@ -574,4 +574,6 @@ export const af: Translation<typeof en> = {
   "folders.idea.work": "Werk",
   "folders.idea.college": "Universiteit",
   "new.bySeen": "Laas gesien",
+  "sendingPhoto": "stuur ’n foto",
+  "sendingFile": "stuur ’n lêer",
 };

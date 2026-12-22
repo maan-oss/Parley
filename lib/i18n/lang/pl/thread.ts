@@ -1024,4 +1024,8 @@ export const pl: Translation<typeof en> = {
   "send.silentLate": "Jest późno: {name} się nie obudzi",
   "send.viewOnceSub": "Znika z czatu po obejrzeniu",
   "event.pin": "Przypnij w czacie do końca wydarzenia",
+  "intro.short": "Zaszyfrowane",
+  "slowMode.on": "Tryb powolny jest włączony, poczekaj {time}",
+  "search.asList": "Pokaż jako listę",
+  "search.asChat": "Pokaż jako czat",
 };

@@ -58,6 +58,8 @@ export const en = {
   typing: "typing",
   typingNames_one: "{names} typing",
   typingNames_other: "{names} typing",
+  "sendingPhoto": "sending a photo",
+  "sendingFile": "sending a file",
   recording: "recording audio",
   recordingNames_one: "{names} recording audio",
   recordingNames_other: "{names} recording audio",

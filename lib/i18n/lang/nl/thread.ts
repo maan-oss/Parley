@@ -964,4 +964,8 @@ export const nl: Translation<typeof en> = {
   "send.silentLate": "Het is laat: {name} wordt niet gewekt",
   "send.viewOnceSub": "Weg uit de chat zodra het gezien is",
   "event.pin": "Vastzetten in de chat tot het voorbij is",
+  "intro.short": "Versleuteld",
+  "slowMode.on": "Langzame modus staat aan, wacht {time}",
+  "search.asList": "Als lijst tonen",
+  "search.asChat": "Als chat tonen",
 };

@@ -461,7 +461,7 @@ object QrCodeSheet {
         fun found(text: String) {
             val path = parleyPath(text)
             if (path == null) { problem = t("errors.qr.notParley"); return }
-            val token = Regex("^/add/([A-Za-z0-9_-]{20,64})$").find(path)?.groupValues?.get(1)
+            val token = Regex("^/add/([A-Za-z0-9_-]{8,64})$").find(path)?.groupValues?.get(1)
             if (token == null) { close(); openOnWeb(nav, path); return }
             problem = null; reading = true
             scope.launch {

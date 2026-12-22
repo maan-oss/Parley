@@ -964,4 +964,8 @@ export const gu: Translation<typeof en> = {
   "send.silentLate": "મોડું થયું છે: {name} ની ઊંઘ નહીં બગડે",
   "send.viewOnceSub": "જોયા પછી ચૅટમાંથી ગાયબ",
   "event.pin": "પૂરું થાય ત્યાં સુધી ચૅટમાં પિન કરો",
+  "intro.short": "એન્ક્રિપ્ટેડ",
+  "slowMode.on": "સ્લો મોડ ચાલુ છે, {time} રાહ જુઓ",
+  "search.asList": "યાદી તરીકે બતાવો",
+  "search.asChat": "ચેટ તરીકે બતાવો",
 };

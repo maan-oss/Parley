@@ -53,7 +53,7 @@ async function tap(loc) {
 // Fills the sign-up form (on the welcome page, or over the app when adding) and lands on Chats.
 async function fillSignUp(page, scope, who) {
   await tap(scope.getByRole("button", { name: "Create account", exact: true }));
-  await scope.getByLabel("Your name", { exact: true }).fill(who.name);
+  await scope.getByLabel("First name", { exact: true }).fill(who.name);
   await scope.locator("form button[type=submit]").click();
   await scope.getByLabel("Username", { exact: true }).fill(who.handle);
   await scope.locator("form button[type=submit]").click();

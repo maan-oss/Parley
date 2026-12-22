@@ -574,4 +574,6 @@ export const ja: Translation<typeof en> = {
   "folders.idea.work": "仕事",
   "folders.idea.college": "学校",
   "new.bySeen": "最終オンライン",
+  "sendingPhoto": "写真を送信中",
+  "sendingFile": "ファイルを送信中",
 };

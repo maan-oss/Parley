@@ -487,4 +487,7 @@ export const rw: Translation<typeof en> = {
   "auth.oauthTaken": "Iyo konti isanzwe ifite konti ya Parley. Injira ukoresheje iyo.",
   "qr.tooMany": "Kode nshya nyinshi icyarimwe. Ongera ugerageze nyuma y'umunota.",
   "channels.videoTooLong": "Iyo videwo ni ndende cyane. Gerageza iri munsi y’umunota.",
+  "channels.slowWait": "Uburyo butinda burakora, tegereza amasegonda {seconds}",
+  "channels.linkShape": "Koresha a–z, 0–9 na _, nibura inyuguti 5.",
+  "channels.linkTaken": "Iryo huza ryarafashwe.",
 };

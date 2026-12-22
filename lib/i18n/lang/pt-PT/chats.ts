@@ -584,4 +584,6 @@ export const ptPT: Translation<typeof en> = {
   "folders.idea.work": "Trabalho",
   "folders.idea.college": "Faculdade",
   "new.bySeen": "Visto pela última vez",
+  "sendingPhoto": "a enviar uma foto",
+  "sendingFile": "a enviar um ficheiro",
 };

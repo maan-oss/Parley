@@ -574,4 +574,6 @@ export const ha: Translation<typeof en> = {
   "folders.idea.work": "Aiki",
   "folders.idea.college": "Jami’a",
   "new.bySeen": "An gani na ƙarshe",
+  "sendingPhoto": "yana aika hoto",
+  "sendingFile": "yana aika fayil",
 };

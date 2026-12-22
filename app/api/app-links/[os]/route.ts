@@ -6,7 +6,7 @@
 
 const ANDROID_PACKAGE = "app.parley.messenger";
 // The links the app takes: invites to a group, contacts' codes, call links, channels and communities.
-const PATHS = ["/join/*", "/add/*", "/call-link/*", "/channels/*", "/communities/*"];
+const PATHS = ["/join/*", "/add/*", "/call-link/*", "/channels/*", "/c/*", "/communities/*"];
 
 const json = (body: unknown) => new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
 

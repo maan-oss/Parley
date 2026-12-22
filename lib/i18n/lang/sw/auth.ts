@@ -79,4 +79,11 @@ export const sw: Translation<typeof en> = {
   "oauth.google": "Endelea na Google",
   "oauth.apple": "Endelea na Apple",
   "oauth.or": "au",
+  "field.firstName": "Jina la kwanza",
+  "field.lastName": "Jina la mwisho",
+  "phone.country": "Nchi",
+  "phone.pickCountry": "Chagua nchi yako",
+  "phone.search": "Tafuta nchi",
+  "phone.none": "Hakuna nchi iliyopatikana",
+  "phone.code": "Msimbo wa nchi",
 };

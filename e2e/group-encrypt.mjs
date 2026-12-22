@@ -80,7 +80,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -211,7 +211,8 @@ try {
   // Ada makes a call link and joins its room. Ben opens the link and joins.
   await harvest(A);
   await A.goto(`${BASE}/calls`);
-  await A.getByRole("button", { name: /New call link/ }).click();
+  await A.getByRole("button", { name: "Call log options", exact: true }).first().click();
+    await A.getByRole("menuitem", { name: "New call link" }).click();
   const sheet = panel(A, "New call link");
   await sheet.waitFor({ timeout: T });
   await sheet.getByRole("button", { name: "Create link", exact: true }).click();

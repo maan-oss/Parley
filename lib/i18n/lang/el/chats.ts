@@ -574,4 +574,6 @@ export const el: Translation<typeof en> = {
   "folders.idea.work": "Δουλειά",
   "folders.idea.college": "Σχολή",
   "new.bySeen": "Τελευταία σύνδεση",
+  "sendingPhoto": "στέλνει μια φωτογραφία",
+  "sendingFile": "στέλνει ένα αρχείο",
 };

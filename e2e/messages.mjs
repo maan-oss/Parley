@@ -104,7 +104,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -230,6 +230,8 @@ try {
     if (accept !== "image/*,video/*" || !picker.isMultiple()) throw new Error(`accept ${accept}, multiple ${picker.isMultiple()}`);
   })());
   await picker.setFiles(voFile);
+  // A photo waits in the message box; a tap on it opens the editor.
+  await A.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   const editor = A.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
   const once = editor.getByRole("button", { name: "View once", exact: true });
@@ -291,6 +293,7 @@ try {
   // ===== 2. The photo editor: rotate and crop =====
   const land = await makePng(A, 400, 200, "landscape.png");
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(land);
+  await A.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   await editor.waitFor({ timeout: T });
   await editor.getByRole("button", { name: "Rotate 90°", exact: true }).click();
   await editor.getByRole("button", { name: "Crop", exact: true }).click();
@@ -325,6 +328,8 @@ try {
 
   // The editor on a phone, then closed without sending.
   await B2.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await makePng(A, 900, 1200, "portrait.png"));
+  // A photo waits in the message box; a tap on it opens the editor.
+  await B2.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   const phoneEditor = B2.getByRole("dialog", { name: "Edit photo" });
   await phoneEditor.waitFor({ timeout: T });
   await B2.waitForTimeout(500);

@@ -574,4 +574,6 @@ export const bg: Translation<typeof en> = {
   "folders.idea.work": "Работа",
   "folders.idea.college": "Университет",
   "new.bySeen": "Последно видян",
+  "sendingPhoto": "изпраща снимка",
+  "sendingFile": "изпраща файл",
 };

@@ -487,4 +487,7 @@ export const fil: Translation<typeof en> = {
   "auth.oauthTaken": "May Parley account na ang account na iyon. Iyon na lang ang gamitin sa pag-sign in.",
   "qr.tooMany": "Masyadong maraming bagong code nang sabay. Subukan ulit pagkalipas ng isang minuto.",
   "channels.videoTooLong": "Masyadong mahaba ang video. Subukan ang wala pang isang minuto.",
+  "channels.slowWait": "Naka-on ang slow mode, maghintay ng {seconds} s",
+  "channels.linkShape": "Gumamit ng a–z, 0–9 at _, hindi bababa sa 5 character.",
+  "channels.linkTaken": "Kuha na ang link na iyan.",
 };

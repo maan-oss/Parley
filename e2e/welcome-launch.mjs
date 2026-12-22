@@ -27,7 +27,12 @@ async function createAccount(page, who) {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   const next = () => page.locator("form button[type=submit]").click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  // The phone step is first, and asked only from India.
+  if (who.phone) {
+    await page.locator("#auth-phone").fill(who.phone);
+    await next();
+  }
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await next();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await next();
@@ -35,11 +40,6 @@ async function createAccount(page, who) {
   await next();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await next();
-  // The phone step is asked only from India; elsewhere the birth date's step makes the account.
-  if (who.phone) {
-    await page.locator("#auth-phone").fill(who.phone);
-    await next();
-  }
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
   await saved.focus();
@@ -102,14 +102,6 @@ try {
   await ip.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await ip.goto(`${BASE}/welcome`);
   await ip.getByRole("button", { name: "Create account", exact: true }).click();
-  await ip.getByLabel("Your name", { exact: true }).fill("India Test");
-  await ip.locator("form button[type=submit]").click();
-  await ip.getByLabel("Username", { exact: true }).fill(`in${R}`);
-  await ip.locator("form button[type=submit]").click();
-  await ip.getByLabel("Password", { exact: true }).fill("india-pass-1");
-  await ip.locator("form button[type=submit]").click();
-  await ip.locator("#auth-birthDate").fill("2000-01-01");
-  await ip.locator("form button[type=submit]").click();
   await ip.locator("form button[type=submit]").click();
   const phoneErr = ip.locator("#auth-phone-error");
   await phoneErr.waitFor({ timeout: T });
@@ -118,6 +110,14 @@ try {
   log(phoneLabel && !(await ip.locator("#auth-phone").evaluate((el) => (el.closest("label, div")?.textContent ?? "").includes("optional"))), "the phone field is not marked optional for India");
   await ip.screenshot({ path: path.join(OUT, "signup-india-phone-required.png") });
   await ip.locator("#auth-phone").fill(phone());
+  await ip.locator("form button[type=submit]").click();
+  await ip.getByLabel("First name", { exact: true }).fill("India Test");
+  await ip.locator("form button[type=submit]").click();
+  await ip.getByLabel("Username", { exact: true }).fill(`in${R}`);
+  await ip.locator("form button[type=submit]").click();
+  await ip.getByLabel("Password", { exact: true }).fill("india-pass-1");
+  await ip.locator("form button[type=submit]").click();
+  await ip.locator("#auth-birthDate").fill("2000-01-01");
   await ip.locator("form button[type=submit]").click();
   await ip.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   log(true, "with a number, the account from India is made");

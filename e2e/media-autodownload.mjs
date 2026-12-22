@@ -84,7 +84,7 @@ async function signUp(p, who) {
   await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await p.goto(`${BASE}/welcome`);
   await p.getByRole("button", { name: "Create account", exact: true }).click();
-  await p.getByLabel("Your name", { exact: true }).fill(who.name);
+  await p.getByLabel("First name", { exact: true }).fill(who.name);
   await p.locator("form button[type=submit]").click();
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
   await p.locator("form button[type=submit]").click();
@@ -126,6 +126,8 @@ async function recordNote(p) {
 }
 async function sendPhoto(p, file) {
   await p.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(file);
+  // A photo waits in the message box; a tap on it opens the editor.
+  await p.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   const editor = p.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
   await editor.getByRole("button", { name: "Send photo", exact: true }).click();

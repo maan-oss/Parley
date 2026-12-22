@@ -590,4 +590,6 @@ export const sr: Translation<typeof en> = {
   "folders.idea.work": "Посао",
   "folders.idea.college": "Факултет",
   "new.bySeen": "Последњи пут виђен",
+  "sendingPhoto": "шаље фотографију",
+  "sendingFile": "шаље датотеку",
 };

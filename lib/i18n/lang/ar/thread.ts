@@ -1063,4 +1063,8 @@ export const ar: Translation<typeof en> = {
   "send.silentLate": "الوقت متأخر: لن يستيقظ {name}",
   "send.viewOnceSub": "يختفي من الدردشة بعد مشاهدته",
   "event.pin": "تثبيت في الدردشة حتى ينتهي",
+  "intro.short": "مشفّرة",
+  "slowMode.on": "الوضع البطيء مفعّل، انتظر {time}",
+  "search.asList": "عرض كقائمة",
+  "search.asChat": "عرض كدردشة",
 };

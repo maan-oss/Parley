@@ -13,6 +13,8 @@ import {
   CHANNEL_DESCRIPTION_MAX,
   CHANNEL_FEED_LIMIT,
   CHANNEL_ID,
+  CHANNEL_KEEP_MAX_DAYS,
+  CHANNEL_LINK,
   CHANNEL_NAME_MAX,
   CHANNEL_POLL_DURATIONS,
   CHANNEL_POLL_OPTION_MAX,
@@ -72,7 +74,7 @@ const FOLLOWER_SEARCH_LIMIT = 30;
 const TOP_POSTS = 5;
 
 // The columns that describe a channel, with its follower count. `x` is the inner table, so `f` stays free for callers.
-const INFO = `c.id, c.name, c.description, c.visibility, c.hue, c.official,
+const INFO = `c.id, c.name, c.description, c.visibility, c.hue, c.official, c.photo, c.link,
   (SELECT COUNT(*) FROM channel_follows x WHERE x.channel_id = c.id) AS followers`;
 
 interface InfoRow {
@@ -82,6 +84,8 @@ interface InfoRow {
   visibility: string;
   hue: number;
   official: boolean | null;
+  photo: string | null;
+  link: string | null;
   followers: number;
 }
 
@@ -93,6 +97,8 @@ function infoOf(row: InfoRow): ChannelInfo {
     visibility: isChannelVisibility(row.visibility) ? row.visibility : "link",
     hue: Number(row.hue),
     followers: Number(row.followers),
+    ...(row.photo ? { photo: `/media/${row.photo}` } : {}),
+    ...(row.link ? { link: row.link } : {}),
     ...(row.official ? { official: true } : {}),
   };
 }
@@ -106,6 +112,8 @@ export interface Place {
   comments: boolean;
   // Seconds between one person's comments (slow mode), 0 for none.
   slow: number;
+  // Seconds its posts stay, 0 for always.
+  keep: number;
 }
 
 const staffOf = (v: string): ChannelStaff => ((CHANNEL_STAFF as readonly string[]).includes(v) ? (v as ChannelStaff) : "admin");
@@ -113,8 +121,8 @@ const staffOf = (v: string): ChannelStaff => ((CHANNEL_STAFF as readonly string[
 // The viewer's place in a channel, or null when there is no such channel. An admin row without a follow (which unfollowing
 // removes, so it shouldn't happen) counts for nothing.
 export async function placeIn(viewer: string, channelId: string): Promise<Place | null> {
-  const row = await one<{ owner_id: string; comments: boolean; slow_seconds: number | null; staff: string | null; follows: boolean }>(
-    `SELECT c.owner_id, c.comments, c.slow_seconds,
+  const row = await one<{ owner_id: string; comments: boolean; slow_seconds: number | null; keep_seconds: number | null; staff: string | null; follows: boolean }>(
+    `SELECT c.owner_id, c.comments, c.slow_seconds, c.keep_seconds,
         (SELECT a.role FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?) AS staff,
         EXISTS (SELECT 1 FROM channel_follows f WHERE f.channel_id = c.id AND f.user_id = ?) AS follows
        FROM channels c WHERE c.id = ?`,
@@ -122,7 +130,7 @@ export async function placeIn(viewer: string, channelId: string): Promise<Place 
   );
   if (!row) return null;
   const role: ChannelRole = row.owner_id === viewer ? "owner" : row.follows && row.staff ? staffOf(row.staff) : row.follows ? "follower" : null;
-  return { ownerId: row.owner_id, role, comments: !!row.comments, slow: Number(row.slow_seconds ?? 0) };
+  return { ownerId: row.owner_id, role, comments: !!row.comments, slow: Number(row.slow_seconds ?? 0), keep: Number(row.keep_seconds ?? 0) };
 }
 
 // Whether the viewer may change or delete a post (or a scheduled one): the owner any, an admin only their own. A post with no
@@ -278,7 +286,7 @@ async function postsIn(viewer: string, channelId: string, place: Place, only?: s
     `SELECT p.id, p.body, p.media, (SELECT x.mime FROM media x WHERE x.id = p.media) AS mime, p.poll, p.author_id, p.created_at, p.edited_at,
         (SELECT COUNT(*) FROM channel_comments k WHERE k.post_id = p.id) AS comments,
         ${staff ? "(SELECT COUNT(*) FROM channel_views v WHERE v.post_id = p.id)" : "NULL"} AS views
-       FROM channel_posts p WHERE p.channel_id = ?${only ? " AND p.id = ?" : ""}
+       FROM channel_posts p WHERE p.channel_id = ?${only ? " AND p.id = ?" : ""}${place.keep ? ` AND p.created_at > ${Date.now() - place.keep * 1000}` : ""}
       ORDER BY p.created_at DESC, p.id DESC LIMIT ?`,
     only ? [channelId, only, 1] : [channelId, CHANNEL_FEED_LIMIT],
   );
@@ -372,7 +380,7 @@ export async function insertPost(id: string, channelId: string, author: string, 
 
 // Makes a channel, with its maker following it and comments on. The name and the description are checked here, whatever the
 // screen sent.
-export async function createChannel(owner: string, input: { name: string; description: string; visibility: string }): Promise<Result<{ channelId: string }>> {
+export async function createChannel(owner: string, input: { name: string; description: string; visibility: string; link?: string; photo?: string }): Promise<Result<{ channelId: string }>> {
   const name = cleanText(input.name, false);
   const description = cleanText(input.description, true);
   if (!name) return failure("channels.nameRequired");
@@ -381,11 +389,21 @@ export async function createChannel(owner: string, input: { name: string; descri
   if (charCount(description) > CHANNEL_DESCRIPTION_MAX) return failure("channels.descriptionTooLong", { max: CHANNEL_DESCRIPTION_MAX });
   const visibility = input.visibility;
   if (!isChannelVisibility(visibility)) return failure("channels.invalid");
+  const link = visibility === "discoverable" ? (input.link ?? "").trim() : "";
+  if (link) {
+    const refused = await linkRefusal(link, null);
+    if (refused) return refused;
+  }
+  const photo = input.photo ?? "";
+  if (photo) {
+    const refused = await photoRefusal(owner, photo);
+    if (refused) return refused;
+  }
   if (!takeTurn(`channel-create:${owner}`, CREATES_PER_DAY, DAY)) return failure("channels.tooMany");
   const id = randomUUID();
   const now = Date.now();
   await tx(async () => {
-    await run("INSERT INTO channels (id, owner_id, name, description, visibility, hue, comments, created_at) VALUES (?, ?, ?, ?, ?, ?, TRUE, ?)", [
+    await run("INSERT INTO channels (id, owner_id, name, description, visibility, hue, comments, created_at, link, photo) VALUES (?, ?, ?, ?, ?, ?, TRUE, ?, ?, ?)", [
       id,
       owner,
       name,
@@ -393,6 +411,8 @@ export async function createChannel(owner: string, input: { name: string; descri
       visibility,
       hueFor(name),
       now,
+      link || null,
+      photo || null,
     ]);
     await run("INSERT INTO channel_follows (channel_id, user_id, muted, seen_at, created_at) VALUES (?, ?, FALSE, ?, ?)", [id, owner, now, now]);
     await countDay(id, "follows", 1, now);
@@ -461,7 +481,7 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
   if (!place) return null;
   const following = row.muted !== null && row.muted !== undefined;
   return {
-    channel: { ...infoOf(row), owner: place.role === "owner", role: place.role, following, muted: following && !!row.muted, comments: place.comments, slow: place.slow },
+    channel: { ...infoOf(row), owner: place.role === "owner", role: place.role, following, muted: following && !!row.muted, comments: place.comments, slow: place.slow, keep: place.keep },
     posts: following ? await postsIn(viewer, channelId, place) : null,
     similar: await similarTo(viewer, channelId),
   };
@@ -617,7 +637,146 @@ export async function setVisibility(viewer: string, channelId: string, visibilit
   const refused = await ownerOf(viewer, channelId);
   if (refused) return refused;
   if (!isChannelVisibility(visibility)) return failure("channels.invalid");
-  await run("UPDATE channels SET visibility = ? WHERE id = ?", [visibility, channelId]);
+  // A private channel has no public address: it is given up, for anyone else to take.
+  await run(`UPDATE channels SET visibility = ?${visibility === "link" ? ", link = NULL" : ""} WHERE id = ?`, [visibility, channelId]);
+  return { ok: true };
+}
+
+// Why an address can't be a channel's, or null when it can: its shape, a name Parley keeps for itself, or one already taken.
+export async function linkRefusal(link: string, channelId: string | null): Promise<Failure | null> {
+  if (!CHANNEL_LINK.test(link)) return failure("channels.linkShape");
+  if (reservedName(link)) return failure("channels.linkTaken");
+  const taken = await one<{ id: string }>("SELECT id FROM channels WHERE LOWER(link) = LOWER(?)", [link]);
+  return taken && taken.id !== channelId ? failure("channels.linkTaken") : null;
+}
+
+// A channel's picture must be its owner's own finished image, not already a post's.
+async function photoRefusal(owner: string, photo: string): Promise<Failure | null> {
+  if (!PICTURE_ID.test(photo)) return failure("channels.mediaMissing");
+  const refused = await mediaRefusal(owner, photo);
+  if (refused) return refused;
+  const file = await one<{ mime: string }>("SELECT mime FROM media WHERE id = ?", [photo]);
+  return file?.mime.startsWith("image/") ? null : failure("channels.mediaNotImage");
+}
+
+// The owner's changes to what a channel is: its name, description, picture and public address. Only what is given is changed.
+export async function editChannel(viewer: string, channelId: string, input: { name?: string; description?: string; photo?: string; link?: string }): Promise<Result> {
+  const refused = await ownerOf(viewer, channelId);
+  if (refused) return refused;
+  const set: string[] = [];
+  const values: (string | null)[] = [];
+  if (input.name !== undefined) {
+    const name = cleanText(input.name, false);
+    if (!name) return failure("channels.nameRequired");
+    if (reservedName(name)) return failure("auth.nameReserved");
+    if (charCount(name) > CHANNEL_NAME_MAX) return failure("channels.nameTooLong", { max: CHANNEL_NAME_MAX });
+    set.push("name = ?");
+    values.push(name);
+  }
+  if (input.description !== undefined) {
+    const description = cleanText(input.description, true);
+    if (charCount(description) > CHANNEL_DESCRIPTION_MAX) return failure("channels.descriptionTooLong", { max: CHANNEL_DESCRIPTION_MAX });
+    set.push("description = ?");
+    values.push(description);
+  }
+  if (input.link !== undefined) {
+    const link = input.link.trim();
+    if (link) {
+      const bad = await linkRefusal(link, channelId);
+      if (bad) return bad;
+      set.push("visibility = 'discoverable'");
+    }
+    set.push("link = ?");
+    values.push(link || null);
+  }
+  let old: string | null = null;
+  if (input.photo !== undefined) {
+    if (input.photo) {
+      const bad = await photoRefusal(viewer, input.photo);
+      if (bad) return bad;
+    }
+    old = (await one<{ photo: string | null }>("SELECT photo FROM channels WHERE id = ?", [channelId]))?.photo ?? null;
+    set.push("photo = ?");
+    values.push(input.photo || null);
+  }
+  if (!set.length) return { ok: true };
+  try {
+    await run(`UPDATE channels SET ${set.join(", ")} WHERE id = ?`, [...values, channelId]);
+  } catch (err) {
+    // Two people taking the same address at once: the index lets only one.
+    if ((err as { code?: string } | null)?.code === "23505") return failure("channels.linkTaken");
+    throw err;
+  }
+  if (old && old !== input.photo) await removeMedia(old);
+  return { ok: true };
+}
+
+// The channel at a public address, for /c/<link>.
+export async function channelAtLink(link: string): Promise<{ id: string; name: string; description: string } | null> {
+  if (!CHANNEL_LINK.test(link)) return null;
+  return (await one<{ id: string; name: string; description: string }>("SELECT id, name, description FROM channels WHERE LOWER(link) = LOWER(?) AND visibility = 'discoverable'", [link])) ?? null;
+}
+
+// How long posts stay before they delete themselves: the owner's and admins' to set, in whole days up to a year.
+export async function setKeep(viewer: string, channelId: string, seconds: number): Promise<Result> {
+  if (!CHANNEL_ID.test(channelId)) return failure("channels.notFound");
+  if (!Number.isInteger(seconds) || seconds < 0 || seconds % 86_400 !== 0 || seconds > CHANNEL_KEEP_MAX_DAYS * 86_400) return failure("channels.invalid");
+  const place = await placeIn(viewer, channelId);
+  if (!place) return failure("channels.notFound");
+  if (place.role !== "owner" && place.role !== "admin") return failure("channels.ownerOnly");
+  await run("UPDATE channels SET keep_seconds = ? WHERE id = ?", [seconds, channelId]);
+  return { ok: true };
+}
+
+// Posts past their channel's time go, with their files. Called by the scheduler, a batch at a time.
+export async function sweepOldPosts(now = Date.now()): Promise<number> {
+  const rows = await all<{ id: string; media: string | null }>(
+    "SELECT p.id, p.media FROM channel_posts p JOIN channels c ON c.id = p.channel_id WHERE c.keep_seconds > 0 AND p.created_at < ? - c.keep_seconds::BIGINT * 1000 LIMIT 200",
+    [now],
+  );
+  await dropPosts(rows);
+  return rows.length;
+}
+async function dropPosts(rows: { id: string; media: string | null }[]): Promise<void> {
+  if (!rows.length) return;
+  await run("DELETE FROM channel_posts WHERE id = ANY(?::text[])", [rows.map((r) => r.id)]);
+  for (const r of rows) if (r.media) await removeMedia(r.media);
+}
+
+// The people who follow a channel, for its owner and admins: newest first, or those matching the words typed.
+export async function subscribersOf(viewer: string, channelId: string, query: string): Promise<Result<{ people: ChannelPerson[]; total: number }>> {
+  if (!CHANNEL_ID.test(channelId)) return failure("channels.notFound");
+  const place = await placeIn(viewer, channelId);
+  if (!place) return failure("channels.notFound");
+  if (place.role !== "owner" && place.role !== "admin") return failure("channels.adminOnly");
+  const needle = cleanText(query, false).slice(0, 60).toLowerCase();
+  const like = `%${needle.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
+  const rows = await all<{ user_id: string }>(
+    `SELECT f.user_id FROM channel_follows f JOIN users u ON u.id = f.user_id
+      WHERE f.channel_id = ? AND f.user_id <> ? AND (? = '' OR LOWER(u.name) LIKE ? ESCAPE '\\' OR u.handle LIKE ? ESCAPE '\\')
+      ORDER BY f.created_at DESC LIMIT 100`,
+    [channelId, place.ownerId, needle, like, like],
+  );
+  const total = await one<{ n: number }>("SELECT COUNT(*) AS n FROM channel_follows WHERE channel_id = ? AND user_id <> ?", [channelId, place.ownerId]);
+  const people = new Map((await usersFor(viewer, rows.map((r) => r.user_id))).map((u) => [u.id, personOf(u)]));
+  return { ok: true, people: rows.flatMap((r) => people.get(r.user_id) ?? []), total: Number(total?.n ?? 0) };
+}
+
+// Takes someone off a channel: its owner may take off anyone else, an admin only people who don't help run it.
+export async function removeSubscriber(viewer: string, channelId: string, userId: string): Promise<Result> {
+  if (!CHANNEL_ID.test(channelId)) return failure("channels.notFound");
+  const place = await placeIn(viewer, channelId);
+  if (!place) return failure("channels.notFound");
+  if (place.role !== "owner" && place.role !== "admin") return failure("channels.adminOnly");
+  const theirs = await placeIn(userId, channelId);
+  if (!theirs?.role) return { ok: true };
+  if (theirs.role === "owner" || (place.role === "admin" && theirs.role !== "follower")) return failure("channels.ownerOnly");
+  const { changes } = await run("DELETE FROM channel_follows WHERE channel_id = ? AND user_id = ?", [channelId, userId]);
+  await run("DELETE FROM channel_admins WHERE channel_id = ? AND user_id = ?", [channelId, userId]);
+  if (changes > 0) {
+    await countDay(channelId, "unfollows");
+    await scopeMembersChanged("channel", channelId, [], [userId]);
+  }
   return { ok: true };
 }
 
@@ -625,7 +784,7 @@ export async function setVisibility(viewer: string, channelId: string, visibilit
 export async function clearPosts(viewer: string, channelId: string): Promise<Result> {
   const refused = await ownerOf(viewer, channelId);
   if (refused) return refused;
-  await run("DELETE FROM channel_posts WHERE channel_id = ?", [channelId]);
+  await dropPosts(await all<{ id: string; media: string | null }>("SELECT id, media FROM channel_posts WHERE channel_id = ?", [channelId]));
   return { ok: true };
 }
 
@@ -633,7 +792,12 @@ export async function clearPosts(viewer: string, channelId: string): Promise<Res
 export async function deleteChannel(viewer: string, channelId: string): Promise<Result> {
   const refused = await ownerOf(viewer, channelId);
   if (refused) return refused;
+  const files = await all<{ media: string }>(
+    "SELECT media FROM channel_posts WHERE channel_id = ? AND media IS NOT NULL UNION SELECT media FROM channel_scheduled WHERE channel_id = ? AND media IS NOT NULL UNION SELECT photo FROM channels WHERE id = ? AND photo IS NOT NULL",
+    [channelId, channelId, channelId],
+  );
   await run("DELETE FROM channels WHERE id = ?", [channelId]);
+  for (const f of files) await removeMedia(f.media);
   return { ok: true };
 }
 

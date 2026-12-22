@@ -505,4 +505,7 @@ export const ru: Translation<typeof en> = {
   "auth.oauthTaken": "К этому аккаунту уже привязан аккаунт Parley. Войдите через него.",
   "qr.tooMany": "Слишком много новых кодов сразу. Попробуйте через минуту.",
   "channels.videoTooLong": "Видео слишком длинное. Попробуйте короче минуты.",
+  "channels.slowWait": "Медленный режим включён, подождите {seconds} с",
+  "channels.linkShape": "Используйте a–z, 0–9 и _, не меньше 5 символов.",
+  "channels.linkTaken": "Эта ссылка уже занята.",
 };

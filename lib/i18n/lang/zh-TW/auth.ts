@@ -79,4 +79,11 @@ export const zhTW: Translation<typeof en> = {
   "oauth.google": "使用 Google 繼續",
   "oauth.apple": "使用 Apple 繼續",
   "oauth.or": "或",
+  "field.firstName": "名字",
+  "field.lastName": "姓氏",
+  "phone.country": "國家/地區",
+  "phone.pickCountry": "選擇你的國家/地區",
+  "phone.search": "搜尋國家/地區",
+  "phone.none": "找不到國家/地區",
+  "phone.code": "國家/地區代碼",
 };

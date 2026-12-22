@@ -574,4 +574,6 @@ export const kn: Translation<typeof en> = {
   "folders.idea.work": "ಕೆಲಸ",
   "folders.idea.college": "ಕಾಲೇಜು",
   "new.bySeen": "ಕೊನೆಯದಾಗಿ ನೋಡಿದ್ದು",
+  "sendingPhoto": "ಫೋಟೋ ಕಳುಹಿಸುತ್ತಿದ್ದಾರೆ",
+  "sendingFile": "ಫೈಲ್ ಕಳುಹಿಸುತ್ತಿದ್ದಾರೆ",
 };

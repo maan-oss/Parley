@@ -1002,4 +1002,8 @@ export const lt: Translation<typeof en> = {
   "send.silentLate": "Jau vėlu: {name} nebus pažadintas",
   "send.viewOnceSub": "Dingsta iš pokalbio po peržiūros",
   "event.pin": "Prisegti pokalbyje, kol pasibaigs",
+  "intro.short": "Šifruota",
+  "slowMode.on": "Lėtasis režimas įjungtas, palauk {time}",
+  "search.asList": "Rodyti kaip sąrašą",
+  "search.asChat": "Rodyti kaip pokalbį",
 };

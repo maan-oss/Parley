@@ -22,9 +22,9 @@ export function isPinMessage(m: Pick<Message, "kind">): boolean {
 }
 
 // The latest message that shows in the chat (for the chat list's preview and the like).
-export function lastShown<M extends Pick<Message, "kind">>(messages: readonly M[] | undefined, gone?: (m: M) => boolean): M | undefined {
+export function lastShown<M extends Pick<Message, "kind"> & { deleted?: boolean }>(messages: readonly M[] | undefined, gone?: (m: M) => boolean): M | undefined {
   if (!messages) return undefined;
-  for (let i = messages.length - 1; i >= 0; i--) if (!isPinMessage(messages[i]) && !gone?.(messages[i])) return messages[i];
+  for (let i = messages.length - 1; i >= 0; i--) if (!isPinMessage(messages[i]) && !messages[i].deleted && !gone?.(messages[i])) return messages[i];
   return undefined;
 }
 

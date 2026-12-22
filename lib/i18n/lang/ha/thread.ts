@@ -964,4 +964,8 @@ export const ha: Translation<typeof en> = {
   "send.silentLate": "Dare ya yi: ba za a tashi {name} ba",
   "send.viewOnceSub": "Zai ɓace daga hira bayan an gani",
   "event.pin": "Liƙa a hira har sai ya ƙare",
+  "intro.short": "An ɓoye",
+  "slowMode.on": "Yanayin a hankali yana kunne, jira {time}",
+  "search.asList": "Nuna a matsayin jeri",
+  "search.asChat": "Nuna a matsayin hira",
 };

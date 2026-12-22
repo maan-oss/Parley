@@ -574,4 +574,6 @@ export const ml: Translation<typeof en> = {
   "folders.idea.work": "ജോലി",
   "folders.idea.college": "കോളേജ്",
   "new.bySeen": "അവസാനം കണ്ടത്",
+  "sendingPhoto": "ഫോട്ടോ അയയ്ക്കുന്നു",
+  "sendingFile": "ഫയൽ അയയ്ക്കുന്നു",
 };

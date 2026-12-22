@@ -964,4 +964,8 @@ export const sq: Translation<typeof en> = {
   "send.silentLate": "Është vonë: {name} nuk do të zgjohet",
   "send.viewOnceSub": "Zhduket nga biseda pasi shihet",
   "event.pin": "Fiksoje në bisedë derisa të mbarojë",
+  "intro.short": "E koduar",
+  "slowMode.on": "Modaliteti i ngadaltë është aktiv, prit {time}",
+  "search.asList": "Shfaq si listë",
+  "search.asChat": "Shfaq si bisedë",
 };

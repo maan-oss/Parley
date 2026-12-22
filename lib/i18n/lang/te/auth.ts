@@ -79,4 +79,11 @@ export const te: Translation<typeof en> = {
   "oauth.google": "Googleతో కొనసాగండి",
   "oauth.apple": "Appleతో కొనసాగండి",
   "oauth.or": "లేదా",
+  "field.firstName": "మొదటి పేరు",
+  "field.lastName": "ఇంటి పేరు",
+  "phone.country": "దేశం",
+  "phone.pickCountry": "మీ దేశాన్ని ఎంచుకోండి",
+  "phone.search": "దేశాలను వెతకండి",
+  "phone.none": "ఏ దేశమూ దొరకలేదు",
+  "phone.code": "దేశం కోడ్",
 };

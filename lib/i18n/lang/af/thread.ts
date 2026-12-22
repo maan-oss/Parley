@@ -964,4 +964,8 @@ export const af: Translation<typeof en> = {
   "send.silentLate": "Dis laat: {name} sal nie wakker gemaak word nie",
   "send.viewOnceSub": "Weg uit die klets sodra dit gesien is",
   "event.pin": "Speld in die klets vas tot dit verby is",
+  "intro.short": "Geënkripteer",
+  "slowMode.on": "Stadige modus is aan, wag {time}",
+  "search.asList": "Wys as lys",
+  "search.asChat": "Wys as klets",
 };

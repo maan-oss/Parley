@@ -614,4 +614,6 @@ export const be: Translation<typeof en> = {
   "folders.idea.work": "Праца",
   "folders.idea.college": "Вучоба",
   "new.bySeen": "Апошні візіт",
+  "sendingPhoto": "адпраўляе фота",
+  "sendingFile": "адпраўляе файл",
 };

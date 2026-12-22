@@ -487,4 +487,7 @@ export const zhCN: Translation<typeof en> = {
   "auth.oauthTaken": "该账号已关联 Parley 账号，请改用它登录。",
   "qr.tooMany": "一次生成的新码太多。请一分钟后再试。",
   "channels.videoTooLong": "视频太长了。请试试一分钟以内的。",
+  "channels.slowWait": "慢速模式已开启，请等待 {seconds} 秒",
+  "channels.linkShape": "请使用 a–z、0–9 和 _，至少 5 个字符。",
+  "channels.linkTaken": "该链接已被占用。",
 };

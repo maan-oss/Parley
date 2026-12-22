@@ -964,4 +964,8 @@ export const kn: Translation<typeof en> = {
   "send.silentLate": "ತಡವಾಗಿದೆ: {name} ಎಚ್ಚರಗೊಳ್ಳುವುದಿಲ್ಲ",
   "send.viewOnceSub": "ನೋಡಿದ ನಂತರ ಚಾಟ್‌ನಿಂದ ಮಾಯ",
   "event.pin": "ಮುಗಿಯುವವರೆಗೆ ಚಾಟ್‌ನಲ್ಲಿ ಪಿನ್ ಮಾಡಿ",
+  "intro.short": "ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿದೆ",
+  "slowMode.on": "ಸ್ಲೋ ಮೋಡ್ ಆನ್ ಆಗಿದೆ, {time} ಕಾಯಿರಿ",
+  "search.asList": "ಪಟ್ಟಿಯಾಗಿ ತೋರಿಸಿ",
+  "search.asChat": "ಚಾಟ್ ಆಗಿ ತೋರಿಸಿ",
 };

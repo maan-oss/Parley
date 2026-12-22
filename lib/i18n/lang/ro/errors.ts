@@ -496,4 +496,7 @@ export const ro: Translation<typeof en> = {
   "auth.oauthTaken": "Acel cont are deja un cont Parley. Conectează-te cu el.",
   "qr.tooMany": "Prea multe coduri noi deodată. Încearcă din nou peste un minut.",
   "channels.videoTooLong": "Videoclipul e prea lung. Încearcă unul sub un minut.",
+  "channels.slowWait": "Modul lent este activ, așteaptă {seconds} s",
+  "channels.linkShape": "Folosește a–z, 0–9 și _, cel puțin 5 caractere.",
+  "channels.linkTaken": "Linkul acesta este deja luat.",
 };

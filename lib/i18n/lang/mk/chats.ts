@@ -574,4 +574,6 @@ export const mk: Translation<typeof en> = {
   "folders.idea.work": "Работа",
   "folders.idea.college": "Факултет",
   "new.bySeen": "Последен пат виден",
+  "sendingPhoto": "испраќа фотографија",
+  "sendingFile": "испраќа датотека",
 };

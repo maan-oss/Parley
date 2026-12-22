@@ -79,4 +79,11 @@ export const ha: Translation<typeof en> = {
   "oauth.google": "Ci gaba da Google",
   "oauth.apple": "Ci gaba da Apple",
   "oauth.or": "ko",
+  "field.firstName": "Suna",
+  "field.lastName": "Sunan mahaifi",
+  "phone.country": "Ƙasa",
+  "phone.pickCountry": "Zaɓi ƙasarka",
+  "phone.search": "Nemo ƙasashe",
+  "phone.none": "Ba a sami ƙasa ba",
+  "phone.code": "Lambar ƙasa",
 };

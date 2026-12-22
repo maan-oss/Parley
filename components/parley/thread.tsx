@@ -508,9 +508,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const messages = useMemo(() => {
     const raw = chat ? (state.messages[chat.id] ?? []) : [];
     // Pin messages (lib/pins.ts) show as a line where someone pinned, pointing at the message; an unpin shows nothing.
-    // A view once message that has been opened is gone from the chat (lib/view-once.ts), once it has folded away on screen.
+    // A deleted message leaves nothing behind. A view once message that has been opened is gone from the chat (lib/view-once.ts), once it has folded away on screen.
     const others = (chat?.memberIds.length ?? 1) - 1;
-    const there = raw.some((m) => m.meta.viewOnce) ? raw.filter((m) => !viewOnceGone(m, state.me.id, others) || viewOnceHeld(m.id)) : raw;
+    const there = raw.some((m) => m.deleted || m.meta.viewOnce) ? raw.filter((m) => !m.deleted && (!viewOnceGone(m, state.me.id, others) || viewOnceHeld(m.id))) : raw;
     void onceVersion; // (what is held on screen changed)
     const list = there.some(isPinMessage)
       ? there.flatMap((m): Message[] => (!isPinMessage(m) ? [m] : m.meta.pin?.value && !m.deleted ? [{ ...m, kind: "system", body: "", meta: { pinNotice: m.meta.pin.target } }] : []))
@@ -832,8 +832,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     () => (chat ? (typing[chat.id] ?? []).flatMap((x) => (state.users[x.id] ? [{ user: state.users[x.id], kind: x.kind }] : [])) : []),
     [chat, typing, state.users],
   );
-  // The typing bubble in the chat is for typing only; recording shows in the header.
-  const typers = useMemo(() => active.filter((x) => x.kind === "typing").map((x) => x.user), [active]);
+  // The bubble under the messages: who is doing what, the rarest first, in words under it (activity.tsx).
+  const typers = useMemo(() => {
+    const line = activityLine(active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })), false, "header", t, locale);
+    return line ? active.filter((x) => x.kind === line.kind).map((x) => ({ ...x.user, kind: line.kind, line: line.text })) : [];
+  }, [active, t, locale]);
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -1898,14 +1901,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   ? t("thread.intro.self")
                   : chat.kind === "announcement"
                     ? t("thread.intro.channel")
-                    : t("thread.intro.sealed");
+                    : t("thread.intro.short");
                 // The icon runs in the first line of the words, so the note centres as one short block of text.
                 const inner = (
                   <>
                     <Icon aria-hidden size={11} strokeWidth={2.3} className="me-1 inline-block align-[-1px] text-foreground/60" />
                     <span>{words}</span>
                     {chat.disappearing !== "off" && (
-                      <span className="mt-0.5 block text-muted-foreground/75">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
+                      <span className="block text-muted-foreground/75">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
                     )}
                   </>
                 );
@@ -1914,7 +1917,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 // last. The lines are not balanced: balanced lines are shorter than the box, which keeps its width, and the note
                 // showed empty space at both sides.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
-                const look = "block w-fit max-w-[min(380px,100%)] rounded-[16px] bg-surface px-3.5 py-2 text-center text-[12px] leading-[17px] text-pretty text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
+                const look = "crisp-face block w-fit max-w-[min(380px,100%)] rounded-[14px] px-3 py-1 text-center text-[11.5px] leading-[16px] text-muted-foreground";
                 return sealed ? (
                   <button
                     type="button"
@@ -2040,7 +2043,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                         </div>
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
-                          <span data-system-line dir="auto" className="max-w-[86%] rounded-[16px] bg-(--surface) px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)]">{systemText(m, lang)}</span>
+                          <span data-system-line dir="auto" className="service-pill max-w-[80%] rounded-[14px] px-3 py-[5px] text-center text-[13px] leading-[18px] font-medium text-balance">{systemText(m, lang)}</span>
                         </div>
                       ) : (
                         <MessageRow
@@ -2105,7 +2108,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
             <AnimatePresence initial={false}>
               {typers.length > 0 && (
-                <TypingBubble key="typing" name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
+                <TypingBubble key="typing" kind={typers[0].kind} line={typers[0].line} name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
               )}
             </AnimatePresence>
             {listing && visible.length === 0 && <p className="py-10 text-center text-[14px] text-muted-foreground">{t("thread.search.none")}</p>}
@@ -3085,17 +3088,14 @@ function DeleteSheet({
   const { t } = useI18n();
   return (
     <Sheet open={open} onClose={onClose} title={count === 1 ? t("thread.deleteOne") : t("thread.deleteMany", { count })}>
-      <div className="flex flex-col gap-2.5 px-5 pt-1 pb-6">
+      <div className="flex gap-2.5 px-5 pt-1 pb-6">
         {canEveryone && (
-          <Button variant="danger" className="glass h-12 w-full" onClick={() => onDelete(true)}>
+          <Button variant="danger" className="glass h-[52px] min-w-0 flex-1 px-3" onClick={() => onDelete(true)}>
             {t("thread.msg.deleteForEveryone")}
           </Button>
         )}
-        <Button variant="danger" className="glass h-12 w-full" onClick={() => onDelete(false)}>
+        <Button variant="danger" className="glass h-[52px] min-w-0 flex-1 px-3" onClick={() => onDelete(false)}>
           {t("thread.msg.deleteForMe")}
-        </Button>
-        <Button variant="glass" className="h-12 w-full" onClick={onClose}>
-          {t("common.cancel")}
         </Button>
       </div>
     </Sheet>

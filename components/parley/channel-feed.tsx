@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { BarChart3, Bell, BellOff, CalendarClock, Check, Ellipsis, Flag, ImagePlus, Info, Link as LinkIcon, LogOut, Plus, Radio, Search, X } from "lucide-react";
+import { BarChart3, Bell, BellOff, CalendarClock, Ellipsis, Eraser, Flag, ImagePlus, LogOut, Plus, Radio, Search, X } from "lucide-react";
 import {
   cancelScheduledChannelPost,
+  clearChannelPosts,
+  deleteChannelAction,
   channelView,
   deleteChannelPost,
   editChannelPost,
@@ -26,11 +28,11 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Skeleton } from "./ui";
+import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Sheet } from "./ui";
 import { Send } from "./glyphs";
 import { compressVideo } from "@/lib/media/video-compress";
 import { SearchFoot } from "./search-foot";
-import { cn } from "@/lib/cn";
+
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { AssistantBadge } from "./assistant-badge";
@@ -38,9 +40,11 @@ import { ChannelAvatar } from "./channel-parts";
 import { peekChannel } from "./channel-context";
 import { PostCard } from "./channel-post";
 import { ChannelPollSheet } from "./channel-poll";
-import { CommentsSheet } from "./channel-comments";
+import { CommentsPage } from "./channel-comments";
+import { findWallpaper } from "@/lib/look";
+import { heroFrom, within, type HeroFrom } from "./morph-page";
 import { EditScheduledSheet, ScheduledStrip, SchedulePostSheet } from "./channel-schedule";
-import { ChannelInfoSheet } from "./channel-info";
+import { CalendarSheet, ChannelPage, channelUrl } from "./channel-info";
 import { InsightsSheet } from "./channel-insights";
 import { mediaIdFor, uploadBlob } from "./upload";
 import { goBack } from "./app-nav";
@@ -53,7 +57,11 @@ const PICTURE_TYPES = "image/png,image/jpeg,image/gif,image/webp,image/heic,vide
 // The most a channel's video can be, as it goes up in one piece (lib/server/uploads.ts).
 const CHANNEL_VIDEO_BYTES = 12 * 1024 * 1024;
 
-type Confirm = "unfollow" | "report" | { remove: ChannelPost } | null;
+type Confirm = "unfollow" | "report" | "clear" | "delete" | { remove: ChannelPost } | null;
+// The header's row, over the posts.
+const HEADER = "absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-5 md:pt-4";
+const BAR = { type: "tween", duration: 0.36, ease: [0.32, 0.72, 0, 1] } as const;
+
 type Refusal = Pick<Failure, "error" | "code" | "vars">;
 
 // One channel's page: its header, the posts waiting to go out (for the owner and admins), its posts (or a note that only
@@ -81,14 +89,16 @@ export function ChannelFeed({ id }: { id: string }) {
   const [scheduling, setScheduling] = useState(false);
   const [editingBooked, setEditingBooked] = useState<ScheduledChannelPost | null>(null);
   const [bookedBusy, setBookedBusy] = useState<string | null>(null);
-  const [info, setInfo] = useState(false);
+  const [info, setInfo] = useState<HeroFrom | null>(null);
+  const [listing, setListing] = useState(false);
+  const [dates, setDates] = useState(false);
   // Opened from Settings → Your channels: straight to its statistics, or to a new poll.
   const [insights, setInsights] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("insights") === "1");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.has("insights") || q.has("compose")) window.history.replaceState(window.history.state, "", window.location.pathname);
   }, []);
-  const [commentsFor, setCommentsFor] = useState<string | null>(null);
+  const [commentsFor, setCommentsFor] = useState<{ id: string; from: DOMRect } | null>(null);
   const [busy, setBusy] = useState(false);
   // The refusal itself, not its words, so it follows a change of language.
   const [postError, setPostError] = useState<Refusal | null>(null);
@@ -182,6 +192,18 @@ export function ChannelFeed({ id }: { id: string }) {
     }, 260);
     return () => window.clearTimeout(wait);
   }, [looking]);
+  const showPost = (p: ChannelPost) =>
+    window.setTimeout(() => {
+      const el = feedRef.current?.querySelector<HTMLElement>(`[data-channel-post="${CSS.escape(p.id)}"]`);
+      if (!el) return;
+      atFoot.current = false;
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+      el.animate([{ scale: 1 }, { scale: 1.02 }, { scale: 1 }], { duration: 460, delay: 320, easing: "ease-in-out" });
+    }, 320);
+  const sectionRef = useRef<HTMLElement>(null);
+  // The same background as the chats'.
+  const settings = useApp().state.settings;
+  const wall = findWallpaper(settings.wallpaperDefault)?.css;
   const feedRoot = useCallback(() => feedRef.current, []);
   const staff = canPost(channel?.role ?? null);
   const fresh = (p: ChannelPost) => firstIds !== null && !firstIds.has(p.id);
@@ -201,7 +223,7 @@ export function ChannelFeed({ id }: { id: string }) {
       setView((v) => (v ? { ...v, channel: { ...v.channel, following: was } } : v));
       return toast(errorText(res));
     }
-    toast(on ? t("channels.feed.followed", { name: channel.name }) : t("channels.feed.unfollowed", { name: channel.name }));
+    if (!on) toast(t("channels.feed.unfollowed", { name: channel.name }));
     await load();
     // Following shows the posts, so they are read now (and count as seen for the owner).
     if (on) void markChannelSeen(id).catch(() => {});
@@ -221,13 +243,29 @@ export function ChannelFeed({ id }: { id: string }) {
     toast(next ? t("channels.feed.muted", { name: channel.name }) : t("channels.feed.unmuted", { name: channel.name }));
   };
 
+  const clearAll = async () => {
+    patchPosts(() => []);
+    const res = await answered(() => clearChannelPosts(id));
+    toast(res.ok ? t("settings.chats.channelCleared") : errorText(res));
+    void load();
+  };
+  const deleteIt = async () => {
+    const res = await answered(() => deleteChannelAction(id));
+    if (!res.ok) return toast(errorText(res));
+    toast(t("settings.chats.channelDeleted"));
+    setInfo(null);
+    goBack(router, "/channels");
+  };
   const report = async () => {
     const res = await answered(() => reportChannelAction(id));
     toast(res.ok ? t("channels.feed.reported") : errorText(res));
   };
 
-  const copyLink = async () => {
-    const ok = await copyToClipboard(`${window.location.origin}/channels/${id}`);
+  // Its address: the short public one when it has one.
+  const share = async () => {
+    const url = channelUrl(channel ?? { id });
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) return void navigator.share({ title: channel?.name, url }).catch(() => {});
+    const ok = await copyToClipboard(url);
     toast(ok ? t("channels.feed.linkCopied") : t("channels.feed.linkFailed"));
   };
 
@@ -389,42 +427,45 @@ export function ChannelFeed({ id }: { id: string }) {
   if (!channel) {
     const peek = peekChannel(id);
     return (
-      <section className="flex min-h-0 flex-1 flex-col">
-        <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
-          <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
-          {peek ? <ChannelAvatar name={peek.name} hue={peek.hue} size={44} official={peek.official} /> : <span aria-hidden className="size-11 shrink-0 rounded-[30%] bg-foreground/[0.07]" />}
-          <div className="min-w-0 flex-1">
-            {peek ? (
-              <>
-                <h1 className="flex items-center gap-1.5 text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
+      <section className="relative flex min-h-0 flex-1 flex-col">
+        <header className={HEADER}>
+          <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" iconSize={22} className="crisp-face size-11 md:hidden" onClick={() => goBack(router, "/channels")} />
+          {peek && (
+            <div className="crisp-face flex h-[50px] min-w-0 items-center gap-2.5 rounded-full ps-1.5 pe-4">
+              <ChannelAvatar name={peek.name} hue={peek.hue} photo={peek.photo} size={38} official={peek.official} />
+              <div className="min-w-0">
+                <h1 className="flex items-center gap-1.5 text-[16px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
                   <span className="truncate">{peek.name}</span>
                   {peek.official && <AssistantBadge />}
                 </h1>
-                <p className="truncate text-[13px] text-muted-foreground">{t("channels.followers", { count: peek.followers })}</p>
-              </>
-            ) : (
-              <>
-                <span aria-hidden className="block h-4 w-36 rounded-full bg-foreground/[0.07]" />
-                <span aria-hidden className="mt-2 block h-3 w-20 rounded-full bg-foreground/[0.05]" />
-              </>
-            )}
-          </div>
+                <p className="truncate text-[12.5px] text-muted-foreground">{t("channels.followers", { count: peek.followers })}</p>
+              </div>
+            </div>
+          )}
         </header>
-        <Skeleton kind="cards" className="flex-1 py-4" />
       </section>
     );
   }
 
-  const roleTag = channel.role === "owner" ? t("channels.feed.ownerTag") : channel.role === "admin" ? t("channels.feed.adminTag") : channel.role && channel.role !== "follower" ? t(`channels.info.role.${channel.role}`) : null;
   const scheduled = view?.scheduled ?? [];
 
+  const openSearch = () => {
+    setMatchAt(0);
+    setSearch("");
+  };
+  const closeSearch = () => {
+    setSearch(null);
+    setListing(false);
+  };
+  // What a follower can do: mute, then find, report and leave. The people who run it find the rest on its page.
   const menuItems: MenuItem[] = [
-    ...(posts?.length ? [{ key: "search", label: t("common.search"), icon: Search, onSelect: () => setSearch("") }] : []),
-    { key: "info", label: t("channels.info.title"), icon: Info, onSelect: () => setInfo(true) },
+    ...(channel.following ? [{ key: "mute", label: channel.muted ? t("chats.swipe.unmute") : t("chats.swipe.mute"), icon: channel.muted ? Bell : BellOff, onSelect: () => void toggleMute() }] : []),
+    ...(posts?.length ? [{ key: "search", label: t("common.search"), icon: Search, divider: channel.following, onSelect: openSearch }] : []),
     ...(staff ? [{ key: "insights", label: t("channels.insights.title"), icon: BarChart3, onSelect: () => setInsights(true) }] : []),
-    { key: "copy", label: t("channels.feed.copyLink"), icon: LinkIcon, onSelect: () => void copyLink() },
-    ...(channel.owner ? [] : [{ key: "report", label: t("channels.feed.report"), icon: Flag, danger: true, divider: true, onSelect: () => setConfirm("report") }]),
-    ...(channel.following && !channel.owner ? [{ key: "unfollow", label: t("channels.feed.unfollow"), icon: LogOut, danger: true, onSelect: () => setConfirm("unfollow") }] : []),
+    ...(channel.owner
+      ? [{ key: "clear", label: t("settings.chats.channelClear"), icon: Eraser, onSelect: () => setConfirm("clear") }]
+      : [{ key: "report", label: t("channels.feed.reportSend"), icon: Flag, onSelect: () => setConfirm("report") }]),
+    ...(channel.following && !channel.owner ? [{ key: "leave", label: t("channels.leave"), icon: LogOut, danger: true, onSelect: () => setConfirm("unfollow") }] : []),
   ];
   const attachItems: MenuItem[] = [
     { key: "picture", label: t("channels.composer.attach"), icon: ImagePlus, onSelect: openFiles },
@@ -433,141 +474,163 @@ export function ChannelFeed({ id }: { id: string }) {
 
   const confirmState =
     confirm === "unfollow"
-      ? { title: t("channels.feed.unfollowTitle", { name: channel.name }), body: t("channels.feed.unfollowText"), label: t("channels.feed.unfollow"), danger: true, run: () => void follow(false) }
+      ? { title: t("channels.leaveTitle", { name: channel.name }), body: t("channels.leaveText"), label: t("channels.leave"), danger: true, run: () => void follow(false) }
       : confirm === "report"
         ? { title: t("channels.feed.reportTitle", { name: channel.name }), body: t("channels.feed.reportText"), label: t("channels.feed.reportSend"), danger: true, run: () => void report() }
+        : confirm === "clear"
+          ? { title: t("settings.chats.channelClearTitle"), body: t("settings.chats.channelClearText"), label: t("settings.chats.channelClear"), danger: true, run: () => void clearAll() }
+          : confirm === "delete"
+            ? { title: t("settings.chats.channelDeleteTitle", { name: channel.name }), body: t("settings.chats.channelDeleteText"), label: t("settings.chats.channelDelete"), danger: true, run: () => void deleteIt() }
         : confirm && typeof confirm === "object"
           ? { title: t("channels.post.deleteTitle"), body: t("channels.post.deleteText"), label: t("common.delete"), danger: true, run: () => void removePost(confirm.remove) }
           : null;
 
+  // Oldest first, in runs: posts within five minutes of each other on one day read as one.
+  const shown = listing && looking ? matches : (posts ?? []);
+  const ordered = [...shown].reverse();
+  const dayOf = (at: number) => new Date(at).toDateString();
   return (
-    <section className="flex min-h-0 flex-1 flex-col">
-      {search !== null && (
-        <div data-channel-search className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-5">
-          <label data-search-field className="glass flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1">
-            <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
-            <input
-              autoFocus
-              data-focus-free
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") setSearch(null);
-                if (e.key === "Enter") showMatch(matchNow);
-              }}
-              placeholder={t("settings.search.placeholder")}
-              aria-label={t("settings.search.placeholder")}
-              className="min-w-0 flex-1 bg-transparent py-1 text-[15.5px] outline-none placeholder:text-muted-foreground"
-            />
-            {search && (
-              <button type="button" aria-label={t("chats.search.clear")} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground hover:text-foreground active:scale-90">
-                <X size={20} strokeWidth={2} aria-hidden />
-              </button>
-            )}
-          </label>
-          <button type="button" aria-label={t("thread.search.close")} onClick={() => setSearch(null)} className="glass h-11 shrink-0 rounded-full px-4 text-[15px] font-medium active:scale-[0.95]">
-            {t("common.cancel")}
-          </button>
-        </div>
-      )}
-      <header className={cn("flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-3 md:px-6 md:pt-5", search !== null && "hidden")}>
-        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" iconSize={22} className="crisp-face size-11 md:hidden" onClick={() => goBack(router, "/channels")} />
-        {/* The mark and the name on one glass pill, as a chat's header has them. */}
-        <div className="flex min-w-0 flex-1">
-        <div className="crisp-face flex h-[50px] min-w-0 items-center gap-2.5 rounded-full ps-1.5 pe-4">
-        <ChannelAvatar name={channel.name} hue={channel.hue} size={38} official={channel.official} />
-        <div className="min-w-0 flex-1">
-          {/* The name opens the channel's info, as a chat's name opens its own. */}
-          <h1 className="flex items-center gap-1.5 text-[16px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
-            <button type="button" aria-haspopup="dialog" onClick={() => setInfo(true)} className="max-w-full truncate text-start transition-opacity hover:opacity-75">
-              {channel.name}
-            </button>
-            {channel.official && <AssistantBadge />}
-          </h1>
-          <p className="truncate text-[12.5px] text-muted-foreground">
-            {roleTag && <span className="font-medium text-foreground/80">{roleTag} · </span>}
-            {t("channels.followers", { count: channel.followers })}
-          </p>
-        </div>
-        </div>
-        </div>
-        {!channel.owner &&
-          (channel.following ? (
-            <button
-              type="button"
-              onClick={() => setConfirm("unfollow")}
-              className="group crisp-face inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors hover:bg-(--danger)/10 hover:text-(--danger)"
-            >
-              <Check size={18} strokeWidth={2.2} aria-hidden className="md:group-hover:hidden" />
-              <span className="max-md:sr-only group-hover:hidden">{t("channels.following")}</span>
-              <span className="hidden md:group-hover:inline">{t("channels.feed.unfollow")}</span>
-            </button>
+    <section ref={sectionRef} className="relative flex min-h-0 flex-1 flex-col">
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: wall }} />
+      {/* The keys float over the posts, as a chat's do; what goes up under them softens (globals.css, .edge-blur). Searching,
+          the ⋯ key opens out into the field: it grows from the key's end across the bar as the rest steps aside. */}
+      <header className={HEADER}>
+        <span aria-hidden data-on className="edge-blur visible! opacity-100!"><i /><i /><i /></span>
+        <AnimatePresence initial={false} mode="popLayout">
+          {search !== null ? (
+            <motion.div key="search" data-channel-search initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} className="flex w-full items-center gap-2">
+              <motion.button type="button" aria-label={t("thread.search.close")} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={BAR} onClick={closeSearch} className="crisp-face grid size-11 shrink-0 place-items-center rounded-full active:scale-[0.92]">
+                <BackChevron size={22} className="rtl:-scale-x-100" />
+              </motion.button>
+              <motion.label
+                data-search-field
+                initial={{ clipPath: `inset(0px ${dir === "rtl" ? "calc(100% - 44px)" : "0px"} 0px ${dir === "rtl" ? "0px" : "calc(100% - 44px)"} round 22px)` }}
+                animate={{ clipPath: "inset(0px 0px 0px 0px round 22px)" }}
+                transition={BAR}
+                className="crisp-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1"
+              >
+                <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
+                <input
+                  autoFocus
+                  data-focus-free
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") closeSearch();
+                    if (e.key === "Enter") showMatch(matchNow);
+                  }}
+                  placeholder={t("settings.search.placeholder")}
+                  aria-label={t("settings.search.placeholder")}
+                  className="min-w-0 flex-1 bg-transparent py-1 text-[16px] outline-none placeholder:text-muted-foreground"
+                />
+                {search && (
+                  <button type="button" aria-label={t("chats.search.clear")} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground hover:text-foreground active:scale-90">
+                    <X size={20} strokeWidth={2} aria-hidden />
+                  </button>
+                )}
+              </motion.label>
+            </motion.div>
           ) : (
-            <Button size="sm" variant="metal" onClick={() => void follow(true)}>
-              <Plus size={15} strokeWidth={2} aria-hidden />
-              {t("channels.follow")}
-            </Button>
-          ))}
-        {!channel.owner && channel.following && (
-          <IconButton label={channel.muted ? t("channels.feed.unmute") : t("channels.feed.mute")} icon={channel.muted ? BellOff : Bell} tone="ghost" className="crisp-face size-11" onClick={() => void toggleMute()} />
-        )}
-        <IconButton
-          label={t("channels.feed.more")}
-          icon={Ellipsis}
-          tone="ghost"
-          className="crisp-face size-11"
-          aria-haspopup="menu"
-          aria-expanded={!!menu}
-          onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-          }}
-        />
+            <motion.div key="bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.2 }} className="flex w-full items-center gap-2">
+              <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" iconSize={22} className="crisp-face size-11 md:hidden" onClick={() => goBack(router, "/channels")} />
+              {/* The mark and the name on one glass pill, as a chat's header has them: they open its page, going up into it. */}
+              <div className="flex min-w-0 flex-1">
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={t("channels.info.title")}
+                  data-channel-head
+                  onClick={(e) => setInfo(heroFrom(e.currentTarget, sectionRef.current))}
+                  className="crisp-face flex h-[50px] min-w-0 items-center gap-2.5 rounded-full ps-1.5 pe-4 text-start transition-transform active:scale-[0.97]"
+                >
+                  <ChannelAvatar name={channel.name} hue={channel.hue} photo={channel.photo} size={38} official={channel.official} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1.5 text-[16px] leading-tight font-bold tracking-[-0.01em]" dir="auto" role="heading" aria-level={1}>
+                      <span data-head-name className="min-w-0 truncate">{channel.name}</span>
+                      {channel.official && <AssistantBadge />}
+                      {channel.muted && <BellOff size={13} strokeWidth={2} aria-label={t("channels.muted")} className="shrink-0 text-muted-foreground" />}
+                    </span>
+                    <span className="block truncate text-[12.5px] text-muted-foreground">{t("channels.followers", { count: channel.followers })}</span>
+                  </span>
+                </button>
+              </div>
+              <IconButton
+                label={t("channels.feed.more")}
+                icon={Ellipsis}
+                tone="ghost"
+                className="crisp-face size-11"
+                aria-haspopup="menu"
+                aria-expanded={!!menu}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+                }}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      <div ref={feedRef} onScroll={onFeedScroll} className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div ref={feedRef} onScroll={onFeedScroll} className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain [scroll-padding-top:calc(env(safe-area-inset-top)+76px)]">
         {/* Oldest at the top and newest at the foot, by the box you post from, as a chat reads; a short feed sits at the foot. */}
-        <div className="mx-auto flex min-h-full w-full max-w-[640px] flex-col justify-end gap-3 px-4 pt-1 pb-4 md:px-6">
-          {channel.description && (
-            <p dir="auto" className="px-1 pb-2 text-[15px] leading-relaxed break-words whitespace-pre-wrap text-muted-foreground">
+        <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col justify-end px-3 pt-[calc(env(safe-area-inset-top)+72px)] pb-3 md:px-5">
+          {staff && <ScheduledStrip items={scheduled} role={channel.role} busy={bookedBusy} onEdit={setEditingBooked} onSendNow={(item) => void sendBookedNow(item)} onCancel={(item) => void cancelBooked(item)} />}
+          {posts !== null && posts.length === 0 && !scheduled.length && (
+            <Empty compact icon={Radio} art="channels" title={t("channels.noPosts")} />
+          )}
+          {posts === null && channel.description && (
+            <p dir="auto" className="mx-auto mb-auto max-w-[44ch] rounded-[22px] bg-(--bubble-in) px-4 py-3 text-center text-[15px] leading-snug break-words whitespace-pre-wrap [box-shadow:var(--bubble-in-shadow)]">
               {channel.description}
             </p>
           )}
-          {staff && <ScheduledStrip items={scheduled} role={channel.role} busy={bookedBusy} onEdit={setEditingBooked} onSendNow={(item) => void sendBookedNow(item)} onCancel={(item) => void cancelBooked(item)} />}
-          {posts === null ? (
-            <div className="glass mt-4 flex flex-col items-center gap-4 rounded-[24px] px-6 py-8 text-center">
-              <p className="text-[15px] text-muted-foreground">{t("channels.feed.followHint")}</p>
-              <Button onClick={() => void follow(true)}>
-                <Plus size={15} strokeWidth={2} aria-hidden />
-                {t("channels.follow")}
-              </Button>
-            </div>
-          ) : posts.length === 0 ? (
-            <Empty compact icon={Radio} art="channels" title={staff ? t("channels.feed.emptyOwner") : t("channels.feed.emptyFollower")} />
-          ) : (
-            [...posts].reverse().map((p) => (
-              <PostCard
-                key={p.id}
-                post={p}
-                name={channel.name}
-                hue={channel.hue}
-                fresh={fresh(p)}
-                role={channel.role}
-                commentsOn={channel.comments}
-                onReact={(emoji) => react(p, emoji)}
-                onAdd={() => setPicker(p.id)}
-                onVote={(choices) => vote(p, choices)}
-                onComments={() => setCommentsFor(p.id)}
-                onEdit={() => setEditing({ post: p, text: p.body })}
-                onDelete={() => setConfirm({ remove: p })}
-                onCopied={() => toast(t("channels.post.copied"))}
-              />
-            ))
-          )}
+          {ordered.map((p, i) => {
+            const before = ordered[i - 1];
+            const after = ordered[i + 1];
+            const newDay = !before || dayOf(before.at) !== dayOf(p.at);
+            const near = (x?: ChannelPost) => !!x && dayOf(x.at) === dayOf(p.at) && Math.abs(x.at - p.at) < 5 * 60_000;
+            return (
+              <Fragment key={p.id}>
+                {newDay && (
+                  <p suppressHydrationWarning className="mx-auto my-2.5 w-fit rounded-full bg-[color-mix(in_oklab,var(--bubble-in)_86%,transparent)] px-3 py-1 text-[12.5px] font-medium shadow-[0_1px_3px_rgb(0_0_0/0.08)]">
+                    {format.dayLabel(p.at)}
+                  </p>
+                )}
+                <PostCard
+                  post={p}
+                  name={channel.name}
+                  hue={channel.hue}
+                  first={!near(before)}
+                  last={!near(after)}
+                  fresh={fresh(p)}
+                  role={channel.role}
+                  commentsOn={channel.comments}
+                  onReact={(emoji) => react(p, emoji)}
+                  onAdd={() => setPicker(p.id)}
+                  onVote={(choices) => vote(p, choices)}
+                  onComments={(from) => setCommentsFor({ id: p.id, from: within(from, sectionRef.current) })}
+                  onEdit={() => setEditing({ post: p, text: p.body })}
+                  onDelete={() => setConfirm({ remove: p })}
+                  onCopied={() => toast(t("channels.post.copied"))}
+                />
+              </Fragment>
+            );
+          })}
         </div>
       </div>
 
-      {search !== null && <SearchFoot query={search} count={matches.length} at={matchNow} onStep={(by) => { const n = Math.min(matches.length - 1, Math.max(0, matchNow + by)); setMatchAt(n); showMatch(n); }} root={feedRoot} />}
+      {search !== null && <SearchFoot query={search} count={matches.length} at={matchNow} onStep={(by) => { const n = Math.min(matches.length - 1, Math.max(0, matchNow + by)); setMatchAt(n); showMatch(n); }} listing={listing} onListing={(on) => { setListing(on); if (!on) window.setTimeout(() => showMatch(matchNow), 60); }} onDate={() => setDates(true)} root={feedRoot} />}
+      {/* Not followed: following it is the one thing to do. Followed: muting it, where a chat's box would be. */}
+      {!staff && search === null && (
+        <div className="relative flex justify-center px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:pb-4">
+          {channel.following ? (
+            <button type="button" onClick={() => void toggleMute()} className="crisp-face h-12 min-w-[160px] rounded-full px-6 text-[15.5px] font-semibold transition-transform active:scale-[0.97]" data-channel-mute>
+              {channel.muted ? t("chats.swipe.unmute") : t("chats.swipe.mute")}
+            </button>
+          ) : (
+            <Button className="h-12 w-full max-w-[420px]" data-channel-follow onClick={() => void follow(true)}>{t("channels.follow")}</Button>
+          )}
+        </div>
+      )}
       {staff && search === null && (
         <form
           onSubmit={(e: FormEvent) => {
@@ -575,9 +638,9 @@ export function ChannelFeed({ id }: { id: string }) {
             void post();
           }}
           data-dock
-          className="px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-6 md:pb-4"
+          className="relative px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-6 md:pb-4"
         >
-          <div className="mx-auto flex w-full max-w-[640px] flex-col gap-2">
+          <div className="mx-auto flex w-full max-w-[760px] flex-col gap-2">
             <AnimatePresence initial={false}>
               {(picked || poll) && (
                 <motion.div key="attached" initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={fade} className="flex flex-wrap items-start gap-2 ps-14">
@@ -671,15 +734,15 @@ export function ChannelFeed({ id }: { id: string }) {
         <EmojiPanel onPick={pickReaction} />
       </PickerSheet>
       <ConfirmSheet state={confirmState} onClose={() => setConfirm(null)} />
-      <PickerSheet open={!!editing} onClose={() => setEditing(null)} title={t("channels.post.editTitle")}>
-        <div className="flex flex-col gap-3">
+      <Sheet open={!!editing} onClose={() => setEditing(null)} title={t("channels.post.editTitle")} className="h-[min(86dvh,680px)] md:h-[min(600px,calc(100dvh-48px))]" bodyClassName="flex flex-col">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6" data-post-editor>
           <textarea
             value={editing?.text ?? ""}
             onChange={(e) => setEditing((d) => (d ? { ...d, text: e.target.value.slice(0, CHANNEL_POST_MAX) } : d))}
             aria-label={t("channels.post.editTitle")}
             dir="auto"
-            rows={5}
-            className="glass min-h-[120px] w-full resize-none rounded-[18px] px-4 py-3 text-[15px] leading-relaxed outline-none"
+            autoFocus
+            className="min-h-0 w-full flex-1 resize-none bg-transparent px-1 py-1 text-[17px] leading-[1.45] outline-none"
           />
           <div className="grid grid-cols-2 gap-2.5">
             <Button variant="glass" onClick={() => setEditing(null)}>{t("common.cancel")}</Button>
@@ -691,7 +754,7 @@ export function ChannelFeed({ id }: { id: string }) {
             </Button>
           </div>
         </div>
-      </PickerSheet>
+      </Sheet>
       {staff && (
         <>
           <ChannelPollSheet open={pollSheet} initial={poll} onClose={() => setPollSheet(false)} onDone={setPoll} />
@@ -699,18 +762,36 @@ export function ChannelFeed({ id }: { id: string }) {
           <EditScheduledSheet item={editingBooked} onClose={() => setEditingBooked(null)} onSave={(body, sendAt) => (editingBooked ? saveBooked(editingBooked, body, sendAt) : Promise.resolve(false))} />
         </>
       )}
-      <ChannelInfoSheet
-        open={info}
+      <ChannelPage
+        from={info}
         channel={channel}
         similar={view?.similar}
         posts={posts}
-        onClose={() => setInfo(false)}
-        onCopyLink={() => void copyLink()}
+        onClose={() => setInfo(null)}
+        onSearch={() => {
+          setInfo(null);
+          openSearch();
+        }}
+        onShare={() => void share()}
+        onMute={() => void toggleMute()}
+        onFollow={() => void follow(true)}
+        onAsk={setConfirm}
         onInsights={() => setInsights(true)}
-        onCommentsChange={(on) => setView((v) => (v ? { ...v, channel: { ...v.channel, comments: on } } : v))}
+        onPatch={(patch) => setView((v) => (v ? { ...v, channel: { ...v.channel, ...patch } } : v))}
+        onDay={showPost}
+      />
+      <CalendarSheet
+        open={dates}
+        onClose={() => setDates(false)}
+        posts={posts ?? []}
+        onPick={(p) => {
+          setDates(false);
+          closeSearch();
+          showPost(p);
+        }}
       />
       {staff && <InsightsSheet open={insights} channelId={id} onClose={() => setInsights(false)} />}
-      <CommentsSheet postId={channel.comments ? commentsFor : null} channelId={id} onClose={() => setCommentsFor(null)} onCount={setCommentCount} />
+      <CommentsPage at={channel.comments ? commentsFor : null} post={posts?.find((p) => p.id === commentsFor?.id) ?? null} channel={channel} onClose={() => setCommentsFor(null)} onCount={setCommentCount} />
     </section>
   );
 }

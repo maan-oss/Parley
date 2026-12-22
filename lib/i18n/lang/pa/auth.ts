@@ -79,4 +79,11 @@ export const pa: Translation<typeof en> = {
   "oauth.google": "Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
   "oauth.apple": "Apple ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
   "oauth.or": "ਜਾਂ",
+  "field.firstName": "ਪਹਿਲਾ ਨਾਂ",
+  "field.lastName": "ਗੋਤ",
+  "phone.country": "ਦੇਸ਼",
+  "phone.pickCountry": "ਆਪਣਾ ਦੇਸ਼ ਚੁਣੋ",
+  "phone.search": "ਦੇਸ਼ ਲੱਭੋ",
+  "phone.none": "ਕੋਈ ਦੇਸ਼ ਨਹੀਂ ਮਿਲਿਆ",
+  "phone.code": "ਦੇਸ਼ ਦਾ ਕੋਡ",
 };

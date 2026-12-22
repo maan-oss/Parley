@@ -574,4 +574,6 @@ export const lo: Translation<typeof en> = {
   "folders.idea.work": "ວຽກ",
   "folders.idea.college": "ມະຫາວິທະຍາໄລ",
   "new.bySeen": "ເຫັນຄັ້ງສຸດທ້າຍ",
+  "sendingPhoto": "ກຳລັງສົ່ງຮູບ",
+  "sendingFile": "ກຳລັງສົ່ງໄຟລ໌",
 };

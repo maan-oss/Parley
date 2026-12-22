@@ -591,4 +591,6 @@ export const ro: Translation<typeof en> = {
   "folders.idea.work": "Serviciu",
   "folders.idea.college": "Facultate",
   "new.bySeen": "Văzut ultima dată",
+  "sendingPhoto": "trimite o fotografie",
+  "sendingFile": "trimite un fișier",
 };

@@ -964,4 +964,8 @@ export const fi: Translation<typeof en> = {
   "send.silentLate": "On myöhä: {name} ei herää tähän",
   "send.viewOnceSub": "Katoaa keskustelusta katsomisen jälkeen",
   "event.pin": "Kiinnitä keskusteluun, kunnes se on ohi",
+  "intro.short": "Salattu",
+  "slowMode.on": "Hidas tila on päällä, odota {time}",
+  "search.asList": "Näytä luettelona",
+  "search.asChat": "Näytä keskusteluna",
 };

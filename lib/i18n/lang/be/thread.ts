@@ -1008,4 +1008,8 @@ export const be: Translation<typeof en> = {
   "send.silentLate": "Ужо позна: {name} не прачнецца",
   "send.viewOnceSub": "Знікне з чата пасля прагляду",
   "event.pin": "Замацаваць у чаце да заканчэння",
+  "intro.short": "Зашыфравана",
+  "slowMode.on": "Павольны рэжым уключаны, пачакайце {time}",
+  "search.asList": "Паказаць спісам",
+  "search.asChat": "Паказаць як чат",
 };

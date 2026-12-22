@@ -487,4 +487,7 @@ export const vi: Translation<typeof en> = {
   "auth.oauthTaken": "Tài khoản đó đã có tài khoản Parley. Hãy đăng nhập bằng tài khoản đó.",
   "qr.tooMany": "Quá nhiều mã mới cùng lúc. Hãy thử lại sau một phút.",
   "channels.videoTooLong": "Video quá dài. Hãy thử video dưới một phút.",
+  "channels.slowWait": "Chế độ chậm đang bật, chờ {seconds} giây",
+  "channels.linkShape": "Dùng a–z, 0–9 và _, ít nhất 5 ký tự.",
+  "channels.linkTaken": "Liên kết đó đã có người dùng.",
 };

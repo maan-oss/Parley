@@ -1024,4 +1024,8 @@ export const ru: Translation<typeof en> = {
   "send.silentLate": "Уже поздно: {name} не проснётся",
   "send.viewOnceSub": "Исчезнет из чата после просмотра",
   "event.pin": "Закрепить в чате до окончания",
+  "intro.short": "Зашифровано",
+  "slowMode.on": "Медленный режим включён, подождите {time}",
+  "search.asList": "Показать списком",
+  "search.asChat": "Показать как чат",
 };

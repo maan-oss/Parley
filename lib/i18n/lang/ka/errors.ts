@@ -491,4 +491,7 @@ export const ka: Translation<typeof en> = {
   "auth.oauthTaken": "ამ ანგარიშს უკვე აქვს Parley-ის ანგარიში. შედით მისით.",
   "qr.tooMany": "ერთდროულად ძალიან ბევრი ახალი კოდი. სცადეთ ერთ წუთში.",
   "channels.videoTooLong": "ვიდეო ძალიან გრძელია. სცადეთ ერთ წუთზე მოკლე.",
+  "channels.slowWait": "ნელი რეჟიმი ჩართულია, დაელოდე {seconds} წმ",
+  "channels.linkShape": "გამოიყენე a–z, 0–9 და _, სულ მცირე 5 სიმბოლო.",
+  "channels.linkTaken": "ეს ბმული დაკავებულია.",
 };

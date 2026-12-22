@@ -93,7 +93,7 @@ export async function addComment(viewer: string, postId: string, raw: string): P
   if (at.place.slow > 0 && at.place.role === "follower") {
     const last = await one<{ at: number | null }>("SELECT MAX(k.created_at) AS at FROM channel_comments k JOIN channel_posts p ON p.id = k.post_id WHERE p.channel_id = ? AND k.user_id = ?", [at.channelId, viewer]);
     const wait = Math.ceil((Number(last?.at ?? 0) + at.place.slow * 1000 - Date.now()) / 1000);
-    if (wait > 0) return failure("groups.slowMode");
+    if (wait > 0) return failure("channels.slowWait", { seconds: wait });
   }
   const row: CommentRow = { id: randomUUID(), user_id: viewer, body, created_at: Date.now() };
   await run("INSERT INTO channel_comments (id, post_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?)", [row.id, postId, viewer, body, row.created_at]);

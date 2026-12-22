@@ -495,4 +495,7 @@ export const lv: Translation<typeof en> = {
   "auth.oauthTaken": "Šim kontam jau ir Parley konts. Pierakstieties ar to.",
   "qr.tooMany": "Pārāk daudz jaunu kodu vienlaikus. Mēģiniet vēlreiz pēc minūtes.",
   "channels.videoTooLong": "Šis video ir par garu. Pamēģini īsāku par minūti.",
+  "channels.slowWait": "Lēnais režīms ir ieslēgts, gaidi {seconds} s",
+  "channels.linkShape": "Izmanto a–z, 0–9 un _, vismaz 5 rakstzīmes.",
+  "channels.linkTaken": "Šī saite jau ir aizņemta.",
 };

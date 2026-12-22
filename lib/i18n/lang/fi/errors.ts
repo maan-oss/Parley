@@ -487,4 +487,7 @@ export const fi: Translation<typeof en> = {
   "auth.oauthTaken": "Tilillä on jo Parley-tili. Kirjaudu sillä.",
   "qr.tooMany": "Liian monta uutta koodia kerralla. Yritä uudelleen minuutin kuluttua.",
   "channels.videoTooLong": "Video on liian pitkä. Kokeile alle minuutin pituista.",
+  "channels.slowWait": "Hidas tila on päällä, odota {seconds} s",
+  "channels.linkShape": "Käytä merkkejä a–z, 0–9 ja _, vähintään 5 merkkiä.",
+  "channels.linkTaken": "Linkki on jo varattu.",
 };

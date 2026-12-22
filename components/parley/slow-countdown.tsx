@@ -21,8 +21,8 @@ export function SlowCountdown({ lastAt, seconds, onWaiting }: { lastAt: number; 
   useEffect(() => () => onWaiting(false), [onWaiting]);
   if (!waiting) return null;
   return (
-    <p className="mx-auto mb-2 w-fit rounded-full bg-foreground/[0.06] px-3 py-1 text-[12.5px] tabular-nums text-muted-foreground">
-      {t("thread.slowMode.wait", { time: formatWait(wait) })}
+    <p className="mb-1.5 text-center text-[13px] font-medium tabular-nums text-muted-foreground">
+      {t("thread.slowMode.on", { time: formatWait(wait) })}
     </p>
   );
 }

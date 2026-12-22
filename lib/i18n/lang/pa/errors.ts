@@ -487,4 +487,7 @@ export const pa: Translation<typeof en> = {
   "auth.oauthTaken": "ਉਸ ਖਾਤੇ ਦਾ Parley ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਹੈ। ਉਸੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।",
   "qr.tooMany": "ਇੱਕੋ ਵਾਰ ਬਹੁਤ ਸਾਰੇ ਨਵੇਂ ਕੋਡ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "channels.videoTooLong": "ਇਹ ਵੀਡੀਓ ਬਹੁਤ ਲੰਮੀ ਹੈ। ਇੱਕ ਮਿੰਟ ਤੋਂ ਛੋਟੀ ਅਜ਼ਮਾਓ।",
+  "channels.slowWait": "ਸਲੋ ਮੋਡ ਚਾਲੂ ਹੈ, {seconds} ਸਕਿੰਟ ਉਡੀਕੋ",
+  "channels.linkShape": "a–z, 0–9 ਅਤੇ _ ਵਰਤੋ, ਘੱਟੋ-ਘੱਟ 5 ਅੱਖਰ।",
+  "channels.linkTaken": "ਇਹ ਲਿੰਕ ਲਿਆ ਜਾ ਚੁੱਕਾ ਹੈ।",
 };

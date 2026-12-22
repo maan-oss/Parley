@@ -39,7 +39,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -174,6 +174,8 @@ try {
   // ===== 1. Draw, on a computer =====
   await A.goto(adaChat);
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey.png"));
+  // A photo waits in the message box; a tap on it opens the editor.
+  await A.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   const editor = A.getByRole("dialog", { name: "Edit photo" });
   await editor.waitFor({ timeout: T });
   await A.locator("[data-editor-canvas]").waitFor({ timeout: T });
@@ -373,6 +375,8 @@ try {
   const cdp = await ctxB.newCDPSession(B);
   const touch = (type, points) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points.map((p, i) => ({ x: p.x, y: p.y, id: i + 1 })) });
   await B.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(B, 600, 900, "grey-tall.png"));
+  // A photo waits in the message box; a tap on it opens the editor.
+  await B.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   const phoneEditor = B.getByRole("dialog", { name: "Edit photo" });
   await phoneEditor.waitFor({ timeout: T });
   await B.locator("[data-editor-canvas]").waitFor({ timeout: T });
@@ -445,6 +449,7 @@ try {
     await A.waitForFunction(() => document.documentElement.dir === "rtl", null, { timeout: T }).catch(() => {});
     log((await A.evaluate(() => document.documentElement.dir)) === "rtl", "the page is right to left in Arabic");
     await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(await greyPng(A, 800, 600, "grey-rtl.png"));
+    await A.locator("[data-tray-id] button").first().click({ timeout: 15000 });
     const rtlEditor = A.locator("[role=dialog]:has([data-editor-stage])");
     await rtlEditor.waitFor({ timeout: T });
     // The bars sit in one centred column on a wide screen, so compare each button with the middle of the page.

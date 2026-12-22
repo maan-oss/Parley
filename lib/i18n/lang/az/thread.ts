@@ -964,4 +964,8 @@ export const az: Translation<typeof en> = {
   "send.silentLate": "Gecdir: {name} oyanmayacaq",
   "send.viewOnceSub": "Baxılandan sonra söhbətdən itir",
   "event.pin": "Bitənə qədər söhbətdə sancaqla",
+  "intro.short": "Şifrələnib",
+  "slowMode.on": "Yavaş rejim açıqdır, {time} gözlə",
+  "search.asList": "Siyahı kimi göstər",
+  "search.asChat": "Söhbət kimi göstər",
 };

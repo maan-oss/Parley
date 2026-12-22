@@ -60,37 +60,6 @@ function LinkMark({ media, size = 48 }: { media: CallMedia; size?: number }) {
   );
 }
 
-// ----- The Calls screen -----
-
-// The row at the top of Calls that makes a new link.
-// It is the first thing on Calls, so it is a card of its own: it leans a little toward the pointer on a computer,
-// and its metal disc sweeps when the card is hovered.
-export function NewCallLinkRow({ onClick, on = false }: { onClick: () => void; on?: boolean }) {
-  const t = useI18n().t;
-  // A plain raised card: it answers a press by giving a little, and has no hover tint, tilt or glow. On a computer, while the new
-  // link's form is open beside the log, its edge is drawn in ink.
-  return (
-    <div className="mx-5 mt-4 md:mx-6">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-pressed={on || undefined}
-        className="group relative scroll-rise focus-inset flex w-full items-center gap-3.5 rounded-[24px] p-4 text-start transition-transform duration-200 active:scale-[0.98]"
-      >
-        <span aria-hidden className={cn("glass-strong absolute inset-0 rounded-[24px] transition-[box-shadow] duration-200", on && "shadow-[0_0_0_1.5px_var(--foreground),0_18px_40px_-24px_var(--glass-shadow)]")} />
-        <span className="relative grid size-12 shrink-0 place-items-center">
-          <span className="metal-sheen grid size-12 place-items-center rounded-full">
-            <Link2 size={21} strokeWidth={1.9} />
-          </span>
-        </span>
-        <span className="relative min-w-0 flex-1">
-          <span className="block text-[15.5px] font-semibold">{t("calls.link.new")}</span>
-        </span>
-      </button>
-    </div>
-  );
-}
-
 // One call link in the call log.
 export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link: CallLinkInfo }; onOpen: () => void; onMenu: (x: number, y: number) => void }) {
   const { state } = useApp();
@@ -434,7 +403,7 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
           <ShareLinkPanel
             url={url}
             message={(u) => t(info.media === "video" ? "calls.link.messageVideo" : "calls.link.messageVoice", { url: u })}
-            lead={{ key: "chat", label: t("calls.link.sendInChat"), tile: "metal", mark: <Send size={26} />, run: () => setPicking(true) }}
+            lead={{ key: "chat", label: t("calls.link.sendInChat"), mark: <Send size={26} />, run: () => setPicking(true) }}
           />
         </Arrive>
       )}

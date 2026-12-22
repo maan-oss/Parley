@@ -1,6 +1,6 @@
 "use client";
 
-import { InterestBubbles, InterestGlyph } from "./interest-bubbles";
+import { InterestRows, InterestGlyph } from "./interest-bubbles";
 
 import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { AnimatePresence } from "motion/react";
@@ -149,14 +149,18 @@ function radioKeys<T>(e: KeyboardEvent<HTMLElement>, values: readonly T[], curre
 }
 
 // A search box, the same shape as every other search field (search-field in globals.css).
-// Given `onLift`, a press on it lifts it (meet-setup.tsx): the field draws in and Cancel comes in at its end, where the clear
-// key was, with the room its word needs.
+// Given `onLift`, a press on it lifts it (meet-setup.tsx): the field draws in and Cancel rides in on its end.
 function SearchBox({ value, onChange, placeholder, clearLabel, trailing, lifted, onLift }: { value: string; onChange: (v: string) => void; placeholder: string; clearLabel?: string; trailing?: ReactNode; lifted?: boolean; onLift?: (on: boolean) => void }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
+  const cancel = useRef<HTMLButtonElement>(null);
+  const [room, setRoom] = useState(0);
+  useLayoutEffect(() => {
+    if (cancel.current) setRoom(cancel.current.offsetWidth + 8);
+  }, [t]);
   if (onLift)
     return (
-      <div className="flex items-center">
-        <div data-search-field onPointerDown={() => onLift(true)} onFocus={() => onLift(true)} className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full ps-4 pe-3">
+      <div className="relative flex items-center overflow-x-clip" data-own-lift>
+        <label data-search-field onFocus={() => onLift(true)} className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full ps-4 pe-3" style={{ marginInlineEnd: lifted ? room : 0, transition: "margin 380ms cubic-bezier(0.32, 0.72, 0, 1)" }}>
           <Search size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
           <input
             value={value}
@@ -168,22 +172,22 @@ function SearchBox({ value, onChange, placeholder, clearLabel, trailing, lifted,
             dir="auto"
             className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground"
           />
-        </div>
-        <div className="grid transition-[grid-template-columns,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]" style={{ gridTemplateColumns: lifted ? "1fr" : "0fr", opacity: lifted ? 1 : 0 }}>
-          <button
-            type="button"
-            tabIndex={lifted ? undefined : -1}
-            aria-hidden={!lifted || undefined}
-            onClick={() => {
-              onChange("");
-              onLift(false);
-              (document.activeElement as HTMLElement | null)?.blur?.();
-            }}
-            className="overflow-hidden ps-3 text-[15px] font-medium whitespace-nowrap"
-          >
-            {t("common.cancel")}
-          </button>
-        </div>
+        </label>
+        <button
+          ref={cancel}
+          type="button"
+          tabIndex={lifted ? undefined : -1}
+          aria-hidden={!lifted || undefined}
+          onClick={() => {
+            onChange("");
+            onLift(false);
+            (document.activeElement as HTMLElement | null)?.blur?.();
+          }}
+          className={cn("absolute end-0 h-11 px-1 text-[16px] font-medium whitespace-nowrap", !lifted && "pointer-events-none")}
+          style={{ transform: `translateX(${lifted ? 0 : (dir === "rtl" ? -1 : 1) * (room + 6)}px)`, opacity: lifted ? 1 : 0, transition: "transform 380ms cubic-bezier(0.32, 0.72, 0, 1), opacity 380ms cubic-bezier(0.32, 0.72, 0, 1)" }}
+        >
+          {t("common.cancel")}
+        </button>
       </div>
     );
   return (
@@ -311,7 +315,6 @@ export function LanguagesEditor({ value, onChange, lifted = false, onLift }: { v
                   return (
                     <li key={code} className="border-t border-foreground/[0.07] first:border-t-0">
                       <LiftRow on={on} disabled={!on && full} onClick={() => (on ? remove(code) : onChange([...value, code]))}>
-                        <Languages size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
                         <span className="min-w-0 flex-1">
                           <span dir="auto" className="block truncate text-[15px] font-medium">{nativeName(code)}</span>
                           {englishName(code) !== nativeName(code) && <span className="block truncate text-[13px] text-muted-foreground">{englishName(code)}</span>}
@@ -437,7 +440,7 @@ export { InterestGlyph } from "./interest-bubbles";
 // Sixty-odd interests in six themes, one theme at a time so the picker stays short: the themes in a row (each with how many
 // of its interests are picked), the chosen theme's interests under it, and a search over all of them, whose matches show
 // together. Picking never moves the chips around it: a picked chip only takes the metal finish.
-export function InterestsEditor({ value, onChange, lifted = false, onLift, leaving = false }: { value: string[]; onChange: (interests: string[]) => void; lifted?: boolean; onLift?: (on: boolean) => void; leaving?: boolean }) {
+export function InterestsEditor({ value, onChange, lifted = false, onLift }: { value: string[]; onChange: (interests: string[]) => void; lifted?: boolean; onLift?: (on: boolean) => void }) {
   const { t, dir } = useI18n();
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState(() => Math.max(0, THEMES.findIndex((x) => x.items.some((k) => value.includes(k)))));
@@ -533,18 +536,13 @@ export function InterestsEditor({ value, onChange, lifted = false, onLift, leavi
           </ChipRow>
         </div>
       </Folding>
-      <div className={cn("flex justify-center px-1 pt-2.5 transition-opacity duration-200", leaving && "opacity-0")}>
-        <span aria-live="polite" className="text-[12.5px] font-medium text-muted-foreground tabular-nums">
-          {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : "\u00a0"}
-        </span>
-      </div>
       <Folding show={!!found && !found.length} id="interest-none">
         <p className="px-1 pt-1 pb-2 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
       </Folding>
       <AutoHeight>
         {shown.length === 0 ? null : (
-          <div ref={block} key={showing} className="pt-1 pb-1">
-            <InterestBubbles items={shown} picked={value} full={full} label={(k) => interestLabel(t, k)} onToggle={toggle} leaving={leaving} />
+          <div ref={block} key={showing} className="pt-3 pb-1">
+            <InterestRows items={shown} picked={value} full={full} label={(k) => interestLabel(t, k)} onToggle={toggle} />
           </div>
         )}
       </AutoHeight>

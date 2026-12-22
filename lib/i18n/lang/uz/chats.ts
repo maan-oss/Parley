@@ -574,4 +574,6 @@ export const uz: Translation<typeof en> = {
   "folders.idea.work": "Ish",
   "folders.idea.college": "Universitet",
   "new.bySeen": "Oxirgi faollik",
+  "sendingPhoto": "rasm yubormoqda",
+  "sendingFile": "fayl yubormoqda",
 };

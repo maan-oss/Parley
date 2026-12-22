@@ -40,7 +40,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -207,7 +207,9 @@ try {
     }
     const sheet = A.getByRole("dialog", { name: "New folder", exact: true });
     await sheet.getByLabel("Name", { exact: false }).first().fill(`People ${TAG}`.slice(0, 25));
+    await sheet.getByRole("button", { name: "Next", exact: true }).click();
     await sheet.getByRole("switch", { name: "All one-to-one chats", exact: true }).click();
+    await sheet.getByRole("button", { name: "Next", exact: true }).click();
     await sheet.getByRole("button", { name: "Save", exact: true }).click();
     await A.getByRole("tab", { name: new RegExp(`^People ${TAG}`.slice(0, 20)) }).click();
     await A.locator("a[href*='/chats/']").filter({ hasText: "Ben Ahead" }).first().waitFor({ timeout: T });

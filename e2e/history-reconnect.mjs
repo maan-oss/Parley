@@ -72,7 +72,7 @@ try {
     await B.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await B.goto(`${BASE}/welcome`);
     await B.getByRole("button", { name: "Create account", exact: true }).click();
-    await B.getByLabel("Your name", { exact: true }).fill(BEN.name);
+    await B.getByLabel("First name", { exact: true }).fill(BEN.name);
     await B.locator("form button[type=submit]").click();
     await B.getByLabel("Username", { exact: true }).fill(BEN.handle);
     await B.locator("form button[type=submit]").click();

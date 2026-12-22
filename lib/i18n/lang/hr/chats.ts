@@ -595,4 +595,6 @@ export const hr: Translation<typeof en> = {
   "folders.idea.work": "Posao",
   "folders.idea.college": "Fakultet",
   "new.bySeen": "Zadnji put viđen",
+  "sendingPhoto": "šalje fotografiju",
+  "sendingFile": "šalje datoteku",
 };

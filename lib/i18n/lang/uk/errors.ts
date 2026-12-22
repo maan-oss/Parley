@@ -505,4 +505,7 @@ export const uk: Translation<typeof en> = {
   "auth.oauthTaken": "До цього акаунта вже прив'язано акаунт Parley. Увійдіть через нього.",
   "qr.tooMany": "Забагато нових кодів одразу. Спробуйте за хвилину.",
   "channels.videoTooLong": "Відео задовге. Спробуйте коротше за хвилину.",
+  "channels.slowWait": "Повільний режим увімкнено, зачекайте {seconds} с",
+  "channels.linkShape": "Використовуйте a–z, 0–9 і _, щонайменше 5 символів.",
+  "channels.linkTaken": "Це посилання вже зайняте.",
 };

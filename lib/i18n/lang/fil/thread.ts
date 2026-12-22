@@ -964,4 +964,8 @@ export const fil: Translation<typeof en> = {
   "send.silentLate": "Gabi na: hindi magigising si {name}",
   "send.viewOnceSub": "Mawawala sa chat kapag nakita na",
   "event.pin": "I-pin sa chat hanggang matapos",
+  "intro.short": "Naka-encrypt",
+  "slowMode.on": "Naka-on ang slow mode, maghintay ng {time}",
+  "search.asList": "Ipakita bilang listahan",
+  "search.asChat": "Ipakita bilang chat",
 };

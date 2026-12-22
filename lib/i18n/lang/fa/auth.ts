@@ -79,4 +79,11 @@ export const fa: Translation<typeof en> = {
   "oauth.google": "ادامه با Google",
   "oauth.apple": "ادامه با Apple",
   "oauth.or": "یا",
+  "field.firstName": "نام",
+  "field.lastName": "نام خانوادگی",
+  "phone.country": "کشور",
+  "phone.pickCountry": "کشورت را انتخاب کن",
+  "phone.search": "جستجوی کشورها",
+  "phone.none": "کشوری پیدا نشد",
+  "phone.code": "کد کشور",
 };

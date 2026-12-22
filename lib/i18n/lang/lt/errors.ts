@@ -494,4 +494,7 @@ export const lt: Translation<typeof en> = {
   "auth.oauthTaken": "Ši paskyra jau turi Parley paskyrą. Prisijunkite ja.",
   "qr.tooMany": "Per daug naujų kodų vienu metu. Bandykite po minutės.",
   "channels.videoTooLong": "Vaizdo įrašas per ilgas. Pabandyk trumpesnį nei minutė.",
+  "channels.slowWait": "Lėtasis režimas įjungtas, palauk {seconds} s",
+  "channels.linkShape": "Naudok a–z, 0–9 ir _, bent 5 simbolius.",
+  "channels.linkTaken": "Ši nuoroda užimta.",
 };

@@ -964,4 +964,8 @@ export const kk: Translation<typeof en> = {
   "send.silentLate": "Кеш болды: {name} оянбайды",
   "send.viewOnceSub": "Көрілген соң чаттан жоғалады",
   "event.pin": "Аяқталғанша чатқа бекіту",
+  "intro.short": "Шифрланған",
+  "slowMode.on": "Баяу режим қосулы, {time} күтіңіз",
+  "search.asList": "Тізім ретінде көрсету",
+  "search.asChat": "Чат ретінде көрсету",
 };

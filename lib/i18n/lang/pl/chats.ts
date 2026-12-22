@@ -616,4 +616,6 @@ export const pl: Translation<typeof en> = {
   "folders.idea.work": "Praca",
   "folders.idea.college": "Studia",
   "new.bySeen": "Ostatnio widziany",
+  "sendingPhoto": "wysyła zdjęcie",
+  "sendingFile": "wysyła plik",
 };

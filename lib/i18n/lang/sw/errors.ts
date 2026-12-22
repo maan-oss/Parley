@@ -487,4 +487,7 @@ export const sw: Translation<typeof en> = {
   "auth.oauthTaken": "Akaunti hiyo tayari ina akaunti ya Parley. Ingia kwa hiyo badala yake.",
   "qr.tooMany": "Misimbo mipya mingi kwa wakati mmoja. Jaribu tena baada ya dakika moja.",
   "channels.videoTooLong": "Video hiyo ni ndefu mno. Jaribu ya chini ya dakika moja.",
+  "channels.slowWait": "Hali ya polepole imewashwa, subiri sekunde {seconds}",
+  "channels.linkShape": "Tumia a–z, 0–9 na _, angalau herufi 5.",
+  "channels.linkTaken": "Kiungo hicho kimeshachukuliwa.",
 };

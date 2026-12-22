@@ -487,4 +487,7 @@ export const nb: Translation<typeof en> = {
   "auth.oauthTaken": "Den kontoen har allerede en Parley-konto. Logg på med den i stedet.",
   "qr.tooMany": "For mange nye koder på en gang. Prøv igjen om et minutt.",
   "channels.videoTooLong": "Videoen er for lang. Prøv en på under ett minutt.",
+  "channels.slowWait": "Sakte modus er på, vent {seconds} s",
+  "channels.linkShape": "Bruk a–z, 0–9 og _, minst 5 tegn.",
+  "channels.linkTaken": "Den lenken er opptatt.",
 };

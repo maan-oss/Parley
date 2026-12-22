@@ -79,4 +79,11 @@ export const lv: Translation<typeof en> = {
   "oauth.google": "Turpināt ar Google",
   "oauth.apple": "Turpināt ar Apple",
   "oauth.or": "vai",
+  "field.firstName": "Vārds",
+  "field.lastName": "Uzvārds",
+  "phone.country": "Valsts",
+  "phone.pickCountry": "Izvēlies savu valsti",
+  "phone.search": "Meklēt valstis",
+  "phone.none": "Neviena valsts nav atrasta",
+  "phone.code": "Valsts kods",
 };

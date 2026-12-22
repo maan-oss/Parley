@@ -487,4 +487,7 @@ export const ms: Translation<typeof en> = {
   "auth.oauthTaken": "Akaun itu sudah mempunyai akaun Parley. Log masuk dengannya sahaja.",
   "qr.tooMany": "Terlalu banyak kod baharu serentak. Cuba lagi dalam seminit.",
   "channels.videoTooLong": "Video itu terlalu panjang. Cuba yang kurang seminit.",
+  "channels.slowWait": "Mod perlahan dihidupkan, tunggu {seconds} s",
+  "channels.linkShape": "Gunakan a–z, 0–9 dan _, sekurang-kurangnya 5 aksara.",
+  "channels.linkTaken": "Pautan itu telah diambil.",
 };

@@ -574,4 +574,6 @@ export const sv: Translation<typeof en> = {
   "folders.idea.work": "Jobb",
   "folders.idea.college": "Högskola",
   "new.bySeen": "Senast sedd",
+  "sendingPhoto": "skickar ett foto",
+  "sendingFile": "skickar en fil",
 };

@@ -2,9 +2,9 @@ import { sessionForCheckIn } from "@/lib/server/accounts";
 import { setTyping } from "@/lib/server/engine";
 import { chatGuestOf, isGuestId } from "@/lib/server/guests";
 import { fromOwnPage } from "@/lib/server/uploads";
-import type { TypingKind } from "@/lib/protocol";
+import { TYPING_KINDS, type TypingKind } from "@/lib/protocol";
 
-const KINDS: readonly TypingKind[] = ["typing", "recording", "recordingVideo"];
+const KINDS: readonly TypingKind[] = TYPING_KINDS;
 
 // "Typing…" and "Recording…": a hint the box sends every few seconds while it lasts, and once when it stops. It comes
 // here rather than as a server action because the browser runs server actions one at a time, so a hint still on its way

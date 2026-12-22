@@ -487,4 +487,7 @@ export const kk: Translation<typeof en> = {
   "auth.oauthTaken": "Бұл аккаунттың Parley аккаунты бар. Соның орнына сонымен кіріңіз.",
   "qr.tooMany": "Бір мезгілде тым көп жаңа код. Бір минуттан кейін қайталаңыз.",
   "channels.videoTooLong": "Бейне тым ұзын. Бір минуттан қысқасын байқап көріңіз.",
+  "channels.slowWait": "Баяу режим қосулы, {seconds} с күтіңіз",
+  "channels.linkShape": "a–z, 0–9 және _ қолданыңыз, кемінде 5 таңба.",
+  "channels.linkTaken": "Бұл сілтеме бос емес.",
 };

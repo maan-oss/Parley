@@ -487,4 +487,7 @@ export const it: Translation<typeof en> = {
   "auth.oauthTaken": "Quell'account ha già un account Parley. Accedi con quello.",
   "qr.tooMany": "Troppi nuovi codici in una volta. Riprova tra un minuto.",
   "channels.videoTooLong": "Il video è troppo lungo. Provane uno sotto il minuto.",
+  "channels.slowWait": "La modalità lenta è attiva, attendi {seconds} s",
+  "channels.linkShape": "Usa a–z, 0–9 e _, almeno 5 caratteri.",
+  "channels.linkTaken": "Questo link è già in uso.",
 };

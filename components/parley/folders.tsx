@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { lazyPart } from "./lazy";
 import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { BellRing, Briefcase, ChevronRight, GraduationCap, House, Users, Lock, Minus, PhoneIncoming, Plus, Search, Trash2, Wallpaper } from "lucide-react";
 import { ringtoneName } from "./ringtone-name";
 import { inPhoneApp } from "@/lib/native/plugin";
@@ -13,8 +14,9 @@ import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
 import type { Chat, ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { PlusHeading } from "./plus-heading";
+import { SearchField } from "./pickers";
 import { uid, useApp } from "./provider";
-import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, PickMark, Unfold } from "./ui";
+import { Avatar, Button, NotchedField, SectionLabel, Sheet, StepDots, Switch, PickMark, Unfold, useReduceMotion } from "./ui";
 
 // A folder's theme, alert tone and ringtone (Parley Plus), each chosen in its own sheet, loaded when first opened.
 const WallpaperSheet = lazyPart(() => import("./pickers").then((m) => m.WallpaperSheet));
@@ -28,10 +30,168 @@ const IDEA_ICONS = { family: House, friends: Users, work: Briefcase, college: Gr
 // which confirms first.
 export function FolderSheet({ open, onClose, folder, onDelete, layer }: { open: boolean; onClose: () => void; folder: ChatFolder | null; onDelete: (folder: ChatFolder) => void; layer?: string }) {
   const { t } = useI18n();
+  // The sheet keeps what it was opened as while it closes.
+  const [making, setMaking] = useState(!folder);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setMaking(!folder);
+  }
+  if (making)
+    return (
+      <Sheet open={open} onClose={onClose} title={t("chats.folders.new")} layer={layer} className="h-[min(88dvh,680px)] md:h-[min(620px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
+        {(open || wasOpen) && <FolderSteps onClose={onClose} />}
+      </Sheet>
+    );
   return (
-    <Sheet open={open} onClose={onClose} title={folder ? t("chats.folders.edit") : t("chats.folders.new")} layer={layer}>
+    <Sheet open={open} onClose={onClose} title={t("chats.folders.edit")} layer={layer}>
       {open && <FolderForm folder={folder} onClose={onClose} onDelete={onDelete} />}
     </Sheet>
+  );
+}
+
+const PAGE = { type: "tween", duration: 0.36, ease: [0.32, 0.72, 0, 1] } as const;
+
+// A new folder, a step at a time, as a new channel is made (channel-create.tsx): what it is called, what goes into it by
+// itself, and the chats picked by hand. What Plus adds to a folder (a theme, sounds) is on its Edit screen.
+function FolderSteps({ onClose }: { onClose: () => void }) {
+  const { state, act } = useApp();
+  const { t, dir } = useI18n();
+  const reduce = useReduceMotion();
+  const [step, setStep] = useState(0);
+  const [way, setWay] = useState<1 | -1>(1);
+  const [name, setName] = useState("");
+  const [rules, setRules] = useState<FolderRules>({});
+  const [picked, setPicked] = useState<Id[]>([]);
+  const [query, setQuery] = useState("");
+  const chats = useMemo(() => state.chats.filter((c) => !c.locked && !c.exited).sort((a, b) => a.name.localeCompare(b.name)), [state.chats]);
+  const full = state.folders.length >= MAX_FOLDERS;
+  const clean = name.trim();
+  const go = (to: number) => {
+    setWay(to > step ? 1 : -1);
+    setStep(to);
+  };
+  const toggle = (id: Id) => setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : list.length >= MAX_FOLDER_CHATS ? list : [...list, id]));
+  const save = () => {
+    act({ type: "folders", folders: [...state.folders, withRules({ id: uid(), name: clean, chatIds: picked }, rules)] });
+    onClose();
+  };
+  const blocked = !clean || full;
+  const titles = [t("chats.folders.new"), t("chats.folders.auto"), t("chats.folders.chats")];
+  const sign = (dir === "rtl" ? -1 : 1) * way;
+  const q = query.trim().toLowerCase();
+  const found = chats.filter((c) => !q || c.name.toLowerCase().includes(q));
+  return (
+    <form
+      className="contents"
+      data-folder-steps={step}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (blocked) return;
+        if (step < 2) go(step + 1);
+        else save();
+      }}
+    >
+      <div data-meet-page className="flex shrink-0 items-start gap-3 ps-5 pe-[60px] pt-4 pb-3 md:px-6 md:pe-[64px]">
+        <h3 className="min-w-0 flex-1 text-[26px] leading-[1.15] font-bold tracking-[-0.02em]">{titles[step]}</h3>
+        <StepDots count={3} at={step} label={t("setup.progress", { step: step + 1, total: 3 })} name={t("chats.folders.new")} className="mt-[13px] shrink-0" />
+      </div>
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <AnimatePresence initial={false} custom={sign}>
+          <motion.div
+            key={step}
+            custom={sign}
+            variants={{ enter: (s: number) => ({ x: `${100 * s}%` }), center: { x: "0%" }, leave: (s: number) => ({ x: `${-100 * s}%` }) }}
+            initial="enter"
+            animate="center"
+            exit="leave"
+            transition={reduce ? { duration: 0 } : PAGE}
+            className="scroll-edge absolute inset-0 overflow-y-auto overscroll-contain px-5 pt-1 pb-4 md:px-6"
+          >
+            {step === 0 && (
+              <>
+                <NotchedField id="folder-name" size="lg" label={t("chats.folders.name")} value={name} onChange={(v) => setName(v.slice(0, FOLDER_NAME_MAX))} maxLength={FOLDER_NAME_MAX} dir="auto" className="mt-1.5" />
+                <div className="grid grid-cols-2 gap-2.5 pt-5" role="group" aria-label={t("chats.folders.ideas")}>
+                  {(["family", "friends", "work", "college"] as const).map((k) => {
+                    const word = t(`chats.folders.idea.${k}`);
+                    const Icon = IDEA_ICONS[k];
+                    const on = name === word;
+                    return (
+                      <button key={k} type="button" aria-pressed={on} onClick={() => setName(word)} data-folder-idea={k} className={cn("flex h-[104px] flex-col items-start justify-between rounded-[24px] p-4 text-start text-[17px] font-semibold transition-[background-color,box-shadow,scale] active:scale-[0.97]", on ? "bg-foreground/[0.07] shadow-[inset_0_0_0_2px_var(--foreground)]" : "bg-foreground/[0.045]")}>
+                        <Icon size={25} strokeWidth={1.7} aria-hidden />
+                        {word}
+                      </button>
+                    );
+                  })}
+                </div>
+                {full && (
+                  <p role="alert" className="px-1 pt-4 text-[13.5px] text-(--danger)">
+                    {t("chats.folders.limit")}
+                  </p>
+                )}
+              </>
+            )}
+            {step === 1 && <FolderRulesEditor rules={rules} onRules={setRules} />}
+            {step === 2 && (
+              <>
+                {chats.length > 0 && <SearchField value={query} onChange={setQuery} placeholder={t("chats.favorites.search")} />}
+                <ul role="list" className="-mx-2 flex flex-col pt-2" data-folder-chats>
+                  {found.map((c) => {
+                    const on = picked.includes(c.id);
+                    return (
+                      <li key={c.id}>
+                        <button type="button" role="checkbox" aria-checked={on} aria-label={c.name} onClick={() => toggle(c.id)} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors active:bg-foreground/[0.08]">
+                          <Avatar name={c.name} hue={c.hue} photo={c.photo} size={46} />
+                          <span dir="auto" className="min-w-0 flex-1 truncate text-[16px] font-medium">{c.name}</span>
+                          <PickMark on={on} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {found.length === 0 && <p className="px-1 pt-6 text-center text-[14px] text-muted-foreground">{t(chats.length ? "chats.favorites.noMatch" : "chats.folders.noChats")}</p>}
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div data-sheet-pinned className="flex shrink-0 gap-2.5 px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
+        {step > 0 && (
+          <Button type="button" variant="glass" className="px-6" onClick={() => go(step - 1)}>
+            {t("common.back")}
+          </Button>
+        )}
+        <Button type="submit" className="min-w-0 flex-1" disabled={blocked}>
+          {step < 2 ? t("common.next") : t("common.save")}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+// Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. Each heading sits
+// close over its own card and well clear of the one before it.
+function FolderRulesEditor({ rules, onRules, titled }: { rules: FolderRules; onRules: (next: FolderRules) => void; titled?: boolean }) {
+  const { t } = useI18n();
+  const rule = (k: keyof FolderRules) => (on: boolean) => onRules({ ...rules, [k]: on });
+  return (
+    <div className="flex flex-col gap-6">
+      <section className="flex flex-col gap-2">
+        {titled && <SectionLabel className="px-1 pb-0">{t("chats.folders.auto")}</SectionLabel>}
+        <div className="glass flex flex-col rounded-[20px]">
+          <RuleRow label={t("chats.folders.rule.groups")} checked={!!rules.groups} onChange={rule("groups")} />
+          <RuleRow label={t("chats.folders.rule.direct")} checked={!!rules.direct} onChange={rule("direct")} />
+          <RuleRow label={t("chats.folders.rule.unread")} checked={!!rules.unread} onChange={rule("unread")} />
+        </div>
+      </section>
+      <section className="flex flex-col gap-2">
+        <SectionLabel className="px-1 pb-0">{t("chats.folders.leaveOut")}</SectionLabel>
+        <div className="glass flex flex-col rounded-[20px]">
+          <RuleRow label={t("chats.folders.rule.excludeMuted")} checked={!!rules.excludeMuted} onChange={rule("excludeMuted")} />
+          <RuleRow label={t("chats.folders.rule.excludeRead")} checked={!!rules.excludeRead} onChange={rule("excludeRead")} />
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -46,7 +206,6 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
   const [lookSheet, setLookSheet] = useState<null | "wallpaper" | "tone" | "ringtone" | "perk">(null);
   const member = !!state.plusOn && !!state.plus?.plus;
   const plusShown = member || (!!state.plusOn && !inPhoneApp());
-  const rule = (k: keyof FolderRules) => (on: boolean) => setRules((r) => ({ ...r, [k]: on }));
   // Locked chats stay out of folders (they only appear in Locked chats), and so do chats you've left.
   const chats = useMemo(() => state.chats.filter((c) => !c.locked && !c.exited).sort((a, b) => a.name.localeCompare(b.name)), [state.chats]);
   const clean = name.trim();
@@ -74,38 +233,7 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
     <div className="flex flex-col gap-6 px-5 pt-1 pb-6">
       {/* The name field waits to be pressed: the sheet opens on its choices, not on a keyboard. */}
       <NotchedField id="folder-name" label={t("chats.folders.name")} value={name} onChange={(v) => setName(v.slice(0, FOLDER_NAME_MAX))} onKeyDown={onKey} maxLength={FOLDER_NAME_MAX} dir="auto" className="mt-1.5" />
-      {/* A new one can start from a name people use. */}
-      {!folder && (
-        <div className="no-scrollbar -mx-5 -mt-3 flex gap-2 overflow-x-auto px-5" role="group" aria-label={t("chats.folders.ideas")}>
-          {(["family", "friends", "work", "college"] as const).map((k) => {
-            const word = t(`chats.folders.idea.${k}`);
-            const Icon = IDEA_ICONS[k];
-            return (
-              <button key={k} type="button" aria-pressed={name === word} onClick={() => setName(word)} className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-medium transition-[background-color,scale] active:scale-95", name === word ? "metal" : "bg-foreground/[0.07]")} data-folder-idea={k}>
-                <Icon size={16} strokeWidth={2} aria-hidden /> {word}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. Each heading
-          sits close over its own card and well clear of the one before it. */}
-      <section className="flex flex-col gap-2">
-        <SectionLabel className="px-1 pb-0">{t("chats.folders.auto")}</SectionLabel>
-        <div className="glass flex flex-col rounded-[20px]">
-          <RuleRow label={t("chats.folders.rule.groups")} checked={!!rules.groups} onChange={rule("groups")} />
-          <RuleRow label={t("chats.folders.rule.direct")} checked={!!rules.direct} onChange={rule("direct")} />
-          <RuleRow label={t("chats.folders.rule.unread")} checked={!!rules.unread} onChange={rule("unread")} />
-        </div>
-      </section>
-      <section className="flex flex-col gap-2">
-        <SectionLabel className="px-1 pb-0">{t("chats.folders.leaveOut")}</SectionLabel>
-        <div className="glass flex flex-col rounded-[20px]">
-          <RuleRow label={t("chats.folders.rule.excludeMuted")} checked={!!rules.excludeMuted} onChange={rule("excludeMuted")} />
-          <RuleRow label={t("chats.folders.rule.excludeRead")} checked={!!rules.excludeRead} onChange={rule("excludeRead")} />
-        </div>
-      </section>
+      <FolderRulesEditor titled rules={rules} onRules={setRules} />
 
       <FolderChats chats={chats} picked={picked} onToggle={toggle} startOpen={!folder} />
 

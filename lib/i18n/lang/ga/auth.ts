@@ -79,4 +79,11 @@ export const ga: Translation<typeof en> = {
   "oauth.google": "Lean ar aghaidh le Google",
   "oauth.apple": "Lean ar aghaidh le Apple",
   "oauth.or": "nó",
+  "field.firstName": "Ainm",
+  "field.lastName": "Sloinne",
+  "phone.country": "Tír",
+  "phone.pickCountry": "Roghnaigh do thír",
+  "phone.search": "Cuardaigh tíortha",
+  "phone.none": "Níor aimsíodh aon tír",
+  "phone.code": "Cód tíre",
 };

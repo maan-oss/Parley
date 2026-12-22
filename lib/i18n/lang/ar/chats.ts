@@ -610,4 +610,6 @@ export const ar: Translation<typeof en> = {
   "folders.idea.work": "العمل",
   "folders.idea.college": "الجامعة",
   "new.bySeen": "آخر ظهور",
+  "sendingPhoto": "يرسل صورة",
+  "sendingFile": "يرسل ملفًا",
 };

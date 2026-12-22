@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { failure, type Failure } from "../i18n/errors";
 import { one, run, tx } from "./pg";
 import { userFor, userRow } from "./accounts";
@@ -15,7 +15,24 @@ import type { User } from "../types";
 // The owner shared the code, so a working one lets its holder open a chat with them even when their "Who can message
 // you" is My contacts. Never when it is Nobody, and never when either has blocked the other (README, QR code).
 
-const TOKEN = /^[A-Za-z0-9_-]{20,64}$/;
+const TOKEN = /^[A-Za-z0-9_-]{8,64}$/;
+
+// The link people pass on is a short one: eight letters and numbers (about 47 bits), looked up beside the long token, which the
+// QR code and links already sent keep. It is not a secret: it opens the card of someone who shared it, and Reset replaces it.
+const SHORT = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+export async function shortLinkFor(userId: string): Promise<string> {
+  const token = await contactLinkFor(userId, false);
+  const row = await one<{ short: string | null }>("SELECT short FROM contact_links WHERE user_id = ?", [userId]);
+  if (row?.short) return row.short;
+  for (let tries = 0; tries < 5; tries++) {
+    const short = Array.from({ length: 8 }, () => SHORT[randomInt(SHORT.length)]).join("");
+    const { changes } = await run("UPDATE contact_links SET short = ? WHERE user_id = ? AND short IS NULL AND NOT EXISTS (SELECT 1 FROM contact_links x WHERE x.short = ?)", [short, userId, short]);
+    if (changes > 0) return short;
+    const now = await one<{ short: string | null }>("SELECT short FROM contact_links WHERE user_id = ?", [userId]);
+    if (now?.short) return now.short;
+  }
+  return token;
+}
 
 // This person's link token, made the first time it is asked for. `reset` makes a new one in place of the old.
 export async function contactLinkFor(userId: string, reset: boolean): Promise<string> {
@@ -26,7 +43,7 @@ export async function contactLinkFor(userId: string, reset: boolean): Promise<st
     if (reset) await run("DELETE FROM contact_codes WHERE user_id = ?", [userId]);
     const token = randomBytes(18).toString("base64url");
     await run(
-      "INSERT INTO contact_links (user_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at",
+      "INSERT INTO contact_links (user_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET token = excluded.token, created_at = excluded.created_at, short = NULL",
       [userId, token, Date.now()],
     );
     return token;
@@ -54,7 +71,7 @@ export async function contactCodeFor(userId: string, fresh = false): Promise<{ t
 // Whose link (or unexpired screen code) this is, while it works.
 export async function contactLinkOwner(token: string): Promise<string | undefined> {
   if (typeof token !== "string" || !TOKEN.test(token)) return undefined;
-  const link = await one<{ user_id: string }>("SELECT user_id FROM contact_links WHERE token = ?", [token]);
+  const link = await one<{ user_id: string }>("SELECT user_id FROM contact_links WHERE token = ? OR short = ?", [token, token]);
   if (link) return link.user_id;
   return (await one<{ user_id: string }>("SELECT user_id FROM contact_codes WHERE token = ? AND expires_at > ?", [token, Date.now()]))?.user_id;
 }

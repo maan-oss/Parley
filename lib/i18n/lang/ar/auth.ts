@@ -79,4 +79,11 @@ export const ar: Translation<typeof en> = {
   "oauth.google": "المتابعة باستخدام Google",
   "oauth.apple": "المتابعة باستخدام Apple",
   "oauth.or": "أو",
+  "field.firstName": "الاسم الأول",
+  "field.lastName": "اسم العائلة",
+  "phone.country": "البلد",
+  "phone.pickCountry": "اختر بلدك",
+  "phone.search": "ابحث عن بلد",
+  "phone.none": "لم يُعثر على بلد",
+  "phone.code": "رمز البلد",
 };

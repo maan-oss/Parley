@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from "react";
+import { usePresence } from "motion/react";
+import { cn } from "@/lib/cn";
+import { motionReduced, springCss } from "./spring-css";
+
+// Pages that open out of what was pressed, inside the pane they belong to: a channel's page out of its header (its picture and
+// name travel to the middle of the page as they grow), and a post's comments out of the post. Both go back the way they came.
+type Box = { left: number; top: number; width: number; height: number };
+export type HeroFrom = { pic: Box | null; name: Box | null };
+const boxOf = (el: Element | null | undefined): Box | null => {
+  const r = el?.getBoundingClientRect();
+  return r && r.width ? { left: r.left, top: r.top, width: r.width, height: r.height } : null;
+};
+
+export function heroFrom(head: HTMLElement, area: HTMLElement | null): HeroFrom {
+  void area;
+  return { pic: boxOf(head.querySelector("[data-avatar]")), name: boxOf(head.querySelector("[data-head-name]")) };
+}
+// A box on the screen as one inside `area`, for a page laid over it.
+export function within(r: DOMRect, area: HTMLElement | null): DOMRect {
+  const a = area?.getBoundingClientRect();
+  return a ? new DOMRect(r.left - a.left, r.top - a.top, r.width, r.height) : r;
+}
+
+const GO = springCss(0.42, 0.08);
+const BACK = { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)" } as const;
+
+// From where a thing stands now to where it stood in the header, as one transform about its own top-left corner.
+function toBox(el: HTMLElement, to: Box): string {
+  const r = el.getBoundingClientRect();
+  return `translate(${(to.left - r.left).toFixed(1)}px, ${(to.top - r.top).toFixed(1)}px) scale(${(to.height / r.height).toFixed(4)})`;
+}
+
+const PANEL = "absolute inset-0 z-[45] flex flex-col overflow-hidden bg-background";
+
+export function HeroMorphPage({ from, label, className, children }: { from: HeroFrom; label: string; className?: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [present, done] = usePresence();
+  const parts = () => {
+    const el = root.current;
+    return { el, pic: el?.querySelector<HTMLElement>("[data-info-avatar], [data-hero-photo]") ?? null, name: el?.querySelector<HTMLElement>("[data-hero-name]") ?? null };
+  };
+  useLayoutEffect(() => {
+    const { el, pic, name } = parts();
+    if (!el) return;
+    if (motionReduced()) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
+      return;
+    }
+    el.animate([{ backgroundColor: "transparent" }, { backgroundColor: getComputedStyle(el).backgroundColor }], { duration: 200, easing: "ease-out" });
+    for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
+      if (part && box) {
+        part.style.transformOrigin = "0 0";
+        const run = part.animate([{ transform: toBox(part, box) }, { transform: "none" }], { duration: GO.duration, easing: GO.easing });
+        run.onfinish = run.oncancel = () => (part.style.transformOrigin = "");
+      }
+    // Everything else comes up into place just behind them.
+    for (const x of el.querySelectorAll<HTMLElement>("[data-hero-rest]")) x.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const removed = useEffectEvent(() => done?.());
+  useEffect(() => {
+    if (present) return;
+    const { el, pic, name } = parts();
+    if (!el) return void removed();
+    el.style.pointerEvents = "none";
+    if (motionReduced()) return void el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" }).finished.then(removed, removed);
+    // Scrolled away from its top, there is nothing to fly home: it only fades.
+    const page = el.querySelector<HTMLElement>("[data-scroll-page]");
+    if ((page?.scrollTop ?? 0) < 60)
+      for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
+        if (part && box) {
+          part.style.transformOrigin = "0 0";
+          part.animate([{ transform: "none" }, { transform: toBox(part, box) }], { ...BACK, fill: "forwards" });
+        }
+    for (const x of el.querySelectorAll<HTMLElement>("[data-hero-rest]")) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
+    void el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor, opacity: 1 }, { opacity: 1, offset: 0.7 }, { backgroundColor: "transparent", opacity: 0 }], { ...BACK, fill: "forwards" }).finished.then(removed, removed);
+  }, [present, from]);
+  return (
+    <div ref={root} role="dialog" aria-label={label} className={cn(PANEL, className)}>
+      {children}
+    </div>
+  );
+}
+
+export function GrowPage({ from, label, className, children }: { from: DOMRect; label: string; className?: string; children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [present, done] = usePresence();
+  const shut = () => {
+    const r = root.current!.getBoundingClientRect();
+    const px = (n: number) => `${Math.max(0, Math.round(n))}px`;
+    return `inset(${px(from.top)} ${px(r.width - from.right)} ${px(r.height - from.bottom)} ${px(from.left)} round 20px)`;
+  };
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (motionReduced()) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
+      return;
+    }
+    el.animate([{ clipPath: shut() }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], { duration: 400, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    for (const kid of el.children) (kid as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 70, easing: "ease-out", fill: "backwards" });
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const removed = useEffectEvent(() => done?.());
+  const shutNow = useEffectEvent(shut);
+  useEffect(() => {
+    if (present) return;
+    const el = root.current;
+    if (!el) return void removed();
+    el.style.pointerEvents = "none";
+    const run = motionReduced()
+      ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" })
+      : el.animate([{ clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 }, { opacity: 1, offset: 0.65 }, { clipPath: shutNow(), opacity: 0 }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+    void run.finished.then(removed, removed);
+  }, [present]);
+  return (
+    <div ref={root} role="dialog" aria-label={label} className={cn(PANEL, className)}>
+      {children}
+    </div>
+  );
+}

@@ -79,4 +79,11 @@ export const uk: Translation<typeof en> = {
   "oauth.google": "Продовжити з Google",
   "oauth.apple": "Продовжити з Apple",
   "oauth.or": "або",
+  "field.firstName": "Ім’я",
+  "field.lastName": "Прізвище",
+  "phone.country": "Країна",
+  "phone.pickCountry": "Виберіть свою країну",
+  "phone.search": "Пошук країн",
+  "phone.none": "Країну не знайдено",
+  "phone.code": "Код країни",
 };

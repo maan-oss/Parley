@@ -586,4 +586,6 @@ export const he: Translation<typeof en> = {
   "folders.idea.work": "עבודה",
   "folders.idea.college": "לימודים",
   "new.bySeen": "נראה לאחרונה",
+  "sendingPhoto": "שולח תמונה",
+  "sendingFile": "שולח קובץ",
 };

@@ -11,6 +11,7 @@ import { pushToUser } from "./push";
 import { sweepStatuses } from "./statuses";
 import { deliverDue } from "./scheduled";
 import { deliverDueChannelPosts } from "./channel-schedule";
+import { sweepOldPosts } from "./channels";
 import { sweepWatchers } from "./channel-comments";
 import { deliverDueStatuses } from "./scheduled-statuses";
 import { sweepStaleUploads } from "./uploads";
@@ -223,6 +224,7 @@ export function startScheduler() {
       // Channel posts booked for later go on the same tick (lib/server/channel-schedule.ts).
       try {
         await deliverDueChannelPosts();
+        await sweepOldPosts();
       } catch (err) {
         console.error("scheduled channel posts", err);
       }

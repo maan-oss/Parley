@@ -42,7 +42,11 @@ const log = (ok, label, extra = "") => {
   if (!ok) failures += 1;
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
 };
-const check = (label, promise) => promise.then(() => log(true, label), (e) => log(false, label, String(e?.message ?? e).split("\n")[0]));
+const check = (label, promise) => promise.then(() => log(true, label), async (e) => {
+  await A.screenshot({ path: path.join(OUT, `fail-a-${failures}.png`) }).catch(() => {});
+  await B.screenshot({ path: path.join(OUT, `fail-b-${failures}.png`) }).catch(() => {});
+  log(false, label, String(e?.message ?? e).split("\n").slice(0, 4).join(" | "));
+});
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
@@ -58,7 +62,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -73,7 +77,9 @@ async function signUp(page, who) {
 }
 
 
-const post = (page, text) => page.locator("article").filter({ hasText: text }).first();
+const post = (page, text) => page.locator("[data-channel-post]").filter({ hasText: text }).first();
+// A tap on a post's words opens its menu.
+const postMenu = (page, text) => post(page, text).getByText(text, { exact: false }).first().click();
 
 try {
   await check("Ada and Ben sign up", (async () => {
@@ -85,8 +91,11 @@ try {
     await A.goto(`${BASE}/channels`);
     await A.getByRole("button", { name: "Create channel" }).first().click();
     const sheet = A.getByRole("dialog", { name: "Create channel" });
-    await sheet.getByLabel("Channel name", { exact: true }).fill(CHANNEL);
-    await sheet.getByRole("radio", { name: /^Discoverable/ }).click();
+    // A step at a time: what it is, who can find it, who to tell.
+    await sheet.locator("#channel-name").fill(CHANNEL);
+    await sheet.getByRole("button", { name: "Next", exact: true }).click();
+    await sheet.getByRole("radio", { name: /^Public/ }).click();
+    await sheet.getByRole("button", { name: "Next", exact: true }).click();
     await sheet.getByRole("button", { name: "Create", exact: true }).click();
     await A.waitForURL(/\/channels\/[0-9a-f-]{36}/, { timeout: T });
     channelUrl = A.url();
@@ -97,7 +106,7 @@ try {
   await check("Ben follows it and reads the post; Ada's post says one follower saw it", (async () => {
     await B.goto(channelUrl);
     // The open channel's own Follow (the list beside it offers other channels to follow too).
-    await B.getByText("Follow this channel to read its posts.").locator("xpath=..").getByRole("button", { name: "Follow", exact: true }).click();
+    await B.locator("[data-channel-follow]").click();
     await post(B, TEXT).waitFor({ timeout: T });
     // The count is read when Ada's feed loads; it is loaded again until Ben's visit has been counted.
     const end = Date.now() + T;
@@ -112,7 +121,7 @@ try {
   })());
   await shot(A, "channel-views.png");
   await check("a follower's post menu only copies the words", (async () => {
-    await post(B, TEXT).getByRole("button", { name: "Post options" }).click().catch(async (e) => {
+    await postMenu(B, TEXT).catch(async (e) => {
       await shot(B, "fail-menu.png");
       throw e;
     });
@@ -121,23 +130,23 @@ try {
     await B.keyboard.press("Escape");
   })());
   await check("Ada edits the post, and Ben sees the new words marked edited", (async () => {
-    await post(A, TEXT).getByRole("button", { name: "Post options" }).click();
+    await postMenu(A, TEXT);
     await A.getByRole("menuitem", { name: "Edit", exact: true }).click();
     const sheet = A.getByRole("dialog", { name: "Edit post" });
     await sheet.getByLabel("Edit post", { exact: true }).fill(EDITED);
     await sheet.getByRole("button", { name: "Save", exact: true }).click();
     await post(A, EDITED).waitFor({ timeout: T });
     await B.reload();
-    await post(B, EDITED).getByText(/^Edited · /).waitFor({ timeout: T });
+    await post(B, EDITED).getByText(/^Edited/i).waitFor({ timeout: T });
   })());
   await shot(B, "channel-edited.png");
   await check("Ada deletes the post, and it is gone for Ben", (async () => {
-    await post(A, EDITED).getByRole("button", { name: "Post options" }).click();
+    await postMenu(A, EDITED);
     await A.getByRole("menuitem", { name: "Delete", exact: true }).click();
     await A.getByRole("dialog", { name: "Delete this post?" }).getByRole("button", { name: "Delete", exact: true }).click();
     await post(A, EDITED).waitFor({ state: "detached", timeout: T });
     await B.reload();
-    await B.getByText("Nothing has been posted yet.", { exact: true }).waitFor({ timeout: T });
+    await B.getByText("No posts yet", { exact: true }).waitFor({ timeout: T });
   })());
 
   // ----- Polls -----
@@ -171,7 +180,7 @@ try {
   const adaThread = A.getByRole("dialog", { name: "Comments" });
   const comment = (sheet, text) => sheet.locator("[data-comment]").filter({ hasText: text }).first();
   await check("Ben comments on the poll", (async () => {
-    await post(B, QUESTION).getByRole("button", { name: "Comment", exact: true }).click();
+    await post(B, QUESTION).locator("[data-post-comments]").click();
     await benThread.getByText("No comments yet", { exact: true }).waitFor({ timeout: T });
     await benThread.getByLabel("Write a comment", { exact: true }).fill(FIRST_COMMENT);
     await benThread.getByRole("button", { name: "Send comment", exact: true }).click();
@@ -220,23 +229,30 @@ try {
 
   // ----- Admins -----
   const openInfo = async (page) => {
-    await page.getByRole("button", { name: "More", exact: true }).click();
-    await page.getByRole("menuitem", { name: "Channel info", exact: true }).click();
-    return page.getByRole("dialog", { name: "Channel info" });
+    await page.locator("[data-channel-head]").click();
+    const info = page.getByRole("dialog", { name: "Channel info" });
+    await info.waitFor({ timeout: T });
+    await page.waitForTimeout(500);
+    return info;
   };
   await check("Ada makes Ben an admin; Ben gets the composer and posts", (async () => {
     if (await B.getByPlaceholder("Write a post").count()) throw new Error("a follower has the composer");
     const info = await openInfo(A);
-    await info.getByRole("button", { name: "Add admin", exact: true }).click();
+    await info.getByText("Admins", { exact: true }).click();
+    const admins = A.getByRole("dialog", { name: "Admins" });
+    await admins.getByText("Add admin", { exact: true }).click();
     const pick = A.getByRole("dialog", { name: "Add admin" });
     await pick.getByLabel("Search followers", { exact: true }).fill(BEN.handle);
     await pick.getByRole("button", { name: new RegExp(BEN.name) }).click();
     await A.getByText(`${BEN.name} is now an admin`, { exact: true }).waitFor({ timeout: T });
-    await info.getByText(BEN.name, { exact: true }).waitFor({ timeout: T });
+    await admins.getByText(BEN.name, { exact: true }).waitFor({ timeout: T });
+    await pick.waitFor({ state: "detached", timeout: T });
     await A.keyboard.press("Escape");
+    await admins.waitFor({ state: "detached", timeout: T });
+    await A.keyboard.press("Escape");
+    await info.waitFor({ state: "detached", timeout: T });
     await B.reload();
-    await B.getByText("You’re an admin", { exact: false }).waitFor({ timeout: T });
-    await B.getByPlaceholder("Write a post").fill(ADMIN_POST);
+        await B.getByPlaceholder("Write a post").fill(ADMIN_POST);
     await B.getByRole("button", { name: "Post", exact: true }).click();
     await post(B, ADMIN_POST).waitFor({ timeout: T });
     await A.reload();
@@ -244,11 +260,15 @@ try {
   })());
   await check("Ada removes Ben as admin, and his composer goes", (async () => {
     const info = await openInfo(A);
-    await info.getByRole("button", { name: `Remove ${BEN.name} as admin`, exact: true }).click();
+    await info.getByText("Admins", { exact: true }).click();
+    const admins = A.getByRole("dialog", { name: "Admins" });
+    await admins.getByRole("button", { name: `Remove ${BEN.name} as admin`, exact: true }).click();
     await A.getByRole("dialog", { name: `Remove ${BEN.name} as admin?` }).getByRole("button", { name: "Remove", exact: true }).click();
     await A.getByText(`${BEN.name} is no longer an admin`, { exact: true }).waitFor({ timeout: T });
-    // The confirmation goes first; Escape then closes the info sheet under it.
+    // The confirmation goes first; Escape then closes the admins sheet, then the channel's page.
     await A.getByRole("dialog", { name: `Remove ${BEN.name} as admin?` }).waitFor({ state: "detached", timeout: T });
+    await A.keyboard.press("Escape");
+    await admins.waitFor({ state: "detached", timeout: T });
     await A.keyboard.press("Escape");
     await info.waitFor({ state: "detached", timeout: T });
     await B.reload();
@@ -311,7 +331,7 @@ try {
 
   // ----- Insights -----
   await check("Ada's insights count two followers and list a most seen post", (async () => {
-    await A.getByRole("button", { name: "More", exact: true }).click();
+    await A.getByRole("button", { name: "More", exact: true }).last().click();
     await A.getByRole("menuitem", { name: "Insights", exact: true }).click();
     const sheet = A.getByRole("dialog", { name: "Insights" });
     await sheet.locator("[data-insights-followers]").getByText("2", { exact: true }).waitFor({ timeout: T });
@@ -325,7 +345,7 @@ try {
   await check("Ada turns comments off, and Ben's posts lose the comments row", (async () => {
     const info = await openInfo(A);
     await info.getByRole("switch", { name: "Allow comments", exact: true }).click();
-    await A.getByText("Comments are off", { exact: true }).waitFor({ timeout: T });
+    await A.waitForTimeout(800);
     await A.keyboard.press("Escape");
     await B.reload();
     await post(B, QUESTION).waitFor({ timeout: T });

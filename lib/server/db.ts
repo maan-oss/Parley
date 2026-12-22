@@ -603,6 +603,10 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL
   );
 
+  -- The same link in eight letters, for passing on (made the first time it is asked for; gone when the link is reset).
+  ALTER TABLE contact_links ADD COLUMN IF NOT EXISTS short TEXT;
+  CREATE UNIQUE INDEX IF NOT EXISTS contact_links_short ON contact_links(short) WHERE short IS NOT NULL;
+
   -- Short-lived contact codes (lib/server/contact-links.ts): the code on Settings → QR code's screen, good for two minutes
   -- and replaced as it runs out, so a photo of the screen stops working soon after. It opens the same card as the link.
   CREATE TABLE IF NOT EXISTS contact_codes (
@@ -1180,6 +1184,11 @@ export const SCHEMA = `
   -- What someone helping run a channel may do (lib/channel.ts, CHANNEL_STAFF), and the wait between comments there (slow mode).
   ALTER TABLE channel_admins ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'admin';
   ALTER TABLE channels ADD COLUMN IF NOT EXISTS slow_seconds INTEGER NOT NULL DEFAULT 0;
+  -- A public channel's own address (/c/<link>), its picture (an id under /media), and how long its posts stay (0: always).
+  ALTER TABLE channels ADD COLUMN IF NOT EXISTS link TEXT;
+  ALTER TABLE channels ADD COLUMN IF NOT EXISTS photo TEXT;
+  ALTER TABLE channels ADD COLUMN IF NOT EXISTS keep_seconds INTEGER NOT NULL DEFAULT 0;
+  CREATE UNIQUE INDEX IF NOT EXISTS channels_link ON channels(LOWER(link)) WHERE link IS NOT NULL;
 
   -- Votes on a post's poll: one row per follower and option picked. The owner and admins see the totals, nobody sees who.
   CREATE TABLE IF NOT EXISTS channel_votes (

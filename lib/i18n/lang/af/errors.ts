@@ -487,4 +487,7 @@ export const af: Translation<typeof en> = {
   "auth.oauthTaken": "Daardie rekening het reeds 'n Parley-rekening. Meld eerder daarmee aan.",
   "qr.tooMany": "Te veel nuwe kodes op een slag. Probeer oor ’n minuut weer.",
   "channels.videoTooLong": "Daardie video is te lank. Probeer een korter as ’n minuut.",
+  "channels.slowWait": "Stadige modus is aan, wag {seconds} s",
+  "channels.linkShape": "Gebruik a–z, 0–9 en _, minstens 5 karakters.",
+  "channels.linkTaken": "Daardie skakel is reeds geneem.",
 };

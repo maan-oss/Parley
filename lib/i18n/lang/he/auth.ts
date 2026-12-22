@@ -79,4 +79,11 @@ export const he: Translation<typeof en> = {
   "oauth.google": "המשך עם Google",
   "oauth.apple": "המשך עם Apple",
   "oauth.or": "או",
+  "field.firstName": "שם פרטי",
+  "field.lastName": "שם משפחה",
+  "phone.country": "מדינה",
+  "phone.pickCountry": "בחירת המדינה שלך",
+  "phone.search": "חיפוש מדינות",
+  "phone.none": "לא נמצאה מדינה",
+  "phone.code": "קידומת מדינה",
 };

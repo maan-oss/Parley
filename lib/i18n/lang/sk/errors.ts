@@ -495,4 +495,7 @@ export const sk: Translation<typeof en> = {
   "auth.oauthTaken": "K tomuto účtu už existuje účet Parley. Prihláste sa ním.",
   "qr.tooMany": "Priveľa nových kódov naraz. Skúste to znova o minútu.",
   "channels.videoTooLong": "Video je príliš dlhé. Skúste kratšie ako minútu.",
+  "channels.slowWait": "Pomalý režim je zapnutý, počkaj {seconds} s",
+  "channels.linkShape": "Použi a–z, 0–9 a _, aspoň 5 znakov.",
+  "channels.linkTaken": "Tento odkaz je už obsadený.",
 };

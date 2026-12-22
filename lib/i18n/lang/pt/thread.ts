@@ -975,4 +975,8 @@ export const pt: Translation<typeof en> = {
   "send.silentLate": "Está tarde: {name} não será acordado",
   "send.viewOnceSub": "Some da conversa depois de visto",
   "event.pin": "Fixar na conversa até acabar",
+  "intro.short": "Criptografado",
+  "slowMode.on": "O modo lento está ativado, aguarde {time}",
+  "search.asList": "Ver como lista",
+  "search.asChat": "Ver como conversa",
 };

@@ -487,4 +487,7 @@ export const ko: Translation<typeof en> = {
   "auth.oauthTaken": "그 계정에는 이미 Parley 계정이 있어요. 그 계정으로 로그인하세요.",
   "qr.tooMany": "새 코드가 한꺼번에 너무 많습니다. 1분 후 다시 시도하세요.",
   "channels.videoTooLong": "동영상이 너무 길어요. 1분 미만으로 시도해 보세요.",
+  "channels.slowWait": "느린 모드 켜짐, {seconds}초 기다리세요",
+  "channels.linkShape": "a–z, 0–9, _를 사용해 5자 이상 입력하세요.",
+  "channels.linkTaken": "이미 사용 중인 링크입니다.",
 };

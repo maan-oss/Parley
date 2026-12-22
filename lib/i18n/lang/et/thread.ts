@@ -964,4 +964,8 @@ export const et: Translation<typeof en> = {
   "send.silentLate": "On hilja: {name} ei ärka selle peale",
   "send.viewOnceSub": "Kaob vestlusest pärast vaatamist",
   "event.pin": "Kinnita vestlusse, kuni see on läbi",
+  "intro.short": "Krüpteeritud",
+  "slowMode.on": "Aeglane režiim on sees, oota {time}",
+  "search.asList": "Näita loendina",
+  "search.asChat": "Näita vestlusena",
 };

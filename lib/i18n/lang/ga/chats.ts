@@ -616,4 +616,6 @@ export const ga: Translation<typeof en> = {
   "folders.idea.work": "Obair",
   "folders.idea.college": "Coláiste",
   "new.bySeen": "Feicthe go deireanach",
+  "sendingPhoto": "ag seoladh grianghraif",
+  "sendingFile": "ag seoladh comhaid",
 };

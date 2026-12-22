@@ -574,4 +574,6 @@ export const fa: Translation<typeof en> = {
   "folders.idea.work": "کار",
   "folders.idea.college": "دانشگاه",
   "new.bySeen": "آخرین بازدید",
+  "sendingPhoto": "در حال فرستادن عکس",
+  "sendingFile": "در حال فرستادن فایل",
 };

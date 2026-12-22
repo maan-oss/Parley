@@ -87,7 +87,7 @@ try {
   await desk.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await desk.goto(`${BASE}/welcome`);
   await desk.getByRole("button", { name: "Create account", exact: true }).click();
-  await desk.getByLabel("Your name", { exact: true }).fill(BEN.name);
+  await desk.getByLabel("First name", { exact: true }).fill(BEN.name);
   await desk.locator("form button[type=submit]").click();
   await desk.getByLabel("Username", { exact: true }).fill(BEN.handle);
   await desk.locator("form button[type=submit]").click();

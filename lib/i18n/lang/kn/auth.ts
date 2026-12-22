@@ -79,4 +79,11 @@ export const kn: Translation<typeof en> = {
   "oauth.google": "Google ಮೂಲಕ ಮುಂದುವರಿಸಿ",
   "oauth.apple": "Apple ಮೂಲಕ ಮುಂದುವರಿಸಿ",
   "oauth.or": "ಅಥವಾ",
+  "field.firstName": "ಮೊದಲ ಹೆಸರು",
+  "field.lastName": "ಕೊನೆಯ ಹೆಸರು",
+  "phone.country": "ದೇಶ",
+  "phone.pickCountry": "ನಿಮ್ಮ ದೇಶ ಆಯ್ಕೆಮಾಡಿ",
+  "phone.search": "ದೇಶಗಳನ್ನು ಹುಡುಕಿ",
+  "phone.none": "ಯಾವುದೇ ದೇಶ ಸಿಗಲಿಲ್ಲ",
+  "phone.code": "ದೇಶದ ಕೋಡ್",
 };

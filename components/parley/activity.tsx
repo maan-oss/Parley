@@ -3,7 +3,7 @@
 // What people in a chat are doing (typing, recording) as the chat list and a chat's header show it, and the few small
 // helpers both share. Kept apart from messages.tsx so the chat list doesn't load the whole message view to say "typing…".
 import * as motion from "motion/react-m";
-import { Mic } from "lucide-react";
+import { FileUp, Image as ImageIcon, Mic } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -48,7 +48,7 @@ export function TypingDots({ className, tone = "muted" }: { className?: string; 
 // "recording video", or with names in a group ("Ada is recording audio"). Someone recording is named before anyone
 // typing, as it's the rarer and more telling of the two, and a video before a voice message. `place` picks the chat
 // list's shorter wording.
-const ACTIVITY_ORDER: TypingKind[] = ["recordingVideo", "recording", "typing"];
+const ACTIVITY_ORDER: TypingKind[] = ["recordingVideo", "recording", "sendingPhoto", "sendingFile", "typing"];
 export function activityLine(
   typers: { name: string; kind: TypingKind }[],
   direct: boolean,
@@ -59,15 +59,11 @@ export function activityLine(
   if (!typers.length) return null;
   const kind = ACTIVITY_ORDER.find((k) => typers.some((x) => x.kind === k)) ?? "typing";
   const who = typers.filter((x) => x.kind === kind).map((x) => x.name);
-  if (direct && who.length === 1) return { kind, text: t(kind === "recordingVideo" ? "chats.recordingVideo" : kind === "recording" ? "chats.recording" : "chats.typing") };
+  if (direct && who.length === 1) return { kind, text: t(`chats.${kind}`) };
   const names = nameList(who, locale);
   const count = who.length;
-  if (place === "list") {
-    const key = kind === "recordingVideo" ? "chats.recordingVideoNames" : kind === "recording" ? "chats.recordingNames" : "chats.typingNames";
-    return { kind, text: t(key, { names, count }) };
-  }
-  const key = kind === "recordingVideo" ? "thread.recordingVideoNames" : kind === "recording" ? "thread.recordingNames" : "thread.typingNames";
-  return { kind, text: t(key, { names, count }) };
+  if (kind === "sendingPhoto" || kind === "sendingFile") return { kind, text: `${names}: ${t(`chats.${kind}`)}` };
+  return { kind, text: t(`${place === "list" ? "chats" : "thread"}.${kind}Names`, { names, count }) };
 }
 
 // The mark beside that line: the rising dots for typing, a small microphone (or camera, for a video message) that
@@ -83,7 +79,7 @@ export function ActivityMark({ kind, className }: { kind: TypingKind; className?
       animate={still ? undefined : { opacity: [0.45, 1, 0.45], transform: ["scale(0.92)", "scale(1.05)", "scale(0.92)"] }}
       transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
     >
-      {kind === "recordingVideo" ? <Video size={14} strokeWidth={2.3} /> : <Mic size={13} strokeWidth={2.4} />}
+      {kind === "sendingPhoto" ? <ImageIcon size={13} strokeWidth={2.3} /> : kind === "sendingFile" ? <FileUp size={13} strokeWidth={2.3} /> : kind === "recordingVideo" ? <Video size={14} strokeWidth={2.3} /> : <Mic size={13} strokeWidth={2.4} />}
     </motion.span>
   );
 }

@@ -208,31 +208,13 @@ export function EmojiPanel({
     // Plain and solid (menu-surface), so nothing behind it shows through; no blur, which is what made it slow to open.
     <div
       className={cn(
-        "flex flex-col overflow-hidden",
+        "relative flex flex-col overflow-hidden",
+        tabs.length > 1 && "picker-tabs",
         fill ? "h-full" : "rounded-[22px]",
         surface && "menu-surface",
       )}
       data-emoji-panel
     >
-      {tabs.length > 1 && (
-        <div ref={tabRowRef} role="tablist" aria-label={t("thread.composer.emoji")} className="relative flex gap-1 border-b border-foreground/[0.07] p-1.5">
-          <span ref={tabPillRef} aria-hidden className="metal pointer-events-none absolute top-0 left-0 rounded-full opacity-0" />
-          {tabs.map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={tab === k}
-              data-pill-on={tab === k ? "" : undefined}
-              onMouseDown={keep}
-              onClick={() => setTab(k)}
-              className={cn("relative h-8 flex-1 rounded-full text-[13px] font-medium transition-colors", tab === k ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
-            >
-              <span className="relative">{k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}</span>
-            </button>
-          ))}
-        </div>
-      )}
       {/* A little taller where stickers can be picked, so a pack shows more than two rows. */}
       <div className={cn("overflow-hidden", fill ? "min-h-0 flex-1" : onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]")}>
         <motion.div
@@ -263,6 +245,28 @@ export function EmojiPanel({
           })}
         </motion.div>
       </div>
+      {/* Emoji, GIFs and stickers on a glass pill floating over the foot of the panel, as Telegram has them. */}
+      {tabs.length > 1 && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] flex justify-center pb-2.5">
+          <div ref={tabRowRef} role="tablist" aria-label={t("thread.composer.emoji")} className="menu-glass pointer-events-auto relative flex rounded-full p-1">
+            <span ref={tabPillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.1] opacity-0" />
+            {tabs.map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={tab === k}
+                data-pill-on={tab === k ? "" : undefined}
+                onMouseDown={keep}
+                onClick={() => setTab(k)}
+                className={cn("relative h-9 rounded-full px-4 text-[14px] font-semibold transition-colors", tab === k ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              >
+                {k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -283,9 +287,8 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
   const [recent, setRecent] = useState<string[]>(readRecent);
   const [tone, setToneState] = useState(() => Math.min(5, Math.max(0, Number(readStore(TONE_KEY)) || 0)));
   const [toneOpen, setToneOpen] = useState(false);
-  // Scrolled down through the emoji by hand, the search tucks away and the emoji have its room (panel-tuck.ts).
+  // Scrolled down through the emoji by hand, what holds the panel gives it more room (panel-tuck.ts, onBrowse).
   const shelf = useTuck(onBrowse);
-  const tucked = shelf.tucked;
   const searchRef = useRef<HTMLInputElement>(null);
   const sections = useMemo<(EmojiCategory | "recent")[]>(() => [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES], [recent.length]);
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
@@ -403,8 +406,9 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
         // About the height the section will have: its rows of emoji (eight a row on a phone, about 42 px each) and its title.
         <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} style={{ height: Math.ceil((c === "recent" ? recent.length : EMOJI[c].length) / 8) * 42 + 30 }} />
       ) : (
-        // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
-        <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
+        // Past the first few, a section off screen is not laid out or painted (content-visibility), so opening is quick. Never
+        // the ones the panel opens on: inside a sheet still sliding in, Chrome took those as off screen and left them blank.
+        <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className={at >= firstCount ? "[content-visibility:auto] [contain-intrinsic-size:auto_240px]" : undefined}>
           <h4 className="px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground">
             {t(CATEGORY_NAMES[c])}
           </h4>
@@ -417,8 +421,36 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
   }, [results, sections, recent, tone, pick, q, t, filled, firstCount]);
 
   return (
-    <div className="tuck-col flex flex-col" data-tucked={tucked || undefined}>
-      <div inert={tucked || undefined} className="tuck-row flex items-center gap-1.5 px-2 pt-2">
+    <div className="flex h-full flex-col">
+      {!results && (
+        <div ref={catRowRef} className="relative flex shrink-0 items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 py-1.5" role="toolbar" aria-label={t("thread.composer.emoji")}>
+          <span ref={catPillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.08] opacity-0" />
+          {sections.map((c) => {
+            const Icon = CATEGORY_ICONS[c];
+            const on = active === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                onMouseDown={keep}
+                onClick={() => jump(c)}
+                aria-label={t(CATEGORY_NAMES[c])}
+                aria-pressed={on}
+                data-pill-on={on ? "" : undefined}
+                title={t(CATEGORY_NAMES[c])}
+                className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+              >
+                <Icon size={17} strokeWidth={1.9} className="relative" />
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <SectionHeading state={heading} className="px-3 pt-2 pb-1" />
+        <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2" dir={dir} style={heading.on ? FADE_TOP : undefined}>
+          {/* The search is the first thing in the list, and goes up with it. */}
+      <div className="flex items-center gap-1.5 pt-2 pb-1">
         <label data-search-field className="search-field flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full px-3">
           <Search size={15} className="shrink-0 text-muted-foreground" />
           <input
@@ -457,7 +489,7 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
       <AnimatePresence initial={false}>
         {toneOpen && (
           <Unfold key="tones" className="overflow-hidden">
-            <div role="radiogroup" aria-label={t("thread.emoji.skinTone")} className="flex justify-between gap-1 px-3 pt-2">
+            <div role="radiogroup" aria-label={t("thread.emoji.skinTone")} className="flex justify-between gap-1 px-2 pt-1 pb-1">
               {SKIN_TONES.map((_, n) => (
                 <button
                   key={n}
@@ -476,33 +508,6 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
           </Unfold>
         )}
       </AnimatePresence>
-      {!results && (
-        <div ref={catRowRef} className="relative flex items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1" role="toolbar" aria-label={t("thread.composer.emoji")}>
-          <span ref={catPillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.08] opacity-0" />
-          {sections.map((c) => {
-            const Icon = CATEGORY_ICONS[c];
-            const on = active === c;
-            return (
-              <button
-                key={c}
-                type="button"
-                onMouseDown={keep}
-                onClick={() => jump(c)}
-                aria-label={t(CATEGORY_NAMES[c])}
-                aria-pressed={on}
-                data-pill-on={on ? "" : undefined}
-                title={t(CATEGORY_NAMES[c])}
-                className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
-              >
-                <Icon size={17} strokeWidth={1.9} className="relative" />
-              </button>
-            );
-          })}
-        </div>
-      )}
-      <div className="relative flex min-h-0 flex-1 flex-col">
-        <SectionHeading state={heading} className="px-3 pt-2 pb-1" />
-        <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="tuck-list relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5" dir={dir} style={heading.on ? FADE_TOP : undefined}>
           {grid}
         </div>
       </div>

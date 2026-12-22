@@ -487,4 +487,7 @@ export const fa: Translation<typeof en> = {
   "auth.oauthTaken": "این حساب از قبل یک حساب Parley دارد. به‌جایش با آن وارد شو.",
   "qr.tooMany": "کدهای جدید زیادی در یک زمان. یک دقیقه دیگر دوباره امتحان کنید.",
   "channels.videoTooLong": "این ویدیو خیلی طولانی است. یکی کمتر از یک دقیقه امتحان کنید.",
+  "channels.slowWait": "حالت آهسته روشن است، {seconds} ثانیه صبر کن",
+  "channels.linkShape": "از a–z، 0–9 و _ استفاده کن، دست‌کم ۵ نویسه.",
+  "channels.linkTaken": "این پیوند گرفته شده است.",
 };

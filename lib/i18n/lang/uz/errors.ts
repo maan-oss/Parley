@@ -487,4 +487,7 @@ export const uz: Translation<typeof en> = {
   "auth.oauthTaken": "Bu hisobning Parley hisobi allaqachon bor. Uning o‘rniga u bilan kiring.",
   "qr.tooMany": "Bir vaqtda juda ko‘p yangi kod. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
   "channels.videoTooLong": "Video juda uzun. Bir daqiqadan qisqasini sinang.",
+  "channels.slowWait": "Sekin rejim yoqilgan, {seconds} s kuting",
+  "channels.linkShape": "a–z, 0–9 va _ ishlating, kamida 5 ta belgi.",
+  "channels.linkTaken": "Bu havola band.",
 };

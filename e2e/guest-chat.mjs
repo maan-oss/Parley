@@ -31,7 +31,7 @@ const page = async (viewport = { width: 1280, height: 820 }) => {
 };
 
 async function signUpFrom(p, who) {
-  await p.getByLabel("Your name", { exact: true }).fill(who.name);
+  await p.getByLabel("First name", { exact: true }).fill(who.name);
   await p.locator("form button[type=submit]").click();
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
   await p.locator("form button[type=submit]").click();
@@ -59,7 +59,7 @@ try {
   await signUp(O, OLU);
   const oluId = await withDb(async (db) => (await db.one("SELECT id FROM users WHERE handle = ?", OLU.handle))?.id);
   const token = randomBytes(18).toString("base64url");
-  await withDb((db) => db.run("INSERT INTO contact_links (user_id, token, created_at) VALUES (?, ?, ?)", oluId, token, Date.now()));
+  await withDb((db) => db.run("INSERT INTO contact_links (user_id, token, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET token = excluded.token", oluId, token, Date.now()));
   log(!!oluId, "Olu has an account and a contact link");
 
   // The guest: no account, straight from the link.
@@ -107,7 +107,7 @@ try {
   // Making an account keeps the chat: it comes along as the history at the top of the chat with Olu.
   await G.locator("[data-guest-join]").click();
   await G.waitForURL(/\/welcome/, { timeout: T });
-  await G.getByLabel("Your name", { exact: true }).waitFor({ timeout: T }).catch(async () => {
+  await G.getByLabel("First name", { exact: true }).waitFor({ timeout: T }).catch(async () => {
     await G.getByRole("button", { name: "Create account", exact: true }).click();
   });
   G.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text().slice(0, 300)}`));

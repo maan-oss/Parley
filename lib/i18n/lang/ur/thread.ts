@@ -964,4 +964,8 @@ export const ur: Translation<typeof en> = {
   "send.silentLate": "دیر ہو گئی: {name} کو نہیں جگائے گا",
   "send.viewOnceSub": "دیکھنے کے بعد چیٹ سے غائب",
   "event.pin": "ختم ہونے تک چیٹ میں پن کریں",
+  "intro.short": "انکرپٹڈ",
+  "slowMode.on": "سلو موڈ آن ہے، {time} انتظار کریں",
+  "search.asList": "فہرست کی طرح دکھائیں",
+  "search.asChat": "چیٹ کی طرح دکھائیں",
 };

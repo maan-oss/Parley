@@ -8,21 +8,19 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Copy, Forward, Heart, Star, CircleSlash, LayoutGrid, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, CheckCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
+import { Bell, Copy, Forward, Heart, Star, CircleSlash, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Zap, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Store, Mic, EyeOff, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusBackdrop, PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
-import { haptic } from "@/lib/haptics";
 import { rememberAccountRows } from "@/lib/viewport";
 import { useServerHint } from "@/components/parley/viewport";
 import { browserRegion } from "@/lib/region";
 import { strictOff, strictOn } from "@/lib/strict-mode";
 import { withoutLocked, type FamilyGroups, type FamilyMessages } from "@/lib/family";
 import { FamilyOff, LockedBy, familySubtitle, firstName, quietSpan, useSupervision } from "./family-parts";
-import { DEFAULT_DARK_HOURS } from "@/lib/theme";
 import { QUICK_SWIPES, type QuickSwipe, type AutoMediaKind, type Disappearing, type MediaCleanup, type MediaQuality, type PowerPart, type PowerSaving as PowerSavingChoice, type Settings, type SettingsPatch, type Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindLoadsOn, listedOn, type Network } from "@/lib/auto-download";
 import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
@@ -53,10 +51,7 @@ import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton,
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
-import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
-import { AUTO_BUBBLE, BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
-import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
-import { usePhotoAccent } from "./photo-accent";
+import { PickerSheet } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings, AppLockSetup } from "./app-lock";
 import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus } from "./account-security";
@@ -73,7 +68,6 @@ import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
 import { deviceName } from "./device-name";
 import { useI18n, useT } from "./i18n";
-import { LanguageSetting } from "./language-picker";
 import { AssistantRow, AssistantSettings } from "./assistant-settings";
 import type { MeetProfile } from "@/lib/meet";
 import { goBack } from "./app-nav";
@@ -208,6 +202,7 @@ function SettingsHome({ selected }: { selected?: string }) {
   useEffect(() => {
     if (!keptSearch().open) return;
     const area = areaOf();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the place it opens over can only be measured once it is on screen
     if (area) setSearch({ from: null, area, restored: true });
   }, []);
   const [inviting, setInviting] = useState(false);
@@ -296,8 +291,6 @@ function SettingsHome({ selected }: { selected?: string }) {
               chevron={false}
               onClick={askSignOut}
             />
-            {/* Where people look for it first: the same password sheet as Account's own row. */}
-            <DeleteAccountRow />
           </Group>
         </div>
         <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />

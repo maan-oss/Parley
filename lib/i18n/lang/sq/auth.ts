@@ -79,4 +79,11 @@ export const sq: Translation<typeof en> = {
   "oauth.google": "Vazhdo me Google",
   "oauth.apple": "Vazhdo me Apple",
   "oauth.or": "ose",
+  "field.firstName": "Emri",
+  "field.lastName": "Mbiemri",
+  "phone.country": "Shteti",
+  "phone.pickCountry": "Zgjidh shtetin tënd",
+  "phone.search": "Kërko shtete",
+  "phone.none": "Nuk u gjet asnjë shtet",
+  "phone.code": "Kodi i shtetit",
 };

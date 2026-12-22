@@ -964,4 +964,8 @@ export const zhTW: Translation<typeof en> = {
   "send.silentLate": "時間不早了：不會吵醒 {name}",
   "send.viewOnceSub": "看過後從聊天中消失",
   "event.pin": "在聊天中釘選直到結束",
+  "intro.short": "已加密",
+  "slowMode.on": "慢速模式已開啟，請等待 {time}",
+  "search.asList": "以清單顯示",
+  "search.asChat": "以聊天顯示",
 };

@@ -487,4 +487,7 @@ export const sq: Translation<typeof en> = {
   "auth.oauthTaken": "Kjo llogari ka tashmë një llogari Parley. Hyr me të.",
   "qr.tooMany": "Shumë kode të reja njëherësh. Provo sërish pas një minute.",
   "channels.videoTooLong": "Videoja është shumë e gjatë. Provo një nën një minutë.",
+  "channels.slowWait": "Modaliteti i ngadaltë është aktiv, prit {seconds} s",
+  "channels.linkShape": "Përdor a–z, 0–9 dhe _, të paktën 5 karaktere.",
+  "channels.linkTaken": "Kjo lidhje është e zënë.",
 };

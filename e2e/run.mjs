@@ -74,7 +74,7 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -196,6 +196,8 @@ try {
   step = "photo";
   await B.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(IMG);
   // One photo opens the photo editor first; send it from there.
+  // A photo waits in the message box; a tap on it opens the editor.
+  await B.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   await B.getByRole("dialog", { name: "Edit photo" }).getByRole("button", { name: "Send photo", exact: true }).click();
   await A.waitForFunction(() => [...document.images].some((i) => i.src.includes("/media/") && i.naturalWidth > 0), null, { timeout: T });
   ok("photo sent and shown on the other side");
@@ -283,6 +285,8 @@ try {
   // 9. Two-step verification (Ben)
   step = "two-step setup";
   await openSettings(B, "account");
+  // Ben is back on a new device, which offers to bring his earlier chats over: not now.
+  await B.getByRole("dialog", { name: "Bring your earlier chats here?" }).getByRole("button", { name: "Not now", exact: true }).click({ timeout: 8000 }).catch(() => {});
   // The account page settles after it scrolls the button into view; a click sent during that shift misses the button.
   const setUp = B.getByRole("button", { name: "Set up", exact: true });
   await setUp.scrollIntoViewIfNeeded();

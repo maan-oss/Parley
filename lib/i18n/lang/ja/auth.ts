@@ -79,4 +79,11 @@ export const ja: Translation<typeof en> = {
   "oauth.google": "Googleで続ける",
   "oauth.apple": "Appleで続ける",
   "oauth.or": "または",
+  "field.firstName": "名",
+  "field.lastName": "姓",
+  "phone.country": "国",
+  "phone.pickCountry": "国を選択",
+  "phone.search": "国を検索",
+  "phone.none": "国が見つかりません",
+  "phone.code": "国番号",
 };

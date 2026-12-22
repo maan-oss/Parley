@@ -79,4 +79,11 @@ export const hr: Translation<typeof en> = {
   "oauth.google": "Nastavi s Googleom",
   "oauth.apple": "Nastavi s Appleom",
   "oauth.or": "ili",
+  "field.firstName": "Ime",
+  "field.lastName": "Prezime",
+  "phone.country": "Država",
+  "phone.pickCountry": "Odaberi svoju državu",
+  "phone.search": "Pretraži države",
+  "phone.none": "Nema pronađenih država",
+  "phone.code": "Pozivni broj države",
 };

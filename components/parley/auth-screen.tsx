@@ -13,6 +13,10 @@ import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from
 import { cn } from "@/lib/cn";
 import { DatePicker, isoOf } from "./date-picker";
 import { browserRegion } from "@/lib/region";
+import { callingCode, joinNumber, splitNumber, type Country } from "@/lib/dial";
+import { keepSignupLook, type SignupLook } from "@/lib/signup-look";
+import { PhoneField } from "./phone-field";
+import { SignupPictures } from "./signup-look";
 import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
@@ -53,14 +57,14 @@ const HANDLE_RULE = /^[a-z0-9]{3,24}$/;
 
 // The order the fields appear in, so the first one with a problem is the one that takes focus.
 const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "birthDate", "code", "phone"];
-// Creating an account asks one thing a screen, in this order. The phone number is last because it is the only one that can
-// be left empty, so its screen is the one that makes the account.
+// Creating an account asks one thing a screen, in this order: the number first (and the code texted to it), then who you are
+// (name, photo and banner on one screen), the username, the password, the date of birth, which makes the account.
 // The phone number is asked for only where an account needs one (India, problemOf); Parley is found by name and username,
 // so everywhere else sign-up doesn't ask for a number at all (it can still be added later in Settings).
-const ALL_STEPS = ["name", "handle", "password", "birthDate", "phone"] as const satisfies readonly FieldName[];
+const ALL_STEPS = ["phone", "name", "handle", "password", "birthDate"] as const satisfies readonly FieldName[];
 type Step = (typeof ALL_STEPS)[number];
 const NO_PHONE_STEPS: readonly Step[] = ALL_STEPS.filter((s) => s !== "phone");
-const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phone" } as const;
+const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phoneProof" } as const;
 
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 metal-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
@@ -90,7 +94,7 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
 function inviteNext() {
   if (typeof window === "undefined") return null;
   const next = new URLSearchParams(window.location.search).get("next");
-  return next && /^\/(join|call-link|add)\/[A-Za-z0-9_-]+$/.test(next) ? next : null;
+  return next && /^\/(join|call-link|add|c|channels)\/[A-Za-z0-9_-]+$/.test(next) ? next : null;
 }
 
 // A group invite link's key rides in the address's fragment (#…), which the browser keeps through the redirect to sign in and
@@ -143,12 +147,16 @@ async function askAdding<T>(mode: "up" | "in" | "recover", input: object): Promi
   return (await res.json()) as T;
 }
 
+// The field of the first create-account question: the number where one is asked for, else the name.
+const firstQuestion = () => document.getElementById("auth-phone") ?? document.getElementById("auth-name");
+const clock = () => Date.now();
+
 // `create` opens on Create account (a contact link's Create account button). `adding`: the screen is opened over the app to add
 // another account (components/parley/accounts.tsx): the account signed in stays, nothing kept on the device is touched, and
 // `onAdded` takes over once the new one is in.
 const coarsePointer = () => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
-export function AuthScreen({ linkToken = null, create = false, adding, endedNote = false, seen = true, inApp = false }: { linkToken?: string | null; create?: boolean; endedNote?: boolean; seen?: boolean; inApp?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
+export function AuthScreen({ linkToken = null, create = false, adding, endedNote = false, seen = true, inApp = false, proof = null }: { proof?: PhoneProofConfig | null; linkToken?: string | null; create?: boolean; endedNote?: boolean; seen?: boolean; inApp?: boolean; adding?: { onAdded: (created: boolean) => void; onCode?: () => void } }) {
   const { t, lang, setLang, errorText } = useI18n();
   // A browser that is shown the opening film (below) starts on Create account, the film's first choice, so choosing it has
   // nothing to draw again; Sign in switches the tab as the lights come up.
@@ -161,9 +169,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
   // Came from someone's link or a group's invite: sign in says so, and that it goes straight there after.
   const invited = useSyncExternalStore(noSubscribe, () => /^\/(join|add)\//.test(inviteNext() ?? ""), () => false);
-  // Proving a number by text message (lib/server/phone-proof.ts): when the server asks for it, every sign-up ends on its
-  // number, which is then texted a code and kept hidden, as Signal does.
-  const [proving, setProving] = useState<PhoneProofConfig | null>(null);
+  // Proving a number by text message (lib/server/phone-proof.ts): when the server asks for it, every sign-up starts with its
+  // number, which is texted a code and kept hidden, as Signal does.
+  const [proving, setProving] = useState<PhoneProofConfig | null>(proof);
   // Made with Google or Apple (oauthSignIn): its proof stands in for a password, so that screen is skipped.
   const [oauth, setOauth] = useState<string | null>(null);
   useEffect(() => {
@@ -173,7 +181,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const proveOn = !!proving?.required && !!proving.web;
   const STEPS: readonly Step[] = (inBrowser || proveOn ? ALL_STEPS : NO_PHONE_STEPS).filter((s) => !(oauth && s === "password"));
   const stepping = mode === "up";
-  const asked: FieldName | null = stepping ? (STEPS[step] ?? null) : null;
+  const asked: Step | null = stepping ? (STEPS[step] ?? null) : null;
   // A browser that has never opened Parley is shown the opening film first (HelloFilm, components/parley/first-run.tsx), which
   // ends on a choice of Create account or Sign in. The launch itself (the mark alone, then settled) is the frame's own state
   // (Shell), so settling doesn't draw the form again. Someone whose session ran out has been here before, whatever the browser
@@ -193,7 +201,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // there would raise the keyboard. (During the film the form can't take the cursor; it is given it when the film ends, below.)
   const focusFirst = useCallback((which: Mode) => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    document.getElementById(which === "up" ? "auth-name" : "auth-handle")?.focus({ preventScroll: true });
+    (which === "up" ? firstQuestion() : document.getElementById("auth-handle"))?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     if (adding || linkToken || hello) return;
@@ -235,7 +243,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Set when the code on screen belongs to an account made just now, rather than a reset.
   const [created, setCreated] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [name, setName] = useState("");
+  const [first, setFirst] = useState("");
+  const [last, setLast] = useState("");
+  const name = [first.trim(), last.trim()].filter(Boolean).join(" ");
+  const [look, setLook] = useState<SignupLook>({});
   const [handle, setHandle] = useState("");
   // The username that the server said is taken, as the person types on sign-up (see handleTaken). Kept with the name it was
   // asked for, so a name typed on since is not shown as taken.
@@ -247,7 +258,16 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // A field nobody sees (people never fill it in; scripts that fill every field do), and when sign-up began.
   const [trap, setTrap] = useState("");
   const began = useRef(0);
-  const [phone, setPhone] = useState("");
+  // The number as lib/dial.ts keeps it, and the country it is in: this browser's own until the code typed says another.
+  const [typedPhone, setTypedPhone] = useState<string | null>(null);
+  const [typedCountry, setCountry] = useState<Country | null>(null);
+  const homeRegion = useSyncExternalStore(noSubscribe, browserRegion, () => null);
+  const homeCode = callingCode(homeRegion);
+  const phone = typedPhone ?? joinNumber(homeCode, "");
+  const country = typedPhone === null ? (homeCode ? (homeRegion as Country) : null) : typedCountry;
+  const phoneGiven = !!splitNumber(phone).rest.trim();
+  // The number proved, and Firebase's word for it, kept for the account that is made at the end.
+  const [proved, setProved] = useState<{ number: string; token: string } | null>(null);
   // The code texted to the number, once sent: the number it went to, when (for Send a new code), and how to check it.
   const [sent, setSent] = useState<{ to: string; at: number; code: SentCode } | null>(null);
   const [smsCode, setSmsCode] = useState("");
@@ -257,7 +277,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     const id = window.setInterval(() => tick((n) => n + 1), 1000);
     return () => window.clearInterval(id);
   }, [sent]);
-  const resendIn = sent ? Math.max(0, 30 - Math.floor((Date.now() - sent.at) / 1000)) : 0;
+  const resendIn = sent ? Math.max(0, 30 - Math.floor((clock() - sent.at) / 1000)) : 0;
   // On the Android app an Indian number is tied to a SIM (lib/session-policy.ts), so sign-up asks which SIM has it, before
   // the account is made. Where the phone can't list its SIMs, nothing is asked here.
   const [simRead, setSimRead] = useState<SimStatus | null>(null);
@@ -306,7 +326,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       live = false;
       window.clearTimeout(wait);
     };
-  }, [handle, mode]);
+  }, [handle, mode, name]);
   const allowSims = async () => {
     try {
       const s = await requestSimAccess();
@@ -366,7 +386,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     // now), and the keyboard comes up as the dark clears, the way a phone's own sign-up opens with it. Sign in leaves the
     // keyboard down, so its foot can be seen.
     if (way === "up" && mode === "up" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const field = document.getElementById("auth-name");
+      const field = firstQuestion();
       const page = field?.closest("main");
       if (field && page) {
         page.inert = false;
@@ -378,6 +398,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   };
 
   const done = () => {
+    if (created) keepSignupLook(handle, look);
     if (adding) return adding.onAdded(created);
     // A new account goes on to setup, a page loaded afresh: the mark is carried across the load (first-run.tsx).
     if (created) startCarry(document.querySelector("[data-intro-mark]"), "/setup");
@@ -447,9 +468,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return age === "ok" ? undefined : { check: age === "tooYoung" ? "errors.auth.tooYoung" : "errors.auth.birthDateNeeded" };
       }
       case "phone":
-        if (mode === "up" && proveOn) return !value.trim() ? { failure: failure("auth.phoneUnproved") } : !e164Of(value, browserRegion()) ? { failure: failure("auth.phoneInvalid") } : undefined;
+        if (mode === "up" && proveOn) return !splitNumber(value).rest.trim() ? { failure: failure("auth.phoneInvalid") } : !e164Of(value, country) ? { failure: failure("auth.phoneInvalid") } : undefined;
         // An account made from India needs its number (auth.phoneRequired): it is what ties the account to a SIM.
-        return mode === "up" && !value.trim() && browserRegion() === "IN" ? { failure: failure("auth.phoneRequired") } : undefined;
+        return mode === "up" && !splitNumber(value).rest.trim() && browserRegion() === "IN" ? { failure: failure("auth.phoneRequired") } : undefined;
     }
   };
 
@@ -508,7 +529,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const filled = (): Record<FieldName, string> => {
     const now = { ...values };
     const take: [FieldName, (v: string) => void, (v: string) => string][] = [
-      ["name", setName, (v) => v],
       ["handle", setHandle, (v) => v.toLowerCase()],
       ["password", setPassword, (v) => v],
     ];
@@ -520,6 +540,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         set(v);
       }
     }
+    // The name's two parts, filled in by the browser.
+    const part = (id: string, was: string, set: (v: string) => void) => {
+      const v = formRef.current?.querySelector<HTMLInputElement>(id)?.value ?? "";
+      if (v && v !== was) set(v);
+      return v || was;
+    };
+    now.name = [part("#auth-name", first, setFirst), part("#auth-lastName", last, setLast)].map((s) => s.trim()).filter(Boolean).join(" ");
     return now;
   };
 
@@ -548,6 +575,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const refuse = (failure: Pick<Failure, "error" | "code" | "vars">) => {
     resetBot();
     const field = failure.code ? FIELD_OF[failure.code] : undefined;
+    if (field === "phone") {
+      setProved(null);
+      setSent(null);
+    }
     setProblems({ [field ?? "form"]: { failure } });
     if (field) {
       bump([field]);
@@ -572,9 +603,55 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       if (res.signedIn) return done();
       switchMode("up");
       setOauth(proof);
-      if (res.name) setName(res.name);
+      if (res.name) {
+        const [a, ...rest] = res.name.trim().split(/\s+/);
+        setFirst(a ?? "");
+        setLast(rest.join(" "));
+      }
     } catch {
       setProblems({ form: { failure: failure("auth.oauthFailed") } });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Proving the number: the first press of Next texts the code; the next one (or the sixth digit, by itself) checks it. True
+  // once the number is proved, here or before.
+  const provePhone = async (): Promise<boolean> => {
+    if (!proving?.web) return false;
+    const to = e164Of(phone, country)!;
+    if (proved?.number === to) return true;
+    setBusy(true);
+    try {
+      if (!sent || sent.to !== to) {
+        try {
+          const code = await sendCode(proving.web, to, "auth-sms-anchor", lang);
+          setSent({ to, at: clock(), code });
+          setSmsCode("");
+          setProblems({});
+        } catch {
+          setProblems({ phone: { check: "auth.code.sendFailed" } });
+          bump(["phone"]);
+        }
+        return false;
+      }
+      // Read from the field: the sixth digit sends the form in the same moment it is typed.
+      const typed = (formRef.current?.querySelector<HTMLInputElement>("#auth-code")?.value ?? smsCode).replace(/\D/g, "");
+      if (typed.length < 6) {
+        setProblems({ code: { check: "auth.code.wrong" } });
+        bump(["code"]);
+        return false;
+      }
+      try {
+        const token = await sent.code.confirm(typed);
+        setProved({ number: to, token });
+        setSent(null);
+        return true;
+      } catch (e) {
+        setProblems({ code: { check: smsTrouble(e) === "wrong" ? "auth.code.wrong" : "auth.code.sendFailed" } });
+        bump(["code"]);
+        return false;
+      }
     } finally {
       setBusy(false);
     }
@@ -596,47 +673,16 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         else formRef.current?.querySelector<HTMLInputElement>(`#auth-${asked}`)?.focus();
         return;
       }
+      if (asked === "phone" && proveOn && !(await provePhone())) return;
       setProblems({});
       setMoved(1);
       setStep(step + 1);
       return;
     }
     if (!check(vals)) return;
-    // Proving the number: the first press texts the code; the next checks it, and the account is made with Firebase's proof.
-    let phoneProofToken: string | undefined;
-    if (mode === "up" && proveOn && proving?.web) {
-      const to = e164Of(phone, browserRegion())!;
-      if (!sent || sent.to !== to) {
-        setBusy(true);
-        try {
-          const code = await sendCode(proving.web, to, "auth-sms-anchor", lang);
-          setSent({ to, at: Date.now(), code });
-          setSmsCode("");
-          setProblems({});
-        } catch {
-          setProblems({ phone: { check: "auth.code.sendFailed" } });
-          bump(["phone"]);
-        } finally {
-          setBusy(false);
-        }
-        return;
-      }
-      if (smsCode.replace(/\D/g, "").length < 6) {
-        setProblems({ code: { check: "auth.code.wrong" } });
-        bump(["code"]);
-        return;
-      }
-      setBusy(true);
-      try {
-        phoneProofToken = await sent.code.confirm(smsCode);
-      } catch (e) {
-        setBusy(false);
-        setProblems({ code: { check: smsTrouble(e) === "wrong" ? "auth.code.wrong" : "auth.code.sendFailed" } });
-        bump(["code"]);
-        return;
-      }
-      setBusy(false);
-    }
+    // Proved at the start, but the number was changed since: back to it.
+    const phoneProofToken = mode === "up" && proveOn ? proved?.token : undefined;
+    if (mode === "up" && proveOn && !phoneProofToken) return refuse(failure("auth.phoneUnproved"));
     setBusy(true);
     // Adding an account: the server makes the new one active the moment it answers, so this page holds from before it asks
     // (lib/account-space.ts, holdForAdding) and lets go only if nobody was signed in.
@@ -660,7 +706,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return done();
       }
       if (mode === "up") {
-        const upInput = { name: vals.name, handle: vals.handle, password: oauth ? "" : vals.password, oauth: oauth ?? undefined, took: began.current ? Date.now() - began.current : undefined, trap: trap || undefined, phone: phoneProofToken ? "" : phone, phoneProof: phoneProofToken, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
+        const upInput = { name: vals.name, handle: vals.handle, password: oauth ? "" : vals.password, oauth: oauth ?? undefined, took: began.current ? clock() - began.current : undefined, trap: trap || undefined, phone: phoneProofToken || !phoneGiven || !STEPS.includes("phone") ? "" : phone, phoneProof: phoneProofToken, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
@@ -791,7 +837,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
 
   // Whether this create-account screen's answer is ready to go on with. Next is quiet until it is (it can still be pressed:
   // that is how an answer that isn't right gets told what is wrong with it).
-  const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : true;
+  const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : sent ? smsCode.length === 6 : !!e164Of(phone, country);
   // How a screen's own parts come in after a move: all together (data-step-in takes the stagger's wait off them).
   const stepIn = moved === 1 ? "[animation:step-in-end_420ms_var(--ease-out)_both]" : moved === -1 ? "[animation:step-in-start_420ms_var(--ease-out)_both]" : undefined;
   // Sign in opened straight (not out of the first-run film, which carries the mark in itself): the mark settles from above,
@@ -885,26 +931,30 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       >
         {asked && (
           <div className="mb-7 text-start md:mb-9">
-            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t(asked === "phone" && proveOn ? (sent ? "auth.step.code" : "auth.step.phoneProof") : STEP_TITLE[asked])}</h1>
+            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])}</h1>
             {stepReason && <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{stepReason}</p>}
           </div>
         )}
         <AnimatePresence initial={false}>
           {asked === "name" && (
             <Reveal eased key="name">
-              <TextField
-                id="auth-name"
-                big
-                label={t("auth.field.name")}
-                value={name}
-                onChange={edit("name", setName)}
-                onBlur={left("name")}
-                maxLength={MAX_NAME}
-                limit={MAX_NAME}
-                autoComplete="name"
-                error={words(problems.name)}
-                shake={tries.name}
-              />
+              <SignupPictures value={look} onChange={setLook} />
+              <div className="grid grid-cols-2 gap-2.5">
+                <TextField
+                  id="auth-name"
+                  big
+                  label={t("auth.field.firstName")}
+                  value={first}
+                  onChange={edit("name", setFirst)}
+                  onBlur={left("name")}
+                  maxLength={Math.max(1, MAX_NAME - (last ? last.length + 1 : 0))}
+                  limit={Math.max(1, MAX_NAME - (last ? last.length + 1 : 0))}
+                  autoComplete="given-name"
+                  error={words(problems.name)}
+                  shake={tries.name}
+                />
+                <TextField id="auth-lastName" big label={t("auth.field.lastName")} value={last} onChange={setLast} maxLength={Math.max(1, MAX_NAME - first.length - 1)} autoComplete="family-name" />
+              </div>
             </Reveal>
           )}
         </AnimatePresence>
@@ -1028,7 +1078,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
         </AnimatePresence>
-        {/* Optional, so it comes after everything that's needed. */}
         <AnimatePresence initial={false}>
           {asked === "phone" && (
             <Reveal eased key="phone">
@@ -1039,7 +1088,12 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                     big
                     label={t("auth.field.smsCode")}
                     value={smsCode}
-                    onChange={edit("code", setSmsCode, (v) => v.replace(/\D/g, "").slice(0, 6))}
+                    onChange={(raw) => {
+                      const v = raw.replace(/\D/g, "").slice(0, 6);
+                      edit("code", setSmsCode)(v);
+                      // The whole code is in (typed, or filled in from the message): it is checked at once.
+                      if (v.length === 6 && !busy) window.setTimeout(() => formRef.current?.requestSubmit(), 60);
+                    }}
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     autoFocus
@@ -1059,7 +1113,17 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                   </div>
                 </>
               ) : (
-                <TextField id="auth-phone" big label={inBrowser || proveOn ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
+                <PhoneField
+                  id="auth-phone"
+                  value={phone}
+                  country={country}
+                  onChange={(v, c) => {
+                    setCountry(c);
+                    edit("phone", setTypedPhone)(v);
+                  }}
+                  error={words(problems.phone)}
+                  shake={tries.phone}
+                />
               )}
               {/* Firebase's invisible check that a person is asking for the code sits here. */}
               {proveOn && <div id="auth-sms-anchor" />}
@@ -1131,7 +1195,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                   ? t("common.confirm")
                   : t("auth.submit.signIn")
                 : mode === "up"
-                  ? step < STEPS.length - 1 || (proveOn && !sent)
+                  ? step < STEPS.length - 1
                     ? t("common.next")
                     : t("auth.submit.signUp")
                   : t("auth.submit.reset")}

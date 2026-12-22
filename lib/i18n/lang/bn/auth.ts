@@ -79,4 +79,11 @@ export const bn: Translation<typeof en> = {
   "oauth.google": "Google দিয়ে চালিয়ে যান",
   "oauth.apple": "Apple দিয়ে চালিয়ে যান",
   "oauth.or": "অথবা",
+  "field.firstName": "নাম",
+  "field.lastName": "পদবি",
+  "phone.country": "দেশ",
+  "phone.pickCountry": "আপনার দেশ বেছে নিন",
+  "phone.search": "দেশ খুঁজুন",
+  "phone.none": "কোনো দেশ পাওয়া যায়নি",
+  "phone.code": "দেশের কোড",
 };

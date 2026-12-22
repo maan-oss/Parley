@@ -604,4 +604,6 @@ export const lt: Translation<typeof en> = {
   "folders.idea.work": "Darbas",
   "folders.idea.college": "Studijos",
   "new.bySeen": "Paskutinį kartą matytas",
+  "sendingPhoto": "siunčia nuotrauką",
+  "sendingFile": "siunčia failą",
 };

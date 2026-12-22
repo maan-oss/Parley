@@ -487,4 +487,7 @@ export const ha: Translation<typeof en> = {
   "auth.oauthTaken": "Wannan asusun yana da asusun Parley tuni. Shiga da shi maimakon haka.",
   "qr.tooMany": "Sabbin lambobi da yawa a lokaci ɗaya. Sake gwadawa bayan minti ɗaya.",
   "channels.videoTooLong": "Bidiyon ya yi tsayi. Gwada wanda bai kai minti ɗaya ba.",
+  "channels.slowWait": "Yanayin a hankali yana kunne, jira daƙiƙa {seconds}",
+  "channels.linkShape": "Yi amfani da a–z, 0–9 da _, aƙalla haruffa 5.",
+  "channels.linkTaken": "An riga an ɗauki wannan hanyar.",
 };

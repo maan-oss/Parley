@@ -79,4 +79,11 @@ export const ml: Translation<typeof en> = {
   "oauth.google": "Google ഉപയോഗിച്ച് തുടരുക",
   "oauth.apple": "Apple ഉപയോഗിച്ച് തുടരുക",
   "oauth.or": "അല്ലെങ്കിൽ",
+  "field.firstName": "പേര്",
+  "field.lastName": "കുടുംബപ്പേര്",
+  "phone.country": "രാജ്യം",
+  "phone.pickCountry": "നിങ്ങളുടെ രാജ്യം തിരഞ്ഞെടുക്കുക",
+  "phone.search": "രാജ്യങ്ങൾ തിരയുക",
+  "phone.none": "രാജ്യമൊന്നും കണ്ടെത്തിയില്ല",
+  "phone.code": "രാജ്യ കോഡ്",
 };

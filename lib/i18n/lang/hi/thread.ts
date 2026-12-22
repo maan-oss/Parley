@@ -964,4 +964,8 @@ export const hi: Translation<typeof en> = {
   "send.silentLate": "देर हो गई है: {name} की नींद नहीं टूटेगी",
   "send.viewOnceSub": "देखते ही चैट से ग़ायब",
   "event.pin": "ख़त्म होने तक चैट में पिन करें",
+  "intro.short": "एन्क्रिप्टेड",
+  "slowMode.on": "स्लो मोड चालू है, {time} रुकें",
+  "search.asList": "सूची की तरह दिखाएँ",
+  "search.asChat": "चैट की तरह दिखाएँ",
 };

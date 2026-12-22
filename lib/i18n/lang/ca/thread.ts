@@ -976,4 +976,8 @@ export const ca: Translation<typeof en> = {
   "send.silentLate": "És tard: {name} no es despertarà",
   "send.viewOnceSub": "Desapareix del xat un cop vist",
   "event.pin": "Fixa al xat fins que acabi",
+  "intro.short": "Xifrat",
+  "slowMode.on": "El mode lent està activat, espera {time}",
+  "search.asList": "Mostra com a llista",
+  "search.asChat": "Mostra com a xat",
 };

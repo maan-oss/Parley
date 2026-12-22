@@ -964,4 +964,8 @@ export const nb: Translation<typeof en> = {
   "send.silentLate": "Det er sent: {name} blir ikke vekket",
   "send.viewOnceSub": "Borte fra chatten når det er sett",
   "event.pin": "Fest i chatten til det er over",
+  "intro.short": "Kryptert",
+  "slowMode.on": "Sakte modus er på, vent {time}",
+  "search.asList": "Vis som liste",
+  "search.asChat": "Vis som chat",
 };

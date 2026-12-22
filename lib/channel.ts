@@ -19,6 +19,14 @@ export function isChannelVisibility(value: unknown): value is ChannelVisibility 
   return value === "discoverable" || value === "link";
 }
 
+// A public channel's address: letters, numbers and _, starting with a letter, 5 to 32 of them.
+export const CHANNEL_LINK = /^[a-z][a-z0-9_]{4,31}$/i;
+export const CHANNEL_LINK_MAX = 32;
+// How long a channel's posts stay before they delete themselves, in seconds (0: always). Any whole number of days up to a
+// year can be set.
+export const CHANNEL_KEEP = [0, 86_400, 7 * 86_400, 30 * 86_400] as const;
+export const CHANNEL_KEEP_MAX_DAYS = 365;
+
 // Channel and post ids are random UUIDs (crypto.randomUUID). A picture's id is the browser's upload id (components/parley/upload.ts),
 // in the shape every upload takes.
 export const CHANNEL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -75,6 +83,10 @@ export interface ChannelInfo {
   // Its colour, from its name (lib/look.ts hueFor).
   hue: number;
   followers: number;
+  // Its picture, an address under /media, when it has one.
+  photo?: string;
+  // Its public address, the part after /c/ (public channels only).
+  link?: string;
   // Parley's own channel: the app's mark beside its name (only the server sets it).
   official?: boolean;
 }
@@ -267,7 +279,7 @@ export interface ChannelInsights {
 }
 
 export interface ChannelView {
-  channel: ChannelInfo & { owner: boolean; role: ChannelRole; following: boolean; muted: boolean; comments: boolean; slow: number };
+  channel: ChannelInfo & { owner: boolean; role: ChannelRole; following: boolean; muted: boolean; comments: boolean; slow: number; keep: number };
   // The posts, newest first. Null for someone who doesn't follow the channel: they see its name, not its posts.
   posts: ChannelPost[] | null;
   // For the owner and admins: the posts waiting to go out, soonest first.

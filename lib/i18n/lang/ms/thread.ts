@@ -964,4 +964,8 @@ export const ms: Translation<typeof en> = {
   "send.silentLate": "Sudah lewat: {name} tidak akan terjaga",
   "send.viewOnceSub": "Hilang daripada sembang selepas dilihat",
   "event.pin": "Semat dalam sembang hingga tamat",
+  "intro.short": "Disulitkan",
+  "slowMode.on": "Mod perlahan dihidupkan, tunggu {time}",
+  "search.asList": "Tunjuk sebagai senarai",
+  "search.asChat": "Tunjuk sebagai sembang",
 };

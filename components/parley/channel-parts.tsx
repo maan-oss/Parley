@@ -6,12 +6,17 @@ import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { linkPieces } from "@/lib/channel-text";
 
-// A channel's mark: its initials on the colour its name chose. A channel has no photo.
-export function ChannelAvatar({ name, hue, size = 44, className, official }: { name: string; hue: number; size?: number; className?: string; official?: boolean }) {
+// A channel's mark: its picture, or its initials on the colour its name chose.
+export function ChannelAvatar({ name, hue, photo, size = 44, className, official }: { name: string; hue: number; photo?: string; size?: number; className?: string; official?: boolean }) {
+  if (photo && !official)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={photo} alt="" aria-hidden draggable={false} data-avatar className={cn("shrink-0 rounded-full object-cover select-none", className)} style={{ width: size, height: size }} />
+    );
   // Parley's own channel wears the app's mark, on the app's ink whatever the theme.
   if (official)
     return (
-      <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-[41%] bg-[#151311] ring-1 ring-white/10 select-none", className)} style={{ width: size, height: size }}>
+      <span aria-hidden data-avatar className={cn("grid shrink-0 place-items-center rounded-full bg-[#151311] ring-1 ring-white/10 select-none", className)} style={{ width: size, height: size }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo-white.svg" alt="" draggable={false} style={{ width: Math.round(size * 0.5), height: Math.round(size * 0.5) }} />
       </span>
@@ -19,7 +24,8 @@ export function ChannelAvatar({ name, hue, size = 44, className, official }: { n
   return (
     <span
       aria-hidden
-      className={cn("grid shrink-0 place-items-center rounded-[41%] font-semibold tracking-tight text-white select-none", className)}
+      data-avatar
+      className={cn("grid shrink-0 place-items-center rounded-full font-semibold tracking-tight text-white select-none", className)}
       style={{ width: size, height: size, background: hueGradient(hue), fontSize: Math.round(size * 0.38) }}
     >
       {initials(name) || "#"}

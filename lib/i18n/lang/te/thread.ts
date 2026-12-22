@@ -964,4 +964,8 @@ export const te: Translation<typeof en> = {
   "send.silentLate": "ఆలస్యమైంది: {name} నిద్ర లేవరు",
   "send.viewOnceSub": "చూశాక చాట్ నుండి మాయమవుతుంది",
   "event.pin": "ముగిసే వరకు చాట్‌లో పిన్ చేయి",
+  "intro.short": "ఎన్‌క్రిప్ట్ అయింది",
+  "slowMode.on": "స్లో మోడ్ ఆన్‌లో ఉంది, {time} ఆగండి",
+  "search.asList": "జాబితాగా చూపు",
+  "search.asChat": "చాట్‌గా చూపు",
 };

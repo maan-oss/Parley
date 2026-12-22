@@ -47,6 +47,10 @@ let stack: string[] = [];
 let tracking = false;
 // How many entries the next popstate goes back by (leaveArea goes back over several at once).
 let pendingSteps = 1;
+// Whether the last move was a step back (an arrow, the phone's back) or a screen opened: a screen opened again later (Channels
+// from its row in Chats, then from Updates' Discover) comes in from the end, however long ago it was last seen (shell.tsx).
+let lastBack = false;
+export const movedBack = () => lastBack;
 const here = () => window.location.pathname + window.location.search;
 function saveStack() {
   try {
@@ -71,6 +75,7 @@ function trackBack() {
   const replace = window.history.replaceState.bind(window.history);
   window.history.pushState = (data, unused, url) => {
     push(data, unused, url);
+    lastBack = false;
     if (here() !== stack[stack.length - 1]) {
       stack.push(here());
       saveStack();
@@ -94,7 +99,10 @@ function trackBack() {
     } else if (stack.length >= 2 && stack[stack.length - 2] === at) {
       stack.pop();
       markBack();
-    } else if (stack[stack.length - 1] !== at) stack.push(at);
+    } else {
+      lastBack = false;
+      if (stack[stack.length - 1] !== at) stack.push(at);
+    }
     saveStack();
   });
 }
@@ -129,7 +137,10 @@ export let appBackAt = -Infinity;
 // When the last step back of any kind was taken (an arrow, the phone's back): a page drawn just after it is one come back to,
 // and takes up the place it was scrolled to (shell.tsx, ScrollPage).
 let backAt = -1e9;
-const markBack = () => (backAt = performance.now());
+const markBack = () => {
+  backAt = performance.now();
+  lastBack = true;
+};
 export const cameBack = () => performance.now() - backAt < 1500;
 
 // Back to where you came from, as on an iPhone: the screen before this one in this tab. Only when there is none (a link

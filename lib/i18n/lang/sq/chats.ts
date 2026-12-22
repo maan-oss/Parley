@@ -574,4 +574,6 @@ export const sq: Translation<typeof en> = {
   "folders.idea.work": "Puna",
   "folders.idea.college": "Universiteti",
   "new.bySeen": "Parë së fundi",
+  "sendingPhoto": "po dërgon një foto",
+  "sendingFile": "po dërgon një skedar",
 };

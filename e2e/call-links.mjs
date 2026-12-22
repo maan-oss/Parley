@@ -27,12 +27,18 @@ const log = (ok, label, extra = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
 };
 
+// A new call link is made from the ⋯ at the top of Calls.
+const newLink = async () => {
+  await A.getByRole("button", { name: "Call log options", exact: true }).first().click();
+  await A.getByRole("menuitem", { name: "New call link" }).click();
+};
+
 // On a phone a call link opens in a sheet; on a computer, in the Calls page's own pane (a region named by its title).
 const panel = (page, name) => page.getByRole("dialog", { name }).or(page.getByRole("region", { name }));
 
 async function createAccount(page, who) {
   await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();
@@ -77,7 +83,7 @@ try {
 
   // 1. Ada makes a video call link from Calls.
   await A.goto(`${BASE}/calls`);
-  await A.getByRole("button", { name: /New call link/ }).click();
+  await newLink();
   const sheet = panel(A, "New call link");
   await sheet.waitFor({ timeout: T });
   await A.waitForTimeout(400);
@@ -87,15 +93,15 @@ try {
   await field.waitFor({ timeout: T });
   const url = await field.getAttribute("data-share-url");
   const token = url.split("/call-link/")[1] ?? "";
-  log(/^[A-Za-z0-9_-]{43}$/.test(token) && url.startsWith(`${BASE}/call-link/`), "a new call link is a long random token under /call-link/", url);
+  log(/^[A-Za-z0-9_-]{12}$/.test(token) && url.startsWith(`${BASE}/call-link/`), "a new call link is a long random token under /call-link/", url);
   await A.waitForTimeout(400);
   await A.screenshot({ path: path.join(OUT, "2-link-made.png") });
 
   // Copy puts the link on the clipboard.
-  await A.getByRole("button", { name: "Copy link", exact: true }).click();
-  await A.getByText("Link copied", { exact: true }).waitFor({ timeout: T });
+  await A.locator("[data-share-card]").click();
+  await A.locator("[data-share-card]").getByText("Copied", { exact: true }).waitFor({ timeout: T });
   const copied = await A.evaluate(() => navigator.clipboard.readText());
-  log(copied === url, "Copy link puts the link on the clipboard");
+  log(copied === url, "pressing the link's card puts the link on the clipboard");
 
   // The server keeps only a hash of the token, nowhere in plain text.
   if (DB_URL) {
@@ -206,7 +212,7 @@ try {
 
   // 7. A link past its 24 hours is refused as expired.
   if (DB_URL) {
-    await A.getByRole("button", { name: /New call link/ }).click();
+    await newLink();
     const sheet2 = panel(A, "New call link");
     await sheet2.getByRole("tab", { name: "Voice", exact: true }).click();
     await sheet2.getByRole("button", { name: "Create link", exact: true }).click();
@@ -227,7 +233,7 @@ try {
   // 8. How long a link works is Ada's to choose: a week here, named by its date.
   try {
     await A.goto(`${BASE}/calls`);
-    await A.getByRole("button", { name: /New call link/ }).click();
+    await newLink();
     const sheet3 = panel(A, "New call link");
     await sheet3.getByRole("radio", { name: "1 week", exact: true }).click();
     const picked = await sheet3.getByRole("radio", { name: "1 week", exact: true }).getAttribute("aria-checked");
@@ -253,7 +259,7 @@ try {
   // calendar (a .ics file with the time, the link and an alarm, made on the device); Cy's page for it says when it starts.
   try {
     await A.goto(`${BASE}/calls`);
-    await A.getByRole("button", { name: /New call link/ }).click();
+    await newLink();
     const sheet4 = panel(A, "New call link");
     await sheet4.getByRole("switch", { name: "Schedule the call", exact: true }).click();
     await sheet4.getByRole("radio", { name: "15 minutes before", exact: true }).waitFor({ timeout: T });

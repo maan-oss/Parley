@@ -574,4 +574,6 @@ export const zu: Translation<typeof en> = {
   "folders.idea.work": "Umsebenzi",
   "folders.idea.college": "Ikolishi",
   "new.bySeen": "Ugcine ukubonwa",
+  "sendingPhoto": "uthumela isithombe",
+  "sendingFile": "uthumela ifayela",
 };

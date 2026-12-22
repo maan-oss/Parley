@@ -79,4 +79,11 @@ export const mk: Translation<typeof en> = {
   "oauth.google": "Продолжи со Google",
   "oauth.apple": "Продолжи со Apple",
   "oauth.or": "или",
+  "field.firstName": "Име",
+  "field.lastName": "Презиме",
+  "phone.country": "Држава",
+  "phone.pickCountry": "Избери ја твојата држава",
+  "phone.search": "Пребарај држави",
+  "phone.none": "Нема пронајдена држава",
+  "phone.code": "Код на држава",
 };

@@ -964,4 +964,8 @@ export const rw: Translation<typeof en> = {
   "send.silentLate": "Bwije: {name} ntazakangurwa",
   "send.viewOnceSub": "Biva mu kiganiro bimaze kubonwa",
   "event.pin": "Omeka mu kiganiro kugeza birangiye",
+  "intro.short": "Birahishwe",
+  "slowMode.on": "Uburyo butinda burakora, tegereza {time}",
+  "search.asList": "Erekana nk’urutonde",
+  "search.asChat": "Erekana nk’ikiganiro",
 };

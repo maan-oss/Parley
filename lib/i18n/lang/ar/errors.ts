@@ -511,4 +511,7 @@ export const ar: Translation<typeof en> = {
   "auth.oauthTaken": "هذا الحساب مرتبط بحساب Parley بالفعل. سجّل الدخول به بدلًا من ذلك.",
   "qr.tooMany": "رموز جديدة كثيرة دفعة واحدة. حاول مجددًا بعد دقيقة.",
   "channels.videoTooLong": "الفيديو طويل جدًا. جرّب مقطعًا أقل من دقيقة.",
+  "channels.slowWait": "الوضع البطيء مفعّل، انتظر {seconds} ث",
+  "channels.linkShape": "استخدم a–z و0–9 و_، بخمسة أحرف على الأقل.",
+  "channels.linkTaken": "هذا الرابط محجوز.",
 };

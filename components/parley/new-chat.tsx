@@ -555,7 +555,7 @@ function NewChat() {
           className={cn("absolute end-3 top-2 z-[3] transition-opacity duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]", looking ? "pointer-events-none opacity-0" : "opacity-100")}
         />
       )}
-      <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
+      <SearchBar stays fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
       {/* The list runs up under the search field (its room is the list's own padding), so what scrolls up passes beneath the
           field and fades at the top, with no band behind the field: only the field and the close have backgrounds. */}
       <div data-search-moves className="relative isolate -mt-14 flex min-h-0 flex-1 flex-col">
@@ -815,7 +815,7 @@ function NewGroup() {
   const stepOne = (
       <div ref={pickWrap} className="flex min-h-0 flex-1 flex-col">
       <FoldTitle fold={fold}>{header(t("chats.menu.newGroup"), t("common.back"), () => goBack(router, community ? `/communities/${community.id}` : "/chats"), null)}</FoldTitle>
-      <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.group.search")} />
+      <SearchBar stays fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.group.search")} />
       <ul ref={pickList} role="list" data-search-moves className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">
         {pickedList.length > 0 && (
           <li className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.group.selected")}</li>

@@ -487,4 +487,7 @@ export const bg: Translation<typeof en> = {
   "auth.oauthTaken": "Този профил вече има профил в Parley. Влезте с него.",
   "qr.tooMany": "Твърде много нови кодове наведнъж. Опитайте отново след минута.",
   "channels.videoTooLong": "Видеото е твърде дълго. Опитайте с по-кратко от минута.",
+  "channels.slowWait": "Бавният режим е включен, изчакай {seconds} с",
+  "channels.linkShape": "Използвай a–z, 0–9 и _, поне 5 знака.",
+  "channels.linkTaken": "Тази връзка е заета.",
 };

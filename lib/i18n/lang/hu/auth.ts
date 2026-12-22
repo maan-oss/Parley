@@ -79,4 +79,11 @@ export const hu: Translation<typeof en> = {
   "oauth.google": "Folytatás Google-lel",
   "oauth.apple": "Folytatás Apple-lel",
   "oauth.or": "vagy",
+  "field.firstName": "Keresztnév",
+  "field.lastName": "Vezetéknév",
+  "phone.country": "Ország",
+  "phone.pickCountry": "Válaszd ki az országodat",
+  "phone.search": "Országok keresése",
+  "phone.none": "Nincs ilyen ország",
+  "phone.code": "Országkód",
 };

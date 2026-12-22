@@ -11,7 +11,7 @@ import { keepUnsent, reduce, withSelfPhoto, type Op } from "@/lib/ops";
 import { mergeSettings } from "@/lib/settings-merge";
 import { quietNow, supervisedBy } from "@/lib/family";
 import { familyClock } from "@/app/family-actions";
-import type { ServerEvent, TypingKind } from "@/lib/protocol";
+import { TYPING_KINDS, type ServerEvent, type TypingKind } from "@/lib/protocol";
 import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
@@ -1715,7 +1715,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           const key = `${event.chatId}:${event.userId}`;
           clearTimeout(typingTimers.current.get(key));
           // Older servers sent no kind: that was always typing.
-          const kind: TypingKind = event.kind === "recording" || event.kind === "recordingVideo" ? event.kind : "typing";
+          const kind: TypingKind = TYPING_KINDS.includes(event.kind) ? event.kind : "typing";
           setTypingState((t) => {
             const current = (t[event.chatId] ?? []).filter((x) => x.id !== event.userId);
             return { ...t, [event.chatId]: event.on ? [...current, { id: event.userId, kind }] : current };

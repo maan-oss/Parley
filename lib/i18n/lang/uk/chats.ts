@@ -616,4 +616,6 @@ export const uk: Translation<typeof en> = {
   "folders.idea.work": "Робота",
   "folders.idea.college": "Навчання",
   "new.bySeen": "Остання активність",
+  "sendingPhoto": "надсилає фото",
+  "sendingFile": "надсилає файл",
 };

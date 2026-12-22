@@ -79,4 +79,11 @@ export const sv: Translation<typeof en> = {
   "oauth.google": "Fortsätt med Google",
   "oauth.apple": "Fortsätt med Apple",
   "oauth.or": "eller",
+  "field.firstName": "Förnamn",
+  "field.lastName": "Efternamn",
+  "phone.country": "Land",
+  "phone.pickCountry": "Välj ditt land",
+  "phone.search": "Sök länder",
+  "phone.none": "Inget land hittades",
+  "phone.code": "Landskod",
 };

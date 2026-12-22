@@ -79,4 +79,11 @@ export const et: Translation<typeof en> = {
   "oauth.google": "Jätka Google'iga",
   "oauth.apple": "Jätka Apple'iga",
   "oauth.or": "või",
+  "field.firstName": "Eesnimi",
+  "field.lastName": "Perekonnanimi",
+  "phone.country": "Riik",
+  "phone.pickCountry": "Vali oma riik",
+  "phone.search": "Otsi riike",
+  "phone.none": "Riiki ei leitud",
+  "phone.code": "Riigikood",
 };

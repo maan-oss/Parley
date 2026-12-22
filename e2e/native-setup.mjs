@@ -8,8 +8,8 @@ export async function signUp(page, who) {
   await page.goto(`${BASE}/welcome`);
   await page.waitForTimeout(1200);
   for (let i = 0; i < 5; i++) { if (!(await page.locator("[data-launch]").count())) break; await page.getByRole("button", { name: "Create account", exact: true }).click({ force: true }).catch(() => {}); await page.waitForTimeout(900); }
-  if (!(await page.getByLabel("Your name", { exact: true }).count())) await page.getByRole("button", { name: "Create account", exact: true }).click().catch(() => {});
-  await page.getByLabel("Your name", { exact: true }).fill(who.name);
+  if (!(await page.getByLabel("First name", { exact: true }).count())) await page.getByRole("button", { name: "Create account", exact: true }).click().catch(() => {});
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
   await page.locator("form button[type=submit]").click();

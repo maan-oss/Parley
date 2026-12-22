@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
-import { useApp, uid } from "./provider";
+import { useApp, useAppMaybe, uid } from "./provider";
 import { fade, ActionMenu, Avatar, Button, IconButton, revealWhenLoaded, spring, settleSpring, sheetSpring, useIsDesktop, useIsComputer, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
 import { MotionMaker } from "./motion-maker";
 import { MOTION_MIME, isMotionPath, photoPath } from "@/lib/photo-path";
@@ -388,8 +388,11 @@ export function EditableBanner({
   pickRef,
   className,
   background = bannerTone,
+  backdrop = false,
   children,
 }: {
+  // Behind a profile's top (settings-hero.tsx): it fades into the page at its foot, and its camera sits under the ⋯ key.
+  backdrop?: boolean;
   name: string;
   hue: number;
   banner: string;
@@ -506,7 +509,7 @@ export function EditableBanner({
         onClick={onBanner}
         aria-label={t("info.bannerView", { name })}
         data-banner-trigger
-        className="absolute inset-0 block size-full"
+        className={cn("absolute inset-0 block size-full", backdrop && "[mask-image:linear-gradient(to_bottom,#000_40%,transparent)]")}
         style={banner ? undefined : { background: background(hue) }}
       >
         {banner && (
@@ -522,7 +525,7 @@ export function EditableBanner({
         aria-label={banner ? t("media.banner.change") : t("media.banner.add")}
         title={banner ? t("media.banner.change") : t("media.banner.add")}
         data-banner-camera
-        className="metal hit-area absolute end-3 bottom-3 grid size-9 place-items-center rounded-full transition-transform duration-fast metal-hover active:scale-[0.92]"
+        className={cn("hit-area absolute grid place-items-center rounded-full transition-transform duration-fast active:scale-[0.92]", backdrop ? "glass end-4 top-[calc(env(safe-area-inset-top)+66px)] size-11 text-foreground" : "metal metal-hover end-3 bottom-3 size-9")}
       >
         <Camera size={16} strokeWidth={2} aria-hidden />
       </button>
@@ -650,7 +653,9 @@ export function PhotoCropper({
 }) {
   const mounted = useMounted();
   const desktop = useIsDesktop();
-  const { toast } = useApp();
+  // Making an account crops a picture before there is an app to say anything (signup-look.tsx).
+  const app = useAppMaybe();
+  const toast = (text: string) => app?.toast(text);
   const { t, locale, dir } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
   // The stage is square on desktop and fills the screen between the bars on a phone.

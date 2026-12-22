@@ -487,4 +487,7 @@ export const hu: Translation<typeof en> = {
   "auth.oauthTaken": "Ehhez a fiókhoz már tartozik Parley-fiók. Jelentkezz be inkább azzal.",
   "qr.tooMany": "Túl sok új kód egyszerre. Próbáld újra egy perc múlva.",
   "channels.videoTooLong": "A videó túl hosszú. Próbálj egy percnél rövidebbet.",
+  "channels.slowWait": "A lassú mód be van kapcsolva, várj {seconds} mp-et",
+  "channels.linkShape": "Használd ezeket: a–z, 0–9 és _, legalább 5 karakter.",
+  "channels.linkTaken": "Ez a link már foglalt.",
 };

@@ -79,4 +79,11 @@ export const ro: Translation<typeof en> = {
   "oauth.google": "Continuă cu Google",
   "oauth.apple": "Continuă cu Apple",
   "oauth.or": "sau",
+  "field.firstName": "Prenume",
+  "field.lastName": "Nume",
+  "phone.country": "Țara",
+  "phone.pickCountry": "Alege țara ta",
+  "phone.search": "Caută țări",
+  "phone.none": "Nicio țară găsită",
+  "phone.code": "Prefixul țării",
 };

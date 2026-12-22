@@ -449,6 +449,9 @@ export const en = {
   "channels.adminNotFollower": "Only people who follow the channel can be made admins.",
   "channels.adminsFull": "A channel can have at most {max} admins.",
   // Channels: polls.
+  "channels.slowWait": "Slow mode is on, wait {seconds} s",
+  "channels.linkShape": "Use a–z, 0–9 and _, at least 5 characters.",
+  "channels.linkTaken": "That link is taken.",
   "channels.pollInvalid": "That poll couldn’t be read. Make it again.",
   "channels.pollQuestionRequired": "Ask a question for the poll.",
   "channels.pollQuestionTooLong": "A poll question can be at most {max} characters.",

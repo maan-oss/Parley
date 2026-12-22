@@ -79,4 +79,11 @@ export const ps: Translation<typeof en> = {
   "oauth.google": "د Google سره دوام ورکړئ",
   "oauth.apple": "د Apple سره دوام ورکړئ",
   "oauth.or": "یا",
+  "field.firstName": "نوم",
+  "field.lastName": "تخلص",
+  "phone.country": "هېواد",
+  "phone.pickCountry": "خپل هېواد وټاکئ",
+  "phone.search": "هېوادونه ولټوئ",
+  "phone.none": "هېڅ هېواد ونه موندل شو",
+  "phone.code": "د هېواد کوډ",
 };

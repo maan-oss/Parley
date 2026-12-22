@@ -964,4 +964,8 @@ export const pa: Translation<typeof en> = {
   "send.silentLate": "ਦੇਰ ਹੋ ਗਈ ਹੈ: {name} ਦੀ ਨੀਂਦ ਨਹੀਂ ਟੁੱਟੇਗੀ",
   "send.viewOnceSub": "ਵੇਖਣ ਮਗਰੋਂ ਚੈਟ ਵਿੱਚੋਂ ਗਾਇਬ",
   "event.pin": "ਖ਼ਤਮ ਹੋਣ ਤੱਕ ਚੈਟ ਵਿੱਚ ਪਿੰਨ ਕਰੋ",
+  "intro.short": "ਇਨਕ੍ਰਿਪਟਡ",
+  "slowMode.on": "ਸਲੋ ਮੋਡ ਚਾਲੂ ਹੈ, {time} ਉਡੀਕੋ",
+  "search.asList": "ਸੂਚੀ ਵਜੋਂ ਦਿਖਾਓ",
+  "search.asChat": "ਚੈਟ ਵਜੋਂ ਦਿਖਾਓ",
 };

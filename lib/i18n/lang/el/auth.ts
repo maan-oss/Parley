@@ -79,4 +79,11 @@ export const el: Translation<typeof en> = {
   "oauth.google": "Συνέχεια με Google",
   "oauth.apple": "Συνέχεια με Apple",
   "oauth.or": "ή",
+  "field.firstName": "Όνομα",
+  "field.lastName": "Επώνυμο",
+  "phone.country": "Χώρα",
+  "phone.pickCountry": "Διάλεξε τη χώρα σου",
+  "phone.search": "Αναζήτηση χωρών",
+  "phone.none": "Δεν βρέθηκε χώρα",
+  "phone.code": "Κωδικός χώρας",
 };

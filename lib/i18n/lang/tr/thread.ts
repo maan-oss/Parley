@@ -964,4 +964,8 @@ export const tr: Translation<typeof en> = {
   "send.silentLate": "Geç oldu: {name} uyanmayacak",
   "send.viewOnceSub": "Görülünce sohbetten kaybolur",
   "event.pin": "Bitene kadar sohbette sabitle",
+  "intro.short": "Şifreli",
+  "slowMode.on": "Yavaş mod açık, {time} bekle",
+  "search.asList": "Liste olarak göster",
+  "search.asChat": "Sohbet olarak göster",
 };

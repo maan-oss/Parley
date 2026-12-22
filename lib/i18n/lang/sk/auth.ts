@@ -79,4 +79,11 @@ export const sk: Translation<typeof en> = {
   "oauth.google": "Pokračovať cez Google",
   "oauth.apple": "Pokračovať cez Apple",
   "oauth.or": "alebo",
+  "field.firstName": "Meno",
+  "field.lastName": "Priezvisko",
+  "phone.country": "Krajina",
+  "phone.pickCountry": "Vyber svoju krajinu",
+  "phone.search": "Hľadať krajiny",
+  "phone.none": "Nenašla sa žiadna krajina",
+  "phone.code": "Predvoľba krajiny",
 };

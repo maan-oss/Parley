@@ -487,4 +487,7 @@ export const gu: Translation<typeof en> = {
   "auth.oauthTaken": "એ એકાઉન્ટનું Parley એકાઉન્ટ પહેલેથી છે. તેનાથી જ સાઇન ઇન કરો.",
   "qr.tooMany": "એકસાથે ઘણા નવા કોડ. એક મિનિટ પછી ફરી પ્રયાસ કરો.",
   "channels.videoTooLong": "આ વીડિયો બહુ લાંબો છે. એક મિનિટથી ટૂંકો અજમાવો.",
+  "channels.slowWait": "સ્લો મોડ ચાલુ છે, {seconds} સે. રાહ જુઓ",
+  "channels.linkShape": "a–z, 0–9 અને _ વાપરો, ઓછામાં ઓછા 5 અક્ષર.",
+  "channels.linkTaken": "આ લિંક લેવાઈ ગઈ છે.",
 };

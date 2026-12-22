@@ -1006,4 +1006,8 @@ export const cs: Translation<typeof en> = {
   "send.silentLate": "Je pozdě: {name} se nevzbudí",
   "send.viewOnceSub": "Po zhlédnutí zmizí z chatu",
   "event.pin": "Připnout v chatu, dokud neskončí",
+  "intro.short": "Šifrováno",
+  "slowMode.on": "Pomalý režim je zapnutý, počkej {time}",
+  "search.asList": "Zobrazit jako seznam",
+  "search.asChat": "Zobrazit jako chat",
 };

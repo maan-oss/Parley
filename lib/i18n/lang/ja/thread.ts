@@ -964,4 +964,8 @@ export const ja: Translation<typeof en> = {
   "send.silentLate": "夜遅いため、{name}さんを起こしません",
   "send.viewOnceSub": "見たあとチャットから消えます",
   "event.pin": "終わるまでチャットにピン留め",
+  "intro.short": "暗号化済み",
+  "slowMode.on": "低速モードがオンです。{time}待ってください",
+  "search.asList": "リストで表示",
+  "search.asChat": "チャットで表示",
 };

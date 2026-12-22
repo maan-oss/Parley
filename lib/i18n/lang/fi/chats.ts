@@ -574,4 +574,6 @@ export const fi: Translation<typeof en> = {
   "folders.idea.work": "Työ",
   "folders.idea.college": "Opiskelu",
   "new.bySeen": "Viimeksi nähty",
+  "sendingPhoto": "lähettää kuvaa",
+  "sendingFile": "lähettää tiedostoa",
 };

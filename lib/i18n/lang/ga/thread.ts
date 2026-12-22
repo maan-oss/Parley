@@ -1036,4 +1036,8 @@ export const ga: Translation<typeof en> = {
   "send.silentLate": "Tá sé déanach: ní dhúiseofar {name}",
   "send.viewOnceSub": "Imithe ón gcomhrá tar éis é a fheiceáil",
   "event.pin": "Pionnáil sa chomhrá go dtí go mbeidh sé thart",
+  "intro.short": "Criptithe",
+  "slowMode.on": "Tá an mód mall ar siúl, fan {time}",
+  "search.asList": "Taispeáin mar liosta",
+  "search.asChat": "Taispeáin mar chomhrá",
 };

@@ -574,4 +574,6 @@ export const ps: Translation<typeof en> = {
   "folders.idea.work": "کار",
   "folders.idea.college": "پوهنتون",
   "new.bySeen": "وروستی ځل لیدل شوی",
+  "sendingPhoto": "انځور لېږي",
+  "sendingFile": "فایل لېږي",
 };
