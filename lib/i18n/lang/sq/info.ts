@@ -417,4 +417,10 @@ export const sq: Translation<typeof en> = {
   "profile.unmute": "Hiq heshtjen për {name}",
   "profile.muted": "Mesazhet nga {name} do vijnë pa zë",
   "profile.unmuted": "{name} nuk është më i heshtur",
+  "member.farewell": "Lër një shënim (opsionale)",
+  "member.farewellHint": "E sheh vetëm {name}, si mesazh privat nga ti.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Bëje moderator",
+  "member.unmod": "Hiqe si moderator",
+  "member.modHint": "Mund të fshijë dhe të heqë",
 };

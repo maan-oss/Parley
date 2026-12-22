@@ -500,4 +500,5 @@ export const sl: Translation<typeof en> = {
   "auth.oauthTwoStep": "Ta račun ima preverjanje v dveh korakih. Prijavite se z uporabniškim imenom in geslom.",
   "auth.oauthTaken": "Ta račun že ima račun Parley. Prijavite se z njim.",
   "qr.tooMany": "Preveč novih kod naenkrat. Poskusite znova čez minuto.",
+  "channels.videoTooLong": "Videoposnetek je predolg. Poskusite s krajšim od minute.",
 };

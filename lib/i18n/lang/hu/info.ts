@@ -417,4 +417,10 @@ export const hu: Translation<typeof en> = {
   "profile.unmute": "{name} némításának feloldása",
   "profile.muted": "{name} üzenetei hang nélkül jönnek",
   "profile.unmuted": "{name} némítása feloldva",
+  "member.farewell": "Hagyj üzenetet (nem kötelező)",
+  "member.farewellHint": "Csak {name} látja, privát üzenetként tőled.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Legyen moderátor",
+  "member.unmod": "Moderátori szerep elvétele",
+  "member.modHint": "Törölhet és eltávolíthat",
 };

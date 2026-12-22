@@ -417,4 +417,10 @@ export const de: Translation<typeof en> = {
   "profile.unmute": "{name} laut schalten",
   "profile.muted": "Nachrichten von {name} kommen lautlos",
   "profile.unmuted": "{name} ist nicht mehr stumm",
+  "member.farewell": "Eine Notiz hinterlassen (optional)",
+  "member.farewellHint": "Nur {name} sieht sie, als private Nachricht von dir.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Zum Moderator machen",
+  "member.unmod": "Als Moderator entfernen",
+  "member.modHint": "Kann löschen und entfernen",
 };

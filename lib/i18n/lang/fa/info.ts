@@ -417,4 +417,10 @@ export const fa: Translation<typeof en> = {
   "profile.unmute": "باصدا کردن {name}",
   "profile.muted": "پیام‌های {name} بی‌صدا می‌آیند",
   "profile.unmuted": "{name} دیگر بی‌صدا نیست",
+  "member.farewell": "یادداشتی بگذارید (اختیاری)",
+  "member.farewellHint": "فقط {name} آن را می‌بیند، به‌صورت پیام خصوصی از شما.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "ناظر کردن",
+  "member.unmod": "برداشتن از نظارت",
+  "member.modHint": "می‌تواند حذف و اخراج کند",
 };

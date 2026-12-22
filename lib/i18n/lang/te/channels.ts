@@ -177,5 +177,12 @@ export const te: Translation<typeof en> = {
   "info.calendar": "క్యాలెండర్",
   "info.qr": "QR కోడ్",
   "info.qrShare": "లింక్ షేర్ చేయండి",
-  "feed.search": "Search this channel",
+  "post.video": "{name} నుండి వీడియో",
+  "info.role.admin": "అడ్మిన్",
+  "info.role.editor": "ఎడిటర్",
+  "info.role.moderator": "మోడరేటర్",
+  "info.roleSub.admin": "పోస్ట్ చేస్తారు, వ్యాఖ్యలు చూసుకుంటారు",
+  "info.roleSub.editor": "పోస్ట్ మాత్రమే",
+  "info.roleSub.moderator": "వ్యాఖ్యలు మాత్రమే చూసుకుంటారు",
+  "info.slowOff": "ఆఫ్",
 };

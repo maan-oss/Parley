@@ -486,4 +486,5 @@ export const he: Translation<typeof en> = {
   "auth.oauthTwoStep": "בחשבון הזה יש אימות דו-שלבי. יש להיכנס עם שם המשתמש והסיסמה.",
   "auth.oauthTaken": "לחשבון הזה כבר יש חשבון Parley. כדאי להיכנס איתו.",
   "qr.tooMany": "יותר מדי קודים חדשים בבת אחת. אפשר לנסות שוב בעוד דקה.",
+  "channels.videoTooLong": "הסרטון ארוך מדי. נסו סרטון של פחות מדקה.",
 };

@@ -177,5 +177,12 @@ export const zhTW: Translation<typeof en> = {
   "info.calendar": "日曆",
   "info.qr": "QR 碼",
   "info.qrShare": "分享連結",
-  "feed.search": "Search this channel",
+  "post.video": "{name} 的影片",
+  "info.role.admin": "管理員",
+  "info.role.editor": "編輯",
+  "info.role.moderator": "版主",
+  "info.roleSub.admin": "發文並管理留言",
+  "info.roleSub.editor": "僅發文",
+  "info.roleSub.moderator": "僅管理留言",
+  "info.slowOff": "關閉",
 };

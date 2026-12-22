@@ -320,4 +320,12 @@ export const kn: Translation<typeof en> = {
   "music.allow": "ಅನುಮತಿಸಿ",
   "music.fromFiles": "ಫೈಲ್‌ಗಳಿಂದ ಆಯ್ಕೆಮಾಡಿ",
   "music.noneOnPhone": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಇನ್ನೂ ಸಂಗೀತವಿಲ್ಲ. ನಿಮ್ಮ ಫೈಲ್‌ಗಳಿಂದ ಹಾಡು ಆಯ್ಕೆಮಾಡಿ.",
+  "camera.refused": "Parley ಕ್ಯಾಮೆರಾ ಬಳಸಲಾಗುತ್ತಿಲ್ಲ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಅನುಮತಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಫೋಟೋಗಳಿಂದ ಆರಿಸಿ.",
+  "camera.gallery": "ನಿಮ್ಮ ಫೋಟೋಗಳು",
+  "camera.flash": "ಫ್ಲ್ಯಾಶ್",
+  "camera.dual": "ಎರಡೂ ಕ್ಯಾಮೆರಾ",
+  "camera.collage": "ಕೊಲಾಜ್",
+  "camera.shutter": "ಫೋಟೋಗೆ ಟ್ಯಾಪ್, ವೀಡಿಯೊಗೆ ಹಿಡಿದಿರಿ",
+  "camera.partOf": "ಫೋಟೋ {n}/{total}",
+  "privacy.byFolder": "ಇಡೀ ಫೋಲ್ಡರ್ ಆರಿಸಿ",
 };

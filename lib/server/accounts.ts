@@ -91,9 +91,12 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     if (!allowed.has(rule)) allowed.set(rule, await visibleTo(rule, targetId, viewerId));
     return allowed.get(rule)!;
   };
-  const seen = self || (await may(privacy.lastSeen));
+  const viewer = self ? privacy : await docPrivacy(viewerId);
+  // Kept from this viewer by name (Settings.hiddenFrom); it goes both ways, as hiding last seen from everyone does.
+  const apart = !self && (!!privacy.hidden?.has(viewerId) || !!viewer.hidden?.has(targetId));
+  const seen = self || (!apart && (await may(privacy.lastSeen)));
   // Someone who hides their own last seen doesn't see anyone else's either.
-  const reciprocal = !self && (await docPrivacy(viewerId)).lastSeen === "nobody";
+  const reciprocal = !self && viewer.lastSeen === "nobody";
   // A business profile is public, as "everyone" is: only someone the business has blocked doesn't get it.
   const business = (await businessCards([targetId])).get(targetId);
   const showBusiness = !!business && (self || (await may("everyone")));
@@ -163,7 +166,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
     const rules = privacy.get(id) ?? PRIVACY_DEFAULTS;
     // contacts.ts visibleTo, with the block and the contact list already read.
     const may = (rule: Visibility) => self || (rule !== "nobody" && !blocked.has(id) && (rule === "everyone" || listed.has(id)));
-    const seen = may(rules.lastSeen);
+    const seen = self || (!rules.hidden?.has(viewerId) && !privacy.get(viewerId)?.hidden?.has(id) && may(rules.lastSeen));
     const photoOk = may(rules.photo);
     const aboutOk = may(rules.about);
     const business = may("everyone") ? businesses.get(id) : undefined;

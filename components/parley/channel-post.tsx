@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as motion from "motion/react-m";
-import { ChevronRight, Copy, Eye, MessageCircle, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react";
+import { ChevronRight, Copy, Eye, MessageCircle, MoreHorizontal, Pencil, Plus, Trash2, Volume2, VolumeX } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { CHANNEL_EDIT_WINDOW_MS, canPost, reactionRow, type ChannelPost, type ChannelRole, type Reaction } from "@/lib/channel";
-import { ActionMenu, fade, popSpring, useNow, type MenuItem } from "./ui";
+import { ActionMenu, fade, popSpring, useNow, useReduceMotion, type MenuItem } from "./ui";
 import { useI18n } from "./i18n";
 import { ChannelAvatar, LinkedText } from "./channel-parts";
 import { ChannelPollView } from "./channel-poll";
@@ -81,7 +81,7 @@ export function PostCard({
   // Posts can be changed for 30 days; the clock is read after the page is up and once a minute.
   const now = useNow(60_000);
   const staff = canPost(role);
-  const mayChange = role === "owner" || (role === "admin" && !!post.byMe);
+  const mayChange = role === "owner" || ((role === "admin" || role === "editor") && !!post.byMe);
   const editable = mayChange && onEdit && (now === null || now - post.at < CHANNEL_EDIT_WINDOW_MS);
   const items: MenuItem[] = [
     ...(post.body ? [{ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(post.body).then(() => onCopied?.()) }] : []),
@@ -119,7 +119,10 @@ export function PostCard({
           <LinkedText text={post.body} />
         </p>
       )}
-      {post.media && (
+      {post.media && post.video && (
+        <ChannelVideo src={`/media/${encodeURIComponent(post.media)}`} label={t("channels.post.video", { name })} />
+      )}
+      {post.media && !post.video && (
         // Pictures are served by the media route, the same as other uploads, so they skip next/image.
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -172,5 +175,58 @@ export function PostCard({
         </button>
       )}
     </motion.article>
+  );
+}
+
+// A short video in a post: it plays by itself, silent, while it is in view, as Telegram's do. A tap gives it its sound, and the
+// bar along its foot shows how far it is.
+function ChannelVideo({ src, label }: { src: string; label: string }) {
+  const { t } = useI18n();
+  const still = useReduceMotion();
+  const video = useRef<HTMLVideoElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const [muted, setMuted] = useState(true);
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) {
+        v.pause();
+        setMuted(true);
+      } else if (!still) void v.play().catch(() => {});
+    }, { threshold: 0.55 });
+    seen.observe(v);
+    return () => seen.disconnect();
+  }, [still]);
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={!muted}
+      onClick={() => {
+        setMuted((m) => !m);
+        void video.current?.play().catch(() => {});
+      }}
+      className="relative mt-3 block w-full overflow-hidden rounded-[18px] bg-black"
+      data-channel-video
+    >
+      <video
+        ref={video}
+        src={`${src}#t=0.01`}
+        muted={muted}
+        loop
+        playsInline
+        preload="metadata"
+        className="mx-auto max-h-[560px] w-full object-contain"
+        onTimeUpdate={(e) => {
+          const v = e.currentTarget;
+          if (bar.current && Number.isFinite(v.duration)) bar.current.style.width = `${(v.currentTime / v.duration) * 100}%`;
+        }}
+      />
+      <span className="absolute end-3 bottom-3 grid size-9 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md" title={t(muted ? "calls.control.unmute" : "calls.control.mute")}>
+        {muted ? <VolumeX size={18} strokeWidth={2} aria-hidden /> : <Volume2 size={18} strokeWidth={2} aria-hidden />}
+      </span>
+      <span ref={bar} aria-hidden className="absolute bottom-0 left-0 h-[3px] bg-white/85 transition-[width] duration-200 ease-linear" style={{ width: 0 }} />
+    </button>
   );
 }

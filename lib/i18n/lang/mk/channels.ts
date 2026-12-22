@@ -177,5 +177,12 @@ export const mk: Translation<typeof en> = {
   "info.calendar": "Календар",
   "info.qr": "QR код",
   "info.qrShare": "Сподели врска",
-  "feed.search": "Search this channel",
+  "post.video": "Видео од {name}",
+  "info.role.admin": "Администратор",
+  "info.role.editor": "Уредник",
+  "info.role.moderator": "Модератор",
+  "info.roleSub.admin": "Објавува и се грижи за коментари",
+  "info.roleSub.editor": "Само објавува",
+  "info.roleSub.moderator": "Само се грижи за коментари",
+  "info.slowOff": "Исклучено",
 };

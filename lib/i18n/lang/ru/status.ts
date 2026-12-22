@@ -350,4 +350,12 @@ export const ru: Translation<typeof en> = {
   "music.allow": "Разрешить",
   "music.fromFiles": "Выбрать из файлов",
   "music.noneOnPhone": "На этом телефоне пока нет музыки. Выберите песню из файлов.",
+  "camera.refused": "Parley не может использовать камеру. Разрешите её в настройках браузера или выберите из своих фото.",
+  "camera.gallery": "Ваши фото",
+  "camera.flash": "Вспышка",
+  "camera.dual": "Обе камеры",
+  "camera.collage": "Коллаж",
+  "camera.shutter": "Нажмите для фото, удерживайте для видео",
+  "camera.partOf": "Фото {n} из {total}",
+  "privacy.byFolder": "Выбрать всю папку",
 };

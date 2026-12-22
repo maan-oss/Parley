@@ -495,4 +495,5 @@ export const cs: Translation<typeof en> = {
   "auth.oauthTwoStep": "Tento účet má dvoufázové ověření. Přihlaste se uživatelským jménem a heslem.",
   "auth.oauthTaken": "K tomuto účtu už existuje účet Parley. Přihlaste se raději jím.",
   "qr.tooMany": "Příliš mnoho nových kódů najednou. Zkuste to znovu za minutu.",
+  "channels.videoTooLong": "Video je moc dlouhé. Zkuste kratší než minutu.",
 };

@@ -198,5 +198,12 @@ export const ga: Translation<typeof en> = {
   "info.calendar": "Féilire",
   "info.qr": "Cód QR",
   "info.qrShare": "Comhroinn an nasc",
-  "feed.search": "Search this channel",
+  "post.video": "Físeán ó {name}",
+  "info.role.admin": "Riarthóir",
+  "info.role.editor": "Eagarthóir",
+  "info.role.moderator": "Modhnóir",
+  "info.roleSub.admin": "Postálann agus tugann aire do thráchtanna",
+  "info.roleSub.editor": "Postálann amháin",
+  "info.roleSub.moderator": "Aire do thráchtanna amháin",
+  "info.slowOff": "As",
 };

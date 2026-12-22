@@ -177,5 +177,12 @@ export const ha: Translation<typeof en> = {
   "info.calendar": "Kalanda",
   "info.qr": "Lambar QR",
   "info.qrShare": "Raba hanyar haɗi",
-  "feed.search": "Search this channel",
+  "post.video": "Bidiyon {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Edita",
+  "info.role.moderator": "Mai kula",
+  "info.roleSub.admin": "Yana wallafa kuma yana kula da sharhi",
+  "info.roleSub.editor": "Wallafa kawai",
+  "info.roleSub.moderator": "Kula da sharhi kawai",
+  "info.slowOff": "A kashe",
 };

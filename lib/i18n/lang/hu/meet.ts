@@ -209,5 +209,5 @@ export const hu: Translation<typeof en> = {
   "translate.serverBody": "Az üzenet szövege elhagyja ezt az eszközt a fordításhoz, és nem kerül megőrzésre.",
   "translate.serverBodyPhone": "Az üzenet szövege elhagyja a telefonját a fordításhoz, és nem kerül megőrzésre.",
   "translate.notNow": "Most nem",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Mit szeretsz?",
 };

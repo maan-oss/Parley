@@ -486,4 +486,5 @@ export const zhTW: Translation<typeof en> = {
   "auth.oauthTwoStep": "這個帳號已開啟兩步驟驗證，請用使用者名稱和密碼登入。",
   "auth.oauthTaken": "該帳號已連結 Parley 帳號，請改用它登入。",
   "qr.tooMany": "一次產生太多新代碼。請一分鐘後再試。",
+  "channels.videoTooLong": "影片太長了。請試試一分鐘以內的。",
 };

@@ -352,4 +352,12 @@ export const uk: Translation<typeof en> = {
   "music.allow": "Дозволити",
   "music.fromFiles": "Вибрати з файлів",
   "music.noneOnPhone": "На цьому телефоні ще немає музики. Виберіть пісню з файлів.",
+  "camera.refused": "Parley не може використати камеру. Дозвольте її в налаштуваннях браузера або виберіть зі своїх фото.",
+  "camera.gallery": "Ваші фото",
+  "camera.flash": "Спалах",
+  "camera.dual": "Обидві камери",
+  "camera.collage": "Колаж",
+  "camera.shutter": "Торкніться для фото, утримуйте для відео",
+  "camera.partOf": "Фото {n} із {total}",
+  "privacy.byFolder": "Вибрати всю папку",
 };

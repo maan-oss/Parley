@@ -417,4 +417,10 @@ export const gu: Translation<typeof en> = {
   "profile.unmute": "{name}ને અનમ્યૂટ કરો",
   "profile.muted": "{name}ના સંદેશ ચૂપચાપ આવશે",
   "profile.unmuted": "{name} અનમ્યૂટ થયા",
+  "member.farewell": "તેમના માટે નોંધ મૂકો (વૈકલ્પિક)",
+  "member.farewellHint": "તે ફક્ત {name} ને તમારા ખાનગી સંદેશ તરીકે દેખાશે.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "મોડરેટર બનાવો",
+  "member.unmod": "મોડરેટર પરથી હટાવો",
+  "member.modHint": "ડિલીટ અને દૂર કરી શકે",
 };

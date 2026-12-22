@@ -495,4 +495,5 @@ export const ro: Translation<typeof en> = {
   "auth.oauthTwoStep": "Acest cont are verificare în doi pași. Conectează-te cu numele de utilizator și parola.",
   "auth.oauthTaken": "Acel cont are deja un cont Parley. Conectează-te cu el.",
   "qr.tooMany": "Prea multe coduri noi deodată. Încearcă din nou peste un minut.",
+  "channels.videoTooLong": "Videoclipul e prea lung. Încearcă unul sub un minut.",
 };

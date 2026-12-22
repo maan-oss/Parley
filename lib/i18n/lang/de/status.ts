@@ -320,4 +320,12 @@ export const de: Translation<typeof en> = {
   "music.allow": "Erlauben",
   "music.fromFiles": "Aus Dateien wählen",
   "music.noneOnPhone": "Auf diesem Handy gibt es noch keine Musik. Wähle einen Song aus deinen Dateien.",
+  "camera.refused": "Parley kann die Kamera nicht nutzen. Erlaube es in den Browsereinstellungen oder wähle aus deinen Fotos.",
+  "camera.gallery": "Ihre Fotos",
+  "camera.flash": "Blitz",
+  "camera.dual": "Beide Kameras",
+  "camera.collage": "Collage",
+  "camera.shutter": "Tippen für ein Foto, halten für ein Video",
+  "camera.partOf": "Foto {n} von {total}",
+  "privacy.byFolder": "Einen ganzen Ordner wählen",
 };

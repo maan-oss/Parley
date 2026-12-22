@@ -341,4 +341,12 @@ export const sk: Translation<typeof en> = {
   "music.allow": "Povoliť",
   "music.fromFiles": "Vybrať zo súborov",
   "music.noneOnPhone": "V tomto telefóne zatiaľ nie je žiadna hudba. Vyberte skladbu zo súborov.",
+  "camera.refused": "Parley nemôže použiť fotoaparát. Povoľte ho v nastaveniach prehliadača alebo vyberte zo svojich fotiek.",
+  "camera.gallery": "Vaše fotografie",
+  "camera.flash": "Blesk",
+  "camera.dual": "Oba fotoaparáty",
+  "camera.collage": "Koláž",
+  "camera.shutter": "Ťuknite pre fotku, podržte pre video",
+  "camera.partOf": "Fotka {n} z {total}",
+  "privacy.byFolder": "Vybrať celý priečinok",
 };

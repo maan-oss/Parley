@@ -417,4 +417,10 @@ export const kk: Translation<typeof en> = {
   "profile.unmute": "{name} дыбысын қосу",
   "profile.muted": "{name} хабарлары дыбыссыз келеді",
   "profile.unmuted": "{name} дыбысы қосылды",
+  "member.farewell": "Жазба қалдырыңыз (міндетті емес)",
+  "member.farewellHint": "Оны тек {name} көреді, сізден жеке хабар ретінде.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Модератор ету",
+  "member.unmod": "Модераторлықтан алу",
+  "member.modHint": "Өшіре және шығара алады",
 };

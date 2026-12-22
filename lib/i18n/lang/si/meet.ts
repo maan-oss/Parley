@@ -209,5 +209,5 @@ export const si: Translation<typeof en> = {
   "translate.serverBody": "පරිවර්තනය සඳහා පණිවිඩයේ වචන මෙම උපාංගයෙන් පිටතට යන අතර, ඒවා තබා නොගනී.",
   "translate.serverBodyPhone": "පරිවර්තනය සඳහා පණිවිඩයේ වචන ඔබේ දුරකථනයෙන් පිටතට යන අතර, ඒවා තබා නොගනී.",
   "translate.notNow": "දැන් නොවේ",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "ඔබ කැමති මොනවාටද?",
 };

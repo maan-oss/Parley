@@ -417,4 +417,10 @@ export const sv: Translation<typeof en> = {
   "profile.unmute": "Slå på ljud för {name}",
   "profile.muted": "Meddelanden från {name} kommer utan ljud",
   "profile.unmuted": "{name} är inte längre ljudlös",
+  "member.farewell": "Lämna en hälsning (valfritt)",
+  "member.farewellHint": "Bara {name} ser den, som ett privat meddelande från dig.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Gör till moderator",
+  "member.unmod": "Ta bort som moderator",
+  "member.modHint": "Kan radera och ta bort",
 };

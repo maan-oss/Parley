@@ -191,5 +191,12 @@ export const sk: Translation<typeof en> = {
   "info.calendar": "Kalendár",
   "info.qr": "QR kód",
   "info.qrShare": "Zdieľať odkaz",
-  "feed.search": "Search this channel",
+  "post.video": "Video od {name}",
+  "info.role.admin": "Správca",
+  "info.role.editor": "Redaktor",
+  "info.role.moderator": "Moderátor",
+  "info.roleSub.admin": "Zverejňuje a stráži komentáre",
+  "info.roleSub.editor": "Iba zverejňuje",
+  "info.roleSub.moderator": "Iba stráži komentáre",
+  "info.slowOff": "Vypnuté",
 };

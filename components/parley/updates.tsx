@@ -63,6 +63,7 @@ const StatusViewer = lazyPart(() => loadViewer().then((m) => m.StatusViewer));
 const TextComposer = lazyPart(() => loadComposer().then((m) => m.TextComposer));
 const PhotoComposer = lazyPart(() => loadComposer().then((m) => m.PhotoComposer));
 const VideoComposer = lazyPart(() => loadComposer().then((m) => m.VideoComposer));
+const StoryCamera = lazyPart(() => import("./story-camera").then((m) => m.StoryCamera));
 const VoiceComposer = lazyPart(() => import("./status-voice").then((m) => m.VoiceComposer));
 const CollageComposer = lazyPart(() => import("./status-collage").then((m) => m.CollageComposer));
 const readVideo = async (file: File) => (await loadComposer()).readVideo(file);
@@ -302,10 +303,25 @@ export function UpdatesScreen() {
     if (res.ok) return setCompose({ mode: "video", video: res.video, from, reshare: from?.reshare });
     videoProblem(res.reason);
   };
-  const media = useFileInput(`image/*,${STATUS_VIDEO_TYPES.join(",")}`, true, (files) => void choose([...files]));
+  const [camera, setCamera] = useState(false);
+  const media = useFileInput(`image/*,${STATUS_VIDEO_TYPES.join(",")}`, true, (files) => {
+    setCamera(false);
+    void choose([...files]);
+  });
   // The text composer's Photo and Video: photos (several make a collage), or one clip.
   const photos = useFileInput("image/*", true, (files) => void choose([...files]));
   const videos = useFileInput(STATUS_VIDEO_TYPES.join(","), false, (files) => void choose([...files]));
+  // The camera (story-camera.tsx), where there is one; a computer without one goes straight to its files. What it has is known
+  // before the tap, since a file picker opens only from the tap itself.
+  const hasCamera = useRef(false);
+  useEffect(() => {
+    void navigator.mediaDevices?.enumerateDevices?.().then((d) => (hasCamera.current = d.some((x) => x.kind === "videoinput")), () => {});
+  }, []);
+  const openCamera = () => (hasCamera.current && typeof MediaRecorder !== "undefined" ? setCamera(true) : media.open());
+  const fromCamera = (file: File) => {
+    setCamera(false);
+    void choose([file]);
+  };
   // A photo or clip closed without sharing goes back to the words it was picked over, if any.
   const closeMedia = (from: TextStart | undefined, sent?: boolean) => {
     // The words went out as the photo's or video's caption: they aren't kept as a text update's draft as well.
@@ -442,7 +458,7 @@ export function UpdatesScreen() {
           setPageMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
         }}
       />
-      <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
+      <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={openCamera} />
     </>
   );
   const title = (
@@ -732,6 +748,17 @@ export function UpdatesScreen() {
       {viewing && <StatusViewer key={`${viewing.ids[0]}-${viewing.start}`} ids={viewing.ids} start={viewing.start} origin={viewing.origin} onClose={closeViewer} onReshare={(s) => void reshare(s)} />}
 
       {/* Who gets the update and when it goes, chosen in whichever composer is open, and let go when it closes. */}
+      <StoryCamera
+        open={camera}
+        onClose={() => setCamera(false)}
+        onPhoto={fromCamera}
+        onVideo={fromCamera}
+        onGallery={() => media.open()}
+        onText={() => {
+          setCamera(false);
+          setCompose({ mode: "text" });
+        }}
+      />
       <ShareChoiceProvider open={compose !== null}>
         {/* Swapping one composer for another (custom) is in place: the one going leaves at once, under the one coming. */}
         <AnimatePresence custom={compose !== null}>

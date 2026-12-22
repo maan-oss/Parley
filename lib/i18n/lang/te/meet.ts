@@ -209,5 +209,5 @@ export const te: Translation<typeof en> = {
   "translate.serverBody": "అనువదించడానికి మెసేజ్‌లోని పదాలు ఈ పరికరం నుండి బయటకు వెళ్తాయి, వాటిని భద్రపరచరు.",
   "translate.serverBodyPhone": "అనువదించడానికి మెసేజ్‌లోని పదాలు మీ ఫోన్ నుండి బయటకు వెళ్తాయి, వాటిని భద్రపరచరు.",
   "translate.notNow": "ఇప్పుడు వద్దు",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "మీకు ఏవి ఇష్టం?",
 };

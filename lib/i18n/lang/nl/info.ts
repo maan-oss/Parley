@@ -417,4 +417,10 @@ export const nl: Translation<typeof en> = {
   "profile.unmute": "{name} niet meer dempen",
   "profile.muted": "Berichten van {name} komen zonder geluid",
   "profile.unmuted": "{name} is niet meer gedempt",
+  "member.farewell": "Laat een berichtje achter (optioneel)",
+  "member.farewellHint": "Alleen {name} ziet het, als privébericht van jou.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Moderator maken",
+  "member.unmod": "Verwijderen als moderator",
+  "member.modHint": "Kan wissen en verwijderen",
 };

@@ -417,4 +417,10 @@ export const lo: Translation<typeof en> = {
   "profile.unmute": "ເປີດສຽງ {name}",
   "profile.muted": "ຂໍ້ຄວາມຈາກ {name} ຈະມາແບບງຽບ",
   "profile.unmuted": "ເປີດສຽງ {name} ແລ້ວ",
+  "member.farewell": "ຝາກຂໍ້ຄວາມ (ບໍ່ບັງຄັບ)",
+  "member.farewellHint": "ມີແຕ່ {name} ທີ່ເຫັນ, ເປັນຂໍ້ຄວາມສ່ວນຕົວຈາກທ່ານ.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "ຕັ້ງເປັນຜູ້ດູແລ",
+  "member.unmod": "ຖອດຈາກຜູ້ດູແລ",
+  "member.modHint": "ລຶບ ແລະ ເອົາອອກໄດ້",
 };

@@ -417,4 +417,10 @@ export const kn: Translation<typeof en> = {
   "profile.unmute": "{name} ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ",
   "profile.muted": "{name} ಸಂದೇಶಗಳು ಸದ್ದಿಲ್ಲದೆ ಬರುತ್ತವೆ",
   "profile.unmuted": "{name} ಅನ್‌ಮ್ಯೂಟ್ ಆಯಿತು",
+  "member.farewell": "ಅವರಿಗೆ ಟಿಪ್ಪಣಿ ಬಿಡಿ (ಐಚ್ಛಿಕ)",
+  "member.farewellHint": "ಇದು {name} ಗೆ ಮಾತ್ರ ನಿಮ್ಮ ಖಾಸಗಿ ಸಂದೇಶವಾಗಿ ಕಾಣುತ್ತದೆ.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "ಮಾಡರೇಟರ್ ಮಾಡಿ",
+  "member.unmod": "ಮಾಡರೇಟರ್‌ನಿಂದ ತೆಗೆಯಿರಿ",
+  "member.modHint": "ಅಳಿಸಿ ತೆಗೆಯಬಲ್ಲರು",
 };

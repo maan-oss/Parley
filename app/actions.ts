@@ -1,5 +1,6 @@
 "use server";
 
+import { notePhotoView, photoViewCount } from "@/lib/server/photo-views";
 import { reservedName } from "@/lib/reserved-names";
 import { randomBytes, randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
@@ -1307,6 +1308,16 @@ export async function songArtwork(title: string, artist?: string): Promise<strin
 
 // Someone's profile as this account sees it (a name mentioned on an update, say): what their privacy choices let it see, and
 // whether they keep the rest to their contacts. Nothing for someone blocked either way.
+// A profile photo opened large, for its owner's count (lib/server/photo-views.ts), and that count for the owner.
+export async function photoOpened(ownerId: string): Promise<void> {
+  const userId = await currentUserId();
+  if (userId && typeof ownerId === "string" && ownerId.length < 80) await notePhotoView(userId, ownerId).catch(() => {});
+}
+export async function myPhotoViews(): Promise<{ count: number | null }> {
+  const userId = await currentUserId();
+  return userId ? photoViewCount(userId) : { count: 0 };
+}
+
 export async function profileOf(otherId: string): Promise<Result<{ user: User; private: boolean }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");

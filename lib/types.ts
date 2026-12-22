@@ -33,6 +33,8 @@ export type CallResult = "answered" | "missed" | "declined";
 // A schedule is dark between two times of day (Settings.darkHours).
 export type ThemeMode = "light" | "dark" | "auto" | "schedule";
 export type Disappearing = "off" | "24h" | "7d" | "90d";
+export const QUICK_SWIPES = ["forward", "react", "star", "copy", "off"] as const;
+export type QuickSwipe = (typeof QUICK_SWIPES)[number];
 // The short sounds an incoming message can play. Each is made with the Web Audio API (components/parley/tones.ts).
 export type ToneName = "glass" | "pop" | "chime" | "drop" | "silent";
 // When media from other people loads by itself, kind by kind: on mobile data and on Wi-Fi ("cellular", the name it had
@@ -436,6 +438,8 @@ export interface Chat {
   advancedPrivacy?: boolean;
   // A group that approves new members: people who join with the invite link wait for an admin.
   joinApproval?: boolean;
+  // Moderators: they delete anyone's messages, remove members, let people in and don't wait in slow mode. Missing: none.
+  mods?: Id[];
   // Slow mode: seconds between one member's messages in a group. Missing or 0 is off (lib/slow-mode.ts).
   slowSeconds?: number;
   exited: boolean;
@@ -873,6 +877,15 @@ export interface Settings {
   // Who sees your status updates, and the people picked for "except" and "only". Both lists are kept,
   // so switching between the choices doesn't lose either. Applied by the server (lib/server/statuses.ts).
   statusAudience: StatusAudience;
+  // People who never see this person online, their last seen, or that they are typing (Settings → Privacy). Missing: no one.
+  hiddenFrom?: Id[];
+  // Counts how many people opened the profile photo, never who (lib/server/photo-views.ts). Off unless turned on.
+  photoViews?: boolean;
+  // Automatic power saving turns on below this charge, in percent (20 unless changed), and what stays on while it saves.
+  powerSavingAt?: number;
+  powerKeep?: PowerPart[];
+  // What pulling a message the other way from a reply does (Settings → Chats). Missing: forward.
+  quickSwipe?: QuickSwipe;
   statusExcept: Id[];
   statusOnly: Id[];
   // Close friends: the people a close friends update goes to, whatever statusAudience says. Each update is shared either
@@ -929,6 +942,8 @@ export interface Settings {
 }
 
 export type PowerSaving = "off" | "on" | "auto";
+// What power saving turns down: movement in the app, see-through glass, and stickers and clips that play by themselves.
+export type PowerPart = "motion" | "glass" | "loops";
 
 // A chat folder: a name and the chats in it. Only the person who made it sees it.
 export interface ChatFolder {

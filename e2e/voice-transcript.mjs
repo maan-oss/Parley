@@ -243,7 +243,7 @@ try {
   await B.getByRole("button", { name: "More options", exact: true }).click();
   await B.getByRole("menuitem", { name: "Search", exact: true }).click();
   await B.getByPlaceholder("Search this chat").fill("heard on this");
-  await B.locator("[data-chat-search]").getByText("1 found").waitFor({ timeout: T }).then(
+  await B.locator("[data-search-foot]").getByText("1 of 1").waitFor({ timeout: T }).then(
     () => log(true, "the chat's search finds the note by the words written down here"),
     () => log(false, "the chat's search finds the note by the words written down here"),
   );

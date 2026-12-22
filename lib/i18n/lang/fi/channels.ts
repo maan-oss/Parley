@@ -177,5 +177,12 @@ export const fi: Translation<typeof en> = {
   "info.calendar": "Kalenteri",
   "info.qr": "QR-koodi",
   "info.qrShare": "Jaa linkki",
-  "feed.search": "Search this channel",
+  "post.video": "Video henkilöltä {name}",
+  "info.role.admin": "Ylläpitäjä",
+  "info.role.editor": "Toimittaja",
+  "info.role.moderator": "Moderaattori",
+  "info.roleSub.admin": "Julkaisee ja hoitaa kommentteja",
+  "info.roleSub.editor": "Vain julkaisee",
+  "info.roleSub.moderator": "Vain hoitaa kommentteja",
+  "info.slowOff": "Pois",
 };

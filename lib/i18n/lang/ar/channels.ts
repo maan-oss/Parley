@@ -200,5 +200,12 @@ export const ar: Translation<typeof en> = {
   "info.calendar": "التقويم",
   "info.qr": "رمز QR",
   "info.qrShare": "مشاركة الرابط",
-  "feed.search": "Search this channel",
+  "post.video": "فيديو من {name}",
+  "info.role.admin": "مشرف",
+  "info.role.editor": "محرر",
+  "info.role.moderator": "مشرف",
+  "info.roleSub.admin": "ينشر ويعتني بالتعليقات",
+  "info.roleSub.editor": "ينشر فقط",
+  "info.roleSub.moderator": "يعتني بالتعليقات فقط",
+  "info.slowOff": "إيقاف",
 };

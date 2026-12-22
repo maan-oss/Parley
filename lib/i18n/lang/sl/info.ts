@@ -449,4 +449,10 @@ export const sl: Translation<typeof en> = {
   "profile.unmute": "Vklopi zvok za {name}",
   "profile.muted": "Sporočila od {name} bodo prihajala tiho",
   "profile.unmuted": "{name} ni več utišan",
+  "member.farewell": "Pustite sporočilo (neobvezno)",
+  "member.farewellHint": "Videl ga bo samo {name} kot vaše zasebno sporočilo.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Imenuj za moderatorja",
+  "member.unmod": "Odstrani kot moderatorja",
+  "member.modHint": "Lahko briše in odstranjuje",
 };

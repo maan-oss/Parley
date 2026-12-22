@@ -209,5 +209,5 @@ export const et: Translation<typeof en> = {
   "translate.serverBody": "Sõnumi sõnad lahkuvad tõlkimiseks sellest seadmest ega salvestata.",
   "translate.serverBodyPhone": "Sõnumi sõnad lahkuvad tõlkimiseks teie telefonist ega salvestata.",
   "translate.notNow": "Mitte praegu",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Mis sulle meeldib?",
 };

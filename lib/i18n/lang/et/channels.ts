@@ -177,5 +177,12 @@ export const et: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-kood",
   "info.qrShare": "Jaga linki",
-  "feed.search": "Search this channel",
+  "post.video": "Video: {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Toimetaja",
+  "info.role.moderator": "Moderaator",
+  "info.roleSub.admin": "Postitab ja haldab kommentaare",
+  "info.roleSub.editor": "Ainult postitab",
+  "info.roleSub.moderator": "Ainult haldab kommentaare",
+  "info.slowOff": "Väljas",
 };

@@ -177,5 +177,12 @@ export const ja: Translation<typeof en> = {
   "info.calendar": "カレンダー",
   "info.qr": "QRコード",
   "info.qrShare": "リンクを共有",
-  "feed.search": "Search this channel",
+  "post.video": "{name}からの動画",
+  "info.role.admin": "管理者",
+  "info.role.editor": "編集者",
+  "info.role.moderator": "モデレーター",
+  "info.roleSub.admin": "投稿とコメントの管理",
+  "info.roleSub.editor": "投稿のみ",
+  "info.roleSub.moderator": "コメントの管理のみ",
+  "info.slowOff": "オフ",
 };

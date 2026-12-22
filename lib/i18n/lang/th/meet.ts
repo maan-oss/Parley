@@ -209,5 +209,5 @@ export const th: Translation<typeof en> = {
   "translate.serverBody": "ข้อความจะถูกส่งออกจากอุปกรณ์นี้เพื่อแปล และจะไม่ถูกเก็บไว้",
   "translate.serverBodyPhone": "ข้อความจะถูกส่งออกจากโทรศัพท์ของคุณเพื่อแปล และจะไม่ถูกเก็บไว้",
   "translate.notNow": "ไว้ทีหลัง",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "คุณชอบอะไร",
 };

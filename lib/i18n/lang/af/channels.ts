@@ -177,5 +177,12 @@ export const af: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-kode",
   "info.qrShare": "Deel skakel",
-  "feed.search": "Search this channel",
+  "post.video": "Video van {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Redakteur",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Plaas en sorg vir kommentare",
+  "info.roleSub.editor": "Plaas net",
+  "info.roleSub.moderator": "Sorg net vir kommentare",
+  "info.slowOff": "Af",
 };

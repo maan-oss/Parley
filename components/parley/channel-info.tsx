@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { BarChart3, CalendarDays, ChevronLeft, Link as LinkIcon, MessageCircle, QrCode, ShieldCheck, UserPlus, X } from "lucide-react";
+import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { BarChart3, CalendarDays, ChevronDown, ChevronLeft, MessageSquareWarning, PenLine, Link as LinkIcon, MessageCircle, QrCode, ShieldCheck, UserPlus, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence } from "motion/react";
@@ -9,12 +9,12 @@ import * as motion from "motion/react-m";
 import { ProfileHero } from "./settings-hero";
 import { qrShape } from "@/lib/qr-shape";
 import { cn } from "@/lib/cn";
-import { channelAdmins, findChannelFollowers, setChannelAdmin, setChannelComments } from "@/app/channel-actions";
+import { channelAdmins, findChannelFollowers, setChannelAdmin, setChannelComments, setChannelSlow } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
-import { CHANNEL_ADMINS_MAX, canPost, type ChannelInfo, type ChannelPerson, type ChannelPost, type ChannelView } from "@/lib/channel";
+import { CHANNEL_ADMINS_MAX, CHANNEL_SLOW, CHANNEL_STAFF, canPost, type ChannelStaff, type ChannelInfo, type ChannelPerson, type ChannelPost, type ChannelView } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton, useLayer, useMounted, useReduceMotion } from "./ui";
+import { ActionMenu, Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton, useLayer, useMounted, useReduceMotion } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { AssistantBadge } from "./assistant-badge";
 import { ChannelAvatar } from "./channel-parts";
@@ -47,9 +47,9 @@ export function ChannelInfoSheet({
   const reduce = useReduceMotion();
   useLayer(open, onClose);
   const mounted = useMounted();
+  const [qr, setQr] = useState(false);
   if (!mounted) return null;
   const glass = "glass pointer-events-auto grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.92]";
-  const [qr, setQr] = useState(false);
   // Telegram's channel page: a page of its own sliding in, the channel large at its top under floating keys, drawn up into the
   // bar as it scrolls (settings-hero.tsx), then what you can do, what it is about, its admins and channels like it.
   return createPortal(
@@ -239,8 +239,10 @@ function SimilarChannels({ channels, onOpen }: { channels: ChannelInfo[]; onOpen
 
 function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange, bare = false }: { channel: Channel; onCopyLink: () => void; onInsights: () => void; onCommentsChange: (on: boolean) => void; bare?: boolean }) {
   const { toast } = useApp();
-  const { t, errorText } = useI18n();
-  const [team, setTeam] = useState<{ owner: ChannelPerson | null; admins: ChannelPerson[] } | null>(null);
+  const { t, errorText, locale } = useI18n();
+  const [team, setTeam] = useState<{ owner: ChannelPerson | null; admins: (ChannelPerson & { role: ChannelStaff })[] } | null>(null);
+  const [roleOf, setRoleOf] = useState<{ person: ChannelPerson; x: number; y: number } | null>(null);
+  const [slow, setSlow] = useState(channel.slow);
   const [picking, setPicking] = useState(false);
   const [removing, setRemoving] = useState<ChannelPerson | null>(null);
   const owner = channel.role === "owner";
@@ -313,6 +315,33 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange, bare = fa
           <Row icon={MessageCircle} title={t("channels.info.allowComments")} trailing={<Switch checked={channel.comments} onChange={(on) => void toggleComments(on)} label={t("channels.info.allowComments")} />} />
         </Group>
       )}
+      {(owner || channel.role === "admin") && channel.comments && (
+        <Group title={t("groups.slowMode.label")}>
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 py-3" role="radiogroup" aria-label={t("groups.slowMode.label")} data-channel-slow>
+            {CHANNEL_SLOW.map((s) => (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={slow === s}
+                onClick={() => {
+                  const was = slow;
+                  setSlow(s);
+                  void answered(() => setChannelSlow(channel.id, s)).then((res) => {
+                    if (!res.ok) {
+                      setSlow(was);
+                      toast(errorText(res));
+                    }
+                  });
+                }}
+                className={cn("h-10 shrink-0 rounded-full px-4 text-[14px] font-medium tabular-nums transition-colors active:scale-95", slow === s ? "bg-foreground text-background" : "bg-foreground/[0.07]")}
+              >
+                {s === 0 ? t("channels.info.slowOff") : slowText(s, locale)}
+              </button>
+            ))}
+          </div>
+        </Group>
+      )}
 
       {channel.following && (
         <Group title={t("channels.info.admins")}>
@@ -325,7 +354,11 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange, bare = fa
                 <PersonRow
                   key={a.id}
                   person={a}
-                  tag={t("channels.comments.adminTag")}
+                  tag={t(`channels.info.role.${a.role}`)}
+                  onTag={owner ? (e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    setRoleOf({ person: a, x: r.right - 264, y: r.bottom + 6 });
+                  } : undefined}
                   action={owner ? <IconButton label={t("channels.info.removeAdmin", { name: a.name })} icon={X} tone="ghost" size="sm" onClick={() => setRemoving(a)} /> : undefined}
                 />
               ))}
@@ -352,6 +385,22 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange, bare = fa
           }}
         />
       )}
+      {/* What someone helping run it may do: everything, posting alone, or looking after comments alone. */}
+      <ActionMenu
+        open={!!roleOf}
+        onClose={() => setRoleOf(null)}
+        anchor={roleOf}
+        items={CHANNEL_STAFF.map((r) => ({
+          key: r,
+          label: t(`channels.info.role.${r}`),
+          detail: t(`channels.info.roleSub.${r}`),
+          icon: r === "admin" ? ShieldCheck : r === "editor" ? PenLine : MessageSquareWarning,
+          onSelect: () => {
+            const p = roleOf?.person;
+            if (p) void answered(() => setChannelAdmin(channel.id, p.id, true, r)).then((res) => (res.ok ? void load() : toast(errorText(res))));
+          },
+        }))}
+      />
       <ConfirmSheet
         state={
           removing
@@ -364,8 +413,14 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange, bare = fa
   );
 }
 
+// A wait in the reader's own short words: "30 sec", "5 min", "1 hr".
+function slowText(seconds: number, locale: string): string {
+  const [n, unit] = seconds >= 3600 ? [seconds / 3600, "hour"] : seconds >= 60 ? [seconds / 60, "minute"] : [seconds, "second"];
+  return new Intl.NumberFormat(locale, { style: "unit", unit: String(unit), unitDisplay: "short" }).format(Number(n));
+}
+
 // One person in the admins card: their photo, name and username, their place, and the owner's way to remove an admin.
-function PersonRow({ person, tag, action }: { person: ChannelPerson; tag: string; action?: ReactNode }) {
+function PersonRow({ person, tag, action, onTag }: { person: ChannelPerson; tag: string; action?: ReactNode; onTag?: (e: MouseEvent<HTMLButtonElement>) => void }) {
   return (
     <div className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 md:min-h-[56px]" data-channel-admin={person.id}>
       <Avatar name={person.name} hue={person.hue} photo={person.photo || undefined} size={40} />
@@ -377,7 +432,13 @@ function PersonRow({ person, tag, action }: { person: ChannelPerson; tag: string
           <bdi dir="ltr">@{person.handle}</bdi>
         </span>
       </span>
-      <span className="shrink-0 text-[13px] text-muted-foreground">{tag}</span>
+      {onTag ? (
+        <button type="button" onClick={onTag} aria-haspopup="menu" className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] ps-3 pe-2 text-[13px] font-medium active:scale-95" data-channel-role>
+          {tag} <ChevronDown size={14} strokeWidth={2.2} aria-hidden />
+        </button>
+      ) : (
+        <span className="shrink-0 text-[13px] text-muted-foreground">{tag}</span>
+      )}
       {action}
     </div>
   );

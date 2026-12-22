@@ -417,4 +417,10 @@ export const ky: Translation<typeof en> = {
   "profile.unmute": "{name} үнүн күйгүзүү",
   "profile.muted": "{name} билдирүүлөрү үнсүз келет",
   "profile.unmuted": "{name} үнү күйгүзүлдү",
+  "member.farewell": "Жазуу калтырыңыз (милдеттүү эмес)",
+  "member.farewellHint": "Аны {name} гана көрөт, сизден жеке билдирүү катары.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Модератор кылуу",
+  "member.unmod": "Модератордон алуу",
+  "member.modHint": "Өчүрө жана чыгара алат",
 };

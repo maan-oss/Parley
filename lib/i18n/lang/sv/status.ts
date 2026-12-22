@@ -320,4 +320,12 @@ export const sv: Translation<typeof en> = {
   "music.allow": "Tillåt",
   "music.fromFiles": "Välj från filer",
   "music.noneOnPhone": "Det finns ingen musik på den här telefonen än. Välj en låt från dina filer.",
+  "camera.refused": "Parley kan inte använda kameran. Tillåt det i webbläsarens inställningar eller välj bland dina foton.",
+  "camera.gallery": "Era foton",
+  "camera.flash": "Blixt",
+  "camera.dual": "Båda kamerorna",
+  "camera.collage": "Kollage",
+  "camera.shutter": "Tryck för foto, håll för video",
+  "camera.partOf": "Foto {n} av {total}",
+  "privacy.byFolder": "Välj en hel mapp",
 };

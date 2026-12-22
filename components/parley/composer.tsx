@@ -19,6 +19,7 @@ import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
 import { warmLinkCard } from "@/lib/e2e/flow";
+import { pinChange } from "@/lib/pins";
 import type { AlbumItem, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
@@ -2237,7 +2238,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={spring}
-                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-[0.92]"
+                className="hit-area relative grid size-12 shrink-0 place-items-center crisp-face rounded-full text-foreground transition-transform duration-150 active:scale-[0.92]"
               >
                 {/* The + turns into a × as the panel opens, on a spring. */}
                 <motion.span className="grid" initial={false} animate={{ transform: `rotate(${panel === "attach" ? 135 : 0}deg)` }} transition={TURN}>
@@ -2248,7 +2249,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           </AnimatePresence>
           {attachTip.node}
 
-          <div data-composer-pill className="relative flex min-h-12 min-w-0 flex-1 flex-col rounded-[24px] bg-surface p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]">
+          <div data-composer-pill className="relative flex min-h-12 min-w-0 flex-1 flex-col crisp-face rounded-[24px] p-1">
             {/* Replying or editing: a slim quote inside the box, over the words, as a phone's messengers show it: whose message
                 ("You" for your own) in their colour, a line of it, and a thumbnail for a photo or video. */}
             <AnimatePresence initial={false}>
@@ -2566,8 +2567,12 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           setSheet(null);
           setEventDraft(null);
         }}
-        onCreate={(meta) => {
+        onCreate={(meta, pin) => {
           const id = sendTo({ kind: "event", meta });
+          if (id && pin && !broadcast) {
+            const days = ((meta.startsAt ?? 0) - Date.now()) / 86_400_000;
+            send(chat.id, { kind: "pin", meta: pinChange(id, true, meta.repeat || days > 29 ? "always" : days > 6 ? "month" : days > 0.9 ? "week" : "day") });
+          }
           // Whoever makes an event with a reminder for those going is reminded too.
           if (id && typeof meta.remind === "number") void remindEvent({ id, chatId: chat.id, meta } as Message, meta.remind, undefined, true);
         }}
@@ -2587,6 +2592,15 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       {fxSeen && (
       <SendEffects
         anchor={fx}
+        who={chat.kind === "direct" ? chat.name.split(" ")[0] : undefined}
+        onSchedule={
+          editing || broadcast
+            ? undefined
+            : () => {
+                setFx(null);
+                setSheet("schedule");
+              }
+        }
         onClose={() => setFx(null)}
         onPick={(name) => {
           setFx(null);

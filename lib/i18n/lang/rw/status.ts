@@ -320,4 +320,12 @@ export const rw: Translation<typeof en> = {
   "music.allow": "Emera",
   "music.fromFiles": "Hitamo mu madosiye",
   "music.noneOnPhone": "Nta muziki uri kuri iyi telefoni. Hitamo indirimbo mu madosiye yawe.",
+  "camera.refused": "Parley ntishobora gukoresha kamera. Yemerere mu miterere ya mushakisha, cyangwa uhitemo mu mafoto yawe.",
+  "camera.gallery": "Amafoto yawe",
+  "camera.flash": "Urumuri",
+  "camera.dual": "Kamera zombi",
+  "camera.collage": "Ikusanyo",
+  "camera.shutter": "Kanda ufate ifoto, komeza ufate videwo",
+  "camera.partOf": "Ifoto {n} kuri {total}",
+  "privacy.byFolder": "Hitamo ububiko bwose",
 };

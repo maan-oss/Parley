@@ -486,4 +486,5 @@ export const fi: Translation<typeof en> = {
   "auth.oauthTwoStep": "Tilillä on kaksivaiheinen vahvistus. Kirjaudu käyttäjänimellä ja salasanalla.",
   "auth.oauthTaken": "Tilillä on jo Parley-tili. Kirjaudu sillä.",
   "qr.tooMany": "Liian monta uutta koodia kerralla. Yritä uudelleen minuutin kuluttua.",
+  "channels.videoTooLong": "Video on liian pitkä. Kokeile alle minuutin pituista.",
 };

@@ -10,7 +10,7 @@ import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
-import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
+import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
@@ -18,6 +18,7 @@ import { useApp } from "./provider";
 import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
 
 import { nameList } from "./activity";
+import { lazyPart } from "./lazy";
 import { warmWallpaper } from "./wallpaper-ready";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
@@ -25,7 +26,7 @@ import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
 import { LivingStill, PlusSheet, usePlusPlace } from "./plus";
-import { PLUS_WALLPAPERS, findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
+import { PLUS_WALLPAPERS, findWallpaper, onPage, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
 import { chatWallpaperId } from "@/lib/folders";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
@@ -261,6 +262,7 @@ export function SearchField({ value, onChange, placeholder }: { value: string; o
   );
 }
 
+const WallpaperPreview = lazyPart(() => import("./wallpaper-preview").then((m) => m.WallpaperPreview));
 // How long a poll can stay open for votes: no end, or one of these from when it is sent.
 const POLL_ENDS = { hour: 3_600_000, day: 86_400_000, threeDays: 3 * 86_400_000, week: 7 * 86_400_000 } as const;
 type PollEnd = keyof typeof POLL_ENDS | "never";
@@ -1038,6 +1040,8 @@ export function WallpaperSheet({
     setPicked([]);
     setSelecting(false);
   };
+  // A background tapped shows over the whole screen first (wallpaper-preview.tsx), and is set from there.
+  const [previewing, setPreviewing] = useState<string | null>(null);
   const stopSelecting = () => {
     setSelecting(false);
     setPicked([]);
@@ -1047,7 +1051,7 @@ export function WallpaperSheet({
   // In a chat, the first theme means "the one in Settings", and its picture shows that one. In Settings it is plain.
   const look = (id: string) => {
     const w = findWallpaper(id === "default" && chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : id);
-    return w && w.css !== "none" ? `${wallpaperTile(w)}, var(--background)` : "var(--background)";
+    return w && w.css !== "none" ? onPage(wallpaperTile(w)) : "var(--background)";
   };
   const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
   // The background tab is one continuous grid: your photos, then the tile that uploads one, then the plain background and
@@ -1055,7 +1059,7 @@ export function WallpaperSheet({
   const gridItem = "min-w-0";
   const wallTile = (w: Wallpaper) => (
     <div key={w.id} className={gridItem}>
-      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} data={w.id} disabled={selecting} warm={w.css} onClick={() => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}>
+      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} data={w.id} disabled={selecting} warm={w.css} onClick={() => setPreviewing(w.id)}>
       </ThemeTile>
     </div>
   );
@@ -1072,7 +1076,7 @@ export function WallpaperSheet({
           background={look(w.id)}
           data={w.id}
           disabled={selecting}
-          onClick={locked ? () => setPlusOpen(true) : () => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
+          onClick={locked ? () => setPlusOpen(true) : () => setPreviewing(w.id)}
         >
           <LivingStill id={w.id} />
           {locked && (
@@ -1128,7 +1132,7 @@ export function WallpaperSheet({
                   data={id}
                   picked={selecting ? picked.includes(id) : undefined}
                   background={`url("${src}") center / cover no-repeat, var(--background)`}
-                  onClick={() => (selecting ? toggle(id) : pickWall(id, t("settings.wallpaper.photoSet")))}
+                  onClick={() => (selecting ? toggle(id) : setPreviewing(id))}
                 />
               </motion.div>
             );
@@ -1173,6 +1177,16 @@ export function WallpaperSheet({
       </div>
     </>
   );
+
+  const choices = previewing
+    ? [
+        ...photos.map((id) => ({ id, name: t("settings.wallpaper.photo"), background: `url("${wallpaperPhoto(id) ?? ""}") center / cover no-repeat, var(--background)` })),
+        ...[...ARTWORK_WALLPAPERS.slice(0, 1), ...DOODLE_WALLPAPERS, ...ARTWORK_WALLPAPERS.slice(1), ...(plus.shown && !plusLocked ? PLUS_WALLPAPERS : [])].map((w) => {
+          const real = findWallpaper(w.id === "default" && chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : w.id);
+          return { id: w.id, name: label(w.id), background: real && real.css !== "none" ? onPage(real.css) : "var(--background)", css: real?.css };
+        }),
+      ]
+    : [];
 
   // The chat's bubble is one plain bubble in a colour the person picks, as WhatsApp's are. "Default" is the plain colour: in a
   // chat it is the one in Settings, and in Settings it is the app's own.
@@ -1264,6 +1278,17 @@ export function WallpaperSheet({
       </AnimatePresence>
       </div>
     </PickerSheet>
+    <WallpaperPreview
+      open={previewing}
+      list={choices}
+      onClose={() => setPreviewing(null)}
+      bubble={bubbleShape(bubbleEffective)}
+      look={bubbleColourStyle(bubbleEffective) ?? {}}
+      onSet={(id) => {
+        setPreviewing(null);
+        pickWall(id, photos.includes(id) ? t("settings.wallpaper.photoSet") : t("thread.wallpaper.applied", { name: label(id) }));
+      }}
+    />
     <PlusSheet open={plusOpen} onClose={() => setPlusOpen(false)} />
     <PhotoCropper picked={adjusting} title={t("settings.wallpaper.photo")} aspect={screenShape} output={WALLPAPER_OUTPUT} onCancel={dropAdjusting} onSave={saveAdjusted} onDone={dropAdjusting} />
     </>

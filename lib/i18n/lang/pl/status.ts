@@ -352,4 +352,12 @@ export const pl: Translation<typeof en> = {
   "music.allow": "Zezwól",
   "music.fromFiles": "Wybierz z plików",
   "music.noneOnPhone": "Na tym telefonie nie ma jeszcze muzyki. Wybierz utwór z plików.",
+  "camera.refused": "Parley nie może użyć aparatu. Zezwól na to w ustawieniach przeglądarki lub wybierz ze zdjęć.",
+  "camera.gallery": "Twoje zdjęcia",
+  "camera.flash": "Lampa",
+  "camera.dual": "Oba aparaty",
+  "camera.collage": "Kolaż",
+  "camera.shutter": "Dotknij: zdjęcie, przytrzymaj: film",
+  "camera.partOf": "Zdjęcie {n} z {total}",
+  "privacy.byFolder": "Wybierz cały folder",
 };

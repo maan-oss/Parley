@@ -417,4 +417,10 @@ export const th: Translation<typeof en> = {
   "profile.unmute": "เปิดเสียง {name}",
   "profile.muted": "ข้อความจาก {name} จะมาแบบไม่มีเสียง",
   "profile.unmuted": "เปิดเสียง {name} แล้ว",
+  "member.farewell": "ฝากข้อความ (ไม่บังคับ)",
+  "member.farewellHint": "มีแค่ {name} ที่เห็น เป็นข้อความส่วนตัวจากคุณ",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "ตั้งเป็นผู้ดูแล",
+  "member.unmod": "ถอดจากผู้ดูแล",
+  "member.modHint": "ลบและนำออกได้",
 };

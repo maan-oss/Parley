@@ -209,5 +209,5 @@ export const es: Translation<typeof en> = {
   "translate.serverBody": "Las palabras del mensaje salen de este dispositivo para traducirse y no se guardan.",
   "translate.serverBodyPhone": "Las palabras del mensaje salen de tu teléfono para traducirse y no se guardan.",
   "translate.notNow": "Ahora no",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "¿Qué te gusta?",
 };

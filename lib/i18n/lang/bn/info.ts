@@ -417,4 +417,10 @@ export const bn: Translation<typeof en> = {
   "profile.unmute": "{name}-কে আনমিউট করুন",
   "profile.muted": "{name}-এর বার্তা চুপচাপ আসবে",
   "profile.unmuted": "{name} আনমিউট হয়েছে",
+  "member.farewell": "একটি নোট রাখুন (ঐচ্ছিক)",
+  "member.farewellHint": "শুধু {name} দেখবেন, আপনার ব্যক্তিগত মেসেজ হিসেবে।",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "মডারেটর করুন",
+  "member.unmod": "মডারেটর থেকে সরান",
+  "member.modHint": "মুছতে ও সরাতে পারেন",
 };

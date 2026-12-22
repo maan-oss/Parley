@@ -417,4 +417,10 @@ export const el: Translation<typeof en> = {
   "profile.unmute": "Κατάργηση σίγασης {name}",
   "profile.muted": "Τα μηνύματα από {name} θα έρχονται αθόρυβα",
   "profile.unmuted": "Η σίγαση για {name} καταργήθηκε",
+  "member.farewell": "Αφήστε ένα σημείωμα (προαιρετικό)",
+  "member.farewellHint": "Το βλέπει μόνο ο χρήστης {name}, ως ιδιωτικό μήνυμα.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Ορισμός ως συντονιστή",
+  "member.unmod": "Αφαίρεση ως συντονιστή",
+  "member.modHint": "Μπορεί να διαγράφει και να αφαιρεί",
 };

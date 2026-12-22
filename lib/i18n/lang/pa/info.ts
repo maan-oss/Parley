@@ -417,4 +417,10 @@ export const pa: Translation<typeof en> = {
   "profile.unmute": "{name} ਨੂੰ ਅਨਮਿਊਟ ਕਰੋ",
   "profile.muted": "{name} ਦੇ ਸੁਨੇਹੇ ਬਿਨਾਂ ਆਵਾਜ਼ ਆਉਣਗੇ",
   "profile.unmuted": "{name} ਅਨਮਿਊਟ ਹੋਏ",
+  "member.farewell": "ਉਨ੍ਹਾਂ ਲਈ ਨੋਟ ਛੱਡੋ (ਵਿਕਲਪਿਕ)",
+  "member.farewellHint": "ਇਹ ਸਿਰਫ਼ {name} ਨੂੰ ਤੁਹਾਡੇ ਨਿੱਜੀ ਸੁਨੇਹੇ ਵਜੋਂ ਦਿਖੇਗਾ।",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "ਮਾਡਰੇਟਰ ਬਣਾਓ",
+  "member.unmod": "ਮਾਡਰੇਟਰ ਤੋਂ ਹਟਾਓ",
+  "member.modHint": "ਮਿਟਾ ਅਤੇ ਹਟਾ ਸਕਦੇ ਹਨ",
 };

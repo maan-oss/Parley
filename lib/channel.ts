@@ -96,12 +96,21 @@ export interface ChannelOverview {
 
 // The viewer's place in a channel. The owner made it; admins (up to CHANNEL_ADMINS_MAX followers the owner picks) post,
 // delete comments and see insights; followers read, react, vote and comment. Null: they don't follow it.
-export type ChannelRole = "owner" | "admin" | "follower" | null;
+// An editor posts and changes their own posts, and nothing else; a moderator looks after the comments, and nothing else.
+export const CHANNEL_STAFF = ["admin", "editor", "moderator"] as const;
+export type ChannelStaff = (typeof CHANNEL_STAFF)[number];
+export type ChannelRole = "owner" | ChannelStaff | "follower" | null;
+// How long someone waits between comments in a channel with slow mode on, in seconds (0: off).
+export const CHANNEL_SLOW = [0, 10, 30, 60, 300, 900, 3600] as const;
 export const CHANNEL_ADMINS_MAX = 16;
 
 // The owner and admins post, schedule posts, see how many saw each post, and read the insights.
 export function canPost(role: ChannelRole): boolean {
-  return role === "owner" || role === "admin";
+  return role === "owner" || role === "admin" || role === "editor";
+}
+// Whether someone in this place may take down other people's comments.
+export function canModerate(role: ChannelRole): boolean {
+  return role === "owner" || role === "admin" || role === "moderator";
 }
 
 // Someone shown in a channel (a commenter, an admin): their name, colour and photo, as their own privacy lets the viewer see it.
@@ -171,8 +180,9 @@ export function ballotWith(mine: number[], index: number, multi: boolean): numbe
 export interface ChannelPost {
   id: string;
   body: string;
-  // The id of a picture (PUT /media/<id>), or null for a text post.
+  // The id of a picture or a short video (PUT /media/<id>), or null for a text post.
   media: string | null;
+  video?: boolean;
   at: number;
   reactions: Reaction[];
   // How many comments it has.
@@ -201,7 +211,7 @@ export interface ChannelComment {
   at: number;
   author: ChannelPerson;
   // The author's place in the channel, for the tag beside their name.
-  role: "owner" | "admin" | null;
+  role: "owner" | ChannelStaff | null;
   // The viewer wrote it.
   mine: boolean;
 }
@@ -257,7 +267,7 @@ export interface ChannelInsights {
 }
 
 export interface ChannelView {
-  channel: ChannelInfo & { owner: boolean; role: ChannelRole; following: boolean; muted: boolean; comments: boolean };
+  channel: ChannelInfo & { owner: boolean; role: ChannelRole; following: boolean; muted: boolean; comments: boolean; slow: number };
   // The posts, newest first. Null for someone who doesn't follow the channel: they see its name, not its posts.
   posts: ChannelPost[] | null;
   // For the owner and admins: the posts waiting to go out, soonest first.

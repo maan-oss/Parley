@@ -177,5 +177,12 @@ export const bn: Translation<typeof en> = {
   "info.calendar": "ক্যালেন্ডার",
   "info.qr": "QR কোড",
   "info.qrShare": "লিংক শেয়ার করুন",
-  "feed.search": "Search this channel",
+  "post.video": "{name}-এর ভিডিও",
+  "info.role.admin": "অ্যাডমিন",
+  "info.role.editor": "সম্পাদক",
+  "info.role.moderator": "মডারেটর",
+  "info.roleSub.admin": "পোস্ট করেন ও মন্তব্য দেখেন",
+  "info.roleSub.editor": "শুধু পোস্ট",
+  "info.roleSub.moderator": "শুধু মন্তব্য দেখেন",
+  "info.slowOff": "বন্ধ",
 };

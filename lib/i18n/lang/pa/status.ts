@@ -320,4 +320,12 @@ export const pa: Translation<typeof en> = {
   "music.allow": "ਇਜਾਜ਼ਤ ਦਿਓ",
   "music.fromFiles": "ਫ਼ਾਈਲਾਂ ਵਿੱਚੋਂ ਚੁਣੋ",
   "music.noneOnPhone": "ਇਸ ਫ਼ੋਨ 'ਤੇ ਹਾਲੇ ਕੋਈ ਸੰਗੀਤ ਨਹੀਂ। ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚੋਂ ਗੀਤ ਚੁਣੋ।",
+  "camera.refused": "Parley ਕੈਮਰਾ ਨਹੀਂ ਵਰਤ ਸਕਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ ਜਾਂ ਆਪਣੀਆਂ ਫ਼ੋਟੋਆਂ ਵਿੱਚੋਂ ਚੁਣੋ।",
+  "camera.gallery": "ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ",
+  "camera.flash": "ਫਲੈਸ਼",
+  "camera.dual": "ਦੋਵੇਂ ਕੈਮਰੇ",
+  "camera.collage": "ਕੋਲਾਜ",
+  "camera.shutter": "ਫ਼ੋਟੋ ਲਈ ਟੈਪ, ਵੀਡੀਓ ਲਈ ਦਬਾਈ ਰੱਖੋ",
+  "camera.partOf": "ਫ਼ੋਟੋ {n}/{total}",
+  "privacy.byFolder": "ਪੂਰਾ ਫੋਲਡਰ ਚੁਣੋ",
 };

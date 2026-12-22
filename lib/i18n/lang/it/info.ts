@@ -421,4 +421,10 @@ export const it: Translation<typeof en> = {
   "profile.unmute": "Riattiva {name}",
   "profile.muted": "I messaggi di {name} arriveranno senza suono",
   "profile.unmuted": "{name} non è più silenziato",
+  "member.farewell": "Lascia una nota (facoltativo)",
+  "member.farewellHint": "La vede solo {name}, come tuo messaggio privato.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Rendi moderatore",
+  "member.unmod": "Rimuovi da moderatore",
+  "member.modHint": "Può eliminare e rimuovere",
 };

@@ -209,5 +209,5 @@ export const ka: Translation<typeof en> = {
   "translate.serverBody": "შეტყობინების სიტყვები თარგმნისთვის ტოვებს ამ მოწყობილობას და არ ინახება.",
   "translate.serverBodyPhone": "შეტყობინების სიტყვები თარგმნისთვის ტოვებს თქვენს ტელეფონს და არ ინახება.",
   "translate.notNow": "ახლა არა",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "რა მოგწონთ?",
 };

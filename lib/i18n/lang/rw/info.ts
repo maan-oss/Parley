@@ -417,4 +417,10 @@ export const rw: Translation<typeof en> = {
   "profile.unmute": "Garura ijwi rya {name}",
   "profile.muted": "Ubutumwa bwa {name} buzaza nta jwi",
   "profile.unmuted": "{name} ntacecekeshejwe",
+  "member.farewell": "Siga ubutumwa (si ngombwa)",
+  "member.farewellHint": "{name} wenyine ni we ububona, nk’ubutumwa bwite buvuye kuri wowe.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Mugire umugenzuzi",
+  "member.unmod": "Mukure mu bagenzuzi",
+  "member.modHint": "Ashobora gusiba no gukuramo",
 };

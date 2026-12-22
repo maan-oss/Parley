@@ -486,4 +486,5 @@ export const uz: Translation<typeof en> = {
   "auth.oauthTwoStep": "Bu hisobda ikki bosqichli tasdiqlash bor. Foydalanuvchi nomi va parol bilan kiring.",
   "auth.oauthTaken": "Bu hisobning Parley hisobi allaqachon bor. Uning o‘rniga u bilan kiring.",
   "qr.tooMany": "Bir vaqtda juda ko‘p yangi kod. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
+  "channels.videoTooLong": "Video juda uzun. Bir daqiqadan qisqasini sinang.",
 };

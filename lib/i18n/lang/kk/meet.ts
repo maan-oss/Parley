@@ -209,5 +209,5 @@ export const kk: Translation<typeof en> = {
   "translate.serverBody": "Хабардың сөздері аудару үшін осы құрылғыдан шығады және сақталмайды.",
   "translate.serverBodyPhone": "Хабардың сөздері аудару үшін телефоныңыздан шығады және сақталмайды.",
   "translate.notNow": "Қазір емес",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Сізге не ұнайды?",
 };

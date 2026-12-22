@@ -209,5 +209,5 @@ export const ha: Translation<typeof en> = {
   "translate.serverBody": "Kalmomin saƙon suna barin wannan na'urar don a fassara su, kuma ba a adana su.",
   "translate.serverBodyPhone": "Kalmomin saƙon suna barin wayarku don a fassara su, kuma ba a adana su.",
   "translate.notNow": "Ba yanzu ba",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Me kake so?",
 };

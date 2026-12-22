@@ -320,4 +320,12 @@ export const ps: Translation<typeof en> = {
   "music.allow": "اجازه",
   "music.fromFiles": "له فایلونو وټاکئ",
   "music.noneOnPhone": "په دې ټلیفون کې لا موسیقي نشته. له خپلو فایلونو سندره وټاکئ.",
+  "camera.refused": "Parley کمره نشي کارولی. د براوزر په امستنو کې اجازه ورکړئ یا له خپلو انځورونو وټاکئ.",
+  "camera.gallery": "ستاسو عکسونه",
+  "camera.flash": "فلش",
+  "camera.dual": "دواړه کمرې",
+  "camera.collage": "کولاژ",
+  "camera.shutter": "د انځور لپاره ټک، د ویډیو لپاره ونیسئ",
+  "camera.partOf": "انځور {n} له {total}",
+  "privacy.byFolder": "ټوله پوښۍ وټاکئ",
 };

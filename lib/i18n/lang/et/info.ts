@@ -417,4 +417,10 @@ export const et: Translation<typeof en> = {
   "profile.unmute": "Lõpeta {name} vaigistus",
   "profile.muted": "Sõnumid kasutajalt {name} tulevad vaikselt",
   "profile.unmuted": "{name} pole enam vaigistatud",
+  "member.farewell": "Jäta teade (valikuline)",
+  "member.farewellHint": "Seda näeb ainult {name}, sinu privaatsõnumina.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Tee moderaatoriks",
+  "member.unmod": "Eemalda moderaatori roll",
+  "member.modHint": "Saab kustutada ja eemaldada",
 };

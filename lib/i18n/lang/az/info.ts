@@ -417,4 +417,10 @@ export const az: Translation<typeof en> = {
   "profile.unmute": "{name} səssizdən çıxar",
   "profile.muted": "{name} mesajları səssiz gələcək",
   "profile.unmuted": "{name} səssizdən çıxarıldı",
+  "member.farewell": "Qeyd buraxın (istəyə bağlı)",
+  "member.farewellHint": "Onu yalnız {name} görür, sizdən şəxsi mesaj kimi.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Moderator et",
+  "member.unmod": "Moderatorluqdan çıxar",
+  "member.modHint": "Silə və çıxara bilər",
 };

@@ -320,4 +320,12 @@ export const nl: Translation<typeof en> = {
   "music.allow": "Toestaan",
   "music.fromFiles": "Kiezen uit bestanden",
   "music.noneOnPhone": "Er staat nog geen muziek op deze telefoon. Kies een nummer uit je bestanden.",
+  "camera.refused": "Parley kan de camera niet gebruiken. Sta het toe in je browserinstellingen of kies uit je foto’s.",
+  "camera.gallery": "Uw foto’s",
+  "camera.flash": "Flits",
+  "camera.dual": "Beide camera’s",
+  "camera.collage": "Collage",
+  "camera.shutter": "Tik voor een foto, houd vast voor een video",
+  "camera.partOf": "Foto {n} van {total}",
+  "privacy.byFolder": "Kies een hele map",
 };

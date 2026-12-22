@@ -320,4 +320,12 @@ export const th: Translation<typeof en> = {
   "music.allow": "อนุญาต",
   "music.fromFiles": "เลือกจากไฟล์",
   "music.noneOnPhone": "ยังไม่มีเพลงในโทรศัพท์นี้ เลือกเพลงจากไฟล์ของคุณ",
+  "camera.refused": "Parley ใช้กล้องไม่ได้ อนุญาตในการตั้งค่าเบราว์เซอร์ หรือเลือกจากรูปของคุณ",
+  "camera.gallery": "รูปภาพของคุณ",
+  "camera.flash": "แฟลช",
+  "camera.dual": "กล้องทั้งสอง",
+  "camera.collage": "คอลลาจ",
+  "camera.shutter": "แตะเพื่อถ่ายรูป กดค้างเพื่อถ่ายวิดีโอ",
+  "camera.partOf": "รูปที่ {n} จาก {total}",
+  "privacy.byFolder": "เลือกทั้งโฟลเดอร์",
 };

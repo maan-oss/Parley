@@ -249,8 +249,8 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
               <input
                 value={what}
                 onChange={(e) => setWhat(e.target.value.slice(0, 60))}
-                placeholder={t("chats.plan.addNote")}
-                aria-label={t("chats.plan.addNote")}
+                placeholder={t("calls.schedule.note")}
+                aria-label={t("calls.schedule.note")}
                 dir="auto"
                 enterKeyHint="done"
                 onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}

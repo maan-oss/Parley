@@ -441,4 +441,10 @@ export const be: Translation<typeof en> = {
   "profile.unmute": "Уключыць {name}",
   "profile.muted": "Паведамленні ад {name} будуць прыходзіць ціха",
   "profile.unmuted": "{name} больш не заглушаны",
+  "member.farewell": "Пакіньце запіску (неабавязкова)",
+  "member.farewellHint": "Яе ўбачыць толькі {name} як ваша прыватнае паведамленне.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Зрабіць мадэратарам",
+  "member.unmod": "Зняць з мадэратараў",
+  "member.modHint": "Можа выдаляць і выключаць",
 };

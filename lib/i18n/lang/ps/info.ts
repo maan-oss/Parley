@@ -417,4 +417,10 @@ export const ps: Translation<typeof en> = {
   "profile.unmute": "{name} غږیز کړئ",
   "profile.muted": "د {name} پیغامونه به بې غږه راځي",
   "profile.unmuted": "{name} نور چوپ نه دی",
+  "member.farewell": "یادښت ورته پرېږدئ (اختیاري)",
+  "member.farewellHint": "یوازې {name} یې ویني، ستاسو د شخصي پیغام په توګه.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "څارونکی یې کړئ",
+  "member.unmod": "له څارنې یې لرې کړئ",
+  "member.modHint": "ړنګولی او لرې کولی شي",
 };

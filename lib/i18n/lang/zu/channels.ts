@@ -177,5 +177,12 @@ export const zu: Translation<typeof en> = {
   "info.calendar": "Ikhalenda",
   "info.qr": "Ikhodi ye-QR",
   "info.qrShare": "Yabelana ngelinki",
-  "feed.search": "Search this channel",
+  "post.video": "Ividiyo evela ku-{name}",
+  "info.role.admin": "Umphathi",
+  "info.role.editor": "Umhleli",
+  "info.role.moderator": "Umengameli",
+  "info.roleSub.admin": "Uyathumela futhi anakekele amazwana",
+  "info.roleSub.editor": "Uyathumela kuphela",
+  "info.roleSub.moderator": "Unakekela amazwana kuphela",
+  "info.slowOff": "Kuvaliwe",
 };

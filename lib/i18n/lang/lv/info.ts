@@ -430,4 +430,10 @@ export const lv: Translation<typeof en> = {
   "profile.unmute": "Ieslēgt {name} skaņu",
   "profile.muted": "{name} ziņas nāks klusi",
   "profile.unmuted": "{name} vairs nav apklusināts",
+  "member.farewell": "Atstāj ziņu (pēc izvēles)",
+  "member.farewellHint": "To redz tikai {name} kā privātu ziņu no tevis.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Iecelt par moderatoru",
+  "member.unmod": "Noņemt moderatora lomu",
+  "member.modHint": "Var dzēst un noņemt",
 };

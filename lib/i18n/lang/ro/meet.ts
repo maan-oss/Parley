@@ -211,5 +211,5 @@ export const ro: Translation<typeof en> = {
   "translate.serverBody": "Cuvintele mesajului părăsesc acest dispozitiv pentru traducere și nu sunt păstrate.",
   "translate.serverBodyPhone": "Cuvintele mesajului părăsesc telefonul dumneavoastră pentru traducere și nu sunt păstrate.",
   "translate.notNow": "Nu acum",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Ce îți place?",
 };

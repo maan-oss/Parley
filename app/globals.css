@@ -1545,31 +1545,42 @@ html[data-contrast="high"].dark {
    card): a solid face, a hairline edge and a short shadow close under it, crisp against the wallpaper. The long soft shadow
    of glass read there as a grey glow round each one, and over a blurred screen as a smudge. */
 @utility crisp-face {
-  background-color: var(--surface);
+  /* Glass, as iOS draws it: what is behind shows through softened and a little brighter, with a light rim along the top edge. */
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8);
+  backdrop-filter: blur(18px) saturate(1.8);
   border-color: transparent;
   box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.08),
-    0 1px 2px rgb(0 0 0 / 0.06),
-    0 6px 14px -8px rgb(0 0 0 / 0.22);
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
+    0 0 0 0.5px rgb(0 0 0 / 0.07),
+    0 6px 16px -8px rgb(0 0 0 / 0.2);
   &:is(.dark *) {
+    background-color: color-mix(in srgb, var(--surface) 62%, transparent);
     box-shadow:
-      0 0 0 0.5px rgb(255 255 255 / 0.08),
-      0 1px 2px rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.13),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.09),
       0 8px 18px -8px rgb(0 0 0 / 0.55);
   }
+  /* Power saving, and a browser with no blur: solid. */
+  &:is([data-power-save="true"] *) {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
-/* A press on one: a touch darker, still solid. */
+/* A press on one: a touch darker. */
 :is(button, [role="button"], label).crisp-face {
   transition-property: background-color, transform, scale;
   transition-duration: 150ms;
 }
 @media (hover: hover) and (pointer: fine) {
   :is(button, [role="button"]).crisp-face:not(:disabled):hover {
-    background-color: color-mix(in srgb, var(--foreground) 4%, var(--surface));
+    background-color: color-mix(in srgb, var(--foreground) 5%, color-mix(in srgb, var(--surface) 80%, transparent));
   }
 }
 :is(button, [role="button"]).crisp-face:not(:disabled):active {
-  background-color: color-mix(in srgb, var(--foreground) 8%, var(--surface));
+  background-color: color-mix(in srgb, var(--foreground) 9%, color-mix(in srgb, var(--surface) 80%, transparent));
 }
 
 /* The screen behind a held message (thread.tsx, FocusLayer) or a held chat (ActionMenu's context card): frosted and light,
@@ -2413,7 +2424,12 @@ body {
   [data-float] > .sub-header .float-title {
     border-radius: 9999px;
   }
-  [data-float][data-scrolled] > .sub-header > button,
+  /* The back arrow stands on its own glass from the start, as a chat's does. */
+  [data-float] > .sub-header > button {
+    @apply crisp-face;
+    border: 0;
+    margin-inline: 4px 6px;
+  }
   [data-float][data-scrolled] > .sub-header .float-title {
     background-color: var(--field);
     border-color: var(--glass-line);
@@ -4420,17 +4436,16 @@ html[data-boot-again] [data-boot] > * {
 /* The round button of a title bar (IconButton tone="bar"): a soft filled circle, no outline and no shadow, so a row of
    them reads as one set on every page. It darkens a touch under a pointer and while pressed. */
 @utility bar-button {
-  /* Solid in every state: the same tints as before, mixed into the page's colour, so nothing shows through a button as the
-     page scrolls under it. */
-  background-color: color-mix(in srgb, var(--foreground) 6.5%, var(--background));
+  /* The round keys in a page's top corners: the same glass as a chat's header (crisp-face), so every screen's corners match. */
+  @apply crisp-face;
   color: var(--foreground);
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+      background-color: color-mix(in srgb, var(--foreground) 7%, var(--surface));
     }
   }
   &:active {
-    background-color: color-mix(in srgb, var(--foreground) 13%, var(--background));
+    background-color: color-mix(in srgb, var(--foreground) 11%, var(--surface));
   }
 }
 

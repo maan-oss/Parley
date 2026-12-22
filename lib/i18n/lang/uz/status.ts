@@ -320,4 +320,12 @@ export const uz: Translation<typeof en> = {
   "music.allow": "Ruxsat berish",
   "music.fromFiles": "Fayllardan tanlash",
   "music.noneOnPhone": "Bu telefonda hali musiqa yo‘q. Fayllaringizdan qo‘shiq tanlang.",
+  "camera.refused": "Parley kameradan foydalana olmaydi. Brauzer sozlamalarida ruxsat bering yoki suratlaringizdan tanlang.",
+  "camera.gallery": "Rasmlaringiz",
+  "camera.flash": "Chaqnoq",
+  "camera.dual": "Ikkala kamera",
+  "camera.collage": "Kollaj",
+  "camera.shutter": "Surat uchun bosing, video uchun ushlab turing",
+  "camera.partOf": "Surat {n}/{total}",
+  "privacy.byFolder": "Butun jildni tanlash",
 };

@@ -177,5 +177,12 @@ export const gu: Translation<typeof en> = {
   "info.calendar": "કૅલેન્ડર",
   "info.qr": "QR કોડ",
   "info.qrShare": "લિંક શેર કરો",
-  "feed.search": "Search this channel",
+  "post.video": "{name}નો વિડિયો",
+  "info.role.admin": "એડમિન",
+  "info.role.editor": "સંપાદક",
+  "info.role.moderator": "મોડરેટર",
+  "info.roleSub.admin": "પોસ્ટ કરે અને ટિપ્પણીઓ સંભાળે",
+  "info.roleSub.editor": "ફક્ત પોસ્ટ",
+  "info.roleSub.moderator": "ફક્ત ટિપ્પણીઓ સંભાળે",
+  "info.slowOff": "બંધ",
 };

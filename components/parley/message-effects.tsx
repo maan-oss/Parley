@@ -1,6 +1,6 @@
 "use client";
 
-import { BellOff } from "lucide-react";
+import { BellOff, CalendarClock } from "lucide-react";
 import { ViewOnceIcon } from "./ui";
 
 // Message effects, after Telegram's: hold Send (or right-click it) and pick one, and the message goes out with it. It
@@ -13,6 +13,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { EFFECTS, type EffectName } from "@/lib/effects";
 import type { Key } from "@/lib/i18n";
+import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { useT } from "./i18n";
 import { useReduceMotion } from "./ui";
@@ -381,7 +382,9 @@ export function playMessageEffect(messageId: string, name: EffectName, reduce: b
 
 // The panel held Send opens: the effects in a row on glass above the button, growing out of it. A tap sends the message
 // with that effect.
-export function SendEffects({ anchor, onPick, onSilent, onViewOnce, onClose }: { anchor: DOMRect | null; onPick: (name: EffectName) => void; onSilent?: () => void; onViewOnce?: () => void; onClose: () => void }) {
+// Held, Send opens these over itself, and the same hold picks one: slide up to it and let go (or let go at once and tap). Quietly,
+// once, or later, as a short menu by the button; the effects in a row above it.
+export function SendEffects({ anchor, who, onPick, onSilent, onViewOnce, onSchedule, onClose }: { anchor: DOMRect | null; who?: string; onPick: (name: EffectName) => void; onSilent?: () => void; onViewOnce?: () => void; onSchedule?: () => void; onClose: () => void }) {
   const t = useT();
   const reduce = useReduceMotion();
   const panel = useRef<HTMLDivElement>(null);
@@ -405,9 +408,46 @@ export function SendEffects({ anchor, onPick, onSilent, onViewOnce, onClose }: {
   useEffect(() => {
     if (anchor) panel.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
   }, [anchor]);
+  // The finger that held Send, still down: what it slides over lights up, and letting go there picks it.
+  const [over, setOver] = useState<string | null>(null);
+  useEffect(() => {
+    if (!anchor) return;
+    let at: HTMLElement | null = null;
+    let live = true;
+    const find = (e: PointerEvent) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => (el as HTMLElement).closest<HTMLElement>("[data-fx-pick]")).find(Boolean) ?? null;
+    const move = (e: PointerEvent) => {
+      if (!live || (e.pointerType === "mouse" && !e.buttons)) return;
+      const el = find(e);
+      if (el === at) return;
+      at = el;
+      if (el) haptic("selection");
+      setOver(el?.dataset.fxPick ?? null);
+    };
+    const up = () => {
+      if (!live) return;
+      live = false;
+      setOver(null);
+      if (at) at.click();
+    };
+    window.addEventListener("pointermove", move, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", up, true);
+    return () => {
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
+    };
+  }, [anchor]);
   if (!mounted) return null;
   const vw = typeof window !== "undefined" ? window.innerWidth : 400;
-  const width = Math.min(vw - 16, 372);
+  const hour = new Date().getHours();
+  const late = hour >= 22 || hour < 7;
+  const rows = [
+    { key: "silent", icon: <BellOff size={20} strokeWidth={1.9} aria-hidden />, label: t("thread.send.silent"), sub: who ? t(late ? "thread.send.silentLate" : "thread.send.silentSub", { name: who }) : null, run: onSilent, hook: { "data-send-silent": "" } },
+    { key: "once", icon: <ViewOnceIcon size={20} />, label: t("thread.send.viewOnce"), sub: t("thread.send.viewOnceSub"), run: onViewOnce, hook: { "data-send-view-once": "" } },
+    { key: "later", icon: <CalendarClock size={20} strokeWidth={1.9} aria-hidden />, label: t("thread.schedule.title"), sub: null, run: onSchedule, hook: { "data-send-later": "" } },
+  ].filter((r) => r.run);
+  const width = Math.min(vw - 16, 300);
   const right = anchor ? Math.max(8, vw - anchor.right - 4) : 8;
   const bottom = anchor ? window.innerHeight - anchor.top + 10 : 0;
   const originX = anchor ? width - (vw - right - (anchor.left + anchor.width / 2)) : width;
@@ -425,57 +465,51 @@ export function SendEffects({ anchor, onPick, onSilent, onViewOnce, onClose }: {
           exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, filter: "blur(4px)", transition: { duration: 0.18 } }}
           transition={{ type: "spring", duration: 0.42, bounce: 0.24 }}
           style={{ position: "fixed", right, bottom, width, transformOrigin: `${originX}px 100%`, zIndex: 70 }}
-          className="glass-strong rounded-[26px] px-3 pt-2.5 pb-3 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]"
+          className="flex flex-col items-end gap-2"
         >
-          {onSilent && (
-            <button
-              type="button"
-              data-send-silent
-              onClick={() => {
-                haptic("light");
-                onSilent();
-              }}
-              className="focus-ring mb-2 flex h-11 w-full items-center gap-3 rounded-2xl px-2.5 text-start text-[15px] font-medium transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
-            >
-              <BellOff size={19} strokeWidth={1.9} aria-hidden className="text-muted-foreground" />
-              {t("thread.send.silent")}
-            </button>
-          )}
-          {onViewOnce && (
-            <button
-              type="button"
-              data-send-view-once
-              onClick={() => {
-                haptic("light");
-                onViewOnce();
-              }}
-              className="focus-ring -mt-1 mb-2 flex h-11 w-full items-center gap-3 rounded-2xl px-2.5 text-start text-[15px] font-medium transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
-            >
-              <ViewOnceIcon size={19} />
-              {t("thread.send.viewOnce")}
-            </button>
-          )}
-          <p className="px-1.5 pb-2 text-[13px] font-semibold text-muted-foreground">{t("thread.effects.title")}</p>
-          <div className="grid grid-cols-6 gap-1">
-            {EFFECTS.map((name, i) => (
-              <motion.button
-                key={name}
+          <div className="menu-glass max-w-full overflow-hidden rounded-[30px]" role="group" aria-label={t("thread.effects.title")}>
+            <div className="no-scrollbar flex gap-0.5 overflow-x-auto p-1.5">
+              {EFFECTS.map((name, i) => (
+                <motion.button
+                  key={name}
+                  type="button"
+                  data-effect={name}
+                  data-fx-pick={name}
+                  aria-label={t(EFFECT_LABEL[name])}
+                  title={t(EFFECT_LABEL[name])}
+                  onClick={() => {
+                    haptic("light");
+                    onPick(name);
+                  }}
+                  initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: over === name ? 1.28 : 1, y: over === name ? -4 : 0 }}
+                  transition={{ type: "spring", duration: 0.4, bounce: 0.35, delay: reduce || over ? 0 : 0.03 + i * 0.025 }}
+                  className="focus-ring grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-foreground/[0.07]"
+                >
+                  <EffectGlyph name={name} size={27} />
+                </motion.button>
+              ))}
+            </div>
+          </div>
+          <div className="menu-glass w-full overflow-hidden rounded-[24px] p-1.5">
+            {rows.map((r) => (
+              <button
+                key={r.key}
                 type="button"
-                data-effect={name}
+                {...r.hook}
+                data-fx-pick={r.key}
                 onClick={() => {
                   haptic("light");
-                  onPick(name);
+                  r.run?.();
                 }}
-                initial={reduce ? false : { opacity: 0, y: 10, scale: 0.6 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ type: "spring", duration: 0.45, bounce: 0.35, delay: reduce ? 0 : 0.04 + i * 0.03 }}
-                className="focus-ring group flex flex-col items-center gap-1 rounded-2xl py-1.5 transition-[background-color] duration-150 hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
+                className={cn("focus-ring flex min-h-[48px] w-full items-center gap-3 rounded-[18px] px-3 py-1.5 text-start transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]", over === r.key && "bg-foreground/[0.1]")}
               >
-                <span className="grid size-11 place-items-center rounded-full bg-foreground/[0.05] transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
-                  <EffectGlyph name={name} size={26} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[16px] leading-tight font-medium">{r.label}</span>
+                  {r.sub && <span className="mt-0.5 block truncate text-[13px] leading-tight text-muted-foreground">{r.sub}</span>}
                 </span>
-                <span className="w-full truncate text-center text-[10.5px] leading-tight tracking-[-0.01em] text-foreground/80">{t(EFFECT_LABEL[name])}</span>
-              </motion.button>
+                <span className="shrink-0">{r.icon}</span>
+              </button>
             ))}
           </div>
         </motion.div>

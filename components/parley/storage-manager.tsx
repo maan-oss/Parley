@@ -10,7 +10,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowDownWideNarrow, CircleDashed, CopyCheck, Copy, FileText, Files, HardDrive, Mic, Trash2, type LucideIcon } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -289,14 +289,7 @@ function chatName(chat: Chat | undefined, me: string, myName: string, fallback: 
 
 // The bar's colours, one per kind, in the app's own ink: the metal for photos, then steps of the text colour, so the bar
 // reads in light and dark alike. Other data is hatched, since it isn't media at all.
-const SWATCH: Record<Kind, string> = {
-  photo: "metal",
-  video: "bg-foreground/70",
-  voice: "bg-foreground/50",
-  document: "bg-foreground/35",
-  other: "bg-foreground/22",
-};
-const HATCH = { backgroundImage: "repeating-linear-gradient(135deg, color-mix(in oklab, var(--foreground) 30%, transparent) 0 2px, transparent 2px 5px)" };
+const COLOUR: Record<Kind, string> = { photo: "#2f8cff", video: "#8b5cf6", voice: "#f5a524", document: "#12b886", other: "#8a8f98" };
 
 function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: { usage: number; quota: number } | null; dupes: Dupes }) {
   const { state } = useApp();
@@ -322,9 +315,6 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
   const usage = estimate ? Math.max(estimate.usage, media) : media;
   const otherData = Math.max(0, usage - media);
   const free = estimate ? Math.max(0, estimate.quota - usage) : 0;
-  const total = estimate ? Math.max(estimate.quota, usage) : usage || 1;
-  // Shares of what this browser gives Parley. A share that isn't nothing always shows as a sliver.
-  const share = (n: number) => (n <= 0 ? 0 : Math.max(1.5, (n / total) * 100));
   const kindLabel: Record<Kind, string> = {
     photo: t("settings.manage.legendPhotos"),
     video: t("settings.manage.legendVideos"),
@@ -337,34 +327,52 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
   const dupeGroups = dupes.groups;
   const dupeCount = dupeGroups ? dupeGroups.reduce((n, g) => n + g.length - 1, 0) : 0;
   const dupeBytes = dupeGroups ? dupeGroups.reduce((n, g) => n + extraBytes(g, suggestedKeep(g)), 0) : 0;
-  // Each part grows in from nothing when the page opens, one after another, as the bar fills.
-  const grow = (n: number, i: number) => ({
-    initial: reduce ? false : { width: 0 },
-    animate: { width: `${share(n)}%` },
-    transition: reduce ? { duration: 0 } : { ...spring, delay: 0.05 * i },
-  });
+  // The ring: what is kept here, each kind its own colour, with the app's own data after them. Each part at least a small arc, so
+  // a small one still reads, and a thin gap between them.
+  const parts = [...shownKinds.map((k) => ({ key: k as string, n: byKind[k], colour: COLOUR[k] })), ...(estimate && otherData > 0 ? [{ key: "app", n: otherData, colour: "color-mix(in oklab, var(--foreground) 22%, transparent)" }] : [])];
+  const sum = parts.reduce((n, p) => n + p.n, 0) || 1;
+  const least = 3;
+  const sizes = parts.map((p) => Math.max(least, (p.n / sum) * 100));
+  const all = sizes.reduce((n, x) => n + x, 0) || 1;
+  const gap = parts.length > 1 ? 2.2 : 0;
+  const arcs = parts.map((p, i) => ({ ...p, from: (sizes.slice(0, i).reduce((n, x) => n + x, 0) / all) * 100, size: (sizes[i] / all) * 100 }));
   return (
     <div className="px-4 pb-10 md:px-8">
       <section className="glass scroll-rise mb-3 overflow-hidden rounded-[24px] p-5" aria-labelledby="storage-media">
-        <p id="storage-media" className="text-[13px] font-medium text-muted-foreground">{t("settings.manage.onDevice")}</p>
-        <p className="mt-0.5 text-[32px] leading-tight font-bold tracking-[-0.02em] tabular-nums" data-device-bytes={media}>{f.bytes(media)}</p>
-        <div
-          role="img"
-          data-storage-bar
-          aria-label={t("settings.manage.barKinds", { kinds: kindsText || f.bytes(0), other: f.bytes(otherData), free: f.bytes(free) })}
-          className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-foreground/[0.07]"
-        >
-          {/* Each part at least a few pixels, so a small one still reads; a thin line of the card between them. */}
-          {shownKinds.map((k, i) => (
-            <motion.span key={k} data-bar-kind={k} className={cn("h-full shrink-0 border-e-2 border-(--background) last:border-e-0", SWATCH[k])} style={{ minWidth: 6 }} {...grow(byKind[k], i)} />
-          ))}
-          {estimate && otherData > 0 && <motion.span className="h-full shrink-0" style={{ minWidth: 6, ...HATCH }} {...grow(otherData, shownKinds.length)} />}
+        <div className="flex flex-col items-center gap-5 min-[420px]:flex-row min-[420px]:gap-7">
+          <div role="img" data-storage-bar aria-label={t("settings.manage.barKinds", { kinds: kindsText || f.bytes(0), other: f.bytes(otherData), free: f.bytes(free) })} className="relative size-[168px] shrink-0">
+            <svg viewBox="0 0 168 168" className="size-full -rotate-90" aria-hidden>
+              <circle cx="84" cy="84" r="70" fill="none" stroke="currentColor" strokeOpacity="0.07" strokeWidth="20" />
+              {arcs.map((x, i) => (
+                <motion.circle
+                  key={x.key}
+                  {...(x.key === "app" ? {} : { "data-bar-kind": x.key })}
+                  cx="84"
+                  cy="84"
+                  r="70"
+                  fill="none"
+                  strokeWidth="20"
+                  strokeLinecap={parts.length > 1 ? "butt" : "round"}
+                  style={{ stroke: x.colour }}
+                  pathLength={100}
+                  strokeDashoffset={-(x.from + gap / 2)}
+                  initial={reduce ? false : { strokeDasharray: "0 100" }}
+                  animate={{ strokeDasharray: `${Math.max(0.6, x.size - gap)} 100` }}
+                  transition={reduce ? { duration: 0 } : { type: "spring", visualDuration: 0.7, bounce: 0.08, delay: 0.06 * i }}
+                />
+              ))}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <p className="text-[24px] leading-tight font-bold tracking-[-0.02em] tabular-nums" data-device-bytes={media}>{f.bytes(media)}</p>
+              <p id="storage-media" className="mt-0.5 max-w-[104px] text-[12px] leading-tight text-muted-foreground">{t("settings.manage.onDevice")}</p>
+            </div>
+          </div>
+          <dl className="flex w-full min-w-0 flex-1 flex-col gap-2.5 text-[14px]">
+            {shownKinds.map((k) => <Legend key={k} colour={COLOUR[k]} label={kindLabel[k]} value={f.bytes(byKind[k])} />)}
+            {estimate && <Legend colour="color-mix(in oklab, var(--foreground) 22%, transparent)" label={t("settings.manage.legendOther")} value={f.bytes(otherData)} />}
+            {estimate && <Legend colour="color-mix(in oklab, var(--foreground) 9%, transparent)" label={t("settings.manage.legendFree")} value={f.bytes(free)} />}
+          </dl>
         </div>
-        <dl className="mt-3.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px]">
-          {shownKinds.map((k) => <Legend key={k} swatch={SWATCH[k]} label={kindLabel[k]} value={f.bytes(byKind[k])} />)}
-          {estimate && <Legend swatch="" style={HATCH} label={t("settings.manage.legendOther")} value={f.bytes(otherData)} />}
-          {estimate && <Legend swatch="bg-foreground/[0.07] ring-1 ring-foreground/10" label={t("settings.manage.legendFree")} value={f.bytes(free)} />}
-        </dl>
       </section>
 
       {items.length === 0 ? (
@@ -441,11 +449,11 @@ function PlaceRow({ icon: Icon, title, sub, bytes, href }: { icon: LucideIcon; t
   );
 }
 
-function Legend({ swatch, style, label, value }: { swatch: string; style?: CSSProperties; label: string; value: string }) {
+function Legend({ colour, label, value }: { colour: string; label: string; value: string }) {
   return (
-    <div className="flex items-center gap-1.5">
-      <span aria-hidden className={cn("size-2.5 rounded-full", swatch)} style={style} />
-      <dt className="text-muted-foreground">{label}</dt>
+    <div className="flex items-center gap-2.5">
+      <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: colour }} />
+      <dt className="min-w-0 flex-1 truncate text-foreground/85">{label}</dt>
       <dd className="font-semibold tabular-nums">{value}</dd>
     </div>
   );

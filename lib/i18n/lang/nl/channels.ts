@@ -177,5 +177,12 @@ export const nl: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-code",
   "info.qrShare": "Link delen",
-  "feed.search": "Search this channel",
+  "post.video": "Video van {name}",
+  "info.role.admin": "Beheerder",
+  "info.role.editor": "Redacteur",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Plaatst en beheert reacties",
+  "info.roleSub.editor": "Plaatst alleen",
+  "info.roleSub.moderator": "Beheert alleen reacties",
+  "info.slowOff": "Uit",
 };

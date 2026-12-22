@@ -8,7 +8,7 @@ import { t } from "../i18n";
 import { all, one, run, tx } from "./pg";
 import { emit, isOnline } from "./bus";
 import { saveMeet } from "./meet-profile";
-import { applyOps, applyOpsAt, applyOpsWhen, readDoc, thawMessages, type RevSpan } from "./docs";
+import { applyOps, applyOpsAt, applyOpsWhen, readDoc, thawMessages, type RevSpan, docPrivacy } from "./docs";
 import { archivedMessage, messageIdsOf } from "./archive";
 import { userFor, userRow, usersFor } from "./accounts";
 import { addToContacts, audienceOf, contactListOf, groupGate, mayAddToGroups, mayMessage, messageGate, setRemoved } from "./contacts";
@@ -63,6 +63,7 @@ import { storeShare } from "./member-share";
 import { profileKeysChanged } from "./profile-keys";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import { darkHoursOk, isThemeMode } from "../theme";
+import { QUICK_SWIPES } from "../types";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isMessageStyle } from "../message-style";
 import { isMessageSize } from "../text-scale";
@@ -213,6 +214,18 @@ export async function adminsOf(chatId: string): Promise<string[]> {
   return (await all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND role = 'admin' ORDER BY joined_at, seq", [chatId])).map((r) => r.user_id);
 }
 
+// The group's moderators, on the chat only when it has some.
+async function modsOf(chatId: string): Promise<{ mods?: string[] }> {
+  const mods = (await all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND role = 'mod' ORDER BY joined_at, seq", [chatId])).map((r) => r.user_id);
+  return mods.length ? { mods } : {};
+}
+
+// Whether this person looks after the group: an admin or a moderator.
+async function moderates(chatId: string, userId: string): Promise<boolean> {
+  const role = await roleOf(chatId, userId);
+  return role === "admin" || role === "mod";
+}
+
 const who = (v: string | null | undefined): GroupWho => (v === "admins" ? "admins" : "all");
 
 // A group's rules as saved. Rows from before the rules existed read as the defaults.
@@ -288,7 +301,7 @@ async function tagsOf(chatId: string): Promise<Record<string, string>> {
 // What a fresh copy shows of each group and channel in a person's list, as projection.ts sets it over the saved chat: the photo
 // for members only, and for members the name, description, admins, rules and (encrypted groups) the key fields. Five queries
 // in all, whatever the number of groups. A chat that no longer exists maps to null (it shows with no photo).
-export type GroupFields = Partial<Pick<Chat, "photo" | "photoCipher" | "banner" | "bannerCipher" | "bannerHue" | "name" | "description" | "admins" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
+export type GroupFields = Partial<Pick<Chat, "photo" | "photoCipher" | "banner" | "bannerCipher" | "bannerHue" | "name" | "description" | "admins" | "mods" | "permissions" | "nameCipher" | "descriptionCipher" | "keyEnvelope" | "keyFrom" | "keyless" | "tagCiphers">>;
 
 // A group's banner for the people in it: the picture as a /media/ path (a plain banner), or its sealed reference (an encrypted
 // group's, which their browsers open), and the colour. Everything is "" or missing for someone who is not in the group.
@@ -311,7 +324,7 @@ export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise
   const inIds = rows.filter((r) => member.has(r.id)).map((r) => r.id);
   const sealedIds = rows.filter((r) => member.has(r.id) && isSealedGroup(r)).map((r) => r.id);
   const [admins, keys] = await Promise.all([
-    inIds.length ? all<{ chat_id: string; user_id: string }>("SELECT chat_id, user_id FROM chat_members WHERE chat_id = ANY(?::text[]) AND role = 'admin' ORDER BY joined_at, seq", [inIds]) : [],
+    inIds.length ? all<{ chat_id: string; user_id: string; role: string }>("SELECT chat_id, user_id, role FROM chat_members WHERE chat_id = ANY(?::text[]) AND role IN ('admin', 'mod') ORDER BY joined_at, seq", [inIds]) : [],
     sealedIds.length
       ? all<{ chat_id: string; user_id: string; key_envelope: string | null; key_from: string | null; tag: string | null }>(
           "SELECT chat_id, user_id, key_envelope, key_from, tag FROM chat_members WHERE chat_id = ANY(?::text[]) ORDER BY joined_at, seq",
@@ -346,7 +359,8 @@ export async function groupFieldsFor(viewer: string, chatIds: string[]): Promise
       ...bannerFields(row, true),
       name: row.name,
       description: row.description,
-      admins: (adminsBy.get(id) ?? []).map((r) => r.user_id),
+      admins: (adminsBy.get(id) ?? []).filter((r) => r.role === "admin").map((r) => r.user_id),
+      mods: (adminsBy.get(id) ?? []).filter((r) => r.role === "mod").map((r) => r.user_id),
       ...(row.kind === "group" ? { permissions: permissionsOf(row) } : {}),
     };
     if (isSealedGroup(row)) {
@@ -392,6 +406,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     description: row.description,
     memberIds: members,
     admins: await adminsOf(row.id),
+    ...(row.kind === "group" ? await modsOf(row.id) : {}),
     ...(row.kind === "group" && row.created_by && members.includes(row.created_by) ? { createdBy: row.created_by } : {}),
     communityId: row.community_id,
     pinned: false,
@@ -867,7 +882,7 @@ export async function sendRefusal(actor: string, chatId: string): Promise<ErrorC
   if (await blockedInChat(row.id, actor)) return "chats.blocked";
   // Slow mode, checked early so the browser hears of the wait at once. The send itself claims the place (claimSlowSlot).
   const seconds = row.kind === "group" ? slowStep(row.slow_seconds) : 0;
-  if (seconds > 0 && (await roleOf(row.id, actor)) !== "admin") {
+  if (seconds > 0 && !(await moderates(row.id, actor))) {
     const last = await one<{ at: number }>("SELECT at FROM slow_sends WHERE chat_id = ? AND user_id = ?", [row.id, actor]);
     if (slowWaitMs(last?.at, seconds, Date.now()) > 0) return "groups.slowMode";
   }
@@ -880,7 +895,7 @@ export async function sendRefusal(actor: string, chatId: string): Promise<ErrorC
 async function claimSlowSlot(actor: string, row: ChatRow): Promise<boolean> {
   if (row.kind !== "group") return true;
   const seconds = slowStep(row.slow_seconds);
-  const waitMs = seconds > 0 && (await roleOf(row.id, actor)) !== "admin" ? seconds * 1000 : 0;
+  const waitMs = seconds > 0 && !(await moderates(row.id, actor)) ? seconds * 1000 : 0;
   const now = Date.now();
   const { changes } = await run(
     "INSERT INTO slow_sends (chat_id, user_id, at) VALUES (?, ?, ?) ON CONFLICT (chat_id, user_id) DO UPDATE SET at = EXCLUDED.at WHERE slow_sends.at <= ?",
@@ -1123,7 +1138,9 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   if (op.type === "edit" && age > EDIT_WINDOW_MS) return failure("message.editWindowClosed");
   if (op.type === "delete" && op.forEveryone) {
     if (found.message.senderId !== actor) {
-      if ((await roleOf(found.chatId, actor)) !== "admin") return failure("message.deleteForEveryone");
+      // A moderator too, but not on what an admin wrote.
+      if (!(await moderates(found.chatId, actor))) return failure("message.deleteForEveryone");
+      if ((await roleOf(found.chatId, actor)) === "mod" && (await roleOf(found.chatId, found.message.senderId)) === "admin") return failure("message.deleteForEveryone");
     } else if (age > UNSEND_WINDOW_MS) {
       return failure("message.unsendWindowClosed");
     }
@@ -1385,6 +1402,11 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.darkHours !== undefined && !darkHoursOk(patch.darkHours)) return "settings.unavailable";
   if (patch.strictMode !== undefined && typeof patch.strictMode !== "boolean") return "settings.unavailable";
   if (patch.strictBefore !== undefined && !strictBeforeOk(patch.strictBefore)) return "settings.unavailable";
+  if (patch.hiddenFrom !== undefined && (!Array.isArray(patch.hiddenFrom) || patch.hiddenFrom.length > 1000 || patch.hiddenFrom.some((id) => typeof id !== "string" || id.length > 80))) return "settings.unavailable";
+  if (patch.photoViews !== undefined && typeof patch.photoViews !== "boolean") return "settings.unavailable";
+  if (patch.powerSavingAt !== undefined && !(Number.isInteger(patch.powerSavingAt) && patch.powerSavingAt >= 5 && patch.powerSavingAt <= 60)) return "settings.unavailable";
+  if (patch.powerKeep !== undefined && (!Array.isArray(patch.powerKeep) || patch.powerKeep.length > 3 || patch.powerKeep.some((k) => k !== "motion" && k !== "glass" && k !== "loops"))) return "settings.unavailable";
+  if (patch.quickSwipe !== undefined && !(QUICK_SWIPES as readonly string[]).includes(patch.quickSwipe)) return "settings.unavailable";
   if (patch.powerSaving !== undefined && !["off", "on", "auto"].includes(patch.powerSaving)) return "settings.unavailable";
   if (patch.groupsAdd !== undefined && !VISIBILITY.includes(patch.groupsAdd)) return "settings.privacyUnavailable";
   if (patch.messagesFrom !== undefined && !VISIBILITY.includes(patch.messagesFrom)) return "settings.privacyUnavailable";
@@ -1652,16 +1674,18 @@ async function commitAdmin(actor: string, op: Extract<Op, { type: "admin" }>): P
   const role = await roleOf(row.id, op.userId);
   if (role === null) return failure("groups.personNotMember");
   const value = op.value === true;
-  if (value === (role === "admin")) return { ok: true };
+  const next = !value ? "member" : op.mod === true ? "mod" : "admin";
+  if (next === role) return { ok: true };
   // The person who made the group can't be dismissed by another admin, so a group can't be taken from them (they can step
   // down themselves).
-  if (!value && op.userId === row.created_by && actor !== row.created_by) return failure("groups.adminsAdminsOnly");
-  if (!value && (await adminsOf(row.id)).length <= 1) return failure("groups.lastAdmin");
-  await run("UPDATE chat_members SET role = ? WHERE chat_id = ? AND user_id = ?", [value ? "admin" : "member", row.id, op.userId]);
+  if (next !== "admin" && role === "admin" && op.userId === row.created_by && actor !== row.created_by) return failure("groups.adminsAdminsOnly");
+  if (role === "admin" && next !== "admin" && (await adminsOf(row.id)).length <= 1) return failure("groups.lastAdmin");
+  await run("UPDATE chat_members SET role = ? WHERE chat_id = ? AND user_id = ?", [next, row.id, op.userId]);
   const who = await nameOf(actor);
-  const line = systemMessage(row.id, actor, op.userId === actor ? { key: "noLongerAdmin" } : { key: value ? "madeYouAdmin" : "dismissedYouAdmin", vars: { who } });
+  // The line is about admins; a moderator sees their tag in the members instead.
+  const line = next === "mod" || role === "mod" && next === "member" ? null : systemMessage(row.id, actor, op.userId === actor ? { key: "noLongerAdmin" } : { key: value ? "madeYouAdmin" : "dismissedYouAdmin", vars: { who } });
   await eachAtOnce(await memberIds(row.id), FAN_OUT, async (m) => {
-    await send(m, [{ type: "admin", chatId: row.id, userId: op.userId, value, message: m === op.userId ? line : null }]);
+    await send(m, [{ type: "admin", chatId: row.id, userId: op.userId, value, ...(next === "mod" ? { mod: true } : {}), message: m === op.userId ? line : null }]);
   });
   return { ok: true };
 }
@@ -1670,7 +1694,9 @@ async function commitAdmin(actor: string, op: Extract<Op, { type: "admin" }>): P
 async function commitRemoveMember(actor: string, op: Extract<Op, { type: "removeMember" }>): Promise<Result> {
   const row = await chatRow(op.chatId);
   if (!row || row.kind !== "group") return failure("groups.removeGroupsOnly");
-  if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.removeAdminsOnly");
+  if (!(await moderates(row.id, actor))) return failure("groups.removeAdminsOnly");
+  // A moderator removes members, not admins or other moderators.
+  if ((await roleOf(row.id, actor)) === "mod" && (await moderates(row.id, op.userId))) return failure("groups.removeAdminsOnly");
   if (op.userId === actor) return failure("groups.removeSelf");
   // Nor removed by one: the maker of a group stays in it unless they leave.
   if (op.userId === row.created_by) return failure("groups.removeAdminsOnly");
@@ -1876,7 +1902,7 @@ export async function changeHandle(actor: string, raw: string): Promise<Result &
 // Saves a change to a person's settings (already checked) and makes it take effect at once. Used for the person's own changes,
 // and for the settings a parent's family rules set on a supervised teen (lib/server/family.ts).
 export async function applySettings(actor: string, patch: SettingsPatch, clientId?: string): Promise<void> {
-  const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in patch);
+  const privacy = (["lastSeen", "hiddenFrom", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in patch);
   const statusChange = STATUS_SETTING_KEYS.some((k) => k in patch);
   const statusBefore = statusChange ? await statusRule(actor) : null;
   await send(actor, [{ type: "settings", patch }], clientId);
@@ -1890,7 +1916,7 @@ export async function applySettings(actor: string, patch: SettingsPatch, clientI
     profileKeysChanged(actor);
   }
   // Hiding your own last seen also hides other people's from you, so your own view is refreshed too.
-  if ("lastSeen" in patch) {
+  if ("lastSeen" in patch || "hiddenFrom" in patch) {
     const known = Object.keys((await readDoc(actor))?.users ?? {}).filter((id) => id !== actor);
     await send(actor, await usersOp(actor, known));
   }
@@ -3066,7 +3092,7 @@ async function admit(chatId: string, joiner: string, keys: SealedKeys | null, se
 export async function joinRequestsFor(actor: string, chatId: string): Promise<Result & { requests?: { user: User; at: number }[] }> {
   const row = await chatRow(chatId);
   if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
-  if ((await roleOf(chatId, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+  if (!(await moderates(chatId, actor))) return failure("groups.settingsAdminsOnly");
   const rows = await all<{ user_id: string; requested_at: number }>("SELECT user_id, requested_at FROM join_requests WHERE chat_id = ? ORDER BY requested_at", [chatId]);
   const requests: { user: User; at: number }[] = [];
   for (const r of rows) {
@@ -3082,7 +3108,7 @@ export async function decideJoin(actor: string, chatId: string, userId: string, 
   return tx(async (): Promise<Result> => {
     const row = await chatRow(chatId);
     if (!row || row.kind !== "group") return failure("groups.settingsGroupsOnly");
-    if ((await roleOf(chatId, actor)) !== "admin") return failure("groups.settingsAdminsOnly");
+    if (!(await moderates(chatId, actor))) return failure("groups.settingsAdminsOnly");
     const waiting = await one("SELECT 1 FROM join_requests WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
     if (!waiting) return failure("groups.requestGone");
     if (!approve) {
@@ -3482,8 +3508,9 @@ const typingGlobals = globalThis as typeof globalThis & { __parleyTyping?: Map<s
 const typingState: Map<string, TypingEntry> = (typingGlobals.__parleyTyping ??= new Map());
 
 async function emitTyping(actor: string, chatId: string, on: boolean, kind: TypingKind) {
+  const hidden = on ? (await docPrivacy(actor)).hidden : undefined;
   for (const m of await reachable(chatId)) {
-    if (m !== actor) emit(m, { type: "typing", chatId, userId: actor, on, kind } satisfies ServerEvent);
+    if (m !== actor && !hidden?.has(m)) emit(m, { type: "typing", chatId, userId: actor, on, kind } satisfies ServerEvent);
   }
 }
 

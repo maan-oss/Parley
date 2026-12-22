@@ -493,4 +493,5 @@ export const hr: Translation<typeof en> = {
   "auth.oauthTwoStep": "Ovaj račun ima potvrdu u dva koraka. Prijavi se korisničkim imenom i lozinkom.",
   "auth.oauthTaken": "Taj račun već ima Parley račun. Prijavi se njime.",
   "qr.tooMany": "Previše novih kodova odjednom. Pokušaj ponovno za minutu.",
+  "channels.videoTooLong": "Taj je video predug. Pokušajte s kraćim od minute.",
 };

@@ -417,4 +417,10 @@ export const si: Translation<typeof en> = {
   "profile.unmute": "{name} නිහඬ කිරීම ඉවත් කරන්න",
   "profile.muted": "{name}ගේ පණිවිඩ නිහඬව එයි",
   "profile.unmuted": "{name} නිහඬ කිරීම ඉවත් විය",
+  "member.farewell": "සටහනක් තබන්න (අත්‍යවශ්‍ය නොවේ)",
+  "member.farewellHint": "{name} ට පමණක් ඔබේ පෞද්ගලික පණිවිඩයක් ලෙස පෙනේ.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "මොඩරේටර් කරන්න",
+  "member.unmod": "මොඩරේටර් තනතුරෙන් ඉවත් කරන්න",
+  "member.modHint": "මැකීමට සහ ඉවත් කිරීමට හැක",
 };

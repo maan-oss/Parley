@@ -191,5 +191,12 @@ export const be: Translation<typeof en> = {
   "info.calendar": "Каляндар",
   "info.qr": "QR-код",
   "info.qrShare": "Падзяліцца спасылкай",
-  "feed.search": "Search this channel",
+  "post.video": "Відэа ад: {name}",
+  "info.role.admin": "Адміністратар",
+  "info.role.editor": "Рэдактар",
+  "info.role.moderator": "Мадэратар",
+  "info.roleSub.admin": "Публікуе і сочыць за каментарыямі",
+  "info.roleSub.editor": "Толькі публікуе",
+  "info.roleSub.moderator": "Толькі сочыць за каментарыямі",
+  "info.slowOff": "Выключана",
 };

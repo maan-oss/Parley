@@ -417,4 +417,10 @@ export const te: Translation<typeof en> = {
   "profile.unmute": "{name}ని అన్‌మ్యూట్ చేయండి",
   "profile.muted": "{name} సందేశాలు శబ్దం లేకుండా వస్తాయి",
   "profile.unmuted": "{name} అన్‌మ్యూట్ అయ్యారు",
+  "member.farewell": "వారికి గమనిక ఉంచండి (ఐచ్ఛికం)",
+  "member.farewellHint": "ఇది {name} కి మాత్రమే మీ ప్రైవేట్ సందేశంగా కనిపిస్తుంది.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "మోడరేటర్ చేయండి",
+  "member.unmod": "మోడరేటర్‌గా తీసివేయండి",
+  "member.modHint": "తొలగించగలరు",
 };

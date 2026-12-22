@@ -436,4 +436,10 @@ export const sk: Translation<typeof en> = {
   "profile.unmute": "Zrušiť stlmenie {name}",
   "profile.muted": "Správy od {name} prídu potichu",
   "profile.unmuted": "{name} už nie je stlmený",
+  "member.farewell": "Nechajte odkaz (nepovinné)",
+  "member.farewellHint": "Uvidí ho iba {name} ako súkromnú správu od vás.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Vymenovať za moderátora",
+  "member.unmod": "Odobrať rolu moderátora",
+  "member.modHint": "Môže mazať a odoberať",
 };

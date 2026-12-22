@@ -320,4 +320,12 @@ export const tr: Translation<typeof en> = {
   "music.allow": "İzin ver",
   "music.fromFiles": "Dosyalardan seç",
   "music.noneOnPhone": "Bu telefonda henüz müzik yok. Dosyalarından bir şarkı seç.",
+  "camera.refused": "Parley kamerayı kullanamıyor. Tarayıcı ayarlarından izin ver ya da fotoğraflarından seç.",
+  "camera.gallery": "Fotoğraflarınız",
+  "camera.flash": "Flaş",
+  "camera.dual": "İki kamera",
+  "camera.collage": "Kolaj",
+  "camera.shutter": "Fotoğraf için dokun, video için basılı tut",
+  "camera.partOf": "Fotoğraf {n}/{total}",
+  "privacy.byFolder": "Klasörün tamamını seç",
 };

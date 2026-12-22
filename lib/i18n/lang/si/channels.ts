@@ -177,5 +177,12 @@ export const si: Translation<typeof en> = {
   "info.calendar": "දින දර්ශනය",
   "info.qr": "QR කේතය",
   "info.qrShare": "සබැඳිය බෙදාගන්න",
-  "feed.search": "Search this channel",
+  "post.video": "{name} වෙතින් වීඩියෝව",
+  "info.role.admin": "පරිපාලක",
+  "info.role.editor": "සංස්කාරක",
+  "info.role.moderator": "මොඩරේටර්",
+  "info.roleSub.admin": "පළ කර අදහස් බලා ගනී",
+  "info.roleSub.editor": "පළ කිරීම පමණි",
+  "info.roleSub.moderator": "අදහස් බලා ගැනීම පමණි",
+  "info.slowOff": "ක්‍රියාවිරහිතයි",
 };

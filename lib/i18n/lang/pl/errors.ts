@@ -504,4 +504,5 @@ export const pl: Translation<typeof en> = {
   "auth.oauthTwoStep": "To konto ma weryfikację dwuetapową. Zaloguj się nazwą użytkownika i hasłem.",
   "auth.oauthTaken": "To konto ma już konto Parley. Zaloguj się nim.",
   "qr.tooMany": "Zbyt wiele nowych kodów naraz. Spróbuj ponownie za minutę.",
+  "channels.videoTooLong": "Ten film jest za długi. Spróbuj krótszego niż minuta.",
 };

@@ -417,4 +417,10 @@ export const uz: Translation<typeof en> = {
   "profile.unmute": "{name} ovozini yoqish",
   "profile.muted": "{name} xabarlari ovozsiz keladi",
   "profile.unmuted": "{name} ovozi yoqildi",
+  "member.farewell": "Eslatma qoldiring (ixtiyoriy)",
+  "member.farewellHint": "Uni faqat {name} ko‘radi, sizdan shaxsiy xabar sifatida.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Moderator qilish",
+  "member.unmod": "Moderatorlikdan olish",
+  "member.modHint": "O‘chira va chiqara oladi",
 };

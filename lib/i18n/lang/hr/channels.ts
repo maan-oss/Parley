@@ -184,5 +184,12 @@ export const hr: Translation<typeof en> = {
   "info.calendar": "Kalendar",
   "info.qr": "QR kôd",
   "info.qrShare": "Podijeli poveznicu",
-  "feed.search": "Search this channel",
+  "post.video": "Video od osobe {name}",
+  "info.role.admin": "Administrator",
+  "info.role.editor": "Urednik",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Objavljuje i brine o komentarima",
+  "info.roleSub.editor": "Samo objavljuje",
+  "info.roleSub.moderator": "Samo brine o komentarima",
+  "info.slowOff": "Isključeno",
 };

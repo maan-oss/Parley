@@ -320,4 +320,12 @@ export const sw: Translation<typeof en> = {
   "music.allow": "Ruhusu",
   "music.fromFiles": "Chagua kutoka faili",
   "music.noneOnPhone": "Bado hakuna muziki kwenye simu hii. Chagua wimbo kutoka faili zako.",
+  "camera.refused": "Parley haiwezi kutumia kamera. Iruhusu kwenye mipangilio ya kivinjari, au chagua kutoka picha zako.",
+  "camera.gallery": "Picha zako",
+  "camera.flash": "Mweko",
+  "camera.dual": "Kamera zote mbili",
+  "camera.collage": "Kolaji",
+  "camera.shutter": "Gusa kwa picha, shikilia kwa video",
+  "camera.partOf": "Picha {n} ya {total}",
+  "privacy.byFolder": "Chagua folda nzima",
 };

@@ -417,4 +417,10 @@ export const ms: Translation<typeof en> = {
   "profile.unmute": "Nyahsenyap {name}",
   "profile.muted": "Mesej daripada {name} akan datang senyap",
   "profile.unmuted": "{name} dinyahsenyap",
+  "member.farewell": "Tinggalkan nota (pilihan)",
+  "member.farewellHint": "Hanya {name} yang melihatnya, sebagai mesej peribadi daripada anda.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Jadikan moderator",
+  "member.unmod": "Buang sebagai moderator",
+  "member.modHint": "Boleh memadam dan membuang",
 };

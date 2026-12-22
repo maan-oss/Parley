@@ -486,4 +486,5 @@ export const sq: Translation<typeof en> = {
   "auth.oauthTwoStep": "Kjo llogari ka verifikim me dy hapa. Hyr me emrin e përdoruesit dhe fjalëkalimin.",
   "auth.oauthTaken": "Kjo llogari ka tashmë një llogari Parley. Hyr me të.",
   "qr.tooMany": "Shumë kode të reja njëherësh. Provo sërish pas një minute.",
+  "channels.videoTooLong": "Videoja është shumë e gjatë. Provo një nën një minutë.",
 };

@@ -202,7 +202,7 @@ function Thread({ postId, channelId, onCount }: { postId: string; channelId: str
                     </span>
                     {c.role && (
                       <span className="shrink-0 rounded-full bg-foreground/[0.08] px-1.5 py-px text-[11px] font-medium text-muted-foreground">
-                        {c.role === "owner" ? t("channels.comments.ownerTag") : t("channels.comments.adminTag")}
+                        {c.role === "owner" ? t("channels.comments.ownerTag") : t(`channels.info.role.${c.role}`)}
                       </span>
                     )}
                   </p>

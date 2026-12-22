@@ -320,4 +320,12 @@ export const sq: Translation<typeof en> = {
   "music.allow": "Lejo",
   "music.fromFiles": "Zgjidh nga skedarët",
   "music.noneOnPhone": "Ende nuk ka muzikë në këtë telefon. Zgjidh një këngë nga skedarët e tu.",
+  "camera.refused": "Parley nuk mund ta përdorë kamerën. Lejoje te cilësimet e shfletuesit ose zgjidh nga fotot e tua.",
+  "camera.gallery": "Fotot tuaja",
+  "camera.flash": "Blic",
+  "camera.dual": "Të dyja kamerat",
+  "camera.collage": "Kolazh",
+  "camera.shutter": "Prek për foto, mbaj për video",
+  "camera.partOf": "Foto {n} nga {total}",
+  "privacy.byFolder": "Zgjidh një dosje të tërë",
 };

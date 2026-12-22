@@ -1177,6 +1177,9 @@ export const SCHEMA = `
     PRIMARY KEY (channel_id, user_id)
   );
   CREATE INDEX IF NOT EXISTS channel_admins_user ON channel_admins(user_id);
+  -- What someone helping run a channel may do (lib/channel.ts, CHANNEL_STAFF), and the wait between comments there (slow mode).
+  ALTER TABLE channel_admins ADD COLUMN IF NOT EXISTS role TEXT NOT NULL DEFAULT 'admin';
+  ALTER TABLE channels ADD COLUMN IF NOT EXISTS slow_seconds INTEGER NOT NULL DEFAULT 0;
 
   -- Votes on a post's poll: one row per follower and option picked. The owner and admins see the totals, nobody sees who.
   CREATE TABLE IF NOT EXISTS channel_votes (
@@ -1424,6 +1427,15 @@ export const SCHEMA = `
   -- mark, which is what lookups compare), and the mark of each session's address (sessions.ip holds the sealed address).
   ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_cipher TEXT;
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_mark TEXT;
+
+  -- How many people opened a profile photo in the last week, for people who turned that on (lib/server/photo-views.ts). The mark
+  -- tells one viewer from another and can't be turned back into who.
+  CREATE TABLE IF NOT EXISTS photo_views (
+    owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    day INTEGER NOT NULL,
+    mark TEXT NOT NULL,
+    PRIMARY KEY (owner_id, day, mark)
+  );
 
 `;
 

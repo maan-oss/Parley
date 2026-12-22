@@ -336,4 +336,12 @@ export const lv: Translation<typeof en> = {
   "music.allow": "Atļaut",
   "music.fromFiles": "Izvēlēties no failiem",
   "music.noneOnPhone": "Šajā tālrunī vēl nav mūzikas. Izvēlies dziesmu no saviem failiem.",
+  "camera.refused": "Parley nevar izmantot kameru. Atļauj to pārlūka iestatījumos vai izvēlies no saviem foto.",
+  "camera.gallery": "Jūsu fotoattēli",
+  "camera.flash": "Zibspuldze",
+  "camera.dual": "Abas kameras",
+  "camera.collage": "Kolāža",
+  "camera.shutter": "Pieskaries foto, turi video",
+  "camera.partOf": "Foto {n} no {total}",
+  "privacy.byFolder": "Izvēlēties visu mapi",
 };

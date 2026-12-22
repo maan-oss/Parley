@@ -417,4 +417,10 @@ export const ur: Translation<typeof en> = {
   "profile.unmute": "{name} کو اَن میوٹ کریں",
   "profile.muted": "{name} کے پیغامات بغیر آواز آئیں گے",
   "profile.unmuted": "{name} اَن میوٹ ہو گئے",
+  "member.farewell": "ان کے لیے نوٹ چھوڑیں (اختیاری)",
+  "member.farewellHint": "یہ صرف {name} کو آپ کے نجی پیغام کے طور پر نظر آئے گا۔",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "ماڈریٹر بنائیں",
+  "member.unmod": "ماڈریٹر سے ہٹائیں",
+  "member.modHint": "حذف کر اور نکال سکتا ہے",
 };

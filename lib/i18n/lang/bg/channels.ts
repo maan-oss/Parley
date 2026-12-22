@@ -177,5 +177,12 @@ export const bg: Translation<typeof en> = {
   "info.calendar": "Календар",
   "info.qr": "QR код",
   "info.qrShare": "Сподели връзката",
-  "feed.search": "Search this channel",
+  "post.video": "Видео от {name}",
+  "info.role.admin": "Администратор",
+  "info.role.editor": "Редактор",
+  "info.role.moderator": "Модератор",
+  "info.roleSub.admin": "Публикува и се грижи за коментарите",
+  "info.roleSub.editor": "Само публикува",
+  "info.roleSub.moderator": "Само се грижи за коментарите",
+  "info.slowOff": "Изключено",
 };

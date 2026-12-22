@@ -191,5 +191,12 @@ export const lt: Translation<typeof en> = {
   "info.calendar": "Kalendorius",
   "info.qr": "QR kodas",
   "info.qrShare": "Bendrinti nuorodą",
-  "feed.search": "Search this channel",
+  "post.video": "Vaizdo įrašas nuo {name}",
+  "info.role.admin": "Administratorius",
+  "info.role.editor": "Redaktorius",
+  "info.role.moderator": "Moderatorius",
+  "info.roleSub.admin": "Skelbia ir prižiūri komentarus",
+  "info.roleSub.editor": "Tik skelbia",
+  "info.roleSub.moderator": "Tik prižiūri komentarus",
+  "info.slowOff": "Išjungta",
 };

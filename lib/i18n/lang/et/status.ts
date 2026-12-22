@@ -320,4 +320,12 @@ export const et: Translation<typeof en> = {
   "music.allow": "Luba",
   "music.fromFiles": "Vali failidest",
   "music.noneOnPhone": "Selles telefonis pole veel muusikat. Vali laul oma failidest.",
+  "camera.refused": "Parley ei saa kaamerat kasutada. Luba see brauseri seadetes või vali oma fotodest.",
+  "camera.gallery": "Teie fotod",
+  "camera.flash": "Välk",
+  "camera.dual": "Mõlemad kaamerad",
+  "camera.collage": "Kollaaž",
+  "camera.shutter": "Puuduta foto, hoia video jaoks",
+  "camera.partOf": "Foto {n}/{total}",
+  "privacy.byFolder": "Vali terve kaust",
 };

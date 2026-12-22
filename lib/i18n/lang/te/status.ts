@@ -320,4 +320,12 @@ export const te: Translation<typeof en> = {
   "music.allow": "అనుమతించు",
   "music.fromFiles": "ఫైళ్ల నుండి ఎంచుకోండి",
   "music.noneOnPhone": "ఈ ఫోన్‌లో ఇంకా సంగీతం లేదు. మీ ఫైళ్ల నుండి పాట ఎంచుకోండి.",
+  "camera.refused": "Parley కెమెరాను వాడలేదు. బ్రౌజర్ సెట్టింగ్‌లలో అనుమతించండి లేదా మీ ఫోటోల నుండి ఎంచుకోండి.",
+  "camera.gallery": "మీ ఫోటోలు",
+  "camera.flash": "ఫ్లాష్",
+  "camera.dual": "రెండు కెమెరాలు",
+  "camera.collage": "కొలాజ్",
+  "camera.shutter": "ఫోటోకు నొక్కండి, వీడియోకు పట్టుకోండి",
+  "camera.partOf": "ఫోటో {n}/{total}",
+  "privacy.byFolder": "మొత్తం ఫోల్డర్ ఎంచుకోండి",
 };

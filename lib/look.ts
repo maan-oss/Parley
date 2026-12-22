@@ -402,6 +402,10 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "night-harbour", label: "Night harbour", css: artwork("night-harbour"), accent: tint(80) },
   { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
 ];
+// A background over a colour under it. One that ends in a colour of its own (the doodles' wash) is whole already: a second
+// colour after it would make the browser throw the whole background away.
+export const onPage = (css: string, under = "var(--background)"): string => (/(^|, )oklch\((?!.*, ).*$/.test(css) ? css : `${css}, ${under}`);
+
 // ----- Doodle wallpapers -----
 // Telegram's best-loved backgrounds: a pattern of small line drawings over a soft three-colour wash. Each set's tile is a
 // file (public/wallpapers/doodles, drawn by scripts/doodle-wallpapers.mjs from lucide's icons), so no pattern weighs on the

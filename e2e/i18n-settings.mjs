@@ -308,7 +308,7 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: old Accessibility link shows Appearance preferences`, sectionHeading(s.appearance.title).waitFor({ timeout: T }));
   await check(`${lang}: reduce motion switch`, page.getByRole("switch", { name: s.accessibility.motion }).waitFor({ timeout: T }));
   // Text size is a slider now (Telegram's), named in the page's language.
-  await check(`${lang}: text sizes`, page.getByRole("slider", { name: s.accessibility.size }).waitFor({ timeout: T }));
+  await check(`${lang}: text sizes`, page.getByRole("slider", { name: s.accessibility.size, exact: true }).waitFor({ timeout: T }));
 
   // Your data
   await page.goto(`${BASE}/settings/storage`);

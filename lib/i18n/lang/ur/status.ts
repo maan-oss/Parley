@@ -320,4 +320,12 @@ export const ur: Translation<typeof en> = {
   "music.allow": "اجازت دیں",
   "music.fromFiles": "فائلوں سے چنیں",
   "music.noneOnPhone": "اس فون پر ابھی کوئی موسیقی نہیں۔ اپنی فائلوں سے گانا چنیں۔",
+  "camera.refused": "Parley کیمرا استعمال نہیں کر سکتا۔ براؤزر کی ترتیبات میں اجازت دیں، یا اپنی تصاویر سے چنیں۔",
+  "camera.gallery": "آپ کی تصاویر",
+  "camera.flash": "فلیش",
+  "camera.dual": "دونوں کیمرے",
+  "camera.collage": "کولاج",
+  "camera.shutter": "تصویر کے لیے ٹیپ، ویڈیو کے لیے دبائے رکھیں",
+  "camera.partOf": "تصویر {n} از {total}",
+  "privacy.byFolder": "پورا فولڈر چنیں",
 };

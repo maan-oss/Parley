@@ -182,5 +182,12 @@ export const fr: Translation<typeof en> = {
   "info.calendar": "Calendrier",
   "info.qr": "Code QR",
   "info.qrShare": "Partager le lien",
-  "feed.search": "Search this channel",
+  "post.video": "Vidéo de {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Éditeur",
+  "info.role.moderator": "Modérateur",
+  "info.roleSub.admin": "Publie et gère les commentaires",
+  "info.roleSub.editor": "Publie seulement",
+  "info.roleSub.moderator": "Gère seulement les commentaires",
+  "info.slowOff": "Désactivé",
 };

@@ -423,4 +423,10 @@ export const ka: Translation<typeof en> = {
   "profile.unmute": "{name}-ის ხმის ჩართვა",
   "profile.muted": "{name}-ის შეტყობინებები ჩუმად მოვა",
   "profile.unmuted": "{name} აღარ არის დადუმებული",
+  "member.farewell": "დაუტოვეთ შენიშვნა (არასავალდებულო)",
+  "member.farewellHint": "მხოლოდ {name} ნახავს, როგორც თქვენს პირად შეტყობინებას.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "მოდერატორად დანიშვნა",
+  "member.unmod": "მოდერატორობის მოხსნა",
+  "member.modHint": "შეუძლია წაშლა და გაყვანა",
 };

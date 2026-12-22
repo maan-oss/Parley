@@ -417,4 +417,10 @@ export const zu: Translation<typeof en> = {
   "profile.unmute": "Susa ukuthula ku-{name}",
   "profile.muted": "Imilayezo evela ku-{name} izofika ngaphandle komsindo",
   "profile.unmuted": "{name} akasathulisiwe",
+  "member.farewell": "Shiya umlayezo (akuphoqelekile)",
+  "member.farewellHint": "Ubonwa ngu-{name} kuphela, njengomlayezo oyimfihlo ovela kuwe.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Menze umengameli",
+  "member.unmod": "Mkhiphe njengomengameli",
+  "member.modHint": "Angasula futhi akhiphe",
 };

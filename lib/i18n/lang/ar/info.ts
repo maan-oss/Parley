@@ -458,4 +458,10 @@ export const ar: Translation<typeof en> = {
   "profile.unmute": "إلغاء كتم {name}",
   "profile.muted": "ستصل رسائل {name} بهدوء",
   "profile.unmuted": "تم إلغاء كتم {name}",
+  "member.farewell": "اترك له ملاحظة (اختياري)",
+  "member.farewellHint": "لن يراها سوى {name}، كرسالة خاصة منك.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "تعيين كمشرف",
+  "member.unmod": "إزالة من الإشراف",
+  "member.modHint": "يمكنه الحذف والإزالة",
 };

@@ -494,4 +494,5 @@ export const lv: Translation<typeof en> = {
   "auth.oauthTwoStep": "Šim kontam ir divpakāpju verifikācija. Pierakstieties ar lietotājvārdu un paroli.",
   "auth.oauthTaken": "Šim kontam jau ir Parley konts. Pierakstieties ar to.",
   "qr.tooMany": "Pārāk daudz jaunu kodu vienlaikus. Mēģiniet vēlreiz pēc minūtes.",
+  "channels.videoTooLong": "Šis video ir par garu. Pamēģini īsāku par minūti.",
 };

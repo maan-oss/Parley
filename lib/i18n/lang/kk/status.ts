@@ -320,4 +320,12 @@ export const kk: Translation<typeof en> = {
   "music.allow": "Рұқсат беру",
   "music.fromFiles": "Файлдардан таңдау",
   "music.noneOnPhone": "Бұл телефонда әлі музыка жоқ. Файлдарыңыздан ән таңдаңыз.",
+  "camera.refused": "Parley камераны пайдалана алмайды. Браузер баптауларында рұқсат беріңіз немесе суреттеріңізден таңдаңыз.",
+  "camera.gallery": "Сіздің суреттеріңіз",
+  "camera.flash": "Жарқыл",
+  "camera.dual": "Екі камера",
+  "camera.collage": "Коллаж",
+  "camera.shutter": "Сурет үшін түртіңіз, бейне үшін ұстап тұрыңыз",
+  "camera.partOf": "Сурет {n}/{total}",
+  "privacy.byFolder": "Бүкіл қалтаны таңдау",
 };

@@ -441,6 +441,7 @@ export const en = {
   "e2e.directDevices": "This person has a new device, so the message wasn't sent. Try sending it again.",
   "channels.editWindowClosed": "A post can be edited for 30 days after it’s posted.",
   // Channels: who may do what (lib/server/channels.ts).
+  "channels.videoTooLong": "That video is too long to post. Try one under a minute.",
   "channels.cannotPost": "Only the owner and admins can post in this channel.",
   "channels.ownerOnly": "Only the channel’s owner can do that.",
   "channels.adminOnly": "Only the channel’s owner and admins can do that.",

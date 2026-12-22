@@ -320,4 +320,12 @@ export const fa: Translation<typeof en> = {
   "music.allow": "اجازه",
   "music.fromFiles": "انتخاب از فایل‌ها",
   "music.noneOnPhone": "هنوز موسیقی‌ای در این گوشی نیست. آهنگی از فایل‌هایت انتخاب کن.",
+  "camera.refused": "Parley نمی‌تواند از دوربین استفاده کند. در تنظیمات مرورگر اجازه دهید یا از عکس‌هایتان انتخاب کنید.",
+  "camera.gallery": "عکس‌های شما",
+  "camera.flash": "فلاش",
+  "camera.dual": "هر دو دوربین",
+  "camera.collage": "کلاژ",
+  "camera.shutter": "برای عکس بزنید، برای ویدیو نگه دارید",
+  "camera.partOf": "عکس {n} از {total}",
+  "privacy.byFolder": "انتخاب کل پوشه",
 };

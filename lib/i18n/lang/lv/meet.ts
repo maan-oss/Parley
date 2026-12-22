@@ -211,5 +211,5 @@ export const lv: Translation<typeof en> = {
   "translate.serverBody": "Ziņas vārdi tulkošanai tiek nosūtīti no šīs ierīces un netiek glabāti.",
   "translate.serverBodyPhone": "Ziņas vārdi tulkošanai tiek nosūtīti no jūsu tālruņa un netiek glabāti.",
   "translate.notNow": "Ne tagad",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Kas tev patīk?",
 };

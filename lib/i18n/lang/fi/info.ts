@@ -417,4 +417,10 @@ export const fi: Translation<typeof en> = {
   "profile.unmute": "Poista mykistys: {name}",
   "profile.muted": "Viestit käyttäjältä {name} tulevat äänettä",
   "profile.unmuted": "{name} ei ole enää mykistetty",
+  "member.farewell": "Jätä viesti (valinnainen)",
+  "member.farewellHint": "Vain {name} näkee sen, yksityisviestinä sinulta.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Tee moderaattoriksi",
+  "member.unmod": "Poista moderaattorin rooli",
+  "member.modHint": "Voi poistaa viestejä ja jäseniä",
 };

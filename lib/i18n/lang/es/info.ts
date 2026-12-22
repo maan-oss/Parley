@@ -421,4 +421,10 @@ export const es: Translation<typeof en> = {
   "profile.unmute": "Dejar de silenciar a {name}",
   "profile.muted": "Los mensajes de {name} llegarán sin sonido",
   "profile.unmuted": "{name} ya no está silenciado",
+  "member.farewell": "Déjale una nota (opcional)",
+  "member.farewellHint": "Solo {name} la verá, como mensaje privado tuyo.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Hacer moderador",
+  "member.unmod": "Quitar como moderador",
+  "member.modHint": "Puede borrar y expulsar",
 };

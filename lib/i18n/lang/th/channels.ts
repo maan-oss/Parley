@@ -177,5 +177,12 @@ export const th: Translation<typeof en> = {
   "info.calendar": "ปฏิทิน",
   "info.qr": "คิวอาร์โค้ด",
   "info.qrShare": "แชร์ลิงก์",
-  "feed.search": "Search this channel",
+  "post.video": "วิดีโอจาก {name}",
+  "info.role.admin": "ผู้ดูแล",
+  "info.role.editor": "ผู้แก้ไข",
+  "info.role.moderator": "ผู้ดูแล",
+  "info.roleSub.admin": "โพสต์และดูแลความคิดเห็น",
+  "info.roleSub.editor": "โพสต์เท่านั้น",
+  "info.roleSub.moderator": "ดูแลความคิดเห็นเท่านั้น",
+  "info.slowOff": "ปิด",
 };

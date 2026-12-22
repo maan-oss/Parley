@@ -417,4 +417,10 @@ export const id: Translation<typeof en> = {
   "profile.unmute": "Bunyikan {name}",
   "profile.muted": "Pesan dari {name} akan datang tanpa suara",
   "profile.unmuted": "{name} tidak dibisukan lagi",
+  "member.farewell": "Tinggalkan catatan (opsional)",
+  "member.farewellHint": "Hanya {name} yang melihatnya, sebagai pesan pribadi darimu.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Jadikan moderator",
+  "member.unmod": "Copot sebagai moderator",
+  "member.modHint": "Bisa menghapus dan mengeluarkan",
 };

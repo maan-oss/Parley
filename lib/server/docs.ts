@@ -420,6 +420,8 @@ interface Privacy {
   lastSeen: Visibility;
   photo: Visibility;
   about: Visibility;
+  // The people kept from seeing presence and typing whatever the rule says (Settings.hiddenFrom).
+  hidden?: ReadonlySet<string>;
 }
 
 // A person's privacy choices, from their saved settings. Accounts made before a choice existed get "everyone".
@@ -449,11 +451,11 @@ export async function docPrivacies(userIds: string[]): Promise<Map<string, Priva
   const ids = [...new Set(userIds)];
   if (ids.length === 0) return new Map();
   // OFFSET 0 keeps the inner query whole, so each copy's JSON is parsed once rather than once for each choice read from it.
-  const rows = await all<{ user_id: string; last_seen: string | null; photo: string | null; about: string | null }>(
-    `SELECT user_id, s->>'lastSeen' AS last_seen, s->>'photoVisibility' AS photo, s->>'aboutVisibility' AS about
+  const rows = await all<{ user_id: string; last_seen: string | null; photo: string | null; about: string | null; hidden: string | null }>(
+    `SELECT user_id, s->>'hiddenFrom' AS hidden, s->>'lastSeen' AS last_seen, s->>'photoVisibility' AS photo, s->>'aboutVisibility' AS about
        FROM (SELECT user_id, json::json->'settings' AS s FROM docs WHERE user_id = ANY(?::text[]) OFFSET 0) d`,
     [ids],
   );
   const vis = (v: string | null): Visibility => (v ?? "everyone") as Visibility;
-  return new Map(rows.map((r) => [r.user_id, { lastSeen: vis(r.last_seen), photo: vis(r.photo), about: vis(r.about) }]));
+  return new Map(rows.map((r) => [r.user_id, { lastSeen: vis(r.last_seen), photo: vis(r.photo), about: vis(r.about), ...(r.hidden && r.hidden !== "[]" ? { hidden: new Set(JSON.parse(r.hidden) as string[]) } : {}) }]));
 }

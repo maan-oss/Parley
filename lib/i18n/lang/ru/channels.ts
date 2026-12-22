@@ -191,5 +191,12 @@ export const ru: Translation<typeof en> = {
   "info.calendar": "Календарь",
   "info.qr": "QR-код",
   "info.qrShare": "Поделиться ссылкой",
-  "feed.search": "Search this channel",
+  "post.video": "Видео: {name}",
+  "info.role.admin": "Администратор",
+  "info.role.editor": "Редактор",
+  "info.role.moderator": "Модератор",
+  "info.roleSub.admin": "Публикует и следит за комментариями",
+  "info.roleSub.editor": "Только публикует",
+  "info.roleSub.moderator": "Только следит за комментариями",
+  "info.slowOff": "Выкл.",
 };

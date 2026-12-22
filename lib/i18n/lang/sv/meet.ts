@@ -209,5 +209,5 @@ export const sv: Translation<typeof en> = {
   "translate.serverBody": "Meddelandets ord lämnar den här enheten för att översättas och sparas inte.",
   "translate.serverBodyPhone": "Meddelandets ord lämnar er telefon för att översättas och sparas inte.",
   "translate.notNow": "Inte nu",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Vad gillar du?",
 };

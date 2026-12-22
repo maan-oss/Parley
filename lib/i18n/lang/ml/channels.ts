@@ -177,5 +177,12 @@ export const ml: Translation<typeof en> = {
   "info.calendar": "കലണ്ടർ",
   "info.qr": "QR കോഡ്",
   "info.qrShare": "ലിങ്ക് പങ്കിടുക",
-  "feed.search": "Search this channel",
+  "post.video": "{name} ന്റെ വീഡിയോ",
+  "info.role.admin": "അഡ്മിൻ",
+  "info.role.editor": "എഡിറ്റർ",
+  "info.role.moderator": "മോഡറേറ്റർ",
+  "info.roleSub.admin": "പോസ്റ്റ് ചെയ്യും, കമന്റുകൾ നോക്കും",
+  "info.roleSub.editor": "പോസ്റ്റ് മാത്രം",
+  "info.roleSub.moderator": "കമന്റുകൾ മാത്രം നോക്കും",
+  "info.slowOff": "ഓഫ്",
 };

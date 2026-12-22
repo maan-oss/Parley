@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowRight, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpDown, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { PlanGlyph } from "./glyphs";
 import { lazyPart } from "./lazy";
 import { cn } from "@/lib/cn";
@@ -380,12 +380,14 @@ function NewChat() {
     await checkNumbers(picked.flatMap((c) => c.tel ?? []));
   };
 
+  // By name, under their letters, or by who was here last (Telegram's two orders). The choice stays on this device.
+  const [bySeen, setBySeen] = useState(() => typeof localStorage !== "undefined" && localStorage.getItem("parley-contacts-order") === "seen");
   const contacts = useMemo(() => {
     const direct = contactIdsOf({ chats: state.chats, blocked: state.blocked, removedContacts: state.removedContacts });
     return Object.values(state.users)
       .filter((u) => !u.isMe && direct.has(u.id) && matchesQuery(q, u.name, u.handle, u.phone))
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [state.users, state.chats, state.blocked, state.removedContacts, q]);
+      .sort((a, b) => (bySeen ? Number(!!b.online) - Number(!!a.online) || (b.lastSeen ?? 0) - (a.lastSeen ?? 0) : 0) || a.name.localeCompare(b.name));
+  }, [state.users, state.chats, state.blocked, state.removedContacts, q, bySeen]);
 
   // Who the directory found stays listed while the next letters are looked up (only those still matching), rather than the
   // list emptying and filling again at every key.
@@ -478,6 +480,7 @@ function NewChat() {
 
   // The contacts filed under their letters, for the list and the letters down its edge.
   const sections = useMemo(() => {
+    if (bySeen) return contacts.length ? [{ letter: "", people: contacts }] : [];
     const out: { letter: string; people: User[] }[] = [];
     for (const u of contacts) {
       const l = letterOf(u.name);
@@ -487,7 +490,7 @@ function NewChat() {
     }
     // Names that start with something else come last, under #.
     return [...out.filter((x) => x.letter !== "#"), ...out.filter((x) => x.letter === "#")];
-  }, [contacts]);
+  }, [contacts, bySeen]);
   // The whole alphabet down the edge, as an iPhone's contacts and Niagara have it, whatever letters are in use: those with
   // nobody under them are quieter, and a touch on one goes to the next letter that has someone (or the last one, past the end).
   const filed = useMemo(() => new Set(sections.map((x) => x.letter)), [sections]);
@@ -622,7 +625,28 @@ function NewChat() {
           <Folding show={meShown || contacts.length > 0} id="contacts" className="pb-4">
             <section aria-labelledby="new-contacts">
               <h3 id="new-contacts" className={HEADING}>
-                {t("chats.new.contacts")}
+                <span className="flex items-center justify-between gap-3">
+                  {t("chats.new.contacts")}
+                  {contacts.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = !bySeen;
+                        setBySeen(next);
+                        try {
+                          localStorage.setItem("parley-contacts-order", next ? "seen" : "name");
+                        } catch {
+                          // Private browsing: it holds for this visit.
+                        }
+                      }}
+                      className="hit-area inline-flex items-center gap-1 text-[13px] font-medium text-foreground/80"
+                      data-contacts-order={bySeen ? "seen" : "name"}
+                    >
+                      <ArrowUpDown size={13} strokeWidth={2.2} aria-hidden />
+                      {t(bySeen ? "chats.new.bySeen" : "settings.account.name")}
+                    </button>
+                  )}
+                </span>
               </h3>
               <Folding show={meShown} id="me" bulk={bulk} className="pb-3">
                 <ul role="list" className={CARD}>
@@ -634,7 +658,7 @@ function NewChat() {
               <AnimatePresence initial={false} custom={bulk}>
                 {sections.map((sec) => (
                   <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="fold-clip pb-3">
-                    <h4 className="px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-10">{sec.letter}</h4>
+                    {sec.letter && <h4 className="px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-10">{sec.letter}</h4>}
                     <PeopleCard people={sec.people} bulk={bulk} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
                   </motion.div>
                 ))}
@@ -675,7 +699,7 @@ function NewChat() {
           </div>
         </div>
         <AnimatePresence initial={false}>
-          {!split && !looking && scrolls && (
+          {!split && !looking && scrolls && !bySeen && (
             <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }} className="pointer-events-none absolute inset-x-0 top-14 bottom-0 z-[2]">
               <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>

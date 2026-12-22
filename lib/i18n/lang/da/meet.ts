@@ -209,5 +209,5 @@ export const da: Translation<typeof en> = {
   "translate.serverBody": "Beskedens ord forlader denne enhed for at blive oversat og bliver ikke gemt.",
   "translate.serverBodyPhone": "Beskedens ord forlader din telefon for at blive oversat og bliver ikke gemt.",
   "translate.notNow": "Ikke nu",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Hvad kan du lide?",
 };

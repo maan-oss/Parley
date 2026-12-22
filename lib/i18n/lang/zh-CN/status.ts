@@ -320,4 +320,12 @@ export const zhCN: Translation<typeof en> = {
   "music.allow": "允许",
   "music.fromFiles": "从文件中选择",
   "music.noneOnPhone": "这部手机上还没有音乐。请从你的文件中选择一首歌。",
+  "camera.refused": "Parley 无法使用摄像头。请在浏览器设置中允许，或从你的照片中选择。",
+  "camera.gallery": "你的照片",
+  "camera.flash": "闪光灯",
+  "camera.dual": "双摄像头",
+  "camera.collage": "拼贴",
+  "camera.shutter": "轻点拍照，按住录像",
+  "camera.partOf": "第 {n} 张，共 {total} 张",
+  "privacy.byFolder": "选择整个文件夹",
 };

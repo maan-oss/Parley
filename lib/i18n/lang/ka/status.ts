@@ -320,4 +320,12 @@ export const ka: Translation<typeof en> = {
   "music.allow": "დაშვება",
   "music.fromFiles": "ფაილებიდან არჩევა",
   "music.noneOnPhone": "ამ ტელეფონზე ჯერ მუსიკა არ არის. აირჩიეთ სიმღერა ფაილებიდან.",
+  "camera.refused": "Parley ვერ იყენებს კამერას. დაუშვით ბრაუზერის პარამეტრებში ან აირჩიეთ ფოტოებიდან.",
+  "camera.gallery": "თქვენი ფოტოები",
+  "camera.flash": "ფლეში",
+  "camera.dual": "ორივე კამერა",
+  "camera.collage": "კოლაჟი",
+  "camera.shutter": "შეეხეთ ფოტოსთვის, დააჭირეთ ვიდეოსთვის",
+  "camera.partOf": "ფოტო {n} / {total}",
+  "privacy.byFolder": "მთელი საქაღალდის არჩევა",
 };

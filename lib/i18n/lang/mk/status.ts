@@ -320,4 +320,12 @@ export const mk: Translation<typeof en> = {
   "music.allow": "Дозволи",
   "music.fromFiles": "Избери од датотеки",
   "music.noneOnPhone": "На овој телефон сè уште нема музика. Избери песна од датотеките.",
+  "camera.refused": "Parley не може да ја користи камерата. Дозволете во поставките на прелистувачот или изберете од сликите.",
+  "camera.gallery": "Вашите фотографии",
+  "camera.flash": "Блиц",
+  "camera.dual": "Двете камери",
+  "camera.collage": "Колаж",
+  "camera.shutter": "Допрете за слика, држете за видео",
+  "camera.partOf": "Слика {n} од {total}",
+  "privacy.byFolder": "Избери цела папка",
 };

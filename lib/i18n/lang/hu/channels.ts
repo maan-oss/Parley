@@ -177,5 +177,12 @@ export const hu: Translation<typeof en> = {
   "info.calendar": "Naptár",
   "info.qr": "QR-kód",
   "info.qrShare": "Link megosztása",
-  "feed.search": "Search this channel",
+  "post.video": "{name} videója",
+  "info.role.admin": "Adminisztrátor",
+  "info.role.editor": "Szerkesztő",
+  "info.role.moderator": "Moderátor",
+  "info.roleSub.admin": "Posztol és kezeli a hozzászólásokat",
+  "info.roleSub.editor": "Csak posztol",
+  "info.roleSub.moderator": "Csak a hozzászólásokat kezeli",
+  "info.slowOff": "Ki",
 };

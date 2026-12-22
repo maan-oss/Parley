@@ -177,5 +177,12 @@ export const el: Translation<typeof en> = {
   "info.calendar": "Ημερολόγιο",
   "info.qr": "Κωδικός QR",
   "info.qrShare": "Κοινοποίηση συνδέσμου",
-  "feed.search": "Search this channel",
+  "post.video": "Βίντεο από {name}",
+  "info.role.admin": "Διαχειριστής",
+  "info.role.editor": "Συντάκτης",
+  "info.role.moderator": "Συντονιστής",
+  "info.roleSub.admin": "Δημοσιεύει και φροντίζει τα σχόλια",
+  "info.roleSub.editor": "Μόνο δημοσιεύει",
+  "info.roleSub.moderator": "Μόνο φροντίζει τα σχόλια",
+  "info.slowOff": "Ανενεργό",
 };

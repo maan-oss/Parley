@@ -306,7 +306,7 @@ export function usePrefs(): Prefs {
 // Whether motion is turned down now: Reduce motion, or Power saving while it is on.
 export function useCalmMotion(): boolean {
   const { settings, powerSave } = usePrefs();
-  return settings.reduceMotion || powerSave;
+  return settings.reduceMotion || (powerSave && !settings.powerKeep?.includes("motion"));
 }
 
 // Who is typing or recording in each chat, as the server last said.
@@ -2098,10 +2098,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // Reduced motion: the app setting and the OS setting both turn motion down, and so does Power saving while it is on.
   // Power saving also draws the glass solid (app/globals.css, data-power-save).
   const battery = useBattery();
-  const powerSave = powerSaveOn(state.settings.powerSaving, battery);
+  const saving = powerSaveOn(state.settings.powerSaving, battery, (state.settings.powerSavingAt ?? 20) / 100);
+  const powerKeep = state.settings.powerKeep;
+  // What it turns down, less what the person keeps on: movement, glass, and what plays by itself (`powerSave`, read by those).
+  const savesMotion = saving && !powerKeep?.includes("motion");
+  const savesGlass = saving && !powerKeep?.includes("glass");
+  const powerSave = saving && !powerKeep?.includes("loops");
   useEffect(() => {
-    document.documentElement.dataset.reduceMotion = state.settings.reduceMotion || powerSave ? "true" : "false";
-    document.documentElement.dataset.powerSave = powerSave ? "true" : "false";
+    document.documentElement.dataset.reduceMotion = state.settings.reduceMotion || savesMotion ? "true" : "false";
+    document.documentElement.dataset.powerSave = savesGlass ? "true" : "false";
     setPageTextScale(state.settings.textScale);
     document.documentElement.dataset.contrast = state.settings.highContrast ? "high" : "normal";
     // Message corners (Appearance): the plain bubble's roundness (app/globals.css, --corners).
@@ -2114,7 +2119,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const size = state.settings.messageSize;
     if (size) document.documentElement.style.setProperty("--msg-text", `${size / 16}rem`);
     else document.documentElement.style.removeProperty("--msg-text");
-  }, [state.settings.messageStyle, state.settings.messageSize, state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, state.settings.bubbleCorners, powerSave]);
+  }, [state.settings.messageStyle, state.settings.messageSize, state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, state.settings.bubbleCorners, savesMotion, savesGlass]);
 
   // Haptics (Settings → Appearance): on unless turned off, whatever Reduce motion and Power saving say (lib/haptics.ts). The
   // listener gives every choice in the app (a radio, a tab, a switch) its tick, so no control has to remember to.

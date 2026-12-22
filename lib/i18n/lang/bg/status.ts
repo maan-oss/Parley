@@ -320,4 +320,12 @@ export const bg: Translation<typeof en> = {
   "music.allow": "Позволяване",
   "music.fromFiles": "Избор от файлове",
   "music.noneOnPhone": "На този телефон още няма музика. Изберете песен от файловете си.",
+  "camera.refused": "Parley не може да използва камерата. Разрешете я в настройките на браузъра или изберете от снимките си.",
+  "camera.gallery": "Вашите снимки",
+  "camera.flash": "Светкавица",
+  "camera.dual": "Двете камери",
+  "camera.collage": "Колаж",
+  "camera.shutter": "Докоснете за снимка, задръжте за видео",
+  "camera.partOf": "Снимка {n} от {total}",
+  "privacy.byFolder": "Избери цяла папка",
 };

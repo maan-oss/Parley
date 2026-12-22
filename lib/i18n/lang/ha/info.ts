@@ -417,4 +417,10 @@ export const ha: Translation<typeof en> = {
   "profile.unmute": "Dawo da sautin {name}",
   "profile.muted": "Saƙonnin {name} za su zo ba sauti",
   "profile.unmuted": "An dawo da sautin {name}",
+  "member.farewell": "Bar saƙo (na zaɓi)",
+  "member.farewellHint": "{name} kaɗai zai gani, a matsayin saƙon sirri daga gare ka.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Mai da shi mai kula",
+  "member.unmod": "Cire daga mai kula",
+  "member.modHint": "Zai iya gogewa da cirewa",
 };

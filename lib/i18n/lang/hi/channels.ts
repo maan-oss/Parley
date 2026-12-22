@@ -177,5 +177,12 @@ export const hi: Translation<typeof en> = {
   "info.calendar": "कैलेंडर",
   "info.qr": "QR कोड",
   "info.qrShare": "लिंक शेयर करें",
-  "feed.search": "Search this channel",
+  "post.video": "{name} का वीडियो",
+  "info.role.admin": "एडमिन",
+  "info.role.editor": "संपादक",
+  "info.role.moderator": "मॉडरेटर",
+  "info.roleSub.admin": "पोस्ट करते हैं और टिप्पणियाँ सँभालते हैं",
+  "info.roleSub.editor": "सिर्फ़ पोस्ट",
+  "info.roleSub.moderator": "सिर्फ़ टिप्पणियाँ सँभालते हैं",
+  "info.slowOff": "बंद",
 };

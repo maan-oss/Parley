@@ -137,10 +137,10 @@ export function AppearanceSection() {
           </div>
           <AppearancePreview words={words} />
         </div>
-        <Row icon={Wallpaper} title={t("settings.appearance.changeWallpaper")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
+        <Row icon={Wallpaper} title={t("settings.appearance.wallpaper")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
         <Row
           icon={Palette}
-          title={t("settings.appearance.changeColour")}
+          title={t("settings.appearance.chatColour")}
           onClick={() => setChatColour(true)}
           trailing={<span aria-hidden className="size-6 rounded-full ring-1 ring-foreground/[0.1]" style={{ background: accent ?? SURFACE_INK[mode] }} />}
         />

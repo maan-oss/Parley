@@ -209,5 +209,5 @@ export const hi: Translation<typeof en> = {
   "translate.serverBody": "अनुवाद के लिए मैसेज के शब्द इस डिवाइस से बाहर जाते हैं, और सेव नहीं किए जाते।",
   "translate.serverBodyPhone": "अनुवाद के लिए मैसेज के शब्द आपके फ़ोन से बाहर जाते हैं, और सेव नहीं किए जाते।",
   "translate.notNow": "अभी नहीं",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "आपको क्या पसंद है?",
 };

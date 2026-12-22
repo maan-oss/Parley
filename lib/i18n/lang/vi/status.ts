@@ -320,4 +320,12 @@ export const vi: Translation<typeof en> = {
   "music.allow": "Cho phép",
   "music.fromFiles": "Chọn từ tệp",
   "music.noneOnPhone": "Điện thoại này chưa có nhạc. Hãy chọn một bài hát từ tệp của bạn.",
+  "camera.refused": "Parley không dùng được camera. Hãy cho phép trong cài đặt trình duyệt hoặc chọn từ ảnh của bạn.",
+  "camera.gallery": "Ảnh của bạn",
+  "camera.flash": "Đèn flash",
+  "camera.dual": "Cả hai camera",
+  "camera.collage": "Ảnh ghép",
+  "camera.shutter": "Chạm để chụp, giữ để quay",
+  "camera.partOf": "Ảnh {n}/{total}",
+  "privacy.byFolder": "Chọn cả thư mục",
 };

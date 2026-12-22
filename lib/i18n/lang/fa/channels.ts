@@ -177,5 +177,12 @@ export const fa: Translation<typeof en> = {
   "info.calendar": "تقویم",
   "info.qr": "کد QR",
   "info.qrShare": "اشتراک پیوند",
-  "feed.search": "Search this channel",
+  "post.video": "ویدیو از {name}",
+  "info.role.admin": "مدیر",
+  "info.role.editor": "ویرایشگر",
+  "info.role.moderator": "ناظر",
+  "info.roleSub.admin": "پست می‌گذارد و به نظرها رسیدگی می‌کند",
+  "info.roleSub.editor": "فقط پست می‌گذارد",
+  "info.roleSub.moderator": "فقط به نظرها رسیدگی می‌کند",
+  "info.slowOff": "خاموش",
 };

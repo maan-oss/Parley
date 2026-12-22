@@ -320,4 +320,12 @@ export const hi: Translation<typeof en> = {
   "music.allow": "अनुमति दें",
   "music.fromFiles": "फ़ाइलों से चुनें",
   "music.noneOnPhone": "इस फ़ोन पर अभी कोई संगीत नहीं है। अपनी फ़ाइलों से गाना चुनें।",
+  "camera.refused": "Parley कैमरा इस्तेमाल नहीं कर सकता। ब्राउज़र की सेटिंग में अनुमति दें या अपनी फ़ोटो से चुनें।",
+  "camera.gallery": "आपकी फ़ोटो",
+  "camera.flash": "फ़्लैश",
+  "camera.dual": "दोनों कैमरे",
+  "camera.collage": "कोलाज",
+  "camera.shutter": "फ़ोटो के लिए टैप, वीडियो के लिए दबाए रखें",
+  "camera.partOf": "फ़ोटो {n}/{total}",
+  "privacy.byFolder": "पूरा फ़ोल्डर चुनें",
 };

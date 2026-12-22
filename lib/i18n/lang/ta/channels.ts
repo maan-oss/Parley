@@ -177,5 +177,12 @@ export const ta: Translation<typeof en> = {
   "info.calendar": "நாட்காட்டி",
   "info.qr": "QR குறியீடு",
   "info.qrShare": "இணைப்பைப் பகிர்",
-  "feed.search": "Search this channel",
+  "post.video": "{name} அனுப்பிய வீடியோ",
+  "info.role.admin": "நிர்வாகி",
+  "info.role.editor": "திருத்துநர்",
+  "info.role.moderator": "மதிப்பீட்டாளர்",
+  "info.roleSub.admin": "பதிவிட்டு கருத்துகளைக் கவனிப்பார்",
+  "info.roleSub.editor": "பதிவிடுதல் மட்டும்",
+  "info.roleSub.moderator": "கருத்துகளை மட்டும் கவனிப்பார்",
+  "info.slowOff": "நிறுத்து",
 };

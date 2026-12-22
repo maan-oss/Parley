@@ -209,5 +209,5 @@ export const zhCN: Translation<typeof en> = {
   "translate.serverBody": "消息中的文字会离开此设备进行翻译，且不会被保存。",
   "translate.serverBodyPhone": "消息中的文字会离开你的手机进行翻译，且不会被保存。",
   "translate.notNow": "暂不",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "你喜欢什么？",
 };

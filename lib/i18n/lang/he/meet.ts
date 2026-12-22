@@ -209,5 +209,5 @@ export const he: Translation<typeof en> = {
   "translate.serverBody": "המילים של ההודעה יוצאות מהמכשיר הזה לצורך התרגום, ולא נשמרות.",
   "translate.serverBodyPhone": "המילים של ההודעה יוצאות מהטלפון שלך לצורך התרגום, ולא נשמרות.",
   "translate.notNow": "לא עכשיו",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "מה מעניין אותך?",
 };

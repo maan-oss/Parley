@@ -486,4 +486,5 @@ export const tr: Translation<typeof en> = {
   "auth.oauthTwoStep": "Bu hesapta iki adımlı doğrulama var. Kullanıcı adın ve şifrenle giriş yap.",
   "auth.oauthTaken": "O hesabın zaten bir Parley hesabı var. Onunla giriş yap.",
   "qr.tooMany": "Aynı anda çok fazla yeni kod. Bir dakika sonra tekrar deneyin.",
+  "channels.videoTooLong": "Video çok uzun. Bir dakikadan kısa birini dene.",
 };

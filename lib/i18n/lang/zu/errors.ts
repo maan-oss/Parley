@@ -486,4 +486,5 @@ export const zu: Translation<typeof en> = {
   "auth.oauthTwoStep": "Le akhawunti inokuqinisekisa kwezinyathelo ezimbili. Ngena ngegama lomsebenzisi nephasiwedi.",
   "auth.oauthTaken": "Leyo akhawunti isivele inakhawunti ye-Parley. Ngena ngayo esikhundleni salokho.",
   "qr.tooMany": "Amakhodi amasha amaningi kakhulu ngesikhathi esisodwa. Zama futhi ngemva komzuzu.",
+  "channels.videoTooLong": "Leyo vidiyo yinde kakhulu. Zama engaphansi komzuzu.",
 };

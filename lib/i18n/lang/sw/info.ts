@@ -417,4 +417,10 @@ export const sw: Translation<typeof en> = {
   "profile.unmute": "Rejesha sauti ya {name}",
   "profile.muted": "Ujumbe kutoka kwa {name} utakuja bila sauti",
   "profile.unmuted": "{name} hajanyamazishwa tena",
+  "member.farewell": "Acha ujumbe (si lazima)",
+  "member.farewellHint": "{name} pekee ataona, kama ujumbe wa faragha kutoka kwako.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Fanya msimamizi",
+  "member.unmod": "Ondoa kama msimamizi",
+  "member.modHint": "Anaweza kufuta na kuondoa",
 };

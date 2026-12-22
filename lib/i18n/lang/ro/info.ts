@@ -430,4 +430,10 @@ export const ro: Translation<typeof en> = {
   "profile.unmute": "Activează sunetul pentru {name}",
   "profile.muted": "Mesajele de la {name} vor veni fără sunet",
   "profile.unmuted": "{name} nu mai e pe silențios",
+  "member.farewell": "Lasă un mesaj (opțional)",
+  "member.farewellHint": "Îl vede doar {name}, ca mesaj privat de la tine.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Fă moderator",
+  "member.unmod": "Elimină ca moderator",
+  "member.modHint": "Poate șterge și elimina",
 };

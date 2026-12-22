@@ -177,5 +177,12 @@ export const kn: Translation<typeof en> = {
   "info.calendar": "ಕ್ಯಾಲೆಂಡರ್",
   "info.qr": "QR ಕೋಡ್",
   "info.qrShare": "ಲಿಂಕ್ ಹಂಚಿ",
-  "feed.search": "Search this channel",
+  "post.video": "{name} ಅವರ ವೀಡಿಯೊ",
+  "info.role.admin": "ನಿರ್ವಾಹಕ",
+  "info.role.editor": "ಸಂಪಾದಕ",
+  "info.role.moderator": "ಮಾಡರೇಟರ್",
+  "info.roleSub.admin": "ಪೋಸ್ಟ್ ಮಾಡಿ ಕಾಮೆಂಟ್ ನೋಡಿಕೊಳ್ಳುತ್ತಾರೆ",
+  "info.roleSub.editor": "ಪೋಸ್ಟ್ ಮಾತ್ರ",
+  "info.roleSub.moderator": "ಕಾಮೆಂಟ್ ಮಾತ್ರ ನೋಡಿಕೊಳ್ಳುತ್ತಾರೆ",
+  "info.slowOff": "ಆಫ್",
 };

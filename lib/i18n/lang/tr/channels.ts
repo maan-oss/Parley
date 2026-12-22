@@ -177,5 +177,12 @@ export const tr: Translation<typeof en> = {
   "info.calendar": "Takvim",
   "info.qr": "QR kodu",
   "info.qrShare": "Bağlantıyı paylaş",
-  "feed.search": "Search this channel",
+  "post.video": "{name} kişisinden video",
+  "info.role.admin": "Yönetici",
+  "info.role.editor": "Editör",
+  "info.role.moderator": "Moderatör",
+  "info.roleSub.admin": "Paylaşır ve yorumlarla ilgilenir",
+  "info.roleSub.editor": "Yalnızca paylaşır",
+  "info.roleSub.moderator": "Yalnızca yorumlarla ilgilenir",
+  "info.slowOff": "Kapalı",
 };

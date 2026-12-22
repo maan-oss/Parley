@@ -5,7 +5,7 @@ import { bannerTone } from "./banner-tone";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Camera, Eye, Film, ImagePlus, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { initials } from "@/lib/format";
@@ -103,7 +103,10 @@ export function EditablePhoto({
   seal = false,
   pickRef,
   over = false,
+  onSeen,
 }: {
+  // Told as the photo is opened large.
+  onSeen?: () => void;
   name: string;
   hue: number;
   photo: string;
@@ -150,6 +153,10 @@ export function EditablePhoto({
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [viewing, setViewing] = useState(false);
+  const seen = useEffectEvent(() => onSeen?.());
+  useEffect(() => {
+    if (viewing && photo) seen();
+  }, [viewing, photo]);
   // No photo: the initials on their colour, opened large all the same (expand-look.tsx).
   const [expanding, setExpanding] = useState(false);
   const face = useRef<HTMLSpanElement>(null);

@@ -209,5 +209,5 @@ export const ko: Translation<typeof en> = {
   "translate.serverBody": "번역을 위해 메시지의 단어가 이 기기 밖으로 전송돼요. 저장되지는 않아요.",
   "translate.serverBodyPhone": "번역을 위해 메시지의 단어가 휴대폰 밖으로 전송돼요. 저장되지는 않아요.",
   "translate.notNow": "나중에",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "무엇을 좋아하세요?",
 };

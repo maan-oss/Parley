@@ -320,4 +320,12 @@ export const ja: Translation<typeof en> = {
   "music.allow": "許可",
   "music.fromFiles": "ファイルから選ぶ",
   "music.noneOnPhone": "このスマートフォンにはまだ音楽がありません。ファイルから曲を選んでください。",
+  "camera.refused": "Parleyはカメラを使えません。ブラウザの設定で許可するか、写真から選んでください。",
+  "camera.gallery": "あなたの写真",
+  "camera.flash": "フラッシュ",
+  "camera.dual": "両方のカメラ",
+  "camera.collage": "コラージュ",
+  "camera.shutter": "タップで写真、長押しで動画",
+  "camera.partOf": "写真 {n}/{total}",
+  "privacy.byFolder": "フォルダごと選ぶ",
 };

@@ -209,5 +209,5 @@ export const zu: Translation<typeof en> = {
   "translate.serverBody": "Amagama omlayezo ayasuka kule divayisi ukuze ahunyushwe, futhi awagcinwa.",
   "translate.serverBodyPhone": "Amagama omlayezo ayasuka efonini yakho ukuze ahunyushwe, futhi awagcinwa.",
   "translate.notNow": "Hhayi manje",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Uthandani?",
 };

@@ -486,4 +486,5 @@ export const ko: Translation<typeof en> = {
   "auth.oauthTwoStep": "이 계정은 2단계 인증을 사용해요. 사용자 이름과 비밀번호로 로그인하세요.",
   "auth.oauthTaken": "그 계정에는 이미 Parley 계정이 있어요. 그 계정으로 로그인하세요.",
   "qr.tooMany": "새 코드가 한꺼번에 너무 많습니다. 1분 후 다시 시도하세요.",
+  "channels.videoTooLong": "동영상이 너무 길어요. 1분 미만으로 시도해 보세요.",
 };

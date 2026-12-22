@@ -8,7 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, LayoutGrid, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, CheckCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
+import { Bell, Copy, Forward, Heart, Star, CircleSlash, LayoutGrid, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, CheckCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusBackdrop, PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
@@ -23,7 +23,7 @@ import { strictOff, strictOn } from "@/lib/strict-mode";
 import { withoutLocked, type FamilyGroups, type FamilyMessages } from "@/lib/family";
 import { FamilyOff, LockedBy, familySubtitle, firstName, quietSpan, useSupervision } from "./family-parts";
 import { DEFAULT_DARK_HOURS } from "@/lib/theme";
-import type { AutoMediaKind, Disappearing, MediaCleanup, MediaQuality, PowerSaving as PowerSavingChoice, Settings, SettingsPatch, Visibility } from "@/lib/types";
+import { QUICK_SWIPES, type QuickSwipe, type AutoMediaKind, type Disappearing, type MediaCleanup, type MediaQuality, type PowerPart, type PowerSaving as PowerSavingChoice, type Settings, type SettingsPatch, type Visibility } from "@/lib/types";
 import { AUTO_MEDIA_KINDS, choiceFor, downloadsOn, kindLoadsOn, listedOn, type Network } from "@/lib/auto-download";
 import { readDevice, subscribeDevice, deviceVersion } from "@/lib/media-cache";
 import { cleanUp, lastCleanup, subscribeCleanup } from "@/lib/media-cleanup";
@@ -43,6 +43,7 @@ import {
   signOut,
   signOutOtherDevices,
   activeAccount,
+  myPhotoViews,
 } from "@/app/actions";
 import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
@@ -96,6 +97,8 @@ const loadFamily = () => import("./family");
 const loadBusiness = () => import("./business-tools");
 // The browser and system marks on Linked devices are full-colour pictures, so they come with that section, not with Settings.
 const loadDeviceLogo = () => import("./device-logo");
+const HiddenFromRow = dynamic(() => import("./hidden-from").then((m) => m.HiddenFromRow), { ssr: false });
+const StopSlider = dynamic(() => import("./appearance").then((m) => m.StopSlider), { ssr: false });
 const NewSignInCard = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInCard), { ssr: false });
 const NewSignInNote = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInNote), { ssr: false });
 const BusinessSettings = dynamic(() => loadBusiness().then((m) => m.BusinessSettings));
@@ -1220,6 +1223,22 @@ function StrictCard({ on, onChange, twoStep }: { on: boolean; onChange: (v: bool
   );
 }
 
+// Counting who looks at your photo, without ever saying who (lib/server/photo-views.ts): the switch, and the week's number under it.
+function PhotoViewsRow({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
+  const { t } = useI18n();
+  const [seen, setSeen] = useState<{ count: number | null } | null>(null);
+  useEffect(() => {
+    if (!on) return;
+    let live = true;
+    void myPhotoViews().then((r) => live && setSeen(r), () => {});
+    return () => {
+      live = false;
+    };
+  }, [on]);
+  const line = !on || !seen ? t("settings.privacy.photoViewsSub") : seen.count === null ? t("settings.privacy.photoViewsFew") : t("settings.privacy.photoViewsCount", { count: seen.count });
+  return <Row icon={Eye} title={t("settings.privacy.photoViews")} subtitle={line} chevron={false} trailing={<Switch checked={on} onChange={onChange} label={t("settings.privacy.photoViews")} />} />;
+}
+
 function PrivacySection() {
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
@@ -1302,8 +1321,10 @@ function PrivacySection() {
       />
       <Group title={t("settings.privacy.seen")}>
         <Row icon={Clock} title={t("settings.privacy.lastSeen")} subtitle={shown[s.lastSeen]} onClick={family(() => choose("lastSeen"))} trailing={lockEnd} />
+        <HiddenFromRow onHeld={sup ? family(() => {}) : undefined} trailing={lockEnd} />
         <Row icon={CircleUserRound} title={t("settings.privacy.photo")} subtitle={shown[s.photoVisibility]} onClick={family(() => choose("photo"))} trailing={lockEnd} />
         <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={family(() => choose("about"))} trailing={lockEnd} />
+        <PhotoViewsRow on={s.photoViews === true} onChange={(v) => set({ photoViews: v })} />
         {/* As Signal keeps it: the number proved at sign-up is never shown, and finds this account only when this is on. */}
         <Row
           icon={Smartphone}
@@ -1592,6 +1613,8 @@ function useSpeechHere(lang: Settings["language"]) {
   return here;
 }
 
+const QUICK_ICON: Record<QuickSwipe, LucideIcon> = { forward: Forward, react: Heart, star: Star, copy: Copy, off: CircleSlash };
+
 function ChatsSection() {
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
@@ -1628,6 +1651,22 @@ function ChatsSection() {
       )}
       <Group title={t("settings.chats.listOpensOn")} plain>
         <Segmented id="lists-default" label={t("settings.chats.listOpensOn")} options={filters} value={s.listFilter} onChange={(v) => set({ listFilter: v })} />
+      </Group>
+      {/* Pulling a message towards its reply side answers it; the other way does this. */}
+      <Group title={t("settings.chats.quickSwipe")} plain>
+        <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={t("settings.chats.quickSwipe")} data-quick-swipe>
+          {QUICK_SWIPES.map((q) => {
+            const on = (s.quickSwipe ?? "forward") === q;
+            const Icon = QUICK_ICON[q];
+            return (
+              <button key={q} type="button" role="radio" aria-checked={on} onClick={() => set({ quickSwipe: q })} className={cn("glass flex min-w-0 flex-col items-center gap-2 rounded-[20px] pt-3.5 pb-3 text-[13px] font-medium transition-transform active:scale-95", on && "ring-2 ring-foreground")}>
+                <Icon size={21} strokeWidth={1.8} aria-hidden />
+                <span className="max-w-full truncate px-1.5">{t(`settings.chats.quick.${q}`)}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="px-1 pt-2 text-[13px] leading-snug text-muted-foreground">{t("settings.chats.quickSwipeNote")}</p>
       </Group>
       {/* Chat backup has a page of its own (components/parley/chat-backup.tsx), near the top, where it is found. A group of
           one row whose title says it all has no label over it: the label would only say the row's title again. */}
@@ -2015,6 +2054,13 @@ function PowerSaving() {
     { value: "on", label: t("settings.storage.powerOn") },
     { value: "auto", label: t("settings.storage.powerAuto") },
   ];
+  const below = s.powerSavingAt ?? 20;
+  const keep = s.powerKeep ?? [];
+  const parts: { key: PowerPart; icon: LucideIcon; label: string }[] = [
+    { key: "motion", icon: Zap, label: t("settings.storage.powerMotion") },
+    { key: "glass", icon: Contrast, label: t("settings.storage.powerGlass") },
+    { key: "loops", icon: Play, label: t("settings.storage.powerLoops") },
+  ];
   const auto =
     choice !== "auto"
       ? null
@@ -2024,13 +2070,36 @@ function PowerSaving() {
           ? t("settings.storage.powerAutoNow", { percent: percent(battery.level) })
           : null;
   return (
+    <>
     <Group
       title={t("settings.storage.power")}
       plain
+      className={choice === "off" ? undefined : "mb-3"}
       note={auto ? <span data-power-auto>{auto}</span> : undefined}
     >
       <Segmented id="power-saving" label={t("settings.storage.power")} options={options} value={choice} onChange={(v) => set({ powerSaving: v })} />
     </Group>
+    {/* Below what charge it comes on, and what it may leave running, as Telegram's page has it. */}
+    <AnimatePresence initial={false}>
+      {choice !== "off" && (
+        <Unfold key="power">
+          <Group>
+            {choice === "auto" && (
+              <div className="px-4 pt-3 pb-1">
+                <p className="flex items-baseline justify-between text-[15.5px] font-medium">
+                  {t("settings.storage.powerBelow")} <span className="font-semibold tabular-nums">{percent(below / 100)}</span>
+                </p>
+                <StopSlider label={t("settings.storage.powerBelow")} values={[5, 10, 15, 20, 25, 30, 40, 50, 60]} dots={false} value={below} valueText={(v) => percent(v / 100)} onChange={(v) => set({ powerSavingAt: v })} start={null} end={null} />
+              </div>
+            )}
+            {parts.map((p) => (
+              <Row key={p.key} icon={p.icon} title={p.label} chevron={false} trailing={<Switch checked={keep.includes(p.key)} onChange={(v) => set({ powerKeep: v ? [...keep, p.key] : keep.filter((k) => k !== p.key) })} label={p.label} />} />
+            ))}
+          </Group>
+        </Unfold>
+      )}
+    </AnimatePresence>
+    </>
   );
 }
 

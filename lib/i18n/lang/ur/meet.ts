@@ -209,5 +209,5 @@ export const ur: Translation<typeof en> = {
   "translate.serverBody": "ترجمے کے لیے پیغام کے الفاظ اس ڈیوائس سے باہر جاتے ہیں، اور محفوظ نہیں کیے جاتے۔",
   "translate.serverBodyPhone": "ترجمے کے لیے پیغام کے الفاظ آپ کے فون سے باہر جاتے ہیں، اور محفوظ نہیں کیے جاتے۔",
   "translate.notNow": "ابھی نہیں",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "آپ کو کیا پسند ہے؟",
 };

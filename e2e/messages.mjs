@@ -1,5 +1,5 @@
 // Message features across four browsers (Ada on a computer, Ben on a computer and a phone, and a third
-// Ben screen with a fake clock): view once (opened once, "Opened" on both of Ben's devices and after a
+// Ben screen with a fake clock): view once (opened once, then gone from both of Ben's devices and the sender's, after a
 // reload, the file refused afterwards), the photo editor (rotate and crop give the right size), link
 // previews of a page served by this test (and the request-forgery guard refusing 127.0.0.1, ::1, a
 // private address and a redirect to one, without any request reaching them), the Link previews switch,
@@ -269,14 +269,13 @@ try {
   await shot(B, "3-b-view-once-open.png");
   await B.keyboard.press("Escape");
   await onceViewer.waitFor({ state: "detached", timeout: T });
-  await check("after closing, the tile says “Opened”", B.locator('[data-view-once][data-opened="true"]').getByText("Opened", { exact: true }).waitFor({ timeout: T }));
-  await check("Ben's phone shows “Opened” too, without a reload", B2.locator('[data-view-once][data-opened="true"]').getByText("Opened", { exact: true }).waitFor({ timeout: T }));
-  await check("the sender sees it was opened", A.locator("[data-view-once-bubble]").filter({ hasText: "Photo · Opened" }).first().waitFor({ timeout: T }));
+  await check("after closing, the message leaves Ben's chat altogether", B.locator("[data-view-once]").waitFor({ state: "detached", timeout: T }));
+  await check("and his phone's, without a reload", B2.locator("[data-view-once]").waitFor({ state: "detached", timeout: T }));
+  await check("and the sender's, now that it has been opened", A.locator("[data-view-once-bubble]").waitFor({ state: "detached", timeout: T }));
   await B.reload();
-  await B.locator("[data-view-once]").last().waitFor({ timeout: T });
-  const stillOpened = await B.locator('[data-view-once][data-opened="true"]').count();
-  const reopenButtons = await B.getByRole("button", { name: "Open view once photo" }).count();
-  log(stillOpened === 1 && reopenButtons === 0, "after a reload it still says “Opened” and can't be opened", `${stillOpened} opened, ${reopenButtons} open buttons`);
+  await ready(B);
+  const reopenButtons = await B.locator("[data-view-once]").count();
+  log(reopenButtons === 0, "after a reload it is still gone", `${reopenButtons} left`);
   const served = mediaHits.filter((h) => h.status === 200);
   log(served.length === 1, "the file was served exactly once", JSON.stringify(mediaHits.map((h) => h.status)));
   const fileUrl = served[0]?.url;
@@ -566,13 +565,19 @@ try {
   await A.getByRole("menuitem", { name: "Theme", exact: true }).click();
   const themes = A.getByRole("dialog", { name: "Theme" });
   await check("the background grid is the upload tile, then Default and the pictures, in order", (async () => {
-    const ids = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
+    const all = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
+    // The doodles come right after Default.
+    const ids = all.filter((id) => !id.startsWith("doodle-"));
+    if (all.slice(2, 18).some((id) => !id.startsWith("doodle-"))) throw new Error(all.join());
     const want = "photo,default,misty-pines,open-ocean,cream-marble,linen-paper,rainy-night,desert-dunes,ink-mountains,plum-silk,watercolour-wash,milky-way-lake,northern-lights,autumn-birches,pastel-terrazzo,monstera-shadow,sleepy-otter,paper-boats,moss-hillside,tangerine-dunes,blue-tiles,cherry-blossom,night-harbour,lavender-clouds";
     // Parley Plus's own pictures follow the free ones.
     const rest = ids.join().slice(want.length).split(",").filter(Boolean);
     if (!ids.join().startsWith(want) || !rest.every((id) => id.startsWith("plus-"))) throw new Error(ids.join());
   })());
   await themes.locator('[data-theme-tile="misty-pines"]').click();
+  // The tile opens the picture over the whole screen, with Set wallpaper under it.
+  await A.locator("[data-wallpaper-set]").click();
+  await A.locator("[data-wallpaper-preview]").waitFor({ state: "detached", timeout: T });
   await check("picking Misty pines marks it and says so", (async () => {
     await themes.locator('[data-theme-tile="misty-pines"][aria-pressed="true"]').waitFor({ timeout: T });
     await A.getByText("Misty pines applied", { exact: true }).waitFor({ timeout: T });

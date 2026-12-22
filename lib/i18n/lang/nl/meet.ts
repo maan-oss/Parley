@@ -209,5 +209,5 @@ export const nl: Translation<typeof en> = {
   "translate.serverBody": "De woorden van het bericht verlaten dit apparaat om te worden vertaald en worden niet bewaard.",
   "translate.serverBodyPhone": "De woorden van het bericht verlaten uw telefoon om te worden vertaald en worden niet bewaard.",
   "translate.notNow": "Niet nu",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Wat vind je leuk?",
 };

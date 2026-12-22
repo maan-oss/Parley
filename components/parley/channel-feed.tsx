@@ -21,13 +21,14 @@ import {
   setChannelMuted,
   voteInPoll,
 } from "@/app/channel-actions";
-import { answered, type Failure } from "@/lib/i18n/errors";
+import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Skeleton } from "./ui";
 import { Send } from "./glyphs";
+import { compressVideo } from "@/lib/media/video-compress";
 import { SearchFoot } from "./search-foot";
 import { cn } from "@/lib/cn";
 import { PickerSheet, useFileInput } from "./pickers";
@@ -47,7 +48,10 @@ import { goBack } from "./app-nav";
 // The feed reads again this often while it is in view, so new posts arrive without a reload.
 const FEED_POLL_MS = 30_000;
 // Pictures the browser sends as they are (the types the server keeps, lib/server/uploads.ts).
-const PICTURE_TYPES = "image/png,image/jpeg,image/gif,image/webp,image/heic";
+const PICTURE_TYPES = "image/png,image/jpeg,image/gif,image/webp,image/heic,video/mp4,video/webm,video/quicktime";
+
+// The most a channel's video can be, as it goes up in one piece (lib/server/uploads.ts).
+const CHANNEL_VIDEO_BYTES = 12 * 1024 * 1024;
 
 type Confirm = "unfollow" | "report" | { remove: ChannelPost } | null;
 type Refusal = Pick<Failure, "error" | "code" | "vars">;
@@ -284,8 +288,15 @@ export function ChannelFeed({ id }: { id: string }) {
   // The picture goes up first (it has to be in before a post names it). Null when there is none.
   const uploadPicture = async (): Promise<{ ok: true; media: string | null } | Failure> => {
     if (!picked) return { ok: true, media: null };
-    const pictureId = mediaIdFor(picked.file);
-    const up = await answered(() => uploadBlob(pictureId, picked.file));
+    let file: Blob = picked.file;
+    // A video is made smaller here first, to go up whole.
+    if (picked.file.type.startsWith("video/")) {
+      const small = await compressVideo(picked.file, "standard", { signal: new AbortController().signal, onProgress: () => {} });
+      if (small) file = small.blob;
+      if (file.size > CHANNEL_VIDEO_BYTES || !/^video\/(mp4|webm)/.test(file.type)) return failure("channels.videoTooLong");
+    }
+    const pictureId = mediaIdFor(file);
+    const up = await answered(() => uploadBlob(pictureId, file));
     return up.ok ? { ok: true, media: pictureId } : up;
   };
 
@@ -404,7 +415,7 @@ export function ChannelFeed({ id }: { id: string }) {
     );
   }
 
-  const roleTag = channel.role === "owner" ? t("channels.feed.ownerTag") : channel.role === "admin" ? t("channels.feed.adminTag") : null;
+  const roleTag = channel.role === "owner" ? t("channels.feed.ownerTag") : channel.role === "admin" ? t("channels.feed.adminTag") : channel.role && channel.role !== "follower" ? t(`channels.info.role.${channel.role}`) : null;
   const scheduled = view?.scheduled ?? [];
 
   const menuItems: MenuItem[] = [
@@ -444,8 +455,8 @@ export function ChannelFeed({ id }: { id: string }) {
                 if (e.key === "Escape") setSearch(null);
                 if (e.key === "Enter") showMatch(matchNow);
               }}
-              placeholder={t("channels.feed.search")}
-              aria-label={t("channels.feed.search")}
+              placeholder={t("settings.search.placeholder")}
+              aria-label={t("settings.search.placeholder")}
               className="min-w-0 flex-1 bg-transparent py-1 text-[15.5px] outline-none placeholder:text-muted-foreground"
             />
             {search && (
@@ -459,32 +470,37 @@ export function ChannelFeed({ id }: { id: string }) {
           </button>
         </div>
       )}
-      <header className={cn("flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5", search !== null && "hidden")}>
-        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
-        <ChannelAvatar name={channel.name} hue={channel.hue} size={44} official={channel.official} />
-        <div className="min-w-0 flex-1 ps-1.5">
+      <header className={cn("flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-3 md:px-6 md:pt-5", search !== null && "hidden")}>
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" iconSize={22} className="crisp-face size-11 md:hidden" onClick={() => goBack(router, "/channels")} />
+        {/* The mark and the name on one glass pill, as a chat's header has them. */}
+        <div className="flex min-w-0 flex-1">
+        <div className="crisp-face flex h-[50px] min-w-0 items-center gap-2.5 rounded-full ps-1.5 pe-4">
+        <ChannelAvatar name={channel.name} hue={channel.hue} size={38} official={channel.official} />
+        <div className="min-w-0 flex-1">
           {/* The name opens the channel's info, as a chat's name opens its own. */}
-          <h1 className="flex items-center gap-1.5 text-[18px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
+          <h1 className="flex items-center gap-1.5 text-[16px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
             <button type="button" aria-haspopup="dialog" onClick={() => setInfo(true)} className="max-w-full truncate text-start transition-opacity hover:opacity-75">
               {channel.name}
             </button>
             {channel.official && <AssistantBadge />}
           </h1>
-          <p className="truncate text-[13px] text-muted-foreground">
+          <p className="truncate text-[12.5px] text-muted-foreground">
             {roleTag && <span className="font-medium text-foreground/80">{roleTag} · </span>}
             {t("channels.followers", { count: channel.followers })}
           </p>
+        </div>
+        </div>
         </div>
         {!channel.owner &&
           (channel.following ? (
             <button
               type="button"
               onClick={() => setConfirm("unfollow")}
-              className="group inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-[14px] font-medium glass transition-colors hover:bg-(--danger)/10 hover:text-(--danger)"
+              className="group crisp-face inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors hover:bg-(--danger)/10 hover:text-(--danger)"
             >
-              <Check size={15} strokeWidth={2.2} aria-hidden className="group-hover:hidden" />
-              <span className="group-hover:hidden">{t("channels.following")}</span>
-              <span className="hidden group-hover:inline">{t("channels.feed.unfollow")}</span>
+              <Check size={18} strokeWidth={2.2} aria-hidden className="md:group-hover:hidden" />
+              <span className="max-md:sr-only group-hover:hidden">{t("channels.following")}</span>
+              <span className="hidden md:group-hover:inline">{t("channels.feed.unfollow")}</span>
             </button>
           ) : (
             <Button size="sm" variant="metal" onClick={() => void follow(true)}>
@@ -493,13 +509,13 @@ export function ChannelFeed({ id }: { id: string }) {
             </Button>
           ))}
         {!channel.owner && channel.following && (
-          <IconButton label={channel.muted ? t("channels.feed.unmute") : t("channels.feed.mute")} icon={channel.muted ? BellOff : Bell} tone="bar" className="ms-1" onClick={() => void toggleMute()} />
+          <IconButton label={channel.muted ? t("channels.feed.unmute") : t("channels.feed.mute")} icon={channel.muted ? BellOff : Bell} tone="ghost" className="crisp-face size-11" onClick={() => void toggleMute()} />
         )}
         <IconButton
           label={t("channels.feed.more")}
           icon={Ellipsis}
-          tone="bar"
-          className="ms-1"
+          tone="ghost"
+          className="crisp-face size-11"
           aria-haspopup="menu"
           aria-expanded={!!menu}
           onClick={(e) => {
@@ -568,8 +584,12 @@ export function ChannelFeed({ id }: { id: string }) {
                   {picked && (
                     <div className="relative w-fit">
                       {/* A browser address for the picture before it is sent, which next/image can't take. */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={picked.url} alt="" className="max-h-28 rounded-[14px] object-cover" />
+                      {picked.file.type.startsWith("video/") ? (
+                        <video src={`${picked.url}#t=0.01`} muted playsInline className="max-h-28 rounded-[14px] object-cover" />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={picked.url} alt="" className="max-h-28 rounded-[14px] object-cover" />
+                      )}
                       <IconButton label={t("channels.composer.remove")} icon={X} size="sm" tone="glass" className="absolute -top-2 -end-2" onClick={() => setPicked(null)} />
                     </div>
                   )}

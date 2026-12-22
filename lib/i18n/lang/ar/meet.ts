@@ -215,5 +215,5 @@ export const ar: Translation<typeof en> = {
   "translate.serverBody": "تغادر كلمات الرسالة هذا الجهاز لترجمتها، ولا يُحتفظ بها.",
   "translate.serverBodyPhone": "تغادر كلمات الرسالة هاتفك لترجمتها، ولا يُحتفظ بها.",
   "translate.notNow": "ليس الآن",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "ما الذي يعجبك؟",
 };

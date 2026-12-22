@@ -4,7 +4,7 @@ import { takeTurn } from "./security";
 import { emit } from "./bus";
 import { usersFor } from "./accounts";
 import { failure, type Failure } from "../i18n/errors";
-import { CHANNEL_COMMENT_MAX, CHANNEL_COMMENTS_SHOWN, CHANNEL_ID, canPost, charCount, cleanText, type ChannelComment, type CommentThread } from "../channel";
+import { CHANNEL_COMMENT_MAX, CHANNEL_COMMENTS_SHOWN, CHANNEL_ID, canModerate, charCount, cleanText, type ChannelComment, type ChannelStaff, type CommentThread } from "../channel";
 import { countDay, personOf, placeIn, type Place, type Result } from "./channels";
 
 // Comments on channel posts. The owner turns them on or off for the whole channel (channels.comments); while they are on,
@@ -36,8 +36,8 @@ async function threadPlace(viewer: string, postId: string): Promise<{ channelId:
 }
 
 // The ids of a channel's admins.
-async function adminIds(channelId: string): Promise<Set<string>> {
-  return new Set((await all<{ user_id: string }>("SELECT user_id FROM channel_admins WHERE channel_id = ?", [channelId])).map((r) => r.user_id));
+async function adminIds(channelId: string): Promise<Map<string, ChannelStaff>> {
+  return new Map((await all<{ user_id: string; role: ChannelStaff }>("SELECT user_id, role FROM channel_admins WHERE channel_id = ?", [channelId])).map((r) => [r.user_id, r.role]));
 }
 
 interface CommentRow {
@@ -48,7 +48,7 @@ interface CommentRow {
 }
 
 // Comments as the viewer sees them: each author's name and photo as the author's own privacy lets the viewer see them.
-async function commentsOf(viewer: string, rows: CommentRow[], ownerId: string, admins: Set<string>): Promise<ChannelComment[]> {
+async function commentsOf(viewer: string, rows: CommentRow[], ownerId: string, admins: Map<string, ChannelStaff>): Promise<ChannelComment[]> {
   const people = new Map((await usersFor(viewer, rows.map((r) => r.user_id))).map((u) => [u.id, personOf(u)]));
   return rows.flatMap((r) => {
     const author = people.get(r.user_id);
@@ -59,7 +59,7 @@ async function commentsOf(viewer: string, rows: CommentRow[], ownerId: string, a
         body: r.body,
         at: Number(r.created_at),
         author,
-        role: r.user_id === ownerId ? ("owner" as const) : admins.has(r.user_id) ? ("admin" as const) : null,
+        role: r.user_id === ownerId ? ("owner" as const) : (admins.get(r.user_id) ?? null),
         mine: r.user_id === viewer,
       },
     ];
@@ -79,7 +79,7 @@ export async function threadFor(viewer: string, postId: string): Promise<Result<
   rows.reverse();
   const total = await one<{ n: number }>("SELECT COUNT(*) AS n FROM channel_comments WHERE post_id = ?", [postId]);
   const comments = await commentsOf(viewer, rows, at.place.ownerId, await adminIds(at.channelId));
-  return { ok: true, thread: { comments, total: Number(total?.n ?? 0), moderator: canPost(at.place.role) } };
+  return { ok: true, thread: { comments, total: Number(total?.n ?? 0), moderator: canModerate(at.place.role) } };
 }
 
 // Adds the viewer's comment to a post. Returns it as the viewer sees it, with the post's comment count now.
@@ -90,6 +90,11 @@ export async function addComment(viewer: string, postId: string, raw: string): P
   if (!body) return failure("channels.commentRequired");
   if (charCount(body) > CHANNEL_COMMENT_MAX) return failure("channels.commentTooLong", { max: CHANNEL_COMMENT_MAX });
   if (!takeTurn(`channel-comment:${viewer}`, COMMENTS_PER_MINUTE, MINUTE)) return failure("channels.tooMany");
+  if (at.place.slow > 0 && at.place.role === "follower") {
+    const last = await one<{ at: number | null }>("SELECT MAX(k.created_at) AS at FROM channel_comments k JOIN channel_posts p ON p.id = k.post_id WHERE p.channel_id = ? AND k.user_id = ?", [at.channelId, viewer]);
+    const wait = Math.ceil((Number(last?.at ?? 0) + at.place.slow * 1000 - Date.now()) / 1000);
+    if (wait > 0) return failure("groups.slowMode");
+  }
   const row: CommentRow = { id: randomUUID(), user_id: viewer, body, created_at: Date.now() };
   await run("INSERT INTO channel_comments (id, post_id, user_id, body, created_at) VALUES (?, ?, ?, ?, ?)", [row.id, postId, viewer, body, row.created_at]);
   await countDay(at.channelId, "comments", 1, row.created_at);
@@ -109,7 +114,7 @@ export async function deleteComment(viewer: string, commentId: string): Promise<
   if (!comment) return failure("channels.commentNotFound");
   if (comment.user_id !== viewer) {
     const place = await placeIn(viewer, comment.channel_id);
-    if (!place || !canPost(place.role)) return failure("channels.notYourComment");
+    if (!place || !canModerate(place.role)) return failure("channels.notYourComment");
   }
   await run("DELETE FROM channel_comments WHERE id = ?", [commentId]);
   void tellWatchers(comment.post_id);

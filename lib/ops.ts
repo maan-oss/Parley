@@ -96,7 +96,8 @@ export type Op =
   | { type: "memberTag"; chatId: Id; userId: Id; cipher: string }
   | { type: "groupPermissions"; chatId: Id; patch: Partial<GroupPermissions>; message: Message | null }
   // Someone made a group admin, or dismissed as one. Only the person it happens to gets a line.
-  | { type: "admin"; chatId: Id; userId: Id; value: boolean; message: Message | null }
+  // `mod`: a moderator instead (or, with value false, one no longer).
+  | { type: "admin"; chatId: Id; userId: Id; value: boolean; mod?: boolean; message: Message | null }
   // An admin removes someone from a group. The removed person gets an "exit" instead.
   | { type: "removeMember"; chatId: Id; userId: Id; message: Message | null }
   // Your broadcast lists, and what you sent to one. A broadcast message reaches each recipient as a
@@ -620,7 +621,13 @@ function reduceOp(state: State, op: Op): State {
         {
           ...state,
           chats: state.chats.map((c) =>
-            c.id !== op.chatId ? c : { ...c, admins: op.value ? Array.from(new Set([...c.admins, op.userId])) : c.admins.filter((u) => u !== op.userId) },
+            c.id !== op.chatId
+              ? c
+              : {
+                  ...c,
+                  admins: op.value && !op.mod ? Array.from(new Set([...c.admins, op.userId])) : c.admins.filter((u) => u !== op.userId),
+                  mods: op.value && op.mod ? Array.from(new Set([...(c.mods ?? []), op.userId])) : c.mods?.filter((u) => u !== op.userId),
+                },
           ),
         },
         op.chatId,
@@ -632,7 +639,7 @@ function reduceOp(state: State, op: Op): State {
         {
           ...state,
           chats: state.chats.map((c) =>
-            c.id !== op.chatId ? c : tagsOfMembers({ ...c, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId) }),
+            c.id !== op.chatId ? c : tagsOfMembers({ ...c, memberIds: c.memberIds.filter((u) => u !== op.userId), admins: c.admins.filter((u) => u !== op.userId), mods: c.mods?.filter((u) => u !== op.userId) }),
           ),
         },
         op.chatId,

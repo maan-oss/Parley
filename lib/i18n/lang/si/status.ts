@@ -320,4 +320,12 @@ export const si: Translation<typeof en> = {
   "music.allow": "ඉඩ දෙන්න",
   "music.fromFiles": "ගොනු වලින් තෝරන්න",
   "music.noneOnPhone": "මෙම දුරකථනයේ තවම සංගීතය නැත. ඔබේ ගොනු වලින් ගීතයක් තෝරන්න.",
+  "camera.refused": "Parley ට කැමරාව භාවිත කළ නොහැක. බ්‍රවුසර සැකසීම්වල අවසර දෙන්න, නැත්නම් ඔබේ ඡායාරූපවලින් තෝරන්න.",
+  "camera.gallery": "ඔබේ ඡායාරූප",
+  "camera.flash": "ෆ්ලෑෂ්",
+  "camera.dual": "කැමරා දෙකම",
+  "camera.collage": "කොලාජ්",
+  "camera.shutter": "ඡායාරූපයට තට්ටු කරන්න, වීඩියෝවට අල්ලාගෙන සිටින්න",
+  "camera.partOf": "ඡායාරූප {n}/{total}",
+  "privacy.byFolder": "සම්පූර්ණ ෆෝල්ඩරය තෝරන්න",
 };

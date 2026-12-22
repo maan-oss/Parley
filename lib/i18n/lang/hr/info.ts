@@ -436,4 +436,10 @@ export const hr: Translation<typeof en> = {
   "profile.unmute": "Uključi {name}",
   "profile.muted": "Poruke od {name} stizat će tiho",
   "profile.unmuted": "{name} više nije utišan",
+  "member.farewell": "Ostavite poruku (neobavezno)",
+  "member.farewellHint": "Vidi je samo {name}, kao vašu privatnu poruku.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Postavi za moderatora",
+  "member.unmod": "Ukloni kao moderatora",
+  "member.modHint": "Može brisati i uklanjati",
 };

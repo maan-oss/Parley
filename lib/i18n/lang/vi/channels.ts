@@ -177,5 +177,12 @@ export const vi: Translation<typeof en> = {
   "info.calendar": "Lịch",
   "info.qr": "Mã QR",
   "info.qrShare": "Chia sẻ liên kết",
-  "feed.search": "Search this channel",
+  "post.video": "Video từ {name}",
+  "info.role.admin": "Quản trị viên",
+  "info.role.editor": "Biên tập viên",
+  "info.role.moderator": "Người kiểm duyệt",
+  "info.roleSub.admin": "Đăng bài và quản lý bình luận",
+  "info.roleSub.editor": "Chỉ đăng bài",
+  "info.roleSub.moderator": "Chỉ quản lý bình luận",
+  "info.slowOff": "Tắt",
 };

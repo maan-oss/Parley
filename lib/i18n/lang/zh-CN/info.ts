@@ -417,4 +417,10 @@ export const zhCN: Translation<typeof en> = {
   "profile.unmute": "取消 {name} 的静音",
   "profile.muted": "来自 {name} 的消息将静音送达",
   "profile.unmuted": "已取消 {name} 的静音",
+  "member.farewell": "给对方留言（可选）",
+  "member.farewellHint": "只有 {name} 能看到，会作为你的私信发送。",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "设为版主",
+  "member.unmod": "取消版主",
+  "member.modHint": "可删除消息和移除成员",
 };

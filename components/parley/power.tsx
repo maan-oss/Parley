@@ -70,7 +70,7 @@ export function useBattery(): BatteryReading {
 }
 
 // Whether power saving is on now, for this choice and this battery.
-export function powerSaveOn(choice: PowerSaving | undefined, battery: BatteryReading): boolean {
+export function powerSaveOn(choice: PowerSaving | undefined, battery: BatteryReading, below = AUTO_BELOW): boolean {
   if (choice === "on") return true;
-  return choice === "auto" && battery.known && !battery.charging && battery.level < AUTO_BELOW;
+  return choice === "auto" && battery.known && !battery.charging && battery.level < below;
 }

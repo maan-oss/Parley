@@ -320,4 +320,12 @@ export const fi: Translation<typeof en> = {
   "music.allow": "Salli",
   "music.fromFiles": "Valitse tiedostoista",
   "music.noneOnPhone": "Tässä puhelimessa ei ole vielä musiikkia. Valitse kappale tiedostoistasi.",
+  "camera.refused": "Parley ei voi käyttää kameraa. Salli se selaimen asetuksissa tai valitse kuvistasi.",
+  "camera.gallery": "Kuvanne",
+  "camera.flash": "Salama",
+  "camera.dual": "Molemmat kamerat",
+  "camera.collage": "Kollaasi",
+  "camera.shutter": "Napauta kuvaan, pidä videoon",
+  "camera.partOf": "Kuva {n}/{total}",
+  "privacy.byFolder": "Valitse koko kansio",
 };

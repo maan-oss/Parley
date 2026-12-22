@@ -36,7 +36,10 @@ import {
   type ChannelPoll,
   type ChannelPollDraft,
   type ChannelPost,
+  CHANNEL_SLOW,
+  CHANNEL_STAFF,
   type ChannelRole,
+  type ChannelStaff,
   type ChannelView,
   type FollowedChannel,
   type Reaction,
@@ -101,32 +104,36 @@ export interface Place {
   role: ChannelRole;
   // Followers may comment on its posts.
   comments: boolean;
+  // Seconds between one person's comments (slow mode), 0 for none.
+  slow: number;
 }
+
+const staffOf = (v: string): ChannelStaff => ((CHANNEL_STAFF as readonly string[]).includes(v) ? (v as ChannelStaff) : "admin");
 
 // The viewer's place in a channel, or null when there is no such channel. An admin row without a follow (which unfollowing
 // removes, so it shouldn't happen) counts for nothing.
 export async function placeIn(viewer: string, channelId: string): Promise<Place | null> {
-  const row = await one<{ owner_id: string; comments: boolean; admin: boolean; follows: boolean }>(
-    `SELECT c.owner_id, c.comments,
-        EXISTS (SELECT 1 FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?) AS admin,
+  const row = await one<{ owner_id: string; comments: boolean; slow_seconds: number | null; staff: string | null; follows: boolean }>(
+    `SELECT c.owner_id, c.comments, c.slow_seconds,
+        (SELECT a.role FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?) AS staff,
         EXISTS (SELECT 1 FROM channel_follows f WHERE f.channel_id = c.id AND f.user_id = ?) AS follows
        FROM channels c WHERE c.id = ?`,
     [viewer, viewer, channelId],
   );
   if (!row) return null;
-  const role: ChannelRole = row.owner_id === viewer ? "owner" : row.follows && row.admin ? "admin" : row.follows ? "follower" : null;
-  return { ownerId: row.owner_id, role, comments: !!row.comments };
+  const role: ChannelRole = row.owner_id === viewer ? "owner" : row.follows && row.staff ? staffOf(row.staff) : row.follows ? "follower" : null;
+  return { ownerId: row.owner_id, role, comments: !!row.comments, slow: Number(row.slow_seconds ?? 0) };
 }
 
 // Whether the viewer may change or delete a post (or a scheduled one): the owner any, an admin only their own. A post with no
 // author is from before admins, so it is the owner's.
 export function mayChange(place: Place, viewer: string, authorId: string | null): boolean {
-  return place.role === "owner" || (place.role === "admin" && authorId === viewer);
+  return place.role === "owner" || ((place.role === "admin" || place.role === "editor") && authorId === viewer);
 }
 
 // The refusal for someone who may not change a post: an admin's is about whose post it is.
 export function changeRefusal(place: Place | null): Failure {
-  return place?.role === "admin" ? failure("channels.notYourPost") : failure("channels.adminOnly");
+  return place?.role === "admin" || place?.role === "editor" ? failure("channels.notYourPost") : failure("channels.adminOnly");
 }
 
 // How someone is shown in a channel: their name and colour, and their photo as their privacy lets the viewer see it.
@@ -254,6 +261,7 @@ interface PostRow {
   id: string;
   body: string;
   media: string | null;
+  mime: string | null;
   poll: string | null;
   author_id: string | null;
   created_at: number;
@@ -267,7 +275,7 @@ interface PostRow {
 async function postsIn(viewer: string, channelId: string, place: Place, only?: string): Promise<ChannelPost[]> {
   const staff = canPost(place.role);
   const rows = await all<PostRow>(
-    `SELECT p.id, p.body, p.media, p.poll, p.author_id, p.created_at, p.edited_at,
+    `SELECT p.id, p.body, p.media, (SELECT x.mime FROM media x WHERE x.id = p.media) AS mime, p.poll, p.author_id, p.created_at, p.edited_at,
         (SELECT COUNT(*) FROM channel_comments k WHERE k.post_id = p.id) AS comments,
         ${staff ? "(SELECT COUNT(*) FROM channel_views v WHERE v.post_id = p.id)" : "NULL"} AS views
        FROM channel_posts p WHERE p.channel_id = ?${only ? " AND p.id = ?" : ""}
@@ -291,6 +299,7 @@ async function postsIn(viewer: string, channelId: string, place: Place, only?: s
       id: r.id,
       body: r.body,
       media: r.media,
+      ...(r.mime?.startsWith("video/") ? { video: true } : {}),
       at: Number(r.created_at),
       reactions: reactions.get(r.id) ?? [],
       comments: Number(r.comments ?? 0),
@@ -330,7 +339,8 @@ export async function checkDraft(viewer: string, input: { body: unknown; media: 
 export async function mediaRefusal(author: string, media: string): Promise<Failure | null> {
   const file = await one<{ owner_id: string; mime: string; size: number }>("SELECT owner_id, mime, size FROM media WHERE id = ?", [media]);
   if (!file || file.owner_id !== author || Number(file.size) <= 0) return failure("channels.mediaMissing");
-  if (!file.mime.startsWith("image/")) return failure("channels.mediaNotImage");
+  // A short video, whole in one upload, goes as a picture does.
+  if (!file.mime.startsWith("image/") && file.mime !== "video/mp4" && file.mime !== "video/webm") return failure("channels.mediaNotImage");
   return null;
 }
 
@@ -451,7 +461,7 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
   if (!place) return null;
   const following = row.muted !== null && row.muted !== undefined;
   return {
-    channel: { ...infoOf(row), owner: place.role === "owner", role: place.role, following, muted: following && !!row.muted, comments: place.comments },
+    channel: { ...infoOf(row), owner: place.role === "owner", role: place.role, following, muted: following && !!row.muted, comments: place.comments, slow: place.slow },
     posts: following ? await postsIn(viewer, channelId, place) : null,
     similar: await similarTo(viewer, channelId),
   };
@@ -479,7 +489,7 @@ async function similarTo(viewer: string, channelId: string): Promise<ChannelInfo
 // The channels this person owns or runs: the ones they may share a status update with, to their followers.
 export async function postingChannelsFor(viewer: string): Promise<{ id: string; name: string; hue: number }[]> {
   const rows = await all<{ id: string; name: string; hue: number | string }>(
-    "SELECT c.id, c.name, c.hue FROM channels c WHERE c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a JOIN channel_follows f ON f.channel_id = a.channel_id AND f.user_id = a.user_id WHERE a.channel_id = c.id AND a.user_id = ?) ORDER BY c.name",
+    "SELECT c.id, c.name, c.hue FROM channels c WHERE c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a JOIN channel_follows f ON f.channel_id = a.channel_id AND f.user_id = a.user_id WHERE a.channel_id = c.id AND a.user_id = ? AND a.role <> 'moderator') ORDER BY c.name",
     [viewer, viewer],
   );
   return rows.map((r) => ({ id: r.id, name: r.name, hue: Number(r.hue) }));
@@ -581,6 +591,16 @@ export async function setCommentsOn(viewer: string, channelId: string, on: boole
   if (!place) return failure("channels.notFound");
   if (place.role !== "owner") return failure("channels.ownerOnly");
   await run("UPDATE channels SET comments = ? WHERE id = ?", [on, channelId]);
+  return { ok: true };
+}
+
+// Slow mode: how long each person waits between comments. Its owner's and admins' to set; it never holds the people who run it.
+export async function setSlow(viewer: string, channelId: string, seconds: number): Promise<Result> {
+  if (!CHANNEL_ID.test(channelId) || !(CHANNEL_SLOW as readonly number[]).includes(seconds)) return failure("channels.notFound");
+  const place = await placeIn(viewer, channelId);
+  if (!place) return failure("channels.notFound");
+  if (place.role !== "owner" && place.role !== "admin") return failure("channels.ownerOnly");
+  await run("UPDATE channels SET slow_seconds = ? WHERE id = ?", [seconds, channelId]);
   return { ok: true };
 }
 
@@ -730,19 +750,19 @@ export async function deletePost(viewer: string, postId: string): Promise<Result
 // ----- Admins -----
 
 // The channel's owner and its admins, in the order they were made admins, for anyone who follows it.
-export async function adminsOf(viewer: string, channelId: string): Promise<Result<{ owner: ChannelPerson | null; admins: ChannelPerson[] }>> {
+export async function adminsOf(viewer: string, channelId: string): Promise<Result<{ owner: ChannelPerson | null; admins: (ChannelPerson & { role: ChannelStaff })[] }>> {
   if (!CHANNEL_ID.test(channelId)) return failure("channels.notFound");
   const place = await placeIn(viewer, channelId);
   if (!place) return failure("channels.notFound");
   if (!place.role) return failure("channels.followFirst");
-  const rows = await all<{ user_id: string }>("SELECT user_id FROM channel_admins WHERE channel_id = ? ORDER BY added_at, user_id", [channelId]);
+  const rows = await all<{ user_id: string; role: string }>("SELECT user_id, role FROM channel_admins WHERE channel_id = ? ORDER BY added_at, user_id", [channelId]);
   const people = new Map((await usersFor(viewer, [place.ownerId, ...rows.map((r) => r.user_id)])).map((u) => [u.id, personOf(u)]));
   return {
     ok: true,
     owner: people.get(place.ownerId) ?? null,
     admins: rows.flatMap((r) => {
       const p = people.get(r.user_id);
-      return p ? [p] : [];
+      return p ? [{ ...p, role: staffOf(r.role) }] : [];
     }),
   };
 }
@@ -773,8 +793,9 @@ export async function followersToPick(viewer: string, channelId: string, query: 
 }
 
 // Makes a follower an admin, or stops them being one. Only the owner may, and a channel has at most CHANNEL_ADMINS_MAX.
-export async function setAdmin(viewer: string, channelId: string, userId: string, on: boolean): Promise<Result> {
+export async function setAdmin(viewer: string, channelId: string, userId: string, on: boolean, as: ChannelStaff = "admin"): Promise<Result> {
   if (!CHANNEL_ID.test(channelId)) return failure("channels.notFound");
+  const role = staffOf(as);
   if (typeof userId !== "string" || !userId || userId.length > 100) return failure("channels.adminNotFollower");
   const place = await placeIn(viewer, channelId);
   if (!place) return failure("channels.notFound");
@@ -789,10 +810,13 @@ export async function setAdmin(viewer: string, channelId: string, userId: string
   return tx(async (): Promise<Result> => {
     if (!(await followsChannel(userId, channelId))) return failure("channels.adminNotFollower");
     const already = await one("SELECT 1 FROM channel_admins WHERE channel_id = ? AND user_id = ?", [channelId, userId]);
-    if (already) return { ok: true };
+    if (already) {
+      await run("UPDATE channel_admins SET role = ? WHERE channel_id = ? AND user_id = ?", [role, channelId, userId]);
+      return { ok: true };
+    }
     const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM channel_admins WHERE channel_id = ?", [channelId]);
     if (Number(count?.n ?? 0) >= CHANNEL_ADMINS_MAX) return failure("channels.adminsFull", { max: CHANNEL_ADMINS_MAX });
-    await run("INSERT INTO channel_admins (channel_id, user_id, added_at) VALUES (?, ?, ?)", [channelId, userId, Date.now()]);
+    await run("INSERT INTO channel_admins (channel_id, user_id, added_at, role) VALUES (?, ?, ?, ?)", [channelId, userId, Date.now(), role]);
     return { ok: true };
   });
 }

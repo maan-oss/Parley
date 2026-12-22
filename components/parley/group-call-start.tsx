@@ -57,7 +57,7 @@ export function GroupCallMenu({ chat, portrait = false }: { chat: Chat; portrait
           if (live.voiceChat) return here ? undefined : void groupController.join(chat.id, chat.name, chat.hue);
           router.push(groupCallHref(chat.id, live.media, live));
         }}
-        className="bar-button hit-area relative inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-[transform,background-color] duration-base active:scale-[0.92]"
+        className="crisp-face hit-area relative inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-[transform,background-color] duration-base active:scale-[0.92]"
       >
         {live.voiceChat ? <AudioLines size={20} strokeWidth={1.8} aria-hidden /> : <Video size={22} />}
       </button>,
@@ -204,8 +204,8 @@ function CallMorph({ onVoice, onVideo }: { onVoice: () => void; onVideo: () => v
       layout
       transition={reduce ? { duration: 0 } : GROW}
       // The radius is given to motion so the corners stay round while the pill stretches.
-      style={{ borderRadius: 20 }}
-      className="relative flex h-10 shrink-0 items-center overflow-hidden bg-foreground/[0.065]"
+      style={{ borderRadius: 22 }}
+      className="crisp-face relative flex h-11 shrink-0 items-center overflow-hidden px-0.5"
     >
       <AnimatePresence initial={false} mode="popLayout">
         {open ? (

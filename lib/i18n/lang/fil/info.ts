@@ -417,4 +417,10 @@ export const fil: Translation<typeof en> = {
   "profile.unmute": "I-unmute si {name}",
   "profile.muted": "Darating nang tahimik ang mga mensahe ni {name}",
   "profile.unmuted": "Na-unmute si {name}",
+  "member.farewell": "Mag-iwan ng note (opsyonal)",
+  "member.farewellHint": "Si {name} lang ang makakakita, bilang pribadong mensahe mula sa iyo.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Gawing moderator",
+  "member.unmod": "Alisin bilang moderator",
+  "member.modHint": "Puwedeng magbura at mag-alis",
 };

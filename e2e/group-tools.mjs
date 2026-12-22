@@ -430,7 +430,7 @@ try {
   const linkShown = await thread(A).getByText(LINK).count();
   const helloShown = await thread(A).getByText(HELLO).count();
   log(linkShown > 0 && helloShown === 0, "the Links filter shows the message with a link, and not the others");
-  log((await A.locator("[data-chat-search]").getByText("1 found").count()) === 1, "the search says how many it found");
+  log((await A.locator("[data-search-foot]").getByText("1 found").count()) === 1, "the search says how many it found");
   await shot(A, "5-a-search-links.png");
   await A.getByRole("button", { name: "Search by date", exact: true }).click();
   const dateSheet = A.getByRole("dialog", { name: "Go to date" });

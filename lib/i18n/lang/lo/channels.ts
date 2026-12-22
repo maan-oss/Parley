@@ -177,5 +177,12 @@ export const lo: Translation<typeof en> = {
   "info.calendar": "ປະຕິທິນ",
   "info.qr": "ລະຫັດ QR",
   "info.qrShare": "ແບ່ງປັນລິ້ງ",
-  "feed.search": "Search this channel",
+  "post.video": "ວິດີໂອຈາກ {name}",
+  "info.role.admin": "ຜູ້ດູແລ",
+  "info.role.editor": "ບັນນາທິການ",
+  "info.role.moderator": "ຜູ້ດູແລ",
+  "info.roleSub.admin": "ໂພສ ແລະ ດູແລຄຳເຫັນ",
+  "info.roleSub.editor": "ໂພສເທົ່ານັ້ນ",
+  "info.roleSub.moderator": "ດູແລຄຳເຫັນເທົ່ານັ້ນ",
+  "info.slowOff": "ປິດ",
 };

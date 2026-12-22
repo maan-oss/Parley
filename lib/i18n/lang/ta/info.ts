@@ -417,4 +417,10 @@ export const ta: Translation<typeof en> = {
   "profile.unmute": "{name} ஒலியடக்கத்தை நீக்கு",
   "profile.muted": "{name} செய்திகள் ஒலியின்றி வரும்",
   "profile.unmuted": "{name} ஒலியடக்கம் நீக்கப்பட்டது",
+  "member.farewell": "குறிப்பு விடுங்கள் (விருப்பம்)",
+  "member.farewellHint": "{name} மட்டுமே உங்கள் தனிப்பட்ட செய்தியாகப் பார்ப்பார்.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "மதிப்பீட்டாளராக்கு",
+  "member.unmod": "மதிப்பீட்டாளரிலிருந்து நீக்கு",
+  "member.modHint": "அழிக்கவும் நீக்கவும் முடியும்",
 };

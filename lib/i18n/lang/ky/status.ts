@@ -320,4 +320,12 @@ export const ky: Translation<typeof en> = {
   "music.allow": "Уруксат берүү",
   "music.fromFiles": "Файлдардан тандоо",
   "music.noneOnPhone": "Бул телефондо азырынча музыка жок. Файлдарыңыздан ыр тандаңыз.",
+  "camera.refused": "Parley камераны колдоно албайт. Браузер жөндөөлөрүнөн уруксат бериңиз же сүрөттөрүңүздөн тандаңыз.",
+  "camera.gallery": "Сиздин сүрөттөрүңүз",
+  "camera.flash": "Жарк",
+  "camera.dual": "Эки камера",
+  "camera.collage": "Коллаж",
+  "camera.shutter": "Сүрөт үчүн басыңыз, видео үчүн кармап туруңуз",
+  "camera.partOf": "Сүрөт {n}/{total}",
+  "privacy.byFolder": "Бүт папканы тандоо",
 };

@@ -417,4 +417,10 @@ export const ja: Translation<typeof en> = {
   "profile.unmute": "{name}のミュートを解除",
   "profile.muted": "{name}からのメッセージは音なしで届きます",
   "profile.unmuted": "{name}のミュートを解除しました",
+  "member.farewell": "メモを残す（任意）",
+  "member.farewellHint": "あなたからの個人メッセージとして、{name}さんだけに表示されます。",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "モデレーターにする",
+  "member.unmod": "モデレーターから外す",
+  "member.modHint": "削除と退会ができます",
 };

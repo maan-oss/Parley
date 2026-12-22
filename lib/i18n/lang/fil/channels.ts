@@ -177,5 +177,12 @@ export const fil: Translation<typeof en> = {
   "info.calendar": "Kalendaryo",
   "info.qr": "QR code",
   "info.qrShare": "Ibahagi ang link",
-  "feed.search": "Search this channel",
+  "post.video": "Video mula kay {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Editor",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Nagpo-post at nag-aasikaso ng mga komento",
+  "info.roleSub.editor": "Nagpo-post lang",
+  "info.roleSub.moderator": "Nag-aasikaso lang ng mga komento",
+  "info.slowOff": "Naka-off",
 };

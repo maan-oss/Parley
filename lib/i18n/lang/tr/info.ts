@@ -417,4 +417,10 @@ export const tr: Translation<typeof en> = {
   "profile.unmute": "{name} sesini aç",
   "profile.muted": "{name} mesajları sessiz gelecek",
   "profile.unmuted": "{name} artık sessizde değil",
+  "member.farewell": "Not bırak (isteğe bağlı)",
+  "member.farewellHint": "Yalnızca {name} görür, senden özel mesaj olarak.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Moderatör yap",
+  "member.unmod": "Moderatörlükten çıkar",
+  "member.modHint": "Silebilir ve çıkarabilir",
 };

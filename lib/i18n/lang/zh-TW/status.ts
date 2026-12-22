@@ -320,4 +320,12 @@ export const zhTW: Translation<typeof en> = {
   "music.allow": "允許",
   "music.fromFiles": "從檔案選擇",
   "music.noneOnPhone": "這支手機上還沒有音樂。請從你的檔案中選一首歌。",
+  "camera.refused": "Parley 無法使用相機。請在瀏覽器設定中允許，或從你的照片中選擇。",
+  "camera.gallery": "你的照片",
+  "camera.flash": "閃光燈",
+  "camera.dual": "雙鏡頭",
+  "camera.collage": "拼貼",
+  "camera.shutter": "輕點拍照，按住錄影",
+  "camera.partOf": "第 {n} 張，共 {total} 張",
+  "privacy.byFolder": "選擇整個資料夾",
 };

@@ -453,4 +453,10 @@ export const ga: Translation<typeof en> = {
   "profile.unmute": "Díbhalbhaigh {name}",
   "profile.muted": "Tiocfaidh teachtaireachtaí ó {name} go ciúin",
   "profile.unmuted": "Níl {name} balbhaithe a thuilleadh",
+  "member.farewell": "Fág nóta (roghnach)",
+  "member.farewellHint": "{name} amháin a fheiceann é, mar theachtaireacht phríobháideach uait.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Déan modhnóir de",
+  "member.unmod": "Bain mar mhodhnóir",
+  "member.modHint": "Is féidir leis scriosadh agus baint",
 };

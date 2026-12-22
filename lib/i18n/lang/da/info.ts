@@ -417,4 +417,10 @@ export const da: Translation<typeof en> = {
   "profile.unmute": "Slå {name} til",
   "profile.muted": "Beskeder fra {name} kommer lydløst",
   "profile.unmuted": "{name} er slået til igen",
+  "member.farewell": "Efterlad en hilsen (valgfrit)",
+  "member.farewellHint": "Kun {name} ser den, som en privat besked fra dig.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Gør til moderator",
+  "member.unmod": "Fjern som moderator",
+  "member.modHint": "Kan slette og fjerne",
 };

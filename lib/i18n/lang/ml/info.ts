@@ -417,4 +417,10 @@ export const ml: Translation<typeof en> = {
   "profile.unmute": "{name} അൺമ്യൂട്ട് ചെയ്യുക",
   "profile.muted": "{name}-ന്റെ സന്ദേശങ്ങൾ ശബ്ദമില്ലാതെ വരും",
   "profile.unmuted": "{name} അൺമ്യൂട്ട് ചെയ്തു",
+  "member.farewell": "ഒരു കുറിപ്പ് ഇടൂ (നിർബന്ധമില്ല)",
+  "member.farewellHint": "{name} മാത്രമേ കാണൂ, നിങ്ങളുടെ സ്വകാര്യ സന്ദേശമായി.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "മോഡറേറ്റർ ആക്കുക",
+  "member.unmod": "മോഡറേറ്റർ സ്ഥാനം മാറ്റുക",
+  "member.modHint": "മായ്ക്കാനും നീക്കാനും കഴിയും",
 };

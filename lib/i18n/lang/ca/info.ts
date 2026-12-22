@@ -424,4 +424,10 @@ export const ca: Translation<typeof en> = {
   "profile.unmute": "Deixa de silenciar {name}",
   "profile.muted": "Els missatges de {name} arribaran sense so",
   "profile.unmuted": "{name} ja no està silenciat",
+  "member.farewell": "Deixa-li una nota (opcional)",
+  "member.farewellHint": "Només {name} la veu, com a missatge privat teu.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Fes moderador",
+  "member.unmod": "Treu com a moderador",
+  "member.modHint": "Pot esborrar i expulsar",
 };

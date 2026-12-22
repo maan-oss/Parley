@@ -320,4 +320,12 @@ export const fil: Translation<typeof en> = {
   "music.allow": "Payagan",
   "music.fromFiles": "Pumili mula sa files",
   "music.noneOnPhone": "Wala pang musika sa phone na ito. Pumili ng kanta mula sa files mo.",
+  "camera.refused": "Hindi magamit ng Parley ang camera. Payagan ito sa settings ng browser, o pumili sa mga litrato mo.",
+  "camera.gallery": "Mga larawan mo",
+  "camera.flash": "Flash",
+  "camera.dual": "Dalawang camera",
+  "camera.collage": "Collage",
+  "camera.shutter": "Tapikin para sa litrato, diinan para sa video",
+  "camera.partOf": "Litrato {n} ng {total}",
+  "privacy.byFolder": "Pumili ng buong folder",
 };

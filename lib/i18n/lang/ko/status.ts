@@ -320,4 +320,12 @@ export const ko: Translation<typeof en> = {
   "music.allow": "허용",
   "music.fromFiles": "파일에서 선택",
   "music.noneOnPhone": "이 휴대폰에 아직 음악이 없어요. 파일에서 노래를 골라 주세요.",
+  "camera.refused": "Parley가 카메라를 사용할 수 없어요. 브라우저 설정에서 허용하거나 사진에서 선택하세요.",
+  "camera.gallery": "내 사진",
+  "camera.flash": "플래시",
+  "camera.dual": "두 카메라",
+  "camera.collage": "콜라주",
+  "camera.shutter": "탭하면 사진, 길게 누르면 동영상",
+  "camera.partOf": "사진 {n}/{total}",
+  "privacy.byFolder": "폴더 전체 선택",
 };

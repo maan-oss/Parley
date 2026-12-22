@@ -369,7 +369,7 @@ try {
     if (!/Video message/.test(text)) throw new Error(`reads “${text.replace(/\s+/g, " ")}”`);
   });
   await check("Ada opens it once, round, and then it reads Opened", async () => {
-    await A.locator("[data-view-once-bubble]").nth(onceBefore).getByRole("button", { name: "Open view once video", exact: true }).tap();
+    await A.locator("[data-view-once-bubble]").nth(onceBefore).getByRole("button", { name: "Open view once video", exact: true }).tap({ timeout: 8000 }).catch((e) => { throw new Error(e.message.replace(/\n/g, " ~ ").slice(0, 1500)); });
     const viewer = A.getByRole("dialog", { name: "View once video", exact: true });
     await viewer.waitFor({ timeout: T });
     const shape = await until(
@@ -387,7 +387,8 @@ try {
     await shot(A, "12b-phone-view-once-open");
     await A.keyboard.press("Escape");
     await viewer.waitFor({ state: "detached", timeout: 8000 });
-    await A.locator("[data-view-once-bubble]").nth(onceBefore).getByText("Opened").waitFor({ timeout: 8000 });
+    // Opened, it leaves the chat altogether.
+    await A.locator("[data-view-once-bubble]").nth(onceBefore).waitFor({ state: "detached", timeout: 8000 });
     return `${shape.w}px`;
   });
 

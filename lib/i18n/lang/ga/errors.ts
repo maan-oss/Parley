@@ -501,4 +501,5 @@ export const ga: Translation<typeof en> = {
   "auth.oauthTwoStep": "Tá fíorú dhá chéim ar an gcuntas seo. Sínigh isteach le d'ainm úsáideora agus do phasfhocal.",
   "auth.oauthTaken": "Tá cuntas Parley ag an gcuntas sin cheana. Sínigh isteach leis sin ina ionad.",
   "qr.tooMany": "An iomarca cód nua in éineacht. Bain triail eile as i gceann nóiméid.",
+  "channels.videoTooLong": "Tá an físeán sin rófhada. Bain triail as ceann faoi bhun nóiméid.",
 };

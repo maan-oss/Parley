@@ -320,4 +320,12 @@ export const lo: Translation<typeof en> = {
   "music.allow": "ອະນຸຍາດ",
   "music.fromFiles": "ເລືອກຈາກໄຟລ໌",
   "music.noneOnPhone": "ຍັງບໍ່ມີເພງໃນໂທລະສັບນີ້. ເລືອກເພງຈາກໄຟລ໌ຂອງທ່ານ.",
+  "camera.refused": "Parley ໃຊ້ກ້ອງບໍ່ໄດ້. ອະນຸຍາດໃນການຕັ້ງຄ່າບຣາວເຊີ ຫຼື ເລືອກຈາກຮູບຂອງທ່ານ.",
+  "camera.gallery": "ຮູບຂອງທ່ານ",
+  "camera.flash": "ແຟລັດ",
+  "camera.dual": "ກ້ອງທັງສອງ",
+  "camera.collage": "ຄໍລາຈ",
+  "camera.shutter": "ແຕະເພື່ອຖ່າຍຮູບ, ກົດຄ້າງເພື່ອວິດີໂອ",
+  "camera.partOf": "ຮູບທີ {n} ຈາກ {total}",
+  "privacy.byFolder": "ເລືອກທັງໂຟນເດີ",
 };

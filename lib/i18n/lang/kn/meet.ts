@@ -209,5 +209,5 @@ export const kn: Translation<typeof en> = {
   "translate.serverBody": "ಅನುವಾದಕ್ಕಾಗಿ ಸಂದೇಶದ ಪದಗಳು ಈ ಸಾಧನದಿಂದ ಹೊರಹೋಗುತ್ತವೆ, ಮತ್ತು ಅವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
   "translate.serverBodyPhone": "ಅನುವಾದಕ್ಕಾಗಿ ಸಂದೇಶದ ಪದಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಿಂದ ಹೊರಹೋಗುತ್ತವೆ, ಮತ್ತು ಅವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ.",
   "translate.notNow": "ಈಗ ಬೇಡ",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "ನಿಮಗೇನು ಇಷ್ಟ?",
 };

@@ -320,4 +320,12 @@ export const id: Translation<typeof en> = {
   "music.allow": "Izinkan",
   "music.fromFiles": "Pilih dari file",
   "music.noneOnPhone": "Belum ada musik di ponsel ini. Pilih lagu dari file-mu.",
+  "camera.refused": "Parley tidak bisa memakai kamera. Izinkan di pengaturan browser, atau pilih dari fotomu.",
+  "camera.gallery": "Foto Anda",
+  "camera.flash": "Lampu kilat",
+  "camera.dual": "Kedua kamera",
+  "camera.collage": "Kolase",
+  "camera.shutter": "Ketuk untuk foto, tahan untuk video",
+  "camera.partOf": "Foto {n} dari {total}",
+  "privacy.byFolder": "Pilih satu folder penuh",
 };

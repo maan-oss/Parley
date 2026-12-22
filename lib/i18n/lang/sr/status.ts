@@ -336,4 +336,12 @@ export const sr: Translation<typeof en> = {
   "music.allow": "Дозволи",
   "music.fromFiles": "Изабери из датотека",
   "music.noneOnPhone": "На овом телефону још нема музике. Изаберите песму из датотека.",
+  "camera.refused": "Parley не може да користи камеру. Дозволите у подешавањима прегледача или изаберите из слика.",
+  "camera.gallery": "Vaše fotografije",
+  "camera.flash": "Блиц",
+  "camera.dual": "Обе камере",
+  "camera.collage": "Колаж",
+  "camera.shutter": "Додирните за слику, држите за видео",
+  "camera.partOf": "Слика {n} од {total}",
+  "privacy.byFolder": "Изабери целу фасциклу",
 };

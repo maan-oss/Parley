@@ -177,5 +177,12 @@ export const kk: Translation<typeof en> = {
   "info.calendar": "Күнтізбе",
   "info.qr": "QR коды",
   "info.qrShare": "Сілтемемен бөлісу",
-  "feed.search": "Search this channel",
+  "post.video": "{name} жіберген бейне",
+  "info.role.admin": "Әкімші",
+  "info.role.editor": "Редактор",
+  "info.role.moderator": "Модератор",
+  "info.roleSub.admin": "Жариялайды және пікірлерді қарайды",
+  "info.roleSub.editor": "Тек жариялайды",
+  "info.roleSub.moderator": "Тек пікірлерді қарайды",
+  "info.slowOff": "Өшірулі",
 };

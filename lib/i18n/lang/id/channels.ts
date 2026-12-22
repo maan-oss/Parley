@@ -177,5 +177,12 @@ export const id: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "Kode QR",
   "info.qrShare": "Bagikan tautan",
-  "feed.search": "Search this channel",
+  "post.video": "Video dari {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Editor",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Memposting dan mengurus komentar",
+  "info.roleSub.editor": "Hanya memposting",
+  "info.roleSub.moderator": "Hanya mengurus komentar",
+  "info.slowOff": "Mati",
 };

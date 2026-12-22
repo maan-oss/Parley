@@ -191,5 +191,12 @@ export const sl: Translation<typeof en> = {
   "info.calendar": "Koledar",
   "info.qr": "Koda QR",
   "info.qrShare": "Deli povezavo",
-  "feed.search": "Search this channel",
+  "post.video": "Videoposnetek osebe {name}",
+  "info.role.admin": "Skrbnik",
+  "info.role.editor": "Urednik",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Objavlja in skrbi za komentarje",
+  "info.roleSub.editor": "Samo objavlja",
+  "info.roleSub.moderator": "Samo skrbi za komentarje",
+  "info.slowOff": "Izklopljeno",
 };

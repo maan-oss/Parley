@@ -20,6 +20,7 @@ import {
   reportChannel,
   setAdmin,
   setCommentsOn,
+  setSlow,
   setFollow,
   setMuted,
   setReaction,
@@ -38,6 +39,7 @@ import { failure } from "@/lib/i18n/errors";
 import {
   CHANNEL_ID,
   canPost,
+  type ChannelStaff,
   type ChannelComment,
   type ChannelInsights,
   type ChannelOverview,
@@ -200,9 +202,15 @@ export async function setChannelComments(channelId: string, on: boolean): Promis
   return setCommentsOn(me, String(channelId), on === true);
 }
 
+export async function setChannelSlow(channelId: string, seconds: number): Promise<Result> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  return setSlow(me, String(channelId), Number(seconds));
+}
+
 // ----- Admins -----
 
-export async function channelAdmins(channelId: string): Promise<Result<{ owner: ChannelPerson | null; admins: ChannelPerson[] }>> {
+export async function channelAdmins(channelId: string): Promise<Result<{ owner: ChannelPerson | null; admins: (ChannelPerson & { role: ChannelStaff })[] }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
   return adminsOf(me, String(channelId));
@@ -215,10 +223,10 @@ export async function findChannelFollowers(channelId: string, query: string): Pr
   return followersToPick(me, String(channelId), typeof query === "string" ? query : "");
 }
 
-export async function setChannelAdmin(channelId: string, userId: string, on: boolean): Promise<Result> {
+export async function setChannelAdmin(channelId: string, userId: string, on: boolean, role: ChannelStaff = "admin"): Promise<Result> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
-  return setAdmin(me, String(channelId), String(userId), on === true);
+  return setAdmin(me, String(channelId), String(userId), on === true, role);
 }
 
 // ----- Insights -----

@@ -209,5 +209,5 @@ export const ms: Translation<typeof en> = {
   "translate.serverBody": "Perkataan dalam mesej keluar daripada peranti ini untuk diterjemahkan dan tidak disimpan.",
   "translate.serverBodyPhone": "Perkataan dalam mesej keluar daripada telefon anda untuk diterjemahkan dan tidak disimpan.",
   "translate.notNow": "Bukan sekarang",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Apa yang anda suka?",
 };

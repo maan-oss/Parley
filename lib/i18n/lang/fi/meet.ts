@@ -209,5 +209,5 @@ export const fi: Translation<typeof en> = {
   "translate.serverBody": "Viestin sanat lähtevät tältä laitteelta käännettäviksi, eikä niitä säilytetä.",
   "translate.serverBodyPhone": "Viestin sanat lähtevät puhelimeltanne käännettäviksi, eikä niitä säilytetä.",
   "translate.notNow": "Ei nyt",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Mistä pidät?",
 };

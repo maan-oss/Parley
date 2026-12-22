@@ -177,5 +177,12 @@ export const sw: Translation<typeof en> = {
   "info.calendar": "Kalenda",
   "info.qr": "Msimbo wa QR",
   "info.qrShare": "Shiriki kiungo",
-  "feed.search": "Search this channel",
+  "post.video": "Video kutoka kwa {name}",
+  "info.role.admin": "Msimamizi",
+  "info.role.editor": "Mhariri",
+  "info.role.moderator": "Msimamizi",
+  "info.roleSub.admin": "Huchapisha na kusimamia maoni",
+  "info.roleSub.editor": "Huchapisha tu",
+  "info.roleSub.moderator": "Husimamia maoni tu",
+  "info.slowOff": "Imezimwa",
 };

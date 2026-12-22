@@ -361,4 +361,12 @@ export const ar: Translation<typeof en> = {
   "music.allow": "سماح",
   "music.fromFiles": "اختر من الملفات",
   "music.noneOnPhone": "لا توجد موسيقى على هذا الهاتف بعد. اختر أغنية من ملفاتك.",
+  "camera.refused": "لا يستطيع Parley استخدام الكاميرا. اسمح بذلك في إعدادات المتصفح، أو اختر من صورك.",
+  "camera.gallery": "صورك",
+  "camera.flash": "الفلاش",
+  "camera.dual": "الكاميرتان معًا",
+  "camera.collage": "كولاج",
+  "camera.shutter": "اضغط لصورة، واستمر لفيديو",
+  "camera.partOf": "الصورة {n} من {total}",
+  "privacy.byFolder": "اختيار مجلد كامل",
 };

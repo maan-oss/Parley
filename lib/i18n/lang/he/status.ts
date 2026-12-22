@@ -325,4 +325,12 @@ export const he: Translation<typeof en> = {
   "music.allow": "אישור",
   "music.fromFiles": "בחירה מהקבצים",
   "music.noneOnPhone": "עדיין אין מוזיקה בטלפון הזה. אפשר לבחור שיר מהקבצים.",
+  "camera.refused": "Parley לא יכול להשתמש במצלמה. אפשרו זאת בהגדרות הדפדפן, או בחרו מהתמונות.",
+  "camera.gallery": "התמונות שלך",
+  "camera.flash": "פלאש",
+  "camera.dual": "שתי המצלמות",
+  "camera.collage": "קולאז׳",
+  "camera.shutter": "הקשה לתמונה, החזקה לסרטון",
+  "camera.partOf": "תמונה {n} מתוך {total}",
+  "privacy.byFolder": "בחירת תיקייה שלמה",
 };

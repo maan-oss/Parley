@@ -417,4 +417,10 @@ export const af: Translation<typeof en> = {
   "profile.unmute": "Ontdemp {name}",
   "profile.muted": "Boodskappe van {name} kom stil",
   "profile.unmuted": "{name} is ontdemp",
+  "member.farewell": "Los ’n nota (opsioneel)",
+  "member.farewellHint": "Net {name} sien dit, as ’n private boodskap van jou.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Maak moderator",
+  "member.unmod": "Verwyder as moderator",
+  "member.modHint": "Kan uitvee en verwyder",
 };

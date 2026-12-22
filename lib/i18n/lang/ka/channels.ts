@@ -177,5 +177,12 @@ export const ka: Translation<typeof en> = {
   "info.calendar": "კალენდარი",
   "info.qr": "QR კოდი",
   "info.qrShare": "ბმულის გაზიარება",
-  "feed.search": "Search this channel",
+  "post.video": "ვიდეო: {name}",
+  "info.role.admin": "ადმინისტრატორი",
+  "info.role.editor": "რედაქტორი",
+  "info.role.moderator": "მოდერატორი",
+  "info.roleSub.admin": "აქვეყნებს და უვლის კომენტარებს",
+  "info.roleSub.editor": "მხოლოდ აქვეყნებს",
+  "info.roleSub.moderator": "მხოლოდ კომენტარებს უვლის",
+  "info.slowOff": "გამორთული",
 };

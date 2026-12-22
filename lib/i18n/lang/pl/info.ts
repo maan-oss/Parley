@@ -443,4 +443,10 @@ export const pl: Translation<typeof en> = {
   "profile.unmute": "Wyłącz wyciszenie {name}",
   "profile.muted": "Wiadomości od {name} przyjdą bez dźwięku",
   "profile.unmuted": "{name} nie jest już wyciszony",
+  "member.farewell": "Zostaw wiadomość (opcjonalnie)",
+  "member.farewellHint": "Zobaczy ją tylko {name}, jako prywatną wiadomość od Ciebie.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Mianuj moderatorem",
+  "member.unmod": "Usuń z moderatorów",
+  "member.modHint": "Może usuwać treści i osoby",
 };

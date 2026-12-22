@@ -320,4 +320,12 @@ export const da: Translation<typeof en> = {
   "music.allow": "Tillad",
   "music.fromFiles": "Vælg fra filer",
   "music.noneOnPhone": "Der er ingen musik på denne telefon endnu. Vælg en sang fra dine filer.",
+  "camera.refused": "Parley kan ikke bruge kameraet. Tillad det i browserens indstillinger, eller vælg fra dine billeder.",
+  "camera.gallery": "Dine fotos",
+  "camera.flash": "Blitz",
+  "camera.dual": "Begge kameraer",
+  "camera.collage": "Collage",
+  "camera.shutter": "Tryk for billede, hold for video",
+  "camera.partOf": "Billede {n} af {total}",
+  "privacy.byFolder": "Vælg en hel mappe",
 };

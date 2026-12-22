@@ -72,16 +72,16 @@ export function SearchFoot({ query, count, at, onStep, listing, onListing, onDat
         className="crisp-face flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-4 text-[14.5px] font-medium transition-[scale] duration-150 active:scale-[0.98]"
       >
         <span aria-live="polite" className={cn("truncate tabular-nums", !count && "text-muted-foreground")}>
-          {!count ? (words ? t("thread.search.noResults") : t("thread.search.start")) : listing ? t("thread.search.found", { count }) : t("thread.search.position", { at: format.number(at + 1), count: format.number(count) })}
+          {!count ? (words ? t("thread.pdf.find.none") : t("settings.search.placeholder")) : listing ? t("thread.search.found", { count }) : t("thread.pdf.find.count", { n: format.number(at + 1), count: format.number(count) })}
         </span>
         {onListing && count > 0 && <span aria-hidden className="text-muted-foreground">{listing ? <MessageSquare size={16} strokeWidth={2} /> : <List size={17} strokeWidth={2} />}</span>}
       </button>
       {!listing && (
         <>
-          <button type="button" aria-label={t("thread.search.older")} title={t("thread.search.older")} disabled={at + 1 >= count} onClick={() => onStep(1)} className={key}>
+          <button type="button" aria-label={t("thread.pdf.find.previous")} title={t("thread.pdf.find.previous")} disabled={at + 1 >= count} onClick={() => onStep(1)} className={key}>
             <ChevronUp size={22} strokeWidth={2} aria-hidden />
           </button>
-          <button type="button" aria-label={t("thread.search.newer")} title={t("thread.search.newer")} disabled={at <= 0} onClick={() => onStep(-1)} className={key}>
+          <button type="button" aria-label={t("thread.pdf.find.next")} title={t("thread.pdf.find.next")} disabled={at <= 0} onClick={() => onStep(-1)} className={key}>
             <ChevronDown size={22} strokeWidth={2} aria-hidden />
           </button>
         </>

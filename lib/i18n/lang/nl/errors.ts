@@ -486,4 +486,5 @@ export const nl: Translation<typeof en> = {
   "auth.oauthTwoStep": "Dit account gebruikt verificatie in twee stappen. Log in met je gebruikersnaam en wachtwoord.",
   "auth.oauthTaken": "Dat account heeft al een Parley-account. Log daarmee in.",
   "qr.tooMany": "Te veel nieuwe codes tegelijk. Probeer het over een minuut opnieuw.",
+  "channels.videoTooLong": "Die video is te lang. Probeer er een van minder dan een minuut.",
 };

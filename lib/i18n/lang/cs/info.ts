@@ -436,4 +436,10 @@ export const cs: Translation<typeof en> = {
   "profile.unmute": "Zrušit ztlumení {name}",
   "profile.muted": "Zprávy od {name} přijdou potichu",
   "profile.unmuted": "{name} už není ztlumen",
+  "member.farewell": "Nechte vzkaz (nepovinné)",
+  "member.farewellHint": "Uvidí ho jen {name} jako soukromou zprávu od vás.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Jmenovat moderátorem",
+  "member.unmod": "Odebrat roli moderátora",
+  "member.modHint": "Může mazat a odebírat",
 };

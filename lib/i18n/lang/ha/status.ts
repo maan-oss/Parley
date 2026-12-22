@@ -320,4 +320,12 @@ export const ha: Translation<typeof en> = {
   "music.allow": "Bari",
   "music.fromFiles": "Zaɓi daga fayiloli",
   "music.noneOnPhone": "Babu waƙa a wannan wayar tukuna. Zaɓi waƙa daga fayilolinka.",
+  "camera.refused": "Parley ba zai iya amfani da kyamara ba. Ba da izini a saitunan burauza, ko zaɓi daga hotunanka.",
+  "camera.gallery": "Hotunanku",
+  "camera.flash": "Walƙiya",
+  "camera.dual": "Kyamarori biyu",
+  "camera.collage": "Haɗin hotuna",
+  "camera.shutter": "Taɓa don hoto, riƙe don bidiyo",
+  "camera.partOf": "Hoto {n} cikin {total}",
+  "privacy.byFolder": "Zaɓi babban fayil gaba ɗaya",
 };

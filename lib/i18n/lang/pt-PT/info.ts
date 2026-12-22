@@ -423,4 +423,10 @@ export const ptPT: Translation<typeof en> = {
   "profile.unmute": "Reativar som de {name}",
   "profile.muted": "As mensagens de {name} chegam sem som",
   "profile.unmuted": "{name} já não está silenciado",
+  "member.farewell": "Deixe uma nota (opcional)",
+  "member.farewellHint": "Só {name} a vê, como mensagem privada sua.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Tornar moderador",
+  "member.unmod": "Remover como moderador",
+  "member.modHint": "Pode apagar e remover",
 };

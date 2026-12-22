@@ -417,4 +417,10 @@ export const ko: Translation<typeof en> = {
   "profile.unmute": "{name} 알림 켜기",
   "profile.muted": "{name}의 메시지가 소리 없이 와요",
   "profile.unmuted": "{name} 알림을 켰어요",
+  "member.farewell": "메모 남기기(선택)",
+  "member.farewellHint": "내가 보낸 개인 메시지로 {name} 님만 볼 수 있어요.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "운영자로 지정",
+  "member.unmod": "운영자에서 해제",
+  "member.modHint": "삭제하고 내보낼 수 있음",
 };

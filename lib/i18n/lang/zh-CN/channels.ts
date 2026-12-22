@@ -177,5 +177,12 @@ export const zhCN: Translation<typeof en> = {
   "info.calendar": "日历",
   "info.qr": "二维码",
   "info.qrShare": "分享链接",
-  "feed.search": "Search this channel",
+  "post.video": "来自 {name} 的视频",
+  "info.role.admin": "管理员",
+  "info.role.editor": "编辑",
+  "info.role.moderator": "版主",
+  "info.roleSub.admin": "发帖并管理评论",
+  "info.roleSub.editor": "仅发帖",
+  "info.roleSub.moderator": "仅管理评论",
+  "info.slowOff": "关闭",
 };

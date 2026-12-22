@@ -184,5 +184,12 @@ export const ca: Translation<typeof en> = {
   "info.calendar": "Calendari",
   "info.qr": "Codi QR",
   "info.qrShare": "Comparteix l’enllaç",
-  "feed.search": "Search this channel",
+  "post.video": "Vídeo de {name}",
+  "info.role.admin": "Administrador",
+  "info.role.editor": "Editor",
+  "info.role.moderator": "Moderador",
+  "info.roleSub.admin": "Publica i cuida els comentaris",
+  "info.roleSub.editor": "Només publica",
+  "info.roleSub.moderator": "Només cuida els comentaris",
+  "info.slowOff": "Desactivat",
 };

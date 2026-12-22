@@ -1,12 +1,13 @@
 "use client";
 
+import { RemoveMemberSheet, type Removing } from "./remove-member";
 import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
 import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AtSign, CalendarDays, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
+import { AtSign, CalendarDays, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, MessageSquareWarning, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
@@ -23,7 +24,7 @@ import { useToggleFavorite } from "./favorite-toggle";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isMuted, muteSummary } from "@/lib/mute";
-import { addGroupMembers, chatLockStatus, communityDetails, lockChat, openDirect, unlockChat } from "@/app/actions";
+import { photoOpened, addGroupMembers, chatLockStatus, communityDetails, lockChat, openDirect, unlockChat } from "@/app/actions";
 import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from "@/lib/e2e/group";
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
@@ -92,6 +93,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const chatPlans = useChatPlans(chat);
   const [starredOpen, setStarredOpen] = useState(false);
   const [more, setMore] = useState<{ x: number; y: number } | null>(null);
+  const [removing, setRemoving] = useState<Removing | null>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [editText, setEditText] = useState<null | "name" | "description">(null);
   const [editingContact, setEditingContact] = useState(false);
@@ -200,7 +202,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const voices = messages.filter((m) => m.kind === "voice" && m.meta.src && !m.deleted);
   const starred = messages.filter((m) => m.starred && !m.deleted);
   // You first, then the admins, then everyone else by name, as WhatsApp lists them.
-  const rank = (id: Id) => (id === state.me.id ? 0 : chat.admins.includes(id) ? 1 : 2);
+  const rank = (id: Id) => (id === state.me.id ? 0 : chat.admins.includes(id) ? 1 : chat.mods?.includes(id) ? 2 : 3);
   const members = chat.memberIds
     .map((id) => state.users[id])
     .filter(Boolean)
@@ -211,6 +213,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const manyMembers = members.length > MEMBERS_SHOWN + 2;
   const memberRow = (u: User) => {
     const admin = chat.admins.includes(u.id);
+    const mod = !admin && !!chat.mods?.includes(u.id);
     const tag = tags[u.id];
     const body = (
       <>
@@ -227,6 +230,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           </span>
         </span>
         {admin && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-foreground/75">{t("info.admin")}</span>}
+        {mod && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-foreground/75" data-mod-tag>{t("channels.info.role.moderator")}</span>}
       </>
     );
     return u.isMe || chat.exited ? (
@@ -258,6 +262,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const isShortcut = state.shortcuts.includes(chat.id);
   // What this person may do here, by the group's rules. The server checks the same rules.
   const amAdmin = isGroup && !chat.exited && chat.admins.includes(state.me.id);
+  const amMod = isGroup && !chat.exited && !amAdmin && !!chat.mods?.includes(state.me.id);
   // Chat privacy (export, forwarding and saving media off): admins in a group, either person in a one-to-one chat.
   const canSetPrivacy = !chat.exited && (chat.kind === "direct" || amAdmin);
   const canAddPeople = mayInGroup(chat, state.me.id, "addMembers");
@@ -366,6 +371,15 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     const u = state.users[id];
     const firstName = u?.name.split(" ")[0] ?? t("info.them");
     const isAdmin = chat.admins.includes(id);
+    const isMod = !!chat.mods?.includes(id);
+    const removeItem: MenuItem = {
+      key: "remove",
+      label: t("info.member.remove", { name: firstName }),
+      icon: UserMinus,
+      danger: true,
+      divider: true,
+      onSelect: () => setRemoving({ chatId: chat.id, group: chat.name, id, name: firstName, hue: state.users[id]?.hue ?? 0, photo: state.users[id]?.photo }),
+    };
     const items: MenuItem[] = [{ key: "message", label: t("info.member.message", { name: firstName }), icon: MessageCircle, onSelect: () => void messagePerson(id) }];
     // An admin sets or clears anyone's member tag.
     if (mayTag(chat, state.me.id, id)) {
@@ -400,23 +414,20 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                   run: () => act({ type: "admin", chatId: chat.id, userId: id, value: true, message: null }),
                 }),
             },
-        {
-          key: "remove",
-          label: t("info.member.remove", { name: firstName }),
-          icon: UserMinus,
-          danger: true,
-          divider: true,
-          onSelect: () =>
-            setConfirm({
-              title: t("info.member.removeTitle", { name: firstName, group: chat.name }),
-              body: t("info.member.removeBody", { name: firstName }),
-              label: t("info.member.removeAction"),
-              danger: true,
-              run: () => act({ type: "removeMember", chatId: chat.id, userId: id, message: null }),
-            }),
-        },
+        ...(isAdmin
+          ? []
+          : [
+              {
+                key: "moderator",
+                label: t(isMod ? "info.member.unmod" : "info.member.mod"),
+                detail: isMod ? undefined : t("info.member.modHint"),
+                icon: MessageSquareWarning,
+                onSelect: () => act({ type: "admin", chatId: chat.id, userId: id, value: !isMod, mod: !isMod, message: null }),
+              } satisfies MenuItem,
+            ]),
+        removeItem,
       );
-    }
+    } else if (amMod && !isAdmin && !isMod && id !== state.me.id) items.push(removeItem);
     return items;
   };
 
@@ -550,6 +561,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             subject={chat.kind === "announcement" ? "channel" : isGroup ? "group" : "profile"}
             // An encrypted group's photo goes up encrypted, its reference sealed under the group's key (lib/e2e/group.ts).
             seal={isEncryptedGroup(chat)}
+            onSeen={partner && !selfChat ? () => void photoOpened(partner.id).catch(() => {}) : undefined}
             onSave={(src) => {
               act({ type: "chatPhoto", chatId: chat.id, src, message: null });
               toast(src ? t("info.photo.updated") : t("info.photo.removed"));
@@ -766,7 +778,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               onClick={() => act({ type: "joinApproval", chatId: chat.id, value: !chat.joinApproval })}
             />
           )}
-          {amAdmin && chat.kind === "group" && chat.joinApproval && <Row icon={UserPlus} title={t("info.requests.title")} onClick={() => setRequestsOpen(true)} />}
+          {(amAdmin || amMod) && chat.kind === "group" && chat.joinApproval && <Row icon={UserPlus} title={t("info.requests.title")} onClick={() => setRequestsOpen(true)} />}
           {amAdmin && chat.kind === "group" && <Row icon={SlidersHorizontal} title={t("info.permissions")} subtitle={<OneLine>{permissionsSummary(chat, t)}</OneLine>} onClick={() => setRulesOpen(true)} />}
         </Group>
 
@@ -995,6 +1007,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       </AnimatePresence>
       <ActionMenu open={!!more} onClose={() => setMore(null)} items={menu} anchor={more} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      <RemoveMemberSheet person={removing} onClose={() => setRemoving(null)} />
       {partner && !selfChat && <ContactEditSheet user={partner} open={editingContact} onClose={() => setEditingContact(false)} />}
       {mute.sheet}
       {decisions.sheets}

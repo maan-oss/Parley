@@ -44,7 +44,7 @@ import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from
 import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
-import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
+import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper, onPage } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { sameDay } from "@/lib/format";
@@ -178,13 +178,10 @@ const searchableWords = (m: Message) => messageText(m);
 function scrollBy(el: HTMLElement, dy: number) {
   el.scrollTop += dy;
 }
-const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
-// The Plus "Portrait" header (portrait-head.tsx) has no bar behind it: the messages fade out as they go up under it instead,
-// so the picture and the name stand on the wallpaper alone. Nothing shows round the picture or the name's tile (the header
-// ends 8px under the tile): the messages come in over a short way just under it, solid where they rest at the top.
-// The portrait header is see-through: the messages scroll on behind the picture, the name and the keys, and fade out only
-// near the very top of the screen, over the top keys' row (the safe area and about a key's height).
-const PORTRAIT_FADE =
+// Neither header has a bar behind it (the usual one's glass keys and name, or Plus's "Portrait", portrait-head.tsx): the
+// messages scroll on behind them, over the wallpaper, and fade out only near the very top of the screen, over the safe area
+// and about a key's height.
+const HEAD_FADE =
   "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 6px), #000 calc(env(safe-area-inset-top, 0px) + 58px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // While the chat is searched, the field and its kinds float under the header with no band behind them: the messages fade
 // out as they go up under them too, so the field and the pills stand on the wallpaper alone.
@@ -1321,6 +1318,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       const next = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
       return next.length ? { chatId, ids: next } : null;
     });
+  // What pulling a message the other way from a reply does: the person's own choice (Settings → Chats).
+  const quickSwipe = state.settings.quickSwipe ?? "forward";
+  const quickOn = (m: Message) => {
+    if (quickSwipe === "forward") setForwardMsgs([m]);
+    else if (quickSwipe === "star") act({ type: "star", messageId: m.id, value: !m.starred });
+    else if (quickSwipe === "react") act({ type: "react", messageId: m.id, emoji: "❤️", userId: state.me.id });
+    else if (quickSwipe === "copy") void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed")));
+  };
   const endPick = () => setPick(null);
   const starPicked = () => {
     const value = !pickedMsgs.every((m) => m.starred);
@@ -1328,8 +1333,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     endPick();
   };
   // Delete for everyone: the sender's own message within the window, or anyone's for an admin of this chat.
-  const isAdminHere = chat.admins.includes(state.me.id);
-  const everyoneOk = (m: Message, at: number) => !m.deleted && (m.senderId === state.me.id ? at - m.createdAt < UNSEND_WINDOW_MS : isAdminHere);
+  const isAdminHere = chat.admins.includes(state.me.id) || !!chat.mods?.includes(state.me.id);
+  const everyoneOk = (m: Message, at: number) => !m.deleted && (m.senderId === state.me.id ? at - m.createdAt < UNSEND_WINDOW_MS : isAdminHere && (chat.admins.includes(state.me.id) || !chat.admins.includes(m.senderId)));
   // A sheet that was opened from a lifted message has closed: the message goes back down (or away, once deleted).
   const release = () => setFocus((f) => (f?.held ? null : f));
   const deleteNow = (forEveryone: boolean) => {
@@ -1524,7 +1529,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           ...(bubbleChoice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(bubbleChoice)),
         }}
       >
-        <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? `${wall.css}, transparent` : "none"} reduce={reduceMotion} />
+        <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? onPage(wall.css, "transparent") : "none"} reduce={reduceMotion} />
         <div ref={headRef} data-searching={search !== null && !picked ? "" : undefined} className="group/head absolute inset-x-0 top-0 z-20 [&>header]:transition-[opacity,filter] [&>header]:duration-200 data-searching:[&>header]:pointer-events-none data-searching:[&>header]:opacity-0! data-searching:[&>header]:blur-[6px]">
           <AnimatePresence initial={false} mode="popLayout">
             {picked ? (
@@ -1638,11 +1643,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                 exit={{ opacity: 0, transform: "translateY(-10px)" }}
                 transition={spring}
-                className="glass-strong relative flex items-center gap-0 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! ps-0.5 pe-0.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:gap-2 md:px-4 md:py-0"
+                // No bar: glass keys and a glass name standing over the chat, the messages fading out as they go up behind them (Telegram's
+                // on an iPhone).
+                className="relative flex items-center gap-2 px-2.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
+                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="crisp-face size-11 split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
+                <div className="flex min-w-0 flex-1">
                 <button
                   data-chat-header
                   onClick={(e) => {
@@ -1652,13 +1660,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-0 pe-1.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] md:gap-3 md:ps-1.5"
+                  className="crisp-face flex h-11 max-w-full min-w-0 items-center gap-2 rounded-full ps-1 pe-4 text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5"
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
                         Someone with a live update has their story ring round it (StatusHalo). */}
                     <StatusHalo ring={storyRing} segments={[...storyPieces].map((c) => c === "1")}>
-                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
+                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={36} online={!!partner?.online && !blocked} />
                     </StatusHalo>
                   </span>
                   <span className="min-w-0 flex-1">
@@ -1705,28 +1713,29 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     </span>
                   </span>
                 </button>
+                </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {canCall && partner && (
                     // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
                     // The handset is drawn a little smaller than the camera, so the two weigh the same.
-                    <div className="head-key flex h-10 shrink-0 items-center rounded-full">
+                    <div className="crisp-face flex h-11 shrink-0 items-center rounded-full px-0.5">
                       <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => callNow(partner, "video")} />
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => callNow(partner, "voice")} />
                     </div>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" size="md" iconSize={20} className="head-key" onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="md" iconSize={20} className="crisp-face size-11" onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
                   {!safety && !guest && (
                     <IconButton
                       label={t("thread.moreOptions")}
                       icon={Ellipsis}
-                      tone="bar"
+                      tone="ghost"
                       size="md"
                       iconSize={20}
                       tip="bottom"
-                      className="head-key"
+                      className="crisp-face size-11"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
@@ -1841,7 +1850,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+var(--search-h,0px)+8px)] [--search-h:inherit] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
-          style={{ maskImage: search !== null ? SEARCH_FADE : portrait ? PORTRAIT_FADE : DOCK_FADE, WebkitMaskImage: search !== null ? SEARCH_FADE : portrait ? PORTRAIT_FADE : DOCK_FADE } as CSSProperties}
+          style={{ maskImage: search !== null ? SEARCH_FADE : HEAD_FADE, WebkitMaskImage: search !== null ? SEARCH_FADE : HEAD_FADE } as CSSProperties}
         >
           {/* Room for the header floating over the top. A spacer rather than padding, so the sticky banners and day
               labels below measure from the top of the scroll area in every browser. */}
@@ -2052,6 +2061,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           onReply={() => {
                             if (canReply) replyWith(m);
                           }}
+                          quick={safety || (quickSwipe === "forward" && (chat.advancedPrivacy || !forwardable(m))) || (quickSwipe === "copy" && m.kind !== "text") || m.meta.viewOnce ? "off" : quickSwipe}
+                          onQuick={() => quickOn(m)}
                           onFocus={(x, y, showMenu, bubble) => setFocus({ message: m, x, y, showMenu, bubble, rect: bubble?.getBoundingClientRect() ?? null, at: Date.now() })}
                           onReactions={() => setReactionsOf(m.id)}
                           onJump={jump}
@@ -3022,7 +3033,7 @@ function PickActions({
   ].filter(Boolean) as { key: string; label: string; icon: typeof Reply; run: () => void }[];
   return (
     <div className="flex shrink-0 items-center gap-2">
-      <div className="head-key flex h-10 items-center rounded-full">
+      <div className="crisp-face flex h-11 items-center rounded-full px-0.5">
         <AnimatePresence initial={false} mode="popLayout">
           {keys.map((k) => (
             <motion.button

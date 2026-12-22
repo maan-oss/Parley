@@ -325,4 +325,12 @@ export const ca: Translation<typeof en> = {
   "music.allow": "Permet",
   "music.fromFiles": "Tria dels fitxers",
   "music.noneOnPhone": "Encara no hi ha música en aquest telèfon. Tria una cançó dels teus fitxers.",
+  "camera.refused": "Parley no pot fer servir la càmera. Permet-ho a la configuració del navegador o tria una de les teves fotos.",
+  "camera.gallery": "Les seves fotos",
+  "camera.flash": "Flaix",
+  "camera.dual": "Les dues càmeres",
+  "camera.collage": "Collage",
+  "camera.shutter": "Toca per a una foto, mantén per a un vídeo",
+  "camera.partOf": "Foto {n} de {total}",
+  "privacy.byFolder": "Tria una carpeta sencera",
 };

@@ -320,4 +320,12 @@ export const ms: Translation<typeof en> = {
   "music.allow": "Benarkan",
   "music.fromFiles": "Pilih daripada fail",
   "music.noneOnPhone": "Belum ada muzik dalam telefon ini. Pilih lagu daripada fail anda.",
+  "camera.refused": "Parley tidak boleh menggunakan kamera. Benarkan dalam tetapan pelayar, atau pilih daripada foto anda.",
+  "camera.gallery": "Foto anda",
+  "camera.flash": "Denyar",
+  "camera.dual": "Kedua-dua kamera",
+  "camera.collage": "Kolaj",
+  "camera.shutter": "Ketik untuk foto, tahan untuk video",
+  "camera.partOf": "Foto {n} daripada {total}",
+  "privacy.byFolder": "Pilih seluruh folder",
 };

@@ -336,4 +336,12 @@ export const hr: Translation<typeof en> = {
   "music.allow": "Dopusti",
   "music.fromFiles": "Odaberi iz datoteka",
   "music.noneOnPhone": "Na ovom telefonu još nema glazbe. Odaberi pjesmu iz svojih datoteka.",
+  "camera.refused": "Parley ne može koristiti kameru. Dopustite to u postavkama preglednika ili odaberite iz fotografija.",
+  "camera.gallery": "Vaše fotografije",
+  "camera.flash": "Bljeskalica",
+  "camera.dual": "Obje kamere",
+  "camera.collage": "Kolaž",
+  "camera.shutter": "Dodirnite za fotografiju, držite za video",
+  "camera.partOf": "Fotografija {n} od {total}",
+  "privacy.byFolder": "Odaberi cijelu mapu",
 };

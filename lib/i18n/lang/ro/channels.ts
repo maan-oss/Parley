@@ -184,5 +184,12 @@ export const ro: Translation<typeof en> = {
   "info.calendar": "Calendar",
   "info.qr": "Cod QR",
   "info.qrShare": "Distribuie linkul",
-  "feed.search": "Search this channel",
+  "post.video": "Videoclip de la {name}",
+  "info.role.admin": "Administrator",
+  "info.role.editor": "Editor",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Publică și are grijă de comentarii",
+  "info.roleSub.editor": "Doar publică",
+  "info.roleSub.moderator": "Doar are grijă de comentarii",
+  "info.slowOff": "Dezactivat",
 };

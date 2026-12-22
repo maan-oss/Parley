@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { Clock3, MapPin, Repeat2, UserPlus } from "lucide-react";
+import { Clock3, MapPin, Pin, Repeat2, UserPlus } from "lucide-react";
 import { Send } from "./glyphs";
 import type { Meta } from "@/lib/types";
 import { Unfold, Button, ChoiceRow, choiceChip, Sheet, Spinner, Switch } from "./ui";
@@ -26,15 +26,15 @@ const EVENT_AHEAD = 2 * 365 * 24 * HOUR - 24 * HOUR;
 // Asks the open chat's composer to begin an event with a name and time filled in: { chatId, title, at }.
 export const EVENT_DRAFT = "parley:event-draft";
 
-export function EventSheet({ open, onClose, onCreate, draft }: { open: boolean; onClose: () => void; onCreate: (meta: Meta) => void; draft?: { title: string; at: number } | null }) {
+export function EventSheet({ open, onClose, onCreate, draft }: { open: boolean; onClose: () => void; onCreate: (meta: Meta, pin: boolean) => void; draft?: { title: string; at: number } | null }) {
   const { t } = useI18n();
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.event.new")}>
       <EventForm
         key={draft ? `${draft.at}:${draft.title}` : "new"}
         draft={draft ?? null}
-        onSend={(meta) => {
-          onCreate(meta);
+        onSend={(meta, pin) => {
+          onCreate(meta, pin);
           onClose();
         }}
       />
@@ -43,7 +43,7 @@ export function EventSheet({ open, onClose, onCreate, draft }: { open: boolean; 
 }
 
 // Mounted as the sheet opens, so each new event starts from now: the next whole hour at least half an hour away.
-function EventForm({ onSend, draft }: { onSend: (meta: Meta) => void; draft: { title: string; at: number } | null }) {
+function EventForm({ onSend, draft }: { onSend: (meta: Meta, pin: boolean) => void; draft: { title: string; at: number } | null }) {
   const { t } = useI18n();
   const [opened] = useState(() => Date.now());
   const [title, setTitle] = useState(() => draft?.title ?? "");
@@ -58,6 +58,8 @@ function EventForm({ onSend, draft }: { onSend: (meta: Meta) => void; draft: { t
   const [callLink, setCallLink] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Kept at the top of the chat until it is over.
+  const [pin, setPin] = useState(false);
   // The reminder for everyone who answers Going, in minutes before it starts, or null for none. An hour before by default.
   const [remind, setRemind] = useState<number | null>(60);
   const past = at < opened;
@@ -90,7 +92,7 @@ function EventForm({ onSend, draft }: { onSend: (meta: Meta) => void; draft: { t
       ...(guests ? { guests: true } : {}),
       ...(callUrl ? { callUrl } : {}),
       ...(remind !== null ? { remind } : {}),
-    });
+    }, pin);
   };
   const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
   const repeats: { value: EventRepeat | null; label: string }[] = [
@@ -182,6 +184,13 @@ function EventForm({ onSend, draft }: { onSend: (meta: Meta) => void; draft: { t
               {t("thread.event.allowGuests")}
             </span>
             <Switch checked={guests} onChange={setGuests} label={t("thread.event.allowGuests")} />
+          </div>
+          <div className="flex items-center justify-between gap-3 border-b border-foreground/[0.07] px-4 py-3">
+            <span className="flex items-center gap-2 text-[15px]">
+              <Pin size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+              {t("thread.event.pin")}
+            </span>
+            <Switch checked={pin} onChange={setPin} label={t("thread.event.pin")} />
           </div>
           <div className="flex flex-col px-4 py-3">
             <div className="flex items-center justify-between gap-3">

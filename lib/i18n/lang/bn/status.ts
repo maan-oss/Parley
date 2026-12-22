@@ -320,4 +320,12 @@ export const bn: Translation<typeof en> = {
   "music.allow": "অনুমতি দিন",
   "music.fromFiles": "ফাইল থেকে বাছুন",
   "music.noneOnPhone": "এই ফোনে এখনও কোনো গান নেই। আপনার ফাইল থেকে একটি গান বাছুন।",
+  "camera.refused": "Parley ক্যামেরা ব্যবহার করতে পারছে না। ব্রাউজারের সেটিংসে অনুমতি দিন বা আপনার ছবি থেকে বেছে নিন।",
+  "camera.gallery": "আপনার ছবি",
+  "camera.flash": "ফ্ল্যাশ",
+  "camera.dual": "দুই ক্যামেরা",
+  "camera.collage": "কোলাজ",
+  "camera.shutter": "ছবির জন্য ট্যাপ, ভিডিওর জন্য ধরে রাখুন",
+  "camera.partOf": "ছবি {n}/{total}",
+  "privacy.byFolder": "পুরো ফোল্ডার বাছুন",
 };

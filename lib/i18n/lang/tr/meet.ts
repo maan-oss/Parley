@@ -209,5 +209,5 @@ export const tr: Translation<typeof en> = {
   "translate.serverBody": "Mesajın sözcükleri çevrilmek üzere bu cihazdan çıkar ve saklanmaz.",
   "translate.serverBodyPhone": "Mesajın sözcükleri çevrilmek üzere telefonunuzdan çıkar ve saklanmaz.",
   "translate.notNow": "Şimdi değil",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Nelerden hoşlanırsın?",
 };

@@ -424,4 +424,10 @@ export const fr: Translation<typeof en> = {
   "profile.unmute": "Réactiver {name}",
   "profile.muted": "Les messages de {name} arriveront sans son",
   "profile.unmuted": "{name} n’est plus en sourdine",
+  "member.farewell": "Laisser un mot (facultatif)",
+  "member.farewellHint": "Seul {name} le verra, en message privé de votre part.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Nommer modérateur",
+  "member.unmod": "Retirer comme modérateur",
+  "member.modHint": "Peut supprimer et exclure",
 };

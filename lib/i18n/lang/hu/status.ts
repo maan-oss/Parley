@@ -320,4 +320,12 @@ export const hu: Translation<typeof en> = {
   "music.allow": "Engedélyezés",
   "music.fromFiles": "Választás a fájlokból",
   "music.noneOnPhone": "Ezen a telefonon még nincs zene. Válassz dalt a fájljaid közül.",
+  "camera.refused": "A Parley nem tudja használni a kamerát. Engedélyezd a böngésző beállításaiban, vagy válassz a fotóidból.",
+  "camera.gallery": "Saját fotók",
+  "camera.flash": "Vaku",
+  "camera.dual": "Mindkét kamera",
+  "camera.collage": "Kollázs",
+  "camera.shutter": "Koppints fotóhoz, tartsd nyomva videóhoz",
+  "camera.partOf": "{n}. fotó / {total}",
+  "privacy.byFolder": "Egész mappa kiválasztása",
 };

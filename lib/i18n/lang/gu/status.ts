@@ -320,4 +320,12 @@ export const gu: Translation<typeof en> = {
   "music.allow": "મંજૂરી આપો",
   "music.fromFiles": "ફાઇલોમાંથી પસંદ કરો",
   "music.noneOnPhone": "આ ફોનમાં હજી કોઈ સંગીત નથી. તમારી ફાઇલોમાંથી ગીત પસંદ કરો.",
+  "camera.refused": "Parley કૅમેરા વાપરી શકતું નથી. બ્રાઉઝરના સેટિંગમાં મંજૂરી આપો અથવા તમારા ફોટામાંથી પસંદ કરો.",
+  "camera.gallery": "તમારા ફોટા",
+  "camera.flash": "ફ્લૅશ",
+  "camera.dual": "બંને કૅમેરા",
+  "camera.collage": "કોલાજ",
+  "camera.shutter": "ફોટા માટે ટૅપ, વીડિયો માટે દબાવી રાખો",
+  "camera.partOf": "ફોટો {n}/{total}",
+  "privacy.byFolder": "આખું ફોલ્ડર પસંદ કરો",
 };

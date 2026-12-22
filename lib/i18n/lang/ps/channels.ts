@@ -177,5 +177,12 @@ export const ps: Translation<typeof en> = {
   "info.calendar": "جنتري",
   "info.qr": "QR کوډ",
   "info.qrShare": "لینک شریک کړئ",
-  "feed.search": "Search this channel",
+  "post.video": "د {name} ویډیو",
+  "info.role.admin": "ادمین",
+  "info.role.editor": "سمونګر",
+  "info.role.moderator": "څارونکی",
+  "info.roleSub.admin": "خپروي او تبصرې څاري",
+  "info.roleSub.editor": "یوازې خپروي",
+  "info.roleSub.moderator": "یوازې تبصرې څاري",
+  "info.slowOff": "بند",
 };

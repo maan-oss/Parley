@@ -443,4 +443,10 @@ export const ru: Translation<typeof en> = {
   "profile.unmute": "Включить звук {name}",
   "profile.muted": "Сообщения от {name} будут приходить без звука",
   "profile.unmuted": "Звук {name} включён",
+  "member.farewell": "Оставьте записку (необязательно)",
+  "member.farewellHint": "Её увидит только {name} как личное сообщение от вас.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Сделать модератором",
+  "member.unmod": "Снять с модераторов",
+  "member.modHint": "Может удалять и исключать",
 };

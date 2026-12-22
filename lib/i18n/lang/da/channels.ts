@@ -177,5 +177,12 @@ export const da: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-kode",
   "info.qrShare": "Del link",
-  "feed.search": "Search this channel",
+  "post.video": "Video fra {name}",
+  "info.role.admin": "Admin",
+  "info.role.editor": "Redaktør",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Slår op og passer kommentarer",
+  "info.roleSub.editor": "Slår kun op",
+  "info.roleSub.moderator": "Passer kun kommentarer",
+  "info.slowOff": "Fra",
 };

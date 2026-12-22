@@ -417,4 +417,10 @@ export const vi: Translation<typeof en> = {
   "profile.unmute": "Bật tiếng {name}",
   "profile.muted": "Tin nhắn từ {name} sẽ đến không âm thanh",
   "profile.unmuted": "Đã bật tiếng {name}",
+  "member.farewell": "Để lại lời nhắn (không bắt buộc)",
+  "member.farewellHint": "Chỉ {name} thấy, dưới dạng tin nhắn riêng từ bạn.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Đặt làm người kiểm duyệt",
+  "member.unmod": "Bỏ quyền kiểm duyệt",
+  "member.modHint": "Có thể xóa tin và người",
 };

@@ -11,7 +11,7 @@ import { haptic } from "@/lib/haptics";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
-import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { supplySrc, useFileSupply } from "@/lib/file-supply";
@@ -34,7 +34,7 @@ import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { ADDED_OPTIONS_MAX, EMPTY_BALLOT, OPTION_TEXT_MAX, addedId, addedOptions, castBallot, openBallots, sealBallot, type Ballot } from "@/lib/e2e/poll";
 import { MotionGlyph } from "./motion-glyph";
-import type { AlbumItem, Chat, Id, LinkPreview, Message, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
+import type { AlbumItem, Chat, Id, LinkPreview, Message, QuickSwipe, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
 import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "@/lib/message-meta";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -186,6 +186,9 @@ interface MessageRowProps {
   // Whether it glides to its new place when the chat around it changes size (the newest messages only).
   settles?: boolean;
   onReply: () => void;
+  // Pulled the other way: the person's quick action (Settings → Chats), or off.
+  quick?: QuickSwipe;
+  onQuick?: () => void;
   // Whether swiping replies now. Callbacks are not compared when a row decides whether to draw again (MessageRow), so what
   // onReply depends on comes as a prop too.
   replyable?: boolean;
@@ -239,6 +242,7 @@ export const MessageRow = memo(MessageRowView, (a, b) => {
     a.picked === b.picked &&
     a.pinned === b.pinned &&
     a.replyable === b.replyable &&
+    a.quick === b.quick &&
     a.tag === b.tag &&
     !!a.onReactions === !!b.onReactions &&
     sameOutgoing
@@ -305,7 +309,7 @@ function rowStateOf(state: State, users: State["users"], chat: Chat | undefined,
   return { ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] };
 }
 
-function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, settles = true, onReply, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, onOpenPerson, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
+function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, settles = true, onReply, quick = "off", onQuick, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, onOpenPerson, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
   "use memo";
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
@@ -317,6 +321,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const sending = !!outgoing && !outgoing.error;
   const replyHint = useTransform(x, [0, 56 * sign], [0, 1]);
   const replyScale = useTransform(x, [0, 56 * sign], [0.6, 1]);
+  const quickHint = useTransform(x, [0, -56 * sign], [0, 1]);
+  const quickScale = useTransform(x, [0, -56 * sign], [0.6, 1]);
   const bubbleRef = useRef<HTMLDivElement>(null);
   // A message you have just sent flies in from where you sent it (lib/send-flight.ts) rather than rising in place.
   const [flies] = useState(() => mine && m.ticks === "sending" && hasFlight(m.id, m.chatId));
@@ -358,7 +364,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   // A message deleted for everyone is only a line saying so: nothing to press, react to or open a menu on.
   const inert = m.deleted;
   // A swipe that can't reply (a chat you can't write in, a broadcast list) doesn't pull the bubble at all.
-  const noSwipe = inert || !replyable;
+  const quicks = quick !== "off" && !!onQuick && !inert;
+  const noSwipe = inert || (!replyable && !quicks);
   // Held: picking starts with this message (a menu is a tap away instead). Tapped: its menu.
   const press = useLongPress(
     () => onPick(),
@@ -376,6 +383,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   // Past the reply line the arrow fills and pops with a light tick, so the thumb knows letting go will reply; back short of
   // it (with a little give, so it doesn't flicker on the line) it empties again.
   const armed = useRef(false);
+  const quickArmed = useRef(false);
+  const quickRef = useRef<HTMLSpanElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
   const popRef = useRef<HTMLSpanElement>(null);
   const arm = (on: boolean) => {
@@ -392,6 +401,12 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const onDrag = (_: unknown, info: PanInfo) => {
     if (picking || outgoing || inert) return;
     const along = info.offset.x * sign;
+    const other = quicks && -along > (quickArmed.current ? 46 : 56);
+    if (other !== quickArmed.current) {
+      quickArmed.current = other;
+      if (other) haptic("selection");
+      if (quickRef.current) quickRef.current.toggleAttribute("data-armed", other);
+    }
     if (!armed.current && along > 56) arm(true);
     else if (armed.current && along < 46) arm(false);
   };
@@ -401,7 +416,10 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
       springTo(x, 0, spring);
       return;
     }
+    quickArmed.current = false;
+    quickRef.current?.removeAttribute("data-armed");
     if (info.offset.x * sign > 56) replyRef.current();
+    else if (quicks && info.offset.x * -sign > 56) onQuick?.();
     springTo(x, 0, spring);
   };
 
@@ -498,7 +516,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         data-media-src={m.meta.src?.startsWith("/media/") ? m.meta.src : undefined}
         style={{ x, transformOrigin: mine ? "100% 100%" : "0% 100%" }}
         drag={picking || noSwipe ? false : "x"}
-        dragConstraints={sign === 1 ? { left: 0, right: 72 } : { left: -72, right: 0 }}
+        dragConstraints={sign === 1 ? { left: quicks ? -72 : 0, right: replyable ? 72 : 0 } : { left: replyable ? -72 : 0, right: quicks ? 72 : 0 }}
         dragElastic={0.12}
         dragDirectionLock
         onDrag={onDrag}
@@ -545,6 +563,16 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             <span ref={popRef} className="grid place-items-center">
               <Reply size={15} className="rtl:-scale-x-100" />
             </span>
+          </motion.span>
+        )}
+        {quicks && (
+          <motion.span
+            ref={quickRef}
+            aria-hidden
+            style={{ opacity: quickHint, scale: quickScale }}
+            className="absolute top-1/2 -start-9 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground transition-colors duration-150 data-armed:bg-foreground data-armed:text-background"
+          >
+            {quick === "forward" ? <Forward size={15} className="rtl:-scale-x-100" /> : quick === "react" ? <Heart size={15} /> : quick === "star" ? <Star size={15} /> : <Copy size={15} />}
           </motion.span>
         )}
         {!quoted && !m.deleted && asked && <ProductQuote card={asked} mine={mine} own={asked.seller === state.me.id} />}

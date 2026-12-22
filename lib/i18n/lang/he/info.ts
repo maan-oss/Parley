@@ -423,4 +423,10 @@ export const he: Translation<typeof en> = {
   "profile.unmute": "ביטול השתקת {name}",
   "profile.muted": "הודעות מ־{name} יגיעו בשקט",
   "profile.unmuted": "ההשתקה של {name} בוטלה",
+  "member.farewell": "השאירו הודעה (לא חובה)",
+  "member.farewellHint": "רק {name} יראה אותה, כהודעה פרטית ממך.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "הפיכה למנחה",
+  "member.unmod": "הסרה מתפקיד מנחה",
+  "member.modHint": "יכול למחוק ולהסיר",
 };

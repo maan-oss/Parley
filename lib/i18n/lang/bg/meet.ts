@@ -209,5 +209,5 @@ export const bg: Translation<typeof en> = {
   "translate.serverBody": "Думите от съобщението напускат това устройство за превод и не се запазват.",
   "translate.serverBodyPhone": "Думите от съобщението напускат телефона ви за превод и не се запазват.",
   "translate.notNow": "Не сега",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Какво харесвате?",
 };

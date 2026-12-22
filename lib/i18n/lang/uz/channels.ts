@@ -177,5 +177,12 @@ export const uz: Translation<typeof en> = {
   "info.calendar": "Taqvim",
   "info.qr": "QR kod",
   "info.qrShare": "Havolani ulashish",
-  "feed.search": "Search this channel",
+  "post.video": "{name} dan video",
+  "info.role.admin": "Administrator",
+  "info.role.editor": "Muharrir",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Joylaydi va izohlarga qaraydi",
+  "info.roleSub.editor": "Faqat joylaydi",
+  "info.roleSub.moderator": "Faqat izohlarga qaraydi",
+  "info.slowOff": "O‘chiq",
 };

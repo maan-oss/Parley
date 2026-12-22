@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { Bell, BellOff, Lock, MessageCircle } from "lucide-react";
 import type { Id, User } from "@/lib/types";
-import { profileOf } from "@/app/actions";
+import { photoOpened, profileOf } from "@/app/actions";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { EditablePhoto, ViewableBanner } from "./profile-photo";
@@ -41,7 +41,7 @@ export function PersonSheet({ person, onClose, onMessage, layer }: { person: { i
         <ViewableBanner name={name} banner={user?.banner} hue={user?.hue ?? 210} className="rounded-[22px]" />
         <div className="-mt-[46px] flex flex-col items-center gap-1 px-2 text-center">
           <div data-photo-above className="rounded-full ring-[5px] ring-(--sheet-bg,var(--background))">
-            <EditablePhoto still over name={name} hue={user?.hue ?? 210} photo={user?.photo ?? ""} size={92} canEdit={false} subject="profile" onSave={() => {}} />
+            <EditablePhoto still over name={name} hue={user?.hue ?? 210} photo={user?.photo ?? ""} size={92} canEdit={false} subject="profile" onSeen={user ? () => void photoOpened(user.id).catch(() => {}) : undefined} onSave={() => {}} />
           </div>
           <h2 dir="auto" className="mt-2 max-w-full truncate text-[23px] leading-tight font-bold tracking-[-0.02em]">
             {name}

@@ -417,4 +417,10 @@ export const mk: Translation<typeof en> = {
   "profile.unmute": "Вклучи го звукот на {name}",
   "profile.muted": "Пораките од {name} ќе доаѓаат тивко",
   "profile.unmuted": "Звукот на {name} е вклучен",
+  "member.farewell": "Оставете порака (по избор)",
+  "member.farewellHint": "Ја гледа само {name}, како ваша приватна порака.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Направи модератор",
+  "member.unmod": "Отстрани како модератор",
+  "member.modHint": "Може да брише и отстранува",
 };

@@ -417,4 +417,10 @@ export const hi: Translation<typeof en> = {
   "profile.unmute": "{name} को अनम्यूट करें",
   "profile.muted": "{name} के संदेश बिना आवाज़ आएँगे",
   "profile.unmuted": "{name} अनम्यूट हुए",
+  "member.farewell": "उनके लिए नोट छोड़ें (वैकल्पिक)",
+  "member.farewellHint": "यह सिर्फ़ {name} को दिखेगा, आपके निजी मैसेज के रूप में।",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "मॉडरेटर बनाएँ",
+  "member.unmod": "मॉडरेटर से हटाएँ",
+  "member.modHint": "मिटा और हटा सकते हैं",
 };

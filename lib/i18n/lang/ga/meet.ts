@@ -215,5 +215,5 @@ export const ga: Translation<typeof en> = {
   "translate.serverBody": "Fágann focail na teachtaireachta an gléas seo le haistriú, agus ní choimeádtar iad.",
   "translate.serverBodyPhone": "Fágann focail na teachtaireachta do fhón le haistriú, agus ní choimeádtar iad.",
   "translate.notNow": "Ní anois",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Cad is maith leat?",
 };

@@ -354,4 +354,12 @@ export const be: Translation<typeof en> = {
   "music.allow": "Дазволіць",
   "music.fromFiles": "Выбраць з файлаў",
   "music.noneOnPhone": "На гэтым тэлефоне пакуль няма музыкі. Выберыце песню з файлаў.",
+  "camera.refused": "Parley не можа выкарыстоўваць камеру. Дазвольце яе ў наладах браўзера або выберыце са сваіх фота.",
+  "camera.gallery": "Вашы фота",
+  "camera.flash": "Успышка",
+  "camera.dual": "Абедзве камеры",
+  "camera.collage": "Калаж",
+  "camera.shutter": "Дакраніцеся для фота, утрымлівайце для відэа",
+  "camera.partOf": "Фота {n} з {total}",
+  "privacy.byFolder": "Выбраць усю папку",
 };

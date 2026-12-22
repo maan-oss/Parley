@@ -359,4 +359,12 @@ export const ga: Translation<typeof en> = {
   "music.allow": "Ceadaigh",
   "music.fromFiles": "Roghnaigh ó chomhaid",
   "music.noneOnPhone": "Níl aon cheol ar an bhfón seo fós. Roghnaigh amhrán ó do chomhaid.",
+  "camera.refused": "Ní féidir le Parley an ceamara a úsáid. Ceadaigh é i socruithe do bhrabhsálaí, nó roghnaigh ó do ghrianghraif.",
+  "camera.gallery": "Do ghrianghraif",
+  "camera.flash": "Splanc",
+  "camera.dual": "An dá cheamara",
+  "camera.collage": "Colláis",
+  "camera.shutter": "Tapáil le haghaidh grianghraif, coinnigh le haghaidh físeáin",
+  "camera.partOf": "Grianghraf {n} as {total}",
+  "privacy.byFolder": "Roghnaigh fillteán iomlán",
 };

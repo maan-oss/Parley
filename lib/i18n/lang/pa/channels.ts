@@ -177,5 +177,12 @@ export const pa: Translation<typeof en> = {
   "info.calendar": "ਕੈਲੰਡਰ",
   "info.qr": "QR ਕੋਡ",
   "info.qrShare": "ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ",
-  "feed.search": "Search this channel",
+  "post.video": "{name} ਦੀ ਵੀਡੀਓ",
+  "info.role.admin": "ਐਡਮਿਨ",
+  "info.role.editor": "ਸੰਪਾਦਕ",
+  "info.role.moderator": "ਮਾਡਰੇਟਰ",
+  "info.roleSub.admin": "ਪੋਸਟ ਕਰਦੇ ਹਨ ਤੇ ਟਿੱਪਣੀਆਂ ਸੰਭਾਲਦੇ ਹਨ",
+  "info.roleSub.editor": "ਸਿਰਫ਼ ਪੋਸਟ",
+  "info.roleSub.moderator": "ਸਿਰਫ਼ ਟਿੱਪਣੀਆਂ ਸੰਭਾਲਦੇ ਹਨ",
+  "info.slowOff": "ਬੰਦ",
 };

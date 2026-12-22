@@ -177,5 +177,12 @@ export const ko: Translation<typeof en> = {
   "info.calendar": "캘린더",
   "info.qr": "QR 코드",
   "info.qrShare": "링크 공유",
-  "feed.search": "Search this channel",
+  "post.video": "{name}님의 동영상",
+  "info.role.admin": "관리자",
+  "info.role.editor": "편집자",
+  "info.role.moderator": "운영자",
+  "info.roleSub.admin": "게시하고 댓글을 관리해요",
+  "info.roleSub.editor": "게시만 해요",
+  "info.roleSub.moderator": "댓글만 관리해요",
+  "info.slowOff": "꺼짐",
 };

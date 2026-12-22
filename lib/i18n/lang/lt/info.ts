@@ -436,4 +436,10 @@ export const lt: Translation<typeof en> = {
   "profile.unmute": "Įjungti {name} garsą",
   "profile.muted": "{name} žinutės ateis tyliai",
   "profile.unmuted": "{name} nebėra nutildytas",
+  "member.farewell": "Palik žinutę (nebūtina)",
+  "member.farewellHint": "Ją matys tik {name} kaip privačią tavo žinutę.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Skirti moderatoriumi",
+  "member.unmod": "Pašalinti iš moderatorių",
+  "member.modHint": "Gali ištrinti ir pašalinti",
 };

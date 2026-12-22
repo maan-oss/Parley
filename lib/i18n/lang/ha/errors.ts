@@ -486,4 +486,5 @@ export const ha: Translation<typeof en> = {
   "auth.oauthTwoStep": "Wannan asusun yana da tabbatarwa ta matakai biyu. Shiga da sunan mai amfani da kalmar sirri.",
   "auth.oauthTaken": "Wannan asusun yana da asusun Parley tuni. Shiga da shi maimakon haka.",
   "qr.tooMany": "Sabbin lambobi da yawa a lokaci ɗaya. Sake gwadawa bayan minti ɗaya.",
+  "channels.videoTooLong": "Bidiyon ya yi tsayi. Gwada wanda bai kai minti ɗaya ba.",
 };

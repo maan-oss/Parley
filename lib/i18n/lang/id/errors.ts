@@ -486,4 +486,5 @@ export const id: Translation<typeof en> = {
   "auth.oauthTwoStep": "Akun ini memakai verifikasi dua langkah. Masuk dengan nama pengguna dan kata sandimu.",
   "auth.oauthTaken": "Akun itu sudah punya akun Parley. Masuk dengan akun itu saja.",
   "qr.tooMany": "Terlalu banyak kode baru sekaligus. Coba lagi dalam satu menit.",
+  "channels.videoTooLong": "Video itu terlalu panjang. Coba yang di bawah satu menit.",
 };

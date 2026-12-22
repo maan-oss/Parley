@@ -430,4 +430,10 @@ export const sr: Translation<typeof en> = {
   "profile.unmute": "Укључи звук за {name}",
   "profile.muted": "Поруке од {name} стизаће тихо",
   "profile.unmuted": "{name} више није утишан",
+  "member.farewell": "Оставите поруку (необавезно)",
+  "member.farewellHint": "Види је само {name}, као вашу приватну поруку.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Постави за модератора",
+  "member.unmod": "Уклони као модератора",
+  "member.modHint": "Може да брише и уклања",
 };

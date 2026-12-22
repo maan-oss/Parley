@@ -417,4 +417,10 @@ export const nb: Translation<typeof en> = {
   "profile.unmute": "Opphev demping av {name}",
   "profile.muted": "Meldinger fra {name} kommer uten lyd",
   "profile.unmuted": "{name} er ikke lenger dempet",
+  "member.farewell": "Legg igjen en hilsen (valgfritt)",
+  "member.farewellHint": "Bare {name} ser den, som en privat melding fra deg.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Gjør til moderator",
+  "member.unmod": "Fjern som moderator",
+  "member.modHint": "Kan slette og fjerne",
 };

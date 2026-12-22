@@ -22,7 +22,7 @@ import type { Translate } from "@/lib/i18n";
 const firstNames = (ids: Id[], users: Record<Id, User>) => ids.map((id) => users[id]?.name.split(" ")[0]).filter((n): n is string => !!n);
 
 // "Cy", "Cy and Dee", or "3 people", in the language's own words for "and".
-function who(ids: Id[], users: Record<Id, User>, t: Translate, locale: string) {
+export function who(ids: Id[], users: Record<Id, User>, t: Translate, locale: string) {
   const names = firstNames(ids, users);
   if (ids.length === 1 && names.length === 1) return names[0];
   if (ids.length === 2 && names.length === 2) return new Intl.ListFormat(locale, { type: "conjunction" }).format(names);
@@ -259,8 +259,8 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
 
 // Pick people from your contacts. For "except" the picked people won't see your updates; for "only", only they will; for
 // "close", they are your close friends.
-type PeopleMode = "except" | "only" | "close";
-function StatusPeopleSheet({
+type PeopleMode = "except" | "only" | "close" | "hidden";
+export function StatusPeopleSheet({
   mode,
   initial,
   onClose,
@@ -276,7 +276,8 @@ function StatusPeopleSheet({
   const { t } = useI18n();
   // The list as last fetched, shown at once (the drawer opens at its full size, not small and then growing as the list
   // arrives) and refreshed behind.
-  const me = useApp().state.me.id;
+  const { state } = useApp();
+  const me = state.me.id;
   const [people, setPeople] = useState<User[] | null>(() => (contactsSeen?.me === me ? contactsSeen.list : null));
   const [picked, setPicked] = useState<Set<Id>>(() => new Set(initial));
   const [q, setQ] = useState("");
@@ -314,8 +315,16 @@ function StatusPeopleSheet({
       return next;
     });
 
+  // A folder with people in it, to take all of them at once.
+  const folders = state.folders
+    .map((f) => ({ id: f.id, name: f.name, ids: state.chats.filter((c) => c.kind === "direct" && f.chatIds.includes(c.id)).flatMap((c) => c.memberIds.filter((x) => x !== me && people?.some((p) => p.id === x))) }))
+    .filter((f) => f.ids.length > 0);
   const summary =
-    shown === "except"
+    shown === "hidden"
+      ? count === 0
+        ? t("settings.visibility.nobody")
+        : t("status.privacy.people", { count })
+      : shown === "except"
       ? count === 0
         ? t("status.privacy.exceptAll")
         : t("status.privacy.exceptCount", { count })
@@ -332,7 +341,7 @@ function StatusPeopleSheet({
       layer={layer}
       open={!!mode}
       onClose={onClose}
-      title={shown === "except" ? t("status.privacy.hideFrom") : shown === "close" ? t("status.close.title") : t("status.privacy.shareWith")}
+      title={shown === "hidden" ? t("settings.privacy.hiddenFrom") : shown === "except" ? t("status.privacy.hideFrom") : shown === "close" ? t("status.close.title") : t("status.privacy.shareWith")}
       footer={
         <div className="flex items-center gap-3">
           <p className="relative min-w-0 flex-1 overflow-hidden text-[13px] text-muted-foreground" aria-live="polite">
@@ -353,6 +362,32 @@ function StatusPeopleSheet({
           the people picked used to open above the field at the first pick: the drawer grew and everything in it moved
           under the finger.) */}
       <SearchField value={q} onChange={setQ} placeholder={t("status.privacy.search")} />
+      {shown === "hidden" && <p className="px-2 pt-3 text-[13.5px] leading-snug text-muted-foreground">{t("settings.privacy.hiddenFromNote")}</p>}
+      {folders.length > 0 && !needle && (
+        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pt-3" role="group" aria-label={t("status.privacy.byFolder")}>
+          {folders.map((f) => {
+            const all = f.ids.every((id) => picked.has(id));
+            return (
+              <button
+                key={f.id}
+                type="button"
+                aria-pressed={all}
+                onClick={() =>
+                  setPicked((prev) => {
+                    const next = new Set(prev);
+                    for (const id of f.ids) if (all) next.delete(id); else next.add(id);
+                    return next;
+                  })
+                }
+                className={cn("inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-[background-color,scale] active:scale-95", all ? "metal" : "bg-foreground/[0.07]")}
+                data-people-folder
+              >
+                {f.name} <span className="opacity-60 tabular-nums">{f.ids.length}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       {people === null && <Skeleton kind="rows" count={5} label={t("status.privacy.loading")} className="pt-2" />}
       {people && people.length === 0 && (
         <p className="px-2 pt-8 text-center text-[14px] leading-relaxed text-muted-foreground">{t("status.privacy.noContacts")}</p>
@@ -378,7 +413,7 @@ function StatusPeopleSheet({
                   className={cn(
                     "grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200",
                     on
-                      ? shown === "except"
+                      ? shown === "except" || shown === "hidden"
                         ? "danger-solid border-transparent"
                         : shown === "close"
                           ? "border-transparent bg-(--close) text-(--close-ink)"
@@ -389,7 +424,7 @@ function StatusPeopleSheet({
                   <AnimatePresence initial={false}>
                     {on && (
                       <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
-                        {shown === "except" ? <span className="block h-[2.5px] w-2.5 rounded-full bg-current" /> : <Check size={13} strokeWidth={3} />}
+                        {shown === "except" || shown === "hidden" ? <span className="block h-[2.5px] w-2.5 rounded-full bg-current" /> : <Check size={13} strokeWidth={3} />}
                       </motion.span>
                     )}
                   </AnimatePresence>

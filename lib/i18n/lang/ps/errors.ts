@@ -486,4 +486,5 @@ export const ps: Translation<typeof en> = {
   "auth.oauthTwoStep": "دا حساب دوه ګامه تایید لري. په خپل کارن نوم او پټنوم ننوځئ.",
   "auth.oauthTaken": "دا حساب دمخه د Parley حساب لري. پر ځای یې په هغه ننوځئ.",
   "qr.tooMany": "په یو وخت کې ډېر نوي کوډونه. یوه دقیقه وروسته بیا هڅه وکړئ.",
+  "channels.videoTooLong": "دا ویډیو ډېره اوږده ده. له یوې دقیقې لنډه وازمایئ.",
 };

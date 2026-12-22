@@ -336,4 +336,12 @@ export const ro: Translation<typeof en> = {
   "music.allow": "Permite",
   "music.fromFiles": "Alege din fișiere",
   "music.noneOnPhone": "Încă nu există muzică pe acest telefon. Alege o melodie din fișierele tale.",
+  "camera.refused": "Parley nu poate folosi camera. Permite accesul în setările browserului sau alege din fotografii.",
+  "camera.gallery": "Fotografiile dumneavoastră",
+  "camera.flash": "Bliț",
+  "camera.dual": "Ambele camere",
+  "camera.collage": "Colaj",
+  "camera.shutter": "Atinge pentru foto, ține apăsat pentru video",
+  "camera.partOf": "Fotografia {n} din {total}",
+  "privacy.byFolder": "Alege un dosar întreg",
 };

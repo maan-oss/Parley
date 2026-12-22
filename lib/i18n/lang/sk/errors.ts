@@ -494,4 +494,5 @@ export const sk: Translation<typeof en> = {
   "auth.oauthTwoStep": "Tento účet má dvojstupňové overenie. Prihláste sa používateľským menom a heslom.",
   "auth.oauthTaken": "K tomuto účtu už existuje účet Parley. Prihláste sa ním.",
   "qr.tooMany": "Priveľa nových kódov naraz. Skúste to znova o minútu.",
+  "channels.videoTooLong": "Video je príliš dlhé. Skúste kratšie ako minútu.",
 };

@@ -486,4 +486,5 @@ export const nb: Translation<typeof en> = {
   "auth.oauthTwoStep": "Denne kontoen har totrinnsbekreftelse. Logg på med brukernavn og passord.",
   "auth.oauthTaken": "Den kontoen har allerede en Parley-konto. Logg på med den i stedet.",
   "qr.tooMany": "For mange nye koder på en gang. Prøv igjen om et minutt.",
+  "channels.videoTooLong": "Videoen er for lang. Prøv en på under ett minutt.",
 };

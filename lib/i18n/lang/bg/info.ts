@@ -417,4 +417,10 @@ export const bg: Translation<typeof en> = {
   "profile.unmute": "Включи {name}",
   "profile.muted": "Съобщенията от {name} ще идват тихо",
   "profile.unmuted": "{name} вече не е заглушен",
+  "member.farewell": "Оставете бележка (по избор)",
+  "member.farewellHint": "Вижда я само {name}, като лично съобщение от вас.",
+  "member.farewellMessage": "{group}: {note}",
+  "member.mod": "Направи модератор",
+  "member.unmod": "Премахни като модератор",
+  "member.modHint": "Може да трие и премахва",
 };

@@ -177,5 +177,12 @@ export const rw: Translation<typeof en> = {
   "info.calendar": "Kalendari",
   "info.qr": "Kode ya QR",
   "info.qrShare": "Sangiza umurongo",
-  "feed.search": "Search this channel",
+  "post.video": "Video ya {name}",
+  "info.role.admin": "Umuyobozi",
+  "info.role.editor": "Umwanditsi",
+  "info.role.moderator": "Umugenzuzi",
+  "info.roleSub.admin": "Atangaza kandi yita ku bitekerezo",
+  "info.roleSub.editor": "Atangaza gusa",
+  "info.roleSub.moderator": "Yita ku bitekerezo gusa",
+  "info.slowOff": "Byazimye",
 };

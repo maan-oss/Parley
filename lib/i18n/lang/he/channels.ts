@@ -184,5 +184,12 @@ export const he: Translation<typeof en> = {
   "info.calendar": "לוח שנה",
   "info.qr": "קוד QR",
   "info.qrShare": "שיתוף קישור",
-  "feed.search": "Search this channel",
+  "post.video": "סרטון מ-{name}",
+  "info.role.admin": "מנהל",
+  "info.role.editor": "עורך",
+  "info.role.moderator": "מנחה",
+  "info.roleSub.admin": "מפרסם ומטפל בתגובות",
+  "info.roleSub.editor": "מפרסם בלבד",
+  "info.roleSub.moderator": "מטפל בתגובות בלבד",
+  "info.slowOff": "כבוי",
 };

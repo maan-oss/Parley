@@ -209,5 +209,5 @@ export const sw: Translation<typeof en> = {
   "translate.serverBody": "Maneno ya ujumbe huondoka kwenye kifaa hiki ili yatafsiriwe, na hayahifadhiwi.",
   "translate.serverBodyPhone": "Maneno ya ujumbe huondoka kwenye simu yako ili yatafsiriwe, na hayahifadhiwi.",
   "translate.notNow": "Si sasa",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Unapenda nini?",
 };

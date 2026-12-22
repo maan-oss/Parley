@@ -486,4 +486,5 @@ export const ca: Translation<typeof en> = {
   "auth.oauthTwoStep": "Aquest compte té la verificació en dos passos. Inicia la sessió amb el nom d'usuari i la contrasenya.",
   "auth.oauthTaken": "Aquest compte ja té un compte de Parley. Inicia la sessió amb ell.",
   "qr.tooMany": "Massa codis nous alhora. Torna-ho a provar d’aquí a un minut.",
+  "channels.videoTooLong": "El vídeo és massa llarg. Prova’n un de menys d’un minut.",
 };

@@ -209,5 +209,5 @@ export const nb: Translation<typeof en> = {
   "translate.serverBody": "Ordene i meldingen forlater denne enheten for å oversettes, og lagres ikke.",
   "translate.serverBodyPhone": "Ordene i meldingen forlater telefonen din for å oversettes, og lagres ikke.",
   "translate.notNow": "Ikke nå",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Hva liker du?",
 };

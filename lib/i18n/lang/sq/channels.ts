@@ -177,5 +177,12 @@ export const sq: Translation<typeof en> = {
   "info.calendar": "Kalendari",
   "info.qr": "Kodi QR",
   "info.qrShare": "Ndaj lidhjen",
-  "feed.search": "Search this channel",
+  "post.video": "Video nga {name}",
+  "info.role.admin": "Administratori",
+  "info.role.editor": "Redaktor",
+  "info.role.moderator": "Moderator",
+  "info.roleSub.admin": "Poston dhe kujdeset për komentet",
+  "info.roleSub.editor": "Vetëm poston",
+  "info.roleSub.moderator": "Vetëm kujdeset për komentet",
+  "info.slowOff": "Joaktiv",
 };

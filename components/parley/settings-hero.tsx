@@ -199,9 +199,14 @@ export function ProfileHero({ name: who, line: lineText, avatar, start, end, set
         av.style.filter = p > 0.2 ? `blur(${(smooth(ramp(p, 0.2, 0.7)) * 3).toFixed(2)}px)` : "";
         if (shade.current) shade.current.style.opacity = camera ? smooth(ramp(p, 0.35, 0.95)).toFixed(3) : "0";
       } else {
-        // Pulled past the top: it follows at six tenths and grows by a three-hundredth for each point.
+        // Pulled past the top, it opens out towards the page's full width: as wide as the room over the name allows, its top
+        // running up under the edge, so a long pull shows the picture large.
         const stretch = -s;
-        av.style.transform = `translate3d(0, ${(-0.4 * stretch).toFixed(2)}px, 0) scale(${(1 + stretch / 300).toFixed(4)})`;
+        const open = smooth(ramp(stretch, 0, 110));
+        const full = Math.min(w, (nameY + stretch - 26) * 1.08);
+        const d = mix(size, Math.max(size, full), open);
+        const at = mix(avatarY + 0.6 * stretch, nameY + stretch - 26 - d / 2, open);
+        av.style.transform = `translate3d(0, ${(at - (avatarY + stretch)).toFixed(2)}px, 0) scale(${(d / size).toFixed(4)})`;
         av.style.opacity = "1";
         av.style.filter = "";
         if (shade.current) shade.current.style.opacity = "0";

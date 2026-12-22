@@ -320,4 +320,12 @@ export const az: Translation<typeof en> = {
   "music.allow": "İcazə ver",
   "music.fromFiles": "Fayllardan seç",
   "music.noneOnPhone": "Bu telefonda hələ musiqi yoxdur. Fayllarından mahnı seç.",
+  "camera.refused": "Parley kameradan istifadə edə bilmir. Brauzer ayarlarında icazə verin və ya şəkillərinizdən seçin.",
+  "camera.gallery": "Fotoşəkilləriniz",
+  "camera.flash": "Fləş",
+  "camera.dual": "Hər iki kamera",
+  "camera.collage": "Kollaj",
+  "camera.shutter": "Şəkil üçün toxunun, video üçün saxlayın",
+  "camera.partOf": "Şəkil {n}/{total}",
+  "privacy.byFolder": "Bütöv qovluq seç",
 };

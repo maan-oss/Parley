@@ -191,5 +191,12 @@ export const uk: Translation<typeof en> = {
   "info.calendar": "Календар",
   "info.qr": "QR-код",
   "info.qrShare": "Поділитися посиланням",
-  "feed.search": "Search this channel",
+  "post.video": "Відео від {name}",
+  "info.role.admin": "Адміністратор",
+  "info.role.editor": "Редактор",
+  "info.role.moderator": "Модератор",
+  "info.roleSub.admin": "Публікує та стежить за коментарями",
+  "info.roleSub.editor": "Лише публікує",
+  "info.roleSub.moderator": "Лише стежить за коментарями",
+  "info.slowOff": "Вимкнено",
 };

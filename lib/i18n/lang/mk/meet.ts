@@ -209,5 +209,5 @@ export const mk: Translation<typeof en> = {
   "translate.serverBody": "Зборовите од пораката го напуштаат овој уред за превод и не се чуваат.",
   "translate.serverBodyPhone": "Зборовите од пораката го напуштаат вашиот телефон за превод и не се чуваат.",
   "translate.notNow": "Не сега",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Што сакате?",
 };

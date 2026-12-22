@@ -184,5 +184,12 @@ export const lv: Translation<typeof en> = {
   "info.calendar": "Kalendārs",
   "info.qr": "QR kods",
   "info.qrShare": "Kopīgot saiti",
-  "feed.search": "Search this channel",
+  "post.video": "Video: {name}",
+  "info.role.admin": "Administrators",
+  "info.role.editor": "Redaktors",
+  "info.role.moderator": "Moderators",
+  "info.roleSub.admin": "Publicē un pieskata komentārus",
+  "info.roleSub.editor": "Tikai publicē",
+  "info.roleSub.moderator": "Tikai pieskata komentārus",
+  "info.slowOff": "Izslēgts",
 };

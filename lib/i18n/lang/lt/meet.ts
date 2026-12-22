@@ -211,5 +211,5 @@ export const lt: Translation<typeof en> = {
   "translate.serverBody": "Žinutės žodžiai išsiunčiami iš šio įrenginio vertimui ir nesaugomi.",
   "translate.serverBodyPhone": "Žinutės žodžiai išsiunčiami iš jūsų telefono vertimui ir nesaugomi.",
   "translate.notNow": "Ne dabar",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Kas tau patinka?",
 };

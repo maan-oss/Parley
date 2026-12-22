@@ -218,5 +218,5 @@ export const be: Translation<typeof en> = {
   "translate.serverBody": "Словы з паведамлення пакідаюць гэту прыладу для перакладу і не захоўваюцца.",
   "translate.serverBodyPhone": "Словы з паведамлення пакідаюць ваш тэлефон для перакладу і не захоўваюцца.",
   "translate.notNow": "Не зараз",
-  "section.interestsAsk": "What are you into?",
+  "section.interestsAsk": "Што вам падабаецца?",
 };

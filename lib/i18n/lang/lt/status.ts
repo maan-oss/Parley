@@ -340,4 +340,12 @@ export const lt: Translation<typeof en> = {
   "music.allow": "Leisti",
   "music.fromFiles": "Pasirinkti iš failų",
   "music.noneOnPhone": "Šiame telefone dar nėra muzikos. Pasirinkite dainą iš savo failų.",
+  "camera.refused": "Parley negali naudoti kameros. Leisk tai naršyklės nustatymuose arba rinkis iš savo nuotraukų.",
+  "camera.gallery": "Jūsų nuotraukos",
+  "camera.flash": "Blykstė",
+  "camera.dual": "Abi kameros",
+  "camera.collage": "Koliažas",
+  "camera.shutter": "Bakstelėk nuotraukai, laikyk vaizdo įrašui",
+  "camera.partOf": "Nuotrauka {n} iš {total}",
+  "privacy.byFolder": "Pasirinkti visą aplanką",
 };

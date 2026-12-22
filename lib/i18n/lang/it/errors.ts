@@ -486,4 +486,5 @@ export const it: Translation<typeof en> = {
   "auth.oauthTwoStep": "Questo account ha la verifica in due passaggi. Accedi con nome utente e password.",
   "auth.oauthTaken": "Quell'account ha già un account Parley. Accedi con quello.",
   "qr.tooMany": "Troppi nuovi codici in una volta. Riprova tra un minuto.",
+  "channels.videoTooLong": "Il video è troppo lungo. Provane uno sotto il minuto.",
 };

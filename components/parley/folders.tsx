@@ -3,12 +3,12 @@
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { lazyPart } from "./lazy";
 import { AnimatePresence } from "motion/react";
-import { BellRing, ChevronRight, Lock, Minus, PhoneIncoming, Plus, Search, Trash2, Wallpaper } from "lucide-react";
+import { BellRing, Briefcase, ChevronRight, GraduationCap, House, Users, Lock, Minus, PhoneIncoming, Plus, Search, Trash2, Wallpaper } from "lucide-react";
 import { ringtoneName } from "./ringtone-name";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { Key } from "@/lib/i18n";
 import type { ToneName } from "@/lib/types";
-import {  } from "@/lib/cn";
+import { cn } from "@/lib/cn";
 import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
 import type { Chat, ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -23,6 +23,7 @@ const RingtoneSheet = lazyPart(() => import("./plus-pages").then((m) => m.Ringto
 const PerkSheet = lazyPart(() => import("./plus-perks").then((m) => m.PerkSheet));
 const loadNames = () => import("./pickers");
 
+const IDEA_ICONS = { family: House, friends: Users, work: Briefcase, college: GraduationCap };
 // Making or changing a chat folder: its name and the chats in it. Deleting is asked for by the caller (onDelete),
 // which confirms first.
 export function FolderSheet({ open, onClose, folder, onDelete, layer }: { open: boolean; onClose: () => void; folder: ChatFolder | null; onDelete: (folder: ChatFolder) => void; layer?: string }) {
@@ -73,6 +74,20 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
     <div className="flex flex-col gap-6 px-5 pt-1 pb-6">
       {/* The name field waits to be pressed: the sheet opens on its choices, not on a keyboard. */}
       <NotchedField id="folder-name" label={t("chats.folders.name")} value={name} onChange={(v) => setName(v.slice(0, FOLDER_NAME_MAX))} onKeyDown={onKey} maxLength={FOLDER_NAME_MAX} dir="auto" className="mt-1.5" />
+      {/* A new one can start from a name people use. */}
+      {!folder && (
+        <div className="no-scrollbar -mx-5 -mt-3 flex gap-2 overflow-x-auto px-5" role="group" aria-label={t("chats.folders.ideas")}>
+          {(["family", "friends", "work", "college"] as const).map((k) => {
+            const word = t(`chats.folders.idea.${k}`);
+            const Icon = IDEA_ICONS[k];
+            return (
+              <button key={k} type="button" aria-pressed={name === word} onClick={() => setName(word)} className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-medium transition-[background-color,scale] active:scale-95", name === word ? "metal" : "bg-foreground/[0.07]")} data-folder-idea={k}>
+                <Icon size={16} strokeWidth={2} aria-hidden /> {word}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. Each heading
           sits close over its own card and well clear of the one before it. */}

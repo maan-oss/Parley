@@ -320,4 +320,12 @@ export const zu: Translation<typeof en> = {
   "music.allow": "Vumela",
   "music.fromFiles": "Khetha kumafayela",
   "music.noneOnPhone": "Akukabikho umculo kule foni. Khetha ingoma kumafayela akho.",
+  "camera.refused": "I-Parley ayikwazi ukusebenzisa ikhamera. Kuvumele kuzilungiselelo zesiphequluli, noma ukhethe ezithombeni zakho.",
+  "camera.gallery": "Izithombe zakho",
+  "camera.flash": "Ifuleshi",
+  "camera.dual": "Amakhamera womabili",
+  "camera.collage": "Ikholaji",
+  "camera.shutter": "Thepha uthole isithombe, bamba uthole ividiyo",
+  "camera.partOf": "Isithombe {n} kwezingu-{total}",
+  "privacy.byFolder": "Khetha ifolda yonke",
 };
