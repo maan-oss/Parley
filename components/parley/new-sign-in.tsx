@@ -6,15 +6,12 @@ import * as motion from "motion/react-m";
 import { ShieldAlert, X } from "lucide-react";
 import { recentSignIns } from "@/app/actions";
 import { useI18n } from "./i18n";
-import { useAppRouter } from "./app-nav";
 import { IconButton } from "./ui";
 
-// A device that signed in to this account after this browser did (recentSignIns): said once, at the top of the chats, until
-// it's looked at or closed. Asked again when the list is shown and every two minutes while it is.
+// A device that signed in to this account after this browser did (recentSignIns). Said where devices are looked after, never
+// over the chats: a line on Settings' Devices row (NewSignInNote), and a card at the top of that page until it is closed.
 const SEEN_SIGN_INS = "parley-seen-sign-ins";
-export function NewSignInCard() {
-  const { t, format } = useI18n();
-  const router = useAppRouter();
+function useNewSignIn() {
   const [list, setList] = useState<{ id: string; device: string; at: number }[]>([]);
   const [seen, setSeen] = useState<string[]>(() => {
     try {
@@ -25,12 +22,9 @@ export function NewSignInCard() {
   });
   useEffect(() => {
     let live = true;
-    const ask = () => void recentSignIns().then((l) => { if (live) setList(l); }, () => {});
-    ask();
-    const timer = window.setInterval(ask, 120_000);
+    void recentSignIns().then((l) => { if (live) setList(l); }, () => {});
     return () => {
       live = false;
-      window.clearInterval(timer);
     };
   }, []);
   const look = (id: string) => {
@@ -40,7 +34,18 @@ export function NewSignInCard() {
       localStorage.setItem(SEEN_SIGN_INS, JSON.stringify(next));
     } catch {}
   };
-  const s = list.find((x) => !seen.includes(x.id));
+  return { s: list.find((x) => !seen.includes(x.id)), look };
+}
+
+export function NewSignInNote() {
+  const { t } = useI18n();
+  const { s } = useNewSignIn();
+  return s ? <span data-new-sign-in-note>{t("chats.signIn.title", { device: s.device })}</span> : null;
+}
+
+export function NewSignInCard() {
+  const { t, format } = useI18n();
+  const { s, look } = useNewSignIn();
   return (
     <AnimatePresence initial={false}>
       {s && (
@@ -54,16 +59,6 @@ export function NewSignInCard() {
               <span className="mt-0.5 block text-[13px] text-muted-foreground" suppressHydrationWarning>
                 {t("chats.signIn.body", { time: format.listTime(s.at) })}
               </span>
-              <button
-                type="button"
-                onClick={() => {
-                  look(s.id);
-                  router.push("/settings/devices");
-                }}
-                className="mt-1.5 text-[14px] font-semibold"
-              >
-                {t("chats.signIn.review")}
-              </button>
             </span>
             <IconButton label={t("common.close")} icon={X} size="sm" tone="ghost" onClick={() => look(s.id)} />
           </div>

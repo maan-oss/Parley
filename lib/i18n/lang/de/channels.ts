@@ -177,4 +177,5 @@ export const de: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-Code",
   "info.qrShare": "Link teilen",
+  "feed.search": "Search this channel",
 };

@@ -958,4 +958,11 @@ export const nb: Translation<typeof en> = {
   "send.silent": "Send uten lyd",
   "send.viewOnce": "Send for visning én gang",
   "pinned.reorder": "Dra for å endre rekkefølge",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

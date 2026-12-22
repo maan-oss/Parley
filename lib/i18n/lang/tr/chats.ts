@@ -564,4 +564,9 @@ export const tr: Translation<typeof en> = {
   "plan.albumLine3": "{days} içinde {photos} fotoğraf",
   "plan.albumLine4": "En çok {name} çekti, {count}",
   "plan.albumPersonSub": "Fotoğraf: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

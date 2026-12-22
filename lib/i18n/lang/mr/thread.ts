@@ -958,4 +958,11 @@ export const mr: Translation<typeof en> = {
   "send.silent": "आवाजाशिवाय पाठवा",
   "send.viewOnce": "एकदाच पाहण्यासाठी पाठवा",
   "pinned.reorder": "क्रम बदलण्यासाठी ओढा",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

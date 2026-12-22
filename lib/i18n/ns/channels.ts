@@ -31,6 +31,7 @@ export const en = {
   "feed.unfollow": "Unfollow",
   "feed.mute": "Mute channel",
   "feed.unmute": "Unmute channel",
+  "feed.search": "Search this channel",
   "feed.more": "More",
   "feed.copyLink": "Copy link",
   "feed.linkCopied": "Link copied",

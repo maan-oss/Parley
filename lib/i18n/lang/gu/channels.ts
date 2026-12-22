@@ -177,4 +177,5 @@ export const gu: Translation<typeof en> = {
   "info.calendar": "કૅલેન્ડર",
   "info.qr": "QR કોડ",
   "info.qrShare": "લિંક શેર કરો",
+  "feed.search": "Search this channel",
 };

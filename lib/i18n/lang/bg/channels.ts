@@ -177,4 +177,5 @@ export const bg: Translation<typeof en> = {
   "info.calendar": "Календар",
   "info.qr": "QR код",
   "info.qrShare": "Сподели връзката",
+  "feed.search": "Search this channel",
 };

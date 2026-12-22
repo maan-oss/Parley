@@ -958,4 +958,11 @@ export const zu: Translation<typeof en> = {
   "send.silent": "Thumela ngaphandle komsindo",
   "send.viewOnce": "Thumela ukuze kubukwe kanye",
   "pinned.reorder": "Hudula ukuze uhlele kabusha",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

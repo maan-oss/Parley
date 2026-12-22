@@ -177,4 +177,5 @@ export const sv: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-kod",
   "info.qrShare": "Dela länk",
+  "feed.search": "Search this channel",
 };

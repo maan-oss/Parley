@@ -209,4 +209,5 @@ export const el: Translation<typeof en> = {
   "translate.serverBody": "Τα λόγια του μηνύματος φεύγουν από αυτή τη συσκευή για μετάφραση και δεν διατηρούνται.",
   "translate.serverBodyPhone": "Τα λόγια του μηνύματος φεύγουν από το τηλέφωνό σας για μετάφραση και δεν διατηρούνται.",
   "translate.notNow": "Όχι τώρα",
+  "section.interestsAsk": "What are you into?",
 };

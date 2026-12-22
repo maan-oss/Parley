@@ -75,7 +75,7 @@ export function setPageTheme(mode?: ThemeMode, extra?: { black?: boolean; hours?
   const key = `${mode ?? ""}|${extra?.black ? 1 : 0}`;
   const before = lastApplied;
   lastApplied = key;
-  if (before !== null && before !== key && mode) {
+  if (before !== null && before !== key && mode && !looksTheSame(mode, !!extra?.black, extra?.hours)) {
     // Chosen with a tap (Appearance's Light, Dark, Automatic): the new theme opens out in a circle from it.
     const at = lastPress && performance.now() - lastPress.t < 1200 ? lastPress : null;
     const inward = nextInward;
@@ -84,6 +84,16 @@ export function setPageTheme(mode?: ThemeMode, extra?: { black?: boolean; hours?
     return;
   }
   apply();
+}
+// Whether a choice leaves the page in the colours it already has (Automatic to Dark at night): then nothing opens out, since
+// a circle of the same colours over themselves only shows as a flicker.
+function looksTheSame(mode: ThemeMode, black: boolean, hours?: { from: number; to: number }): boolean {
+  const now = new Date();
+  const at = now.getHours() * 60 + now.getMinutes();
+  const h = hours && darkHoursOk(hours) ? hours : DEFAULT_DARK_HOURS;
+  const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) || (mode === "schedule" && (h.from < h.to ? at >= h.from && at < h.to : at >= h.from || at < h.to));
+  const on = document.documentElement.classList;
+  return on.contains("dark") === dark && on.contains("black") === (dark && black);
 }
 let lastApplied: string | null = null;
 // The next change closes the old colours back into the tap rather than opening the new out of it (Appearance's day key).

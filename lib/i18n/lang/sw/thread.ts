@@ -958,4 +958,11 @@ export const sw: Translation<typeof en> = {
   "send.silent": "Tuma bila sauti",
   "send.viewOnce": "Tuma ionekane mara moja",
   "pinned.reorder": "Buruta kupanga upya",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

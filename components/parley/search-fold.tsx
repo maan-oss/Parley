@@ -372,9 +372,9 @@ function SearchBarView({
                   onValue("");
                   field.current?.focus();
                 }}
-                className="hit-area relative grid size-6 shrink-0 place-items-center rounded-full bg-foreground/10 text-muted-foreground transition-colors hover:bg-foreground/15 hover:text-foreground"
+                className="hit-area relative -me-2 grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90"
               >
-                <X size={13} />
+                <X size={20} strokeWidth={2} />
               </motion.button>
             )}
           </AnimatePresence>

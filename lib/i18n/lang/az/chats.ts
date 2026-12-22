@@ -564,4 +564,9 @@ export const az: Translation<typeof en> = {
   "plan.albumLine3": "{days} ərzində {photos} şəkil",
   "plan.albumLine4": "Ən çox {name} çəkdi, {count}",
   "plan.albumPersonSub": "Şəkil: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

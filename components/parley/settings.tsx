@@ -96,6 +96,8 @@ const loadFamily = () => import("./family");
 const loadBusiness = () => import("./business-tools");
 // The browser and system marks on Linked devices are full-colour pictures, so they come with that section, not with Settings.
 const loadDeviceLogo = () => import("./device-logo");
+const NewSignInCard = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInCard), { ssr: false });
+const NewSignInNote = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInNote), { ssr: false });
 const BusinessSettings = dynamic(() => loadBusiness().then((m) => m.BusinessSettings));
 const DeviceLogo = dynamic(() => loadDeviceLogo().then((m) => m.DeviceLogo), {
   ssr: false,
@@ -279,7 +281,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           </Group>
           <Group>
             {row("help", CircleHelp)}
-            {row("devices", Smartphone)}
+            {row("devices", Smartphone, <NewSignInNote />)}
             {/* Your own link, which opens a chat with you (and making an account first, for someone new), not just Parley's address. */}
             <Row icon={UserPlus} title={t("settings.home.invite")} chevron={false} onClick={() => setInviting(true)} />
           </Group>
@@ -519,7 +521,12 @@ function SectionBody({ section }: { section: string }) {
     case "family":
       return <FamilySettings />;
     case "devices":
-      return <DevicesSection />;
+      return (
+        <>
+          <NewSignInCard />
+          <DevicesSection />
+        </>
+      );
     case "chats":
       return <ChatsSection />;
     case "notifications":

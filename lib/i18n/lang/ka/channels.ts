@@ -177,4 +177,5 @@ export const ka: Translation<typeof en> = {
   "info.calendar": "კალენდარი",
   "info.qr": "QR კოდი",
   "info.qrShare": "ბმულის გაზიარება",
+  "feed.search": "Search this channel",
 };

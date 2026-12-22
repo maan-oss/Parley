@@ -209,4 +209,5 @@ export const ca: Translation<typeof en> = {
   "translate.serverBody": "Les paraules del missatge surten d’aquest dispositiu per traduir-les i no es conserven.",
   "translate.serverBodyPhone": "Les paraules del missatge surten del seu telèfon per traduir-les i no es conserven.",
   "translate.notNow": "Ara no",
+  "section.interestsAsk": "What are you into?",
 };

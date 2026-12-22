@@ -211,4 +211,5 @@ export const cs: Translation<typeof en> = {
   "translate.serverBody": "Slova ze zprávy opustí toto zařízení kvůli překladu a neuchovávají se.",
   "translate.serverBodyPhone": "Slova ze zprávy opustí váš telefon kvůli překladu a neuchovávají se.",
   "translate.notNow": "Teď ne",
+  "section.interestsAsk": "What are you into?",
 };

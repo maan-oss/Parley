@@ -209,4 +209,5 @@ export const fil: Translation<typeof en> = {
   "translate.serverBody": "Lumalabas sa device na ito ang mga salita ng mensahe para maisalin, at hindi ito itinatago.",
   "translate.serverBodyPhone": "Lumalabas sa telepono mo ang mga salita ng mensahe para maisalin, at hindi ito itinatago.",
   "translate.notNow": "Hindi muna",
+  "section.interestsAsk": "What are you into?",
 };

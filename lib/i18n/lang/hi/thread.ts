@@ -958,4 +958,11 @@ export const hi: Translation<typeof en> = {
   "send.silent": "बिना आवाज़ भेजें",
   "send.viewOnce": "एक बार देखने के लिए भेजें",
   "pinned.reorder": "क्रम बदलने के लिए खींचें",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

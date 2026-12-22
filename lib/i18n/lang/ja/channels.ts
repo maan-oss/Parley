@@ -177,4 +177,5 @@ export const ja: Translation<typeof en> = {
   "info.calendar": "カレンダー",
   "info.qr": "QRコード",
   "info.qrShare": "リンクを共有",
+  "feed.search": "Search this channel",
 };

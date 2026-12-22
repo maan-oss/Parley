@@ -958,4 +958,11 @@ export const lo: Translation<typeof en> = {
   "send.silent": "ສົ່ງແບບບໍ່ມີສຽງ",
   "send.viewOnce": "ສົ່ງໃຫ້ເບິ່ງເທື່ອດຽວ",
   "pinned.reorder": "ລາກເພື່ອຈັດລຳດັບ",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

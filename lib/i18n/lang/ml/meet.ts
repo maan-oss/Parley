@@ -209,4 +209,5 @@ export const ml: Translation<typeof en> = {
   "translate.serverBody": "പരിഭാഷപ്പെടുത്താൻ സന്ദേശത്തിലെ വാക്കുകൾ ഈ ഉപകരണത്തിൽ നിന്ന് പുറത്തുപോകും, അവ സൂക്ഷിക്കില്ല.",
   "translate.serverBodyPhone": "പരിഭാഷപ്പെടുത്താൻ സന്ദേശത്തിലെ വാക്കുകൾ നിങ്ങളുടെ ഫോണിൽ നിന്ന് പുറത്തുപോകും, അവ സൂക്ഷിക്കില്ല.",
   "translate.notNow": "ഇപ്പോൾ വേണ്ട",
+  "section.interestsAsk": "What are you into?",
 };

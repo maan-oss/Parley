@@ -191,4 +191,5 @@ export const sk: Translation<typeof en> = {
   "info.calendar": "Kalendár",
   "info.qr": "QR kód",
   "info.qrShare": "Zdieľať odkaz",
+  "feed.search": "Search this channel",
 };

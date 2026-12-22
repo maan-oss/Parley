@@ -594,4 +594,9 @@ export const lt: Translation<typeof en> = {
   "plan.albumLine3": "{photos} nuotraukų per {days}",
   "plan.albumLine4": "Daugiausia padarė {name}, {count}",
   "plan.albumPersonSub": "Nuotraukos: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

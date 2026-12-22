@@ -564,4 +564,9 @@ export const kn: Translation<typeof en> = {
   "plan.albumLine3": "{days}ದಲ್ಲಿ {photos} ಫೋಟೋ",
   "plan.albumLine4": "ಹೆಚ್ಚು ತೆಗೆದವರು {name}, {count}",
   "plan.albumPersonSub": "ಫೋಟೋ: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

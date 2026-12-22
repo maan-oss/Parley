@@ -564,4 +564,9 @@ export const af: Translation<typeof en> = {
   "plan.albumLine3": "{photos} foto’s oor {days}",
   "plan.albumLine4": "{name} het die meeste geneem, {count}",
   "plan.albumPersonSub": "Foto’s: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

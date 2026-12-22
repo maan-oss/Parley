@@ -177,4 +177,5 @@ export const ml: Translation<typeof en> = {
   "info.calendar": "കലണ്ടർ",
   "info.qr": "QR കോഡ്",
   "info.qrShare": "ലിങ്ക് പങ്കിടുക",
+  "feed.search": "Search this channel",
 };

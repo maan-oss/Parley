@@ -458,17 +458,20 @@ html[data-theme-switch] *::after {
 /* Message bubbles, flat like TikTok's direct messages: a white card received, a bright sent colour, big round corners. The colours and the
    shape are variables, so a bubble style (lib/bubbles.ts) sets them on a chat's stage (data-chat-bubble) and messages.tsx
    reads them. This is Classic, the default. */
-/* The doodle wallpapers' wash (lib/look.ts, DOODLE_WALLPAPERS): light and soft by day, deep at night. */
+/* The doodle wallpapers (lib/look.ts, DOODLE_WALLPAPERS). By day soft pools of colour with the doodles drawn over them; at night
+   the page is black and only the doodles carry the colours: the night tile is black with the doodles cut out of it, over the
+   same pools turned bright. Of the two tiles one has no size, so it isn't drawn. */
 :root {
   --doodle-l: 0.89;
-  --doodle-c: 0.05;
+  --doodle-c: 0.075;
+  --doodle-day: 1;
+  --doodle-night: 0;
 }
 .dark {
-  --doodle-l: 0.34;
-  --doodle-c: 0.06;
-}
-.dark.black {
-  --doodle-l: 0.24;
+  --doodle-l: 0.66;
+  --doodle-c: 0.15;
+  --doodle-day: 0;
+  --doodle-night: 1;
 }
 :root {
   --bubble-in: #ffffff;
@@ -6226,14 +6229,64 @@ html[data-settings-search] [data-tab-bar] > div {
   display: none;
 }
 
-/* Telegram's Plain message style (Settings, Appearance): messages in sit on the page with no bubble, as an AI chat draws them;
-   your own keep theirs. */
+/* The words a chat is searched for, lit where they stand (components/parley/search-foot.tsx). */
+::highlight(parley-search) {
+  background-color: #ffd60a;
+  color: #1d1b18;
+}
+/* A reply's quote (messages.tsx, ReplyQuote): a wash and a bar in the colour of whoever wrote what it quotes. */
+.quote-wash {
+  background: oklch(0.62 0.15 calc(var(--nh, 0) + 25) / 0.12);
+}
+.quote-bar {
+  background: oklch(0.6 0.15 calc(var(--nh, 0) + 25));
+}
+.dark .quote-bar {
+  background: oklch(0.75 0.13 calc(var(--nh, 0) + 25));
+}
+
+/* Message styles (Settings, Appearance; lib/message-style.ts). Plain: messages in sit on the page with no bubble, as an AI chat
+   draws them; your own keep theirs. Outline: a line round each, barely filled. Compact: small corners and tight rows. Edge: a
+   quiet card with a bar down the side it came from. */
 html[data-message-style="plain"] [data-bubble-face]:not([data-mine]) {
   background: transparent !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   padding-inline: 2px !important;
+}
+html:is([data-message-style="outline"], [data-message-style="compact"], [data-message-style="edge"]) [data-bubble-face] {
+  --bubble-tail: none;
+}
+html[data-message-style="outline"] [data-bubble-face] {
+  background: color-mix(in oklab, var(--bubble-in) 72%, var(--background)) !important;
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 24%, transparent) !important;
+}
+html:is([data-message-style="outline"], [data-message-style="edge"]) [data-bubble-face][data-mine] {
+  color: var(--foreground) !important;
+  --bubble-out-wash: var(--foreground);
+  --read-on-out: #2f7bf6;
+}
+html[data-message-style="outline"] [data-bubble-face][data-mine] {
+  background: color-mix(in oklab, var(--bubble-out) 14%, var(--background)) !important;
+  box-shadow: inset 0 0 0 1.5px var(--bubble-out) !important;
+}
+html[data-message-style="compact"] [data-bubble-face] {
+  --bubble-radius: 10px !important;
+  --bubble-corner: 3px !important;
+  --bubble-inner-radius: 8px !important;
+  line-height: 1.3;
+}
+html[data-message-style="edge"] [data-bubble-face] {
+  --bubble-radius: 7px !important;
+  --bubble-corner: 7px !important;
+  --bubble-inner-radius: 5px !important;
+  background: color-mix(in oklab, var(--bubble-in) 84%, var(--background)) !important;
+  box-shadow: inset 3px 0 0 color-mix(in oklab, var(--foreground) 42%, transparent) !important;
+}
+html[data-message-style="edge"] [data-bubble-face][data-mine] {
+  background: color-mix(in oklab, var(--bubble-out) 16%, var(--background)) !important;
+  box-shadow: inset -3px 0 0 var(--bubble-out) !important;
 }
 
 /* The iridescent sweep (components/parley/iris.tsx): a soft band of lilac, sky, peach and mint, skewed, that blurs what it

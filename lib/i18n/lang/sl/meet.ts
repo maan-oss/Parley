@@ -213,4 +213,5 @@ export const sl: Translation<typeof en> = {
   "translate.serverBody": "Besede iz sporočila zapustijo to napravo zaradi prevajanja in se ne shranijo.",
   "translate.serverBodyPhone": "Besede iz sporočila zapustijo vaš telefon zaradi prevajanja in se ne shranijo.",
   "translate.notNow": "Ne zdaj",
+  "section.interestsAsk": "What are you into?",
 };

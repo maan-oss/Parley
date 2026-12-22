@@ -177,4 +177,5 @@ export const kn: Translation<typeof en> = {
   "info.calendar": "ಕ್ಯಾಲೆಂಡರ್",
   "info.qr": "QR ಕೋಡ್",
   "info.qrShare": "ಲಿಂಕ್ ಹಂಚಿ",
+  "feed.search": "Search this channel",
 };

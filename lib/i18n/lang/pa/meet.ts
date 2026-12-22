@@ -209,4 +209,5 @@ export const pa: Translation<typeof en> = {
   "translate.serverBody": "ਅਨੁਵਾਦ ਲਈ ਸੁਨੇਹੇ ਦੇ ਸ਼ਬਦ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਸੇਵ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।",
   "translate.serverBodyPhone": "ਅਨੁਵਾਦ ਲਈ ਸੁਨੇਹੇ ਦੇ ਸ਼ਬਦ ਤੁਹਾਡੇ ਫ਼ੋਨ ਤੋਂ ਬਾਹਰ ਜਾਂਦੇ ਹਨ, ਅਤੇ ਸੇਵ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ।",
   "translate.notNow": "ਹੁਣ ਨਹੀਂ",
+  "section.interestsAsk": "What are you into?",
 };

@@ -970,4 +970,11 @@ export const ca: Translation<typeof en> = {
   "send.silent": "Envia sense so",
   "send.viewOnce": "Envia per veure un cop",
   "pinned.reorder": "Arrossega per reordenar",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

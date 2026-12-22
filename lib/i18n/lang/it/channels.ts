@@ -182,4 +182,5 @@ export const it: Translation<typeof en> = {
   "info.calendar": "Calendario",
   "info.qr": "Codice QR",
   "info.qrShare": "Condividi link",
+  "feed.search": "Search this channel",
 };

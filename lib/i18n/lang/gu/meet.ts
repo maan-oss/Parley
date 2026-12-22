@@ -209,4 +209,5 @@ export const gu: Translation<typeof en> = {
   "translate.serverBody": "અનુવાદ માટે મેસેજના શબ્દો આ ડિવાઇસની બહાર જાય છે, અને સાચવવામાં આવતા નથી.",
   "translate.serverBodyPhone": "અનુવાદ માટે મેસેજના શબ્દો તમારા ફોનની બહાર જાય છે, અને સાચવવામાં આવતા નથી.",
   "translate.notNow": "અત્યારે નહીં",
+  "section.interestsAsk": "What are you into?",
 };

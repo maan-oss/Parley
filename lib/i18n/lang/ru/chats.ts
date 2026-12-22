@@ -596,4 +596,9 @@ export const ru: Translation<typeof en> = {
   "plan.albumLine3": "{photos} фото за {days}",
   "plan.albumLine4": "Больше всех снял(а) {name}, {count}",
   "plan.albumPersonSub": "Фото: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

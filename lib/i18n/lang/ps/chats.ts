@@ -564,4 +564,9 @@ export const ps: Translation<typeof en> = {
   "plan.albumLine3": "{photos} انځورونه په {days} کې",
   "plan.albumLine4": "تر ټولو ډېر {name} واخیستل، {count}",
   "plan.albumPersonSub": "انځورونه: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

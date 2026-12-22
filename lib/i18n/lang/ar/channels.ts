@@ -200,4 +200,5 @@ export const ar: Translation<typeof en> = {
   "info.calendar": "التقويم",
   "info.qr": "رمز QR",
   "info.qrShare": "مشاركة الرابط",
+  "feed.search": "Search this channel",
 };

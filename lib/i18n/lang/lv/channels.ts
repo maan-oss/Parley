@@ -184,4 +184,5 @@ export const lv: Translation<typeof en> = {
   "info.calendar": "Kalendārs",
   "info.qr": "QR kods",
   "info.qrShare": "Kopīgot saiti",
+  "feed.search": "Search this channel",
 };

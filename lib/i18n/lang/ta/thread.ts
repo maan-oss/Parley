@@ -958,4 +958,11 @@ export const ta: Translation<typeof en> = {
   "send.silent": "ஒலியின்றி அனுப்பு",
   "send.viewOnce": "ஒருமுறை பார்க்க அனுப்பு",
   "pinned.reorder": "வரிசை மாற்ற இழுக்கவும்",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

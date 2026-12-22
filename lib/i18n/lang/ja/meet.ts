@@ -209,4 +209,5 @@ export const ja: Translation<typeof en> = {
   "translate.serverBody": "翻訳のため、メッセージの文章がこの端末の外に送信されます。保存はされません。",
   "translate.serverBodyPhone": "翻訳のため、メッセージの文章がスマートフォンの外に送信されます。保存はされません。",
   "translate.notNow": "今はしない",
+  "section.interestsAsk": "What are you into?",
 };

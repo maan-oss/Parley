@@ -564,4 +564,9 @@ export const ta: Translation<typeof en> = {
   "plan.albumLine3": "{days}-ல் {photos} படங்கள்",
   "plan.albumLine4": "அதிகம் எடுத்தவர் {name}, {count}",
   "plan.albumPersonSub": "படங்கள்: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

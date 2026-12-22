@@ -1,12 +1,16 @@
 // Parley's own icons, drawn as lucide icons so they take the same size and stroke as every other icon in the app.
 import { createLucideIcon } from "lucide-react";
 
-// Send: straight up, with a head of two curved strokes that leave the tip upright and flare out level, rather than a
-// paper plane.
+// Send: straight up, sharp at the tip and square at every end, rather than a paper plane.
 export const Send = createLucideIcon("parley-send", [
-  ["path", { d: "M20 12a8 8 0 0 1-8-8", key: "right" }],
-  ["path", { d: "M12 4a8 8 0 0 1-8 8", key: "left" }],
-  ["path", { d: "M12 4v16", key: "shaft" }],
+  ["path", { d: "M4.6 11.6 12 4.2l7.4 7.4", key: "head", strokeLinecap: "butt", strokeLinejoin: "miter", strokeMiterlimit: "8" }],
+  ["path", { d: "M12 5.2V20.6", key: "shaft", strokeLinecap: "butt" }],
+]);
+
+// Directions: the road sign's arrow, up and then off to the side, as sharp as Send's.
+export const Turn = createLucideIcon("parley-turn", [
+  ["path", { d: "M5 20.5V9.5h13.4", key: "road", strokeLinecap: "butt", strokeLinejoin: "miter" }],
+  ["path", { d: "M13.6 3.7l5.8 5.8-5.8 5.8", key: "head", strokeLinecap: "butt", strokeLinejoin: "miter", strokeMiterlimit: "8" }],
 ]);
 
 // Strict mode: a shield with a keyhole in it, closed to anyone without the key.

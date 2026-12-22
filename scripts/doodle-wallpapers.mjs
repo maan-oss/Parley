@@ -88,6 +88,11 @@ function tile(shapes, seed0, shown) {
   const defs = [...shapes, ...SPARKS].map((d, i) => `<path id="d${i}" transform="translate(-12 -12)" d="${d}"/>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}" viewBox="0 0 ${TILE} ${TILE}"><g fill="none" stroke="rgb(122,112,98)" stroke-opacity="0.3" stroke-width="${((1.3 * TILE) / shown).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"><defs>${defs}</defs>${marks.join("")}</g></svg>`;
 }
+// The night tile: black with the doodles cut out of it, so whatever colours lie under it show only through the lines.
+const night = (svg) =>
+  svg
+    .replace(/stroke="rgb\(122,112,98\)" stroke-opacity="0\.3"/, 'stroke="#000" stroke-opacity="0.72"')
+    .replace(/(viewBox="[^"]+">)(<g[\s\S]*<\/g>)<\/svg>$/, `$1<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" fill="#fff"/>$2</mask><rect width="${TILE}" height="${TILE}" fill="#000" mask="url(#cut)"/></svg>`);
 fs.mkdirSync(OUT, { recursive: true });
 let i = 0;
 for (const [set, names] of Object.entries(SETS)) {
@@ -96,5 +101,7 @@ for (const [set, names] of Object.entries(SETS)) {
   const seed = 11 + i++ * 977;
   fs.writeFileSync(path.join(OUT, `${set}.svg`), tile(shapes, seed, TILE));
   fs.writeFileSync(path.join(OUT, `${set}-small.svg`), tile(shapes, seed, 176));
+  fs.writeFileSync(path.join(OUT, `${set}-night.svg`), night(tile(shapes, seed, TILE)));
+  fs.writeFileSync(path.join(OUT, `${set}-small-night.svg`), night(tile(shapes, seed, 176)));
 }
 console.log(`doodles: ${i} sets in ${OUT}`);

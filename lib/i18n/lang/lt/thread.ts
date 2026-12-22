@@ -996,4 +996,11 @@ export const lt: Translation<typeof en> = {
   "send.silent": "Siųsti be garso",
   "send.viewOnce": "Siųsti peržiūrai vieną kartą",
   "pinned.reorder": "Vilkite, kad pakeistumėte tvarką",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

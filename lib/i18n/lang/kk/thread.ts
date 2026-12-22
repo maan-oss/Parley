@@ -958,4 +958,11 @@ export const kk: Translation<typeof en> = {
   "send.silent": "Дыбыссыз жіберу",
   "send.viewOnce": "Бір рет көруге жіберу",
   "pinned.reorder": "Ретін өзгерту үшін сүйреңіз",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

@@ -177,4 +177,5 @@ export const af: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-kode",
   "info.qrShare": "Deel skakel",
+  "feed.search": "Search this channel",
 };

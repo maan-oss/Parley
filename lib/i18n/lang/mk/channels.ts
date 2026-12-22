@@ -177,4 +177,5 @@ export const mk: Translation<typeof en> = {
   "info.calendar": "Календар",
   "info.qr": "QR код",
   "info.qrShare": "Сподели врска",
+  "feed.search": "Search this channel",
 };

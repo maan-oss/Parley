@@ -177,4 +177,5 @@ export const ms: Translation<typeof en> = {
   "info.calendar": "Kalendar",
   "info.qr": "Kod QR",
   "info.qrShare": "Kongsi pautan",
+  "feed.search": "Search this channel",
 };

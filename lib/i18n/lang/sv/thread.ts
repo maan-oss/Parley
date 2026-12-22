@@ -958,4 +958,11 @@ export const sv: Translation<typeof en> = {
   "send.silent": "Skicka utan ljud",
   "send.viewOnce": "Skicka för visning en gång",
   "pinned.reorder": "Dra för att ändra ordning",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

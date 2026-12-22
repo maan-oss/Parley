@@ -564,4 +564,9 @@ export const ko: Translation<typeof en> = {
   "plan.albumLine3": "{days} 동안 사진 {photos}장",
   "plan.albumLine4": "가장 많이 찍은 사람 {name}, {count}",
   "plan.albumPersonSub": "사진: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

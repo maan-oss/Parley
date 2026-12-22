@@ -209,4 +209,5 @@ export const uz: Translation<typeof en> = {
   "translate.serverBody": "Xabarning so‘zlari tarjima uchun shu qurilmadan chiqadi va saqlanmaydi.",
   "translate.serverBodyPhone": "Xabarning so‘zlari tarjima uchun telefoningizdan chiqadi va saqlanmaydi.",
   "translate.notNow": "Hozir emas",
+  "section.interestsAsk": "What are you into?",
 };

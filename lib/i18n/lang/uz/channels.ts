@@ -177,4 +177,5 @@ export const uz: Translation<typeof en> = {
   "info.calendar": "Taqvim",
   "info.qr": "QR kod",
   "info.qrShare": "Havolani ulashish",
+  "feed.search": "Search this channel",
 };

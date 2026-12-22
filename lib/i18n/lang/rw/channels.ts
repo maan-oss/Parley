@@ -177,4 +177,5 @@ export const rw: Translation<typeof en> = {
   "info.calendar": "Kalendari",
   "info.qr": "Kode ya QR",
   "info.qrShare": "Sangiza umurongo",
+  "feed.search": "Search this channel",
 };

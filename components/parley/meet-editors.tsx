@@ -205,9 +205,9 @@ function SearchBox({ value, onChange, placeholder, clearLabel, trailing, lifted,
           aria-label={clearLabel}
           title={clearLabel}
           onClick={() => onChange("")}
-          className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-fast hover:bg-foreground/[0.06] hover:text-foreground"
+          className="hit-area relative grid size-9 shrink-0 place-items-center text-muted-foreground transition-colors duration-fast hover:text-foreground"
         >
-          <X size={16} strokeWidth={2} />
+          <X size={20} strokeWidth={2} />
         </button>
       )}
       {trailing}
@@ -437,7 +437,7 @@ export { InterestGlyph } from "./interest-bubbles";
 // Sixty-odd interests in six themes, one theme at a time so the picker stays short: the themes in a row (each with how many
 // of its interests are picked), the chosen theme's interests under it, and a search over all of them, whose matches show
 // together. Picking never moves the chips around it: a picked chip only takes the metal finish.
-export function InterestsEditor({ value, onChange, lifted = false, onLift }: { value: string[]; onChange: (interests: string[]) => void; lifted?: boolean; onLift?: (on: boolean) => void }) {
+export function InterestsEditor({ value, onChange, lifted = false, onLift, leaving = false }: { value: string[]; onChange: (interests: string[]) => void; lifted?: boolean; onLift?: (on: boolean) => void; leaving?: boolean }) {
   const { t, dir } = useI18n();
   const [query, setQuery] = useState("");
   const [theme, setTheme] = useState(() => Math.max(0, THEMES.findIndex((x) => x.items.some((k) => value.includes(k)))));
@@ -533,7 +533,7 @@ export function InterestsEditor({ value, onChange, lifted = false, onLift }: { v
           </ChipRow>
         </div>
       </Folding>
-      <div className="flex justify-end px-1 pt-2">
+      <div className={cn("flex justify-center px-1 pt-2.5 transition-opacity duration-200", leaving && "opacity-0")}>
         <span aria-live="polite" className="text-[12.5px] font-medium text-muted-foreground tabular-nums">
           {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : "\u00a0"}
         </span>
@@ -544,7 +544,7 @@ export function InterestsEditor({ value, onChange, lifted = false, onLift }: { v
       <AutoHeight>
         {shown.length === 0 ? null : (
           <div ref={block} key={showing} className="pt-1 pb-1">
-            <InterestBubbles items={shown} picked={value} full={full} label={(k) => interestLabel(t, k)} onToggle={toggle} />
+            <InterestBubbles items={shown} picked={value} full={full} label={(k) => interestLabel(t, k)} onToggle={toggle} leaving={leaving} />
           </div>
         )}
       </AutoHeight>

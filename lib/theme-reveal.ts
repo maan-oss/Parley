@@ -31,7 +31,7 @@ export function circleReveal(at: { x: number; y: number } | null, change: () => 
       .then(() => {
         if (inward)
           root.animate({ clipPath: [`circle(${end}px at ${at.x}px ${at.y}px)`, `circle(0px at ${at.x}px ${at.y}px)`] }, { duration: 560, easing: "cubic-bezier(0.55, 0, 0.3, 1)", pseudoElement: "::view-transition-old(root)", fill: "forwards" });
-        else root.animate({ clipPath: [`circle(0px at ${at.x}px ${at.y}px)`, `circle(${end}px at ${at.x}px ${at.y}px)`] }, { duration: 560, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)" });
+        else root.animate({ clipPath: [`circle(0px at ${at.x}px ${at.y}px)`, `circle(${end}px at ${at.x}px ${at.y}px)`] }, { duration: 560, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)", fill: "forwards" });
       })
       .catch(() => {});
   }

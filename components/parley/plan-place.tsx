@@ -151,8 +151,8 @@ export function PlaceSheet({ open, onClose, value, onPick }: { open: boolean; on
           />
           {looking && <Spinner size={16} />}
           {!!typed && !looking && (
-            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setTyped("")} className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground/[0.1]">
-              <X size={13} strokeWidth={2.4} aria-hidden />
+            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setTyped("")} className="hit-area relative -me-2 grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+              <X size={20} strokeWidth={2} aria-hidden />
             </button>
           )}
         </label>

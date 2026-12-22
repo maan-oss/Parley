@@ -177,4 +177,5 @@ export const ky: Translation<typeof en> = {
   "info.calendar": "Календарь",
   "info.qr": "QR коду",
   "info.qrShare": "Шилтемени бөлүшүү",
+  "feed.search": "Search this channel",
 };

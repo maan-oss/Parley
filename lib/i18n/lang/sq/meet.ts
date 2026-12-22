@@ -209,4 +209,5 @@ export const sq: Translation<typeof en> = {
   "translate.serverBody": "Fjalët e mesazhit largohen nga kjo pajisje për t’u përkthyer dhe nuk ruhen.",
   "translate.serverBodyPhone": "Fjalët e mesazhit largohen nga telefoni juaj për t’u përkthyer dhe nuk ruhen.",
   "translate.notNow": "Jo tani",
+  "section.interestsAsk": "What are you into?",
 };

@@ -958,4 +958,11 @@ export const kn: Translation<typeof en> = {
   "send.silent": "ಶಬ್ದವಿಲ್ಲದೆ ಕಳುಹಿಸಿ",
   "send.viewOnce": "ಒಮ್ಮೆ ನೋಡಲು ಕಳುಹಿಸಿ",
   "pinned.reorder": "ಕ್ರಮ ಬದಲಿಸಲು ಎಳೆಯಿರಿ",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

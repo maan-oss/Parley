@@ -564,4 +564,9 @@ export const ky: Translation<typeof en> = {
   "plan.albumLine3": "{days} ичинде {photos} сүрөт",
   "plan.albumLine4": "Эң көп тарткан {name}, {count}",
   "plan.albumPersonSub": "Сүрөт: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

@@ -177,4 +177,5 @@ export const ps: Translation<typeof en> = {
   "info.calendar": "جنتري",
   "info.qr": "QR کوډ",
   "info.qrShare": "لینک شریک کړئ",
+  "feed.search": "Search this channel",
 };

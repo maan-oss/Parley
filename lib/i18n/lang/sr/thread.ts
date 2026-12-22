@@ -988,4 +988,11 @@ export const sr: Translation<typeof en> = {
   "send.silent": "Пошаљи без звука",
   "send.viewOnce": "Пошаљи за једнократни преглед",
   "pinned.reorder": "Превуците да промените редослед",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

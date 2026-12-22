@@ -209,4 +209,5 @@ export const mr: Translation<typeof en> = {
   "translate.serverBody": "भाषांतरासाठी संदेशातील शब्द या डिव्हाइसबाहेर जातात, आणि साठवले जात नाहीत.",
   "translate.serverBodyPhone": "भाषांतरासाठी संदेशातील शब्द तुमच्या फोनबाहेर जातात, आणि साठवले जात नाहीत.",
   "translate.notNow": "आत्ता नको",
+  "section.interestsAsk": "What are you into?",
 };

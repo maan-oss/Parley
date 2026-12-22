@@ -581,4 +581,9 @@ export const ro: Translation<typeof en> = {
   "plan.albumLine3": "{photos} poze în {days}",
   "plan.albumLine4": "Cele mai multe le-a făcut {name}, {count}",
   "plan.albumPersonSub": "Poze: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

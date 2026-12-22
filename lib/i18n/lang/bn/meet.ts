@@ -209,4 +209,5 @@ export const bn: Translation<typeof en> = {
   "translate.serverBody": "অনুবাদের জন্য মেসেজের লেখা এই ডিভাইস থেকে বাইরে যায়, তবে জমা রাখা হয় না।",
   "translate.serverBodyPhone": "অনুবাদের জন্য মেসেজের লেখা আপনার ফোন থেকে বাইরে যায়, তবে জমা রাখা হয় না।",
   "translate.notNow": "এখন নয়",
+  "section.interestsAsk": "What are you into?",
 };

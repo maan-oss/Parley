@@ -564,4 +564,9 @@ export const fi: Translation<typeof en> = {
   "plan.albumLine3": "{photos} kuvaa {days} aikana",
   "plan.albumLine4": "Eniten otti {name}, {count}",
   "plan.albumPersonSub": "Kuvat: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

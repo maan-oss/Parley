@@ -958,4 +958,11 @@ export const uz: Translation<typeof en> = {
   "send.silent": "Ovozsiz yuborish",
   "send.viewOnce": "Bir marta ko‘rish uchun yuborish",
   "pinned.reorder": "Tartibni o‘zgartirish uchun torting",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

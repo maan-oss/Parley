@@ -177,4 +177,5 @@ export const ha: Translation<typeof en> = {
   "info.calendar": "Kalanda",
   "info.qr": "Lambar QR",
   "info.qrShare": "Raba hanyar haɗi",
+  "feed.search": "Search this channel",
 };

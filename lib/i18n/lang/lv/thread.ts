@@ -985,4 +985,11 @@ export const lv: Translation<typeof en> = {
   "send.silent": "Sūtīt bez skaņas",
   "send.viewOnce": "Sūtīt vienreizējai skatīšanai",
   "pinned.reorder": "Velciet, lai mainītu secību",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

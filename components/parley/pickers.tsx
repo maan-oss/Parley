@@ -247,10 +247,16 @@ function PersonButton({ u, onClick }: { u: User; onClick: () => void }) {
 }
 
 export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  const { t } = useI18n();
   return (
     <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
       <Search size={17} className="text-muted-foreground" />
       <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} autoComplete="off" enterKeyHint="search" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" aria-label={placeholder} />
+      {value && (
+        <button type="button" aria-label={t("chats.search.clear")} onClick={() => onChange("")} className="hit-area relative -me-2 grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+          <X size={20} strokeWidth={2} />
+        </button>
+      )}
     </label>
   );
 }

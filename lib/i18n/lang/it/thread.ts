@@ -969,4 +969,11 @@ export const it: Translation<typeof en> = {
   "send.silent": "Invia senza suono",
   "send.viewOnce": "Invia da vedere una volta",
   "pinned.reorder": "Trascina per riordinare",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

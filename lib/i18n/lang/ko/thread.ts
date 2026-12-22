@@ -958,4 +958,11 @@ export const ko: Translation<typeof en> = {
   "send.silent": "소리 없이 보내기",
   "send.viewOnce": "한 번만 보기로 보내기",
   "pinned.reorder": "끌어서 순서 바꾸기",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

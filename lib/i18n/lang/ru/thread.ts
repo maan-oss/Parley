@@ -1018,4 +1018,11 @@ export const ru: Translation<typeof en> = {
   "send.silent": "Отправить без звука",
   "send.viewOnce": "Отправить для одного просмотра",
   "pinned.reorder": "Перетащите, чтобы изменить порядок",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

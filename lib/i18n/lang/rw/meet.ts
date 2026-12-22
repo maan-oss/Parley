@@ -209,4 +209,5 @@ export const rw: Translation<typeof en> = {
   "translate.serverBody": "Amagambo y’ubutumwa avanwa kuri iki gikoresho kugira ngo ahindurwe, kandi ntabikwa.",
   "translate.serverBodyPhone": "Amagambo y’ubutumwa avanwa kuri telefoni yawe kugira ngo ahindurwe, kandi ntabikwa.",
   "translate.notNow": "Si ubu",
+  "section.interestsAsk": "What are you into?",
 };

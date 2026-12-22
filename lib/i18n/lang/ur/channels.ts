@@ -177,4 +177,5 @@ export const ur: Translation<typeof en> = {
   "info.calendar": "کیلنڈر",
   "info.qr": "QR کوڈ",
   "info.qrShare": "لنک شیئر کریں",
+  "feed.search": "Search this channel",
 };

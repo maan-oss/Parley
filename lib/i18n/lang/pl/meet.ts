@@ -213,4 +213,5 @@ export const pl: Translation<typeof en> = {
   "translate.serverBody": "Słowa z wiadomości opuszczają to urządzenie na czas tłumaczenia i nie są zachowywane.",
   "translate.serverBodyPhone": "Słowa z wiadomości opuszczają Twój telefon na czas tłumaczenia i nie są zachowywane.",
   "translate.notNow": "Nie teraz",
+  "section.interestsAsk": "What are you into?",
 };

@@ -184,4 +184,5 @@ export const he: Translation<typeof en> = {
   "info.calendar": "לוח שנה",
   "info.qr": "קוד QR",
   "info.qrShare": "שיתוף קישור",
+  "feed.search": "Search this channel",
 };

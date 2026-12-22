@@ -177,4 +177,5 @@ export const th: Translation<typeof en> = {
   "info.calendar": "ปฏิทิน",
   "info.qr": "คิวอาร์โค้ด",
   "info.qrShare": "แชร์ลิงก์",
+  "feed.search": "Search this channel",
 };

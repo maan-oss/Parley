@@ -177,4 +177,5 @@ export const zhCN: Translation<typeof en> = {
   "info.calendar": "日历",
   "info.qr": "二维码",
   "info.qrShare": "分享链接",
+  "feed.search": "Search this channel",
 };

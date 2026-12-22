@@ -564,4 +564,9 @@ export const ur: Translation<typeof en> = {
   "plan.albumLine3": "{days} میں {photos} تصاویر",
   "plan.albumLine4": "سب سے زیادہ {name} نے، {count}",
   "plan.albumPersonSub": "تصاویر: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

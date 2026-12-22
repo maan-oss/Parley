@@ -17,9 +17,10 @@ import { livingSceneOf } from "./living-scene";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
-import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
+import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
+import { onViewOnce, viewOnceGone, viewOnceHeld, viewOnceVersion } from "@/lib/view-once";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote, GripVertical } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote, GripVertical } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -506,12 +507,17 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   useReleaseHeld(chatId, held);
   // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec"),
   // and the safety number lines where they happened.
+  const onceVersion = useSyncExternalStore(onViewOnce, viewOnceVersion, () => 0);
   const messages = useMemo(() => {
     const raw = chat ? (state.messages[chat.id] ?? []) : [];
     // Pin messages (lib/pins.ts) show as a line where someone pinned, pointing at the message; an unpin shows nothing.
-    const list = raw.some(isPinMessage)
-      ? raw.flatMap((m): Message[] => (!isPinMessage(m) ? [m] : m.meta.pin?.value && !m.deleted ? [{ ...m, kind: "system", body: "", meta: { pinNotice: m.meta.pin.target } }] : []))
-      : raw;
+    // A view once message that has been opened is gone from the chat (lib/view-once.ts), once it has folded away on screen.
+    const others = (chat?.memberIds.length ?? 1) - 1;
+    const there = raw.some((m) => m.meta.viewOnce) ? raw.filter((m) => !viewOnceGone(m, state.me.id, others) || viewOnceHeld(m.id)) : raw;
+    void onceVersion; // (what is held on screen changed)
+    const list = there.some(isPinMessage)
+      ? there.flatMap((m): Message[] => (!isPinMessage(m) ? [m] : m.meta.pin?.value && !m.deleted ? [{ ...m, kind: "system", body: "", meta: { pinNotice: m.meta.pin.target } }] : []))
+      : there;
     const withPending = pending.length ? [...list, ...pending.map((o) => o.message)] : list;
     const calls = chat ? callRows(chat, state.calls, state.me.id) : [];
     const keys: Message[] =
@@ -520,7 +526,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         : [];
     if (calls.length === 0 && keys.length === 0) return withPending;
     return [...withPending, ...calls, ...keys].sort((a, b) => a.createdAt - b.createdAt);
-  }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner]);
+  }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner, onceVersion]);
   // A new message sent with an effect plays it once, as it lands (message-effects.tsx).
   useMessageEffects(messages, state.me.id);
   // The other person's devices, read as the chat opens, so a first message to them seals without waiting for the list.
@@ -543,6 +549,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // Searching shows the messages that match: their words (a text, a caption, a file's name, a voice note's transcript, an event,
   // a poll), within one kind when a filter is picked (photos and videos, links, documents, voice and audio).
   const [searchKind, setSearchKind] = useState<SearchKind>("all");
+  // The chat stays whole while it is searched, and moves from match to match (Telegram's); the matches alone, as a list, are a
+  // tap on the count away (search-foot.tsx), and what a kind picked with no words shows.
+  const [asList, setAsList] = useState(false);
+  const [matchAt, setMatchAt] = useState(0);
   const [dateOpen, setDateOpen] = useState(false);
   // Voice notes written down on this device are read in once a search opens; `heardWords` changes when they arrive (or a
   // note is written down), so the search runs again.
@@ -556,12 +566,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     return messages.some((m) => m.meta.undecryptable && !m.deleted && m.createdAt < before) ? messages.filter((m) => !(m.meta.undecryptable && !m.deleted && m.createdAt < before)) : messages;
   }, [messages, nowAtMount]);
   const sealedEarlier = messages.length - readable.length;
-  const visible = useMemo(() => {
-    if (search === null || heardWords < 0) return readable;
+  const matches = useMemo(() => {
+    if (search === null || heardWords < 0) return null;
     const q = search.trim().toLowerCase();
-    if (!q && searchKind === "all") return readable;
+    if (!q && searchKind === "all") return null;
     return messages.filter((m) => !m.deleted && m.kind !== "system" && !m.meta.callLog && !m.meta.undecryptable && kindMatches(m, searchKind) && (!q || searchableWords(m).toLowerCase().includes(q)));
-  }, [messages, readable, search, searchKind, heardWords]);
+  }, [messages, search, searchKind, heardWords]);
+  const listing = !!matches && (asList || !search?.trim());
+  const visible = listing && matches ? matches : readable;
   // A row that wasn't drawn again keeps the callbacks of the render that drew it, so what they read must hold good later:
   // jumping finds a message in the list as it is now.
   const visibleRef = useRef(visible);
@@ -597,7 +609,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const pinTo = (id: Id) => patchSpan((s) => ({ ...s, pin: id, moved: false }));
   const indexOf = (id: Id | null) => (id ? visible.findIndex((m) => m.id === id) : -1);
   const [windowStart, windowEnd] = (() => {
-    if (search !== null) return [0, visible.length];
+    if (listing) return [0, visible.length];
     const endAt = current.end === null ? -1 : indexOf(current.end);
     let end = endAt >= 0 ? endAt + 1 : visible.length;
     let start = Math.max(0, end - (opened ? WINDOW : FIRST) - current.extra);
@@ -731,8 +743,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     let lastSearch = -1;
     const set = () => {
       const bar = head.querySelector<HTMLElement>(":scope > [data-chat-search-wrap]");
-      const sh = bar ? bar.offsetHeight : 0;
-      const h = head.offsetHeight - sh;
+      const h = head.offsetHeight;
+      const sh = bar ? Math.max(0, bar.offsetHeight - h) : 0;
       if (sh !== lastSearch) {
         lastSearch = sh;
         stage.style.setProperty("--search-h", `${sh}px`);
@@ -745,7 +757,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const ro = new ResizeObserver(set);
     ro.observe(head);
     return () => ro.disconnect();
-  }, [headShown]);
+  }, [headShown, search === null]);
 
   // Opening a chat: at the "unread messages" line when there is one, otherwise at the newest message. Only when the chat
   // changes or comes out from behind its lock, with the messages as they are then.
@@ -1010,6 +1022,33 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     },
     [chatId, reduceMotion],
   );
+  const found = matches?.length ?? 0;
+  const matchNow = Math.min(matchAt, Math.max(0, found - 1));
+  // The newest match first, as the words settle; then up to older ones and down to newer.
+  const showMatch = (n: number) => {
+    const m = matches?.[found - 1 - n];
+    if (m && !listing) jumpTo(m.id);
+  };
+  const showNewest = useEffectEvent(() => showMatch(0));
+  const looking = search?.trim() ?? "";
+  useEffect(() => {
+    if (!looking) return;
+    const wait = window.setTimeout(() => {
+      setMatchAt(0);
+      showNewest();
+    }, 260);
+    return () => window.clearTimeout(wait);
+  }, [looking, searchKind]);
+  const stepMatch = (by: 1 | -1) => {
+    const n = Math.min(found - 1, Math.max(0, matchNow + by));
+    setMatchAt(n);
+    showMatch(n);
+  };
+  const listMatches = (on: boolean) => {
+    setAsList(on);
+    if (!on) requestAnimationFrame(() => requestAnimationFrame(() => showMatch(matchNow)));
+  };
+  const listRoot = useCallback(() => scrollRef.current, []);
   // Closes the search, then jumps once the whole chat is drawn again.
   const jumpAfterSearch = useCallback(
     (id: Id) => {
@@ -1486,7 +1525,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         }}
       >
         <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? `${wall.css}, transparent` : "none"} reduce={reduceMotion} />
-        <div ref={headRef} className="absolute inset-x-0 top-0 z-20">
+        <div ref={headRef} data-searching={search !== null && !picked ? "" : undefined} className="group/head absolute inset-x-0 top-0 z-20 [&>header]:transition-[opacity,filter] [&>header]:duration-200 data-searching:[&>header]:pointer-events-none data-searching:[&>header]:opacity-0! data-searching:[&>header]:blur-[6px]">
           <AnimatePresence initial={false} mode="popLayout">
             {picked ? (
               <motion.header
@@ -1700,7 +1739,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           </AnimatePresence>
 
           <AnimatePresence initial={false}>
-            {search !== null && (
+            {search !== null && !picked && (
               <motion.div
                 key="chat-search"
                 data-chat-search-wrap
@@ -1708,11 +1747,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
                 exit={{ opacity: 0, transform: "translateY(-10px) scale(0.97)", transition: { duration: 0.18, ease: [0.32, 0.72, 0, 1] } }}
                 transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-                className="relative -z-[1] origin-top"
+                className="absolute inset-x-0 top-0 origin-top pt-[env(safe-area-inset-top)]"
               >
                 {/* No band across the chat: a floating field of glass over the wallpaper, a round key beside it to close it, and
                     the kinds of message to look for as glass pills under it, each coming in after the field. */}
-                <div data-chat-search className="mx-auto w-full max-w-[800px] px-3 pt-1.5 pb-1 md:px-5">
+                <div data-chat-search className="mx-auto w-full max-w-[800px] px-3 pt-2 pb-1 md:px-5">
                   <div className="flex items-center gap-2">
                     <label data-search-field className="crisp-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1">
                       <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
@@ -1732,37 +1771,26 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           }
                         }}
                       />
-                      <AnimatePresence initial={false}>
-                        {(search.trim() || searchKind !== "all") && (
-                          <motion.span
-                            key="found"
-                            aria-live="polite"
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.12 } }}
-                            transition={spring}
-                            className="shrink-0 rounded-full bg-foreground/[0.07] px-2 py-0.5 text-[12px] font-medium text-muted-foreground tabular-nums"
-                          >
-                            {t("thread.search.found", { count: visible.length })}
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                      <IconButton label={t("thread.search.byDate")} icon={CalendarSearch} size="sm" tone="ghost" className="shrink-0" onClick={() => setDateOpen(true)} />
+                      {search && (
+                        <button type="button" aria-label={t("chats.search.clear")} onPointerDown={(e) => e.preventDefault()} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+                          <X size={20} strokeWidth={2} aria-hidden />
+                        </button>
+                      )}
                     </label>
                     <motion.button
                       type="button"
                       aria-label={t("thread.search.close")}
-                      title={t("thread.search.close")}
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
                       transition={{ ...spring, delay: 0.04 }}
                       onClick={() => {
                         setSearch(null);
                         setSearchKind("all");
+                        setAsList(false);
                       }}
-                      className="crisp-face hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground active:scale-[0.92]"
+                      className="crisp-face h-11 shrink-0 rounded-full px-4 text-[15px] font-medium text-foreground active:scale-[0.95]"
                     >
-                      <X size={19} strokeWidth={2.1} aria-hidden />
+                      {t("common.cancel")}
                     </motion.button>
                   </div>
                   {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
@@ -1825,7 +1853,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               <ScamWarning key={`scam-${chat.id}-${risk.kind}`} chat={chat} risk={risk} name={state.users[risk.from].name} onCheckNumber={() => setCryptoOpen(true)} />
             )}
             <AnimatePresence initial={false}>
-              {pinnedList.length > 0 && search === null && <PinnedBar key="pins" pins={pinnedList} state={state} compact={portrait} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
+              {pinnedList.length > 0 && !listing && search === null && <PinnedBar key="pins" pins={pinnedList} state={state} compact={portrait} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
               {liveShares.length > 0 && <LiveNowBand key="live-now" shares={liveShares} onOpen={() => setLiveOpen(true)} />}
               {nextCall && now !== null && (
                 <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} onMenu={(x, y) => callMenu.open(nextCall, x, y)} label={t("thread.scheduled.edit")}>
@@ -2069,7 +2097,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 <TypingBubble key="typing" name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
               )}
             </AnimatePresence>
-            {search !== null && visible.length === 0 && <p className="py-10 text-center text-[14px] text-muted-foreground">{t("thread.search.none")}</p>}
+            {listing && visible.length === 0 && <p className="py-10 text-center text-[14px] text-muted-foreground">{t("thread.search.none")}</p>}
           </div>
         </motion.div>
 
@@ -2096,9 +2124,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           )}
         </AnimatePresence>
 
+        {search !== null && !picked && (
+          <div ref={dockRef} data-dock className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+            <SearchFoot query={search} count={found} at={matchNow} onStep={stepMatch} listing={listing} onListing={looking ? listMatches : undefined} onDate={() => setDateOpen(true)} root={listRoot} />
+          </div>
+        )}
         {/* The composer floats over the foot of the chat, above everything in it, with its menus. A group's voice chat
             docks on top of it (voice-chat.tsx), even where the person can't write. */}
-        {!picked && ((!blocked && canPost && !adminsOnly) || voiceLive) && (
+        {!picked && search === null && ((!blocked && canPost && !adminsOnly) || voiceLive) && (
           <div ref={dockRef} data-dock className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
             <AnimatePresence initial={false}>
               {voiceLive && <VoiceChatDock key="voice-chat" chat={chat} />}
@@ -2310,6 +2343,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // chat: sized to the chat itself, it was scaled to the smaller box each time the keyboard came up and back as it went, so
 // the picture seemed to zoom.
 // Someone's profile, from their picture beside their messages in a group.
+const SearchFoot = lazyPart(() => import("./search-foot").then((m) => m.SearchFoot));
 const PersonSheet = lazyPart(() => import("./person-sheet").then((m) => m.PersonSheet));
 const BoardOverlay = lazyPart(() => import("./board-view").then((m) => m.BoardOverlay));
 // A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in.

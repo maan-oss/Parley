@@ -191,4 +191,5 @@ export const uk: Translation<typeof en> = {
   "info.calendar": "Календар",
   "info.qr": "QR-код",
   "info.qrShare": "Поділитися посиланням",
+  "feed.search": "Search this channel",
 };

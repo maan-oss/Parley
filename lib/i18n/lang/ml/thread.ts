@@ -958,4 +958,11 @@ export const ml: Translation<typeof en> = {
   "send.silent": "ശബ്ദമില്ലാതെ അയയ്ക്കുക",
   "send.viewOnce": "ഒരിക്കൽ കാണാൻ അയയ്ക്കുക",
   "pinned.reorder": "ക്രമം മാറ്റാൻ വലിക്കുക",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

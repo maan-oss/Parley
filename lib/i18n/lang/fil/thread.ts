@@ -958,4 +958,11 @@ export const fil: Translation<typeof en> = {
   "send.silent": "Ipadala nang walang tunog",
   "send.viewOnce": "Ipadala bilang view once",
   "pinned.reorder": "I-drag para ayusin",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

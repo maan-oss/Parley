@@ -606,4 +606,9 @@ export const sl: Translation<typeof en> = {
   "plan.albumLine3": "{photos} fotografij v {days}",
   "plan.albumLine4": "Največ je posnel(a) {name}, {count}",
   "plan.albumPersonSub": "Fotografije: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

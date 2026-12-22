@@ -564,4 +564,9 @@ export const rw: Translation<typeof en> = {
   "plan.albumLine3": "Amafoto {photos} mu {days}",
   "plan.albumLine4": "Uwafashe menshi ni {name}, {count}",
   "plan.albumPersonSub": "Amafoto: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

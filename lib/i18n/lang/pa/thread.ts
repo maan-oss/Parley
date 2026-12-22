@@ -958,4 +958,11 @@ export const pa: Translation<typeof en> = {
   "send.silent": "ਬਿਨਾਂ ਆਵਾਜ਼ ਭੇਜੋ",
   "send.viewOnce": "ਇੱਕ ਵਾਰ ਦੇਖਣ ਲਈ ਭੇਜੋ",
   "pinned.reorder": "ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਖਿੱਚੋ",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

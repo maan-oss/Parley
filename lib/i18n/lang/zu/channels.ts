@@ -177,4 +177,5 @@ export const zu: Translation<typeof en> = {
   "info.calendar": "Ikhalenda",
   "info.qr": "Ikhodi ye-QR",
   "info.qrShare": "Yabelana ngelinki",
+  "feed.search": "Search this channel",
 };

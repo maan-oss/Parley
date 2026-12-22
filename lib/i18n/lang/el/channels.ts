@@ -177,4 +177,5 @@ export const el: Translation<typeof en> = {
   "info.calendar": "Ημερολόγιο",
   "info.qr": "Κωδικός QR",
   "info.qrShare": "Κοινοποίηση συνδέσμου",
+  "feed.search": "Search this channel",
 };

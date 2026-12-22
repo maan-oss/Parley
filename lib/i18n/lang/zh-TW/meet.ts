@@ -209,4 +209,5 @@ export const zhTW: Translation<typeof en> = {
   "translate.serverBody": "訊息中的文字會離開這台裝置進行翻譯，且不會被保存。",
   "translate.serverBodyPhone": "訊息中的文字會離開你的手機進行翻譯，且不會被保存。",
   "translate.notNow": "暫時不要",
+  "section.interestsAsk": "What are you into?",
 };

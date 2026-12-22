@@ -211,4 +211,5 @@ export const sk: Translation<typeof en> = {
   "translate.serverBody": "Slová zo správy opustia toto zariadenie kvôli prekladu a neuchovávajú sa.",
   "translate.serverBodyPhone": "Slová zo správy opustia váš telefón kvôli prekladu a neuchovávajú sa.",
   "translate.notNow": "Teraz nie",
+  "section.interestsAsk": "What are you into?",
 };

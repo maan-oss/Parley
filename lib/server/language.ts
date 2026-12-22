@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { isTextScale } from "../text-scale";
+import { isMessageSize, isTextScale } from "../text-scale";
 import { cookies } from "next/headers";
 import { one } from "./pg";
 import { cookieSecure, currentUserId } from "./accounts";
@@ -28,20 +28,20 @@ export async function accountLanguage(userId: string): Promise<Lang> {
 // The root layout uses them for <html lang dir class> and the first paint, so nothing flashes in English, left to right, or
 // in the other theme first. Worked out once per request, however many places ask (the layout, its metadata and its
 // viewport all do), from one read of the account.
-const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; textScale: number; userId: string | null; plus: RequestPlus }> => {
+const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; textScale: number; messageSize?: number; userId: string | null; plus: RequestPlus }> => {
   const userId = await currentUserId();
   const jar = await cookies();
   const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
   if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme, textScale: 1, userId, plus: NO_PLUS };
   const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
-  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown; plusLook?: unknown; plusTheme?: unknown; appIcon?: unknown } | null }).settings : undefined;
+  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown; messageSize?: unknown; plusLook?: unknown; plusTheme?: unknown; appIcon?: unknown } | null }).settings : undefined;
   const textScale = isTextScale(settings?.textScale) ? (settings?.textScale as number) : 1;
   const plus: RequestPlus = {
     look: isPlusLook(settings?.plusLook) ? settings.plusLook : "",
     theme: isAppTheme(settings?.plusTheme) && !isCustomAppTheme(settings?.plusTheme) ? settings.plusTheme : DEFAULT_APP_THEME,
     icon: isAppIcon(settings?.appIcon) ? settings.appIcon : DEFAULT_APP_ICON,
   };
-  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme, textScale, userId, plus };
+  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme, textScale, messageSize: isMessageSize(settings?.messageSize) ? settings.messageSize : undefined, userId, plus };
 });
 
 // The account's look, colours and icon, so the page is drawn in them from its first paint (app/layout.tsx).
@@ -52,6 +52,10 @@ export async function requestPlus(): Promise<RequestPlus> {
 // The account's text size, for <html> (app/layout.tsx), so a page is drawn at it from the first paint. Set only once the app
 // had started, every page opened at a larger size drew its words small and then grew them, and a chat opened by its address
 // was left part way up once its messages grew, instead of at the newest.
+export async function requestMessageSize(): Promise<number | undefined> {
+  return (await requestLook()).messageSize;
+}
+
 export async function requestTextScale(): Promise<number> {
   return (await requestLook()).textScale;
 }

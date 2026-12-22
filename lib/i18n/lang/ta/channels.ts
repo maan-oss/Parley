@@ -177,4 +177,5 @@ export const ta: Translation<typeof en> = {
   "info.calendar": "நாட்காட்டி",
   "info.qr": "QR குறியீடு",
   "info.qrShare": "இணைப்பைப் பகிர்",
+  "feed.search": "Search this channel",
 };

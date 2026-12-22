@@ -1,3 +1,4 @@
+import type { MessageStyle } from "./message-style";
 import type { EffectName } from "./effects";
 import type { Lang } from "./i18n/languages";
 import type { MeetProfile } from "./meet";
@@ -800,7 +801,9 @@ export interface Settings {
   // bubble's own (22).
   bubbleCorners?: number;
   // Telegram's message styles (Appearance): "bubbles", or "plain", messages in drawn without a bubble. Missing is bubbles.
-  messageStyle?: "bubbles" | "plain";
+  messageStyle?: MessageStyle;
+  // The size of the words in messages, in pixels (Appearance, Message text size); unset is the app's own 15.
+  messageSize?: number;
   // People whose messages make no sound and no alert for this account (muted from their profile), a mention by name aside.
   quietPeople?: Id[];
   // In groups, alert only for a mention of this person or a reply to one of their messages (Settings → Notifications).

@@ -177,4 +177,5 @@ export const te: Translation<typeof en> = {
   "info.calendar": "క్యాలెండర్",
   "info.qr": "QR కోడ్",
   "info.qrShare": "లింక్ షేర్ చేయండి",
+  "feed.search": "Search this channel",
 };

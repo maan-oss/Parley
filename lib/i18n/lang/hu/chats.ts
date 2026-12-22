@@ -564,4 +564,9 @@ export const hu: Translation<typeof en> = {
   "plan.albumLine3": "{photos} fotó {days} alatt",
   "plan.albumLine4": "A legtöbbet {name} készítette, {count}",
   "plan.albumPersonSub": "Fotók: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

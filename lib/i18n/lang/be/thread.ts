@@ -1002,4 +1002,11 @@ export const be: Translation<typeof en> = {
   "send.silent": "Адправіць без гуку",
   "send.viewOnce": "Адправіць для аднаго прагляду",
   "pinned.reorder": "Перацягніце, каб змяніць парадак",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

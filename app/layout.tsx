@@ -48,7 +48,7 @@ import {
   Nunito,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
-import { requestAccount, requestLanguage, requestPlus, requestTextScale, requestTheme } from "@/lib/server/language";
+import { requestAccount, requestLanguage, requestMessageSize, requestPlus, requestTextScale, requestTheme } from "@/lib/server/language";
 import { LOOK_SCRIPT } from "@/lib/plus-look-script";
 import { LOOK_BARS } from "@/lib/plus-look-bars";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME } from "@/lib/billing-rules";
@@ -265,6 +265,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // first paint, since only the browser knows the phone's setting (lib/theme.ts).
   const theme = await requestTheme();
   const textScale = await requestTextScale();
+  const messageSize = await requestMessageSize();
   await loadLanguage(lang);
   // The page's language comes with the page, English included (no language is in the app's code), so it's drawn in that
   // language at once.
@@ -284,7 +285,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={dir}
       className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} ${roundedFace.variable} h-full antialiased${theme === "dark" ? " dark" : ""}`}
-      style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light", ...(textScale !== 1 ? { "--text-scale": String(textScale) } : null) } as CSSProperties}
+      style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light", ...(textScale !== 1 ? { "--text-scale": String(textScale) } : null), ...(messageSize ? { "--msg-text": `${messageSize / 16}rem` } : null) } as CSSProperties}
       data-theme={theme}
       data-plus-look={plus.look || undefined}
       data-plus-theme={plus.theme !== DEFAULT_APP_THEME ? plus.theme : undefined}

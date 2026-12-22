@@ -177,4 +177,5 @@ export const mr: Translation<typeof en> = {
   "info.calendar": "कॅलेंडर",
   "info.qr": "QR कोड",
   "info.qrShare": "लिंक शेअर करा",
+  "feed.search": "Search this channel",
 };

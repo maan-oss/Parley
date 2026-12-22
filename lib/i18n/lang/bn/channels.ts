@@ -177,4 +177,5 @@ export const bn: Translation<typeof en> = {
   "info.calendar": "ক্যালেন্ডার",
   "info.qr": "QR কোড",
   "info.qrShare": "লিংক শেয়ার করুন",
+  "feed.search": "Search this channel",
 };

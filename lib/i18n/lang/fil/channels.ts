@@ -177,4 +177,5 @@ export const fil: Translation<typeof en> = {
   "info.calendar": "Kalendaryo",
   "info.qr": "QR code",
   "info.qrShare": "Ibahagi ang link",
+  "feed.search": "Search this channel",
 };

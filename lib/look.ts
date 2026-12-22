@@ -418,11 +418,13 @@ const wash = ([a, b, c]: [number, number, number]) => {
   const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(calc(var(--doodle-l) + ${dl}) calc(var(--doodle-c) + 0.025) ${h}) 0, transparent 58%)`;
   return `${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(var(--doodle-l) var(--doodle-c) ${b})`;
 };
+const doodles = (set: string, size: string, px: number) =>
+  `url("/wallpapers/doodles/${set}${size}.svg") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.svg") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
 export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
   id: `doodle-${set}`,
   label: set,
-  css: `url("/wallpapers/doodles/${set}.svg") 0 0 / 384px 384px, ${wash(DOODLE_HUES[set])}`,
-  preview: `url("/wallpapers/doodles/${set}-small.svg") 0 0 / 176px 176px, ${wash(DOODLE_HUES[set])}`,
+  css: `${doodles(set, "", 384)}, ${wash(DOODLE_HUES[set])}`,
+  preview: `${doodles(set, "-small", 176)}, ${wash(DOODLE_HUES[set])}`,
   accent: tint(DOODLE_HUES[set][1]),
 }));
 

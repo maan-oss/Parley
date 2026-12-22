@@ -564,4 +564,9 @@ export const bn: Translation<typeof en> = {
   "plan.albumLine3": "{days}-এ {photos}টি ছবি",
   "plan.albumLine4": "সবচেয়ে বেশি তুলেছেন {name}, {count}",
   "plan.albumPersonSub": "ছবি: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { BarChart3, Bell, BellOff, CalendarClock, Check, Ellipsis, Flag, ImagePlus, Info, Link as LinkIcon, LogOut, Plus, Radio, X } from "lucide-react";
+import { BarChart3, Bell, BellOff, CalendarClock, Check, Ellipsis, Flag, ImagePlus, Info, Link as LinkIcon, LogOut, Plus, Radio, Search, X } from "lucide-react";
 import {
   cancelScheduledChannelPost,
   channelView,
@@ -28,6 +28,8 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Skeleton } from "./ui";
 import { Send } from "./glyphs";
+import { SearchFoot } from "./search-foot";
+import { cn } from "@/lib/cn";
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { AssistantBadge } from "./assistant-badge";
@@ -152,6 +154,31 @@ export function ChannelFeed({ id }: { id: string }) {
     el.scrollTo({ top: el.scrollHeight, behavior: settled.current ? "smooth" : "auto" });
     settled.current = true;
   }, [newest]);
+  // Search in the channel, as in a chat (search-foot.tsx): the feed stays whole and moves from match to match.
+  const [search, setSearch] = useState<string | null>(null);
+  const [matchAt, setMatchAt] = useState(0);
+  const looking = search?.trim().toLowerCase() ?? "";
+  // Newest first, as the posts come.
+  const matches = looking && posts ? posts.filter((p) => p.body.toLowerCase().includes(looking) || !!p.poll?.question.toLowerCase().includes(looking)) : [];
+  const matchNow = Math.min(matchAt, Math.max(0, matches.length - 1));
+  const showMatch = (n: number) => {
+    const p = matches[n];
+    const el = p && feedRef.current?.querySelector<HTMLElement>(`[data-channel-post="${CSS.escape(p.id)}"]`);
+    if (!el) return;
+    atFoot.current = false;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.animate([{ scale: 1 }, { scale: 1.015 }, { scale: 1 }], { duration: 420, delay: 260, easing: "ease-in-out" });
+  };
+  const showNewest = useEffectEvent(() => showMatch(0));
+  useEffect(() => {
+    if (!looking) return;
+    const wait = window.setTimeout(() => {
+      setMatchAt(0);
+      showNewest();
+    }, 260);
+    return () => window.clearTimeout(wait);
+  }, [looking]);
+  const feedRoot = useCallback(() => feedRef.current, []);
   const staff = canPost(channel?.role ?? null);
   const fresh = (p: ChannelPost) => firstIds !== null && !firstIds.has(p.id);
   const patchPosts = (update: (list: ChannelPost[]) => ChannelPost[]) => setView((v) => (v && v.posts ? { ...v, posts: update(v.posts) } : v));
@@ -381,6 +408,7 @@ export function ChannelFeed({ id }: { id: string }) {
   const scheduled = view?.scheduled ?? [];
 
   const menuItems: MenuItem[] = [
+    ...(posts?.length ? [{ key: "search", label: t("common.search"), icon: Search, onSelect: () => setSearch("") }] : []),
     { key: "info", label: t("channels.info.title"), icon: Info, onSelect: () => setInfo(true) },
     ...(staff ? [{ key: "insights", label: t("channels.insights.title"), icon: BarChart3, onSelect: () => setInsights(true) }] : []),
     { key: "copy", label: t("channels.feed.copyLink"), icon: LinkIcon, onSelect: () => void copyLink() },
@@ -403,7 +431,35 @@ export function ChannelFeed({ id }: { id: string }) {
 
   return (
     <section className="flex min-h-0 flex-1 flex-col">
-      <header className="flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5">
+      {search !== null && (
+        <div data-channel-search className="flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:px-6 md:pt-5">
+          <label data-search-field className="glass flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1">
+            <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
+            <input
+              autoFocus
+              data-focus-free
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setSearch(null);
+                if (e.key === "Enter") showMatch(matchNow);
+              }}
+              placeholder={t("channels.feed.search")}
+              aria-label={t("channels.feed.search")}
+              className="min-w-0 flex-1 bg-transparent py-1 text-[15.5px] outline-none placeholder:text-muted-foreground"
+            />
+            {search && (
+              <button type="button" aria-label={t("chats.search.clear")} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground hover:text-foreground active:scale-90">
+                <X size={20} strokeWidth={2} aria-hidden />
+              </button>
+            )}
+          </label>
+          <button type="button" aria-label={t("thread.search.close")} onClick={() => setSearch(null)} className="glass h-11 shrink-0 rounded-full px-4 text-[15px] font-medium active:scale-[0.95]">
+            {t("common.cancel")}
+          </button>
+        </div>
+      )}
+      <header className={cn("flex items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:gap-2 md:px-6 md:pt-5", search !== null && "hidden")}>
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/channels")} />
         <ChannelAvatar name={channel.name} hue={channel.hue} size={44} official={channel.official} />
         <div className="min-w-0 flex-1 ps-1.5">
@@ -495,7 +551,8 @@ export function ChannelFeed({ id }: { id: string }) {
         </div>
       </div>
 
-      {staff && (
+      {search !== null && <SearchFoot query={search} count={matches.length} at={matchNow} onStep={(by) => { const n = Math.min(matches.length - 1, Math.max(0, matchNow + by)); setMatchAt(n); showMatch(n); }} root={feedRoot} />}
+      {staff && search === null && (
         <form
           onSubmit={(e: FormEvent) => {
             e.preventDefault();

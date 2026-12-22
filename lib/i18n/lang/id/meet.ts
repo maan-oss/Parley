@@ -209,4 +209,5 @@ export const id: Translation<typeof en> = {
   "translate.serverBody": "Kata-kata dalam pesan keluar dari perangkat ini untuk diterjemahkan, dan tidak disimpan.",
   "translate.serverBodyPhone": "Kata-kata dalam pesan keluar dari ponsel Anda untuk diterjemahkan, dan tidak disimpan.",
   "translate.notNow": "Nanti saja",
+  "section.interestsAsk": "What are you into?",
 };

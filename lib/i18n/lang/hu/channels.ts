@@ -177,4 +177,5 @@ export const hu: Translation<typeof en> = {
   "info.calendar": "Naptár",
   "info.qr": "QR-kód",
   "info.qrShare": "Link megosztása",
+  "feed.search": "Search this channel",
 };

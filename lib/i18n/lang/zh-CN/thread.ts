@@ -958,4 +958,11 @@ export const zhCN: Translation<typeof en> = {
   "send.silent": "无声发送",
   "send.viewOnce": "以阅后即焚发送",
   "pinned.reorder": "拖动以排序",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

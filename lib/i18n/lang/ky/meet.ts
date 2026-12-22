@@ -209,4 +209,5 @@ export const ky: Translation<typeof en> = {
   "translate.serverBody": "Билдирүүнүн сөздөрү которуу үчүн ушул түзмөктөн чыгат жана сакталбайт.",
   "translate.serverBodyPhone": "Билдирүүнүн сөздөрү которуу үчүн телефонуңуздан чыгат жана сакталбайт.",
   "translate.notNow": "Азыр эмес",
+  "section.interestsAsk": "What are you into?",
 };

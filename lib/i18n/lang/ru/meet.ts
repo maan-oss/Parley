@@ -211,4 +211,5 @@ export const ru: Translation<typeof en> = {
   "translate.serverBody": "Слова из сообщения уйдут с этого устройства на перевод и нигде не сохранятся.",
   "translate.serverBodyPhone": "Слова из сообщения уйдут с вашего телефона на перевод и нигде не сохранятся.",
   "translate.notNow": "Не сейчас",
+  "section.interestsAsk": "What are you into?",
 };

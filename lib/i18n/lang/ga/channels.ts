@@ -198,4 +198,5 @@ export const ga: Translation<typeof en> = {
   "info.calendar": "Féilire",
   "info.qr": "Cód QR",
   "info.qrShare": "Comhroinn an nasc",
+  "feed.search": "Search this channel",
 };

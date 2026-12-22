@@ -184,4 +184,5 @@ export const hr: Translation<typeof en> = {
   "info.calendar": "Kalendar",
   "info.qr": "QR kôd",
   "info.qrShare": "Podijeli poveznicu",
+  "feed.search": "Search this channel",
 };

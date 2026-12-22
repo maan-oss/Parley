@@ -564,4 +564,9 @@ export const ml: Translation<typeof en> = {
   "plan.albumLine3": "{days}-ൽ {photos} ഫോട്ടോ",
   "plan.albumLine4": "ഏറ്റവും കൂടുതൽ {name}, {count}",
   "plan.albumPersonSub": "ഫോട്ടോ: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

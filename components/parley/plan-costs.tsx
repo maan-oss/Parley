@@ -55,12 +55,15 @@ export function PlanCosts({
 }) {
   const { t, locale } = useI18n();
   // Parley people's own photos, for the split (people who answered from the link have none here).
-  const users = useAppMaybe()?.state.users;
+  const app = useAppMaybe();
+  const users = app?.state.users;
   const currency = plan.currency ?? "USD";
   const money = (cents: number) => formatPrice(cents, currency, locale);
   const split = splitCosts(people);
   const [adding, setAdding] = useState(false);
+  // The cost being split, kept as its drawer goes down.
   const [splitting, setSplitting] = useState<number | null>(null);
+  const [splitOpen, setSplitOpen] = useState(false);
 
   // Each line keyed by who, what and how much (and which of the same it is), so taking one out leaves the others where they are.
   const seen = new Map<string, number>();
@@ -89,7 +92,7 @@ export function PlanCosts({
   const undoPaid = (i: number) => onAnswer({ settled: (mine?.settled ?? []).filter((_, j) => j !== i) });
 
   const settled = mine?.settled ?? [];
-  const settling = split.transfers.length > 0 || settled.length > 0;
+  const settling = split.transfers.length > 0;
   // No gaps between the card's parts: each brings its own room above it, inside what folds, so a part coming or going takes
   // its room with it and nothing jumps by a gap.
   return (
@@ -143,8 +146,11 @@ export function PlanCosts({
                 <span className="flex shrink-0 flex-col items-end gap-1">
                   <span className="text-[15px] font-semibold tabular-nums">{money(c.cents)}</span>
                   {c.who === me && !off && others.length > 0 && (
-                    <button type="button" onClick={() => setSplitting(c.i)} className="inline-flex h-[22px] items-center gap-1 rounded-full bg-foreground px-2 text-[11.5px] font-semibold text-background transition-transform active:scale-95" data-plan-cost-split>
-                      <Plus size={11} strokeWidth={3} aria-hidden /> {t("chats.plan.split")}
+                    <button type="button" onClick={() => {
+                        setSplitting(c.i);
+                        setSplitOpen(true);
+                      }} className="hit-area relative inline-flex h-6 items-center rounded-full bg-foreground px-3 text-[12.5px] font-semibold text-background transition-transform active:scale-95" data-plan-cost-split>
+                      {t("chats.plan.split")}
                     </button>
                   )}
                 </span>
@@ -180,20 +186,39 @@ export function PlanCosts({
                   </div>
                 );
               })}
-              {settled.map((x, i) => (
-                <p key={`${x.to}:${i}`} className="flex items-center gap-2 px-2.5 py-1 text-[13px] text-muted-foreground" data-plan-settled>
-                  <Check size={14} strokeWidth={2.4} aria-hidden className="shrink-0" />
-                  <span className="min-w-0 flex-1 truncate">{t("chats.plan.youPaid", { name: nameOf(x.to), amount: money(x.cents) })}</span>
-                  {!off && (
-                    <button type="button" onClick={() => undoPaid(i)} className="shrink-0 font-semibold text-foreground/80 hover:text-foreground">
-                      {t("chats.plan.undo")}
-                    </button>
-                  )}
-                </p>
-              ))}
             </div>
           </Unfold>
         )}
+      </AnimatePresence>
+
+      {/* What you have already paid back: a line each like the costs above, quieter, with who it went to ticked off. */}
+      <AnimatePresence initial={false}>
+        {settled.map((x, i) => (
+          <Unfold key={`${x.to}:${i}`} className="pt-1.5">
+            <div className="flex items-center gap-3 py-1" data-plan-settled>
+              <span className="relative shrink-0">
+                <Avatar name={nameOf(x.to)} hue={hue(x.to)} photo={users?.[x.to]?.photo} size={40} />
+                <span className="absolute -end-1 -bottom-1 grid size-[18px] place-items-center rounded-full bg-foreground text-background ring-2 ring-(--glass-face,var(--background))">
+                  <Check size={11} strokeWidth={3.4} aria-hidden />
+                </span>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-medium" dir="auto">
+                  {nameOf(x.to)}
+                </span>
+                <span className="block text-[12.5px] text-muted-foreground">{t("chats.plan.paidBack")}</span>
+              </span>
+              <span className="flex shrink-0 flex-col items-end gap-0.5">
+                <span className="text-[15px] font-semibold text-muted-foreground tabular-nums">{money(x.cents)}</span>
+                {!off && (
+                  <button type="button" onClick={() => undoPaid(i)} className="hit-area relative text-[12.5px] font-semibold text-foreground/70 hover:text-foreground">
+                    {t("chats.plan.undo")}
+                  </button>
+                )}
+              </span>
+            </div>
+          </Unfold>
+        ))}
       </AnimatePresence>
 
       {/* Adding what you paid (a line and an amount, in the plan's currency, which its maker can change), and the way to it,
@@ -232,17 +257,27 @@ export function PlanCosts({
       />
       {splitCost && (
         <SplitSheet
-          open={splitting !== null}
-          onClose={() => setSplitting(null)}
+          open={splitOpen}
+          onClose={() => setSplitOpen(false)}
           title={splitCost.what}
           cents={splitCost.cents}
           currency={currency}
           me={me}
-          meName={mine?.name ?? ""}
-          meHue={hue(me)}
           people={others}
           value={splitCost.with ?? []}
-          onSave={(withIds) => onAnswer({ paid: (mine?.paid ?? []).map((c, j) => (j === splitting ? (withIds.length ? { ...c, with: withIds } : { what: c.what, cents: c.cents, ...(c.kind ? { kind: c.kind } : {}) }) : c)) })}
+          onSave={(withIds, shares) => {
+            onAnswer({ paid: (mine?.paid ?? []).map((c, j) => (j === splitting ? (withIds.length ? { ...c, with: withIds } : { what: c.what, cents: c.cents, ...(c.kind ? { kind: c.kind } : {}) }) : c)) });
+            // Each of them who is on Parley and wasn't in it before is asked for their share in their own chat; someone who
+            // answered from the link sees it here on the plan.
+            if (!app) return;
+            const asked = withIds.filter((w) => w !== me && users?.[w] && !splitCost.with?.includes(w));
+            void import("./status-mentions").then(async ({ directChatWith }) => {
+              for (const w of asked) {
+                const chat = await directChatWith(app, w);
+                if (chat.ok) app.send(chat.chatId, { kind: "text", body: t("chats.plan.splitMessage", { what: splitCost.what, share: money(shares[w] ?? 0), total: money(splitCost.cents), plan: plan.title }), meta: {}, replyToId: null });
+              }
+            });
+          }}
         />
       )}
     </section>

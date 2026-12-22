@@ -177,4 +177,5 @@ export const fi: Translation<typeof en> = {
   "info.calendar": "Kalenteri",
   "info.qr": "QR-koodi",
   "info.qrShare": "Jaa linkki",
+  "feed.search": "Search this channel",
 };

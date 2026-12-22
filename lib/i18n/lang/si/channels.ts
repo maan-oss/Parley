@@ -177,4 +177,5 @@ export const si: Translation<typeof en> = {
   "info.calendar": "දින දර්ශනය",
   "info.qr": "QR කේතය",
   "info.qrShare": "සබැඳිය බෙදාගන්න",
+  "feed.search": "Search this channel",
 };

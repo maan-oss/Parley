@@ -177,4 +177,5 @@ export const vi: Translation<typeof en> = {
   "info.calendar": "Lịch",
   "info.qr": "Mã QR",
   "info.qrShare": "Chia sẻ liên kết",
+  "feed.search": "Search this channel",
 };

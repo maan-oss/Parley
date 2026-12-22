@@ -177,4 +177,5 @@ export const tr: Translation<typeof en> = {
   "info.calendar": "Takvim",
   "info.qr": "QR kodu",
   "info.qrShare": "Bağlantıyı paylaş",
+  "feed.search": "Search this channel",
 };

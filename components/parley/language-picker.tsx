@@ -153,9 +153,9 @@ export function LanguagePicker({ value, onPick, fit = false, scroll = false }: {
               type="button"
               aria-label={t("chats.search.clear")}
               onClick={() => setQuery("")}
-              className="hit-area absolute end-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.08] text-muted-foreground transition-colors hover:bg-foreground/[0.12] hover:text-foreground"
+              className="hit-area absolute end-1.5 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-muted-foreground transition-colors hover:text-foreground"
             >
-              <X size={14} strokeWidth={2.2} />
+              <X size={20} strokeWidth={2} />
             </button>
           )}
         </div>

@@ -958,4 +958,11 @@ export const rw: Translation<typeof en> = {
   "send.silent": "Ohereza nta jwi",
   "send.viewOnce": "Ohereza ngo urebwe rimwe",
   "pinned.reorder": "Kurura uhindure urutonde",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

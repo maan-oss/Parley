@@ -209,4 +209,5 @@ export const vi: Translation<typeof en> = {
   "translate.serverBody": "Nội dung tin nhắn rời khỏi thiết bị này để được dịch và không được lưu lại.",
   "translate.serverBodyPhone": "Nội dung tin nhắn rời khỏi điện thoại của bạn để được dịch và không được lưu lại.",
   "translate.notNow": "Để sau",
+  "section.interestsAsk": "What are you into?",
 };

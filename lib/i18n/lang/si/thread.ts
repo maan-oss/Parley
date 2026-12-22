@@ -958,4 +958,11 @@ export const si: Translation<typeof en> = {
   "send.silent": "ශබ්දයෙන් තොරව යවන්න",
   "send.viewOnce": "එක් වරක් බැලීමට යවන්න",
   "pinned.reorder": "පිළිවෙළ වෙනස් කිරීමට අදින්න",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

@@ -213,4 +213,5 @@ export const uk: Translation<typeof en> = {
   "translate.serverBody": "Слова з повідомлення залишають цей пристрій для перекладу й не зберігаються.",
   "translate.serverBodyPhone": "Слова з повідомлення залишають ваш телефон для перекладу й не зберігаються.",
   "translate.notNow": "Не зараз",
+  "section.interestsAsk": "What are you into?",
 };

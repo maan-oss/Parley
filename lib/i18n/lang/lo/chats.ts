@@ -564,4 +564,9 @@ export const lo: Translation<typeof en> = {
   "plan.albumLine3": "{photos} ຮູບໃນ {days}",
   "plan.albumLine4": "{name} ຖ່າຍຫຼາຍສຸດ, {count}",
   "plan.albumPersonSub": "ຮູບ: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

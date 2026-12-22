@@ -209,4 +209,5 @@ export const ta: Translation<typeof en> = {
   "translate.serverBody": "மொழிபெயர்ப்புக்காகச் செய்தியின் சொற்கள் இந்தச் சாதனத்திலிருந்து வெளியே செல்கின்றன; அவை சேமிக்கப்படுவதில்லை.",
   "translate.serverBodyPhone": "மொழிபெயர்ப்புக்காகச் செய்தியின் சொற்கள் உங்கள் தொலைபேசியிலிருந்து வெளியே செல்கின்றன; அவை சேமிக்கப்படுவதில்லை.",
   "translate.notNow": "இப்போது வேண்டாம்",
+  "section.interestsAsk": "What are you into?",
 };

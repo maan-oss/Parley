@@ -564,4 +564,9 @@ export const ja: Translation<typeof en> = {
   "plan.albumLine3": "{days}で{photos}枚",
   "plan.albumLine4": "いちばん撮ったのは{name}、{count}",
   "plan.albumPersonSub": "写真: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

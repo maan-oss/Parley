@@ -348,8 +348,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
             className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
           />
           {q && (
-            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setQ("")} className="hit-area relative grid size-6 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
-              <X size={14} />
+            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setQ("")} className="hit-area relative -me-1.5 grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+              <X size={19} strokeWidth={2} />
             </button>
           )}
         </label>

@@ -958,4 +958,11 @@ export const te: Translation<typeof en> = {
   "send.silent": "శబ్దం లేకుండా పంపండి",
   "send.viewOnce": "ఒక్కసారి చూడటానికి పంపండి",
   "pinned.reorder": "క్రమం మార్చడానికి లాగండి",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

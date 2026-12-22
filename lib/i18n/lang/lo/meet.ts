@@ -209,4 +209,5 @@ export const lo: Translation<typeof en> = {
   "translate.serverBody": "ຂໍ້ຄວາມຈະຖືກສົ່ງອອກຈາກອຸປະກອນນີ້ເພື່ອແປ ແລະ ຈະບໍ່ຖືກເກັບໄວ້.",
   "translate.serverBodyPhone": "ຂໍ້ຄວາມຈະຖືກສົ່ງອອກຈາກໂທລະສັບຂອງທ່ານເພື່ອແປ ແລະ ຈະບໍ່ຖືກເກັບໄວ້.",
   "translate.notNow": "ບໍ່ແມ່ນດຽວນີ້",
+  "section.interestsAsk": "What are you into?",
 };

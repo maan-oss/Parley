@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import type { MeetProfile } from "@/lib/meet";
+import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Button, Sheet, StepDots, useReduceMotion } from "./ui";
@@ -25,6 +26,10 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
   // the foot fold away, the field goes to the top with Cancel, and what it finds shows in rows. A press on an open part of
   // the sheet, or Cancel, puts it all back with what was picked.
   const [lifted, setLifted] = useState(false);
+  // Moving on from the interests: the bubbles sweep away and the picked ones shoot up into a row, then the page turns.
+  const [leaving, setLeaving] = useState(false);
+  const leaveTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), []);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -33,12 +38,13 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
       setWay(1);
     }
     setLifted(false);
+    setLeaving(false);
   }
   const meet = state.meet;
   const save = (patch: Partial<MeetProfile>) => act({ type: "meet", patch });
   const steps: { title: string; body: ReactNode }[] = [
     { title: t("meet.section.languages"), body: <LanguagesEditor value={meet.languages} onChange={(languages) => save({ languages })} lifted={lifted} onLift={setLifted} /> },
-    { title: t("meet.section.interests"), body: <InterestsEditor value={meet.interests} onChange={(interests) => save({ interests })} lifted={lifted} onLift={setLifted} /> },
+    { title: t("meet.section.interestsAsk"), body: <InterestsEditor value={meet.interests} onChange={(interests) => save({ interests })} lifted={lifted} onLift={setLifted} leaving={leaving} /> },
     { title: t("meet.section.area"), body: <AreaEditor value={meet.area} onChange={(area) => save({ area })} /> },
     { title: t("meet.visibility.label"), body: <VisibilityChoice id="meet-setup-visibility" value={meet.visibility} onChange={(visibility) => save({ visibility })} /> },
   ];
@@ -89,7 +95,7 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
           >
             <div className="meet-fold">
               <div>
-                <h3 className="pb-4 text-[22px] leading-tight font-bold tracking-[-0.015em]">{steps[step].title}</h3>
+                <h3 className={cn("pb-4 text-[22px] leading-tight font-bold tracking-[-0.015em]", step === 1 && "text-center text-[26px]")}>{steps[step].title}</h3>
               </div>
             </div>
             {steps[step].body}
@@ -111,7 +117,16 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
             {t("common.back")}
           </Button>
         </motion.div>
-        <Button className="min-w-0 flex-1" onClick={() => (last ? onClose() : go(step + 1))}>
+        <Button className="min-w-0 flex-1" onClick={() => {
+            if (last) return onClose();
+            if (step !== 1 || reduce || !document.querySelector('[data-interest-bubbles] [aria-pressed="true"]')) return go(step + 1);
+            if (leaving) return;
+            setLeaving(true);
+            leaveTimer.current = window.setTimeout(() => {
+              go(2);
+              window.setTimeout(() => setLeaving(false), 420);
+            }, 820);
+          }}>
           {last ? t("common.done") : t("common.next")}
         </Button>
       </div>

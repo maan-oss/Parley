@@ -564,4 +564,9 @@ export const pa: Translation<typeof en> = {
   "plan.albumLine3": "{days} ਵਿੱਚ {photos} ਫ਼ੋਟੋ",
   "plan.albumLine4": "ਸਭ ਤੋਂ ਵੱਧ {name} ਨੇ, {count}",
   "plan.albumPersonSub": "ਫ਼ੋਟੋ: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

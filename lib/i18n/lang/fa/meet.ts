@@ -209,4 +209,5 @@ export const fa: Translation<typeof en> = {
   "translate.serverBody": "کلمات پیام برای ترجمه از این دستگاه خارج می‌شوند و نگه‌داری نمی‌شوند.",
   "translate.serverBodyPhone": "کلمات پیام برای ترجمه از گوشی شما خارج می‌شوند و نگه‌داری نمی‌شوند.",
   "translate.notNow": "نه الان",
+  "section.interestsAsk": "What are you into?",
 };

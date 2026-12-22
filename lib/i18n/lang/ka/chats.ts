@@ -564,4 +564,9 @@ export const ka: Translation<typeof en> = {
   "plan.albumLine3": "{photos} ფოტო {days}-ში",
   "plan.albumLine4": "ყველაზე მეტი გადაიღო {name}-მ, {count}",
   "plan.albumPersonSub": "ფოტო: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

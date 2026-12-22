@@ -564,4 +564,9 @@ export const zhTW: Translation<typeof en> = {
   "plan.albumLine3": "{days}內 {photos} 張照片",
   "plan.albumLine4": "{name} 拍得最多，{count}",
   "plan.albumPersonSub": "照片：{count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

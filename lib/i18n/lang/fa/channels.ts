@@ -177,4 +177,5 @@ export const fa: Translation<typeof en> = {
   "info.calendar": "تقویم",
   "info.qr": "کد QR",
   "info.qrShare": "اشتراک پیوند",
+  "feed.search": "Search this channel",
 };

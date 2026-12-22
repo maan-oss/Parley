@@ -209,4 +209,5 @@ export const ps: Translation<typeof en> = {
   "translate.serverBody": "د پیغام کلمې د ژباړې لپاره له دې وسیلې وځي، او نه ساتل کېږي.",
   "translate.serverBodyPhone": "د پیغام کلمې د ژباړې لپاره ستاسو له تلیفون وځي، او نه ساتل کېږي.",
   "translate.notNow": "اوس نه",
+  "section.interestsAsk": "What are you into?",
 };

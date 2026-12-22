@@ -209,4 +209,5 @@ export const fr: Translation<typeof en> = {
   "translate.serverBody": "Les mots du message quittent cet appareil pour être traduits, et ne sont pas conservés.",
   "translate.serverBodyPhone": "Les mots du message quittent ton téléphone pour être traduits, et ne sont pas conservés.",
   "translate.notNow": "Pas maintenant",
+  "section.interestsAsk": "What are you into?",
 };

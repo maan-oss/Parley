@@ -564,4 +564,9 @@ export const sq: Translation<typeof en> = {
   "plan.albumLine3": "{photos} foto në {days}",
   "plan.albumLine4": "Më shumë bëri {name}, {count}",
   "plan.albumPersonSub": "Foto: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

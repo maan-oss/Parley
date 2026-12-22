@@ -9,7 +9,9 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Navigation, Send } from "lucide-react";
+import { CarFront, Footprints } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { Send, Turn } from "./glyphs";
 import { lookUpPlace } from "@/app/actions";
 import type { PlaceCard as Found } from "@/lib/server/geo";
 import { openNow } from "@/lib/opening-hours";
@@ -135,7 +137,7 @@ function PlacePop({ name, chatId, at, onClose }: { name: string; chatId: string;
             role="dialog"
             aria-label={name}
             data-place-card
-            className="menu-glass fixed z-[56] overflow-hidden rounded-[28px] p-5"
+            className="menu-glass fixed z-[56] overflow-hidden rounded-[30px] p-4"
             style={{ left, top, width: w, transformOrigin: `${at ? at.left + at.width / 2 - left : w / 2}px ${below ? "0%" : "100%"}` }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, filter: "blur(8px)" }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -143,52 +145,73 @@ function PlacePop({ name, chatId, at, onClose }: { name: string; chatId: string;
             transition={{ type: "spring", visualDuration: 0.38, bounce: 0.22 }}
           >
             <div className="flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
-                <KindIcon size={20} strokeWidth={1.9} aria-hidden />
+              <span className="grid size-[46px] shrink-0 place-items-center rounded-[15px] bg-foreground/[0.07]">
+                <KindIcon size={22} strokeWidth={1.8} aria-hidden />
               </span>
-              <div className="min-w-0">
-            <p dir="auto" className="truncate text-[19px] leading-tight font-semibold">{found?.name ?? name}</p>
-            <p className="mt-0.5 truncate text-[14px] text-muted-foreground">
-              {state === "loading" ? t("thread.place.looking") : found ? [dist !== null ? format.distance(dist) : null, found.detail].filter(Boolean).join(" · ") : t("thread.place.notFound")}
-            </p>
+              <div className="min-w-0 flex-1">
+                <p dir="auto" className="truncate text-[19px] leading-tight font-semibold tracking-[-0.01em]">{found?.name ?? name}</p>
+                <p className="mt-1 truncate text-[14px] leading-tight text-muted-foreground">
+                  {state === "loading" ? (
+                    t("thread.place.looking")
+                  ) : !found ? (
+                    t("thread.place.notFound")
+                  ) : now ? (
+                    <>
+                      <span className={cn("font-semibold", now.open ? "text-[#1f9d4d] dark:text-[#4cd07d]" : "text-(--danger)")}>{now.open ? t("thread.place.open") : t("thread.place.closed")}</span>
+                      <span className="ms-1.5">
+                        {now.open ? (now.closesAt ? t("thread.place.closes", { time: format.clock(now.closesAt.getTime()) }) : t("thread.place.allDay")) : now.opensAt ? t("thread.place.opens", { time: format.clock(now.opensAt.getTime()) }) : ""}
+                      </span>
+                    </>
+                  ) : (
+                    t("thread.place.noHours")
+                  )}
+                </p>
               </div>
             </div>
             {state === "loading" ? (
-              <div className="mt-5 flex items-end justify-between">
-                <span className="h-9 w-24 animate-pulse rounded-xl bg-foreground/10" />
-                <span className="h-9 w-24 animate-pulse rounded-xl bg-foreground/10" />
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <span className="h-[62px] animate-pulse rounded-[18px] bg-foreground/[0.07]" />
+                <span className="h-[62px] animate-pulse rounded-[18px] bg-foreground/[0.07]" />
               </div>
-            ) : found ? (
-              <div className="mt-4 flex items-end justify-between gap-3">
-                <div className="min-w-0">
-                  {now ? (
-                    <>
-                      <p className={now.open ? "text-[34px] leading-none font-semibold tracking-[-0.02em] text-[#2fb457]" : "text-[34px] leading-none font-semibold tracking-[-0.02em] text-(--danger)"}>{now.open ? t("thread.place.open") : t("thread.place.closed")}</p>
-                      <p className="mt-1.5 text-[14px] text-muted-foreground">
-                        {now.open ? (now.closesAt ? t("thread.place.closes", { time: format.clock(now.closesAt.getTime()) }) : t("thread.place.allDay")) : now.opensAt ? t("thread.place.opens", { time: format.clock(now.opensAt.getTime()) }) : ""}
-                      </p>
-                    </>
-                  ) : (
-                    <p className="text-[15px] text-muted-foreground">{t("thread.place.noHours")}</p>
-                  )}
-                </div>
-                {walk !== null && (
-                  <div className="shrink-0 text-end">
-                    <p className="text-[34px] leading-none font-semibold tracking-[-0.02em] tabular-nums">{t("thread.place.min", { min: format.number(walk) })}</p>
-                    <p className="mt-1.5 text-[14px] text-muted-foreground">{t("thread.place.walkDrive", { min: format.number(drive ?? 0) })}</p>
+            ) : found && walk !== null ? (
+              // How long it takes, on foot and by car, side by side.
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {(
+                  [
+                    [Footprints, walk, t("thread.place.onFoot")],
+                    [CarFront, drive ?? 0, t("thread.place.byCar")],
+                  ] as const
+                ).map(([Icon, min, how]) => (
+                  <div key={how} className="flex items-center gap-2.5 rounded-[18px] bg-foreground/[0.05] px-3.5 py-3">
+                    <Icon size={21} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+                    <span className="min-w-0">
+                      <span className="block truncate text-[19px] leading-none font-semibold tracking-[-0.01em] tabular-nums">{t("thread.place.min", { min: format.number(min) })}</span>
+                      <span className="mt-1 block truncate text-[12.5px] leading-none text-muted-foreground">{how}</span>
+                    </span>
                   </div>
-                )}
+                ))}
               </div>
             ) : null}
             {found && (
-              <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-foreground/[0.08] pt-4">
-                <button type="button" onClick={directions} className="flex h-12 items-center justify-center gap-2 rounded-full bg-foreground/[0.07] text-[15px] font-semibold transition-transform active:scale-[0.96]">
-                  <Navigation size={16} strokeWidth={2} aria-hidden /> {t("thread.place.directions")}
-                </button>
-                <button type="button" disabled={walk === null} onClick={shareEta} className="flex h-12 items-center justify-center gap-2 rounded-full bg-foreground/[0.07] text-[15px] font-semibold transition-transform active:scale-[0.96] disabled:opacity-40">
-                  <Send size={15} strokeWidth={2} aria-hidden /> {t("thread.place.shareEta")}
-                </button>
-              </div>
+              <>
+                {(found.detail || dist !== null) && (
+                  <p dir="auto" className="mt-3 truncate px-0.5 text-[13.5px] text-muted-foreground">
+                    {[dist !== null ? format.distance(dist) : null, found.detail].filter(Boolean).join(", ")}
+                  </p>
+                )}
+                <div className="mt-3.5 flex gap-2">
+                  <button type="button" onClick={directions} className="metal flex h-[50px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-4 text-[15.5px] font-semibold transition-transform active:scale-[0.97]">
+                    <Turn size={19} strokeWidth={2.4} aria-hidden className="shrink-0 rtl:-scale-x-100" />
+                    <span className="truncate">{t("thread.place.directions")}</span>
+                  </button>
+                  {walk !== null && (
+                    <button type="button" onClick={shareEta} className="flex h-[50px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-foreground/[0.08] px-4 text-[15.5px] font-semibold transition-transform active:scale-[0.97]">
+                      <Send size={18} strokeWidth={2.4} aria-hidden className="shrink-0" />
+                      <span className="truncate">{t("thread.place.shareEta")}</span>
+                    </button>
+                  )}
+                </div>
+              </>
             )}
           </motion.div>
         </>

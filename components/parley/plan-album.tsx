@@ -1,22 +1,24 @@
 "use client";
 
-// A plan's photos as an album, over the whole screen, after the trip-album reference Maan sent, in three steps:
+// A plan's photos as an album, in a drawer of its own, after the trip-album reference Maan sent, in three steps:
 //
-// 1. Gathering. The plan's name lies huge and faint behind; its photos float scattered, tilted in depth, each over a soft
-//    glow of its own colours, and the people who took them sit round the edge. Holding the pill (or the photos) pulls them
-//    one after another into a puffy three-by-three square in the middle while "N are in one album so far" climbs. Once all
-//    are in, the lines below change to how many photos over how many days, and who shot the most, and the pill opens it.
-// 2. By person: a grey card each, newest first, with when and how many at the top, their name, and their photos fanned out
-//    like a hand of cards running off the card's foot.
-// 3. One person's: their photos one at a time, big, the next leaning away at the edge; under it the time it was taken in a
-//    black tag over a ruler of ticks, one tick a photo spaced by time, to scrub through. A photo tapped grows to the whole
-//    screen and back.
+// 1. Gathering. "Trip album" at the top, the plan's name huge and faint behind. The photos come up one after another from top
+//    to bottom, small and pale, each growing into its colours where it lands, and then the people who took them. Held, the
+//    people move to their places round the middle and hand their photos in, one flying after another onto a square of nine
+//    while the count climbs; let go of too soon, it all drifts apart again. Once everything is in, the lines under it change
+//    to how many photos over how many days, and who shot the most.
+// 2. By person, a page that comes up over the drawer: a grey card each, newest first, with when, how many, their name, and
+//    three of their photos fanned at its foot.
+// 3. One person's: their photos big, one at a time, the ones either side pressed to slivers at its edges; the time it was taken
+//    in a black tag standing on a ruler whose ticks rise like a hill towards the middle. Closed, the photo flies back into the
+//    fan on its card.
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, LayoutGroup } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ChevronLeft, ChevronRight, Clock, Images, X } from "lucide-react";
+import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { useI18n } from "./i18n";
 import { Avatar, useLayer, useMounted, useReduceMotion } from "./ui";
@@ -50,8 +52,8 @@ function seeded(id: string, n: number): number {
   return ((h >>> 0) % 10000) / 10000;
 }
 
-type Stage = { kind: "gather" } | { kind: "people" } | { kind: "person"; who: string };
 type Who = { nameOf: (w: string) => string; hueOf: (w: string) => number; photoOf: (w: string) => string | undefined };
+const UP = { type: "spring", visualDuration: 0.46, bounce: 0.06 } as const;
 
 export function PlanAlbum({
   open,
@@ -76,44 +78,67 @@ export function PlanAlbum({
 }) {
   const mounted = useMounted();
   const reduce = useReduceMotion();
-  const [stage, setStage] = useState<Stage>({ kind: "gather" });
+  // The page by person over the drawer, and the person open over that.
+  const [cards, setCards] = useState(false);
+  const [person, setPerson] = useState<{ who: string; closing: boolean } | null>(null);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) setStage({ kind: "gather" });
+    if (open) {
+      setCards(false);
+      setPerson(null);
+    }
   }
   const back = () => {
-    if (stage.kind === "person") setStage({ kind: "people" });
+    if (person) setPerson((p) => p && { ...p, closing: true });
+    else if (cards) setCards(false);
     else onClose();
   };
   useLayer(open, back);
   const who: Who = { nameOf, hueOf, photoOf };
   if (!mounted) return null;
+  const sheet = "absolute inset-0 flex flex-col overflow-hidden rounded-t-[34px] text-[#111114] dark:text-white";
   return createPortal(
     <AnimatePresence>
+      {open && (
+        <motion.div key="shade" className="fixed inset-0 z-[55] bg-black/35" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+      )}
       {open && (
         <motion.div
           key="album"
           role="dialog"
           aria-label={title}
           data-plan-album
-          className="fixed inset-0 z-[55] flex flex-col overflow-hidden bg-[#f3f3f6] text-[#111114] dark:bg-[#0e0e11] dark:text-white"
-          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-          transition={{ type: "spring", visualDuration: 0.38, bounce: 0.06 }}
+          className="fixed inset-x-0 bottom-0 z-[56] mx-auto h-[calc(100dvh-env(safe-area-inset-top)-14px)] w-full max-w-[520px] overflow-hidden rounded-t-[34px] md:h-[min(860px,calc(100dvh-40px))]"
+          initial={reduce ? { opacity: 0 } : { y: "100%" }}
+          animate={reduce ? { opacity: 1 } : { y: 0 }}
+          exit={reduce ? { opacity: 0 } : { y: "100%" }}
+          transition={UP}
         >
-          <LayoutGroup>
-            <AnimatePresence mode="popLayout" initial={false}>
-              {stage.kind === "gather" ? (
-                <Gather key="gather" planId={planId} planKey={planKey} title={title} photos={photos} who={who} onClose={onClose} onDone={() => setStage({ kind: "people" })} />
-              ) : stage.kind === "people" ? (
-                <People key="people" planId={planId} planKey={planKey} title={title} photos={photos} who={who} onBack={() => setStage({ kind: "gather" })} onOpen={(w) => setStage({ kind: "person", who: w })} />
-              ) : (
-                <Person key={`p:${stage.who}`} planId={planId} planKey={planKey} who={stage.who} photos={photos.filter((p) => p.who === stage.who).sort((a, b) => a.at - b.at)} nameOf={nameOf} onBack={() => setStage({ kind: "people" })} />
-              )}
-            </AnimatePresence>
-          </LayoutGroup>
+          <motion.div className={cn(sheet, "bg-[#f3f3f6] dark:bg-[#121215]")} initial={false} animate={cards && !reduce ? { scale: 0.95, y: 6 } : { scale: 1, y: 0 }} transition={UP}>
+            <Gather planId={planId} planKey={planKey} title={title} photos={photos} who={who} onClose={onClose} onDone={() => setCards(true)} />
+            <motion.span aria-hidden className="pointer-events-none absolute inset-0 bg-black" initial={false} animate={{ opacity: cards ? 0.22 : 0 }} />
+          </motion.div>
+          <AnimatePresence>
+            {cards && (
+              <motion.div key="cards" className={cn(sheet, "top-2.5 bg-white dark:bg-[#1a1a1d]")} initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }} transition={UP}>
+                <People planId={planId} planKey={planKey} title={title} photos={photos} who={who} away={!!person && !person.closing} onBack={() => setCards(false)} onOpen={(w) => setPerson({ who: w, closing: false })} />
+                {person && (
+                  <Person
+                    key={person.who}
+                    planId={planId}
+                    planKey={planKey}
+                    who={person.who}
+                    photos={photos.filter((p) => p.who === person.who).sort((a, b) => a.at - b.at)}
+                    nameOf={nameOf}
+                    closing={person.closing}
+                    onBack={() => setPerson((p) => p && { ...p, closing: true })}
+                    onGone={() => setPerson(null)}
+                  />
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>,
@@ -121,11 +146,11 @@ export function PlanAlbum({
   );
 }
 
-const plainKey = "grid size-10 place-items-center rounded-full text-current transition-[background-color,scale] hover:bg-black/[0.05] active:scale-[0.9] dark:hover:bg-white/[0.08]";
+const plainKey = "grid size-10 place-items-center rounded-full bg-black/[0.05] text-current transition-[background-color,scale] hover:bg-black/[0.08] active:scale-[0.9] dark:bg-white/[0.1]";
 
 // A white chip in a sentence ("[84] photos over [5 days]").
 function Chip({ children }: { children: ReactNode }) {
-  return <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-white px-2.5 align-middle text-[15px] font-semibold text-[#111114] shadow-[0_2px_10px_-3px_rgb(0_0_0/0.14)] dark:bg-white/[0.1] dark:text-white">{children}</span>;
+  return <span className="inline-flex h-[32px] items-center gap-1.5 rounded-full bg-white px-3 align-middle text-[15.5px] font-semibold text-[#111114] dark:bg-white/[0.12] dark:text-white">{children}</span>;
 }
 
 // A sentence from a translation with chips in it: the translation is given markers for its placeholders and split on them,
@@ -133,18 +158,32 @@ function Chip({ children }: { children: ReactNode }) {
 function Sentence({ text, parts }: { text: string; parts: Record<string, ReactNode> }) {
   const bits = text.split(/\u0001(\w)/);
   return (
-    <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[15px] text-black/40 dark:text-white/45">
+    <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[15.5px] text-black/45 dark:text-white/50">
       {bits.map((b, i) => (i % 2 ? <span key={i}>{parts[b]}</span> : b.trim() ? <span key={i}>{b.trim()}</span> : null))}
     </p>
   );
 }
 
-function Faces({ ids, who, size = 18 }: { ids: string[]; who: Who; size?: number }) {
+function Faces({ ids, who, size = 20 }: { ids: string[]; who: Who; size?: number }) {
   return (
-    <span className="flex -space-x-1.5">
+    <span className="flex -space-x-2">
       {ids.slice(0, 4).map((w) => (
-        <span key={w} className="rounded-full ring-[1.5px] ring-white dark:ring-[#222]">
+        <span key={w} className="rounded-full ring-[1.5px] ring-white dark:ring-[#2a2a2e]">
           <Avatar name={who.nameOf(w)} hue={who.hueOf(w)} photo={who.photoOf(w)} size={size} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Three of the photos as a small loose stack, where an icon would be.
+function MiniStack({ urls }: { urls: (string | undefined)[] }) {
+  return (
+    <span aria-hidden className="relative block h-[20px] w-[36px]" data-album-stack>
+      {urls.slice(0, 3).map((u, i) => (
+        <span key={i} className="absolute top-0 size-[20px] overflow-hidden rounded-[6px] bg-black/10 ring-[1.5px] ring-white dark:ring-[#2a2a2e]" style={{ left: i * 8, rotate: `${(i - 1) * 11}deg`, zIndex: i === 1 ? 2 : 1 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {u && <img src={u} alt="" className="size-full object-cover" />}
         </span>
       ))}
     </span>
@@ -163,180 +202,311 @@ function dayCount(locale: string, n: number): string {
 // ---------- 1. Gathering ----------
 
 const GRID = 3;
+const CELLS = GRID * GRID;
+const FACE = 48;
+type XY = { x: number; y: number };
+
+// Where everything lies before it is gathered: the people out at the edges, the photos loose between them, none over another and
+// no photo over a face or its name. Worked out as circles pushed apart, the faces staying where they are.
+function scatter(tiles: AlbumPhoto[], people: string[], w: number, h: number) {
+  const size = (id: string) => Math.max(54, Math.min(88, w * 0.19)) * (0.86 + seeded(id, 3) * 0.34);
+  const n = people.length;
+  const faces: XY[] = people.map((_, i) => {
+    // One at the top, then down the two sides in turn, the last ones along the foot: near the edges, never in a row.
+    if (i === 0) return { x: w * 0.5, y: 40 };
+    const left = i % 2 === 1;
+    const rows = Math.ceil((n - 1) / 2);
+    const row = Math.floor((i - 1) / 2);
+    const k = rows <= 1 ? 0.5 : row / (rows - 1);
+    return { x: left ? 40 : w - 40, y: h * (0.3 + 0.52 * k) + (left ? -h * 0.05 : h * 0.05) };
+  });
+  const p = tiles.map((t, i) => {
+    const a = i * 2.399963 + seeded(t.id, 1) * 0.6;
+    const d = Math.sqrt((i + 0.6) / Math.max(1, tiles.length));
+    return { x: w / 2 + Math.cos(a) * w * 0.34 * d, y: h * 0.52 + Math.sin(a) * h * 0.36 * d, r: size(t.id) * 0.62 };
+  });
+  for (let it = 0; it < 240; it++) {
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i];
+      for (let j = i + 1; j < p.length; j++) {
+        const b = p[j];
+        const dx = b.x - a.x || 0.1;
+        const dy = b.y - a.y || 0.1;
+        const d = Math.hypot(dx, dy);
+        const over = (a.r + b.r + 6 - d) / 2;
+        if (over > 0) {
+          a.x -= (dx / d) * over;
+          a.y -= (dy / d) * over;
+          b.x += (dx / d) * over;
+          b.y += (dy / d) * over;
+        }
+      }
+      for (const f of faces) {
+        // The face with its name under it, as one round.
+        const dx = a.x - f.x || 0.1;
+        const dy = a.y - (f.y + 8) || 0.1;
+        const d = Math.hypot(dx, dy);
+        const over = a.r + 42 - d;
+        if (over > 0) {
+          a.x += (dx / d) * over;
+          a.y += (dy / d) * over;
+        }
+      }
+      a.x = Math.max(a.r * 0.86 + 4, Math.min(w - a.r * 0.86 - 4, a.x));
+      a.y = Math.max(a.r * 0.86 + 4, Math.min(h - a.r * 0.86 - 4, a.y));
+    }
+  }
+  return { faces, spots: p.map((s, i) => ({ x: s.x, y: s.y, size: size(tiles[i].id) })) };
+}
 
 function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { planId: string; planKey: string; title: string; photos: AlbumPhoto[]; who: Who; onClose: () => void; onDone: () => void }) {
   const { t, format, locale } = useI18n();
   const reduce = useReduceMotion();
-  // Up to 9 tiles show; the count runs through every photo.
-  const tiles = photos.slice(0, GRID * GRID);
-  const urls = usePhotoUrls(planId, planKey, tiles, true);
+  const total = photos.length;
+  // Everyone who took one, the busiest first; past eight the rest are a count.
+  const counts = useMemo(() => {
+    const by = new Map<string, number>();
+    for (const p of photos) by.set(p.who, (by.get(p.who) ?? 0) + 1);
+    return [...by].map(([w, n]) => ({ who: w, n })).sort((a, b) => b.n - a.n);
+  }, [photos]);
+  const people = counts.map((c) => c.who);
+  const seats = useMemo(() => (counts.length > 8 ? [...counts.slice(0, 7).map((c) => c.who), "+"] : counts.map((c) => c.who)), [counts]);
+  // What lies loose at the start: some of each person's in turn, fewer when there are more faces to leave room for.
+  const { tiles, rest } = useMemo(() => {
+    const by = counts.map((c) => photos.filter((p) => p.who === c.who));
+    const turn: AlbumPhoto[] = [];
+    for (let i = 0; turn.length < total; i++) for (const l of by) if (l[i]) turn.push(l[i]);
+    const loose = Math.min(total, seats.length > 6 ? 6 : seats.length > 4 ? 7 : CELLS - 1);
+    return { tiles: turn.slice(0, loose), rest: turn.slice(loose) };
+  }, [counts, photos, total, seats.length]);
+  const urls = usePhotoUrls(planId, planKey, useMemo(() => [...tiles, ...rest].slice(0, 60), [tiles, rest]), true);
   const stage = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 390, h: 520 });
-  useEffect(() => {
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  useLayoutEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
+    const read = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    read();
+    const ro = new ResizeObserver(read);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const total = photos.length;
-  const [gathered, setGathered] = useState(0);
-  const holding = useRef(false);
-  const timer = useRef(0);
-  const all = gathered >= total;
-  const tilesIn = Math.min(tiles.length, Math.ceil((gathered / Math.max(1, total)) * tiles.length));
-  const step = () => {
-    if (!holding.current) return;
-    setGathered((g) => {
-      // Faster as it goes: several at a time in a big album.
-      const by = Math.max(1, Math.round(total / 40));
-      const next = Math.min(total, g + by);
-      if (next > g) haptic("light");
-      if (next < total) timer.current = window.setTimeout(step, Math.max(30, 140 - next * 5));
-      else {
-        haptic("success");
-        holding.current = false;
-      }
-      return next;
-    });
-  };
-  const hold = () => {
-    if (all) return onDone();
-    holding.current = true;
-    window.clearTimeout(timer.current);
-    step();
-  };
+  const w = box?.w ?? 390;
+  const h = box?.h ?? 460;
+
+  // How many are in. It starts at the ones already on the table; held it climbs to all, let go of it runs back down.
+  const start = rest.length ? tiles.length : 0;
+  const [count, setCount] = useState(start);
+  const [held, setHeld] = useState(false);
+  const all = count >= total;
+  const [flights, setFlights] = useState<{ key: number; photo: AlbumPhoto; cell: number }[]>([]);
+  // The photo each cell shows once one has landed on it.
+  const [cells, setCells] = useState<Record<number, AlbumPhoto>>({});
+  const seq = useRef(0);
+  const total2 = Math.max(1, total - start);
+  const pace = Math.max(55, Math.min(190, 3000 / total2));
+  const by = Math.max(1, Math.round(total2 / (3000 / pace)));
+  useEffect(() => {
+    if (all || (!held && count <= start)) return;
+    const id = window.setTimeout(
+      () => {
+        const next = held ? Math.min(total, count + by) : Math.max(start, count - Math.max(1, by * 2));
+        setCount(next);
+        if (!held) return;
+        haptic(next === total ? "success" : "light");
+        const photo = rest[next - start - 1];
+        if (photo) {
+          seq.current += 1;
+          const n = seq.current;
+          // Round the square, the middle in its turn, so no cell sits still while its neighbours change.
+          setFlights((f) => [...f.slice(-10), { key: n, photo, cell: n <= CELLS - tiles.length ? tiles.length + n - 1 : (n * 4) % CELLS }]);
+        }
+      },
+      held ? (count === start ? 520 : pace) : 26,
+    );
+    return () => window.clearTimeout(id);
+  }, [held, count, all, by, pace, rest, start, tiles.length, total]);
+  const together = held || all;
+  const press = () => (all ? undefined : (haptic("rigid"), setHeld(true)));
   const release = () => {
-    holding.current = false;
-    window.clearTimeout(timer.current);
+    if (all) return;
+    setHeld(false);
+    if (held) setCells({});
   };
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  const people = useMemo(() => [...new Set(photos.map((p) => p.who))], [photos]);
-  const counts = people.map((w) => ({ who: w, n: photos.filter((p) => p.who === w).length })).sort((a, b) => b.n - a.n);
-  const days = photos.length ? Math.max(1, Math.round((Math.max(...photos.map((p) => p.at)) - Math.min(...photos.map((p) => p.at))) / 86_400_000) + 1) : 0;
-  // The square in the middle.
-  const cell = Math.max(44, Math.min(62, (box.w - 170) / GRID));
-  const gap = 7;
+  const days = total ? Math.max(1, Math.round((Math.max(...photos.map((p) => p.at)) - Math.min(...photos.map((p) => p.at))) / 86_400_000) + 1) : 0;
+  const { faces, spots } = useMemo(() => scatter(tiles, seats, w, h), [tiles, seats, w, h]);
+  // The square in the middle, and the people's places round it: evenly along a square just outside it, so with four they are at
+  // its sides and with more they go on round its corners, never over it.
+  const gap = 8;
+  const cell = Math.max(44, Math.min(86, (Math.min(w - 2 * 84, h - 2 * 86) - 2 * gap) / GRID));
   const gridW = GRID * cell + (GRID - 1) * gap;
-  const midY = box.h * 0.47;
-  const gx0 = box.w / 2 - gridW / 2;
-  const gy0 = midY - gridW / 2;
-  const ring = Math.min(box.w / 2 - 36, gridW / 2 + 62);
-  const progress = gathered / Math.max(1, total);
+  const mid = { x: w / 2, y: h / 2 - 4 };
+  const cellAt = (i: number): XY => ({ x: mid.x - gridW / 2 + (i % GRID) * (cell + gap), y: mid.y - gridW / 2 + Math.floor(i / GRID) * (cell + gap) });
+  const place = (i: number): XY => {
+    const a = -Math.PI / 2 - (i / Math.max(1, seats.length)) * Math.PI * 2;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const reach = (gridW / 2) / Math.max(Math.abs(c), Math.abs(s)) + 42;
+    return { x: Math.max(34, Math.min(w - 34, mid.x + c * reach)), y: Math.max(28, Math.min(h - 40, mid.y + s * reach + (s < -0.4 ? -12 : 0))) };
+  };
   const M = "\u0001";
+  const ready = !!box;
+  const come = (y: number) => (reduce ? 0 : 0.18 + (y / h) * 0.75);
+  const giving = flights.length ? flights[flights.length - 1].photo.who : null;
+  const stack = [tiles[0], tiles[1], tiles[2]].map((p) => p && urls[p.id]);
   return (
-    <motion.div className="relative flex min-h-0 flex-1 flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: "blur(8px)" }} transition={{ duration: 0.3 }}>
-      <div className="relative z-10 flex shrink-0 items-center px-3 pt-[calc(env(safe-area-inset-top)+8px)]">
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      <div className="relative z-20 flex shrink-0 items-center px-3.5 pt-3.5">
         <button type="button" aria-label={t("common.close")} onClick={onClose} className={plainKey}>
-          <X size={20} strokeWidth={2.2} aria-hidden />
+          <X size={19} strokeWidth={2.2} aria-hidden />
         </button>
-        <p className="min-w-0 flex-1 truncate text-center text-[16px] font-semibold">{t("chats.plan.albumTitle")}</p>
+        <p className="min-w-0 flex-1 truncate text-center text-[17px] font-semibold">{t("chats.plan.albumTitle")}</p>
         <span className="size-10" />
       </div>
       {/* The plan's name, huge and faint, behind everything. */}
-      <p aria-hidden dir="auto" className="pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+46px)] truncate px-2 text-center text-[76px] leading-none font-black tracking-[-0.05em] text-black/[0.05] blur-[1.5px] dark:text-white/[0.05]">
+      <p aria-hidden dir="auto" className="pointer-events-none absolute inset-x-0 top-[54px] line-clamp-2 px-3 text-center leading-[0.95] font-black tracking-[-0.055em] [overflow-wrap:anywhere] text-black/[0.055] dark:text-white/[0.06]" style={{ fontSize: `clamp(46px, ${Math.round((w * 1.5) / Math.max(5, title.length > 12 ? Math.max(...title.split(/\s+/).map((x) => x.length)) * 1.15 : title.length))}px, 100px)` }}>
         {title}
       </p>
-      <div ref={stage} className="relative min-h-0 flex-1 touch-none select-none [perspective:800px]" onPointerDown={hold} onPointerUp={release} onPointerCancel={release} onPointerLeave={release} data-album-stage>
-        {/* The white glow the square sits in, growing as it fills. */}
-        <motion.span aria-hidden className="pointer-events-none absolute rounded-full bg-white blur-[40px] dark:bg-white/15" style={{ left: box.w / 2 - gridW * 0.9, top: midY - gridW * 0.9, width: gridW * 1.8, height: gridW * 1.8 }} animate={{ opacity: 0.2 + progress * 0.8, scale: 0.7 + progress * 0.3 }} />
-        {tiles.map((p, i) => {
-          const r1 = seeded(p.id, 1);
-          const r2 = seeded(p.id, 2);
-          const r3 = seeded(p.id, 3);
-          const size = 64 + r3 * 30;
-          // Scattered on a loose ring round the middle.
-          const a = (i / tiles.length) * Math.PI * 2 + r1 * 0.5;
-          const d = 0.16 + r2 * 0.2;
-          const sx = Math.max(10, Math.min(box.w - size - 10, box.w / 2 + Math.cos(a) * box.w * d * 1.3 - size / 2));
-          const sy = Math.max(10, Math.min(box.h - size - 10, midY + Math.sin(a) * box.h * d * 1.1 - size / 2));
-          const gx = gx0 + (i % GRID) * (cell + gap);
-          const gy = gy0 + Math.floor(i / GRID) * (cell + gap);
-          const inGrid = i < tilesIn;
-          const url = urls[p.id];
+      <div
+        ref={stage}
+        className="relative z-10 min-h-0 flex-1 touch-none select-none [perspective:900px] [-webkit-touch-callout:none]"
+        onContextMenu={(e) => e.preventDefault()}
+        onPointerDown={press}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onPointerLeave={release}
+        data-album-stage
+      >
+        {ready &&
+          tiles.map((p, i) => {
+            const s = spots[i];
+            const g = cellAt(i % CELLS);
+            const [r1, r2, r3] = [seeded(p.id, 1), seeded(p.id, 2), seeded(p.id, 3)];
+            const at = together
+              ? { x: g.x, y: g.y, width: cell, height: cell, rotateX: 0, rotateY: 0, rotateZ: 0, borderRadius: cell * 0.26 }
+              : { x: s.x - s.size / 2, y: s.y - s.size / 2, width: s.size, height: s.size, rotateX: (r1 - 0.5) * 34, rotateY: (r2 - 0.5) * 40, rotateZ: (r3 - 0.5) * 24, borderRadius: s.size * 0.24 };
+            const top = cells[i % CELLS];
+            return (
+              <motion.div
+                key={p.id}
+                className="absolute top-0 left-0 overflow-hidden bg-black/[0.07] will-change-transform dark:bg-white/[0.08]"
+                // Small, pale and out of focus at first, then up to its size and into its colours.
+                initial={reduce ? false : { ...at, scale: 0.18, opacity: 0, filter: "saturate(0) brightness(1.7) blur(6px)" }}
+                animate={{ ...at, scale: 1, opacity: 1, filter: "saturate(1) brightness(1) blur(0px)" }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : {
+                        type: "spring",
+                        stiffness: together ? 150 : 95,
+                        damping: together ? 19 : 14,
+                        delay: together ? i * 0.035 : 0,
+                        scale: { type: "spring", stiffness: 120, damping: 14, delay: count > start || together ? 0 : come(s.y) },
+                        opacity: { duration: 0.35, delay: together ? 0 : come(s.y) },
+                        filter: { duration: 0.9, ease: "easeOut", delay: together ? 0 : come(s.y) + 0.12 },
+                      }
+                }
+                data-album-tile={together ? "in" : "out"}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {urls[p.id] && <img src={urls[p.id]} alt="" draggable={false} className="size-full object-cover" />}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {top && together && urls[top.id] && <img src={urls[top.id]} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />}
+                <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-[inset_0_1.5px_1px_rgb(255_255_255/0.4),inset_0_-3px_6px_rgb(0_0_0/0.16)]" />
+              </motion.div>
+            );
+          })}
+        {/* Cells with no loose photo of their own fill as the first one lands. */}
+        {together &&
+          Array.from({ length: CELLS }, (_, i) => i)
+            .slice(tiles.length)
+            .map((i) =>
+              cells[i] && urls[cells[i].id] ? (
+                <span key={i} className="absolute overflow-hidden" style={{ left: cellAt(i).x, top: cellAt(i).y, width: cell, height: cell, borderRadius: cell * 0.26 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={urls[cells[i].id]} alt="" draggable={false} className="size-full object-cover" />
+                </span>
+              ) : null,
+            )}
+        {/* A photo on its way from the one who took it to the pile. */}
+        {flights.map((f) => {
+          const seat = Math.max(0, seats.indexOf(f.photo.who) < 0 ? seats.length - 1 : seats.indexOf(f.photo.who));
+          const from = place(seat);
+          const to = cellAt(f.cell);
+          const turn = (seeded(f.photo.id, 5) - 0.5) * 70;
           return (
             <motion.div
-              key={p.id}
-              className="absolute top-0 left-0 will-change-transform"
-              initial={false}
-              animate={
-                inGrid
-                  ? { x: gx, y: gy, width: cell, height: cell, rotateX: 0, rotateY: 0, rotateZ: 0 }
-                  : { x: sx, y: sy, width: size, height: size, rotateX: (r1 - 0.5) * 46, rotateY: (r2 - 0.5) * 56, rotateZ: (r3 - 0.5) * 26 }
-              }
-              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: inGrid ? 210 : 110, damping: inGrid ? 20 : 13, mass: 0.8 }}
-              style={{ transformStyle: "preserve-3d" }}
-              data-album-tile={inGrid ? "in" : "out"}
+              key={f.key}
+              className="absolute top-0 left-0 z-[5] overflow-hidden bg-black/10"
+              style={{ width: cell, height: cell, borderRadius: cell * 0.26 }}
+              initial={{ x: from.x - cell / 2, y: from.y - cell / 2, scale: 0.2, rotate: turn, opacity: 0 }}
+              animate={{ x: to.x, y: to.y, scale: [0.2, 1.16, 1], rotate: 0, opacity: 1 }}
+              transition={{ duration: reduce ? 0 : 0.5, ease: [0.3, 0.7, 0.2, 1], opacity: { duration: 0.12 } }}
+              onAnimationComplete={() => {
+                setCells((c) => ({ ...c, [f.cell]: f.photo }));
+                setFlights((l) => l.filter((x) => x.key !== f.key));
+              }}
             >
-              {/* Its own colours, blurred, as a glow under it. */}
-              {url && (
-                <motion.img
-                  src={url}
-                  alt=""
-                  aria-hidden
-                  draggable={false}
-                  className="absolute inset-0 size-full rounded-[22%] object-cover blur-[16px]"
-                  animate={{ opacity: inGrid ? 0 : 0.75, y: inGrid ? 0 : 12, scale: inGrid ? 0.8 : 0.95 }}
-                />
-              )}
-              <motion.span className="relative block size-full overflow-hidden bg-black/[0.06] shadow-[0_14px_26px_-12px_rgb(0_0_0/0.45)]" animate={{ borderRadius: inGrid ? cell * 0.27 : size * 0.22 }} transition={{ duration: 0.3 }}>
-                {url && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={url} alt="" draggable={false} className="size-full object-cover" />
-                )}
-                {/* A pillow's light: bright top edge, shade underneath. */}
-                <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-[inset_0_2px_1.5px_rgb(255_255_255/0.55),inset_0_-5px_10px_rgb(0_0_0/0.28),inset_0_0_0_0.5px_rgb(0_0_0/0.12)]" />
-              </motion.span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {urls[f.photo.id] && <img src={urls[f.photo.id]} alt="" draggable={false} className="size-full object-cover" />}
             </motion.div>
           );
         })}
-        {/* The people round the edge: up, left, right, down for four; more spread round. */}
-        {people.slice(0, 8).map((w, i, list) => {
-          const a = -Math.PI / 2 + (i / Math.max(1, list.length)) * Math.PI * 2;
-          const R = ring - progress * 8;
-          return (
-            <motion.div
-              key={w}
-              className="pointer-events-none absolute top-0 left-0 z-10 flex w-[64px] flex-col items-center"
-              initial={false}
-              animate={{ x: box.w / 2 + Math.cos(a) * R - 32, y: midY + Math.sin(a) * R - 26 }}
-              transition={{ type: "spring", stiffness: 140, damping: 18 }}
-            >
-              <span className="rounded-full shadow-[0_8px_18px_-8px_rgb(0_0_0/0.45)] ring-[3px] ring-white dark:ring-[#222]">
-                <Avatar name={who.nameOf(w)} hue={who.hueOf(w)} photo={who.photoOf(w)} size={42} />
-              </span>
-              <span className="relative -mt-1.5 max-w-full truncate rounded-full bg-white px-1.5 py-[1px] text-[10px] font-semibold text-[#111] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.25)] dark:bg-[#222] dark:text-white">{who.nameOf(w)}</span>
-            </motion.div>
-          );
-        })}
+        {/* The people, up after the photos; held, they go to their places round the square and lean in as they hand one over. */}
+        {ready &&
+          seats.map((id, i) => {
+            const at = together ? place(i) : faces[i];
+            const lean = together && giving === id && !all;
+            return (
+              <motion.div
+                key={id}
+                className="pointer-events-none absolute top-0 left-0 z-10 flex w-[76px] flex-col items-center"
+                initial={reduce ? false : { x: at.x - 38, y: at.y - FACE / 2, scale: 0.3, opacity: 0 }}
+                animate={{ x: at.x - 38, y: at.y - FACE / 2, scale: 1, opacity: 1 }}
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 17, scale: { type: "spring", stiffness: 260, damping: 17, delay: together ? 0 : 1.05 + i * 0.08 }, opacity: { duration: 0.2, delay: together ? 0 : 1.05 + i * 0.08 } }}
+                data-album-face={id}
+              >
+                <motion.span className="rounded-full ring-[3px] ring-white dark:ring-[#2a2a2e]" animate={{ scale: lean ? 0.88 : 1, x: lean ? (mid.x - at.x) * 0.06 : 0, y: lean ? (mid.y - at.y) * 0.06 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
+                  {id === "+" ? (
+                    <span className="grid place-items-center rounded-full bg-[#111114] text-[15px] font-semibold text-white dark:bg-white dark:text-[#111]" style={{ width: FACE, height: FACE }}>
+                      +{format.number(people.length - 7)}
+                    </span>
+                  ) : (
+                    <Avatar name={who.nameOf(id)} hue={who.hueOf(id)} photo={who.photoOf(id)} size={FACE} />
+                  )}
+                </motion.span>
+                {id !== "+" && <span className="mt-1 max-w-full truncate rounded-full bg-white px-2 py-[2px] text-[11.5px] leading-tight font-semibold text-[#111] dark:bg-[#2a2a2e] dark:text-white">{who.nameOf(id)}</span>}
+              </motion.div>
+            );
+          })}
       </div>
-      <div className="flex shrink-0 flex-col items-center gap-3.5 px-5 pb-[calc(env(safe-area-inset-bottom)+22px)]">
+      <div className="relative z-20 flex shrink-0 flex-col items-center gap-4 px-5 pt-1 pb-[calc(env(safe-area-inset-bottom)+22px)]">
         <button
           type="button"
-          onPointerDown={(e) => {
-            e.stopPropagation();
-            hold();
-          }}
+          onPointerDown={press}
           onPointerUp={release}
           onPointerCancel={release}
           onPointerLeave={release}
+          onContextMenu={(e) => e.preventDefault()}
+          onClick={() => all && !held && onDone()}
+          onPointerUpCapture={() => all && held && setHeld(false)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               if (all) onDone();
-              else setGathered(total);
+              else setCount(total);
             }
           }}
-          className="flex h-11 items-center gap-1 rounded-full bg-white px-5 text-[14.5px] font-semibold text-[#111] shadow-[0_6px_20px_-6px_rgb(0_0_0/0.22)] transition-transform select-none active:scale-[0.96] dark:bg-white/[0.12] dark:text-white"
+          className="flex h-[46px] items-center gap-1 rounded-full bg-white px-6 text-[15.5px] font-semibold text-[#111] transition-transform select-none [-webkit-touch-callout:none] active:scale-[0.95] dark:bg-white/[0.14] dark:text-white"
           data-album-gather
         >
           <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span key={all ? "all" : gathered ? "going" : "hold"} className="flex items-center gap-1" initial={{ opacity: 0, y: 10, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}>
+            <motion.span key={all ? "all" : held ? "going" : "hold"} className="flex items-center gap-1" initial={{ opacity: 0, y: 10, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}>
               {all ? (
                 <>
-                  {t("chats.plan.albumSeeAll", { count: format.number(total) })} <ChevronRight size={16} strokeWidth={2.4} aria-hidden className="rtl:-scale-x-100" />
+                  {t("chats.plan.albumSeeAll", { count: format.number(total) })} <ChevronRight size={17} strokeWidth={2.4} aria-hidden className="rtl:-scale-x-100" />
                 </>
-              ) : gathered ? (
+              ) : held ? (
                 t("chats.plan.albumGathering")
               ) : (
                 t("chats.plan.albumHold")
@@ -344,16 +514,16 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
             </motion.span>
           </AnimatePresence>
         </button>
-        <div className="flex min-h-[72px] flex-col items-center gap-2">
-          <AnimatePresence mode="popLayout" initial={false}>
+        <div className="grid min-h-[74px] w-full justify-items-center">
+          <AnimatePresence initial={false}>
             {all ? (
-              <motion.div key="done" className="flex flex-col items-center gap-2" initial={{ opacity: 0, y: 10, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0 }} transition={{ delay: 0.15 }}>
+              <motion.div key="done" className="flex flex-col items-center gap-2.5 [grid-area:1/1]" initial={{ opacity: 0, y: 26, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0 }} transition={{ type: "spring", visualDuration: 0.45, bounce: 0.1, delay: 0.24 }}>
                 <Sentence
                   text={t("chats.plan.albumLine3", { photos: `${M}p`, days: `${M}d` })}
                   parts={{
                     p: (
                       <Chip>
-                        <Images size={15} strokeWidth={2.2} aria-hidden /> {format.number(total)}
+                        <MiniStack urls={stack} /> {format.number(total)}
                       </Chip>
                     ),
                     d: <Chip>{dayCount(locale, days)}</Chip>,
@@ -365,7 +535,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                     parts={{
                       n: (
                         <Chip>
-                          <Avatar name={who.nameOf(counts[0].who)} hue={who.hueOf(counts[0].who)} photo={who.photoOf(counts[0].who)} size={18} /> {who.nameOf(counts[0].who)}
+                          <Avatar name={who.nameOf(counts[0].who)} hue={who.hueOf(counts[0].who)} photo={who.photoOf(counts[0].who)} size={20} /> {who.nameOf(counts[0].who)}
                         </Chip>
                       ),
                       c: <Chip>{format.number(counts[0].n)}</Chip>,
@@ -374,18 +544,18 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                 )}
               </motion.div>
             ) : (
-              <motion.div key="going" className="flex flex-col items-center gap-2" exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}>
+              <motion.div key="going" className="flex flex-col items-center gap-2.5 [grid-area:1/1]" initial={{ opacity: 0 }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: 30, filter: "blur(8px)" }} transition={{ duration: 0.3 }}>
                 <Sentence
                   text={t("chats.plan.albumLine1", { friends: `${M}f`, photos: `${M}p` })}
                   parts={{
                     f: (
                       <Chip>
-                        <Faces ids={people} who={who} /> {format.number(people.length)}
+                        <Faces ids={people} who={who} /> {people.length > 1 ? t("chats.plan.albumFriends", { count: format.number(people.length) }) : who.nameOf(people[0] ?? "")}
                       </Chip>
                     ),
                     p: (
                       <Chip>
-                        <Images size={15} strokeWidth={2.2} aria-hidden /> {format.number(total)}
+                        <MiniStack urls={stack} /> {format.number(total)}
                       </Chip>
                     ),
                   }}
@@ -395,7 +565,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                   parts={{
                     c: (
                       <Chip>
-                        <RollingText text={format.number(gathered)} />
+                        <RollingText text={format.number(count)} />
                       </Chip>
                     ),
                   }}
@@ -405,222 +575,405 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
           </AnimatePresence>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 // ---------- 2. By person ----------
 
-function People({ planId, planKey, title, photos, who, onBack, onOpen }: { planId: string; planKey: string; title: string; photos: AlbumPhoto[]; who: Who; onBack: () => void; onOpen: (who: string) => void }) {
+function People({ planId, planKey, title, photos, who, away, onBack, onOpen }: { planId: string; planKey: string; title: string; photos: AlbumPhoto[]; who: Who; away: boolean; onBack: () => void; onOpen: (who: string) => void }) {
   const { t, format } = useI18n();
-  const urls = usePhotoUrls(planId, planKey, photos, true);
   const groups = useMemo(() => {
     const by = new Map<string, AlbumPhoto[]>();
     for (const p of photos) by.set(p.who, [...(by.get(p.who) ?? []), p]);
     return [...by].map(([w, list]) => ({ who: w, list: list.sort((a, b) => b.at - a.at) })).sort((a, b) => b.list[0].at - a.list[0].at);
   }, [photos]);
+  const urls = usePhotoUrls(planId, planKey, useMemo(() => groups.flatMap((g) => g.list.slice(0, 3)), [groups]), true);
+  // The card pressed dips, then lifts, as the page lets go of everything on it.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const pick = (w: string) => {
+    haptic("rigid");
+    setChosen(w);
+    window.setTimeout(() => onOpen(w), 150);
+  };
   return (
-    <motion.div className="flex min-h-0 flex-1 flex-col bg-white dark:bg-[#0e0e11]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30, filter: "blur(6px)" }} transition={{ type: "spring", visualDuration: 0.42, bounce: 0.1 }}>
-      <div className="flex shrink-0 items-center px-3 pt-[calc(env(safe-area-inset-top)+8px)]">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex shrink-0 items-center px-3.5 pt-3.5">
         <button type="button" aria-label={t("common.back")} onClick={onBack} className={plainKey}>
-          <ChevronLeft size={24} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
+          <ChevronLeft size={23} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
         </button>
       </div>
-      <div className="shrink-0 pb-3 text-center">
-        <p dir="auto" className="truncate px-6 text-[20px] font-bold tracking-[-0.02em]">
-          {title}
-        </p>
-        <p className="text-[13px] text-black/40 dark:text-white/45">{t("chats.plan.albumSub", { count: format.number(photos.length), people: format.number(groups.length) })}</p>
-      </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-[calc(env(safe-area-inset-bottom)+24px)]" data-album-people>
-        {groups.map((g, gi) => (
-          <motion.button
-            key={g.who}
-            type="button"
-            onClick={() => onOpen(g.who)}
-            className="relative mb-2.5 flex h-[236px] w-full flex-col overflow-hidden rounded-[26px] bg-[#f0f0f3] px-4 pt-3 text-center transition-transform active:scale-[0.985] dark:bg-white/[0.06]"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", visualDuration: 0.5, bounce: 0.14, delay: 0.05 + gi * 0.06 }}
-            data-album-person={g.who}
+      <motion.div className="flex min-h-0 flex-1 flex-col" initial={false} animate={away ? { opacity: 0, filter: "blur(8px)", scale: 1.02 } : { opacity: 1, filter: "blur(0px)", scale: 1 }} transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}>
+        <div className="shrink-0 pt-0.5 pb-4 text-center">
+          <p dir="auto" className="truncate px-6 text-[21px] font-bold tracking-[-0.02em]">
+            {title}
+          </p>
+          <p className="mt-0.5 text-[14px] text-black/45 dark:text-white/50">{t("chats.plan.albumSub", { count: format.number(photos.length), people: format.number(groups.length) })}</p>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-[calc(env(safe-area-inset-bottom)+24px)]" data-album-people>
+          {groups.map((g, gi) => (
+            <motion.button
+              key={g.who}
+              type="button"
+              onClick={() => pick(g.who)}
+              className="group relative mb-3 flex h-[252px] w-full flex-col overflow-hidden rounded-[28px] bg-[#efeff3] px-4 pt-3.5 text-center dark:bg-white/[0.07]"
+              initial={{ opacity: 0, y: 46 }}
+              animate={{ opacity: 1, y: 0, scale: chosen === g.who && !away ? [null, 0.94, 1.02] : 1 }}
+              transition={{ type: "spring", visualDuration: 0.5, bounce: 0.12, delay: chosen ? 0 : 0.08 + Math.min(gi, 5) * 0.06, scale: { duration: 0.3, ease: "easeOut" } }}
+              whileTap={{ scale: 0.95 }}
+              onAnimationComplete={() => chosen === g.who && !away && setChosen(null)}
+              data-album-person={g.who}
+            >
+              <span className="flex items-center justify-between text-[13.5px] font-medium text-black/60 dark:text-white/60">
+                <span className="flex items-center gap-1.5">
+                  <Clock size={14} strokeWidth={2.2} aria-hidden /> {format.dayLabel(g.list[0].at)}
+                </span>
+                <span className="flex items-center gap-1.5 tabular-nums">
+                  <Images size={14} strokeWidth={2.2} aria-hidden /> {format.number(g.list.length)}
+                </span>
+              </span>
+              <span dir="auto" className="mt-1.5 block truncate text-[21px] font-bold tracking-[-0.02em]">
+                {who.nameOf(g.who)}
+              </span>
+              <Fan list={g.list.slice(0, 3)} urls={urls} delay={0.2 + Math.min(gi, 5) * 0.06} />
+            </motion.button>
+          ))}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+// Their newest three, standing at the card's foot like cards in a hand: the middle one in front, upright, and the other two
+// behind it, leaning away and set a little lower.
+function Fan({ list, urls, delay }: { list: AlbumPhoto[]; urls: Record<string, string>; delay: number }) {
+  // The newest is the one in front.
+  const order = list.length === 3 ? [list[1], list[0], list[2]] : list;
+  return (
+    <span className="absolute inset-x-0 bottom-0 block h-[156px]">
+      {order.map((p, i) => {
+        const off = order.length === 3 ? i - 1 : order.length === 2 ? i - 0.5 : 0;
+        const front = off === 0;
+        return (
+          <motion.span
+            key={p.id}
+            data-album-fan={front || order.length < 3 ? "front" : undefined}
+            className="absolute top-0 left-1/2 block h-[176px] w-[112px] overflow-hidden rounded-[17px] bg-black/10 ring-[3px] ring-white dark:ring-[#e9e9ee]"
+            style={{ zIndex: front ? 3 : 1, marginLeft: -56 }}
+            initial={{ y: 150, x: 0, rotate: 0 }}
+            animate={{ y: front ? 6 : 24, x: off * 98, rotate: off * 9 }}
+            transition={{ type: "spring", stiffness: 170, damping: 19, delay: delay + (front ? 0 : 0.09) }}
           >
-            <span className="flex items-center justify-between text-[12px] font-medium text-black/55 dark:text-white/55">
-              <span className="flex items-center gap-1">
-                <Clock size={12} strokeWidth={2.4} aria-hidden /> {format.dayLabel(g.list[0].at)}
-              </span>
-              <span className="flex items-center gap-1 tabular-nums">
-                <Images size={12} strokeWidth={2.4} aria-hidden /> {format.number(g.list.length)}
-              </span>
-            </span>
-            <span dir="auto" className="mt-1 block truncate text-[19px] font-bold tracking-[-0.02em]">
-              {who.nameOf(g.who)}
-            </span>
-            {/* A fan of their newest three, standing on the card's foot and running off it. */}
-            <span className="absolute inset-x-0 -bottom-7 flex h-[150px] items-end justify-center [perspective:600px]">
-              {g.list.slice(0, 3).map((p, i, arr) => {
-                const off = i - (arr.length - 1) / 2;
-                return (
-                  <motion.span
-                    key={p.id}
-                    layoutId={`album-${p.id}`}
-                    className="absolute bottom-0 h-[150px] w-[104px] overflow-hidden rounded-[14px] bg-black/10 shadow-[0_14px_24px_-12px_rgb(0_0_0/0.5)] ring-[2.5px] ring-white dark:ring-white/80"
-                    style={{ x: off * 82, rotateY: off * -24, rotateZ: off * 3, zIndex: 3 - Math.abs(Math.round(off)) }}
-                  >
-                    {urls[p.id] && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={urls[p.id]} alt="" draggable={false} className="size-full object-cover" />
-                    )}
-                  </motion.span>
-                );
-              })}
-            </span>
-          </motion.button>
-        ))}
-      </div>
-    </motion.div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {urls[p.id] && <img src={urls[p.id]} alt="" draggable={false} className="size-full object-cover" />}
+          </motion.span>
+        );
+      })}
+    </span>
   );
 }
 
 // ---------- 3. One person's, one at a time ----------
 
-function Person({ planId, planKey, who, photos, nameOf, onBack }: { planId: string; planKey: string; who: string; photos: AlbumPhoto[]; nameOf: (w: string) => string; onBack: () => void }) {
+const SLIVER = 15;
+const BETWEEN = 9;
+const TICK = 9;
+// Ticks between one photo and the next on the ruler.
+const PER = 5;
+
+function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone }: { planId: string; planKey: string; who: string; photos: AlbumPhoto[]; nameOf: (w: string) => string; closing: boolean; onBack: () => void; onGone: () => void }) {
   const { t, format, locale } = useI18n();
   const reduce = useReduceMotion();
   const small = usePhotoUrls(planId, planKey, photos, true);
-  const full = usePhotoUrls(planId, planKey, photos, false);
   const [at, setAt] = useState(0);
+  // Full pictures only for the one showing and its neighbours.
+  const near = useMemo(() => photos.slice(Math.max(0, at - 1), at + 2), [photos, at]);
+  const full = usePhotoUrls(planId, planKey, near, false);
   const [big, setBig] = useState<string | null>(null);
-  const go = (n: number) => {
-    const next = Math.max(0, Math.min(photos.length - 1, n));
+  const root = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const cards = useRef(new Map<number, HTMLElement>());
+  const ruler = useRef<HTMLDivElement>(null);
+  const ticks = useRef<HTMLDivElement>(null);
+  // Where the row stands, as a photo number with a fraction, moved by a spring to the photo picked and by a finger on the ruler
+  // or the row. Everything (the row, the ruler) is drawn from it.
+  const pos = useRef(0);
+  const speed = useRef(0);
+  const goal = useRef(0);
+  const finger = useRef(false);
+  const frame = useRef(0);
+  const n = photos.length;
+  const draw = () => {
+    const el = row.current;
+    if (!el) return;
+    const W = Math.min(el.clientWidth - 2 * (SLIVER + BETWEEN + 8), (el.clientHeight - 4) * 0.79, 380);
+    const H = Math.min(el.clientHeight, W / 0.79);
+    const rtl = document.dir === "rtl" ? -1 : 1;
+    const soft = Math.min(14, Math.abs(speed.current) * 1.1);
+    for (const [i, c] of cards.current) {
+      const off = i - pos.current;
+      const d = Math.min(1, Math.abs(off));
+      const past = Math.max(0, Math.abs(off) - 1);
+      const w = W + (SLIVER - W) * d;
+      const x = Math.sign(off) * (d * (W / 2 + BETWEEN + SLIVER / 2) + past * (SLIVER + BETWEEN));
+      c.style.width = `${w.toFixed(1)}px`;
+      c.style.height = `${(H * (1 - 0.17 * d)).toFixed(1)}px`;
+      c.style.transform = `translate(calc(-50% + ${(x * rtl).toFixed(1)}px), -50%)`;
+      c.style.borderRadius = `${(26 - 18 * d).toFixed(1)}px`;
+      c.style.opacity = past > 0 ? Math.max(0, 1 - past * 1.6).toFixed(2) : "1";
+      c.style.filter = soft > 0.4 ? `blur(${soft.toFixed(1)}px)` : "";
+      c.style.visibility = past > 0.7 ? "hidden" : "visible";
+    }
+    const r = ticks.current;
+    if (r) {
+      const mid = (r.parentElement?.clientWidth ?? 300) / 2;
+      for (const [i, k] of (Array.from(r.children) as HTMLElement[]).entries()) {
+        const x = (i / PER - pos.current) * PER * TICK;
+        const far = Math.abs(x) / mid;
+        // A hill: tall by the middle, falling away to the ends.
+        const tall = 7 + 17 * Math.exp(-((x / 44) ** 2));
+        k.style.transform = `translateX(${(mid + x * rtl).toFixed(1)}px) scaleY(${(tall / 24).toFixed(3)})`;
+        k.style.opacity = far > 1 ? "0" : ((i % PER === 0 ? 0.62 : 0.3) * (1 - far * far)).toFixed(2);
+      }
+    }
+  };
+  const run = () => {
+    cancelAnimationFrame(frame.current);
+    let last = 0;
+    const step = (now: number) => {
+      const dt = last ? Math.min(0.032, (now - last) / 1000) : 1 / 60;
+      last = now;
+      if (!finger.current) {
+        // A long way to go is covered in the same time as a short one.
+        speed.current += ((goal.current - pos.current) * 130 - speed.current * 21) * dt;
+        pos.current += speed.current * dt;
+        if (Math.abs(goal.current - pos.current) < 0.002 && Math.abs(speed.current) < 0.02) {
+          pos.current = goal.current;
+          speed.current = 0;
+          draw();
+          return;
+        }
+      } else speed.current *= 0.86;
+      draw();
+      frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
+  };
+  const go = (to: number) => {
+    const next = Math.max(0, Math.min(n - 1, to));
     if (next !== at) haptic("light");
     setAt(next);
+    goal.current = next;
+    if (reduce) {
+      pos.current = next;
+      speed.current = 0;
+      draw();
+    } else run();
   };
-  const drag = useRef<{ x: number; at: number } | null>(null);
-  const first = photos[0]?.at ?? 0;
-  const last = photos[photos.length - 1]?.at ?? 0;
-  const span = Math.max(1, last - first);
-  const ruler = useRef<HTMLDivElement>(null);
-  const scrub = (clientX: number) => {
-    const el = ruler.current;
+  // Follows a finger: `per` pixels a photo.
+  const pull = useRef<{ x: number; from: number; per: number; moved: boolean; last: number } | null>(null);
+  const down = (e: React.PointerEvent, per: number) => {
+    pull.current = { x: e.clientX, from: pos.current, per, moved: false, last: e.clientX };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const drag = (e: React.PointerEvent) => {
+    const p = pull.current;
+    if (!p) return;
+    const dx = (e.clientX - p.x) * (document.dir === "rtl" ? -1 : 1);
+    if (!p.moved && Math.abs(dx) < 5) return;
+    if (!p.moved) {
+      p.moved = true;
+      finger.current = true;
+      run();
+    }
+    const was = pos.current;
+    pos.current = Math.max(-0.35, Math.min(n - 1 + 0.35, p.from - dx / p.per));
+    speed.current = (pos.current - was) * 22;
+    const now = Math.max(0, Math.min(n - 1, Math.round(pos.current)));
+    if (now !== at) {
+      haptic("selection");
+      setAt(now);
+    }
+  };
+  const drop = (e: React.PointerEvent) => {
+    const p = pull.current;
+    pull.current = null;
+    finger.current = false;
+    if (!p) return;
+    if (p.moved) {
+      // Thrown, it goes on to the next one.
+      const thrown = Math.abs(speed.current) > 1.2 ? Math.sign(speed.current) * 0.35 : 0;
+      return go(Math.round(pos.current + thrown));
+    }
+    // A tap: a sliver brings its photo in, the photo itself fills the screen, the ruler goes to the tick.
+    if (ruler.current?.contains(e.currentTarget)) {
+      const r = ruler.current.getBoundingClientRect();
+      return go(Math.round(pos.current + ((e.clientX - r.left - r.width / 2) * (document.dir === "rtl" ? -1 : 1)) / (PER * TICK)));
+    }
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).map((el) => (el as HTMLElement).closest<HTMLElement>("[data-album-photo]")).find(Boolean);
+    const i = hit ? photos.findIndex((x) => x.id === hit.dataset.albumPhoto) : -1;
+    if (i === at) setBig(photos[i].id);
+    else if (i >= 0) go(i);
+    else {
+      const r = e.currentTarget.getBoundingClientRect();
+      go(at + (e.clientX < r.left + r.width / 2 ? -1 : 1) * (document.dir === "rtl" ? -1 : 1));
+    }
+  };
+  useLayoutEffect(() => {
+    draw();
+    const el = row.current;
     if (!el) return;
-    const r = el.getBoundingClientRect();
-    const k = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
-    const time = first + k * span;
-    let best = 0;
-    photos.forEach((p, i) => {
-      if (Math.abs(p.at - time) < Math.abs(photos[best].at - time)) best = i;
-    });
-    go(best);
-  };
+    const ro = new ResizeObserver(() => draw());
+    ro.observe(el);
+    // In from the left, out of focus as it moves; its neighbours come after it.
+    if (!reduce)
+      for (const [i, c] of cards.current)
+        c.animate(
+          i === 0
+            ? [
+                { translate: "-115% 0", filter: "blur(16px)", opacity: 0.2 },
+                { translate: "0 0", filter: "blur(0px)", opacity: 1 },
+              ]
+            : [{ translate: "46px 0", opacity: 0 }, { translate: "0 0", opacity: i === 1 ? 1 : 0 }],
+          { duration: i === 0 ? 560 : 420, delay: i === 0 ? 40 : 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+        );
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame.current);
+    };
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Closing: the photo showing flies up into the front of the fan on its card, and the page under it comes back.
+  useEffect(() => {
+    if (!closing) return;
+    cancelAnimationFrame(frame.current);
+    const card = cards.current.get(at);
+    const fan = root.current?.parentElement?.querySelector<HTMLElement>(`[data-album-person="${CSS.escape(who)}"] [data-album-fan]`);
+    if (reduce || !card || !fan) {
+      const id = window.setTimeout(onGone, 180);
+      return () => window.clearTimeout(id);
+    }
+    const a = card.getBoundingClientRect();
+    const b = fan.getBoundingClientRect();
+    for (const [i, c] of cards.current) if (i !== at) c.animate([{ opacity: c.style.opacity }, { opacity: 0 }], { duration: 160, fill: "forwards" });
+    const fly = card.animate(
+      [
+        { translate: "0 0", scale: "1", filter: "blur(0px)", opacity: 1 },
+        { filter: "blur(3px)", opacity: 1, offset: 0.55 },
+        { translate: `${b.left + b.width / 2 - a.left - a.width / 2}px ${b.top + b.height / 2 - a.top - a.height / 2}px`, scale: `${b.width / a.width} ${b.height / a.height}`, filter: "blur(0px)", opacity: 0.9 },
+      ],
+      { duration: 460, easing: "cubic-bezier(0.5, 0, 0.2, 1)", fill: "forwards" },
+    );
+    fly.onfinish = onGone;
+    return () => fly.cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [closing]);
   const cur = photos[at];
-  const days = photos.length ? Math.max(1, Math.round(span / 86_400_000) + 1) : 0;
-  const [vw, vh] = typeof window === "undefined" ? [390, 844] : [window.innerWidth, window.innerHeight];
-  const cardW = Math.min(vw * 0.76, 360, (vh - 300) * 0.78);
-  const cardH = cardW / 0.78;
-  const tag = cur ? `${new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).format(cur.at)} · ${format.clock(cur.at)}` : "";
-  // Ticks spaced by time, kept in from the ends so the tag's stem never runs off.
-  const kPos = (p: AlbumPhoto) => 0.2 + (photos.length > 1 ? (p.at - first) / span : 0.5) * 0.6;
-  const rtl = typeof document !== "undefined" && document.dir === "rtl" ? -1 : 1;
+  const span = Math.max(1, (photos[n - 1]?.at ?? 0) - (photos[0]?.at ?? 0));
+  const days = n ? Math.max(1, Math.round(span / 86_400_000) + 1) : 0;
+  const day = cur ? new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" }).format(cur.at) : "";
+  const words = { initial: reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(12px)", scale: 0.97 }, animate: closing ? { opacity: 0, filter: "blur(8px)", scale: 1 } : { opacity: 1, filter: "blur(0px)", scale: 1 } };
   return (
-    <motion.div className="flex min-h-0 flex-1 flex-col bg-white dark:bg-[#0e0e11]" initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 50, filter: "blur(6px)" }} transition={{ type: "spring", visualDuration: 0.42, bounce: 0.06 }}>
-      <div className="flex shrink-0 items-center px-3 pt-[calc(env(safe-area-inset-top)+8px)]">
+    <div ref={root} className="absolute inset-0 flex flex-col">
+      <div className="flex shrink-0 items-center px-3.5 pt-3.5">
         <button type="button" aria-label={t("common.back")} onClick={onBack} className={plainKey}>
-          <ChevronLeft size={24} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
+          <ChevronLeft size={23} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
         </button>
       </div>
-      <div className="shrink-0 text-center">
-        <p dir="auto" className="truncate px-6 text-[20px] font-bold tracking-[-0.02em]">
+      <motion.div className="shrink-0 pt-0.5 text-center" {...words} transition={{ duration: closing ? 0.2 : 0.6, delay: closing ? 0 : 0.12 }}>
+        <p dir="auto" className="truncate px-6 text-[21px] font-bold tracking-[-0.02em]">
           {nameOf(who)}
         </p>
-        <p className="text-[13px] text-black/40 dark:text-white/45">{t("chats.plan.albumPersonSub", { count: format.number(photos.length), days: dayCount(locale, days) })}</p>
-      </div>
-      <div
-        className="relative min-h-0 flex-1 touch-pan-y select-none [perspective:1100px]"
-        onPointerDown={(e) => (drag.current = { x: e.clientX, at })}
-        onPointerUp={(e) => {
-          const d = drag.current;
-          drag.current = null;
-          if (!d) return;
-          const dx = e.clientX - d.x;
-          if (Math.abs(dx) > 36) go(d.at + (dx < 0 ? 1 : -1) * rtl);
-        }}
-        data-album-row
-      >
-        {photos.map((p, i) => {
-          const off = i - at;
-          if (Math.abs(off) > 2) return null;
-          const side = off === 0 ? 0 : off > 0 ? 1 : -1;
-          return (
-            <motion.button
+        <p className="mt-0.5 text-[14px] text-black/45 dark:text-white/50">{t("chats.plan.albumPersonSub", { count: format.number(n), days: dayCount(locale, days) })}</p>
+      </motion.div>
+      <div ref={row} className="relative mt-4 min-h-0 flex-1 cursor-pointer touch-pan-y select-none" onPointerDown={(e) => down(e, Math.max(160, (row.current?.clientWidth ?? 300) * 0.7))} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop} data-album-row>
+        {photos.map((p, i) =>
+          Math.abs(i - at) > 4 ? null : (
+            <div
               key={p.id}
-              type="button"
+              ref={(el) => {
+                if (el) {
+                  cards.current.set(i, el);
+                  draw();
+                } else cards.current.delete(i);
+              }}
+              role="button"
+              tabIndex={Math.abs(i - at) <= 1 ? 0 : -1}
               aria-label={format.dateTime(p.at)}
-              onClick={() => (off === 0 ? setBig(p.id) : go(i))}
-              layoutId={big === p.id ? undefined : `album-${p.id}`}
-              className="absolute inset-0 m-auto overflow-hidden rounded-[22px] bg-black/[0.06] shadow-[0_28px_50px_-26px_rgb(0_0_0/0.55)]"
-              style={{ width: cardW, height: cardH, transformOrigin: side * rtl > 0 ? "left center" : side * rtl < 0 ? "right center" : "center" }}
-              initial={false}
-              animate={{ x: side * (cardW * 0.5 + 14 + (Math.abs(off) - 1) * 18) * rtl, rotateY: side * rtl * -68, scale: off === 0 ? 1 : 0.94, opacity: Math.abs(off) > 1 ? 0 : 1, zIndex: 10 - Math.abs(off) }}
-              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 }}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                if (i === at) setBig(p.id);
+                else go(i);
+              }}
+              className="absolute top-1/2 left-1/2 overflow-hidden bg-black/[0.07] dark:bg-white/[0.08]"
               data-album-photo={p.id}
             >
               {(full[p.id] || small[p.id]) && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={full[p.id] || small[p.id]} alt="" draggable={false} className="size-full object-cover" />
               )}
-            </motion.button>
-          );
-        })}
+            </div>
+          ),
+        )}
       </div>
-      <p suppressHydrationWarning className="shrink-0 pt-3 text-center text-[15px] font-semibold">
-        {cur ? format.dayLabel(cur.at) : ""}
-      </p>
-      <div className="flex shrink-0 flex-col items-center px-6 pt-3 pb-[calc(env(safe-area-inset-bottom)+22px)]">
+      <motion.div className="shrink-0" {...words} transition={{ duration: closing ? 0.2 : 0.6, delay: closing ? 0 : 0.24 }}>
+        <p suppressHydrationWarning className="pt-4 text-center text-[16px] font-semibold">
+          {cur ? format.dayLabel(cur.at) : ""}
+        </p>
         <div
           ref={ruler}
-          className="relative h-[86px] w-full max-w-[380px] touch-none"
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            scrub(e.clientX);
-          }}
-          onPointerMove={(e) => e.buttons && scrub(e.clientX)}
+          className="relative mx-auto mt-4 h-[92px] w-full max-w-[380px] cursor-grab touch-none pb-[env(safe-area-inset-bottom)] active:cursor-grabbing"
+          onPointerDown={(e) => down(e, PER * TICK)}
+          onPointerMove={drag}
+          onPointerUp={drop}
+          onPointerCancel={drop}
           role="slider"
           tabIndex={0}
           aria-label={t("chats.plan.albumWhen")}
           aria-valuemin={0}
-          aria-valuemax={Math.max(0, photos.length - 1)}
+          aria-valuemax={Math.max(0, n - 1)}
           aria-valuenow={at}
           aria-valuetext={cur ? format.dateTime(cur.at) : undefined}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") go(at + 1);
-            if (e.key === "ArrowLeft") go(at - 1);
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") go(at + 1);
+            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") go(at - 1);
+            else return;
+            e.preventDefault();
           }}
           data-album-ruler
         >
-          {/* Fine ticks, fading at both ends; a taller one for each photo. */}
-          <span aria-hidden className="absolute inset-x-0 bottom-2 h-4 bg-[repeating-linear-gradient(90deg,rgb(0_0_0/0.18)_0_1.5px,transparent_1.5px_8px)] [mask-image:linear-gradient(90deg,transparent,#000_18%,#000_82%,transparent)] dark:bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.22)_0_1.5px,transparent_1.5px_8px)]" />
-          {photos.map((p) => (
-            <span key={p.id} aria-hidden className="absolute bottom-2 h-7 w-[2px] -translate-x-1/2 rounded-full bg-black/35 dark:bg-white/40" style={{ left: `${kPos(p) * 100}%` }} />
-          ))}
-          {/* The black tag with the time, its stem down into the ruler. */}
-          <motion.span aria-hidden className="absolute top-0 flex -translate-x-1/2 flex-col items-center" initial={false} animate={{ left: `${cur ? kPos(cur) * 100 : 50}%` }} transition={{ type: "spring", stiffness: 420, damping: 34 }}>
-            <span className="rounded-[10px] bg-[#111114] px-3 py-1.5 text-[12.5px] font-semibold whitespace-nowrap text-white tabular-nums shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)] dark:bg-white dark:text-[#111]">{tag}</span>
-            <span className="h-[46px] w-[2.5px] rounded-full bg-[#111114] dark:bg-white" />
-          </motion.span>
+          <div ref={ticks} aria-hidden className="absolute inset-x-0 top-[62px] h-6">
+            {Array.from({ length: Math.max(1, (n - 1) * PER + 1) }, (_, i) => (
+              <span key={i} className="absolute bottom-0 -left-px block h-6 w-[2px] origin-bottom rounded-full bg-[#111114] dark:bg-white" />
+            ))}
+          </div>
+          {/* The black tag with the time, its stem growing out of its foot on two soft hollows and standing in the ruler. */}
+          <span aria-hidden className="pointer-events-none absolute top-0 left-1/2 flex -translate-x-1/2 flex-col items-center text-[#111114] dark:text-white">
+            <span className="flex h-[36px] items-center gap-2 rounded-[13px] bg-current px-3.5 text-[14.5px] font-semibold whitespace-nowrap tabular-nums">
+              <span className="flex gap-2 text-white dark:text-[#111114]">
+                <RollingText text={day} />
+                <span className="opacity-40">·</span>
+                <RollingText text={cur ? format.clock(cur.at) : ""} />
+              </span>
+            </span>
+            <svg width="28" height="50" viewBox="0 0 28 50" className="-mt-px block">
+              <path d="M0 0h28c-7.6 0-12.6 3.6-12.6 11v37.6a1.4 1.4 0 0 1-2.8 0V11C12.6 3.6 7.6 0 0 0z" fill="currentColor" />
+            </svg>
+          </span>
         </div>
-      </div>
+        <div className="h-[calc(env(safe-area-inset-bottom)+14px)]" />
+      </motion.div>
       <AnimatePresence>
         {big && (
           <motion.div key="big" className="fixed inset-0 z-[70] grid place-items-center bg-black" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setBig(null)} data-album-big>
-            <motion.div layoutId={`album-${big}`} className="h-full max-h-[100dvh] w-full max-w-[100vw] overflow-hidden" transition={{ type: "spring", stiffness: 260, damping: 30 }}>
-              {(full[big] || small[big]) && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={full[big] || small[big]} alt="" draggable={false} className="size-full object-contain" />
-              )}
-            </motion.div>
+            {(full[big] || small[big]) && (
+              <motion.img src={full[big] || small[big]} alt="" draggable={false} className="max-h-full max-w-full object-contain" initial={{ scale: 0.8 }} animate={{ scale: 1 }} exit={{ scale: 0.86 }} transition={{ type: "spring", visualDuration: 0.34, bounce: 0.08 }} />
+            )}
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   );
 }

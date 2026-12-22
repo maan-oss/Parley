@@ -177,4 +177,5 @@ export const sw: Translation<typeof en> = {
   "info.calendar": "Kalenda",
   "info.qr": "Msimbo wa QR",
   "info.qrShare": "Shiriki kiungo",
+  "feed.search": "Search this channel",
 };

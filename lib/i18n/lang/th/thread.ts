@@ -958,4 +958,11 @@ export const th: Translation<typeof en> = {
   "send.silent": "ส่งแบบไม่มีเสียง",
   "send.viewOnce": "ส่งแบบดูครั้งเดียว",
   "pinned.reorder": "ลากเพื่อจัดลำดับ",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

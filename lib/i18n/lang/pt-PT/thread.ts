@@ -970,4 +970,11 @@ export const ptPT: Translation<typeof en> = {
   "send.silent": "Enviar sem som",
   "send.viewOnce": "Enviar para ver uma vez",
   "pinned.reorder": "Arraste para reordenar",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { BarChart3, CalendarClock, ChevronDown, Clock3, MoreHorizontal, Pencil, Send, Trash2 } from "lucide-react";
+import { BarChart3, CalendarClock, ChevronDown, Clock3, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
+import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { failure } from "@/lib/i18n/errors";
 import { CHANNEL_POST_MAX, CHANNEL_SCHEDULE_AHEAD_MS, CHANNEL_SCHEDULE_LEAD_MS, type ChannelRole, type ScheduledChannelPost } from "@/lib/channel";

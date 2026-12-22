@@ -564,4 +564,9 @@ export const zu: Translation<typeof en> = {
   "plan.albumLine3": "Izithombe ezingu-{photos} ezinsukwini {days}",
   "plan.albumLine4": "Othathe kakhulu ngu-{name}, {count}",
   "plan.albumPersonSub": "Izithombe: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

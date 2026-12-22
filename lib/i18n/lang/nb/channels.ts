@@ -177,4 +177,5 @@ export const nb: Translation<typeof en> = {
   "info.calendar": "Kalender",
   "info.qr": "QR-kode",
   "info.qrShare": "Del lenke",
+  "feed.search": "Search this channel",
 };

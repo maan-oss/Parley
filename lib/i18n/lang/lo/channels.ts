@@ -177,4 +177,5 @@ export const lo: Translation<typeof en> = {
   "info.calendar": "ປະຕິທິນ",
   "info.qr": "ລະຫັດ QR",
   "info.qrShare": "ແບ່ງປັນລິ້ງ",
+  "feed.search": "Search this channel",
 };

@@ -177,4 +177,5 @@ export const zhTW: Translation<typeof en> = {
   "info.calendar": "日曆",
   "info.qr": "QR 碼",
   "info.qrShare": "分享連結",
+  "feed.search": "Search this channel",
 };

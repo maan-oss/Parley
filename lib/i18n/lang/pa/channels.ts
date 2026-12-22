@@ -177,4 +177,5 @@ export const pa: Translation<typeof en> = {
   "info.calendar": "ਕੈਲੰਡਰ",
   "info.qr": "QR ਕੋਡ",
   "info.qrShare": "ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ",
+  "feed.search": "Search this channel",
 };

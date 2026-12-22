@@ -1,5 +1,6 @@
 "use client";
 
+import { viewOnceGone } from "@/lib/view-once";
 import { noteUnreadAtOpen } from "@/lib/unread-at-open";
 import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
@@ -53,7 +54,6 @@ import { useDirectory } from "./directory";
 import { openDirect } from "@/app/actions";
 import dynamic from "next/dynamic";
 // Loaded after the list: it says nothing until a server answer arrives anyway.
-const NewSignInCard = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInCard), { ssr: false });
 import { answered } from "@/lib/i18n/errors";
 import { startedChat } from "./app-nav";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
@@ -1039,8 +1039,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           </div>
         </Folding>
 
-        {view === "chats" && !searching && <NewSignInCard />}
-
         <Folding show={searching && chats.length > 0 && view !== "requests"} id="results-chats">
           <ResultsHeading>{t("chats.title")}</ResultsHeading>
         </Folding>
@@ -1368,7 +1366,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const checks = useStrangerChecks();
   const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
   const messages = state.messages[chat.id];
-  const last = lastShown(messages);
+  const last = lastShown(messages, (m) => viewOnceGone(m, state.me.id, chat.memberIds.length - 1));
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   // Marked when their messages asked for something scams ask for (lib/scam.ts), or when several people they wrote to blocked
   // or reported them. Writing to many people who mostly don't answer is said in the request, but isn't a mark on its own: a
@@ -1712,7 +1710,7 @@ function ChatRowView({
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
   // chat's latest, with a clock or a red mark, until it's sent.
   const outgoing = pending;
-  const said = lastShown(messages);
+  const said = lastShown(messages, (m) => viewOnceGone(m, me.id, chat.memberIds.length - 1));
   const meId = me.id;
   const callLast = useMemo(() => (call && (!said || call.at > said.createdAt) ? callMessage(chat, call, meId) : undefined), [call, said, chat, meId]);
   const sentLast = callLast ?? said;

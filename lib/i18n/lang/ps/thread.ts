@@ -958,4 +958,11 @@ export const ps: Translation<typeof en> = {
   "send.silent": "بې غږه ولېږئ",
   "send.viewOnce": "د یو ځل لیدو لپاره ولېږئ",
   "pinned.reorder": "د ترتیب لپاره یې کش کړئ",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

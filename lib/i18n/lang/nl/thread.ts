@@ -958,4 +958,11 @@ export const nl: Translation<typeof en> = {
   "send.silent": "Versturen zonder geluid",
   "send.viewOnce": "Versturen voor eenmalig bekijken",
   "pinned.reorder": "Sleep om te herschikken",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

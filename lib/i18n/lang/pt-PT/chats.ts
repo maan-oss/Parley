@@ -574,4 +574,9 @@ export const ptPT: Translation<typeof en> = {
   "plan.albumLine3": "{photos} fotos em {days}",
   "plan.albumLine4": "{name} tirou mais, {count}",
   "plan.albumPersonSub": "Fotos: {count} · {days}",
+  "plan.requestSent": "Request sent",
+  "plan.splitMessage": "Your share of {what} is {share}, from {total} for {plan}.",
+  "plan.paidBack": "You paid them back",
+  "plan.addNote": "Add a note",
+  "plan.albumFriends": "{count} friends",
 };

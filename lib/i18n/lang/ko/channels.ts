@@ -177,4 +177,5 @@ export const ko: Translation<typeof en> = {
   "info.calendar": "캘린더",
   "info.qr": "QR 코드",
   "info.qrShare": "링크 공유",
+  "feed.search": "Search this channel",
 };

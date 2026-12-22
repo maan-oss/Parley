@@ -958,4 +958,11 @@ export const sq: Translation<typeof en> = {
   "send.silent": "Dërgo pa zë",
   "send.viewOnce": "Dërgo për t’u parë një herë",
   "pinned.reorder": "Tërhiq për ta rirenditur",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

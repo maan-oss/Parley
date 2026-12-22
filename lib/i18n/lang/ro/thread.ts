@@ -988,4 +988,11 @@ export const ro: Translation<typeof en> = {
   "send.silent": "Trimite fără sunet",
   "send.viewOnce": "Trimite pentru o singură vizualizare",
   "pinned.reorder": "Trage pentru a reordona",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

@@ -211,4 +211,5 @@ export const hr: Translation<typeof en> = {
   "translate.serverBody": "Riječi iz poruke napuštaju ovaj uređaj radi prevođenja i ne zadržavaju se.",
   "translate.serverBodyPhone": "Riječi iz poruke napuštaju vaš telefon radi prevođenja i ne zadržavaju se.",
   "translate.notNow": "Ne sada",
+  "section.interestsAsk": "What are you into?",
 };

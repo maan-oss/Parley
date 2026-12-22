@@ -958,4 +958,11 @@ export const bn: Translation<typeof en> = {
   "send.silent": "শব্দ ছাড়া পাঠান",
   "send.viewOnce": "একবার দেখার জন্য পাঠান",
   "pinned.reorder": "সাজাতে টেনে আনুন",
+  "search.noResults": "No results",
+  "search.start": "Search messages",
+  "search.position": "{at} of {count}",
+  "search.older": "Older match",
+  "search.newer": "Newer match",
+  "place.onFoot": "On foot",
+  "place.byCar": "By car",
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { holdViewOnce, letGoViewOnce, viewOnceGone } from "@/lib/view-once";
 import { isEffect } from "@/lib/effects";
 import { findPlaces } from "@/lib/place-names";
 import { IrisSweep } from "./iris";
@@ -546,7 +547,6 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             </span>
           </motion.span>
         )}
-        {quoted && !m.deleted && <ReplyQuote quoted={quoted} part={typeof m.meta.replyItem === "number" ? m.meta.replyItem : undefined} mine={mine} state={state} onJump={onJump} />}
         {!quoted && !m.deleted && asked && <ProductQuote card={asked} mine={mine} own={asked.seller === state.me.id} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
           <PinnedCtx.Provider value={pinned && !m.deleted}>
@@ -570,7 +570,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
                   <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={28} />
                 </button>
               )}
-              {body}
+              <QuoteCtx.Provider value={quoted && !m.deleted ? { quoted, onJump } : null}>{body}</QuoteCtx.Provider>
             </div>
           </PinnedCtx.Provider>
           <FailedLine mine={mine} />
@@ -1096,7 +1096,7 @@ function MediaFrame({ m, mine, tail, header, media, veil }: { m: Message; mine: 
         <UploadSweep />
       </div>
       {caption ? (
-        <p dir="auto" className="select-text min-w-full px-2 pt-1.5 pb-1 text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+        <p dir="auto" className="select-text min-w-full px-2 pt-1.5 pb-1 text-start text-(length:--msg-text,0.9375rem) leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
           {linkify(caption)}
           <Stamp m={m} mine={mine} inline />
         </p>
@@ -1129,6 +1129,7 @@ function Content({
   senderTag?: string;
 }) {
   const { t, lang } = useI18n();
+  const quote = useContext(QuoteCtx);
   // Advanced chat privacy: a document in such a chat has no save button.
   const restricted = state.chats.find((c) => c.id === m.chatId)?.advancedPrivacy === true;
   if (m.kind === "system") return null;
@@ -1137,7 +1138,7 @@ function Content({
   if (m.deleted) {
     return (
       <Bubble mine={mine} tail={tail} className="px-3 pt-1.5 pb-1.5">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25, ease: "easeOut" }} className="text-[0.9375rem] leading-[1.42] italic">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25, ease: "easeOut" }} className="text-(length:--msg-text,0.9375rem) leading-[1.42] italic">
           <span data-deleted className={cn("me-0.5 inline-flex items-center gap-1.5 align-[-1px]", mine ? "opacity-65" : "text-muted-foreground")}>
             <CircleSlash size={14} className="shrink-0" />
             {mine ? t("thread.preview.deletedYou") : t("thread.preview.deleted")}
@@ -1148,9 +1149,8 @@ function Content({
     );
   }
 
-  // Shared name, forwarded label and a status reply's card sit above the body in every bubble kind. A reply's
-  // quote is a bubble of its own above this one (ReplyQuote).
-  const hasHeader = showName || m.forwarded || !!m.meta.status;
+  // Shared name, forwarded label, a status reply's card and a reply's quote sit above the body in every bubble kind.
+  const hasHeader = showName || m.forwarded || !!m.meta.status || !!quote;
   const header = (
     <>
       {showName && (
@@ -1177,6 +1177,9 @@ function Content({
           </p>
         ))}
       {m.meta.status && <StatusQuoteCard quote={m.meta.status} mine={mine} state={state} />}
+      {quote && (
+        <ReplyQuote quoted={quote.quoted} part={typeof m.meta.replyItem === "number" ? m.meta.replyItem : undefined} mine={mine} bare={jumbo > 0 || m.kind === "sticker" || (m.kind === "video" && isVideoNote(m))} state={state} onJump={quote.onJump} />
+      )}
     </>
   );
 
@@ -2166,11 +2169,12 @@ export function quoteThumb(m: Message, part?: number): string | null {
   return null;
 }
 
-// The message a reply answers, as iMessage draws it: a smaller bubble of its own above the reply, in the colours of
-// whoever sent it, set in from the outer edge. A thin line leaves its outer side, turns down on a soft curve and runs
-// into the top of the reply, so the two read as one exchange. It shows whose it was in their colour, up to two lines of
-// it, and a thumbnail for a photo or video. Tapping it jumps to the original.
-function ReplyQuote({ quoted, part, mine, state, onJump }: { quoted: Message; part?: number; mine: boolean; state: State; onJump: (id: Id) => void }) {
+// The message a reply answers, as Telegram draws it: inside the reply, at its top, on a wash of the sender's colour with a solid
+// bar down its side; whose it was over a line of it, and a small picture for a photo or video. On your own bubble it takes the
+// bubble's ink. A sticker or a large emoji has no bubble to hold it, so there it stands on a face of its own (`bare`). Tapping it
+// jumps to the original.
+const QuoteCtx = createContext<{ quoted: Message; onJump: (id: Id) => void } | null>(null);
+function ReplyQuote({ quoted, part, mine, bare, state, onJump }: { quoted: Message; part?: number; mine: boolean; bare: boolean; state: State; onJump: (id: Id) => void }) {
   const { t } = useI18n();
   const own = quoted.senderId === state.me.id;
   const hue = own ? state.me.hue : (state.users[quoted.senderId]?.hue ?? 0);
@@ -2179,8 +2183,9 @@ function ReplyQuote({ quoted, part, mine, state, onJump }: { quoted: Message; pa
   const line = quoted.kind === "text" || quoted.deleted ? previewBody(quoted, t) : captionOf(quoted) || previewBody(quoted, t);
   const note = isVideoNote(quoted);
   const Icon = quoted.deleted ? null : note ? VideoNoteIcon : quoted.kind === "video" ? Video : quoted.kind === "image" || quoted.kind === "album" ? Camera : quoted.kind === "voice" ? Mic : null;
+  const ink = mine && !bare;
   return (
-    <div data-reply className={cn("relative flex w-full min-w-0 pb-[5px]", mine ? "justify-end pe-[22px]" : "justify-start ps-[22px]")}>
+    <div data-reply className={cn("min-w-0", bare ? "mb-1 max-w-[260px] rounded-[10px] bg-(--bubble-in) p-[3px] text-foreground [box-shadow:var(--bubble-in-shadow)]" : "-mx-1 mt-0.5 mb-1.5")}>
       <button
         type="button"
         data-quote
@@ -2189,35 +2194,22 @@ function ReplyQuote({ quoted, part, mine, state, onJump }: { quoted: Message; pa
           onJump(quoted.id);
         }}
         aria-label={own ? t("thread.reply.labelYou", { text: line }) : t("thread.reply.label", { name, text: line })}
-        className={cn(
-          "relative flex max-w-[260px] min-w-0 items-center gap-2.5 rounded-[16px] py-[7px] ps-3 text-start opacity-[0.86] shadow-[0_1px_1px_rgb(31_29_26/0.07)] transition-[opacity,transform] duration-150 hover:opacity-100 active:scale-[0.98] dark:shadow-[0_1px_1px_rgb(0_0_0/0.25)]",
-          own ? "bg-(--bubble-out) text-(--bubble-out-text)" : "bg-(--bubble-in) text-foreground ring-1 ring-foreground/[0.05] ring-inset",
-          thumb ? "pe-[7px]" : "pe-3",
-        )}
+        className={cn("relative flex w-full min-w-[132px] items-center gap-2 overflow-hidden rounded-[8px] py-[4px] ps-[11px] pe-2.5 text-start transition-[filter,scale] duration-150 active:scale-[0.985]", ink ? "bg-(--bubble-out-wash)/[0.13]" : "quote-wash")}
         style={{ "--nh": hue } as CSSProperties}
       >
-        <span className="min-w-0 flex-1" aria-hidden>
-          <span className={cn("block truncate text-[12px] leading-4 font-semibold", own ? "opacity-75" : "name-ink")}>{name}</span>
-          <span dir="auto" className={cn("flex min-w-0 items-start gap-1 text-start text-[13px] leading-[18px]", own ? "opacity-85" : "text-foreground/80")}>
-            {Icon && <Icon size={12} className="mt-[3px] shrink-0" />}
-            <span className={cn("line-clamp-2 [overflow-wrap:anywhere]", quoted.deleted && "italic")}>{line}</span>
-          </span>
-        </span>
+        <span aria-hidden className={cn("absolute inset-y-0 start-0 w-[3px]", ink ? "bg-current" : "quote-bar")} />
         {thumb && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={revealWhenLoaded} src={thumb} alt="" className={cn("size-9 shrink-0 object-cover", note ? "rounded-full" : "rounded-[10px]")} />
+          <img ref={revealWhenLoaded} src={thumb} alt="" className={cn("size-[34px] shrink-0 object-cover", note ? "rounded-full" : "rounded-[5px]")} />
         )}
+        <span className="min-w-0 flex-1" aria-hidden>
+          <span className={cn("block truncate text-[13px] leading-[17px] font-semibold", !ink && "name-ink")}>{name}</span>
+          <span dir="auto" className={cn("flex min-w-0 items-center gap-1 text-start text-[13.5px] leading-[18px]", ink ? "opacity-85" : "text-foreground/85")}>
+            {Icon && <Icon size={13} className="shrink-0" />}
+            <span className={cn("min-w-0 truncate", quoted.deleted && "italic")}>{line}</span>
+          </span>
+        </span>
       </button>
-      {/* The thread line: out of the quote's outer side at its middle, a curve, then down into the reply. Drawn as the
-          top and outer border of a box with one rounded corner, so it is crisp at any size and mirrors in Arabic. */}
-      <span
-        aria-hidden
-        data-reply-line
-        className={cn(
-          "pointer-events-none absolute top-[calc(50%-2.5px)] -bottom-1 w-3 border-t-[1.5px] border-foreground/25",
-          mine ? "end-[10px] rounded-se-[11px] border-e-[1.5px]" : "start-[10px] rounded-ss-[11px] border-s-[1.5px]",
-        )}
-      />
     </div>
   );
 }
@@ -3715,7 +3707,7 @@ function TextBodyInner({ m, state, mine, onOpenContact }: { m: Message; state: S
     const cut = long && !open ? Math.max(0, m.body.lastIndexOf(" ", 480)) || 480 : m.body.length;
     const text = long && !open ? `${m.body.slice(0, cut).trimEnd()}…` : m.body;
     return (
-      <p data-flight-text dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+      <p data-flight-text dir="auto" className="select-text text-start text-(length:--msg-text,0.9375rem) leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
         <RichText m={m} text={text} state={state} mine={mine} onOpenContact={onOpenContact} />
         {long && (
           <button
@@ -3737,7 +3729,7 @@ function TextBodyInner({ m, state, mine, onOpenContact }: { m: Message; state: S
         part.code ? (
           <CodeBlock key={i} code={part.text} lang={part.lang} mine={mine} />
         ) : (
-          <p key={i} data-flight-text={i === 0 ? "" : undefined} dir="auto" className="select-text text-start text-[0.9375rem] leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
+          <p key={i} data-flight-text={i === 0 ? "" : undefined} dir="auto" className="select-text text-start text-(length:--msg-text,0.9375rem) leading-[1.42] [overflow-wrap:anywhere] whitespace-pre-wrap">
             <RichText m={m} text={part.text} state={state} mine={mine} onOpenContact={onOpenContact} />
             {i === last && <Stamp m={m} mine={mine} inline />}
           </p>
@@ -3952,6 +3944,39 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const opened = mine ? openedBy.length > 0 : openedBy.includes(state.me.id);
   const chat = state.chats.find((c) => c.id === m.chatId);
   const group = chat?.kind !== "direct";
+  // Opened, it leaves the chat: held on screen while it is looked at, then it blurs and folds away and the chat closes over it.
+  const root = useRef<HTMLDivElement>(null);
+  const over = viewOnceGone(m, state.me.id, (chat?.memberIds.length ?? 2) - 1);
+  const looking = busy || shown !== null || words !== null;
+  useLayoutEffect(() => {
+    holdViewOnce(m.id);
+    return () => letGoViewOnce(m.id);
+  }, [m.id]);
+  useEffect(() => {
+    if (!over || looking) return;
+    const row = root.current?.closest<HTMLElement>("[data-message]");
+    if (!row || document.documentElement.dataset.reduceMotion === "true") return letGoViewOnce(m.id);
+    let fold: Animation | undefined;
+    // A moment for the viewer to close over it (and, for the sender, to see that it was opened).
+    const wait = window.setTimeout(() => {
+      const h = row.offsetHeight;
+      row.style.overflow = "hidden";
+      fold = row.animate(
+        [
+          { opacity: 1, filter: "blur(0px)", height: `${h}px` },
+          { opacity: 0, filter: "blur(10px)", height: `${h}px`, offset: 0.5 },
+          { opacity: 0, filter: "blur(10px)", height: "0px", marginTop: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px" },
+        ],
+        { duration: 520, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
+      );
+      fold.onfinish = () => letGoViewOnce(m.id);
+    }, mine ? 1400 : 320);
+    return () => {
+      window.clearTimeout(wait);
+      fold?.cancel();
+      row.style.overflow = "";
+    };
+  }, [over, looking, mine, m.id]);
 
   const open = async () => {
     if (busy || opened || mine) return;
@@ -4016,7 +4041,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   return (
     <Bubble mine={mine} tail={tail} className="px-2.5 pt-2 pb-1.5">
       {header && <div className="px-0.5">{header}</div>}
-      <div data-view-once-bubble={m.id} className="flex w-[228px] max-w-full flex-col">
+      <div ref={root} data-view-once-bubble={m.id} className="flex w-[228px] max-w-full flex-col">
         {live ? (
           <button type="button" data-view-once={m.id} onClick={() => void open()} disabled={busy} aria-label={isText ? t("media.viewOnce.openText") : video ? t("media.viewOnce.openVideo") : t("media.viewOnce.openPhoto")} className="group/once flex min-w-0 items-center gap-3 rounded-[12px] text-start">
             {face}

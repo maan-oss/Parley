@@ -138,6 +138,7 @@ export const en = {
   "section.title": "Connect",
   "section.languages": "Languages",
   "section.interests": "Interests",
+  "section.interestsAsk": "What are you into?",
   "section.area": "Your area",
   "section.none": "Not set",
 

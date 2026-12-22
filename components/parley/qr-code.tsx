@@ -825,7 +825,7 @@ function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: 
     <div
       ref={ref}
       data-qr-colours
-      className={cn("absolute inset-x-[10px] backdrop-blur-2xl backdrop-saturate-150", !present && "pointer-events-none")}
+      className={cn("absolute inset-x-[10px] mx-auto max-w-[430px] backdrop-blur-2xl backdrop-saturate-150", !present && "pointer-events-none")}
       style={{ top, height, background: look.glass, boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.3)" }}
     >
       <div
@@ -834,7 +834,7 @@ function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: 
         aria-label={t("settings.qr.colours")}
         className="no-scrollbar h-full overflow-y-auto overscroll-contain px-[14px] py-[18px] [mask-image:linear-gradient(to_bottom,transparent_0,#000_20px,#000_calc(100%-20px),transparent_100%)]"
       >
-        <div className="grid grid-cols-6 gap-x-[10px] gap-y-[14px]">
+        <div className="mx-auto grid max-w-[372px] grid-cols-6 gap-x-[10px] gap-y-[14px]">
           {COLOURS.map((hex) => {
             const on = hex === colour;
             const sw = lookFor(hex, false).swatch;
