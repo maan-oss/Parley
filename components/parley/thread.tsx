@@ -13,6 +13,7 @@ import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { glintMessage } from "./glint";
 import { useReadyWallpaper } from "./wallpaper-ready";
+import { useGlassTone } from "./glass-tone";
 import { livingSceneOf } from "./living-scene";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
@@ -1074,6 +1075,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
   // The chat's theme. A photo theme's bubbles match the photo's own colour (photo-accent.ts).
   const photoWall = usePhotoAccent(chat ? findWallpaper(chatWallpaperId(chat, state.settings.wallpaperDefault, state.folders)) : undefined);
+  const glassTone = useGlassTone(photoWall);
   // A group's other call choices (voice chat, select people, call link, schedule) are in the header's … menu (canGroupCall).
   const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
   // A new bubble style on the chat that is open eases in (globals.css, data-bubble-morph): every bubble's corners, colour and
@@ -1533,7 +1535,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         }}
       >
         <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? onPage(wall.css, "transparent") : "none"} reduce={reduceMotion} />
-        <div ref={headRef} data-searching={search !== null && !picked ? "" : undefined} className="group/head absolute inset-x-0 top-0 z-20 [&>header]:transition-[opacity,filter] [&>header]:duration-200 data-searching:[&>header]:pointer-events-none data-searching:[&>header]:opacity-0! data-searching:[&>header]:blur-[6px]">
+        <div ref={headRef} data-glass-dark={glassTone.top ? "" : undefined} data-searching={search !== null && !picked ? "" : undefined} className="group/head absolute inset-x-0 top-0 z-20 [&>header]:transition-[opacity,filter] [&>header]:duration-200 data-searching:[&>header]:pointer-events-none data-searching:[&>header]:opacity-0! data-searching:[&>header]:blur-[6px]">
           <AnimatePresence initial={false} mode="popLayout">
             {picked ? (
               <motion.header
@@ -1908,7 +1910,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <Icon aria-hidden size={11} strokeWidth={2.3} className="me-1 inline-block align-[-1px] text-foreground/60" />
                     <span>{words}</span>
                     {chat.disappearing !== "off" && (
-                      <span className="block text-muted-foreground/75">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
+                      <span className="block text-foreground/70">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
                     )}
                   </>
                 );
@@ -1917,7 +1919,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 // last. The lines are not balanced: balanced lines are shorter than the box, which keeps its width, and the note
                 // showed empty space at both sides.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
-                const look = "crisp-face block w-fit max-w-[min(380px,100%)] rounded-[14px] px-3 py-1 text-center text-[11.5px] leading-[16px] text-muted-foreground";
+                const look = "crisp-face block w-fit max-w-[min(380px,100%)] rounded-[14px] px-3 py-1 text-center text-[11.5px] leading-[16px] text-foreground/75";
                 return sealed ? (
                   <button
                     type="button"
@@ -2152,7 +2154,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               {request && <RequestPanel key="request" chat={chat} actions={requestActions} />}
               {held !== null && partner && !request && <KeyHoldPanel key="key-hold" chat={chat} partner={partner.id} name={partner.name.split(" ")[0]} onCheck={() => setCryptoOpen(true)} />}
             </AnimatePresence>
-            {!blocked && canPost && !adminsOnly && <Composer key={chat.id} chat={chat} replyTo={replyTo} replyPart={replyPart && replyPart.id === replyTo?.id ? replyPart.part : undefined} onCancelReply={() => replyWith(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
+            {!blocked && canPost && !adminsOnly && <Composer key={chat.id} darkGlass={glassTone.foot} chat={chat} replyTo={replyTo} replyPart={replyPart && replyPart.id === replyTo?.id ? replyPart.part : undefined} onCancelReply={() => replyWith(null)} editing={editing} onCancelEdit={() => setEditing(null)} />}
           </div>
         )}
         </>

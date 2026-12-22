@@ -280,6 +280,8 @@ interface Props {
   onCancelEdit: () => void;
   // Writing to a broadcast list: messages go through the list instead of a chat, with no drafts or typing,
   // and only words, photos and voice messages.
+  // The wallpaper behind the box is dark, so its glass is too (glass-tone.ts).
+  darkGlass?: boolean;
   broadcast?: { send: (input: SendInput) => void; upload: (input: SendInput, job: UploadJob, cleanup?: () => void) => void };
 }
 
@@ -311,7 +313,7 @@ const TURN = { type: "spring", visualDuration: 0.3, bounce: 0.32 } as const;
 // The emoji panel is built ahead in every chat (on a quiet moment), so it opens at once; sooner once used in this visit.
 let emojiUsed = false;
 
-export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onCancelEdit, broadcast }: Props) {
+export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onCancelEdit, broadcast, darkGlass = false }: Props) {
   "use memo";
   const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   // A guest writing from a contact link (guest-chat.tsx) sends words only: no files, voice, stickers or anything from +.
@@ -2260,6 +2262,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 aria-label={panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach")}
                 aria-expanded={panel === "attach"}
                 data-attach-button
+                data-glass-dark={darkGlass ? "" : undefined}
                 {...attachTip.props}
                 // The box keeps the focus through the press, as with the emoji button, so the menu can swap with the keys.
                 onMouseDown={(e) => e.preventDefault()}
@@ -2279,7 +2282,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           </AnimatePresence>
           {attachTip.node}
 
-          <div data-composer-pill className="relative flex min-h-12 min-w-0 flex-1 flex-col crisp-face rounded-[24px] p-1">
+          <div data-composer-pill data-glass-dark={darkGlass ? "" : undefined} className="relative flex min-h-12 min-w-0 flex-1 flex-col crisp-face rounded-[24px] p-1">
             {/* Replying or editing: a slim quote inside the box, over the words, as a phone's messengers show it: whose message
                 ("You" for your own) in their colour, a line of it, and a thumbnail for a photo or video. */}
             <AnimatePresence initial={false}>
@@ -2495,7 +2498,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   placeholder={editing ? t("thread.composer.editPlaceholder") : tray ? t("thread.tray.caption") : t("thread.composer.placeholder")}
                   aria-label={t("thread.composer.placeholder")}
                   dir="auto"
-                  className="max-h-[168px] min-h-10 min-w-0 flex-1 resize-none [field-sizing:content] bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-muted-foreground"
+                  className="max-h-[168px] min-h-10 min-w-0 flex-1 resize-none [field-sizing:content] bg-transparent px-1 py-[9px] text-start text-[0.96875rem] leading-[22px] outline-none placeholder:text-foreground/65"
                 />
                 {/* With a mouse a click on the record button records, so switching between voice and video messages is
                     this quiet button beside it, showing the other kind (on a wide screen only: recordSwitch). On a phone a

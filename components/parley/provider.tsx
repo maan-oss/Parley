@@ -630,6 +630,18 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => catchMediaDownloads(), []);
   // Which input the person last used, so a focus ring shows only for the keyboard (lib/input-mode.ts).
   useEffect(() => trackInputMode(), []);
+  // How glass answers a finger, everywhere (lib/press-glass.ts), fetched once the first screen is up.
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let gone = false;
+    void import("@/lib/press-glass").then((m) => {
+      if (!gone) stop = m.trackGlassPress();
+    }).catch(() => undefined);
+    return () => {
+      gone = true;
+      stop?.();
+    };
+  }, []);
   const [state, dispatch] = useReducer(reduce, initial, withSelfPhoto);
   const keepRef = useRef(keep);
   // Where this copy's messages stand for delta sync (lib/sync.ts). It moves with the state, in the same render, so the copy

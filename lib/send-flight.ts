@@ -1,5 +1,5 @@
-// A message you send leaves the place you sent it from and flies into the chat. The words lift out of the message box
-// and turn into the bubble on the way; a photo shrinks from its preview into its bubble; a sticker grows out of the tile
+// A message you send leaves the place you sent it from and flies into the chat. The message box itself turns into the
+// bubble, the words riding in it, and draws in to its place (pour); a photo shrinks from its preview into its bubble; a sticker grows out of the tile
 // you tapped; a voice note leaves the recording bar. The chat scrolls up under it on the same spring, so the bubble and
 // the messages above it arrive together.
 //
@@ -9,7 +9,8 @@
 
 export type FlightOrigin =
   // The words in the box: where their first line starts, the box's text size and line height.
-  | { kind: "text"; x: number; y: number; fontSize: number; lineHeight: number }
+  // `box` is the message box itself: it is what turns into the bubble.
+  | { kind: "text"; x: number; y: number; fontSize: number; lineHeight: number; box?: { left: number; top: number; width: number; height: number } }
   // Anything else: the rectangle it leaves from, and whether it already looks like what lands (a photo preview does).
   | { kind: "rect"; rect: { left: number; top: number; width: number; height: number }; solid: boolean }
   // A sheet that made the message (a poll, an event): the sheet itself shrinks and turns into the bubble. `source` is the
@@ -74,7 +75,8 @@ export function textOrigin(ta: HTMLTextAreaElement): FlightOrigin | null {
   const rtl = cs.direction === "rtl";
   const x = rtl ? r.right - parseFloat(cs.paddingRight) : r.left + parseFloat(cs.paddingLeft);
   const y = r.top + parseFloat(cs.paddingTop) - ta.scrollTop + lineHeight / 2;
-  return { kind: "text", x, y, fontSize, lineHeight };
+  const box = ta.closest("[data-composer-pill]");
+  return { kind: "text", x, y, fontSize, lineHeight, box: box ? rectOf(box) : undefined };
 }
 
 // Where anything that isn't words leaves from: a preview marked as the source (the photo being sent, the recording bar),
@@ -216,6 +218,10 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   const start = bubble.getBoundingClientRect();
   if (!start.width || !start.height) return false;
   if (origin.kind === "morph") return morph(bubble, id, origin, start);
+  // Words, and a recording: the box they were in becomes the bubble.
+  const face = bubble.matches("[data-bubble-face]") ? bubble : bubble.querySelector<HTMLElement>("[data-bubble-face]");
+  const box = origin.kind === "text" ? origin.box : !origin.solid && origin.rect.height <= 80 && origin.rect.width >= start.width * 0.6 ? origin.rect : undefined;
+  if (face && box) return pour(bubble, face, id, origin, box, start);
 
   // The flight takes the chat's bubble colour and shape with it: it flies outside the chat's stage, where they are set.
   const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
@@ -346,6 +352,142 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   };
   // Placed at the origin before the first paint, so the copy never shows at the bubble's own place first.
   ghost.style.transform = `translate3d(${x0}px, ${y0}px, 0) scale(${scale0})`;
+  raf = requestAnimationFrame(frame);
+  return true;
+}
+
+// The message box turning into the bubble. A pane the size of the box lifts off it, takes the bubble's colour as it goes and
+// draws in to the bubble's size: its far side sweeps across, its top leaves first and its foot comes after, so for a moment it
+// is stretched between the box and the chat like something poured. The words ride inside it, from where they were typed to
+// where they are read, and the light of the glass it was goes out of it on the way. The box gives a little as it leaves.
+function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclude<FlightOrigin, { kind: "morph" }>, box: { left: number; top: number; width: number; height: number }, start: DOMRect): boolean {
+  const cs = getComputedStyle(face);
+  const corners = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map((r) => parseFloat(r) || 0);
+  const round = Math.min(24, box.height / 2);
+  const f = face.getBoundingClientRect();
+  // The face within the bubble's own box (a name or a quote may stand outside it).
+  const inset = { left: f.left - start.left, top: f.top - start.top, right: start.right - f.right, bottom: start.bottom - f.bottom };
+
+  const ghost = document.createElement("div");
+  ghost.setAttribute("aria-hidden", "true");
+  const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
+  if (stage) {
+    ghost.setAttribute("style", stage.getAttribute("style") ?? "");
+    ghost.setAttribute("data-chat-bubble", stage.getAttribute("data-chat-bubble") ?? "");
+  }
+  ghost.setAttribute("data-flight", id);
+  Object.assign(ghost.style, { position: "fixed", left: "0px", top: "0px", width: "0px", height: "0px", pointerEvents: "none", zIndex: "45" });
+  const pane = document.createElement("div");
+  Object.assign(pane.style, {
+    position: "absolute", left: "0px", top: "0px", overflow: "hidden", willChange: "transform, width, height",
+    backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, boxShadow: cs.boxShadow,
+  });
+  const gloss = document.createElement("div");
+  Object.assign(gloss.style, {
+    position: "absolute", inset: "0", borderRadius: "inherit",
+    backgroundImage: "linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03) 60%, rgb(255 255 255 / 0.08))",
+    boxShadow: "inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 0 0 0.5px rgb(255 255 255 / 0.45)",
+  });
+  // The words in the bubble's colours, and over them the same words in the box's, which fade.
+  const look = copyOf(bubble, start.width);
+  look.classList.add("flight-words");
+  const stamps = [...look.querySelectorAll<HTMLElement>(".float-end")];
+  const words = origin.kind === "text" ? bubble.querySelector<HTMLElement>("[data-flight-text]") : null;
+  const field = words ? copyOf(bubble, start.width) : null;
+  field?.classList.add("flight-field");
+  let scale0 = 1;
+  let x0 = box.left;
+  let y0 = box.top + (box.height - start.height) / 2;
+  if (origin.kind === "text" && words) {
+    const w = words.getBoundingClientRect();
+    const wcs = getComputedStyle(words);
+    const fontSize = parseFloat(wcs.fontSize) || origin.fontSize;
+    const lineHeight = parseFloat(wcs.lineHeight) || fontSize * 1.42;
+    scale0 = origin.fontSize / fontSize;
+    x0 = origin.x - (wcs.direction === "rtl" ? w.right - start.left : w.left - start.left) * scale0;
+    y0 = origin.y - (w.top - start.top + lineHeight / 2) * scale0;
+  }
+  for (const el of [look, field]) if (el) Object.assign(el.style, { transformOrigin: "0 0", willChange: "transform" });
+  pane.append(gloss, look);
+  if (field) pane.append(field);
+  // The bubble whole, with its tail: it comes in over the pane just as the two match, so nothing changes at the landing.
+  const whole = copyOf(bubble, start.width);
+  whole.style.opacity = "0";
+  ghost.append(pane, whole);
+
+  bubble.style.visibility = "hidden";
+  document.body.appendChild(ghost);
+  flying.add(id);
+  document.querySelector<HTMLElement>("[data-composer-pill]")?.animate(
+    { transform: ["scale(1)", "scale(0.988, 0.93)", "scale(1.004, 1.025)", "scale(1)"], offset: [0, 0.2, 0.55, 1] },
+    { duration: 460, easing: "ease-out", composite: "add" },
+  );
+
+  const top = spring(250, 26);
+  const foot = spring(150, 21.5);
+  const across = spring(190, 24.5);
+  const scroller = scrollerOf(bubble);
+  let fromFoot = -1;
+  const t0 = performance.now();
+  let last = t0;
+  let raf = 0;
+  const finish = () => {
+    cancelAnimationFrame(raf);
+    flying.delete(id);
+    bubble.style.visibility = "";
+    ghost.remove();
+  };
+  const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
+  const place = (d: { left: number; right: number; top: number; bottom: number }, pt: number, pf: number, pa: number, t: number) => {
+    const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+    const left = mix(box.left, d.left + inset.left, pa);
+    const right = mix(box.left + box.width, d.right - inset.right, pa);
+    const up = mix(box.top, d.top + inset.top, pt);
+    // Stretched as it goes, but never by more than a little: past that it reads as a slab, not a drop.
+    const rest = mix(box.height, d.bottom - d.top - inset.top - inset.bottom, clamp01(pt));
+    const down = Math.max(up + 20, Math.min(up + rest + 14, mix(box.top + box.height, d.bottom - inset.bottom, pf)));
+    pane.style.transform = `translate3d(${left}px, ${up}px, 0)`;
+    pane.style.width = `${right - left}px`;
+    pane.style.height = `${down - up}px`;
+    pane.style.borderRadius = corners.map((r) => `${mix(round, r, clamp01(pa))}px`).join(" ");
+    const s = mix(scale0, 1, clamp01(pa));
+    // Stretched, the words stay in the pane's middle rather than at its top.
+    const slack = Math.max(0, down - up - rest) * 0.5;
+    // Lines as wide as the pane start at its edge, not indented as they were in the box: nothing is cut off on the way.
+    const indent = Math.min(mix(x0, d.left, pa) - left, Math.max(-inset.left, right - left - start.width * s));
+    const move = `translate3d(${indent}px, ${mix(y0, d.top, pt) - up + slack}px, 0) scale(${s})`;
+    look.style.transform = move;
+    if (field) field.style.transform = move;
+    const tint = easeOut(clamp01(t / 90));
+    pane.style.opacity = String(clamp01(0.4 + (t / 45) * 0.6));
+    gloss.style.opacity = String(1 - clamp01(t / 320));
+    look.style.opacity = String(field ? tint : easeOut(clamp01((t - 40) / 200)));
+    if (field) field.style.opacity = String(1 - tint);
+    for (const el of stamps) el.style.opacity = String(clamp01((pa - 0.6) / 0.35));
+    whole.style.transform = `translate3d(${d.left}px, ${d.top}px, 0)`;
+    whole.style.opacity = String(clamp01((Math.min(pt, pf, pa) - 0.96) / 0.035));
+  };
+  const frame = (now: number) => {
+    if (!bubble.isConnected) return finish();
+    const dt = Math.min(0.034, (now - last) / 1000) / slow;
+    last = now;
+    const pt = top.step(dt);
+    const pf = foot.step(dt);
+    const pa = across.step(dt);
+    if (scroller) {
+      if (fromFoot < 0) fromFoot = carried(scroller);
+      fromFoot = carry(scroller, fromFoot, pt);
+    }
+    const d = bubble.getBoundingClientRect();
+    const y = landing(d, scroller);
+    place({ left: d.left, right: d.right, top: y, bottom: y + d.height }, pt, pf, pa, (now - t0) / slow);
+    if (field && pt > 0.5) for (const ta of document.querySelectorAll<HTMLTextAreaElement>("textarea[data-sent]")) delete ta.dataset.sent;
+    ghost.style.opacity = getComputedStyle(bubble).opacity;
+    if ((top.done && foot.done && across.done) || (now - t0) / slow > 1400) return finish();
+    raf = requestAnimationFrame(frame);
+  };
+  const y = landing(start, scroller);
+  place({ left: start.left, right: start.right, top: y, bottom: y + start.height }, 0, 0, 0, 0);
   raf = requestAnimationFrame(frame);
   return true;
 }

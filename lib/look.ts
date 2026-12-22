@@ -402,6 +402,12 @@ export const ARTWORK_WALLPAPERS: Wallpaper[] = [
   { id: "night-harbour", label: "Night harbour", css: artwork("night-harbour"), accent: tint(80) },
   { id: "lavender-clouds", label: "Lavender clouds", css: artwork("lavender-clouds"), accent: tint(295) },
 ];
+// Pictures of the kind a new phone comes with: folds of colour, soft light, a few quiet skies. From Unsplash, whose licence
+// lets an app use them with no credit (which is which: design/wallpapers/photos.txt).
+export const PHOTO_WALLPAPERS: Wallpaper[] = "ribbon:241 silk:339 amber:13 coral:50 sun:42 iris:297 candy:304 sand:54 poppy:3 ocean:309 rings:27 orbit:309 indigo:309 magenta:315 teal:270 slate:317 green:204 gold:41 dusk:350 moon:267 peaks:261"
+  .split(" ")
+  .map((s) => s.split(":"))
+  .map(([name, hue]) => ({ id: `photo-${name}`, label: name, css: artwork(`photo-${name}`), accent: tint(Number(hue)) }));
 // Glass, to go with the glass the app is drawn in: ribbed glass, clear sheets one over another, folds of light and overlapping
 // rounds over soft colour, eight light and four deep (drawn by design/wallpapers/glass).
 // A light one changes to its own night picture with the theme (app/globals.css, --wp-glass-…).
@@ -452,6 +458,7 @@ export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
 
 export const WALLPAPERS: Wallpaper[] = [
   ...ARTWORK_WALLPAPERS.slice(0, 1),
+  ...PHOTO_WALLPAPERS,
   ...GLASS_WALLPAPERS,
   // Doodles first after the plain page, as Telegram lists its patterns first.
   ...DOODLE_WALLPAPERS,

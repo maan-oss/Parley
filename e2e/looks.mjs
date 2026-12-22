@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ARTWORK_WALLPAPERS, GLASS_WALLPAPERS, DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, findWallpaper, isLightStatus, photoWallpaperId, statusBackground } from "../lib/look.ts";
+import { ARTWORK_WALLPAPERS, GLASS_WALLPAPERS, PHOTO_WALLPAPERS, DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, WALLPAPERS, findWallpaper, isLightStatus, photoWallpaperId, statusBackground } from "../lib/look.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -62,7 +62,7 @@ const grid = ARTWORK_WALLPAPERS.map((w) => w.id);
 check(grid.join() === "default,misty-pines,open-ocean,cream-marble,linen-paper,rainy-night,desert-dunes,ink-mountains,plum-silk,watercolour-wash,milky-way-lake,northern-lights,autumn-birches,pastel-terrazzo,monstera-shadow,sleepy-otter,paper-boats,moss-hillside,tangerine-dunes,blue-tiles,cherry-blossom,night-harbour,lavender-clouds", "the background grid: Default, then the pictures", grid.join());
 check(new Set(ids).size === ids.length && grid.every((id) => ids.includes(id)), "every picture in the grid is a theme, and no theme is listed twice");
 const night = GLASS_WALLPAPERS.flatMap((w) => (w.css.includes("var(--wp-glass") ? [`${w.id}.webp`, `${w.id}-night.webp`, `thumbs/${w.id}-night.webp`] : []));
-const missing = [...GLASS_WALLPAPERS, ...ARTWORK_WALLPAPERS].flatMap((w) => [...w.css.matchAll(/\/wallpapers\/([\w-]+)\.webp/g)].map((m) => m[1])).flatMap((f) => [`${f}.webp`, `thumbs/${f}.webp`]).concat(night).filter((f) => !fs.existsSync(path.join(root, "public/wallpapers", f)));
+const missing = [...PHOTO_WALLPAPERS, ...GLASS_WALLPAPERS, ...ARTWORK_WALLPAPERS].flatMap((w) => [...w.css.matchAll(/\/wallpapers\/([\w-]+)\.webp/g)].map((m) => m[1])).flatMap((f) => [`${f}.webp`, `thumbs/${f}.webp`]).concat(night).filter((f) => !fs.existsSync(path.join(root, "public/wallpapers", f)));
 check(missing.length === 0, "every picture in the grid has its file in public/wallpapers", missing.join());
 const doodles = findWallpaper("doodles");
 check(!!doodles && doodles.css.startsWith('url("data:image/svg+xml,') && doodles.css.includes("384px 384px"), "Doodles is a repeating line-art tile");

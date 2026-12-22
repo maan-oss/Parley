@@ -9,7 +9,7 @@ import { startTransition, useEffect, useRef, useState, type PointerEvent as Reac
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, GLASS_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
+import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, GLASS_WALLPAPERS, PHOTO_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
 import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
@@ -77,6 +77,27 @@ const WALLPAPER_NAMES: Record<string, Key> = {
   "cherry-blossom": "thread.wallpaper.cherryBlossom",
   "night-harbour": "thread.wallpaper.nightHarbour",
   "lavender-clouds": "thread.wallpaper.lavenderClouds",
+  "photo-ribbon": "thread.wallpaper.waves",
+  "photo-silk": "thread.wallpaper.blush",
+  "photo-amber": "status.bg.amber",
+  "photo-coral": "thread.wallpaper.coral",
+  "photo-sun": "status.bg.orange",
+  "photo-iris": "thread.wallpaper.iris",
+  "photo-candy": "thread.wallpaper.bubble.candy",
+  "photo-sand": "thread.wallpaper.sand",
+  "photo-poppy": "thread.wallpaper.poppy",
+  "photo-ocean": "thread.wallpaper.ocean",
+  "photo-rings": "thread.wallpaper.rings",
+  "photo-orbit": "thread.wallpaper.orbit",
+  "photo-indigo": "status.bg.indigo",
+  "photo-magenta": "status.bg.magenta",
+  "photo-teal": "thread.wallpaper.teal",
+  "photo-slate": "status.bg.slate",
+  "photo-green": "status.bg.green",
+  "photo-gold": "thread.wallpaper.wheat",
+  "photo-dusk": "thread.wallpaper.dusk",
+  "photo-moon": "status.bg.blue",
+  "photo-peaks": "thread.wallpaper.stone",
   "glass-mist": "thread.wallpaper.fog",
   "glass-peach": "thread.wallpaper.peach",
   "glass-lilac": "thread.wallpaper.lavender",
@@ -1175,7 +1196,9 @@ export function WallpaperSheet({
           </ThemeTile>
         </motion.div>
         {ARTWORK_WALLPAPERS.slice(0, 1).map(wallTile)}
-        {/* The glass first, then the doodles, then the pictures. */}
+        {/* The photographs first, then the glass, the doodles and the drawn pictures. */}
+        <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("media.attach.photos")}</p>
+        {PHOTO_WALLPAPERS.map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("thread.wallpaper.bubble.glass")}</p>
         {GLASS_WALLPAPERS.map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.doodles")}</p>
@@ -1195,7 +1218,7 @@ export function WallpaperSheet({
   const choices = previewing
     ? [
         ...photos.map((id) => ({ id, name: t("settings.wallpaper.photo"), background: `url("${wallpaperPhoto(id) ?? ""}") center / cover no-repeat, var(--background)` })),
-        ...[...ARTWORK_WALLPAPERS.slice(0, 1), ...GLASS_WALLPAPERS, ...DOODLE_WALLPAPERS, ...ARTWORK_WALLPAPERS.slice(1), ...(plus.shown && !plusLocked ? PLUS_WALLPAPERS : [])].map((w) => {
+        ...[...ARTWORK_WALLPAPERS.slice(0, 1), ...PHOTO_WALLPAPERS, ...GLASS_WALLPAPERS, ...DOODLE_WALLPAPERS, ...ARTWORK_WALLPAPERS.slice(1), ...(plus.shown && !plusLocked ? PLUS_WALLPAPERS : [])].map((w) => {
           const real = findWallpaper(w.id === "default" && chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : w.id);
           return { id: w.id, name: label(w.id), background: real && real.css !== "none" ? onPage(real.css) : "var(--background)", css: real?.css };
         }),
