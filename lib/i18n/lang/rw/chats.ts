@@ -576,4 +576,7 @@ export const rw: Translation<typeof en> = {
   "new.bySeen": "Aheruka kuboneka",
   "sendingPhoto": "arimo kohereza ifoto",
   "sendingFile": "arimo kohereza dosiye",
+  "front.plansAllEmpty": "Gahunda n'ibirori byo mu biganiro byawe bigaragara hano.",
+  "front.past": "Byarangiye",
+  "group.same": "Itsinda rishya n'aba bantu",
 };

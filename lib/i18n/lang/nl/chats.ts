@@ -576,4 +576,7 @@ export const nl: Translation<typeof en> = {
   "new.bySeen": "Laatst gezien",
   "sendingPhoto": "stuurt een foto",
   "sendingFile": "stuurt een bestand",
+  "front.plansAllEmpty": "Plannen en evenementen uit je chats verschijnen hier.",
+  "front.past": "Voorbij",
+  "group.same": "Nieuwe groep met deze mensen",
 };

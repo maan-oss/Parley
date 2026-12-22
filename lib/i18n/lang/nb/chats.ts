@@ -576,4 +576,7 @@ export const nb: Translation<typeof en> = {
   "new.bySeen": "Sist sett",
   "sendingPhoto": "sender et bilde",
   "sendingFile": "sender en fil",
+  "front.plansAllEmpty": "Planer og arrangementer fra chattene dine vises her.",
+  "front.past": "Tidligere",
+  "group.same": "Ny gruppe med disse personene",
 };

@@ -210,4 +210,5 @@ export const fr: Translation<typeof en> = {
   "info.plain": "Contrairement aux discussions, les canaux ne sont pas chiffrés de bout en bout.",
   "info.removeFollower": "Retirer du canal",
   "comments.leave": "Laisser un commentaire",
+  "all.title": "Toutes les publications",
 };

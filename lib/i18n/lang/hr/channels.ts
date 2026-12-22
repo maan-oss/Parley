@@ -212,4 +212,5 @@ export const hr: Translation<typeof en> = {
   "info.plain": "Za razliku od razgovora, kanali nisu šifrirani s kraja na kraj.",
   "info.removeFollower": "Ukloni iz kanala",
   "comments.leave": "Ostavi komentar",
+  "all.title": "Sve objave",
 };

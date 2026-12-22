@@ -52,7 +52,7 @@ export function messageText(m: Message): string {
     case "event":
       return [m.meta.title, m.meta.place].filter(Boolean).join(" · ");
     case "poll":
-      return [m.meta.question, ...(m.meta.options ?? []).map((o) => o.text)].filter(Boolean).join(" · ");
+      return [(m.edited && m.body.trim()) || m.meta.question, ...(m.meta.options ?? []).map((o) => o.text)].filter(Boolean).join(" · ");
     case "product":
       return [m.meta.product?.name, m.meta.product?.description].filter(Boolean).join(" · ");
     default:

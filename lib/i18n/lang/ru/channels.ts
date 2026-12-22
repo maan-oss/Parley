@@ -219,4 +219,5 @@ export const ru: Translation<typeof en> = {
   "info.plain": "В отличие от чатов, каналы не защищены сквозным шифрованием.",
   "info.removeFollower": "Удалить из канала",
   "comments.leave": "Оставить комментарий",
+  "all.title": "Все публикации",
 };

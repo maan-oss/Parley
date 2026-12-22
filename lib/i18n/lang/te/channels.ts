@@ -205,4 +205,5 @@ export const te: Translation<typeof en> = {
   "info.plain": "చాట్‌ల మాదిరిగా ఛానెల్‌లు ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ కావు.",
   "info.removeFollower": "ఛానెల్ నుండి తీసివేయి",
   "comments.leave": "వ్యాఖ్య రాయండి",
+  "all.title": "అన్ని పోస్ట్‌లు",
 };

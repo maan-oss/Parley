@@ -205,4 +205,5 @@ export const az: Translation<typeof en> = {
   "info.plain": "Söhbətlərdən fərqli olaraq kanallar başdan sona şifrələnmir.",
   "info.removeFollower": "Kanaldan çıxar",
   "comments.leave": "Şərh yaz",
+  "all.title": "Bütün paylaşımlar",
 };

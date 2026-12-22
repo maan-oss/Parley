@@ -576,4 +576,7 @@ export const zhCN: Translation<typeof en> = {
   "new.bySeen": "最后上线",
   "sendingPhoto": "正在发送照片",
   "sendingFile": "正在发送文件",
+  "front.plansAllEmpty": "聊天中的计划和活动会显示在这里。",
+  "front.past": "已结束",
+  "group.same": "与这些人新建群组",
 };

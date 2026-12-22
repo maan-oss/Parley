@@ -15,6 +15,7 @@ import {
   followersToPick,
   insightsFor,
   markSeen,
+  newsFor,
   overviewFor,
   postingChannelsFor,
   reportChannel,
@@ -47,6 +48,7 @@ import {
   type ChannelStaff,
   type ChannelComment,
   type ChannelInsights,
+  type ChannelNews,
   type ChannelOverview,
   type ChannelPerson,
   type ChannelPoll,
@@ -75,6 +77,14 @@ export async function channelOverview(): Promise<Result<{ overview: ChannelOverv
   if (!me) return failure("session.signInAgain");
   if (await channelsOff(me)) return failure("family.channelsOff");
   return { ok: true, overview: await overviewFor(me) };
+}
+
+// Every channel I follow in one feed, newest first, a page at a time.
+export async function channelNews(before?: number): Promise<Result<{ news: ChannelNews }>> {
+  const me = await signedIn();
+  if (!me) return failure("session.signInAgain");
+  if (await channelsOff(me)) return failure("family.channelsOff");
+  return { ok: true, news: await newsFor(me, typeof before === "number" && Number.isFinite(before) ? before : null) };
 }
 
 // The channels I own or run, for sharing a status update with their followers. Teens whose channels are off get none.

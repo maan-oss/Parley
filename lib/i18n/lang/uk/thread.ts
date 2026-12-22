@@ -1028,4 +1028,11 @@ export const uk: Translation<typeof en> = {
   "slowMode.on": "Повільний режим увімкнено, зачекайте {time}",
   "search.asList": "Показати списком",
   "search.asChat": "Показати як чат",
+  "lookShare.send": "Поділитися з {name}",
+  "lookShare.sendGroup": "Поділитися з групою",
+  "lookShare.body": "Ось тема для нашого чату.",
+  "lookShare.by": "{name} ділиться темою",
+  "lookShare.yours": "Ви поділилися темою",
+  "lookShare.use": "Використати цю тему",
+  "lookShare.preview": "Тема чату",
 };

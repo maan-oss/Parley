@@ -576,4 +576,7 @@ export const de: Translation<typeof en> = {
   "new.bySeen": "Zuletzt online",
   "sendingPhoto": "sendet ein Foto",
   "sendingFile": "sendet eine Datei",
+  "front.plansAllEmpty": "Pläne und Termine aus deinen Chats erscheinen hier.",
+  "front.past": "Vergangen",
+  "group.same": "Neue Gruppe mit diesen Personen",
 };

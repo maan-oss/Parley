@@ -212,4 +212,5 @@ export const ca: Translation<typeof en> = {
   "info.plain": "A diferència dels xats, els canals no estan xifrats d’extrem a extrem.",
   "info.removeFollower": "Elimina del canal",
   "comments.leave": "Deixa un comentari",
+  "all.title": "Totes les publicacions",
 };

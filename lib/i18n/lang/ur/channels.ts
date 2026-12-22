@@ -205,4 +205,5 @@ export const ur: Translation<typeof en> = {
   "info.plain": "چیٹس کے برعکس چینلز اینڈ ٹو اینڈ انکرپٹڈ نہیں ہیں۔",
   "info.removeFollower": "چینل سے نکالیں",
   "comments.leave": "تبصرہ کریں",
+  "all.title": "تمام پوسٹس",
 };

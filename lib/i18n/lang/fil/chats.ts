@@ -576,4 +576,7 @@ export const fil: Translation<typeof en> = {
   "new.bySeen": "Huling nakita",
   "sendingPhoto": "nagpapadala ng larawan",
   "sendingFile": "nagpapadala ng file",
+  "front.plansAllEmpty": "Dito makikita ang mga plano at event mula sa mga chat mo.",
+  "front.past": "Nakaraan",
+  "group.same": "Bagong grupo kasama ang mga taong ito",
 };

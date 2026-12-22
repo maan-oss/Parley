@@ -576,4 +576,7 @@ export const kn: Translation<typeof en> = {
   "new.bySeen": "ಕೊನೆಯದಾಗಿ ನೋಡಿದ್ದು",
   "sendingPhoto": "ಫೋಟೋ ಕಳುಹಿಸುತ್ತಿದ್ದಾರೆ",
   "sendingFile": "ಫೈಲ್ ಕಳುಹಿಸುತ್ತಿದ್ದಾರೆ",
+  "front.plansAllEmpty": "ನಿಮ್ಮ ಚಾಟ್‌ಗಳ ಯೋಜನೆಗಳು ಮತ್ತು ಈವೆಂಟ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "front.past": "ಹಿಂದಿನವು",
+  "group.same": "ಈ ಜನರೊಂದಿಗೆ ಹೊಸ ಗುಂಪು",
 };

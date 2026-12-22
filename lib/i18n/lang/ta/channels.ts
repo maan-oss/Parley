@@ -205,4 +205,5 @@ export const ta: Translation<typeof en> = {
   "info.plain": "அரட்டைகளைப் போலன்றி, சேனல்கள் முழுமையான மறையாக்கம் பெற்றவை அல்ல.",
   "info.removeFollower": "சேனலிலிருந்து நீக்கு",
   "comments.leave": "கருத்து தெரிவிக்கவும்",
+  "all.title": "எல்லா இடுகைகளும்",
 };

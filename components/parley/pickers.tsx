@@ -22,6 +22,7 @@ import { lazyPart } from "./lazy";
 import { warmWallpaper } from "./wallpaper-ready";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
+import { useShareLook } from "./look-share";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
@@ -1042,6 +1043,9 @@ export function WallpaperSheet({
   };
   // A background tapped shows over the whole screen first (wallpaper-preview.tsx), and is set from there.
   const [previewing, setPreviewing] = useState<string | null>(null);
+  const shareLook = useShareLook();
+  const partnerId = chat?.kind === "direct" ? chat.memberIds.find((id) => id !== state.me.id) : undefined;
+  const sharesWith = chat && !chat.exited && (chat.kind === "group" || (partnerId && !state.users[partnerId]?.isMe)) ? { chat, name: partnerId ? (state.users[partnerId]?.name ?? "").split(" ")[0] : "" } : null;
   const stopSelecting = () => {
     setSelecting(false);
     setPicked([]);
@@ -1243,6 +1247,23 @@ export function WallpaperSheet({
       }}
       title={t("thread.wallpaper.title")}
       layer={layer}
+      footer={
+        // The look this chat has now, offered to the people in it.
+        sharesWith && (
+          <Button
+            className="w-full"
+            variant="glass"
+            disabled={selecting}
+            data-look-send
+            onClick={() => {
+              void shareLook(sharesWith.chat, chatWallpaperId({ ...sharesWith.chat, wallpaper: active }, state.settings.wallpaperDefault, state.folders), bubbleEffective);
+              onClose();
+            }}
+          >
+            {sharesWith.name ? t("thread.lookShare.send", { name: sharesWith.name }) : t("thread.lookShare.sendGroup")}
+          </Button>
+        )
+      }
     >
       {picker.input}
       {!backgroundOnly && <div className="mb-4">

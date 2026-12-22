@@ -205,4 +205,5 @@ export const ps: Translation<typeof en> = {
   "info.plain": "د خبرو اترو برعکس، چینلونه له پیله تر پایه کوډ شوي نه دي.",
   "info.removeFollower": "له چینل څخه لرې کول",
   "comments.leave": "تبصره ولیکئ",
+  "all.title": "ټولې خپرونې",
 };

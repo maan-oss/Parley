@@ -982,4 +982,11 @@ export const fr: Translation<typeof en> = {
   "slowMode.on": "Le mode lent est activé, attendez {time}",
   "search.asList": "Afficher en liste",
   "search.asChat": "Afficher en discussion",
+  "lookShare.send": "Partager avec {name}",
+  "lookShare.sendGroup": "Partager avec le groupe",
+  "lookShare.body": "Voici un thème pour notre discussion.",
+  "lookShare.by": "{name} a partagé un thème",
+  "lookShare.yours": "Vous avez partagé un thème",
+  "lookShare.use": "Utiliser ce thème",
+  "lookShare.preview": "Thème des discussions",
 };

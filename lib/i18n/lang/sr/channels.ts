@@ -212,4 +212,5 @@ export const sr: Translation<typeof en> = {
   "info.plain": "За разлику од ћаскања, канали нису шифровани с краја на крај.",
   "info.removeFollower": "Уклони из канала",
   "comments.leave": "Остави коментар",
+  "all.title": "Све објаве",
 };

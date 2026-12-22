@@ -968,4 +968,11 @@ export const fa: Translation<typeof en> = {
   "slowMode.on": "حالت آهسته روشن است، {time} صبر کن",
   "search.asList": "نمایش به شکل فهرست",
   "search.asChat": "نمایش به شکل گفتگو",
+  "lookShare.send": "هم‌رسانی با {name}",
+  "lookShare.sendGroup": "هم‌رسانی با گروه",
+  "lookShare.body": "این یک پوسته برای گفتگوی ماست.",
+  "lookShare.by": "{name} یک پوسته هم‌رسانی کرد",
+  "lookShare.yours": "شما یک پوسته هم‌رسانی کردید",
+  "lookShare.use": "استفاده از این پوسته",
+  "lookShare.preview": "تم گفتگو",
 };

@@ -576,4 +576,7 @@ export const pa: Translation<typeof en> = {
   "new.bySeen": "ਆਖ਼ਰੀ ਵਾਰ ਵੇਖਿਆ",
   "sendingPhoto": "ਫੋਟੋ ਭੇਜ ਰਹੇ ਹਨ",
   "sendingFile": "ਫਾਈਲ ਭੇਜ ਰਹੇ ਹਨ",
+  "front.plansAllEmpty": "ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਦੇ ਪਲਾਨ ਅਤੇ ਇਵੈਂਟ ਇੱਥੇ ਦਿਸਦੇ ਹਨ।",
+  "front.past": "ਬੀਤੇ",
+  "group.same": "ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਨਾਲ ਨਵਾਂ ਗਰੁੱਪ",
 };

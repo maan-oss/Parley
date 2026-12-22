@@ -612,4 +612,7 @@ export const ar: Translation<typeof en> = {
   "new.bySeen": "آخر ظهور",
   "sendingPhoto": "يرسل صورة",
   "sendingFile": "يرسل ملفًا",
+  "front.plansAllEmpty": "تظهر هنا الخطط والفعاليات من دردشاتك.",
+  "front.past": "سابقة",
+  "group.same": "مجموعة جديدة بهؤلاء الأشخاص",
 };

@@ -205,4 +205,5 @@ export const th: Translation<typeof en> = {
   "info.plain": "ช่องไม่ได้เข้ารหัสจากต้นทางถึงปลายทางเหมือนแชท",
   "info.removeFollower": "นำออกจากช่อง",
   "comments.leave": "แสดงความคิดเห็น",
+  "all.title": "โพสต์ทั้งหมด",
 };

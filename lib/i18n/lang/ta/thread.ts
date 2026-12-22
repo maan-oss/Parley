@@ -968,4 +968,11 @@ export const ta: Translation<typeof en> = {
   "slowMode.on": "மெதுவான பயன்முறை இயங்குகிறது, {time} காத்திருக்கவும்",
   "search.asList": "பட்டியலாகக் காட்டு",
   "search.asChat": "அரட்டையாகக் காட்டு",
+  "lookShare.send": "{name} உடன் பகிர்",
+  "lookShare.sendGroup": "குழுவுடன் பகிர்",
+  "lookShare.body": "நம் அரட்டைக்கு ஒரு தீம்.",
+  "lookShare.by": "{name} ஒரு தீமைப் பகிர்ந்தார்",
+  "lookShare.yours": "நீங்கள் ஒரு தீமைப் பகிர்ந்தீர்கள்",
+  "lookShare.use": "இந்தத் தீமைப் பயன்படுத்து",
+  "lookShare.preview": "உரையாடல் தீம்",
 };

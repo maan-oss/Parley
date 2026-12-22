@@ -128,7 +128,7 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
     case "contact":
       return { icon: Contact, text: t("thread.preview.contactNamed", { name: state.users[m.meta.contactId ?? ""]?.name ?? "" }) };
     case "poll":
-      return { icon: BarChart3, text: t("thread.preview.pollNamed", { question: m.meta.question ?? "" }) };
+      return { icon: BarChart3, text: t("thread.preview.pollNamed", { question: (m.edited && m.body.trim()) || (m.meta.question ?? "") }) };
     case "event":
       return { icon: CalendarDays, text: t("thread.preview.eventNamed", { title: m.meta.title ?? "" }) };
     case "product":
@@ -185,6 +185,7 @@ const LazyEditFavorites = lazyPart(() => import("./favorites").then((m) => m.Edi
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
 const loadFolders = () => import("./folders");
 const FolderSheet = lazyPart(() => loadFolders().then((m) => m.FolderSheet));
+const PlansHomeSheet = lazyPart(() => import("./plans-home").then((m) => m.PlansHomeSheet));
 const AddToFolderSheet = lazyPart(() => loadFolders().then((m) => m.AddToFolderSheet));
 const LabelChatSheet = lazyPart(() => import("./label-sheets").then((m) => m.LabelChatSheet));
 // The selection's header actions load with the first selection (or once idle, below).
@@ -295,6 +296,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [plansOpen, setPlansOpen] = useState(false);
+  const plansSeen = useLatch(plansOpen);
   const [confirm, setConfirm] = useState<ConfirmState>(null);
   // The one row whose swipe actions are showing. Opening another, or scrolling, closes it.
   const [swiped, setSwiped] = useState<string | null>(null);
@@ -600,6 +603,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     ...(lockedChats.length > 0
       ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, section: 2 as const, phone: !state.settings.lockedChatsInList, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
       : []),
+    { key: "plans", label: t("chats.front.plans"), icon: CalendarDays, section: 2, onSelect: () => setPlansOpen(true) },
     { key: "starred", label: t("chats.starred"), icon: Star, section: 2, onSelect: () => router.push("/starred") },
     { key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, section: 3, phone: false, onSelect: () => setShortcutsOpen(true) },
   ];
@@ -1194,6 +1198,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       {openLocked.sheet}
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
+      {plansSeen && <PlansHomeSheet open={plansOpen} onClose={() => setPlansOpen(false)} />}
       <AddToFolderSheet chatId={folderFor} onClose={() => setFolderFor(null)} />
       {pinChat.sheet}
       <LabelChatSheet chatId={labelFor} onClose={() => setLabelFor(null)} />

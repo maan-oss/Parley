@@ -576,4 +576,7 @@ export const ps: Translation<typeof en> = {
   "new.bySeen": "وروستی ځل لیدل شوی",
   "sendingPhoto": "انځور لېږي",
   "sendingFile": "فایل لېږي",
+  "front.plansAllEmpty": "ستاسو د چټونو پلانونه او پېښې دلته ښکاري.",
+  "front.past": "تېر",
+  "group.same": "له دې خلکو سره نوې ډله",
 };

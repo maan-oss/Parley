@@ -609,4 +609,7 @@ export const sk: Translation<typeof en> = {
   "new.bySeen": "Naposledy online",
   "sendingPhoto": "posiela fotku",
   "sendingFile": "posiela súbor",
+  "front.plansAllEmpty": "Tu sa zobrazujú plány a udalosti z vašich četov.",
+  "front.past": "Minulé",
+  "group.same": "Nová skupina s týmito ľuďmi",
 };

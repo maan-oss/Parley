@@ -205,4 +205,5 @@ export const ja: Translation<typeof en> = {
   "info.plain": "チャットと違い、チャンネルはエンドツーエンドで暗号化されません。",
   "info.removeFollower": "チャンネルから削除",
   "comments.leave": "コメントする",
+  "all.title": "すべての投稿",
 };

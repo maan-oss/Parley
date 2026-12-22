@@ -219,4 +219,5 @@ export const lt: Translation<typeof en> = {
   "info.plain": "Skirtingai nei pokalbiai, kanalai nėra visapusiškai šifruojami.",
   "info.removeFollower": "Pašalinti iš kanalo",
   "comments.leave": "Palik komentarą",
+  "all.title": "Visi įrašai",
 };

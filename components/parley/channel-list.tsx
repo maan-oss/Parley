@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { BellOff, ChevronRight, Megaphone, Plus } from "lucide-react";
+import { BellOff, ChevronRight, Megaphone, Newspaper, Plus } from "lucide-react";
 import { FamilyOff, firstName, useSupervision } from "./family-parts";
 import { channelOverview, followChannelAction } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
 import { cn } from "@/lib/cn";
+import { plainMarks } from "@/lib/format-text";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
@@ -28,7 +29,7 @@ const LIST_POLL_MS = 30_000;
 function FollowingRow({ channel, selected }: { channel: FollowedChannel; selected: boolean }) {
   const { t, format } = useI18n();
   const unread = channel.unread > 0;
-  const preview = channel.last ? channel.last.body || (channel.last.poll ? t("channels.pollPreview", { question: channel.last.poll }) : t("channels.picture")) : t("channels.noPosts");
+  const preview = channel.last ? plainMarks(channel.last.body) || (channel.last.poll ? t("channels.pollPreview", { question: channel.last.poll }) : t("channels.picture")) : t("channels.noPosts");
   return (
     <Link scroll={false}
       data-nav
@@ -66,6 +67,28 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
             </span>
           )}
           {unread && <span role="img" aria-label={t("channels.unread")} title={t("channels.unread")} className="size-[9px] shrink-0 rounded-full bg-(--badge)" />}
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+// The way into every followed channel's posts together (channel-news.tsx), at the head of the channels followed: the newest post
+// among them, and a dot while any has one not seen yet.
+function AllPostsRow({ following, selected }: { following: FollowedChannel[]; selected: boolean }) {
+  const { t } = useI18n();
+  const newest = following.reduce<FollowedChannel | null>((a, c) => (c.last && (!a?.last || c.last.at > a.last.at) ? c : a), null);
+  const words = newest?.last ? plainMarks(newest.last.body) || newest.last.poll || t("channels.picture") : "";
+  return (
+    <Link scroll={false} data-nav data-all-posts data-glide-row={selected ? "off" : ""} href="/channels/all" aria-current={selected ? "page" : undefined} className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
+      <span aria-hidden data-row-channel className="glass-tile grid size-[46px] shrink-0 place-items-center rounded-full">
+        <Newspaper size={21} strokeWidth={1.8} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[15px] font-medium">{t("channels.all.title")}</span>
+        <span className="mt-0.5 flex items-center gap-2">
+          <span className="min-w-0 flex-1 truncate text-[13.5px] text-muted-foreground" dir="auto">{newest ? `${newest.name}: ${words}` : t("channels.noPosts")}</span>
+          {following.some((c) => c.unread > 0) && <span role="img" aria-label={t("channels.unread")} className="size-[9px] shrink-0 rounded-full bg-(--badge)" />}
         </span>
       </span>
     </Link>
@@ -228,6 +251,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             <SectionLabel>{t("channels.following")}</SectionLabel>
             {/* The same card as the ones to find under it, so every mark and every name stands on one line down the page. */}
             <div ref={followingGlideRef} data-hover-glide="pill" className={cn("inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] glass p-1", !following.length && "hidden")}>
+              {following.length > 1 && !q && <AllPostsRow following={following} selected={selectedId === "all"} />}
               {following.map((c) => (
                 <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
               ))}
@@ -321,6 +345,7 @@ export function ChannelsShelf() {
           <div className="inset-rows relative overflow-hidden rounded-[22px] glass p-1">
             {/* A channel followed from the list below opens into this card, and the line saying there are none closes up,
                 rather than either jumping. */}
+            {following.length > 1 && <AllPostsRow following={following} selected={false} />}
             <KeptPresence initial={false}>
               {following.length > 0 ? (
                 following.map((c) => (

@@ -205,4 +205,5 @@ export const bn: Translation<typeof en> = {
   "info.plain": "চ্যাটের মতো চ্যানেল এন্ড-টু-এন্ড এনক্রিপ্টেড নয়।",
   "info.removeFollower": "চ্যানেল থেকে সরান",
   "comments.leave": "মন্তব্য করুন",
+  "all.title": "সব পোস্ট",
 };

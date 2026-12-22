@@ -205,4 +205,5 @@ export const id: Translation<typeof en> = {
   "info.plain": "Tidak seperti obrolan, kanal tidak terenkripsi end-to-end.",
   "info.removeFollower": "Keluarkan dari kanal",
   "comments.leave": "Tulis komentar",
+  "all.title": "Semua postingan",
 };

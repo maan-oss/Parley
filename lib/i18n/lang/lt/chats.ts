@@ -606,4 +606,7 @@ export const lt: Translation<typeof en> = {
   "new.bySeen": "Paskutinį kartą matytas",
   "sendingPhoto": "siunčia nuotrauką",
   "sendingFile": "siunčia failą",
+  "front.plansAllEmpty": "Čia rodomi jūsų pokalbių planai ir renginiai.",
+  "front.past": "Praėję",
+  "group.same": "Nauja grupė su šiais žmonėmis",
 };

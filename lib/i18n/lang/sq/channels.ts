@@ -205,4 +205,5 @@ export const sq: Translation<typeof en> = {
   "info.plain": "Ndryshe nga bisedat, kanalet nuk janë të koduara skaj më skaj.",
   "info.removeFollower": "Hiq nga kanali",
   "comments.leave": "Lër një koment",
+  "all.title": "Të gjitha postimet",
 };

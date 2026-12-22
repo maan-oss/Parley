@@ -205,4 +205,5 @@ export const sv: Translation<typeof en> = {
   "info.plain": "Till skillnad från chattar är kanaler inte krypterade hela vägen.",
   "info.removeFollower": "Ta bort från kanalen",
   "comments.leave": "Lämna en kommentar",
+  "all.title": "Alla inlägg",
 };

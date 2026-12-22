@@ -968,4 +968,11 @@ export const ha: Translation<typeof en> = {
   "slowMode.on": "Yanayin a hankali yana kunne, jira {time}",
   "search.asList": "Nuna a matsayin jeri",
   "search.asChat": "Nuna a matsayin hira",
+  "lookShare.send": "Raba da {name}",
+  "lookShare.sendGroup": "Raba da ƙungiyar",
+  "lookShare.body": "Ga jigo don hirarmu.",
+  "lookShare.by": "{name} ya raba jigo",
+  "lookShare.yours": "Kun raba jigo",
+  "lookShare.use": "Yi amfani da wannan jigon",
+  "lookShare.preview": "Salon hira",
 };

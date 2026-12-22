@@ -608,4 +608,7 @@ export const ru: Translation<typeof en> = {
   "new.bySeen": "Последний визит",
   "sendingPhoto": "отправляет фото",
   "sendingFile": "отправляет файл",
+  "front.plansAllEmpty": "Здесь появляются планы и события из ваших чатов.",
+  "front.past": "Прошедшие",
+  "group.same": "Новая группа с этими людьми",
 };

@@ -35,6 +35,7 @@ import { SearchFoot } from "./search-foot";
 
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
+import { FormatBar } from "./format-bar";
 import { AssistantBadge } from "./assistant-badge";
 import { ChannelAvatar } from "./channel-parts";
 import { peekChannel } from "./channel-context";
@@ -81,6 +82,7 @@ export function ChannelFeed({ id }: { id: string }) {
   // The owner's post being changed, and its words as they are being written.
   const [editing, setEditing] = useState<{ post: ChannelPost; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const editBox = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<{ file: File; url: string } | null>(null);
   const [poll, setPoll] = useState<ChannelPollDraft | null>(null);
@@ -737,6 +739,7 @@ export function ChannelFeed({ id }: { id: string }) {
       <Sheet open={!!editing} onClose={() => setEditing(null)} title={t("channels.post.editTitle")} className="h-[min(86dvh,680px)] md:h-[min(600px,calc(100dvh-48px))]" bodyClassName="flex flex-col">
         <div className="flex min-h-0 flex-1 flex-col gap-3 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6" data-post-editor>
           <textarea
+            ref={editBox}
             value={editing?.text ?? ""}
             onChange={(e) => setEditing((d) => (d ? { ...d, text: e.target.value.slice(0, CHANNEL_POST_MAX) } : d))}
             aria-label={t("channels.post.editTitle")}
@@ -744,6 +747,7 @@ export function ChannelFeed({ id }: { id: string }) {
             autoFocus
             className="min-h-0 w-full flex-1 resize-none bg-transparent px-1 py-1 text-[17px] leading-[1.45] outline-none"
           />
+          <FormatBar field={editBox} value={editing?.text ?? ""} onChange={(v) => setEditing((d) => (d ? { ...d, text: v } : d))} max={CHANNEL_POST_MAX} />
           <div className="grid grid-cols-2 gap-2.5">
             <Button variant="glass" onClick={() => setEditing(null)}>{t("common.cancel")}</Button>
             <Button

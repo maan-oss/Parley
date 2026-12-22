@@ -576,4 +576,7 @@ export const fi: Translation<typeof en> = {
   "new.bySeen": "Viimeksi nähty",
   "sendingPhoto": "lähettää kuvaa",
   "sendingFile": "lähettää tiedostoa",
+  "front.plansAllEmpty": "Keskustelujesi suunnitelmat ja tapahtumat näkyvät täällä.",
+  "front.past": "Menneet",
+  "group.same": "Uusi ryhmä näiden ihmisten kanssa",
 };

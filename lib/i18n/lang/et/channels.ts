@@ -205,4 +205,5 @@ export const et: Translation<typeof en> = {
   "info.plain": "Erinevalt vestlustest pole kanalid otspunktkrüpteeritud.",
   "info.removeFollower": "Eemalda kanalist",
   "comments.leave": "Jäta kommentaar",
+  "all.title": "Kõik postitused",
 };

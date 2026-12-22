@@ -205,4 +205,5 @@ export const ml: Translation<typeof en> = {
   "info.plain": "ചാറ്റുകൾ പോലെ ചാനലുകൾ എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റഡ് അല്ല.",
   "info.removeFollower": "ചാനലിൽ നിന്ന് നീക്കുക",
   "comments.leave": "അഭിപ്രായം എഴുതുക",
+  "all.title": "എല്ലാ പോസ്റ്റുകളും",
 };

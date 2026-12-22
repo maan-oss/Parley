@@ -205,4 +205,5 @@ export const fil: Translation<typeof en> = {
   "info.plain": "Hindi tulad ng mga chat, hindi end-to-end encrypted ang mga channel.",
   "info.removeFollower": "Alisin sa channel",
   "comments.leave": "Mag-iwan ng komento",
+  "all.title": "Lahat ng post",
 };

@@ -205,4 +205,5 @@ export const hi: Translation<typeof en> = {
   "info.plain": "चैट की तरह चैनल एंड-टू-एंड एन्क्रिप्टेड नहीं होते।",
   "info.removeFollower": "चैनल से हटाएँ",
   "comments.leave": "टिप्पणी करें",
+  "all.title": "सभी पोस्ट",
 };

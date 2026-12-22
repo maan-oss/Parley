@@ -968,4 +968,11 @@ export const bn: Translation<typeof en> = {
   "slowMode.on": "স্লো মোড চালু, {time} অপেক্ষা করুন",
   "search.asList": "তালিকা হিসেবে দেখান",
   "search.asChat": "চ্যাট হিসেবে দেখান",
+  "lookShare.send": "{name}-এর সঙ্গে শেয়ার করুন",
+  "lookShare.sendGroup": "গ্রুপে শেয়ার করুন",
+  "lookShare.body": "আমাদের চ্যাটের জন্য একটি থিম।",
+  "lookShare.by": "{name} একটি থিম শেয়ার করেছেন",
+  "lookShare.yours": "আপনি একটি থিম শেয়ার করেছেন",
+  "lookShare.use": "এই থিম ব্যবহার করুন",
+  "lookShare.preview": "চ্যাটের থিম",
 };

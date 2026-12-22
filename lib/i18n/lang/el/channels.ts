@@ -205,4 +205,5 @@ export const el: Translation<typeof en> = {
   "info.plain": "Σε αντίθεση με τις συνομιλίες, τα κανάλια δεν είναι κρυπτογραφημένα από άκρο σε άκρο.",
   "info.removeFollower": "Αφαίρεση από το κανάλι",
   "comments.leave": "Άφησε ένα σχόλιο",
+  "all.title": "Όλες οι δημοσιεύσεις",
 };

@@ -998,4 +998,11 @@ export const sr: Translation<typeof en> = {
   "slowMode.on": "Спори режим је укључен, сачекај {time}",
   "search.asList": "Прикажи као листу",
   "search.asChat": "Прикажи као ћаскање",
+  "lookShare.send": "Подели: {name}",
+  "lookShare.sendGroup": "Подели са групом",
+  "lookShare.body": "Ево теме за наше ћаскање.",
+  "lookShare.by": "{name} дели тему",
+  "lookShare.yours": "Поделили сте тему",
+  "lookShare.use": "Користи ову тему",
+  "lookShare.preview": "Tema razgovora",
 };

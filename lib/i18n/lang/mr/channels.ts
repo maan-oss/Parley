@@ -205,4 +205,5 @@ export const mr: Translation<typeof en> = {
   "info.plain": "चॅटप्रमाणे चॅनल एंड-टू-एंड एन्क्रिप्टेड नसतात.",
   "info.removeFollower": "चॅनलमधून काढा",
   "comments.leave": "टिप्पणी करा",
+  "all.title": "सर्व पोस्ट",
 };

@@ -588,4 +588,7 @@ export const he: Translation<typeof en> = {
   "new.bySeen": "נראה לאחרונה",
   "sendingPhoto": "שולח תמונה",
   "sendingFile": "שולח קובץ",
+  "front.plansAllEmpty": "תוכניות ואירועים מהצ'אטים שלך מופיעים כאן.",
+  "front.past": "קודמים",
+  "group.same": "קבוצה חדשה עם האנשים האלה",
 };

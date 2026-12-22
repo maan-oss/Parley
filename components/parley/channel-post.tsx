@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { ChevronRight, Copy, Eye, MessageCircle, Pencil, Plus, Trash2, Volume2, VolumeX } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -37,6 +37,7 @@ export function PostCard({
   fresh,
   role = null,
   commentsOn = false,
+  head,
   onReact,
   onAdd,
   onVote,
@@ -53,6 +54,8 @@ export function PostCard({
   last: boolean;
   fresh: boolean;
   role?: ChannelRole;
+  // In "All posts" (channel-news.tsx) a post is a card the width of the page, with whose it is across its top.
+  head?: ReactNode;
   commentsOn?: boolean;
   onReact: (emoji: string) => void;
   onAdd: () => void;
@@ -108,11 +111,11 @@ export function PostCard({
       initial={fresh ? { opacity: 0, transform: "translateY(18px) scale(0.96)" } : false}
       animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
       transition={{ type: "spring", visualDuration: 0.32, bounce: 0.12 }}
-      className={cn("flex origin-bottom-left", first ? "pt-2" : "pt-[3px]")}
+      className={cn("flex origin-bottom-left", head ? "pt-3" : first ? "pt-2" : "pt-[3px]")}
     >
       <div
         ref={face}
-        className={cn("relative max-w-[min(88%,460px)] min-w-[120px] overflow-hidden rounded-[20px] bg-(--bubble-in) text-foreground outline-none [box-shadow:var(--bubble-in-shadow)] focus-visible:ring-2 focus-visible:ring-foreground/40", post.media || post.poll ? "w-full" : "w-fit", last && "rounded-es-[7px]")}
+        className={cn("relative overflow-hidden text-foreground outline-none focus-visible:ring-2 focus-visible:ring-foreground/40", head ? "glass w-full rounded-[24px]" : "max-w-[min(88%,460px)] min-w-[120px] rounded-[20px] bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)]", !head && (post.media || post.poll ? "w-full" : "w-fit"), !head && last && "rounded-es-[7px]")}
         onPointerDown={(e) => {
           held.current = { timer: 0, at: performance.now(), x: e.clientX, y: e.clientY };
           if (e.pointerType === "mouse" || (e.target as HTMLElement).closest("a, button, input")) return;
@@ -147,6 +150,7 @@ export function PostCard({
           openMenu(e.clientX, e.clientY);
         }}
       >
+        {head}
         {post.media && post.video && <ChannelVideo src={`/media/${encodeURIComponent(post.media)}`} label={t("channels.post.video", { name })} />}
         {post.media && !post.video && (
           // Pictures are served by the media route, the same as other uploads, so they skip next/image.
@@ -154,7 +158,7 @@ export function PostCard({
           <img src={`/media/${encodeURIComponent(post.media)}`} alt={t("channels.post.picture", { name })} loading="lazy" decoding="async" draggable={false} className="block max-h-[480px] min-h-[120px] w-full bg-foreground/[0.05] object-cover" />
         )}
         <div className={cn("px-3.5", bare ? "" : "pt-2 pb-2")}>
-          {first && !bare && (
+          {first && !bare && !head && (
             <p dir="auto" className="truncate pb-0.5 text-[13.5px] font-semibold" style={{ color: `color-mix(in oklab, hsl(${hue} 62% 46%) 74%, var(--foreground))` }} data-post-name>
               {name}
             </p>

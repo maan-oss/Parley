@@ -205,4 +205,5 @@ export const ko: Translation<typeof en> = {
   "info.plain": "채팅과 달리 채널은 종단 간 암호화되지 않습니다.",
   "info.removeFollower": "채널에서 내보내기",
   "comments.leave": "댓글 남기기",
+  "all.title": "모든 게시물",
 };

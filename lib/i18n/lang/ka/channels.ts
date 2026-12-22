@@ -205,4 +205,5 @@ export const ka: Translation<typeof en> = {
   "info.plain": "ჩატებისგან განსხვავებით, არხები გამჭოლად დაშიფრული არ არის.",
   "info.removeFollower": "არხიდან ამოშლა",
   "comments.leave": "დატოვე კომენტარი",
+  "all.title": "ყველა პოსტი",
 };

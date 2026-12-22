@@ -205,4 +205,5 @@ export const rw: Translation<typeof en> = {
   "info.plain": "Bitandukanye n’ibiganiro, imiyoboro ntabwo ihishwe impande zose.",
   "info.removeFollower": "Kura mu muyoboro",
   "comments.leave": "Andika igitekerezo",
+  "all.title": "Ibyatangajwe byose",
 };

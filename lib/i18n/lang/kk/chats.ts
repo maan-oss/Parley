@@ -576,4 +576,7 @@ export const kk: Translation<typeof en> = {
   "new.bySeen": "Соңғы кіруі",
   "sendingPhoto": "фото жіберуде",
   "sendingFile": "файл жіберуде",
+  "front.plansAllEmpty": "Чаттарыңыздағы жоспарлар мен іс-шаралар осында көрінеді.",
+  "front.past": "Өткен",
+  "group.same": "Осы адамдармен жаңа топ",
 };

@@ -586,4 +586,7 @@ export const ca: Translation<typeof en> = {
   "new.bySeen": "Última connexió",
   "sendingPhoto": "està enviant una foto",
   "sendingFile": "està enviant un fitxer",
+  "front.plansAllEmpty": "Aquí es mostren els plans i esdeveniments dels teus xats.",
+  "front.past": "Passats",
+  "group.same": "Grup nou amb aquestes persones",
 };

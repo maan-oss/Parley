@@ -11,6 +11,7 @@ export const en = {
   "create": "Create channel",
   "filter": "Filter channels",
   "following": "Following",
+  "all.title": "All posts",
   "discover": "Discover",
   "followingEmpty": "Channels you follow will show up here.",
   "pane.title": "Choose a channel",

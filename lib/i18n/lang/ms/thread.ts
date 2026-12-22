@@ -968,4 +968,11 @@ export const ms: Translation<typeof en> = {
   "slowMode.on": "Mod perlahan dihidupkan, tunggu {time}",
   "search.asList": "Tunjuk sebagai senarai",
   "search.asChat": "Tunjuk sebagai sembang",
+  "lookShare.send": "Kongsi dengan {name}",
+  "lookShare.sendGroup": "Kongsi dengan kumpulan",
+  "lookShare.body": "Ini tema untuk sembang kita.",
+  "lookShare.by": "{name} berkongsi tema",
+  "lookShare.yours": "Anda berkongsi tema",
+  "lookShare.use": "Guna tema ini",
+  "lookShare.preview": "Tema sembang",
 };

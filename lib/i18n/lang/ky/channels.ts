@@ -205,4 +205,5 @@ export const ky: Translation<typeof en> = {
   "info.plain": "Чаттардан айырмаланып, каналдар учтан учка шифрленген эмес.",
   "info.removeFollower": "Каналдан чыгаруу",
   "comments.leave": "Комментарий калтыруу",
+  "all.title": "Бардык посттор",
 };

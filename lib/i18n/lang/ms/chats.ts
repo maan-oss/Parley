@@ -576,4 +576,7 @@ export const ms: Translation<typeof en> = {
   "new.bySeen": "Kali terakhir dilihat",
   "sendingPhoto": "menghantar foto",
   "sendingFile": "menghantar fail",
+  "front.plansAllEmpty": "Rancangan dan acara daripada sembang anda dipaparkan di sini.",
+  "front.past": "Lepas",
+  "group.same": "Kumpulan baharu dengan orang ini",
 };

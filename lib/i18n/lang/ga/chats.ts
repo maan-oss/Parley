@@ -618,4 +618,7 @@ export const ga: Translation<typeof en> = {
   "new.bySeen": "Feicthe go deireanach",
   "sendingPhoto": "ag seoladh grianghraif",
   "sendingFile": "ag seoladh comhaid",
+  "front.plansAllEmpty": "Taispeántar pleananna agus imeachtaí ó do chomhráite anseo.",
+  "front.past": "Thart",
+  "group.same": "Grúpa nua leis na daoine seo",
 };

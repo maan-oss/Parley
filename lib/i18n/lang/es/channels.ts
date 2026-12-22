@@ -210,4 +210,5 @@ export const es: Translation<typeof en> = {
   "info.plain": "A diferencia de los chats, los canales no están cifrados de extremo a extremo.",
   "info.removeFollower": "Quitar del canal",
   "comments.leave": "Deja un comentario",
+  "all.title": "Todas las publicaciones",
 };

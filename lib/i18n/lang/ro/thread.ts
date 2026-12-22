@@ -998,4 +998,11 @@ export const ro: Translation<typeof en> = {
   "slowMode.on": "Modul lent este activ, așteaptă {time}",
   "search.asList": "Arată ca o listă",
   "search.asChat": "Arată ca o conversație",
+  "lookShare.send": "Distribuie cu {name}",
+  "lookShare.sendGroup": "Distribuie grupului",
+  "lookShare.body": "Iată o temă pentru chatul nostru.",
+  "lookShare.by": "{name} a distribuit o temă",
+  "lookShare.yours": "Ai distribuit o temă",
+  "lookShare.use": "Folosește această temă",
+  "lookShare.preview": "Tema conversației",
 };

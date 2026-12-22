@@ -576,4 +576,7 @@ export const gu: Translation<typeof en> = {
   "new.bySeen": "છેલ્લે જોયા",
   "sendingPhoto": "ફોટો મોકલે છે",
   "sendingFile": "ફાઇલ મોકલે છે",
+  "front.plansAllEmpty": "તમારી ચેટના પ્લાન અને ઇવેન્ટ અહીં દેખાય છે.",
+  "front.past": "વીતેલા",
+  "group.same": "આ લોકો સાથે નવું ગ્રુપ",
 };

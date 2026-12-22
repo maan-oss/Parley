@@ -980,4 +980,11 @@ export const he: Translation<typeof en> = {
   "slowMode.on": "המצב האיטי פועל, יש להמתין {time}",
   "search.asList": "הצגה כרשימה",
   "search.asChat": "הצגה כצ׳אט",
+  "lookShare.send": "שיתוף עם {name}",
+  "lookShare.sendGroup": "שיתוף עם הקבוצה",
+  "lookShare.body": "הנה ערכת נושא לצ'אט שלנו.",
+  "lookShare.by": "ערכת נושא ששותפה על ידי {name}",
+  "lookShare.yours": "שיתפת ערכת נושא",
+  "lookShare.use": "שימוש בערכת הנושא הזו",
+  "lookShare.preview": "ערכת נושא לצ'אט",
 };

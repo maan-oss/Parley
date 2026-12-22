@@ -576,4 +576,7 @@ export const mk: Translation<typeof en> = {
   "new.bySeen": "Последен пат виден",
   "sendingPhoto": "испраќа фотографија",
   "sendingFile": "испраќа датотека",
+  "front.plansAllEmpty": "Тука се прикажуваат плановите и настаните од вашите разговори.",
+  "front.past": "Минати",
+  "group.same": "Нова група со овие луѓе",
 };

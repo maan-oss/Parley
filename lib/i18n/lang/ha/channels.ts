@@ -205,4 +205,5 @@ export const ha: Translation<typeof en> = {
   "info.plain": "Ba kamar hira ba, ba a ɓoye tashoshi daga ƙarshe zuwa ƙarshe ba.",
   "info.removeFollower": "Cire daga tasha",
   "comments.leave": "Bar sharhi",
+  "all.title": "Duk saƙonni",
 };

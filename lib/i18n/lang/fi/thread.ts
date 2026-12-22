@@ -968,4 +968,11 @@ export const fi: Translation<typeof en> = {
   "slowMode.on": "Hidas tila on päällä, odota {time}",
   "search.asList": "Näytä luettelona",
   "search.asChat": "Näytä keskusteluna",
+  "lookShare.send": "Jaa: {name}",
+  "lookShare.sendGroup": "Jaa ryhmälle",
+  "lookShare.body": "Tässä teema keskusteluumme.",
+  "lookShare.by": "{name} jakoi teeman",
+  "lookShare.yours": "Jaoit teeman",
+  "lookShare.use": "Käytä tätä teemaa",
+  "lookShare.preview": "Keskustelun teema",
 };

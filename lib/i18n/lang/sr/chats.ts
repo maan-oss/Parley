@@ -592,4 +592,7 @@ export const sr: Translation<typeof en> = {
   "new.bySeen": "Последњи пут виђен",
   "sendingPhoto": "шаље фотографију",
   "sendingFile": "шаље датотеку",
+  "front.plansAllEmpty": "Овде се приказују планови и догађаји из ваших ћаскања.",
+  "front.past": "Прошли",
+  "group.same": "Нова група са овим људима",
 };

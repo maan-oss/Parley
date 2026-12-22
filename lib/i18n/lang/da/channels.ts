@@ -205,4 +205,5 @@ export const da: Translation<typeof en> = {
   "info.plain": "I modsætning til chats er kanaler ikke krypteret fra ende til ende.",
   "info.removeFollower": "Fjern fra kanalen",
   "comments.leave": "Skriv en kommentar",
+  "all.title": "Alle opslag",
 };

@@ -576,4 +576,7 @@ export const el: Translation<typeof en> = {
   "new.bySeen": "Τελευταία σύνδεση",
   "sendingPhoto": "στέλνει μια φωτογραφία",
   "sendingFile": "στέλνει ένα αρχείο",
+  "front.plansAllEmpty": "Εδώ εμφανίζονται σχέδια και εκδηλώσεις από τις συνομιλίες σας.",
+  "front.past": "Παλαιότερα",
+  "group.same": "Νέα ομάδα με αυτά τα άτομα",
 };

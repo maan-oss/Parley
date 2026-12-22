@@ -212,4 +212,5 @@ export const ptPT: Translation<typeof en> = {
   "info.plain": "Ao contrário das conversas, os canais não são encriptados ponto a ponto.",
   "info.removeFollower": "Remover do canal",
   "comments.leave": "Deixa um comentário",
+  "all.title": "Todas as publicações",
 };

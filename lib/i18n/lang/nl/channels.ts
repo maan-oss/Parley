@@ -205,4 +205,5 @@ export const nl: Translation<typeof en> = {
   "info.plain": "Anders dan chats zijn kanalen niet end-to-end versleuteld.",
   "info.removeFollower": "Verwijderen uit kanaal",
   "comments.leave": "Plaats een reactie",
+  "all.title": "Alle berichten",
 };

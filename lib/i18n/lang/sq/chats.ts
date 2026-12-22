@@ -576,4 +576,7 @@ export const sq: Translation<typeof en> = {
   "new.bySeen": "Parë së fundi",
   "sendingPhoto": "po dërgon një foto",
   "sendingFile": "po dërgon një skedar",
+  "front.plansAllEmpty": "Planet dhe ngjarjet nga bisedat e tua shfaqen këtu.",
+  "front.past": "Të kaluara",
+  "group.same": "Grup i ri me këta persona",
 };

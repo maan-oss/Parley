@@ -616,4 +616,7 @@ export const be: Translation<typeof en> = {
   "new.bySeen": "Апошні візіт",
   "sendingPhoto": "адпраўляе фота",
   "sendingFile": "адпраўляе файл",
+  "front.plansAllEmpty": "Тут з'яўляюцца планы і падзеі з вашых чатаў.",
+  "front.past": "Мінулыя",
+  "group.same": "Новая група з гэтымі людзьмі",
 };

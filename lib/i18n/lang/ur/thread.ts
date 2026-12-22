@@ -968,4 +968,11 @@ export const ur: Translation<typeof en> = {
   "slowMode.on": "سلو موڈ آن ہے، {time} انتظار کریں",
   "search.asList": "فہرست کی طرح دکھائیں",
   "search.asChat": "چیٹ کی طرح دکھائیں",
+  "lookShare.send": "{name} کے ساتھ شیئر کریں",
+  "lookShare.sendGroup": "گروپ کے ساتھ شیئر کریں",
+  "lookShare.body": "ہماری چیٹ کے لیے ایک تھیم۔",
+  "lookShare.by": "{name} نے ایک تھیم شیئر کی",
+  "lookShare.yours": "آپ نے ایک تھیم شیئر کی",
+  "lookShare.use": "یہ تھیم استعمال کریں",
+  "lookShare.preview": "چیٹ کا تھیم",
 };

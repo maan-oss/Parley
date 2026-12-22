@@ -576,4 +576,7 @@ export const et: Translation<typeof en> = {
   "new.bySeen": "Viimati nähtud",
   "sendingPhoto": "saadab fotot",
   "sendingFile": "saadab faili",
+  "front.plansAllEmpty": "Siin kuvatakse sinu vestluste plaanid ja sündmused.",
+  "front.past": "Möödunud",
+  "group.same": "Uus grupp nende inimestega",
 };

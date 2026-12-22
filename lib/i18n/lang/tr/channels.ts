@@ -205,4 +205,5 @@ export const tr: Translation<typeof en> = {
   "info.plain": "Sohbetlerin aksine kanallar uçtan uca şifreli değildir.",
   "info.removeFollower": "Kanaldan çıkar",
   "comments.leave": "Yorum yap",
+  "all.title": "Tüm gönderiler",
 };

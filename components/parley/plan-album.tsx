@@ -256,7 +256,20 @@ function scatter(tiles: AlbumPhoto[], people: string[], w: number, h: number) {
       a.y = Math.max(a.r * 0.86 + 4, Math.min(h - a.r * 0.86 - 4, a.y));
     }
   }
-  return { faces, spots: p.map((s, i) => ({ x: s.x, y: s.y, size: size(tiles[i].id) })) };
+  // The rounds above only stand for what is drawn: a tilted square and a face with a name as wide as its place. In a crowded
+  // corner the one can still catch the other, so any photo that does steps away from it, a little smaller each time, until clear.
+  const spots = p.map((s, i) => ({ x: s.x, y: s.y, size: size(tiles[i].id) }));
+  for (const s of spots) {
+    for (let step = 0; step < 24; step++) {
+      const half = s.size * 0.58;
+      const f = faces.find((f) => Math.abs(s.x - f.x) < half + 36 && s.y + half > f.y - FACE / 2 - 2 && s.y - half < f.y + FACE / 2 + 24);
+      if (!f) break;
+      s.x = Math.max(half + 4, Math.min(w - half - 4, s.x + (s.x < f.x ? -3 : 3)));
+      s.y = Math.max(half + 4, Math.min(h - half - 4, s.y + (s.y < f.y ? -3 : 3)));
+      s.size *= 0.96;
+    }
+  }
+  return { faces, spots };
 }
 
 function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { planId: string; planKey: string; title: string; photos: AlbumPhoto[]; who: Who; onClose: () => void; onDone: () => void }) {

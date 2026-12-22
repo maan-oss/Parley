@@ -205,4 +205,5 @@ export const hu: Translation<typeof en> = {
   "info.plain": "A csevegésekkel ellentétben a csatornák nincsenek végpontok között titkosítva.",
   "info.removeFollower": "Eltávolítás a csatornából",
   "comments.leave": "Írj hozzászólást",
+  "all.title": "Minden bejegyzés",
 };

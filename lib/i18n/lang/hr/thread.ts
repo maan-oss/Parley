@@ -1000,4 +1000,11 @@ export const hr: Translation<typeof en> = {
   "slowMode.on": "Spori način je uključen, pričekaj {time}",
   "search.asList": "Prikaži kao popis",
   "search.asChat": "Prikaži kao razgovor",
+  "lookShare.send": "Podijeli: {name}",
+  "lookShare.sendGroup": "Podijeli s grupom",
+  "lookShare.body": "Evo teme za naš razgovor.",
+  "lookShare.by": "{name} dijeli temu",
+  "lookShare.yours": "Podijelili ste temu",
+  "lookShare.use": "Koristi ovu temu",
+  "lookShare.preview": "Tema razgovora",
 };

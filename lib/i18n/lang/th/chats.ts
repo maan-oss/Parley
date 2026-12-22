@@ -576,4 +576,7 @@ export const th: Translation<typeof en> = {
   "new.bySeen": "เห็นล่าสุด",
   "sendingPhoto": "กำลังส่งรูป",
   "sendingFile": "กำลังส่งไฟล์",
+  "front.plansAllEmpty": "แผนและกิจกรรมจากแชทของคุณจะแสดงที่นี่",
+  "front.past": "ที่ผ่านมา",
+  "group.same": "กลุ่มใหม่กับคนเหล่านี้",
 };

@@ -576,4 +576,7 @@ export const ky: Translation<typeof en> = {
   "new.bySeen": "Акыркы кирүү",
   "sendingPhoto": "сүрөт жөнөтүүдө",
   "sendingFile": "файл жөнөтүүдө",
+  "front.plansAllEmpty": "Чаттарыңыздагы пландар жана иш-чаралар ушул жерде көрүнөт.",
+  "front.past": "Өткөн",
+  "group.same": "Бул адамдар менен жаңы топ",
 };

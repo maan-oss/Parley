@@ -12,6 +12,7 @@ import {
   CHANNEL_ADMINS_MAX,
   CHANNEL_DESCRIPTION_MAX,
   CHANNEL_FEED_LIMIT,
+  CHANNEL_NEWS_PAGE,
   CHANNEL_ID,
   CHANNEL_KEEP_MAX_DAYS,
   CHANNEL_LINK,
@@ -33,6 +34,7 @@ import {
   CHANNEL_EDIT_WINDOW_MS,
   type ChannelInfo,
   type ChannelInsights,
+  type ChannelNews,
   type ChannelOverview,
   type ChannelPerson,
   type ChannelPoll,
@@ -290,6 +292,11 @@ async function postsIn(viewer: string, channelId: string, place: Place, only?: s
       ORDER BY p.created_at DESC, p.id DESC LIMIT ?`,
     only ? [channelId, only, 1] : [channelId, CHANNEL_FEED_LIMIT],
   );
+  return await postsOf(viewer, rows, staff, place.ownerId);
+}
+
+// Rows of posts as the viewer sees them, with their reactions and polls.
+async function postsOf<R extends PostRow>(viewer: string, rows: R[], staff: boolean, ownerId: string | null): Promise<ChannelPost[]> {
   const now = Date.now();
   const reactions = await reactionsFor(
     viewer,
@@ -302,7 +309,7 @@ async function postsIn(viewer: string, channelId: string, place: Place, only?: s
   const polls = await pollsFor(viewer, stored, staff, now);
   return rows.map((r) => {
     const poll = polls.get(r.id);
-    const byMe = r.author_id === viewer || (r.author_id === null && place.ownerId === viewer);
+    const byMe = r.author_id === viewer || (r.author_id === null && ownerId === viewer);
     return {
       id: r.id,
       body: r.body,
@@ -485,6 +492,41 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
     posts: following ? await postsIn(viewer, channelId, place) : null,
     similar: await similarTo(viewer, channelId),
   };
+}
+
+// Every followed channel's posts in one list, newest first, as a follower sees them (counts and who posted stay on the
+// channel's own page, for the people who run it). A channel whose posts delete themselves shows none past their time.
+export async function newsFor(viewer: string, before: number | null): Promise<ChannelNews> {
+  const now = Date.now();
+  const rows = await all<PostRow & { channel_id: string }>(
+    `SELECT p.id, p.channel_id, p.body, p.media, (SELECT x.mime FROM media x WHERE x.id = p.media) AS mime, p.poll, p.author_id, p.created_at, p.edited_at,
+        (SELECT COUNT(*) FROM channel_comments k WHERE k.post_id = p.id) AS comments, NULL AS views
+       FROM channel_follows f
+       JOIN channels c ON c.id = f.channel_id
+       JOIN channel_posts p ON p.channel_id = c.id
+      WHERE f.user_id = ? AND p.created_at < ?
+        AND (COALESCE(c.keep_seconds, 0) = 0 OR p.created_at > ? - c.keep_seconds::bigint * 1000)
+      ORDER BY p.created_at DESC, p.id DESC LIMIT ?`,
+    [viewer, before ?? now + MINUTE, now, CHANNEL_NEWS_PAGE + 1],
+  );
+  const page = rows.slice(0, CHANNEL_NEWS_PAGE);
+  const ids = [...new Set(page.map((r) => r.channel_id))];
+  const infos = ids.length
+    ? await all<InfoRow & { muted: boolean; owner_id: string; comments: boolean; slow_seconds: number | null; keep_seconds: number | null; staff: string | null }>(
+        `SELECT ${INFO}, f.muted, c.owner_id, c.comments, c.slow_seconds, c.keep_seconds,
+            (SELECT a.role FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?) AS staff
+           FROM channels c JOIN channel_follows f ON f.channel_id = c.id AND f.user_id = ?
+          WHERE c.id = ANY(?::text[])`,
+        [viewer, viewer, ids],
+      )
+    : [];
+  const channels: ChannelNews["channels"] = {};
+  for (const r of infos) {
+    const owner = r.owner_id === viewer;
+    channels[r.id] = { ...infoOf(r), owner, role: owner ? "owner" : r.staff ? staffOf(r.staff) : "follower", following: true, muted: !!r.muted, comments: !!r.comments, slow: Number(r.slow_seconds ?? 0), keep: Number(r.keep_seconds ?? 0) };
+  }
+  const posts = await postsOf(viewer, page, false, null);
+  return { channels, posts: posts.map((p, i) => ({ ...p, channelId: page[i].channel_id })).filter((p) => channels[p.channelId]), more: rows.length > page.length };
 }
 
 // Telegram's "similar channels" under a channel: the discoverable ones its followers also follow, the most shared first, then

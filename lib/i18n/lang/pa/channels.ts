@@ -205,4 +205,5 @@ export const pa: Translation<typeof en> = {
   "info.plain": "ਚੈਟਾਂ ਦੇ ਉਲਟ, ਚੈਨਲ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਨਹੀਂ ਹਨ।",
   "info.removeFollower": "ਚੈਨਲ ਤੋਂ ਹਟਾਓ",
   "comments.leave": "ਟਿੱਪਣੀ ਕਰੋ",
+  "all.title": "ਸਾਰੀਆਂ ਪੋਸਟਾਂ",
 };

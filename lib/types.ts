@@ -269,6 +269,9 @@ export interface Meta {
   arrived?: Arrival;
   // A text that asks the people in the chat where they are (location-ask.tsx): drawn as a card with a way to answer.
   locAsk?: 1;
+  // A chat theme offered to the people in the chat (look-share.tsx): its background and bubble colour. On a photo, the photo
+  // is the background and `wall` is left out. Nothing changes on anyone's side until they take it.
+  look?: { wall?: string; bubble?: string };
   // The content key of a message's sealed parts, as its payload carries it (base64). Set in the browser only: the server
   // never keeps it.
   key?: string;

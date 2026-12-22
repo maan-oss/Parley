@@ -205,4 +205,5 @@ export const zhTW: Translation<typeof en> = {
   "info.plain": "與聊天不同，頻道沒有端對端加密。",
   "info.removeFollower": "移出頻道",
   "comments.leave": "留言",
+  "all.title": "所有貼文",
 };

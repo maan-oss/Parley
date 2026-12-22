@@ -205,4 +205,5 @@ export const zhCN: Translation<typeof en> = {
   "info.plain": "与聊天不同，频道没有端到端加密。",
   "info.removeFollower": "移出频道",
   "comments.leave": "发表评论",
+  "all.title": "所有帖子",
 };

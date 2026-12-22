@@ -219,4 +219,5 @@ export const be: Translation<typeof en> = {
   "info.plain": "У адрозненне ад чатаў, каналы не абаронены скразным шыфраваннем.",
   "info.removeFollower": "Выдаліць з канала",
   "comments.leave": "Пакінуць каментарый",
+  "all.title": "Усе допісы",
 };

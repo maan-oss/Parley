@@ -205,4 +205,5 @@ export const mk: Translation<typeof en> = {
   "info.plain": "За разлика од разговорите, каналите не се шифрирани од крај до крај.",
   "info.removeFollower": "Отстрани од каналот",
   "comments.leave": "Остави коментар",
+  "all.title": "Сите објави",
 };

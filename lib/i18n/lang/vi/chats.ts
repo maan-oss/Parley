@@ -576,4 +576,7 @@ export const vi: Translation<typeof en> = {
   "new.bySeen": "Lần cuối truy cập",
   "sendingPhoto": "đang gửi ảnh",
   "sendingFile": "đang gửi tệp",
+  "front.plansAllEmpty": "Kế hoạch và sự kiện từ các cuộc trò chuyện hiện ở đây.",
+  "front.past": "Đã qua",
+  "group.same": "Nhóm mới với những người này",
 };

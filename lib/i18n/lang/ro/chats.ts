@@ -593,4 +593,7 @@ export const ro: Translation<typeof en> = {
   "new.bySeen": "Văzut ultima dată",
   "sendingPhoto": "trimite o fotografie",
   "sendingFile": "trimite un fișier",
+  "front.plansAllEmpty": "Planurile și evenimentele din chaturile tale apar aici.",
+  "front.past": "Trecute",
+  "group.same": "Grup nou cu aceste persoane",
 };

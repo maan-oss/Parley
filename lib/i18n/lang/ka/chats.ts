@@ -576,4 +576,7 @@ export const ka: Translation<typeof en> = {
   "new.bySeen": "ბოლოს ნანახი",
   "sendingPhoto": "აგზავნის ფოტოს",
   "sendingFile": "აგზავნის ფაილს",
+  "front.plansAllEmpty": "თქვენი ჩატების გეგმები და ღონისძიებები აქ ჩანს.",
+  "front.past": "წარსული",
+  "group.same": "ახალი ჯგუფი ამ ადამიანებთან",
 };

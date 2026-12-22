@@ -35,6 +35,7 @@ import { groupCallHref } from "./call-href";
 import { ContactCardRows, ContactEditSheet } from "./contact-edit";
 import { Unfold, BackChevron, Avatar, ActionMenu, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
+import { LinkedText } from "./channel-parts";
 import { morphToChat } from "./chat-morph";
 import { StarredList } from "./starred";
 import { SafetyNumberSheet } from "./safety-number";
@@ -303,6 +304,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     ...(chat.kind === "direct" && partner && !selfChat ? [{ key: "edit", label: t("info.contact.edit"), icon: Pencil, onSelect: () => setEditingContact(true) }] : []),
     ...(shareUser ? [{ key: "share", label: t("info.share.contact"), icon: QrCode, onSelect: () => setSharing(true) }] : []),
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
+    ...(isGroup && chat.memberIds.length > 1 ? [{ key: "same", label: t("chats.group.same"), icon: Users, onSelect: () => router.push(`/new/group?from=${chat.id}`) }] : []),
     ...(canExport ? [{ key: "export", label: t("info.export"), icon: Share, onSelect: () => decisions.exportChat(chat) }] : []),
     ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: FolderInput, onSelect: () => setFolderOpen(true) }]),
     ...(state.me.business && !chat.locked && !chat.exited ? [{ key: "labels", label: t("chats.labels.menu"), icon: Tags, onSelect: () => setLabelOpen(true) }] : []),
@@ -608,7 +610,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                   <p className="text-[12.5px] font-medium text-muted-foreground">{t("info.descriptionLabel")}</p>
                   {canEditText && <IconButton label={t("info.editDescription")} icon={Pencil} tone="ghost" size="sm" iconSize={14} className="-my-1 -me-1.5 text-muted-foreground" onClick={() => setEditText("description")} />}
                 </div>
-                <p className="mt-0.5 text-[14.5px] leading-relaxed whitespace-pre-wrap break-words" dir="auto">{chat.description}</p>
+                <p className="mt-0.5 text-[14.5px] leading-relaxed whitespace-pre-wrap break-words" dir="auto"><LinkedText text={chat.description} /></p>
               </div>
             ) : chat.descriptionCipher ? null : (
               // A description sealed to the group that this device hasn't opened yet is not "none": offering to add one

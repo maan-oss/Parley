@@ -1460,7 +1460,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
-    const editable = (m.kind === "text" && !m.meta.statusMention) || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
+    const editable = (m.kind === "text" && !m.meta.statusMention && !m.meta.locAsk && !m.meta.look) || m.kind === "poll" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
     if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: toSheet(() => setInfoMsg(m)) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });

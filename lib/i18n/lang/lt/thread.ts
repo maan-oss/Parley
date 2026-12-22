@@ -1006,4 +1006,11 @@ export const lt: Translation<typeof en> = {
   "slowMode.on": "Lėtasis režimas įjungtas, palauk {time}",
   "search.asList": "Rodyti kaip sąrašą",
   "search.asChat": "Rodyti kaip pokalbį",
+  "lookShare.send": "Bendrinti su {name}",
+  "lookShare.sendGroup": "Bendrinti su grupe",
+  "lookShare.body": "Štai tema mūsų pokalbiui.",
+  "lookShare.by": "{name} pasidalijo tema",
+  "lookShare.yours": "Pasidalijote tema",
+  "lookShare.use": "Naudoti šią temą",
+  "lookShare.preview": "Pokalbio tema",
 };

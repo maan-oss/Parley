@@ -980,4 +980,11 @@ export const ca: Translation<typeof en> = {
   "slowMode.on": "El mode lent està activat, espera {time}",
   "search.asList": "Mostra com a llista",
   "search.asChat": "Mostra com a xat",
+  "lookShare.send": "Comparteix amb {name}",
+  "lookShare.sendGroup": "Comparteix amb el grup",
+  "lookShare.body": "Aquí tens un tema per al nostre xat.",
+  "lookShare.by": "{name} ha compartit un tema",
+  "lookShare.yours": "Has compartit un tema",
+  "lookShare.use": "Fes servir aquest tema",
+  "lookShare.preview": "Tema del xat",
 };

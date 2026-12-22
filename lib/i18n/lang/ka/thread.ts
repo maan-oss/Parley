@@ -972,4 +972,11 @@ export const ka: Translation<typeof en> = {
   "slowMode.on": "ნელი რეჟიმი ჩართულია, დაელოდე {time}",
   "search.asList": "სიად ჩვენება",
   "search.asChat": "ჩატად ჩვენება",
+  "lookShare.send": "გაუზიარეთ: {name}",
+  "lookShare.sendGroup": "ჯგუფთან გაზიარება",
+  "lookShare.body": "აი თემა ჩვენი ჩატისთვის.",
+  "lookShare.by": "{name} გაგიზიარათ თემა",
+  "lookShare.yours": "თქვენ გააზიარეთ თემა",
+  "lookShare.use": "ამ თემის გამოყენება",
+  "lookShare.preview": "ჩატის თემა",
 };

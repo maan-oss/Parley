@@ -576,4 +576,7 @@ export const sw: Translation<typeof en> = {
   "new.bySeen": "Alionekana mwisho",
   "sendingPhoto": "anatuma picha",
   "sendingFile": "anatuma faili",
+  "front.plansAllEmpty": "Mipango na matukio kutoka kwenye gumzo zako huonekana hapa.",
+  "front.past": "Yaliyopita",
+  "group.same": "Kikundi kipya na watu hawa",
 };

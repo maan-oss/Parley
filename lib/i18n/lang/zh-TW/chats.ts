@@ -576,4 +576,7 @@ export const zhTW: Translation<typeof en> = {
   "new.bySeen": "上次上線",
   "sendingPhoto": "正在傳送照片",
   "sendingFile": "正在傳送檔案",
+  "front.plansAllEmpty": "聊天中的計畫和活動會顯示在這裡。",
+  "front.past": "已結束",
+  "group.same": "與這些人建立新群組",
 };

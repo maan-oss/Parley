@@ -576,4 +576,7 @@ export const bn: Translation<typeof en> = {
   "new.bySeen": "শেষ দেখা",
   "sendingPhoto": "ছবি পাঠাচ্ছেন",
   "sendingFile": "ফাইল পাঠাচ্ছেন",
+  "front.plansAllEmpty": "আপনার চ্যাটের পরিকল্পনা ও ইভেন্ট এখানে দেখা যায়।",
+  "front.past": "আগের",
+  "group.same": "এই মানুষদের নিয়ে নতুন গ্রুপ",
 };

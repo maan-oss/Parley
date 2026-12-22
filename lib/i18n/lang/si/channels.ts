@@ -205,4 +205,5 @@ export const si: Translation<typeof en> = {
   "info.plain": "කතාබස් මෙන් නොව, නාලිකා අන්තයේ සිට අන්තයට සංකේතනය කර නැත.",
   "info.removeFollower": "නාලිකාවෙන් ඉවත් කරන්න",
   "comments.leave": "අදහසක් දක්වන්න",
+  "all.title": "සියලු පළකිරීම්",
 };

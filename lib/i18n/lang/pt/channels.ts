@@ -210,4 +210,5 @@ export const pt: Translation<typeof en> = {
   "info.plain": "Ao contrário das conversas, os canais não têm criptografia de ponta a ponta.",
   "info.removeFollower": "Remover do canal",
   "comments.leave": "Deixe um comentário",
+  "all.title": "Todas as publicações",
 };

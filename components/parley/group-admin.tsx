@@ -14,6 +14,7 @@ import { translator, type Key, type Translate } from "@/lib/i18n";
 import { answered, failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { Avatar, Button, ForwardedManyIcon, Sheet, spring } from "./ui";
+import { FormatBar } from "./format-bar";
 import { useI18n, useT } from "./i18n";
 
 const ENGLISH = translator("en");
@@ -60,6 +61,7 @@ export function GroupTextSheet({
 function TextForm({ label, initial, max, multiline, required, hint, preview, onCancel, onSave }: { label: string; initial: string; max: number; multiline: boolean; required: boolean; hint?: string; preview?: { name: string; hue: number; photo: string }; onCancel: () => void; onSave: (value: string) => void }) {
   const { t, format: f } = useI18n();
   const [value, setValue] = useState(initial);
+  const box = useRef<HTMLTextAreaElement>(null);
   const clean = multiline ? value.trim() : value.replace(/\s+/g, " ").trim();
   const changed = clean !== initial.trim();
   const valid = !required || clean.length > 0;
@@ -90,11 +92,12 @@ function TextForm({ label, initial, max, multiline, required, hint, preview, onC
           </span>
         </span>
         {multiline ? (
-          <textarea autoFocus value={value} onChange={(e) => setValue(e.target.value.slice(0, max))} onKeyDown={onKey} rows={4} maxLength={max} aria-label={label} dir="auto" className={cn(field, "resize-none")} />
+          <textarea ref={box} autoFocus value={value} onChange={(e) => setValue(e.target.value.slice(0, max))} onKeyDown={onKey} rows={4} maxLength={max} aria-label={label} dir="auto" className={cn(field, "resize-none")} />
         ) : (
           <input autoFocus value={value} onChange={(e) => setValue(e.target.value.slice(0, max))} onKeyDown={onKey} maxLength={max} aria-label={label} dir="auto" className={field} />
         )}
       </label>
+      {multiline && <FormatBar field={box} value={value} onChange={setValue} max={max} />}
       {hint && <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{hint}</p>}
       {required && !valid && <p role="alert" className="px-1 text-[13px] text-(--danger)">{t("groups.admin.nameRequired")}</p>}
       <div className="mt-1 grid grid-cols-2 gap-2.5">

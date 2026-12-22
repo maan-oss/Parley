@@ -576,4 +576,7 @@ export const sv: Translation<typeof en> = {
   "new.bySeen": "Senast sedd",
   "sendingPhoto": "skickar ett foto",
   "sendingFile": "skickar en fil",
+  "front.plansAllEmpty": "Planer och evenemang från dina chattar visas här.",
+  "front.past": "Tidigare",
+  "group.same": "Ny grupp med de här personerna",
 };

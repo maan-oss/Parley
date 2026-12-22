@@ -576,4 +576,7 @@ export const bg: Translation<typeof en> = {
   "new.bySeen": "Последно видян",
   "sendingPhoto": "изпраща снимка",
   "sendingFile": "изпраща файл",
+  "front.plansAllEmpty": "Тук се показват плановете и събитията от чатовете ви.",
+  "front.past": "Минали",
+  "group.same": "Нова група с тези хора",
 };

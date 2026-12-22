@@ -979,4 +979,11 @@ export const pt: Translation<typeof en> = {
   "slowMode.on": "O modo lento está ativado, aguarde {time}",
   "search.asList": "Ver como lista",
   "search.asChat": "Ver como conversa",
+  "lookShare.send": "Compartilhar com {name}",
+  "lookShare.sendGroup": "Compartilhar com o grupo",
+  "lookShare.body": "Aqui está um tema para a nossa conversa.",
+  "lookShare.by": "{name} compartilhou um tema",
+  "lookShare.yours": "Você compartilhou um tema",
+  "lookShare.use": "Usar este tema",
+  "lookShare.preview": "Tema da conversa",
 };

@@ -205,4 +205,5 @@ export const fa: Translation<typeof en> = {
   "info.plain": "برخلاف گفتگوها، کانال‌ها رمزنگاری سرتاسری ندارند.",
   "info.removeFollower": "حذف از کانال",
   "comments.leave": "نظری بنویس",
+  "all.title": "همهٔ پست‌ها",
 };

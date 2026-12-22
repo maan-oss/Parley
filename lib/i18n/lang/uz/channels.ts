@@ -205,4 +205,5 @@ export const uz: Translation<typeof en> = {
   "info.plain": "Suhbatlardan farqli ravishda kanallar boshdan-oxir shifrlanmagan.",
   "info.removeFollower": "Kanaldan chiqarish",
   "comments.leave": "Izoh qoldiring",
+  "all.title": "Barcha postlar",
 };

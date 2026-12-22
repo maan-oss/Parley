@@ -576,4 +576,7 @@ export const zu: Translation<typeof en> = {
   "new.bySeen": "Ugcine ukubonwa",
   "sendingPhoto": "uthumela isithombe",
   "sendingFile": "uthumela ifayela",
+  "front.plansAllEmpty": "Izinhlelo nemicimbi evela ezingxoxweni zakho ivela lapha.",
+  "front.past": "Okudlule",
+  "group.same": "Iqembu elisha nalaba bantu",
 };

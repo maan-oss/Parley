@@ -208,6 +208,18 @@ export interface ChannelPost {
   byMe?: boolean;
 }
 
+// Every channel the viewer follows in one feed, newest first ("All posts"): each post with the channel it is from. `before` asks
+// for the ones older than a time; `more` says there are some.
+export interface ChannelNewsPost extends ChannelPost {
+  channelId: string;
+}
+export interface ChannelNews {
+  channels: Record<string, ChannelView["channel"]>;
+  posts: ChannelNewsPost[];
+  more: boolean;
+}
+export const CHANNEL_NEWS_PAGE = 30;
+
 // The owner can change a post's words for this long after posting it, as WhatsApp's channels allow.
 export const CHANNEL_EDIT_WINDOW_MS = 30 * 24 * 60 * 60_000;
 

@@ -212,4 +212,5 @@ export const ro: Translation<typeof en> = {
   "info.plain": "Spre deosebire de conversații, canalele nu sunt criptate integral.",
   "info.removeFollower": "Elimină din canal",
   "comments.leave": "Lasă un comentariu",
+  "all.title": "Toate postările",
 };

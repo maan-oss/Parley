@@ -1032,4 +1032,11 @@ export const sl: Translation<typeof en> = {
   "slowMode.on": "Počasni način je vklopljen, počakaj {time}",
   "search.asList": "Prikaži kot seznam",
   "search.asChat": "Prikaži kot klepet",
+  "lookShare.send": "Deli: {name}",
+  "lookShare.sendGroup": "Deli s skupino",
+  "lookShare.body": "Tukaj je tema za najin klepet.",
+  "lookShare.by": "{name} deli temo",
+  "lookShare.yours": "Delili ste temo",
+  "lookShare.use": "Uporabi to temo",
+  "lookShare.preview": "Tema klepeta",
 };

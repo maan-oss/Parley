@@ -968,4 +968,11 @@ export const fil: Translation<typeof en> = {
   "slowMode.on": "Naka-on ang slow mode, maghintay ng {time}",
   "search.asList": "Ipakita bilang listahan",
   "search.asChat": "Ipakita bilang chat",
+  "lookShare.send": "Ibahagi kay {name}",
+  "lookShare.sendGroup": "Ibahagi sa grupo",
+  "lookShare.body": "Heto ang tema para sa chat natin.",
+  "lookShare.by": "Nagbahagi ng tema si {name}",
+  "lookShare.yours": "Nagbahagi ka ng tema",
+  "lookShare.use": "Gamitin ang temang ito",
+  "lookShare.preview": "Tema ng chat",
 };

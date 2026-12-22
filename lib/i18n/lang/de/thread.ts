@@ -968,4 +968,11 @@ export const de: Translation<typeof en> = {
   "slowMode.on": "Langsamer Modus ist an, warte {time}",
   "search.asList": "Als Liste anzeigen",
   "search.asChat": "Als Chat anzeigen",
+  "lookShare.send": "Mit {name} teilen",
+  "lookShare.sendGroup": "Mit der Gruppe teilen",
+  "lookShare.body": "Hier ist ein Design für unseren Chat.",
+  "lookShare.by": "{name} hat ein Design geteilt",
+  "lookShare.yours": "Du hast ein Design geteilt",
+  "lookShare.use": "Dieses Design verwenden",
+  "lookShare.preview": "Chat-Design",
 };

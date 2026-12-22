@@ -205,4 +205,5 @@ export const af: Translation<typeof en> = {
   "info.plain": "Anders as kletse is kanale nie van punt tot punt geënkripteer nie.",
   "info.removeFollower": "Verwyder uit kanaal",
   "comments.leave": "Los ’n opmerking",
+  "all.title": "Alle plasings",
 };

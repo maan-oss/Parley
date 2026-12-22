@@ -968,4 +968,11 @@ export const gu: Translation<typeof en> = {
   "slowMode.on": "સ્લો મોડ ચાલુ છે, {time} રાહ જુઓ",
   "search.asList": "યાદી તરીકે બતાવો",
   "search.asChat": "ચેટ તરીકે બતાવો",
+  "lookShare.send": "{name} સાથે શેર કરો",
+  "lookShare.sendGroup": "ગ્રુપ સાથે શેર કરો",
+  "lookShare.body": "આપણી ચેટ માટે આ થીમ.",
+  "lookShare.by": "{name}એ થીમ શેર કરી",
+  "lookShare.yours": "તમે થીમ શેર કરી",
+  "lookShare.use": "આ થીમ વાપરો",
+  "lookShare.preview": "ચૅટ થીમ",
 };

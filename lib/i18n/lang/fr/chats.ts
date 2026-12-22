@@ -577,4 +577,7 @@ export const fr: Translation<typeof en> = {
   "new.bySeen": "Dernière connexion",
   "sendingPhoto": "envoie une photo",
   "sendingFile": "envoie un fichier",
+  "front.plansAllEmpty": "Les plans et événements de vos discussions s'affichent ici.",
+  "front.past": "Passés",
+  "group.same": "Nouveau groupe avec ces personnes",
 };

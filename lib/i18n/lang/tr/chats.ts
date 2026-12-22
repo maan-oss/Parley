@@ -576,4 +576,7 @@ export const tr: Translation<typeof en> = {
   "new.bySeen": "Son görülme",
   "sendingPhoto": "fotoğraf gönderiyor",
   "sendingFile": "dosya gönderiyor",
+  "front.plansAllEmpty": "Sohbetlerindeki planlar ve etkinlikler burada görünür.",
+  "front.past": "Geçmiş",
+  "group.same": "Bu kişilerle yeni grup",
 };

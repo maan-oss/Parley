@@ -576,4 +576,7 @@ export const hi: Translation<typeof en> = {
   "new.bySeen": "आख़िरी बार देखा गया",
   "sendingPhoto": "फ़ोटो भेज रहे हैं",
   "sendingFile": "फ़ाइल भेज रहे हैं",
+  "front.plansAllEmpty": "आपकी चैट के प्लान और इवेंट यहाँ दिखते हैं।",
+  "front.past": "बीते हुए",
+  "group.same": "इन लोगों के साथ नया ग्रुप",
 };

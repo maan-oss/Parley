@@ -576,4 +576,7 @@ export const lo: Translation<typeof en> = {
   "new.bySeen": "ເຫັນຄັ້ງສຸດທ້າຍ",
   "sendingPhoto": "ກຳລັງສົ່ງຮູບ",
   "sendingFile": "ກຳລັງສົ່ງໄຟລ໌",
+  "front.plansAllEmpty": "ແຜນ ແລະ ກິດຈະກຳຈາກແຊັດຂອງທ່ານຈະສະແດງຢູ່ນີ້.",
+  "front.past": "ຜ່ານມາແລ້ວ",
+  "group.same": "ກຸ່ມໃໝ່ກັບຄົນເຫຼົ່ານີ້",
 };

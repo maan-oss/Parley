@@ -205,4 +205,5 @@ export const gu: Translation<typeof en> = {
   "info.plain": "ચેટની જેમ ચેનલ એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ નથી.",
   "info.removeFollower": "ચેનલમાંથી દૂર કરો",
   "comments.leave": "ટિપ્પણી કરો",
+  "all.title": "બધી પોસ્ટ",
 };

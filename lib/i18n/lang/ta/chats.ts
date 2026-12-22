@@ -576,4 +576,7 @@ export const ta: Translation<typeof en> = {
   "new.bySeen": "கடைசியாகப் பார்த்தது",
   "sendingPhoto": "படம் அனுப்புகிறார்",
   "sendingFile": "கோப்பு அனுப்புகிறார்",
+  "front.plansAllEmpty": "உங்கள் அரட்டைகளின் திட்டங்களும் நிகழ்வுகளும் இங்கே தோன்றும்.",
+  "front.past": "முடிந்தவை",
+  "group.same": "இவர்களுடன் புதிய குழு",
 };

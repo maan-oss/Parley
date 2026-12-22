@@ -576,4 +576,7 @@ export const ml: Translation<typeof en> = {
   "new.bySeen": "അവസാനം കണ്ടത്",
   "sendingPhoto": "ഫോട്ടോ അയയ്ക്കുന്നു",
   "sendingFile": "ഫയൽ അയയ്ക്കുന്നു",
+  "front.plansAllEmpty": "നിങ്ങളുടെ ചാറ്റുകളിലെ പ്ലാനുകളും ഇവന്റുകളും ഇവിടെ കാണാം.",
+  "front.past": "കഴിഞ്ഞവ",
+  "group.same": "ഈ ആളുകളുമായി പുതിയ ഗ്രൂപ്പ്",
 };

@@ -205,4 +205,5 @@ export const de: Translation<typeof en> = {
   "info.plain": "Anders als Chats sind Kanäle nicht Ende-zu-Ende-verschlüsselt.",
   "info.removeFollower": "Aus dem Kanal entfernen",
   "comments.leave": "Kommentar schreiben",
+  "all.title": "Alle Beiträge",
 };

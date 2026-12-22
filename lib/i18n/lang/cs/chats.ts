@@ -609,4 +609,7 @@ export const cs: Translation<typeof en> = {
   "new.bySeen": "Naposledy online",
   "sendingPhoto": "posílá fotku",
   "sendingFile": "posílá soubor",
+  "front.plansAllEmpty": "Tady se zobrazují plány a události z vašich chatů.",
+  "front.past": "Minulé",
+  "group.same": "Nová skupina s těmito lidmi",
 };

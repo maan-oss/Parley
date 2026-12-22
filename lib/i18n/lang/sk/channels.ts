@@ -219,4 +219,5 @@ export const sk: Translation<typeof en> = {
   "info.plain": "Na rozdiel od chatov nie sú kanály šifrované medzi koncovými bodmi.",
   "info.removeFollower": "Odstrániť z kanála",
   "comments.leave": "Pridať komentár",
+  "all.title": "Všetky príspevky",
 };

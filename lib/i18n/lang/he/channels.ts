@@ -212,4 +212,5 @@ export const he: Translation<typeof en> = {
   "info.plain": "בניגוד לצ׳אטים, ערוצים אינם מוצפנים מקצה לקצה.",
   "info.removeFollower": "הסרה מהערוץ",
   "comments.leave": "כתיבת תגובה",
+  "all.title": "כל הפוסטים",
 };

@@ -1028,4 +1028,11 @@ export const ru: Translation<typeof en> = {
   "slowMode.on": "Медленный режим включён, подождите {time}",
   "search.asList": "Показать списком",
   "search.asChat": "Показать как чат",
+  "lookShare.send": "Поделиться с {name}",
+  "lookShare.sendGroup": "Поделиться с группой",
+  "lookShare.body": "Вот тема для нашего чата.",
+  "lookShare.by": "{name} предлагает тему",
+  "lookShare.yours": "Вы поделились темой",
+  "lookShare.use": "Использовать эту тему",
+  "lookShare.preview": "Тема чата",
 };

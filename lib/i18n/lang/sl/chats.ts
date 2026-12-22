@@ -618,4 +618,7 @@ export const sl: Translation<typeof en> = {
   "new.bySeen": "Nazadnje na spletu",
   "sendingPhoto": "pošilja fotografijo",
   "sendingFile": "pošilja datoteko",
+  "front.plansAllEmpty": "Tukaj so prikazani načrti in dogodki iz vaših klepetov.",
+  "front.past": "Pretekli",
+  "group.same": "Nova skupina s temi ljudmi",
 };

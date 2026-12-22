@@ -618,4 +618,7 @@ export const uk: Translation<typeof en> = {
   "new.bySeen": "Остання активність",
   "sendingPhoto": "надсилає фото",
   "sendingFile": "надсилає файл",
+  "front.plansAllEmpty": "Тут з'являються плани й події з ваших чатів.",
+  "front.past": "Минулі",
+  "group.same": "Нова група з цими людьми",
 };

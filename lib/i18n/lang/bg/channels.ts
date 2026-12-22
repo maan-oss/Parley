@@ -205,4 +205,5 @@ export const bg: Translation<typeof en> = {
   "info.plain": "За разлика от чатовете, каналите не са шифровани от край до край.",
   "info.removeFollower": "Премахване от канала",
   "comments.leave": "Остави коментар",
+  "all.title": "Всички публикации",
 };

@@ -576,4 +576,7 @@ export const az: Translation<typeof en> = {
   "new.bySeen": "Son görünmə",
   "sendingPhoto": "şəkil göndərir",
   "sendingFile": "fayl göndərir",
+  "front.plansAllEmpty": "Söhbətlərinizdəki planlar və tədbirlər burada görünür.",
+  "front.past": "Keçmiş",
+  "group.same": "Bu insanlarla yeni qrup",
 };

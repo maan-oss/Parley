@@ -228,4 +228,5 @@ export const ar: Translation<typeof en> = {
   "info.plain": "بخلاف الدردشات، القنوات غير مشفرة بين الطرفين.",
   "info.removeFollower": "إزالة من القناة",
   "comments.leave": "اترك تعليقًا",
+  "all.title": "كل المنشورات",
 };

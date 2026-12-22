@@ -576,4 +576,7 @@ export const ur: Translation<typeof en> = {
   "new.bySeen": "آخری بار دیکھا گیا",
   "sendingPhoto": "تصویر بھیج رہے ہیں",
   "sendingFile": "فائل بھیج رہے ہیں",
+  "front.plansAllEmpty": "آپ کی چیٹس کے منصوبے اور تقریبات یہاں نظر آتے ہیں۔",
+  "front.past": "گزشتہ",
+  "group.same": "ان لوگوں کے ساتھ نیا گروپ",
 };

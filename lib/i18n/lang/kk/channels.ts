@@ -205,4 +205,5 @@ export const kk: Translation<typeof en> = {
   "info.plain": "Чаттардан айырмашылығы, арналар өтпелі шифрланбаған.",
   "info.removeFollower": "Арнадан шығару",
   "comments.leave": "Пікір қалдыру",
+  "all.title": "Барлық жазбалар",
 };

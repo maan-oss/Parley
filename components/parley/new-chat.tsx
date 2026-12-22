@@ -730,6 +730,10 @@ function NewGroup() {
   // "Create group with Ben" (a contact's info screen) starts with that person picked.
   const [picked, setPicked] = useState<Record<string, User>>(() => {
     const start = params.get("with");
+    // "New group with these people" (a group's info screen) starts with everyone in it.
+    const from = params.get("from");
+    const same = from ? state.chats.find((c) => c.id === from && c.kind === "group") : undefined;
+    if (same) return Object.fromEntries(same.memberIds.flatMap((id) => (state.users[id] && !state.users[id].isMe && !state.blocked.includes(id) ? [[id, state.users[id]]] : [])));
     const u = start ? state.users[start] : undefined;
     return u && !u.isMe ? { [u.id]: u } : {};
   });

@@ -618,4 +618,7 @@ export const pl: Translation<typeof en> = {
   "new.bySeen": "Ostatnio widziany",
   "sendingPhoto": "wysyła zdjęcie",
   "sendingFile": "wysyła plik",
+  "front.plansAllEmpty": "Tutaj pojawiają się plany i wydarzenia z Twoich czatów.",
+  "front.past": "Minione",
+  "group.same": "Nowa grupa z tymi osobami",
 };

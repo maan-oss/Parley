@@ -576,4 +576,7 @@ export const ja: Translation<typeof en> = {
   "new.bySeen": "最終オンライン",
   "sendingPhoto": "写真を送信中",
   "sendingFile": "ファイルを送信中",
+  "front.plansAllEmpty": "チャットのプランとイベントがここに表示されます。",
+  "front.past": "過去",
+  "group.same": "このメンバーで新しいグループ",
 };

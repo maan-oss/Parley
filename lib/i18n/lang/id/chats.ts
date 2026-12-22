@@ -576,4 +576,7 @@ export const id: Translation<typeof en> = {
   "new.bySeen": "Terakhir dilihat",
   "sendingPhoto": "mengirim foto",
   "sendingFile": "mengirim file",
+  "front.plansAllEmpty": "Rencana dan acara dari chat Anda muncul di sini.",
+  "front.past": "Sudah lewat",
+  "group.same": "Grup baru dengan orang-orang ini",
 };

@@ -968,4 +968,11 @@ export const mk: Translation<typeof en> = {
   "slowMode.on": "Бавниот режим е вклучен, почекај {time}",
   "search.asList": "Прикажи како список",
   "search.asChat": "Прикажи како разговор",
+  "lookShare.send": "Сподели со {name}",
+  "lookShare.sendGroup": "Сподели со групата",
+  "lookShare.body": "Еве тема за нашиот разговор.",
+  "lookShare.by": "{name} сподели тема",
+  "lookShare.yours": "Споделивте тема",
+  "lookShare.use": "Користи ја оваа тема",
+  "lookShare.preview": "Тема на разговорот",
 };

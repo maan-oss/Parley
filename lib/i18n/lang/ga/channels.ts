@@ -226,4 +226,5 @@ export const ga: Translation<typeof en> = {
   "info.plain": "Murab ionann agus comhráite, níl cainéil criptithe ó cheann ceann.",
   "info.removeFollower": "Bain den chainéal",
   "comments.leave": "Fág trácht",
+  "all.title": "Gach postáil",
 };

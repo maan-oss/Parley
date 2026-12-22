@@ -24,6 +24,8 @@ import { PaneRest } from "./pane-rest";
 // The import stays inside dynamic() itself (next/dynamic only sees an import written there); the prefetch asks for the
 // same chunk.
 const ChannelFeed = dynamic(() => import("./channel-feed").then((m) => m.ChannelFeed));
+// Every followed channel's posts together, at /channels/all.
+const ChannelNewsPage = dynamic(() => import("./channel-news").then((m) => m.ChannelNewsPage));
 const loadFeed = () => import("./channel-feed");
 
 export function ChannelsFrame({ children }: { children: ReactNode }) {
@@ -68,7 +70,7 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
         <div ref={paneRef} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", selectedId || push.both ? "flex" : "hidden md:flex", push.both && PUSHED)}>
           {/* Drawn from the address alone, whatever page the router has under it: moving between the list and a channel
               happens in place (app-nav.ts), so the page itself is empty. */}
-          {shown ? <ChannelFeed key={shown} id={decodeURIComponent(shown)} /> : <ChannelIndex />}
+          {shown === "all" ? <ChannelNewsPage /> : shown ? <ChannelFeed key={shown} id={decodeURIComponent(shown)} /> : <ChannelIndex />}
           {children}
           <PullEdge push={push} />
         </div>

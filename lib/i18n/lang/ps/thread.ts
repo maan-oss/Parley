@@ -968,4 +968,11 @@ export const ps: Translation<typeof en> = {
   "slowMode.on": "ورو حالت فعال دی، {time} صبر وکړئ",
   "search.asList": "د لېست په بڼه ښودل",
   "search.asChat": "د خبرو اترو په بڼه ښودل",
+  "lookShare.send": "له {name} سره شریکول",
+  "lookShare.sendGroup": "له ډلې سره شریکول",
+  "lookShare.body": "دا زموږ د چټ لپاره بڼه ده.",
+  "lookShare.by": "{name} یوه بڼه شریکه کړه",
+  "lookShare.yours": "تاسو یوه بڼه شریکه کړه",
+  "lookShare.use": "دا بڼه وکاروئ",
+  "lookShare.preview": "د چټ بڼه",
 };

@@ -50,6 +50,8 @@ import { VideoNoteBubble } from "./video-note";
 import { guardLink } from "./link-open";
 import { PLAN_LINK_RE } from "@/lib/plan-rules";
 import { LocationAsk } from "./location-ask";
+const LookCard = lazyPart(() => import("./look-share").then((m) => m.LookCard));
+const UseLook = lazyPart(() => import("./look-share").then((m) => m.UseLook));
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
@@ -105,6 +107,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "text":
       if (m.meta.statusMention) return t("thread.preview.statusMention");
       if (m.meta.locAsk) return t("thread.askLocation.preview");
+      if (m.meta.look) return t("thread.lookShare.preview");
       return plainMarks(m.body);
     case "image":
       return m.meta.gif ? t("thread.preview.gif") : t("thread.preview.photo");
@@ -119,7 +122,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "contact":
       return t("thread.preview.contact");
     case "poll":
-      return m.meta.question ? t("thread.preview.pollNamed", { question: m.meta.question }) : t("thread.preview.poll");
+      return m.meta.question ? t("thread.preview.pollNamed", { question: pollQuestion(m) }) : t("thread.preview.poll");
     case "event":
       return t("thread.preview.eventNamed", { title: m.meta.title ?? "" });
     case "product":
@@ -135,7 +138,13 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
 
 // The words under a photo, an album or a clip. Editing one changes its body, which then stands in for the caption
 // it was sent with.
+// A poll's question as it now reads: changed after sending, the new words are the message's body.
+export function pollQuestion(m: Message): string {
+  return (m.edited && m.body.trim()) || m.meta.question || "";
+}
+
 export function captionOf(m: Message): string {
+  if (m.kind === "poll") return pollQuestion(m);
   if (m.kind === "text") return m.body;
   if (m.kind !== "image" && m.kind !== "album" && m.kind !== "video") return "";
   if (m.edited && m.body) return m.body;
@@ -1310,6 +1319,11 @@ function Content({
             <>
               <PhotoMedia m={m} items={items} mine={mine} onOpen={open} />
               {m.meta.gif && <GifBadge />}
+              {m.meta.look && !mine && (
+                <div className="px-1 pt-1.5">
+                  <UseLook m={m} mine={mine} />
+                </div>
+              )}
             </>
           }
           veil={<UploadVeil label={m.kind === "album" ? t("media.sending.photos", { count: items.length }) : undefined} />}
@@ -2448,7 +2462,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
       <div className="flex items-center gap-3">
         {startsAt !== undefined && (
           <span suppressHydrationWarning aria-hidden className="flex h-14 w-[52px] shrink-0 flex-col items-center justify-center rounded-[14px] bg-current/[0.08]">
-            <span className={cn("text-[11.5px] leading-[13px] font-semibold", past ? "opacity-60" : "text-(--danger)")}>{new Intl.DateTimeFormat(locale, { month: "short" }).format(startsAt)}</span>
+            <span className={cn("text-[11.5px] leading-[13px] font-semibold", past ? "opacity-60" : m.senderId === state.me.id ? "opacity-80" : "text-(--danger)")}>{new Intl.DateTimeFormat(locale, { month: "short" }).format(startsAt)}</span>
             <span className="text-[22px] leading-[25px] font-semibold tracking-[-0.02em] tabular-nums">{new Date(startsAt).getDate()}</span>
           </span>
         )}
@@ -2801,12 +2815,12 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
     .join(" · ");
   return (
     <div className="flex w-[268px] max-w-full flex-col">
-      <p dir="auto" className="text-start text-[15px] leading-snug font-semibold">{m.meta.question}</p>
+      <p dir="auto" className="text-start text-[15px] leading-snug font-semibold">{pollQuestion(m)}</p>
       <p className="mt-0.5 flex items-center gap-1 text-[12px] opacity-70">
         {closed ? <Lock size={11} strokeWidth={2.2} className="shrink-0" /> : quiz ? <GraduationCap size={12} className="shrink-0" /> : hidden ? <EyeOff size={12} className="shrink-0" /> : <BarChart3 size={12} className="shrink-0" />}
         <span suppressHydrationWarning className="min-w-0 truncate">{subtitle}</span>
       </p>
-      <div className="mt-3 flex flex-col gap-3" role="group" aria-label={m.meta.question}>
+      <div className="mt-3 flex flex-col gap-3" role="group" aria-label={pollQuestion(m)}>
         {options.map((o) => {
           const share = total && showCounts ? o.votes.length / total : 0;
           const voted = o.votes.includes(state.me.id);
@@ -2938,7 +2952,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
       <div onPointerDown={(e) => e.stopPropagation()} onContextMenu={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
         <Sheet open={results} onClose={() => setResults(false)} title={hidden ? t("thread.poll.viewResults") : t("thread.poll.viewVotes")}>
           <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-            <p dir="auto" className="text-start text-[15.5px] leading-snug font-semibold">{m.meta.question}</p>
+            <p dir="auto" className="text-start text-[15.5px] leading-snug font-semibold">{pollQuestion(m)}</p>
             {options.map((o) => (
               <section key={o.key} className="glass rounded-[20px] px-4 py-3">
                 <div className="flex items-center gap-2.5">
@@ -3660,6 +3674,10 @@ function markNode(node: Inline, key: number): ReactNode {
 
 // ----- Dates, times and amounts in text -----
 
+// The patterns behind the chips are built the first time they read something, which held up the first chat opened. They read a
+// line of their own while the app rests, so they are ready by then.
+if (typeof window !== "undefined") whenIdle(async () => void findChips("Lunch tomorrow at 7:30 pm, $20 each", Date.now()), 1200);
+
 // The chips of the message being drawn (lib/chips.ts), by the words they cover, and what tapping one does.
 const ChipContext = createContext<{ byWords: Map<string, Chip>; pattern: RegExp; open: (c: Chip) => void } | null>(null);
 
@@ -3752,6 +3770,7 @@ function TextBody(props: { m: Message; state: State; mine: boolean; onOpenContac
 function TextBodyInner({ m, state, mine, onOpenContact }: { m: Message; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  if (m.meta.look) return <LookCard m={m} mine={mine} stamp={<Stamp m={m} mine={mine} />} />;
   if (m.meta.locAsk) return <LocationAsk m={m} mine={mine} stamp={<Stamp m={m} mine={mine} />} />;
   const parts = splitCodeBlocks(m.body);
   if (!parts.some((p) => p.code)) {

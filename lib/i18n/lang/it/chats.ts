@@ -583,4 +583,7 @@ export const it: Translation<typeof en> = {
   "new.bySeen": "Ultimo accesso",
   "sendingPhoto": "sta inviando una foto",
   "sendingFile": "sta inviando un file",
+  "front.plansAllEmpty": "Qui trovi i piani e gli eventi delle tue chat.",
+  "front.past": "Passati",
+  "group.same": "Nuovo gruppo con queste persone",
 };

@@ -576,4 +576,7 @@ export const si: Translation<typeof en> = {
   "new.bySeen": "අවසන් වරට දුටුවේ",
   "sendingPhoto": "ඡායාරූපයක් යවමින්",
   "sendingFile": "ගොනුවක් යවමින්",
+  "front.plansAllEmpty": "ඔබේ කතාබස්වල සැලසුම් සහ සිදුවීම් මෙහි පෙන්වයි.",
+  "front.past": "පසුගිය",
+  "group.same": "මේ අය සමඟ නව සමූහයක්",
 };

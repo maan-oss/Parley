@@ -205,4 +205,5 @@ export const sw: Translation<typeof en> = {
   "info.plain": "Tofauti na gumzo, chaneli hazijasimbwa mwanzo hadi mwisho.",
   "info.removeFollower": "Ondoa kwenye chaneli",
   "comments.leave": "Acha maoni",
+  "all.title": "Machapisho yote",
 };

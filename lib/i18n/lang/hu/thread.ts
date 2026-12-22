@@ -968,4 +968,11 @@ export const hu: Translation<typeof en> = {
   "slowMode.on": "A lassú mód be van kapcsolva, várj: {time}",
   "search.asList": "Megjelenítés listaként",
   "search.asChat": "Megjelenítés csevegésként",
+  "lookShare.send": "Megosztás vele: {name}",
+  "lookShare.sendGroup": "Megosztás a csoporttal",
+  "lookShare.body": "Itt egy téma a csevegésünkhöz.",
+  "lookShare.by": "{name} megosztott egy témát",
+  "lookShare.yours": "Megosztottál egy témát",
+  "lookShare.use": "Téma használata",
+  "lookShare.preview": "Csevegés témája",
 };

@@ -576,4 +576,7 @@ export const ha: Translation<typeof en> = {
   "new.bySeen": "An gani na ƙarshe",
   "sendingPhoto": "yana aika hoto",
   "sendingFile": "yana aika fayil",
+  "front.plansAllEmpty": "Tsare-tsare da taruka daga hirarrakinku suna bayyana a nan.",
+  "front.past": "Na baya",
+  "group.same": "Sabuwar ƙungiya da waɗannan mutane",
 };

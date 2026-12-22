@@ -1028,4 +1028,11 @@ export const pl: Translation<typeof en> = {
   "slowMode.on": "Tryb powolny jest włączony, poczekaj {time}",
   "search.asList": "Pokaż jako listę",
   "search.asChat": "Pokaż jako czat",
+  "lookShare.send": "Udostępnij: {name}",
+  "lookShare.sendGroup": "Udostępnij grupie",
+  "lookShare.body": "Oto motyw do naszego czatu.",
+  "lookShare.by": "{name} udostępnia motyw",
+  "lookShare.yours": "Udostępniono motyw",
+  "lookShare.use": "Użyj tego motywu",
+  "lookShare.preview": "Motyw czatu",
 };

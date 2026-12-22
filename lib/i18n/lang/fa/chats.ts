@@ -576,4 +576,7 @@ export const fa: Translation<typeof en> = {
   "new.bySeen": "آخرین بازدید",
   "sendingPhoto": "در حال فرستادن عکس",
   "sendingFile": "در حال فرستادن فایل",
+  "front.plansAllEmpty": "برنامه‌ها و رویدادهای گفتگوهایتان اینجا نشان داده می‌شوند.",
+  "front.past": "گذشته",
+  "group.same": "گروه جدید با همین افراد",
 };

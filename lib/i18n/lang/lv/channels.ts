@@ -212,4 +212,5 @@ export const lv: Translation<typeof en> = {
   "info.plain": "Atšķirībā no sarunām kanāli nav pilnībā šifrēti.",
   "info.removeFollower": "Noņemt no kanāla",
   "comments.leave": "Atstāj komentāru",
+  "all.title": "Visi ieraksti",
 };

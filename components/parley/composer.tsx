@@ -1221,7 +1221,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       setText("");
     } else if (editing) {
       // The box goes back to the unsent words it held before the edit (see above).
-      act({ type: "edit", messageId: editing.id, body });
+      // A poll's question is one line, no longer than one written new.
+      act({ type: "edit", messageId: editing.id, body: editing.kind === "poll" ? body.replace(/\s+/g, " ").slice(0, 120) : body });
       onCancelEdit();
     } else {
       const from = taRef.current ? textOrigin(taRef.current) : null;

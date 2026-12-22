@@ -576,4 +576,7 @@ export const da: Translation<typeof en> = {
   "new.bySeen": "Sidst set",
   "sendingPhoto": "sender et billede",
   "sendingFile": "sender en fil",
+  "front.plansAllEmpty": "Planer og begivenheder fra dine chats vises her.",
+  "front.past": "Tidligere",
+  "group.same": "Ny gruppe med disse personer",
 };

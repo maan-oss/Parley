@@ -205,4 +205,5 @@ export const ms: Translation<typeof en> = {
   "info.plain": "Tidak seperti sembang, saluran tidak disulitkan hujung ke hujung.",
   "info.removeFollower": "Alih keluar dari saluran",
   "comments.leave": "Tinggalkan komen",
+  "all.title": "Semua siaran",
 };

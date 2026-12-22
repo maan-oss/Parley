@@ -205,4 +205,5 @@ export const lo: Translation<typeof en> = {
   "info.plain": "ຕ່າງຈາກແຊັດ, ຊ່ອງບໍ່ໄດ້ເຂົ້າລະຫັດແຕ່ຕົ້ນທາງເຖິງປາຍທາງ.",
   "info.removeFollower": "ເອົາອອກຈາກຊ່ອງ",
   "comments.leave": "ສະແດງຄວາມຄິດເຫັນ",
+  "all.title": "ໂພສທັງໝົດ",
 };

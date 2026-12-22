@@ -219,4 +219,5 @@ export const pl: Translation<typeof en> = {
   "info.plain": "W przeciwieństwie do czatów kanały nie są w pełni szyfrowane.",
   "info.removeFollower": "Usuń z kanału",
   "comments.leave": "Zostaw komentarz",
+  "all.title": "Wszystkie posty",
 };

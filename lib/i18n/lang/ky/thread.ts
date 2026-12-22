@@ -968,4 +968,11 @@ export const ky: Translation<typeof en> = {
   "slowMode.on": "Жай режим күйүк, {time} күтүңүз",
   "search.asList": "Тизме катары көрсөтүү",
   "search.asChat": "Чат катары көрсөтүү",
+  "lookShare.send": "{name} менен бөлүшүү",
+  "lookShare.sendGroup": "Топ менен бөлүшүү",
+  "lookShare.body": "Чатыбыз үчүн тема.",
+  "lookShare.by": "{name} тема бөлүштү",
+  "lookShare.yours": "Сиз тема бөлүштүңүз",
+  "lookShare.use": "Бул теманы колдонуу",
+  "lookShare.preview": "Чаттын темасы",
 };

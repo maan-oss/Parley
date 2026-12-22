@@ -219,4 +219,5 @@ export const uk: Translation<typeof en> = {
   "info.plain": "На відміну від чатів, канали не захищені наскрізним шифруванням.",
   "info.removeFollower": "Вилучити з каналу",
   "comments.leave": "Залишити коментар",
+  "all.title": "Усі дописи",
 };

@@ -968,4 +968,11 @@ export const rw: Translation<typeof en> = {
   "slowMode.on": "Uburyo butinda burakora, tegereza {time}",
   "search.asList": "Erekana nk’urutonde",
   "search.asChat": "Erekana nk’ikiganiro",
+  "lookShare.send": "Sangiza {name}",
+  "lookShare.sendGroup": "Sangiza itsinda",
+  "lookShare.body": "Dore insanganyamatsiko y'ikiganiro cyacu.",
+  "lookShare.by": "{name} yasangije insanganyamatsiko",
+  "lookShare.yours": "Wasangije insanganyamatsiko",
+  "lookShare.use": "Koresha iyi nsanganyamatsiko",
+  "lookShare.preview": "Insanganyamatsiko y’ikiganiro",
 };

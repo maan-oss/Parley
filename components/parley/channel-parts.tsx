@@ -1,10 +1,11 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { linkPieces } from "@/lib/channel-text";
+import { parseMarks, type Inline } from "@/lib/format-text";
 
 // A channel's mark: its picture, or its initials on the colour its name chose.
 export function ChannelAvatar({ name, hue, photo, size = 44, className, official }: { name: string; hue: number; photo?: string; size?: number; className?: string; official?: boolean }) {
@@ -33,7 +34,17 @@ export function ChannelAvatar({ name, hue, photo, size = 44, className, official
   );
 }
 
-// A post's words: each line break kept, and each web address a link. Every piece is drawn as text, so nothing runs as markup.
+// *Bold*, _italic_, ~struck through~ and ```monospace```, as a chat's messages have them (lib/format-text.ts).
+function markOf(node: Inline, key: number): ReactNode {
+  if (typeof node === "string") return <Fragment key={key}>{node}</Fragment>;
+  const kids = node.children.map(markOf);
+  if (node.mark === "bold") return <strong key={key} className="font-semibold">{kids}</strong>;
+  if (node.mark === "italic") return <em key={key}>{kids}</em>;
+  if (node.mark === "strike") return <s key={key}>{kids}</s>;
+  return <code key={key} className="rounded-[5px] bg-foreground/[0.08] px-1 py-px font-mono text-[0.9em] whitespace-pre-wrap">{kids}</code>;
+}
+
+// A post's words: each line break kept, its marks drawn, and each web address a link. Every piece is drawn as text, so nothing runs as markup.
 export function LinkedText({ text }: { text: string }) {
   return (
     <>
@@ -43,7 +54,7 @@ export function LinkedText({ text }: { text: string }) {
             {piece.text}
           </a>
         ) : (
-          <Fragment key={i}>{piece.text}</Fragment>
+          <Fragment key={i}>{parseMarks(piece.text).map(markOf)}</Fragment>
         ),
       )}
     </>

@@ -576,4 +576,7 @@ export const af: Translation<typeof en> = {
   "new.bySeen": "Laas gesien",
   "sendingPhoto": "stuur ’n foto",
   "sendingFile": "stuur ’n lêer",
+  "front.plansAllEmpty": "Planne en geleenthede uit jou kletse wys hier.",
+  "front.past": "Verby",
+  "group.same": "Nuwe groep met hierdie mense",
 };

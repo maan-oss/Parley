@@ -205,4 +205,5 @@ export const vi: Translation<typeof en> = {
   "info.plain": "Khác với đoạn chat, kênh không được mã hóa đầu cuối.",
   "info.removeFollower": "Xóa khỏi kênh",
   "comments.leave": "Để lại bình luận",
+  "all.title": "Tất cả bài đăng",
 };

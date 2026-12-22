@@ -576,4 +576,7 @@ export const ko: Translation<typeof en> = {
   "new.bySeen": "마지막 접속",
   "sendingPhoto": "사진 보내는 중",
   "sendingFile": "파일 보내는 중",
+  "front.plansAllEmpty": "채팅의 약속과 이벤트가 여기에 표시됩니다.",
+  "front.past": "지난 일정",
+  "group.same": "이 사람들과 새 그룹",
 };

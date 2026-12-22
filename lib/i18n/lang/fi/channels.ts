@@ -205,4 +205,5 @@ export const fi: Translation<typeof en> = {
   "info.plain": "Toisin kuin keskustelut, kanavat eivät ole päästä päähän salattuja.",
   "info.removeFollower": "Poista kanavalta",
   "comments.leave": "Jätä kommentti",
+  "all.title": "Kaikki julkaisut",
 };

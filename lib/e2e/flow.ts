@@ -268,7 +268,9 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       if (!chat) return op;
       // The edit carries the message's reaction key on, so its reactions still open once the edit has replaced its contents.
       const rk = await reactionKeyOf(message);
-      const payload = await payloadFor(op.body, rk ? { ...message.meta, rk } : message.meta);
+      // A poll's question is changed in what it carries too, for an app that reads it from there.
+      const meta = message.kind === "poll" && op.body ? { ...message.meta, question: op.body } : message.meta;
+      const payload = await payloadFor(op.body, rk ? { ...meta, rk } : meta);
       const cipher = sealsOnce(chat, state, options)
         ? await sealForGroup(chat.id, op.messageId, payload, options.refresh, shownMembers(chat))
         : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));

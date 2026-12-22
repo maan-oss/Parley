@@ -968,4 +968,11 @@ export const kk: Translation<typeof en> = {
   "slowMode.on": "Баяу режим қосулы, {time} күтіңіз",
   "search.asList": "Тізім ретінде көрсету",
   "search.asChat": "Чат ретінде көрсету",
+  "lookShare.send": "{name} адамымен бөлісу",
+  "lookShare.sendGroup": "Топпен бөлісу",
+  "lookShare.body": "Чатымызға арналған тақырып.",
+  "lookShare.by": "{name} тақырып бөлісті",
+  "lookShare.yours": "Сіз тақырып бөлістіңіз",
+  "lookShare.use": "Осы тақырыпты қолдану",
+  "lookShare.preview": "Чат тақырыбы",
 };

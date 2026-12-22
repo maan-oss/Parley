@@ -594,4 +594,7 @@ export const lv: Translation<typeof en> = {
   "new.bySeen": "Pēdējoreiz redzēts",
   "sendingPhoto": "sūta fotoattēlu",
   "sendingFile": "sūta failu",
+  "front.plansAllEmpty": "Šeit redzami tavu tērzēšanu plāni un pasākumi.",
+  "front.past": "Pagājušie",
+  "group.same": "Jauna grupa ar šiem cilvēkiem",
 };

@@ -576,4 +576,7 @@ export const hu: Translation<typeof en> = {
   "new.bySeen": "Utoljára itt",
   "sendingPhoto": "fotót küld",
   "sendingFile": "fájlt küld",
+  "front.plansAllEmpty": "Itt jelennek meg a csevegéseid tervei és eseményei.",
+  "front.past": "Korábbi",
+  "group.same": "Új csoport ezekkel az emberekkel",
 };

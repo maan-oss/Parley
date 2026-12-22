@@ -205,4 +205,5 @@ export const nb: Translation<typeof en> = {
   "info.plain": "I motsetning til chatter er kanaler ikke ende-til-ende-krypterte.",
   "info.removeFollower": "Fjern fra kanalen",
   "comments.leave": "Legg igjen en kommentar",
+  "all.title": "Alle innlegg",
 };

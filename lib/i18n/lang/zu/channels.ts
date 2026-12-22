@@ -205,4 +205,5 @@ export const zu: Translation<typeof en> = {
   "info.plain": "Ngokungafani nezingxoxo, iziteshi azibetheliwe ekugcineni kuya ekugcineni.",
   "info.removeFollower": "Susa esiteshini",
   "comments.leave": "Shiya amazwana",
+  "all.title": "Konke okuthunyelwe",
 };

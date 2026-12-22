@@ -205,4 +205,5 @@ export const kn: Translation<typeof en> = {
   "info.plain": "ಚಾಟ್‌ಗಳಂತೆ ಚಾನೆಲ್‌ಗಳು ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ.",
   "info.removeFollower": "ಚಾನೆಲ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ",
   "comments.leave": "ಕಾಮೆಂಟ್ ಮಾಡಿ",
+  "all.title": "ಎಲ್ಲಾ ಪೋಸ್ಟ್‌ಗಳು",
 };

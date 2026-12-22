@@ -968,4 +968,11 @@ export const ml: Translation<typeof en> = {
   "slowMode.on": "സ്ലോ മോഡ് ഓണാണ്, {time} കാത്തിരിക്കുക",
   "search.asList": "പട്ടികയായി കാണിക്കുക",
   "search.asChat": "ചാറ്റായി കാണിക്കുക",
+  "lookShare.send": "{name} എന്നയാളുമായി പങ്കിടുക",
+  "lookShare.sendGroup": "ഗ്രൂപ്പുമായി പങ്കിടുക",
+  "lookShare.body": "നമ്മുടെ ചാറ്റിന് ഒരു തീം.",
+  "lookShare.by": "{name} ഒരു തീം പങ്കിട്ടു",
+  "lookShare.yours": "നിങ്ങൾ ഒരു തീം പങ്കിട്ടു",
+  "lookShare.use": "ഈ തീം ഉപയോഗിക്കുക",
+  "lookShare.preview": "ചാറ്റ് തീം",
 };

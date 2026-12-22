@@ -219,4 +219,5 @@ export const sl: Translation<typeof en> = {
   "info.plain": "V nasprotju s klepeti kanali niso šifrirani od konca do konca.",
   "info.removeFollower": "Odstrani iz kanala",
   "comments.leave": "Pusti komentar",
+  "all.title": "Vse objave",
 };

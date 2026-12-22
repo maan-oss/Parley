@@ -586,4 +586,7 @@ export const ptPT: Translation<typeof en> = {
   "new.bySeen": "Visto pela última vez",
   "sendingPhoto": "a enviar uma foto",
   "sendingFile": "a enviar um ficheiro",
+  "front.plansAllEmpty": "Os planos e eventos das suas conversas aparecem aqui.",
+  "front.past": "Passados",
+  "group.same": "Novo grupo com estas pessoas",
 };

@@ -968,4 +968,11 @@ export const nb: Translation<typeof en> = {
   "slowMode.on": "Sakte modus er på, vent {time}",
   "search.asList": "Vis som liste",
   "search.asChat": "Vis som chat",
+  "lookShare.send": "Del med {name}",
+  "lookShare.sendGroup": "Del med gruppen",
+  "lookShare.body": "Her er et tema til chatten vår.",
+  "lookShare.by": "{name} delte et tema",
+  "lookShare.yours": "Du delte et tema",
+  "lookShare.use": "Bruk dette temaet",
+  "lookShare.preview": "Chattetema",
 };

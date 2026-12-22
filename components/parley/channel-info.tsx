@@ -17,7 +17,7 @@ import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, BackChevron, Button, ConfirmSheet, FitText, FloatField, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton, useLayer, type MenuItem } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { AssistantBadge } from "./assistant-badge";
-import { ChannelAvatar } from "./channel-parts";
+import { ChannelAvatar, LinkedText } from "./channel-parts";
 import { ChannelTypeEditor } from "./channel-create";
 import { EditablePhoto } from "./profile-photo";
 import { shareNextWith } from "./status-share";
@@ -203,7 +203,7 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
             <Group className="mb-0">
               {channel.description && (
                 <p dir="auto" className="px-4 py-3.5 text-[15.5px] leading-relaxed break-words whitespace-pre-wrap">
-                  {channel.description}
+                  <LinkedText text={channel.description} />
                 </p>
               )}
               {channel.link && (
