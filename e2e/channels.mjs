@@ -146,7 +146,7 @@ try {
     await A.getByRole("dialog", { name: "Delete this post?" }).getByRole("button", { name: "Delete", exact: true }).click();
     await post(A, EDITED).waitFor({ state: "detached", timeout: T });
     await B.reload();
-    await B.getByText("No posts yet", { exact: true }).waitFor({ timeout: T });
+    await B.getByRole("paragraph").filter({ hasText: /^No posts yet$/ }).waitFor({ timeout: T });
   })());
 
   // ----- Polls -----
