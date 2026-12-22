@@ -46,6 +46,17 @@ G.on("pageerror", (e) => errors.push(`G: ${e.message}`));
 
 // Adds an expense on the plan's own keypad (components/parley/plan-expense.tsx): the amount pressed key by key, what it was
 // typed, then Save, the sheet going down once it says Saved.
+// A made-up view for the album: sky, hills and a road, in colours from a seed.
+async function scene(seed) {
+  const skies = [["#7fb6e8", "#e6f2ff"], ["#f6a96b", "#ffe3c4"], ["#5a6f9e", "#c9d5f0"], ["#8fd1c3", "#eefaf6"], ["#c77dbb", "#fbe0f2"], ["#e9c46a", "#fff3cf"], ["#4a8fb8", "#d3ecf7"]];
+  const hills = ["#2f5d50", "#6b4f3a", "#3b4a6b", "#527a3c", "#5b3f63", "#8a6a2f", "#2c4f66"];
+  const [a, b] = skies[seed % skies.length];
+  const h = hills[seed % hills.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="900" height="1200" fill="url(#s)"/><circle cx="${200 + seed * 80}" cy="260" r="70" fill="#fff" opacity="0.7"/><path d="M0 700 L${180 + seed * 20} ${430 + seed * 10} L420 640 L${640 - seed * 15} 380 L900 620 L900 1200 L0 1200Z" fill="${h}" opacity="0.85"/><path d="M0 820 Q450 690 900 840 L900 1200 L0 1200Z" fill="${h}"/><path d="M420 1200 L470 820 L490 820 L560 1200Z" fill="#2a2a2e"/><path d="M478 1200 L480 840 L483 840 L488 1200Z" fill="#f4c542"/></svg>`;
+  const sharp = (await import("sharp")).default;
+  return sharp(Buffer.from(svg)).jpeg({ quality: 82 }).toBuffer();
+}
+
 async function addExpense(page, what, amount) {
   await page.locator("[data-plan-add-cost]").click();
   const sheet = page.locator("[data-add-expense]");
@@ -259,6 +270,14 @@ try {
   await G.locator("[data-plan-photos]").scrollIntoViewIfNeeded();
   await G.waitForTimeout(500);
   await shot(G, "2i-album.png");
+  // Ann adds the trip's views too, so the album has more than one person's.
+  const scenes = await Promise.all([0, 1, 2, 3, 4, 5, 6].map(scene));
+  await A.goto(link);
+  await A.locator("[data-plan-photo-input]").setInputFiles(scenes.map((buffer, i) => ({ name: `view${i}.jpg`, mimeType: "image/jpeg", buffer })));
+  await A.locator("[data-plan-picks] [data-plan-picks-send]").click();
+  await check("Ann's photos go in", A.locator("[data-plan-photos] button[aria-label=Photos] img").nth(6).waitFor({ timeout: 30_000 }));
+  await G.reload();
+  await check("and Gus sees them", G.locator("[data-plan-photos] button[aria-label=Photos] img").nth(6).waitFor({ timeout: 30_000 }));
   // The album over the whole screen: held, the photos gather into one; then by person, and one person's one at a time.
   await G.locator("[data-plan-album-open]").click();
   await check("the album opens over the page", G.locator("[data-plan-album] [data-album-stage]").waitFor({ timeout: 5000 }));
@@ -268,11 +287,13 @@ try {
   const gb = await gather.boundingBox();
   await G.mouse.move(gb.x + gb.width / 2, gb.y + gb.height / 2);
   await G.mouse.down();
-  await G.waitForTimeout(1500);
+  await G.waitForTimeout(450);
+  await shot(G, "2l0-album-gathering.png");
+  await G.waitForTimeout(2200);
   await G.mouse.up();
   await G.waitForTimeout(700);
   await shot(G, "2l-album-gathered.png");
-  await check("held, every photo is gathered and the album offers them all", gather.filter({ hasText: "See all 2 photos" }).waitFor({ timeout: 4000 }));
+  await check("held, every photo is gathered and the album offers them all", gather.filter({ hasText: /See all \d+ photos/ }).waitFor({ timeout: 4000 }));
   await gather.click();
   await check("by person", G.locator("[data-album-person]").first().waitFor({ timeout: 4000 }));
   await G.waitForTimeout(700);

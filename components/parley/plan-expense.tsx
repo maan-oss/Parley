@@ -277,34 +277,36 @@ export interface SplitPerson {
   who: string;
   name: string;
   hue: number;
+  photo?: string;
 }
 
-interface Blob {
-  id: string;
-  x: number;
-  y: number;
-  r: number;
-}
-
-// Where the bubbles sit for n people: one in the middle; two or three in a row; more around the payer in the middle.
+// Where the bubbles sit for n people, around the middle of a stage w × h: one alone; two or three in a row, pressed into
+// each other; four as the payer in the middle with three round them (up, down-left, down-right); more in a ring.
 function layout(n: number, w: number, h: number): { x: number; y: number; r: number }[] {
   const cx = w / 2;
   const cy = h / 2;
-  if (n <= 1) return [{ x: cx, y: cy, r: Math.min(78, w * 0.22) }];
+  if (n <= 1) return [{ x: cx, y: cy, r: Math.min(62, w * 0.17) }];
   if (n <= 3) {
-    const r = Math.min(n === 2 ? 66 : 52, (w - 24) / (n * 2.05));
-    const gap = r * 1.86;
+    const r = Math.min(n === 2 ? 50 : 42, (w - 20) / (n * 1.86));
+    const gap = r * 1.72;
     return Array.from({ length: n }, (_, i) => ({ x: cx + (i - (n - 1) / 2) * gap, y: cy, r }));
   }
   const ring = n - 1;
-  const r = Math.max(26, Math.min(46, 140 / Math.sqrt(ring + 1)));
-  const R = Math.min(w / 2 - r - 8, h / 2 - r - 8, r * 2 + Math.max(0, ring - 3) * 6);
-  return [{ x: cx, y: cy, r: r * 1.02 }, ...Array.from({ length: ring }, (_, i) => {
-    const a = -Math.PI / 2 + (i / ring) * Math.PI * 2;
-    return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R, r };
-  })];
+  const r = Math.max(24, Math.min(38, 118 / Math.sqrt(ring)));
+  const R = Math.min(h / 2 - r - 4, r * (ring <= 3 ? 1.85 : 1.85 + (ring - 3) * 0.16));
+  return [
+    { x: cx, y: cy, r: r * 1.04 },
+    ...Array.from({ length: ring }, (_, i) => {
+      const a = -Math.PI / 2 + (i / ring) * Math.PI * 2;
+      return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.92, r };
+    }),
+  ];
 }
 
+// The split, after a money app's: a dark card floating over the plan, the cost a white drop in the middle. Friends are
+// dragged up onto it from the row below (or tapped); each that lands splits the drop, the new bubble pulling out of it on a
+// neck of the same white, and the shares roll to their new amounts. Taken off, a bubble melts back in. Done, they all run
+// back together and the card goes.
 export function SplitSheet({
   open,
   onClose,
@@ -333,16 +335,22 @@ export function SplitSheet({
   const { t, locale } = useI18n();
   const mounted = useMounted();
   const reduce = useReduceMotion();
-  useLayer(open, onClose);
   const goo = useId().replace(/:/g, "");
   const [picked, setPicked] = useState<string[]>(value);
+  const [closing, setClosing] = useState(false);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) setPicked(value.filter((v) => people.some((p) => p.who === v)));
+    if (open) {
+      setPicked(value.filter((v) => people.some((p) => p.who === v)));
+      setClosing(false);
+    }
   }
+  useLayer(open, onClose);
+  void meName;
+  void meHue;
   const stage = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 340, h: 300 });
+  const [box, setBox] = useState({ w: 340, h: 250 });
   useEffect(() => {
     if (!open) return;
     const el = stage.current;
@@ -351,50 +359,48 @@ export function SplitSheet({
     ro.observe(el);
     return () => ro.disconnect();
   }, [open]);
-  const [drag, setDrag] = useState<{ who: string; x: number; y: number; over: boolean } | null>(null);
+  const [drag, setDrag] = useState<{ who: string; x: number; y: number; near: boolean } | null>(null);
+  const shown = closing ? [] : picked;
   const shares = useMemo(() => {
-    const n = picked.length + 1;
+    const n = shown.length + 1;
     const base = Math.floor(cents / n);
     let left = cents - base * n;
     return Array.from({ length: n }, () => base + (left-- > 0 ? 1 : 0));
-  }, [cents, picked.length]);
+  }, [cents, shown.length]);
   const money = (n: number) => formatPrice(n, currency, locale);
-  const spots = layout(picked.length + 1, box.w, box.h);
-  const blobs: Blob[] = [{ id: me, ...spots[0] }, ...picked.map((who, i) => ({ id: who, ...spots[i + 1] }))];
+  const spots = layout(shown.length + 1, box.w, box.h);
+  const blobs = [{ id: me, ...spots[0] }, ...shown.map((who, i) => ({ id: who, ...spots[i + 1] }))];
   const toggle = (who: string) => {
-    haptic("light");
+    haptic(picked.includes(who) ? "light" : "success");
     setPicked((p) => (p.includes(who) ? p.filter((x) => x !== who) : [...p, who]));
   };
-  // Dragging a friend: a drop follows the finger, melting into the cost when it comes near; let go over it to add them.
+  const nearAny = (x: number, y: number) => blobs.some((b) => Math.hypot(b.x - x, b.y - y) < b.r + 34);
   const startDrag = (who: string, e: React.PointerEvent) => {
     const el = stage.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const moved = { x: e.clientX, y: e.clientY, far: false };
+    const from = { x: e.clientX, y: e.clientY, far: false };
     const move = (ev: PointerEvent) => {
-      if (!moved.far && Math.hypot(ev.clientX - moved.x, ev.clientY - moved.y) < 6) return;
-      moved.far = true;
+      if (!from.far && Math.hypot(ev.clientX - from.x, ev.clientY - from.y) < 6) return;
+      from.far = true;
       const x = ev.clientX - r.left;
       const y = ev.clientY - r.top;
-      const over = blobs.some((b) => Math.hypot(b.x - x, b.y - y) < b.r + 40);
+      const near = nearAny(x, y);
       setDrag((d) => {
-        if (over && !d?.over) haptic("light");
-        return { who, x, y, over };
+        if (near && !d?.near) haptic("light");
+        return { who, x, y, near };
       });
     };
     const up = (ev: PointerEvent) => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
-      if (!moved.far) {
+      if (!from.far) {
         setDrag(null);
         toggle(who);
         return;
       }
-      const x = ev.clientX - r.left;
-      const y = ev.clientY - r.top;
-      const over = blobs.some((b) => Math.hypot(b.x - x, b.y - y) < b.r + 40);
-      if (over && !picked.includes(who)) {
+      if (nearAny(ev.clientX - r.left, ev.clientY - r.top) && !picked.includes(who)) {
         haptic("success");
         setPicked((p) => [...p, who]);
       }
@@ -404,88 +410,119 @@ export function SplitSheet({
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
   };
+  const done = () => {
+    haptic("success");
+    onSave(picked);
+    if (reduce) return onClose();
+    // The bubbles run back into one, then the card goes.
+    setClosing(true);
+    window.setTimeout(onClose, 520);
+  };
   if (!mounted) return null;
-  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 260, damping: 17, mass: 0.9 };
-  const person = (who: string) => (who === me ? { name: meName, hue: meHue } : (people.find((p) => p.who === who) ?? { name: "?", hue: 0 }));
-  const total = shares.reduce((n, s, i) => (i === 0 ? n : n + s), 0);
+  // Springy enough to wobble as bubbles settle, as the drops in the reference do.
+  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 300, damping: 15, mass: 0.85 };
+  const person = (who: string) => people.find((p) => p.who === who) ?? { who, name: "?", hue: 0 };
+  const owed = shares.reduce((n, s, i) => (i === 0 ? n : n + s), 0);
+  const dragged = drag ? person(drag.who) : null;
   return createPortal(
     <AnimatePresence>
       {open && (
         <>
-          <motion.div key="shade" className="fixed inset-0 z-[60] bg-black/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div key="shade" className="fixed inset-0 z-[60] bg-black/25 backdrop-blur-[3px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
             key="split"
             role="dialog"
             aria-label={t("chats.plan.splitTitle", { amount: money(cents) })}
             data-split-sheet
-            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex h-[min(640px,92dvh)] w-full max-w-[480px] flex-col rounded-t-[34px] bg-[#111113] px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+14px)] text-white"
-            initial={reduce ? { opacity: 0 } : { y: "100%" }}
+            className="fixed inset-x-2.5 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-[61] mx-auto flex w-auto max-w-[440px] flex-col rounded-[38px] bg-[#161618] px-5 pt-5 pb-5 text-white shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]"
+            initial={reduce ? { opacity: 0 } : { y: "110%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0 } : { y: "100%" }}
-            transition={{ type: "spring", visualDuration: 0.42, bounce: 0.06 }}
+            exit={reduce ? { opacity: 0 } : { y: "110%" }}
+            transition={{ type: "spring", visualDuration: 0.44, bounce: 0.1 }}
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-3 ps-1">
               <div className="min-w-0">
-                <h2 className="truncate text-[22px] font-bold tracking-[-0.02em]">{t("chats.plan.splitTitle", { amount: money(cents) })}</h2>
-                <p className="mt-0.5 truncate text-[13.5px] text-white/50" dir="auto">
-                  {title} · {t("chats.plan.splitHint")}
+                <h2 className="truncate text-[22px] leading-tight font-bold tracking-[-0.02em]">{t("chats.plan.splitTitle", { amount: money(cents) })}</h2>
+                <p className="mt-0.5 truncate text-[13px] text-white/45" dir="auto">
+                  {t("chats.plan.splitHint")} · {title}
                 </p>
               </div>
-              <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 active:scale-95">
-                <X size={17} strokeWidth={2.3} aria-hidden />
+              <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-8 shrink-0 place-items-center rounded-full bg-white/[0.12] text-white/80 transition-transform active:scale-90">
+                <X size={15} strokeWidth={2.6} aria-hidden />
               </button>
             </div>
-            <div ref={stage} className="relative min-h-0 flex-1 touch-none" data-split-stage>
-              {/* The goo: white circles only, blurred and sharpened back so near ones join. */}
+            <div ref={stage} className="relative h-[250px] touch-none select-none" data-split-stage>
               <svg className="absolute inset-0 size-full overflow-visible" aria-hidden>
                 <defs>
-                  <filter id={goo} x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="b" />
-                    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+                  {/* The goo: blurred, then the edge pulled back hard, so circles near each other melt together. */}
+                  <filter id={`${goo}g`} x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b" />
+                    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" result="g" />
+                    <feDropShadow in="g" dx="0" dy="10" stdDeviation="12" floodColor="#000" floodOpacity="0.55" />
                   </filter>
+                  {/* Light from the middle of each drop: soft white over the drop's cooler edge, for its roundness. */}
+                  <filter id={`${goo}s`} x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="9" />
+                  </filter>
+                  <radialGradient id={`${goo}r`} cx="45%" cy="38%" r="60%">
+                    <stop offset="0" stopColor="#fff" />
+                    <stop offset="0.7" stopColor="#fff" stopOpacity="0.85" />
+                    <stop offset="1" stopColor="#fff" stopOpacity="0" />
+                  </radialGradient>
                 </defs>
-                <g filter={`url(#${goo})`} fill="#fff">
+                <g filter={`url(#${goo}g)`} fill="#d9d9de">
                   {blobs.map((b) => (
-                    <motion.circle key={b.id} initial={{ cx: box.w / 2, cy: box.h / 2, r: 10 }} animate={{ cx: b.x, cy: b.y, r: b.r }} transition={spring} />
+                    <motion.circle key={b.id} initial={{ cx: box.w / 2, cy: box.h / 2, r: 6 }} animate={{ cx: b.x, cy: b.y, r: b.r }} exit={{ r: 0 }} transition={spring} />
                   ))}
-                  {drag && <circle cx={drag.x} cy={drag.y} r={drag.over ? 30 : 24} />}
+                  {drag && <motion.circle animate={{ r: drag.near ? 30 : 0 }} cx={drag.x} cy={drag.y} transition={{ type: "spring", stiffness: 400, damping: 24 }} />}
+                </g>
+                <g filter={`url(#${goo}s)`} fill={`url(#${goo}r)`}>
+                  {blobs.map((b) => (
+                    <motion.circle key={b.id} initial={{ cx: box.w / 2, cy: box.h / 2, r: 4 }} animate={{ cx: b.x - b.r * 0.06, cy: b.y - b.r * 0.08, r: b.r * 0.92 }} transition={spring} />
+                  ))}
                 </g>
               </svg>
-              {/* What each bubble says, over the goo, moving with it. */}
               {blobs.map((b, i) => {
+                const meBubble = b.id === me;
                 const p = person(b.id);
+                const big = shown.length === 0;
                 return (
                   <motion.button
                     key={b.id}
                     type="button"
-                    disabled={b.id === me}
-                    onClick={() => b.id !== me && toggle(b.id)}
-                    aria-label={b.id === me ? t("chats.plan.youPay") : `${p.name} ${money(shares[i] ?? 0)}`}
-                    className="absolute flex flex-col items-center justify-center text-center text-[#111]"
-                    initial={{ left: box.w / 2, top: box.h / 2, opacity: 0, scale: 0.6 }}
-                    animate={{ left: b.x, top: b.y, opacity: 1, scale: 1 }}
+                    disabled={meBubble}
+                    onClick={() => !meBubble && toggle(b.id)}
+                    aria-label={meBubble ? `${t("chats.plan.youPay")} ${money(shares[i] ?? 0)}` : `${p.name} ${money(shares[i] ?? 0)}`}
+                    className="absolute flex flex-col items-center justify-center gap-[1px] text-center text-[#0d0d0f]"
+                    initial={{ left: box.w / 2, top: box.h / 2, opacity: 0 }}
+                    animate={{ left: b.x, top: b.y, opacity: 1 }}
+                    exit={{ opacity: 0, transition: { duration: 0.12 } }}
                     transition={spring}
                     style={{ width: b.r * 2, height: b.r * 2, marginLeft: -b.r, marginTop: -b.r }}
-                    data-split-bubble={b.id === me ? "me" : b.id}
+                    data-split-bubble={meBubble ? "me" : b.id}
                   >
-                    {b.id === me ? (
-                      <span className="text-[11px] font-medium text-black/45">{t("chats.plan.youPay")}</span>
+                    {meBubble ? (
+                      <span className="text-[10.5px] leading-none font-medium text-black/45">{t("chats.plan.youPay")}</span>
                     ) : (
-                      <Avatar name={p.name} hue={p.hue} size={Math.max(18, Math.round(b.r * 0.42))} />
+                      <span className="rounded-full shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
+                        <Avatar name={p.name} hue={p.hue} photo={p.photo} size={Math.max(16, Math.round(b.r * 0.42))} />
+                      </span>
                     )}
-                    <span className="font-bold tabular-nums tracking-[-0.02em]" style={{ fontSize: Math.max(12, Math.round(b.r * (picked.length ? 0.34 : 0.36))) }}>
+                    <span className="leading-tight font-extrabold tracking-[-0.03em] tabular-nums" style={{ fontSize: Math.round(b.r * (big ? 0.42 : 0.36)) }}>
                       <RollingText text={money(shares[i] ?? 0)} />
                     </span>
                   </motion.button>
                 );
               })}
-              {drag && (
-                <div className="pointer-events-none absolute" style={{ left: drag.x - 22, top: drag.y - 22 }}>
-                  <Avatar name={person(drag.who).name} hue={person(drag.who).hue} size={44} />
-                </div>
+              {dragged && drag && (
+                <motion.div className="pointer-events-none absolute" style={{ left: drag.x - 24, top: drag.y - 24 }} animate={{ scale: drag.near ? 0.82 : 1.06 }} transition={{ type: "spring", stiffness: 500, damping: 26 }}>
+                  <span className="block rounded-full shadow-[0_12px_24px_-8px_rgb(0_0_0/0.7)] ring-[3px] ring-white/90">
+                    <Avatar name={dragged.name} hue={dragged.hue} photo={dragged.photo} size={48} />
+                  </span>
+                </motion.div>
               )}
             </div>
-            <div className="no-scrollbar -mx-5 flex gap-3 overflow-x-auto px-5 pt-2 pb-3" role="group" aria-label={t("chats.plan.splitWith")}>
+            <div className="no-scrollbar -mx-5 flex justify-center gap-4 overflow-x-auto px-5 pt-1 pb-4" role="group" aria-label={t("chats.plan.splitWith")}>
               {people.map((p) => {
                 const on = picked.includes(p.who);
                 const lifted = drag?.who === p.who;
@@ -496,33 +533,44 @@ export function SplitSheet({
                     aria-pressed={on}
                     onPointerDown={(e) => startDrag(p.who, e)}
                     onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle(p.who))}
-                    className="flex w-[58px] shrink-0 touch-none flex-col items-center gap-1.5 select-none"
+                    className="flex w-[52px] shrink-0 touch-none flex-col items-center gap-1.5 select-none"
                     data-split-person={p.who}
                   >
-                    <span className={cn("relative transition-[opacity,scale] duration-200", lifted && "scale-75 opacity-30", on && "opacity-45")}>
-                      <Avatar name={p.name} hue={p.hue} size={48} />
-                      {on && (
-                        <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -end-0.5 -bottom-0.5 grid size-[19px] place-items-center rounded-full bg-white text-[#111] ring-2 ring-[#111113]">
-                          <Check size={11} strokeWidth={3.2} aria-hidden />
-                        </motion.span>
-                      )}
+                    <span className={cn("relative rounded-full transition-[opacity,scale] duration-200", lifted && "scale-90 opacity-25")}>
+                      <Avatar name={p.name} hue={p.hue} photo={p.photo} size={46} />
+                      <AnimatePresence>
+                        {on && (
+                          <motion.span key="tick" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 22 }} className="absolute -end-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-white text-[#111] ring-2 ring-[#161618]">
+                            <Check size={11} strokeWidth={3.4} aria-hidden />
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
                     </span>
-                    <span className="max-w-full truncate text-[12px] text-white/70">{p.name}</span>
+                    <span className={cn("max-w-full truncate text-[11.5px] font-medium transition-colors", lifted ? "text-white/25" : "text-white/75")}>{p.name}</span>
                   </button>
                 );
               })}
             </div>
             <button
               type="button"
-              onClick={() => {
-                haptic("success");
-                onSave(picked);
-                onClose();
-              }}
-              className="h-14 rounded-full bg-white text-[16px] font-semibold text-[#111] transition-transform active:scale-[0.98]"
+              disabled={!picked.length && !value.length}
+              onClick={done}
+              className={cn("relative h-[54px] overflow-hidden rounded-full text-[16px] font-semibold transition-[background-color,color,scale] duration-300 active:scale-[0.98]", picked.length ? "bg-white text-[#111]" : "bg-white/[0.08] text-white/40")}
               data-split-save
             >
-              {picked.length ? t("chats.plan.splitSave", { amount: money(total) }) : t("chats.plan.splitEveryone")}
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span key={picked.length ? "req" : "add"} className="inline-flex items-center" initial={{ opacity: 0, y: 12, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}>
+                  {picked.length ? (
+                    <>
+                      {t("chats.plan.splitRequest")}&nbsp;<RollingText text={money(owed)} />
+                    </>
+                  ) : value.length ? (
+                    t("chats.plan.splitEveryone")
+                  ) : (
+                    t("chats.plan.splitAdd")
+                  )}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </motion.div>
         </>

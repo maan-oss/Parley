@@ -2732,6 +2732,11 @@ function pushToast(set: Dispatch<SetStateAction<Toast[]>>, text: string) {
   set((list) => [...list.filter((x) => x.text !== text).slice(-2), { id, text, ms }]);
 }
 
+// The app, where there is one (a plan's page opened from its link has none).
+export function useAppMaybe() {
+  return useContext(Ctx);
+}
+
 export function useApp() {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error("useApp must be used inside AppProvider");

@@ -12,6 +12,7 @@ import { AutoHeight, Avatar, Button, Sheet, Spinner, useLayer } from "./ui";
 import { addPhoto, keepPhotoUrl, keptPhotoUrl, photoUrl, removePhoto } from "./plan-api";
 import { TileHead, hueOf } from "./plan-parts";
 import { PlanAlbum } from "./plan-album";
+import { useAppMaybe } from "./provider";
 import type { PlanPerson } from "./plan-live";
 
 // A plan's photos: everyone who has answered adds theirs from the day, and everyone with the link sees them, in a grid and
@@ -140,6 +141,7 @@ export function PlanPhotos({
   me,
   makerId,
   makerHue,
+  planTitle,
   isMaker,
   canAdd,
   signedIn,
@@ -152,6 +154,7 @@ export function PlanPhotos({
   me: string;
   makerId: string;
   makerHue: number;
+  planTitle?: string;
   isMaker: boolean;
   canAdd: boolean;
   signedIn: boolean;
@@ -161,6 +164,7 @@ export function PlanPhotos({
   const [pending, setPending] = useState<Pending[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const [album, setAlbum] = useState(false);
+  const users = useAppMaybe()?.state.users;
   const [problem, setProblem] = useState<string | null>(null);
   // Taken off here and on their way off the server: gone from the grid at once.
   const [gone, setGone] = useState<string[]>([]);
@@ -376,10 +380,11 @@ export function PlanPhotos({
         onClose={() => setAlbum(false)}
         planId={id}
         planKey={planKey}
-        title={t("chats.plan.album")}
+        title={planTitle || t("chats.plan.album")}
         photos={ordered}
         nameOf={(who) => (who === me ? t("common.you") : (people.find((p) => p.who === who)?.answer.name ?? "?"))}
         hueOf={(who) => (who === makerId ? makerHue : hueOf(who))}
+        photoOf={(who) => users?.[who]?.photo}
       />
       <AnimatePresence>
         {open !== null && ordered[open] && (

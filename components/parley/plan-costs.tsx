@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import { Check, Plus, Receipt, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { CURRENCIES, formatPrice } from "@/lib/money";
+import { useAppMaybe } from "./provider";
 import { AddExpenseSheet, CostIcon, RollingText, SplitSheet, type NewExpense } from "./plan-expense";
 import { splitCosts } from "@/lib/plan-costs";
 import { PLAN_COSTS_MAX, PLAN_COST_CHARS, type PlanAnswer, type PlanBody } from "@/lib/plans";
@@ -53,6 +54,8 @@ export function PlanCosts({
   onCurrency: (code: string) => void;
 }) {
   const { t, locale } = useI18n();
+  // Parley people's own photos, for the split (people who answered from the link have none here).
+  const users = useAppMaybe()?.state.users;
   const currency = plan.currency ?? "USD";
   const money = (cents: number) => formatPrice(cents, currency, locale);
   const split = splitCosts(people);
@@ -79,7 +82,7 @@ export function PlanCosts({
     if (mineCount >= PLAN_COSTS_MAX) return;
     onAnswer({ paid: [...(mine?.paid ?? []), { what: cost.what.slice(0, PLAN_COST_CHARS), cents: cost.cents, kind: cost.kind }] });
   };
-  const others = people.filter((p) => p.who !== me).map((p) => ({ who: p.who, name: p.answer.name, hue: hue(p.who) }));
+  const others = people.filter((p) => p.who !== me).map((p) => ({ who: p.who, name: p.answer.name, hue: hue(p.who), photo: users?.[p.who]?.photo }));
   const splitCost = splitting !== null ? (mine?.paid ?? [])[splitting] : undefined;
   const remove = (i: number) => onAnswer({ paid: (mine?.paid ?? []).filter((_, j) => j !== i) });
   const markPaid = (to: string, n: number) => onAnswer({ settled: [...(mine?.settled ?? []), { to, cents: n }] });
