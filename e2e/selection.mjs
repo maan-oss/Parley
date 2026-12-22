@@ -159,7 +159,7 @@ try {
   const forwardedCount = await A.locator("div[id^='m-']").filter({ hasText: "Pick two" }).count();
   log(forwardedCount >= 1, "forwarding sends each selected message to the chosen chat", `${forwardedCount} copy`);
 
-  // 4. Delete two for everyone. Ben sees them as deleted.
+  // 4. Delete two for everyone. They go from Ben's chat too.
   await A.goto(benChat);
   await selectViaMenu(A, "Pick one");
   await rowWith(A, "Pick two").click();
@@ -171,11 +171,10 @@ try {
   await del.getByRole("button", { name: "Delete for everyone", exact: true }).click();
   await B.goto(`${BASE}/chats`);
   await B.locator("aside").getByText(ADA.name, { exact: true }).first().click();
-  await B.getByText("This message was deleted").first().waitFor({ timeout: T });
-  // Both deletes arrive on their own; wait for the second placeholder rather than counting the moment the first shows.
-  await B.waitForFunction(() => document.body.innerText.split("This message was deleted").length - 1 >= 2, null, { timeout: T }).catch(() => {});
-  const deletedForBen = await B.getByText("This message was deleted").count();
-  log(deletedForBen >= 2, "delete for everyone removes both messages on Ben's side", `${deletedForBen} placeholders`);
+  // Deleted messages leave the chat altogether, with no line in their place.
+  await B.getByText("Pick three", { exact: true }).last().waitFor({ timeout: T });
+  const gone = () => B.waitForFunction(() => ![...document.querySelectorAll("[data-bubble]")].some((e) => /Pick (one|two)/.test(e.textContent)), null, { timeout: T }).then(() => true, () => false);
+  log(await gone(), "delete for everyone removes both messages on Ben's side");
 
   // 5. Message info on Ada's last message: sent, delivered, and read.
   await A.goto(benChat);

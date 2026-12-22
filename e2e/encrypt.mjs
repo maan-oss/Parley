@@ -330,7 +330,7 @@ await check("the chat opens with the notice: messages and calls are end-to-end e
   await notice.waitFor({ timeout: T });
   const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
   // A new chat takes the 7-day default timer, so the notice also says so (thread.tsx, intro.disappearing).
-  const want = "Messages and calls are end-to-end encrypted. Disappearing after 7 days";
+  const want = "Encrypted Disappearing after 7 days";
   if (words !== want) throw new Error(words);
   if (/server/i.test(words)) throw new Error("still talks about the server");
 })());
