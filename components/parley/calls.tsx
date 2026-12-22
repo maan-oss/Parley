@@ -208,9 +208,12 @@ export function CallsScreen() {
           }
         />
       </FoldTitle>
-      <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} filters={<Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />} />
+      <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} />
       <div data-search-moves className="flex min-h-0 flex-1 flex-col">
       <ScrollPage drop="calls">
+        <div className="px-4 md:px-6">
+          <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
+        </div>
 
         {/* While searching, only what is found: the shortcuts, links and booked calls step aside. On a phone they go as the
             search lifts, in the lift's own move (search-fold.tsx, data-search-aside); typing on a computer folds them away. */}

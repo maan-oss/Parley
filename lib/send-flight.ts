@@ -247,9 +247,7 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   const look = copyOf(bubble, start.width);
   ghost.appendChild(look);
 
-  // Words: a second copy in the box's colours sits on top and fades as the bubble's colour comes in, so the words seem
-  // to turn into the bubble as they lift. The copy is placed so its first line sits where the box's first line was.
-  let field: HTMLElement | null = null;
+  // Words: the copy is placed so its first line sits where the box's first line was, in its own colours from the start.
   let clipEnd = 0;
   let clipRtl = false;
   let scale0 = 1;
@@ -257,9 +255,6 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   let y0: number;
   const words = origin.kind === "text" ? bubble.querySelector<HTMLElement>("[data-flight-text]") : null;
   if (origin.kind === "text" && words) {
-    field = copyOf(bubble, start.width);
-    field.classList.add("flight-field");
-    ghost.appendChild(field);
     const w = words.getBoundingClientRect();
     const fontSize = parseFloat(getComputedStyle(words).fontSize) || origin.fontSize;
     const lineHeight = parseFloat(getComputedStyle(words).lineHeight) || fontSize * 1.42;
@@ -269,7 +264,6 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
     const offY = w.top - start.top + lineHeight / 2;
     x0 = origin.x - offX * scale0;
     y0 = origin.y - offY * scale0;
-    look.style.opacity = "0";
     // The bubble's time sits past the words; while the words are still in the box, the copy is cut off before it, so
     // nothing lands on the box's buttons. The cut opens as the bubble rises.
     const stamp = words.querySelector(".float-end");
@@ -332,19 +326,12 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
     const s = scale0 + (1 - scale0) * ps;
     ghost.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
     // The box's placeholder comes back once the words are clear of it (components/parley/composer.tsx hides it).
-    if (field && py > 0.5) for (const ta of document.querySelectorAll<HTMLTextAreaElement>("textarea[data-sent]")) delete ta.dataset.sent;
+    if (words && py > 0.5) for (const ta of document.querySelectorAll<HTMLTextAreaElement>("textarea[data-sent]")) delete ta.dataset.sent;
     if (clipEnd) {
       const cut = clipEnd * (1 - clamp01(py / 0.45));
       ghost.style.clipPath = cut > 0.5 ? (clipRtl ? `inset(0 0 0 ${cut}px)` : `inset(0 ${cut}px 0 0)`) : "";
     }
-    // The colour change is quick, so the bubble is itself almost as soon as it leaves.
-    const fade = easeOut(clamp01((now - t0) / slow / 170));
-    if (field) {
-      field.style.opacity = String(1 - fade);
-      look.style.opacity = String(fade);
-    } else if (look.style.opacity !== "1") {
-      look.style.opacity = String(fade);
-    }
+    if (look.style.opacity && look.style.opacity !== "1") look.style.opacity = String(easeOut(clamp01((now - t0) / slow / 170)));
     // Lands at the strength the bubble itself has (a little faded while it is still going, if the chat does that).
     ghost.style.opacity = getComputedStyle(bubble).opacity;
     if ((sy.done && sx.done && ss.done) || (now - t0) / slow > 1400) return finish();
@@ -356,10 +343,10 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   return true;
 }
 
-// The message box turning into the bubble. A pane the size of the box lifts off it, takes the bubble's colour as it goes and
+// The message box turning into the bubble. A pane the size of the box, in the bubble's colour from the first frame, lifts off it and
 // draws in to the bubble's size: its far side sweeps across, its top leaves first and its foot comes after, so for a moment it
 // is stretched between the box and the chat like something poured. The words ride inside it, from where they were typed to
-// where they are read, and the light of the glass it was goes out of it on the way. The box gives a little as it leaves.
+// where they are read. Its colour never changes on the way. The box gives a little as it leaves.
 function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclude<FlightOrigin, { kind: "morph" }>, box: { left: number; top: number; width: number; height: number }, start: DOMRect): boolean {
   const cs = getComputedStyle(face);
   const corners = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map((r) => parseFloat(r) || 0);
@@ -380,21 +367,13 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
   const pane = document.createElement("div");
   Object.assign(pane.style, {
     position: "absolute", left: "0px", top: "0px", overflow: "hidden", willChange: "transform, width, height",
-    backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, boxShadow: cs.boxShadow,
+    backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, boxShadow: cs.boxShadow, backdropFilter: cs.backdropFilter,
   });
-  const gloss = document.createElement("div");
-  Object.assign(gloss.style, {
-    position: "absolute", inset: "0", borderRadius: "inherit",
-    backgroundImage: "linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.03) 60%, rgb(255 255 255 / 0.08))",
-    boxShadow: "inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 0 0 0.5px rgb(255 255 255 / 0.45)",
-  });
-  // The words in the bubble's colours, and over them the same words in the box's, which fade.
+  // The words, in the bubble's own colours from the first frame.
   const look = copyOf(bubble, start.width);
   look.classList.add("flight-words");
   const stamps = [...look.querySelectorAll<HTMLElement>(".float-end")];
   const words = origin.kind === "text" ? bubble.querySelector<HTMLElement>("[data-flight-text]") : null;
-  const field = words ? copyOf(bubble, start.width) : null;
-  field?.classList.add("flight-field");
   let scale0 = 1;
   let x0 = box.left;
   let y0 = box.top + (box.height - start.height) / 2;
@@ -407,15 +386,29 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
     x0 = origin.x - (wcs.direction === "rtl" ? w.right - start.left : w.left - start.left) * scale0;
     y0 = origin.y - (w.top - start.top + lineHeight / 2) * scale0;
   }
-  for (const el of [look, field]) if (el) Object.assign(el.style, { transformOrigin: "0 0", willChange: "transform" });
-  pane.append(gloss, look);
-  if (field) pane.append(field);
-  // The bubble whole, with its tail: it comes in over the pane just as the two match, so nothing changes at the landing.
-  const whole = copyOf(bubble, start.width);
-  whole.style.opacity = "0";
-  ghost.append(pane, whole);
+  Object.assign(look.style, { transformOrigin: "0 0", willChange: "transform" });
+  // Sent bubbles are a shade lighter the higher they stand (globals.css, bubble-light): the pane wears the shade of the place it
+  // lands in from the start, so it doesn't step from one to the other as it gets there.
+  const shade = document.createElement("div");
+  const lit = getComputedStyle(face, "::before");
+  const shaded = lit.content !== "none" && lit.display !== "none" && lit.position === "absolute";
+  if (shaded) Object.assign(shade.style, { position: "absolute", inset: "0px", backgroundColor: lit.backgroundColor, opacity: lit.opacity });
+  pane.append(shade, look);
+  // The tail comes out of the corner just before it lands.
+  const tail = face.querySelector<SVGElement>(":scope > [data-tail]");
+  const tip = tail && getComputedStyle(tail).display !== "none" ? (tail.cloneNode(true) as SVGElement) : null;
+  const tipAt = tip ? tail!.getBoundingClientRect() : null;
+  if (tip && tipAt) Object.assign(tip.style, { position: "absolute", left: "0px", top: "0px", right: "auto", width: `${tipAt.width}px`, height: `${tipAt.height}px` });
+  ghost.append(pane);
+  if (tip) ghost.append(tip);
 
   bubble.style.visibility = "hidden";
+  // A voice message's photo stands beside its pill: it isn't carried in the pane, and pops up in its place as the pill nears.
+  const photo = bubble.querySelector<HTMLElement>(".voice-key");
+  if (photo) {
+    photo.style.visibility = "visible";
+    photo.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.07)", opacity: 1, offset: 0.65 }, { transform: "scale(1)", opacity: 1 }], { duration: 340, delay: 240, easing: "ease-out", fill: "backwards" });
+  }
   document.body.appendChild(ghost);
   flying.add(id);
   document.querySelector<HTMLElement>("[data-composer-pill]")?.animate(
@@ -434,6 +427,7 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
   const finish = () => {
     cancelAnimationFrame(raf);
     flying.delete(id);
+    if (photo) photo.style.visibility = "";
     bubble.style.visibility = "";
     ghost.remove();
   };
@@ -457,15 +451,18 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
     const indent = Math.min(mix(x0, d.left, pa) - left, Math.max(-inset.left, right - left - start.width * s));
     const move = `translate3d(${indent}px, ${mix(y0, d.top, pt) - up + slack}px, 0) scale(${s})`;
     look.style.transform = move;
-    if (field) field.style.transform = move;
-    const tint = easeOut(clamp01(t / 90));
-    pane.style.opacity = String(clamp01(0.4 + (t / 45) * 0.6));
-    gloss.style.opacity = String(1 - clamp01(t / 320));
-    look.style.opacity = String(field ? tint : easeOut(clamp01((t - 40) / 200)));
-    if (field) field.style.opacity = String(1 - tint);
+    // One colour all the way: the pane is the bubble's from the moment it leaves the box, and nothing is laid over it.
+    if (!words) look.style.opacity = String(easeOut(clamp01((t - 30) / 180)));
     for (const el of stamps) el.style.opacity = String(clamp01((pa - 0.6) / 0.35));
-    whole.style.transform = `translate3d(${d.left}px, ${d.top}px, 0)`;
-    whole.style.opacity = String(clamp01((Math.min(pt, pf, pa) - 0.96) / 0.035));
+    if (tip && tipAt) {
+      const out = clamp01((pa - 0.9) / 0.1);
+      const mirrored = getComputedStyle(tail!).transform.startsWith("matrix(-1") || getComputedStyle(tail!).scale.startsWith("-1");
+      tip.style.scale = `${mirrored ? -out : out} ${out}`;
+      tip.style.transform = "none";
+      tip.style.transformOrigin = mirrored ? "0% 0%" : "100% 0%";
+      tip.style.translate = `${d.left + (tipAt.left - start.left) + (mirrored ? 0 : 0)}px ${up}px`;
+      tip.style.opacity = out > 0 ? "1" : "0";
+    }
   };
   const frame = (now: number) => {
     if (!bubble.isConnected) return finish();
@@ -481,8 +478,8 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
     const d = bubble.getBoundingClientRect();
     const y = landing(d, scroller);
     place({ left: d.left, right: d.right, top: y, bottom: y + d.height }, pt, pf, pa, (now - t0) / slow);
-    if (field && pt > 0.5) for (const ta of document.querySelectorAll<HTMLTextAreaElement>("textarea[data-sent]")) delete ta.dataset.sent;
-    ghost.style.opacity = getComputedStyle(bubble).opacity;
+    if (words && pt > 0.5) for (const ta of document.querySelectorAll<HTMLTextAreaElement>("textarea[data-sent]")) delete ta.dataset.sent;
+    if (shaded) shade.style.opacity = lit.opacity;
     if ((top.done && foot.done && across.done) || (now - t0) / slow > 1400) return finish();
     raf = requestAnimationFrame(frame);
   };

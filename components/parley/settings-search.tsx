@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, animate, usePresence } from "motion/react";
+import { AnimatePresence, useIsPresent } from "motion/react";
+import { SearchMorph } from "./search-morph";
 import * as motion from "motion/react-m";
 import { Bell, CircleHelp, Compass, Database, Gem, Lock, MessageCircle, Palette, Search, ShieldCheck, ShieldHouse, Smartphone, Store, User, X, type LucideIcon } from "lucide-react";
 import { useI18n } from "./i18n";
@@ -93,9 +94,8 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
   // left on coming back.
   const split = useIsSplit();
   const away = usePathname() !== "/settings" && !split;
-  const [present, safeToRemove] = usePresence();
+  const present = useIsPresent();
   const root = useRef<HTMLDivElement>(null);
-  const field = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(() => (restored ? keptSearch().query : ""));
   const [recent, setRecent] = useState<string[]>(() => readRecent());
@@ -107,51 +107,12 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
     return () => document.documentElement.removeAttribute("data-settings-search");
   }, [present]);
 
-  // The field: from the glass with Search in it to the width of the top, on a spring; back again as it closes.
-  const at = useRef({ p: 0, dy: 0 }).current;
-  const clock = useRef<{ stop: () => void } | null>(null);
-  const paint = (p: number) => {
-    at.p = p;
-    const f = field.current;
-    const r = root.current;
-    if (!f || !r) return;
-    r.style.setProperty("--search-in", Math.min(1, Math.max(0, p)).toFixed(3));
-    if (!from) return;
-    const box = f.getBoundingClientRect();
-    // The field's own box at rest; its clip starts at the glass's place inside it.
-    const l = Math.max(0, from.left - box.left);
-    const rr = Math.max(0, box.right - from.right);
-    const k = Math.max(0, p);
-    // The key's own height too: the search keys stand a little higher than the field comes to rest.
-    const dy = (from.top + from.height / 2 - (box.top + box.height / 2 - at.dy)) * (1 - k);
-    at.dy = dy;
-    f.style.clipPath = `inset(0px ${(rr * (1 - k)).toFixed(1)}px 0px ${(l * (1 - k)).toFixed(1)}px round 22px)`;
-    f.style.transform = dy ? `translateY(${dy.toFixed(1)}px)` : "";
-    // What is in it comes along from the key rather than waiting under the clip.
-    for (const c of f.children) (c as HTMLElement).style.transform = k < 1 ? `translateX(${((l - 4) * (1 - k)).toFixed(1)}px)` : "";
-  };
+  // The key it opens from and the one beside it are drawn by the search itself while it is up (search-morph.tsx).
   useLayoutEffect(() => {
-    if (restored || reduce) {
-      paint(1);
-      if (!restored) input.current?.focus({ preventScroll: true });
-      return;
-    }
-    paint(0);
-    clock.current = animate(0, 1, { type: "spring", visualDuration: 0.4, bounce: 0, onUpdate: paint });
-    // Typing starts at once: the keyboard comes up with the field.
-    input.current?.focus({ preventScroll: true });
-    return () => clock.current?.stop();
-    // Once, as it opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    document.documentElement.toggleAttribute("data-search-morphing", true);
+    return () => document.documentElement.removeAttribute("data-search-morphing");
   }, []);
-  useEffect(() => {
-    if (present) return;
-    clock.current?.stop();
-    if (reduce) return void safeToRemove?.();
-    clock.current = animate(at.p, 0, { type: "spring", visualDuration: 0.3, bounce: 0, onUpdate: paint, onComplete: () => safeToRemove?.() });
-    // Once, as it goes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [present]);
+  const [frame] = useState(() => (from ? { end: Math.max(0, area.right - from.right), top: from.top - area.top } : null));
 
   const q = words(query);
   const results = useMemo(() => {
@@ -233,29 +194,22 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
     >
       {/* The page under it gives way. */}
       <div aria-hidden className="absolute inset-0 bg-background" style={{ opacity: "var(--search-in)" }} />
-      <div className="relative flex h-[calc(env(safe-area-inset-top)+66px)] shrink-0 items-end gap-2 ps-3 pe-4 pb-2.5 md:px-4">
-        <div ref={field} className="glass flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-3.5">
-          <Search size={18} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
-          <input
-            ref={input}
-            type="search"
-            enterKeyHint="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("settings.search.placeholder")}
-            aria-label={t("settings.search.placeholder")}
-            className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-          />
-        </div>
-        <button
-          type="button"
-          aria-label={t("common.close")}
-          onClick={close}
-          className="glass grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform active:scale-[0.92]"
-          style={{ opacity: "var(--search-in)", transform: "scale(calc(0.6 + 0.4 * var(--search-in)))" }}
-        >
-          <X size={20} strokeWidth={2} />
-        </button>
+      <div className="relative shrink-0 pb-2.5" style={{ paddingTop: frame ? frame.top : "calc(env(safe-area-inset-top) + 11px)", paddingInline: frame ? frame.end : 16 }}>
+        <SearchMorph
+          glass="glass"
+          still={restored}
+          onStep={(p) => root.current?.style.setProperty("--search-in", p.toFixed(3))}
+          onClose={close}
+          closeLabel={t("common.close")}
+          inputRef={input}
+          autoFocus={!restored}
+          data-focus-free
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("settings.search.placeholder")}
+          aria-label={t("settings.search.placeholder")}
+        />
       </div>
       <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pt-3 pb-28" style={{ opacity: "var(--search-in)", transform: "translateY(calc((1 - var(--search-in)) * 14px))" }}>
         {results ? (

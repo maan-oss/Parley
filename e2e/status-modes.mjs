@@ -1,7 +1,7 @@
 // The status on your photo (Settings), and what came with it: two accounts, for real.
 // - Ada picks Do Not Disturb from the dot on her photo: Ben's chat with her shows it on her picture at once, a call to her
 //   doesn't ring and is kept as missed. Focus and Online follow the same way.
-// - The search key in Calls opens into a field and its close puts the filters back.
+// - The search key in Settings stretches into a field and its close puts the keys back; Calls keeps its own search bar.
 // - A channel post's thumbs: up, then down takes the up away, then off.
 // Needs PARLEY_URL only.
 import { chromium } from "playwright-core";
@@ -47,10 +47,12 @@ await check("it is kept across a reload", async () => { await a.reload(); await 
 await check("a call to someone on Do Not Disturb doesn't ring", async () => { await b.getByRole("button", { name: /voice call|^Call/i }).first().click({ timeout: T }); await b.waitForTimeout(4000); if (await a.getByRole("button", { name: /^(Accept|Answer)/ }).count()) throw new Error("it rang"); await b.getByRole("button", { name: /End call|Hang up|Cancel/i }).first().click({ timeout: 4000 }).catch(() => {}); });
 await check("Focus, then Online", async () => { await b.goto(url); await pick("Focus"); await seen("focus"); await pick("Online"); await seen("online"); });
 await check("the search key opens and closes", async () => {
-  await a.goto(`${BASE}/calls`); const row = a.locator("[data-search-open]"); await row.waitFor({ timeout: T });
-  await a.locator("[data-search-field]").first().click(); await a.locator("[data-search-open=true]").waitFor({ timeout: T });
-  if (!(await a.evaluate(() => document.activeElement?.tagName === "INPUT"))) throw new Error("not typing");
-  await a.getByRole("button", { name: "Cancel", exact: true }).first().click(); await a.locator("[data-search-open=false]").waitFor({ timeout: T });
+  await a.goto(`${BASE}/settings`); const morph = a.locator("[data-search-morph]");
+  await a.locator("[data-morph-key] button").first().click({ timeout: T }); await morph.waitFor({ timeout: T });
+  await a.waitForFunction(() => document.activeElement?.tagName === "INPUT" && document.querySelector("[data-search-field]").offsetWidth > 200, null, { timeout: T });
+  await morph.locator("> button").click(); await morph.waitFor({ state: "detached", timeout: T });
+  await a.locator("[data-morph-key] button").first().waitFor({ timeout: T });
+  await a.goto(`${BASE}/calls`);
   await a.getByRole("radio", { name: "Missed" }).or(a.getByRole("tab", { name: "Missed" })).or(a.getByRole("button", { name: "Missed" })).first().click({ timeout: T });
 });
 await check("a post's thumbs: one at a time", async () => {

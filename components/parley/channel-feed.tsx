@@ -1,10 +1,11 @@
 "use client";
 
+import { SearchMorph } from "./search-morph";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { BarChart3, Bell, BellOff, CalendarClock, Ellipsis, Eraser, Flag, ImagePlus, LogOut, Plus, Radio, Search, X } from "lucide-react";
+import { CircleX, BarChart3, Bell, BellOff, CalendarClock, Ellipsis, Eraser, Flag, ImagePlus, LogOut, Plus, Radio, Search, X } from "lucide-react";
 import {
   cancelScheduledChannelPost,
   clearChannelPosts,
@@ -61,7 +62,6 @@ const CHANNEL_VIDEO_BYTES = 12 * 1024 * 1024;
 type Confirm = "unfollow" | "report" | "clear" | "delete" | { remove: ChannelPost } | null;
 // The header's row, over the posts.
 const HEADER = "absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-5 md:pt-4";
-const BAR = { type: "tween", duration: 0.36, ease: [0.32, 0.72, 0, 1] } as const;
 
 type Refusal = Pick<Failure, "error" | "code" | "vars">;
 
@@ -500,37 +500,29 @@ export function ChannelFeed({ id }: { id: string }) {
         <span aria-hidden data-on className="edge-blur visible! opacity-100!"><i /><i /><i /></span>
         <AnimatePresence initial={false} mode="popLayout">
           {search !== null ? (
-            <motion.div key="search" data-channel-search initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} className="flex w-full items-center gap-2">
-              <motion.button type="button" aria-label={t("thread.search.close")} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={BAR} onClick={closeSearch} className="crisp-face grid size-11 shrink-0 place-items-center rounded-full active:scale-[0.92]">
-                <BackChevron size={22} className="rtl:-scale-x-100" />
-              </motion.button>
-              <motion.label
-                data-search-field
-                initial={{ clipPath: `inset(0px ${dir === "rtl" ? "calc(100% - 44px)" : "0px"} 0px ${dir === "rtl" ? "0px" : "calc(100% - 44px)"} round 22px)` }}
-                animate={{ clipPath: "inset(0px 0px 0px 0px round 22px)" }}
-                transition={BAR}
-                className="crisp-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1"
+            <motion.div key="search" data-channel-search exit={{ opacity: 1 }} className="flex w-full items-center">
+              <SearchMorph
+                solo
+                glass="crisp-face"
+                autoFocus
+                data-focus-free
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") closeSearch();
+                  if (e.key === "Enter") showMatch(matchNow);
+                }}
+                placeholder={t("settings.search.placeholder")}
+                aria-label={t("settings.search.placeholder")}
+                closeLabel={t("thread.search.close")}
+                onClose={closeSearch}
               >
-                <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
-                <input
-                  autoFocus
-                  data-focus-free
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") closeSearch();
-                    if (e.key === "Enter") showMatch(matchNow);
-                  }}
-                  placeholder={t("settings.search.placeholder")}
-                  aria-label={t("settings.search.placeholder")}
-                  className="min-w-0 flex-1 bg-transparent py-1 text-[16px] outline-none placeholder:text-muted-foreground"
-                />
                 {search && (
-                  <button type="button" aria-label={t("chats.search.clear")} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground hover:text-foreground active:scale-90">
-                    <X size={20} strokeWidth={2} aria-hidden />
+                  <button type="button" aria-label={t("chats.search.clear")} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground hover:text-foreground">
+                    <CircleX size={18} strokeWidth={2} aria-hidden />
                   </button>
                 )}
-              </motion.label>
+              </SearchMorph>
             </motion.div>
           ) : (
             <motion.div key="bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.2 }} className="flex w-full items-center gap-2">

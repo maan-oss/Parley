@@ -227,9 +227,6 @@ type BarProps = {
   liftPad?: string;
   // Stays put when the list scrolls (a sheet whose field takes the title's place).
   stays?: boolean;
-  // What stands beside a search key at rest (the list's filters): the field is then only a round key, and opened it stretches
-  // across as the filters fold up into its close.
-  filters?: ReactNode;
   // Room kept at the field's end while it isn't lifted (a sheet's close beside it, once its title has tucked away).
   reserve?: number;
 };
@@ -323,7 +320,6 @@ function SearchBarView({
   liftPad = "pt-[calc(env(safe-area-inset-top)+8px)]",
   reserve = 0,
   stays = false,
-  filters,
 }: BarProps & { on: boolean; onLift: () => void; onDrop: () => void; rowRef: RefObject<HTMLDivElement | null> }) {
   const { t, dir } = useI18n();
   const own = useRef<HTMLInputElement>(null);
@@ -340,34 +336,26 @@ function SearchBarView({
   useEffect(() => {
     latest.current = value;
   });
-  // A computer's field opens too, though nothing lifts there.
-  const [typing, setTyping] = useState(false);
   const leaveSoon = () =>
     window.setTimeout(() => {
-      if (!latest.current && document.activeElement !== field.current) {
-        setTyping(false);
-        onDrop();
-      }
+      if (!latest.current && document.activeElement !== field.current) onDrop();
     }, 140);
   const stop = () => {
     onValue("");
-    setTyping(false);
     field.current?.blur();
     onDrop();
   };
   const split = useIsSplit();
   useScrollsAway(rowRef, !split && !on && !value && !stays);
-  const morphs = filters !== undefined;
-  const open = !morphs || on || typing || !!value;
   return (
     <div ref={rowRef} className={cn("relative z-[1] shrink-0", className, on && liftPad)}>
-      <div className={cn("relative flex items-center overflow-x-clip [overflow-clip-margin:4px]", morphs && "search-morph gap-2 [overflow-clip-margin:14px]")} data-search-open={morphs ? (open ? "true" : "false") : undefined}>
+      <div className="relative flex items-center overflow-x-clip [overflow-clip-margin:4px]">
         <label
           data-search-field
-          className={cn("search-field flex h-11 min-w-0 items-center gap-2.5 rounded-full", morphs ? "search-morph-field relative shrink-0 overflow-hidden" : "flex-1 px-4")}
-          style={morphs ? undefined : { marginInlineEnd: on ? room : reserve, transition: `margin ${LONG}ms ${CURVE}` }}
+          className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full px-4"
+          style={{ marginInlineEnd: on ? room : reserve, transition: `margin ${LONG}ms ${CURVE}` }}
         >
-          <Search size={morphs ? 19 : 17} strokeWidth={morphs ? 1.9 : 2} className={cn("shrink-0", morphs ? "search-morph-mark" : "text-muted-foreground")} />
+          <Search size={17} className="shrink-0 text-muted-foreground" />
           <input
             ref={field}
             value={value}
@@ -375,10 +363,7 @@ function SearchBarView({
               if (on) listToTop(rowRef.current);
               onValue(e.target.value);
             }}
-            onFocus={() => {
-              setTyping(true);
-              onLift();
-            }}
+            onFocus={onLift}
             onBlur={leaveSoon}
             onKeyDown={(e) => {
               if (e.key === "Escape") {
@@ -393,7 +378,7 @@ function SearchBarView({
             enterKeyHint="search"
             autoComplete="off"
             autoFocus={autoFocus}
-            className={cn("min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground", morphs && "search-morph-input")}
+            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
           />
           <AnimatePresence>
             {value && (
@@ -416,27 +401,9 @@ function SearchBarView({
             )}
           </AnimatePresence>
         </label>
-        {morphs && (
-          <div className="search-morph-rest glass relative h-11 min-w-0 overflow-hidden rounded-full">
-            <div className="search-morph-filters h-full" inert={open || undefined}>
-              {filters}
-            </div>
-            <button
-              type="button"
-              aria-label={t("common.cancel")}
-              tabIndex={open ? 0 : -1}
-              aria-hidden={!open || undefined}
-              onPointerDown={(e) => e.preventDefault()}
-              onClick={stop}
-              className="search-morph-close absolute inset-0 grid place-items-center"
-            >
-              <X size={20} strokeWidth={2.1} />
-            </button>
-          </div>
-        )}
         {/* Pressing it keeps the field's focus until its own click, so the field doesn't put itself down first and slide the
             button away from under the finger. */}
-        {!morphs && <button
+        <button
           ref={cancel}
           type="button"
           tabIndex={on ? 0 : -1}
@@ -449,7 +416,7 @@ function SearchBarView({
           style={{ transform: `translateX(${on ? 0 : (dir === "rtl" ? -1 : 1) * (room + 6)}px)`, opacity: on ? 1 : 0, transition: `transform ${LONG}ms ${CURVE}, opacity ${LONG}ms ${CURVE}` }}
         >
           {t("common.cancel")}
-        </button>}
+        </button>
       </div>
     </div>
   );

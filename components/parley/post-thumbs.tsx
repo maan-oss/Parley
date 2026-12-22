@@ -1,15 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { Reaction } from "@/lib/channel";
 import { useI18n } from "./i18n";
 
-// Thumbs up and thumbs down under a channel's post: two halves of one pill. Pressed, the thumb jumps out of its half, up for
-// one and down for the other, and drops back into it lit, its colour glowing out from under it; pressed again, the light goes
-// out. They are the post's 👍 and 👎, and only one of them can be on.
+// Thumbs up and thumbs down under a channel's post: two halves of one pill. Pressed, the thumb up leaps right out of its half,
+// big, and drops back into it; the thumb down shakes its head. Each half is lit from inside in its colour while it is on, and
+// pressed again the light goes out. They are the post's 👍 and 👎, and only one of them can be on.
+// A solid hand and its cuff, the cuff cut away from it by a thin gap; turned about, it is the thumb down.
+function Hand({ down }: { down?: boolean }) {
+  return (
+    <svg viewBox="0 0 25 25" width={23} height={23} fill="currentColor" aria-hidden style={down ? { transform: "rotate(180deg)" } : undefined}>
+      <path d="M7.2 10.9C5.9 12.7 5.3 14.6 5.3 16.9c0 2.3.8 4.2 2.2 5.7C4 22.9 1.2 20.5 1.2 16.7 1.2 13 3.6 10.7 7.2 10.9Z" />
+      <path d="M9.3 11.2C10.9 9.4 13 5.9 14.7 2.4 15.6.6 18.4 1.2 18 3.6 17.7 5.4 17 7 16.5 8.6 16.2 9.5 16.7 10 17.5 10H21.3C23.6 10 24 13 22.5 13.9 23.9 14.7 23.7 16.9 22.3 17.5 23.4 18.4 23 20.3 21.7 20.7 22.2 22.2 21.3 23.4 19.4 23.4H14C9.9 23.4 7 20.6 7 16.8 7 14.5 7.9 12.7 9.3 11.2Z" />
+    </svg>
+  );
+}
+
 const UP = "👍";
 const DOWN = "👎";
 
@@ -20,7 +29,6 @@ export function PostThumbs({ reactions, onReact }: { reactions: Reaction[]; onRe
     const r = reactions.find((x) => x.emoji === emoji);
     const other = reactions.find((x) => x.emoji === (emoji === UP ? DOWN : UP));
     const on = !!r?.mine;
-    const Icon = emoji === UP ? ThumbsUp : ThumbsDown;
     return (
       <button
         type="button"
@@ -35,18 +43,18 @@ export function PostThumbs({ reactions, onReact }: { reactions: Reaction[]; onRe
           }
           onReact(emoji);
         }}
-        className={cn("thumb-half glass-tile relative flex h-9 min-w-[46px] items-center justify-center gap-1.5 px-3 text-[13px] font-semibold tabular-nums", emoji === UP ? "rounded-s-full rounded-e-[7px]" : "rounded-s-[7px] rounded-e-full", on && "thumb-on")}
+        className={cn("thumb-half press-quiet relative flex h-10 min-w-[56px] items-center justify-center gap-1.5 px-4 text-[13px] font-semibold tabular-nums", emoji === UP ? "rounded-s-[20px] rounded-e-[5px]" : "rounded-s-[5px] rounded-e-[20px]", on && "thumb-on")}
       >
-        <span aria-hidden className="thumb-glow absolute inset-0 rounded-[inherit]" />
-        <span aria-hidden key={jump.who === emoji ? jump.n : 0} className={cn("relative z-[1] inline-flex", jump.who === emoji && on && (emoji === UP ? "thumb-jump-up" : "thumb-jump-down"))}>
-          <Icon size={17} fill="currentColor" strokeWidth={1.4} />
+        <span aria-hidden className="thumb-glow absolute inset-0 overflow-hidden rounded-[inherit]" />
+        <span aria-hidden key={jump.who === emoji ? jump.n : 0} className={cn("relative z-[2] inline-flex", jump.who === emoji && on && (emoji === UP ? "thumb-jump-up" : "thumb-jump-down"))}>
+          <Hand down={emoji === DOWN} />
         </span>
         {!!r?.count && <span className="relative">{format.number(r.count)}</span>}
       </button>
     );
   };
   return (
-    <span className="inline-flex gap-[2px]" data-post-thumbs>
+    <span className="relative z-[1] inline-flex gap-[3px]" data-post-thumbs>
       {half(UP)}
       {half(DOWN)}
     </span>

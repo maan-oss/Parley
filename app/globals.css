@@ -2808,27 +2808,15 @@ body[data-select-bar] [data-toasts] {
 }
 
 
-/* A message in flight from the box (lib/send-flight.ts): the copy in the box's own colours, on top of the bubble's,
-   fading as the bubble's colour comes in. Its time and ticks stay hidden; they arrive with the bubble. */
-.flight-field {
-  --bubble-out: transparent;
-  --bubble-in: transparent;
-  --bubble-out-text: var(--foreground);
-  --bubble-out-shadow: none;
-  --bubble-in-shadow: none;
-  --bubble-backdrop: none;
-}
+/* A message in flight from the box (lib/send-flight.ts). */
 /* The words of a message being poured out of the box: their own colours, on the pane that carries them. */
 .flight-words {
   --bubble-out: transparent;
   --bubble-out-shadow: none;
   --bubble-backdrop: none;
 }
+.flight-words .voice-key,
 .flight-words [data-bubble-face] > svg:first-child {
-  visibility: hidden;
-}
-.flight-field .float-end,
-.flight-field svg {
   visibility: hidden;
 }
 
@@ -6487,29 +6475,9 @@ html[data-message-style="edge"] [data-bubble-face][data-mine] {
 @keyframes act-line {
   to { background-position: 0% 0; }
 }
-.act-mic { color: var(--act-a); }
-.act-mic svg { stroke: color-mix(in oklab, var(--act-a) 60%, var(--act-b)); animation: act-mic 1.6s ease-in-out infinite; }
-@keyframes act-mic {
-  50% { stroke: var(--act-b); opacity: 0.72; }
-}
-/* A voice as dots: each is a bar at its full height drawn down to a dot, let up and down in its own time. */
-.act-voice {
-  display: block;
-  width: 3px;
-  border-radius: 3px;
-  background: color-mix(in oklab, var(--foreground) 62%, transparent);
-  transform: scaleY(var(--low));
-  animation: act-voice 1.2s ease-in-out infinite;
-}
-@keyframes act-voice {
-  0%, 100% { transform: scaleY(var(--low)); opacity: 0.55; }
-  18% { transform: scaleY(0.62); opacity: 0.95; }
-  34% { transform: scaleY(var(--low)); opacity: 0.6; }
-  56% { transform: scaleY(1); opacity: 1; }
-  74% { transform: scaleY(0.34); opacity: 0.8; }
-}
-.act-still :is(.act-bar, .act-dot, .act-line, .act-voice, .act-mic svg) { animation: none; }
-.act-still .act-voice { transform: scaleY(0.6); }
+/* A voice as dots (VoiceDots in messages.tsx): each is a thin bar drawn down to a dot, let up and down by the voice. */
+.act-voice { display: block; width: 2.5px; height: 24px; border-radius: 2px; background: color-mix(in oklab, var(--foreground) 62%, transparent); }
+.act-still :is(.act-bar, .act-dot, .act-line) { animation: none; }
 html[data-power-save="true"] .act-line { animation: none; }
 
 /* What happened in a chat (someone joined, a timer was set): Telegram's centred pill, a shade of the background itself rather
@@ -6531,7 +6499,8 @@ html[data-power-save="true"] .act-line { animation: none; }
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: color-mix(in oklab, var(--bubble-out) 80%, var(--bubble-out-text));
+    /* A veil, not a coat: what the bubble's style or look draws (a pale tint, a gradient, glass) shows through it. */
+    background: color-mix(in oklab, var(--bubble-out-text) 17%, transparent);
     pointer-events: none;
     animation: bubble-light linear both;
     animation-timeline: view(block);
@@ -6541,7 +6510,7 @@ html[data-power-save="true"] .act-line { animation: none; }
     to { opacity: 1; }
   }
 }
-html[data-power-save="true"] [data-bubble-face][data-mine]::before { display: none; }
+html:is([data-power-save="true"], [data-message-style="outline"], [data-message-style="edge"]) [data-bubble-face][data-mine]::before { display: none; }
 
 /* A ring just answered (call-answer.ts): the call's own keys wait for the one that is on its way to become End. */
 html[data-answering] [data-call-controls] > * { opacity: 0; }
@@ -6596,28 +6565,43 @@ html[data-answering] [data-call-controls] > * { opacity: 0; }
 .mode-name-on { opacity: 1; filter: none; scale: 1; }
 
 /* ----- A channel post's thumbs (post-thumbs.tsx) ----- */
-.thumb-half { transition: color 260ms ease-out, scale 180ms ease-out; }
-.thumb-glow { opacity: 0; scale: 0.6; transition: opacity 420ms ease-out, scale 520ms cubic-bezier(0.22, 1, 0.36, 1); }
-.thumb-half[data-thumb="up"] .thumb-glow { background: radial-gradient(60% 90% at 42% 55%, rgb(52 211 100 / 0.6), rgb(52 211 100 / 0.14) 90%); }
-.thumb-half[data-thumb="down"] .thumb-glow { background: radial-gradient(60% 90% at 58% 45%, rgb(255 80 80 / 0.55), rgb(255 80 80 / 0.13) 90%); }
-.thumb-on .thumb-glow { opacity: 1; scale: 1; }
-.thumb-on[data-thumb="up"] { color: #0f7a35; }
-.thumb-on[data-thumb="down"] { color: #c3252b; }
-.dark .thumb-on[data-thumb="up"] { color: #5fe08a; }
-.dark .thumb-on[data-thumb="down"] { color: #ff8a8a; }
-.thumb-jump-up { animation: thumb-up 720ms linear; }
-.thumb-jump-down { animation: thumb-down 720ms linear; }
-@keyframes thumb-up {
-  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1); }
-  36% { transform: translateY(-32px) rotate(-16deg) scale(1.55); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
-  66% { transform: translateY(2px) rotate(3deg) scale(0.9); animation-timing-function: ease-out; }
-  82% { transform: translateY(-2.5px) rotate(-3deg) scale(1.05); animation-timing-function: ease-in-out; }
+.thumb-half {
+  background: color-mix(in oklab, var(--surface) 88%, var(--foreground) 3%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -3px 6px -3px rgb(0 0 0 / 0.07), inset 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 3px 8px -4px rgb(0 0 0 / 0.16);
+  color: var(--foreground);
+  transition: scale 420ms linear(0, 0.12, 0.36, 0.62, 0.84, 0.98, 1.06, 1.08, 1.07, 1.04, 1.015, 1), color 420ms ease-out;
 }
+.dark .thumb-half { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), inset 0 0 0 0.5px rgb(255 255 255 / 0.09), 0 3px 8px -4px rgb(0 0 0 / 0.5); }
+.thumb-half:active { scale: 0.87; transition-duration: 110ms, 420ms; transition-timing-function: ease-out; }
+/* The light is a soft block a little smaller than the half, so the half's own edge stays pale. */
+.thumb-glow { opacity: 0; transition: opacity 420ms ease-out; }
+.thumb-glow::before { content: ""; position: absolute; inset: 14% 13%; border-radius: 12px; filter: blur(8px); }
+.thumb-half[data-thumb="up"] .thumb-glow::before { background: rgb(74 255 110 / 0.62); }
+.thumb-half[data-thumb="down"] .thumb-glow::before { background: rgb(255 92 104 / 0.55); }
+.thumb-on .thumb-glow { opacity: 1; transition-duration: 160ms; }
+.thumb-on { transition-duration: 420ms, 140ms; }
+.thumb-on[data-thumb="up"] { color: #0aa331; }
+.thumb-on[data-thumb="down"] { color: #e5142f; }
+.dark .thumb-on[data-thumb="up"] { color: #3be266; }
+.dark .thumb-on[data-thumb="down"] { color: #ff5a68; }
+/* Up: it leaves its half altogether, big, hangs there a moment, drops back in small and swells to its size. */
+.thumb-jump-up { animation: thumb-up 860ms linear; transform-origin: 50% 80%; }
+@keyframes thumb-up {
+  0% { transform: scale(0.82); animation-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1); }
+  27% { transform: translate(-5px, -34px) rotate(-7deg) scale(2.5); animation-timing-function: linear; }
+  41% { transform: translate(-6px, -35px) rotate(-9deg) scale(2.55); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.6); }
+  61% { transform: translate(0, 0) rotate(5deg) scale(0.92); animation-timing-function: ease-out; }
+  71% { transform: translate(0, 2px) rotate(2deg) scale(0.8); animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1); }
+  88% { transform: rotate(-1deg) scale(1.04); animation-timing-function: ease-in-out; }
+}
+/* Down: it shakes its head. */
+.thumb-jump-down { animation: thumb-down 760ms linear; }
 @keyframes thumb-down {
-  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1); }
-  36% { transform: translateY(26px) rotate(-16deg) scale(1.55); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
-  66% { transform: translateY(-2px) rotate(3deg) scale(0.9); animation-timing-function: ease-out; }
-  82% { transform: translateY(2.5px) rotate(-3deg) scale(1.05); animation-timing-function: ease-in-out; }
+  0% { transform: scale(0.84); animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1); }
+  20% { transform: translateX(-9px) rotate(-9deg); animation-timing-function: cubic-bezier(0.45, 0, 0.45, 1); }
+  45% { transform: translateX(8px) rotate(13deg); animation-timing-function: cubic-bezier(0.45, 0, 0.45, 1); }
+  66% { transform: translateX(-4px) rotate(-5deg); animation-timing-function: ease-in-out; }
+  84% { transform: translateX(1.5px) rotate(2deg); animation-timing-function: ease-in-out; }
 }
 
 /* ----- What a slider is set to, over its knob (slide-preview.tsx) ----- */
@@ -6637,32 +6621,28 @@ html[data-answering] [data-call-controls] > * { opacity: 0; }
   47%, 53% { scale: 1; opacity: 1; }
 }
 
-/* ----- The search that opens out of a key (search-fold.tsx) ----- */
-.search-morph { --key: 44px; --gap: 8px; --morph: 460ms linear(0, 0.043, 0.148, 0.285, 0.43, 0.566, 0.685, 0.783, 0.86, 0.918, 0.959, 0.986, 1.002, 1.011, 1.014, 1.013, 1.011, 1.008, 1.005, 1.003, 1); }
-.search-morph-field { width: var(--key); padding-inline: 12.5px; transition: width var(--morph), padding var(--morph), background-color 200ms ease-out, box-shadow 200ms ease-out; }
-.search-morph-rest { width: calc(100% - var(--key) - var(--gap)); transition: width var(--morph); }
-.search-morph[data-search-open="true"] .search-morph-field { width: calc(100% - var(--key) - var(--gap)); padding-inline: 16px; }
-.search-morph[data-search-open="true"] .search-morph-rest { width: var(--key); }
-/* Folded, the field is all of the key, so a press anywhere on it starts typing. */
-.search-morph-input { transition: opacity 200ms ease-out, filter 260ms ease-out; }
-.search-morph[data-search-open="false"] .search-morph-input { position: absolute; inset: 0; opacity: 0; filter: blur(5px); cursor: pointer; }
-.search-morph-filters { transform-origin: 0 50%; transition: opacity 200ms ease-out, filter 260ms ease-out, scale 320ms cubic-bezier(0.32, 0.72, 0, 1); }
-.search-morph[data-search-open="true"] .search-morph-filters { opacity: 0; filter: blur(7px); scale: 0.92; }
-.search-morph-close { opacity: 1; transition: opacity 220ms ease-out 90ms, filter 260ms ease-out 90ms, scale 380ms cubic-bezier(0.34, 1.4, 0.5, 1) 60ms; }
-.search-morph[data-search-open="false"] .search-morph-close { opacity: 0; filter: blur(6px); scale: 0.4; pointer-events: none; transition-delay: 0ms; }
-/* The filters are one strip of glass now: the ones not picked carry no face of their own. */
-.search-morph-filters [role="tab"]:not([aria-selected="true"]) { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.search-morph-filters > :is([role="group"], [role="radiogroup"], [role="tablist"]) { background: none; box-shadow: none; height: 100%; }
+/* ----- The search that opens out of a key (search-morph.tsx): --m is how far open it is, --words how far its words are in ----- */
+.search-morph-words { opacity: var(--words, 0); filter: blur(calc((1 - var(--words, 0)) * 6px)); }
+.search-morph-was { opacity: calc(1 - var(--m, 0) * 1.6); filter: blur(calc(var(--m, 0) * 7px)); scale: calc(1 - var(--m, 0) * 0.35); }
+.search-morph-x { opacity: calc(var(--m, 0) * 1.7 - 0.7); filter: blur(calc((1 - var(--m, 0)) * 6px)); scale: calc(0.55 + var(--m, 0) * 0.45); }
+/* While it is up, the keys it grew from are not also on screen. */
+html[data-search-morphing] [data-morph-key], html[data-search-morphing] [data-morph-key] * { visibility: hidden; transition: none !important; }
 
 /* ----- A voice message's words as they are said (voice-live.tsx) ----- */
+/* The sender's photo, as the key to the words: pressed it gives, and while the words are up a ring stands round it. */
+.voice-key { transition: scale 380ms linear(0, 0.12, 0.38, 0.68, 0.9, 1.03, 1.06, 1.04, 1.01, 1); }
+.voice-key:active { scale: 0.88; transition: scale 100ms ease-out; }
+.voice-key::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: inset 0 0 0 0 var(--foreground); opacity: 0; transition: box-shadow 260ms ease-out, opacity 200ms ease-out; }
+.voice-key[aria-expanded="true"]::after { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 80%, transparent), inset 0 0 0 3.5px var(--surface); opacity: 1; }
 .voice-live { transition: height 420ms cubic-bezier(0.32, 0.72, 0, 1); }
-.voice-live-face { transform-origin: 20px 100%; transition: height 320ms cubic-bezier(0.32, 0.72, 0, 1), scale 420ms cubic-bezier(0.34, 1.3, 0.5, 1), opacity 220ms ease-out, filter 260ms ease-out; }
+.voice-live-face { transform-origin: 34px 100%; transition: height 300ms cubic-bezier(0.32, 0.72, 0, 1), transform 440ms linear(0, 0.1, 0.32, 0.57, 0.78, 0.93, 1.01, 1.035, 1.03, 1.015, 1.005, 1), opacity 200ms ease-out, filter 240ms ease-out; }
 .voice-puff { transition: scale 340ms cubic-bezier(0.34, 1.6, 0.5, 1), opacity 160ms ease-out; }
-.voice-live[data-voice-live="closed"] .voice-live-face { scale: 0.3; opacity: 0; filter: blur(8px); }
+.voice-puff:nth-of-type(1) { transition-delay: 70ms; }
+.voice-live[data-voice-live="closed"] .voice-live-face { transform: translateY(8px) scale(0.86); opacity: 0; filter: blur(9px); }
 .voice-live[data-voice-live="closed"] .voice-puff { scale: 0; opacity: 0; }
-.voice-word { transition: opacity 180ms ease-out; animation: voice-word 260ms ease-out; }
-@keyframes voice-word {
-  from { filter: blur(4px); color: transparent; }
+.voice-letter { animation: voice-letter 300ms ease-out; }
+@keyframes voice-letter {
+  from { opacity: 0; filter: blur(3px); }
 }
-html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .voice-word, .thumb-jump-up, .thumb-jump-down) { animation-duration: 1ms; }
-html:is([data-reduce-motion="true"]) :is(.search-morph *, .mode-key, .mode-name, .slide-bubble, .voice-live, .voice-live *) { transition-duration: 1ms; }
+html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .voice-letter, .thumb-jump-up, .thumb-jump-down) { animation-duration: 1ms; }
+html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .slide-bubble, .voice-live, .voice-live *) { transition-duration: 1ms; }

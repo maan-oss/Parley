@@ -14,6 +14,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { glintMessage } from "./glint";
 import { useReadyWallpaper } from "./wallpaper-ready";
 import { useGlassTone } from "./glass-tone";
+import { SearchMorph } from "./search-morph";
 import { livingSceneOf } from "./living-scene";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
@@ -21,7 +22,7 @@ import { answered } from "@/lib/i18n/errors";
 import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { onViewOnce, viewOnceGone, viewOnceHeld, viewOnceVersion } from "@/lib/view-once";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote, GripVertical } from "lucide-react";
+import { CircleX, ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote, GripVertical } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -1760,56 +1761,41 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               <motion.div
                 key="chat-search"
                 data-chat-search-wrap
-                initial={{ opacity: 0, transform: "translateY(-10px) scale(0.97)" }}
-                animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
-                exit={{ opacity: 0, transform: "translateY(-10px) scale(0.97)", transition: { duration: 0.18, ease: [0.32, 0.72, 0, 1] } }}
-                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                exit={{ opacity: 1 }}
                 className="absolute inset-x-0 top-0 origin-top pt-[env(safe-area-inset-top)]"
               >
                 {/* No band across the chat: a floating field of glass over the wallpaper, a round key beside it to close it, and
                     the kinds of message to look for as glass pills under it, each coming in after the field. */}
                 <div data-chat-search className="mx-auto w-full max-w-[800px] px-3 pt-2 pb-1 md:px-5">
-                  <div className="flex items-center gap-2">
-                    <label data-search-field className="crisp-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1">
-                      <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
-                      <input
-                        autoFocus
-                        // Opened from the menu's Search: the keys come up with it (lib/focus-gate.ts).
-                        data-focus-free
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder={t("thread.search.placeholder")}
-                        className="min-w-0 flex-1 bg-transparent py-1 text-[15.5px] outline-none placeholder:text-muted-foreground"
-                        aria-label={t("thread.search.placeholder")}
-                        onKeyDown={(e) => {
-                          if (e.key === "Escape") {
-                            setSearch(null);
-                            setSearchKind("all");
-                          }
-                        }}
-                      />
-                      {search && (
-                        <button type="button" aria-label={t("chats.search.clear")} onPointerDown={(e) => e.preventDefault()} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
-                          <X size={20} strokeWidth={2} aria-hidden />
-                        </button>
-                      )}
-                    </label>
-                    <motion.button
-                      type="button"
-                      aria-label={t("thread.search.close")}
-                      initial={{ opacity: 0, x: 14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ ...spring, delay: 0.04 }}
-                      onClick={() => {
+                  <SearchMorph
+                    solo
+                    glass="crisp-face"
+                    autoFocus
+                    // Opened from the menu's Search: the keys come up with it (lib/focus-gate.ts).
+                    data-focus-free
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={t("thread.search.placeholder")}
+                    aria-label={t("thread.search.placeholder")}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
                         setSearch(null);
                         setSearchKind("all");
-                        setAsList(false);
-                      }}
-                      className="crisp-face h-11 shrink-0 rounded-full px-4 text-[15px] font-medium text-foreground active:scale-[0.95]"
-                    >
-                      {t("common.cancel")}
-                    </motion.button>
-                  </div>
+                      }
+                    }}
+                    closeLabel={t("thread.search.close")}
+                    onClose={() => {
+                      setSearch(null);
+                      setSearchKind("all");
+                      setAsList(false);
+                    }}
+                  >
+                    {search && (
+                      <button type="button" aria-label={t("chats.search.clear")} onPointerDown={(e) => e.preventDefault()} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-[13px] text-muted-foreground transition-colors hover:text-foreground">
+                        <CircleX size={18} strokeWidth={2} aria-hidden />
+                      </button>
+                    )}
+                  </SearchMorph>
                   {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
                   {/* Room above and under the pills inside the row that scrolls sideways (it clips both ways), so their edges and
                       shadows are whole: they were cut flat along the foot. */}

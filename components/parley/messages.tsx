@@ -63,6 +63,7 @@ import { arrivalOf, useLivePoint } from "./live-points";
 import { AvatarPin, DrawnTrail } from "./live-map";
 import type { ViewerItem } from "./viewer";
 import { ViewOnceViewer } from "./viewer-load";
+import { VoiceDots, VoiceMark } from "./voice-dots";
 import { HeardWords, transcribeNote } from "./voice-transcribe";
 import { useHeard } from "./voice-words";
 import { useI18n } from "./i18n";
@@ -368,6 +369,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const emoji = emojiCount(m);
   const jumbo = emoji > 0 && emoji <= 3 ? emoji : 0;
   const bare = (m.kind === "sticker" && !isStickerPack(m)) || jumbo > 0;
+  // A voice message has its sender's photo beside it already, as the key that opens its words: in a group it takes the photo's place.
+  const voiced = m.kind === "voice" && !m.deleted;
   // A message deleted for everyone is only a line saying so: nothing to press, react to or open a menu on.
   const inert = m.deleted;
   // A swipe that can't reply (a chat you can't write in, a broadcast list) doesn't pull the bubble at all.
@@ -549,9 +552,9 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         }}
         // A new message rises in from the bottom with a quick spring, growing out of its tail's corner (where the typing
         // bubble sat, for one that arrives). One still going out rises and fades in briefly, sits a little faded while it
-        // goes, and settles to full strength once it has gone.
+        // goes, and settles to full strength once it has gone; one that flew from the box keeps its colour throughout.
         initial={!flies && !morphs && (fresh || outgoing) ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
-        animate={{ opacity: sending ? 0.72 : 1, y: 0, scale: 1 }}
+        animate={{ opacity: sending && !flies ? 0.72 : 1, y: 0, scale: 1 }}
         transition={sending ? SEND_RISE : spring}
         layout={settles ? "position" : false}
         className={cn(
@@ -587,8 +590,8 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           <PinnedCtx.Provider value={pinned && !m.deleted}>
             {/* In a group, the sender's photo sits beside the first bubble of their run, level with its top, where the
                 tail and their name are, as WhatsApp does: photo, name and tail mark the same message. */}
-            <div className="relative max-w-full">
-              {!mine && isGroup && !groupPrev && (
+            <div className={cn("relative max-w-full", voiced && isGroup && !mine && "-ms-9")}>
+              {!mine && isGroup && !groupPrev && !voiced && (
                 // Tapped, their profile opens (thread.tsx): who they are, and a way to message them.
                 <button
                   type="button"
@@ -1341,12 +1344,7 @@ function Content({
       );
 
     case "voice":
-      return (
-        <Bubble mine={mine} tail={tail} className="px-2.5 pt-2 pb-1.5">
-          {header}
-          <VoiceNote m={m} mine={mine} state={state} stamp={<Stamp m={m} mine={mine} />} />
-        </Bubble>
-      );
+      return <VoiceNote m={m} mine={mine} state={state} stamp={<Stamp m={m} mine={mine} />} header={hasHeader ? header : null} />;
 
     case "contact":
       return <ContactCard m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} onMessage={onOpenContact} />;
@@ -3194,22 +3192,14 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
 }
 
 const VoiceLive = lazyPart(() => import("./voice-live").then((m) => m.VoiceLive));
-// Words in a speech bubble: this note can be read.
-function WordsGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" width={12} height={12} aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3.6c-5 0-9 3.3-9 7.5 0 2.4 1.3 4.5 3.4 5.9l-.8 3.4 4.3-2c.7.1 1.4.2 2.1.2 5 0 9-3.3 9-7.5s-4-7.5-9-7.5Z" />
-      <path d="M8.6 9.8h6.8M8.6 13h4.2" />
-    </svg>
-  );
-}
 const SPEEDS = [1, 1.5, 2];
 
-// A voice message: play, a waveform you can tap or drag along, and the sender's picture with a microphone,
-// which becomes the speed (1×, 1.5×, 2×) once it has been played. Underneath, the length, or how far in it is
-// while playing, and the time.
-export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Message; mine: boolean; state: State; stamp: ReactNode; showWho?: boolean }) {
-  const { t, format } = useI18n();
+// A voice message: its sender's round photo, then one slim pill with play, a waveform you can tap or drag along and how long is
+// left. The photo is a key: it opens the words in a speech bubble of their own over it (voice-live.tsx). While it plays, the
+// time it was sent gives way to its speed (1×, 1.5×, 2×). In a chat's list of voice messages there is only the row.
+const WAVE = 24;
+export function VoiceNote({ m, mine, state, stamp, header, showWho = true }: { m: Message; mine: boolean; state: State; stamp: ReactNode; header?: ReactNode; showWho?: boolean }) {
+  const { t, format, locale } = useI18n();
   const out = useOutgoing();
   const sender = state.users[m.senderId];
   const [playing, setPlaying] = useState(false);
@@ -3390,96 +3380,63 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
     };
   }, []);
 
-  const shown = playing || progress > 0 ? progress * span : span;
   const clockText = (sec: number) => format.callDuration(Math.max(0, Math.round(sec))) || `${format.number(0)}:${format.number(0)}${format.number(0)}`;
 
-  return (
-    <div className="flex w-[272px] max-w-full flex-col">
-      {wordsUp && words && (
-        <Suspense fallback={null}>
-          <VoiceLive text={words} lang={state.settings.language} wave={bars} progress={progress} playing={playing} open={wordsOpen} mine={mine} />
-        </Suspense>
-      )}
-      <div className="flex items-center gap-2.5">
-        {showWho && (
-          <button
-            type="button"
-            onClick={toggleWords}
-            aria-label={t("thread.voice.transcript")}
-            aria-expanded={wordsOpen}
-            data-voice-words={words ? "ready" : ""}
-            className="hit-area relative shrink-0 rounded-full transition-transform duration-150 active:scale-[0.92]"
-          >
-            <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={36} />
-            <span className={cn("absolute -end-1 -bottom-0.5 grid size-[18px] place-items-center rounded-full", mine ? "bg-(--bubble-out) text-(--bubble-out-text)" : "bg-(--bubble-in) text-foreground")}>
-              {words ? <WordsGlyph /> : <Mic size={11} strokeWidth={2.2} />}
-            </span>
-          </button>
-        )}
-        {out && (ringState(out) || retryable(out.error)) ? (
-          <OutgoingControl size={40} tone="bubble" />
-        ) : (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")}
-          className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.92]", mine ? "bg-(--bubble-out-wash)/18 hover:bg-(--bubble-out-wash)/25" : "metal")}
-        >
+  // What is left of it, short: "5s", then minutes and seconds.
+  const left = Math.max(0, Math.ceil(span * (1 - progress) - 0.05));
+  const leftText = left < 60 ? new Intl.NumberFormat(locale, { style: "unit", unit: "second", unitDisplay: "narrow" }).format(left) : clockText(left);
+  // The waveform as it is drawn: the note's own, brought to the number of bars there is room for.
+  const drawn = Array.from({ length: WAVE }, (_, i) => {
+    const part = bars.slice(Math.floor((i * bars.length) / WAVE), Math.max(Math.floor((i * bars.length) / WAVE) + 1, Math.floor(((i + 1) * bars.length) / WAVE)));
+    return Math.max(...part);
+  });
+
+  const row = (
+    <div className={cn("flex h-11 items-center gap-2", showWho ? "ps-1.5 pe-3.5" : "pe-1")}>
+      {out && (ringState(out) || retryable(out.error)) ? (
+        <OutgoingControl size={32} tone="bubble" />
+      ) : (
+        <button type="button" onClick={toggle} aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.86]">
           <AnimatePresence initial={false} mode="popLayout">
-            <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
-              {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
+            <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.4)", opacity: 0, filter: "blur(4px)" }} animate={{ transform: "scale(1)", opacity: 1, filter: "blur(0px)" }} exit={{ transform: "scale(0.4)", opacity: 0, filter: "blur(4px)" }} transition={spring} className="grid place-items-center">
+              {playing ? <Pause size={19} fill="currentColor" strokeWidth={0} /> : <Play size={19} fill="currentColor" strokeWidth={2.4} className="ms-0.5" />}
             </motion.span>
           </AnimatePresence>
         </button>
-        )}
-        <div
-          ref={waveRef}
-          role="slider"
-          tabIndex={0}
-          aria-label={t("thread.voice.position")}
-          aria-valuemin={0}
-          aria-valuemax={Math.round(span)}
-          aria-valuenow={Math.round(progress * span)}
-          aria-valuetext={clockText(progress * span)}
-          onKeyDown={(e) => {
-            const back = e.key === "ArrowLeft" || e.key === "ArrowDown";
-            const on = e.key === "ArrowRight" || e.key === "ArrowUp";
-            if (!back && !on) return;
-            e.preventDefault();
-            const rtl = getComputedStyle(e.currentTarget).direction === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight");
-            seek(progress + ((on ? 1 : -1) * (rtl ? -1 : 1)) * 0.05);
-          }}
-          className="relative flex h-8 min-w-0 flex-1 cursor-pointer touch-none items-center justify-between rounded-md outline-none"
-        >
-          {bars.map((h, i) => (
-            <span
-              key={i}
-              className={cn("w-[3px] shrink-0 rounded-full transition-colors duration-150", (i + 0.5) / bars.length <= progress ? "bg-current" : "bg-current/35")}
-              style={{ height: `${Math.max(16, h * 100)}%` }}
-            />
-          ))}
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute top-1/2 size-3 -translate-y-1/2 rounded-full shadow-[0_1px_3px_rgb(0_0_0/0.35)] transition-opacity",
-              mine ? "bg-(--bubble-out-text)" : "bg-foreground",
-              started ? "opacity-100" : "opacity-0",
-            )}
-            style={{ insetInlineStart: `calc(${progress * 100}% - 6px)` }}
-          />
-        </div>
-      </div>
-      {words ? (
-        <p className="sr-only" dir="auto">
-          {t("thread.voice.transcript")}: {words}
-        </p>
-      ) : (
-        // How the writing-down on this device is going (voice-transcribe.tsx).
-        <HeardWords messageId={m.id} lang={state.settings.language} />
       )}
-      <div className={cn("mt-0.5 flex h-[26px] items-center justify-between gap-2", showWho ? "ps-[96px]" : "ps-[50px]")}>
-        <span className="flex items-center gap-2">
-          <span className="text-[11.5px] tabular-nums opacity-75" dir="ltr">{clockText(shown)}</span>
+      <div
+        ref={waveRef}
+        role="slider"
+        tabIndex={0}
+        aria-label={t("thread.voice.position")}
+        aria-valuemin={0}
+        aria-valuemax={Math.round(span)}
+        aria-valuenow={Math.round(progress * span)}
+        aria-valuetext={clockText(progress * span)}
+        onKeyDown={(e) => {
+          const back = e.key === "ArrowLeft" || e.key === "ArrowDown";
+          const on = e.key === "ArrowRight" || e.key === "ArrowUp";
+          if (!back && !on) return;
+          e.preventDefault();
+          const rtl = getComputedStyle(e.currentTarget).direction === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight");
+          seek(progress + ((on ? 1 : -1) * (rtl ? -1 : 1)) * 0.05);
+        }}
+        className="relative flex h-6 min-w-0 flex-1 cursor-pointer touch-none items-center justify-between rounded-md outline-none"
+      >
+        {drawn.map((h, i) => (
+          <span
+            key={i}
+            className={cn("w-[2.5px] shrink-0 rounded-full transition-colors duration-150", (i + 0.5) / WAVE <= progress ? "bg-current" : "bg-current/35")}
+            style={{ height: `${Math.max(14, h * 100)}%` }}
+          />
+        ))}
+      </div>
+      <span className="min-w-[22px] shrink-0 text-end text-[13px] font-medium tabular-nums" dir="ltr">
+        {leftText}
+      </span>
+      {(stamp || started) && (
+        <span className="grid shrink-0 items-center justify-items-end [&>*]:[grid-area:1/1]">
+          {stamp && <span className={cn("inline-flex transition-[opacity,filter] duration-200", started && "pointer-events-none opacity-0 blur-[3px]")}>{stamp}</span>}
           <AnimatePresence initial={false}>
             {started && (
               <motion.button
@@ -3491,16 +3448,62 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
                 animate={{ transform: "scale(1)", opacity: 1 }}
                 exit={{ transform: "scale(0.6)", opacity: 0 }}
                 transition={spring}
-                className={cn("hit-area relative h-[22px] min-w-[36px] rounded-full px-1.5 text-[11.5px] font-semibold tabular-nums transition-colors", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/22" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]")}
+                className={cn("hit-area relative h-[24px] min-w-[38px] rounded-full px-1.5 text-[12px] font-semibold tabular-nums transition-colors", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/22" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]")}
               >
                 <bdi dir="ltr">{format.number(speed)}×</bdi>
               </motion.button>
             )}
           </AnimatePresence>
         </span>
-        {stamp}
-      </div>
+      )}
+    </div>
+  );
+  const under = (
+    <>
+      {words ? (
+        <p className="sr-only" dir="auto">
+          {t("thread.voice.transcript")}: {words}
+        </p>
+      ) : (
+        // How the writing-down on this device is going (voice-transcribe.tsx).
+        <HeardWords messageId={m.id} lang={state.settings.language} />
+      )}
       <span className="sr-only">{mine ? t("thread.voice.yours") : t("thread.voice.theirs")}</span>
+    </>
+  );
+  if (!showWho)
+    return (
+      <div className="flex max-w-full flex-col">
+        {row}
+        {under}
+      </div>
+    );
+  return (
+    <div className="flex w-[316px] max-w-full flex-col">
+      {wordsUp && words && (
+        <Suspense fallback={null}>
+          <VoiceLive text={words} lang={state.settings.language} wave={bars} progress={progress} playing={playing} open={wordsOpen} mine={mine} />
+        </Suspense>
+      )}
+      <div className="flex items-end gap-2">
+        <button
+          type="button"
+          onClick={toggleWords}
+          aria-label={t("thread.voice.transcript")}
+          aria-expanded={wordsOpen}
+          data-voice-words={words ? "ready" : ""}
+          className="voice-key relative size-11 shrink-0 rounded-full"
+        >
+          <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={44} />
+        </button>
+        <div className="min-w-0 flex-1" style={{ "--bubble-radius": "22px" } as CSSProperties}>
+          <Bubble mine={mine} tail={false}>
+            {header && <div className="px-2.5 pt-2">{header}</div>}
+            {row}
+            <div className="px-3.5 [&>p:not(.sr-only)]:pb-2.5">{under}</div>
+          </Bubble>
+        </div>
+      </div>
     </div>
   );
 }
@@ -3522,8 +3525,6 @@ function typingTake(): DOMRect | null {
   if (row) row.style.visibility = "hidden";
   return r;
 }
-
-const VOICE_DOTS = [5, 9, 16, 21, 13, 7, 11, 19, 24, 15, 8, 12, 18, 10, 5];
 
 // The bubble shown while someone is typing. It rises in and folds away when they stop, or turns into their message.
 export function TypingBubble({ kind, line, name, hue, photo, isGroup }: { kind: TypingKind; line: string; name?: string; hue?: number; photo?: string; isGroup: boolean }) {
@@ -3562,15 +3563,8 @@ export function TypingBubble({ kind, line, name, hue, photo, isGroup }: { kind: 
             <>
               {kind === "recording" || kind === "recordingVideo" ? (
                 <>
-                  <span aria-hidden className="act-mic grid shrink-0 place-items-center">
-                    {kind === "recordingVideo" ? <Video size={18} strokeWidth={2.1} /> : <Mic size={18} strokeWidth={2.1} />}
-                  </span>
-                  {/* A line of dots, each rising into a bar and falling back in its own time, as a voice does. */}
-                  <span aria-hidden className="flex h-[24px] items-center gap-[3px]">
-                    {VOICE_DOTS.map((h, i) => (
-                      <i key={i} className="act-voice" style={{ height: h, "--low": 3 / h, animationDuration: `${900 + ((i * 7) % 5) * 130}ms`, animationDelay: `${-((i * 211) % 900)}ms` } as CSSProperties} />
-                    ))}
-                  </span>
+                  <VoiceMark video={kind === "recordingVideo"} />
+                  <VoiceDots still={still} />
                 </>
               ) : (
                 <>
