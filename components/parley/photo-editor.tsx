@@ -15,7 +15,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Crop, FileImage, Pencil, RotateCw, Smile, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Crop, FileImage, Pencil, RotateCw, Smile, Trash2, Type, Undo2, WandSparkles, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
 import { ColourPopover, StrokeIcon } from "./colour-popover";
@@ -32,6 +32,7 @@ import { BOX_PAD, Dock, LINE_EM, OUTLINE_EM, PLAIN_PAD, RANGE, SizeSlider, TEXT_
 import { motionPhotoOf, openClip, type ClipReader } from "@/lib/media/motion-photo";
 import { MotionStrip } from "./motion-strip";
 import { lazyPart } from "./lazy";
+import { toneSwatches, tonedPhoto, type Tone } from "@/lib/media/photo-tone";
 
 // The emoji to put on the photo as stickers: its sheet's code comes the first time it is opened.
 const StickerSheet = lazyPart(() => import("./photo-stickers").then((m) => m.PhotoStickerSheet));
@@ -398,7 +399,7 @@ const HIGHLIGHT_ALPHA = 0.45;
 const DRAW_TOOLS: DrawTool[] = ["pen", "marker", "highlighter", "ruler", "eraser"];
 
 // The bars' sets of buttons, and how a set comes and goes as the mode changes (the top drops in, the bottom rises in).
-const barSet = "flex min-w-0 flex-1 items-center gap-1";
+const barSet = "flex min-w-0 flex-1 items-center gap-0.5 min-[430px]:gap-1";
 const barIn = { opacity: 0, y: -8 };
 const barRest = { opacity: 1, y: 0 };
 const barOut = { opacity: 0, y: 6 };
@@ -602,6 +603,26 @@ export function PhotoEditor({
   const { t, dir, locale } = useI18n();
   const reduce = useReduceMotion();
   const [bmp, setBmp] = useState<ImageBitmap | null>(null);
+  // A filter over the picture (lib/media/photo-tone.ts), how much of it, and the picture through it. `bmp` stays as it was taken.
+  const [tone, setTone] = useState<{ key: Tone; amount: number } | null>(null);
+  const [toned, setToned] = useState<ImageBitmap | null>(null);
+  const [tones, setTones] = useState<{ tone: Tone | null; url: string }[] | null>(null);
+  useEffect(() => {
+    if (!bmp || !tone) return;
+    let live = true;
+    // A moment's wait, so sliding the amount makes the picture once it slows rather than for every step.
+    const timer = window.setTimeout(() => {
+      void tonedPhoto(bmp, tone.key, tone.amount).then((next) => {
+        if (live) setToned(next);
+        else next?.close();
+      });
+    }, 30);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [bmp, tone]);
+  const shown = (tone && toned) || bmp;
   const [rotation, setRotation] = useState<Rotation>(0);
   const [frame, setFrame] = useState<Frame>(START);
   const [cropping, setCropping] = useState(false);
@@ -874,8 +895,8 @@ export function PhotoEditor({
     // The device's own pixels, and at least twice that many, so text is drawn finer than the screen and smooths out on
     // a one-to-one screen (PC), at most three times on a phone.
     const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
-    draw(canvas, bmp, rotation, region, box.width * dpr, box.height * dpr, marks, family, hidden, faded);
-  }, [bmp, rotation, region, box.width, box.height, marks, family, hidden, faded, fontTick]);
+    draw(canvas, shown ?? bmp, rotation, region, box.width * dpr, box.height * dpr, marks, family, hidden, faded);
+  }, [bmp, shown, rotation, region, box.width, box.height, marks, family, hidden, faded, fontTick]);
 
   // A text just written or moved by keyboard keeps the focus, on its own handle.
   useEffect(() => {
@@ -1213,7 +1234,7 @@ export function PhotoEditor({
   const paintLive = (s: Stroke) => {
     const c = canvasRef.current;
     if (!c || !bmp) return;
-    draw(c, bmp, rotation, region, c.width, c.height, { strokes: [...marks.strokes, s], texts: marks.texts }, family, hidden, faded);
+    draw(c, shown ?? bmp, rotation, region, c.width, c.height, { strokes: [...marks.strokes, s], texts: marks.texts }, family, hidden, faded);
   };
 
   // Ink: a pen, marker, highlighter or ruler starts a stroke where the finger lands.
@@ -1764,7 +1785,7 @@ export function PhotoEditor({
     });
   };
 
-  const edited = marks.strokes.length > 0 || marks.texts.length > 0 || cropChanged;
+  const edited = marks.strokes.length > 0 || marks.texts.length > 0 || cropChanged || !!tone;
 
   // The photo as it goes when nothing is done to it, made a moment after it opens (the picture made smaller and encoded
   // takes a few hundred milliseconds on a phone) and sent on its way ahead (`ahead`), so Send finds it made and mostly up:
@@ -1831,7 +1852,9 @@ export function PhotoEditor({
     // The letters of every text are loaded before they are drawn in, at the photo's full size.
     if (marks.texts.length) await document.fonts.load(fontOf(40, family), marks.texts.map((m) => m.text).join(" ")).catch(() => []);
     const canvas = document.createElement("canvas");
-    draw(canvas, bmp, rotation, crop, outW, outH, marks, family);
+    // Through the filter as it is set now, even if Send came before the picture on screen had caught up.
+    const through = tone ? ((await tonedPhoto(bmp, tone.key, tone.amount)) ?? bmp) : bmp;
+    draw(canvas, through, rotation, crop, outW, outH, marks, family);
     const blob = await encodePhoto(canvas, quality).catch(() => null);
     if (!blob) return onError(failure("media.photoUnreadable"));
     onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0, ...goesWith });
@@ -1988,6 +2011,22 @@ export function PhotoEditor({
               className={tool}
             >
               <Smile size={20} strokeWidth={1.8} />
+            </button>
+            <button
+              type="button"
+              data-editor-tool="filters"
+              aria-label={t("calls.effects.filters")}
+              title={t("calls.effects.filters")}
+              aria-pressed={!!tones}
+              onClick={() => {
+                if (!bmp) return;
+                haptic("light");
+                setTones((now) => (now ? null : toneSwatches(bmp, 132)));
+              }}
+              disabled={!bmp}
+              className={cn(tool, (tones || tone) && "bg-white/16")}
+            >
+              <WandSparkles size={20} strokeWidth={1.8} />
             </button>
             <button ref={drawButtonRef} type="button" data-editor-tool="draw" aria-label={t("media.editor.draw")} title={t("media.editor.draw")} onClick={startDraw} disabled={!bmp} className={tool}>
               <Pencil size={20} strokeWidth={1.8} />
@@ -2354,6 +2393,47 @@ export function PhotoEditor({
             // The caption and what goes with it keep to a phone's width under the picture on a computer, as the tool docks do,
             // rather than running the width of the window.
             <motion.div key="main" initial={dockIn} animate={barRest} exit={dockOut} transition={spring} className="mx-auto w-full max-w-[600px]">
+              <AnimatePresence initial={false}>
+                {tones && (
+                  <motion.div key="tones" initial={{ opacity: 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 14 }} transition={spring} className="mb-3" data-editor-filters>
+                    {tone && (
+                      <input
+                        type="range"
+                        min={0.1}
+                        max={1}
+                        step={0.01}
+                        value={tone.amount}
+                        aria-label={t(`calls.effects.filter.${tone.key}`)}
+                        onChange={(e) => setTone({ key: tone.key, amount: Number(e.target.value) })}
+                        className={cn(RANGE, "mx-auto mb-3.5 block w-full max-w-[300px]")}
+                        style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${((tone.amount - 0.1) / 0.9) * 100}%, rgb(255 255 255 / 0.2) ${((tone.amount - 0.1) / 0.9) * 100}%)` }}
+                      />
+                    )}
+                    <div role="radiogroup" aria-label={t("calls.effects.filters")} className="no-scrollbar -mx-3 flex gap-2.5 overflow-x-auto px-3 pt-1">
+                      {tones.map((x) => {
+                        const on = (tone?.key ?? null) === x.tone;
+                        return (
+                          <button
+                            key={x.tone ?? "none"}
+                            type="button"
+                            role="radio"
+                            aria-checked={on}
+                            data-filter={x.tone ?? "none"}
+                            onClick={() => {
+                              haptic("selection");
+                              setTone(x.tone ? { key: x.tone, amount: tone?.key === x.tone ? tone.amount : 1 } : null);
+                            }}
+                            className="flex w-[62px] shrink-0 flex-col items-center gap-1.5 text-[12px] font-medium text-white/80 transition-transform active:scale-95 aria-checked:text-white"
+                          >
+                            <span className={cn("block size-[62px] rounded-[16px] bg-cover bg-center transition-shadow", on && "ring-2 ring-white ring-offset-2 ring-offset-black")} style={{ backgroundImage: `url(${x.url})` }} />
+                            <span className="max-w-full truncate">{x.tone ? t(`calls.effects.filter.${x.tone}`) : t("calls.effects.off")}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
               {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
               {/* A motion photo, as the camera made it: whether its clip goes, and which moment of it is the photo. Once it
                   is cropped, turned or drawn on, or made view once, it goes as a still. */}

@@ -2428,6 +2428,8 @@ body {
   [data-float] > .sub-header > button {
     @apply crisp-face;
     border: 0;
+  }
+  [data-float] > .sub-header > button:first-of-type:not(h1 ~ button) {
     margin-inline: 4px 6px;
   }
   [data-float][data-scrolled] > .sub-header .float-title {

@@ -350,6 +350,10 @@ try {
   });
   await shot(A, "11-phone-playing");
   await A.locator("[data-bubble]").filter({ hasText: "Hi Ben" }).tap();
+  // The tap opens that message's menu: put it away.
+  await A.waitForTimeout(500);
+  await A.keyboard.press("Escape");
+  await A.waitForTimeout(500);
 
   // ----- 7. View once -----
   const onceBefore = await A.locator("[data-view-once-bubble]").count();
@@ -369,7 +373,7 @@ try {
     if (!/Video message/.test(text)) throw new Error(`reads “${text.replace(/\s+/g, " ")}”`);
   });
   await check("Ada opens it once, round, and then it reads Opened", async () => {
-    await A.locator("[data-view-once-bubble]").nth(onceBefore).getByRole("button", { name: "Open view once video", exact: true }).tap({ timeout: 8000 }).catch((e) => { throw new Error(e.message.replace(/\n/g, " ~ ").slice(0, 1500)); });
+    await A.locator("[data-view-once-bubble]").nth(onceBefore).getByRole("button", { name: "Open view once video", exact: true }).tap();
     const viewer = A.getByRole("dialog", { name: "View once video", exact: true });
     await viewer.waitFor({ timeout: T });
     const shape = await until(

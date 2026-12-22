@@ -116,7 +116,7 @@ async function pickInterest(page, name) {
   await first.click();
   await page.waitForTimeout(300);
   await typeText(page.getByPlaceholder("Search interests"), name);
-  await choose(page, page.locator(`[data-interest] >> text="${name}"`).locator(".."), "aria-pressed");
+  await choose(page, page.locator("[data-interest]").filter({ has: page.getByText(name, { exact: true }) }).first(), "aria-pressed");
 }
 
 // A language leaves the quick picks for the Languages card once it's picked, so the card's "Remove" button is what
