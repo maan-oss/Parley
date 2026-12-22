@@ -1403,4 +1403,10 @@ export const ru: Translation<typeof en> = {
   "chats.quick.star": "В избранное",
   "chats.quick.copy": "Копировать",
   "chats.quick.off": "Выкл.",
+  "mode.title": "Ваш статус",
+  "mode.online": "в сети",
+  "mode.focus": "Фокусирование",
+  "mode.dnd": "Не беспокоить",
+  "mode.focusHint": "Уведомлять будут только избранные и упоминания",
+  "mode.dndHint": "Никаких уведомлений, и звонки не будут звонить",
 };

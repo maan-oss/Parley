@@ -1353,4 +1353,10 @@ export const ur: Translation<typeof en> = {
   "chats.quick.star": "ستارہ لگائیں",
   "chats.quick.copy": "کاپی کریں",
   "chats.quick.off": "بند",
+  "mode.title": "آپ کا اسٹیٹس",
+  "mode.online": "آن لائن",
+  "mode.focus": "فوکس",
+  "mode.dnd": "ڈسٹرب نہ کریں",
+  "mode.focusHint": "صرف پسندیدہ اور تذکرے آپ کو الرٹ کریں گے",
+  "mode.dndHint": "کوئی الرٹ نہیں، اور کالز کی گھنٹی نہیں بجے گی",
 };

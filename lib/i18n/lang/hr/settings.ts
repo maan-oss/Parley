@@ -1384,4 +1384,10 @@ export const hr: Translation<typeof en> = {
   "chats.quick.star": "Označi zvjezdicom",
   "chats.quick.copy": "Kopiraj",
   "chats.quick.off": "Isključeno",
+  "mode.title": "Vaš status",
+  "mode.online": "na mreži",
+  "mode.focus": "Fokus",
+  "mode.dnd": "Ne ometaj",
+  "mode.focusHint": "Obavještavat će vas samo favoriti i spominjanja",
+  "mode.dndHint": "Nema obavijesti, a pozivi neće zvoniti",
 };

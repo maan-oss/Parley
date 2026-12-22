@@ -688,7 +688,7 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
           <Row icon={UserPlus} title={t("groups.broadcast.editRecipients")} onClick={actions.editRecipients} />
           {people.map((u) => (
             <button key={u.id} type="button" onClick={() => void message(u.id)} aria-label={t("info.member.message", { name: u.name })} className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1]">
-              <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
+              <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} mode={u.mode} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15.5px] font-medium"><bdi>{u.name}</bdi></span>
                 <span className="block truncate text-[13px] text-muted-foreground">{u.about ? <bdi>{u.about}</bdi> : <bdi dir="ltr">@{u.handle}</bdi>}</span>

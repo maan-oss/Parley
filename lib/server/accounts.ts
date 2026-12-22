@@ -117,6 +117,7 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     // Online is Parley in use: a tab on screen (or a computer's, which alerts in the background), not the app put away.
     online: self ? true : (await isAttentive(targetId)) && seen,
     lastSeen: self || !seen || reciprocal ? null : row.last_seen,
+    ...(seen && privacy.mode ? { mode: privacy.mode } : {}),
     isMe: self,
     ...(row.id.startsWith("gu_") ? { guest: true } : {}),
     ...(showBusiness ? { business } : {}),
@@ -182,6 +183,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
       banner: !sealed && row.banner && photoOk ? `/media/${row.banner}` : "",
       online: self ? true : (online.get(id) ?? false) && seen,
       lastSeen: self || !seen || (!self && reciprocal) ? null : row.last_seen,
+      ...(seen && rules.mode ? { mode: rules.mode } : {}),
       isMe: self,
       ...(row.id.startsWith("gu_") ? { guest: true } : {}),
       ...(business ? { business } : {}),

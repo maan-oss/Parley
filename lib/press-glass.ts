@@ -43,7 +43,9 @@ function pieceOf(target: Element): HTMLElement | null {
 }
 
 function draw(p: Press) {
-  const [s, x, y, light] = p.at;
+  const [grown, x, y, light] = p.at;
+  // A key that becomes something wider under the finger (the search) grows by the same few points, not by the same share.
+  const s = grown * (Math.max(p.w, p.h) / Math.max(p.w, p.h, p.el.offsetWidth));
   if (!p.still) {
     // Leaning, it is longer the way it is pulled and a little thinner across.
     const strain = (Math.abs(x) / p.w - Math.abs(y) / p.h) * 0.6;

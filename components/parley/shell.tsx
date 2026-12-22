@@ -1554,7 +1554,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
 
 // The scrolled list on screen (a page body or the chat list: both carry the header edge, edge-top) back to its top.
 function backToTop(still: boolean) {
-  const list = [...document.querySelectorAll<HTMLElement>(".edge-top")].find((el) => el.scrollTop > 0 && el.getClientRects().length > 0);
+  const list = [...document.querySelectorAll<HTMLElement>(".edge-top, [data-scroll-page]")].find((el) => el.scrollTop > 0 && el.getClientRects().length > 0);
   list?.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
 }
 

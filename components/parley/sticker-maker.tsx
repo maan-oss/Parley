@@ -15,6 +15,7 @@
 // A still sticker is a 512 by 512 WebP (a PNG where the browser can't write WebP). Either kind is kept under Your stickers
 // (lib/sticker-store.ts) and sent. Loaded only when it opens (composer.tsx).
 
+import { RangeWithPreview } from "./slide-preview";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { Type, X, ZoomIn, ZoomOut } from "lucide-react";
 import { allowTyping } from "@/lib/focus-gate";
@@ -872,15 +873,16 @@ function TextTools({ text, page, inputRef, onChange, onRemove }: { text: Sticker
       />
       <label className="flex items-center gap-3">
         <span className="text-[13px] text-muted-foreground">{t("thread.stickerMaker.textSize")}</span>
-        <input
-          type="range"
+        <RangeWithPreview
+          wrap="flex-1"
+          preview={<span style={{ fontSize: 11 + ((text.size - TEXT_MIN_PX) / (TEXT_MAX_PX - TEXT_MIN_PX)) * 19 }}>Aa</span>}
           min={TEXT_MIN_PX}
           max={TEXT_MAX_PX}
           step={1}
           value={text.size}
           onChange={(e) => onChange({ ...text, size: Number(e.target.value) })}
           aria-label={t("thread.stickerMaker.textSize")}
-          className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-foreground/[0.12] accent-(--foreground) [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-(--foreground) [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-(--foreground) [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
+          className="h-1.5 w-full min-w-0 cursor-pointer appearance-none rounded-full bg-foreground/[0.12] accent-(--foreground) [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-(--foreground) [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-(--foreground) [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
         />
       </label>
     </div>

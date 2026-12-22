@@ -1353,4 +1353,10 @@ export const tr: Translation<typeof en> = {
   "chats.quick.star": "Yıldızla",
   "chats.quick.copy": "Kopyala",
   "chats.quick.off": "Kapalı",
+  "mode.title": "Durumunuz",
+  "mode.online": "çevrimiçi",
+  "mode.focus": "Odak",
+  "mode.dnd": "Rahatsız Etme",
+  "mode.focusHint": "Yalnızca favoriler ve bahsetmeler sizi uyarır",
+  "mode.dndHint": "Bildirim yok ve aramalar çalmaz",
 };

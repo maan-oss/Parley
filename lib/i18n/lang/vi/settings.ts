@@ -1353,4 +1353,10 @@ export const vi: Translation<typeof en> = {
   "chats.quick.star": "Gắn dấu sao",
   "chats.quick.copy": "Sao chép",
   "chats.quick.off": "Tắt",
+  "mode.title": "Trạng thái của bạn",
+  "mode.online": "đang trực tuyến",
+  "mode.focus": "Tập trung",
+  "mode.dnd": "Không làm phiền",
+  "mode.focusHint": "Chỉ mục yêu thích và lượt nhắc đến mới thông báo cho bạn",
+  "mode.dndHint": "Không có thông báo và cuộc gọi sẽ không đổ chuông",
 };

@@ -1353,4 +1353,10 @@ export const uz: Translation<typeof en> = {
   "chats.quick.star": "Yulduzcha qo‘yish",
   "chats.quick.copy": "Nusxalash",
   "chats.quick.off": "O‘chiq",
+  "mode.title": "Holatingiz",
+  "mode.online": "onlayn",
+  "mode.focus": "Diqqat",
+  "mode.dnd": "Bezovta qilinmasin",
+  "mode.focusHint": "Faqat sevimlilar va eslatmalar sizni ogohlantiradi",
+  "mode.dndHint": "Bildirishnomalar yo‘q, qo‘ng‘iroqlar jiringlamaydi",
 };

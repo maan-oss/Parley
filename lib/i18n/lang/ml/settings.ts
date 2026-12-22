@@ -1353,4 +1353,10 @@ export const ml: Translation<typeof en> = {
   "chats.quick.star": "സ്റ്റാർ ചെയ്യുക",
   "chats.quick.copy": "കോപ്പി ചെയ്യുക",
   "chats.quick.off": "ഓഫ്",
+  "mode.title": "നിങ്ങളുടെ സ്റ്റാറ്റസ്",
+  "mode.online": "ഓൺലൈൻ",
+  "mode.focus": "ഫോക്കസ്",
+  "mode.dnd": "ശല്യപ്പെടുത്തരുത്",
+  "mode.focusHint": "പ്രിയപ്പെട്ടവരും പരാമർശങ്ങളും മാത്രം നിങ്ങളെ അറിയിക്കും",
+  "mode.dndHint": "അറിയിപ്പുകളില്ല, കോളുകൾ റിംഗ് ചെയ്യില്ല",
 };

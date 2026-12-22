@@ -1353,4 +1353,10 @@ export const si: Translation<typeof en> = {
   "chats.quick.star": "තරු ලකුණු කරන්න",
   "chats.quick.copy": "පිටපත් කරන්න",
   "chats.quick.off": "ක්‍රියාවිරහිත",
+  "mode.title": "ඔබේ තත්ත්වය",
+  "mode.online": "මාර්ගගතයි",
+  "mode.focus": "අවධානය",
+  "mode.dnd": "බාධා නොකරන්න",
+  "mode.focusHint": "ප්‍රියතමයන් සහ සඳහන් කිරීම් පමණක් ඔබට දන්වයි",
+  "mode.dndHint": "දැනුම්දීම් නැත, ඇමතුම් නාද නොවේ",
 };

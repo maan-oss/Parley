@@ -1403,4 +1403,10 @@ export const be: Translation<typeof en> = {
   "chats.quick.star": "Пазначыць зорачкай",
   "chats.quick.copy": "Скапіяваць",
   "chats.quick.off": "Выключана",
+  "mode.title": "Ваш статус",
+  "mode.online": "у сетцы",
+  "mode.focus": "Засяроджанасць",
+  "mode.dnd": "Не турбаваць",
+  "mode.focusHint": "Апавяшчаць будуць толькі абраныя і згадкі",
+  "mode.dndHint": "Без апавяшчэнняў, і званкі не будуць званіць",
 };

@@ -1353,4 +1353,10 @@ export const zhCN: Translation<typeof en> = {
   "chats.quick.star": "加星标",
   "chats.quick.copy": "复制",
   "chats.quick.off": "关闭",
+  "mode.title": "你的状态",
+  "mode.online": "在线",
+  "mode.focus": "专注",
+  "mode.dnd": "勿扰",
+  "mode.focusHint": "只有收藏的人和提及你的消息会提醒你",
+  "mode.dndHint": "没有提醒，来电也不会响铃",
 };

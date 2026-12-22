@@ -1360,4 +1360,10 @@ export const ka: Translation<typeof en> = {
   "chats.quick.star": "მონიშვნა",
   "chats.quick.copy": "კოპირება",
   "chats.quick.off": "გამორთულია",
+  "mode.title": "თქვენი სტატუსი",
+  "mode.online": "ონლაინ",
+  "mode.focus": "ფოკუსი",
+  "mode.dnd": "არ შემაწუხოთ",
+  "mode.focusHint": "შეგატყობინებთ მხოლოდ რჩეულები და ხსენებები",
+  "mode.dndHint": "შეტყობინებები არ იქნება და ზარები არ დარეკავს",
 };

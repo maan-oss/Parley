@@ -1,5 +1,7 @@
 "use client";
 
+import type { PresenceMode } from "@/lib/types";
+import { RangeWithPreview } from "./slide-preview";
 import { retrySealedImage } from "./sealed-retry";
 import { bannerTone } from "./banner-tone";
 import { AnimatePresence } from "motion/react";
@@ -96,6 +98,7 @@ export function EditablePhoto({
   photo,
   size,
   online,
+  mode,
   canEdit,
   subject,
   onSave,
@@ -117,6 +120,7 @@ export function EditablePhoto({
   // Lets a control outside the photo (setup's "Add a photo" button) open the same choices its camera badge does.
   pickRef?: RefObject<(() => void) | null>;
   online?: boolean;
+  mode?: PresenceMode;
   // The picture stays put when it's pressed (the contact info screen), instead of pressing in.
   still?: boolean;
   canEdit: boolean;
@@ -308,7 +312,7 @@ export function EditablePhoto({
           transition={spring}
           className="block"
         >
-          <Avatar name={name} hue={hue} photo={photo} size={size} online={online} />
+          <Avatar name={name} hue={hue} photo={photo} size={size} online={online} mode={mode} />
         </motion.span>
       </button>
       {canEdit && (
@@ -885,8 +889,9 @@ export function PhotoCropper({
               >
                 <ZoomOut size={18} strokeWidth={1.8} />
               </button>
-              <input
-                type="range"
+              <RangeWithPreview
+                wrap="flex-1"
+                preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(view.zoom)}
                 min={1}
                 max={MAX_ZOOM}
                 step={0.01}
@@ -895,7 +900,7 @@ export function PhotoCropper({
                 aria-valuetext={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(view.zoom)}
                 onChange={(e) => setView((v) => zoomAt(v, Number(e.target.value), 0, 0, rx, ry))}
                 className={cn(
-                  "h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full",
+                  "h-1.5 w-full min-w-0 cursor-pointer appearance-none rounded-full",
                   "[&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[linear-gradient(180deg,var(--metal-top),var(--metal-mid)_55%,var(--metal-bottom))] [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_4px_10px_-3px_rgb(0_0_0/0.5)]",
                   "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,var(--metal-top),var(--metal-mid)_55%,var(--metal-bottom))]",
                   " [--focus-offset:4px]",

@@ -4,6 +4,7 @@
 // (plain, on a box of colour, or outlined; six faces; any colour), and the screen they are written on: the picture dims, the
 // words are written large in the middle, and their size, look, face and colour sit above the keyboard.
 
+import { RangeWithPreview } from "./slide-preview";
 import { useEffect, useLayoutEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref, type RefObject } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -306,6 +307,7 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
                   </div>
                 )}
                 <SizeSlider
+                  preview={(v) => <span style={{ fontSize: 11 + Math.min(19, v / 4) }}>Aa</span>}
                   label={t("media.editor.textSize")}
                   value={typing.px}
                   min={TEXT_MIN}
@@ -382,22 +384,24 @@ export function Dock({ children, onPointerDown }: { children: ReactNode; onPoint
 }
 
 // A size, as a slide: the small and the large end drawn either side of the track, and the thumb where the size is.
-export function SizeSlider({ label, value, min, max, rtl, onChange, ends }: { label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; ends: [ReactNode, ReactNode] }) {
+export function SizeSlider({ label, value, min, max, rtl, onChange, ends, preview }: { preview?: (v: number) => ReactNode; label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; ends: [ReactNode, ReactNode] }) {
   const pct = ((value - min) / (max - min)) * 100;
   return (
     <div className="flex w-full items-center gap-3 text-white">
       <span aria-hidden className="grid size-7 shrink-0 place-items-center text-white/60">
         {ends[0]}
       </span>
-      <input
-        type="range"
+      <RangeWithPreview
+        dark
+        wrap="flex-1"
+        preview={preview?.(value) ?? <span className="block rounded-full bg-current" style={{ width: 5 + pct * 0.23, height: 5 + pct * 0.23 }} />}
         min={min}
         max={max}
         step={1}
         value={value}
         aria-label={label}
         onChange={(e) => onChange(Number(e.target.value))}
-        className={cn(RANGE, "flex-1")}
+        className={cn(RANGE, "w-full")}
         style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${pct}%, rgb(255 255 255 / 0.2) ${pct}%)` }}
       />
       <span aria-hidden className="grid size-8 shrink-0 place-items-center text-white/85">

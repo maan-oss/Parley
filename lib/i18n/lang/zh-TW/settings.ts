@@ -1353,4 +1353,10 @@ export const zhTW: Translation<typeof en> = {
   "chats.quick.star": "加上星號",
   "chats.quick.copy": "複製",
   "chats.quick.off": "關閉",
+  "mode.title": "你的狀態",
+  "mode.online": "線上",
+  "mode.focus": "專注",
+  "mode.dnd": "勿擾",
+  "mode.focusHint": "只有最愛的人和提及你的訊息會提醒你",
+  "mode.dndHint": "沒有提醒，來電也不會響鈴",
 };

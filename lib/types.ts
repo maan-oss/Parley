@@ -59,6 +59,9 @@ export type Visibility = "everyone" | "contacts" | "nobody";
 // Who sees your status updates: all your contacts, your contacts except some, or only some of them.
 export type StatusAudience = "contacts" | "except" | "only";
 
+// Focus: only favourites and mentions by name alert, and calls still ring. Do Not Disturb: nothing alerts and nothing rings.
+export type PresenceMode = "focus" | "dnd";
+
 export interface User {
   id: Id;
   name: string;
@@ -76,6 +79,8 @@ export interface User {
   banner: string;
   online: boolean;
   lastSeen: number | null;
+  // Focus or Do Not Disturb, when they have one on and this viewer may see their presence (Settings.mode).
+  mode?: PresenceMode;
   isMe: boolean;
   // Someone without an account who joined a call through a call link (lib/server/guests.ts). Shown as "Name (Guest)".
   guest?: boolean;
@@ -808,6 +813,8 @@ export interface Settings {
   messageStyle?: MessageStyle;
   // The size of the words in messages, in pixels (Appearance, Message text size); unset is the app's own 15.
   messageSize?: number;
+  // The status picked on the person's own photo: "" (or missing) is available.
+  mode?: PresenceMode | "";
   // People whose messages make no sound and no alert for this account (muted from their profile), a mention by name aside.
   quietPeople?: Id[];
   // In groups, alert only for a mention of this person or a reply to one of their messages (Settings → Notifications).

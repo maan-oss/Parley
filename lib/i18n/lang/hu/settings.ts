@@ -1353,4 +1353,10 @@ export const hu: Translation<typeof en> = {
   "chats.quick.star": "Csillagozás",
   "chats.quick.copy": "Másolás",
   "chats.quick.off": "Ki",
+  "mode.title": "Az állapotod",
+  "mode.online": "Online",
+  "mode.focus": "Fókusz",
+  "mode.dnd": "Ne zavarjanak",
+  "mode.focusHint": "Csak a kedvencek és az említések értesítenek",
+  "mode.dndHint": "Nincs értesítés, és a hívások nem csörögnek",
 };

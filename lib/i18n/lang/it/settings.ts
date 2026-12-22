@@ -1365,4 +1365,10 @@ export const it: Translation<typeof en> = {
   "chats.quick.star": "Contrassegna",
   "chats.quick.copy": "Copia",
   "chats.quick.off": "Disattivato",
+  "mode.title": "Il tuo stato",
+  "mode.online": "Online",
+  "mode.focus": "Concentrazione",
+  "mode.dnd": "Non disturbare",
+  "mode.focusHint": "Ti avviseranno solo i preferiti e le menzioni",
+  "mode.dndHint": "Nessun avviso, e le chiamate non squilleranno",
 };

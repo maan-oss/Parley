@@ -1353,4 +1353,10 @@ export const fil: Translation<typeof en> = {
   "chats.quick.star": "I-star",
   "chats.quick.copy": "Kopyahin",
   "chats.quick.off": "Naka-off",
+  "mode.title": "Status mo",
+  "mode.online": "Online",
+  "mode.focus": "Focus",
+  "mode.dnd": "Huwag Istorbohin",
+  "mode.focusHint": "Mga paborito at pagbanggit lang ang mag-aalerto sa iyo",
+  "mode.dndHint": "Walang alerto, at hindi tutunog ang mga tawag",
 };

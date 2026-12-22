@@ -1395,4 +1395,10 @@ export const cs: Translation<typeof en> = {
   "chats.quick.star": "Označit hvězdičkou",
   "chats.quick.copy": "Kopírovat",
   "chats.quick.off": "Vypnuto",
+  "mode.title": "Váš stav",
+  "mode.online": "Online",
+  "mode.focus": "Soustředění",
+  "mode.dnd": "Nerušit",
+  "mode.focusHint": "Upozorní vás jen oblíbení a zmínky",
+  "mode.dndHint": "Žádná upozornění a hovory nebudou zvonit",
 };

@@ -1353,4 +1353,10 @@ export const mk: Translation<typeof en> = {
   "chats.quick.star": "Означи",
   "chats.quick.copy": "Копирај",
   "chats.quick.off": "Исклучено",
+  "mode.title": "Вашиот статус",
+  "mode.online": "на линија",
+  "mode.focus": "Фокус",
+  "mode.dnd": "Не вознемирувај",
+  "mode.focusHint": "Ќе ве известуваат само омилените и споменувањата",
+  "mode.dndHint": "Нема известувања, а повиците нема да ѕвонат",
 };

@@ -1353,4 +1353,10 @@ export const ja: Translation<typeof en> = {
   "chats.quick.star": "スターを付ける",
   "chats.quick.copy": "コピー",
   "chats.quick.off": "オフ",
+  "mode.title": "あなたのステータス",
+  "mode.online": "オンライン",
+  "mode.focus": "集中",
+  "mode.dnd": "おやすみモード",
+  "mode.focusHint": "お気に入りとメンションだけ通知されます",
+  "mode.dndHint": "通知は届かず、着信音も鳴りません",
 };

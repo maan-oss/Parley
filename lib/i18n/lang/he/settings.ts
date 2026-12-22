@@ -1370,4 +1370,10 @@ export const he: Translation<typeof en> = {
   "chats.quick.star": "סמן בכוכב",
   "chats.quick.copy": "העתק",
   "chats.quick.off": "כבוי",
+  "mode.title": "הסטטוס שלך",
+  "mode.online": "מחובר",
+  "mode.focus": "מיקוד",
+  "mode.dnd": "נא לא להפריע",
+  "mode.focusHint": "רק מועדפים ואזכורים יתריעו לך",
+  "mode.dndHint": "בלי התראות, ושיחות לא יצלצלו",
 };

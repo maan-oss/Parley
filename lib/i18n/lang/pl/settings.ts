@@ -1403,4 +1403,10 @@ export const pl: Translation<typeof en> = {
   "chats.quick.star": "Oznacz gwiazdką",
   "chats.quick.copy": "Kopiuj",
   "chats.quick.off": "Wyłączona",
+  "mode.title": "Twój status",
+  "mode.online": "Online",
+  "mode.focus": "Skupienie",
+  "mode.dnd": "Nie przeszkadzać",
+  "mode.focusHint": "Powiadomią Cię tylko ulubieni i wzmianki",
+  "mode.dndHint": "Brak powiadomień, a połączenia nie będą dzwonić",
 };

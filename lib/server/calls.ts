@@ -135,13 +135,18 @@ async function familySilences(callee: string, caller: string): Promise<boolean> 
   return quietFor(sup) || !(await isContact(callee, caller));
 }
 
+// Do Not Disturb (Settings.mode): no call rings. It is kept as a missed call, and the caller hears an unanswered one.
+async function undisturbed(callee: string): Promise<boolean> {
+  return (await readDoc(callee))?.settings.mode === "dnd";
+}
+
 async function silencesCallFrom(callee: string, caller: string): Promise<boolean> {
-  if (await familySilences(callee, caller)) return true;
+  if ((await familySilences(callee, caller)) || (await undisturbed(callee))) return true;
   return screeningMode((await readDoc(callee))?.settings) === "silence" && !(await isContact(callee, caller));
 }
 
 async function screensCallFrom(callee: string, caller: string): Promise<boolean> {
-  if (await familySilences(callee, caller)) return false;
+  if ((await familySilences(callee, caller)) || (await undisturbed(callee))) return false;
   return screeningMode((await readDoc(callee))?.settings) === "ask" && !(await isContact(callee, caller));
 }
 
@@ -729,7 +734,7 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     if (picked && !picked.has(m)) continue;
     // Not rung: someone who hasn't said Stay to the group yet (it stays quiet until then, lib/server/screening.ts), or a
     // supervised teen whose calls are silenced now (quiet hours). They still see the call in the chat and can join.
-    if ((await screenKindOf(chatId, m)) || (await familySilences(m, caller))) continue;
+    if ((await screenKindOf(chatId, m)) || (await familySilences(m, caller)) || (await undisturbed(m))) continue;
     const from = await userFor(m, caller);
     if (!from) continue;
     // An encrypted group's name reads as "Group" here (lib/server/engine.ts labelFor).
@@ -1346,7 +1351,7 @@ async function ringGroupMember$impl(actor: string, callId: string, userId: strin
   rungAt.set(grp, times);
   if (Date.now() - (times.get(userId) ?? 0) < RING_AGAIN_MS) return { ok: true, callId };
   // Quiet for them, as when the call started (startGroupCall): the ringer isn't told, as with a call silenced one-to-one.
-  if ((await screenKindOf(grp.chatId, userId)) || (await familySilences(userId, actor))) return { ok: true, callId };
+  if ((await screenKindOf(grp.chatId, userId)) || (await familySilences(userId, actor)) || (await undisturbed(userId))) return { ok: true, callId };
   if (!takeTurn(`call-from:${actor}`, 60, 3_600_000)) return failure("channels.tooMany");
   times.set(userId, Date.now());
   const chat = await chatRow(grp.chatId);

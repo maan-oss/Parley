@@ -1395,4 +1395,10 @@ export const lt: Translation<typeof en> = {
   "chats.quick.star": "Pažymėti žvaigždute",
   "chats.quick.copy": "Kopijuoti",
   "chats.quick.off": "Išjungta",
+  "mode.title": "Jūsų būsena",
+  "mode.online": "prisijungęs",
+  "mode.focus": "Susikaupimas",
+  "mode.dnd": "Netrukdyti",
+  "mode.focusHint": "Praneš tik mėgstamiausi ir paminėjimai",
+  "mode.dndHint": "Jokių pranešimų, o skambučiai neskambės",
 };

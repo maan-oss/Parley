@@ -1353,4 +1353,10 @@ export const lo: Translation<typeof en> = {
   "chats.quick.star": "ໝາຍດາວ",
   "chats.quick.copy": "ຄັດລອກ",
   "chats.quick.off": "ປິດ",
+  "mode.title": "ສະຖານະຂອງທ່ານ",
+  "mode.online": "ອອນລາຍ",
+  "mode.focus": "ໂຟກັສ",
+  "mode.dnd": "ຫ້າມລົບກວນ",
+  "mode.focusHint": "ມີແຕ່ລາຍການທີ່ມັກ ແລະ ການກ່າວເຖິງເທົ່ານັ້ນທີ່ຈະແຈ້ງເຕືອນທ່ານ",
+  "mode.dndHint": "ບໍ່ມີການແຈ້ງເຕືອນ ແລະ ສາຍໂທຈະບໍ່ດັງ",
 };

@@ -1353,4 +1353,10 @@ export const hi: Translation<typeof en> = {
   "chats.quick.star": "स्टार करें",
   "chats.quick.copy": "कॉपी करें",
   "chats.quick.off": "बंद",
+  "mode.title": "आपका स्टेटस",
+  "mode.online": "ऑनलाइन",
+  "mode.focus": "फ़ोकस",
+  "mode.dnd": "परेशान न करें",
+  "mode.focusHint": "सिर्फ़ पसंदीदा लोग और आपका ज़िक्र आपको अलर्ट करेंगे",
+  "mode.dndHint": "कोई अलर्ट नहीं, और कॉल की घंटी नहीं बजेगी",
 };

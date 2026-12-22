@@ -1353,4 +1353,10 @@ export const kn: Translation<typeof en> = {
   "chats.quick.star": "ನಕ್ಷತ್ರ ಹಾಕಿ",
   "chats.quick.copy": "ನಕಲಿಸಿ",
   "chats.quick.off": "ಆಫ್",
+  "mode.title": "ನಿಮ್ಮ ಸ್ಥಿತಿ",
+  "mode.online": "ಆನ್‌ಲೈನ್",
+  "mode.focus": "ಫೋಕಸ್",
+  "mode.dnd": "ಅಡಚಣೆ ಮಾಡಬೇಡಿ",
+  "mode.focusHint": "ಮೆಚ್ಚಿನವರು ಮತ್ತು ಉಲ್ಲೇಖಗಳು ಮಾತ್ರ ನಿಮಗೆ ತಿಳಿಸುತ್ತವೆ",
+  "mode.dndHint": "ಯಾವುದೇ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ, ಕರೆಗಳು ರಿಂಗ್ ಆಗುವುದಿಲ್ಲ",
 };

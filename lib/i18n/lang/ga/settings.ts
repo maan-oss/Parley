@@ -1416,4 +1416,10 @@ export const ga: Translation<typeof en> = {
   "chats.quick.star": "Cuir réalta leis",
   "chats.quick.copy": "Cóipeáil",
   "chats.quick.off": "As",
+  "mode.title": "Do stádas",
+  "mode.online": "ar líne",
+  "mode.focus": "Fócas",
+  "mode.dnd": "Ná cuir isteach orm",
+  "mode.focusHint": "Ní thabharfaidh ach ceanáin agus tráchtanna foláireamh duit",
+  "mode.dndHint": "Gan foláirimh, agus ní bhuailfidh glaonna",
 };

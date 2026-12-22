@@ -1,5 +1,6 @@
 "use client";
 
+import { RangeWithPreview } from "./slide-preview";
 import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Archive, BarChart3, Bell, BellOff, CalendarDays, Check, ChevronDown, CirclePlus, Ellipsis, Eraser, Flag, Globe2, Lock, LogOut, MessageCircle, MessageSquareWarning, Minus, Pencil, PenLine, Plus, QrCode, Search, Share, ShieldCheck, Timer, TimerReset, Trash2, UserMinus, UserPlus, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -398,7 +399,7 @@ function KeepSheet({ open, days, onClose, onSave }: { open: boolean; days: numbe
             <Plus size={20} aria-hidden />
           </button>
         </div>
-        <input type="range" min={1} max={CHANNEL_KEEP_MAX_DAYS} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label={t("channels.info.days")} className="h-8 w-full accent-(--foreground)" />
+        <RangeWithPreview wrap="w-full" preview={new Intl.NumberFormat(locale).format(n)} min={1} max={CHANNEL_KEEP_MAX_DAYS} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label={t("channels.info.days")} className="h-8 w-full accent-(--foreground)" />
         <Button
           className="w-full"
           onClick={() => {

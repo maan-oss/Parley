@@ -180,7 +180,7 @@ const SearchTabs = lazyPart(() => import("./search-kinds").then((m) => m.SearchT
 const SearchKinds = lazyPart(() => import("./search-kinds").then((m) => m.SearchKinds));
 // Picture mode's faces (chat-faces.tsx), only for those who turn it on.
 const ChatFaces = lazyPart(() => import("./chat-faces").then((m) => m.ChatFaces));
-const EarlierNotice = lazyPart(() => import("./history-share").then((m) => m.EarlierNotice));
+const EarlierNotice = lazyPart(() => import("./history-offer").then((m) => m.EarlierNotice));
 const LazyEditFavorites = lazyPart(() => import("./favorites").then((m) => m.EditFavoritesSheet));
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
 const loadFolders = () => import("./folders");
@@ -874,31 +874,13 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         }}
         placeholder={view === "locked" ? t("chats.search.locked") : view === "archived" ? t("chats.search.archived") : view === "requests" ? t("chats.requests.search") : t("chats.search.placeholder")}
         label={t("chats.search.label")}
-      />
-
-      <div
-        ref={scrollRef}
-        data-search-moves
-        onKeyDown={onListKey}
-        onScroll={() => swiped && setSwiped(null)}
-        data-page-scroll
-        data-search-tab={searching && view === "chats" ? searchTab : undefined}
-        className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
-      >
-        {/* Telegram's tabs under the search: Chats, then media, links, files and voice found across every chat. Another tab hides
-            the list's own results (globals.css, data-search-tab) and shows its pane. */}
-        {searching && view === "chats" && <SearchTabs tab={searchTab} onTab={setSearchTab} />}
-        {searching && view === "chats" && searchTab !== "chats" && (
-          <div data-search-keep data-search-pane>
-            <SearchKinds kind={searchTab} query={q} chatIds={scoped.filter((c) => !c.screen).map((c) => c.id)} />
-          </div>
-        )}
-        {view === "chats" ? (
-          <div className="group/chips relative">
+        filters={
+          view === "chats" ? (
+          <div className="group/chips relative h-11">
           <div
             ref={filterRow}
             data-chat-filters
-            className={cn("no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-7 -mb-2 md:cursor-grab md:px-6 md:pe-8", headDrop && "list-drop")}
+            className="no-scrollbar relative flex h-11 items-center gap-0.5 overflow-x-auto px-[5px] md:cursor-grab"
             role="tablist"
             aria-label={t("chats.filter.label")}
             // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
@@ -972,7 +954,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                 onClick={() => rowEnds.step(d)}
                 data-chip-arrow={d === -1 ? "back" : "on"}
                 className={cn(
-                  "glass pointer-coarse:hidden absolute top-3 hidden size-[30px] place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,color,transform] duration-base group-hover/chips:opacity-100 hover:text-foreground active:scale-[0.92] md:grid",
+                  "glass pointer-coarse:hidden absolute top-[7px] hidden size-[30px] place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,color,transform] duration-base group-hover/chips:opacity-100 hover:text-foreground active:scale-[0.92] md:grid",
                   d === -1 ? "start-2" : "end-2",
                 )}
               >
@@ -981,9 +963,28 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             ) : null,
           )}
           </div>
-        ) : (
-          <div className="h-3" />
+          ) : undefined
+        }
+      />
+
+      <div
+        ref={scrollRef}
+        data-search-moves
+        onKeyDown={onListKey}
+        onScroll={() => swiped && setSwiped(null)}
+        data-page-scroll
+        data-search-tab={searching && view === "chats" ? searchTab : undefined}
+        className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
+      >
+        {/* Telegram's tabs under the search: Chats, then media, links, files and voice found across every chat. Another tab hides
+            the list's own results (globals.css, data-search-tab) and shows its pane. */}
+        {searching && view === "chats" && <SearchTabs tab={searchTab} onTab={setSearchTab} />}
+        {searching && view === "chats" && searchTab !== "chats" && (
+          <div data-search-keep data-search-pane>
+            <SearchKinds kind={searchTab} query={q} chatIds={scoped.filter((c) => !c.screen).map((c) => c.id)} />
+          </div>
         )}
+        {view === "chats" ? <div className="h-1" /> : <div className="h-3" />}
 
         {/* Archived, Locked chats and Requests as rows over the chats, as WhatsApp's Archived row is: the icon where a picture
             would be, the name, and how many on the far side. Only under All, and folded away while a search is on or chats are

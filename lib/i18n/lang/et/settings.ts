@@ -1353,4 +1353,10 @@ export const et: Translation<typeof en> = {
   "chats.quick.star": "Märgi tähega",
   "chats.quick.copy": "Kopeeri",
   "chats.quick.off": "Väljas",
+  "mode.title": "Sinu olek",
+  "mode.online": "võrgus",
+  "mode.focus": "Keskendumine",
+  "mode.dnd": "Mitte segada",
+  "mode.focusHint": "Sind teavitavad ainult lemmikud ja mainimised",
+  "mode.dndHint": "Teavitusi pole ja kõned ei helise",
 };

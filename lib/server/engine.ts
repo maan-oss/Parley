@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import { isMode, modeQuiets } from "../presence";
 import { isEffect } from "../effects";
 import { isTextScale } from "../text-scale";
 import { reservedName } from "../reserved-names";
@@ -788,6 +789,8 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   if (isMuted(chat) && mention !== "direct" && mention !== "role") return;
   // Someone muted from their profile: quiet, unless they name you.
   if (doc.settings.quietPeople?.includes(message.senderId) && mention !== "direct") return;
+  // Focus or Do Not Disturb.
+  if (modeQuiets(doc.settings, doc.favorites, message.senderId, mention === "direct")) return;
   // Groups set to mentions and replies only: anything else waits quietly in the list.
   if (chat.kind !== "direct" && doc.settings.groupsMentionsOnly && !mention && !repliesTo(doc.messages[chatId], message, recipient)) return;
   const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
@@ -850,7 +853,7 @@ async function alertReaction(recipient: string, reactor: string, chatId: string,
   const chat = doc?.chats.find((c) => c.id === chatId);
   if (!doc || !chat || !doc.settings.notifications.reactions) return;
   if (chat.kind === "group" && !doc.settings.notifications.groups) return;
-  if (isMuted(chat)) return;
+  if (isMuted(chat) || modeQuiets(doc.settings, doc.favorites, reactor, false)) return;
   const lang = parseLang(doc.settings.language);
   if (chat.locked) {
     void pushToUser(recipient, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
@@ -1352,7 +1355,7 @@ export async function broadcastPresence(userId: string) {
     if (!u) continue;
     emit(contact, {
       type: "ops",
-      ops: [{ type: "presence", users: [{ id: userId, online: u.online, lastSeen: u.lastSeen }] }],
+      ops: [{ type: "presence", users: [{ id: userId, online: u.online, lastSeen: u.lastSeen, ...(u.mode ? { mode: u.mode } : {}) }] }],
     });
   }
 }
@@ -1415,6 +1418,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.messageSize !== undefined && !isMessageSize(patch.messageSize)) return "settings.unavailable";
   if (patch.textScale !== undefined && !isTextScale(patch.textScale)) return "settings.unavailable";
   if (patch.messageStyle !== undefined && !isMessageStyle(patch.messageStyle)) return "settings.unavailable";
+  if (patch.mode !== undefined && patch.mode !== "" && !isMode(patch.mode)) return "settings.unavailable";
   if (patch.groupsMentionsOnly !== undefined && typeof patch.groupsMentionsOnly !== "boolean") return "settings.unavailable";
   if (patch.quietPeople !== undefined && (!Array.isArray(patch.quietPeople) || patch.quietPeople.length > 500 || patch.quietPeople.some((x) => typeof x !== "string" || x.length > 64))) return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
@@ -1906,6 +1910,7 @@ export async function applySettings(actor: string, patch: SettingsPatch, clientI
   const statusChange = STATUS_SETTING_KEYS.some((k) => k in patch);
   const statusBefore = statusChange ? await statusRule(actor) : null;
   await send(actor, [{ type: "settings", patch }], clientId);
+  if ("mode" in patch) await broadcastPresence(actor);
   // A status privacy change applies to updates already shared: people it now leaves out lose them at once,
   // and people it now lets in get them.
   if (statusBefore) await statusAudienceChanged(actor, statusBefore);

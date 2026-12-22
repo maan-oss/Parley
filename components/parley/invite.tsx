@@ -1,5 +1,6 @@
 "use client";
 
+import { MorphText, SwapMark } from "./morph-text";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
 import { myContactLink } from "@/app/actions";
@@ -155,9 +156,9 @@ export function ShareLinkPanel({ url, message, lead, who, className }: { url: st
             {/* Short of room, it is where the link is that gives way, not the link's own letters. */}
             {url ? <><span className="min-w-0 truncate opacity-60">{shown.slice(0, cut)}</span><span className={cn("font-semibold", own.length > 24 ? "min-w-0 truncate" : "shrink-0")}>{own}</span></> : t("common.loading")}
           </span>
-          <span className="relative flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-current/[0.12] px-3.5 text-[14px] font-semibold">
-            {copied ? <Check size={17} strokeWidth={2.4} aria-hidden /> : <Copy size={16} strokeWidth={2} aria-hidden />}
-            <span aria-live="polite">{t(copied ? "common.copied" : "common.copy")}</span>
+          <span className="done-fill relative flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-current/[0.12] px-3.5 text-[14px] font-semibold" data-done={copied ? "" : undefined}>
+            <SwapMark on={!!copied} from={<Copy size={16} strokeWidth={2} />} to={<Check size={17} strokeWidth={2.4} />} />
+            <span aria-live="polite" className="relative"><MorphText text={t(copied ? "common.copied" : "common.copy")} /></span>
           </span>
         </span>
       </button>

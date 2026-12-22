@@ -1378,4 +1378,10 @@ export const ro: Translation<typeof en> = {
   "chats.quick.star": "Marcați cu stea",
   "chats.quick.copy": "Copiați",
   "chats.quick.off": "Dezactivată",
+  "mode.title": "Starea ta",
+  "mode.online": "Online",
+  "mode.focus": "Concentrare",
+  "mode.dnd": "Nu deranja",
+  "mode.focusHint": "Te vor alerta doar favoritele și mențiunile",
+  "mode.dndHint": "Fără alerte, iar apelurile nu vor suna",
 };

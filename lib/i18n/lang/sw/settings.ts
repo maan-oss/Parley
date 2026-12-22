@@ -1353,4 +1353,10 @@ export const sw: Translation<typeof en> = {
   "chats.quick.star": "Weka nyota",
   "chats.quick.copy": "Nakili",
   "chats.quick.off": "Imezimwa",
+  "mode.title": "Hali yako",
+  "mode.online": "mtandaoni",
+  "mode.focus": "Makini",
+  "mode.dnd": "Usinisumbue",
+  "mode.focusHint": "Vipendwa na kutajwa pekee ndivyo vitakuarifu",
+  "mode.dndHint": "Hakuna arifa, na simu hazitalia",
 };

@@ -1410,4 +1410,10 @@ export const sl: Translation<typeof en> = {
   "chats.quick.star": "Označiti z zvezdico",
   "chats.quick.copy": "Kopiraj",
   "chats.quick.off": "Izklopljeno",
+  "mode.title": "Vaše stanje",
+  "mode.online": "na spletu",
+  "mode.focus": "Osredotočenost",
+  "mode.dnd": "Ne moti",
+  "mode.focusHint": "Obvestili vas bodo le priljubljeni in omembe",
+  "mode.dndHint": "Brez obvestil, klici pa ne bodo zvonili",
 };

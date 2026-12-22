@@ -121,6 +121,7 @@ export function AppearanceSection() {
               values={SIZES}
               dots={false}
               value={size}
+              preview={(v) => <span className="font-semibold" style={{ fontSize: v }}>Aa</span>}
               valueText={(v) => format.number(v)}
               onSlide={(v) => {
                 setLiveSize(v);
@@ -176,6 +177,7 @@ export function AppearanceSection() {
             values={CORNERS}
             value={corners}
             dots={false}
+            preview={(v) => <span className="block h-[22px] w-[34px] border-2 border-current" style={{ borderRadius: v / 2, borderEndEndRadius: 3 }} />}
             valueText={(v) => format.number(v)}
             onSlide={(v) => {
               setLiveCorners(v);
@@ -230,6 +232,7 @@ export function AppearanceSection() {
             values={[...TEXT_STEPS]}
             dots={false}
             value={s.textScale}
+            preview={(v) => <span className="font-semibold" style={{ fontSize: 15 * v }}>Aa</span>}
             valueText={(v) => `${format.number(Math.round(v * 100))}%`}
             onChange={(v) => set({ textScale: v })}
             start={<span className="text-[13px] font-semibold">A</span>}

@@ -1354,4 +1354,10 @@ export const gu: Translation<typeof en> = {
   "chats.quick.star": "સ્ટાર કરો",
   "chats.quick.copy": "કૉપી કરો",
   "chats.quick.off": "બંધ",
+  "mode.title": "તમારું સ્ટેટસ",
+  "mode.online": "ઓનલાઇન",
+  "mode.focus": "ફોકસ",
+  "mode.dnd": "ખલેલ પાડશો નહીં",
+  "mode.focusHint": "ફક્ત મનપસંદ લોકો અને ઉલ્લેખ જ તમને જાણ કરશે",
+  "mode.dndHint": "કોઈ ચેતવણી નહીં, અને કૉલ વાગશે નહીં",
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { RangeWithPreview } from "./slide-preview";
 import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -2302,8 +2303,10 @@ export function PhotoEditor({
               <button type="button" aria-label={t("media.photo.zoomOut")} title={t("media.photo.zoomOut")} onClick={() => zoomStep(zoom - ZOOM_STEP)} disabled={zoom <= 1.001} className={tool}>
                 <ZoomOut size={20} strokeWidth={1.8} />
               </button>
-              <input
-                type="range"
+              <RangeWithPreview
+                dark
+                wrap="flex-1"
+                preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(zoom)}
                 min={1}
                 max={MAX_ZOOM}
                 step={0.01}
@@ -2311,7 +2314,7 @@ export function PhotoEditor({
                 aria-label={t("media.photo.zoom")}
                 aria-valuetext={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(zoom)}
                 onChange={(e) => zoomTo(Number(e.target.value))}
-                className={cn(RANGE, "flex-1")}
+                className={cn(RANGE, "w-full")}
                 style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${fill}%, rgb(255 255 255 / 0.2) ${fill}%)` }}
               />
               <button type="button" aria-label={t("media.photo.zoomIn")} title={t("media.photo.zoomIn")} onClick={() => zoomStep(zoom + ZOOM_STEP)} disabled={zoom >= MAX_ZOOM - 0.001} className={tool}>
@@ -2397,15 +2400,17 @@ export function PhotoEditor({
                 {tones && (
                   <motion.div key="tones" initial={{ opacity: 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 14 }} transition={spring} className="mb-3" data-editor-filters>
                     {tone && (
-                      <input
-                        type="range"
+                      <RangeWithPreview
+                        dark
+                        wrap="mx-auto mb-3.5 w-full max-w-[300px]"
+                        preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(tone.amount)}
                         min={0.1}
                         max={1}
                         step={0.01}
                         value={tone.amount}
                         aria-label={t(`calls.effects.filter.${tone.key}`)}
                         onChange={(e) => setTone({ key: tone.key, amount: Number(e.target.value) })}
-                        className={cn(RANGE, "mx-auto mb-3.5 block w-full max-w-[300px]")}
+                        className={cn(RANGE, "block w-full")}
                         style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${((tone.amount - 0.1) / 0.9) * 100}%, rgb(255 255 255 / 0.2) ${((tone.amount - 0.1) / 0.9) * 100}%)` }}
                       />
                     )}

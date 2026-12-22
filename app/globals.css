@@ -6487,7 +6487,29 @@ html[data-message-style="edge"] [data-bubble-face][data-mine] {
 @keyframes act-line {
   to { background-position: 0% 0; }
 }
-.act-still :is(.act-bar, .act-dot, .act-line) { animation: none; }
+.act-mic { color: var(--act-a); }
+.act-mic svg { stroke: color-mix(in oklab, var(--act-a) 60%, var(--act-b)); animation: act-mic 1.6s ease-in-out infinite; }
+@keyframes act-mic {
+  50% { stroke: var(--act-b); opacity: 0.72; }
+}
+/* A voice as dots: each is a bar at its full height drawn down to a dot, let up and down in its own time. */
+.act-voice {
+  display: block;
+  width: 3px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--foreground) 62%, transparent);
+  transform: scaleY(var(--low));
+  animation: act-voice 1.2s ease-in-out infinite;
+}
+@keyframes act-voice {
+  0%, 100% { transform: scaleY(var(--low)); opacity: 0.55; }
+  18% { transform: scaleY(0.62); opacity: 0.95; }
+  34% { transform: scaleY(var(--low)); opacity: 0.6; }
+  56% { transform: scaleY(1); opacity: 1; }
+  74% { transform: scaleY(0.34); opacity: 0.8; }
+}
+.act-still :is(.act-bar, .act-dot, .act-line, .act-voice, .act-mic svg) { animation: none; }
+.act-still .act-voice { transform: scaleY(0.6); }
 html[data-power-save="true"] .act-line { animation: none; }
 
 /* What happened in a chat (someone joined, a timer was set): Telegram's centred pill, a shade of the background itself rather
@@ -6523,3 +6545,124 @@ html[data-power-save="true"] [data-bubble-face][data-mine]::before { display: no
 
 /* A ring just answered (call-answer.ts): the call's own keys wait for the one that is on its way to become End. */
 html[data-answering] [data-call-controls] > * { opacity: 0; }
+
+/* ----- Words that turn into other words (morph-text.tsx) ----- */
+.morph-in, .morph-out { display: inline-block; white-space: pre; }
+.morph-in { animation: morph-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.morph-out { animation: morph-out 220ms ease-out both; }
+@keyframes morph-in {
+  from { opacity: 0; filter: blur(5px); transform: translateY(0.12em) scale(0.86); }
+}
+@keyframes morph-out {
+  to { opacity: 0; filter: blur(5px); transform: translateY(-0.1em) scale(0.9); }
+}
+.swap-mark { display: inline-grid; transition: opacity 220ms ease-out, filter 260ms ease-out, scale 380ms cubic-bezier(0.34, 1.5, 0.5, 1); }
+.swap-mark[data-off] { opacity: 0; filter: blur(5px); scale: 0.5; }
+/* A button that has done its thing (copied, saved): green spreads through its face while its words turn. */
+.done-fill { isolation: isolate; overflow: hidden; transition-property: color, scale, background-color, opacity !important; transition-duration: 260ms; }
+.done-fill::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #17803a; opacity: 0; transition: opacity 320ms ease-out; }
+.done-fill[data-done] { color: #fff; }
+.done-fill[data-done]::before { opacity: 1; }
+
+/* ----- Someone's status (ui.tsx Avatar, mode-picker.tsx) ----- */
+.presence-dot {
+  position: absolute;
+  inset-inline-end: -1px;
+  top: -1px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: #1fc75a;
+  box-shadow: 0 0 0 2px var(--dot-ring, var(--background)), inset 0 1px 1px rgb(255 255 255 / 0.4);
+  animation: dot-in 420ms cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+.crisp-face .presence-dot, .glass .presence-dot { --dot-ring: var(--surface); }
+.presence-dot[data-presence="focus"] { background: #eab308; }
+.presence-dot[data-presence="dnd"] { background: #f0700f; }
+.presence-dot[data-presence="offline"] { background: color-mix(in oklab, var(--foreground) 34%, var(--surface)); }
+@keyframes dot-in {
+  from { scale: 0.2; opacity: 0; filter: blur(3px); }
+}
+.mode-key {
+  background: #1fc75a;
+  box-shadow: 0 0 0 3px var(--background), inset 0 1px 1px rgb(255 255 255 / 0.45), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+  transition: transform 460ms linear(0, 0.06, 0.21, 0.4, 0.59, 0.75, 0.88, 0.97, 1.03, 1.055, 1.06, 1.05, 1.035, 1.02, 1.01, 1.002, 1), opacity 220ms ease-out, filter 260ms ease-out;
+}
+.mode-key[data-mode="focus"] { background: #eab308; }
+.mode-key[data-mode="dnd"] { background: #f0700f; }
+.mode-name { opacity: 0; filter: blur(5px); scale: 0.8; transform-origin: 50% 100%; transition: translate 380ms cubic-bezier(0.32, 0.72, 0, 1), opacity 180ms ease-out, filter 220ms ease-out, scale 320ms cubic-bezier(0.34, 1.4, 0.5, 1); }
+.mode-name-on { opacity: 1; filter: none; scale: 1; }
+
+/* ----- A channel post's thumbs (post-thumbs.tsx) ----- */
+.thumb-half { transition: color 260ms ease-out, scale 180ms ease-out; }
+.thumb-glow { opacity: 0; scale: 0.6; transition: opacity 420ms ease-out, scale 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+.thumb-half[data-thumb="up"] .thumb-glow { background: radial-gradient(60% 90% at 42% 55%, rgb(52 211 100 / 0.6), rgb(52 211 100 / 0.14) 90%); }
+.thumb-half[data-thumb="down"] .thumb-glow { background: radial-gradient(60% 90% at 58% 45%, rgb(255 80 80 / 0.55), rgb(255 80 80 / 0.13) 90%); }
+.thumb-on .thumb-glow { opacity: 1; scale: 1; }
+.thumb-on[data-thumb="up"] { color: #0f7a35; }
+.thumb-on[data-thumb="down"] { color: #c3252b; }
+.dark .thumb-on[data-thumb="up"] { color: #5fe08a; }
+.dark .thumb-on[data-thumb="down"] { color: #ff8a8a; }
+.thumb-jump-up { animation: thumb-up 720ms linear; }
+.thumb-jump-down { animation: thumb-down 720ms linear; }
+@keyframes thumb-up {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1); }
+  36% { transform: translateY(-32px) rotate(-16deg) scale(1.55); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  66% { transform: translateY(2px) rotate(3deg) scale(0.9); animation-timing-function: ease-out; }
+  82% { transform: translateY(-2.5px) rotate(-3deg) scale(1.05); animation-timing-function: ease-in-out; }
+}
+@keyframes thumb-down {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.9, 0.4, 1); }
+  36% { transform: translateY(26px) rotate(-16deg) scale(1.55); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  66% { transform: translateY(-2px) rotate(3deg) scale(0.9); animation-timing-function: ease-out; }
+  82% { transform: translateY(2.5px) rotate(-3deg) scale(1.05); animation-timing-function: ease-in-out; }
+}
+
+/* ----- What a slider is set to, over its knob (slide-preview.tsx) ----- */
+.slide-bubble { translate: -50% -80%; scale: 0.5; opacity: 0; filter: blur(6px); transform-origin: 50% 100%; transition: translate 300ms cubic-bezier(0.32, 0.72, 0, 1), scale 360ms cubic-bezier(0.34, 1.45, 0.5, 1), opacity 180ms ease-out, filter 220ms ease-out; }
+.slide-bubble-on { translate: -50% -100%; scale: 1; opacity: 1; filter: none; }
+
+/* ----- The time wheels (schedule.tsx) ----- */
+.time-digit { font-size: 23px; font-weight: 750; line-height: 1; color: color-mix(in oklab, var(--foreground) 38%, transparent); transition: color 140ms ease-out; }
+.time-wheel [data-on] .time-digit { color: var(--foreground); font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+@supports (animation-timeline: view()) {
+  /* Every figure is one size, drawn smaller and fainter the further it is from the middle, moved by the wheel itself. */
+  .time-digit, .time-wheel [data-on] .time-digit { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--foreground); animation: time-digit linear both; animation-timeline: view(block); }
+}
+@keyframes time-digit {
+  0%, 100% { scale: 0.5; opacity: 0; }
+  30%, 70% { scale: 0.72; opacity: 0.4; }
+  47%, 53% { scale: 1; opacity: 1; }
+}
+
+/* ----- The search that opens out of a key (search-fold.tsx) ----- */
+.search-morph { --key: 44px; --gap: 8px; --morph: 460ms linear(0, 0.043, 0.148, 0.285, 0.43, 0.566, 0.685, 0.783, 0.86, 0.918, 0.959, 0.986, 1.002, 1.011, 1.014, 1.013, 1.011, 1.008, 1.005, 1.003, 1); }
+.search-morph-field { width: var(--key); padding-inline: 12.5px; transition: width var(--morph), padding var(--morph), background-color 200ms ease-out, box-shadow 200ms ease-out; }
+.search-morph-rest { width: calc(100% - var(--key) - var(--gap)); transition: width var(--morph); }
+.search-morph[data-search-open="true"] .search-morph-field { width: calc(100% - var(--key) - var(--gap)); padding-inline: 16px; }
+.search-morph[data-search-open="true"] .search-morph-rest { width: var(--key); }
+/* Folded, the field is all of the key, so a press anywhere on it starts typing. */
+.search-morph-input { transition: opacity 200ms ease-out, filter 260ms ease-out; }
+.search-morph[data-search-open="false"] .search-morph-input { position: absolute; inset: 0; opacity: 0; filter: blur(5px); cursor: pointer; }
+.search-morph-filters { transform-origin: 0 50%; transition: opacity 200ms ease-out, filter 260ms ease-out, scale 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+.search-morph[data-search-open="true"] .search-morph-filters { opacity: 0; filter: blur(7px); scale: 0.92; }
+.search-morph-close { opacity: 1; transition: opacity 220ms ease-out 90ms, filter 260ms ease-out 90ms, scale 380ms cubic-bezier(0.34, 1.4, 0.5, 1) 60ms; }
+.search-morph[data-search-open="false"] .search-morph-close { opacity: 0; filter: blur(6px); scale: 0.4; pointer-events: none; transition-delay: 0ms; }
+/* The filters are one strip of glass now: the ones not picked carry no face of their own. */
+.search-morph-filters [role="tab"]:not([aria-selected="true"]) { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.search-morph-filters > :is([role="group"], [role="radiogroup"], [role="tablist"]) { background: none; box-shadow: none; height: 100%; }
+
+/* ----- A voice message's words as they are said (voice-live.tsx) ----- */
+.voice-live { transition: height 420ms cubic-bezier(0.32, 0.72, 0, 1); }
+.voice-live-face { transform-origin: 20px 100%; transition: height 320ms cubic-bezier(0.32, 0.72, 0, 1), scale 420ms cubic-bezier(0.34, 1.3, 0.5, 1), opacity 220ms ease-out, filter 260ms ease-out; }
+.voice-puff { transition: scale 340ms cubic-bezier(0.34, 1.6, 0.5, 1), opacity 160ms ease-out; }
+.voice-live[data-voice-live="closed"] .voice-live-face { scale: 0.3; opacity: 0; filter: blur(8px); }
+.voice-live[data-voice-live="closed"] .voice-puff { scale: 0; opacity: 0; }
+.voice-word { transition: opacity 180ms ease-out; animation: voice-word 260ms ease-out; }
+@keyframes voice-word {
+  from { filter: blur(4px); color: transparent; }
+}
+html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .voice-word, .thumb-jump-up, .thumb-jump-down) { animation-duration: 1ms; }
+html:is([data-reduce-motion="true"]) :is(.search-morph *, .mode-key, .mode-name, .slide-bubble, .voice-live, .voice-live *) { transition-duration: 1ms; }

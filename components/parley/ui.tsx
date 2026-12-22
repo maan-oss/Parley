@@ -1,5 +1,7 @@
 "use client";
 
+import { MorphText, SwapMark } from "./morph-text";
+import type { PresenceMode } from "@/lib/types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, PresenceContext, useDragControls, useIsPresent, useMotionValue, usePresence, useReducedMotionConfig, type Variants } from "motion/react";
@@ -41,7 +43,7 @@ export function useNow(every = 30_000, atOnce = false): number | null {
 
 // ----- Motion: the one set of springs, durations and curve the whole app moves with (./motion.ts) -----
 export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheetSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
-import { DUR, EASE, EASE_CSS, popSpring, settleSpring, fade, fadeFast } from "./motion";
+import { DUR, EASE, EASE_CSS, settleSpring, fade, fadeFast } from "./motion";
 import { haptic } from "@/lib/haptics";
 import { motionReduced, springCss } from "./spring-css";
 import { tabMoves } from "./tab-moves";
@@ -424,12 +426,18 @@ export function Avatar({
   photo,
   className,
   lead = false,
+  online,
+  mode,
+  away = false,
 }: {
   name: string;
   hue: number;
   size?: number;
-  // Accepted and not drawn: whether someone is online is said in words under their name, not as a dot on the picture.
+  // Their status, as a dot at the picture's corner: green while they are here, yellow for Focus, orange for Do Not Disturb.
+  // `away`: someone who isn't here gets a grey one (a chat's own header), where a list leaves them without.
   online?: boolean;
+  mode?: PresenceMode;
+  away?: boolean;
   glyph?: string;
   photo?: string;
   className?: string;
@@ -471,7 +479,35 @@ export function Avatar({
         />
         {shown && <span aria-hidden className="pointer-events-none absolute inset-0 z-30 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />}
       </div>
+      {(online || mode || away) && (
+        <span key={mode ?? (online ? "on" : "off")} aria-hidden data-presence={mode ?? (online ? "online" : "offline")} className="presence-dot" style={{ width: Math.max(11, Math.round(size * 0.29)), height: Math.max(11, Math.round(size * 0.29)) }}>
+          {mode && size >= 36 && <ModeGlyph mode={mode} size={Math.max(9, Math.round(size * 0.18))} />}
+        </span>
+      )}
     </div>
+  );
+}
+
+// A status's mark: a speech bubble for available, a target for Focus, a crossed-out bell for Do Not Disturb.
+export function ModeGlyph({ mode, size }: { mode: "" | PresenceMode; size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      {mode === "focus" ? (
+        <>
+          <circle cx="12" cy="12" r="9.2" />
+          <circle cx="12" cy="12" r="4.9" />
+          <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+        </>
+      ) : mode === "dnd" ? (
+        <>
+          <path fill="currentColor" stroke="none" d="M12 2.6a6.4 6.4 0 0 0-6.4 6.4c0 4.6-1.5 6.3-2.6 7.6-.6.7-.1 1.8.8 1.8h16.4c.9 0 1.4-1.1.8-1.8-1.1-1.3-2.6-3-2.6-7.6A6.4 6.4 0 0 0 12 2.6ZM9.6 20.2a2.5 2.5 0 0 0 4.8 0Z" />
+          <path d="M3.4 3.2 20.6 20.8" stroke="var(--mode-ground, #f0700f)" strokeWidth="5" />
+          <path d="M3.4 3.2 20.6 20.8" />
+        </>
+      ) : (
+        <path fill="currentColor" stroke="none" d="M12 3.4c-5.2 0-9.3 3.4-9.3 7.7 0 2.5 1.4 4.7 3.6 6.1l-.7 2.9c-.1.5.4.9.8.7l3.6-1.8c.6.1 1.3.2 2 .2 5.2 0 9.3-3.5 9.3-7.9S17.2 3.4 12 3.4Z" />
+      )}
+    </svg>
   );
 }
 
@@ -1030,7 +1066,6 @@ export function ActionButton({
   disabled?: boolean;
   className?: string;
 }) {
-  const reduce = useReduceMotion();
   const [done, setDone] = useState(false);
   useEffect(() => {
     if (!done) return;
@@ -1038,20 +1073,14 @@ export function ActionButton({
     return () => window.clearTimeout(id);
   }, [done]);
   return (
-    <Button variant={variant} size={size} disabled={disabled} onClick={() => void Promise.resolve(onRun()).then((ok) => ok && setDone(true))} className={cn("min-w-[10.5rem] gap-2", className)}>
-      <motion.span
-        key={done ? "done" : "idle"}
-        aria-hidden
-        initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }}
-        animate={{ opacity: 1, transform: "scale(1)" }}
-        transition={reduce ? { duration: 0 } : popSpring}
-        className="inline-flex"
-      >
-        {done ? <Check size={16} strokeWidth={2.4} /> : <Icon size={16} strokeWidth={1.9} />}
-      </motion.span>
-      <motion.span key={done ? "doneLabel" : "label"} initial={reduce ? false : { opacity: 0, transform: "translateY(5px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={reduce ? { duration: 0 } : fadeFast}>
-        {done ? doneLabel : label}
-      </motion.span>
+    <Button variant={variant} size={size} disabled={disabled} onClick={() => void Promise.resolve(onRun()).then((ok) => ok && setDone(true))} className={cn("done-fill min-w-[10.5rem]", className)} data-done={done ? "" : undefined}>
+      {/* The mark blurs into its tick, the words turn letter by letter and the face fills green, all in one move. */}
+      <span className="relative inline-flex items-center gap-2">
+        <SwapMark on={done} from={<Icon size={16} strokeWidth={1.9} />} to={<Check size={16} strokeWidth={2.6} />} />
+        <span aria-live="polite">
+          <MorphText text={done ? doneLabel : label} />
+        </span>
+      </span>
     </Button>
   );
 }

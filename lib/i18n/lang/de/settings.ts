@@ -1353,4 +1353,10 @@ export const de: Translation<typeof en> = {
   "chats.quick.star": "Markieren",
   "chats.quick.copy": "Kopieren",
   "chats.quick.off": "Aus",
+  "mode.title": "Dein Status",
+  "mode.online": "Online",
+  "mode.focus": "Fokus",
+  "mode.dnd": "Nicht stören",
+  "mode.focusHint": "Nur Favoriten und Erwähnungen benachrichtigen dich",
+  "mode.dndHint": "Keine Mitteilungen, und Anrufe klingeln nicht",
 };

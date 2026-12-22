@@ -1353,4 +1353,10 @@ export const ko: Translation<typeof en> = {
   "chats.quick.star": "별표",
   "chats.quick.copy": "복사",
   "chats.quick.off": "끄기",
+  "mode.title": "내 상태",
+  "mode.online": "온라인",
+  "mode.focus": "집중",
+  "mode.dnd": "방해 금지",
+  "mode.focusHint": "즐겨찾기와 멘션만 알림이 옵니다",
+  "mode.dndHint": "알림이 없고 전화벨도 울리지 않습니다",
 };

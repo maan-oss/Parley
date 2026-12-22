@@ -1353,4 +1353,10 @@ export const el: Translation<typeof en> = {
   "chats.quick.star": "Σημείωση με αστέρι",
   "chats.quick.copy": "Αντιγραφή",
   "chats.quick.off": "Ανενεργό",
+  "mode.title": "Η κατάστασή σας",
+  "mode.online": "σε σύνδεση",
+  "mode.focus": "Συγκέντρωση",
+  "mode.dnd": "Μην ενοχλείτε",
+  "mode.focusHint": "Θα σας ειδοποιούν μόνο τα αγαπημένα και οι αναφορές",
+  "mode.dndHint": "Χωρίς ειδοποιήσεις, και οι κλήσεις δεν θα χτυπούν",
 };

@@ -208,12 +208,9 @@ export function CallsScreen() {
           }
         />
       </FoldTitle>
-      <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} />
+      <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} filters={<Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />} />
       <div data-search-moves className="flex min-h-0 flex-1 flex-col">
       <ScrollPage drop="calls">
-        <div className="px-4 md:px-6">
-          <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
-        </div>
 
         {/* While searching, only what is found: the shortcuts, links and booked calls step aside. On a phone they go as the
             search lifts, in the lift's own move (search-fold.tsx, data-search-aside); typing on a computer folds them away. */}
@@ -247,7 +244,7 @@ export function CallsScreen() {
                 className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5 select-none [-webkit-touch-callout:none]"
               >
                 <span className="relative rounded-full transition-[scale] duration-150 group-active:scale-[0.96]">
-                  <Avatar name={u.name} hue={u.hue} photo={u.photo} size={60} online={u.online} />
+                  <Avatar name={u.name} hue={u.hue} photo={u.photo} size={60} online={u.online} mode={u.mode} />
                 </span>
                 <span className="w-full truncate text-center text-[12.5px] font-medium">{u.name.split(" ")[0]}</span>
               </motion.button>
@@ -384,7 +381,7 @@ export function CallsScreen() {
               {callable.map((u) => (
                 <motion.li key={u.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={spring} className="flex items-center gap-1 px-3 md:px-1">
                   <span className="flex min-w-0 flex-1 items-center gap-3.5 px-2 py-2.5">
-                    <Avatar name={u.name} hue={u.hue} photo={u.photo} size={48} online={u.online} />
+                    <Avatar name={u.name} hue={u.hue} photo={u.photo} size={48} online={u.online} mode={u.mode} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15.5px] font-semibold">{u.name}</span>
                       <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{u.handle}</bdi></span>
@@ -559,7 +556,7 @@ function CallPad({ onDial, onClose }: { onDial: (id: string, media: CallMedia) =
         <ul role="list" className="flex flex-col">
           {people.map((u) => (
             <li key={u.id} className="group flex items-center gap-3.5 rounded-2xl px-2 py-2 transition-colors hover:bg-foreground/[0.065]">
-              <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} online={u.online} />
+              <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} online={u.online} mode={u.mode} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
                 <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{u.handle}</bdi></span>

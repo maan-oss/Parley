@@ -1353,4 +1353,10 @@ export const ha: Translation<typeof en> = {
   "chats.quick.star": "Yi alama",
   "chats.quick.copy": "Kwafi",
   "chats.quick.off": "A kashe",
+  "mode.title": "Matsayinka",
+  "mode.online": "Yana kan layi",
+  "mode.focus": "Mayar da hankali",
+  "mode.dnd": "Kada a dame ni",
+  "mode.focusHint": "Waɗanda ka fi so da ambato kaɗai za su sanar da kai",
+  "mode.dndHint": "Babu sanarwa, kuma kira ba zai yi ƙara ba",
 };

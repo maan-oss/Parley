@@ -1353,4 +1353,10 @@ export const rw: Translation<typeof en> = {
   "chats.quick.star": "Shyiramo inyenyeri",
   "chats.quick.copy": "Kopi",
   "chats.quick.off": "Zimye",
+  "mode.title": "Imimerere yawe",
+  "mode.online": "Ari online",
+  "mode.focus": "Kwibanda",
+  "mode.dnd": "Ntumpungabanye",
+  "mode.focusHint": "Abo ukunda n’abakuvuze ni bo bonyine bazakumenyesha",
+  "mode.dndHint": "Nta menyesha, kandi telefoni ntizisona",
 };

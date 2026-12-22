@@ -23,7 +23,7 @@ import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
 import { lazyController } from "./call-lazy";
-import { whenIdle } from "./lazy";
+import { lazyPart, whenIdle } from "./lazy";
 import { FEEL_SOUNDS, playAppSound, playTone, primeAudio, setAppSounds, type AppSound } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
@@ -37,6 +37,7 @@ import { clearDeviceCopy, loadOlderFromDevice, takeDeviceCopyNow, loadDeviceCopy
 import { announceSpace, heldForAdding, knownAccounts, onAccountMoved, pageAccount } from "@/lib/account-space";
 import { catchMediaDownloads } from "@/lib/save-media";
 import { trackInputMode } from "@/lib/input-mode";
+import { modeQuiets } from "@/lib/presence";
 import { advance } from "@/lib/sync";
 import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
 import { BootShell, bootWasShown } from "./boot-shell";
@@ -63,8 +64,11 @@ import { rateMeter } from "@/lib/transfer-rate";
 import { plainPartBytes, partCount } from "@/lib/e2e/chunks";
 // The upload code loads when something is first sent (or a kept send carries on), so opening the app doesn't carry it.
 import type { Report, SendFile, SendSpec, UploadOutcome } from "./upload";
+// The offer to bring earlier messages to a device that has just signed in: it rises a moment after the app has drawn.
+const EarlierOffer = lazyPart(() => import("./history-offer").then((m) => m.EarlierOffer));
+
 const uploadCode = () => import("./upload");
-import { EARLIER_STORED, EarlierOffer, HISTORY_EVENT, HistoryShare } from "./history-share";
+import { EARLIER_STORED, HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
 import { DirectoryWatch } from "./key-directory";
@@ -1348,6 +1352,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       // Being named, or reached through a role you hold, gets through a mute; @everyone does not (as on the server).
       if (isMuted(chat) && mention !== "direct" && mention !== "role") return;
       if (s.settings.quietPeople?.includes(m.senderId) && mention !== "direct") return;
+      // Focus or Do Not Disturb (lib/presence.ts), as on the server.
+      if (modeQuiets(s.settings, s.favorites, m.senderId, mention === "direct")) return;
       // Groups set to mentions and replies only.
       if (chat.kind !== "direct" && s.settings.groupsMentionsOnly && !mention && !(m.replyToId && s.messages[chat.id]?.find((x) => x.id === m.replyToId)?.senderId === s.me.id)) return;
       const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;

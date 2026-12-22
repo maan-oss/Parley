@@ -1353,4 +1353,10 @@ export const nl: Translation<typeof en> = {
   "chats.quick.star": "Markeren",
   "chats.quick.copy": "Kopiëren",
   "chats.quick.off": "Uit",
+  "mode.title": "Je status",
+  "mode.online": "Online",
+  "mode.focus": "Focus",
+  "mode.dnd": "Niet storen",
+  "mode.focusHint": "Alleen favorieten en vermeldingen geven een melding",
+  "mode.dndHint": "Geen meldingen, en oproepen gaan niet over",
 };

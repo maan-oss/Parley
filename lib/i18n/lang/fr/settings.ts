@@ -1366,4 +1366,10 @@ export const fr: Translation<typeof en> = {
   "chats.quick.star": "Ajouter aux favoris",
   "chats.quick.copy": "Copier",
   "chats.quick.off": "Désactivée",
+  "mode.title": "Votre statut",
+  "mode.online": "en ligne",
+  "mode.focus": "Concentration",
+  "mode.dnd": "Ne pas déranger",
+  "mode.focusHint": "Seuls les favoris et les mentions vous alerteront",
+  "mode.dndHint": "Aucune alerte, et les appels ne sonneront pas",
 };

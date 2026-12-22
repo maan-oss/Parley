@@ -1353,4 +1353,10 @@ export const pa: Translation<typeof en> = {
   "chats.quick.star": "ਸਟਾਰ ਕਰੋ",
   "chats.quick.copy": "ਕਾਪੀ ਕਰੋ",
   "chats.quick.off": "ਬੰਦ",
+  "mode.title": "ਤੁਹਾਡੀ ਸਥਿਤੀ",
+  "mode.online": "ਔਨਲਾਈਨ",
+  "mode.focus": "ਫੋਕਸ",
+  "mode.dnd": "ਪਰੇਸ਼ਾਨ ਨਾ ਕਰੋ",
+  "mode.focusHint": "ਸਿਰਫ਼ ਮਨਪਸੰਦ ਅਤੇ ਜ਼ਿਕਰ ਹੀ ਤੁਹਾਨੂੰ ਸੂਚਿਤ ਕਰਨਗੇ",
+  "mode.dndHint": "ਕੋਈ ਚੇਤਾਵਨੀ ਨਹੀਂ, ਅਤੇ ਕਾਲਾਂ ਨਹੀਂ ਵੱਜਣਗੀਆਂ",
 };

@@ -1353,4 +1353,10 @@ export const ta: Translation<typeof en> = {
   "chats.quick.star": "நட்சத்திரமிடு",
   "chats.quick.copy": "நகலெடு",
   "chats.quick.off": "முடக்கப்பட்டது",
+  "mode.title": "உங்கள் நிலை",
+  "mode.online": "ஆன்லைனில்",
+  "mode.focus": "ஃபோகஸ்",
+  "mode.dnd": "தொந்தரவு செய்ய வேண்டாம்",
+  "mode.focusHint": "பிடித்தவர்களும் குறிப்பிடல்களும் மட்டுமே உங்களுக்கு அறிவிக்கும்",
+  "mode.dndHint": "அறிவிப்புகள் இல்லை, அழைப்புகள் ஒலிக்காது",
 };

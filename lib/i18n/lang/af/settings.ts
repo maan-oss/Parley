@@ -1353,4 +1353,10 @@ export const af: Translation<typeof en> = {
   "chats.quick.star": "Ster",
   "chats.quick.copy": "Kopieer",
   "chats.quick.off": "Af",
+  "mode.title": "Jou status",
+  "mode.online": "aanlyn",
+  "mode.focus": "Fokus",
+  "mode.dnd": "Moenie steur nie",
+  "mode.focusHint": "Net gunstelinge en vermeldings sal jou inlig",
+  "mode.dndHint": "Geen meldings nie, en oproepe lui nie",
 };

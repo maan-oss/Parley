@@ -1353,4 +1353,10 @@ export const kk: Translation<typeof en> = {
   "chats.quick.star": "Жұлдызша қою",
   "chats.quick.copy": "Көшіру",
   "chats.quick.off": "Өшірулі",
+  "mode.title": "Күйіңіз",
+  "mode.online": "желіде",
+  "mode.focus": "Фокус",
+  "mode.dnd": "Мазаламаңыз",
+  "mode.focusHint": "Тек таңдаулылар мен аталымдар хабарлайды",
+  "mode.dndHint": "Хабарландыру жоқ, қоңыраулар шырылдамайды",
 };

@@ -1353,4 +1353,10 @@ export const fa: Translation<typeof en> = {
   "chats.quick.star": "ستاره",
   "chats.quick.copy": "کپی",
   "chats.quick.off": "خاموش",
+  "mode.title": "وضعیت شما",
+  "mode.online": "آنلاین",
+  "mode.focus": "تمرکز",
+  "mode.dnd": "مزاحم نشوید",
+  "mode.focusHint": "فقط موارد دلخواه و اشاره‌ها به شما خبر می‌دهند",
+  "mode.dndHint": "بدون اعلان، و تماس‌ها زنگ نمی‌خورند",
 };

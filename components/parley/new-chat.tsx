@@ -87,7 +87,7 @@ function Person({ u, trailing, onClick, sub }: { u: User; trailing?: ReactNode; 
   const body = (
     <>
       <span data-row-avatar="" className="shrink-0">
-        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} mode={u.mode} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15.5px] font-medium">{u.name}</span>

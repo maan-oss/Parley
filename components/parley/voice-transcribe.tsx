@@ -88,14 +88,8 @@ export function HeardWords({ messageId, lang }: { messageId: string; lang: Lang 
   const phone = inPhoneApp();
   const language = languageInfo(lang).native;
 
-  if (h.phase === "done") {
-    return (
-      <p dir="auto" className={`${LINE} text-[13.5px] opacity-85`}>
-        <span className="sr-only">{t("thread.voice.transcriptHere")}: </span>
-        {h.text}
-      </p>
-    );
-  }
+  // The finished words open over the note, from its sender's picture (voice-live.tsx).
+  if (h.phase === "done") return null;
 
   if (h.phase === "failed") {
     const text =

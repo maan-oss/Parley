@@ -35,8 +35,7 @@ export function TimeField({ minutes, onChange, label, className, ...data }: { mi
         </span>
         <Clock3 size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
       </button>
-      <Popover open={open} onClose={() => setOpen(false)} anchor={button} title={label} width={292} height={256}>
-        <p className="px-2 pt-0.5 pb-2 text-[13px] font-semibold text-muted-foreground">{label}</p>
+      <Popover open={open} onClose={() => setOpen(false)} anchor={button} title={label} width={300} height={262}>
         <TimeWheels
           value={at}
           onChange={(next) => {

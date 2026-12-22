@@ -2,7 +2,7 @@ import { DEFAULT_PERMISSIONS } from "./groups";
 import type { MeetProfile } from "./meet";
 import type { FamilyView } from "./family";
 import type { ChatLabel } from "./business";
-import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice } from "./types";
+import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice, PresenceMode } from "./types";
 import { mergeSettings } from "./settings-merge";
 import { mergeDelta, type OpenedDelta } from "./sync-merge";
 
@@ -154,7 +154,7 @@ export type Op =
   | { type: "remind"; reminder: Reminder }
   | { type: "unremind"; id: Id }
   | { type: "upsertUsers"; users: User[] }
-  | { type: "presence"; users: { id: Id; online: boolean; lastSeen: number | null }[] }
+  | { type: "presence"; users: { id: Id; online: boolean; lastSeen: number | null; mode?: PresenceMode }[] }
   | { type: "upsertCommunity"; community: Community }
   | { type: "removeCommunity"; id: Id }
   // A group was added to a community by its admins, or taken out of one (null). From the server only.
@@ -850,7 +850,7 @@ function reduceOp(state: State, op: Op): State {
     case "presence": {
       const users = { ...state.users };
       for (const p of op.users) {
-        if (users[p.id]) users[p.id] = { ...users[p.id], online: p.online, lastSeen: p.lastSeen };
+        if (users[p.id]) users[p.id] = { ...users[p.id], online: p.online, lastSeen: p.lastSeen, mode: p.mode };
       }
       return { ...state, users };
     }

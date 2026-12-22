@@ -1353,4 +1353,10 @@ export const te: Translation<typeof en> = {
   "chats.quick.star": "స్టార్",
   "chats.quick.copy": "కాపీ చేయండి",
   "chats.quick.off": "ఆఫ్",
+  "mode.title": "మీ స్థితి",
+  "mode.online": "ఆన్‌లైన్",
+  "mode.focus": "ఫోకస్",
+  "mode.dnd": "అంతరాయం కలిగించవద్దు",
+  "mode.focusHint": "ఇష్టమైనవారు, ప్రస్తావనలు మాత్రమే మీకు తెలియజేస్తాయి",
+  "mode.dndHint": "హెచ్చరికలు ఉండవు, కాల్స్ మోగవు",
 };

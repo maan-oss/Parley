@@ -1,5 +1,6 @@
 "use client";
 
+import { PostThumbs } from "./post-thumbs";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { ChevronRight, Copy, Eye, MessageCircle, Pencil, Plus, Trash2, Volume2, VolumeX } from "lucide-react";
@@ -89,7 +90,8 @@ export function PostCard({
   const openMenu = (x: number, y: number) => {
     if (items.length) setMenu({ x: Math.max(12, x - 120), y });
   };
-  const reactions = post.reactions.filter((r) => r.count > 0);
+  // 👍 and 👎 have their own pill under every post (post-thumbs.tsx); any other reaction is a chip beside it.
+  const reactions = post.reactions.filter((r) => r.count > 0 && r.emoji !== "👍" && r.emoji !== "👎");
   const stamp = (
     <span className="inline-flex items-center gap-1 text-[11.5px] leading-none whitespace-nowrap tabular-nums">
       {staff && post.views !== undefined && (
@@ -104,7 +106,7 @@ export function PostCard({
     </span>
   );
   // A picture with no words under it carries the time on itself.
-  const bare = !!post.media && !post.body && !post.poll && !reactions.length;
+  const bare = false;
   return (
     <motion.article
       data-channel-post={post.id}
@@ -166,8 +168,6 @@ export function PostCard({
           {post.body && (
             <p dir="auto" className="text-[16px] leading-[1.36] break-words whitespace-pre-wrap [overflow-wrap:anywhere]">
               <LinkedText text={post.body} />
-              {/* The room the time takes in the corner of the last line. */}
-              {!reactions.length && !post.poll && <span aria-hidden className={cn("inline-block h-3", staff ? "w-[104px]" : post.editedAt ? "w-[108px]" : "w-[62px]")} />}
             </p>
           )}
           {post.poll && (
@@ -175,8 +175,9 @@ export function PostCard({
               <ChannelPollView poll={post.poll} canVote={role !== null && !!onVote} staff={staff} onVote={(choices) => onVote?.(choices)} />
             </div>
           )}
-          {reactions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-1.5 pe-[64px]">
+          {(
+            <div className={cn("flex min-h-9 flex-wrap items-center gap-1.5 pt-2", staff ? "pe-[112px]" : post.editedAt ? "pe-[112px]" : "pe-[64px]")}>
+              <PostThumbs reactions={post.reactions} onReact={onReact} />
               {reactions.map((r) => (
                 <button
                   key={r.emoji}
@@ -192,7 +193,6 @@ export function PostCard({
             </div>
           )}
           <span className={cn("pointer-events-none absolute end-3 inline-flex", bare ? "bottom-2.5 rounded-full bg-black/45 px-2 py-1 text-white backdrop-blur-sm" : "text-muted-foreground", !bare && (commentsOn && onComments ? "bottom-[49px]" : "bottom-2"), bare && commentsOn && onComments && "bottom-[51px]")}>{stamp}</span>
-          {post.poll && !reactions.length && <span aria-hidden className="block h-3.5" />}
         </div>
         {commentsOn && onComments && (
           // The foot of the bubble: how many comments, and the way into them.

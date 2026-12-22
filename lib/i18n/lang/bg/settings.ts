@@ -1353,4 +1353,10 @@ export const bg: Translation<typeof en> = {
   "chats.quick.star": "Маркирай със звезда",
   "chats.quick.copy": "Копирай",
   "chats.quick.off": "Изключено",
+  "mode.title": "Вашият статус",
+  "mode.online": "онлайн",
+  "mode.focus": "Фокус",
+  "mode.dnd": "Не ме безпокойте",
+  "mode.focusHint": "Ще ви известяват само любимите и споменаванията",
+  "mode.dndHint": "Без известия и обажданията няма да звънят",
 };

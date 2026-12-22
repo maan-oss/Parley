@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { AtSign, Ellipsis, LogOut, QrCode, Search, UserPlus, Users } from "lucide-react";
+import { ModePicker } from "./mode-picker";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, useIsDesktop, useReduceMotion, type MenuItem } from "./ui";
@@ -76,7 +77,12 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
         line={<bdi dir="auto">{[me.phone, `@${me.handle}`].filter(Boolean).join("  \u2022  ")}</bdi>}
         cover={me.photo || undefined}
         backdrop={me.banner ? <HeroBanner src={me.banner} /> : undefined}
-        avatar={(size) => <Avatar name={me.name} hue={me.hue} photo={me.photo} size={size} />}
+        avatar={(size) => (
+          <>
+            <Avatar name={me.name} hue={me.hue} photo={me.photo} size={size} />
+            {!me.guest && <ModePicker size={size} />}
+          </>
+        )}
         start={
           <button ref={qrRef} type="button" aria-label={t("settings.qr.open")} onClick={onQr} className={HERO_KEY}>
             <QrCode size={20} strokeWidth={1.8} />

@@ -1423,4 +1423,10 @@ export const ar: Translation<typeof en> = {
   "chats.quick.star": "تمييز بنجمة",
   "chats.quick.copy": "نسخ",
   "chats.quick.off": "متوقف",
+  "mode.title": "حالتك",
+  "mode.online": "متصل الآن",
+  "mode.focus": "التركيز",
+  "mode.dnd": "عدم الإزعاج",
+  "mode.focusHint": "لن تنبهك إلا المفضلة والإشارات إليك",
+  "mode.dndHint": "لا تنبيهات، ولن ترن المكالمات",
 };

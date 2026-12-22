@@ -1353,4 +1353,10 @@ export const da: Translation<typeof en> = {
   "chats.quick.star": "Stjernemarkér",
   "chats.quick.copy": "Kopiér",
   "chats.quick.off": "Fra",
+  "mode.title": "Din status",
+  "mode.online": "Online",
+  "mode.focus": "Fokus",
+  "mode.dnd": "Forstyr ikke",
+  "mode.focusHint": "Kun favoritter og omtaler giver dig besked",
+  "mode.dndHint": "Ingen notifikationer, og opkald ringer ikke",
 };

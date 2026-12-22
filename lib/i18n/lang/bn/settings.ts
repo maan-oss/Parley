@@ -1353,4 +1353,10 @@ export const bn: Translation<typeof en> = {
   "chats.quick.star": "স্টার দিন",
   "chats.quick.copy": "কপি করুন",
   "chats.quick.off": "বন্ধ",
+  "mode.title": "আপনার স্ট্যাটাস",
+  "mode.online": "অনলাইন",
+  "mode.focus": "ফোকাস",
+  "mode.dnd": "বিরক্ত করবেন না",
+  "mode.focusHint": "শুধু পছন্দের মানুষ ও উল্লেখ আপনাকে জানাবে",
+  "mode.dndHint": "কোনো সতর্কতা নেই, কলও বাজবে না",
 };

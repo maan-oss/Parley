@@ -210,7 +210,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     const tag = tags[u.id];
     const body = (
       <>
-        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} lead />
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} mode={u.mode} lead />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] font-medium"><bdi>{u.isMe ? t("common.you") : u.name}</bdi></span>
           <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
@@ -541,6 +541,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             photo={selfChat ? state.me.photo || chat.photo : chat.photo}
             size={size}
             online={!!partner?.online}
+            mode={partner?.mode}
             canEdit={canEditPhoto}
             subject={chat.kind === "announcement" ? "channel" : isGroup ? "group" : "profile"}
             // An encrypted group's photo goes up encrypted, its reference sealed under the group's key (lib/e2e/group.ts).

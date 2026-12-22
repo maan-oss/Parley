@@ -1353,4 +1353,10 @@ export const ps: Translation<typeof en> = {
   "chats.quick.star": "ستوری کړئ",
   "chats.quick.copy": "کاپي کړئ",
   "chats.quick.off": "بند",
+  "mode.title": "ستاسو حالت",
+  "mode.online": "آنلاین",
+  "mode.focus": "تمرکز",
+  "mode.dnd": "مه ځوروئ",
+  "mode.focusHint": "یوازې غوره کسان او یادونې به تاسو خبروي",
+  "mode.dndHint": "هیڅ خبرتیا نشته، او زنګونه به نه غږیږي",
 };

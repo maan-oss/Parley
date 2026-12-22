@@ -1374,4 +1374,10 @@ export const lv: Translation<typeof en> = {
   "chats.quick.star": "Atzīmēt ar zvaigznīti",
   "chats.quick.copy": "Kopēt",
   "chats.quick.off": "Izslēgts",
+  "mode.title": "Jūsu statuss",
+  "mode.online": "tiešsaistē",
+  "mode.focus": "Fokuss",
+  "mode.dnd": "Netraucēt",
+  "mode.focusHint": "Jums paziņos tikai izlase un pieminējumi",
+  "mode.dndHint": "Nekādu paziņojumu, un zvani nezvanīs",
 };

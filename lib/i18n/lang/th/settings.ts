@@ -1353,4 +1353,10 @@ export const th: Translation<typeof en> = {
   "chats.quick.star": "ติดดาว",
   "chats.quick.copy": "คัดลอก",
   "chats.quick.off": "ปิด",
+  "mode.title": "สถานะของคุณ",
+  "mode.online": "ออนไลน์",
+  "mode.focus": "โฟกัส",
+  "mode.dnd": "ห้ามรบกวน",
+  "mode.focusHint": "มีเพียงรายการโปรดและการกล่าวถึงเท่านั้นที่จะแจ้งเตือนคุณ",
+  "mode.dndHint": "ไม่มีการแจ้งเตือน และสายเรียกเข้าจะไม่ดัง",
 };

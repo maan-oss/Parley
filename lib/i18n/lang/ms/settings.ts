@@ -1353,4 +1353,10 @@ export const ms: Translation<typeof en> = {
   "chats.quick.star": "Bintang",
   "chats.quick.copy": "Salin",
   "chats.quick.off": "Mati",
+  "mode.title": "Status anda",
+  "mode.online": "dalam talian",
+  "mode.focus": "Fokus",
+  "mode.dnd": "Jangan Ganggu",
+  "mode.focusHint": "Hanya kegemaran dan sebutan akan memaklumkan anda",
+  "mode.dndHint": "Tiada makluman, dan panggilan tidak akan berdering",
 };

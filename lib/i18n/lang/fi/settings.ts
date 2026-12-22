@@ -1353,4 +1353,10 @@ export const fi: Translation<typeof en> = {
   "chats.quick.star": "Merkitse tähdellä",
   "chats.quick.copy": "Kopioi",
   "chats.quick.off": "Pois",
+  "mode.title": "Tilasi",
+  "mode.online": "paikalla",
+  "mode.focus": "Keskittyminen",
+  "mode.dnd": "Älä häiritse",
+  "mode.focusHint": "Vain suosikit ja maininnat ilmoittavat sinulle",
+  "mode.dndHint": "Ei ilmoituksia, eivätkä puhelut soi",
 };

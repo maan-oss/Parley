@@ -1370,4 +1370,10 @@ export const ptPT: Translation<typeof en> = {
   "chats.quick.star": "Adicionar estrela",
   "chats.quick.copy": "Copiar",
   "chats.quick.off": "Desativada",
+  "mode.title": "O seu estado",
+  "mode.online": "Online",
+  "mode.focus": "Concentração",
+  "mode.dnd": "Não incomodar",
+  "mode.focusHint": "Só os favoritos e as menções o vão alertar",
+  "mode.dndHint": "Sem alertas, e as chamadas não tocam",
 };

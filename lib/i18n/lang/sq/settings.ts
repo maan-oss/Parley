@@ -1353,4 +1353,10 @@ export const sq: Translation<typeof en> = {
   "chats.quick.star": "Vendos yll",
   "chats.quick.copy": "Kopjo",
   "chats.quick.off": "Joaktiv",
+  "mode.title": "Statusi yt",
+  "mode.online": "në linjë",
+  "mode.focus": "Përqendrim",
+  "mode.dnd": "Mos shqetëso",
+  "mode.focusHint": "Vetëm të preferuarit dhe përmendjet do të të njoftojnë",
+  "mode.dndHint": "Pa njoftime, dhe thirrjet nuk do të bien",
 };

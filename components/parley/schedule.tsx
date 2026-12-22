@@ -213,7 +213,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
               <div aria-hidden className="mx-[18px] border-t border-foreground/[0.07]" />
 
               <div className="relative flex items-center gap-3 py-3 ps-[18px] pe-3.5">
-                <Avatar name={u.name} hue={u.hue} photo={u.photo} size={40} online={u.online} />
+                <Avatar name={u.name} hue={u.hue} photo={u.photo} size={40} online={u.online} mode={u.mode} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14.5px] leading-tight font-semibold">{u.name}</p>
                   <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">{s.note || callLabel(t, s.media)}</p>
@@ -982,11 +982,11 @@ function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { va
   );
 }
 
-const WHEEL_ROW = 40;
+const WHEEL_ROW = 46;
 const WHEEL_SHOWN = 5;
 
 // The hour and minute (and morning or afternoon, on a 12-hour clock) as wheels that scroll and settle on a value, with
-// the chosen row lit across all of them. Arrow keys step each wheel.
+// the chosen one in heavy figures and the ones above and below it shrinking and fading away from it. Arrow keys step each wheel.
 export function TimeWheels({ value, onChange }: { value: number; onChange: (at: number) => void }) {
   const { t, locale } = useI18n();
   const style = clockStyle(locale);
@@ -1003,7 +1003,6 @@ export function TimeWheels({ value, onChange }: { value: number; onChange: (at: 
   const pm = hours >= 12;
   return (
     <div className="relative mx-4 mb-4 flex justify-center gap-1" dir="ltr">
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-10 -translate-y-1/2 rounded-[14px] bg-foreground/[0.06]" />
       {style.h12 ? (
         <Wheel
           label={t("thread.schedule.hour")}
@@ -1015,7 +1014,7 @@ export function TimeWheels({ value, onChange }: { value: number; onChange: (at: 
       ) : (
         <Wheel label={t("thread.schedule.hour")} values={Array.from({ length: 24 }, (_, i) => i)} value={hours} show={(h) => digits.format(h)} onChange={(h) => set(h, minutes)} />
       )}
-      <span aria-hidden className="grid w-3 place-items-center text-[20px] font-semibold text-muted-foreground">:</span>
+      <span aria-hidden className="grid w-3 place-items-center pb-1 text-[32px] font-extrabold">:</span>
       <Wheel label={t("thread.schedule.minute")} values={Array.from({ length: 60 }, (_, i) => i)} value={minutes} show={(m) => digits.format(m)} onChange={(m) => set(hours, m)} />
       {style.h12 && (
         <Wheel label={t("thread.schedule.period")} values={[0, 1]} value={pm ? 1 : 0} show={(p) => (p ? style.pm : style.am)} onChange={(p) => set((hours % 12) + (p ? 12 : 0), minutes)} wide />
@@ -1121,13 +1120,13 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
         }, 90);
       }}
       className={cn(
-        "no-scrollbar relative cursor-grab snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[14px] outline-none select-none focus-visible:ring-2 focus-visible:ring-foreground/25 active:cursor-grabbing",
-        wide ? "w-[72px]" : "w-16",
+        "time-wheel no-scrollbar relative cursor-grab snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[14px] outline-none select-none focus-visible:ring-2 focus-visible:ring-foreground/25 active:cursor-grabbing",
+        wide ? "w-[84px]" : "w-[68px]",
       )}
       style={{
         height: WHEEL_ROW * WHEEL_SHOWN,
         paddingBlock: WHEEL_ROW * Math.floor(WHEEL_SHOWN / 2),
-        maskImage: "linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent)",
+        maskImage: "linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent)",
         WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent)",
       }}
     >
@@ -1138,9 +1137,11 @@ function Wheel({ label, values, value, show, onChange, wide = false }: { label: 
           tabIndex={-1}
           aria-hidden
           onClick={() => ref.current?.scrollTo({ top: values.indexOf(v) * WHEEL_ROW, behavior: "smooth" })}
-          className={cn("grid h-10 w-full snap-center place-items-center text-[20px] tabular-nums transition-[color,font-weight] duration-150", v === value ? "font-semibold text-foreground" : "text-muted-foreground")}
+          data-on={v === value ? "" : undefined}
+          style={{ height: WHEEL_ROW }}
+          className="grid w-full snap-center place-items-center"
         >
-          {show(v)}
+          <span className="time-digit tabular-nums">{show(v)}</span>
         </button>
       ))}
     </div>

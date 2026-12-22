@@ -1353,4 +1353,10 @@ export const zu: Translation<typeof en> = {
   "chats.quick.star": "Inkanyezi",
   "chats.quick.copy": "Kopisha",
   "chats.quick.off": "Kuvaliwe",
+  "mode.title": "Isimo sakho",
+  "mode.online": "ku-inthanethi",
+  "mode.focus": "Ukugxila",
+  "mode.dnd": "Ungaphazamisi",
+  "mode.focusHint": "Izintandokazi nokubalulwa kuphela okuzokwazisa",
+  "mode.dndHint": "Azikho izexwayiso, futhi izingcingo ngeke zikhale",
 };

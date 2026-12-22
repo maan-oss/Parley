@@ -1510,6 +1510,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       : chat.kind === "announcement"
         ? t("thread.channelSubtitle", { count: chat.memberCount ?? chat.memberIds.length })
         : groupSubtitle(chat, state, t, locale);
+  // Someone who is here is said by the dot on their picture alone: the line under the name comes back for what a dot can't say
+  // (typing, when they were last here, a business's category).
   const activity = activityLine(
     active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })),
     !isGroup,
@@ -1520,6 +1522,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // On a phone the chat itself says when Parley can't reach the server, in the line under the name (as Telegram's and
   // WhatsApp's headers do), instead of a bar pushing the whole chat down and back (shell.tsx, ConnectionBar).
   const linkLine = !pc && linkShown ? (linkShown === "offline" ? t("chats.connection.waiting") : t("chats.connection.connecting")) : null;
+  const dotOnly = chat.kind === "direct" && !!partner?.online && !blocked && !selfChat && !partnerBusiness && !activity && !linkLine;
   // The header's buttons are the app's own icon buttons, as on every other screen: 40px, a 20px icon at the one stroke,
   // and a 44px touch area on a phone.
 
@@ -1665,13 +1668,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className="crisp-face flex h-11 max-w-full min-w-0 items-center gap-2 rounded-full ps-1 pe-4 text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5"
+                  className={cn("crisp-face flex h-11 max-w-full items-center gap-2 rounded-full ps-1 pe-4 text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
                         Someone with a live update has their story ring round it (StatusHalo). */}
                     <StatusHalo ring={storyRing} segments={[...storyPieces].map((c) => c === "1")}>
-                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={36} online={!!partner?.online && !blocked} />
+                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={36} online={!!partner?.online && !blocked} mode={blocked ? undefined : partner?.mode} away={!!partner && !blocked && !selfChat && (partner.lastSeen !== null || partner.online)} />
                     </StatusHalo>
                   </span>
                   <span className="min-w-0 flex-1">
@@ -1681,7 +1684,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       {partnerBusiness && <BusinessMark />}
                     </span>
                     {/* "online", "last seen…" or the group's members, and "typing…" sliding in over it. */}
-                    <span className="relative mt-px block h-[17px] overflow-hidden text-[12.5px] leading-[17px]">
+                    <span className={cn("relative block overflow-hidden text-[12.5px] leading-[17px] transition-[height,margin,opacity] duration-300 ease-out", dotOnly ? "mt-0 h-0 opacity-0" : "mt-px h-[17px]")}>
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.span
                           key={linkLine ? "link" : activity ? activity.kind : "status"}
@@ -1712,7 +1715,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           ) : (
                             <RevealLine text={subtitle} still={reduceMotion || covered} />
                           )}
-                          {!linkLine && activity && <ActivityMark kind="typing" className="shrink-0" />}
+                          {!linkLine && activity?.kind === "typing" && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>
                       </AnimatePresence>
                     </span>

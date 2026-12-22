@@ -1370,4 +1370,10 @@ export const ca: Translation<typeof en> = {
   "chats.quick.star": "Marca amb estrella",
   "chats.quick.copy": "Copia",
   "chats.quick.off": "Desactivada",
+  "mode.title": "El teu estat",
+  "mode.online": "en línia",
+  "mode.focus": "Concentració",
+  "mode.dnd": "No molestis",
+  "mode.focusHint": "Només t’avisaran els preferits i les mencions",
+  "mode.dndHint": "Sense avisos, i les trucades no sonaran",
 };
