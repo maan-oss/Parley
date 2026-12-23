@@ -49,12 +49,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
@@ -89,7 +91,6 @@ import app.parley.android.ui.components.SkeletonKind
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.boundsInto
-import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -151,7 +152,7 @@ internal class ChannelDoes(
 )
 
 /** Where the header's picture and name stand, in the window. */
-internal class HeadSpots { var face by mutableStateOf(Rect.Zero); var name by mutableStateOf(Rect.Zero) }
+internal class HeadSpots { var face by mutableStateOf(Rect.Zero); var name by mutableStateOf(Rect.Zero); /** The type size (sp) of the name there. */ var nameSp by mutableStateOf(16f) }
 
 /**
  * The page over the channel. `open` false sends the picture and the name back to the header, and `onGone` follows. `share` is
@@ -187,21 +188,15 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
         Modifier.fillMaxSize()
             .graphicsLayer { if (!flies && !open) alpha = p.value.coerceIn(0f, 1f) }
             .drawBehind { drawRect(c.background, alpha = (p.value * 1.7f).coerceIn(0f, 1f)) }
-            // Nothing under it is pressed through it; and a pull from the edge closes this page, not the channel under it.
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val e = awaitPointerEvent()
-                        e.changes.forEach { if (it.pressed && !it.isConsumed) it.consume() }
-                    }
-                }
-            }
+            // Nothing under it is pressed through it. It only listens: taking the touch here would take it from the page's own keys,
+            // which let go when a finger that moves a hair is taken by something else.
+            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
             .semantics { contentDescription = t("channels.info.title") },
     ) {
-        Column(Modifier.fillMaxSize().edgeTop(top).verticalScroll(scroll).navigationBarsPadding().padding(top = top + 52.dp, bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().fadesUnder(top) { (scroll.value / with(density) { 40.dp.toPx() }).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }.verticalScroll(scroll).navigationBarsPadding().padding(top = top + 52.dp, bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             // The picture and the name, each drawn at the size it has here and brought down to where it stood in the header.
             Box(Modifier.size(104.dp).flies({ spots.face }, { p.value }, { flies })) { ChannelFace(ch, 104.dp) }
-            Box(Modifier.padding(top = 14.dp).padding(horizontal = 28.dp).flies({ spots.name }, { p.value }, { flies }, words = true)) {
+            Box(Modifier.padding(top = 14.dp).padding(horizontal = 28.dp).flies({ spots.name }, { p.value }, { flies }, words = { spots.nameSp })) {
                 Txt(ch.optString("name"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.4).sp), maxLines = 1)
             }
             Column(Modifier.fillMaxWidth().then(rest), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -223,21 +218,28 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
     }
 }
 
+/** The page fades as it scrolls up under its keys (edgeTop), by `much`: not at all at its top, where the picture and name fly through. */
+private fun Modifier.fadesUnder(top: Dp, much: () -> Float): Modifier = graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent {
+    drawContent()
+    val clear = Color.Black.copy(alpha = 1f - much())
+    if (clear.alpha < 1f) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to clear, ((top + 30.dp).toPx() / size.height) to clear, ((top + 63.dp).toPx() / size.height) to Color.Black, 1f to Color.Black), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+}
+
 /**
  * Drawn from where a thing stood in the header (`from`) to its own place, as `p` runs 0 to 1: scaled about its start and its
  * middle, so words and picture grow as one thing rather than fading over each other.
  */
 @Composable
-private fun Modifier.flies(from: () -> Rect, p: () -> Float, on: () -> Boolean, words: Boolean = false): Modifier {
+private fun Modifier.flies(from: () -> Rect, p: () -> Float, on: () -> Boolean, words: (() -> Float)? = null): Modifier {
     val home = remember { mutableStateOf(Rect.Zero) }
     return this.then(HomeElement(home)).graphicsLayer {
         val to = home.value
         val a = from()
         if (to == Rect.Zero || a == Rect.Zero || !on()) return@graphicsLayer
         // The name goes ahead of the picture, down past where it is growing, so they never cross.
-        val k = p().let { if (words && it in 0f..1f) 1f - Math.pow(1.0 - it, 1.9).toFloat() else it }
+        val k = p().let { if (words != null && it in 0f..1f) 1f - Math.pow(1.0 - it, 1.9).toFloat() else it }
         // A line of words is taller than its letters: those are matched by their type sizes.
-        val s0 = if (words) 16f / 26f else a.height / to.height
+        val s0 = if (words != null) words() / 26f else a.height / to.height
         val s = s0 + (1f - s0) * k
         scaleX = s
         scaleY = s

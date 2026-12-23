@@ -165,12 +165,7 @@ fun UpdatesScreen(nav: Navigator) {
                     }
                 }
                 // A glass key (IconButton tone="glass"), 12 in from the card's end.
-                Box(
-                    Modifier.padding(end = 12.dp).size(40.dp).glass(c, androidx.compose.foundation.shape.CircleShape)
-                        .semantics { contentDescription = t("status.mine.addMore"); role = androidx.compose.ui.semantics.Role.Button }
-                        .press(scaleTo = 0.92f) { nav.push(Route.NewTextStatus) },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.plus, c.foreground, size = 20.dp, stroke = 1.8f) }
+                app.parley.android.ui.components.CircleButton(Lucide.plus, t("status.mine.addMore"), Modifier.padding(end = 12.dp)) { nav.push(Route.NewTextStatus) }
             }
         }
         // updates.tsx: Recent updates, then Viewed updates (folds away, open at first), then Muted updates (folded), each a card

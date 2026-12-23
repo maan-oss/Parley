@@ -491,7 +491,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
                 Txt(headline, title, color = fg, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             }
             Row(Modifier.fillMaxWidth().padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt(if (running && dest != null) t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)) else subline, small, color = fg.copy(alpha = 0.65f), maxLines = 2, modifier = Modifier.weight(1f))
+                Txt(if (running && dest != null) t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)) else subline, small, color = fg.copy(alpha = 0.65f), maxLines = 2, modifier = Modifier.weight(1f).padding(end = 8.dp))
                 MetaRow(time, meta, ticks, m.edited)
             }
             if (m.mine && running) {

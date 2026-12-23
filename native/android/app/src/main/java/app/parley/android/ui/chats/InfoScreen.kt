@@ -687,9 +687,10 @@ object ShareContact {
         val c = P.colors
         val context = LocalContext.current
         val url = "https://parleymessenger.com/new/chat?q=" + java.net.URLEncoder.encode(user.handle, "UTF-8")
-        val copy = { text: String, done: String ->
+        // The key that copies says so itself; a toast is only for the ones that don't.
+        val copy = { text: String, done: String? ->
             context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
-            Toasts.show(done)
+            if (done != null) Toasts.show(done)
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // The card: their name at the top and the code big in the middle, ringed with a fine line, their picture whole in it.
@@ -702,7 +703,7 @@ object ShareContact {
                     }
                 }
             }
-            LinkField(url) { copy(url, t("info.share.copied")) }
+            LinkField(url) { copy(url, null) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ShareTile(Lucide.messageCirclePlus, t("info.share.send"), Modifier.weight(1f)) {
                     ChatPicker.pick(t("info.share.sendTitle", "name" to user.name.substringBefore(' '))) { chatId, name ->
@@ -739,7 +740,7 @@ private fun LinkField(url: String, onCopy: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(CircleShape).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.1f), CircleShape).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Icon(Lucide.link2, c.mutedForeground, size = 15.dp)
         Txt(url, P.type.footnote.copy(fontSize = 13.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
-        Button(t("common.copy"), small = true, icon = Lucide.copy) { onCopy() }
+        app.parley.android.ui.components.CopyKey { onCopy() }
     }
 }
 
@@ -764,7 +765,6 @@ object InviteLink {
             }
             LinkField(link) {
                 context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), link))
-                Toasts.show(t("info.share.copied"))
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ShareTile(Lucide.send, t("info.share.send"), Modifier.weight(1f)) {

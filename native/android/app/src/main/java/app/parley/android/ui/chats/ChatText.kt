@@ -96,7 +96,7 @@ fun previewOf(kind: String, body: String, meta: JSONObject, mine: Boolean, sende
             else -> PreviewLine(Glyphs.video, caption.ifEmpty { t("thread.preview.video") })
         }
         "document" -> PreviewLine(Lucide.fileText, meta.optString("name").ifEmpty { t("thread.preview.document") })
-        "voice" -> PreviewLine(Lucide.mic, t("thread.preview.voiceLength", "seconds" to Math.round(meta.optDouble("duration", 0.0)).toInt()))
+        "voice" -> meta.optJSONObject("song")?.optString("title")?.takeIf { it.isNotEmpty() }?.let { PreviewLine(Lucide.music, it) } ?: PreviewLine(Lucide.mic, t("thread.preview.voiceLength", "seconds" to Math.round(meta.optDouble("duration", 0.0)).toInt()))
         "contact" -> PreviewLine(Lucide.contact, t("thread.preview.contactNamed", "name" to contactName(meta.optString("contactId"))))
         "poll" -> PreviewLine(Lucide.chartColumn, t("thread.preview.pollNamed", "question" to meta.optString("question")))
         "event" -> PreviewLine(Lucide.calendarDays, t("thread.preview.eventNamed", "title" to meta.optString("title")))

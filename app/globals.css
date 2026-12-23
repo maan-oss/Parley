@@ -5996,17 +5996,17 @@ span.mode-paper:not(.mode-name) { transition: width 460ms cubic-bezier(0.34, 1.2
   background: color-mix(in oklab, var(--surface) 88%, var(--foreground) 3%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -3px 6px -3px rgb(0 0 0 / 0.07), inset 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 3px 8px -4px rgb(0 0 0 / 0.16);
   color: var(--foreground);
-  transition: scale 420ms linear(0, 0.12, 0.36, 0.62, 0.84, 0.98, 1.06, 1.08, 1.07, 1.04, 1.015, 1), color 420ms ease-out;
+  transition: scale 420ms linear(0, 0.12, 0.36, 0.62, 0.84, 0.98, 1.06, 1.08, 1.07, 1.04, 1.015, 1);
 }
 .dark .thumb-half { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), inset 0 0 0 0.5px rgb(255 255 255 / 0.09), 0 3px 8px -4px rgb(0 0 0 / 0.5); }
-.thumb-half:active { scale: 0.87; transition-duration: 110ms, 420ms; transition-timing-function: ease-out; }
+.thumb-half:active { scale: 0.87; transition-duration: 110ms; transition-timing-function: ease-out; }
 /* The light is a soft block a little smaller than the half, so the half's own edge stays pale. */
-.thumb-glow { opacity: 0; transition: opacity 420ms ease-out; }
+/* One light at a time: the one let go is out before the other comes up, and a hand has its colour or not, never half of it. */
+.thumb-glow { opacity: 0; transition: opacity 90ms linear; }
 .thumb-glow::before { content: ""; position: absolute; inset: 14% 13%; border-radius: 12px; filter: blur(8px); }
 .thumb-half[data-thumb="up"] .thumb-glow::before { background: color-mix(in oklab, var(--live) 46%, transparent); }
 .thumb-half[data-thumb="down"] .thumb-glow::before { background: color-mix(in oklab, var(--destructive) 36%, transparent); }
-.thumb-on .thumb-glow { opacity: 1; transition-duration: 160ms; }
-.thumb-on { transition-duration: 420ms, 140ms; }
+.thumb-on .thumb-glow { opacity: 1; transition: opacity 170ms 90ms ease-out; }
 .thumb-on[data-thumb="up"] { color: var(--live-ink); }
 .thumb-on[data-thumb="down"] { color: var(--destructive); }
 /* Up: it leaves its half altogether, big, hangs there a moment, drops back in small and swells to its size. It leaps over the

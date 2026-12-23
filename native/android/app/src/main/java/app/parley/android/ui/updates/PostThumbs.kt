@@ -163,9 +163,9 @@ internal fun PostThumbs(reactions: List<JSONObject>, onPress: (String) -> Unit) 
                 was = on
                 if (still) hand.rest() else if (on) hand.go(if (up) 860 else 760) else hand.home()
             }
-            val lit by animateFloatAsState(if (on) 1f else 0f, tween(if (on) 160 else 420), label = "lit")
+            val lit by animateFloatAsState(if (on) 1f else 0f, if (on) tween(170, delayMillis = 90) else tween(90, easing = LinearEasing), label = "lit")
             val hue = if (up) c.live else c.destructive
-            val ink by animateColorAsState(if (on) (if (up) c.liveInk else c.destructive) else c.foreground, tween(if (on) 140 else 420), label = "ink")
+            val ink by animateColorAsState(if (on) (if (up) c.liveInk else c.destructive) else c.foreground, androidx.compose.animation.core.snap(), label = "ink")
             val shape = if (up) RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp, topEnd = 5.dp, bottomEnd = 5.dp) else RoundedCornerShape(topStart = 5.dp, bottomStart = 5.dp, topEnd = 20.dp, bottomEnd = 20.dp)
             Box(
                 // Wide enough for a hand and a number, so the other thumb stays where the finger expects it as numbers come and go.

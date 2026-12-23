@@ -149,7 +149,7 @@ internal fun StreakPage(s: Streak, onGarden: () -> Unit) {
             val unit = remember(s.days) { MeasureFormat.getInstance(Fmt.javaLocale, MeasureFormat.FormatWidth.WIDE).format(Measure(s.days, MeasureUnit.DAY)).replace(Regex("[\\p{Nd}.,\u00a0]+"), "").trim() }
             Txt(unit, P.type.body, color = c.mutedForeground)
             Row(Modifier.padding(top = 18.dp).widthIn(max = 360.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                val letters = remember { val f = java.time.format.TextStyle.NARROW_STANDALONE; java.time.DayOfWeek.entries.map { it.getDisplayName(f, Fmt.javaLocale) } }
+                val letters = remember { val d = android.icu.text.DateFormatSymbols.getInstance(Fmt.javaLocale).getWeekdays(android.icu.text.DateFormatSymbols.STANDALONE, android.icu.text.DateFormatSymbols.NARROW); (0..6).map { d[(it + 1) % 7 + 1] } }
                 s.week.forEachIndexed { i, d ->
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Box(Modifier.size(28.dp).background(when (d) { 'y' -> c.foreground; 'f' -> Color(0xFFCFE6F5); else -> c.foreground.copy(alpha = 0.07f) }, CircleShape), contentAlignment = Alignment.Center) {
@@ -182,7 +182,7 @@ internal fun Garden(s: Streak) {
             val done = i < grown
             val growing = !done && i == now.index
             val tone = Color(kind.top)
-            Box(Modifier.widthIn(max = 340.dp).fillMaxWidth().height(106.dp)) {
+            Box(Modifier.widthIn(max = 340.dp).fillMaxWidth().height(122.dp)) {
                 Canvas(Modifier.matchParentSize()) {
                     val x = size.width / 2
                     drawLine(if (done) tone.copy(alpha = 0.55f) else c.foreground.copy(alpha = 0.08f), Offset(x, size.height / 2 + 14.dp.toPx()), Offset(x, size.height * 1.5f - 14.dp.toPx()), 2.dp.toPx(), StrokeCap.Round, alpha = if (i == rows - 1) 0f else 1f)

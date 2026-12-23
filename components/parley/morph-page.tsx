@@ -59,10 +59,11 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
       return back;
     }
     el.animate([{ backgroundColor: "transparent" }, { backgroundColor: getComputedStyle(el).backgroundColor }], { duration: 200, easing: "ease-out" });
+    // The name goes ahead of the picture, so the two never cross.
     for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
       if (part && box) {
         part.style.transformOrigin = "0 0";
-        const run = part.animate([{ transform: toBox(part, box) }, { transform: "none" }], { duration: GO.duration, easing: GO.easing });
+        const run = part.animate([{ transform: toBox(part, box) }, { transform: "none" }], { duration: GO.duration * (part === name ? 0.7 : 1), easing: GO.easing });
         run.onfinish = run.oncancel = () => (part.style.transformOrigin = "");
       }
     // Everything else comes up into place just behind them.

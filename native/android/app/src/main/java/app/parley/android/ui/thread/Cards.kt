@@ -303,8 +303,8 @@ internal fun Bill(total: Long, each: Long, heads: Int, currency: String, going: 
     val share = heads > 1 && each > 0
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(top = 12.dp, bottom = 4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            RollText(formatPrice(if (share && step >= 1) each else total, currency), P.type.title.copy(fontSize = 25.sp, lineHeight = 31.sp, letterSpacing = 0.sp), Modifier.weight(1f, fill = false), color = fg, weight = FontWeight.Bold)
-            androidx.compose.foundation.layout.Spacer(Modifier.weight(0.01f).padding(start = 8.dp))
+            RollText(formatPrice(if (share && step >= 1) each else total, currency), P.type.title.copy(fontSize = 25.sp, lineHeight = 31.sp, letterSpacing = 0.sp), color = fg, weight = FontWeight.Bold)
+            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
             Icon(Lucide.receipt, fg.copy(alpha = 0.6f), size = 17.dp, stroke = 1.8f)
         }
         if (share) Txt(t("chats.plan.costsEach", "total" to formatPrice(total, currency), "each" to formatPrice(each, currency)), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = fg.copy(alpha = 0.7f), maxLines = 1)

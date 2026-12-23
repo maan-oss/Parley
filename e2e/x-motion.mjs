@@ -92,7 +92,8 @@ await step("thumbs pressed fast over a slow server never go back", async () => {
       const down = row.querySelector("[data-thumb=down]");
       const hand = up.querySelector("[data-hand]");
       const flying = document.querySelectorAll(".thumb-leap").length;
-      frames.push({ t: performance.now(), up: up.getAttribute("aria-pressed") === "true", down: down.getAttribute("aria-pressed") === "true", hands: (getComputedStyle(hand).visibility === "hidden" ? 0 : 1) + flying, moved: Math.abs(down.getBoundingClientRect().left - x0) });
+      const lit = (h) => Number(getComputedStyle(h.querySelector(".thumb-glow")).opacity);
+      frames.push({ t: performance.now(), both: Math.min(lit(up), lit(down)),  up: up.getAttribute("aria-pressed") === "true", down: down.getAttribute("aria-pressed") === "true", hands: (getComputedStyle(hand).visibility === "hidden" ? 0 : 1) + flying, moved: Math.abs(down.getBoundingClientRect().left - x0) });
       window.__raf = requestAnimationFrame(tick);
     };
     window.__taps = [];
@@ -127,6 +128,7 @@ await step("thumbs pressed fast over a slow server never go back", async () => {
     // A frame may be drawn just as a tap lands.
     if (taps.some((x) => Math.abs(x.t - f.t) < 40)) continue;
     if (f.up !== (want === "up") || f.down !== (want === "down")) throw new Error(`at ${Math.round(f.t - taps[0].t)} ms: wanted ${want}, shown up ${f.up} down ${f.down}`);
+    if (f.both > 0.02) throw new Error(`both are lit (${f.both.toFixed(2)}) at ${Math.round(f.t - taps[0].t)} ms`);
     if (f.hands !== 1) throw new Error(`${f.hands} thumbs up drawn at ${Math.round(f.t - taps[0].t)} ms`);
     if (f.moved > 0.6) throw new Error(`the thumb down moved ${f.moved}px`);
   }
@@ -193,8 +195,8 @@ await step("a friend's recording: its mark, its bars and the words under it with
   await B.context().grantPermissions(["microphone"], { origin: BASE });
   const key = B.getByRole("button", { name: "Record a voice message" }).first();
   const at = await key.boundingBox();
-  await B.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
-  await B.mouse.down();
+  const finger = await B.context().newCDPSession(B);
+  await finger.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: at.x + at.width / 2, y: at.y + at.height / 2 }] });
   const line = A.locator("[data-typing-row=recording] .act-line");
   await line.waitFor({ timeout: T });
   await A.waitForTimeout(500);
@@ -203,9 +205,31 @@ await step("a friend's recording: its mark, its bars and the words under it with
   await film(A, "recording", 8, { x: 0, y: 560, width: 393, height: 292 });
   if (a === (await pass())) throw new Error("the light stands still");
   const f = film(A, "grow", 10);
-  await B.mouse.up();
+  await finger.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await f;
   return await line.innerText().catch(() => "sent");
+});
+
+await step("a poll grows out of the dots and its bars fill", async () => {
+  const item = B.getByRole("button", { name: "Poll", exact: true });
+  for (let i = 0; i < 6; i++) {
+    await B.getByRole("button", { name: "Attach", exact: true }).click();
+    if (await item.waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
+  }
+  await item.click();
+  const sheet = B.getByRole("dialog", { name: "New poll", exact: true });
+  await sheet.getByLabel("Ask a question", { exact: true }).fill("Which day?");
+  await sheet.getByLabel("Option 1", { exact: true }).fill("Friday");
+  await sheet.getByLabel("Option 2", { exact: true }).fill("Saturday");
+  await sheet.getByRole("button", { name: "Send poll", exact: true }).click();
+  const poll = A.getByRole("group", { name: "Which day?", exact: true }).last();
+  await poll.waitFor({ timeout: T });
+  await A.waitForTimeout(900);
+  const f = film(A, "poll", 8);
+  await poll.getByText("Saturday", { exact: true }).first().click();
+  await f;
+  await A.waitForTimeout(500);
+  await A.screenshot({ path: path.join(OUT, "poll.png") });
 });
 
 const song = process.env.SONG ?? "/tmp/x/song/song.mp3";

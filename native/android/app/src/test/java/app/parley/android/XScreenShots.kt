@@ -61,11 +61,21 @@ class XScreenShots {
     }
 
     private fun shot(name: String) { compose.onRoot().captureRoboImage("$shots/$name.png") }
-    private fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+    private fun settle(ms: Long = 900) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
     private fun waitFor(what: String, check: () -> Boolean) {
         val until = System.currentTimeMillis() + 25_000
         while (System.currentTimeMillis() < until) { if (check()) return; compose.mainClock.advanceTimeBy(50); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(30) }
         error("never: $what")
+    }
+    /** A finger put down on a thing, a few frames, and lifted. */
+    private fun tap(n: SemanticsNodeInteraction) {
+        val at = n.fetchSemanticsNode().boundsInRoot.center
+        // The clock by hand, or a busy page makes it a long press.
+        val auto = compose.mainClock.autoAdvance; compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { down(at) }
+        repeat(4) { i -> compose.mainClock.advanceTimeByFrame(); Thread.sleep(2); compose.onRoot().performTouchInput { moveTo(at + androidx.compose.ui.geometry.Offset(i * 0.7f, 0.5f)) } }
+        compose.onRoot().performTouchInput { up() }
+        compose.mainClock.autoAdvance = auto
     }
     private fun has(text: String) = compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
 
@@ -139,54 +149,76 @@ class XScreenShots {
         val name = "Bondi Swim Club"
         val id = runBlocking { repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", name).put("description", "Ocean swims every weekend, all levels welcome.").put("visibility", "discoverable")).toString()) }!!.getString("channelId")
         runBlocking {
-            for (w in listOf("New caps are in. Say hello at the kiosk to pick yours up.", "Saturday swim moves to 7am. Water is 21 degrees, see you at the north end.")) repo.action("postToChannel", JSONArray().put(id).put(w).toString())
+            for (w in (1..4).map { "Lap night $it: warm up at six, then sets of four with a minute between them. Bring fins if you have them, and a friend." } + listOf("New caps are in. Say hello at the kiosk to pick yours up.", "Saturday swim moves to 7am. Water is 21 degrees, see you at the north end.")) repo.action("postToChannel", JSONArray().put(id).put(w).toString())
             repo.action("postToChannel", JSONArray().put(id).put("").put(JSONObject.NULL).put(JSONObject().put("question", "Which day suits you?").put("options", JSONArray().put("Friday").put("Saturday").put("Sunday")).put("multi", false).put("duration", JSONObject.NULL)).toString())
         }
         val ravi = friend("Ravi Kumar")
         runBlocking { ravi.callAction("followChannelAction", JSONArray().put(id).put(true).toString()) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
-        compose.onNodeWithText("Updates").performClick()
+        settle(900)
+        app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Updates)
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Updates
         waitFor("the channel") { has(name) }
-        compose.onAllNodesWithText(name).onFirst().performClick()
+        settle(700); tap(compose.onAllNodesWithText(name).onFirst())
         waitFor("its posts") { has("Which day suits you?") }
         settle(900)
         shot("x-ch-0")
-        compose.onNodeWithText("Saturday").performClick()
+        compose.mainClock.autoAdvance = false
+        val mid = compose.onRoot().fetchSemanticsNode().boundsInRoot.center
+        compose.onRoot().performTouchInput { down(mid) }
+        repeat(3) { round -> for (i in 0 until 30) { compose.onRoot().performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(0f, 36f)) }; settle(50); if (round == 1 && i < 24) shot("x-chdrag-%02d".format(i)) }
+            compose.onRoot().performTouchInput { up() }; settle(300); if (round < 2) compose.onRoot().performTouchInput { down(mid) } }
+        settle(900)
+        val face0 = "x-ch-top"; shot(face0)
+        compose.onRoot().performTouchInput { down(mid) }
+        for (i in 0 until 40) { compose.onRoot().performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(0f, -70f)) }; settle(50) }
+        compose.onRoot().performTouchInput { up() }; settle(900)
+        compose.mainClock.autoAdvance = true
+        tap(compose.onNodeWithText("Saturday"))
         waitFor("a vote") { has("1 person") }
         settle(700)
         shot("x-ch-vote")
         compose.mainClock.autoAdvance = false
-        compose.onNodeWithContentDescription("Channel info").performClick()
+        tap(compose.onNodeWithContentDescription("Channel info"))
         repeat(16) { i -> compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame(); shot("x-chin-%02d".format(i)); Thread.sleep(10) }
         settle(1200)
         shot("x-ch-info")
-        compose.onNodeWithContentDescription("Back").performClick()
+        tap(compose.onNodeWithContentDescription("Back"))
         repeat(12) { i -> compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame(); shot("x-chout-%02d".format(i)); Thread.sleep(10) }
         compose.mainClock.autoAdvance = true
         settle(700)
         shot("x-ch-back")
-        compose.onNodeWithContentDescription("Channel info").performClick()
+        tap(compose.onNodeWithContentDescription("Channel info"))
         settle(1200)
-        compose.onNodeWithText("Followers").performClick()
+        tap(compose.onNodeWithText("Followers"))
         waitFor("Ravi") { has("Ravi Kumar") }
         settle(700); shot("x-ch-followers")
-        compose.onNodeWithText("Ravi Kumar").performClick(); settle(700); shot("x-ch-follower-menu")
-        compose.onNodeWithText("Add admin").performClick(); settle(1500)
+        tap(compose.onNodeWithText("Ravi Kumar")); settle(700); shot("x-ch-follower-menu")
+        tap(compose.onNodeWithText("Add admin")); settle(1500)
         app.parley.android.ui.components.Sheets.close(); settle(900)
-        compose.onNodeWithText("Admins").performClick()
+        tap(compose.onNodeWithText("Admins"))
         waitFor("Ravi an admin") { has("Ravi Kumar") }
         settle(700); shot("x-ch-admins")
         app.parley.android.ui.components.Sheets.close(); settle(900)
-        compose.onNodeWithText("Insights").performClick(); waitFor("numbers") { has("Views") }; settle(1200); shot("x-ch-insights")
+        tap(compose.onNodeWithText("Insights")); waitFor("numbers") { has("Views") }; settle(1200); shot("x-ch-insights")
         app.parley.android.ui.components.Sheets.close(); settle(900)
-        compose.onNodeWithContentDescription("More").performClick(); settle(800); shot("x-ch-more")
-        compose.onNodeWithText("Edit channel").performClick(); settle(1100); shot("x-ch-edit")
+        tap(compose.onNodeWithContentDescription("More")); settle(800); shot("x-ch-more")
+        tap(compose.onNodeWithText("Edit channel")); settle(1100); shot("x-ch-edit")
         app.parley.android.ui.components.Sheets.close(); settle(900)
-        compose.onNodeWithText("Channel type").performClick(); settle(1100); shot("x-ch-type")
+        tap(compose.onNodeWithText("Channel type")); settle(1100); shot("x-ch-type")
         app.parley.android.ui.components.Sheets.close(); settle(900)
-        compose.onNodeWithText("Calendar").performScrollTo().performClick(); settle(1100); shot("x-ch-calendar")
+        compose.onNodeWithText("Calendar").performScrollTo(); settle(300); tap(compose.onNodeWithText("Calendar")); settle(1100); shot("x-ch-calendar")
         app.parley.android.ui.components.Sheets.close(); settle(900)
         shot("x-ch-info-foot")
+        tap(compose.onNodeWithContentDescription("Back")); settle(1200)
+        tap(compose.onNodeWithContentDescription(app.parley.android.data.t("channels.feed.more"))); settle(800)
+        compose.mainClock.autoAdvance = false
+        tap(compose.onNodeWithText("Search"))
+        repeat(16) { i -> settle(50); shot("x-find-%02d".format(i)) }
+        settle(600)
+        compose.onNodeWithContentDescription("Close").performClick()
+        repeat(10) { i -> settle(50); shot("x-findout-%02d".format(i)) }
+        compose.mainClock.autoAdvance = true
     }
 
     /** The cards, one on each row, filmed as they open. */
@@ -249,11 +281,11 @@ class XScreenShots {
         compose.onNodeWithText("Garden").performClick(); settle(1800); shot("x-garden")
         dark = true; settle(600); shot("x-garden-dark")
         app.parley.android.ui.components.Sheets.close(); settle(900); shot("x-streak-dark")
-        app.parley.android.ui.components.Sheets.clear(); dark = false; settle(300)
+        app.parley.android.ui.components.Sheets.close(); dark = false; settle(1200)
         app.parley.android.ui.chats.openStreak(S.of((2 until 33).map { today - it }.toSet(), today)); settle(5200); shot("x-streak-frozen")
-        app.parley.android.ui.components.Sheets.clear(); settle(300)
+        app.parley.android.ui.components.Sheets.close(); settle(900)
         app.parley.android.ui.chats.openStreak(S.of(days(70), today)); settle(5200); shot("x-streak-70")
-        compose.onNodeWithText("Garden").performClick(); settle(1800); shot("x-garden-70")
+        tap(compose.onNodeWithText("Garden")); settle(1800); shot("x-garden-70")
     }
 
     /** The notice of a new version, through everything it says. */
@@ -279,13 +311,19 @@ class XScreenShots {
         waitFor("the chat") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
         repo.send(chat, "Any day but Monday", null)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
-        compose.onNodeWithText("Ravi Kumar").performClick()
+        waitFor("the list") { has("Ravi Kumar") }
+        settle(900)
+        tap(compose.onAllNodesWithText("Ravi Kumar").onFirst())
         waitFor("open") { has("Any day but Monday") }
         settle(900)
         ravi.typing(chat, "typing")
-        waitFor("typing") { compose.onAllNodesWithContentDescription("typing", substring = true, ignoreCase = true).fetchSemanticsNodes().isNotEmpty() }
+        var told = System.currentTimeMillis()
+        waitFor("typing") { if (System.currentTimeMillis() - told > 1500) { told = System.currentTimeMillis(); ravi.typing(chat, "typing") }; compose.onAllNodesWithContentDescription("typing", substring = true, ignoreCase = true).fetchSemanticsNodes().isNotEmpty() }
         settle(700)
         shot("x-chat-typing")
+        ravi.typing(chat, "recording"); waitFor("recording") { compose.onAllNodesWithContentDescription("recording", substring = true, ignoreCase = true).fetchSemanticsNodes().isNotEmpty() }
+        for (i in 0 until 8) { settle(250); shot("x-rec-%02d".format(i)) }
+        ravi.typing(chat, "typing"); settle(900)
         ravi.sendText(chat, "Saturday works for me. I will bring the caps, you bring lunch, and we meet at the north end around seven.", null)
         compose.mainClock.autoAdvance = false
         waitFor("it came") { repo.engine.messages(chat, null, 20).any { it.body.startsWith("Saturday works") && !it.waiting } }
@@ -293,5 +331,32 @@ class XScreenShots {
         compose.mainClock.autoAdvance = true
         ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, null, JSONObject().put("lat", -27.4800).put("lng", 153.0400).put("name", "North end").toString())
         settle(2500); shot("x-chat-live")
+    }
+
+    /** A voice message's words lighting up as they are said; the copy key turning; a language the phone has in another region. */
+    @Test
+    fun xWords() {
+        val T = app.parley.android.data.Transcribe
+        assertEquals("en-US", T.match(listOf("de-DE", "en-US"), "en-AU"))
+        assertEquals("en_AU", T.match(listOf("en-US", "en_AU"), "en-AU"))
+        assertEquals(null, T.match(listOf("de-DE"), "en-AU"))
+        var played by mutableStateOf<Float?>(null)
+        compose.mainClock.autoAdvance = false
+        val words = "Morning! The water is lovely, bring a towel and meet us at the north end around seven."
+        compose.setContent { ParleyTheme(false) {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(P.colors.background).padding(start = 30.dp, top = 60.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(30.dp)) {
+                app.parley.android.ui.thread.BubbleFace(false, true) { Box(Modifier.width(270.dp)) { app.parley.android.ui.thread.VoiceWordsOf("m", words, P.colors.foreground, played) } }
+                app.parley.android.ui.components.CopyKey {}
+                for (k in 0 until 8) app.parley.android.ui.thread.LitWords("Ravi is recording audio", at = k * 300L)
+            }
+        } }
+        compose.mainClock.advanceTimeBy(100)
+        T.open["m"] = true
+        for (i in 0 until 24) {
+            if (i == 6) compose.onNode(hasClickAction()).performClick()
+            if (i > 6) played = (i - 6) / 17f
+            compose.mainClock.advanceTimeBy(if (i in 6..14) 48 else 120); Thread.sleep(6); shot("x-words-%02d".format(i))
+        }
+        T.open.clear()
     }
 }

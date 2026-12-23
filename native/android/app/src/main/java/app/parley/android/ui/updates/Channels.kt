@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -310,7 +311,8 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     val share = remember { androidx.compose.animation.core.Animatable(0f) }
     val feed = androidx.compose.foundation.lazy.rememberLazyListState()
     var find by remember { mutableStateOf<String?>(null) }
-    androidx.activity.compose.BackHandler(enabled = find != null) { find = null }
+    // How far the search has come out of its key; the rest of the bar steps aside as it does.
+    var seek by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     androidx.compose.runtime.DisposableEffect(infoOpen) {
         val mine: () -> Unit = { infoOpen = false }
         if (infoOpen) nav.layer = mine
@@ -320,6 +322,14 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     val shown = if (looking.isEmpty()) posts else posts.filter { looking in it.optString("body").lowercase() || looking in it.optJSONObject("poll")?.optString("question").orEmpty().lowercase() }
     var foot by remember { mutableIntStateOf(0) }
     val density = androidx.compose.ui.platform.LocalDensity.current
+    // One picture: large at the head of the feed, and carried by the scroll into its place in the header, never in both. The
+    // header's is the one drawn; the feed only keeps its room and says where that is.
+    val spot = remember(density, top) { FeedHead(feed, density, with(density) { top.toPx() }) }
+    val openInfo = {
+        spots.face = spot.shown()
+        if (spot.words() > 0.5f) { spots.name = spot.barName; spots.nameSp = 16f } else { spots.name = spot.name; spots.nameSp = 24f }
+        infoUp = true; infoOpen = true
+    }
     // As a chat (channel-feed.tsx): glass keys and the channel's mark and name over the feed, the posts fading as they go up under them.
     Box(Modifier.fillMaxSize().background(c.background).imePadding()) {
         // Under its own page it is out of reach, for a screen reader too.
@@ -331,28 +341,38 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                 // Nothing posted yet: the channel's picture, name and followers in the middle of the page, a little above it,
                 // rather than sunk to the foot where the newest post would be.
                 posts.isEmpty() -> Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
-                    Box(Modifier.fillMaxWidth().padding(bottom = 72.dp)) { ChannelHead(ch!!, following, true) }
+                    Box(Modifier.fillMaxWidth().padding(bottom = 72.dp)) { ChannelHead(ch!!, following, true, spot, infoUp, find != null, openInfo) }
                 }
                 else -> LazyColumn(Modifier.fillMaxSize().edgeTop(top), state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 72.dp, bottom = with(density) { foot.toDp() } + 8.dp)) {
                     items(shown.reversed(), key = { it.optString("id") }) { p -> PostCard(p, nav, role == "owner") { tick++ } }
-                    if (looking.isEmpty()) item(key = "head") { ChannelHead(ch!!, following, false) }
+                    if (looking.isEmpty()) item(key = "head") { ChannelHead(ch!!, following, false, spot, infoUp, find != null, openInfo) }
                 }
             }
         }
         app.parley.android.ui.components.GlassOver(behind) {
-            Row(Modifier.fillMaxWidth().then(hush).padding(start = 10.dp, end = 10.dp, top = top + 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { if (find != null) find = null else nav.pop() }
-                if (ch != null && find != null) app.parley.android.ui.components.SearchField(find.orEmpty(), { find = it }, t("settings.search.placeholder"), Modifier.weight(1f))
-                else if (ch != null) Row(Modifier.weight(1f).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth().then(hush).graphicsLayer { alpha = (1f - seek * 2.4f).coerceIn(0f, 1f) }.padding(start = 10.dp, end = 10.dp, top = top + 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { nav.pop() }
+                if (ch != null) Row(Modifier.weight(1f).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
-                        Modifier.weight(1f).height(44.dp).semantics { contentDescription = t("channels.info.title") }.press(scaleTo = 0.97f) { infoUp = true; infoOpen = true },
+                        Modifier.weight(1f).height(44.dp).semantics { contentDescription = t("channels.info.title") }.press(scaleTo = 0.97f) { openInfo() },
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                     // While they are up in the page they aren't here.
-                    Box(Modifier.onGloballyPositioned { spots.face = it.boundsInWindow() }.graphicsLayer { alpha = if (infoUp) 0f else 1f }) { ChannelFace(ch, 40.dp) }
-                    Column(Modifier.weight(1f)) {
+                    Box(Modifier.size(40.dp).onGloballyPositioned { spot.bar = it.boundsInWindow() }.graphicsLayer {
+                        alpha = if (infoUp) 0f else 1f
+                        val to = spot.shown()
+                        if (spot.bar.width > 0f) {
+                            transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0f)
+                            scaleX = to.width / spot.bar.width; scaleY = scaleX
+                            translationX = to.left - spot.bar.left; translationY = to.top - spot.bar.top
+                        }
+                    }) {
+                        // Drawn at its large size and brought down, so it is sharp at both.
+                        Box(Modifier.requiredSize(84.dp).graphicsLayer { scaleX = 40f / 84f; scaleY = scaleX }) { ChannelFace(ch, 84.dp) }
+                    }
+                    Column(Modifier.weight(1f).graphicsLayer { alpha = spot.words() }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Txt(ch.optString("name"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.16).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false).onGloballyPositioned { spots.name = it.boundsInWindow() }.graphicsLayer { alpha = if (infoUp) 0f else 1f })
+                            Txt(ch.optString("name"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.16).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false).onGloballyPositioned { spot.barName = it.boundsInWindow() }.graphicsLayer { alpha = if (infoUp) 0f else 1f })
                             if (ch.optBoolean("official")) app.parley.android.ai.AiBadge()
                             if (muted) Icon(Lucide.bellOff, c.mutedForeground, size = 13.dp, stroke = 2f)
                         }
@@ -362,7 +382,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                     var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
                     app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("channels.feed.more"), Modifier.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) {
                         app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOfNotNull(
-                            app.parley.android.ui.components.MenuItem("info", t("channels.info.title"), Lucide.info) { infoUp = true; infoOpen = true },
+                            app.parley.android.ui.components.MenuItem("info", t("channels.info.title"), Lucide.info) { openInfo() },
                             if (posts.isNotEmpty()) app.parley.android.ui.components.MenuItem("search", t("common.search"), Lucide.search) { find = "" } else null,
                             if (canPost) app.parley.android.ui.components.MenuItem("insights", t("channels.insights.title"), Lucide.chartColumn) { insights(channelId) } else null,
                             if (following && role != "owner") app.parley.android.ui.components.MenuItem("mute", t(if (muted) "chats.swipe.unmute" else "chats.swipe.mute"), if (muted) Lucide.bell else Lucide.bellOff) { mute() } else null,
@@ -371,6 +391,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                     }
                 }
             }
+            if (find != null) app.parley.android.ui.components.MorphSearch(find.orEmpty(), { find = it }, t("settings.search.placeholder"), t("common.close"), Modifier.padding(start = 10.dp, end = 10.dp, top = top + 8.dp), onStep = { seek = it }, onClose = { find = null })
             if (ch != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { foot = it.height }) {
                 if (canPost) PostBox { text ->
                     scope.launch {
@@ -404,17 +425,55 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     }
 }
 
+/** Where the channel's large picture stands in its feed, and how far the scroll has carried it into the header. */
+private class FeedHead(val feed: androidx.compose.foundation.lazy.LazyListState, val density: androidx.compose.ui.unit.Density, val top: Float) {
+    /** The picture's and the name's places in the header; the name's in the feed. */
+    var bar by mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
+    var barName by mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
+    var name by mutableStateOf(androidx.compose.ui.geometry.Rect.Zero)
+    /** Where it was laid out, for a feed with nothing in it, which is not a list. */
+    var still by mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
+    private fun px(dp: Float) = dp * density.density
+
+    /** The large picture's top as it stands this frame, or null once it has gone up out of the feed. */
+    private fun faceTop(): Float? {
+        still?.let { return it.top }
+        val at = feed.layoutInfo
+        val head = at.visibleItemsInfo.firstOrNull { it.key == "head" } ?: return null
+        // The feed is laid from its foot up.
+        return at.viewportSize.height - at.beforeContentPadding - head.offset - head.size + px(16f)
+    }
+
+    /** Where the one picture is drawn now. */
+    fun shown(): androidx.compose.ui.geometry.Rect {
+        val y = faceTop() ?: return bar
+        val size = px(84f)
+        val x = still?.left ?: ((feed.layoutInfo.viewportSize.width - size) / 2f)
+        val k = (1f - (y - bar.top) / px(72f)).coerceIn(0f, 1f)
+        val w = size + (bar.width - size) * k
+        val l = x + (bar.left - x) * k
+        val t = y + (bar.top - y) * k
+        return androidx.compose.ui.geometry.Rect(l, t, l + w, t + w)
+    }
+
+    /** The words in the feed go as they come up to the header (`down`: how far under the picture they start), then the header's come. */
+    fun left(down: Float): Float = faceTop()?.let { ((it + px(down) - top - px(52f)) / px(22f)).coerceIn(0f, 1f) } ?: 0f
+    fun words(): Float = faceTop()?.let { ((top + px(52f) - it - px(128f)) / px(18f)).coerceIn(0f, 1f) } ?: 1f
+}
+
 @Composable
-private fun ChannelHead(ch: JSONObject, following: Boolean, empty: Boolean) {
+private fun ChannelHead(ch: JSONObject, following: Boolean, empty: Boolean, spot: FeedHead, away: Boolean, own: Boolean, onOpen: () -> Unit) {
+    if (empty) androidx.compose.runtime.DisposableEffect(spot) { onDispose { spot.still = null } }
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        ChannelFace(ch, 84.dp)
+        // Its room: the header draws it. While the header is a search field the feed draws its own.
+        Box(Modifier.size(84.dp).then(if (empty) Modifier.onGloballyPositioned { spot.still = it.boundsInWindow() } else Modifier).press(onClick = onOpen)) { if (own) ChannelFace(ch, 84.dp) }
         Spacer(Modifier.height(12.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Txt(ch.optString("name"), P.type.title, align = TextAlign.Center)
+        Row(Modifier.graphicsLayer { alpha = if (away) 0f else spot.left(112f) }, verticalAlignment = Alignment.CenterVertically) {
+            Txt(ch.optString("name"), P.type.title, align = TextAlign.Center, modifier = Modifier.onGloballyPositioned { spot.name = it.boundsInWindow() })
             if (ch.optBoolean("official")) { Spacer(Modifier.width(6.dp)); app.parley.android.ai.AiBadge() }
         }
         Spacer(Modifier.height(2.dp))
-        Txt(app.parley.android.data.t("channels.info.summary", "followers" to app.parley.android.data.t("channels.followers", "count" to ch.optInt("followers"))), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center)
+        Txt(app.parley.android.data.t("channels.info.summary", "followers" to app.parley.android.data.t("channels.followers", "count" to ch.optInt("followers"))), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.graphicsLayer { alpha = spot.left(128f) })
         val about = ch.optString("description")
         if (about.isNotBlank()) Txt(about, P.type.body, align = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
         val owner = ch.optString("role") == "owner"

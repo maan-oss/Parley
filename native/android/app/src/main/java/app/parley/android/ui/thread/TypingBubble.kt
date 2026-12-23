@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -181,7 +182,7 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
 
 /** Words with a light in the chat's own colour passing along them (globals.css .act-line). */
 @Composable
-internal fun LitWords(line: String, modifier: Modifier = Modifier) {
+internal fun LitWords(line: String, modifier: Modifier = Modifier, at: Long? = null) {
     val c = P.colors
     val (a, b) = actColors(c)
     val still = LocalReduceMotion.current
@@ -198,37 +199,42 @@ internal fun LitWords(line: String, modifier: Modifier = Modifier) {
         val w = size.width
         val band = max(w * 0.3f, 40.dp.toPx())
         // From before the first letter to past the last, then again.
-        val at = if (still) -band else -band + (w + 2 * band) * ((clock.longValue % 2400L) / 2400f)
-        drawText(words, brush = Brush.horizontalGradient(0f to c.mutedForeground, 0.4f to a, 0.6f to b, 1f to c.mutedForeground, startX = at - band / 2, endX = at + band / 2))
+        val mid = if (still) -band else -band + (w + 2 * band) * (((at ?: clock.longValue) % 2400L) / 2400f)
+        drawText(words, brush = Brush.horizontalGradient(0f to c.mutedForeground, 0.4f to a, 0.6f to b, 1f to c.mutedForeground, startX = mid - band / 2, endX = mid + band / 2))
     }
 }
 
 /** What the bubble holds: the dots, the microphone and its bars, or a file's mark and the dots. */
 @Composable
 internal fun TypingInside(kind: String, settled: Boolean = false) {
-    val c = P.colors
-    val (a, b) = actColors(c)
+    // Carried over by a message that grows out of it, it is there whole from the first frame.
+    if (settled) { TypingHeld(kind, true); return }
     AnimatedContent(
         kind,
         Modifier.fillMaxHeight(),
         transitionSpec = { (fadeIn(tween(240)) + scaleIn(tween(240), initialScale = 0.86f)) togetherWith fadeOut(tween(140)) },
         contentAlignment = Alignment.CenterStart,
         label = "typingKind",
-    ) { k ->
-        Row(Modifier.height(42.dp).padding(start = if (k == "typing") 16.5.dp else 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            when (k) {
-                "recording", "recordingVideo" -> {
-                    VoiceMark(k == "recordingVideo", a, b)
-                    VoiceDots(lerp(c.bubbleIn, a, 0.78f))
-                }
-                "sendingPhoto", "sendingFile" -> {
-                    Box(Modifier.size(26.dp).background(Brush.linearGradient(listOf(a, b)), CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(if (k == "sendingPhoto") Lucide.image else Lucide.fileText, if (c.dark && a.luminanceOf() > 0.5f) c.background else Color.White, size = 14.dp, stroke = 2.4f)
-                    }
-                    ActDots(a, b, settled)
-                }
-                else -> ActDots(a, b, settled)
+    ) { k -> TypingHeld(k, false) }
+}
+
+@Composable
+private fun TypingHeld(k: String, settled: Boolean) {
+    val c = P.colors
+    val (a, b) = actColors(c)
+    Row(Modifier.height(42.dp).padding(start = if (k == "typing") 16.5.dp else 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        when (k) {
+            "recording", "recordingVideo" -> {
+                VoiceMark(k == "recordingVideo", a, b)
+                VoiceDots(lerp(c.bubbleIn, a, 0.78f))
             }
+            "sendingPhoto", "sendingFile" -> {
+                Box(Modifier.size(26.dp).background(Brush.linearGradient(listOf(a, b)), CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(if (k == "sendingPhoto") Lucide.image else Lucide.fileText, if (c.dark && a.luminanceOf() > 0.5f) c.background else Color.White, size = 14.dp, stroke = 2.4f)
+                }
+                ActDots(a, b, settled)
+            }
+            else -> ActDots(a, b, settled)
         }
     }
 }
@@ -239,11 +245,11 @@ private fun Color.luminanceOf() = 0.2126f * red + 0.7152f * green + 0.0722f * bl
 @Composable
 private fun ActDots(a: Color, b: Color, settled: Boolean) {
     val still = LocalReduceMotion.current
-    val clock = remember { mutableLongStateOf(0L) }
+    // The phone's own frame clock, so dots carried into a message go on from where they were.
+    val clock = remember { mutableLongStateOf(System.nanoTime() / 1_000_000) }
     LaunchedEffect(still) {
         if (still) return@LaunchedEffect
-        val t0 = withInfiniteAnimationFrameNanos { it }
-        while (true) clock.longValue = withInfiniteAnimationFrameNanos { (it - t0) / 1_000_000 }
+        while (true) clock.longValue = withInfiniteAnimationFrameNanos { it / 1_000_000 }
     }
     val ease = remember { CubicBezierEasing(0.45f, 0f, 0.55f, 1f) }
     val born = remember { List(3) { Animatable(if (still || settled) 1f else 0f) } }
@@ -384,6 +390,10 @@ internal fun GrowVeil(g: Grow, modifier: Modifier) {
     val c = P.colors
     Box(modifier) {
         Canvas(Modifier.matchParentSize()) { drawRect(c.bubbleIn, alpha = 1f - ((g.p.value - 0.3f) / 0.5f).coerceIn(0f, 1f)) }
-        Box(Modifier.width(widthOf(g.spot.kind)).height(42.dp).offset(0.dp, 0.dp).graphicsLayer { val k = (g.p.value / 0.45f).coerceIn(0f, 1f); alpha = 1f - k; val s = 1f - 0.12f * k; scaleX = s; scaleY = s }) { TypingInside(g.spot.kind, settled = true) }
+        Box(Modifier.width(widthOf(g.spot.kind)).height(42.dp).drawWithContent {
+            // Faded by the bubble's own colour over it, all in the one drawing, so it is there from the first frame.
+            val k = (g.p.value / 0.3f).coerceIn(0f, 1f)
+            if (k < 1f) { drawContent(); drawRect(c.bubbleIn, alpha = k) }
+        }) { TypingInside(g.spot.kind, settled = true) }
     }
 }
