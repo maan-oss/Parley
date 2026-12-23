@@ -3455,6 +3455,9 @@ export function TypingBubble({ id, kind, line, name, hue, photo, isGroup }: { id
     if (foot.current) foot.current.scrollTop = foot.current.scrollHeight;
   };
   const grownFrom = "0% 0%";
+  // A voice or video message being recorded says so under it, with a light passing along the words.
+  const says = kind === "recording" || kind === "recordingVideo";
+  const room = says ? 75 : 54;
   const dots = [0, 1, 2].map((i) => (
     <motion.span key={i} className="block" initial={still ? false : { opacity: 0, scale: 0.2 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: "spring", visualDuration: 0.3, bounce: 0.4, delay: 0.09 + i * 0.05 }}>
       <i className="act-dot" style={{ animationDelay: `${i * 150}ms` }} />
@@ -3465,8 +3468,8 @@ export function TypingBubble({ id, kind, line, name, hue, photo, isGroup }: { id
       ref={row}
       data-typing-row={kind}
       key="typing"
-      initial={{ height: still ? 54 : 0 }}
-      animate={{ height: 54 }}
+      initial={{ height: still ? room : 0 }}
+      animate={{ height: room }}
       exit={{ height: 0, transition: still ? { duration: 0 } : TYPING_OUT }}
       transition={{ type: "spring", visualDuration: 0.3, bounce: 0 }}
       onUpdate={keep}
@@ -3533,6 +3536,13 @@ export function TypingBubble({ id, kind, line, name, hue, photo, isGroup }: { id
           </motion.span>
         </motion.span>
       </div>
+      <AnimatePresence initial={false}>
+        {says && (
+          <motion.p key="says" aria-hidden initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ duration: 0.24 }} className={cn("absolute end-3 top-[58px] truncate text-[12.5px] leading-[17px]", isGroup ? "start-[38px]" : "start-0.5")}>
+            <span className="act-line">{line}</span>
+          </motion.p>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

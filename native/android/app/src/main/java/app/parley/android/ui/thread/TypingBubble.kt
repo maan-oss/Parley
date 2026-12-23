@@ -53,8 +53,10 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
@@ -135,10 +137,13 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
     val shut = TypingSpot.taken == chatId
     LaunchedEffect(shut) { if (shut) onGone() }
     val width by animateDpAsState(widthOf(typer.kind), if (still) tween(1) else Motion.springOf(0.34f, 0.22f), label = "typingWidth")
+    // A voice or video message being recorded says so under it, with a light passing along the words.
+    val says = typer.kind == "recording" || typer.kind == "recordingVideo"
+    val under by androidx.compose.animation.core.animateFloatAsState(if (says) 1f else 0f, if (still) tween(1) else Motion.springOf(0.34f), label = "under")
     Box(
         Modifier.fillMaxWidth()
             .layout { m, cc ->
-                val full = 54.dp.roundToPx()
+                val full = 54.dp.roundToPx() + (21.dp.toPx() * under).toInt()
                 val p = m.measure(cc.copy(minHeight = full, maxHeight = full))
                 val h = if (shut) 0 else (full * room.value).toInt().coerceIn(0, full + 8)
                 layout(p.width, h) { p.place(0, 0) }
@@ -146,9 +151,9 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
             .graphicsLayer { alpha = if (shut) 0f else 1f }
             .clearAndSetSemantics { contentDescription = line; liveRegion = LiveRegionMode.Polite },
     ) {
-        Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp), verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp), verticalAlignment = Alignment.Top) {
             if (group) {
-                Box(Modifier.width(28.dp).graphicsLayer { alpha = seen.value; val s = 0.3f + 0.7f * swell.value; scaleX = s; scaleY = s }) {
+                Box(Modifier.padding(top = 14.dp).width(28.dp).graphicsLayer { alpha = seen.value; val s = 0.3f + 0.7f * swell.value; scaleX = s; scaleY = s }) {
                     if (typer.name != null) Avatar(typer.name, typer.hue, typer.photo, 28.dp)
                 }
                 Spacer(Modifier.width(8.dp))
@@ -168,9 +173,34 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
                     .clip(TYPING_SHAPE),
             ) { TypingInside(typer.kind) }
         }
+        if (under > 0.01f) LitWords(line, Modifier.padding(start = if (group) 50.dp else 14.dp, end = 14.dp, top = 58.dp).graphicsLayer { alpha = under.coerceIn(0f, 1f) * seen.value })
     }
     // Still going: the place is fresh for as long as the bubble is up.
     if (on) LaunchedEffect(typer.id) { while (true) { kotlinx.coroutines.delay(500); TypingSpot.refresh() } }
+}
+
+/** Words with a light in the chat's own colour passing along them (globals.css .act-line). */
+@Composable
+internal fun LitWords(line: String, modifier: Modifier = Modifier) {
+    val c = P.colors
+    val (a, b) = actColors(c)
+    val still = LocalReduceMotion.current
+    val clock = remember { mutableLongStateOf(0L) }
+    LaunchedEffect(still) {
+        if (still) return@LaunchedEffect
+        val t0 = withInfiniteAnimationFrameNanos { it }
+        while (true) clock.longValue = withInfiniteAnimationFrameNanos { (it - t0) / 1_000_000 }
+    }
+    val style = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp)
+    val words = androidx.compose.ui.text.rememberTextMeasurer().measure(line, style, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = 1)
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    Canvas(modifier.size(with(d) { words.size.width.toDp() }, with(d) { words.size.height.toDp() })) {
+        val w = size.width
+        val band = max(w * 0.3f, 40.dp.toPx())
+        // From before the first letter to past the last, then again.
+        val at = if (still) -band else -band + (w + 2 * band) * ((clock.longValue % 2400L) / 2400f)
+        drawText(words, brush = Brush.horizontalGradient(0f to c.mutedForeground, 0.4f to a, 0.6f to b, 1f to c.mutedForeground, startX = at - band / 2, endX = at + band / 2))
+    }
 }
 
 /** What the bubble holds: the dots, the microphone and its bars, or a file's mark and the dots. */
