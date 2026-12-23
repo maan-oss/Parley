@@ -32,7 +32,6 @@ import { stickerName } from "./sticker-art";
 import { PlusStickerArt } from "./plus-sticker-art";
 import { PlusWelcome } from "./plus-welcome";
 
-export { PlusBackdrop } from "./plus-welcome";
 
 // Plus's living scenes: a still of each on its tile. Loaded only here.
 export const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));

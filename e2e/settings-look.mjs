@@ -87,6 +87,17 @@ await step("qr", async () => {
   await film("w3-back", 700, () => tap("button", "Back"));
   await film("w3-close", 800, () => page.getByRole("button", { name: "Close", exact: true }).last().click());
 });
+await step("fast", async () => {
+  // Eight taps as a thumb makes them, a quarter of a second apart: something moves from each one on.
+  await page.goto(`${BASE}/settings/appearance`); await w(2500);
+  const at = {};
+  for (const n of ["Light", "Dark", "Automatic"]) { const b = await page.getByText(n, { exact: true }).first().boundingBox(); at[n] = [b.x + b.width / 2, b.y + b.height / 2]; }
+  await page.evaluate(() => { window.__taps = []; for (const k of ["pointerdown", "click"]) addEventListener(k, (e) => window.__taps.push(`${Math.round(performance.now())} ${k} ${e.target.tagName} ${(e.target.textContent || "").slice(0, 12)}`), true); new MutationObserver(() => window.__taps.push(`${Math.round(performance.now())} page ${document.documentElement.classList.contains("dark") ? "dark" : "light"}`)).observe(document.documentElement, { attributeFilter: ["class"] }); });
+  await film("w4f", 1200, async () => { for (const n of ["Dark", "Light", "Dark", "Automatic", "Dark", "Light", "Dark", "Light"]) { await page.touchscreen.tap(...at[n]); await w(250); } });
+  await shot("w4f-end"); console.log((await page.evaluate(() => window.__taps)).join("\n"));
+  await film("w4g", 1300, () => page.touchscreen.tap(...at.Dark)); await film("w4h", 1300, () => page.touchscreen.tap(...at.Automatic));
+});
+await step("plus", async () => { await page.goto(`${BASE}/settings/plus`); await w(2500); await shot("w11-plus"); });
 await step("drawers", async () => {
   await page.goto(`${BASE}/settings/appearance`); await w(1500);
   await page.getByText("Chat theme", { exact: true }).or(page.getByText("Chat wallpaper", { exact: true })).first().click(); await w(3500); await shot("w5-themes");

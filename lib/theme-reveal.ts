@@ -22,6 +22,23 @@ export function steerReveal(want: string, change: () => void): boolean {
   return true;
 }
 
+// While its pictures are up, the browser gives every tap to the page itself, whatever is under the finger (a page being shown as a
+// picture is not hit). The control that stands there takes it, so no choice made while a circle opens is lost.
+let handing = false;
+function handOn(e: MouseEvent): void {
+  if (!running || e.target !== document.documentElement) return;
+  let hit: HTMLElement | null = null;
+  let least = Infinity;
+  for (const el of document.querySelectorAll<HTMLElement>("button, a[href], [role=radio], [role=switch]")) {
+    const r = el.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom || r.width * r.height >= least) continue;
+    if (el.closest("[inert], [aria-hidden=true]") || !el.checkVisibility({ visibilityProperty: true })) continue;
+    hit = el;
+    least = r.width * r.height;
+  }
+  hit?.click();
+}
+
 // A change to the whole page's colours shown opening out in a circle from a point (a View Transition: the new page is clipped
 // to a widening circle over a picture of the old), or crossfading quickly without one. Straight on, with no motion, where it
 // can't or shouldn't move. `inward`: the other way round, the old colours closing back into the point with the new ones under
@@ -44,6 +61,10 @@ export function circleReveal(at: { x: number; y: number } | null, change: () => 
   const vt = doc.startViewTransition(change);
   const me: Running = { vt, circle: null, look, back: false, last: null };
   running = me;
+  if (!handing) {
+    handing = true;
+    document.addEventListener("click", handOn, true);
+  }
   if (at) {
     const end = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y));
     const [shut, wide] = [`circle(0px at ${at.x}px ${at.y}px)`, `circle(${end}px at ${at.x}px ${at.y}px)`];
