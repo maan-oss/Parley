@@ -2100,6 +2100,9 @@ impl Engine {
             "findByNumbers",
             "suggestHandles",
             "recentSignIns",
+            // How many looked at one's photo this week (settings.tsx PhotoViewsRow), and the channels one runs (channel-manage.tsx).
+            "myPhotoViews",
+            "managedChannels",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));

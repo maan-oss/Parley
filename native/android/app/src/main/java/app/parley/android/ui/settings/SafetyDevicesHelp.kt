@@ -139,13 +139,13 @@ fun SafetyScreen(nav: Navigator) {
     val strict = s.optBoolean("strictMode")
     val passkeys = Security.passkeys?.size
     val lockOn = AppLock.enabled
-    val turnLock = { on: Boolean -> setLock(context, on) }
+    val lockDoes = lockDoes()
     // Shown once everything in it is known, all at once: rows never fill in one by one.
     val known = Security.twoStep != null && passkeys != null
     val steps: List<Triple<Boolean?, String, @Composable () -> Unit>> = listOf(
         Triple(Security.twoStep, t("settings.twoStep.title"), @Composable { if (Security.twoStep == false) RowPill(t("settings.twoStep.setUp")) { TwoStep.open() } }),
         Triple(passkeys?.let { it > 0 }, t("settings.passkeys.title"), @Composable { if (passkeys == 0) RowPill(t("settings.twoStep.setUp")) { Passkeys.open() } }),
-        Triple(lockOn, t("settings.appLock.title"), @Composable { Switch(lockOn) { turnLock(it) } }),
+        Triple(lockOn, t("settings.appLock.title"), @Composable { Switch(lockOn) { lockDoes.turn(it) } }),
         Triple(s.optBoolean("securityAlerts", true), t("settings.security.notify"), @Composable { Switch(s.optBoolean("securityAlerts", true), !strict) { repo.changeSettings(JSONObject().put("securityAlerts", it)) } }),
         Triple(s.optBoolean("verifiedHold"), t("settings.security.hold"), @Composable { Switch(s.optBoolean("verifiedHold"), !strict) { repo.changeSettings(JSONObject().put("verifiedHold", it)) } }),
     )
@@ -162,7 +162,7 @@ fun SafetyScreen(nav: Navigator) {
                 CheckStep(if (known) isDone else null, title, !known, action)
             }
         }
-        AppLockGroup()
+        AppLockGroup(optionsOnly = true)
         app.parley.android.ui.components.GroupTitle(t("settings.safety.protection"))
         Group {
             ToggleRow(t("settings.safety.scamChats"), on = s.optBoolean("scamShield", true), icon = Lucide.shieldCheck) { repo.changeSettings(JSONObject().put("scamShield", it)) }
@@ -178,34 +178,6 @@ fun SafetyScreen(nav: Navigator) {
 @Composable
 private fun Switch(on: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     Box(Modifier.graphicsAlphaOf(if (enabled) 1f else 0.4f).press(enabled = enabled, scaleTo = 0.94f) { onChange(!on) }) { Toggle(on) }
-}
-
-/** The app lock is the phone's own fingerprint, face or screen lock (as the website's app does in its shell). */
-private fun setLock(context: android.content.Context, on: Boolean) {
-    if (on && !AppLock.possible(context)) { Toasts.show(t("settings.appLock.faceNoCameraBody")); return }
-    AppLock.set(context, on)
-    if (android.os.Build.VERSION.SDK_INT >= 33) (context as? android.app.Activity)?.setRecentsScreenshotEnabled(!on)
-    Toasts.show(t(if (on) "settings.appLock.on" else "settings.appLock.off"))
-}
-
-/** app-lock.tsx AppLockSettings: the switch, then how long Parley may be away before it asks again (tapping it moves on). */
-// Under the check-up, which already has the lock's on and off switch: only what the lock offers once it is on, and nothing
-// at all while it is off (app-lock.tsx optionsOnly).
-@Composable
-private fun AppLockGroup() {
-    val context = LocalContext.current
-    val on = AppLock.enabled
-    AnimatedVisibility(on, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-        Column {
-            app.parley.android.ui.components.GroupTitle(t("settings.appLock.title"))
-            Group {
-                SettingRow(Lucide.timer, t("settings.appLock.after"), AppLock.label(AppLock.after), chevron = false, last = true) {
-                    val list = AppLock.AFTER
-                    AppLock.set(context, true, list[(list.indexOf(AppLock.after).coerceAtLeast(0) + 1) % list.size])
-                }
-            }
-        }
-    }
 }
 
 // ----- Linked devices (settings.tsx DevicesSection, device-link.tsx) -----

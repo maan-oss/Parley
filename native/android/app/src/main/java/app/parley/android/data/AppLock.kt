@@ -68,6 +68,8 @@ object AppLock {
     private fun save(context: Context) {
         prefs(context).edit().putBoolean("enabled", enabled).putLong("after", after).putString("method", method).putBoolean("biometric", biometric)
             .putString("salt", pinSalt).putString("hash", pinHash).putInt("fails", fails).putLong("retryAt", retryAt).apply()
+        // While it is on, recent apps shows no picture of what was open.
+        if (Build.VERSION.SDK_INT >= 33) (context as? Activity)?.setRecentsScreenshotEnabled(!enabled)
     }
 
     // ----- The PIN (lib/app-lock.ts): PBKDF2 over SHA-256, five misses free, then each waits longer -----

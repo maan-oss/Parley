@@ -481,6 +481,17 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             chatKeys?.hide()
             choosing = listOf(m.id)
         }
+        val settingsNow by repo.settings.collectAsStateWithLifecycle()
+        val quickChoice = settingsNow.optString("quickSwipe").ifEmpty { "forward" }
+        // Settings > Chats > Quick action: what pulling a message the other way does (thread.tsx quickOn).
+        val quickOn = { m: MessageRow ->
+            when (repo.settings.value.optString("quickSwipe").ifEmpty { "forward" }) {
+                "forward" -> nav.push(Route.Forward(m.id))
+                "star" -> repo.star(m.id, !m.starred)
+                "react" -> repo.react(m.id, "\u2764\uFE0F")
+                "copy" -> copyWords(m.body)
+            }
+        }
         val itemsOf = { m: MessageRow ->
             val pinnedNow = pins.any { it.id == m.id }
             if (listMode) listItems(m, blist) else messageItems(m, chat, pinnedNow, group,
@@ -569,6 +580,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     quoteHue = when { r == null -> 0; r.mine -> 0; quoted != null -> quoted.senderHue; else -> chat?.hue ?: 0 },
                                     quoteThumb = quoted,
                                     onReply = { replyTo = item.m }, onHold = { holdMessage(item.m) }, onTap = { tapMessage(item.m, it) }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
+                                    quick = quickFor(quickChoice, item.m, chat, listMode), onQuick = { quickOn(item.m) },
                                     onJump = { r?.let { jumpTo(it.messageId) } },
                                     onPerson = { nav.push(Route.Person(item.m.senderId)) },
                                     pickShown = selShown, pickK = selK,
@@ -998,8 +1010,13 @@ private fun MessageLine(
     pickShown: Boolean = false,
     pickK: () -> Float = { 0f },
     arrivals: Arrivals? = null,
+    quick: String = "off",
+    onQuick: () -> Unit = {},
 ) {
     val m = item.m
+    val quickNow = androidx.compose.runtime.rememberUpdatedState(if (quick == "off") null else onQuick)
+    // Towards the start of the line in either direction of reading (messages.tsx sign).
+    val sign = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) -1f else 1f
     // The gestures below are set up once per message: they read what to do (and the message's state, starred or pinned) as it
     // is now, so a menu opened after an unstar says Star.
     val holdNow = androidx.compose.runtime.rememberUpdatedState(onHold)
@@ -1100,7 +1117,7 @@ private fun MessageLine(
                         }
                     } else Modifier)
                     .graphicsLayer {
-                        translationX = -drag.value
+                        translationX = -drag.value * sign
                         val r = rise.value
                         alpha = if (flight != null && !flight.done) 0f else r.coerceIn(0f, 1f)
                         val out = entrance == Entrance.Out
@@ -1128,8 +1145,10 @@ private fun MessageLine(
                     .then(if (inert) Modifier else Modifier.pointerInput(m.id) {
                         // Seen before what's inside (a photo, a video, a card), so the pull works over any message.
                         swipeOver(
+                            sign = sign,
+                            other = { x -> quickNow.value != null && (at[0]?.takeIf { it.isAttached }?.positionInWindow()?.x ?: 0f) + x > 20.dp.toPx() },
                             onDragEnd = {
-                                if (drag.value > line) replyNow.value()
+                                if (drag.value > line) replyNow.value() else if (drag.value < -line) quickNow.value?.invoke()
                                 armed = false
                                 scope.launch { drag.animateTo(0f, Motion.webSpring) }
                             },
@@ -1137,14 +1156,16 @@ private fun MessageLine(
                         ) { change, dx ->
                             // Pulled to the left, whoever sent it: up to 72 it follows the finger; past that it gives a little
                             // (framer's dragElastic 0.12). The pull is kept as a positive amount and drawn leftwards.
-                            val raw = (drag.value + if (drag.value > most) -dx * 0.12f else -dx).coerceAtLeast(0f)
-                            if (raw > 0f) change.consume()
+                            // Pulled the other way it is the quick action's, as far and as firm, when there is one.
+                            val far = kotlin.math.abs(drag.value) > most && drag.value * -dx > 0f
+                            val raw = (drag.value + if (far) -dx * 0.12f else -dx).let { if (quickNow.value == null) it.coerceAtLeast(0f) else it }
+                            if (raw != 0f) change.consume()
                             scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { drag.snapTo(raw) }
-                            if (!armed && raw > line) {
+                            if (!armed && kotlin.math.abs(raw) > line) {
                                 armed = true
                                 feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 scope.launch { pop.snapTo(1f); pop.animateTo(1.28f, androidx.compose.animation.core.tween(96)); pop.animateTo(1f, androidx.compose.animation.core.tween(144)) }
-                            } else if (armed && raw < 46f * density.density) armed = false
+                            } else if (armed && kotlin.math.abs(raw) < 46f * density.density) armed = false
                         }
                     }),
             ) {
@@ -1158,6 +1179,14 @@ private fun MessageLine(
                         .size(28.dp).clip(CircleShape).background(if (armed) c.foreground else c.foreground.copy(alpha = 0.08f)),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.reply, if (armed) c.background else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }, size = 15.dp, stroke = 2f) }
+                // The quick action's own mark, on the other side.
+                val other = (-drag.value / line).coerceIn(0f, 1f)
+                if (other > 0.01f && quick != "off") Box(
+                    Modifier.align(Alignment.CenterStart).offset(x = (-36).dp)
+                        .graphicsLayer { alpha = other; val sc = 0.6f + 0.4f * other; scaleX = sc; scaleY = sc }
+                        .size(28.dp).clip(CircleShape).background(if (armed) c.foreground else c.foreground.copy(alpha = 0.08f)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(when (quick) { "react" -> Lucide.heart; "star" -> Lucide.star; "copy" -> Lucide.copy; else -> Lucide.forward }, if (armed) c.background else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop.value * if (quick == "forward") sign else 1f; scaleY = pop.value }, size = 15.dp, stroke = 2f) }
             }
         }
         // While choosing, a tap anywhere on the row picks it or lets it go (over the bubble, which takes no taps of its own then).
@@ -1172,6 +1201,8 @@ private fun MessageLine(
  * A mostly vertical move lets go, so the chat scrolls as ever.
  */
 private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOver(
+    sign: Float,
+    other: (Float) -> Boolean,
     onDragEnd: () -> Unit,
     onDragCancel: () -> Unit,
     onDrag: (androidx.compose.ui.input.pointer.PointerInputChange, Float) -> Unit,
@@ -1187,12 +1218,13 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOve
             if (!ch.pressed || ch.isConsumed) return@awaitEachGesture
             val d = ch.position - down.position
             if (kotlin.math.abs(d.y) > slop && kotlin.math.abs(d.y) >= kotlin.math.abs(d.x)) return@awaitEachGesture
-            // Only leftwards is the reply's; a pull to the right is left to the screen (going back).
-            if (d.x > slop) return@awaitEachGesture
-            if (-d.x > slop) {
+            // One way is the reply's, the other the quick action's; with none, or from the screen's very edge, that way is
+            // left to the screen (going back).
+            if (d.x * sign > slop && !other(down.position.x)) return@awaitEachGesture
+            if (kotlin.math.abs(d.x) > slop) {
                 started = true
                 ch.consume()
-                onDrag(ch, d.x - kotlin.math.sign(d.x) * slop)
+                onDrag(ch, (d.x - kotlin.math.sign(d.x) * slop) * sign)
             }
         }
         var ended = false
@@ -1203,7 +1235,7 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOve
             if (!ch.pressed) { ch.consume(); ended = true; break }
             val dx = ch.position.x - ch.previousPosition.x
             ch.consume()
-            if (dx != 0f) onDrag(ch, dx)
+            if (dx != 0f) onDrag(ch, dx * sign)
         }
         if (ended) onDragEnd() else onDragCancel()
     }
@@ -2339,7 +2371,7 @@ private fun messageItems(
     // On a phone the row of quick reactions is already showing over the message, so this opens every emoji.
     if (chat?.exited != true) add("react", t("thread.react.open"), Lucide.smile, run = react)
     if (m.kind == "text") add("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) }
-    val forwardable = !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "pin") && chat?.kind != "announcement" || (chat?.kind == "announcement" && !m.viewOnce)
+    val forwardable = forwardable(m, chat)
     if (forwardable && !m.waiting) add("forward", t("thread.msg.forward"), Lucide.forward, run = forward)
     if (!m.viewOnce) add("star", if (m.starred) t("thread.msg.unstar") else t("thread.msg.star"), Lucide.star) { repo.star(m.id, !m.starred) }
     // Remind me about this message, sealed for this person's devices (reminders.tsx). An event has its own on its card.
@@ -2376,6 +2408,19 @@ private fun askDeleteMany(msgs: List<MessageRow>, admin: Boolean = false, done: 
             app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { msgs.forEach { repo.delete(it.id, false) }; close(); done() }
             app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
         }
+    }
+}
+
+private fun forwardable(m: MessageRow, chat: uniffi.parley_core.ChatRow?) = !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "pin") && chat?.kind != "announcement" || (chat?.kind == "announcement" && !m.viewOnce)
+
+/** thread.tsx quick: the chosen quick action, or off where it can't be done to this message. */
+private fun quickFor(q: String, m: MessageRow, chat: uniffi.parley_core.ChatRow?, listMode: Boolean): String {
+    return when {
+        q == "off" || listMode || m.viewOnce || m.waiting || m.ticks == "sending" || m.ticks == "failed" -> "off"
+        q == "forward" && (!forwardable(m, chat) || chat?.rawJson?.contains("\"advancedPrivacy\":true") == true) -> "off"
+        q == "copy" && m.kind != "text" -> "off"
+        q == "react" && chat?.exited == true -> "off"
+        else -> q
     }
 }
 

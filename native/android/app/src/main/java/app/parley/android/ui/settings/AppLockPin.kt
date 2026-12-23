@@ -1,6 +1,11 @@
 package app.parley.android.ui.settings
 
 import android.app.Activity
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -143,9 +148,11 @@ internal fun pinSheet(title: String, steps: List<PinStep>, submitLabel: String, 
     }
 }
 
-/** Settings → Privacy → App lock: on or off, face unlock (the phone's own lock) or a PIN, and how long Parley may be away. */
+/** What turns the lock on, changes it and turns it off (app-lock.tsx AppLockSettings), for Privacy and Safety's check-up. */
+internal class LockDoes(val turn: (Boolean) -> Unit, val face: (Boolean) -> Unit, val changePin: () -> Unit, val biometric: (Boolean) -> Unit, val canBiometric: Boolean)
+
 @Composable
-fun AppLockScreen(nav: Navigator) {
+internal fun lockDoes(): LockDoes {
     val context = LocalContext.current
     val activity = context as? Activity
     val lock = AppLock
@@ -171,32 +178,54 @@ fun AppLockScreen(nav: Navigator) {
         else activity?.let { a -> lock.confirm(a) { ok -> if (ok) { lock.turnOff(context); Toasts.show(t("settings.appLock.off")) } } }
         Unit
     }
-    val after = { v: Long -> if (v == 0L) t("settings.appLock.now") else if (v == 60_000L) t("settings.appLock.oneMinute") else t("settings.appLock.fiveMinutes") }
-    SettingsPage(nav, t("settings.appLock.title")) {
-        Group {
-            ToggleRow(t("settings.appLock.title"), on = lock.enabled, icon = Lucide.shieldCheck, last = !lock.enabled) { v -> if (v) { if (canBiometric) faceOnDevice() else setPin(false) } else turnOff() }
-            if (lock.enabled) {
-                ToggleRow(t("settings.appLock.faceTitle"), on = lock.method == "face", icon = Lucide.scanFace) { v ->
-                    if (v) { if (canBiometric) faceOnDevice() } else setPin(true)
-                }
-                if (lock.hasPin) SettingRow(Lucide.keyRound, t("settings.appLock.change"), chevron = false) {
-                    pinSheet(t("settings.appLock.change"), listOf(PinStep("current", t("settings.appLock.currentPin")), PinStep("next", t("settings.appLock.newPin")), PinStep("again", t("settings.appLock.again"), confirms = "next")),
-                        t("settings.appLock.change"),
-                        onSubmit = { v -> lock.checkPin(context, v["current"] ?: "") ?: lock.setPin(context, v["next"] ?: "") },
-                        onDone = { Toasts.show(t("settings.appLock.changed")) })
-                }
-                if (lock.method == "pin" && canBiometric) ToggleRow(t("settings.appLock.biometric"), on = lock.biometric, icon = Lucide.fingerprint) { v ->
-                    // Turning it on asks for the face or fingerprint once, so it's known to work before it's relied on.
-                    if (!v) lock.setBiometric(context, false) else activity?.let { a -> lock.confirm(a) { ok -> if (ok) lock.setBiometric(context, true) } }
-                }
-                SettingRow(Lucide.timer, t("settings.appLock.after"), sub = after(lock.after), chevron = false, last = true) {
-                    val list = AppLock.AFTER
-                    lock.setAfter(context, list[(list.indexOf(lock.after) + 1) % list.size])
+    return LockDoes(
+        turn = { v -> if (v) { if (canBiometric) faceOnDevice() else setPin(false) } else turnOff() },
+        face = { v -> if (v) { if (canBiometric) faceOnDevice() } else setPin(true) },
+        changePin = {
+            pinSheet(t("settings.appLock.change"), listOf(PinStep("current", t("settings.appLock.currentPin")), PinStep("next", t("settings.appLock.newPin")), PinStep("again", t("settings.appLock.again"), confirms = "next")),
+                t("settings.appLock.change"),
+                onSubmit = { v -> lock.checkPin(context, v["current"] ?: "") ?: lock.setPin(context, v["next"] ?: "") },
+                onDone = { Toasts.show(t("settings.appLock.changed")) })
+        },
+        // Turning it on asks for the face or fingerprint once, so it's known to work before it's relied on.
+        biometric = { v -> if (!v) lock.setBiometric(context, false) else activity?.let { a -> lock.confirm(a) { ok -> if (ok) lock.setBiometric(context, true) } } },
+        canBiometric = canBiometric,
+    )
+}
+
+/**
+ * app-lock.tsx AppLockSettings: on or off, face unlock (the phone's own lock) or a PIN, and how long Parley may be away.
+ * [optionsOnly]: under Safety's check-up, which has the switch already: only what the lock offers, and nothing while it is off.
+ */
+@Composable
+internal fun AppLockGroup(optionsOnly: Boolean = false) {
+    val context = LocalContext.current
+    val lock = AppLock
+    val does = lockDoes()
+    AnimatedVisibility(!optionsOnly || lock.enabled, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        Column {
+            app.parley.android.ui.components.GroupTitle(t("settings.appLock.title"))
+            Group {
+                if (!optionsOnly) ToggleRow(t("settings.appLock.title"), on = lock.enabled, icon = Lucide.shieldCheck, last = !lock.enabled) { does.turn(it) }
+                AnimatedVisibility(lock.enabled, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                    Column {
+                        ToggleRow(t("settings.appLock.faceTitle"), on = lock.method == "face", icon = Lucide.scanFace, enabled = does.canBiometric || lock.method == "face") { does.face(it) }
+                        if (lock.hasPin) SettingRow(Lucide.keyRound, t("settings.appLock.change"), chevron = false) { does.changePin() }
+                        if (lock.method == "pin" && does.canBiometric) ToggleRow(t("settings.appLock.biometric"), on = lock.biometric, icon = Lucide.fingerprint) { does.biometric(it) }
+                        SettingRow(Lucide.timer, t("settings.appLock.after"), sub = AppLock.label(lock.after), chevron = false, last = true) {
+                            val list = AppLock.AFTER
+                            lock.setAfter(context, list[(list.indexOf(lock.after).coerceAtLeast(0) + 1) % list.size])
+                        }
+                    }
                 }
             }
         }
     }
 }
+
+/** The lock on a page of its own, for a link to it. */
+@Composable
+fun AppLockScreen(nav: Navigator) = SettingsPage(nav, t("settings.appLock.title")) { AppLockGroup() }
 
 /** app-lock.tsx LockScreen: whose Parley is locked, then the PIN on its own keys, or the phone's own lock. */
 @Composable

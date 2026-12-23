@@ -1,6 +1,15 @@
 package app.parley.android.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,6 +54,16 @@ fun knownPeople(): List<Person> {
  * their username; each a row with their picture, name and handle. `multi`: a list to tick (Favourites), saved with Done.
  */
 object PersonPicker {
+    private suspend fun foldersWithPeople(known: Set<String>): List<Pair<String, List<String>>> = runCatching {
+        val repo = ParleyApp.instance.repo
+        val a = org.json.JSONArray(repo.engine.ownList("folders"))
+        (0 until a.length()).map { i ->
+            val o = a.getJSONObject(i)
+            val chats = o.optJSONArray("chatIds")?.let { c -> (0 until c.length()).map { c.optString(it) } }.orEmpty().toSet()
+            o.optString("name") to repo.chats.value.filter { it.id in chats }.mapNotNull { it.otherId }.filter { it in known }.distinct()
+        }.filter { it.second.isNotEmpty() }
+    }.getOrDefault(emptyList())
+
     /** `over`: opened from a drawer's form, over it; closed or picked, the form comes back. */
     fun show(title: String, emptyText: String = t("calls.pick.noMatch"), over: Boolean = false, onPick: (Person) -> Unit) {
         val spec = SheetSpec(title) { close ->
@@ -56,18 +75,23 @@ object PersonPicker {
         }
     }
 
-    fun showMany(title: String, chosen: List<String>, onDone: (List<String>) -> Unit) {
-        Sheets.show(title) { close ->
+    /** Several people; with [folders], a chat folder's people are taken or left all at once; [summary] says the count by Done. */
+    fun showMany(title: String, chosen: List<String>, note: String? = null, folders: Boolean = false, over: Boolean = false, summary: ((Int) -> String)? = null, onDone: (List<String>) -> Unit) {
+        val spec = SheetSpec(title) { close ->
             var picked by remember { mutableStateOf(chosen) }
-            PickerBody(t("calls.pick.noMatch"), picked) { p -> picked = if (p.id in picked) picked - p.id else picked + p.id }
-            Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp)) {
+            PickerBody(t("calls.pick.noMatch"), picked, note, folders, { picked = it }) { p -> picked = if (p.id in picked) picked - p.id else picked + p.id }
+            if (summary != null) Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Txt(summary(picked.size), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground, modifier = Modifier.weight(1f))
+                Button(t("common.done")) { onDone(picked); close() }
+            } else Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp)) {
                 Button(t("common.done"), Modifier.fillMaxWidth()) { onDone(picked); close() }
             }
         }
+        if (over) Sheets.push(spec) else Sheets.show(spec)
     }
 
     @Composable
-    private fun PickerBody(emptyText: String, picked: List<String>?, onPick: (Person) -> Unit) {
+    private fun PickerBody(emptyText: String, picked: List<String>?, note: String? = null, folders: Boolean = false, onPicked: (List<String>) -> Unit = {}, onPick: (Person) -> Unit) {
         val c = P.colors
         val repo = ParleyApp.instance.repo
         var q by remember { mutableStateOf("") }
@@ -83,6 +107,25 @@ object PersonPicker {
         val shown = (if (needle.isEmpty()) known else known.filter { it.name.lowercase().contains(needle) || it.handle.lowercase().startsWith(needle) }) + found
         Column(Modifier.fillMaxWidth()) {
             SearchField(q, { q = it }, t("common.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
+            if (note != null) Txt(note, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.5.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 4.dp, bottom = 8.dp))
+            // A chat folder with people in it, to take or leave all of them at once (status-privacy.tsx).
+            val groups by androidx.compose.runtime.produceState(emptyList<Pair<String, List<String>>>()) { if (folders) value = foldersWithPeople(known.map { it.id }.toSet()) }
+            if (groups.isNotEmpty() && needle.isEmpty() && picked != null) Row(
+                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                for ((name, ids) in groups) {
+                    val all = ids.all { it in picked }
+                    Row(
+                        Modifier.height(36.dp).then(if (all) Modifier.metal(c, CircleShape, lifted = false) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)))
+                            .semantics { selected = all }.press(scaleTo = 0.95f) { onPicked(if (all) picked - ids.toSet() else (picked + ids).distinct()) }.padding(horizontal = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        val ink = if (all) c.metalText else c.foreground
+                        Txt(name, P.type.subhead.copy(fontSize = 14.sp), color = ink, weight = FontWeight.Medium)
+                        Txt(app.parley.android.data.Fmt.number(ids.size), P.type.subhead.copy(fontSize = 14.sp), color = ink.copy(alpha = 0.6f))
+                    }
+                }
+            }
             if (shown.isEmpty()) {
                 Txt(emptyText, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp))
             } else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {

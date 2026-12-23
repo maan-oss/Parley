@@ -117,7 +117,7 @@ private fun atMinutes(minutes: Int): Long = Calendar.getInstance().apply {
     set(Calendar.HOUR_OF_DAY, minutes / 60); set(Calendar.MINUTE, minutes % 60); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
 }.timeInMillis
 
-private fun quietSpan(q: JSONObject): String = t("settings.family.quiet.span", "from" to minutesLabel(q.optInt("from")), "to" to minutesLabel(q.optInt("to")))
+internal fun quietSpan(q: JSONObject): String = t("settings.family.quiet.span", "from" to minutesLabel(q.optInt("from")), "to" to minutesLabel(q.optInt("to")))
 
 private fun ok(res: JSONObject?) = res?.optBoolean("ok") == true
 

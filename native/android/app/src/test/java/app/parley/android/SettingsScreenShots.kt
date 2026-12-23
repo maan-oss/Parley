@@ -393,4 +393,84 @@ class SettingsScreenShots {
         b.performTouchInput { down(center) }; compose.mainClock.advanceTimeBy(500); shot("s15-held"); compose.mainClock.advanceTimeBy(700); b.performTouchInput { up() }; settle(300)
         check(done == 1) { "held, it went on $done times" }
     }
+
+    private fun friend(name: String): uniffi.parley_core.Engine {
+        val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
+        val e = uniffi.parley_core.Engine(dir.absolutePath, System.getProperty("parley.server") ?: "http://localhost:3100")
+        e.setListener(object : uniffi.parley_core.EngineListener { override fun onEvent(event: uniffi.parley_core.EngineEvent) {} })
+        runBlocking { e.signUp(name, name.lowercase().filter { it.isLetter() } + UUID.randomUUID().toString().take(5), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        return e
+    }
+
+    private fun scrollPage(up: Boolean = false) { compose.onRoot().performTouchInput { if (up) swipe(androidx.compose.ui.geometry.Offset(20f, 500f), androidx.compose.ui.geometry.Offset(20f, 2100f), 300) else swipe(androidx.compose.ui.geometry.Offset(20f, 1700f), androidx.compose.ui.geometry.Offset(20f, 900f), 500) }; settle(700) }
+    private fun words(what: String) = compose.onAllNodesWithText(what).onLast()
+    private fun back() { compose.onAllNodesWithContentDescription("Back").onLast().performClick(); settle(900) }
+
+    /** What only the website's Settings had: each row used, each choice checked in the settings it saves. */
+    @Test
+    fun settingsSame() {
+        val repo = ParleyApp.instance.repo
+        fun s() = repo.settings.value
+        signUp()
+        val me = repo.engine.me()!!.id
+        for (n in listOf("Ravi Kumar", "Ana Silva")) { val f = friend(n); val chat = runBlocking { f.openDirect(me) }; f.sendText(chat, "Hello", null); Thread.sleep(600); runBlocking { repo.engine.openDirect(f.me()!!.id) } }
+        runBlocking { repo.refresh() }
+        app()
+        // Privacy.
+        openRow("Privacy"); settle(1500); shot("p1-privacy")
+        words("Never show I\u2019m online to").performClick(); settle(1200); shot("p2-hidden")
+        words("Ravi Kumar").performClick(); settle(500); shot("p2-hidden-picked"); words("Done").performClick(); settle(1200); shot("p2-hidden-done")
+        check(s().optJSONArray("hiddenFrom")?.length() == 1) { "hidden from wasn't saved" }
+        words("Count views of my photo").performClick(); settle(2500); shot("p3-views"); check(s().optBoolean("photoViews")) { "photo views is off" }
+        words("Updates").performClick(); settle(1200); shot("p4-updates")
+        compose.onAllNodesWithText("My contacts except", substring = true).onLast().performClick(); settle(900); words("Ana Silva").performClick(); settle(300); words("Done").performClick(); settle(1200); shot("p4-updates-except")
+        check(s().optString("statusAudience") == "except") { "updates' privacy wasn't saved" }
+        app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.components.Toasts.clear(); settle(900)
+        compose.onAllNodesWithText("Strict mode").onFirst().performClick(); settle(1500); shot("p5-strict"); words("Turn on").performClick(); settle(1800); shot("p5-strict-on"); check(s().optBoolean("strictMode")) { "strict mode is off" }
+        compose.onAllNodesWithText("Strict mode").onFirst().performClick(); settle(1200)
+        app.parley.android.data.AppLock.setPin(ParleyApp.instance, "1234")
+        scrollPage(); scrollPage(); shot("p6-lock"); scrollPage(); shot("p6-end")
+        app.parley.android.data.AppLock.turnOff(ParleyApp.instance); settle(600); back()
+        // Notifications.
+        openRow("Notifications"); settle(1200); scrollPage(); words("Groups: mentions and replies only").performClick(); settle(700); shot("p7-notify")
+        check(s().optBoolean("groupsMentionsOnly")) { "mentions only is off" }; back()
+        // Appearance's menu.
+        openRow("Appearance"); settle(1200)
+        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(700); shot("p8-menu")
+        compose.mainClock.autoAdvance = false; words("Switch to night mode").performClick(); film("p8-night", 12, 64); settle(900); shot("p8-dark")
+        check(s().optString("theme") == "dark") { "night didn't come on" }
+        repo.changeSettings(org.json.JSONObject().put("messageSize", 20)); settle(500)
+        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(700); shot("p8-menu-reset")
+        words("Reset text size, style and corners").performClick(); settle(900); check(s().optInt("messageSize") == app.parley.android.ui.theme.MESSAGE_SIZE) { "the look wasn't reset" }
+        repo.changeSettings(org.json.JSONObject().put("theme", "light")); settle(500); back()
+    }
+
+    /** Quick action: chosen in Settings, then a message pulled the other way in a chat, once for each choice. */
+    @Test
+    fun settingsQuick() {
+        val repo = ParleyApp.instance.repo
+        signUp(photo = false)
+        val me = repo.engine.me()!!.id
+        val f = friend("Ravi Kumar"); val chat = runBlocking { f.openDirect(me) }; f.sendText(chat, "Lunch at one?", null); Thread.sleep(1500)
+        runBlocking { repo.engine.openDirect(f.me()!!.id); repo.refresh() }
+        app(); openRow("Chats"); settle(1200); shot("q1-page")
+        fun choose(w: String) { compose.onAllNodesWithText(w).onFirst().performClick(); settle(500) }
+        for (w in listOf("Heart", "Star", "Copy", "Off", "Forward")) { choose(w); shot("q1-$w") }
+        check(repo.settings.value.optString("quickSwipe") == "forward") { "the choice wasn't saved" }
+        repo.openRequest.value = chat; settle(2500); shot("q2-chat")
+        val at = words("Lunch at one?").fetchSemanticsNode().boundsInRoot.center
+        fun pull(name: String, by: Float) {
+            compose.mainClock.autoAdvance = false
+            compose.onRoot().performTouchInput { down(at) }
+            for (i in 1..12) { compose.onRoot().performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(by / 12, 0f)) }; compose.mainClock.advanceTimeByFrame(); compose.waitForIdle(); if (i % 3 == 0) shot("q3-$name-%02d".format(i)) }
+            compose.onRoot().performTouchInput { up() }; compose.mainClock.autoAdvance = true; settle(1500); shot("q3-$name-after")
+        }
+        for (q in listOf("react", "star", "copy", "off")) { repo.changeSettings(org.json.JSONObject().put("quickSwipe", q)); settle(600); pull(q, 260f) }
+        val row = repo.engine.messages(chat, null, 50).first { it.body == "Lunch at one?" }
+        println("SHOW quick starred=${row.starred} reactions=${row.reactions.size}")
+        check(row.starred) { "the pull didn't star it" }; check(row.reactions.isNotEmpty()) { "the pull didn't react" }
+        // The other way is still the reply.
+        pull("reply", -260f)
+        repo.changeSettings(org.json.JSONObject().put("quickSwipe", "forward")); settle(600); pull("forward", 260f)
+    }
 }

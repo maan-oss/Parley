@@ -76,7 +76,13 @@ import app.parley.android.ui.components.Button
 import app.parley.android.ui.components.CircleButton
 import app.parley.android.ui.components.GlassSlider
 import app.parley.android.ui.components.GroupTitle
+import app.parley.android.ui.components.MenuItem
+import app.parley.android.ui.components.MenuSpec
+import app.parley.android.ui.components.Menus
 import app.parley.android.ui.components.Segmented
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import kotlinx.coroutines.launch
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -157,11 +163,26 @@ fun AppearanceScreen(nav: Navigator) {
     val preset = presetFor(wall, if (!dark) "day" else if (s.optBoolean("darkBlack")) "black" else "night")
     val look = messageLookOf(s)
     var themes by remember { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // Leaving with a finger still on a slider keeps nothing half chosen.
     DisposableEffect(Unit) { onDispose { MessageLive.size = null; MessageLive.corners = null } }
 
     Box(Modifier.fillMaxSize()) {
-        SettingsPage(nav, t("settings.section.appearance")) {
+        SettingsPage(nav, t("settings.section.appearance"), actions = {
+            // appearance-section.tsx AppearanceNightKey: night or day, the themes, and the look back as it came once it was changed.
+            var at by remember { mutableStateOf(Rect.Zero) }
+            CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { at = it.boundsInWindow() }) {
+                val changed = (s.has("messageSize") && s.optInt("messageSize") != MESSAGE_SIZE) || (s.has("bubbleCorners") && s.optInt("bubbleCorners") != BUBBLE_CORNERS) || s.optString("messageStyle", "bubbles").ifEmpty { "bubbles" } != "bubbles"
+                Menus.show(MenuSpec(listOfNotNull(
+                    MenuItem("night", t(if (dark) "settings.appearance.toDay" else "settings.appearance.toNight"), if (dark) Lucide.sun else Lucide.moonStar) {
+                        // Once the menu has gone, so it isn't in the picture the new colours open over.
+                        scope.launch { kotlinx.coroutines.withTimeoutOrNull(1200) { while (Menus.spec != null) kotlinx.coroutines.delay(16) }; ThemeReveal.run(turns = true) { set(JSONObject().put("theme", if (dark) "light" else "dark")) } }
+                    },
+                    MenuItem("themes", t("settings.appearance.browseThemes"), Lucide.palette) { themes = true },
+                    if (changed) MenuItem("reset", t("settings.appearance.resetLook"), Lucide.rotateCcw, divider = true) { set(JSONObject().put("messageSize", MESSAGE_SIZE).put("bubbleCorners", BUBBLE_CORNERS).put("messageStyle", "bubbles")) } else null,
+                ), anchor = at))
+            }
+        }) {
             GroupTitle(t("settings.appearance.theme"))
             Segmented(
                 listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
