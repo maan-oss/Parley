@@ -19,6 +19,14 @@ await page.getByLabel("First name", { exact: true }).fill("Tyler"); await page.g
 await next(); await page.getByLabel("Username", { exact: true }).fill(`tyler${R}`); await next();
 await page.getByLabel("Password", { exact: true }).fill("st-pass-9"); await next();
 await page.locator("#auth-birthDate").fill("2000-01-01"); await next();
+// A tap doesn't go on: it shows it wants a hold.
+if (!only.length || only.includes("hold")) {
+  const b = await page.getByRole("button", { name: "I’ve saved it", exact: true }).boundingBox();
+  await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  for (const i of [0, 1, 2, 3]) { await page.waitForTimeout(110); await page.screenshot({ path: `${OUT}/w15-tap-${i}.png` }); }
+  await page.waitForTimeout(1500);
+  console.log(page.url().endsWith("/setup") ? "fail hold: a tap went on" : "ok hold: a tap stays");
+}
 await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
 await page.waitForURL("**/setup", { timeout: 20000 }); await page.waitForTimeout(3300);
 await page.getByRole("button", { name: "Skip setup", exact: true }).click(); await page.waitForURL("**/chats", { timeout: 20000 });

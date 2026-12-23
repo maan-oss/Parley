@@ -375,4 +375,18 @@ class SettingsScreenShots {
             film("s14-$st", 7, 64); settle(900)
         }
     }
+
+    /** The recovery code's button: a tap shows it wants a hold and goes nowhere; held, it goes on. */
+    @Test
+    fun settingsHold() {
+        var done = 0
+        compose.setContent { ParleyTheme(false, false, false, null) { app.parley.android.ui.auth.RecoveryCode("ABCD-EFGH-JKLM") { done++ } } }
+        settle(500); compose.mainClock.autoAdvance = false
+        val b = compose.onNodeWithText("I\u2019ve saved it")
+        b.performTouchInput { down(center) }; compose.mainClock.advanceTimeBy(60); b.performTouchInput { up() }
+        film("s15-tap", 7, 96); settle(1500); check(done == 0) { "a tap went on" }
+        compose.mainClock.autoAdvance = false
+        b.performTouchInput { down(center) }; compose.mainClock.advanceTimeBy(500); shot("s15-held"); compose.mainClock.advanceTimeBy(700); b.performTouchInput { up() }; settle(300)
+        check(done == 1) { "held, it went on $done times" }
+    }
 }

@@ -1,5 +1,11 @@
 package app.parley.android.ui.auth
 
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.contentDescription
 import app.parley.android.data.t
 import androidx.compose.ui.layout.onSizeChanged
@@ -484,8 +490,54 @@ internal fun RecoveryCode(code: String, onDone: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         SecondaryButton(t("auth.native.copyCode"), Modifier.fillMaxWidth()) { clip.setText(AnnotatedString(code)) }
         Spacer(Modifier.weight(1f))
-        PrimaryButton(t("auth.recovery.continue"), Modifier.fillMaxWidth(), onClick = onDone)
+        HoldButton(t("auth.recovery.continue"), t("auth.recovery.hold"), onDone)
     }
+}
+
+/**
+ * ui.tsx HoldButton: held for a second, not tapped, for what shouldn't be passed by accident; it fills as it is held. A tap that lets
+ * go too soon shows what it wants: the fill sets off and falls back, the button gives, and the line under it steps forward.
+ */
+@Composable
+private fun HoldButton(text: String, hint: String, onConfirm: () -> Unit) {
+    val c = P.colors
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val fill = remember { androidx.compose.animation.core.Animatable(0f) }
+    val told = remember { androidx.compose.animation.core.Animatable(0f) }
+    val done by androidx.compose.runtime.rememberUpdatedState(onConfirm)
+    val ink = c.metalText.copy(alpha = 0.2f)
+    Box(
+        Modifier.fillMaxWidth().height(56.dp).graphicsLayer { val k = 1f - 0.025f * fill.value.coerceIn(0f, 0.38f) / 0.38f; scaleX = k; scaleY = k }
+            .semantics(mergeDescendants = true) { role = androidx.compose.ui.semantics.Role.Button; onClick { done(); true } }
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown().consume()
+                    val run = scope.launch {
+                        fill.animateTo(1f, androidx.compose.animation.core.tween(((1f - fill.value) * 1000).toInt(), easing = androidx.compose.animation.core.LinearEasing))
+                        feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                        done()
+                    }
+                    val up = waitForUpOrCancellation()
+                    if (run.isCompleted) return@awaitEachGesture
+                    run.cancel()
+                    scope.launch {
+                        if (up != null && !still && fill.value < 0.38f) fill.animateTo(0.38f, androidx.compose.animation.core.tween(260))
+                        fill.animateTo(0f, androidx.compose.animation.core.tween(320))
+                    }
+                    if (up != null) scope.launch {
+                        feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                        told.animateTo(1f, androidx.compose.animation.core.tween(260)); told.animateTo(0f, androidx.compose.animation.core.tween(1100))
+                    }
+                }
+            }
+            .metal(c, CircleShape).clip(CircleShape)
+            .drawBehind { val w = size.width * fill.value; drawRect(ink, androidx.compose.ui.geometry.Offset(if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) size.width - w else 0f, 0f), androidx.compose.ui.geometry.Size(w, size.height)) },
+        contentAlignment = Alignment.Center,
+    ) { Txt(text, P.type.headline.copy(fontSize = 17.sp), color = c.metalText) }
+    Spacer(Modifier.height(10.dp))
+    Txt(hint, P.type.footnote, color = androidx.compose.ui.graphics.lerp(c.mutedForeground, c.foreground, told.value), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().graphicsLayer { val k = if (still) 1f else 1f + 0.07f * told.value; scaleX = k; scaleY = k })
 }
 
 // ----- The check that a person is signing in (Cloudflare Turnstile), in the background -----

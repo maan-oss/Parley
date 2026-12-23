@@ -1468,14 +1468,27 @@ export function keepFieldFocus(e: { target: EventTarget; currentTarget: Element;
 
 // A button that does its job when it's held for about a second, so a step that can't be undone isn't passed by a
 // stray click. A quick click only drains the fill back. The keyboard and screen readers press it at once.
-export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { onConfirm: () => void; holdMs?: number; className?: string; children: ReactNode }) {
+// `hint` stands under it, saying it is held. A tap that lets go too soon shows the same: the fill sets off and falls back, the
+// button gives, and the hint steps forward.
+export function HoldButton({ onConfirm, holdMs = 1000, className, hint, children }: { onConfirm: () => void; holdMs?: number; className?: string; hint?: string; children: ReactNode }) {
   const [holding, setHolding] = useState(false);
   const live = useRef(false);
+  const reduce = useReduceMotion();
+  const line = useRef<HTMLParagraphElement>(null);
+  const start = useRef<HTMLSpanElement>(null);
+  const nudge = (button: HTMLElement) => {
+    haptic("light");
+    line.current?.animate({ color: ["var(--foreground)", "var(--foreground)", ""], ...(reduce ? {} : { transform: ["none", "scale(1.07)", "none"] }), offset: [0, 0.3, 1] }, { duration: 1500, easing: "ease-out" });
+    if (reduce) return;
+    start.current?.animate({ width: ["0%", "38%", "0%"], opacity: [1, 1, 1], offset: [0, 0.45, 1] }, { duration: 640, easing: "ease-in-out" });
+    button.animate({ transform: ["none", "scale(0.975)", "none"], offset: [0, 0.4, 1] }, { duration: 640, easing: "ease-in-out" });
+  };
   const release = () => {
     live.current = false;
     setHolding(false);
   };
   return (
+    <>
     <button
       type="button"
       onPointerDown={(e) => {
@@ -1483,7 +1496,10 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
         live.current = true;
         setHolding(true);
       }}
-      onPointerUp={release}
+      onPointerUp={(e) => {
+        if (live.current) nudge(e.currentTarget);
+        release();
+      }}
       onPointerLeave={release}
       onPointerCancel={release}
       onContextMenu={(e) => e.preventDefault()}
@@ -1505,8 +1521,15 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
           onConfirm();
         }}
       />
+      <span ref={start} aria-hidden className="absolute inset-y-0 start-0 -z-10 w-0 bg-(--metal-text)/20" />
       <span className="relative">{children}</span>
     </button>
+    {hint && (
+      <p ref={line} className="text-center text-[13px] text-muted-foreground">
+        {hint}
+      </p>
+    )}
+    </>
   );
 }
 
@@ -4876,6 +4899,28 @@ const TEXT_FIELD = 'input:not([type="checkbox"], [type="radio"], [type="range"],
 // sits above the box, and a notice that rose only to the box would cover the panel's Accept.
 const LIFTED_BARS = "[data-tab-bar], [data-dock], [data-composer-dock], [data-selection-bar], [data-call-keys]";
 
+/** Whether anything to read or look at lies in this strip of the page: a notice there would cover it. */
+function underWords(strip: { left: number; right: number; top: number; bottom: number }, not: Element): boolean {
+  const seen = new Set<Element>();
+  const hits = (r: DOMRect) => r.width > 0 && r.height > 0 && r.left < strip.right && r.right > strip.left && r.top < strip.bottom && r.bottom > strip.top;
+  for (let i = 0; i <= 8; i++)
+    for (const y of [strip.top + 2, (strip.top + strip.bottom) / 2, strip.bottom - 2]) {
+      const at = document.elementsFromPoint(strip.left + ((strip.right - strip.left) * i) / 8, y).find((e) => !not.contains(e));
+      if (!at || seen.has(at)) continue;
+      seen.add(at);
+      if (at.closest("img, video, canvas, svg, input, textarea, button, a, [role=button]")) return true;
+      // Its own words, where they are drawn, not the box they are in.
+      const words = document.createTreeWalker(at, NodeFilter.SHOW_TEXT);
+      for (let k = 0, n = words.nextNode(); n && k < 60; k++, n = words.nextNode()) {
+        if (!n.nodeValue?.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        if (Array.from(range.getClientRects()).some(hits)) return true;
+      }
+    }
+  return false;
+}
+
 export function Toasts() {
   const { dismissToast } = useApp();
   const toasts = useToastList();
@@ -4892,6 +4937,9 @@ export function Toasts() {
   const savedWords = new Set([t("settings.qr.imageSaved")]);
   const pathname = usePathname();
   const showing = useRef(false);
+  // On a phone, with words where it would stand at the foot, it stands at the top instead, under the status bar, as Apple's
+  // do. Settled as the first one comes; the ones after it keep it company.
+  const [high, setHigh] = useState(false);
   useLayoutEffect(() => {
     // With no notice up there is nothing to place, so nothing is measured or watched: reading where the bars are on every
     // change of screen made the browser lay the new screen out an extra time in the middle of drawing it.
@@ -4950,6 +4998,13 @@ export function Toasts() {
     const el = box.current;
     if (fresh && el) el.style.transition = "none";
     measure();
+    if (fresh && el) {
+      const w = Math.min(window.innerWidth - 32, Math.max(120, el.firstElementChild?.clientWidth ?? 240));
+      const lift = parseFloat(pageVar("--toast-lift")) || 0;
+      const bottom = window.innerHeight - Math.max(lift, safeBottom()) - 12;
+      const mid = window.innerWidth / 2;
+      setHigh(window.matchMedia("(width < 48rem)").matches && underWords({ left: mid - w / 2, right: mid + w / 2, top: bottom - 48, bottom: bottom + 2 }, el));
+    }
     const glide = fresh && el ? requestAnimationFrame(() => requestAnimationFrame(() => (el.style.transition = ""))) : 0;
     // A screen change slides its bars in over a moment, so the lift is read again once they have settled.
     const settled = window.setTimeout(measure, 450);
@@ -5002,7 +5057,7 @@ export function Toasts() {
   return (
     <div
       ref={box}
-      data-toasts
+      data-toasts={high ? "high" : ""}
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
@@ -5013,7 +5068,7 @@ export function Toasts() {
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
-          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} done={copiedWords.has(toast.text)} saved={savedWords.has(toast.text)} closeLabel={t("common.close")} onDismiss={dismissToast} />
+          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} done={copiedWords.has(toast.text)} saved={savedWords.has(toast.text)} closeLabel={t("common.close")} high={high} onDismiss={dismissToast} />
         ))}
       </AnimatePresence>
     </div>
@@ -5023,10 +5078,12 @@ export function Toasts() {
 // A notice arrives as Telegram's do: a dot appears where it will stand and swells into the pill, overshooting a little, as
 // its words come into focus inside it; it goes back to a dot as it leaves. A notice that something was saved or copied draws
 // its own small picture as it lands (a tray taking an arrow, a tick).
-function ToastPill({ id, text, ms, done, saved, closeLabel, onDismiss }: { id: string; text: string; ms: number; done: boolean; saved: boolean; closeLabel: string; onDismiss: (id: string) => void }) {
+function ToastPill({ id, text, ms, done, saved, closeLabel, high, onDismiss }: { id: string; text: string; ms: number; done: boolean; saved: boolean; closeLabel: string; high: boolean; onDismiss: (id: string) => void }) {
   const [paused, setPaused] = useState(false);
   const left = useRef(ms);
   const reduce = useReduceMotion();
+  // It comes from, and goes back to, the edge of the screen it stands by.
+  const way = high ? -1 : 1;
   useEffect(() => {
     if (paused) return;
     const started = Date.now();
@@ -5041,15 +5098,15 @@ function ToastPill({ id, text, ms, done, saved, closeLabel, onDismiss }: { id: s
   return (
     <motion.div
       layout="position"
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.93 }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 * way, scale: 0.93 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={reduce ? { opacity: 0, transition: fadeFast } : { opacity: 0, y: 8, scale: 0.95, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
+      exit={reduce ? { opacity: 0, transition: fadeFast } : { opacity: 0, y: 8 * way, scale: 0.95, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
       transition={{ type: "spring", visualDuration: 0.36, bounce: 0.18, opacity: { duration: 0.14 } }}
       drag={reduce ? false : "y"}
       dragConstraints={{ top: 0, bottom: 0 }}
-      dragElastic={{ top: 0.05, bottom: 0.7 }}
+      dragElastic={high ? { top: 0.7, bottom: 0.05 } : { top: 0.05, bottom: 0.7 }}
       onDragEnd={(_, i) => {
-        if (i.offset.y > 18 || i.velocity.y > 300) onDismiss(id);
+        if (i.offset.y * way > 18 || i.velocity.y * way > 300) onDismiss(id);
       }}
       onTap={() => onDismiss(id)}
       onPointerEnter={() => setPaused(true)}

@@ -198,7 +198,7 @@ object FolderEditor {
         )
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.padding(horizontal = 4.dp).heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.size(28.dp).metal(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.metalText, size = 14.dp, stroke = 2.2f) }
+                Icon(Lucide.gem, c.foreground, size = 20.dp, stroke = 2.2f)
                 Txt(t("settings.plus.title"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
             }
             Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {

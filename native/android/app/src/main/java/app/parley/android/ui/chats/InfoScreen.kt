@@ -907,7 +907,7 @@ object Permissions {
             RULES.filter { it.first != "tags" || raw.has("nameCipher") }.forEach { (action, key, icon) ->
                 Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(16.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Box(Modifier.size(36.dp).metal(c, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 17.dp, stroke = 1.8f) }
+                        Icon(icon, c.foreground, size = 24.dp, stroke = 1.8f)
                         Column(Modifier.weight(1f)) {
                             Txt(t(key), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.sp))
                             Txt(t("${key}Text"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
@@ -921,7 +921,7 @@ object Permissions {
             }
             Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Box(Modifier.size(36.dp).metal(c, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.timer, c.metalText, size = 17.dp, stroke = 1.8f) }
+                    Icon(Lucide.timer, c.foreground, size = 24.dp, stroke = 1.8f)
                     Txt(t("groups.slowMode.label"), P.type.bodyMedium.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
                 }
                 val slow = raw.optInt("slowSeconds", 0).takeIf { it in SLOW } ?: 0

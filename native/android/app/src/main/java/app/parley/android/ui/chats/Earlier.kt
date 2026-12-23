@@ -217,8 +217,8 @@ object Earlier {
         val run = rememberInfiniteTransition(label = "miniHop")
         val t0 by run.animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart), label = "miniHopT")
         Box(Modifier.width(76.dp).height(40.dp)) {
-            Box(Modifier.align(Alignment.BottomStart).size(26.dp).metal(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
-                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.metalText, size = 14.dp, stroke = 1.8f)
+            Box(Modifier.align(Alignment.BottomStart).size(26.dp).glass(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.foreground, size = 14.dp, stroke = 1.8f)
             }
             Box(Modifier.align(Alignment.BottomEnd).size(26.dp).glass(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
                 Icon(Lucide.smartphone, c.foreground, size = 14.dp, stroke = 1.8f)
@@ -263,8 +263,8 @@ object Earlier {
         val run = rememberInfiniteTransition(label = "hop")
         val t0 by run.animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing), RepeatMode.Restart), label = "hopT")
         Box(Modifier.width(248.dp).height(104.dp)) {
-            Box(Modifier.align(Alignment.BottomStart).size(76.dp).metal(c, RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) {
-                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.metalText, size = 32.dp, stroke = 1.6f)
+            Box(Modifier.align(Alignment.BottomStart).size(76.dp).glass(c, RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) {
+                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.foreground, size = 32.dp, stroke = 1.6f)
             }
             Box(Modifier.align(Alignment.BottomEnd).size(76.dp).glass(c, RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) {
                 Icon(Lucide.smartphone, c.foreground, size = 32.dp, stroke = 1.6f)

@@ -767,7 +767,7 @@ private fun AreaEditor(value: JSONObject?, onChange: (JSONObject?) -> Unit) {
     if (reach != "any") Column(Modifier.padding(top = 28.dp)) {
         Txt(t("meet.nearby.yourArea"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp, bottom = 10.dp))
         if (value != null && !editing) Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.size(44.dp).metal(c, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.mapPin, c.metalText, size = 19.dp, stroke = 1.9f) }
+            Icon(Lucide.mapPin, c.foreground, size = 28.dp, stroke = 1.9f)
             Txt(value.optString("label"), P.type.body.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
             Button(t("meet.nearby.change"), kind = ButtonKind.Glass, small = true) { editing = true }
         } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

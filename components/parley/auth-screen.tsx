@@ -762,10 +762,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         // each question's Next was.
         foot={
           <>
-            <HoldButton onConfirm={done} className={cn(submit, "h-14 text-[17px]")}>
+            <HoldButton onConfirm={done} hint={t("auth.recovery.hold")} className={cn(submit, "h-14 text-[17px]")}>
               {t("auth.recovery.continue")}
             </HoldButton>
-            <p className="text-center text-[13px] text-muted-foreground">{t("auth.recovery.hold")}</p>
           </>
         }
       >

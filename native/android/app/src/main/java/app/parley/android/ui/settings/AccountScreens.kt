@@ -877,7 +877,7 @@ private fun LanguageList(close: () -> Unit) {
         }
     }
     Column(Modifier.fillMaxWidth().height((config.screenHeightDp * 0.8f).dp)) {
-        app.parley.android.ui.components.SearchField(q, { q = it }, t("common.languageSearch"), Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp))
+        app.parley.android.ui.components.SearchField(q, { q = it }, t("common.languageSearch"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
         if (shown.isEmpty()) Txt(t("common.languageNone", "query" to q.trim()), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(32.dp))
         androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 28.dp)) {
             fun rows(list: List<Pair<app.parley.android.data.Language, String>>, at: String) = items(list.size, key = { at + list[it].first.code }) { i ->
