@@ -121,9 +121,10 @@ try {
   log((await A.evaluate(() => document.activeElement?.tagName)) !== "INPUT", "the keyboard isn't brought up by itself");
   await shot(A, "0-new.png");
   await sheet.getByLabel("What’s the plan?", { exact: true }).fill(TITLE);
-  log(await sheet.locator("[data-plan-submit]").isDisabled(), "it can't be made until its time is set");
-  await sheet.locator("[data-plan-when]").click();
-  await A.waitForTimeout(500);
+  // With no time yet the key makes nothing: it opens the time.
+  await sheet.locator("[data-plan-submit]").click();
+  await A.waitForTimeout(700);
+  log((await sheet.locator("[data-plan-when]").getAttribute("aria-expanded")) === "true" && (await A.locator("[data-plan-made]").count()) === 0, "Create plan opens the time when none is set, and makes nothing");
   await shot(A, "0-time.png");
   await sheet.getByRole("button", { name: "Suggest another time", exact: true }).click();
   await check("a second time is added, and the cover says a time is being found", sheet.getByText("Finding a time", { exact: true }).waitFor({ timeout: 3000 }));
