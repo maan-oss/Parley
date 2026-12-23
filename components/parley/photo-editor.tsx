@@ -412,7 +412,7 @@ const HIGHLIGHT_ALPHA = 0.45;
 const DRAW_TOOLS: DrawTool[] = ["pen", "marker", "highlighter", "ruler", "eraser"];
 
 // The bars' sets of buttons, and how a set comes and goes as the mode changes (the top drops in, the bottom rises in).
-const barSet = "flex min-w-0 flex-1 items-center gap-0.5 min-[430px]:gap-1";
+const barSet = "flex min-w-0 flex-1 items-center gap-1.5 min-[400px]:gap-2";
 const barIn = { opacity: 0, y: -8 };
 const barRest = { opacity: 1, y: 0 };
 const barOut = { opacity: 0, y: 6 };
@@ -2021,7 +2021,7 @@ export function PhotoEditor({
     width: (crop.w / view.w) * box.width,
     height: (crop.h / view.h) * box.height,
   };
-  const tool = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:opacity-35";
+  const tool = "glass-dark relative grid size-11 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:opacity-35";
   const doneButton = "metal-bright inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96] focus-light";
   const fill = ((zoom - 1) / (MAX_ZOOM - 1)) * 100;
   const rtl = dir === "rtl";
@@ -2062,21 +2062,21 @@ export function PhotoEditor({
       {/* Laid out as every story is (story-frame.tsx): the card, or for a photo to a chat the whole room between the bars, with
           the tools in one row under it. Neither the keyboard nor a drawer ever changes the picture's size. */}
       <div className={cn("story relative h-full w-full overflow-hidden", story ? "md:h-[min(92vh,900px)] md:w-[calc((min(92vh,900px)-60px)*9/16)] md:rounded-[28px]" : "story-room")}>
-      <div className={cn("story-top z-[5] flex items-center", bars)}>
+      <div className={cn("story-top group/top z-[5] flex items-center", bars)}>
         {/* Each mode's buttons come in as the last mode's go: a short drop and a fade, so the bar is seen to change. */}
         <AnimatePresence mode="popLayout" initial={false}>
         {cropping ? (
           // Three columns, the outer two the same width, so the title sits in the middle of the bar whether Reset is there or
           // not: Reset coming or going never moves it.
           <motion.div key="crop" className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1" initial={barIn} animate={barRest} exit={barOut} transition={spring}>
-            <button type="button" onClick={cancelCrop} className="h-10 justify-self-start rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
+            <button type="button" onClick={cancelCrop} className="glass-dark h-11 justify-self-start rounded-full px-4 text-[15px] font-semibold text-white transition-transform active:scale-[0.96] focus-light">
               {t("common.cancel")}
             </button>
-            <p className="max-w-[46vw] truncate text-center text-[15px] font-semibold">{t("media.editor.cropZoom")}</p>
+            <span />
             <div className="flex min-w-0 justify-end">
               <AnimatePresence initial={false}>
                 {cropChanged && (
-                  <motion.button key="reset" type="button" onClick={resetCrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="h-10 rounded-full px-3.5 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
+                  <motion.button key="reset" type="button" onClick={resetCrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="glass-dark h-11 rounded-full px-4 text-[15px] font-semibold text-white transition-transform active:scale-[0.96] focus-light">
                     {t("media.editor.reset")}
                   </motion.button>
                 )}
@@ -2114,6 +2114,7 @@ export function PhotoEditor({
               {past.length > 0 && (
                 <motion.button
                   key="undo"
+                  data-editor-undo
                   type="button"
                   aria-label={t("media.editor.undoStep")}
                   title={t("media.editor.undoStep")}
@@ -2129,7 +2130,7 @@ export function PhotoEditor({
               )}
             </AnimatePresence>
             {/* HD: the photo goes at up to 2560 pixels instead of 1280. Send original sends the file itself, so HD rests then. */}
-            <HdButton hd={hdOn} disabled={!bmp} onToggle={toggleHd} />
+            <HdButton hd={hdOn} disabled={!bmp} onToggle={toggleHd} className={cn("size-11", !hdOn && "glass-dark")} />
           </motion.div>
         )}
         </AnimatePresence>
@@ -2617,6 +2618,7 @@ export function PhotoEditor({
               </div>
               {/* The stroke size sits under the tools for every ink and for the eraser: thin at the start, thick at the end. */}
               <SizeSlider
+                dot
                 label={brush === "eraser" ? t("media.editor.eraserSize") : t("media.editor.penSize")}
                 value={pen.size}
                 min={PEN_MIN}

@@ -211,8 +211,10 @@ try {
   log((await editor.count()) === 1, "and keeps the editor open");
 
   // A turn takes the line with the picture: the line across the top third is down the right side after a quarter turn.
+  await editor.getByRole("button", { name: "Crop", exact: true }).click();
   await editor.getByRole("button", { name: "Rotate 90°", exact: true }).click();
-  await A.waitForTimeout(200);
+  await editor.getByRole("button", { name: "Done", exact: true }).click();
+  await A.waitForTimeout(700);
   log(near(await previewAt(A, 0.7, 0.5), RED) && near(await previewAt(A, 0.3, 0.5), GREY), "after a quarter turn the line has turned with the picture");
   await editor.getByRole("button", { name: "Undo", exact: true }).click();
   await A.waitForTimeout(200);

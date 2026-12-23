@@ -93,6 +93,7 @@ export function PlanCosts({
 
   const settled = mine?.settled ?? [];
   const settling = split.transfers.length > 0;
+  const yours = (mine?.paid ?? []).reduce((n, c) => n + c.cents, 0);
   // No gaps between the card's parts: each brings its own room above it, inside what folds, so a part coming or going takes
   // its room with it and nothing jumps by a gap.
   return (
@@ -100,16 +101,26 @@ export function PlanCosts({
       <TileHead
         id="plan-costs"
         icon={Receipt}
-        end={
-          split.total > 0 ? (
-            <span className="max-w-[55%] truncate text-[13px] font-medium text-muted-foreground tabular-nums" data-plan-costs-total>
-              <RollingText text={split.heads > 1 && split.each && !costs.some((c) => c.with?.length) ? t("chats.plan.costsEach", { total: money(split.total), each: money(split.each) }) : money(split.total)} />
-            </span>
-          ) : undefined
-        }
       >
         {t("chats.plan.costs")}
       </TileHead>
+
+      {/* What it came to, large, and under it how much of that you put in, beside what it is each. */}
+      {split.total > 0 && (
+        <div className="pt-3 pb-2">
+          <p className="truncate text-[38px] leading-[44px] font-bold tracking-[-0.03em] tabular-nums" data-plan-costs-total>
+            <RollingText text={money(split.total)} />
+          </p>
+          <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-foreground/[0.14]" aria-hidden>
+            <div className="h-full rounded-full bg-(--plan-accent) transition-[width] duration-500 ease-out" style={{ width: `${(yours / split.total) * 100}%`, minWidth: yours > 0 ? 8 : 0 }} />
+          </div>
+          <p className="mt-2 flex justify-between gap-3 text-[13px] font-medium text-muted-foreground tabular-nums">
+            <span className="truncate">{mine ? `${t("common.you")} · ${money(yours)}` : ""}</span>
+            {/* "$24 each": the shared line's words without the total in front. */}
+            {split.heads > 1 && !!split.each && !costs.some((c) => c.with?.length) && <span className="shrink-0">{t("chats.plan.costsEach", { total: "", each: money(split.each) }).replace(/^[\s·]+|[\s·]+$/g, "")}</span>}
+          </p>
+        </div>
+      )}
 
       <ul className="flex flex-col">
         <AnimatePresence initial={false}>

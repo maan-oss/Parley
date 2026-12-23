@@ -115,13 +115,13 @@ export function PlanAlbum({
           exit={reduce ? { opacity: 0 } : { y: "100%" }}
           transition={UP}
         >
-          <motion.div className={cn(sheet, "bg-[#f3f3f6] dark:bg-[#121215]")} initial={false} animate={cards && !reduce ? { scale: 0.95, y: 6 } : { scale: 1, y: 0 }} transition={UP}>
+          <motion.div className={cn(sheet, "bg-background")} initial={false} animate={cards && !reduce ? { scale: 0.95, y: 6 } : { scale: 1, y: 0 }} transition={UP}>
             <Gather planId={planId} planKey={planKey} title={title} photos={photos} who={who} onClose={onClose} onDone={() => setCards(true)} />
             <motion.span aria-hidden className="pointer-events-none absolute inset-0 bg-black" initial={false} animate={{ opacity: cards ? 0.22 : 0 }} />
           </motion.div>
           <AnimatePresence>
             {cards && (
-              <motion.div key="cards" className={cn(sheet, "top-2.5 bg-white dark:bg-[#1a1a1d]")} initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }} transition={UP}>
+              <motion.div key="cards" className={cn(sheet, "top-2.5 bg-background dark:bg-card")} initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }} transition={UP}>
                 <People planId={planId} planKey={planKey} title={title} photos={photos} who={who} away={!!person && !person.closing} onBack={() => setCards(false)} onOpen={(w) => setPerson({ who: w, closing: false })} />
                 {person && (
                   <Person
@@ -629,7 +629,7 @@ function People({ planId, planKey, title, photos, who, away, onBack, onOpen }: {
               key={g.who}
               type="button"
               onClick={() => pick(g.who)}
-              className="group relative mb-3 flex h-[252px] w-full flex-col overflow-hidden rounded-[28px] bg-[#efeff3] px-4 pt-3.5 text-center dark:bg-white/[0.07]"
+              className="group relative mb-3 flex h-[252px] w-full flex-col overflow-hidden rounded-[28px] bg-foreground/[0.05] px-4 pt-3.5 text-center dark:bg-white/[0.07]"
               initial={{ opacity: 0, y: 46 }}
               animate={{ opacity: 1, y: 0, scale: chosen === g.who && !away ? [null, 0.94, 1.02] : 1 }}
               transition={{ type: "spring", visualDuration: 0.5, bounce: 0.12, delay: chosen ? 0 : 0.08 + Math.min(gi, 5) * 0.06, scale: { duration: 0.3, ease: "easeOut" } }}

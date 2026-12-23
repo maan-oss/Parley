@@ -200,7 +200,8 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             {close ? <CloseMark size={22} /> : <Lock size={13} strokeWidth={2} className="opacity-80" />}
           </motion.span>
         </AnimatePresence>
-        <span className="truncate">{who}</span>
+        {/* On a small phone with Undo in the row as well there is no room for the words: the padlock stands for them. */}
+        <span className="truncate max-[429px]:group-has-[[data-editor-undo]]/top:hidden">{who}</span>
         <ChevronDown size={14} strokeWidth={2} className="shrink-0 opacity-70" />
       </button>
       {/* When: a round button until a time is picked, then the time, with a way to go back to sharing now. */}
@@ -219,7 +220,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             className={cn(chip, "w-11 shrink-0 justify-center")}
             data-schedule-button
           >
-            <CalendarClock size={16} strokeWidth={1.9} />
+            <CalendarClock size={20} strokeWidth={2} />
           </motion.button>
         ) : (
           <motion.span key="later" initial={{ opacity: 0, transform: "scale(0.9)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.9)" }} transition={spring} className={cn(chip, "gap-0 p-0")} data-scheduled-at={choice.at}>
@@ -855,7 +856,9 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     };
   }, [body, size, face, box.w]);
   useEffect(() => {
-    const id = requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
+    // Ready to type at once on a computer. On a phone the keys come up only for a tap: the caret put in by itself had the page
+    // make room for keys that never came, and the tools jumped up and back.
+    const id = window.matchMedia("(pointer: fine)").matches ? requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true })) : 0;
     // The photo editor's code, fetched now, so a photo picked from here opens in place at once, with no gap while it loads.
     const warm = window.setTimeout(() => {
       void import("./photo-editor");

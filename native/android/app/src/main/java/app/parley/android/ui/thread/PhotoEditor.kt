@@ -31,6 +31,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
@@ -96,6 +97,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Shadow
@@ -119,6 +121,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -589,7 +592,12 @@ internal class Typing(val id: Int?, initial: String, color: String, style: Strin
 
 @Stable
 private class Editor {
-    var bmp by mutableStateOf<Bitmap?>(null)
+    /** The photo as it was taken, the filter over it with how much of it, and the photo through it (PhotoTone). */
+    var raw by mutableStateOf<Bitmap?>(null)
+    var tone by mutableStateOf<Pair<String, Float>?>(null)
+    var toned by mutableStateOf<Bitmap?>(null)
+    var tones by mutableStateOf<List<Pair<String?, Bitmap>>?>(null)
+    val bmp: Bitmap? get() = (if (tone != null) toned else null) ?: raw
     var rotation by mutableIntStateOf(0)
     var frame by mutableStateOf(START)
     var marks by mutableStateOf(NO_MARKS)
@@ -647,7 +655,7 @@ private class Editor {
         morph++
     }
     val lastKind get() = past.lastOrNull()?.kind
-    val edited get() = rotation != 0 || spot != MIDDLE || frame.crop != FULL || marks.strokes.isNotEmpty() || marks.texts.isNotEmpty()
+    val edited get() = tone != null || rotation != 0 || spot != MIDDLE || frame.crop != FULL || marks.strokes.isNotEmpty() || marks.texts.isNotEmpty()
     fun setText(m: Mark) { marks = marks.copy(texts = marks.texts.map { if (it.id == m.id) m else it }) }
     fun removeText(id: Int) { marks = marks.copy(texts = marks.texts.filter { it.id != id }) }
 }
@@ -696,7 +704,14 @@ fun PhotoEditor(
     var failed by remember { mutableStateOf(false) }
     LaunchedEffect(uri) {
         val b = withContext(Dispatchers.Default) { Photos.decode(context, uri, Photos.HD) }
-        if (b == null) failed = true else st.bmp = b
+        if (b == null) failed = true else st.raw = b
+    }
+    LaunchedEffect(st.raw, st.tone) {
+        val raw = st.raw ?: return@LaunchedEffect
+        val (key, much) = st.tone ?: run { st.toned = null; return@LaunchedEffect }
+        // A moment's wait, so sliding the amount makes the picture as it slows rather than for every step.
+        delay(16)
+        st.toned = withContext(Dispatchers.Default) { PhotoTone.over(raw, key, much) }
     }
     LaunchedEffect(st.hint) { if (st.hint != null) { delay(2200); st.hint = null } }
 
@@ -761,7 +776,9 @@ fun PhotoEditor(
         st.frame = Frame(rotateRect(st.frame.crop), rotateRect(st.frame.view))
     }
     fun send() {
-        val bmp = st.bmp ?: return
+        val raw = st.raw ?: return
+        val tone = st.tone
+        var bmp = raw
         if (st.sending) return
         st.sending = true
         val spot = st.spot; val rotation = st.rotation; val crop = st.frame.crop; val marks = st.marks; val hd = st.hd
@@ -793,6 +810,8 @@ fun PhotoEditor(
             }
             val photo = withContext(Dispatchers.Default) {
                 runCatching {
+                    // Through the filter as it is set now, even if Send came before the picture on screen had caught up.
+                    if (tone != null) bmp = PhotoTone.over(raw, tone.first, tone.second)
                     val (rw, rh) = rotatedSize(bmp.width, bmp.height, rotation)
                     if (story) {
                         val w = if (hd) 1440 else 1080; val h = w * 16 / 9
@@ -1038,6 +1057,7 @@ fun PhotoEditor(
                 val asking = if (mentionPeople.isNotEmpty() && !st.viewOnce) mentionQuery(st.caption) else null
                 if (asking != null) MentionList(asking, mentionPeople, false) { name -> st.caption = st.caption.dropLast(asking.length + 1) + "@" + name + " " }
                 if (st.original && st.edited) Txt(t("media.editor.originalNoEdits"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.65f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                FilterRow(st)
                 over?.invoke()
                 Row(
                     Modifier.fillMaxWidth().height(44.dp).glassDark(CircleShape).padding(start = 16.dp, end = 6.dp),
@@ -1115,6 +1135,11 @@ fun PhotoEditor(
                                 }, onCreateSticker = { close(); makeOwn.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }, height = 380.dp)
                             }
                         }
+                        StoryTool(Lucide.wandSparkles, t("calls.effects.filters"), enabled = settled, on = st.tones != null) {
+                            val raw = st.raw
+                            if (st.tones != null) st.tones = null
+                            else if (raw != null) scope.launch { st.tones = withContext(Dispatchers.Default) { PhotoTone.swatches(raw) } }
+                        }
                         StoryTool(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
                     },
                     send = { SendKey(sendLabel, settled && !st.sending, st.sending) { send() } },
@@ -1153,7 +1178,32 @@ fun PhotoEditor(
         }
 
         // Writing: the photo dims, the words are written large in the middle, and their looks sit above the keyboard.
-        st.typing?.let { ty -> TextWriter(ty, stageWdp) { finishText(stageWdp) } }
+        st.typing?.let { ty -> TextWriter(ty, stageWdp, if (story) card.top else above) { finishText(stageWdp) } }
+    }
+}
+
+/** The filters, a small picture of each, and how much of the one chosen (photo-editor.tsx data-editor-filters). */
+@Composable
+private fun FilterRow(st: Editor) {
+    var last by remember { mutableStateOf(st.tones) }
+    if (st.tones != null) last = st.tones
+    AnimatedVisibility(st.tones != null, enter = fadeIn(tween(180)) + slideInVertically(spring(stiffness = 420f)) { it / 5 }, exit = fadeOut(tween(120)) + slideOutVertically { it / 5 }) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            st.tone?.let { (key, much) -> RangeSlider(t("calls.effects.filter.$key"), (much - 0.1f) / 0.9f, Modifier.widthIn(max = 300.dp).fillMaxWidth()) { st.tone = key to (0.1f + it * 0.9f) } }
+            Row(Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                last.orEmpty().forEach { (key, img) ->
+                    val on = st.tone?.first == key
+                    val name = if (key == null) t("calls.effects.off") else t("calls.effects.filter.$key")
+                    Column(
+                        Modifier.width(62.dp).semantics { contentDescription = name; selected = on }.press(scaleTo = 0.95f, haptic = true) { st.tone = key?.let { it to (st.tone?.takeIf { x -> x.first == key }?.second ?: 1f) } },
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        androidx.compose.foundation.Image(remember(img) { img.asImageBitmap() }, null, Modifier.size(62.dp).then(if (on) Modifier.border(2.dp, Color.White, RoundedCornerShape(16.dp)).padding(4.dp).clip(RoundedCornerShape(12.dp)) else Modifier.clip(RoundedCornerShape(16.dp))), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                        Txt(name, P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp), color = Color.White.copy(alpha = if (on) 1f else 0.8f), weight = FontWeight.Medium, maxLines = 1)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -1514,8 +1564,8 @@ private fun ToolKey(icon: LineIcon, label: String, enabled: Boolean = true, on: 
 
 @Composable
 private fun TextKey(label: String, onClick: () -> Unit) {
-    Box(Modifier.height(40.dp).clip(CircleShape).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-        Txt(label, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.Medium, maxLines = 1)
+    Box(Modifier.height(44.dp).glassDark(CircleShape).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+        Txt(label, P.type.body.copy(fontSize = 15.sp, lineHeight = 19.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
     }
 }
 
@@ -1670,7 +1720,7 @@ private fun DrawDock(st: Editor) {
 // ----- Writing on the photo -----
 
 @Composable
-internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
+internal fun TextWriter(ty: Typing, stageWdp: Float, barTop: Float? = null, onDone: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val keysUp = WindowInsets.ime.getBottom(density) > 0
@@ -1699,7 +1749,7 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
         Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)).pointerInput(Unit) { detectTapGestures { onDone() } },
     ) {
         Column(Modifier.fillMaxSize().imePadding()) {
-            Row(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 60.dp).padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().then(if (barTop != null) Modifier.padding(top = barTop.dp) else Modifier.statusBarsPadding()).height(60.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.weight(1f))
                 DoneKey(onDone)
             }

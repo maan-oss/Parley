@@ -606,21 +606,13 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.94f, onClick = onBack), contentAlignment = Alignment.Center) {
-                        Icon(Lucide.arrowLeft, Color.White, size = 20.dp, stroke = 2f)
-                    }
+                    app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
                     Spacer(Modifier.weight(1f))
-                    if (board != null && (board.open || rights.admin)) Row(
-                        Modifier.height(40.dp).clearGlass(CircleShape).press(scaleTo = 0.95f) { share() }.padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Icon(if (copied) Lucide.check else Lucide.share2, Color.White, size = 16.dp, stroke = 2f)
-                        Txt(t("common.share"), P.type.subhead.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.SemiBold)
+                    if (board != null && (board.open || rights.admin)) app.parley.android.ui.components.PillKey(onClick = { share() }, padding = 14.dp) {
+                        Icon(if (copied) Lucide.check else Lucide.share2, c.foreground, size = 16.dp, stroke = 2f)
+                        Txt(t("common.share"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
                     }
-                    if (rights.admin || rights.dress) Box(
-                        Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = t("groups.board.settings") }.press(scaleTo = 0.94f) { settingsSheet(chatId, name, about) },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.slidersHorizontal, Color.White, size = 18.dp, stroke = 2f) }
+                    if (rights.admin || rights.dress) app.parley.android.ui.components.CircleButton(Lucide.slidersHorizontal, t("groups.board.settings")) { settingsSheet(chatId, name, about) }
                 }
             }
             // Who's here: a few faces and how many.

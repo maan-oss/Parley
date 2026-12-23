@@ -105,7 +105,7 @@ fun TimeWheels(value: Long, onChange: (Long) -> Unit) {
         // Hours before minutes in every language, as a clock is written.
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (h12) Wheel(t("thread.schedule.hour"), listOf(12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), if (hours % 12 == 0) 12 else hours % 12, { Fmt.number(it) }, loop = true) { h -> set((h % 12) + if (pm) 12 else 0, minutes) }
+                if (h12) Wheel(t("thread.schedule.hour"), listOf(12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), if (hours % 12 == 0) 12 else hours % 12, { "%02d".format(it) }, loop = true) { h -> set((h % 12) + if (pm) 12 else 0, minutes) }
                 else Wheel(t("thread.schedule.hour"), (0..23).toList(), hours, { "%02d".format(it) }, loop = true) { h -> set(h, minutes) }
                 val paint = rememberFigures(56.dp)
                 Canvas(Modifier.width(16.dp).height(WHEEL_H)) {

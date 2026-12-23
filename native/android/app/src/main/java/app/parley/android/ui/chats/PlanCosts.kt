@@ -177,7 +177,7 @@ private fun minor(currency: String): Int = runCatching { java.util.Currency.getI
  * stay where they are. Counted from the right, so the ones keep their place as it grows; from the left for one being typed.
  */
 @Composable
-private fun RollingText(text: String, style: TextStyle, color: Color, weight: FontWeight = FontWeight.Bold, fromLeft: Boolean = false) {
+internal fun RollingText(text: String, style: TextStyle, color: Color, weight: FontWeight = FontWeight.Bold, fromLeft: Boolean = false) {
     Row(Modifier.clearAndSetSemantics { contentDescription = text }) {
         text.forEachIndexed { i, ch ->
             key(if (fromLeft) i else text.length - i) {
@@ -223,10 +223,26 @@ internal fun PlanCosts(
     Column(modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TileHead(Lucide.receipt, t("chats.plan.costs"), accent, Modifier.weight(1f))
-            if (split.total > 0) RollingText(
-                if (split.heads > 1 && split.each > 0 && costs.none { (_, _, x) -> (x.optJSONArray("with")?.length() ?: 0) > 0 }) t("chats.plan.costsEach", "total" to money(split.total), "each" to money(split.each)) else money(split.total),
-                P.type.footnote.copy(fontSize = 13.sp), c.mutedForeground, FontWeight.Medium,
-            )
+        }
+        // What it came to, large, and under it how much of that you put in, beside what it is each.
+        if (split.total > 0) {
+            val yours = mine?.paid.orEmpty().sumOf { it.optLong("cents") }
+            val part by animateFloatAsState(yours.toFloat() / split.total, spring(0.9f, 160f), label = "yours")
+            val small = P.type.footnote.copy(fontSize = 13.sp)
+            Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp).semantics(mergeDescendants = true) { }) {
+                RollingText(money(split.total), P.type.title.copy(fontSize = 38.sp, lineHeight = 44.sp, letterSpacing = (-1.2).sp), c.foreground)
+                Canvas(Modifier.fillMaxWidth().padding(top = 10.dp).height(8.dp)) {
+                    val r = androidx.compose.ui.geometry.CornerRadius(size.height / 2)
+                    drawRoundRect(Color.White.copy(alpha = 0.16f), cornerRadius = r)
+                    if (part > 0.001f) drawRoundRect(accent, size = Size(max(size.height, size.width * part.coerceIn(0f, 1f)), size.height), cornerRadius = r)
+                }
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                    if (mine != null) Txt(t("common.you") + " · " + money(yours), small, color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
+                    androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    // "$24 each": the shared line's words without the total in front.
+                    if (split.heads > 1 && split.each > 0 && costs.none { (_, _, x) -> (x.optJSONArray("with")?.length() ?: 0) > 0 }) Txt(t("chats.plan.costsEach", "total" to "", "each" to money(split.each)).trim(' ', '\u00b7', '\u00a0'), small, color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
+                }
+            }
         }
         costs.forEach { (p, i, x) ->
             val with = strs(x.optJSONArray("with"))

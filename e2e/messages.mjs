@@ -295,8 +295,8 @@ try {
   await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles(land);
   await A.locator("[data-tray-id] button").first().click({ timeout: 15000 });
   await editor.waitFor({ timeout: T });
-  await editor.getByRole("button", { name: "Rotate 90°", exact: true }).click();
   await editor.getByRole("button", { name: "Crop", exact: true }).click();
+  await editor.getByRole("button", { name: "Rotate 90°", exact: true }).click();
   const cropBox = A.locator("[data-crop-box]");
   await cropBox.waitFor({ timeout: T });
   await cropBox.focus();

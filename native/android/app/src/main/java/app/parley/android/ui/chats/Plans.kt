@@ -694,6 +694,11 @@ internal object PlanPhotos {
         return shown.value
     }
 
+    /** Pictures put in as if they had been fetched and opened, for the screen tests, which have no server. */
+    internal fun keepForTests(id: String, list: List<Pair<String, androidx.compose.ui.graphics.ImageBitmap>>) {
+        for ((p, img) in list) { synchronized(smalls) { smalls["$id/$p"] = img }; synchronized(kept) { kept["$id/$p"] = img } }
+    }
+
     /** A picture already in hand (a face, a link's card) made ready to go as one of a plan's photos. */
     fun pickOf(whole: android.graphics.Bitmap, edge: Int = 1280): Pick {
         fun jpeg(b: android.graphics.Bitmap, q: Int) = java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
@@ -1233,9 +1238,7 @@ object PlanComposer {
     /** A round glass button on the picture (close, back). */
     @Composable
     private fun RoundOnCover(icon: LineIcon, label: String, onClick: () -> Unit) {
-        Box(Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = label }.press(scaleTo = 0.94f, onClick = onClick), contentAlignment = Alignment.Center) {
-            Icon(icon, Color.White, size = 19.dp, stroke = 2.2f)
-        }
+        app.parley.android.ui.components.CircleButton(icon, label, onClick = onClick)
     }
 
     /** The white pill at the top right (Preview, Next, Done), with a spinner while it works. */

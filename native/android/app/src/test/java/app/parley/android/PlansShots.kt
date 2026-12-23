@@ -3,6 +3,7 @@ package app.parley.android
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -72,6 +73,10 @@ class PlansShots {
         compose.mainClock.advanceTimeBy(500); shot("work-1-pinched")
         compose.onNodeWithContentDescription("Undo").performClick()
         compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithContentDescription("Filters").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Mono").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Warm").performClick(); repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }; shot("work-0-filter")
+        compose.onNodeWithContentDescription("Filters").performClick(); compose.mainClock.advanceTimeBy(500)
         compose.onNodeWithContentDescription("Add text").performClick(); compose.mainClock.advanceTimeBy(500)
         compose.onNodeWithContentDescription("Text").performTextInput("Bondi at dusk"); compose.mainClock.advanceTimeBy(600); shot("work-2-writing")
         compose.onNodeWithText("Done").performClick(); compose.mainClock.advanceTimeBy(600); shot("work-3-written")
@@ -112,7 +117,7 @@ class PlansShots {
         me()
         compose.setContent { ParleyTheme(dark) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.background(app.parley.android.ui.theme.P.colors.surface)) { app.parley.android.ui.thread.EmojiPanel(onPick = {}, onSticker = {}, onCreateSticker = {}, onGif = {}, onMakeGif = {}, height = androidx.compose.ui.unit.Dp(330f)) } } }
         compose.mainClock.advanceTimeBy(1500); shot("$tag-emoji")
-        compose.onNodeWithContentDescription("Insert 😀", substring = true).performTouchInput { swipeUp(startY = 700f, endY = 0f) }
+        compose.onRoot().performTouchInput { swipeUp(startY = height * .7f, endY = height * .25f, durationMillis = 300) }
         compose.mainClock.advanceTimeBy(900); shot("$tag-emoji-scrolled")
         compose.onNodeWithText("Stickers").performClick(); repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }; shot("$tag-stickers")
     }
@@ -135,5 +140,47 @@ class PlansShots {
         repeat(150) { compose.mainClock.advanceTimeByFrame() }
         shot("wheel-3-settled")
         println("wheel minute " + java.util.Calendar.getInstance().apply { timeInMillis = state.value }.get(java.util.Calendar.MINUTE))
+    }
+
+    /** The shared album, from its photos lying loose to one person's, held and let go with a finger. */
+    private fun album(tag: String, dark: Boolean) {
+        val names = listOf("Theo", "Priya", "Sam", "Ines")
+        val pics = (1..26).map { i -> app.parley.android.ui.chats.AlbumPhoto("p$i", names[(i * 7 / 3) % 4], 1_796_000_000_000L + i * 14_400_000L) }
+        val art = (16..39).map { n -> ParleyApp.instance.assets.open("plan-covers/t$n.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.let { it.asImageBitmap() } }
+        app.parley.android.ui.chats.PlanPhotos.keepForTests("trip", pics.mapIndexed { i, p -> p.id to art[i % art.size] })
+        app.parley.android.ui.chats.PlanAlbumDrawer.show(app.parley.android.ui.chats.AlbumOf("trip", "k", "Dolomites", pics) { w -> app.parley.android.ui.chats.AlbumFace(w, names.indexOf(w) * 80 + 20, "") })
+        compose.setContent { ParleyTheme(dark) { app.parley.android.ui.chats.PlanAlbumDrawer.Host() } }
+        compose.mainClock.autoAdvance = false
+        fun run(ms: Long) { repeat((ms / 48).toInt() + 1) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); compose.mainClock.advanceTimeBy(48) } }
+        fun snap(n: String) = compose.onRoot().captureRoboImage("$shots/pl-$tag-album-$n.png")
+        run(3000); snap("1-loose")
+        compose.onRoot().performTouchInput { down(Offset(width / 2f, height * .5f)) }
+        run(1000); snap("2-held")
+        compose.onRoot().performTouchInput { up() }
+        run(1500); snap("3-let-go")
+        compose.onRoot().performTouchInput { down(Offset(width / 2f, height * .5f)) }
+        run(6000); compose.onRoot().performTouchInput { up() }
+        run(1500); snap("4-all")
+        compose.onNodeWithText("See all 26 photos").performClick()
+        run(2500); snap("5-people")
+        compose.onAllNodesWithContentDescription("Theo")[0].performClick()
+        run(2500); snap("6-person")
+        compose.onNodeWithContentDescription("When it was taken").performTouchInput { swipeLeft(startX = width * .8f, endX = width * .4f, durationMillis = 200) }
+        run(90); snap("7-moving"); run(2000); snap("8-moved")
+        compose.onAllNodesWithContentDescription("Back").let { it[it.fetchSemanticsNodes().size - 1] }.performClick()
+        run(200); snap("9-closing"); run(1500); snap("10-back"); app.parley.android.ui.chats.PlanAlbumDrawer.close()
+    }
+    @Test fun albumLight() = album("light", false)
+    @Test fun albumDark() = album("dark", true)
+
+    @Test fun costs() {
+        fun cost(what: String, cents: Long, vararg with: String) = org.json.JSONObject().put("what", what).put("cents", cents).apply { if (with.isNotEmpty()) put("with", org.json.JSONArray(with.toList())) }
+        fun who(id: String, name: String, vararg paid: org.json.JSONObject) = app.parley.android.ui.chats.Person(id, org.json.JSONObject().put("name", name).put("choice", "yes").put("paid", org.json.JSONArray(paid.toList())))
+        val people = listOf(who("me", "Mia", cost("Tram tickets", 1840), cost("Dinner at the port", 9650)), who("t", "Theo", cost("Boat for the day", 24000)), who("p", "Priya"), who("s", "Sam", cost("Groceries", 5210)))
+        compose.setContent { ParleyTheme(false) { androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.chats.invitePalette(app.parley.android.ui.theme.P.colors)) {
+            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.background(androidx.compose.ui.graphics.Color(0xFF23384A))) {
+                app.parley.android.ui.chats.PlanCosts(org.json.JSONObject().put("currency", "EUR").put("title", "Lisbon"), people, "me", "me", 200, false, androidx.compose.ui.graphics.Color(0xFFBFE0FF), androidx.compose.ui.graphics.Color(0xFF23384A), androidx.compose.ui.Modifier, {}) { }
+            } } } }
+        compose.mainClock.advanceTimeBy(1500); shot("costs")
     }
 }

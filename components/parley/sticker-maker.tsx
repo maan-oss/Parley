@@ -15,7 +15,7 @@
 // A still sticker is a 512 by 512 WebP (a PNG where the browser can't write WebP). Either kind is kept under Your stickers
 // (lib/sticker-store.ts) and sent. Loaded only when it opens (composer.tsx).
 
-import { RangeWithPreview } from "./slide-preview";
+import { GlassRange } from "./glass-controls";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { Type, X, ZoomIn, ZoomOut } from "lucide-react";
 import { allowTyping } from "@/lib/focus-gate";
@@ -873,9 +873,8 @@ function TextTools({ text, page, inputRef, onChange, onRemove }: { text: Sticker
       />
       <label className="flex items-center gap-3">
         <span className="text-[13px] text-muted-foreground">{t("thread.stickerMaker.textSize")}</span>
-        <RangeWithPreview
+        <GlassRange
           wrap="flex-1"
-          preview={<span style={{ fontSize: 11 + ((text.size - TEXT_MIN_PX) / (TEXT_MAX_PX - TEXT_MIN_PX)) * 19 }}>Aa</span>}
           min={TEXT_MIN_PX}
           max={TEXT_MAX_PX}
           step={1}

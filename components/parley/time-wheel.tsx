@@ -288,7 +288,7 @@ export function TimeWheels({ value, onChange }: { value: number; onChange: (at: 
   return (
     <div className="mx-auto mb-3 flex w-fit items-center justify-center" dir="ltr">
       {style.h12 ? (
-        <Wheel loop label={t("thread.schedule.hour")} width={84} values={H12} value={hours % 12 || 12} show={(h) => plain.format(h)} onChange={(h) => set((h % 12) + (pm ? 12 : 0), minutes)} />
+        <Wheel loop label={t("thread.schedule.hour")} width={84} values={H12} value={hours % 12 || 12} show={(h) => digits.format(h)} onChange={(h) => set((h % 12) + (pm ? 12 : 0), minutes)} />
       ) : (
         <Wheel loop label={t("thread.schedule.hour")} width={84} values={H24} value={hours} show={(h) => digits.format(h)} onChange={(h) => set(h, minutes)} />
       )}

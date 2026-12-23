@@ -305,22 +305,24 @@ fun TextStatusComposer(nav: Navigator) {
             }
         })
 
+        val cardTop = with(d) { card.top.dp.toPx() }
+        // The words' place is taken inside what is lifted: measured with the lift in it, it moved the lift, and the two chased each other.
+        val lifted = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
         // With the colour panel up, what is on the card rises just enough to be seen above it.
         var wordsBottom by remember { mutableFloatStateOf(0f) }
         var wordsTop by remember { mutableFloatStateOf(0f) }
         val need = if (colourOpen) maxOf(0f, minOf(wordsBottom + with(d) { 20.dp.toPx() } - panelTop, wordsTop - with(d) { 76.dp.toPx() })) else 0f
         val lift by animateFloatAsState(need, spring(stiffness = 380f), label = "lift")
 
-        val cardTop = with(d) { card.top.dp.toPx() }
-        spot[0] = { kind -> spotFor(kind, decor, wordsTop + lift - cardTop, wordsBottom + lift - cardTop, stageW, stageH, d.density) }
-        Box(Modifier.fillMaxSize().graphicsLayer { translationY = -lift }) {
+        spot[0] = { kind -> spotFor(kind, decor, wordsTop - cardTop, wordsBottom - cardTop, stageW, stageH, d.density) }
+        Box(Modifier.fillMaxSize().graphicsLayer { translationY = -lift }.onGloballyPositioned { lifted[0] = it }) {
             // The words, in the middle of the card; while they are typed, in the middle of what the keys leave of it.
             Box(Modifier.fillMaxSize().graphicsLayer {
                 val keys = imeNow.getBottom(this) / density
                 if (keys > 0f && editing) translationY = (((56f + (screenH - keys - StoryMeasure.BAR - card.top)) / 2 - stageH / 2) * density).coerceAtMost(0f)
             }, contentAlignment = Alignment.Center) {
                 Box(
-                    Modifier.width((bw * grow).dp).onGloballyPositioned { val b = it.boundsInRoot(); wordsTop = b.top; wordsBottom = b.bottom }
+                    Modifier.width((bw * grow).dp).onGloballyPositioned { lifted[0]?.takeIf { l -> l.isAttached }?.let { l -> val b = l.localBoundingBoxOf(it, false); wordsTop = b.top + cardTop; wordsBottom = b.bottom + cardTop } }
                         .pointerInput(body.isEmpty()) { detectTapGestures { focus.requestFocus(); keyboard?.show() } },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -395,8 +397,10 @@ fun TextStatusComposer(nav: Navigator) {
 
         // Under the card: the face, the colour and stickers, and Share. They ride up on the keys, so the look can be changed
         // while the words are written.
+        // With the colours open over them they are gone, not showing through.
+        val toolsShown by animateFloatAsState(if (colourOpen) 0f else 1f, tween(160), label = "tools")
         StoryBar(
-            Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).ridesOnKeys(card.rest - 6f),
+            Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).ridesOnKeys(card.rest - 6f).graphicsLayer { alpha = toolsShown },
             tools = {
                 StoryTool(t("status.compose.font", "name" to t("status.font.${face.id}")), onClick = {
                     font = faces[(faces.indexOf(face) + 1) % faces.size].id
@@ -614,14 +618,17 @@ internal fun AudienceChips(choice: ShareChoice, light: Boolean, modifier: Modifi
     val who = if (close) t("status.close.title") else if (scoped && choice.label != null) choice.label!! else audienceText()
     val ink = if (light) INK_DARK else Color.White
     val chip = Modifier.height(44.dp).liquidGlass(if (light) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark, CircleShape)
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    BoxWithConstraints(modifier) {
+    // Where the row is short (a small phone with every key in it), the padlock stands for the words, and no key is squeezed.
+    val worded = maxWidth >= (if (scoped) 120.dp else if (choice.at == null) 172.dp else 250.dp)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
-            chip.semantics { contentDescription = t("status.compose.audience", "audience" to who); role = Role.Button }.press(scaleTo = 0.96f) { audienceSheet(choice) }
+            Modifier.weight(1f, fill = false).then(chip).semantics { contentDescription = t("status.compose.audience", "audience" to who); role = Role.Button }.press(scaleTo = 0.96f) { audienceSheet(choice) }
                 .padding(start = if (close) 6.dp else 12.dp, end = 10.dp).widthIn(max = 220.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             if (close) CloseMark(22.dp) else Icon(Lucide.lock, ink.copy(alpha = 0.8f), size = 13.dp, stroke = 2f)
-            Txt(who, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+            if (worded) Txt(who, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             Icon(Lucide.chevronDown, ink.copy(alpha = 0.7f), size = 14.dp, stroke = 2f)
         }
         if (!scoped) {
@@ -629,7 +636,7 @@ internal fun AudienceChips(choice: ShareChoice, light: Boolean, modifier: Modifi
             if (at == null) Box(
                 chip.width(44.dp).semantics { contentDescription = t("status.schedule.button"); role = Role.Button }.press(scaleTo = 0.96f) { scheduleSheetFor(choice) },
                 contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.calendarClock, ink, size = 16.dp, stroke = 1.9f) }
+            ) { Icon(Lucide.calendarClock, ink, size = 20.dp, stroke = 2f) }
             else Row(chip, verticalAlignment = Alignment.CenterVertically) {
                 Row(
                     Modifier.height(40.dp).semantics { contentDescription = t("status.schedule.set", "when" to scheduleWhen(at)); role = Role.Button }.press(scaleTo = 0.96f) { scheduleSheetFor(choice) }
@@ -645,7 +652,7 @@ internal fun AudienceChips(choice: ShareChoice, light: Boolean, modifier: Modifi
                 ) { Icon(Lucide.x, ink, size = 14.dp, stroke = 2.2f) }
             }
         }
-        Spacer(Modifier.weight(1f))
+    }
     }
 }
 

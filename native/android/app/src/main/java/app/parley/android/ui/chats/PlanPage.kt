@@ -93,6 +93,7 @@ import app.parley.android.ui.components.Confirm
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -164,6 +165,7 @@ object PlanOverlay {
     fun close() {
         open = null
         leaving = false
+        PlanAlbumDrawer.close()
         InviteSheets.clear()
     }
 
@@ -238,6 +240,8 @@ object PlanOverlay {
                     PlanView(o.id, o.key, scroll) { leaving = true }
                 }
             }
+            // Its album, over the page, in the app's own light or dark.
+            PlanAlbumDrawer.Host()
         }
     }
 }
@@ -398,7 +402,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
-                Row(Modifier.height(40.dp).tile(CircleShape), verticalAlignment = Alignment.CenterVertically) {
+                app.parley.android.ui.components.PillKey(padding = 0.dp) {
                     if (at != null && !off) Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
                             val start = at.optLong("start")
@@ -505,9 +509,11 @@ internal fun PlanContent(
         if (act != null && !off) replySheet(start, plan.optBoolean("party"), headsMax, mine, full && !imGoing, choices) { act.answer(it) }
     }
 
+    // The keys over the page are glass over what goes by under them.
+    val behind = com.kyant.backdrop.backdrops.rememberLayerBackdrop()
     PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }) { Box(Modifier.fillMaxSize()) {
         // It fades as it goes up under the keys.
-        Column(Modifier.fillMaxSize().edgeTop(top).verticalScroll(scroll)) {
+        Column(Modifier.fillMaxSize().glassSource(behind).edgeTop(top).verticalScroll(scroll)) {
             // On the picture: the name, when and where.
             Box {
                 Column(
@@ -756,13 +762,18 @@ internal fun PlanContent(
                 val own = remember(plan.toString()) { planOwnPhotos(plan) }
                 val shared = album.filter { it.optString("id") !in own }
                 val canAdd = act != null && !off && me.isNotEmpty() && (isMaker || mine != null)
-                if (ref != null && (shared.isNotEmpty() || canAdd)) PlanAlbum(ref.first, ref.second, shared, me, isMaker, canAdd, accent, Modifier.enter(6)) { act?.refresh?.invoke() }
+                if (ref != null && (shared.isNotEmpty() || canAdd)) PlanAlbum(ref.first, ref.second, shared, me, isMaker, canAdd, accent, Modifier.enter(6), {
+                    PlanAlbumDrawer.show(AlbumOf(ref.first, ref.second, plan.optString("title"), shared.map { AlbumPhoto(it.optString("id"), it.optString("who"), it.optLong("at")) }) { w ->
+                        val p = people.firstOrNull { it.who == w }
+                        AlbumFace(if (w == me) t("common.you") else p?.name?.let(::first) ?: if (w == makerId) first(makerName) else "?", if (w == makerId) makerHue else hueOf(w), runCatching { ParleyApp.instance.repo.person(w)?.photo }.getOrNull().orEmpty())
+                    })
+                }) { act?.refresh?.invoke() }
 
                 // Once they've answered: hearing about changes with the app closed.
                 if (ref != null && act != null && mine != null && !mine.waiting && !isMaker && !off) PlanWatch(ref.first, ref.second, Modifier.fillMaxWidth().tile().enter(7))
             }
         }
-        bar()
+        app.parley.android.ui.components.GlassOver(behind) { bar() }
         InviteSheets.Host(tint)
         SplitSentPill(top, tint)
     } }
@@ -952,7 +963,7 @@ private fun FaceCluster(faces: List<Face>, ground: Color) {
  * photo opens large on a sheet, where the person who added it (or the plan's maker) can take it out.
  */
 @Composable
-private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: String, isMaker: Boolean, canAdd: Boolean, accent: Color, modifier: Modifier, onChanged: () -> Unit) {
+private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: String, isMaker: Boolean, canAdd: Boolean, accent: Color, modifier: Modifier, onAlbum: () -> Unit, onChanged: () -> Unit) {
     val c = P.colors
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
@@ -978,7 +989,10 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     Column(modifier.fillMaxWidth().tile().padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             TileHead(Lucide.images, t("chats.plan.photos"), accent, Modifier.weight(1f))
-            if (ordered.isNotEmpty()) Txt(Fmt.number(ordered.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
+            if (ordered.size > 1) Row(Modifier.height(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).press(scaleTo = 0.95f, onClick = onAlbum).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Txt(t("chats.plan.albumOpen", "count" to Fmt.number(ordered.size)), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 1)
+                Icon(Lucide.chevronRight, Color.White, size = 15.dp, stroke = 2.2f)
+            } else if (ordered.isNotEmpty()) Txt(Fmt.number(ordered.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
         }
         // Three across, square, with a little space between: the tiles of what is on its way first.
         val tiles = ordered.size + sending
@@ -1097,10 +1111,7 @@ private object PlanBlur {
 @Composable
 private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(40.dp).tile(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.94f, onClick = onBack),
-            contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.x, Color.White, size = 19.dp, stroke = 2.2f) }
+        app.parley.android.ui.components.CircleButton(Lucide.x, t("common.close"), onClick = onBack)
         Spacer(Modifier.weight(1f))
         end()
     }
