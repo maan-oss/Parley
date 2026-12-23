@@ -2815,8 +2815,13 @@ body[data-select-bar] [data-toasts] {
   --bubble-out-shadow: none;
   --bubble-backdrop: none;
 }
-.flight-words .voice-key,
-.flight-words [data-bubble-face] > svg:first-child {
+/* A message opening out of what showed it on its way (lib/send-flight.ts, grow): the same, for one that arrives. */
+.grow-words {
+  --bubble-in: transparent;
+  --bubble-in-shadow: none;
+  --bubble-backdrop: none;
+}
+.flight-words .voice-key {
   visibility: hidden;
 }
 
@@ -6435,11 +6440,11 @@ html[data-message-style="edge"] [data-bubble-face][data-mine] {
   }
 }
 
-/* What someone in the chat is doing (messages.tsx, TypingBubble): its mark and its moving parts in two warm colours carrying
-   some of the chat's own bubble colour, and its words with a light passing along them. All on the compositor but the words. */
+/* What someone in the chat is doing (messages.tsx, TypingBubble): its mark and its moving parts in the chat's own
+   colour, the one your bubbles have, from a deeper to a lighter shade of it (ink on the plain look), and its words with a light passing along them. All on the compositor but the words. */
 .act {
-  --act-a: color-mix(in oklab, #ff4d5e 74%, var(--bubble-out));
-  --act-b: color-mix(in oklab, #8b5cf6 74%, var(--bubble-out));
+  --act-a: color-mix(in oklab, var(--bubble-out) 64%, var(--foreground));
+  --act-b: color-mix(in oklab, var(--act-a) 62%, var(--bubble-in));
 }
 .act-ink { background: linear-gradient(135deg, var(--act-a), var(--act-b)); }
 .act-bar {
@@ -6476,7 +6481,7 @@ html[data-message-style="edge"] [data-bubble-face][data-mine] {
   to { background-position: 0% 0; }
 }
 /* A voice as dots (VoiceDots in messages.tsx): each is a thin bar drawn down to a dot, let up and down by the voice. */
-.act-voice { display: block; width: 2.5px; height: 24px; border-radius: 2px; background: color-mix(in oklab, var(--foreground) 62%, transparent); }
+.act-voice { display: block; width: 2.5px; height: 24px; border-radius: 2px; background: color-mix(in oklab, var(--act-a) 78%, var(--bubble-in)); }
 .act-still :is(.act-bar, .act-dot, .act-line) { animation: none; }
 html[data-power-save="true"] .act-line { animation: none; }
 
@@ -6576,16 +6581,16 @@ html[data-answering] [data-call-controls] > * { opacity: 0; }
 /* The light is a soft block a little smaller than the half, so the half's own edge stays pale. */
 .thumb-glow { opacity: 0; transition: opacity 420ms ease-out; }
 .thumb-glow::before { content: ""; position: absolute; inset: 14% 13%; border-radius: 12px; filter: blur(8px); }
-.thumb-half[data-thumb="up"] .thumb-glow::before { background: rgb(74 255 110 / 0.62); }
-.thumb-half[data-thumb="down"] .thumb-glow::before { background: rgb(255 92 104 / 0.55); }
+.thumb-half[data-thumb="up"] .thumb-glow::before { background: color-mix(in oklab, var(--live) 46%, transparent); }
+.thumb-half[data-thumb="down"] .thumb-glow::before { background: color-mix(in oklab, var(--destructive) 36%, transparent); }
 .thumb-on .thumb-glow { opacity: 1; transition-duration: 160ms; }
 .thumb-on { transition-duration: 420ms, 140ms; }
-.thumb-on[data-thumb="up"] { color: #0aa331; }
-.thumb-on[data-thumb="down"] { color: #e5142f; }
-.dark .thumb-on[data-thumb="up"] { color: #3be266; }
-.dark .thumb-on[data-thumb="down"] { color: #ff5a68; }
-/* Up: it leaves its half altogether, big, hangs there a moment, drops back in small and swells to its size. */
-.thumb-jump-up { animation: thumb-up 860ms linear; transform-origin: 50% 80%; }
+.thumb-on[data-thumb="up"] { color: var(--live-ink); }
+.thumb-on[data-thumb="down"] { color: var(--destructive); }
+/* Up: it leaves its half altogether, big, hangs there a moment, drops back in small and swells to its size. It leaps over the
+   page (post-thumbs.tsx, leap), so the post it belongs to never cuts it off. */
+.thumb-leap { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+.thumb-leap > * { transform-origin: 50% 80%; animation: thumb-up 860ms linear both; }
 @keyframes thumb-up {
   0% { transform: scale(0.82); animation-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1); }
   27% { transform: translate(-5px, -34px) rotate(-7deg) scale(2.5); animation-timing-function: linear; }
@@ -6644,5 +6649,5 @@ html[data-search-morphing] [data-morph-key], html[data-search-morphing] [data-mo
 @keyframes voice-letter {
   from { opacity: 0; filter: blur(3px); }
 }
-html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .voice-letter, .thumb-jump-up, .thumb-jump-down) { animation-duration: 1ms; }
+html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .voice-letter, .thumb-jump-down) { animation-duration: 1ms; }
 html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .slide-bubble, .voice-live, .voice-live *) { transition-duration: 1ms; }

@@ -197,6 +197,7 @@ export function SettingsSearch({ from, area, restored, onClose }: { from: DOMRec
       <div className="relative shrink-0 pb-2.5" style={{ paddingTop: frame ? frame.top : "calc(env(safe-area-inset-top) + 11px)", paddingInline: frame ? frame.end : 16 }}>
         <SearchMorph
           glass="glass"
+          joined
           still={restored}
           onStep={(p) => root.current?.style.setProperty("--search-in", p.toFixed(3))}
           onClose={close}

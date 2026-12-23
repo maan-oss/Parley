@@ -74,16 +74,15 @@ export function VoiceDots({ still }: { still?: boolean }) {
   );
 }
 
-// The microphone (or camera) beside it, its line running from orange through pink to violet.
+// The microphone (or camera) beside it, its line in the chat's own colour (globals.css, .act).
 export function VoiceMark({ video }: { video?: boolean }) {
   const id = useId();
   return (
     <svg aria-hidden viewBox="0 0 24 24" width={21} height={21} fill="none" stroke={`url(#${id})`} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
       <defs>
         <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="17" y2="22">
-          <stop offset="0" stopColor="#ff9a3c" />
-          <stop offset="0.48" stopColor="#f5367f" />
-          <stop offset="1" stopColor="#8a4dff" />
+          <stop offset="0" style={{ stopColor: "var(--act-a)" }} />
+          <stop offset="1" style={{ stopColor: "var(--act-b)" }} />
         </linearGradient>
       </defs>
       {video ? (

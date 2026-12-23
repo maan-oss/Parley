@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useReduceMotion } from "./ui";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { Reaction } from "@/lib/channel";
@@ -22,8 +23,42 @@ function Hand({ down }: { down?: boolean }) {
 const UP = "👍";
 const DOWN = "👎";
 
+// The thumb on its leap: a copy of it over the page, kept to its place in the post as the feed moves, the one in the post
+// hidden until it is back. In the post itself it would be cut off at the post's edge.
+function leap(hand: HTMLElement) {
+  const box = document.createElement("div");
+  box.className = "thumb-leap";
+  box.setAttribute("aria-hidden", "true");
+  const copy = hand.cloneNode(true) as HTMLElement;
+  box.append(copy);
+  // As the page around it is: the theme's colours come from there.
+  (hand.closest("section") ?? document.body).append(box);
+  const zero = box.getBoundingClientRect();
+  const follow = () => {
+    const r = hand.getBoundingClientRect();
+    box.style.transform = `translate(${r.left - zero.left}px, ${r.top - zero.top}px)`;
+  };
+  follow();
+  const ink = getComputedStyle(hand);
+  copy.style.color = ink.color;
+  hand.style.visibility = "hidden";
+  let raf = requestAnimationFrame(function on() {
+    follow();
+    copy.style.color = ink.color;
+    raf = requestAnimationFrame(on);
+  });
+  const done = () => {
+    cancelAnimationFrame(raf);
+    hand.style.visibility = "";
+    box.remove();
+  };
+  copy.addEventListener("animationend", done, { once: true });
+  window.setTimeout(done, 1200);
+}
+
 export function PostThumbs({ reactions, onReact }: { reactions: Reaction[]; onReact: (emoji: string) => void }) {
   const { format } = useI18n();
+  const reduce = useReduceMotion();
   const [jump, setJump] = useState<{ who: string; n: number }>({ who: "", n: 0 });
   const half = (emoji: string) => {
     const r = reactions.find((x) => x.emoji === emoji);
@@ -35,8 +70,10 @@ export function PostThumbs({ reactions, onReact }: { reactions: Reaction[]; onRe
         aria-pressed={on}
         aria-label={r?.count ? `${emoji} ${format.number(r.count)}` : emoji}
         data-thumb={emoji === UP ? "up" : "down"}
-        onClick={() => {
+        onClick={(e) => {
           haptic(on ? "selection" : "light");
+          const hand = e.currentTarget.querySelector<HTMLElement>("[data-hand]");
+          if (!on && emoji === UP && hand && !reduce) leap(hand);
           if (!on) {
             setJump((j) => ({ who: emoji, n: j.n + 1 }));
             if (other?.mine) onReact(other.emoji);
@@ -46,7 +83,7 @@ export function PostThumbs({ reactions, onReact }: { reactions: Reaction[]; onRe
         className={cn("thumb-half press-quiet relative flex h-10 min-w-[56px] items-center justify-center gap-1.5 px-4 text-[13px] font-semibold tabular-nums", emoji === UP ? "rounded-s-[20px] rounded-e-[5px]" : "rounded-s-[5px] rounded-e-[20px]", on && "thumb-on")}
       >
         <span aria-hidden className="thumb-glow absolute inset-0 overflow-hidden rounded-[inherit]" />
-        <span aria-hidden key={jump.who === emoji ? jump.n : 0} className={cn("relative z-[2] inline-flex", jump.who === emoji && on && (emoji === UP ? "thumb-jump-up" : "thumb-jump-down"))}>
+        <span aria-hidden data-hand key={emoji === DOWN && jump.who === emoji ? jump.n : 0} className={cn("relative z-[2] inline-flex", emoji === DOWN && jump.who === emoji && on && "thumb-jump-down")}>
           <Hand down={emoji === DOWN} />
         </span>
         {!!r?.count && <span className="relative">{format.number(r.count)}</span>}

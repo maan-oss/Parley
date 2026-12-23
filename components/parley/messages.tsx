@@ -9,7 +9,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { haptic } from "@/lib/haptics";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { hasFlight, launch } from "@/lib/send-flight";
+import { grow, hasFlight, launch } from "@/lib/send-flight";
 import type { TypingKind } from "@/lib/protocol";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
 import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, FileUp, Image as ImageIcon, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
@@ -343,22 +343,11 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   }, []);
   // A message that arrives while its sender's typing bubble shows grows out of that bubble: the dots' capsule stretches into
   // the message, the words fading in as it opens, and the dots go at once (as if they had become the message).
-  const [morphs] = useState(() => !!fresh && !mine && typingLive());
+  const [morphs] = useState(() => !!fresh && !mine && typingLive(m.senderId));
   const morphFromTyping = useEffectEvent(() => {
     const el = bubbleRef.current;
     const from = typingTake();
-    if (!el || !from) return;
-    const to = el.getBoundingClientRect();
-    if (!to.width || !to.height) return;
-    const rtl = dir === "rtl";
-    const dx = rtl ? from.right - to.right : from.left - to.left;
-    const dy = from.bottom - to.bottom;
-    const sx = Math.min(1, from.width / to.width);
-    const sy = Math.min(1, from.height / to.height);
-    el.style.transformOrigin = rtl ? "bottom right" : "bottom left";
-    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, borderRadius: "18px" }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(0.22, 1.2, 0.36, 1)" });
-    const inner = el.firstElementChild as HTMLElement | null;
-    inner?.animate([{ opacity: 0, filter: "blur(4px)" }, { opacity: 0, offset: 0.25 }, { opacity: 1, filter: "blur(0px)" }], { duration: 420, easing: "ease-out" });
+    if (el && from) grow(el, from);
   });
   useLayoutEffect(() => {
     if (morphs) morphFromTyping();
@@ -3396,7 +3385,7 @@ export function VoiceNote({ m, mine, state, stamp, header, showWho = true }: { m
       {out && (ringState(out) || retryable(out.error)) ? (
         <OutgoingControl size={32} tone="bubble" />
       ) : (
-        <button type="button" onClick={toggle} aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.86]">
+        <button type="button" data-voice-play onClick={toggle} aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.86]">
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.4)", opacity: 0, filter: "blur(4px)" }} animate={{ transform: "scale(1)", opacity: 1, filter: "blur(0px)" }} exit={{ transform: "scale(0.4)", opacity: 0, filter: "blur(4px)" }} transition={spring} className="grid place-items-center">
               {playing ? <Pause size={19} fill="currentColor" strokeWidth={0} /> : <Play size={19} fill="currentColor" strokeWidth={2.4} className="ms-0.5" />}
@@ -3406,6 +3395,7 @@ export function VoiceNote({ m, mine, state, stamp, header, showWho = true }: { m
       )}
       <div
         ref={waveRef}
+        data-wave
         role="slider"
         tabIndex={0}
         aria-label={t("thread.voice.position")}
@@ -3513,21 +3503,29 @@ export function VoiceNote({ m, mine, state, stamp, header, showWho = true }: { m
 
 // The typing bubble on screen, if any, so the message it turns into can grow out of it (MessageRowView, morphs).
 let typingEl: HTMLElement | null = null;
-function typingLive() {
-  return !!typingEl?.isConnected && typingEl.getBoundingClientRect().height > 0;
+// Where it stood on screen, taken as the message is first drawn: once the message is in the page it has pushed it down.
+let typingAt: { rect: DOMRect; photo: DOMRect | null } | null = null;
+const typingPhoto = (el: HTMLElement) => el.closest("[data-typing-row]")?.querySelector<HTMLElement>("[data-typing-photo] > *") ?? null;
+function typingLive(from: string) {
+  if (!typingEl?.isConnected || typingEl.dataset.typer !== from) return false;
+  const rect = typingEl.getBoundingClientRect();
+  typingAt = { rect, photo: typingPhoto(typingEl)?.getBoundingClientRect() ?? null };
+  return rect.height > 0;
 }
-// Its capsule's place, and it hidden at once: the message takes over from here.
-function typingTake(): DOMRect | null {
+// Its capsule and photo, where they are, and hidden at once: the message takes over from here.
+function typingTake() {
   const el = typingEl;
-  if (!el?.isConnected) return null;
-  const r = el.getBoundingClientRect();
+  const at = typingAt;
+  if (!el?.isConnected || !at) return null;
   const row = el.closest<HTMLElement>("[data-typing-row]");
+  const face = typingPhoto(el);
+  const took = { rect: at.rect, inside: el.cloneNode(true) as HTMLElement, photo: face && at.photo ? { rect: at.photo, copy: face.cloneNode(true) as HTMLElement } : null };
   if (row) row.style.visibility = "hidden";
-  return r;
+  return took;
 }
 
 // The bubble shown while someone is typing. It rises in and folds away when they stop, or turns into their message.
-export function TypingBubble({ kind, line, name, hue, photo, isGroup }: { kind: TypingKind; line: string; name?: string; hue?: number; photo?: string; isGroup: boolean }) {
+export function TypingBubble({ id, kind, line, name, hue, photo, isGroup }: { id: string; kind: TypingKind; line: string; name?: string; hue?: number; photo?: string; isGroup: boolean }) {
   const still = useReduceMotion();
   const Icon = kind === "sendingPhoto" ? ImageIcon : kind === "sendingFile" ? FileUp : Mic;
   return (
@@ -3543,13 +3541,14 @@ export function TypingBubble({ kind, line, name, hue, photo, isGroup }: { kind: 
       aria-live="polite"
       aria-label={line}
     >
-      {isGroup && <div className="w-7 shrink-0">{name && <Avatar name={name} hue={hue ?? 0} photo={photo} size={28} />}</div>}
+      {isGroup && <div data-typing-photo className="w-7 shrink-0">{name && <Avatar name={name} hue={hue ?? 0} photo={photo} size={28} />}</div>}
       <span className="flex min-w-0 flex-col items-start gap-1">
         <span
           ref={(el) => {
             if (el) typingEl = el;
             else if (typingEl && !typingEl.isConnected) typingEl = null;
           }}
+          data-typer={id}
           className="relative flex h-[42px] items-center gap-2.5 rounded-[21px] rounded-ss-none bg-(--bubble-in) px-3.5 shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
         >
           <Tail mine={false} />

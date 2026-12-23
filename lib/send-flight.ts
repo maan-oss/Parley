@@ -570,3 +570,149 @@ function morph(bubble: HTMLElement, id: string, origin: Extract<FlightOrigin, { 
   raf = requestAnimationFrame(frame);
   return true;
 }
+
+// What showed someone typing, recording or sending turns into the message itself: its capsule opens out into the bubble. A
+// recording's bars spread along the message and become its waveform as its microphone becomes play; the dots of typing melt
+// as the words come up through them; a photo opens out of it. In a group the small photo beside it becomes the message's.
+export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLElement; photo: { rect: DOMRect; copy: HTMLElement } | null }) {
+  const start = bubble.getBoundingClientRect();
+  if (motionOff() || !start.width || !start.height || !from.rect.width) return;
+  const face = bubble.querySelector<HTMLElement>("[data-bubble-face]");
+  const target = face ?? bubble;
+  const cs = getComputedStyle(target);
+  const corners = face ? [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map((r) => parseFloat(r) || 0) : [18, 18, 18, 18];
+  const rtl = cs.direction === "rtl";
+  const f = target.getBoundingClientRect();
+  const inset = { left: f.left - start.left, top: f.top - start.top };
+  const ghost = document.createElement("div");
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.setAttribute("data-grow", "");
+  const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
+  if (stage) {
+    ghost.setAttribute("style", stage.getAttribute("style") ?? "");
+    ghost.setAttribute("data-chat-bubble", stage.getAttribute("data-chat-bubble") ?? "");
+  }
+  Object.assign(ghost.style, { position: "fixed", left: "0px", top: "0px", width: "0px", height: "0px", pointerEvents: "none", zIndex: "15" });
+  const pane = document.createElement("div");
+  Object.assign(pane.style, { position: "absolute", left: "0px", top: "0px", overflow: "hidden", willChange: "transform, width, height" });
+  if (face) Object.assign(pane.style, { backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, boxShadow: cs.boxShadow, backdropFilter: cs.backdropFilter });
+  const look = copyOf(bubble, start.width);
+  look.classList.add("grow-words");
+  look.style.opacity = "0";
+  pane.append(look);
+  // What was in the capsule, at its own size, over it.
+  const inside = from.inside;
+  inside.removeAttribute("data-typer");
+  inside.classList.add("act");
+  inside.querySelector("[data-tail]")?.remove();
+  Object.assign(inside.style, { position: "absolute", left: "0px", top: "0px", width: `${from.rect.width}px`, height: `${from.rect.height}px`, background: "none", boxShadow: "none", transformOrigin: "0 0" });
+  pane.append(inside);
+  ghost.append(pane);
+  const tail = face?.querySelector<SVGElement>(":scope > [data-tail]");
+  const tip = tail && getComputedStyle(tail).display !== "none" ? (tail.cloneNode(true) as SVGElement) : null;
+  const tipAt = tip ? tail!.getBoundingClientRect() : null;
+  if (tip && tipAt) {
+    Object.assign(tip.style, { position: "absolute", left: "0px", top: "0px", right: "auto", width: `${tipAt.width}px`, height: `${tipAt.height}px` });
+    ghost.append(tip);
+  }
+  // Someone's small photo beside it goes to where the message has it.
+  const seat = bubble.querySelector<HTMLElement>(".voice-key, [data-sender-photo]");
+  const small = from.photo && seat ? from.photo : null;
+  if (small) {
+    Object.assign(small.copy.style, { position: "absolute", left: "0px", top: "0px", margin: "0", transformOrigin: "0 0" });
+    ghost.append(small.copy);
+  }
+  // A recording: its bars and its microphone, each on its way to the bar and the key it becomes.
+  const wave = bubble.querySelector<HTMLElement>("[data-wave]");
+  const bars = wave ? [...inside.querySelectorAll<HTMLElement>(".act-voice")] : [];
+  const mark = bars.length ? inside.querySelector<SVGElement>("svg") : null;
+  const stage0 = scrollerOf(bubble) ?? document.body;
+  stage0.parentElement!.append(ghost);
+  const origin = ghost.getBoundingClientRect();
+  const base = inside.getBoundingClientRect();
+  const barAt = bars.map((b) => b.getBoundingClientRect());
+  const markAt = mark?.getBoundingClientRect();
+  const ends = wave ? [...wave.children].map((c) => c.getBoundingClientRect()) : [];
+  const lastOf = bars.map((_, i) => ends[Math.round((i * (ends.length - 1)) / Math.max(1, bars.length - 1))]);
+  const play = bubble.querySelector<HTMLElement>("[data-voice-play]")?.getBoundingClientRect();
+  const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
+  bubble.style.visibility = "hidden";
+  if (seat && !small && seat.classList.contains("voice-key")) {
+    seat.style.visibility = "visible";
+    seat.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.07)", opacity: 1, offset: 0.65 }, { transform: "scale(1)", opacity: 1 }], { duration: 340 * slow, delay: 60 * slow, easing: "ease-out", fill: "backwards" });
+  }
+
+  const wide = spring(190, 22);
+  const high = spring(230, 26);
+  const t0 = performance.now();
+  let last = t0;
+  let raf = 0;
+  const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+  const finish = () => {
+    cancelAnimationFrame(raf);
+    bubble.style.visibility = "";
+    if (seat) seat.style.visibility = "";
+    ghost.remove();
+  };
+  const place = (pw: number, ph: number) => {
+    const d = target.getBoundingClientRect();
+    const o = from.rect;
+    const left = mix(o.left, d.left, pw) - origin.left;
+    const right = mix(o.right, d.right, pw) - origin.left;
+    const top = mix(o.top, d.top, ph) - origin.top;
+    const bottom = mix(o.bottom, d.bottom, ph) - origin.top;
+    const k = clamp01(pw);
+    pane.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+    pane.style.width = `${Math.max(1, right - left)}px`;
+    pane.style.height = `${Math.max(1, bottom - top)}px`;
+    const was = rtl ? [21, 0, 21, 21] : [0, 21, 21, 21];
+    pane.style.borderRadius = corners.map((r, i) => `${mix(was[i], r, k)}px`).join(" ");
+    // The words keep to the side the capsule stands on, coming into focus as there is room for them.
+    look.style.transform = `translate3d(${rtl ? right - left - d.width - inset.left : -inset.left}px, ${-inset.top}px, 0)`;
+    const seen = clamp01((k - 0.3) / 0.5);
+    look.style.opacity = String(seen);
+    look.style.filter = seen < 1 ? `blur(${(1 - seen) * 5}px)` : "";
+    inside.style.transform = rtl ? `translate3d(${right - left - o.width}px, 0, 0)` : "";
+    if (bars.length && wave) {
+      // Everything within the pane, which is on its way to being the bubble.
+      const at = { x: rtl ? right - left - o.width : 0 };
+      bars.forEach((b, i) => {
+        const e = lastOf[i];
+        if (!e) return;
+        // Where the bar is to stand, less where it stands in the capsule.
+        const ex = e.left - f.left - (barAt[i].left - base.left) - at.x;
+        const ey = e.top + e.height / 2 - f.top - (barAt[i].top + barAt[i].height / 2 - base.top);
+        b.style.transform = `translate(${ex * k}px, ${ey * k}px) scaleY(${mix(1, e.height / Math.max(1, barAt[i].height), k)})`;
+        b.style.opacity = String(1 - clamp01((k - 0.62) / 0.33));
+      });
+      if (mark && markAt && play) {
+        const ex = play.left + play.width / 2 - f.left - (markAt.left + markAt.width / 2 - base.left) - at.x;
+        const ey = play.top + play.height / 2 - f.top - (markAt.top + markAt.height / 2 - base.top);
+        const go = clamp01(k / 0.6);
+        mark.style.transform = `translate(${ex * k}px, ${ey * k}px) scale(${1 - go * 0.5})`;
+        mark.style.opacity = String(1 - go);
+        mark.style.filter = `blur(${go * 4}px)`;
+      }
+    } else {
+      const go = clamp01(k / 0.4);
+      inside.style.opacity = String(1 - go);
+      inside.style.filter = `blur(${go * 5}px)`;
+    }
+    if (tip && tipAt) tip.style.translate = `${rtl ? right : left - tipAt.width + 2}px ${top}px`;
+    if (small && seat) {
+      const s = seat.getBoundingClientRect();
+      const p = small.rect;
+      small.copy.style.transform = `translate3d(${mix(p.left, s.left, pw) - origin.left}px, ${mix(p.top, s.top, ph) - origin.top}px, 0) scale(${mix(1, s.width / p.width, k)})`;
+    }
+  };
+  const frame = (now: number) => {
+    if (!bubble.isConnected) return finish();
+    const dt = Math.min(0.034, (now - last) / 1000) / slow;
+    last = now;
+    place(wide.step(dt), high.step(dt));
+    if ((wide.done && high.done) || (now - t0) / slow > 1200) return finish();
+    raf = requestAnimationFrame(frame);
+  };
+  place(0, 0);
+  raf = requestAnimationFrame(frame);
+}

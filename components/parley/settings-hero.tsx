@@ -89,13 +89,13 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
           </button>
         }
         end={
-          <div data-morph-key className="pointer-events-auto relative flex h-11 items-center gap-2">
+          <div data-morph-key className="glass pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
             <button
               type="button"
               aria-label={t("common.search")}
               data-settings-search-open
               onClick={(e) => onSearch(e.currentTarget.parentElement!.getBoundingClientRect())}
-              className={HERO_KEY}
+              className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
             >
               <Search size={19} strokeWidth={1.9} />
             </button>
@@ -107,7 +107,7 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
                 const r = e.currentTarget.getBoundingClientRect();
                 setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 8 });
               }}
-              className={HERO_KEY}
+              className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
             >
               <Ellipsis size={20} strokeWidth={1.9} />
             </button>

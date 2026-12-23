@@ -342,9 +342,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     broadcast.send(input);
     return null;
   };
+  // `wait`: said that much later, unless something else is said first. What someone sees being recorded or sent turns into
+  // the message on their screen (messages.tsx, TypingBubble), so it stays until the message has had time to get there.
   const typingNow = useCallback(
-    (kind: TypingKind | null) => {
-      if (!broadcast) notifyTyping(chat.id, kind);
+    (kind: TypingKind | null, wait = 0) => {
+      if (!broadcast) notifyTyping(chat.id, kind, wait);
     },
     [broadcast, notifyTyping, chat.id],
   );
@@ -800,16 +802,19 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     }
     armNext(chat.id, placeOrigin());
     // While it goes up, the others in the chat see that a photo (or a file) is on its way.
-    const kind: TypingKind | null = input.kind === "voice" || input.meta?.videoNote ? null : input.kind === "image" || input.kind === "album" || input.kind === "video" ? "sendingPhoto" : "sendingFile";
+    const kind: TypingKind = input.kind === "voice" ? "recording" : input.meta?.videoNote ? "recordingVideo" : input.kind === "image" || input.kind === "album" || input.kind === "video" ? "sendingPhoto" : "sendingFile";
     const told: UploadJob = async (report, signal) => {
-      if (!kind) return job(report, signal);
       typingNow(kind);
       const again = window.setInterval(() => typingNow(kind), 2600);
       try {
-        return await job(report, signal);
+        const res = await job(report, signal);
+        typingNow(null, res.ok ? 1600 : 0);
+        return res;
+      } catch (e) {
+        typingNow(null);
+        throw e;
       } finally {
         window.clearInterval(again);
-        typingNow(null);
       }
     };
     sendWithUpload(chat.id, withQuote(input), told, cleanup);
@@ -907,7 +912,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     const id = window.setInterval(() => typingNow(recordingKind), 2600);
     return () => {
       window.clearInterval(id);
-      typingNow(null);
+      typingNow(null, 900);
     };
   }, [recordingKind, typingNow]);
 

@@ -2099,7 +2099,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
             <AnimatePresence initial={false}>
               {typers.length > 0 && (
-                <TypingBubble key="typing" kind={typers[0].kind} line={typers[0].line} name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
+                <TypingBubble key="typing" id={typers[0].id} kind={typers[0].kind} line={typers[0].line} name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
               )}
             </AnimatePresence>
             {listing && visible.length === 0 && <p className="py-10 text-center text-[14px] text-muted-foreground">{t("thread.search.none")}</p>}

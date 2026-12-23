@@ -10,16 +10,23 @@ import { cn } from "@/lib/cn";
 // one piece, while the mark in the key beside it blurs into a cross; closed, the field draws back into the key, a touch past
 // its size, and settles. Used where search is a key in a bar: Settings, and a chat's and a channel's top bar.
 //
+// Where Search and the key beside it are one pill (`joined`), the pill parts: its two halves draw away from each other, each
+// rounding off where it was cut, as the field goes on across the bar; closed, they run back together into one.
+//
 // `was`: the mark on the key that becomes the cross. `solo`: the search had no key of its own on screen (it was in the ⋯ menu),
 // so the key it grows from comes into being beside that one. `onStep` follows it, 0 to 1, for what else moves with it.
 const KEY = 44;
 const GAP = 8;
+// Half of a joined pill, and how far each half runs on under the other, out of sight, while they are one.
+const HALF = 42;
+const UNDER = 24;
 
 export function SearchMorph({
   onClose,
   closeLabel,
   was = <Ellipsis size={20} strokeWidth={1.9} />,
   solo = false,
+  joined = false,
   still = false,
   glass,
   onStep,
@@ -31,6 +38,7 @@ export function SearchMorph({
   closeLabel: string;
   was?: ReactNode;
   solo?: boolean;
+  joined?: boolean;
   still?: boolean;
   glass: string;
   onStep?: (p: number) => void;
@@ -41,6 +49,7 @@ export function SearchMorph({
   const [present, gone] = usePresence();
   const row = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLLabelElement>(null);
+  const other = useRef<HTMLButtonElement>(null);
   const at = useRef(0);
   const clock = useRef<{ stop: () => void } | null>(null);
   const step = useRef(onStep);
@@ -54,8 +63,25 @@ export function SearchMorph({
     if (!f || !r) return;
     const full = r.clientWidth - KEY - GAP;
     // It may pass its size a little either way, never so far that the key loses its round.
-    f.style.width = `${Math.max(KEY - 7, KEY + (full - KEY) * p).toFixed(2)}px`;
     const k = Math.min(1, Math.max(0, p));
+    const from = joined ? HALF : KEY;
+    const wide = Math.max(from - 6, from + (full - from) * p);
+    const o = other.current;
+    if (joined && o) {
+      // Parted over the first fifth of the way. Until then each half is cut straight where they meet.
+      const s = 1 - (1 - Math.min(1, k / 0.22)) ** 2;
+      const under = UNDER * (1 - s);
+      const rtl = getComputedStyle(r).direction === "rtl";
+      const cut = (right: boolean) => (under > 0.05 ? (right ? `inset(-28px ${under.toFixed(2)}px -28px -28px)` : `inset(-28px -28px -28px ${under.toFixed(2)}px)`) : "");
+      f.style.width = `${(wide + under).toFixed(2)}px`;
+      f.style.marginInlineEnd = `${(GAP * s - under * 2).toFixed(2)}px`;
+      f.style.clipPath = cut(!rtl);
+      o.style.width = `${(HALF + (KEY - HALF) * s + under).toFixed(2)}px`;
+      o.style.clipPath = cut(rtl);
+    } else {
+      f.style.width = `${wide.toFixed(2)}px`;
+      f.style.marginInlineEnd = `${GAP}px`;
+    }
     r.style.setProperty("--m", k.toFixed(3));
     // The words come into focus over the second half, the cross as the old mark goes.
     r.style.setProperty("--words", Math.min(1, Math.max(0, (k - 0.35) / 0.5)).toFixed(3));
@@ -87,7 +113,7 @@ export function SearchMorph({
   }, [present]);
 
   return (
-    <div ref={row} data-search-morph className="search-morph relative flex h-11 min-w-0 flex-1 items-center justify-end" style={{ gap: GAP }}>
+    <div ref={row} data-search-morph className="search-morph relative flex h-11 min-w-0 flex-1 items-center justify-end">
       <label ref={field} data-search-field className={cn(glass, "flex h-11 shrink-0 items-center overflow-hidden rounded-full ps-[12.5px]")} style={{ width: KEY }}>
         <Search size={19} strokeWidth={1.9} className="shrink-0" aria-hidden />
         <span className="search-morph-words flex h-full min-w-0 flex-1 items-center ps-2 pe-1">
@@ -95,11 +121,13 @@ export function SearchMorph({
           {children}
         </span>
       </label>
-      <button type="button" aria-label={closeLabel} onClick={onClose} className={cn(glass, "relative grid size-11 shrink-0 place-items-center rounded-full text-foreground")}>
-        <span aria-hidden className="search-morph-was absolute grid place-items-center">
+      <button ref={other} type="button" aria-label={closeLabel} onClick={onClose} className={cn(glass, "press-quiet relative h-11 w-11 shrink-0 rounded-full text-foreground")}>
+        <span aria-hidden className="search-morph-was absolute inset-y-0 end-0 grid w-11 place-items-center">
           {was}
         </span>
-        <X size={20} strokeWidth={2.1} className="search-morph-x" aria-hidden />
+        <span aria-hidden className="search-morph-x absolute inset-y-0 end-0 grid w-11 place-items-center">
+          <X size={20} strokeWidth={2.1} />
+        </span>
       </button>
     </div>
   );

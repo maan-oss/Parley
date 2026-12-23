@@ -263,7 +263,7 @@ interface AppContext {
   // `repeat`: a repeating message (lib/repeat.ts), from sendAt on.
   scheduleSend: (chatId: Id, input: SendInput, sendAt: number, repeat?: Repeat) => Promise<{ ok: true; id?: string } | Failure>;
   // What this person is doing in a chat: typing, recording a voice message, or neither (null).
-  notifyTyping: (chatId: Id, kind: TypingKind | null) => void;
+  notifyTyping: (chatId: Id, kind: TypingKind | null, wait?: number) => void;
   toast: (text: string) => void;
   dismissToast: (id: string) => void;
   refreshRequests: () => void;
@@ -2054,7 +2054,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
 
   // Sent at most every 2.5 seconds while it lasts (the server forgets it after six without a refresh), and at
   // once when it changes: typing to recording, or either to nothing.
-  const notifyTyping = useCallback((chatId: Id, kind: TypingKind | null) => {
+  // `wait`: said that much later, unless something else is said in that chat first.
+  const quietTimers = useRef(new Map<string, number>());
+  const notifyTyping = useCallback(function notify(chatId: Id, kind: TypingKind | null, wait = 0) {
+    window.clearTimeout(quietTimers.current.get(chatId));
+    if (wait) {
+      quietTimers.current.set(chatId, window.setTimeout(() => notify(chatId, kind), wait));
+      return;
+    }
     const now = Date.now();
     const last = lastTypingSent.current.get(chatId);
     if (kind && last?.kind === kind && now - last.at < 2500) return;
