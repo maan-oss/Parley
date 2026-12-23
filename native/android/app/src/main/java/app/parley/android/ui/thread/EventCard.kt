@@ -48,7 +48,6 @@ import app.parley.android.ui.components.PickMark
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
-import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -318,7 +317,7 @@ private fun eventReminderSheet(m: MessageRow, title: String, times: EventTimes) 
                 Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Box(Modifier.size(36.dp).metal(c, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.calendarDays, c.metalText, size = 17.dp, stroke = 2f) }
+                Icon(Lucide.calendarDays, c.mutedForeground, size = 19.dp, stroke = 1.9f)
                 Column(Modifier.weight(1f)) {
                     Txt(title, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), weight = FontWeight.SemiBold, maxLines = 1)
                     Txt(Fmt.date(startsAt) + " · " + Fmt.clock(startsAt), P.type.body.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
@@ -462,10 +461,10 @@ internal fun saveCalendarFile(context: android.content.Context, id: String, name
 private fun CalendarRow(icon: LineIcon, label: String, external: Boolean, onClick: () -> Unit) {
     val c = P.colors
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 60.dp).press(scaleTo = 0.99f, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).press(scaleTo = 0.99f, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 18.dp, stroke = 1.8f) }
+        Icon(icon, c.mutedForeground, size = 19.dp, stroke = 1.9f)
         Txt(label, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f), maxLines = 1)
         if (external) Icon(Lucide.externalLink, c.mutedForeground, size = 16.dp, stroke = 2f)
     }

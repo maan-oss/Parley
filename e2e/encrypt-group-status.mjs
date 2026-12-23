@@ -288,23 +288,27 @@ try {
 
   // ===== A channel update: the followers see it, and only they =====
   let channelId = "";
+  const follows = async (handle) => Number((await withDb(async (db) => db.one("SELECT COUNT(*) AS n FROM channel_follows WHERE channel_id = ? AND user_id = (SELECT id FROM users WHERE handle = ?)", channelId, handle))).n);
   await check("Ada makes a discoverable channel", (async () => {
     await A.goto(`${BASE}/channels`);
     await A.getByRole("button", { name: "Create channel" }).first().click();
     const sheet = A.getByRole("dialog", { name: "Create channel" });
-    await sheet.getByLabel("Channel name", { exact: true }).fill(CHANNEL);
-    await sheet.getByRole("radio", { name: /^Discoverable/ }).click();
+    // A step at a time: what it is, who can find it, who to tell.
+    await sheet.locator("#channel-name").fill(CHANNEL);
+    await sheet.getByRole("button", { name: "Next", exact: true }).click();
+    await sheet.getByRole("radio", { name: /^Public/ }).click();
+    await sheet.getByRole("button", { name: "Next", exact: true }).click();
     await sheet.getByRole("button", { name: "Create", exact: true }).click();
     await A.waitForURL(/\/channels\/[0-9a-f-]{36}/, { timeout: T });
     channelId = new URL(A.url()).pathname.split("/")[2];
   })());
   await check("Cy follows the channel; Cy is still no one's contact", (async () => {
     await C.goto(`${BASE}/channels/${channelId}`);
-    await C.getByText("Follow this channel to read its posts.").locator("xpath=..").getByRole("button", { name: "Follow", exact: true }).click();
-    await C.getByRole("button", { name: "Following", exact: true }).waitFor({ timeout: T });
-    // The button turns at once; the server has the follow once the notice says so. Leaving the page before then (the next
-    // step loads another page) dropped the request on a busy machine, and Cy never followed.
-    await C.getByText(`Following ${CHANNEL}`, { exact: true }).waitFor({ timeout: T });
+    // The open channel's own Follow (the list beside it offers other channels to follow too).
+    await C.locator('[data-channel-main="follow"]').click();
+    await C.locator('[data-channel-main="mute"]').waitFor({ timeout: T });
+    // The button turns at once; leaving the page before the server has the follow drops it on a busy machine.
+    await until(async () => ((await follows(CY.handle)) === 1 ? true : "the server has no follow yet"));
   })());
   await check("Ada posts a text update to the channel's followers, and Cy's screen shows it live", (async () => {
     // Cy's Updates screen is where the row shows; it has been on the channel's page since following it.
@@ -352,9 +356,9 @@ try {
   // ===== Cy unfollows: the channel's update goes from Cy's screen =====
   await check("Cy unfollows the channel, and its update goes from Cy's screen", (async () => {
     await C.goto(`${BASE}/channels/${channelId}`);
-    await C.getByRole("button", { name: "Following", exact: true }).click();
-    const dialog = C.getByRole("dialog");
-    await dialog.getByRole("button", { name: "Unfollow", exact: true }).click();
+    await C.getByRole("button", { name: "More", exact: true }).click();
+    await C.getByRole("menuitem", { name: "Leave channel", exact: true }).click();
+    await C.getByRole("alertdialog", { name: `Leave ${CHANNEL}?` }).getByRole("button", { name: "Leave channel", exact: true }).click();
     // The server has it once the notice says so (see following, above).
     await C.getByText(`Unfollowed ${CHANNEL}`, { exact: true }).waitFor({ timeout: T });
     // Read again from the server: the update is no longer among those Cy may see.
