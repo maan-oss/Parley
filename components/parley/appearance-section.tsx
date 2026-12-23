@@ -5,14 +5,14 @@
 // or night is under the header's ⋯. Loaded when the page opens (settings.tsx).
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { CheckCheck, ChevronLeft, Clock3, Contrast, Ellipsis, Gem, LayoutGrid, MoonStar, Palette, RotateCcw, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
 import { ACCENTS, CornerGlyph, MessageStyleCards, NightKey, QuoteFace, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
 import type { MessageStyle } from "@/lib/message-style";
-import { DEFAULT_DARK_HOURS, revealInwardNext } from "@/lib/theme";
+import { DEFAULT_DARK_HOURS, chooseTheme, revealInwardNext } from "@/lib/theme";
 import { AUTO_BUBBLE, BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { haptic } from "@/lib/haptics";
@@ -118,7 +118,7 @@ export function AppearanceSection() {
             id="theme-choice"
             label={t("settings.appearance.theme")}
             value={s.theme === "schedule" ? "auto" : s.theme}
-            onChange={(v) => set({ theme: v })}
+            onChange={(v) => chooseTheme(v, { black: s.darkBlack === true }, () => flushSync(() => set({ theme: v })))}
             options={[
               { value: "light", label: t("settings.appearance.themeLight") },
               { value: "dark", label: t("settings.appearance.themeDark") },

@@ -70,29 +70,55 @@ export function setPageTheme(mode?: ThemeMode, extra?: { black?: boolean; hours?
     writeCookie(HOURS_COOKIE, extra.hours && darkHoursOk(extra.hours) ? `${extra.hours.from}-${extra.hours.to}` : null);
   }
   const apply = () => (window as Window & { __parleyTheme?: (mode?: ThemeMode) => void }).__parleyTheme?.(mode);
-  // A change of light or dark that someone chose crossfades the whole page (a View Transition, 180 ms in globals.css) rather
-  // than every colour snapping at once. The first call, as the app starts, and a call that changes nothing just apply.
   const key = `${mode ?? ""}|${extra?.black ? 1 : 0}`;
   const before = lastApplied;
+  // Chosen with a tap (chooseTheme): its circle is putting it on the page already.
+  if (before === key && opening > 0) return;
   lastApplied = key;
-  if (before !== null && before !== key && mode) {
-    // Chosen with a tap (Appearance's Light, Dark, Automatic): the new theme opens out in a circle from it.
-    const at = lastPress && performance.now() - lastPress.t < 1200 ? lastPress : null;
-    const inward = nextInward;
-    nextInward = false;
-    const want = lookFor(mode, !!extra?.black, extra?.hours);
-    import("./theme-reveal").then((m) => {
-      if (m.steerReveal(want, apply)) return;
-      const on = document.documentElement.classList;
-      const from = !on.contains("dark") ? "light" : on.contains("black") ? "black" : "dark";
-      // A choice that leaves the page in the colours it has (Light to Automatic by day) has nothing to open out.
-      if (from === want) apply();
-      else m.circleReveal(at, apply, inward, { from, to: want });
-    }, apply);
-    return;
-  }
+  // The first call, as the app starts, and one that changes nothing just apply; a change from elsewhere (another device, the
+  // clock) crossfades.
+  if (before !== null && before !== key && mode) return turn(mode, !!extra?.black, extra?.hours, apply, null);
   apply();
 }
+
+// A choice made here (Appearance's Light, Dark and Automatic): the picture of the page is taken first, before anything on it has
+// moved, and `commit` (the app's own state) lands together with the new colours, under the circle opening from the tap.
+export function chooseTheme(mode: ThemeMode, extra: { black: boolean; hours?: { from: number; to: number } }, commit: () => void): void {
+  lastApplied = `${mode}|${extra.black ? 1 : 0}`;
+  writeCookie(BLACK_COOKIE, extra.black ? "1" : null);
+  const apply = () => (window as Window & { __parleyTheme?: (mode?: ThemeMode) => void }).__parleyTheme?.(mode);
+  turn(mode, extra.black, extra.hours, apply, commit);
+}
+
+function turn(mode: ThemeMode, black: boolean, hours: { from: number; to: number } | undefined, apply: () => void, run: (() => void) | null): void {
+  const at = lastPress && performance.now() - lastPress.t < 1200 ? lastPress : null;
+  const inward = nextInward;
+  nextInward = false;
+  const want = lookFor(mode, black, hours);
+  const go = (m: typeof import("./theme-reveal")) => {
+    const on = document.documentElement.classList;
+    const from = !on.contains("dark") ? "light" : on.contains("black") ? "black" : "dark";
+    opening += 1;
+    const done = () => void (opening -= 1);
+    if (m.steerReveal(want, apply)) {
+      run?.();
+      // The circle on the screen carries it: its end is the end of this one too.
+      return void setTimeout(done, 1200);
+    }
+    // A choice that leaves the page in the colours it has (Light to Automatic by day) has nothing to open out.
+    if (from === want) {
+      run?.();
+      apply();
+      return done();
+    }
+    m.circleReveal(at, () => { run?.(); apply(); }, inward, { from, to: want }, done);
+  };
+  // Fetched at the first tap, so it is nearly always here already: used at once, in the tap's own turn.
+  if (reveal) go(reveal);
+  else import("./theme-reveal").then((m) => go((reveal = m)), () => { run?.(); apply(); });
+}
+let reveal: typeof import("./theme-reveal") | null = null;
+let opening = 0;
 // The colours a choice comes out as now: light, dark or black.
 function lookFor(mode: ThemeMode, black: boolean, hours?: { from: number; to: number }): string {
   const now = new Date();
@@ -114,7 +140,7 @@ if (typeof window !== "undefined")
   window.addEventListener(
     "pointerdown",
     (e) => {
-      if (!lastPress) void import("./theme-reveal");
+      if (!lastPress) void import("./theme-reveal").then((m) => (reveal = m), () => {});
       lastPress = { x: e.clientX, y: e.clientY, t: performance.now() };
     },
     { capture: true, passive: true },
