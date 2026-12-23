@@ -2240,7 +2240,8 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(500)
         shot("26-privacy")
         compose.onNodeWithText("Profile photo").performClick()
-        compose.onNodeWithText("Nobody").performClick()
+        // The row above says Nobody too (Never show I'm online to); the drawer's is the last.
+        compose.onAllNodesWithText("Nobody").onLast().performClick()
         compose.mainClock.advanceTimeBy(500)
         shot("27-visibility")
     }
@@ -3385,6 +3386,10 @@ class ScreenShots {
         Thread.sleep(1500)
         pumpUntil("pictures") { true }
         shot("63-albums")
+        // Ravi isn't a contact yet: his photos wait for a tap, and the next one opens them.
+        compose.onNodeWithText("+2").performClick()
+        pumpUntil("they load") { runBlocking { app.parley.android.data.DeviceMedia.list(ParleyApp.instance) }.count { it.chatId == chat } >= 4 }
+        compose.waitForIdle(); Thread.sleep(600)
         compose.onNodeWithText("+2").performClick()
         compose.waitForIdle()
         Thread.sleep(800)

@@ -594,4 +594,24 @@ class SettingsScreenShots {
         compose.onAllNodesWithContentDescription("Encryption").onLast().performClick(); settle(900); shot("w1-lock")
         app.parley.android.ui.components.Sheets.clear(); settle(600); back(); openRow("Notifications"); settle(1200); scrollPage(); shot("w2-notify")
     }
+
+    /** An album held back: a tap loads all of it, and the next opens it. */
+    @Test
+    fun settingsAlbum() {
+        val repo = ParleyApp.instance.repo
+        signUp(photo = false); val me = repo.engine.me()!!.id
+        val f = friend("Ravi Kumar"); val chat = runBlocking { f.openDirect(me) }; f.sendText(chat, "From the weekend", null); Thread.sleep(800)
+        runBlocking { repo.engine.openDirect(f.me()!!.id); repo.refresh() }
+        repo.changeSettings(org.json.JSONObject().put("mediaAutoDownload", org.json.JSONObject().put("photos", "never").put("audio", "never").put("videos", "never").put("documents", "never")))
+        app()
+        f.sendAlbum(chat, (1..6).map { k -> jpeg(k, 900, 900).let { (b, bmp) -> uniffi.parley_core.AlbumPhoto(b, "image/jpeg", 900, 900, app.parley.android.data.Photos.thumbOf(bmp)) } }, "", null)
+        until("the album arrives") { repo.engine.shared(chat, "media").any { it.media.size == 6 } }
+        repo.openRequest.value = chat; settle(3000); shot("x1-held")
+        words("+2").performTouchInput { down(center); up() }
+        until("all six load") { runBlocking { app.parley.android.data.DeviceMedia.list(ParleyApp.instance) }.count { it.chatId == chat } >= 4 }
+        settle(1200); shot("x1-loaded")
+        words("+2").performTouchInput { down(center); up() }
+        until("the album opens") { compose.onAllNodesWithText("4 of 6").fetchSemanticsNodes().isNotEmpty() }
+        settle(900); shot("x1-open")
+    }
 }

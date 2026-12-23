@@ -85,12 +85,14 @@ private fun AlbumTile(m: MessageRow, r: MediaRef, modifier: Modifier, more: Int,
     val thumb = remember(r.thumb) { if (r.thumb.isNotEmpty()) Photos.fromDataUrl(r.thumb) else null }
     val gate = rememberGate(m, r.src, "photos")
     val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src, gate.waits) { if (value == null && !gate.waits) value = repo.picture(r.src, 900) }
-    Box(modifier.clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { if (gate.waits && bmp == null) m.media.forEach { gate.load(it.src) } else onOpen() }) }, contentAlignment = Alignment.Center) {
+    // Read as it is when tapped: the gesture below is set up once, before it is known whether the photo waits.
+    val tap by androidx.compose.runtime.rememberUpdatedState({ if (gate.waits && !gate.asking && bmp == null) m.media.forEach { gate.load(it.src) } else onOpen() })
+    Box(modifier.clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { tap() }) }, contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else if (thumb != null) Image(thumb.remembered(), null, Modifier.fillMaxSize().blur(12.dp), contentScale = ContentScale.Crop)
         else Icon(Lucide.image, P.colors.mutedForeground, size = 22.dp)
-        if (gate.waits && !gate.asking && bmp == null) LoadDisc(34.dp)
+        if (gate.waits && !gate.asking && bmp == null && more == 0) LoadDisc(34.dp)
         if (more > 0) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
             Txt("+$more", P.type.title.copy(fontSize = 26.sp), color = Color.White, weight = FontWeight.SemiBold)
         }

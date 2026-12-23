@@ -1229,7 +1229,12 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOve
             if (kotlin.math.abs(d.y) > slop && kotlin.math.abs(d.y) >= kotlin.math.abs(d.x)) return@awaitEachGesture
             // One way is the reply's, the other the quick action's; with none, or from the screen's very edge, that way is
             // left to the screen (going back).
-            if (d.x * sign > slop && !other(down.position.x)) return@awaitEachGesture
+            if (d.x * sign > slop && !other(down.position.x)) {
+                // A sideways drag that does nothing is still not a tap: the menu doesn't open as it ends.
+                ch.consume()
+                while (true) { val on = awaitPointerEvent(pass).changes.firstOrNull { it.id == down.id } ?: break; on.consume(); if (!on.pressed) break }
+                return@awaitEachGesture
+            }
             if (kotlin.math.abs(d.x) > slop) {
                 started = true
                 ch.consume()
