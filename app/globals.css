@@ -1688,10 +1688,49 @@ html[data-contrast="high"].dark {
    a bright hairline along its top edge and a short deep shadow. Sheets keep menu-surface; a held thing's card stays crisp
    on its frost. */
 @utility menu-glass {
-  background-color: var(--glass-strong);
-  -webkit-backdrop-filter: var(--lg-deep) var(--lg-lens,);
-  backdrop-filter: var(--lg-deep) var(--lg-lens,);
+  /* Thicker than a key's: it carries words, which have to read over a strong photo, that only tints it. */
+  background-color: var(--glass-words);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7) var(--lg-lens,);
+  backdrop-filter: blur(16px) saturate(1.7) var(--lg-lens,);
   box-shadow: var(--rim), var(--cast-float);
+}
+:root {
+  --glass-words: rgb(255 253 249 / 0.8);
+}
+:root.dark,
+[data-glass-dark] {
+  --glass-words: rgb(43 42 40 / 0.76);
+}
+html[data-power-save="true"] {
+  --glass-words: var(--glass-strong);
+}
+/* A menu on its way out of its key or back into it (lib/menu-melt.ts): the pane cut to the two of them stands in for its glass. */
+[data-melting] {
+  overflow: visible !important;
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.menu-melt-glass {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--glass-words) var(--thick, 100%), var(--lg-face));
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+}
+.menu-melt-shade {
+  fill: #000;
+  filter: url(#menu-melt-out);
+}
+.menu-melt-edge {
+  fill: none;
+  /* Under the pane, so only the half outside the two bodies' one outline is seen. */
+  stroke: rgb(31 29 26 / 0.1);
+  stroke-width: 1.5;
+}
+:root.dark .menu-melt-edge {
+  stroke: rgb(0 0 0 / 0.42);
 }
 
 /* What stands over the chat itself (the search field and its pills, the pinned card, a held message's reactions and its
@@ -6049,24 +6088,24 @@ html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot) {
 html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .mode-tray, .mode-paper, .slide-bubble) { transition-duration: 1ms; }
 
 /* ----- Story screens (story-frame.tsx) ----- */
-.story { container-type: size; background: #0b0b0a; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --room: calc(100cqh - var(--st) - var(--sb) - 60px); --ch: min(calc(100cqw * 16 / 9), var(--room)); --over: calc((var(--room) - var(--ch)) / 3); }
+.story { container-type: size; background: #0b0b0a; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --room: calc(100cqh - var(--st) - var(--sb) - 112px); --ch: min(calc(100cqw * 16 / 9), var(--room)); --over: calc((var(--room) - var(--ch)) / 2); --span: max(calc(var(--ch) * 9 / 16), min(100cqw, 376px)); }
 .story-card { position: absolute; overflow: hidden; border-radius: 12px; height: var(--ch); width: calc(var(--ch) * 9 / 16); left: calc((100cqw - var(--ch) * 9 / 16) / 2); top: calc(var(--st) + var(--over)); }
 /* A photo on its way to a chat: the same screen, the whole room between the bars in place of the card. */
-.story-room .story-card { left: 0; width: 100cqw; top: calc(var(--st) + 60px); height: calc(100cqh - var(--st) - var(--sb) - 176px); border-radius: 0; }
-.story-top { position: absolute; left: calc((100cqw - var(--ch) * 9 / 16) / 2 + 8px); right: calc((100cqw - var(--ch) * 9 / 16) / 2 + 8px); top: calc(var(--st) + var(--over) + 8px); min-height: 44px; }
-.story-room .story-top { left: 8px; right: 8px; top: calc(var(--st) + 8px); }
-.story-bar { position: absolute; bottom: var(--rest); left: 50%; width: min(calc(100cqw - 24px), 560px); translate: -50% 0; --rest: calc(var(--sb) + 6px + var(--over)); transition: translate 285ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms; }
-.story-room .story-bar { --rest: calc(var(--sb) + 8px); }
-.story-bar-away { opacity: 0; pointer-events: none; }
-.story-foot { position: absolute; --rest: calc(var(--sb) + 68px + var(--over) * 2); bottom: var(--rest); left: calc((100cqw - var(--ch) * 9 / 16) / 2 + 8px); right: calc((100cqw - var(--ch) * 9 / 16) / 2 + 8px); transition: translate 285ms cubic-bezier(0.2, 0, 0, 1); }
-.story-room .story-foot { --rest: calc(var(--sb) + 64px); left: max(8px, calc(50cqw - 280px)); right: max(8px, calc(50cqw - 280px)); }
-/* The filmstrip stands on the caption, and stays where it is when the caption goes up on the keys. */
-.story-foot.story-strip { bottom: calc(var(--rest) + 52px); }
-html[data-keyboard] .story-foot:not(.story-strip) { translate: 0 min(0px, calc(var(--rest) - 8px - var(--kb, 0px))); }
-html[data-keyboard] .story-bar[data-rides] { translate: -50% min(0px, calc(var(--rest) - 6px - var(--kb, 0px))); }
+.story-room { --span: 100cqw; }
+.story-room .story-card { left: 0; width: 100cqw; top: calc(var(--st) + 60px); height: calc(100cqh - var(--st) - var(--sb) - 120px); border-radius: 0; }
+/* The rows over and under the card: as wide as it, or wider where it is narrow and the screen isn't; 8 in from its sides. */
+.story-top, .story-who, .story-foot { position: absolute; left: calc((100cqw - var(--span)) / 2 + 8px); right: calc((100cqw - var(--span)) / 2 + 8px); }
+.story-top { top: calc(var(--st) + var(--over) + 8px); min-height: 44px; pointer-events: none; --tool: clamp(32px, calc((var(--span) - 76px) / var(--tools, 1)), 44px); }
+.story-top > * > *, .story-top > [data-story-under] { pointer-events: auto; }
+.story-tool { width: var(--tool); }
+.story-room .story-top { top: calc(var(--st) + 8px); }
+.story-foot { --rest: calc(var(--sb) + 60px + var(--over)); bottom: var(--rest); transition: translate 285ms cubic-bezier(0.2, 0, 0, 1); }
+.story-who { bottom: calc(var(--sb) + 8px + var(--over)); height: 44px; }
+.story-room .story-foot { --rest: calc(var(--sb) + 8px); left: max(8px, calc(50cqw - 300px)); right: max(8px, calc(50cqw - 300px)); }
+html[data-keyboard] .story-foot { translate: 0 min(0px, calc(var(--rest) - 8px - var(--kb, 0px))); }
 /* The words being typed on the card stand in the middle of what the keys leave of it. */
 .story-typed { transition: translate 285ms cubic-bezier(0.2, 0, 0, 1); }
-html[data-keyboard] .story-typed { translate: 0 min(0px, calc((116px - var(--st) - var(--over) + 100cqh - var(--kb, 0px) - 120px) / 2 - var(--ch) / 2)); }
+html[data-keyboard] .story-typed { translate: 0 min(0px, calc((52px - var(--st) - var(--over) + 100cqh - var(--kb, 0px)) / 2 - var(--ch) / 2)); }
 /* The app's frame and the story keep the whole screen: the keys slide over them. */
 html[data-keyboard][data-story-open] [data-shell-ready] { height: 100dvh !important; transform: none !important; }
 html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-launch], [data-editor-typing], [data-sheet-layer]) { bottom: 0; }

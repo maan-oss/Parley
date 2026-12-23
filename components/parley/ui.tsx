@@ -10,6 +10,7 @@ import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Ellipsis, Lock, MoreHorizontal, Plus, X, type LucideIcon, type LucideProps } from "lucide-react";
+import { meltMenu, type Melt } from "@/lib/menu-melt";
 import { cn } from "@/lib/cn";
 import { GlassSwitch } from "./glass-controls";
 import { pageVar, setPageVar } from "@/lib/page-vars";
@@ -2560,6 +2561,9 @@ let sheetLeft: string | null = null;
 const SHEET_ROUND = "round 28px 28px 0 0";
 const SHEET_MORPH = { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" } as const;
 const sheetClip = (top: number) => `inset(${Math.max(0, Math.round(top))}px 0 0 0 ${SHEET_ROUND})`;
+// A drawer of another colour (a plan's, dark) can't take over another's place by changing only what is in it: its ground was
+// there, bare, before its contents. It comes up over the other whole, and goes back down off it.
+const sameGround = (a: HTMLElement, b: HTMLElement) => a.classList.contains("invite-sheet") === b.classList.contains("invite-sheet");
 // What is in a panel (not the panel's own ground) fading out or in.
 function fadeSheetKids(el: HTMLElement, show: boolean): Animation[] {
   return Array.from(el.children).map((kid) =>
@@ -3253,6 +3257,12 @@ function SheetPanel({
         away.current = [el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 160, easing: iosOut, fill: "both" }), shadeOut];
         return;
       }
+      const over = sheetPanels.get(sheetStack[sheetStack.length - 1]);
+      if (over && !sameGround(over, el)) {
+        // Whole until the new one has come up over it.
+        away.current = [el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, delay: 380, easing: "ease-out", fill: "both" }), shadeOut];
+        return;
+      }
       // A phone: the new drawer stands where this one does (SheetPanel's opening, below), so this one doesn't slide off to
       // let it slide on. What is in it fades first, then the drawer itself: under the new one that is out of sight, and
       // any of it that stands above a shorter new one simply fades away.
@@ -3280,6 +3290,7 @@ function SheetPanel({
         el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
         return;
       }
+      if (gone && !sameGround(gone, el)) return;
       // Whole again behind the drawer that is leaving before that one starts to fade (its exit, below).
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 110, easing: "ease-out" });
       fadeSheetKids(el, true);
@@ -3306,7 +3317,7 @@ function SheetPanel({
       // Opened from another drawer, it takes that one's place where it stands: its ground is there at once, its top grows
       // from the other's top if it is the taller, and what is in it fades in.
       const under = sheetStack[sheetStack.length - 1] === titleId && sheetStack.length > 1 ? sheetPanels.get(sheetStack[sheetStack.length - 2]) : undefined;
-      if (under) {
+      if (under && sameGround(under, el)) {
         const lift = under.getBoundingClientRect().top - el.getBoundingClientRect().top;
         if (lift > 1) el.animate([{ clipPath: sheetClip(lift) }, { clipPath: sheetClip(0) }], SHEET_MORPH);
         fadeSheetKids(el, true);
@@ -3339,7 +3350,7 @@ function SheetPanel({
       // which is already there behind it.
     const under = !quiet && !desktop && atY < 8 && sheetStack.length > 0 ? sheetPanels.get(sheetStack[sheetStack.length - 1]) : undefined;
     let run: Animation;
-    if (under && under !== el) {
+    if (under && under !== el && sameGround(under, el)) {
       const lift = under.getBoundingClientRect().top - el.getBoundingClientRect().top;
       fadeSheetKids(el, false);
       // Closed while its top was still growing, it shrinks back from where the top has got to.
@@ -4034,6 +4045,7 @@ function MenuLayer({
   const lifted = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const born = useRef(0);
+  const melt = useRef<Melt | null>(null);
   const ride = useRef<Animation | null>(null);
   const travelNow = useRef(travel);
   useLayoutEffect(() => {
@@ -4042,7 +4054,10 @@ function MenuLayer({
   useLayoutEffect(() => {
     born.current = performance.now();
     // Taken away without closing (its screen went): the key it opened from is never left out of sight.
-    return () => opener?.getAnimations().forEach((a) => a.id === "menu-key" && a.cancel());
+    return () => {
+      melt.current?.drop();
+      opener?.getAnimations().forEach((a) => a.id === "menu-key" && a.cancel());
+    };
   }, [opener]);
   // A held thing's card: a notice at the foot waits under the frost with the rest of the screen (globals.css, data-holding).
   useEffect(() => {
@@ -4075,6 +4090,12 @@ function MenuLayer({
       const rise = springCss(0.34, 0.14);
       column.current.animate([{ transform: "translateY(22px) scale(0.92)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
       column.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
+      return;
+    }
+    if (button && opener && from) {
+      // The key's own glass swells into the card, which it covers, and is drawn back into it on closing (lib/menu-melt.ts).
+      melt.current = meltMenu(el, opener, from);
+      melt.current.open();
       return;
     }
     if (button) {
@@ -4137,6 +4158,10 @@ function MenuLayer({
       return;
     }
     if (lifted.current) lifted.current.animate([now(lifted.current), { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+    if (melt.current && !quiet) {
+      void melt.current.close().then(() => removed());
+      return;
+    }
     const was = now(el);
     const back = !quiet && (mode === "pull" || (mode === "desktop" && opener)) && Math.abs(travelNow.current) < 1 ? morphFrom(el, from) : null;
     if (back) {
