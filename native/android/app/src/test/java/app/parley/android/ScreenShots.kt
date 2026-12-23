@@ -512,50 +512,6 @@ class ScreenShots {
     }
 
     @Test
-    fun probeRunning() {
-        val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
-        val me = repo.engine.me()!!.id
-        val ana = friend("Ana Silva")
-        val chat = runBlocking { ana.openDirect(me) }
-        ana.sendText(chat, "Morning!", null)
-        waitFor("Ana's message") {
-            runBlocking { repo.refresh() }
-            repo.engine.chats().any { it.preview?.waiting == false }
-        }
-        repo.send(chat, "Morning Ana", null)
-        waitFor("Ana reads Sam") { ana.messages(chat, null, 20).any { it.body == "Morning Ana" } }
-        val bmp = android.graphics.Bitmap.createBitmap(720, 1280, android.graphics.Bitmap.Config.ARGB_8888)
-        android.graphics.Canvas(bmp).apply {
-            drawColor(android.graphics.Color.rgb(28, 92, 150))
-            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(250, 196, 70) }
-            drawCircle(360f, 520f, 150f, p)
-            p.color = android.graphics.Color.rgb(16, 60, 104)
-            drawRect(0f, 760f, 720f, 1280f, p)
-        }
-        val out = java.io.ByteArrayOutputStream()
-        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
-        runBlocking {
-            ana.postStatus("text", "Sunrise swim done. The water was perfect", "teal", ByteArray(0), "", "{}")
-            ana.postStatus("photo", "", "", out.toByteArray(), "image/jpeg", "{\"w\":720,\"h\":1280,\"caption\":\"Bondi this morning\"}")
-        }
-        runBlocking { check(repo.postStatus("text", "Back from Melbourne tonight", "indigo")) }
-        waitFor("the updates") {
-            runBlocking { repo.refresh() }
-            repo.engine.statusPeople().let { ps -> ps.any { !it.mine && it.count >= 2 } && ps.any { it.mine } }
-        }
-        val photo = runBlocking { repo.engine.statusesOf(ana.me()!!.id) }.first { it.kind == "photo" }
-        check(!photo.waiting) { "Ana's photo update didn't open" }
-        runBlocking { repo.picture(photo.src, maxSide = 2560) }
-        compose.setContent { ParleyTheme(false) { AppRoot() } }
-        compose.onNodeWithText("Updates").performClick()
-        shot("14-updates")
-        compose.waitForIdle(); println("wheel running")
-        compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Morning", substring = true)).performClick()
-        Thread.sleep(1500); compose.waitForIdle(); println("wheel seen ${compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().size}"); shot("zz-run")
-    }
-
-    @Test
     fun statuses() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
@@ -598,11 +554,9 @@ class ScreenShots {
         compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Morning", substring = true)).performClick()
         val until = System.currentTimeMillis() + 10_000
         while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().isEmpty()) {
-            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             compose.mainClock.advanceTimeBy(50)
             Thread.sleep(30)
         }
-        println("wheel list ${runBlocking { repo.engine.statusesOf(ana.me()!!.id) }.size} found ${compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().size}")
         compose.mainClock.advanceTimeBy(1200)
         compose.onRoot().captureRoboImage("$shots/15-status-text.png")
         compose.mainClock.advanceTimeBy(4000)
@@ -1308,6 +1262,8 @@ class ScreenShots {
         // Tapped, then Delete: the message stays up over the delete drawer too, never sinking over it.
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
+        // The clock is held here: the tap is taken in before time moves on.
+        compose.waitForIdle()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("Delete").onLast().performClick()
         repeat(6) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -1319,8 +1275,8 @@ class ScreenShots {
         shot("155-held-delete-settled")
         // Deleted for me from the message's menu: the copy goes where it stands (no ghost flying back), the row folds away.
         compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
-        for (z in 0..7) { println("DBG t$z " + (app.parley.android.ui.components.Menus.spec != null) + " leaving=" + app.parley.android.ui.components.Menus.leaving + " sheets=" + app.parley.android.ui.components.Sheets.open); compose.mainClock.advanceTimeBy(150); Thread.sleep(20) }
-        if (app.parley.android.ui.components.Menus.spec == null) { compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }; compose.mainClock.advanceTimeBy(600); println("DBG second try " + (app.parley.android.ui.components.Menus.spec != null)) }
+        // The clock is held here: the tap is taken in before time moves on.
+        compose.waitForIdle()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("Delete").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -1434,10 +1390,9 @@ class ScreenShots {
         shot("164a-dock-falling")
         frames(20)
         shot("164-dock-closed")
-        // Tapped, then More reactions: the message right on the sheet's top.
+        // Tapped (clear of the day in it, which is a link), then More reactions: the message right on the sheet's top.
         compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click(androidx.compose.ui.geometry.Offset(width * 0.3f, height * 0.85f)) }
         frames(20)
-        shot("zz-dock-tap")
         compose.onAllNodesWithContentDescription("More reactions").onFirst().performClick()
         frames(30)
         shot("165-held-on-sheet")
