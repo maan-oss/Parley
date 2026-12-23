@@ -231,12 +231,12 @@ internal fun PlanCosts(
             val small = P.type.footnote.copy(fontSize = 13.sp)
             Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp).semantics(mergeDescendants = true) { }) {
                 RollingText(money(split.total), P.type.title.copy(fontSize = 38.sp, lineHeight = 44.sp, letterSpacing = (-1.2).sp), c.foreground)
-                Canvas(Modifier.fillMaxWidth().padding(top = 10.dp).height(8.dp)) {
+                if (people.size > 1) Canvas(Modifier.fillMaxWidth().padding(top = 10.dp).height(8.dp)) {
                     val r = androidx.compose.ui.geometry.CornerRadius(size.height / 2)
                     drawRoundRect(Color.White.copy(alpha = 0.16f), cornerRadius = r)
                     if (part > 0.001f) drawRoundRect(accent, size = Size(max(size.height, size.width * part.coerceIn(0f, 1f)), size.height), cornerRadius = r)
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                if (people.size > 1) Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     if (mine != null) Txt(t("common.you") + " · " + money(yours), small, color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
                     androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
                     // "$24 each": the shared line's words without the total in front.

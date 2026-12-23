@@ -22,7 +22,7 @@ no brands. Each was fetched at 1800 by 2400 from the picture named beside its pa
 34  https://unsplash.com/photos/3jS4ikqbe1o  photo-1795817142129-a4c1085d5b3a
 35  https://unsplash.com/photos/5m-UdNC6YC4  photo-1587840856843-02422d531bab
 36  https://unsplash.com/photos/3BcNKoySAq0  photo-1603910234616-3b5f4a6be2b4
-37  https://unsplash.com/photos/_B0efO8WXXI  photo-1559627712-fa1c99c217a8
+37  https://unsplash.com/photos/_B0efO8WXXI  photo-1559627712-fa1c99c217a8  (letters painted on the piers taken off)
 38  https://unsplash.com/photos/1_xwVP_vsGY  photo-1780312239639-738b1da1dfa2
 39  https://unsplash.com/photos/Ye79mjjcllI  photo-1788843304208-e162c3f039d0
 40  https://unsplash.com/photos/wTgPXMAWAm4  photo-1630840274967-ece6eaa61dfc

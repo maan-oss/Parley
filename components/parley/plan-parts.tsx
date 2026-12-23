@@ -38,7 +38,7 @@ const coverGround = (i: number): string => PHOTO_GROUNDS[i - PLAN_PHOTO_FIRST] ?
 // `size`: a whole page or a wide head wears the largest copy, a card in a chat the middle one, a shelf's tile the small one
 // (scripts/plan-photos.mjs), so a picture is never drawn larger than it is, nor a big one fetched for a small place.
 // The v is raised when the pictures themselves change: their addresses are kept by browsers.
-const coverFile = (name: string) => `/plan-covers/${name}.webp?v=2`;
+const coverFile = (name: string) => `/plan-covers/${name}.webp?v=3`;
 export function coverStyle(cover: number, photo?: string | null, size: "page" | "card" | "tile" = "page"): CSSProperties {
   const i = coverShown(cover);
   const colours = photo ? undefined : COVER_COLOURS[i - PLAN_ART];

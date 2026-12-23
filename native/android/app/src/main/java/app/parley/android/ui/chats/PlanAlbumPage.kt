@@ -327,8 +327,8 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
         Box(Modifier.fillMaxWidth().weight(1f)) {
             // The plan's name, huge and faint, behind everything.
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val longest = if (a.title.length > 12) a.title.split(Regex("\\s+")).maxOf { it.length } * 1.15f else a.title.length.toFloat()
-                val sz = (maxWidth.value * 1.5f / max(5f, longest)).coerceIn(46f, 100f)
+                val longest = if (a.title.length > 12) max(a.title.length * 0.56f, a.title.split(Regex("\\s+")).maxOf { it.length } * 1.15f) else a.title.length.toFloat()
+                val sz = (maxWidth.value * 1.5f / max(5f, longest)).coerceIn(38f, 100f)
                 Txt(a.title, P.type.title.copy(fontSize = sz.sp, lineHeight = (sz * 0.95f).sp, letterSpacing = (-sz * 0.05f).sp), color = c.foreground.copy(alpha = 0.06f), weight = FontWeight.Black, align = TextAlign.Center, maxLines = 2, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
             }
             BoxWithConstraints(Modifier.fillMaxSize().then(hold)) {

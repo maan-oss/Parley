@@ -186,7 +186,7 @@ try {
   // The main bar and the caption slide away as the draw tools come in.
   const gone = await Promise.all([
     editor.getByRole("button", { name: "Close editor" }).waitFor({ state: "detached", timeout: 3000 }).then(() => true, () => false),
-    editor.getByLabel("Caption", { exact: true }).waitFor({ state: "detached", timeout: 3000 }).then(() => true, () => false),
+    A.waitForFunction(() => { const f = document.querySelector("[aria-label='Caption']")?.closest(".story-foot"); return !f || (f.inert && getComputedStyle(f).opacity === "0"); }, null, { timeout: 3000 }).then(() => true, () => false),
   ]);
   log(gone.every(Boolean), "Draw hides the main toolbar and the caption");
   await pickColour(A, editor, 0);
@@ -464,8 +464,9 @@ try {
     // The pen's size is in the draw dock, under the tools: its track fills from the right. The labels are in Arabic here, so the
     // slider is found by its place in the dock.
     const sizeSlider = rtlEditor.locator("input[type=range]").first();
-    const fill = await sizeSlider.evaluate((el) => el.style.background);
-    log(fill.includes("270deg"), "the pen size fills from the right", fill);
+    // Under the middle of its range, the knob stands in the right half when the track fills from the right.
+    const knob = await sizeSlider.evaluate((el) => { const w = el.parentElement.getBoundingClientRect(); const k = [...el.parentElement.querySelectorAll("span")].find((x) => x.style.transform.startsWith("translate(") && x.style.width); const r = k.getBoundingClientRect(); return { low: (el.value - el.min) / (el.max - el.min) < 0.5, right: r.x + r.width / 2 > w.x + w.width / 2 }; });
+    log(knob.low === knob.right, "the pen size fills from the right", JSON.stringify(knob));
     await shot(A, "9-a-draw-arabic.png");
     await A.keyboard.press("Escape");
     await rtlEditor.locator("[data-editor-tool=close]").click();

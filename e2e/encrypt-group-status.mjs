@@ -179,7 +179,7 @@ async function postText(page, text, audience = null) {
   await page.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await page.getByRole("slider", { name: "Colour", exact: true }).focus();
   await page.keyboard.press("Shift+ArrowRight");
-  await page.getByRole("button", { name: "Backgrounds", exact: true }).click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
   if (audience) {
     await page.locator("[data-audience]").first().click();
     await page.getByRole("radio", { name: audience, exact: true }).click();

@@ -377,7 +377,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
         <span className="size-10" />
       </div>
       {/* The plan's name, huge and faint, behind everything. */}
-      <p aria-hidden dir="auto" className="pointer-events-none absolute inset-x-0 top-[54px] line-clamp-2 px-3 text-center leading-[0.95] font-black tracking-[-0.055em] [overflow-wrap:anywhere] text-black/[0.055] dark:text-white/[0.06]" style={{ fontSize: `clamp(46px, ${Math.round((w * 1.5) / Math.max(5, title.length > 12 ? Math.max(...title.split(/\s+/).map((x) => x.length)) * 1.15 : title.length))}px, 100px)` }}>
+      <p aria-hidden dir="auto" className="pointer-events-none absolute inset-x-0 top-[54px] line-clamp-2 px-3 text-center leading-[0.95] font-black tracking-[-0.055em] [overflow-wrap:anywhere] text-black/[0.055] dark:text-white/[0.06]" style={{ fontSize: `clamp(38px, ${Math.round((w * 1.5) / Math.max(5, title.length > 12 ? Math.max(title.length * 0.56, ...title.split(/\s+/).map((x) => x.length * 1.15)) : title.length))}px, 100px)` }}>
         {title}
       </p>
       <div

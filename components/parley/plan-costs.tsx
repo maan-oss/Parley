@@ -111,6 +111,8 @@ export function PlanCosts({
           <p className="truncate text-[38px] leading-[44px] font-bold tracking-[-0.03em] tabular-nums" data-plan-costs-total>
             <RollingText text={money(split.total)} />
           </p>
+          {people.length > 1 && (
+          <>
           <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-foreground/[0.14]" aria-hidden>
             <div className="h-full rounded-full bg-(--plan-accent) transition-[width] duration-500 ease-out" style={{ width: `${(yours / split.total) * 100}%`, minWidth: yours > 0 ? 8 : 0 }} />
           </div>
@@ -119,6 +121,8 @@ export function PlanCosts({
             {/* "$24 each": the shared line's words without the total in front. */}
             {split.heads > 1 && !!split.each && !costs.some((c) => c.with?.length) && <span className="shrink-0">{t("chats.plan.costsEach", { total: "", each: money(split.each) }).replace(/^[\s·]+|[\s·]+$/g, "")}</span>}
           </p>
+          </>
+          )}
         </div>
       )}
 

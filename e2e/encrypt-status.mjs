@@ -216,7 +216,7 @@ try {
     // The colour is turned on a slider (status-composer.tsx): Home takes it to the start.
     await A.getByRole("slider", { name: "Colour", exact: true }).focus();
     await A.keyboard.press("Home");
-    await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
+    await A.getByRole("button", { name: "Done", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
     await showsAda(B, `${ADA.name}: ${TEXT}`);

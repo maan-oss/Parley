@@ -133,7 +133,7 @@ try {
   await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await A.getByRole("slider", { name: "Colour", exact: true }).focus();
   await A.keyboard.press("Home");
-  await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
+  await A.getByRole("button", { name: "Done", exact: true }).click();
   await A.waitForTimeout(400);
   const adaColour = await A.locator("[data-colour-toggle] span > span").first().evaluate((el) => getComputedStyle(el).backgroundColor);
   await A.getByRole("button", { name: "Share update" }).click();

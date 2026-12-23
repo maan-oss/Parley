@@ -498,7 +498,7 @@ try {
   await A.getByRole("menuitem", { name: "Call off" }).or(A.getByRole("button", { name: "Call off", exact: true })).first().click();
   await A.waitForTimeout(500);
   await shot(A, "3a-calloff.png");
-  await A.getByRole("dialog", { name: "Call off this plan?" }).getByRole("button", { name: "Call off", exact: true }).click();
+  await A.getByRole("alertdialog", { name: "Call off this plan?" }).getByRole("button", { name: "Call off", exact: true }).click();
   await check("Gus sees it's off, and who called it off", G.getByText("Ann called this plan off.", { exact: true }).waitFor({ timeout: 15_000 }));
   log((await G.locator("#plan-times, #plan-bring, #plan-asks, [data-plan-place], [data-plan-url]").count()) === 0, "off: the times, what to bring, the place's tile and the links are gone");
   log((await G.locator("[data-plan-people]").count()) === 1 && (await G.locator("[data-plan-host]").count()) === 1, "off: who hosted and who was coming stay");
