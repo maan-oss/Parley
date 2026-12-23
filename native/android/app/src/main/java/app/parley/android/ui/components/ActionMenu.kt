@@ -213,7 +213,8 @@ object Menus {
             val up = tall > 0 && from + tall > floor && (if (key != null) anchor.bottom else anchor.top) - tall > 12.dp.toPx()
             val y = when { up && key != null -> anchor.bottom - tall; up -> anchor.top - 6.dp.toPx() - tall; else -> from.coerceAtMost(max(12.dp.toPx(), floor - tall)) }
             val panel = Rect(x, y, x + w, y + max(1, tall))
-            val now = { clock.tick; m.frame(panel, anchor, key != null, if (up) 1f else 0f, 32.dp.toPx(), d) }
+            // Gone, it draws nothing from that very frame, the one the key shows again in: the two are never seen at once.
+            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, anchor, key != null, if (up) 1f else 0f, 32.dp.toPx(), d) }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(52.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Transparent) { 1f }
@@ -290,8 +291,17 @@ object Menus {
                 val x = (if (spec.fromStart) anchor.left else anchor.right - w).coerceIn(8.dp.toPx(), window.width - w - 8.dp.toPx())
                 val floor = window.height - 12.dp.toPx() - navBar()
                 val below = anchor.bottom + 6.dp.toPx()
-                val up = tall > 0 && below + tall > floor
-                val y = if (up) (anchor.top - 6.dp.toPx() - tall).coerceAtLeast(12.dp.toPx()) else below
+                val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + 8.dp.toPx()
+                val roomBelow = floor - below
+                val roomAbove = anchor.top - 6.dp.toPx() - ceiling
+                // Which side it hangs on is settled once, from its whole height (measured with the screen to itself on its first,
+                // unseen frame): under what it came from, over it, or, with room on neither side, up from the foot across it.
+                // (Measured in the room under it, it was cut to that room and so always seemed to fit.)
+                var side by remember { mutableStateOf<Int?>(null) }
+                if (side == null && tall > 0) side = if (tall <= roomBelow) 0 else if (tall <= roomAbove) 1 else 2
+                val up = side == 1 || side == 2
+                val most = when (side) { null, 2 -> floor - ceiling; 1 -> roomAbove; else -> roomBelow }
+                val y = when (side) { 1 -> anchor.top - 6.dp.toPx() - tall; 2 -> floor - tall; else -> below }
                 val originX = ((anchor.center.x - x) / w).coerceIn(0.06f, 0.94f)
                 Column(
                     Modifier
@@ -305,7 +315,7 @@ object Menus {
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             transformOrigin = TransformOrigin(originX, if (up) 1f else 0f)
                         }
-                        .heightIn(max = with(density) { (floor - y).coerceAtLeast(120f).toDp() }),
+                        .heightIn(max = most.coerceAtLeast(120f).toDp()),
                     horizontalAlignment = if (spec.fromStart) Alignment.Start else Alignment.End,
                 ) {
                     spec.top?.let { it(); Spacer(Modifier.height(8.dp)) }

@@ -8,6 +8,7 @@ import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
 import kotlin.math.roundToInt
 import androidx.compose.ui.semantics.liveRegion
@@ -278,14 +279,18 @@ private fun keySymbol(icon: LineIcon): Dp = when (icon) {
 fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, size: Dp = KEY, iconSize: Dp = 0.dp, dark: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     val c = P.colors
     val small = size < 36.dp
+    // Where it is, so a menu it opens can come out of it, and it is hidden while its glass is the menu's.
+    val at = remember { arrayOf(androidx.compose.ui.geometry.Rect.Zero) }
     Box(
         modifier
             .size(if (small) size else KEY)
+            .onGloballyPositioned { at[0] = it.boundsInWindow() }
+            .graphicsLayer { alpha = if (Menus.took(at[0])) 0f else 1f; clip = false }
             .semantics {
                 contentDescription = label
                 role = Role.Button
             }
-            .press(enabled = enabled, onClick = onClick)
+            .press(enabled = enabled) { if (!dark) Menus.from(icon, keySymbol(icon), at[0]); onClick() }
             .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
@@ -599,6 +604,8 @@ object Toasts {
                     scaleX = s
                     scaleY = s
                     clip = false
+                    // Faded as it is drawn: a layer of its own would cut its shadow off square.
+                    compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                 }
                 .widthIn(max = 420.dp)
                 .pointerInput(item) {

@@ -90,13 +90,15 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
     val source = LocalGlassSource.current
     val touch = remember { GlassTouch() }
     if (source == null) return@composed this.then(GlassPieceElement(c, shape, Face.Flat, if (tint.alpha > 0f) tint.compositeOver(solid) else solid, lifted, deep, true, touch)).clip(shape)
-    val shaded = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    val shaded = lensAble
     val base = this.then(GlassPieceElement(c, shape, Face.None, Color.Transparent, lifted, deep, true, touch))
     val edge = remember { GlassEdge() }
     base.drawBackdrop(
         backdrop = source,
         shape = { shape },
         effects = effects@{
+            // What moves it is read first, laid out or not: only what is read here redraws it when it changes.
+            val lit = touch.light
             // Attached before it was laid out: there is nothing to light yet.
             if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
             val short = size.minDimension / density
@@ -108,7 +110,6 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
                 edge.fit(shape, size, layoutDirection, this, c.dark)
                 val r = edge.radii
                 val pad = padding
-                val lit = touch.light
                 runtimeShaderEffect("parley-glass", GLASS_AGSL, "content") {
                     setFloatUniform("offset", -pad, -pad)
                     setFloatUniform("size", size.width / density, size.height / density)
@@ -143,6 +144,44 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
         },
     )
 }
+
+/** Glass of two bodies that melt into each other, drawn over this whole area (a menu coming out of its key). Android 13 and up. */
+internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier = this.drawBackdrop(
+    backdrop = source,
+    shape = { androidx.compose.ui.graphics.RectangleShape },
+    effects = effects@{
+        val f = frame()
+        if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
+        blur(blurRadius(FROST * density))
+        val pad = padding
+        val o = origin()
+        fun dp(v: Float) = v / density
+        val short = minOf(f.panel.width, f.panel.height) / density
+        runtimeShaderEffect("parley-melt", MELT_AGSL, "content") {
+            setFloatUniform("offset", -pad, -pad)
+            setFloatUniform("size", dp(size.width), dp(size.height))
+            setFloatUniform("radii", 0f, 0f, 0f, 0f)
+            setFloatUniform("px", density)
+            setFloatUniform("dark", if (c.dark) 1f else 0f)
+            setFloatUniform("optics", minOf(20f, maxOf(short, 44f) * 0.25f), minOf(1f, 120f / maxOf(1f, short)), 0f, 0f)
+            val t = faceTone(c.dark)
+            setFloatUniform("tone", t[0], t[1], t[2], t[3])
+            setFloatUniform("lights", if (c.dark) 0.275f else 0.198f, if (c.dark) 0.0825f else 0.099f, 0f)
+            setFloatUniform("paper", if (c.dark) 0f else PAPER)
+            setFloatUniform("reach", 40f)
+            setFloatUniform("tint", 0f, 0f, 0f, 0f)
+            setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)
+            setFloatUniform("bodyA", dp(f.panel.center.x - o.x), dp(f.panel.center.y - o.y), dp(f.panel.width / 2f), dp(f.panel.height / 2f))
+            setFloatUniform("bodyB", dp(f.key.center.x - o.x), dp(f.key.center.y - o.y), if (f.keyScale > 0.01f) dp(f.key.width / 2f) else 0f, dp(f.key.height / 2f))
+            setFloatUniform("corners", dp(f.corner), 999f)
+            setFloatUniform("melt", dp(f.merge))
+            setFloatUniform("shadow", if (c.dark) 0.36f else 0.13f)
+            setFloatUniform("seen0", f.alpha)
+        }
+    },
+    highlight = null,
+    shadow = null,
+)
 
 /** globals.css glass-clear: clear glass over a picture or a video (a play key, a photo's time): a breath of shade and the same rim. */
 fun Modifier.clearGlass(shape: Shape): Modifier = this

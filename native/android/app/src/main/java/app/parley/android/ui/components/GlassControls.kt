@@ -640,7 +640,7 @@ fun PageDots(count: Int, at: Int, modifier: Modifier = Modifier, bare: Boolean =
     val shown = min(count, most)
     val first = (at - shown / 2).coerceIn(0, count - shown)
     androidx.compose.foundation.layout.Row(
-        modifier.height(36.dp).then(if (bare) Modifier else Modifier.liquidGlass(c, CircleShape, deep = true))
+        modifier.height(36.dp).then(if (bare) Modifier else Modifier.liquidGlass(c, CircleShape))
             .pointerInput(count) {
                 awaitEachGesture {
                     if (go == null) return@awaitEachGesture

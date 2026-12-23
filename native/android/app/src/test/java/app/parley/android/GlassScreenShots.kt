@@ -35,6 +35,7 @@ import app.parley.android.ui.components.GlassOver
 import app.parley.android.ui.components.KeyPart
 import app.parley.android.ui.components.PillKey
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.boundsInto
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.liquidGlass
@@ -174,4 +175,57 @@ class GlassScreenShots {
 
     @Test fun controlsLight() = controls(false, "g1-light")
     @Test fun controlsDark() = controls(true, "g1-dark")
+
+    /** A page of rows with a key at its corner, whose menu, a question and a notice are opened over it and filmed. */
+    private fun floats(dark: Boolean, name: String, kind: Int) {
+        app.parley.android.ui.components.Menus.clear(); app.parley.android.ui.components.Dialogs.clear(); app.parley.android.ui.components.Toasts.clear()
+        File(shots).listFiles()?.filter { it.name.startsWith("$name-") }?.forEach { it.delete() }
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ParleyTheme(dark) {
+            val src = rememberGlassSource(P.colors.background)
+            Box(Modifier.fillMaxSize().background(P.colors.background)) {
+                Box(Modifier.fillMaxSize().glassSource(src)) {
+                    Behind(kind)
+                    val own = rememberGlassSource(P.colors.background)
+                    Box(Modifier.fillMaxSize().glassSource(own)) { Behind(kind) }
+                    GlassOver(own) { Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End)) {
+                        var at by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+                        fun item(k: String, l: String, i: app.parley.android.ui.icons.LineIcon, danger: Boolean = false, div: Boolean = false) = app.parley.android.ui.components.MenuItem(k, l, i, danger, divider = div) {}
+                        CircleButton(Lucide.ellipsis, "More", Modifier.boundsInto { at = it }) {
+                            app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(item("a", "Select chats", Lucide.check), item("b", "Mark all as read", Lucide.messageCircle), item("c", "Starred", Lucide.camera), item("d", "Archive", Lucide.settings, div = true), item("e", "Delete all", Lucide.x, true, true)), anchor = at))
+                        }
+                        CircleButton(Lucide.plus, "New") {}
+                    } }
+                }
+                GlassOver(src) {
+                    app.parley.android.ui.components.Menus.Host()
+                    app.parley.android.ui.components.Dialogs.Host()
+                    app.parley.android.ui.components.Toasts.Host()
+                }
+            }
+        } }
+        compose.mainClock.advanceTimeBy(300)
+        val root = compose.onRoot()
+        var n = 0
+        fun film(tag: String, frames: Int, by: Long) { for (f in 0 until frames) { compose.mainClock.advanceTimeBy(by); root.captureRoboImage("$shots/$name-$tag${(n++).toString().padStart(2, '0')}.png") } }
+        compose.onNodeWithContentDescription("More").performTouchInput { down(center) }
+        film("press", 2, 48)
+        compose.onNodeWithContentDescription("More").performTouchInput { up() }
+        film("open", 14, 32)
+        compose.mainClock.advanceTimeBy(700); film("rest", 1, 16)
+        app.parley.android.ui.components.Menus.close()
+        film("shut", 14, 32)
+        compose.mainClock.advanceTimeBy(800); film("back", 1, 16)
+        app.parley.android.ui.components.Confirm.show("Delete this chat?", "It goes from this phone and your other devices. Messages others have stay with them.", "Delete", true) {}
+        film("ask", 6, 48)
+        compose.mainClock.advanceTimeBy(500); film("asked", 1, 16)
+        app.parley.android.ui.components.Dialogs.close(); compose.mainClock.advanceTimeBy(700)
+        app.parley.android.ui.components.Toasts.show("Ravi moved to Archive")
+        film("note", 6, 48)
+        app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("common.copied"))
+        compose.mainClock.advanceTimeBy(900); film("noted", 1, 16)
+        compose.mainClock.autoAdvance = true
+    }
+    @Test fun floatsLight() = floats(false, "g2-light", 1)
+    @Test fun floatsDark() = floats(true, "g2-dark", 0)
 }

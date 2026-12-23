@@ -52,7 +52,7 @@ fun glassOn(ground: Color, dark: Boolean): Color {
     return Color(ch(ground.red), ch(ground.green), ch(ground.blue), 1f)
 }
 
-internal const val GLASS_AGSL = """
+private const val GLASS_BASE = """
 uniform shader content;
 uniform float2 offset;
 uniform float2 size;
@@ -74,26 +74,7 @@ float3 at(float2 p) {
   return float3(c.rgb) + ground.rgb * (1.0 - float(c.a));
 }
 
-// The signed distance to the edge, and the way out of it.
-float3 field(float2 p) {
-  float2 h = size * 0.5;
-  float2 rel = p - h;
-  float r = rel.x < 0.0 ? (rel.y < 0.0 ? radii.x : radii.w) : (rel.y < 0.0 ? radii.y : radii.z);
-  float2 s = float2(rel.x < 0.0 ? -1.0 : 1.0, rel.y < 0.0 ? -1.0 : 1.0);
-  float2 q = abs(rel) - (h - r);
-  if (q.x > 0.0 && q.y > 0.0) {
-    float d = max(length(q), 1e-4);
-    return float3(d - r, q / d * s);
-  }
-  float edge = max(q.x, q.y) - r;
-  if (max(q.x, q.y) > 0.0) return float3(edge, (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0)) * s);
-  float diff = abs(q.x - q.y);
-  float scale = max(optics.x * 0.35, 1.0);
-  float e = diff > 18.0 * scale ? 0.0 : exp(-diff / scale);
-  float2 n = (q.x > q.y ? float2(1.0, e) : float2(e, 1.0)) / sqrt(1.0 + e * e);
-  return float3(edge, n * s);
-}
-
+//FIELD
 float lens(float within, float band) {
   float t = clamp(within / max(band, 1e-4), 0.0, 1.0);
   return 1.0 - sqrt(t * (2.0 - t));
@@ -119,12 +100,12 @@ float rim(float d, float width) {
 
 half4 main(float2 coord) {
   float2 p = (coord + offset) / px;
-  float3 f = field(p);
+  float4 f = field(p);
   float d = f.x;
   float2 n = f.yz;
-  if (d > 1.5) return half4(0.0);
+  //OUTSIDE
   float within = max(-d, 0.0);
-  float half0 = min(size.x, size.y) * 0.5;
+  float half0 = f.w;
   float radius = max(half0, 1.0);
   float band = clamp(optics.x, 1.0, radius);
   float bend = within < band ? radius * optics.y * lens(within, band) : 0.0;
@@ -181,9 +162,76 @@ half4 main(float2 coord) {
       }
     }
   }
-  return half4(half3(clamp(seen, 0.0, 1.0)), 1.0);
+  //END
 }
 """
+
+private const val FIELD_ONE = """
+// The signed distance to the edge, and the way out of it.
+float4 field(float2 p) {
+  float2 h = size * 0.5;
+  float2 rel = p - h;
+  float r = rel.x < 0.0 ? (rel.y < 0.0 ? radii.x : radii.w) : (rel.y < 0.0 ? radii.y : radii.z);
+  float2 s = float2(rel.x < 0.0 ? -1.0 : 1.0, rel.y < 0.0 ? -1.0 : 1.0);
+  float2 q = abs(rel) - (h - r);
+  if (q.x > 0.0 && q.y > 0.0) {
+    float d = max(length(q), 1e-4);
+    return float4(d - r, q / d * s, min(h.x, h.y));
+  }
+  float edge = max(q.x, q.y) - r;
+  if (max(q.x, q.y) > 0.0) return float4(edge, (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0)) * s, min(h.x, h.y));
+  float diff = abs(q.x - q.y);
+  float scale = max(optics.x * 0.35, 1.0);
+  float e = diff > 18.0 * scale ? 0.0 : exp(-diff / scale);
+  float2 n = (q.x > q.y ? float2(1.0, e) : float2(e, 1.0)) / sqrt(1.0 + e * e);
+  return float4(edge, n * s, min(h.x, h.y));
+}
+
+"""
+
+/** Two bodies melted into one by a smooth minimum (a menu's panel and the key it comes out of). */
+private const val FIELD_TWO = """
+uniform float4 bodyA;    // middle, half size
+uniform float4 bodyB;
+uniform float2 corners;
+uniform float melt;
+uniform float shadow;
+uniform float seen0;
+float4 body(float2 p, float4 b, float r0) {
+  float r = min(r0, min(b.z, b.w));
+  float2 rel = p - b.xy;
+  float2 s = float2(rel.x < 0.0 ? -1.0 : 1.0, rel.y < 0.0 ? -1.0 : 1.0);
+  float2 q = abs(rel) - (b.zw - r);
+  float l = min(b.z, b.w);
+  if (q.x > 0.0 && q.y > 0.0) { float d = max(length(q), 1e-4); return float4(d - r, q / d * s, l); }
+  float edge = max(q.x, q.y) - r;
+  if (max(q.x, q.y) > 0.0) return float4(edge, (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0)) * s, l);
+  float diff = abs(q.x - q.y);
+  float scale = max(optics.x * 0.35, 1.0);
+  float e = diff > 18.0 * scale ? 0.0 : exp(-diff / scale);
+  float2 n = (q.x > q.y ? float2(1.0, e) : float2(e, 1.0)) / sqrt(1.0 + e * e);
+  return float4(edge, n * s, l);
+}
+float4 field(float2 p) {
+  float4 a = body(p, bodyA, corners.x);
+  if (bodyB.z <= 0.5) return a;
+  float4 b = body(p, bodyB, corners.y);
+  float k = max(melt, 1e-3);
+  float s = clamp(0.5 + 0.5 * (b.x - a.x) / k, 0.0, 1.0);
+  float2 n = mix(b.yz, a.yz, s);
+  return float4(mix(b.x, a.x, s) - k * s * (1.0 - s), n / max(length(n), 1e-3), mix(b.w, a.w, s));
+}
+float soft(float x) { return 1.0 - smoothstep(-1.0, 1.0, x); }
+"""
+
+internal val GLASS_AGSL = GLASS_BASE.replace("//FIELD", FIELD_ONE).replace("//OUTSIDE", "if (d > 1.5) return half4(0.0);").replace("//END", "return half4(half3(clamp(seen, 0.0, 1.0)), 1.0);")
+
+internal val MELT_AGSL = GLASS_BASE.replace("//FIELD", FIELD_TWO).replace("//OUTSIDE", """
+  float inside = 1.0 - smoothstep(-0.8 / px, 0.8 / px, d);
+  float dim = shadow * soft(field(p - float2(0.0, 8.0)).x / 40.0);
+  float line = rim(d, 0.85) * mix(mix(0.05, 0.2, abs(n.x)), mix(0.1, 0.42, abs(n.x)), dark);
+  half4 around = half4(0.0, 0.0, 0.0, half((dim + line * (1.0 - dim)) * (1.0 - inside)));
+  if (inside <= 0.0) return around * half(seen0);""").replace("//END", "return (half4(half3(clamp(seen, 0.0, 1.0)), 1.0) * half(inside) + around) * half(seen0);")
 
 /** The outline of a piece and the two lines of light and shade drawn on it, kept until its size changes. */
 internal class GlassEdge {

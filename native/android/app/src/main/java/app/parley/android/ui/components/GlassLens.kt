@@ -214,7 +214,8 @@ half4 main(float2 coord) {
 }
 """
 
-internal val lensAble = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+/** Whether this phone draws glass with shaders: Android 13 and up, and its own compiler takes every one of them (asked once). */
+internal val lensAble: Boolean by lazy { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && runCatching { listOf(GLASS_AGSL, MELT_AGSL, BEND_AGSL, SHELL_AGSL, KNOB_AGSL).forEach { RuntimeShader(it) } }.isSuccess }
 
 @RequiresApi(33)
 private fun RuntimeShader.common(lens: Rect, density: Float, dark: Boolean, lift: Float, expansion: Float) {

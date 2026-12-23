@@ -761,11 +761,13 @@ html[data-theme-switch] *::after {
   --bubble-in-shadow: inset 0 0 0 2px var(--ink-line), inset 0 0 0 0 transparent, 3px 3.5px 0 var(--ink-line);
 }
 [data-chat-bubble="pop"] [data-bubble-face][data-mine] {
-  box-shadow: inset 0 0 0 2px var(--ink-line), inset 0 0 0 0 transparent, -3px 3.5px 0 var(--ink-line);
+  box-shadow: inset 0 0 0 2px var(--mine-line), inset 0 0 0 0 transparent, -3px 3.5px 0 var(--ink-line);
 }
 .dark [data-chat-bubble="pop"] { --ink-line: #f2ede3; }
+/* Round a sent bubble, whatever stands out against its colour: ink, or paper round a black one. */
+[data-chat-bubble="pop"] [data-bubble-face][data-mine] { --mine-line: #1f1d1a; --mine-line: oklch(from var(--bubble-out) clamp(0.23, (0.42 - l) * 1000, 0.96) 0.012 85); }
 /* The tail's outline, all but the side that meets the bubble. */
-[data-chat-bubble="pop"] [data-tail] { overflow: visible; stroke: var(--ink-line); stroke-width: 2px; stroke-linejoin: round; stroke-dasharray: 27.5 100; }
+[data-chat-bubble="pop"] [data-tail] { overflow: visible; stroke: var(--mine-line, var(--ink-line)); stroke-width: 2px; stroke-linejoin: round; stroke-dasharray: 27.5 100; }
 
 /* The colours of a payment's state, in a sent bubble and in a received one: the light ones on the ink, the deep ones on the
    white, and the other way round at night. */
