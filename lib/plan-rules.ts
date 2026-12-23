@@ -67,5 +67,4 @@ export const PLAN_COVER_COLOURS: readonly (readonly [string, string, string])[] 
   ["#ffd766", "#efa72c", "#b26713"],
 ];
 
-// A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).
-export const PLAN_LINK_RE = /https?:\/\/([^\s/]+)\/plan\/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})/;
+export { PLAN_LINK_RE } from "./small";

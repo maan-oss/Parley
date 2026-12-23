@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PLAN_LINK_RE } from "@/lib/plan-rules";
+import { PLAN_LINK_RE } from "@/lib/small";
 import type { Message } from "@/lib/types";
 import type { Translate } from "@/lib/i18n";
 

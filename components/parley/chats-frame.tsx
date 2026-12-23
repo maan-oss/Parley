@@ -10,7 +10,7 @@ import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { setPageVar } from "@/lib/page-vars";
 import { isBroadcastId } from "@/lib/groups";
-import { isAssistantId } from "@/lib/assistant/ask";
+import { isAssistantId } from "@/lib/small";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";

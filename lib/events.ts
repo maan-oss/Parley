@@ -20,8 +20,7 @@ export const EVENT_LENGTH_MS = 60 * 60_000;
 // How an event can repeat: every week or every month, on the same weekday or date, at the same time where its maker is.
 export type EventRepeat = "weekly" | "monthly";
 
-// The most guests one person can bring to an event that allows them.
-export const EVENT_GUESTS_MAX = 5;
+export { EVENT_GUESTS_MAX } from "./small";
 
 // An event's times, from its sealed meta: its first start, its length, and how it repeats.
 interface EventTimes {

@@ -1,4 +1,4 @@
-import { DAY } from "./defaults";
+import { DAY } from "./small";
 import { clockOffset } from "./clock";
 import type { Chat, Id, Status, User } from "./types";
 

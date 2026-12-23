@@ -68,6 +68,7 @@ import type { Report, SendFile, SendSpec, UploadOutcome } from "./upload";
 const EarlierOffer = lazyPart(() => import("./history-offer").then((m) => m.EarlierOffer));
 
 const uploadCode = () => import("./upload");
+import { loadGlass } from "./glass-late";
 import { EARLIER_STORED, HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
@@ -730,6 +731,16 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const meetOn = !!state.meet?.area || (state.meet?.languages.length ?? 0) > 0 || (state.meet?.interests.length ?? 0) > 0;
   useEffect(() => (meId ? whenIdle(() => import("./tab-data").then((m) => m.warmTabs(meetOn)).catch(() => undefined), 1400) : undefined), [meId, meetOn]);
   // The empty screens' pictures too, so a tab opened for the first time draws its picture with its words (empty-art.tsx).
+  // The lens of a switch and the melt of a menu (glass-late.ts): at the first touch, or once the page has settled.
+  useEffect(() => {
+    const now = () => void loadGlass();
+    window.addEventListener("pointerdown", now, { capture: true, once: true, passive: true });
+    const stop = whenIdle(loadGlass, 500);
+    return () => {
+      window.removeEventListener("pointerdown", now, { capture: true });
+      stop();
+    };
+  }, []);
   useEffect(() => (meId ? whenIdle(() => import("./empty-art").then((m) => m.warmEmptyArt()).catch(() => undefined), 600) : undefined), [meId]);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
   const lessDataCalls = state.settings.lessDataCalls;

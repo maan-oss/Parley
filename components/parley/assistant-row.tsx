@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
-import { ASSISTANT_ID } from "@/lib/assistant/ask";
+import { ASSISTANT_ID } from "@/lib/small";
 import { conversation, inList } from "@/lib/assistant/conversation";
 import { spring } from "./ui";
 import { useI18n } from "./i18n";

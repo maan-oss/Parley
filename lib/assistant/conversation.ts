@@ -1,7 +1,8 @@
 // The Parley AI chat's conversation, kept on this device only (localStorage): it is never sent to Parley's servers, never
 // synced to other devices and never in a backup. One conversation, the newest turns kept, cleared from the chat's menu.
 
-import { ASSISTANT_ID, type Turn } from "./ask";
+import type { Turn } from "./ask";
+import { ASSISTANT_ID } from "../small";
 
 const KEY = "parley.ai.chat";
 const SHOWN_KEY = "parley.ai.inList";

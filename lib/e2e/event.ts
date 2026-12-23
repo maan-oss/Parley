@@ -4,7 +4,7 @@
 // worked out here, from each answer that opens. An event from before events were sealed keeps its plain answers (meta.rsvps).
 import type { Id, Meta, RsvpChoice } from "../types";
 import { newKey, openWith, sealWith } from "./secret";
-import { EVENT_GUESTS_MAX } from "../events";
+import { EVENT_GUESTS_MAX } from "../small";
 
 const CHOICES: RsvpChoice[] = ["yes", "maybe", "no"];
 

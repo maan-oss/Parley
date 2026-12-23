@@ -10,9 +10,9 @@ import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Ellipsis, Lock, MoreHorizontal, Plus, X, type LucideIcon, type LucideProps } from "lucide-react";
-import { meltMenu, type Melt } from "@/lib/menu-melt";
+import type { Melt } from "@/lib/menu-melt";
 import { cn } from "@/lib/cn";
-import { GlassSwitch } from "./glass-controls";
+import { holdStill, loadGlass, menuMelt, useGlassSwitch } from "./glass-late";
 import { pageVar, setPageVar } from "@/lib/page-vars";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
@@ -1114,13 +1114,42 @@ const SWELL = springCss(0.26, 0);
 // shrink back to the thumb and the glass clearing to black, from the same moment, with no overshoot past the end of the track.
 const SETTLE = springCss(0.4, 0);
 
-// The app's one switch (glass-controls.tsx).
+// The app's one switch (glass-controls.tsx); until its code is here, the same switch drawn still, which a tap works (glass-late.ts).
 export function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   const { dir } = useI18n();
   // Kept live through a change of theme (Pure black, light and dark): the page's crossfade leaves the switch out of its
   // pictures and the one-frame hold on transitions passes it by, so its knob slides every time, whichever way the page goes.
   const vt = `switch-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  return <GlassSwitch checked={checked} onChange={onChange} label={label} disabled={disabled} rtl={dir === "rtl"} style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} />;
+  const rtl = dir === "rtl";
+  const style = { viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties;
+  const Glass = useGlassSwitch();
+  const [focused, setFocused] = useState(false);
+  useEffect(() => void loadGlass(), []);
+  if (Glass) return <Glass checked={checked} onChange={onChange} label={label} disabled={disabled} rtl={rtl} autoFocus={focused} style={style} />;
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      aria-disabled={disabled || undefined}
+      data-keep-motion
+      style={style}
+      onClick={() => !disabled && onChange(!checked)}
+      onPointerDown={() => holdStill(true)}
+      onPointerUp={() => holdStill(false)}
+      onPointerCancel={() => holdStill(false)}
+      onPointerLeave={() => holdStill(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      className={cn("press-quiet hit-area relative isolate h-7 w-[63px] shrink-0 touch-pan-y rounded-full select-none", disabled && "opacity-50")}
+    >
+      <span aria-hidden className={cn("absolute inset-0 rounded-full", checked ? "bg-(--metal-mid)" : "bg-(--glass-track)")} />
+      <span aria-hidden className="glass-lens pointer-events-none absolute top-0 left-0 overflow-hidden rounded-full" style={{ width: 37, height: 24, transform: `translate(${checked !== rtl ? 24 : 2}px, 2px)` }}>
+        <span className={cn("absolute inset-0 rounded-full bg-white", checked && "dark:bg-(--metal-text)")} />
+      </span>
+    </button>
+  );
 }
 
 // The check on a picked choice. It pops in as the choice is picked and shrinks away when it is dropped, so the
@@ -4134,9 +4163,10 @@ function MenuLayer({
       column.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
       return;
     }
-    if (button && opener && from) {
+    const melts = menuMelt();
+    if (button && opener && from && melts) {
       // The key's own glass swells into the card, which it covers, and is drawn back into it on closing (lib/menu-melt.ts).
-      melt.current = meltMenu(el, opener, from);
+      melt.current = melts(el, opener, from);
       melt.current.open();
       return;
     }

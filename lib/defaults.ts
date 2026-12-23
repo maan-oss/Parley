@@ -1,3 +1,4 @@
+import { DAY } from "./small";
 import { isLang } from "./i18n/languages";
 import type { AutoDownload, AutoMediaKind, Chat, MediaAutoDownload, Settings, State, User } from "./types";
 import { EMPTY_MEET } from "./meet";
@@ -8,10 +9,9 @@ import { isThemeMode } from "./theme";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, DEFAULT_CHAT_STYLE, isAppIcon, isAppTheme, isChatStyle } from "./billing-rules";
 import { DEFAULT_RINGTONE, isRingtoneChoice } from "./ringtones";
 
-const MIN = 60_000;
 const ROAMING_KINDS: unknown[] = ["photos", "videos", "audio", "documents"];
 const CLEANUPS: unknown[] = ["off", "30d", "90d", "1y"];
-export const DAY = 24 * 60 * MIN;
+export { DAY };
 
 export function defaultSettings(): Settings {
   return {

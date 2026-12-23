@@ -89,7 +89,7 @@ class SwitchMotion {
   }
 }
 
-export function GlassSwitch({ checked, onChange, label, disabled = false, rtl = false, className, style }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean; rtl?: boolean; className?: string; style?: CSSProperties }) {
+export function GlassSwitch({ checked, onChange, label, disabled = false, rtl = false, autoFocus = false, className, style }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean; rtl?: boolean; /** It took the place of the still one, which had the focus (ui.tsx, Switch). */ autoFocus?: boolean; className?: string; style?: CSSProperties }) {
   const root = useRef<HTMLButtonElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
   const knob = useRef<HTMLSpanElement>(null);
@@ -175,6 +175,7 @@ export function GlassSwitch({ checked, onChange, label, disabled = false, rtl = 
       ref={root}
       type="button"
       role="switch"
+      autoFocus={autoFocus}
       aria-checked={checked}
       aria-label={label}
       aria-disabled={disabled || undefined}
