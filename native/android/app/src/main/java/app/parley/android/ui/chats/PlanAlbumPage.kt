@@ -120,7 +120,8 @@ import kotlin.math.sqrt
 // neighbours pressed to slivers at the edges, and the time it was taken on a tag standing in a ruler that rises towards it.
 
 internal class AlbumPhoto(val id: String, val who: String, val at: Long)
-internal class AlbumFace(val name: String, val hue: Int, val photo: String)
+/** `full`: the name a face's letters come from (yours, where the words say "You"). */
+internal class AlbumFace(val name: String, val hue: Int, val photo: String, val full: String = name)
 internal class AlbumOf(val id: String, val key: String, val title: String, val photos: List<AlbumPhoto>, val face: (String) -> AlbumFace)
 
 internal object PlanAlbumDrawer {
@@ -437,7 +438,7 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
                         ) {
                             Box(Modifier.graphicsLayer { val k = lean.value; scaleX = 1f - 0.12f * k; scaleY = scaleX; translationX = (mx - g.x) * 0.06f * k * density.density; translationY = (my - g.y) * 0.06f * k * density.density }.border(3.dp, c.background, CircleShape)) {
                                 if (id == "+") Box(Modifier.size(48.dp).clip(CircleShape).background(c.foreground), contentAlignment = Alignment.Center) { Txt("+" + Fmt.number(counts.size - 7), P.type.subhead.copy(fontSize = 15.sp), color = c.background, weight = FontWeight.SemiBold) }
-                                else a.face(id).let { Avatar(it.name, it.hue, it.photo, 48.dp) }
+                                else a.face(id).let { Avatar(it.full, it.hue, it.photo, 48.dp) }
                             }
                             if (id != "+") Txt(a.face(id).name, P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = 4.dp).clip(CircleShape).background(c.field).padding(horizontal = 8.dp, vertical = 2.dp))
                         }
@@ -458,14 +459,14 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (done) {
                             Sentence("chats.plan.albumLine3", listOf("photos" to { Chip { Stack3(a, tiles); ChipWord(Fmt.number(total)) } }, "days" to { Chip { ChipWord(dayCount(daysOver(a.photos))) } }))
-                            counts.firstOrNull()?.let { (w, n) -> Sentence("chats.plan.albumLine4", listOf("name" to { Chip { a.face(w).let { Avatar(it.name, it.hue, it.photo, 20.dp); ChipWord(it.name) } } }, "count" to { Chip { ChipWord(Fmt.number(n)) } })) }
+                            counts.firstOrNull()?.let { (w, n) -> Sentence("chats.plan.albumLine4", listOf("name" to { Chip { a.face(w).let { Avatar(it.full, it.hue, it.photo, 20.dp); ChipWord(it.name) } } }, "count" to { Chip { ChipWord(Fmt.number(n)) } })) }
                         } else {
                             Sentence("chats.plan.albumLine1", listOf(
-                                "friends" to { Chip { Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { counts.take(4).forEach { (w, _) -> a.face(w).let { Avatar(it.name, it.hue, it.photo, 20.dp, Modifier.border(1.5.dp, c.field, CircleShape)) } } }; ChipWord(if (counts.size > 1) t("chats.plan.albumFriends", "count" to Fmt.number(counts.size)) else a.face(counts.firstOrNull()?.first.orEmpty()).name) } },
+                                "friends" to { Chip { Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { counts.take(4).forEach { (w, _) -> a.face(w).let { Avatar(it.full, it.hue, it.photo, 20.dp, Modifier.border(1.5.dp, c.field, CircleShape)) } } }; ChipWord(if (counts.size > 1) t("chats.plan.albumFriends", "count" to Fmt.number(counts.size)) else a.face(counts.firstOrNull()?.first.orEmpty()).name) } },
                                 "photos" to { Chip { Stack3(a, tiles); ChipWord(Fmt.number(total)) } },
                             ))
                             // Only while they gather: before that, the line above already says how many there are.
-                            if (count > 0) Sentence("chats.plan.albumLine2", listOf("count" to { Chip { RollingText(Fmt.number(count), P.type.subhead.copy(fontSize = 15.5.sp), c.foreground, FontWeight.SemiBold) } }))
+                            if (count > start) Sentence("chats.plan.albumLine2", listOf("count" to { Chip { RollingText(Fmt.number(count), P.type.subhead.copy(fontSize = 15.5.sp), c.foreground, FontWeight.SemiBold) } }))
                         }
                     }
                 }

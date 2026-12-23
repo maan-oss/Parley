@@ -161,6 +161,10 @@ object PlanOverlay {
 
     private var open by mutableStateOf<Opened?>(null)
     private var leaving by mutableStateOf(false)
+    private var full by mutableStateOf(false)
+
+    /** Open all the way: nothing under it can be seen, so it isn't drawn (AppRoot.kt). */
+    val covers: Boolean get() = full && open != null && !leaving
 
     /** Gone at once (an account signed out, another one in). */
     fun close() {
@@ -172,6 +176,7 @@ object PlanOverlay {
 
     fun show(id: String, key: String, from: Rect?) {
         leaving = false
+        full = false
         open = Opened(id, key, from)
     }
 
@@ -188,7 +193,10 @@ object PlanOverlay {
             if (!leaving) {
                 launch { fade.animateTo(1f, tween(140)) }
                 grow.animateTo(1f, spring(dampingRatio = 0.82f, stiffness = 190f))
+                fade.snapTo(1f)
+                full = true
             } else {
+                full = false
                 val back = o.from != null && scroll.value < 4
                 if (back) {
                     launch { kotlinx.coroutines.delay(190); fade.animateTo(0f, tween(150)) }
@@ -774,7 +782,8 @@ internal fun PlanContent(
                 if (ref != null && (shared.isNotEmpty() || canAdd)) PlanAlbum(ref.first, ref.second, shared, me, isMaker, canAdd, accent, Modifier.enter(6), {
                     PlanAlbumDrawer.show(AlbumOf(ref.first, ref.second, plan.optString("title"), shared.map { AlbumPhoto(it.optString("id"), it.optString("who"), it.optLong("at")) }) { w ->
                         val p = people.firstOrNull { it.who == w }
-                        AlbumFace(if (w == me) t("common.you") else p?.name?.let(::first) ?: if (w == makerId) first(makerName) else "?", if (w == makerId) makerHue else hueOf(w), runCatching { ParleyApp.instance.repo.person(w)?.photo }.getOrNull().orEmpty())
+                        AlbumFace(if (w == me) t("common.you") else p?.name?.let(::first) ?: if (w == makerId) first(makerName) else "?", if (w == makerId) makerHue else hueOf(w), (ParleyApp.instance.repo.me.value?.takeIf { it.id == w }?.photo ?: runCatching { ParleyApp.instance.repo.person(w)?.photo }.getOrNull()).orEmpty(),
+                            p?.name ?: if (w == makerId) makerName else "?")
                     })
                 }) { act?.refresh?.invoke() }
 
