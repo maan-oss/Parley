@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -94,6 +95,7 @@ import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.CircleButton
 import app.parley.android.ui.components.PillKey
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
@@ -259,6 +261,16 @@ private fun scatter(tiles: List<AlbumPhoto>, seats: Int, w: Float, h: Float): Pa
     }
 }
 
+/** A name set as large as it goes: short words share a line, and the widest line runs a little past the drawer's sides. */
+private fun bigWords(title: String, w: Float): Pair<List<String>, Float> {
+    val words = title.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    val longest = max(5, words.maxOfOrNull { it.length } ?: 0)
+    val lines = ArrayList<String>()
+    for (x in words) if (lines.isNotEmpty() && lines.last().length + 1 + x.length <= longest) lines[lines.size - 1] = lines.last() + " " + x else lines += x
+    val shown = lines.take(4)
+    return shown to min(200f, w * 1.08f / (max(4, shown.maxOfOrNull { it.length } ?: 4) * 0.55f))
+}
+
 private class Flight(val n: Int, val photo: AlbumPhoto, val cell: Int)
 
 @Composable
@@ -325,11 +337,13 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
             Txt(t("chats.plan.albumTitle"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.align(Alignment.Center))
         }
         Box(Modifier.fillMaxWidth().weight(1f)) {
-            // The plan's name, huge and faint, behind everything.
+            // The plan's name, as large as the drawer is wide and a little more, a word to a line, faint behind everything.
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val longest = if (a.title.length > 12) max(a.title.length * 0.56f, a.title.split(Regex("\\s+")).maxOf { it.length } * 1.15f) else a.title.length.toFloat()
-                val sz = (maxWidth.value * 1.5f / max(5f, longest)).coerceIn(38f, 100f)
-                Txt(a.title, P.type.title.copy(fontSize = sz.sp, lineHeight = (sz * 0.95f).sp, letterSpacing = (-sz * 0.05f).sp), color = c.foreground.copy(alpha = 0.06f), weight = FontWeight.Black, align = TextAlign.Center, maxLines = 2, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
+                val (lines, sz) = remember(a.title, maxWidth) { bigWords(a.title, maxWidth.value) }
+                val style = P.type.title.copy(fontSize = sz.sp, lineHeight = (sz * 0.84f).sp, letterSpacing = (-sz * 0.06f).sp)
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    lines.forEach { l -> androidx.compose.foundation.text.BasicText(l, Modifier.wrapContentWidth(unbounded = true), style.copy(color = c.foreground.copy(alpha = 0.07f), fontWeight = FontWeight.Black), softWrap = false, maxLines = 1) }
+                }
             }
             BoxWithConstraints(Modifier.fillMaxSize().then(hold)) {
                 val w = maxWidth.value
@@ -462,10 +476,10 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
 @Composable
 private fun ChipWord(s: String) = Txt(s, P.type.subhead.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
 
-/** A chip in a sentence ("[84] photos over [5 days]"). */
+/** A piece of a sentence on the key's own glass ("[84] photos over [5 days]"): it tells, and takes no press. */
 @Composable
 private fun Chip(content: @Composable () -> Unit) {
-    Row(Modifier.height(32.dp).clip(CircleShape).background(P.colors.field).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { content() }
+    Row(Modifier.height(34.dp).liquidGlass(P.colors, CircleShape).padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { content() }
 }
 
 /** A sentence with chips in it, each language keeping its own order of words. */

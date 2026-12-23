@@ -2592,13 +2592,13 @@ export function PhotoEditor({
                 </label>
                 {!foot && sendKey}
               </div>
+      </div>
       {foot && (
         <div inert={cropping || drawing || undefined} className={cn("story-who z-[4] flex items-center gap-2 text-white", bars, (cropping || drawing) && "pointer-events-none opacity-0")}>
           {foot}
           {sendKey}
         </div>
       )}
-      </div>
 
       <div className={cn("transition-opacity duration-300", (quiet || !settled) && "pointer-events-none opacity-0")}>
         <div className={cropping || drawing ? "absolute inset-x-3 bottom-[calc(var(--sb)+8px)] z-20 mx-auto max-w-[560px]" : undefined}>

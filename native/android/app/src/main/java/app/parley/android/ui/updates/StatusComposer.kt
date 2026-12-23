@@ -86,10 +86,9 @@ fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
         sendLabel = t("status.compose.sharePhoto"),
         maxCaption = 700,
         story = true,
-        head = {
-            AudienceChips(choice, false, Modifier.weight(1f))
-            if (music == null) StageButton(t("status.music.add"), false, onClick = { musicSheet(null, false) { music = it } }) { Icon(Lucide.music, it, size = 19.dp, stroke = 2f) }
-        },
+        extraTools = 1,
+        extra = { StoryTool(Lucide.music, t("status.music.add"), on = music != null) { musicSheet(music, false) { music = it } } },
+        foot = { span, send -> StoryFoot(span, choice, send = send) },
         over = { music?.let { song -> MusicChip(song, false, onEdit = { musicSheet(song, false) { music = it } }, onRemove = { music = null }) } },
         mentionPeople = mentionable,
         onCancel = { nav.pop() },

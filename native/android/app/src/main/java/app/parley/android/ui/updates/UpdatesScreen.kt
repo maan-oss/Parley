@@ -98,7 +98,7 @@ fun UpdatesScreen(nav: Navigator) {
         }
     }
     // updates.tsx choose: one picker for photos and videos; two or more photos picked together make a collage.
-    val pickMany = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(6)) { uris ->
+    val pickMany = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(30)) { uris ->
         val photos = uris.filter { context.contentResolver.getType(it)?.startsWith("image/") == true }
         when {
             photos.size >= 2 -> nav.push(Route.NewCollage(photos.map { it.toString() }))

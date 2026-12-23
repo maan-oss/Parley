@@ -183,4 +183,12 @@ class PlansShots {
             } } } }
         compose.mainClock.advanceTimeBy(1500); shot("costs")
     }
+
+    /** Eight photos: the first across the top, then left and right in turn, one left over across its own row. */
+    @Test fun collageMany() {
+        me()
+        show { app.parley.android.ui.updates.CollageComposer(it, List(8) { i -> listOf("col1.jpg", "col2.jpg", "col3.jpg", "editor-photo.jpg")[i % 4] }.map(::file)) }
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("Photo 8 of 8").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900); shot("collage-8")
+    }
 }

@@ -122,7 +122,8 @@ private const val COLLAGE_RADIUS = 22f
 private val COLLAGE_BACKGROUND = Color(0xFF0D0D0C)
 private const val CROP_MAX_ZOOM = 4f
 private const val COLLAGE_MIN = 2
-private const val COLLAGE_MAX = 6
+/** Far more than a card has room to show well: only what keeps a phone's memory whole. */
+private const val COLLAGE_MAX = 30
 private const val HOLD_MS = 320L
 private const val CAPTION_MAX = 700
 
@@ -131,31 +132,18 @@ private class Layout(val id: String, val cells: List<Cell>)
 private data class CellCrop(val zoom: Float, val ox: Float, val oy: Float)
 private val CROP_START = CellCrop(1f, 0f, 0f)
 
-private const val third = 1f / 3f
-private fun rows(n: Int) = List(n) { i -> Cell(0f, i.toFloat() / n, 1f, 1f / n) }
-private fun grid(cols: Int, rowCount: Int) = List(cols * rowCount) { i -> Cell((i % cols).toFloat() / cols, (i / cols).toFloat() / rowCount, 1f / cols, 1f / rowCount) }
-
-private val LAYOUTS: Map<Int, List<Layout>> = mapOf(
-    2 to listOf(Layout("2-cols", grid(2, 1)), Layout("2-rows", rows(2))),
-    3 to listOf(
-        Layout("3-top", listOf(Cell(0f, 0f, 1f, 0.5f), Cell(0f, 0.5f, 0.5f, 0.5f), Cell(0.5f, 0.5f, 0.5f, 0.5f))),
-        Layout("3-rows", rows(3)),
-        Layout("3-side", listOf(Cell(0f, 0f, 0.5f, 1f), Cell(0.5f, 0f, 0.5f, 0.5f), Cell(0.5f, 0.5f, 0.5f, 0.5f))),
-    ),
-    4 to listOf(
-        Layout("4-grid", grid(2, 2)),
-        Layout("4-top", listOf(Cell(0f, 0f, 1f, 0.55f)) + (0..2).map { Cell(it * third, 0.55f, third, 0.45f) }),
-        Layout("4-rows", rows(4)),
-    ),
-    5 to listOf(
-        Layout("5-split", grid(2, 1).map { it.copy(h = 0.5f) } + (0..2).map { Cell(it * third, 0.5f, third, 0.5f) }),
-        Layout("5-top", listOf(Cell(0f, 0f, 1f, 0.4f)) + grid(2, 2).map { it.copy(y = 0.4f + it.y * 0.6f, h = it.h * 0.6f) }),
-    ),
-    6 to listOf(Layout("6-grid", grid(2, 3)), Layout("6-tall", grid(3, 2))),
-)
-
-private fun layoutsFor(n: Int): List<Layout> = if (n < 2) emptyList() else LAYOUTS[min(6, n)] ?: emptyList()
-private fun layoutById(n: Int, id: String): Layout? = layoutsFor(n).let { list -> list.firstOrNull { it.id == id } ?: list.firstOrNull() }
+/** One layout for any number: the first across the top, then left and right in turn, one left over across its own row. */
+private fun layoutFor(n: Int): Layout {
+    val rest = n - 1
+    val rows = 1 + (rest + 1) / 2
+    // The first is a little taller than the rows under it while there are few.
+    val first = if (rows == 2) 0.5f else 1.25f / (rows + 0.25f)
+    val each = (1f - first) / (rows - 1).coerceAtLeast(1)
+    return Layout("$n-flow", listOf(Cell(0f, 0f, 1f, if (n == 1) 1f else first)) + List(rest) { i ->
+        val y = first + (i / 2) * each
+        if (i == rest - 1 && rest % 2 == 1) Cell(0f, y, 1f, each) else Cell(if (i % 2 == 0) 0f else 0.5f, y, 0.5f, each)
+    })
+}
 
 private class Box4(val x: Float, val y: Float, val w: Float, val h: Float)
 
@@ -217,24 +205,21 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
     val haptic = LocalHapticFeedback.current
     val photos = remember { mutableStateListOf<Photo>() }
     val crops = remember { mutableStateListOf<CellCrop>() }
-    var layoutId by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<Int?>(null) }
     var lifted by remember { mutableStateOf<Triple<Int, Int?, Offset>?>(null) }
     var caption by remember { mutableStateOf("") }
     var stuck by remember { mutableStateOf<Decor?>(null) }
     var stickerPicked by remember { mutableStateOf(false) }
-    var named by remember { mutableStateOf<Pair<String, Long>?>(null) }
     var sending by remember { mutableStateOf(false) }
     var keyN by remember { mutableIntStateOf(0) }
     val choice = remember { ShareChoice() }
-    LaunchedEffect(named) { if (named != null) { delay(1100); named = null } }
 
     fun add(list: List<Uri>) {
         val room = COLLAGE_MAX - photos.size
         if (list.size > room) Toasts.show(t("status.collage.tooMany", "max" to COLLAGE_MAX))
         val take = list.take(room)
         scope.launch {
-            val read = withContext(Dispatchers.Default) { take.map { u -> async { Photos.decode(context, u, 1440) } }.awaitAll() }
+            val read = withContext(Dispatchers.Default) { take.map { u -> async { Photos.decode(context, u, if (list.size + photos.size > 9) 960 else 1440) } }.awaitAll() }
             if (read.any { it == null }) Toasts.show(t("status.compose.unreadable"))
             read.filterNotNull().forEach { b -> keyN++; photos.add(Photo("p$keyN", b)); crops.add(CROP_START) }
         }
@@ -249,8 +234,7 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
     }
 
     val n = photos.size
-    val layouts = layoutsFor(n)
-    val layout = if (n >= COLLAGE_MIN) layoutById(n, layoutId) else null
+    val layout = remember(n) { if (n >= COLLAGE_MIN) layoutFor(n) else null }
     fun swap(a: Int, b: Int) {
         if (a == b || a !in photos.indices || b !in photos.indices) return
         val pa = photos[a]; photos[a] = photos[b]; photos[b] = pa
@@ -443,86 +427,31 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                 }
             }
         }
-        // The layout's name, for a moment, when another is picked.
-        AnimatedVisibility(named != null, Modifier.align(Alignment.TopCenter).padding(top = (card.top + 62f).dp), enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.94f), exit = fadeOut(tween(150))) {
-            Box(Modifier.glassDark(CircleShape).padding(horizontal = 12.dp, vertical = 4.dp)) {
-                Txt(named?.let { t("status.collage.layout.${it.first}") } ?: "", P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
-            }
-        }
-
         run {
-            Row(Modifier.fillMaxWidth().padding(start = card.left.dp, end = card.left.dp, top = card.top.dp).padding(StoryMeasure.EDGE.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
-                val sel = selected?.takeIf { it < n }
-                if (sel == null) AudienceChips(choice, false, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
-                AnimatedVisibility(sel != null, enter = fadeIn() + slideInVertically { -it / 6 }, exit = fadeOut() + slideOutVertically { -it / 6 }) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        val s = sel ?: 0
-                        val z = crops.getOrNull(s)?.zoom ?: 1f
-                        StageButton(t("media.photo.zoomOut"), false, enabled = z > 1.001f, onClick = { crops[s] = zoomCrop(crops[s], crops[s].zoom / 1.25f) }) { Icon(Lucide.zoomOut, it, size = 18.dp, stroke = 2f) }
-                        StageButton(t("media.photo.zoomIn"), false, enabled = z < CROP_MAX_ZOOM - 0.01f, onClick = { crops[s] = zoomCrop(crops[s], crops[s].zoom * 1.25f) }) { Icon(Lucide.zoomIn, it, size = 18.dp, stroke = 2f) }
-                        StageButton(t("status.collage.swap"), false, onClick = { swap(s, (s + 1) % n) }) { Icon(Lucide.arrowLeftRight, it, size = 18.dp, stroke = 2f) }
-                        StageButton(t("status.collage.remove"), false, enabled = n > COLLAGE_MIN, onClick = { remove(s) }) { Icon(Lucide.trash2, it, size = 18.dp, stroke = 2f) }
-                    }
-                }
-            }
-            val capRest = screenH - card.bottom + StoryMeasure.EDGE
-            Box(Modifier.align(Alignment.BottomCenter).padding(start = (card.left + StoryMeasure.EDGE).dp, end = (card.left + StoryMeasure.EDGE).dp, bottom = capRest.dp).ridesOnKeys(capRest - 8f)) {
-                Box(Modifier.fillMaxWidth().captionField(), contentAlignment = Alignment.CenterStart) {
-                    if (caption.isEmpty()) Txt(t("status.compose.captionPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.55f), maxLines = 1)
-                    BasicTextField(
-                        caption, { if (it.length <= CAPTION_MAX) caption = it },
-                        textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White),
-                        cursorBrush = SolidColor(Color.White), singleLine = true,
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { focusHolder.clearFocus() }),
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("status.compose.caption") },
-                    )
-                }
-            }
-            // Under the card: the layouts for this many photos, each drawn small, the one in use on a white tile; then a sticker.
-            StoryBar(
-                Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp),
-                tools = {
-                    val at = layouts.indexOfFirst { it.id == layout?.id }.coerceAtLeast(0)
-                    val slide = animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "tile")
-                    Box {
-                        if (layouts.isNotEmpty()) Box(
-                            Modifier.offset { IntOffset((42 * slide.value).dp.roundToPx(), 0) }.size(38.dp, 40.dp)
-                                .softShadow(RoundedCornerShape(13.dp), DropShadow(radius = 14.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 6.dp)))
-                                .clip(RoundedCornerShape(13.dp)).background(Color.White),
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            layouts.forEach { l ->
-                                val on = layout?.id == l.id
-                                Box(
-                                    Modifier.size(38.dp, 40.dp).clip(RoundedCornerShape(13.dp))
-                                        .semantics { contentDescription = t("status.collage.layout.${l.id}"); role = Role.RadioButton }
-                                        .press(scaleTo = 0.94f) { if (!on) { layoutId = l.id; named = l.id to System.currentTimeMillis() } },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    val ink = if (on) Color(0xFF1D1B18) else Color.White.copy(alpha = 0.55f)
-                                    Canvas(Modifier.size(17.dp, 28.dp)) {
-                                        l.cells.forEach { c ->
-                                            val r = cellRect(c, size.width, size.height, 1.5f * density)
-                                            drawRoundRect(ink, Offset(r.x, r.y), Size(r.w, r.h), androidx.compose.ui.geometry.CornerRadius(2f * density))
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (n < COLLAGE_MAX) Box(
-                        Modifier.padding(start = 2.dp).size(38.dp, 40.dp).clip(RoundedCornerShape(13.dp)).semantics { contentDescription = t("status.collage.add"); role = Role.Button }.press(scaleTo = 0.94f) { addMore() },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.imagePlus, Color.White.copy(alpha = 0.85f), size = 19.dp, stroke = 1.8f) }
+            // Along the card's top: close at the left; at the right adding photos and a sticker, or, with one photo picked, what can be
+            // done with it.
+            val span = card.span(maxWidth.value)
+            val sel = selected?.takeIf { it < n }
+            StoryHead(
+                span, if (sel == null) 2 else 4, Modifier.align(Alignment.TopCenter).padding(top = (card.top + StoryMeasure.EDGE).dp),
+                close = { StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } },
+            ) {
+                if (sel == null) {
+                    StoryTool(Lucide.imagePlus, t("status.collage.add"), enabled = n < COLLAGE_MAX) { addMore() }
                     StoryTool(Lucide.sticker, if (stuck != null) t("status.sticker.editTitle") else t("status.sticker.add"), on = stuck != null) { openSticker() }
-                },
-                send = {
-                    if (sending) Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(Color.White, 22.dp) }
-                    else ShareButton(t("status.collage.share"), layout != null, false, later = choice.at != null) { send() }
-                },
-            )
+                } else {
+                    val z = crops.getOrNull(sel)?.zoom ?: 1f
+                    StoryTool(Lucide.zoomOut, t("media.photo.zoomOut"), enabled = z > 1.001f) { crops[sel] = zoomCrop(crops[sel], crops[sel].zoom / 1.25f) }
+                    StoryTool(Lucide.zoomIn, t("media.photo.zoomIn"), enabled = z < CROP_MAX_ZOOM - 0.01f) { crops[sel] = zoomCrop(crops[sel], crops[sel].zoom * 1.25f) }
+                    StoryTool(Lucide.arrowLeftRight, t("status.collage.swap")) { swap(sel, (sel + 1) % n) }
+                    StoryTool(Lucide.trash2, t("status.collage.remove"), enabled = n > COLLAGE_MIN) { remove(sel) }
+                }
+            }
+            StoryCaption(caption, CAPTION_MAX, Modifier.align(Alignment.BottomCenter).padding(bottom = card.capRest.dp).width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp).ridesOnKeys(card.capRest - 8f)) { caption = it }
+            StoryFoot(span, choice, Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp)) {
+                if (sending) Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(Color.White, 22.dp) }
+                else ShareButton(t("status.collage.share"), layout != null, false, later = choice.at != null) { send() }
+            }
         }
     }
 }

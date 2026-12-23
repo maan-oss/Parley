@@ -71,6 +71,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -319,7 +320,7 @@ fun TextStatusComposer(nav: Navigator) {
             // The words, in the middle of the card; while they are typed, in the middle of what the keys leave of it.
             Box(Modifier.fillMaxSize().graphicsLayer {
                 val keys = imeNow.getBottom(this) / density
-                if (keys > 0f && editing) translationY = (((56f + (screenH - keys - StoryMeasure.BAR - card.top)) / 2 - stageH / 2) * density).coerceAtMost(0f)
+                if (keys > 0f && editing) translationY = (((60f + (screenH - keys - card.top)) / 2 - stageH / 2) * density).coerceAtMost(0f)
             }, contentAlignment = Alignment.Center) {
                 Box(
                     Modifier.width((bw * grow).dp).onGloballyPositioned { lifted[0]?.takeIf { l -> l.isAttached }?.let { l -> val b = l.localBoundingBoxOf(it, false); wordsTop = b.top + cardTop; wordsBottom = b.bottom + cardTop } }
@@ -374,44 +375,33 @@ fun TextStatusComposer(nav: Navigator) {
             }
         }
 
-        // On the card: along its top close, who sees it and when; along its foot the kinds of story. Both step off it while
-        // something on it is being moved.
         val slide = tween<Dp>(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f))
-        val barY = animateDpAsState(if (arranging) (-90).dp else 0.dp, slide, label = "bar")
-        Row(
-            Modifier.fillMaxWidth().offset { IntOffset(0, barY.value.roundToPx()) }.padding(StoryMeasure.EDGE.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            StageButton(t("status.compose.close"), light, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
-            AudienceChips(choice, light, Modifier.weight(1f))
-        }
         val footY = animateDpAsState(if (arranging || colourOpen) 120.dp else 0.dp, slide, label = "foot")
-        val modes by animateFloatAsState(if (keysUp) 0f else 1f, tween(160), label = "modes")
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset { IntOffset(0, footY.value.roundToPx()) }.padding(start = 8.dp, end = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             // Music that only plays (its record turned off) shows as a chip to change or take off.
             music?.takeIf { !it.shown }?.let { song -> MusicChip(song, light, onEdit = { musicSheet(song, true) { music = it } }, onRemove = { music = null }) }
-            if (modes > 0.01f) Box(Modifier.alpha(modes)) { ModeBar(light, onPhoto = { nav.pop(); UpdatesPick.photo() }, onVideo = { nav.pop(); UpdatesPick.video() }) }
         }
     }
     }
 
-        // Under the card: the face, the colour and stickers, and Share. They ride up on the keys, so the look can be changed
-        // while the words are written.
-        // With the colours open over them they are gone, not showing through.
-        val toolsShown by animateFloatAsState(if (colourOpen) 0f else 1f, tween(160), label = "tools")
-        StoryBar(
-            Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).ridesOnKeys(card.rest - 6f).graphicsLayer { alpha = toolsShown },
+        // Along the card's top: close at the left; at the right the face, the colour and stickers. They step off while something
+        // on the card is being moved.
+        val barY = animateDpAsState(if (picked != null) (-90).dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar")
+        val span = card.span(maxWidth.value)
+        StoryHead(
+            span, 3, Modifier.align(Alignment.TopCenter).offset { IntOffset(0, (card.top + StoryMeasure.EDGE).dp.roundToPx() + barY.value.roundToPx()) }, light,
+            close = { StageButton(t("status.compose.close"), light, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } },
             tools = {
-                StoryTool(t("status.compose.font", "name" to t("status.font.${face.id}")), onClick = {
+                StoryTool(t("status.compose.font", "name" to t("status.font.${face.id}")), light = light, onClick = {
                     font = faces[(faces.indexOf(face) + 1) % faces.size].id
                     flash++
                 }) { tint -> Txt("Aa", wordsStyle(statusLook("Aa", face.id), 19f, tint, false).copy(lineHeight = 20.sp), color = tint) }
-                StoryTool(t("status.compose.backgrounds"), on = colourOpen, onClick = {
+                StoryTool(t("status.compose.backgrounds"), on = colourOpen, light = light, onClick = {
                     // The keys go down as the colours come up, the two on the same move, so the panel is never under them.
                     if (!colourOpen && keysUp) { focusManager.clearFocus(); keyboard?.hide() }
                     colourOpen = !colourOpen
                 }) { ColourButtonFace(statusColour(bg), colourOpen) }
-                StoryTool(Lucide.sticker, t("thread.emoji.stickers")) {
+                StoryTool(t("thread.emoji.stickers"), light = light, onClick = {
                         picked = null
                         colourOpen = false
                         stickerTray(bg, mentionOff = decor.count { it.kind == "mention" } >= 10) { pick ->
@@ -440,10 +430,16 @@ fun TextStatusComposer(nav: Navigator) {
                             item.x = spot.first; item.dy = spot.second
                             decor.add(item)
                         }
-                    }
+                    }) { tint -> Icon(Lucide.sticker, tint, size = 22.dp, stroke = 2f) }
             },
-            send = { ShareButton(t("status.compose.share"), ready, false, later = choice.at != null, onClick = send) },
         )
+        // Under the card: the kinds of story, then who sees it, when, and Share. With the colours open over them they are gone, not
+        // showing through.
+        val footShown by animateFloatAsState(if (colourOpen) 0f else 1f, tween(160), label = "tools")
+        Box(Modifier.align(Alignment.BottomCenter).padding(bottom = card.capRest.dp).height(44.dp).graphicsLayer { alpha = footShown }, contentAlignment = Alignment.Center) {
+            ModeBar(false, onPhoto = { nav.pop(); UpdatesPick.photo() }, onVideo = { nav.pop(); UpdatesPick.video() })
+        }
+        StoryFoot(span, choice, Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { alpha = footShown }) { ShareButton(t("status.compose.share"), ready, false, later = choice.at != null, onClick = send) }
 
         // The colour panel over the card's foot: the background or the words, the card changing behind it.
         ColourPanel(colourOpen, light, onClose = { colourOpen = false }, onTop = { panelTop = it }, bg = bg, onBg = { bg = it }, ink = wordsInk, onInk = { wordsInk = it })
@@ -570,7 +566,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
     val shape = CircleShape
     val ink = if (light) Color(0xFFF5F1E8) else Color(0xFF1F1D1A)
     Box(
-        Modifier.size(48.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
+        Modifier.size(44.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
             .softShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (light) 0.6f else 0.8f), offset = DpOffset(0.dp, 10.dp)))
             .clip(shape)
             .background(if (light) Brush.verticalGradient(0f to Color(0xFF4A4742), 0.55f to Color(0xFF1F1D1A), 1f to Color(0xFF12110F)) else Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
@@ -578,7 +574,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
             .innerShadow(shape, Shadow(radius = 0.dp, color = Color.Black.copy(alpha = if (light) 0.3f else 0.25f), offset = DpOffset(0.dp, (-1).dp)))
             .press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(if (later) Lucide.calendarClock else app.parley.android.ui.icons.Glyphs.send, ink, size = 22.dp, stroke = 2f) }
+    ) { Icon(if (later) Lucide.calendarClock else app.parley.android.ui.icons.Glyphs.send, ink, size = 21.dp, stroke = 2f) }
 }
 
 /** ModeBar: the kinds of update, as an iPhone's camera names its modes, the one you're in lit. */
@@ -1042,46 +1038,25 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
     // The gesture outlives a composition: it calls whatever this slider is for now (the words or the background), never
     // the one it was first drawn for.
     val changeNow by androidx.compose.runtime.rememberUpdatedState(onChange)
-    val grow by animateFloatAsState(if (held) 1.1f else 1f, spring(stiffness = 500f), label = "thumb")
     val clear = thumb.alpha < 0.999f || label == t("media.editor.transparency")
     val ink = if (light) INK_DARK else Color.White
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Txt(label, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = ink.copy(alpha = 0.85f), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 4.dp))
-        // The track is clipped round; the knob over it isn't, so it grows and casts its shadow past the track's ends.
-        BoxWithConstraints(
-            Modifier.fillMaxWidth().height(32.dp)
-                .semantics { contentDescription = label }
-                .then(if (!enabled) Modifier else Modifier.pointerInput(Unit) {
-                    awaitPointerEventScope {
-                        while (true) {
-                            val down = awaitPointerEvent()
-                            val ch = down.changes.firstOrNull() ?: continue
-                            if (ch.pressed) {
-                                held = true
-                                changeNow(((ch.position.x - 16.dp.toPx()) / (size.width - 32.dp.toPx())).coerceIn(0f, 1f))
-                                ch.consume()
-                            } else held = false
-                        }
-                    }
-                }),
-        ) {
-            // See-through shows as see-through: a check under the track and the thumb, as the colour thins over it live.
-            if (clear) Box(Modifier.matchParentSize().clip(CircleShape).drawBehind { checks(size.width, size.height) })
-            Box(
-                Modifier.matchParentSize().clip(CircleShape).background(track)
-                    .innerShadow(CircleShape, Shadow(radius = 0.dp, spread = 1.dp, color = if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.14f)))
-                    .innerShadow(CircleShape, Shadow(radius = 3.dp, color = Color.Black.copy(alpha = if (light) 0.18f else 0.35f), offset = DpOffset(0.dp, 1.dp))),
-            )
+        BoxWithConstraints(Modifier.fillMaxWidth().height(32.dp)) {
             val f = value.coerceIn(0f, 1f)
-            // The colour itself, larger, over the knob while a finger is on it.
+            // The colour itself, larger, over the knob while a finger is on it: the knob is clear glass then.
             app.parley.android.ui.components.SlideBubble(held, Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp), 30.dp) { Box(Modifier.size(32.dp).clip(CircleShape).background(thumb)) }
-            Box(
-                Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp).size(30.dp).scale(grow)
-                    // A tight shadow: held at either end, or in a panel's last row, nothing of the knob is cut off.
-                    .softShadow(CircleShape, Shadow(radius = 6.dp, spread = (-1).dp, color = Color.Black.copy(alpha = 0.45f), offset = DpOffset(0.dp, 2.dp)))
-                    .clip(CircleShape).background(Color.White).padding(3.dp).clip(CircleShape)
-                    .then(if (clear) Modifier.drawBehind { checks(size.width, size.height) } else Modifier).background(thumb),
-            )
+            // See-through shows as see-through: a check under the track and the knob, as the colour thins over it live.
+            app.parley.android.ui.components.GlassPad(
+                f, null, thumb, { v, _ -> changeNow(v) }, Modifier.matchParentSize(), knob = 30.dp, label = label, enabled = enabled,
+                under = if (clear) ({ checks(30.dp.toPx(), 30.dp.toPx()) }) else null, onHold = { held = it },
+            ) {
+                val round = androidx.compose.ui.geometry.CornerRadius(size.height / 2f)
+                val pill = androidx.compose.ui.graphics.Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, round)) }
+                if (clear) clipPath(pill) { checks(size.width, size.height) }
+                drawRoundRect(track, cornerRadius = round)
+                drawRoundRect(if (light) Color.Black.copy(alpha = 0.1f) else Color.White.copy(alpha = 0.14f), androidx.compose.ui.geometry.Offset(0.5.dp.toPx(), 0.5.dp.toPx()), androidx.compose.ui.geometry.Size(size.width - 1.dp.toPx(), size.height - 1.dp.toPx()), round, androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+            }
         }
     }
 }

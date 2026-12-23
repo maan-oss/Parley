@@ -148,7 +148,6 @@ import app.parley.android.ui.components.glassSource
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.foundation.layout.RowScope
 import app.parley.android.ui.updates.StageButton
-import app.parley.android.ui.updates.StoryBar
 import app.parley.android.ui.updates.StoryTool
 import app.parley.android.ui.updates.glassDark
 import app.parley.android.ui.updates.ridesOnKeys
@@ -684,9 +683,11 @@ fun PhotoEditor(
     allowOriginal: Boolean = false,
     keepOriginal: Boolean = false,
     initialHd: Boolean = false,
-    /** A story's: its card, 9 by 16, what stands along the card's top after close, and what stands over its caption. */
+    /** A story's: its card, 9 by 16, what goes with the tools at its top (and how many), what stands over its caption, and the row under it that Send ends. */
     story: Boolean = false,
-    head: (@Composable RowScope.() -> Unit)? = null,
+    extraTools: Int = 0,
+    extra: (@Composable () -> Unit)? = null,
+    foot: (@Composable (Float, @Composable () -> Unit) -> Unit)? = null,
     over: (@Composable () -> Unit)? = null,
     mentionPeople: List<uniffi.parley_core.Person> = emptyList(),
     onCancel: () -> Unit,
@@ -865,8 +866,9 @@ fun PhotoEditor(
         // the tools in one row under it. Neither the keyboard nor a drawer ever changes the picture's size: they come up over it.
         val card = app.parley.android.ui.updates.StoryMeasure.card(maxWidth.value, maxHeight.value, above, below)
         val screenH = maxHeight.value
-        val barRest = if (story) card.rest else below + 8f
-        val stageBox = if (story) Rc(card.left, card.top, card.width, card.height) else Rc(0f, above + 60f, maxWidth.value, (screenH - above - 60f - below - 8f - 48f - 60f).coerceAtLeast(80f))
+        val barRest = if (story) card.rest.coerceAtMost(below + 24f) else below + 8f
+        val span = if (story) card.span(maxWidth.value) else maxWidth.value
+        val stageBox = if (story) Rc(card.left, card.top, card.width, card.height) else Rc(0f, above + 60f, maxWidth.value, (screenH - above - 60f - below - 60f).coerceAtLeast(80f))
         val glass = app.parley.android.ui.components.rememberGlassSource(STAGE)
         val focusHolder = androidx.compose.ui.platform.LocalFocusManager.current
             // ----- The stage -----
@@ -1005,14 +1007,14 @@ fun PhotoEditor(
         // ----- Along the top: what each mode offers -----
         app.parley.android.ui.components.GlassOver(glass) {
         val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
-        Box(Modifier.fillMaxWidth().padding(start = stageBox.x.dp, end = stageBox.x.dp, top = (if (story) card.top else above).dp).padding(8.dp).heightIn(min = 44.dp).graphicsLayer { alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.align(Alignment.TopCenter).width(span.dp).padding(top = (if (story) card.top else above).dp).padding(vertical = 8.dp).heightIn(min = 44.dp).graphicsLayer { alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
             AnimatedContent(
                 mode,
                 transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 500f)) { -it / 6 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 8 }) },
                 label = "top",
             ) { m ->
                 when (m) {
-                    "crop" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    "crop" -> Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { TextKey(t("common.cancel")) { cancelCrop() } }
                         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                             val f = st.frame
@@ -1021,35 +1023,60 @@ fun PhotoEditor(
                             if (shown > 0f) Box(Modifier.graphicsLayer { alpha = shown }) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
                         }
                     }
-                    "draw" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    "draw" -> Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         StageButton(t("media.editor.undoStep"), false, enabled = st.lastKind == "draw", onClick = { if (st.lastKind == "draw") st.undo() }) { Icon(Lucide.undo2, it, size = 20.dp, stroke = 2f) }
                         Spacer(Modifier.weight(1f))
                         DoneKey { st.drawing = false; st.colourOpen = false }
                     }
-                    else -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        StageButton(t("media.editor.close"), false, onClick = { onCancel() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
-                        if (head == null) Spacer(Modifier.weight(1f))
-                        // HD: the photo goes at up to 2560 pixels instead of 1280.
-                        head?.invoke(this)
-                        AnimatedVisibility(st.past.isNotEmpty(), enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
+                    // Close at the left, and under it Undo once there is something to take back; at the right the tools.
+                    else -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        app.parley.android.ui.updates.StoryHead(
+                            span, 6 + extraTools,
+                            close = { StageButton(t("media.editor.close"), false, onClick = { onCancel() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } },
+                            tools = {
+                                StoryTool(Lucide.crop, t("media.editor.cropZoom"), enabled = settled) { startCrop() }
+                                StoryTool(Lucide.type, t("media.editor.addText"), enabled = settled) { openText(null, geoRef.value?.scale ?: 1f) }
+                                StoryTool(Lucide.sticker, t("thread.emoji.stickers"), enabled = settled) {
+                                    st.chosen = null
+                                    // Emoji and the sticker packs (with Plus's sets and one's own), each put on the photo to move,
+                                    // size and turn like a text.
+                                    Sheets.show(t("thread.emoji.stickers")) { close ->
+                                        val scope = rememberCoroutineScope()
+                                        EmojiPanel(onPick = { e -> close(); addSticker(e) }, onSticker = { pick ->
+                                            close()
+                                            scope.launch { EditorArt.load(pick)?.let { key -> addSticker("art:$key", big = true) } }
+                                        }, onCreateSticker = { close(); makeOwn.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }, height = 380.dp)
+                                    }
+                                }
+                                StoryTool(Lucide.wandSparkles, t("calls.effects.filters"), enabled = settled, on = st.tones != null) {
+                                    val raw = st.raw
+                                    if (st.tones != null) st.tones = null
+                                    else if (raw != null) scope.launch { st.tones = withContext(Dispatchers.Default) { PhotoTone.swatches(raw) } }
+                                }
+                                StoryTool(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
+                                extra?.invoke()
+                                StoryTool(t("media.hd.label"), enabled = settled, on = st.hd && !st.original, onClick = {
+                                    val next = !(st.hd && !st.original)
+                                    st.hd = next
+                                    st.original = false
+                                    st.hint = next to System.currentTimeMillis()
+                                }) { Icon(Glyphs.hd, it, size = 22.dp, stroke = 1.8f) }
+                            },
+                        )
+                        AnimatedVisibility(st.past.isNotEmpty(), Modifier.padding(start = 8.dp), enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
                             StageButton(t("media.editor.undoStep"), false, onClick = { st.undo() }) { Icon(Lucide.undo2, it, size = 20.dp, stroke = 2f) }
                         }
-                        StageButton(t("media.hd.label"), false, pressed = st.hd && !st.original, enabled = settled, onClick = {
-                            val next = !(st.hd && !st.original)
-                            st.hd = next
-                            st.original = false
-                            st.hint = next to System.currentTimeMillis()
-                        }) { Icon(Glyphs.hd, it, size = 22.dp, stroke = 1.8f) }
                     }
                 }
             }
         }
 
-        // ----- The caption, along the card's foot; it rides up on the keys alone, over the tools -----
-        val capRest = if (story) screenH - card.bottom + 8f else barRest + 48f + 8f
+        // ----- The caption, under the picture; it rides up on the keys alone -----
+        val capRest = if (story) card.capRest else below + 8f
+        val sendKey: @Composable () -> Unit = { SendKey(sendLabel, settled && !st.sending, st.sending) { send() } }
         val capAlpha by animateFloatAsState(if (mode == "main") 1f else 0f, tween(180), label = "caption")
         if (capAlpha > 0f) Column(
-            Modifier.align(Alignment.BottomCenter).padding(start = (stageBox.x + 8f).dp, end = (stageBox.x + 8f).dp, bottom = capRest.dp).widthIn(max = 600.dp).fillMaxWidth()
+            Modifier.align(Alignment.BottomCenter).padding(bottom = capRest.dp).width(min(span, 616f).dp).padding(horizontal = 8.dp)
                 .ridesOnKeys(capRest - 8f).graphicsLayer { alpha = footAlpha * capAlpha },
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -1059,8 +1086,9 @@ fun PhotoEditor(
                 if (st.original && st.edited) Txt(t("media.editor.originalNoEdits"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.65f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 FilterRow(st)
                 over?.invoke()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
-                    Modifier.fillMaxWidth().height(44.dp).glassDark(CircleShape).padding(start = 16.dp, end = 6.dp),
+                    Modifier.weight(1f).height(44.dp).glassDark(CircleShape).padding(start = 16.dp, end = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.weight(1f)) {
@@ -1085,9 +1113,12 @@ fun PhotoEditor(
                     ) { Icon(Lucide.fileImage, if (st.original) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.75f), size = 20.dp, stroke = if (st.original) 2.1f else 1.8f) }
                     if (allowViewOnce) ViewOnceKey(st.viewOnce) { st.viewOnce = !st.viewOnce }
                 }
+                if (foot == null) sendKey()
+                }
         }
+        if (foot != null && capAlpha > 0f) Box(Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { alpha = footAlpha * capAlpha }) { foot(span, sendKey) }
 
-        // ----- Under the card: the tools in one row, and Send -----
+        // ----- At the foot: what cropping and drawing are done with -----
         AnimatedContent(
             modifier = Modifier.align(Alignment.BottomCenter).wrapContentHeight(Alignment.Bottom, unbounded = true).graphicsLayer { alpha = footAlpha }
                 // Stepped aside for the bin, a press on it only puts the picked one down.
@@ -1118,32 +1149,7 @@ fun PhotoEditor(
                     }
                 }
                 "draw" -> Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = (below + 8f).dp)) { DrawDock(st) }
-                else -> StoryBar(
-                    Modifier.padding(bottom = barRest.dp).widthIn(max = 640.dp),
-                    tools = {
-                        StoryTool(Lucide.crop, t("media.editor.cropZoom"), enabled = settled) { startCrop() }
-                        StoryTool(Lucide.type, t("media.editor.addText"), enabled = settled) { openText(null, geoRef.value?.scale ?: 1f) }
-                        StoryTool(Lucide.sticker, t("thread.emoji.stickers"), enabled = settled) {
-                            st.chosen = null
-                            // Emoji and the sticker packs (with Plus's sets and one's own), each put on the photo to move,
-                            // size and turn like a text.
-                            Sheets.show(t("thread.emoji.stickers")) { close ->
-                                val scope = rememberCoroutineScope()
-                                EmojiPanel(onPick = { e -> close(); addSticker(e) }, onSticker = { pick ->
-                                    close()
-                                    scope.launch { EditorArt.load(pick)?.let { key -> addSticker("art:$key", big = true) } }
-                                }, onCreateSticker = { close(); makeOwn.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }, height = 380.dp)
-                            }
-                        }
-                        StoryTool(Lucide.wandSparkles, t("calls.effects.filters"), enabled = settled, on = st.tones != null) {
-                            val raw = st.raw
-                            if (st.tones != null) st.tones = null
-                            else if (raw != null) scope.launch { st.tones = withContext(Dispatchers.Default) { PhotoTone.swatches(raw) } }
-                        }
-                        StoryTool(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
-                    },
-                    send = { SendKey(sendLabel, settled && !st.sending, st.sending) { send() } },
-                )
+                else -> {}
             }
         }
         }
@@ -1598,34 +1604,10 @@ private fun ViewOnceKey(on: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** The range the website draws: a 6-high track filled white up to the value, and a metal thumb 22 across. */
+/** The app's slider, in white over the dark editor. */
 @Composable
-private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, onChange: (Float) -> Unit) {
-    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    val changeNow by rememberUpdatedState(onChange)
-    BoxWithConstraints(
-        modifier.height(32.dp).semantics { contentDescription = label }.pointerInput(rtl) {
-            awaitEachGesture {
-                val down = awaitFirstDown()
-                fun at(x: Float) { val f = ((x - 11.dp.toPx()) / (size.width - 22.dp.toPx())).coerceIn(0f, 1f); changeNow(if (rtl) 1 - f else f) }
-                at(down.position.x); down.consume()
-                while (true) {
-                    val ev = awaitPointerEvent()
-                    val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
-                    if (!ch.pressed) break
-                    at(ch.position.x); ch.consume()
-                }
-            }
-        },
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        val f = value.coerceIn(0f, 1f)
-        val shown = if (rtl) 1 - f else f
-        Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)))
-        Box(Modifier.align(if (rtl) Alignment.CenterEnd else Alignment.CenterStart).fillMaxWidth(f).height(6.dp).clip(CircleShape).background(Color.White))
-        Box(Modifier.offset(x = (maxWidth - 22.dp) * shown).size(22.dp).brightMetal(CircleShape))
-    }
-}
+private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, onChange: (Float) -> Unit) =
+    app.parley.android.ui.components.GlassSlider(value.coerceIn(0f, 1f), onChange, modifier.height(32.dp), label = label, fill = Color.White, track = Color.White.copy(alpha = 0.2f), ground = Color(0xFF1B1A18))
 
 /** SizeSlider: the slider between a small mark and a large one. */
 @Composable
@@ -1651,7 +1633,7 @@ private fun Squiggle(thick: Boolean, color: Color) {
 @Composable
 private fun SendKey(label: String, enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.size(48.dp).brightMetal(CircleShape).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
+        Modifier.size(44.dp).brightMetal(CircleShape).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { if (busy) Spinner(Color(0xFF1F1D1A), 20.dp) else Icon(Glyphs.send, Color(0xFF1F1D1A), size = 20.dp, stroke = 2f) }
 }

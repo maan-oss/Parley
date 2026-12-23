@@ -33,6 +33,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.parley.android.data.t
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -47,22 +49,27 @@ import app.parley.android.ui.theme.Dark
  *   the card       9 by 16, as wide as the screen, under the status bar, its corners 12 round. On a screen too short for it, as
  *                  tall as there is room for and in the middle. It is what the people who see the story will see, and it never
  *                  changes size: not for the keyboard, not for a drawer.
- *   on the card    along its top, 8 in: close, who sees it and when, then what isn't about drawing on it (HD, sound, music);
- *                  along its foot, 8 in: the caption, 44 high
- *   under the card the tools in one row, 48 high in a band of 60, and Send at its end, 48 across. What a tall screen has over
- *                  goes a third above the card and the rest round the tools.
- *   the keyboard   slides over the card; the caption and the tools ride up on it.
+ *   on the card    along its top, 8 in: close at the left, everything done to it at the right in one piece of glass no wider than
+ *                  what is in it (and under that, for a video, its trim strip). Nothing else stands on it.
+ *   under the card 8 below it the caption, 44 high; 8 below that who sees it, when, and Send at the end, 44 high. For words, which
+ *                  have no caption, the kinds of story stand in its place, so the card is one size whatever is on it.
+ *   the keyboard   slides over the card; only the caption rides up on it.
  */
 internal object StoryMeasure {
     val RADIUS = 12.dp
-    const val BAR = 60f
+    /** What is under the card: a gap, the caption, a gap, who sees it and Send, a gap. */
+    const val BAR = 112f
+    const val KEY = 44f
     const val EDGE = 8f
     val GROUND = Color(0xFF0B0B0A)
 
     class Card(val left: Float, val top: Float, val width: Float, val height: Float, private val screen: Float, private val below: Float) {
         val bottom get() = top + height
-        /** How far the row of tools stands off the foot of the screen. */
-        val rest get() = below + (screen - below - bottom - 48f) / 2
+        /** How far the row with who sees it and Send stands off the foot of the screen, and how far the caption over it does. */
+        val rest get() = screen - bottom - 104f
+        val capRest get() = screen - bottom - 52f
+        /** How wide the rows over and under the card are: as the card, or wider where the card is narrow and the screen isn't. */
+        fun span(screenW: Float) = maxOf(width, minOf(screenW, 376f))
     }
 
     /** Where the card is on a screen `w` by `h`, all in dp; `above` and `below` are the phone's own bars. */
@@ -70,7 +77,7 @@ internal object StoryMeasure {
         val room = (h - above - below - BAR).coerceAtLeast(120f)
         val tall = minOf(w * 16f / 9f, room)
         val wide = tall * 9f / 16f
-        return Card((w - wide) / 2, above + (room - tall) / 3, wide, tall, h, below)
+        return Card((w - wide) / 2, above + (room - tall) / 2, wide, tall, h, below)
     }
 }
 
@@ -87,31 +94,60 @@ internal fun Modifier.ridesOnKeys(rest: Float): Modifier = composed {
     graphicsLayer { translationY = -(ime.getBottom(this) - rest.dp.toPx()).coerceAtLeast(0f) }
 }
 
-/** The row under the card: the tools in one piece of dark glass, then Send. */
+/** How wide each tool is: 44, or less where many share a small phone's width. */
+private val LocalToolWidth = androidx.compose.runtime.compositionLocalOf { 44f }
+
+/** Along the card's top: close, then the `count` tools in one piece of glass, no wider than they are. */
 @Composable
-internal fun StoryBar(modifier: Modifier = Modifier, tools: @Composable RowScope.() -> Unit, send: @Composable () -> Unit) {
-    Row(modifier.fillMaxWidth().padding(horizontal = 12.dp).height(48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
-            Modifier.weight(1f).height(48.dp).liquidGlass(Dark, CircleShape).padding(horizontal = 6.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly, content = tools,
-        )
+internal fun StoryHead(span: Float, count: Int, modifier: Modifier = Modifier, light: Boolean = false, close: @Composable () -> Unit, tools: @Composable RowScope.() -> Unit) {
+    val wide = ((span - StoryMeasure.EDGE * 2 - StoryMeasure.KEY - 8f - 6f) / count).coerceIn(32f, 44f)
+    Row(modifier.width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        close()
+        androidx.compose.runtime.CompositionLocalProvider(LocalToolWidth provides wide) {
+            Row(Modifier.height(44.dp).liquidGlass(if (light) app.parley.android.ui.theme.Light else Dark, CircleShape).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically, content = tools)
+        }
+    }
+}
+
+/** Under the caption: who sees it and when, each as wide as its words, and Send at the end. */
+@Composable
+internal fun StoryFoot(span: Float, choice: ShareChoice, modifier: Modifier = Modifier, send: @Composable () -> Unit) {
+    Row(modifier.width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        AudienceChips(choice, false, Modifier.weight(1f))
         send()
     }
 }
 
-/** A tool in that row: 44 by 48 to touch, its mark at 22; on, it is lit. */
+/** The caption's field, under the card. */
 @Composable
-internal fun StoryTool(icon: LineIcon, label: String, enabled: Boolean = true, on: Boolean = false, onClick: () -> Unit) =
-    StoryTool(label, enabled, on, onClick) { Icon(icon, it, size = 22.dp, stroke = 2f) }
-
-@Composable
-internal fun StoryTool(label: String, enabled: Boolean = true, on: Boolean = false, onClick: () -> Unit, mark: @Composable (Color) -> Unit) {
-    val ground by animateColorAsState(if (on) Color.White else Color.White.copy(alpha = 0f), tween(160), label = "tool")
-    Box(
-        Modifier.width(44.dp).height(48.dp).alpha(if (enabled) 1f else 0.35f).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.9f, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Box(Modifier.size(38.dp).clip(CircleShape).background(ground), contentAlignment = Alignment.Center) { mark(if (on) INK_DARK else Color.White) } }
+internal fun StoryCaption(value: String, max: Int, modifier: Modifier = Modifier, onValue: (String) -> Unit) {
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    Box(modifier.fillMaxWidth().captionField(), contentAlignment = Alignment.CenterStart) {
+        val style = app.parley.android.ui.theme.P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White)
+        if (value.isEmpty()) app.parley.android.ui.components.Txt(t("status.compose.captionPlaceholder"), style, color = Color.White.copy(alpha = 0.55f), maxLines = 1)
+        androidx.compose.foundation.text.BasicTextField(
+            value, { if (it.length <= max) onValue(it) }, textStyle = style, cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White), singleLine = true,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences, imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { focus.clearFocus() }),
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("status.compose.caption") },
+        )
+    }
 }
 
-/** The caption's field, on the card's foot. */
+/** A tool along the top: 44 to touch where there is room, its mark at 22; on, it is lit. */
+@Composable
+internal fun StoryTool(icon: LineIcon, label: String, enabled: Boolean = true, on: Boolean = false, onClick: () -> Unit) =
+    StoryTool(label, enabled, on, onClick = onClick) { Icon(icon, it, size = 22.dp, stroke = 2f) }
+
+@Composable
+internal fun StoryTool(label: String, enabled: Boolean = true, on: Boolean = false, light: Boolean = false, onClick: () -> Unit, mark: @Composable (Color) -> Unit) {
+    val ink = if (light) INK_DARK else Color.White
+    val ground by animateColorAsState(if (on) ink else ink.copy(alpha = 0f), tween(160), label = "tool")
+    Box(
+        Modifier.width(LocalToolWidth.current.dp).height(44.dp).alpha(if (enabled) 1f else 0.35f).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.9f, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Box(Modifier.size(minOf(36f, LocalToolWidth.current - 2f).dp).clip(CircleShape).background(ground), contentAlignment = Alignment.Center) { mark(if (on == light) Color.White else INK_DARK) } }
+}
+
+/** The glass the caption is written on. */
 internal fun Modifier.captionField(): Modifier = this.height(44.dp).glassDark(RoundedCornerShape(22.dp)).padding(horizontal = 16.dp)
