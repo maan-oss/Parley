@@ -107,7 +107,6 @@ export const fr: Translation<typeof en> = {
   "intro.sealedGroup": "Les messages et les appels de ce groupe sont chiffrés de bout en bout.",
   "intro.self": "Vous seul pouvez lire ce que vous écrivez ici.",
   "intro.disappearing": "Disparaissent au bout de {length}",
-  "export.deleted": "(supprimé)",
   "forward.title": "Transférer à",
   "text.more": "Voir plus",
   "text.less": "Voir moins",
@@ -132,7 +131,6 @@ export const fr: Translation<typeof en> = {
   "msg.deleteForMe": "Supprimer pour moi",
   "msg.deleteForEveryone": "Supprimer pour tout le monde",
   "msg.options": "Options du message",
-  "preview.deleted": "Ce message a été supprimé",
   "preview.photo": "Photo", // en
   "preview.photos_one": "{count} photo", // en
   "preview.photos_other": "{count} photos", // en
@@ -577,7 +575,6 @@ export const fr: Translation<typeof en> = {
   "info.sentToGroup_other": "Envoyé à {count} autres personnes de ce groupe.",
   "info.sentToChannel_one": "Envoyé à {count} autre personne de cette chaîne.",
   "info.sentToChannel_other": "Envoyé à {count} autres personnes de cette chaîne.",
-  "preview.deletedYou": "Vous avez supprimé ce message",
   "deleteOne": "Supprimer le message ?",
   "scrollDown": "Aller au message le plus récent",
   "messages": "Messages", // en
