@@ -348,6 +348,8 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] max-md:opacity-0 md:min-h-[400px] md:rounded-[28px]", off && "md:opacity-85")}>
           <span />
         </PlanCover>
+        {/* A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one. */}
+        <span aria-hidden className="pointer-events-none absolute -inset-x-[5%] -bottom-[52px] h-[210px] bg-[radial-gradient(closest-side,rgb(0_0_0/0.46),rgb(0_0_0/0.3)_45%,transparent)]" />
         <motion.div {...enter(0)} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
           <h1 className={cn("pb-[5px] text-[34px] leading-[1.08] text-balance break-words", planFontClass(plan.font), off && "line-through decoration-2 opacity-80")} dir="auto">
             {plan.title}

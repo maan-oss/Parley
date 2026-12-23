@@ -679,7 +679,9 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                             val wideShelf: @Composable (List<BoardEntry>) -> Unit = { list ->
                                 Column(Modifier.fillMaxWidth().padding(bottom = 28.dp).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(12.dp)) { list.forEachIndexed { i, e -> card(e, true, i) } }
                             }
-                            val pairShelf: @Composable (List<BoardEntry>) -> Unit = { list ->
+                            val pairShelf: @Composable (List<BoardEntry>) -> Unit = pair@{ list ->
+                                // One alone takes the whole width: half of it left an empty half beside it.
+                                if (list.size == 1) { wideShelf(list); return@pair }
                                 val cols = remember(list) {
                                     val out = listOf(mutableListOf<BoardEntry>(), mutableListOf<BoardEntry>())
                                     val h = intArrayOf(0, 0)

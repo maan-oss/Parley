@@ -293,6 +293,8 @@ export function BoardPage({
             )}
             {shelves.notes.length > 0 && (
               <Shelf icon={BOARD_ICONS.note} title={t("groups.board.notes")} count={shelves.notes.length} id="notes">
+                {/* One alone takes the whole width: half of it left an empty half beside it. */}
+                {shelves.notes.length === 1 ? card(shelves.notes[0], true, 0) : (
                 <div className="grid grid-cols-2 items-start gap-3" data-board-wall>
                   <div className="flex min-w-0 flex-col gap-3">
                     <AnimatePresence initial={false}>{noteCols[0].map((e, i) => card(e, false, i * 2))}</AnimatePresence>
@@ -301,12 +303,13 @@ export function BoardPage({
                     <AnimatePresence initial={false}>{noteCols[1].map((e, i) => card(e, false, i * 2 + 1))}</AnimatePresence>
                   </div>
                 </div>
+                )}
               </Shelf>
             )}
             {shelves.links.length > 0 && (
               <Shelf icon={BOARD_ICONS.link} title={t("groups.board.links")} count={shelves.links.length} id="links">
-                <div className="grid grid-cols-2 items-start gap-3">
-                  <AnimatePresence initial={false}>{shelves.links.map((e, i) => card(e, false, i))}</AnimatePresence>
+                <div className={cn("grid items-start gap-3", shelves.links.length > 1 && "grid-cols-2")}>
+                  <AnimatePresence initial={false}>{shelves.links.map((e, i) => card(e, shelves.links.length === 1, i))}</AnimatePresence>
                 </div>
               </Shelf>
             )}
