@@ -259,13 +259,14 @@ try {
   log(codeIn(bCustomBad) === "settings.unavailable", "a malformed own colour is refused", codeIn(bCustomBad) ?? bCustomBad.slice(0, 80));
   const bBadIcon = await commit(B, { type: "settings", patch: { appIcon: "../../icon" } });
   log(codeIn(bBadIcon) === "settings.unavailable", "an unknown browser icon is refused", codeIn(bBadIcon) ?? bBadIcon.slice(0, 80));
-  // Complete looks: the same rule. None ("") is everyone's; a look is Plus; anything else is refused.
-  const bWhole = await commit(B, { type: "settings", patch: { plusLook: "dusk" } });
-  log(codeIn(bWhole) === "plus.required", "a free account can't choose a complete look", codeIn(bWhole) ?? bWhole.slice(0, 80));
-  const bNoLook = await commit(B, { type: "settings", patch: { plusLook: "" } });
-  log(/"ok":true/.test(bNoLook), "a free account can keep no look");
-  const bBadLook = await commit(B, { type: "settings", patch: { plusLook: 'dusk"]{}' } });
-  log(codeIn(bBadLook) === "settings.unavailable", "an unknown look is refused, whatever it contains", codeIn(bBadLook) ?? bBadLook.slice(0, 80));
+  // Complete looks went (December 2026). An older app may still send one: it is dropped, whoever sends it and whatever it holds.
+  for (const v of ["dusk", 'dusk"]{}']) {
+    const old = await commit(B, { type: "settings", patch: { plusLook: v } });
+    log(/"ok":true/.test(old), "an older app's complete look is taken without a fuss", codeIn(old) ?? "");
+  }
+  await B.reload();
+  await B.waitForTimeout(1000);
+  log((await B.evaluate(() => document.documentElement.dataset.plusLook ?? null)) === null, "and nothing of it reaches the page");
   // The portrait chat header: the same rule, and only the two known styles.
   const bStyle = await commit(B, { type: "settings", patch: { chatStyle: "portrait" } });
   log(codeIn(bStyle) === "plus.required", "a free account can't choose the portrait chat header", codeIn(bStyle) ?? bStyle.slice(0, 80));
@@ -300,8 +301,6 @@ try {
   log(/"ok":true/.test(aOwnFolder), "and give a folder one", codeIn(aOwnFolder) ?? "");
   const aColour = await commit(A, { type: "settings", patch: { plusTheme: "tide", appIcon: "ember" } });
   log(/"ok":true/.test(aColour), "a Plus account can choose a colour set and a browser icon (positive control)", codeIn(aColour) ?? "");
-  const aWhole = await commit(A, { type: "settings", patch: { plusLook: "tide" } });
-  log(/"ok":true/.test(aWhole), "a Plus account can choose a complete look (positive control)", codeIn(aWhole) ?? "");
   const aCustom = await commit(A, { type: "settings", patch: { plusTheme: "c-3a7bd5" } });
   log(/"ok":true/.test(aCustom), "a Plus account can choose a colour of its own (positive control)", codeIn(aCustom) ?? "");
   await sleep(800);
@@ -313,8 +312,6 @@ try {
   const aTheme = await A.evaluate(() => document.documentElement.dataset.plusTheme ?? null);
   const aTabIcon = await A.evaluate(() => document.querySelector('link[rel~="icon"][type="image/svg+xml"]')?.getAttribute("href") ?? null);
   log(aTheme === "tide", "the page takes the colour set on the spot", `dataset ${aTheme}`);
-  const aWholeOn = await A.evaluate(() => document.documentElement.dataset.plusLook ?? null);
-  log(aWholeOn === "tide", "the page wears the complete look on the spot", `dataset ${aWholeOn}`);
   log(aTabIcon === "/plus-icons/ember.svg", "the browser tab takes the icon on the spot", `href ${aTabIcon}`);
 
   // Grace: a missed payment (past due, within a week of the period end) keeps Plus.
@@ -339,8 +336,6 @@ try {
   await A.waitForTimeout(1500);
   const kept = await A.evaluate(() => document.documentElement.dataset.plusTheme ?? null);
   log(kept === "tide", "a lapsed account keeps the colour set it had", `dataset ${kept}`);
-  const keptServer = await A.evaluate(async () => (await (await fetch(location.href)).text()).match(/<html[^>]*data-plus-look="([a-z]+)"/)?.[1] ?? null);
-  log(keptServer === "tide", "and the page comes from the server already wearing its look", `html ${keptServer}`);
 
   // ----- duplicate live subscriptions: one is kept, the other is cancelled -----
   const b1 = await checkout(B, { plan: "monthly" });

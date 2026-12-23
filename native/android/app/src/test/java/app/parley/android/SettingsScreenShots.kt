@@ -343,4 +343,17 @@ class SettingsScreenShots {
         card("Ocean"); compose.mainClock.advanceTimeBy(150); card("Classic"); film("s13-fast", 8, 64); settle(800); shot("s13-after")
         compose.onAllNodesWithContentDescription("Switch to night mode").onLast().performClick(); compose.mainClock.autoAdvance = false; film("s13-night", 8, 64)
     }
+
+    /** Every page of Settings, top and further down, for judging margins and spacing. */
+    @Test
+    fun settingsPages() {
+        signUp(); app(); shot("k9-home")
+        for (w in listOf("Account", "Privacy", "Safety", "Family", "Business tools", "Chats", "Notifications", "Your data", "Help and about", "Linked devices")) {
+            if (w in listOf("Your data", "Help and about", "Linked devices")) { compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(20f, 2000f), androidx.compose.ui.geometry.Offset(20f, 700f), 600) }; settle(900); compose.onAllNodesWithText(w).onFirst().performClick() } else openRow(w)
+            settle(1500); val n = w.replace(' ', '-'); shot("k9-$n-1")
+            compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(20f, 2100f), androidx.compose.ui.geometry.Offset(20f, 500f), 600) }; settle(900); shot("k9-$n-2")
+            compose.onAllNodesWithContentDescription("Back").onLast().performClick(); settle(900)
+            compose.onNode(hasScrollToNodeAction()).performScrollToIndex(0); settle(400)
+        }
+    }
 }
