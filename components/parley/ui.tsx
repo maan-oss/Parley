@@ -4905,17 +4905,32 @@ function underWords(strip: { left: number; right: number; top: number; bottom: n
   const hits = (r: DOMRect) => r.width > 0 && r.height > 0 && r.left < strip.right && r.right > strip.left && r.top < strip.bottom && r.bottom > strip.top;
   for (let i = 0; i <= 8; i++)
     for (const y of [strip.top + 2, (strip.top + strip.bottom) / 2, strip.bottom - 2]) {
-      const at = document.elementsFromPoint(strip.left + ((strip.right - strip.left) * i) / 8, y).find((e) => !not.contains(e));
-      if (!at || seen.has(at)) continue;
-      seen.add(at);
-      if (at.closest("img, video, canvas, svg, input, textarea, button, a, [role=button]")) return true;
-      // Its own words, where they are drawn, not the box they are in.
-      const words = document.createTreeWalker(at, NodeFilter.SHOW_TEXT);
-      for (let k = 0, n = words.nextNode(); n && k < 60; k++, n = words.nextNode()) {
-        if (!n.nodeValue?.trim()) continue;
-        const range = document.createRange();
-        range.selectNodeContents(n);
-        if (Array.from(range.getClientRects()).some(hits)) return true;
+      // Down through what is there, as far as something solid: a menu's clear cover, still there as the notice comes, is
+      // looked through.
+      for (const at of document.elementsFromPoint(strip.left + ((strip.right - strip.left) * i) / 8, y)) {
+        if (not.contains(at)) continue;
+        if (!seen.has(at)) {
+          seen.add(at);
+          const whole = at.getBoundingClientRect().height > window.innerHeight * 0.6;
+          if (!whole && at.closest("img, video, canvas, svg, input, textarea, button, a, [role=button]")) return true;
+          // Its own words, where they are drawn, not the box they are in.
+          for (const n of at.childNodes) {
+            if (n.nodeType !== Node.TEXT_NODE || !n.nodeValue?.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            if (Array.from(range.getClientRects()).some(hits)) return true;
+          }
+          if (!whole) {
+            const words = document.createTreeWalker(at, NodeFilter.SHOW_TEXT);
+            for (let k = 0, n = words.nextNode(); n && k < 60; k++, n = words.nextNode()) {
+              if (!n.nodeValue?.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              if (Array.from(range.getClientRects()).some(hits)) return true;
+            }
+          }
+        }
+        if (/^(rgb\(|#|color\([^/]*\)$|ok[^/]*\)$|lab[^/]*\)$)/.test(getComputedStyle(at).backgroundColor)) break;
       }
     }
   return false;
