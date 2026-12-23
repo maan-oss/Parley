@@ -71,11 +71,11 @@ import org.json.JSONObject
 private val GAP = 8.dp
 private val FOOT = 48.dp
 
-/** Coming up as `on` goes to 1. */
-private fun Modifier.soft(live: Boolean, on: () -> Float) = (if (live) this else clearAndSetSemantics { }).graphicsLayer { val v = on().coerceIn(0f, 1f); alpha = v; val s = 0.97f + 0.03f * v; scaleX = s; scaleY = s }
+/** Coming up as `on` goes to 1. It fades what it draws piece by piece: a layer made as a fade began was drawn empty for its first frame. */
+private fun Modifier.soft(live: Boolean, on: () -> Float) = (if (live) this else clearAndSetSemantics { }).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val v = on().coerceIn(0f, 1f); alpha = v; val s = 0.97f + 0.03f * v; scaleX = s; scaleY = s }
 
 /** A key that gives its room to the pill beside it: gone over the first half. */
-private fun Modifier.gives(k: () -> Float) = graphicsLayer { val v = (1f - k() * 2f).coerceIn(0f, 1f); alpha = v; val s = 0.6f + 0.4f * v; scaleX = s; scaleY = s }
+private fun Modifier.gives(k: () -> Float) = graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val v = (1f - k() * 2f).coerceIn(0f, 1f); alpha = v; val s = 0.6f + 0.4f * v; scaleX = s; scaleY = s }
 
 /** `k`: how far the search has opened, 0 to 1 (a touch past, as it springs). */
 @Composable

@@ -218,7 +218,8 @@ class XScreenShots {
         fun box(d: String) = compose.onNodeWithContentDescription(d).fetchSemanticsNode().boundsInRoot
         val back = box("Back")
         tap(compose.onNodeWithContentDescription("Search"))
-        for (i in 0 until 12) { settle(50); shot("k7-2-open-%02d".format(i)) }
+        // Every 8 ms, or an empty frame between two steps would go unseen.
+        for (i in 0 until 40) { compose.mainClock.advanceTimeBy(8, ignoreFrameDuration = true); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(4); shot("k7-2-open-%02d".format(i)) }
         settle(600)
         assertEquals("the back key moved", back, box("Close search"))
         compose.onNode(hasSetTextAction()).performTextInput("kiosk")
@@ -229,7 +230,7 @@ class XScreenShots {
         settle(600); shot("k7-4-list")
         tap(compose.onNodeWithText("Show as chat")); settle(1200)
         tap(compose.onNodeWithContentDescription("Close search"))
-        for (i in 0 until 8) { settle(50); shot("k7-5-close-%02d".format(i)) }
+        for (i in 0 until 40) { compose.mainClock.advanceTimeBy(8, ignoreFrameDuration = true); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(4); shot("k7-5-close-%02d".format(i)) }
         settle(700)
         tap(compose.onNodeWithContentDescription("Channel info"))
         for (i in 0 until 14) { settle(50); shot("k7-6-info-%02d".format(i)) }
