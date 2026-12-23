@@ -122,6 +122,9 @@ internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), DrawMod
                 invalidateDraw()
                 withFrameNanos { }
                 withFrameNanos { }
+                // Not drawn yet (its page is hidden, or a frame was late): a little longer, then not this time.
+                var left = 8
+                while (want && left-- > 0) withFrameNanos { }
                 read()
                 delay(180)
             } while (again)

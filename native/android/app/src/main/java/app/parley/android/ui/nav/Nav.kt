@@ -411,7 +411,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
         }
         val drawn = (listOfNotNull(base) + stack.takeLast(2)).distinctBy { it.key }
         val sheetY = (statusTop + 8 * density.density)
-        val sheetShape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+        val sheetShape = remember { app.parley.android.ui.components.ContinuousShape(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)) }
         val sheetBg = if (c.dark) Color(0xFF211F1C) else c.background
         // A small drawer opened from this one takes its shape (Sheets): it needs the height, and this one hides under it.
         val routeHNow = if (sheetTop) (height - sheetY).toInt() else 0

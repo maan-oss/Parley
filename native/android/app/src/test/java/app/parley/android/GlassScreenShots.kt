@@ -27,6 +27,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -175,6 +176,51 @@ class GlassScreenShots {
 
     @Test fun controlsLight() = controls(false, "g1-light")
     @Test fun controlsDark() = controls(true, "g1-dark")
+
+    /** A drawer that floats and one as tall as it can be, a popover with its tip, an action sheet, and keys over a dark picture. */
+    private fun panels(dark: Boolean, name: String) {
+        app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.components.Dialogs.clear()
+        File(shots).listFiles()?.filter { it.name.startsWith("$name-") }?.forEach { it.delete() }
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ParleyTheme(dark) {
+            val src = rememberGlassSource(P.colors.background)
+            Box(Modifier.fillMaxSize().background(P.colors.background)) {
+                Box(Modifier.fillMaxSize().glassSource(src)) {
+                    val own = rememberGlassSource(P.colors.background)
+                    Box(Modifier.fillMaxSize().glassSource(own)) { Behind(0) }
+                    GlassOver(own) { app.parley.android.ui.components.AdaptiveGlass { here -> Row(here.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        CircleButton(Lucide.chevronLeft, "Back") {}; PillKey(onClick = {}) { Txt("Select", P.type.headline) }; CircleButton(Lucide.ellipsis, "More") {}
+                    } } }
+                    app.parley.android.ui.components.Sheets.Host()
+                }
+                GlassOver(src) { app.parley.android.ui.components.Popovers.Host(); app.parley.android.ui.components.Dialogs.Host() }
+            }
+        } }
+        val root = compose.onRoot()
+        var n = 0
+        fun shot(tag: String) = root.captureRoboImage("$shots/$name-${(n++).toString().padStart(2, '0')}-$tag.png")
+        // The reading of what is behind is taken on another thread.
+        repeat(24) { compose.mainClock.advanceTimeBy(100); root.captureToImage(); Thread.sleep(15); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
+        shot("keys")
+        val sheets = app.parley.android.ui.components.Sheets
+        sheets.show("Mute") { Column(Modifier.fillMaxWidth().height(230.dp).padding(horizontal = 20.dp)) { Txt("8 hours", P.type.body); Txt("Always", P.type.body) } }
+        for (f in 0 until 4) { compose.mainClock.advanceTimeBy(64); shot("rise") }
+        compose.mainClock.advanceTimeBy(900); shot("drawer"); compose.runOnIdle { sheets.close() }; for (f in 0 until 4) { compose.mainClock.advanceTimeBy(80); shot("shut") }; compose.mainClock.advanceTimeBy(700)
+        sheets.show("Everything") { Column(Modifier.fillMaxWidth().height(1200.dp).padding(horizontal = 20.dp)) { repeat(30) { Txt("Row $it", P.type.body) } } }
+        compose.mainClock.advanceTimeBy(1400); shot("tall"); compose.runOnIdle { sheets.close() }; for (f in 0 until 4) { compose.mainClock.advanceTimeBy(80); shot("shut") }; compose.mainClock.advanceTimeBy(700)
+        val d = compose.density.density
+        app.parley.android.ui.components.Popovers.show(androidx.compose.ui.geometry.Rect(230f * d, 260f * d, 330f * d, 300f * d), "Type", 250, 136) { Column(Modifier.fillMaxWidth().height(120.dp).padding(8.dp)) { Txt("Video", P.type.body); Txt("Voice", P.type.body) } }
+        for (f in 0 until 7) { compose.mainClock.advanceTimeBy(48); shot("pop") }
+        compose.mainClock.advanceTimeBy(700); shot("popped"); app.parley.android.ui.components.Popovers.close()
+        for (f in 0 until 3) { compose.mainClock.advanceTimeBy(48); shot("unpop") }
+        compose.mainClock.advanceTimeBy(700)
+        app.parley.android.ui.components.actionDrawer("Your photo", listOf(app.parley.android.ui.components.SheetAction("Choose photo", Lucide.camera) {}, app.parley.android.ui.components.SheetAction("Remove photo", Lucide.x, true) {}))
+        for (f in 0 until 5) { compose.mainClock.advanceTimeBy(48); shot("act") }
+        compose.mainClock.advanceTimeBy(700); shot("acted")
+        compose.mainClock.autoAdvance = true
+    }
+    @Test fun panelsLight() = panels(false, "g4-light")
+    @Test fun panelsDark() = panels(true, "g4-dark")
 
     /** The colour pickers' knobs, held and slid. */
     @Test fun pads() {

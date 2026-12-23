@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.shape.CircleShape
@@ -52,7 +54,7 @@ import app.parley.android.ui.theme.P
 object Dialogs {
     enum class Kind { Plain, Main, Danger }
     class Action(val label: String, val kind: Kind = Kind.Plain, val run: () -> Unit = {})
-    private class Spec(val id: Int, val title: String, val body: String?, val actions: List<Action>) { var leaving by mutableStateOf(false) }
+    private class Spec(val id: Int, val title: String, val body: String?, val actions: List<Action>, val sheet: Boolean = false) { var leaving by mutableStateOf(false) }
 
     private val up = mutableStateListOf<Spec>()
     private var seq = 0
@@ -64,12 +66,21 @@ object Dialogs {
         up.add(Spec(++seq, title, body, actions))
     }
 
+    /**
+     * iOS's action sheet (react/action-sheet.tsx): a choice between a few things to do, or whether to do something that can't be
+     * undone in more than one way, as a stack of answers on a panel of glass at the foot of the screen, with Cancel apart under them.
+     */
+    fun choose(title: String?, body: String?, actions: List<Action>) {
+        up.forEach { it.leaving = true }
+        up.add(Spec(++seq, title.orEmpty(), body, actions, sheet = true))
+    }
+
     fun close() { up.lastOrNull { !it.leaving }?.leaving = true }
 
     fun clear() = up.clear()
 
     @Composable
-    fun Host() = up.toList().forEach { s -> androidx.compose.runtime.key(s.id) { Panel(s) } }
+    fun Host() = up.toList().forEach { s -> androidx.compose.runtime.key(s.id) { if (s.sheet) Foot(s) else Panel(s) } }
 
     @Composable
     private fun Panel(s: Spec) {
@@ -112,24 +123,68 @@ object Dialogs {
         }
     }
 
-    /** One answer: 42 high; the plain one a breath of ink in the glass, the main one the app's colour, what deletes red. */
     @Composable
-    private fun Answer(a: Action, modifier: Modifier, close: () -> Unit) {
+    private fun Foot(s: Spec) {
+        val c = P.colors
+        val still = LocalReduceMotion.current
+        val scope = rememberCoroutineScope()
+        // It rises on a spring with a little give (0.82 in 0.32 s) and goes down at once (0.96 in 0.19 s); 1 is out of sight.
+        val shift = remember { GlassSpring(if (still) 0f else 1f) }
+        val alpha = remember { GlassSpring() }
+        val shade = remember { GlassSpring() }
+        val clock = remember { Clock(scope) { dt -> val a = shift.step(dt); val b = alpha.step(dt); shade.step(dt) || a || b } }
+        LaunchedEffect(s.leaving) {
+            if (!s.leaving) { shift.to(0f, 0.32f, 0.82f); alpha.to(1f, 0.16f, 1f); shade.to(1f, 0.22f, 1f); clock.wake() }
+            else {
+                if (!still) shift.to(1f, 0.19f, 0.96f)
+                alpha.to(0f, 0.135f, 1f); shade.to(0f, 0.15f, 1f); clock.wake()
+                while (alpha.value > 0.008f || shade.value > 0.008f) androidx.compose.runtime.withFrameNanos { }
+                up.remove(s)
+            }
+        }
+        BackHandler(enabled = !s.leaving) { s.leaving = true }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            Box(
+                Modifier.fillMaxSize().graphicsLayer { clock.tick; this.alpha = shade.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (c.dark) 0.48f else 0.2f))
+                    .pointerInput(s) { detectTapGestures { s.leaving = true } },
+            )
+            Column(
+                Modifier.navigationBarsPadding().padding(8.dp).widthIn(max = 380.dp).fillMaxWidth()
+                    .graphicsLayer { clock.tick; translationY = shift.value * (size.height + 40.dp.toPx()); this.alpha = alpha.value.coerceIn(0f, 1f); clip = false; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }
+                    .pointerInput(s) { detectTapGestures { } }
+                    .semantics { paneTitle = s.title }
+                    .liquidGlass(c, RoundedCornerShape(30.dp), deep = true)
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp),
+            ) {
+                val middle = androidx.compose.ui.text.style.TextAlign.Center
+                if (s.title.isNotBlank()) Txt(s.title, P.type.headline.copy(fontSize = 15.sp, lineHeight = 20.sp), modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = if (s.body.isNullOrBlank()) 4.dp else 0.dp), weight = FontWeight.SemiBold, align = middle)
+                s.body?.takeIf { it.isNotBlank() }?.let { Txt(it, P.type.callout.copy(fontSize = 14.sp, lineHeight = 19.sp), color = c.foreground.copy(alpha = 0.8f), modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 8.dp), align = middle) }
+                s.actions.forEach { Answer(it, Modifier.fillMaxWidth(), sheet = true) { s.leaving = true } }
+                Answer(Action(t("common.cancel")), Modifier.fillMaxWidth().padding(top = 7.dp), sheet = true, strong = true) { s.leaving = true }
+            }
+        }
+    }
+
+    /** One answer: 42 high (48 in a sheet, where one that deletes is in red words rather than on red); the plain one a breath of ink in the glass, the main one the app's colour, what deletes red. */
+    @Composable
+    private fun Answer(a: Action, modifier: Modifier, sheet: Boolean = false, strong: Boolean = false, close: () -> Unit) {
         val c = P.colors
         val source = remember { MutableInteractionSource() }
         val pressed by source.collectIsPressedAsState()
-        val face = when (a.kind) {
+        val kind = if (sheet) Kind.Plain else a.kind
+        val face = when (kind) {
             Kind.Plain -> c.foreground.copy(alpha = if (pressed) 0.17f else 0.09f)
             Kind.Main -> if (pressed) c.metalTop else c.metalMid
             Kind.Danger -> if (pressed) c.danger.copy(alpha = 0.85f) else c.danger
         }
         val shown by androidx.compose.animation.animateColorAsState(face, androidx.compose.animation.core.tween(if (pressed) 80 else 140), label = "answer")
         Box(
-            modifier.heightIn(min = 42.dp).clip(CircleShape).background(shown).semantics { role = Role.Button }
+            modifier.heightIn(min = if (sheet) 48.dp else 42.dp).clip(CircleShape).background(shown).semantics { role = Role.Button }
                 .clickable(interactionSource = source, indication = null) { close(); a.run() }.padding(horizontal = 14.dp, vertical = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Txt(a.label, P.type.body.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.29).sp), color = when (a.kind) { Kind.Plain -> c.foreground; Kind.Main -> c.metalText; Kind.Danger -> Color.White }, weight = if (a.kind == Kind.Plain) FontWeight.Medium else FontWeight.SemiBold, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center)
+            Txt(a.label, P.type.body.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.29).sp), color = if (sheet && a.kind == Kind.Danger) c.danger else when (kind) { Kind.Plain -> c.foreground; Kind.Main -> c.metalText; Kind.Danger -> Color.White }, weight = if (strong) FontWeight.SemiBold else if (kind == Kind.Plain) FontWeight.Medium else FontWeight.SemiBold, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

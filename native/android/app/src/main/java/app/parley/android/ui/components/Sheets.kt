@@ -76,7 +76,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * The website's Sheet (ui.tsx) on a phone: a drawer from the foot of the screen over a dimmed one, rounded 28 at its top. A
+ * The website's Sheet (ui.tsx) on a phone: a drawer from the foot of the screen over a dimmed one, iOS 26's shape: a card set in
+ * from the screen's edges with round corners all the way round, that grows to the edges once it is as tall as it can be. A
  * titled one shows its name big and plain at the start of its content beside a round close, and once that name has gone up
  * under the top, a small pill with the name comes in in the middle; it follows a finger down and goes past 100 (or a flick).
  * One drawer at a time: a sheet opened from inside another takes its place.
@@ -99,6 +100,21 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
 
 /** The drawer a piece of content is drawn in, so it can fold the drawer's name away for a lifted search. */
 val LocalSheet = androidx.compose.runtime.compositionLocalOf<SheetSpec?> { null }
+
+/** How far a drawer that floats is set in from the screen's sides and foot. */
+internal val DRAWER_IN = 8.dp
+
+/** A drawer's outline: `floated` 1, a card clear of the edges and round all the way; 0, met with them, round only at its top. */
+internal class DrawerShape(private val floated: Float) : androidx.compose.ui.graphics.Shape {
+    override fun createOutline(size: androidx.compose.ui.geometry.Size, layoutDirection: androidx.compose.ui.unit.LayoutDirection, density: androidx.compose.ui.unit.Density): androidx.compose.ui.graphics.Outline {
+        val d = density.density
+        val by = DRAWER_IN.value * d * floated
+        val top = androidx.compose.ui.geometry.CornerRadius(34f * d)
+        val foot = androidx.compose.ui.geometry.CornerRadius(34f * d * floated)
+        if (size.width <= 2 * by || size.height <= by + 1f) return androidx.compose.ui.graphics.Outline.Rectangle(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height))
+        return androidx.compose.ui.graphics.Outline.Generic(continuousPath(androidx.compose.ui.geometry.RoundRect(by, 0f, size.width - by, size.height - by, top, top, foot, foot)))
+    }
+}
 
 /** A drawer's own ground. */
 internal fun sheetGround(c: app.parley.android.ui.theme.Palette) = if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7)
@@ -213,6 +229,8 @@ object Sheets {
             // What's in the sheet is composed and laid out (below the screen) before the clock starts, so its first frame
             // costs the rise nothing.
             androidx.compose.runtime.withFrameNanos { }
+            // Closed again before it was ever seen: rising now would take over from its going, and leave it up for good.
+            if (entry.leaving) return@LaunchedEffect
             launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
             rise.animateTo(0f, Motion.springOf(0.36f, 0f))
         }
@@ -297,6 +315,11 @@ object Sheets {
             )
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.BottomCenter) {
             val maxH = maxHeight - topRoom
+            // As tall as it can be, it meets the screen's sides and foot; anything shorter floats clear of them.
+            val most = with(density) { maxH.toPx() }
+            var whole by remember { mutableStateOf(false) }
+            if (tall > 0) { if (tall >= most - 1f) whole = true else if (tall < most * 0.94f) whole = false }
+            val floated by androidx.compose.animation.core.animateFloatAsState(if (whole) 0f else 1f, if (rise.value > 0.5f) androidx.compose.animation.core.snap() else Motion.springOf(0.34f, 0f), label = "floated")
             val scroll = rememberScrollState()
             val bigGone by remember { derivedStateOf { scroll.value > 30 } }
             // Scrolled, the drawer's name goes over onto its small pill (morphTitle: 440 ms on iOS's curve), and back at the top.
@@ -312,8 +335,11 @@ object Sheets {
                     // Where its top rests, read from where it is laid out (before it is slid by the layer below), so a message held
                     // over it sits right on it whatever the window or the keys are doing.
                     .onGloballyPositioned { if (stack.lastOrNull() === entry && it.isAttached) restTop = it.positionInWindow().y }
-                    .graphicsLayer { translationY = rise.value * drop() + pull.value }
-                    .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                    .graphicsLayer {
+                        translationY = rise.value * (drop() + 12.dp.toPx()) + pull.value
+                        shape = DrawerShape(floated)
+                        clip = true
+                    }
                     // Being reshaped into another drawer, it has no ground of its own: only its content, fading over that one.
                     .background(if (entry.morphOut) Color.Transparent else sheetGround(c))
                     // Inside its ground, so the ground is always as tall as the drawer is at that moment: outside it, a drawer
@@ -396,7 +422,8 @@ object Sheets {
                             )
                         }
                     }
-                Column(Modifier.fillMaxWidth().glassSource(under).graphicsLayer { alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
+                val side = DRAWER_IN * floated
+                Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
                     if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
@@ -416,13 +443,13 @@ object Sheets {
                 // forms do, rather than riding up on them over the fields being typed in. The keys put away, it's back.
                 val footShown by androidx.compose.animation.core.animateFloatAsState(if (keysUp) 0f else 1f, tween(if (keysUp) 90 else 220), label = "footShown")
                 entry.spec.footer?.let { foot ->
-                    if (footShown > 0.01f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = seen.value * footShown; translationY = (1f - footShown) * 24.dp.toPx() }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 16.dp)) {
+                    if (footShown > 0.01f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = seen.value * footShown; translationY = (1f - footShown) * 24.dp.toPx() }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp + side, end = 20.dp + side, top = 14.dp, bottom = 16.dp + side)) {
                         foot { if (!entry.leaving) entry.leaving = true }
                     }
                 }
                 if (over) GlassOver(under) {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
-                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
+                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
                         MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }
