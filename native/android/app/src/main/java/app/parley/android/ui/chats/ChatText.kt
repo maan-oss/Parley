@@ -86,7 +86,7 @@ fun previewOf(kind: String, body: String, meta: JSONObject, mine: Boolean, sende
             if (meta.optBoolean("statusMention")) return PreviewLine(Lucide.atSign, t("thread.preview.statusMention"))
             val direct = !mine && meta.optJSONArray("mentions")?.let { a -> (0 until a.length()).any { a.optString(it) == meId } } == true && !meta.optBoolean("mentionRole")
             val tag = "@$meName"
-            PreviewLine(text = plainMarks(body), you = if (direct && body.contains(tag)) tag else null)
+            PreviewLine(text = plainMarks(PlanNames.words(body)), you = if (direct && body.contains(tag)) tag else null)
         }
         "image" -> PreviewLine(Lucide.image, caption.ifEmpty { if (gif) t("thread.preview.gif") else t("thread.preview.photo") })
         "album" -> PreviewLine(Lucide.image, caption.ifEmpty { t("thread.preview.photos", "count" to (meta.optJSONArray("items")?.length() ?: 0)) })

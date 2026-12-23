@@ -185,6 +185,21 @@ class PlansShots {
         compose.mainClock.advanceTimeBy(1500); shot("costs")
     }
 
+    /** A plan's bare link in the chat with yourself reads as the plan's name in the list. */
+    @Test fun planRow() {
+        me()
+        val repo = ParleyApp.instance.repo
+        val start = System.currentTimeMillis() + 5 * 86_400_000L
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Drive down the coast").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 3)
+        val made = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan.toString(), "Mia Chen") })
+        runBlocking { val self = repo.openDirect(repo.me.value!!.id)!!; repo.send(self, made.getString("link"), null); repo.refresh() }
+        app.parley.android.ui.Tabs.current
+        compose.setContent { ParleyTheme(false) { app.parley.android.ui.AppRoot() } }
+        compose.waitUntil(20_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Drive down the coast", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        assert(compose.onAllNodes(androidx.compose.ui.test.hasText("/plan/", substring = true)).fetchSemanticsNodes().isEmpty())
+        compose.mainClock.advanceTimeBy(900); shot("plan-row")
+    }
+
     /** Eight photos: the first across the top, then left and right in turn, one left over across its own row. */
     @Test fun collageMany() {
         me()

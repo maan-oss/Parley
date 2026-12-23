@@ -464,7 +464,8 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
                                 "friends" to { Chip { Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { counts.take(4).forEach { (w, _) -> a.face(w).let { Avatar(it.name, it.hue, it.photo, 20.dp, Modifier.border(1.5.dp, c.field, CircleShape)) } } }; ChipWord(if (counts.size > 1) t("chats.plan.albumFriends", "count" to Fmt.number(counts.size)) else a.face(counts.firstOrNull()?.first.orEmpty()).name) } },
                                 "photos" to { Chip { Stack3(a, tiles); ChipWord(Fmt.number(total)) } },
                             ))
-                            Sentence("chats.plan.albumLine2", listOf("count" to { Chip { RollingText(Fmt.number(count), P.type.subhead.copy(fontSize = 15.5.sp), c.foreground, FontWeight.SemiBold) } }))
+                            // Only while they gather: before that, the line above already says how many there are.
+                            if (count > 0) Sentence("chats.plan.albumLine2", listOf("count" to { Chip { RollingText(Fmt.number(count), P.type.subhead.copy(fontSize = 15.5.sp), c.foreground, FontWeight.SemiBold) } }))
                         }
                     }
                 }
