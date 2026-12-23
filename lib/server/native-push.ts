@@ -35,6 +35,9 @@ interface NativePayload {
   // A reminder's own words and address, sealed under the account's vault key by one of the person's devices: the app opens
   // it and shows what it says, in place of the plain "Reminder".
   sealed?: string;
+  // A plan someone asked to hear about (lib/server/plans.ts): which one, and what its maker's app sealed about the change.
+  plan?: string;
+  planNote?: string;
 }
 
 type NativePlatform = "android" | "ios";
@@ -255,7 +258,7 @@ function androidFields(payload: NativePayload): Record<string, string> {
         video: payload.video ? "1" : "0",
         telecom: androidTelecomOn() ? "1" : "0",
       }
-    : { url: payload.url, tag: payload.tag, title: payload.title, body: payload.body, ...(payload.sealed ? { sealed: payload.sealed } : {}) };
+    : { url: payload.url, tag: payload.tag, title: payload.title, body: payload.body, ...(payload.sealed ? { sealed: payload.sealed } : {}), ...(payload.plan ? { plan: payload.plan } : {}), ...(payload.planNote ? { planNote: payload.planNote } : {}) };
 }
 
 async function sendAndroid(token: string, payload: NativePayload, sealKey: string | null, retry = true): Promise<void> {

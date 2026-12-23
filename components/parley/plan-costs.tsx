@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { Check, Plus, Receipt, X } from "lucide-react";
+import { Plus, Receipt, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { CURRENCIES, formatPrice } from "@/lib/money";
 import { useAppMaybe } from "./provider";
@@ -103,7 +103,7 @@ export function PlanCosts({
         end={
           split.total > 0 ? (
             <span className="max-w-[55%] truncate text-[13px] font-medium text-muted-foreground tabular-nums" data-plan-costs-total>
-              <RollingText text={split.heads > 1 && split.each ? t("chats.plan.costsEach", { total: money(split.total), each: money(split.each) }) : money(split.total)} />
+              <RollingText text={split.heads > 1 && split.each && !costs.some((c) => c.with?.length) ? t("chats.plan.costsEach", { total: money(split.total), each: money(split.each) }) : money(split.total)} />
             </span>
           ) : undefined
         }
@@ -179,7 +179,7 @@ export function PlanCosts({
                     {fromMe && (
                       <span className="flex w-full gap-2">
                         <button type="button" onClick={() => markPaid(x.to, x.cents)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full glass-tile px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.97]" data-plan-mark-paid>
-                          <Check size={14} strokeWidth={2.4} aria-hidden /> {t("chats.plan.markPaid")}
+                          {t("chats.plan.markPaid")}
                         </button>
                       </span>
                     )}
@@ -198,9 +198,6 @@ export function PlanCosts({
             <div className="flex items-center gap-3 py-1" data-plan-settled>
               <span className="relative shrink-0">
                 <Avatar name={nameOf(x.to)} hue={hue(x.to)} photo={users?.[x.to]?.photo} size={40} />
-                <span className="absolute -end-1 -bottom-1 grid size-[18px] place-items-center rounded-full bg-foreground text-background ring-2 ring-(--glass-face,var(--background))">
-                  <Check size={11} strokeWidth={3.4} aria-hidden />
-                </span>
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-medium" dir="auto">

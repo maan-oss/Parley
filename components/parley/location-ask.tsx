@@ -4,7 +4,7 @@
 // the location sheet (their place now, a live share, or a live share until they arrive), and what they send goes as a reply
 // to the ask, so the card then says they've answered. Nothing is shared until they choose to: a map of anyone needs their yes
 // first, as KakaoTalk's Friend Location does. Older apps see the card's words as a plain message.
-import { Check, LocateFixed } from "lucide-react";
+import { LocateFixed } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Message } from "@/lib/types";
 import { useApp } from "./provider";
@@ -39,8 +39,7 @@ export function LocationAsk({ m, mine, stamp }: { m: Message; mine: boolean; sta
         </span>
       </div>
       {answers.length > 0 ? (
-        <p className={cn("flex items-center gap-1.5 text-[13.5px] font-medium", mine ? "opacity-85" : "text-muted-foreground")} data-location-answered>
-          <Check size={15} strokeWidth={2.4} aria-hidden />
+        <p className={cn("text-[13.5px] font-medium", mine ? "opacity-85" : "text-muted-foreground")} data-location-answered>
           {mineAnswered ? t("thread.askLocation.youShared") : t("thread.askLocation.shared", { name: who })}
         </p>
       ) : mine ? (

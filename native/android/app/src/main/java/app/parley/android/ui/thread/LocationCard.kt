@@ -184,7 +184,7 @@ private fun Color.greyed(on: Boolean): Color {
 }
 
 /** The seed for a pinned place: its point to about 10 m, so the sheet that sent it and the bubble draw the same map. */
-private fun mapSeed(lat: Double, lng: Double) = String.format(java.util.Locale.US, "%.4f,%.4f", lat, lng)
+internal fun mapSeed(lat: Double, lng: Double) = String.format(java.util.Locale.US, "%.4f,%.4f", lat, lng)
 
 /**
  * map-art.tsx MapArt: streets, an avenue and a road, water and parks, the same drawing every time for the same seed, drawn at
@@ -192,7 +192,7 @@ private fun mapSeed(lat: Double, lng: Double) = String.format(java.util.Locale.U
  * leaves the phone to draw it.
  */
 @Composable
-private fun MapArt(seed: String, dim: Boolean, modifier: Modifier, content: @Composable BoxScope.() -> Unit = {}) {
+internal fun MapArt(seed: String, dim: Boolean, modifier: Modifier, content: @Composable BoxScope.() -> Unit = {}) {
     val dark = P.colors.dark
     val plan = remember(seed) { mapPlan(seedOf(seed)) }
     val shown = remember(seed) { Animatable(0f) }
@@ -310,7 +310,7 @@ private fun placeLabel(place: String): String = when (place) {
 private fun locale(): java.util.Locale = java.util.Locale.forLanguageTag(Words.language)
 
 /** lib/i18n/format.ts distance: "40 m", "350 m", "1.2 km", "18 km". */
-private fun distance(meters: Double): String {
+internal fun distance(meters: Double): String {
     val m = max(0.0, meters)
     val step = if (m < 200) 10 else 50
     val near = max(step.toDouble(), Math.round(m / step) * step.toDouble())
@@ -332,7 +332,7 @@ private fun tookFor(ms: Long): String {
     return if (minutes < 60) f.format(android.icu.util.Measure(minutes, android.icu.util.MeasureUnit.MINUTE)) else f.format(android.icu.util.Measure(minutes / 60.0, android.icu.util.MeasureUnit.HOUR))
 }
 
-private fun metersBetween(aLat: Double, aLng: Double, bLat: Double, bLng: Double): Double {
+internal fun metersBetween(aLat: Double, aLng: Double, bLat: Double, bLng: Double): Double {
     val rad = Math.PI / 180
     val dLat = (bLat - aLat) * rad
     val dLng = (bLng - aLng) * rad
@@ -449,7 +449,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
                 Txt(headline, title, color = fg, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             }
             Row(Modifier.fillMaxWidth().padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt(if (running && dest != null) t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)) else subline, small, color = fg.copy(alpha = 0.65f), maxLines = 1, modifier = Modifier.weight(1f))
+                Txt(if (running && dest != null) t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)) else subline, small, color = fg.copy(alpha = 0.65f), maxLines = 2, modifier = Modifier.weight(1f))
                 MetaRow(time, meta, ticks, m.edited)
             }
             if (m.mine && running) {

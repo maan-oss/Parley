@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import { all, one, run, tx } from "./pg";
 import { sha256, takeTurn } from "./security";
 import { deleteBlob, putBlob, readBlob } from "./blobs";
+import { accountLanguage } from "./language";
+import { sendNative } from "./native-push";
 import { pushToBrowsers, subscriptionOk, type PushSubscriptionInput } from "./push";
 import { loadLanguage, parseLang, t } from "../i18n";
 import { planLookFrom, type PlanLook } from "../plans";
@@ -285,6 +287,21 @@ export async function watchPlan(id: string, responder: string, sub: PushSubscrip
   return { ok: true, value: { ok: true } };
 }
 
+// The Parley app on a phone asks the same way, without a browser's subscription: its account's phones are told (native-push.ts), each
+// sealed for that install, and the app opens the note with the plan's key it kept.
+const PHONE = "phone:";
+const PHONE_NOTE_MAX = 2000;
+export async function watchPlanOnPhone(id: string, userId: string): Promise<PlanResult<{ ok: true }>> {
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  if (userId !== row.creator_id && !(await one("SELECT 1 FROM plan_answers WHERE plan_id = ? AND responder = ? AND NOT waiting", [id, userId]))) return fail(403, "forbidden");
+  const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_watchers WHERE plan_id = ? AND endpoint <> ?", [id, PHONE + userId]);
+  if (Number(count?.n ?? 0) >= PLAN_WATCHERS_MAX) return fail(409, "full");
+  await run("INSERT INTO plan_watchers (plan_id, endpoint, responder, p256dh, auth, lang, created_at) VALUES (?, ?, ?, '', '', ?, ?) ON CONFLICT (plan_id, endpoint) DO NOTHING", [id, PHONE + userId, userId, await accountLanguage(userId), Date.now()]);
+  return { ok: true, value: { ok: true } };
+}
+export const unwatchPlanOnPhone = (id: string, userId: string): Promise<void> => unwatchPlan(id, PHONE + userId);
+
 export async function unwatchPlan(id: string, endpoint: unknown): Promise<void> {
   if (typeof endpoint !== "string" || !PLAN_ID_RE.test(id)) return;
   await run("DELETE FROM plan_watchers WHERE plan_id = ? AND endpoint = ?", [id, endpoint]);
@@ -310,7 +327,10 @@ export async function notePlan(id: string, makerId: string, note: unknown): Prom
     await loadLanguage(lang);
     // The plain words, for a browser that can't open the note (the page's key was cleared).
     const payload = { title: t(lang, "chats.plan.notifyTitle", { name: maker?.name ?? "Parley" }), body: t(lang, "chats.plan.notifyBody"), tag: `plan-${id}`, url: `/plan/${id}`, plan: id, planNote: note };
-    await pushToBrowsers(list, payload, forget);
+    await pushToBrowsers(list.filter((s) => !s.endpoint.startsWith(PHONE)), payload, forget);
+    // A phone's alert has room for so much: a long note goes as the plain words, and the plan itself says the rest.
+    const { planNote, ...plain } = payload;
+    for (const s of list) if (s.endpoint.startsWith(PHONE)) void sendNative(s.endpoint.slice(PHONE.length), note.length <= PHONE_NOTE_MAX ? { ...plain, planNote } : plain);
   }
 }
 

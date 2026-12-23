@@ -1,5 +1,7 @@
 package app.parley.android
 
+import app.parley.android.data.LiveLocationService as LiveShareService
+import app.parley.android.ui.thread.locationSheet as openLocationSheet
 import app.parley.android.ui.thread.Chip
 import app.parley.android.ui.thread.Chips
 import app.parley.android.ui.thread.moneySheet
@@ -1936,6 +1938,107 @@ class ScreenShots {
         waitFor("Ravi asked for his share") { runBlocking { ravi.refresh() }; ravi.messages(raviChat, null, 20L).any { "Your share of Food is $28.17" in it.body } }
     }
 
+    /** Get updates on a plan, the location sheet on a real map, Until I arrive with a check in, and arriving. */
+    @Test
+    fun planUpdates() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Beach day").put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", System.currentTimeMillis() + 9 * 86_400_000L))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 24)
+        val made = org.json.JSONObject(runBlocking { ravi.makePlan(plan.toString(), "Ravi Kumar") })
+        val id = made.optString("id"); val key = made.optString("key")
+        runBlocking { repo.engine.planAnswer(id, key, org.json.JSONObject().put("name", "Lena Brooks").put("choice", "yes").put("can", org.json.JSONArray()).put("bring", org.json.JSONArray()).toString()) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Get updates").fetchSemanticsNodes().isNotEmpty() }
+        fun go(n: Int = 20) = repeat(n) { compose.mainClock.advanceTimeBy(50); Thread.sleep(15) }
+        compose.onNodeWithText("Get updates").performScrollTo(); go()
+        compose.onNodeWithContentDescription("Get updates").performClick()
+        val ctx = ParleyApp.instance
+        waitFor("the phone is told of this plan") { compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); app.parley.android.ui.chats.PlanWatches.key(ctx, id) == key }
+        go(); shot("350-plan-updates")
+        // Something sealed with the plan's key opens on this phone, as an alert's words do.
+        val body = org.json.JSONObject(java.net.URL("http://localhost:3100/api/plans/$id").readText()).getString("body")
+        org.junit.Assert.assertEquals("Beach day", org.json.JSONObject(repo.engine.planNote(key, body)).getString("title"))
+        org.junit.Assert.assertEquals("", repo.engine.planNote("nope", body))
+        // The whole way: Ravi changes the plan, the server tells her phone through (a stand-in for) Google, and the phone opens it.
+        val sent = java.util.concurrent.LinkedBlockingQueue<String>()
+        val google = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 3298), 0)
+        google.createContext("/") { x ->
+            val said = x.requestBody.readBytes().decodeToString()
+            val token = "messages:send" !in x.requestURI.path
+            if (!token) sent.add(said)
+            val out = (if (token) """{"access_token":"t","expires_in":3600}""" else "{}").toByteArray()
+            x.responseHeaders.add("content-type", "application/json"); x.sendResponseHeaders(200, out.size.toLong()); x.responseBody.use { it.write(out) }
+        }
+        google.start()
+        try {
+            runBlocking { repo.engine.registerPush("android", "phone-" + UUID.randomUUID(), app.parley.android.push.Alerts.sealKey(ctx)) }
+            runBlocking { ravi.planChange(id, key, plan.toString(), "Beach day", "Ravi: Moved to nine, bring a hat") }
+            val raw = checkNotNull(sent.poll(20, java.util.concurrent.TimeUnit.SECONDS)) { "no alert came" }
+            check("hat" !in raw && "Beach" !in raw) { "Google can read it" }
+            val fields = app.parley.android.push.Alerts.open(ctx, org.json.JSONObject(raw).getJSONObject("message").getJSONObject("data").getString("s"))!!
+            org.junit.Assert.assertEquals(id, fields.getString("plan")); org.junit.Assert.assertEquals("/plan/$id", fields.getString("url"))
+            org.junit.Assert.assertEquals("Ravi: Moved to nine, bring a hat", org.json.JSONObject(repo.engine.planNote(key, fields.getString("planNote"))).getString("body"))
+        } finally { google.stop(0) }
+        compose.onNodeWithContentDescription("Get updates").performClick()
+        waitFor("stopped") { compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); app.parley.android.ui.chats.PlanWatches.key(ctx, id) == null }
+    }
+
+    @Test
+    fun locationSheet() {
+        val repo = ParleyApp.instance.repo
+        val app = ParleyApp.instance
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(repo.engine.me()!!.id) }
+        ravi.sendText(chat, "Where are you?", null)
+        waitFor("the chat") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20L).isNotEmpty() }
+        org.robolectric.Shadows.shadowOf(app).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)
+        val lm = org.robolectric.Shadows.shadowOf(app.getSystemService(android.location.LocationManager::class.java))
+        lm.setProviderEnabled(android.location.LocationManager.GPS_PROVIDER, true)
+        fun fix(lat: Double, lng: Double) = android.location.Location(android.location.LocationManager.GPS_PROVIDER).apply { latitude = lat; longitude = lng; accuracy = 12f; time = System.currentTimeMillis(); elapsedRealtimeNanos = android.os.SystemClock.elapsedRealtimeNanos() }
+        val night = androidx.compose.runtime.mutableStateOf(false)
+        compose.setContent { ParleyTheme(night.value) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Where are you?").fetchSemanticsNodes().isNotEmpty() }
+        fun go(n: Int = 20) = repeat(n) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        compose.runOnUiThread { openLocationSheet(app, chat) }
+        go(6)
+        lm.simulateLocation(fix(12.9716, 77.5946))
+        compose.waitUntil(30_000) { go(2); compose.onAllNodesWithText("© OpenStreetMap").fetchSemanticsNodes().isNotEmpty() }
+        go(); shot("351-location-now")
+        compose.onNodeWithText("Live").performClick(); go()
+        compose.onNodeWithText("Until I arrive").performClick(); go()
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Indiranagar")
+        compose.waitUntil(20_000) { go(2); compose.onAllNodesWithText("Indiranagar", substring = true).fetchSemanticsNodes().size > 1 }
+        shot("352-location-search")
+        compose.onAllNodesWithText("Indiranagar", substring = true).onLast().performClick(); go(30)
+        compose.onNodeWithContentDescription("Check in").performClick(); go(30)
+        shot("353-location-arrive")
+        night.value = true; go(); shot("353b-location-night"); night.value = false; go()
+        compose.onNodeWithText("Share until I arrive").performScrollTo().performClick(); go()
+        val held = { runBlocking { repo.action("listScheduled", org.json.JSONArray().put(chat).toString()) }.toString() }
+        waitFor("the share") { go(2); repo.engine.messages(chat, null, 20L).any { it.kind == "location" && "\"dest\"" in it.metaJson } }
+        val share = repo.engine.messages(chat, null, 20L).first { it.kind == "location" }
+        val dest = org.json.JSONObject(share.metaJson).getJSONObject("dest")
+        val prefs = app.getSharedPreferences("parley.live", 0)
+        waitFor("the check in held") { go(2); org.json.JSONObject(prefs.getString("trips", "{}")!!).optJSONObject(share.id)?.optString("held").orEmpty().isNotEmpty() }
+        shot("354-location-shared")
+        // Half way: still going. At the door: Arrived, the share over, and the check in taken back.
+        val service = org.robolectric.Robolectric.buildService(LiveShareService::class.java).create().get()
+        service.onLocationChanged(fix((12.9716 + dest.getDouble("lat")) / 2, (77.5946 + dest.getDouble("lng")) / 2)); go(40)
+        check(repo.engine.messages(chat, null, 20L).none { "\"arrived\"" in it.metaJson }) { "arrived half way" }
+        service.onLocationChanged(fix(dest.getDouble("lat"), dest.getDouble("lng")))
+        waitFor("arrived") { go(2); repo.engine.messages(chat, null, 20L).count { "\"arrived\"" in it.metaJson } == 1 }
+        waitFor("Ravi sees it") { runBlocking { ravi.refresh() }; ravi.messages(chat, null, 20L).any { "\"arrived\"" in it.metaJson } }
+        check(LiveShareService.shares.value.isEmpty()) { "the share kept going" }
+        waitFor("the check in taken back") { "hasn" !in held() && !prefs.getString("trips", "{}")!!.contains(share.id) }
+        go(30); shot("355-location-arrived")
+    }
+
     @Test
     fun askLocation() {
         val repo = ParleyApp.instance.repo
@@ -1950,7 +2053,7 @@ class ScreenShots {
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Share my location").fetchSemanticsNodes().isNotEmpty() }
         shot("340-ask")
-        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, mine)
+        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, mine, null)
         repo.engine.sendKind(chat, "location", "", """{"lat":-27.471,"lng":153.03}""", asked)
         compose.waitUntil(20_000) { runBlocking { repo.refresh() }; compose.onAllNodesWithText("You shared your location").fetchSemanticsNodes().isNotEmpty() && compose.onAllNodesWithText("Ravi shared their location").fetchSemanticsNodes().isNotEmpty() }
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
@@ -2543,10 +2646,10 @@ class ScreenShots {
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
         ravi.sendText(chat, "On my way, follow along", null)
-        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, null)
+        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, null, null)
         waitFor("Ravi's live share") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { it.kind == "location" && !it.waiting } }
         repo.send(chat, "See you soon", null)
-        repo.engine.shareLiveLocation(chat, -27.4710, 153.0300, 15u, null)
+        repo.engine.shareLiveLocation(chat, -27.4710, 153.0300, 15u, null, null)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Stop sharing").fetchSemanticsNodes().isNotEmpty() }

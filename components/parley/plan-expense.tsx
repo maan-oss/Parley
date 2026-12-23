@@ -15,13 +15,14 @@ import { formatPrice, minorDigits } from "@/lib/money";
 import { COST_KINDS, type CostKind } from "@/lib/plans";
 import { haptic } from "@/lib/haptics";
 import { useI18n } from "./i18n";
+import { ObjectIcon } from "./object-icons";
 import { Avatar, useLayer, useMounted, useReduceMotion } from "./ui";
 import { IrisSweep } from "./iris";
 
-// A cost's picture: its sort's object (public/objects, Microsoft's Fluent Emoji 3D, MIT licence).
-export function CostIcon({ kind, size = 40 }: { kind?: CostKind; size?: number }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/objects/cost-${kind ?? "other"}.webp`} alt="" aria-hidden width={size} height={size} draggable={false} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
+// A cost's sort, as a line drawing in a quiet round (object-icons.tsx), the way every row's icon is drawn. `bare`: without its round.
+export function CostIcon({ kind, size = 40, bare = false }: { kind?: CostKind; size?: number; bare?: boolean }) {
+  const icon = <ObjectIcon id={`cost-${kind ?? "other"}`} size={bare ? size : Math.round(size * 0.5)} />;
+  return bare ? icon : <span aria-hidden className="grid shrink-0 place-items-center rounded-full bg-foreground/[0.09]" style={{ width: size, height: size }}>{icon}</span>;
 }
 
 // ---------- A number that rolls ----------
@@ -196,7 +197,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
             role="dialog"
             aria-label={t("chats.plan.addExpense")}
             data-add-expense
-            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col rounded-t-[34px] bg-[#f4f4f6] px-5 pt-3 dark:bg-[#161618] pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
+            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
@@ -204,7 +205,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
           >
             <span aria-hidden className="mx-auto mb-2 h-[5px] w-9 rounded-full bg-foreground/15" />
             <div className="flex items-center justify-between">
-              <span className="w-[5.5rem]"><button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 place-items-center rounded-full bg-white transition-transform active:scale-90 dark:bg-white/[0.1]">
+              <span className="w-[5.5rem]"><button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 place-items-center rounded-full bg-white/[0.12] transition-transform active:scale-90">
                 <X size={18} strokeWidth={2.2} aria-hidden />
               </button></span>
               <h2 className="text-[16px] font-semibold">{t("chats.plan.addExpense")}</h2>
@@ -233,18 +234,18 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
                       setKind(k);
                       e.currentTarget.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
                     }}
-                    className="relative flex h-[86px] w-[78px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[20px] bg-white transition-transform active:scale-[0.94] dark:bg-white/[0.08]"
+                    className="relative flex h-[86px] w-[78px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[20px] bg-white/[0.08] transition-transform active:scale-[0.94]"
                   >
                     {on && <motion.span layoutId="cost-kind-ring" aria-hidden className="absolute inset-0 rounded-[20px] border-2 border-foreground bg-foreground/[0.05]" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.2 }} />}
                     <motion.span className="relative" animate={{ scale: on ? 1.12 : 1, rotate: on ? [0, -7, 5, 0] : 0 }} transition={{ type: "spring", visualDuration: 0.35, bounce: 0.4, rotate: { duration: 0.45 } }}>
-                      <CostIcon kind={k} size={38} />
+                      <CostIcon kind={k} size={30} bare />
                     </motion.span>
                     <span className={cn("relative max-w-full truncate px-1 text-[12.5px]", on ? "font-semibold" : "font-medium text-foreground/70")}>{label(k)}</span>
                   </button>
                 );
               })}
             </div>
-            <label className="mt-2 flex h-[50px] items-center gap-2.5 rounded-[18px] bg-white px-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--foreground)] dark:bg-white/[0.08]">
+            <label className="mt-2 flex h-[50px] items-center gap-2.5 rounded-[18px] bg-white/[0.08] px-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--foreground)]">
               <NotebookPen size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-foreground/50" />
               <input
                 value={what}
@@ -272,7 +273,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
                     aria-label={k === "del" ? t("chats.plan.deleteDigit") : k}
                     onClick={() => press(k)}
                     data-key={k}
-                    className={cn("grid h-[52px] place-items-center rounded-[16px] text-[24px] font-medium transition-[background-color,scale] duration-100 active:scale-[0.95]", /\d/.test(k) ? "bg-white active:bg-foreground/[0.12] dark:bg-white/[0.08]" : "active:bg-foreground/[0.08]")}
+                    className={cn("grid h-[52px] place-items-center rounded-[16px] text-[24px] font-medium transition-[background-color,scale] duration-100 active:scale-[0.95]", /\d/.test(k) ? "bg-white/[0.1] active:bg-white/[0.2]" : "bg-white/[0.05] active:bg-white/[0.14]")}
                   >
                     {k === "del" ? <Delete size={24} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> : k === "." ? (new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".") : k}
                   </button>
@@ -352,8 +353,8 @@ type Jelly = Drop & { vx: number; vy: number; vr: number; from?: string };
 
 // The split, after a money app's: a drawer over the plan with the cost as one drop of ink in it. A friend held and carried up from
 // the row below into the drop splits it: the new one is drawn out of the old on a neck that thins and lets go, slowly, as
-// something thick does, and the shares turn over to their new amounts. Taken off, a drop runs back in. Requested, they all melt
-// into one, which is drawn up out of the drawer to the top of the screen and opens there as "Request sent".
+// something thick does, and the shares turn over to their new amounts. Taken off, a drop runs back in. Requested, the drawer goes
+// down and a glass pill comes in at the top with who was asked and how much.
 export function SplitSheet({
   open,
   onClose,
@@ -381,8 +382,8 @@ export function SplitSheet({
   const reduce = useReduceMotion();
   const goo = useId().replace(/:/g, "");
   const [picked, setPicked] = useState<string[]>(value);
-  const [phase, setPhase] = useState<"split" | "melt" | "gone">("split");
-  const [sent, setSent] = useState<{ x: number; y: number; r: number; who: string[]; amount: number } | null>(null);
+  const [phase, setPhase] = useState<"split" | "gone">("split");
+  const [sent, setSent] = useState<{ who: string[]; amount: number } | null>(null);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -427,10 +428,10 @@ export function SplitSheet({
   const necks = useRef<SVGGElement>(null);
   const finger = useRef<SVGCircleElement>(null);
   const frame = useRef(0);
-  const goal = useRef({ spots, phase, w: box.w, h: box.h });
+  const goal = useRef({ spots });
   const wake = useRef<() => void>(() => {});
   useLayoutEffect(() => {
-    goal.current = { spots, phase, w: box.w, h: box.h };
+    goal.current = { spots };
     if (!live) {
       drops.current.clear();
       return;
@@ -455,7 +456,6 @@ export function SplitSheet({
       let dt = last ? Math.min(0.04, (now - last) / 1000) : 1 / 60;
       last = now;
       const g = goal.current;
-      const one = { x: g.w / 2, y: g.h / 2, r: 62 };
       let moving = false;
       const here = new Set(g.spots.map((s) => s.id));
       while (dt > 0) {
@@ -464,10 +464,10 @@ export function SplitSheet({
         for (const [id, b] of all) {
           const spot = g.spots.find((x) => x.id === id);
           const src = all.get(g.spots[0].id) ?? b;
-          // Taken off, back into yours; melting, all into the middle.
-          const to = g.phase !== "split" ? { ...one, r: id === g.spots[0].id ? one.r : 34 } : (spot ?? { x: src.x, y: src.y, r: 0 });
-          const stiff = reduce ? 900 : g.phase !== "split" ? 95 : 62;
-          const drag = reduce ? 60 : g.phase !== "split" ? 15 : 7.4;
+          // Taken off, back into yours.
+          const to = spot ?? { x: src.x, y: src.y, r: 0 };
+          const stiff = reduce ? 900 : 62;
+          const drag = reduce ? 60 : 7.4;
           b.vx += ((to.x - b.x) * stiff - b.vx * drag) * s;
           b.vy += ((to.y - b.y) * stiff - b.vy * drag) * s;
           b.vr += ((to.r - b.r) * 95 - b.vr * 8.5) * s;
@@ -544,7 +544,7 @@ export function SplitSheet({
       cancelAnimationFrame(frame.current);
       frame.current = 0;
     };
-  }, [spots, phase, live, me, reduce, box.w, box.h]);
+  }, [spots, live, me, reduce]);
 
   const toggle = (who: string) => {
     haptic(picked.includes(who) ? "light" : "success");
@@ -623,27 +623,15 @@ export function SplitSheet({
       onSave([], {});
       return onClose();
     }
-    setPhase("melt");
+    onSave(picked, each);
+    setPhase("gone");
     timers.current.push(
-      window.setTimeout(
-        () => {
-          // Now one drop: it leaves the drawer from exactly where it is.
-          const r = stage.current?.getBoundingClientRect();
-          setSent({ x: (r?.left ?? 0) + (r?.width ?? 0) / 2, y: (r?.top ?? 0) + (r?.height ?? 0) / 2, r: 62, who: picked, amount: owed });
-          setPhase("gone");
-          haptic("light");
-          onSave(picked, each);
-        },
-        reduce ? 60 : 560,
-      ),
-      window.setTimeout(
-        () => {
-          setSent(null);
-          // Once the pill has gone back up.
-          timers.current.push(window.setTimeout(onClose, 500));
-        },
-        reduce ? 2200 : 4200,
-      ),
+      window.setTimeout(() => setSent({ who: picked, amount: owed }), reduce ? 0 : 180),
+      window.setTimeout(() => {
+        setSent(null);
+        // Once the pill has gone back up.
+        timers.current.push(window.setTimeout(onClose, 500));
+      }, 3600),
     );
   };
   if (!mounted) return null;
@@ -660,10 +648,10 @@ export function SplitSheet({
             role="dialog"
             aria-label={t("chats.plan.splitTitle", { amount: money(cents) })}
             data-split-sheet
-            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex w-full max-w-[480px] flex-col rounded-t-[34px] bg-[#f4f4f6] px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)] dark:bg-[#161618]"
+            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex w-full max-w-[480px] flex-col rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0 } : { y: "100%", transition: { type: "spring", visualDuration: 0.5, bounce: 0, delay: sent ? 0.08 : 0 } }}
+            exit={reduce ? { opacity: 0 } : { y: "100%", transition: { type: "spring", visualDuration: 0.5, bounce: 0, delay: 0 } }}
             transition={{ type: "spring", visualDuration: 0.44, bounce: 0.06 }}
           >
             <span aria-hidden className="mx-auto mb-2.5 h-[5px] w-9 rounded-full bg-foreground/15" />
@@ -674,13 +662,13 @@ export function SplitSheet({
                   {title}
                 </p>
               </div>
-              <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full bg-white transition-transform active:scale-90 dark:bg-white/[0.1]">
+              <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/[0.12] transition-transform active:scale-90">
                 <X size={18} strokeWidth={2.2} aria-hidden />
               </button>
             </div>
             <div ref={stage} className="relative h-[min(300px,38dvh)] touch-none select-none" data-split-stage>
               {/* The drops are only their own flat ink: no light behind them and no shadow under them. */}
-              <svg className="absolute inset-0 size-full overflow-visible text-[#17161a] dark:text-white" aria-hidden>
+              <svg className="absolute inset-0 size-full overflow-visible text-[#f6f4ee]" aria-hidden>
                 <defs>
                   <filter id={`${goo}g`} filterUnits="userSpaceOnUse" x={-60} y={-60} width={box.w + 120} height={box.h + 120} colorInterpolationFilters="sRGB">
                     <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b" />
@@ -725,7 +713,7 @@ export function SplitSheet({
                         disabled={mine}
                         onClick={() => !mine && toggle(id)}
                         aria-label={mine ? `${t("chats.plan.youPay")} ${amount}` : `${p.name} ${amount}`}
-                        className="absolute flex flex-col items-center justify-center text-center text-white dark:text-[#17161a]"
+                        className="absolute flex flex-col items-center justify-center text-center text-[#17161a]"
                         style={{ width: r * 2, height: r * 2, transform: `translate(${spots[i]?.x ?? 0}px, ${spots[i]?.y ?? 0}px) translate(-50%, -50%)` }}
                         data-split-bubble={mine ? "me" : id}
                       >
@@ -801,56 +789,22 @@ export function SplitSheet({
   );
 }
 
-// The drop on its way: up from the drawer, drawn long and thin by its speed, in at the top of the screen, and open there as a pill
-// saying the request has gone.
-function SentPill({ x, y, r, people, text, amount }: { x: number; y: number; r: number; people: SplitPerson[]; text: string; amount: string }) {
+// The request has gone: a glass pill under the page's keys, made as they are, with who was asked and how much. In from the top, and
+// back up there.
+function SentPill({ people, text, amount }: { people: SplitPerson[]; text: string; amount: string }) {
   const reduce = useReduceMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const [there, setThere] = useState(reduce);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || reduce) return;
-    const box = el.getBoundingClientRect();
-    const dx = x - (box.left + box.width / 2);
-    const dy = y - (box.top + box.height / 2);
-    const k = (r * 2) / 52;
-    const fly = el.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px) scale(${k})`, easing: "cubic-bezier(0.5, 0, 0.9, 0.5)" },
-        { transform: `translate(${dx * 0.8}px, ${dy * 0.86}px) scale(${k * 1.08}, ${k * 0.92})`, offset: 0.22, easing: "cubic-bezier(0.6, 0, 0.8, 0.7)" },
-        { transform: `translate(${dx * 0.2}px, ${dy * 0.34}px) scale(${k * 0.42}, ${k * 1.25})`, offset: 0.66, easing: "cubic-bezier(0.2, 0.6, 0.3, 1)" },
-        { transform: "translate(0px, 0px) scale(1.12, 0.86)", offset: 0.86 },
-        { transform: "translate(0px, 0px) scale(1)" },
-      ],
-      { duration: 620 },
-    );
-    fly.onfinish = () => {
-      haptic("success");
-      setThere(true);
-    };
-    return () => fly.cancel();
-    // Once, as it leaves the drawer.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const away = reduce ? { opacity: 0 } : { y: -130, opacity: 0, scale: 0.92 };
   return (
-    <motion.div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+12px)] z-[90] flex justify-center px-4" exit={{ y: -90, opacity: 0, scale: 0.8 }} transition={{ type: "spring", visualDuration: 0.4, bounce: 0 }}>
-      <div ref={ref} role="status" data-split-sent className="flex h-[52px] min-w-[52px] items-center overflow-hidden rounded-[26px] bg-[#17161a] text-white dark:bg-white dark:text-[#17161a]">
-        <AnimatePresence initial={reduce}>
-          {there && (
-            <motion.span key="words" className="flex items-center gap-2.5 whitespace-nowrap" initial={{ width: 0, opacity: 0, filter: "blur(6px)" }} animate={{ width: "auto", opacity: 1, filter: "blur(0px)" }} transition={{ type: "spring", visualDuration: 0.42, bounce: 0.18 }}>
-              <span className="flex -space-x-2 ps-2.5">
-                {people.slice(0, 3).map((p) => (
-                  <span key={p.who} className="rounded-full ring-2 ring-[#17161a] dark:ring-white">
-                    <Avatar name={p.name} hue={p.hue} photo={p.photo} size={32} />
-                  </span>
-                ))}
-              </span>
-              <span className="text-[15.5px] font-semibold">{text}</span>
-              <span className="pe-5 text-[15.5px] font-medium tabular-nums opacity-60">{amount}</span>
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.div>
+    <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+68px)] z-[90] flex justify-center px-4">
+      <motion.div role="status" data-split-sent initial={away} animate={{ y: 0, opacity: 1, scale: 1 }} exit={away} transition={{ type: "spring", visualDuration: 0.42, bounce: 0.18 }} className="glass-clear flex h-[52px] items-center gap-2.5 rounded-full ps-2.5 pe-5 whitespace-nowrap">
+        <span className="flex -space-x-2">
+          {people.slice(0, 3).map((p) => (
+            <Avatar key={p.who} name={p.name} hue={p.hue} photo={p.photo} size={32} />
+          ))}
+        </span>
+        <span className="text-[15.5px] font-semibold">{text}</span>
+        <span className="text-[15.5px] font-medium tabular-nums opacity-70">{amount}</span>
+      </motion.div>
+    </div>
   );
 }

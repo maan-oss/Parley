@@ -86,10 +86,14 @@ class LiveLocationService : Service(), LocationListener {
         if (intent?.action == ACTION_STOP) {
             val ids = shares.value.keys.toList()
             scope.launch { for (id in ids) runCatching { ParleyApp.instance.repo.engine.stopLive(id) } }
+            for (id in ids) takeBack(this, id)
             shares.value = emptyMap()
+            keep(this)
             finish()
             return START_NOT_STICKY
         }
+        // Started again by Android after it closed the app: the shares still going are the ones it kept.
+        if (shares.value.isEmpty()) shares.value = kept(this)
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) nm.createNotificationChannel(NotificationChannel(CHANNEL, t("thread.preview.live"), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
@@ -97,7 +101,7 @@ class LiveLocationService : Service(), LocationListener {
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher_monochrome)
             .setContentTitle(t("thread.location.notify.hidden"))
-            .setContentText(t("thread.native.liveNote"))
+            .setContentText(heading(this)?.let { if (it.isEmpty()) t("thread.location.notify.untilArrive") else t("thread.location.notify.untilArrivePlace", "place" to it) } ?: t("thread.native.liveNote"))
             .setOngoing(true)
             .setContentIntent(open)
             .addAction(0, t("thread.location.stop"), stop)
@@ -129,7 +133,15 @@ class LiveLocationService : Service(), LocationListener {
         val live = shares.value.filterValues { it > now }
         if (live.size != shares.value.size) shares.value = live
         if (live.isEmpty()) return finish()
-        scope.launch { for (id in live.keys) runCatching { ParleyApp.instance.repo.engine.livePosition(id, location.latitude, location.longitude) } }
+        scope.launch {
+            for (id in live.keys) {
+                runCatching { ParleyApp.instance.repo.engine.livePosition(id, location.latitude, location.longitude) }
+                // Within reach of where it was going, by a fix sharp enough to say so (lib/message-meta.ts): arrived.
+                val trip = trips(this@LiveLocationService).optJSONObject(id) ?: continue
+                val away = FloatArray(1).also { Location.distanceBetween(location.latitude, location.longitude, trip.optDouble("lat"), trip.optDouble("lng"), it) }[0]
+                if (away <= ARRIVE_WITHIN_M && (!location.hasAccuracy() || location.accuracy <= ARRIVE_ACCURACY_M)) arrive(this@LiveLocationService, id, trip)
+            }
+        }
     }
 
     private fun finish() {
@@ -152,13 +164,66 @@ class LiveLocationService : Service(), LocationListener {
         /** This phone's live shares going now: message id to when it ends. */
         val shares = MutableStateFlow<Map<String, Long>>(emptyMap())
 
-        fun start(context: Context, messageId: String, until: Long) {
+        private const val ARRIVE_WITHIN_M = 150f
+        private const val ARRIVE_ACCURACY_M = 250f
+        private fun prefs(context: Context) = context.getSharedPreferences("parley.live", Context.MODE_PRIVATE)
+        private fun keep(context: Context) = prefs(context).edit().putString("shares", org.json.JSONObject(shares.value as Map<*, *>).toString()).apply()
+        private fun kept(context: Context): Map<String, Long> = runCatching {
+            val o = org.json.JSONObject(prefs(context).getString("shares", "{}")!!)
+            o.keys().asSequence().associateWith { o.getLong(it) }.filterValues { it > System.currentTimeMillis() }
+        }.getOrDefault(emptyMap())
+
+        /** Shares with somewhere to get to, by message id: {chat, lat, lng, name, from, held}. `held` is a check in's message. */
+        private fun trips(context: Context) = runCatching { org.json.JSONObject(prefs(context).getString("trips", "{}")!!) }.getOrDefault(org.json.JSONObject())
+        @Synchronized
+        private fun setTrip(context: Context, id: String, trip: org.json.JSONObject?): org.json.JSONObject? {
+            val all = trips(context)
+            val had = all.optJSONObject(id)
+            if (trip != null) all.put(id, trip) else all.remove(id)
+            prefs(context).edit().putString("trips", all.toString()).commit()
+            return had
+        }
+
+        /** Where the first share with a destination is going, for the notification; "" for a spot with no name, null for none. */
+        private fun heading(context: Context): String? = trips(context).let { all -> shares.value.keys.firstNotNullOfOrNull { all.optJSONObject(it) }?.optString("name") }
+
+        /** Stopped by hand or arrived: a check in's message is taken back before it goes, so nobody is told they're late. */
+        private fun takeBack(context: Context, id: String) {
+            val held = setTrip(context, id, null)?.optString("held").orEmpty()
+            if (held.isNotEmpty()) CoroutineScope(Dispatchers.IO).launch { runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
+        }
+
+        /** Arrived (live-location.tsx arrive): the note in the chat, then the stop, so those watching see Arrived. */
+        private suspend fun arrive(context: Context, id: String, trip: org.json.JSONObject) {
+            // The first to take it posts it; a second position a moment later finds nothing to do.
+            val mine = setTrip(context, id, null) ?: return
+            val engine = ParleyApp.instance.repo.engine
+            val meta = org.json.JSONObject().put("lat", trip.optDouble("lat")).put("lng", trip.optDouble("lng"))
+                .put("arrived", org.json.JSONObject().put("share", id).put("at", System.currentTimeMillis()).put("from", trip.optLong("from")))
+            trip.optString("name").takeIf { it.isNotEmpty() }?.let { meta.put("place", it) }
+            runCatching { engine.sendKind(trip.optString("chat"), "location", "", meta.toString(), null) }
+            mine.optString("held").takeIf { it.isNotEmpty() }?.let { held -> runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
+            stop(context, id)
+        }
+
+        /** A check in's message (its id on the server) goes with the share it is about. */
+        fun checkIn(context: Context, messageId: String, held: String) {
+            val trip = trips(context).optJSONObject(messageId)
+            if (trip == null) CoroutineScope(Dispatchers.IO).launch { runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
+            else setTrip(context, messageId, trip.put("held", held))
+        }
+
+        fun start(context: Context, messageId: String, until: Long, trip: org.json.JSONObject? = null) {
+            if (trip != null) setTrip(context, messageId, trip)
             shares.value = shares.value + (messageId to until)
+            keep(context)
             ContextCompat.startForegroundService(context, Intent(context, LiveLocationService::class.java))
         }
 
         fun stop(context: Context, messageId: String) {
             shares.value = shares.value - messageId
+            keep(context)
+            takeBack(context, messageId)
             CoroutineScope(Dispatchers.IO).launch { runCatching { ParleyApp.instance.repo.engine.stopLive(messageId) } }
             if (shares.value.isEmpty()) context.startService(Intent(context, LiveLocationService::class.java).setAction(ACTION_STOP))
         }

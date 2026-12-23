@@ -118,17 +118,17 @@ private fun englishName(code: String) = WORLD_LANGUAGES.firstOrNull { it.first =
 /** The name shown under a language: in the language Parley is in, as the website shows it. */
 private fun hereName(code: String) = app.parley.android.data.languageHere(if (code == "tl") "fil" else code, englishName(code))
 
-/** meet-editors.tsx INTEREST_THEMES: each theme's interests, with the emoji each wears. */
-private val INTEREST_THEMES: List<Pair<String, List<Pair<String, String>>>> = listOf(
-    "meet.interestGroup.sport" to listOf("cricket" to "🏏", "football" to "⚽", "kabaddi" to "🤼", "badminton" to "🏸", "basketball" to "🏀", "tennis" to "🎾", "running" to "🏃", "swimming" to "🏊", "fitness" to "💪", "yoga" to "🧘", "meditation" to "🪷", "martialArts" to "🥋", "hiking" to "🥾", "cycling" to "🚴"),
-    "meet.interestGroup.screen" to listOf("music" to "🎵", "singing" to "🎤", "instruments" to "🎸", "dance" to "💃", "movies" to "🎬", "tv" to "📺", "anime" to "🌸", "comedy" to "😂", "theatre" to "🎭", "podcasts" to "🎧", "gaming" to "🎮"),
-    "meet.interestGroup.create" to listOf("art" to "🎨", "photography" to "📷", "design" to "📐", "crafts" to "🧶", "writing" to "✍️", "poetry" to "🪶", "books" to "📚", "fashion" to "👗"),
-    "meet.interestGroup.home" to listOf("cooking" to "🍳", "baking" to "🧁", "food" to "🍜", "coffee" to "☕", "gardening" to "🌱", "diy" to "🔨", "pets" to "🐾", "parenting" to "👶"),
-    "meet.interestGroup.learn" to listOf("coding" to "💻", "business" to "💼", "investing" to "📈", "science" to "🔭", "space" to "🚀", "psychology" to "🧠", "philosophy" to "💭", "history" to "🏛️", "learnLanguages" to "🗣️", "chess" to "♟️"),
-    "meet.interestGroup.world" to listOf("travel" to "✈️", "nature" to "🌿", "camping" to "🏕️", "cars" to "🚗", "motorbikes" to "🏍️", "environment" to "♻️", "volunteering" to "🤝", "faith" to "🙏"),
+/** meet-editors.tsx INTEREST_THEMES: each theme's interests, in its order. */
+private val INTEREST_THEMES: List<Pair<String, List<String>>> = listOf(
+    "meet.interestGroup.sport" to listOf("cricket", "football", "kabaddi", "badminton", "basketball", "tennis", "running", "swimming", "fitness", "yoga", "meditation", "martialArts", "hiking", "cycling"),
+    "meet.interestGroup.screen" to listOf("music", "singing", "instruments", "dance", "movies", "tv", "anime", "comedy", "theatre", "podcasts", "gaming"),
+    "meet.interestGroup.create" to listOf("art", "photography", "design", "crafts", "writing", "poetry", "books", "fashion"),
+    "meet.interestGroup.home" to listOf("cooking", "baking", "food", "coffee", "gardening", "diy", "pets", "parenting"),
+    "meet.interestGroup.learn" to listOf("coding", "business", "investing", "science", "space", "psychology", "philosophy", "history", "learnLanguages", "chess"),
+    "meet.interestGroup.world" to listOf("travel", "nature", "camping", "cars", "motorbikes", "environment", "volunteering", "faith"),
 )
-private val INTEREST_ORDER = INTEREST_THEMES.flatMap { th -> th.second.map { it.first } }
-private fun interestEmoji(key: String) = INTEREST_THEMES.flatMap { it.second }.firstOrNull { it.first == key }?.second ?: "✨"
+private val INTEREST_ORDER = INTEREST_THEMES.flatMap { it.second }
+private fun interestIcon(key: String) = app.parley.android.ui.icons.ObjectIcons.of(key)
 private fun interestLabel(key: String) = t("meet.interest.$key")
 
 /** The person's own Connect profile (state.meet): languages, interests, area, who can find them. */
@@ -317,14 +317,14 @@ private fun Heading(text: String) = Txt(text, P.type.footnote.copy(fontSize = 13
 
 /** meet-editors.tsx Chip: a pill you press, glass, or metal when picked. */
 @Composable
-private fun MeetChip(text: String, selected: Boolean, enabled: Boolean = true, lead: String? = null, onClick: () -> Unit) {
+private fun MeetChip(text: String, selected: Boolean, enabled: Boolean = true, lead: app.parley.android.ui.icons.LineIcon? = null, onClick: () -> Unit) {
     val c = P.colors
     Row(
         Modifier.height(36.dp).alpha(if (enabled) 1f else 0.4f).then(if (selected) Modifier.metal(c, CircleShape) else Modifier.glass(c, CircleShape))
             .semantics { role = Role.Button }.press(enabled = enabled, scaleTo = 0.96f, onClick = onClick).padding(start = if (lead != null) 12.dp else 14.dp, end = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        lead?.let { Txt(it, P.type.body.copy(fontSize = 15.sp, lineHeight = 15.sp)) }
+        lead?.let { Icon(it, if (selected) c.metalText else c.foreground, size = 16.dp, stroke = 1.9f) }
         Txt(text, P.type.body.copy(fontSize = 14.sp, lineHeight = 18.sp), color = if (selected) c.metalText else c.foreground, weight = FontWeight.Medium, maxLines = 1)
     }
 }
@@ -332,11 +332,11 @@ private fun MeetChip(text: String, selected: Boolean, enabled: Boolean = true, l
 /** InterestRows: the six themes along a row, the chosen theme's interests under it, in a row that scrolls sideways. */
 @Composable
 private fun InterestRows(picked: String?, onPick: (String) -> Unit) {
-    var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> th.second.any { it.first == picked } }.coerceAtLeast(0)) }
+    var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> picked in th.second }.coerceAtLeast(0)) }
     Column(Modifier.padding(top = 10.dp)) {
-        ThemeRow(theme, picked = { i -> picked != null && INTEREST_THEMES[i].second.any { it.first == picked } }, count = null) { theme = it }
+        ThemeRow(theme, picked = { i -> picked != null && picked in INTEREST_THEMES[i].second }, count = null) { theme = it }
         app.parley.android.ui.components.SlidingChips(
-            INTEREST_THEMES[theme].second.map { (k, e) -> app.parley.android.ui.components.ChipChoice(k, interestLabel(k), lead = e) },
+            INTEREST_THEMES[theme].second.map { k -> app.parley.android.ui.components.ChipChoice(k, interestLabel(k), icon = interestIcon(k)) },
             picked, height = 36.dp,
         ) { onPick(it) }
     }
@@ -645,16 +645,16 @@ private fun PickedMark(on: Boolean) {
 private fun InterestsEditor(value: List<String>, lifted: Boolean, onLift: (Boolean) -> Unit, onChange: (List<String>) -> Unit) {
     val c = P.colors
     var query by remember { mutableStateOf("") }
-    var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> th.second.any { it.first in value } }.coerceAtLeast(0)) }
+    var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> th.second.any { it in value } }.coerceAtLeast(0)) }
     val full = value.size >= MAX_INTERESTS
     val q = query.trim().lowercase()
     val found = if (q.isEmpty()) null else INTEREST_ORDER.filter { interestLabel(it).lowercase().contains(q) || it.lowercase().contains(q) }
-    val shown = if (!found.isNullOrEmpty()) found else INTEREST_THEMES[theme].second.map { it.first }
+    val shown = if (!found.isNullOrEmpty()) found else INTEREST_THEMES[theme].second
     val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "intFold")
     app.parley.android.ui.chats.SearchBar(query, { query = it }, t("meet.speak.interests.search"), lifted = lifted, onLift = { onLift(true) }, onDrop = { onLift(false) })
     androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted) query = "" }
     if (found.isNullOrEmpty()) Box(Modifier.foldAway(fold).padding(top = 12.dp)) {
-        ThemeRow(theme, picked = { false }, count = { i -> INTEREST_THEMES[i].second.count { it.first in value } }) { theme = it }
+        ThemeRow(theme, picked = { false }, count = { i -> INTEREST_THEMES[i].second.count { it in value } }) { theme = it }
     }
     Row(Modifier.fillMaxWidth().foldAway(fold).padding(start = 4.dp, end = 4.dp, top = 8.dp), horizontalArrangement = Arrangement.End) {
         Txt(if (value.isNotEmpty()) t("meet.speak.interests.count", "count" to value.size, "max" to MAX_INTERESTS) else " ", P.type.footnote.copy(fontSize = 12.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium)
@@ -666,7 +666,7 @@ private fun InterestsEditor(value: List<String>, lifted: Boolean, onLift: (Boole
                 val on = k in value
                 if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 Row(Modifier.fillMaxWidth().press(scaleTo = 1f) { if (on) onChange(value - k) else if (!full) onChange(value + k) }.padding(horizontal = 16.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Txt(interestEmoji(k), P.type.body.copy(fontSize = 16.sp)) }
+                    Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) { Icon(interestIcon(k), c.foreground, size = 17.dp, stroke = 1.9f) }
                     Txt(interestLabel(k), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
                     PickedMark(on)
                 }
@@ -674,7 +674,7 @@ private fun InterestsEditor(value: List<String>, lifted: Boolean, onLift: (Boole
         } else FlowRow(Modifier.padding(top = 4.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             shown.forEach { k ->
                 val on = k in value
-                MeetChip(interestLabel(k), on, enabled = on || !full, lead = interestEmoji(k)) { onChange(if (on) value - k else value + k) }
+                MeetChip(interestLabel(k), on, enabled = on || !full, lead = interestIcon(k)) { onChange(if (on) value - k else value + k) }
             }
         }
     }

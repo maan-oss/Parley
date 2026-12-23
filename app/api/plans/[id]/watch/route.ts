@@ -1,6 +1,6 @@
 import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
-import { guestResponder, unwatchPlan, watchPlan } from "@/lib/server/plans";
+import { guestResponder, unwatchPlan, unwatchPlanOnPhone, watchPlan, watchPlanOnPhone } from "@/lib/server/plans";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
 import { clientAddress, takeTurn } from "@/lib/server/security";
 import { vapidPublicKey } from "@/lib/server/push";
@@ -16,7 +16,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   if (!takeTurn(`plan:watch:${clientAddress(req.headers)}`, 30, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
   const { id } = await params;
-  const body = (await jsonBody(req, 4096)) as { endpoint?: unknown; p256dh?: unknown; auth?: unknown; lang?: unknown; guest?: unknown } | null;
+  const body = (await jsonBody(req, 4096)) as { endpoint?: unknown; p256dh?: unknown; auth?: unknown; lang?: unknown; guest?: unknown; phone?: unknown } | null;
+  if (body?.phone === true) {
+    const me = await currentUserId();
+    if (!me || isGuestId(me)) return answer({ error: "network" }, 400);
+    const out = await watchPlanOnPhone(id, me);
+    return out.ok ? answer({ ok: true }) : answer({ error: out.code }, out.status);
+  }
   if (!body || typeof body.endpoint !== "string" || typeof body.p256dh !== "string" || typeof body.auth !== "string") return answer({ error: "network" }, 400);
   const signedIn = await currentUserId();
   const responder = signedIn && !isGuestId(signedIn) ? signedIn : guestResponder(body.guest);
@@ -29,7 +35,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   const { id } = await params;
-  const body = (await jsonBody(req, 4096)) as { endpoint?: unknown } | null;
-  await unwatchPlan(id, body?.endpoint);
+  const body = (await jsonBody(req, 4096)) as { endpoint?: unknown; phone?: unknown } | null;
+  const me = body?.phone === true ? await currentUserId() : null;
+  if (me) await unwatchPlanOnPhone(id, me);
+  else await unwatchPlan(id, body?.endpoint);
   return answer({ ok: true });
 }

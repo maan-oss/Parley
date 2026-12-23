@@ -266,7 +266,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     LaunchedEffect(locationNext) {
         if (!locationNext) return@LaunchedEffect
         locationNext = false
-        showLocationSheet(context, chatId, answering)
+        locationSheet(context, chatId, answering)
         answering = null
     }
     // When the other person's safety number changed (their devices' keys), looked at again as the chat opens. Off with
@@ -2624,50 +2624,6 @@ private fun reactSheet(messageId: String) {
             app.parley.android.ui.components.CloseX(Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = (2 - 2 * k).dp)) { close() }
         }
     }
-}
-
-/** Where to share from: this spot once, or live for a while (15 minutes, an hour, 8 hours, as the website offers), in a drawer. */
-private fun showLocationSheet(context: android.content.Context, chatId: String, answers: String? = null) {
-    val repo = ParleyApp.instance.repo
-    val toast = app.parley.android.ui.components.Toasts
-    // location-sheet.tsx liveLength: "15 minutes", "1 hour", "8 hours", in the app's language.
-    fun length(minutes: Int): String {
-        val locale = java.util.Locale.forLanguageTag(app.parley.android.data.Words.language)
-        val (n, unit) = if (minutes % 60 == 0) (minutes / 60) to android.icu.util.MeasureUnit.HOUR else minutes to android.icu.util.MeasureUnit.MINUTE
-        return android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))
-    }
-    val shareLive = { minutes: Int ->
-        repo.scope.launch {
-            toast.show(t("thread.location.finding"))
-            val at = app.parley.android.data.Where.now(context)
-            if (at == null) toast.show(t("thread.location.unavailableTitle"))
-            else try {
-                val id = repo.engine.shareLiveLocation(chatId, at.latitude, at.longitude, minutes.toUInt(), answers)
-                app.parley.android.data.LiveLocationService.start(context, id, System.currentTimeMillis() + minutes * 60_000L)
-            } catch (e: Exception) {
-                toast.show(t("errors.network"))
-            }
-        }
-    }
-    app.parley.android.ui.components.menuDrawer(
-        t("thread.location.share"),
-        listOf(
-            app.parley.android.ui.components.MenuItem("now", t("thread.location.sendCurrent"), Lucide.mapPin) {
-                repo.scope.launch {
-                    toast.show(t("thread.location.finding"))
-                    val at = app.parley.android.data.Where.now(context)
-                    if (at == null) toast.show(t("thread.location.unavailableTitle"))
-                    else try {
-                        repo.engine.sendKind(chatId, "location", "", org.json.JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), answers)
-                    } catch (e: Exception) {
-                        toast.show(t("errors.network"))
-                    }
-                }
-            },
-        ) + listOf(15, 60, 480).mapIndexed { i, m ->
-            app.parley.android.ui.components.MenuItem("live$m", length(m), Lucide.radio, detail = t("thread.location.shareLive"), divider = i == 0) { shareLive(m) }
-        },
-    )
 }
 
 /**

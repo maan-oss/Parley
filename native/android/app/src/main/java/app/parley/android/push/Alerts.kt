@@ -218,6 +218,16 @@ class ParleyMessaging : FirebaseMessagingService() {
             Alerts.show(this, fields)
             return
         }
+        // A plan this person asked to hear about: what its maker said, opened with the plan's key this phone kept (PlanWatches).
+        val planId = fields.optString("plan")
+        if (planId.isNotEmpty()) {
+            val key = app.parley.android.ui.chats.PlanWatches.key(this, planId) ?: return
+            val note = runCatching { JSONObject(ParleyApp.instance.repo.engine.planNote(key, fields.optString("planNote"))) }.getOrNull()
+            note?.optString("title")?.takeIf { it.isNotBlank() }?.let { fields.put("title", it) }
+            note?.optString("body")?.takeIf { it.isNotBlank() }?.let { fields.put("body", it) }
+            Alerts.show(this, fields)
+            return
+        }
         // With the app open, the chat itself shows the message (and rings for a call); an alert is only for when it's away.
         if (ParleyApp.instance.foreground) return
         val ring = fields.opt("ring")

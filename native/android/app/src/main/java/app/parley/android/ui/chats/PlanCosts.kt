@@ -4,11 +4,9 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -17,7 +15,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -27,16 +24,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,7 +47,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -63,14 +56,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asComposeRenderEffect
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -92,9 +83,11 @@ import app.parley.android.ParleyApp
 import app.parley.android.data.t
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.clearGlass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.icons.ObjectIcons
 import app.parley.android.ui.settings.formatPrice
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
@@ -180,15 +173,10 @@ internal fun splitCosts(people: List<Person>): Split {
 
 private fun minor(currency: String): Int = runCatching { java.util.Currency.getInstance(currency).defaultFractionDigits.coerceAtLeast(0) }.getOrDefault(2)
 
-/** A cost's picture: its sort's object (assets/objects, the website's own). */
+/** A cost's sort, as a line drawing in a quiet round, the way every row's icon is drawn. */
 @Composable
-private fun CostIcon(kind: String, size: Dp) {
-    val context = LocalContext.current
-    val img = remember(kind) {
-        val name = if (kind in COST_KINDS) kind else "other"
-        runCatching { context.assets.open("objects/cost-$name.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull()
-    }
-    if (img != null) Image(img, null, Modifier.size(size)) else Box(Modifier.size(size))
+private fun CostIcon(kind: String, size: Dp) = Box(Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+    Icon(ObjectIcons.of("cost-$kind"), Color.White, size = size * 0.5f, stroke = 1.9f)
 }
 
 /**
@@ -243,7 +231,7 @@ internal fun PlanCosts(
         Row(verticalAlignment = Alignment.CenterVertically) {
             TileHead(Lucide.receipt, t("chats.plan.costs"), accent, Modifier.weight(1f))
             if (split.total > 0) RollingText(
-                if (split.heads > 1 && split.each > 0) t("chats.plan.costsEach", "total" to money(split.total), "each" to money(split.each)) else money(split.total),
+                if (split.heads > 1 && split.each > 0 && costs.none { (_, _, x) -> (x.optJSONArray("with")?.length() ?: 0) > 0 }) t("chats.plan.costsEach", "total" to money(split.total), "each" to money(split.each)) else money(split.total),
                 P.type.footnote.copy(fontSize = 13.sp), c.mutedForeground, FontWeight.Medium,
             )
         }
@@ -301,7 +289,6 @@ internal fun PlanCosts(
                                 .press(scaleTo = 0.97f) { saveSettled(settled + JSONObject().put("to", x.to).put("cents", x.cents)) },
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         ) {
-                            Icon(Lucide.check, c.foreground, size = 14.dp, stroke = 2.4f)
                             Txt(t("chats.plan.markPaid"), P.type.subhead.copy(fontSize = 13.5.sp), weight = FontWeight.SemiBold)
                         }
                     }
@@ -405,7 +392,7 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                             .semantics { selected = on; role = Role.RadioButton }.press(scaleTo = 0.94f, haptic = true) { kind = k },
                         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Box(Modifier.graphicsLayer { scaleX = grow; scaleY = grow }) { CostIcon(k, 38.dp) }
+                        Box(Modifier.graphicsLayer { scaleX = grow; scaleY = grow }) { Icon(ObjectIcons.of("cost-$k"), Color.White, size = 28.dp, stroke = 1.7f) }
                         Txt(names[k].orEmpty(), P.type.caption.copy(fontSize = 12.5.sp), color = Color.White.copy(alpha = if (on) 1f else 0.7f), weight = if (on) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
                     }
                 }
@@ -418,7 +405,7 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                         line.forEach { k ->
                             val label = if (k == '<') t("chats.plan.deleteDigit") else if (k == '.') point.toString() else app.parley.android.data.Fmt.number(k.digitToIntOrNull() ?: 0)
                             if (k == ' ') Box(Modifier.weight(1f)) else Box(
-                                Modifier.weight(1f).height(52.dp).clip(RoundedCornerShape(16.dp)).background(if (k.isDigit()) Color.White.copy(alpha = 0.1f) else Color.Transparent)
+                                Modifier.weight(1f).height(52.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (k.isDigit()) 0.1f else 0.05f))
                                     .semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.95f) { press(k) },
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -471,9 +458,9 @@ private fun spotsOf(ids: List<String>, w: Float, h: Float): List<Spot> {
 
 private class Drop(var x: Float, var y: Float, var r: Float) { var vx = 0f; var vy = 0f; var vr = 0f }
 
-/** The request on its way up out of the drawer, and what it says once it's there (SentPill). */
+/** A request that has just gone: who was asked, and how much (SentPill). */
 private object SplitSent {
-    class Gone(val x: Float, val y: Float, val people: List<SplitPerson>, val amount: String)
+    class Gone(val people: List<SplitPerson>, val amount: String)
     var now by mutableStateOf<Gone?>(null)
 }
 
@@ -482,8 +469,6 @@ private val ON_INK = Color(0xFF17161A)
 
 private fun splitSheet(what: String, cents: Long, currency: String, me: String, people: List<SplitPerson>, value: List<String>, planTitle: String, onSave: (List<String>) -> Unit) {
     var picked by mutableStateOf(value.filter { v -> people.any { it.who == v } })
-    var melting by mutableStateOf(false)
-    var left by mutableStateOf(false)
     InviteSheets.show(t("chats.plan.splitTitle", "amount" to formatPrice(cents, currency))) { close ->
         val density = LocalDensity.current
         val feel = LocalHapticFeedback.current
@@ -511,7 +496,7 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
         }
 
         // The jelly: every drop a round on a loose, slow spring to where it sits. Runs only while something moves.
-        LaunchedEffect(spots, melting, held != null && near) {
+        LaunchedEffect(spots, held != null && near) {
             for (s in spots) if (s.id !in drops) {
                 val src = drops[me]
                 val from = dropped[0]
@@ -532,11 +517,10 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                         for ((id, b) in drops) {
                             val spot = spots.firstOrNull { it.id == id }
                             val tx: Float; val ty: Float; val tr: Float
-                            if (melting) { tx = wide / 2; ty = tall / 2; tr = if (id == me) 62f else 34f }
-                            else if (spot != null) { tx = spot.x; ty = spot.y; tr = spot.r }
+                            if (spot != null) { tx = spot.x; ty = spot.y; tr = spot.r }
                             else { tx = src?.x ?: b.x; ty = src?.y ?: b.y; tr = 0f }
-                            val stiff = if (still) 900f else if (melting) 95f else 62f
-                            val drag = if (still) 60f else if (melting) 15f else 7.4f
+                            val stiff = if (still) 900f else 62f
+                            val drag = if (still) 60f else 7.4f
                             b.vx += ((tx - b.x) * stiff - b.vx * drag) * s
                             b.vy += ((ty - b.y) * stiff - b.vy * drag) * s
                             b.vr += ((tr - b.r) * 95f - b.vr * 8.5f) * s
@@ -568,7 +552,7 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                             android.graphics.RenderEffect.createColorFilterEffect(android.graphics.ColorMatrixColorFilter(hard), android.graphics.RenderEffect.createBlurEffect(b, b, android.graphics.Shader.TileMode.DECAL)).asComposeRenderEffect()
                         }
                     }
-                    if (!left) Canvas(Modifier.fillMaxSize().graphicsLayer { renderEffect = goo; clip = false }) {
+                    Canvas(Modifier.fillMaxSize().graphicsLayer { renderEffect = goo; clip = false }) {
                         frame
                         val d = density.density
                         val src = drops[me]
@@ -588,7 +572,6 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                         }
                         if (lip > 0.4f) drawCircle(INK, lip * d, Offset(hand.x * d, hand.y * d))
                     }
-                    val face by animateFloatAsState(if (melting) 0f else 1f, tween(140), label = "faces")
                     ids.forEachIndexed { i, id ->
                         key(id) {
                             val r = spots[i].r
@@ -601,8 +584,8 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                                     frame
                                     val b = drops[id]
                                     translationX = ((b?.x ?: spots[i].x) - r) * density.density; translationY = ((b?.y ?: spots[i].y) - r) * density.density
-                                    val k = min(1.08f, (b?.r ?: r) / r); scaleX = k; scaleY = k; alpha = face * come.value
-                                }.then(if (p == null) Modifier else Modifier.semantics { contentDescription = "${p.name} $amount" }.press(scaleTo = 1f) { if (!melting) toggle(id) }),
+                                    val k = min(1.08f, (b?.r ?: r) / r); scaleX = k; scaleY = k; alpha = come.value
+                                }.then(if (p == null) Modifier else Modifier.semantics { contentDescription = "${p.name} $amount" }.press(scaleTo = 1f) { toggle(id) }),
                                 verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 if (p == null) Txt(t("chats.plan.youPay"), P.type.footnote.copy(fontSize = max(11f, r * 0.2f).sp), color = ON_INK.copy(alpha = 0.6f), weight = FontWeight.Medium, maxLines = 1)
@@ -620,11 +603,10 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                         val lifted = held == p.who
                         val at = remember { arrayOfNulls<LayoutCoordinates>(1) }
                         val inNow by rememberUpdatedState(on)
-                        val busy by rememberUpdatedState(melting)
                         val fade by animateFloatAsState(if (lifted) 0.2f else if (on) 0.35f else 1f, tween(200), label = "row")
                         Column(
                             Modifier.width(64.dp).onGloballyPositioned { at[0] = it }
-                                .semantics { contentDescription = p.name; selected = on; role = Role.Checkbox; onClick { if (!busy) toggle(p.who); true } }
+                                .semantics { contentDescription = p.name; selected = on; role = Role.Checkbox; onClick { toggle(p.who); true } }
                                 .pointerInput(p.who) {
                                     awaitEachGesture {
                                         val down = awaitFirstDown()
@@ -644,8 +626,8 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                                             }
                                             @Suppress("UNREACHABLE_CODE") true
                                         }
-                                        if (tapped) { if (!busy) toggle(p.who); return@awaitEachGesture }
-                                        if (moved != null || inNow || busy) return@awaitEachGesture
+                                        if (tapped) { toggle(p.who); return@awaitEachGesture }
+                                        if (moved != null || inNow) return@awaitEachGesture
                                         feel.performHapticFeedback(HapticFeedbackType.LongPress)
                                         hand = onStage(down.position); near = false; held = p.who
                                         var let = false
@@ -672,32 +654,24 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                     val owed = formatPrice(shares.drop(1).sum(), currency)
                     InviteButton(
                         if (picked.isNotEmpty()) t("chats.plan.splitRequest") + " " + owed else if (value.isNotEmpty()) t("chats.plan.splitEveryone") else t("chats.plan.splitAdd"),
-                        enabled = !melting && (picked.isNotEmpty() || value.isNotEmpty()),
+                        enabled = picked.isNotEmpty() || value.isNotEmpty(),
                     ) {
-                        if (melting) return@InviteButton
                         feel.performHapticFeedback(HapticFeedbackType.LongPress)
                         if (picked.isEmpty()) { onSave(emptyList()); close(); return@InviteButton }
                         val chosen = picked
                         val asks = chosen.mapIndexed { i, w -> w to shares[i + 1] }.filter { it.first !in value }
-                        melting = true
-                        scope.launch {
-                            delay(if (still) 60 else 560)
-                            // Now one drop: it leaves the drawer from exactly where it is.
-                            val mid = stage?.takeIf { it.isAttached }?.let { it.positionInWindow() + Offset(it.size.width / 2f, it.size.height / 2f) } ?: Offset.Zero
-                            left = true
-                            SplitSent.now = SplitSent.Gone(mid.x, mid.y, chosen.mapNotNull { w -> people.firstOrNull { it.who == w } }, owed)
-                            onSave(chosen)
-                            // Each of them on Parley who wasn't in it before is asked for their share in their own chat.
-                            val repo = ParleyApp.instance.repo
-                            repo.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                                for ((w, share) in asks) runCatching {
-                                    if (repo.person(w) == null) return@runCatching
-                                    val chat = repo.engine.openDirect(w)
-                                    repo.engine.sendText(chat, t("chats.plan.splitMessage", "what" to what, "share" to formatPrice(share, currency), "total" to formatPrice(cents, currency), "plan" to planTitle), null)
-                                }
+                        onSave(chosen)
+                        // Each of them on Parley who wasn't in it before is asked for their share in their own chat.
+                        val repo = ParleyApp.instance.repo
+                        repo.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                            for ((w, share) in asks) runCatching {
+                                if (repo.person(w) == null) return@runCatching
+                                val chat = repo.engine.openDirect(w)
+                                repo.engine.sendText(chat, t("chats.plan.splitMessage", "what" to what, "share" to formatPrice(share, currency), "total" to formatPrice(cents, currency), "plan" to planTitle), null)
                             }
-                            close()
                         }
+                        SplitSent.now = SplitSent.Gone(chosen.mapNotNull { w -> people.firstOrNull { it.who == w } }, owed)
+                        close()
                     }
                 }
             }
@@ -713,47 +687,29 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
     }
 }
 
-/** The drop on its way up from the drawer, drawn long and thin by its speed, opening at the top as a pill that says it has gone. */
+/** The request has gone: a pill under the plan's keys, made as they are, in from the top and back up there. */
 @Composable
-internal fun SplitSentPill(top: Dp) {
+internal fun SplitSentPill(top: Dp, tint: Color) {
     val gone = SplitSent.now ?: return
-    val density = LocalDensity.current
     key(gone) {
-        val fly = remember { Animatable(0f) }
-        val leave = remember { Animatable(0f) }
-        var there by remember { mutableStateOf(false) }
-        var home by remember { mutableStateOf<Offset?>(null) }
-        val feel = LocalHapticFeedback.current
+        val shown = remember { Animatable(0f) }
         LaunchedEffect(Unit) {
-            fly.animateTo(1f, tween(620, easing = FastOutSlowInEasing))
-            feel.performHapticFeedback(HapticFeedbackType.LongPress)
-            there = true
-            delay(3000)
-            leave.animateTo(1f, tween(260))
+            // As the drawer goes down.
+            delay(140)
+            shown.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 260f))
+            delay(2800)
+            shown.animateTo(0f, tween(240))
             if (SplitSent.now === gone) SplitSent.now = null
         }
-        Box(Modifier.fillMaxWidth().zIndex(9f).padding(top = top + 12.dp, start = 16.dp, end = 16.dp), contentAlignment = BiasAlignment(0f, -1f)) {
+        Box(Modifier.fillMaxWidth().zIndex(9f).padding(top = top + 64.dp, start = 16.dp, end = 16.dp), contentAlignment = Alignment.TopCenter) {
             Row(
-                Modifier.onGloballyPositioned { if (home == null) home = it.positionInWindow() + Offset(it.size.width / 2f, it.size.height / 2f) }
-                    .graphicsLayer {
-                        val f = fly.value; val h = home ?: Offset(gone.x, gone.y)
-                        // Thin and long halfway, a little flat as it lands.
-                        val mid = sin(f * PI).toFloat()
-                        val k = 124f / 52f * (1 - f) + f
-                        translationX = (gone.x - h.x) * (1 - f); translationY = (gone.y - h.y) * (1 - f) - leave.value * 90.dp.toPx()
-                        scaleX = k * (1 - 0.5f * mid); scaleY = k * (1 + 0.35f * mid)
-                        alpha = 1f - leave.value
-                    }
-                    .clip(CircleShape).background(INK).height(52.dp).widthIn(min = 52.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                Modifier.graphicsLayer { val k = shown.value; translationY = (k - 1f) * 130.dp.toPx(); alpha = k.coerceIn(0f, 1f); scaleX = 0.92f + 0.08f * k; scaleY = scaleX }
+                    .clip(CircleShape).background(PlanTint.deep(tint)).clearGlass(CircleShape).height(52.dp).padding(start = 10.dp, end = 20.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                AnimatedVisibility(there, enter = expandHorizontally(spring(0.8f, 380f)) + fadeIn(tween(240, 80))) {
-                    Row(Modifier.padding(start = 10.dp, end = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { gone.people.take(3).forEach { Avatar(it.name, it.hue, it.photo, 32.dp, Modifier.border(2.dp, INK, CircleShape)) } }
-                        Txt(t("chats.plan.requestSent"), P.type.headline.copy(fontSize = 15.5.sp), color = ON_INK, weight = FontWeight.SemiBold, maxLines = 1)
-                        Txt(gone.amount, P.type.headline.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), color = ON_INK.copy(alpha = 0.6f), weight = FontWeight.Medium, maxLines = 1)
-                    }
-                }
+                Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { gone.people.take(3).forEach { Avatar(it.name, it.hue, it.photo, 32.dp) } }
+                Txt(t("chats.plan.requestSent"), P.type.headline.copy(fontSize = 15.5.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(gone.amount, P.type.headline.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.7f), weight = FontWeight.Medium, maxLines = 1)
             }
         }
     }

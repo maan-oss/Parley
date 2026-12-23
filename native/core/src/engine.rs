@@ -1167,6 +1167,23 @@ impl Engine {
             .unwrap_or_default()
     }
 
+    /// Whether this account's phones are told when a plan changes (plan-news.tsx PlanWatch, for the app). JSON {ok:true} or {code}.
+    pub async fn plan_watch(&self, id: String, on: bool) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let how = if on { reqwest::Method::POST } else { reqwest::Method::DELETE };
+                plan_out(inner.api.send_json(how, &format!("/api/plans/{id}/watch"), &json!({ "phone": true })).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// What a plan's maker's app sealed about a change (an alert's planNote), opened with the plan's key: JSON {title, body}, or "".
+    pub fn plan_note(&self, key: String, sealed: String) -> String {
+        secret::open_with(&key, &sealed).map(|v| v.to_string()).unwrap_or_default()
+    }
+
     /// Its maker's change to a plan (plan-api.ts changePlan): the plan (lib/plans.ts PlanBody) sealed again, kept a month past
     /// its last time, and, with `note_title`, a line told to everyone who asked to hear. JSON {ok:true} or {code}.
     pub async fn plan_change(&self, id: String, key: String, plan_json: String, note_title: String, note_body: String) -> String {
@@ -1950,10 +1967,11 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 97] = [
+        const ALLOWED: [&str; 98] = [
             // A plan's place found by typing (plan-place.tsx), the tiles for its small map (plan-map.ts), and a link's own
             // card for a plan's links (plan-form.tsx).
             "findVenue",
+            "findDestination",
             "placeMap",
             "linkPreviewFor",
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
@@ -2527,12 +2545,17 @@ impl Engine {
 
     /// Starts sharing this phone's live location in a chat for 15, 60 or 480 minutes (lib/message-meta.ts LIVE_DURATIONS): a
     /// location message whose later positions are sealed with a key of its own that the message carries. Returns its id.
-    pub fn share_live_location(&self, chat_id: String, lat: f64, lng: f64, minutes: u32, reply_to: Option<String>) -> Result<String, EngineError> {
+    pub fn share_live_location(&self, chat_id: String, lat: f64, lng: f64, minutes: u32, reply_to: Option<String>, dest_json: Option<String>) -> Result<String, EngineError> {
         if ![15, 60, 480].contains(&minutes) || !lat.is_finite() || !lng.is_finite() || lat.abs() > 90.0 || lng.abs() > 180.0 {
             return Err(fail("location.liveLength"));
         }
         let now = self.inner.server_now();
         let meta = json!({ "place": "Live location", "lat": lat, "lng": lng, "live": { "until": now + minutes as i64 * 60_000, "at": now }, "key": secret::new_key() });
+        let mut meta = meta;
+        // "Until I arrive": where it stops by itself ({lat, lng, name?}), sealed in the message like the first position.
+        if let Some(dest) = dest_json.and_then(|d| serde_json::from_str::<Value>(&d).ok()).filter(|d| d.is_object()) {
+            meta["dest"] = dest;
+        }
         let id = self.inner.queue_message_with(&chat_id, "location", String::new(), meta, reply_to, vec![])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });

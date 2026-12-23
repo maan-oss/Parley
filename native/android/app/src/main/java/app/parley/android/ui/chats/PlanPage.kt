@@ -510,7 +510,9 @@ internal fun PlanContent(
             Box {
                 Box(Modifier.matchParentSize().fadeFoot().planCover(cover, photo).graphicsLayer { if (off) alpha = 0.85f })
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0),
+                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
+                        // Gone before it would pass under the keys, rather than showing dimly through their shade.
+                        .graphicsLayer { alpha = ((size.height - (top + 150.dp).toPx() - scroll.value) / 40.dp.toPx()).coerceIn(0f, 1f) },
                     verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.Bottom), horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
@@ -755,13 +757,16 @@ internal fun PlanContent(
                 val shared = album.filter { it.optString("id") !in own }
                 val canAdd = act != null && !off && me.isNotEmpty() && (isMaker || mine != null)
                 if (ref != null && (shared.isNotEmpty() || canAdd)) PlanAlbum(ref.first, ref.second, shared, me, isMaker, canAdd, accent, Modifier.enter(6)) { act?.refresh?.invoke() }
+
+                // Once they've answered: hearing about changes with the app closed.
+                if (ref != null && act != null && mine != null && !mine.waiting && !isMaker && !off) PlanWatch(ref.first, ref.second, Modifier.fillMaxWidth().tile().enter(7))
             }
         }
         // Scrolled, the top darkens under the buttons so they stay clear of what passes beneath.
         Box(Modifier.fillMaxWidth().height(top + 92.dp).graphicsLayer { alpha = (scroll.value / 200f).coerceIn(0f, 1f) }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to PlanTint.deep(tint), 0.66f to PlanTint.deep(tint).copy(alpha = 0.97f), 1f to Color.Transparent)))
         bar()
         InviteSheets.Host(tint)
-        SplitSentPill(top)
+        SplitSentPill(top, tint)
     }
 }
 

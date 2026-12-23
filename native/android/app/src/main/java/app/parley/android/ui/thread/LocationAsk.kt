@@ -56,10 +56,8 @@ internal fun LocationAskBlock(m: MessageRow, fg: Color, stamp: @Composable () ->
             Box(Modifier.size(36.dp).clip(CircleShape).background(fg.copy(alpha = if (m.mine) 0.18f else 0.08f)), contentAlignment = Alignment.Center) { Icon(Lucide.locateFixed, fg, size = 18.dp, stroke = 2f) }
             Txt(title, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = fg, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         }
-        if (answers.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Lucide.check, fg.copy(alpha = 0.75f), size = 15.dp, stroke = 2.4f)
-            Txt(if (answers.any { it.mine }) t("thread.askLocation.youShared") else t("thread.askLocation.shared", "name" to first(answers[0].senderName)), P.type.footnote.copy(fontSize = 13.5.sp), color = fg.copy(alpha = 0.75f), weight = FontWeight.Medium)
-        } else if (m.mine) Txt(t("thread.askLocation.waiting"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = fg.copy(alpha = 0.8f))
+        if (answers.isNotEmpty()) Txt(if (answers.any { it.mine }) t("thread.askLocation.youShared") else t("thread.askLocation.shared", "name" to first(answers[0].senderName)), P.type.footnote.copy(fontSize = 13.5.sp), color = fg.copy(alpha = 0.75f), weight = FontWeight.Medium)
+        else if (m.mine) Txt(t("thread.askLocation.waiting"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = fg.copy(alpha = 0.8f))
         else Box(
             Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(P.colors.foreground).semantics { role = Role.Button }.press(scaleTo = 0.97f) { asks.answer(m.id) },
             contentAlignment = Alignment.Center,
