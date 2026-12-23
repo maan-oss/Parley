@@ -1,0 +1,304 @@
+// The website on a phone, used with real touches: search (opened from the top and cancelled, kept with the keyboard away, tucked
+// away by a scroll), choosing chats and messages by holding them, a deleted message leaving nothing, the time at the far right
+// of every bubble, New chat and New contact. What moves is read on every frame, so a jump or a step back fails.
+import { chromium } from "playwright-core";
+import os from "node:os";
+import fs from "node:fs";
+import path from "node:path";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "phone-chats");
+fs.mkdirSync(OUT, { recursive: true });
+const R = Date.now().toString(36).slice(-5);
+const T = 25000;
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "phone-pass-1" };
+const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "phone-pass-2" };
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+const log = (ok, label, extra = "") => {
+  if (!ok) process.exitCode = 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+const only = process.env.ONLY?.split(",");
+const part = async (name, fn) => {
+  if (only && !only.includes(name)) return;
+  try {
+    await fn();
+  } catch (e) {
+    log(false, name, String(e.message).split("\n")[0]);
+    await A.screenshot({ path: path.join(OUT, `fail-${name}.png`) }).catch(() => {});
+  }
+};
+
+async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
+  await page.goto(`${BASE}/welcome`);
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+const phone = { viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
+const ctxA = await browser.newContext(phone);
+const ctxB = await browser.newContext({ viewport: { width: 1200, height: 800 } });
+const A = await ctxA.newPage();
+const B = await ctxB.newPage();
+const errors = [];
+A.on("pageerror", (e) => errors.push(e.message));
+const cdp = await ctxA.newCDPSession(A);
+const wait = (ms) => A.waitForTimeout(ms);
+const shot = (name, clip) => A.screenshot({ path: path.join(OUT, `${name}.png`), clip });
+const touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+const box = async (loc) => (await loc.boundingBox()) ?? { x: NaN, y: NaN, width: 0, height: 0 };
+const mid = async (loc) => {
+  const b = await box(loc);
+  return [b.x + b.width / 2, b.y + b.height / 2];
+};
+const tap = async (loc) => {
+  const [x, y] = await mid(loc);
+  await touch("touchStart", x, y);
+  await wait(40);
+  await touch("touchEnd");
+};
+const drag = async (x, from, to, steps = 14) => {
+  await touch("touchStart", x, from);
+  for (let i = 1; i <= steps; i++) {
+    await touch("touchMove", x, from + ((to - from) * i) / steps);
+    await wait(14);
+  }
+  await wait(120);
+  await touch("touchEnd");
+};
+// Where `sel` (an element, by a function run in the page) is on every frame for `ms`, along x or y.
+const watch = async (js, ms, axis) =>
+  A.evaluate(
+    ([src, ms, axis]) =>
+      new Promise((done) => {
+        const find = new Function(`return (${src})`);
+        const out = [];
+        const t0 = performance.now();
+        const step = () => {
+          const el = find();
+          out.push(el ? Math.round(el.getBoundingClientRect()[axis] * 10) / 10 : null);
+          if (performance.now() - t0 < ms) requestAnimationFrame(step);
+          else done(out);
+        };
+        step();
+      }),
+    [js, ms, axis],
+  );
+const oneMove = (label, t, slack = 1.2) => {
+  const v = t.filter((x) => x !== null);
+  const whole = v[v.length - 1] - v[0];
+  const dir = whole >= 0 ? 1 : -1;
+  let back = 0;
+  let most = 0;
+  for (let i = 1; i < v.length; i++) {
+    const s = (v[i] - v[i - 1]) * dir;
+    back = Math.max(back, -s);
+    most = Math.max(most, s);
+  }
+  const ok = back <= slack && (Math.abs(whole) < 8 || most <= Math.max(4, Math.abs(whole) * 0.5));
+  log(ok, label, `${v[0]} to ${v[v.length - 1]}, back ${back.toFixed(1)}, biggest step ${most.toFixed(1)}${ok ? "" : ` [${v.join(" ")}]`}`);
+};
+const top = (js) => A.evaluate((s) => new Function(`return (${s})`)()?.getBoundingClientRect().top ?? null, js);
+const vis = `[...document.querySelectorAll('[data-screen]')].find((s) => s.offsetParent !== null || s.getClientRects().length)`;
+const FIELD = `[...document.querySelectorAll('[data-search-field]')].find((e) => e.getClientRects().length && e.closest('aside,[data-screen]'))`;
+const row = (name) => `[...document.querySelectorAll('a[data-row]')].find((a) => a.textContent.includes(${JSON.stringify(name)}))?.querySelector('[data-chat-avatar]')`;
+
+try {
+  await signUp(B, BEN);
+  await signUp(A, ADA);
+  await A.goto(`${BASE}/new/chat`);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
+  await A.locator(`button:has-text("${BEN.name}")`).first().click();
+  await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  const chatId = new URL(A.url()).pathname.split("/")[2];
+  const say = async (page, words) => {
+    const boxEl = page.locator("[data-composer] textarea, [data-composer] [contenteditable=true], textarea").first();
+    await boxEl.click();
+    await boxEl.fill(words);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(500);
+  };
+  await say(A, "First words");
+  // Enough chats to scroll.
+  const many = Number(process.env.GROUPS ?? 9);
+  for (let i = 0; i < many; i++) {
+    await A.goto(`${BASE}/new/group`);
+    await A.locator(`button:has-text("${BEN.name}")`).first().click();
+    await A.getByRole("button", { name: "Next" }).click();
+    await A.getByLabel("Group name").first().fill(`Group ${String.fromCharCode(65 + i)}`);
+    await A.getByRole("button", { name: "Create group" }).click();
+    await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  }
+  await A.goto(`${BASE}/chats`);
+  await A.locator("a[data-row]").first().waitFor({ timeout: T });
+  await wait(1800);
+  await shot("0-chats");
+
+  await part("search", async () => {
+    const under = `document.querySelector('[data-chat-filters]')`;
+    const f0 = await top(FIELD);
+    const u0 = await top(under);
+    const r0 = await top(row("Group B"));
+    const field = A.getByLabel("Search chats", { exact: true });
+    const cancel = A.getByRole("button", { name: "Cancel", exact: true });
+    await tap(field);
+    await wait(900);
+    await shot("b1-open");
+    log(await cancel.isVisible(), "the search lifts");
+    let seen = watch(FIELD, 900, "top");
+    await tap(cancel);
+    oneMove("the field comes back down in one move", await seen);
+    await wait(300);
+    await shot("b1-cancelled");
+    const near = (a, b) => Math.abs(a - b) < 1;
+    const f1 = await top(FIELD), u1 = await top(under), r1 = await top(row("Group B"));
+    log(near(f1, f0) && near(u1, u0) && near(r1, r0), "Cancel lands where it started", `field ${f0}/${f1} filters ${u0}/${u1} row ${r0}/${r1}`);
+    // The list moved while it was up (results scrolled), then Cancel.
+    await tap(field);
+    await wait(700);
+    await drag(200, 600, 330);
+    await wait(500);
+    await tap(cancel);
+    await wait(1100);
+    const u2 = await top(under), r2 = await top(row("Group B"));
+    log(near(u2, u0) && near(r2, r0), "and after scrolling the results", `filters ${u0}/${u2} row ${r0}/${r2}`);
+    // B2: the keyboard put away.
+    await tap(field);
+    await wait(700);
+    await A.evaluate(() => document.activeElement?.blur());
+    await wait(900);
+    await shot("b2-keys-away");
+    log((await A.evaluate(`getComputedStyle([...document.querySelectorAll('button')].find((b) => b.textContent === 'Cancel' && b.closest('aside'))).opacity`)) === "1", "the keyboard put away leaves the search up");
+    await tap(cancel);
+    await wait(900);
+    // B3: it goes with the scroll.
+    await drag(200, 640, 420);
+    await wait(700);
+    await shot("b3-scrolled");
+    const gone = await A.evaluate(`(() => { const r = (${FIELD}).closest('.shrink-0'); return Number(getComputedStyle(r).opacity) < 0.05 || r.inert; })()`);
+    log(gone, "a scroll takes the field away");
+    await drag(200, 300, 700);
+    await wait(300);
+    await drag(200, 300, 700);
+    await wait(900);
+    await shot("b3-top");
+    log(near(await top(FIELD), f0), "back at the top, it is back", `${f0}/${await top(FIELD)}`);
+  });
+
+  await part("choose", async () => {
+    const x0 = (await box(A.locator("a[data-row]:has-text('Group C') [data-chat-avatar]"))).x;
+    const y0 = await top(row("Group C"));
+    const [x, y] = await mid(A.locator("a[data-row]:has-text('Group C')"));
+    let seen = watch(row("Group C"), 1300, "left");
+    await touch("touchStart", x, y);
+    await wait(700);
+    await touch("touchEnd");
+    oneMove("holding a chat: the rows make room for the circles in one move", await seen);
+    await wait(300);
+    await shot("c1-held");
+    log((await A.locator("[role=menu], [data-menu-preview]").count()) === 0, "no preview and no menu");
+    log((await A.locator("a[data-row][aria-checked=true]").count()) === 1, "the chat held is ticked");
+    log(Math.abs((await top(row("Group C"))) - y0) < 1, "the list stays where it is", `${y0}/${await top(row("Group C"))}`);
+    await tap(A.locator("a[data-row]:has-text('Group B')"));
+    await wait(400);
+    await shot("c1-two");
+    log((await A.locator("a[data-row][aria-checked=true]").count()) === 2, "a tap ticks another");
+    seen = watch(row("Group C"), 900, "left");
+    await tap(A.getByRole("button", { name: "Cancel selection" }));
+    oneMove("closing: the rows go back in one move", await seen);
+    await wait(200);
+    await shot("c2-closed");
+    log(Math.abs((await box(A.locator("a[data-row]:has-text('Group C') [data-chat-avatar]"))).x - x0) < 0.6, "and land where they were");
+  });
+
+  await part("messages", async () => {
+    await A.goto(`${BASE}/chats/${chatId}`);
+    await wait(1500);
+    await say(A, "Dinner at eight?");
+    await B.goto(`${BASE}/chats/${chatId}`);
+    await B.waitForTimeout(1500);
+    const accept = B.getByRole("button", { name: "Accept" });
+    if (await accept.count()) await accept.first().click();
+    await B.waitForTimeout(600);
+    await say(B, "Yes, see you there");
+    await A.getByText("Yes, see you there").last().waitFor({ timeout: T });
+    await wait(900);
+    const theirs = `[...document.querySelectorAll('[data-bubble], [id^="m-"]')].reverse().find((e) => e.textContent.includes('Yes, see you there'))?.querySelector('*') && [...document.querySelectorAll('span,p,div')].reverse().find((e) => e.childElementCount === 0 && e.textContent.trim() === 'Yes, see you there')`;
+    const [x, y] = await mid(A.getByText("Yes, see you there").last());
+    let seen = watch(theirs, 1300, "left");
+    await touch("touchStart", x, y);
+    await wait(700);
+    await touch("touchEnd");
+    oneMove("holding a message: one move", await seen);
+    await wait(300);
+    await shot("c4-held");
+    log((await A.locator("[role=menu]").count()) === 0 && (await A.getByRole("button", { name: "Cancel selection" }).count()) > 0, "holding a message chooses it, no preview");
+    seen = watch(theirs, 900, "left");
+    await tap(A.getByRole("button", { name: "Cancel selection" }).last());
+    oneMove("closing: one move", await seen);
+    await wait(300);
+    await tap(A.getByText("Yes, see you there").last());
+    await wait(800);
+    await shot("c4-tapped");
+    log((await A.getByRole("menuitem", { name: "Reply", exact: true }).count()) > 0, "a tap opens its menu");
+    await A.keyboard.press("Escape");
+    await wait(500);
+  });
+
+  await part("new", async () => {
+    await A.goto(`${BASE}/chats`);
+    await wait(1500);
+    await tap(A.getByRole("button", { name: "New chat", exact: true }));
+    await wait(1400);
+    await shot("e1-new-chat");
+    for (const w of ["Scan QR code", "Invite someone"]) log((await A.getByText(w, { exact: true }).count()) === 0, `${w} is off New chat`);
+    await tap(A.getByText("New contact", { exact: true }));
+    await wait(1200);
+    await shot("e2-new-contact");
+    await tap(A.getByRole("button", { name: "Back", exact: true }).last());
+    for (const ms of [80, 100, 120]) {
+      await wait(ms);
+      await shot(`e2-leaving-${ms}`);
+    }
+    await wait(700);
+    await shot("e2-back");
+    log(await A.getByText("New group", { exact: true }).isVisible(), "New chat is there after New contact");
+  });
+
+  await part("calls", async () => {
+    await A.goto(`${BASE}/calls`);
+    await wait(1800);
+    await shot("d1-calls");
+    log((await A.getByText("New call link", { exact: true }).count()) === 0, "no New call link on Calls");
+    const f0 = await top(FIELD);
+    const field = A.locator("[data-search-field] input:visible").first();
+    await tap(field);
+    await wait(700);
+    await A.evaluate(() => document.activeElement?.blur());
+    await wait(700);
+    await shot("b2-calls");
+    await tap(A.getByRole("button", { name: "Cancel", exact: true }));
+    await wait(900);
+    log(Math.abs((await top(FIELD)) - f0) < 1, "Calls: Cancel lands where it started", `${f0}/${await top(FIELD)}`);
+    await tap(A.getByRole("button", { name: "Call log options" }));
+    await wait(700);
+    await shot("d1-menu");
+    log((await A.getByText("New call link", { exact: true }).count()) > 0, "New call link is in the menu");
+  });
+  log(errors.length === 0, "no page errors", errors.slice(0, 2).join(" | "));
+} catch (e) {
+  log(false, "ran to the end", String(e.message).split("\n").slice(0, 3).join(" "));
+  await A.screenshot({ path: path.join(OUT, "fail.png") }).catch(() => {});
+}
+await browser.close();

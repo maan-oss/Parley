@@ -68,9 +68,9 @@ function InfoBody({ message: m, state, chat, scope }: { message: Message; state:
             <img ref={revealWhenLoaded} src={thumb} alt="" className="max-h-[180px] w-full min-w-[160px] rounded-[15px] rounded-se-[3px] object-cover" />
           )}
           <p className="px-2.5 pt-1 pb-1.5 text-[14.5px] leading-snug">
-            <span dir="auto" className="line-clamp-4 [overflow-wrap:anywhere]">{m.deleted ? previewBody(m, t) : words}</span>
+            <span dir="auto" className="line-clamp-4 [overflow-wrap:anywhere]">{words}</span>
             <span className="mt-1 flex items-center justify-end gap-1 text-[11px] leading-none opacity-70">
-              {m.edited && !m.deleted && <span>{t("thread.edited")}</span>}
+              {m.edited && <span>{t("thread.edited")}</span>}
               <time dir="ltr" suppressHydrationWarning className="tabular-nums">{format.clock(m.createdAt)}</time>
             </span>
           </p>

@@ -13,7 +13,8 @@ import { tabMoves } from "./tab-moves";
 // Searching on a phone, as an iPhone's search bar does it: tapping the field lifts it to the top of the screen while the title
 // above slides up and fades, the list under it rising with it on the same curve as the keyboard comes up (back at its top, for
 // the results, and with what steps aside for a search fading as the rest rises into its place), and Cancel slides in at the
-// end of the field as the field draws in to make room. Cancel (or Escape, or leaving an empty field) puts it all back.
+// end of the field as the field draws in to make room. Cancel (or Escape) puts it all back, the list exactly where it
+// was; nothing else does: putting the keyboard away leaves the search up.
 // Everything that moves is moved on the compositor: the new places are laid out at once, and each part glides from where it
 // was (FLIP), so nothing below is laid out again frame after frame. On a computer the field just takes the typing.
 
@@ -147,17 +148,22 @@ export function useSearchFold(): SearchFold {
   const split = useIsSplit();
   const [lifted, setLifted] = useState(false);
   const on = lifted && !split;
+  const liftedNow = useRef(false);
   const bar = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const from = useRef<number | null>(null);
   const snap = useRef<ListSnap | null>(null);
+  // Where the list stood as the search was opened: Cancel puts it back there, to the pixel.
+  const stood = useRef(0);
   // When the places above were taken. The move runs in the commit right after; a commit held back (the screen hidden by a tab
   // change before it was drawn, React then drawing it as the screen comes back) is far later, and its old places would send
   // the list sliding from where it stood back then (Calls: search, Cancel, Settings and straight back).
   const takenAt = useRef({ at: 0, moves: 0 });
   const change = useCallback(
     (next: boolean) => {
-      if (split) return;
+      if (split || next === liftedNow.current) return;
+      liftedNow.current = next;
+      if (next) stood.current = listOf(bar.current)?.scrollTop ?? 0;
       // Where the field is now, so it can glide from here once the new places are laid out, and the list under it.
       from.current = fieldOf(bar.current)?.getBoundingClientRect().top ?? null;
       snap.current = snapList(bar.current);
@@ -175,6 +181,9 @@ export function useSearchFold(): SearchFold {
     snap.current = null;
     const row = bar.current;
     if (start === null || !row) return;
+    // Before anything is measured, so what glides back lands where it was. (The browser's own scroll anchoring kept the first
+    // chat in place instead as the filters came back over it, and left the list scrolled down.)
+    if (!on && list && list.list.scrollTop !== stood.current) list.list.scrollTop = stood.current;
     // Held back (see takenAt): the new places simply stand, as they would have long since.
     if (tabMoves() !== takenAt.current.moves || performance.now() - takenAt.current.at > 900) {
       if (on && list && list.scrolled > 0) list.list.scrollTop = 0;
@@ -331,15 +340,6 @@ function SearchBarView({
     const el = cancel.current;
     if (el) setRoom(el.offsetWidth + 10);
   }, [t]);
-  // An empty field left (the keyboard put away, a tap elsewhere) puts the search down; one with words in it stays up.
-  const latest = useRef(value);
-  useEffect(() => {
-    latest.current = value;
-  });
-  const leaveSoon = () =>
-    window.setTimeout(() => {
-      if (!latest.current && document.activeElement !== field.current) onDrop();
-    }, 140);
   const stop = () => {
     onValue("");
     field.current?.blur();
@@ -364,13 +364,14 @@ function SearchBarView({
               onValue(e.target.value);
             }}
             onFocus={onLift}
-            onBlur={leaveSoon}
             onKeyDown={(e) => {
               if (e.key === "Escape") {
                 e.preventDefault();
                 stop();
                 return;
               }
+              // The keyboard's own Search key puts the keyboard away; the results stay up.
+              if (e.key === "Enter" && !split) e.currentTarget.blur();
               onKeyDown?.(e);
             }}
             placeholder={placeholder}

@@ -13,7 +13,7 @@ import { placeStamp, settleStamps } from "./stamp-place";
 import { grow, hasFlight, launch } from "@/lib/send-flight";
 import type { TypingKind } from "@/lib/protocol";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
-import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, FileUp, Image as ImageIcon, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, Copy, Download, ExternalLink, Eye, EyeOff, FileText, FileUp, Image as ImageIcon, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { supplySrc, useFileSupply } from "@/lib/file-supply";
@@ -43,6 +43,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { findChips, type Chip } from "@/lib/chips";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { useLayer, Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
+import { PickSlot, pickSlide } from "./select-foot";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { StillMap } from "./map-still-lazy";
@@ -79,6 +80,8 @@ import { answered, type Failure } from "@/lib/i18n/errors";
 import dynamic from "next/dynamic";
 
 // A plan's link drawn as the plan (plan-card.tsx), loaded only for a chat that has one. It keeps its height while it loads.
+import { StateButton } from "./state-button";
+import { EtaChip, PollBar, SongFile, SongLink, isSong, songIn } from "./message-cards";
 const PlanCard = dynamic(() => import("./plan-card").then((m) => m.PlanCard), {
   ssr: false,
   loading: () => <span className="skeleton-bar block h-[188px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
@@ -101,7 +104,6 @@ const ENGLISH = translator("en");
 // One line for a message where there is no room for the message itself: a quote, a pin, Starred messages.
 // `t` is the reader's language; callers not yet converted get English.
 export function previewBody(m: Message, t: Translate = ENGLISH) {
-  if (m.deleted) return t("thread.preview.deleted");
   if (m.meta.viewOnce) return m.kind === "video" ? t("media.viewOnce.videoTitle") : m.kind === "text" ? t("media.viewOnce.textTitle") : t("media.viewOnce.photoTitle");
   if (m.kind === "location" && m.meta.live) return t("thread.preview.live");
   if (m.kind === "location" && m.meta.arrived) return m.meta.place ? t("thread.preview.arrivedAt", { place: m.meta.place }) : t("thread.preview.arrived");
@@ -174,7 +176,7 @@ export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): V
 // bubble; four or more are an ordinary bubble.
 const graphemes = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
 function emojiCount(m: Message): number {
-  if (m.kind !== "text" || m.deleted) return 0;
+  if (m.kind !== "text") return 0;
   const body = m.body.trim();
   if (!body || !EMOJI_ONLY.test(body)) return 0;
   const bare = body.replace(/\s+/g, "");
@@ -362,16 +364,14 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   const emoji = emojiCount(m);
   const jumbo = emoji > 0 && emoji <= 3 ? emoji : 0;
   const bare = (m.kind === "sticker" && !isStickerPack(m)) || jumbo > 0;
-  // A message deleted for everyone is only a line saying so: nothing to press, react to or open a menu on.
-  const inert = m.deleted;
   // A swipe that can't reply (a chat you can't write in, a broadcast list) doesn't pull the bubble at all.
-  const quicks = quick !== "off" && !!onQuick && !inert;
-  const noSwipe = inert || (!replyable && !quicks);
+  const quicks = quick !== "off" && !!onQuick;
+  const noSwipe = !replyable && !quicks;
   // Held: picking starts with this message (a menu is a tap away instead). Tapped: its menu.
   const press = useLongPress(
     () => onPick(),
     (x0, y0) => onFocus(x0, y0, true, bubbleRef.current),
-    desktop || picking || inert || !!outgoing,
+    desktop || picking || !!outgoing,
   );
   const replyRef = useRef(onReply);
   useEffect(() => {
@@ -400,7 +400,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
     }
   };
   const onDrag = (_: unknown, info: PanInfo) => {
-    if (picking || outgoing || inert) return;
+    if (picking || outgoing) return;
     const along = info.offset.x * sign;
     const other = quicks && -along > (quickArmed.current ? 46 : 56);
     if (other !== quickArmed.current) {
@@ -413,7 +413,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   };
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (armed.current) arm(false);
-    if (picking || outgoing || inert) {
+    if (picking || outgoing) {
       springTo(x, 0, spring);
       return;
     }
@@ -447,19 +447,22 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   return (
     <div
       id={`m-${m.id}`}
-      onClick={picking && !m.deleted && !outgoing ? onPick : undefined}
+      onClick={picking && !outgoing ? onPick : undefined}
       data-outgoing={outgoing ? (outgoing.error ? "failed" : outgoing.paused ? "paused" : outgoing.waiting ? "waiting" : "sending") : undefined}
       className={cn(
         // The space between rows is the row's own padding, so a selected row's wash meets the next one's. The row
         // rises as it scrolls into view; the bubble inside keeps its own drag and layout motion.
         // The room under a bubble for its reactions opens and closes over a moment, so the messages below (or above, with
         // the chat held to its foot) glide to their new places instead of jumping.
-        "scroll-rise group relative flex items-end gap-2 transition-[padding] duration-[320ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+        "scroll-rise group relative flex items-end gap-2",
+        // Choosing: someone else's message moves over for its circle; one's own, at the other side, has the room already.
+        !mine && "ps-(--pick)",
         mine ? "justify-end" : "justify-start",
         groupPrev ? "pt-[3px]" : "pt-3",
         reactions.length > 0 && "pb-[30px]",
-        picking && !m.deleted && "cursor-pointer select-none",
+        picking && "cursor-pointer select-none",
       )}
+      style={pickSlide(picking)}
     >
       {/* A wash across the whole row, edge to edge of the chat and square: while it's selected, and for a moment
           when you jump to it (a quote, a pin, Starred). It reaches halfway into the gap on each side, so the
@@ -482,28 +485,13 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           />
         )}
       </AnimatePresence>
-      <AnimatePresence initial={false}>
-        {picking && !m.deleted && (
-          <motion.span
-            key="pick"
-            aria-hidden
-            initial={{ opacity: 0, transform: `translateX(${-14 * sign}px)` }}
-            animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
-            exit={{ opacity: 0, transform: `translateX(${-14 * sign}px)` }}
-            transition={spring}
-            // Always at the start edge of the chat, whatever the message's length or side: your own messages keep to the
-            // other edge, with the space between.
-            className={cn("grid shrink-0 place-items-center self-center", mine && "me-auto")}
-          >
-            <PickMark on={picked} />
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {/* Always at the start edge of the chat, whatever the message's length or side (select-foot.tsx). */}
+      <PickSlot on={picking} picked={picked} className="start-0" />
 
       {/* The gutter for the sender's photo in a group. The photo itself sits with the bubble below. */}
       {!mine && isGroup && <div aria-hidden className="w-7 shrink-0" />}
 
-      {desktop && mine && !picking && !inert && (
+      {desktop && mine && !picking && (
         <HoverTools
           onReact={(r) => onFocus(r.left, r.top, false, bubbleRef.current)}
           onMenu={(r) => onFocus(dir === "rtl" ? r.left : r.right - 264, r.bottom + 4, true, bubbleRef.current)}
@@ -534,7 +522,6 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             e.preventDefault();
             return;
           }
-          if (inert) return;
           e.preventDefault();
           // The menu opens under the bubble, at the pointer's side, so it does not cover the words that were clicked.
           const bubble = bubbleRef.current;
@@ -576,9 +563,9 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             {quick === "forward" ? <Forward size={15} className="rtl:-scale-x-100" /> : quick === "react" ? <Heart size={15} /> : quick === "star" ? <Star size={15} /> : <Copy size={15} />}
           </motion.span>
         )}
-        {!quoted && !m.deleted && asked && <ProductQuote card={asked} mine={mine} own={asked.seller === state.me.id} />}
+        {!quoted && asked && <ProductQuote card={asked} mine={mine} own={asked.seller === state.me.id} />}
         <OutgoingCtx.Provider value={outgoing ?? null}>
-          <PinnedCtx.Provider value={pinned && !m.deleted}>
+          <PinnedCtx.Provider value={pinned}>
             {/* In a group, the sender's photo sits beside the first bubble of their run, level with its top, where the
                 tail and their name are, as WhatsApp does: photo, name and tail mark the same message. */}
             <div className="relative max-w-full">
@@ -599,7 +586,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
                   <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={28} />
                 </button>
               )}
-              <QuoteCtx.Provider value={quoted && !m.deleted ? { quoted, onJump } : null}>{body}</QuoteCtx.Provider>
+              <QuoteCtx.Provider value={quoted && !quoted.deleted ? { quoted, onJump } : null}>{body}</QuoteCtx.Provider>
             </div>
           </PinnedCtx.Provider>
           <FailedLine mine={mine} />
@@ -611,7 +598,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         </AnimatePresence>
       </motion.div>
 
-      {onSearchWeb && !mine && !picking && !inert && (
+      {onSearchWeb && !mine && !picking && (
         <button
           type="button"
           data-search-web
@@ -624,7 +611,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         </button>
       )}
 
-      {desktop && !mine && !picking && !inert && (
+      {desktop && !mine && !picking && (
         <HoverTools
           onReact={(r) => onFocus(r.left, r.top, false, bubbleRef.current)}
           onMenu={(r) => onFocus(dir === "rtl" ? r.left : r.right - 264, r.bottom + 4, true, bubbleRef.current)}
@@ -1054,10 +1041,10 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
     >
       <span dir={dir} className="flex items-center gap-1">
         {pinned && <Pin size={10} strokeWidth={2.2} aria-label={t("thread.pinned.one")} className="rotate-45 fill-current opacity-80" />}
-        {isEffect(m.meta.effect) && !m.deleted && !dark && <EffectReplay messageId={m.id} name={m.meta.effect} />}
+        {isEffect(m.meta.effect) && !dark && <EffectReplay messageId={m.id} name={m.meta.effect} />}
         {m.starred && <Star size={10} className="fill-current opacity-80" />}
         {reminded && <AlarmClock data-reminded size={10.5} strokeWidth={2.4} aria-label={t("chats.reminder.set")} className="opacity-80" />}
-        {m.edited && !m.deleted && (
+        {m.edited && (
           <motion.span data-edited initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3, ease: "easeOut" }}>
             {t("thread.edited")}
           </motion.span>
@@ -1067,7 +1054,7 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
           {format.clock(m.createdAt)}
         </time>
         {/* A message that didn't go shows no tick: the red mark beside it says so (FailedLine). */}
-        {mine && !m.deleted && !failed && <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />}
+        {mine && !failed && <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />}
       </span>
     </span>
   );
@@ -1083,7 +1070,6 @@ function textDirection(text: string): "ltr" | "rtl" | null {
 // Where a message's words run against the interface: when an Arabic message sits in an English chat (or the other
 // way round) its time ends up at the starting corner, so the reactions move to the other one.
 function reactionsAtEnd(m: Message, dir: "ltr" | "rtl"): boolean {
-  if (m.deleted) return false;
   const words = captionOf(m);
   const td = words ? textDirection(words) : null;
   return !!td && td !== dir;
@@ -1168,21 +1154,6 @@ function Content({
   const restricted = state.chats.find((c) => c.id === m.chatId)?.advancedPrivacy === true;
   if (m.kind === "system") return null;
 
-  // A deleted message keeps its place, muted and in italics, with its time on the same line.
-  if (m.deleted) {
-    return (
-      <Bubble mine={mine} tail={tail} className="px-3 pt-1.5 pb-1.5">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25, ease: "easeOut" }} className="text-(length:--msg-text,0.9375rem) leading-[1.42] italic">
-          <span data-deleted className={cn("me-0.5 inline-flex items-center gap-1.5 align-[-1px]", mine ? "opacity-65" : "text-muted-foreground")}>
-            <CircleSlash size={14} className="shrink-0" />
-            {mine ? t("thread.preview.deletedYou") : t("thread.preview.deleted")}
-          </span>
-          <Stamp m={m} mine={mine} inline />
-        </motion.p>
-      </Bubble>
-    );
-  }
-
   // Shared name, forwarded label, a status reply's card and a reply's quote sit above the body in every bubble kind.
   const hasHeader = showName || m.forwarded || !!m.meta.status || !!quote;
   const header = (
@@ -1231,7 +1202,7 @@ function Content({
   switch (m.kind) {
     case "text": {
       // Words sent view once: a card to open them, once.
-      if (m.meta.viewOnce && !m.deleted) return <ViewOnceBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} senderName={senderName} />;
+      if (m.meta.viewOnce) return <ViewOnceBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} senderName={senderName} />;
       // A note that someone mentioned you in their status update, with View and Reshare while it lasts.
       if (m.meta.statusMention) {
         return (
@@ -1284,7 +1255,7 @@ function Content({
           ) : preview ? (
             <>
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
-              <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />
+              {isSong(preview.url) && preview.title ? <SongLink preview={preview} /> : <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />}
               <div className="px-[9px] pt-1.5">
                 <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
                 {translated}
@@ -1340,6 +1311,13 @@ function Content({
       );
 
     case "voice":
+      if (songIn(m))
+        return (
+          <Bubble mine={mine} tail={tail} className="p-[3px]">
+            {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
+            <SongFile m={m} song={songIn(m)!} stamp={<Stamp m={m} mine={mine} />} />
+          </Bubble>
+        );
       return (
         <Bubble mine={mine} tail={tail} className="px-2.5 py-2">
           {hasHeader && <div className="px-0.5 pb-1.5">{header}</div>}
@@ -2194,7 +2172,7 @@ function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: b
 // A small picture of a message, for a quote or the reply bar: a photo, a video's still, an album's first photo (or `part`, the
 // one photo of it a reply is to).
 export function quoteThumb(m: Message, part?: number): string | null {
-  if (m.deleted || m.meta.viewOnce) return null;
+  if (m.meta.viewOnce) return null;
   if (m.kind === "image") return m.meta.src ?? null;
   if (m.kind === "album") return m.meta.items?.[part ?? 0]?.src ?? m.meta.items?.[0]?.src ?? null;
   if (m.kind === "video") return m.meta.poster ?? null;
@@ -2214,9 +2192,9 @@ function ReplyQuote({ quoted, part, mine, bare, state, onJump }: { quoted: Messa
   const hue = own ? state.me.hue : (state.users[quoted.senderId]?.hue ?? 0);
   const thumb = quoteThumb(quoted, part);
   const name = own ? t("common.you") : (state.users[quoted.senderId]?.name ?? t("common.unknown"));
-  const line = quoted.kind === "text" || quoted.deleted ? previewBody(quoted, t) : captionOf(quoted) || previewBody(quoted, t);
+  const line = quoted.kind === "text" ? previewBody(quoted, t) : captionOf(quoted) || previewBody(quoted, t);
   const note = isVideoNote(quoted);
-  const Icon = quoted.deleted ? null : note ? VideoNoteIcon : quoted.kind === "video" ? Video : quoted.kind === "image" || quoted.kind === "album" ? Camera : quoted.kind === "voice" ? Mic : null;
+  const Icon = note ? VideoNoteIcon : quoted.kind === "video" ? Video : quoted.kind === "image" || quoted.kind === "album" ? Camera : quoted.kind === "voice" ? Mic : null;
   const ink = mine && !bare;
   return (
     <div data-reply className={cn("min-w-0", bare ? "mb-1 max-w-[260px] rounded-[10px] bg-(--bubble-in) p-[3px] text-foreground [box-shadow:var(--bubble-in-shadow)]" : "-mx-1 mt-0.5 mb-1.5")}>
@@ -2240,7 +2218,7 @@ function ReplyQuote({ quoted, part, mine, bare, state, onJump }: { quoted: Messa
           <span className={cn("block truncate text-[13px] leading-[17px] font-semibold", !ink && "name-ink")}>{name}</span>
           <span dir="auto" className={cn("flex min-w-0 items-center gap-1 text-start text-[13.5px] leading-[18px]", ink ? "opacity-85" : "text-foreground/85")}>
             {Icon && <Icon size={13} className="shrink-0" />}
-            <span className={cn("min-w-0 truncate", quoted.deleted && "italic")}>{line}</span>
+            <span className="min-w-0 truncate">{line}</span>
           </span>
         </span>
       </button>
@@ -2812,7 +2790,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
         {closed ? <Lock size={11} strokeWidth={2.2} className="shrink-0" /> : quiz ? <GraduationCap size={12} className="shrink-0" /> : hidden ? <EyeOff size={12} className="shrink-0" /> : <BarChart3 size={12} className="shrink-0" />}
         <span suppressHydrationWarning className="min-w-0 truncate">{subtitle}</span>
       </p>
-      <div className="mt-3 flex flex-col gap-3" role="group" aria-label={pollQuestion(m)}>
+      <div className="mt-2.5 flex flex-col gap-1.5" role="group" aria-label={pollQuestion(m)}>
         {options.map((o) => {
           const share = total && showCounts ? o.votes.length / total : 0;
           const voted = o.votes.includes(state.me.id);
@@ -2830,48 +2808,14 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
               data-haptic={quiz ? "off" : undefined}
               onClick={() => choose(o)}
               data-quiz={right ? "right" : wrong ? "wrong" : undefined}
-              className="group/opt flex flex-col gap-1.5 rounded-lg text-start disabled:cursor-default"
+              className="group/opt block rounded-[12px] transition-transform duration-150 active:scale-[0.98] text-start disabled:cursor-default"
             >
-              {/* The mark, the words and the count sit on one 20 px line (the words' first line, when they wrap), and the bar
-                  under them starts where the words start. */}
-              <span className="flex w-full items-start gap-2.5">
-                <span
-                  className={cn(
-                    "grid size-5 shrink-0 place-items-center border-[1.5px] transition-[background-color,border-color] duration-200",
-                    multi ? "rounded-[6px]" : "rounded-full",
-                    right
-                      ? "border-transparent bg-[#22A06B] text-white"
-                      : wrong
-                        ? "border-transparent bg-[#E5484D] text-white"
-                        : voted
-                          ? mine
-                            ? "border-current bg-current"
-                            : "metal border-transparent"
-                          : "border-current/40 group-hover/opt:border-current/70 group-disabled/opt:border-current/30",
-                  )}
-                >
-                  <AnimatePresence initial={false}>
-                    {(voted || right) && (
-                      <motion.span key={wrong ? "x" : "on"} initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
-                        {wrong ? <X size={12} strokeWidth={3} /> : <Check size={12} strokeWidth={3} className={mine && !right ? "text-(--bubble-out)" : undefined} />}
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </span>
-                <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[14.5px] leading-[20px] [overflow-wrap:anywhere]", ((closed && !quiz && o.votes.length > 0 && o.votes.length === top) || right) && "font-semibold")}>
+              <PollBar share={share} count={showCounts ? format.number(o.votes.length) : null} on={voted} multi={multi} mine={mine} tone={right ? "right" : wrong ? "wrong" : undefined}>
+                <span dir="auto" className={cn("block text-start text-[14.5px] leading-[20px] [overflow-wrap:anywhere]", ((closed && !quiz && o.votes.length > 0 && o.votes.length === top) || right) && "font-semibold")}>
                   {o.text}
                   {o.by && o.by !== state.me.id && !hidden && <span className="ms-1.5 text-[11.5px] font-normal opacity-60">{t("thread.poll.addedBy", { name: (state.users[o.by]?.name ?? t("common.unknown")).split(" ")[0] })}</span>}
                 </span>
-                {showCounts && <ReactionCount n={o.votes.length} className={cn("shrink-0 text-[12.5px] leading-[20px] tabular-nums", o.votes.length ? "opacity-80" : "opacity-40")} />}
-              </span>
-              <span className="ms-[30px] h-[5px] overflow-hidden rounded-full bg-current/15">
-                <motion.span
-                  className={cn("block h-full rounded-full", right ? "bg-[#22A06B]" : wrong ? "bg-[#E5484D]" : "bg-current")}
-                  initial={false}
-                  animate={{ width: `${share * 100}%` }}
-                  transition={progressSpring}
-                />
-              </span>
+              </PollBar>
             </button>
           );
         })}
@@ -3116,13 +3060,15 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
           ) : down === "failed" && src ? (
             <RetryDisc size={36} tone="bubble" onRetry={() => resumeDownload(src)} />
           ) : down && down !== "failed" && src ? (
-            <TransferRing
-              value={downShare}
-              state={down}
-              direction="down"
-              size={36}
+            // One control through it all (state-button.tsx): the per cent as it comes, a ring while there is none to tell, and
+            // a press to hold it or go on.
+            <StateButton
+              label={down === "paused" ? t("thread.transfer.resumeDownload") : t("thread.transfer.pauseDownload")}
+              data-transfer={down}
+              say={down === "paused" ? { id: "go", mark: <Download size={16} aria-hidden /> } : downShare > 0 ? { percent: downShare } : { ring: null }}
               className={mine ? "bg-(--bubble-out-wash)/15 text-current" : "bg-foreground/[0.07] text-foreground"}
-              onToggle={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 if (down !== "paused") return pauseDownload(src);
                 gate.load();
                 resumeDownload(src);
@@ -3735,7 +3681,7 @@ export const CHIP_EVENT = "parley:chip";
 
 function ChipProvider({ m, children }: { m: Message; children: ReactNode }) {
   const value = useMemo(() => {
-    if (m.kind !== "text" || m.deleted || m.meta.undecryptable) return null;
+    if (m.kind !== "text" || m.meta.undecryptable) return null;
     const chips = findChips(m.body, m.createdAt);
     if (!chips.length) return null;
     const byWords = new Map(chips.map((c) => [m.body.slice(c.start, c.end), c]));
@@ -3745,7 +3691,7 @@ function ChipProvider({ m, children }: { m: Message; children: ReactNode }) {
       pattern: new RegExp(`(${words.join("|")})`, "g"),
       open: (chip: Chip) => window.dispatchEvent(new CustomEvent<ChipOpen>(CHIP_EVENT, { detail: { messageId: m.id, chip } })),
     };
-  }, [m.kind, m.deleted, m.meta.undecryptable, m.body, m.createdAt, m.id]);
+  }, [m.kind, m.meta.undecryptable, m.body, m.createdAt, m.id]);
   return value ? <ChipContext.Provider value={value}>{children}</ChipContext.Provider> : <>{children}</>;
 }
 
@@ -3788,7 +3734,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // else's name opens your chat with them.
 function RichText({ m, text, state, mine, onOpenContact }: { m: Message; text: string; state: State; mine: boolean; onOpenContact: (id: Id) => void }) {
   const labels = mentionLabels(m, state.users);
-  if (!labels.length) return <>{linkify(text, m.kind === "text" && !m.deleted ? m.chatId : undefined)}</>;
+  if (!labels.length) return <>{linkify(text, m.kind === "text" ? m.chatId : undefined)}</>;
   const byLabel = new Map(labels.map((l) => [l.label, l.id]));
   const pattern = new RegExp(`(https?:\\/\\/[^\\s]+|${labels.map((l) => escapeRe(l.label)).join("|")})`, "g");
   return (
@@ -4387,7 +4333,8 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
             </MapArt>
           );
           // The map is the way into Maps.
-          return point ? <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} label={t("thread.location.openMaps")} className="block overflow-hidden">{map}</MapsAnchor> : map;
+          const on = running && left !== null ? <EtaChip id={m.id} left={left} at={live.at} /> : null;
+          return point ? <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} label={t("thread.location.openMaps")} className="relative block overflow-hidden">{map}{on}</MapsAnchor> : map;
         })()}
         {/* Two lines and no more: where it stands (live until, how far to go) with its live dot, then when it last moved beside
             the time. The map opens Maps (on a phone the map is the way in); the sharer's own has a small Stop pill. */}

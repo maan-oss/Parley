@@ -57,7 +57,8 @@ import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
 import { useSlidingPill } from "./sliding-pill";
-import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
+import { SelectFoot, SelectTop } from "./select-foot";
+import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
 import { SUMMARY_FROM } from "./summary-from";
 // The summary's sheet and what writes it are fetched the first time it is opened, not with the chat.
 const SummarySheet = dynamic(() => import("./summary").then((m) => m.SummarySheet));
@@ -195,8 +196,7 @@ const START = "\u0000start";
 
 // A message someone pressed (phone), right-clicked or opened the chevron of (computer): where, and the bubble
 // itself, so the reaction row and the menu can be placed around it.
-// `held`: a sheet chosen from the menu (pin, remind, delete) is open, and the lifted message stays up over it until it closes.
-type Focus = { message: Message; x: number; y: number; showMenu: boolean; bubble: HTMLElement | null; rect: DOMRect | null; at: number; held?: boolean };
+type Focus = { message: Message; x: number; y: number; showMenu: boolean; bubble: HTMLElement | null; rect: DOMRect | null; at: number };
 type Deleting = { messages: Message[]; everyone: boolean; fromPick: boolean };
 
 // The other person in a one-to-one chat; "" for a chat with yourself, so no call or block is offered against yourself.
@@ -339,9 +339,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [focus, setFocus] = useState<Focus | null>(null);
   // A message held when Parley was put away isn't still held on coming back after a while (FRESH_EVENT).
   useOnFresh(!!focus, () => setFocus(null));
-  // A choice from a held message's menu that opens a sheet of its own (Forward, Message info, Search the web): the lifted copy
-  // goes at once rather than gliding back down over the sheet as it comes up (FocusLayer, `instant`).
-  const [dropLift, setDropLift] = useState(false);
   const [forwardMsgs, setForwardMsgs] = useState<Message[] | null>(null);
   // "Search the web" on a message forwarded many times: its words, while the sheet asks first (they leave Parley).
   const [searching, setSearching] = useState<string | null>(null);
@@ -350,6 +347,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const saveToFiles = useSaveToFiles();
   // Selection mode. Remembers which chat it belongs to, so it can't leak into another chat.
   const [pick, setPick] = useState<{ chatId: Id; ids: Id[] } | null>(null);
+  // Everything else one picked message offers, behind ⋯ at the top while choosing.
+  const [pickMenu, setPickMenu] = useState<{ message: Message; x: number; y: number; at: number } | null>(null);
   const [deleting, setDeleting] = useState<Deleting | null>(null);
   // The message being pinned: the sheet asks for how long.
   const [pinning, setPinning] = useState<Message | null>(null);
@@ -695,13 +694,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   }, [windowStart, windowEnd, current.extra]);
 
   const picked = pick?.chatId === chatId ? pick.ids : null;
-  // Which way the count rolls: up as picks are added, down as they go.
-  const [pickCount, setPickCount] = useState(0);
-  const [pickRise, setPickRise] = useState(1);
-  if ((picked?.length ?? 0) !== pickCount) {
-    setPickRise((picked?.length ?? 0) > pickCount ? 1 : -1);
-    setPickCount(picked?.length ?? 0);
-  }
   const pickedMsgs = useMemo(() => (picked ? messages.filter((m) => picked.includes(m.id) && !m.deleted) : []), [picked, messages]);
 
   useEffect(() => {
@@ -1257,7 +1249,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     // The calls among the messages are this browser's own view of the call log, not part of the chat.
     const lines = messages.filter((m) => !m.meta.callLog && !m.meta.keyNotice).map((m) => {
       const who = state.users[m.senderId]?.name ?? t("common.unknown");
-      const body = m.deleted ? t("thread.export.deleted") : m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
+      const body = m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
       return `[${new Date(m.createdAt).toLocaleString(locale)}] ${who}: ${body}`;
     });
     const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
@@ -1342,6 +1334,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     else if (quickSwipe === "copy") void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed")));
   };
   const endPick = () => setPick(null);
+  const allPickedStarred = pickedMsgs.some((m) => !m.meta.viewOnce) && pickedMsgs.filter((m) => !m.meta.viewOnce).every((m) => m.starred);
   const starPicked = () => {
     const value = !pickedMsgs.every((m) => m.starred);
     for (const m of pickedMsgs) if (m.starred !== value && !m.meta.viewOnce) act({ type: "star", messageId: m.id, value });
@@ -1350,10 +1343,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // Delete for everyone: the sender's own message within the window, or anyone's for an admin of this chat.
   const isAdminHere = chat.admins.includes(state.me.id) || !!chat.mods?.includes(state.me.id);
   const everyoneOk = (m: Message, at: number) => !m.deleted && (m.senderId === state.me.id ? at - m.createdAt < UNSEND_WINDOW_MS : isAdminHere && (chat.admins.includes(state.me.id) || !chat.admins.includes(m.senderId)));
-  // A sheet that was opened from a lifted message has closed: the message goes back down (or away, once deleted).
-  const release = () => setFocus((f) => (f?.held ? null : f));
   const deleteNow = (forEveryone: boolean) => {
-    release();
     if (!deleting) return;
     for (const m of deleting.messages) act({ type: "delete", messageId: m.id, forEveryone: forEveryone && (m.senderId === state.me.id || isAdminHere) });
     if (deleting.fromPick) endPick();
@@ -1385,21 +1375,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: items.length > 0, onSelect: () => discardSend(m.id) });
       return items;
     }
-    // On a phone the menu goes down and the chosen sheet comes up under the same lifted message (the menu's own close runs
-    // first, so this keeps the focus it would have cleared).
-    const hold = () => {
-      if (!pc) setFocus({ ...f, held: true });
-    };
-    const toSheet = (open: () => void) => () => {
-      if (!pc) setDropLift(true);
-      open();
-    };
-    const askDelete = () => {
-      hold();
-      setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
-    };
-    // "This message was deleted" is already gone: all that is left is to take its mark off this copy too.
-    if (m.deleted) return [{ key: "delete", label: t("thread.msg.deleteForMe"), icon: Trash2, danger: true, onSelect: () => act({ type: "delete", messageId: m.id, forEveryone: false }) }];
+    const askDelete = () => setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
     const items: MenuItem[] = [];
     if (canReply) items.push({ key: "reply", label: t("thread.msg.reply"), icon: Reply, onSelect: () => replyWith(m) });
     // In a group, the person who sent a message can be messaged privately from it.
@@ -1413,8 +1389,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         icon: Smile,
         onSelect: () => {
           if (pc) return setFocus({ ...f, showMenu: false });
-          // The message stays lifted over the emoji sheet, so it's clear what the reaction is for.
-          hold();
           setMoreFor(m.id);
         },
       });
@@ -1428,18 +1402,18 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (m.kind === "voice" && (m.meta.transcript || localTranscript(m.id))) items.push({ key: "words", label: t("thread.voice.transcript"), icon: Captions, onSelect: () => showWords(m.id, !wordsShown(m.id)) });
     // A message forwarded many times can be looked up on the web, after a word that its text then leaves Parley.
     const lookUp = forwardedManyTimes(m) ? searchableText(m) : "";
-    if (lookUp) items.push({ key: "searchWeb", label: t("thread.searchWeb.action"), icon: Search, onSelect: toSheet(() => setSearching(lookUp)) });
+    if (lookUp) items.push({ key: "searchWeb", label: t("thread.searchWeb.action"), icon: Search, onSelect: () => setSearching(lookUp) });
     // A view once photo or video can't be forwarded or starred, and a live location isn't forwarded either.
     const once = !!m.meta.viewOnce;
     // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
-    if (forwardable(m) && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: toSheet(() => setForwardMsgs([m])) });
+    if (forwardable(m) && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
     // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
     if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
     // Remind me about this message, sealed for this person's devices (reminders.tsx). An event has its own on its card.
     if (m.kind !== "event" && !m.meta.undecryptable) {
       const set = reminderOf(m.id);
-      items.push({ key: "remind", label: set ? t("chats.reminder.menuSet", { when: reminderWhen(set.at, at, t, format) }) : t("chats.reminder.menu"), icon: AlarmClock, onSelect: () => { hold(); setReminding(m); } });
+      items.push({ key: "remind", label: set ? t("chats.reminder.menuSet", { when: reminderWhen(set.at, at, t, format) }) : t("chats.reminder.menu"), icon: AlarmClock, onSelect: () => setReminding(m) });
     }
     // A sticker can go in the favourites row of the Stickers tab, kept on this device (lib/sticker-store.ts).
     const stickerRef = m.kind === "sticker" && !outbox[m.id] ? stickerRefOf(m.meta) : null;
@@ -1470,13 +1444,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (!chat.exited) {
       // Unpinning is at once; pinning asks for how long it should stay at the top.
       const pinned = pinnedIds.has(m.id);
-      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? sendPin(m.id, false) : (hold(), setPinning(m))) });
+      items.push({ key: "pin", label: pinned ? t("thread.msg.unpin") : t("thread.msg.pin"), icon: Pin, onSelect: () => (pinned ? sendPin(m.id, false) : setPinning(m)) });
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
     const editable = (m.kind === "text" && !m.meta.statusMention && !m.meta.locAsk) || m.kind === "poll" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
-    if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: toSheet(() => setInfoMsg(m)) });
+    if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
     // A guest (guest-chat.tsx) has only what writing in this one chat needs.
     if (guest) items.splice(0, items.length, ...items.filter((i) => ["reply", "copy", "react", "edit", "delete", "retry", "pause", "resume"].includes(i.key)));
@@ -1551,69 +1525,35 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       >
         <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? onPage(wall.css, "transparent") : "none"} reduce={reduceMotion} />
         <div ref={headRef} data-glass-dark={glassTone.top ? "" : undefined} data-searching={search !== null && !picked ? "" : undefined} className="group/head absolute inset-x-0 top-0 z-20 [&>header]:transition-[opacity,filter] [&>header]:duration-200 data-searching:[&>header]:pointer-events-none data-searching:[&>header]:opacity-0! data-searching:[&>header]:blur-[6px]">
-          <AnimatePresence initial={false} mode="popLayout">
-            {picked ? (
-              <motion.header
+          {/* Choosing: the header gives way where it stands to a close, how many, and the rest of what one message offers; what can
+              be done to them is at the foot, over the message box (select-foot.tsx). */}
+          <AnimatePresence initial={false}>
+            {picked && (
+              <SelectTop
                 key="selecting"
-                initial={{ opacity: 0, transform: "translateY(-10px)" }}
-                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                exit={{ opacity: 0, transform: "translateY(-10px)" }}
-                transition={spring}
-                className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
-              >
-                <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
-                {/* The count alone, rolling as it changes (Telegram's way), so the keys beside it always have room; the
-                    words are there for a screen reader. */}
-                <p className="relative h-6 min-w-0 flex-1 overflow-hidden text-[19px] leading-6 font-semibold tabular-nums" aria-live="polite">
-                  <span className="sr-only">{t("chats.selected", { count: picked.length })}</span>
-                  <AnimatePresence initial={false} mode="popLayout">
-                    <motion.span
-                      key={picked.length}
-                      aria-hidden
-                      className="absolute start-1 top-0"
-                      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: pickRise * 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: pickRise * -14 }}
-                      transition={{ type: "spring", duration: 0.32, bounce: 0.2 }}
-                    >
-                      {picked.length}
-                    </motion.span>
-                  </AnimatePresence>
-                </p>
-                {!safety && (
-                  <PickActions
-                    canReply={pickedMsgs.length === 1 && canReply && pickedMsgs[0].ticks !== "sending"}
-                    canStar={pickedMsgs.some((m) => !m.meta.viewOnce)}
-                    allStarred={pickedMsgs.length > 0 && pickedMsgs.filter((m) => !m.meta.viewOnce).every((m) => m.starred)}
-                    hasText={pickedMsgs.some((m) => m.kind === "text")}
-                    canForward={!chat.advancedPrivacy && pickedMsgs.length > 0 && pickedMsgs.every(forwardable)}
-                    onReply={() => {
-                      const m = pickedMsgs[0];
-                      endPick();
-                      if (m) replyWith(m);
-                    }}
-                    onStar={starPicked}
-                    onCopy={copyPicked}
-                    onForward={() => setForwardMsgs(pickedMsgs)}
-                    onMore={
-                      pickedMsgs.length === 1
-                        ? () => {
-                            const m = pickedMsgs[0];
-                            const bubble = document.querySelector<HTMLElement>(`[data-message="${CSS.escape(m.id)}"]`);
-                            const r = bubble?.getBoundingClientRect();
-                            endPick();
-                            setFocus({ message: m, x: r ? r.left + r.width / 2 : window.innerWidth / 2, y: r ? r.bottom : window.innerHeight / 2, showMenu: true, bubble, rect: r ?? null, at: Date.now() });
-                          }
-                        : undefined
-                    }
-                    onDelete={() => {
-                      const at = now ?? nowAtMount;
-                      setDeleting({ messages: pickedMsgs, everyone: pickedMsgs.length > 0 && pickedMsgs.every((m) => everyoneOk(m, at)), fromPick: true });
-                    }}
-                  />
-                )}
-              </motion.header>
-            ) : portrait ? (
+                count={t("chats.selected", { count: picked.length })}
+                closeLabel={t("thread.select.cancel")}
+                onClose={endPick}
+                more={
+                  pickedMsgs.length === 1 && !safety ? (
+                    <IconButton
+                      label={t("common.more")}
+                      icon={Ellipsis}
+                      tone="bar"
+                      aria-haspopup="menu"
+                      onClick={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setPickMenu({ message: pickedMsgs[0], x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6, at: Date.now() });
+                      }}
+                    />
+                  ) : undefined
+                }
+              />
+            )}
+          </AnimatePresence>
+          <div inert={!!picked || undefined} className={cn("transition-opacity duration-200", picked && "opacity-0")}>
+          <AnimatePresence initial={false} mode="popLayout">
+            {portrait ? (
               <motion.header
                 key="portrait"
                 initial={{ opacity: 0, transform: "translateY(-10px)" }}
@@ -1767,6 +1707,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               </motion.header>
             )}
           </AnimatePresence>
+          </div>
 
           <AnimatePresence initial={false}>
             {search !== null && !picked && (
@@ -2147,10 +2088,35 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             <SearchFoot query={search} count={found} at={matchNow} onStep={stepMatch} listing={listing} onListing={looking ? listMatches : undefined} onDate={() => setDateOpen(true)} root={listRoot} />
           </div>
         )}
+        <AnimatePresence initial={false}>
+          {picked && !safety && (
+            <SelectFoot
+              key="select-foot"
+              label={t("chats.select.bar")}
+              keys={[
+                { key: "reply", label: t("thread.msg.reply"), icon: Reply, disabled: !(pickedMsgs.length === 1 && canReply && pickedMsgs[0].ticks !== "sending"), run: () => { const m = pickedMsgs[0]; endPick(); if (m) replyWith(m); } },
+                { key: "forward", label: t("thread.msg.forward"), icon: Forward, disabled: !(!chat.advancedPrivacy && pickedMsgs.length > 0 && pickedMsgs.every(forwardable)), run: () => setForwardMsgs(pickedMsgs) },
+                { key: "copy", label: t("common.copy"), icon: Copy, disabled: !pickedMsgs.some((m) => m.kind === "text"), run: copyPicked },
+                { key: "star", label: allPickedStarred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: allPickedStarred ? StarOff : Star, disabled: !pickedMsgs.some((m) => !m.meta.viewOnce), run: starPicked },
+                {
+                  key: "delete",
+                  label: t("common.delete"),
+                  icon: Trash2,
+                  danger: true,
+                  disabled: !pickedMsgs.length,
+                  run: () => {
+                    const at = now ?? nowAtMount;
+                    setDeleting({ messages: pickedMsgs, everyone: pickedMsgs.length > 0 && pickedMsgs.every((m) => everyoneOk(m, at)), fromPick: true });
+                  },
+                },
+              ]}
+            />
+          )}
+        </AnimatePresence>
         {/* The composer floats over the foot of the chat, above everything in it, with its menus. A group's voice chat
             docks on top of it (voice-chat.tsx), even where the person can't write. */}
-        {!picked && search === null && ((!blocked && canPost && !adminsOnly) || voiceLive) && (
-          <div ref={dockRef} data-dock className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+        {search === null && ((!blocked && canPost && !adminsOnly) || voiceLive) && (
+          <div ref={dockRef} data-dock inert={!!picked || undefined} className={cn("pointer-events-none absolute inset-x-0 bottom-0 z-30 transition-[opacity,translate] duration-200 ease-out", picked && "translate-y-7 opacity-0")}>
             <AnimatePresence initial={false}>
               {voiceLive && <VoiceChatDock key="voice-chat" chat={chat} />}
               {request && <RequestPanel key="request" chat={chat} actions={requestActions} />}
@@ -2182,8 +2148,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       <FocusLayer
         focus={focus}
         desktop={pc}
-        instant={dropLift}
-        onExited={() => setDropLift(false)}
         onClose={() => setFocus(null)}
         // The pick shows on the row for a beat, then the row and the lifted message go back, as a tapback does on an iPhone.
         onReact={(emoji) => {
@@ -2194,11 +2158,23 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         onMore={() => {
           if (!focus) return;
           setMoreFor(focus.message.id);
-          // On a phone the message stays lifted, now over the emoji sheet, so it's clear what the reaction is for.
-          setFocus(pc ? null : { ...focus, held: true, showMenu: true });
+          setFocus(null);
         }}
         canReact={!chat.exited && !(focus && outbox[focus.message.id])}
         items={focus ? messageItems(focus) : []}
+      />
+      <ActionMenu
+        open={!!pickMenu}
+        onClose={() => setPickMenu(null)}
+        anchor={pickMenu}
+        items={
+          pickMenu
+            ? messageItems({ ...pickMenu, showMenu: true, bubble: null, rect: null })
+                .flatMap((i) => i.children ?? [i])
+                .filter((i) => !["reply", "forward", "copy", "star", "select", "delete"].includes(i.key))
+                .map((i) => ({ ...i, divider: false, onSelect: () => (endPick(), i.onSelect()) }))
+            : []
+        }
       />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
       {groupCallExtras.sheets}
@@ -2242,7 +2218,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             : null
         }
         onClose={() => {
-          release();
           setReminding(null);
           setSaidAt(null);
         }}
@@ -2266,7 +2241,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       <Sheet
         open={!!moreFor}
         onClose={() => {
-          release();
           setMoreFor(null);
         }}
         title={t("thread.react.more")}
@@ -2275,14 +2249,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           <EmojiPanel
             onPick={(emoji) => {
               if (moreFor) react(moreFor, emoji);
-              release();
               setMoreFor(null);
             }}
           />
         </div>
       </Sheet>
       <DeleteSheet open={!!deleting} count={deleting?.messages.length ?? 0} canEveryone={!!deleting?.everyone} onClose={() => {
-          release();
           setDeleting(null);
         }}
         onDelete={deleteNow}
@@ -2291,11 +2263,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         open={!!pinning}
         full={pinnedList.length >= MAX_PINS}
         onClose={() => {
-          release();
           setPinning(null);
         }}
         onPin={(span: PinFor) => {
-          release();
           if (pinning) sendPin(pinning.id, true, span);
           setPinning(null);
         }}
@@ -2487,64 +2457,18 @@ function dissolveMessages(root: HTMLElement | null, done: () => void) {
   }, 620);
 }
 
-// Puts a still of each video and canvas in `from` in place of the same element in its clone `to` (same structure). A
-// canvas is a replaced element, so the still keeps the original's classes and styles, object-fit included. A frame that
-// can't be read (a video from elsewhere) leaves the clone as it was.
-function stillFrames(from: HTMLElement, to: HTMLElement) {
-  const sources = from.querySelectorAll<HTMLVideoElement | HTMLCanvasElement>("video, canvas");
-  if (!sources.length) return;
-  const targets = to.querySelectorAll<HTMLElement>("video, canvas");
-  sources.forEach((src, i) => {
-    const target = targets[i];
-    if (!target) return;
-    const video = src instanceof HTMLVideoElement ? src : null;
-    const w = video ? video.videoWidth : (src as HTMLCanvasElement).width;
-    const h = video ? video.videoHeight : (src as HTMLCanvasElement).height;
-    if (!w || !h || (video && video.readyState < 2)) return;
-    try {
-      const still = document.createElement("canvas");
-      still.width = w;
-      still.height = h;
-      still.getContext("2d")?.drawImage(src, 0, 0, w, h);
-      for (const a of [...target.attributes]) if (a.name === "class" || a.name === "style" || a.name === "aria-hidden") still.setAttribute(a.name, a.value);
-      target.replaceWith(still);
-    } catch {
-      // Tainted by another origin: the clone keeps its own element.
-    }
-  });
-}
-
-// A message in the chat hidden while its lifted copy stands in for it, and shown again when the copy lands.
-function showInPlace(el: HTMLElement | null, shown: boolean) {
-  if (el) el.style.visibility = shown ? "" : "hidden";
-}
-
-// The lifted copy's way back: onto its place, or (deleted) a fade where it is.
-// `land` is where the message is now, from where it was lifted: a reaction just picked can move it (its chip under it, the
-// chat keeping its foot in view), and the copy lands on it there rather than where it was and then jumping.
-// `instant`: a sheet opened from the menu is coming up, and the copy goes in the same frame, so it never shows over the sheet.
-const LIFT = {
-  rest: { y: 0, scale: 1 },
-  leave: ({ gone, land, instant }: { gone: boolean; land: number; instant: boolean }) =>
-    instant ? { opacity: 0, transition: { duration: 0 } } : gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: land, scale: 1, transition: settleSpring },
-};
-
-// The room a message's reactions take under its foot (messages.tsx, ReactionChip: 26px tall, 4px below the bubble).
-const CHIP_ROOM = 30;
-
 // The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding). Set in pixels, not rem,
 // so the largest text size doesn't widen it past these numbers (and past a small phone's edge): its emoji don't grow with
 // the text either.
 const BAR_W = 7 * 40 + 6 * 2 + 12;
 const BAR_H = 52;
+// The menu card on a phone (ui.tsx, the "pull" card).
+const CARD_W = 254;
 
-// Where things go around a focused message. On a phone the menu is a sheet from the bottom, so the message is
-// lifted above the dimmed chat (a copy of the bubble, moved up when the sheet would cover it) with the reaction
-// row right over it. On a computer the row sits above the bubble (below it when there's no room) and the menu
-// opens where you clicked.
-// `below`: room kept under the bubble for its reactions, which hang off its foot (messages.tsx, ReactionChip), so the menu
-// card opens under them rather than over them.
-function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number, below = 0) {
+// Where the reactions and the menu go for a message. On a phone a tap opens both at the finger: the reactions, and the card
+// hanging under them (over the finger when there is no room below it). Nothing is lifted and nothing is blurred. On a computer
+// the row sits above the bubble (below it when there's no room) and the menu opens where you clicked.
+function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number, bar: boolean) {
   const vw = window.innerWidth;
   // The part of the screen that shows: above a keyboard that is up, not the whole window behind it.
   // With the keys down, above the phone's own bar at the foot (its buttons or gesture line), which the page runs under: the
@@ -2552,33 +2476,30 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
   const vv = window.visualViewport;
   const keys = !!vv && vv.height < window.innerHeight - 80;
   const vh = keys ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight - safeBottom();
-  const r = focus.rect ?? new DOMRect(focus.x, focus.y, 0, 0);
-  const top = 72;
-  let shift = 0;
-  const lifted = !desktop && focus.showMenu;
-  if (lifted) {
-    const limit = vh - menuH - 12 - below;
-    // Over a held sheet the reaction row has gone, so the message may sit higher.
-    const ceiling = top + (focus.held ? 0 : BAR_H) + 8;
-    // Over a held sheet (More reactions, Delete message?) the message sits right on its top, wherever it was in the chat; else
-    // it moves only as far as the card under it needs.
-    if (r.bottom > limit || focus.held) shift = limit - r.bottom;
-    if (r.top + shift < ceiling) shift = ceiling - r.top;
+  const atRight = mine !== rtl;
+  if (!desktop) {
+    const barH = bar ? BAR_H + 8 : 0;
+    const all = barH + menuH;
+    const top = 56;
+    let y = focus.y + 10;
+    if (y + all > vh - 12) y = focus.y - 10 - all;
+    if (y < top) y = Math.max(top, vh - 12 - all);
+    const from = atRight ? focus.x + 24 : focus.x - 24;
+    const cardLeft = Math.max(12, Math.min(atRight ? from - CARD_W : from, vw - CARD_W - 12));
+    const left = Math.max(12, Math.min(atRight ? cardLeft + CARD_W - BAR_W : cardLeft, vw - BAR_W - 12));
+    return { left, barTop: y, card: { x: cardLeft + CARD_W - 264, y: y + barH } };
   }
   // The row lines up with the bubble's outer edge: the right for your messages in English, the left in Arabic.
-  const atRight = mine !== rtl;
+  const r = focus.rect ?? new DOMRect(focus.x, focus.y, 0, 0);
   const left = Math.max(12, Math.min(atRight ? r.right - BAR_W : r.left, vw - BAR_W - 12));
-  let barTop = r.top + shift - BAR_H - 8;
-  if (barTop < top - 12) barTop = desktop ? Math.min(r.bottom + 8, vh - BAR_H - 12) : top - 12;
-  const room = lifted ? Math.max(64, vh - menuH - 12 - below - (r.top + shift)) : null;
-  return { r, shift, left, barTop, room };
+  let barTop = r.top - BAR_H - 8;
+  if (barTop < 60) barTop = Math.min(r.bottom + 8, vh - BAR_H - 12);
+  return { left, barTop, card: { x: focus.x, y: focus.y } };
 }
 
 function FocusLayer({
   focus,
   desktop,
-  instant = false,
-  onExited,
   onClose,
   onReact,
   onMore,
@@ -2587,8 +2508,6 @@ function FocusLayer({
 }: {
   focus: Focus | null;
   desktop: boolean;
-  instant?: boolean;
-  onExited?: () => void;
   onClose: () => void;
   onReact: (emoji: string) => void;
   onMore: () => void;
@@ -2597,24 +2516,8 @@ function FocusLayer({
 }) {
   const { state } = useApp();
   const { t, dir } = useI18n();
-  const copyRef = useRef<HTMLDivElement>(null);
-  // The message in the chat while its lifted copy is up: hidden, so there is only ever one of it on screen. It shows
-  // again once the copy has landed back on it.
-  const hiddenRef = useRef<HTMLElement | null>(null);
-  // The reactions the copy last showed, so one picked while the message is up can pop onto it.
-  const copyFaces = useRef<{ id: string; faces: string[] } | null>(null);
-  // The height of a sheet held under the lifted message (pin, remind, delete), measured once it is up.
-  const [heldH, setHeldH] = useState<number | null>(null);
-  // The last message that was lifted, kept through the copy's way out: a deleted one fades where it is instead of going back.
-  const [last, setLast] = useState<Focus | null>(focus);
-  if (focus && focus !== last) setLast(focus);
-  const lastLive = last ? (state.messages[last.message.chatId] ?? []).find((m) => m.id === last.message.id) : undefined;
-  const gone = !!last && (!lastLive || lastLive.deleted);
-  // As it closes: where the message sits now, from where it was when lifted.
-  const land = !focus && last?.bubble?.isConnected && last.rect ? last.bubble.getBoundingClientRect().top - last.rect.top : 0;
-  const leaving = { gone, land, instant };
   const mine = focus?.message.senderId === state.me.id;
-  // The message as it is now: a reaction changes it while the row stays open, so the highlight and the lifted copy follow it.
+  // The message as it is now: a reaction changes it while the row stays open, so the highlight follows it.
   const live = focus ? ((state.messages[focus.message.chatId] ?? []).find((m) => m.id === focus.message.id) ?? focus.message) : null;
   const mineReaction = live ? Object.entries(live.reactions).find(([, users]) => users.includes(state.me.id))?.[0] : undefined;
   // A finger sliding along the reactions: the one under it grows and ticks as the finger reaches it, and lifting there picks
@@ -2658,127 +2561,27 @@ function FocusLayer({
       setHovered(null);
     },
   };
-  // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
-  // Under a held sheet (More reactions, Delete message?) the message glides to sit right on top of it, rather than float
-  // mid-chat over other messages where the taller menu had put it. One too tall for the room shows its start, cut off above
-  // the sheet, so the sheet's own words are never under it.
-  // On a phone the menu is a card hung just under the lifted message (ui.tsx, the "pull" card): a row of quick actions, 44px
-  // a row under it, a slim band between groups. The message rises far enough for the card to fit under it.
+  // The card's height, for whether it goes under the finger or over it: worked out, then read as it opens, before it is painted.
   const strip = items.filter((i) => i.strip);
   const rows = items.filter((i) => !i.strip);
-  const guessH = 12 + 8 + (strip.length ? 70 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length * 9;
-  // The card's real height (plus the gap above it and the margin under it), read as it opens and before it is painted, so
-  // the message rises exactly as far as the card needs, whatever its rows hold.
-  const cardKey = focus && !desktop && focus.showMenu && !focus.held ? `${focus.message.id}|${items.map((i) => i.key).join(",")}` : "";
+  const guessH = (strip.length ? 70 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length;
+  const cardKey = focus && !desktop && focus.showMenu ? `${focus.message.id}|${items.map((i) => i.key).join(",")}` : "";
   const [cardH, setCardH] = useState<{ key: string; h: number } | null>(null);
   useLayoutEffect(() => {
     if (!cardKey) return;
     const read = () => {
       const menus = document.querySelectorAll<HTMLElement>("[role=menu]");
       const box = menus[menus.length - 1];
-      const listEl = box?.querySelector<HTMLElement>(".no-scrollbar");
       if (!box) return false;
-      const h = box.offsetHeight - (listEl ? listEl.clientHeight - listEl.scrollHeight : 0) + 20;
-      setCardH((c) => (c && c.key === cardKey && Math.abs(c.h - h) < 1 ? c : { key: cardKey, h }));
+      // Once for each menu: More opening inside it grows it where it stands.
+      setCardH((c) => (c?.key === cardKey ? c : { key: cardKey, h: box.offsetHeight }));
       return true;
     };
     if (read()) return;
     const id = requestAnimationFrame(() => void read());
     return () => cancelAnimationFrame(id);
   }, [cardKey]);
-  const listH = cardH?.key === cardKey ? cardH.h : guessH;
-  // More opened in the card: the message, its reactions and the card all rise together by as much, and settle back as it shuts.
-  const [grow, setGrow] = useState<{ key: string; h: number } | null>(null);
-  const extra = grow && grow.key === cardKey ? grow.h : 0;
-  const menuH = focus?.held && heldH ? heldH : listH + extra;
-  // The message's reactions hang 30px under its foot: they rise with it, whole, and the card opens under them.
-  const below = live && Object.values(live.reactions).some((users) => users.length) ? CHIP_ROOM : 0;
-  const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH, below) : null;
-  const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
-  const tall = !!place && place.room !== null && place.r.height > place.room;
-  // Where the card hangs: under the lifted message, lined up with its outer edge (the right for your own messages in English).
-  // On a computer the menu opens where it was asked for (the chevron, or the pointer for a right-click).
-  const menuAt = !focus
-    ? null
-    : lifted && place
-      ? { x: mine !== (dir === "rtl") ? place.r.right - 264 : place.r.left - 264 + 254, y: place.r.top + place.shift + Math.min(place.r.height, place.room ?? Infinity) + below + 10 }
-      : { x: focus.x, y: focus.y };
-
-  // The lifted copy of the bubble: the same markup, without ids or test hooks, and inert.
-  useLayoutEffect(() => {
-    const host = copyRef.current;
-    const bubble = focus?.bubble;
-    if (!host || !bubble || !lifted) return;
-    const copy = bubble.cloneNode(true) as HTMLElement;
-    // A video or a drawing doesn't come with a copy (a cloned video is blank until it loads, a cloned canvas empty): the copy
-    // shows each as a still of the frame on screen now.
-    stillFrames(bubble, copy);
-    // The reactions as they will settle, not caught mid-animation: one just picked is still growing in on the message (hidden
-    // under the copy), and one just replaced is still going (motion keeps it, absolutely placed, until it has).
-    for (const el of copy.querySelectorAll<HTMLElement>("[data-motion-pop-id]")) el.remove();
-    const chip = copy.querySelector<HTMLElement>("[data-reactions]");
-    const faces = chip ? [...chip.querySelectorAll<HTMLElement>(".emoji-text")] : [];
-    for (const el of chip ? [chip, ...chip.querySelectorAll<HTMLElement>("*")] : []) {
-      el.style.opacity = "";
-      el.style.transform = "";
-    }
-    for (const el of [copy, ...copy.querySelectorAll<HTMLElement>("*")]) {
-      for (const a of [...el.attributes]) if (a.name === "id" || a.name.startsWith("data-")) el.removeAttribute(a.name);
-    }
-    // A reaction picked while the message is up lands on the copy with the message's own pop: the chip grows in if it is new,
-    // or just the new face in it.
-    const now = faces.map((f) => f.textContent ?? "");
-    const before = copyFaces.current;
-    copyFaces.current = { id: focus?.message.id ?? "", faces: now };
-    if (before && before.id === focus?.message.id && !motionReduced()) {
-      const pop = springCss(0.32, 0.3);
-      if (chip && before.faces.length === 0) chip.animate([{ opacity: 0, transform: "scale(0.4)" }, { opacity: 1, transform: "none" }], { duration: pop.duration, easing: pop.easing });
-      else for (const f of faces) if (!before.faces.includes(f.textContent ?? "")) f.animate([{ opacity: 0, transform: "scale(0.3)" }, { opacity: 1, transform: "none" }], { duration: pop.duration, easing: pop.easing });
-    }
-    copy.style.visibility = "";
-    copy.style.transform = "none";
-    copy.style.maxWidth = "none";
-    copy.style.width = `${place?.r.width ?? bubble.offsetWidth}px`;
-    // The layer sits outside the chat's stage, so it takes the stage's bubble colour and shape with it: without them the
-    // copy fell back to the app's default bubble colour (cyan) while the chat's own bubble was ink.
-    const stage = bubble.closest<HTMLElement>("[data-chat-bubble]");
-    host.setAttribute("style", stage?.getAttribute("style") ?? "");
-    // At once, not eased in from the default colour as a stage's colour change is.
-    host.style.transition = "none";
-    host.setAttribute("data-chat-bubble", stage?.getAttribute("data-chat-bubble") ?? "");
-    host.replaceChildren(copy);
-    if (hiddenRef.current !== bubble) showInPlace(hiddenRef.current, true);
-    showInPlace(bubble, false);
-    hiddenRef.current = bubble;
-  }, [focus, live, lifted, place?.r.width]);
-
-  // The original comes back if the layer goes away mid-flight (the chat closed).
-  useEffect(
-    () => () => {
-      showInPlace(hiddenRef.current, true);
-    },
-    [],
-  );
-
-  // A held sheet's height, read once it has mounted (a frame later, so its content has laid out).
-  const held = !!focus?.held;
-  useEffect(() => {
-    if (!held) return;
-    const id = requestAnimationFrame(() => {
-      const dialogs = document.querySelectorAll<HTMLElement>("[role=dialog]");
-      const sheet = dialogs[dialogs.length - 1];
-      setHeldH(sheet ? sheet.offsetHeight + 8 : null);
-    });
-    return () => cancelAnimationFrame(id);
-  }, [held]);
-
-  // While a message is held up, a notice at the foot waits under the frost (globals.css, data-holding).
-  useEffect(() => {
-    if (!lifted) return;
-    const html = document.documentElement;
-    html.setAttribute("data-holding", "");
-    return () => html.removeAttribute("data-holding");
-  }, [lifted]);
+  const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, cardH?.key === cardKey ? cardH.h : guessH, canReact) : null;
 
   // Escape closes the reaction row on its own too (the menu handles its own).
   useEffect(() => {
@@ -2790,90 +2593,23 @@ function FocusLayer({
 
   return (
     <>
-      {/* On a phone the chat behind a held message blurs, as an iPhone's does, so the lifted message reads on its own and
-          not as one more bubble lying over its neighbours. Under a sheet it was held for (Delete message?) the sheet's dim
-          does the darkening. */}
-      <AnimatePresence>
-        {lifted && (
-          <motion.div
-            key="veil"
-            aria-hidden
-            className={cn("pointer-events-none fixed inset-0 z-[49] transition-colors duration-300", focus?.held ? "bg-transparent backdrop-blur-[18px]" : "held-veil")}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            // It clears as the message settles back onto its place, on the same beat, rather than ahead of it.
-            exit={{ opacity: 0, transition: { duration: 0.26, ease: [0.4, 0, 0.2, 1] } }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          />
-        )}
-      </AnimatePresence>
-      <AnimatePresence
-        custom={leaving}
-        onExitComplete={() => {
-          showInPlace(hiddenRef.current, true);
-          hiddenRef.current = null;
-          copyFaces.current = null;
-          onExited?.();
-        }}
-      >
-        {lifted && place && (
-              <motion.div
-                key="lifted"
-                aria-hidden
-                inert
-                className="pointer-events-none fixed z-[57] flex"
-                style={{
-                  left: place.r.left,
-                  top: place.r.top,
-                  width: place.r.width,
-                  maxHeight: place.room !== null ? place.room + below : undefined,
-                  justifyContent: "flex-start",
-                  // Nothing at the message's sides is cut (its tail, a sender's photo, its shadow): only a message too tall
-                  // for the room above the menu is cut, at its foot, where it fades out rather than running under the menu.
-                  clipPath: tall ? "inset(-48px -48px 0 -48px)" : undefined,
-                  maskImage: tall ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
-                  // Room for the shadow, and for the reactions under its foot, inside the box, so neither is cut.
-                  paddingBottom: 18 + below,
-                }}
-                // Lifted on a spring with a little give, and set back down exactly on its place, where the message itself
-                // takes over (no fade, so there is never a second copy). A deleted one fades out where it is instead.
-                variants={LIFT}
-                custom={leaving}
-                initial="rest"
-                animate={{ y: place.shift, scale: 1.03 }}
-                exit="leave"
-                transition={{ type: "spring", visualDuration: 0.34, bounce: 0.18 }}
-              >
-                <div ref={copyRef} className="flex w-full flex-col items-stretch" />
-              </motion.div>
-        )}
-      </AnimatePresence>
       <AnimatePresence>
         {focus && place && (
           <>
             {!focus.showMenu && (
               <motion.div key="catch" className="fixed inset-0 z-[57]" onClick={onClose} onContextMenu={(e) => { e.preventDefault(); onClose(); }} />
             )}
-            {canReact && !(desktop && focus.showMenu) && !focus.held && (
+            {canReact && !(desktop && focus.showMenu) && (
               <motion.div
                 key="bar"
                 role="toolbar"
                 aria-label={t("thread.react.bar")}
-                // It comes up with the message: from over where the message starts, riding to its place on the message's spring.
-                initial={{ opacity: 0, scale: 0.7, y: 10, top: place.barTop - (lifted ? place.shift : 0) }}
-                animate={{ opacity: 1, scale: 1, y: 0, top: place.barTop }}
-                // Closing, it sinks back into the message as the message settles onto its place: down with it, shrinking into
-                // the corner it grew from, and gone before the message lands.
-                exit={{
-                  opacity: 0,
-                  scale: 0.82,
-                  top: place.barTop - (lifted ? place.shift : 0),
-                  transition: { opacity: { duration: 0.14, ease: [0, 0, 0.2, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] }, top: settleSpring },
-                }}
-                // It moves with the message (More opening under it) on the message's own spring.
-                transition={{ ...spring, top: { type: "spring", visualDuration: 0.34, bounce: 0.18 } }}
+                initial={{ opacity: 0, scale: 0.7, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.82, transition: { opacity: { duration: 0.14, ease: [0, 0, 0.2, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } } }}
+                transition={spring}
                 className="crisp-face fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
-                style={{ left: place.left, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
+                style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
                 {...scrubHandlers}
               >
                 {EMOJI_QUICK.map((e, i) => (
@@ -2918,7 +2654,7 @@ function FocusLayer({
           </>
         )}
       </AnimatePresence>
-      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={menuAt} under={lifted} travel={lifted && place ? place.shift : 0} onGrow={(h) => setGrow({ key: cardKey, h })} />
+      <ActionMenu open={!!focus && focus.showMenu} onClose={onClose} items={items} anchor={place ? place.card : null} />
     </>
   );
 }
@@ -2999,79 +2735,6 @@ function ReactionsSheet({ message, state, onRemove, onClose }: { message: Messag
         })}
       </ul>
     </Sheet>
-  );
-}
-
-// The header's keys while messages are picked (WhatsApp's way): Reply (one message), Star, Copy (words) and Forward on one round
-// face, as the call keys sit, and Delete apart on the soft red. Each key comes and goes on the spring as the picks change what
-// can be done to them.
-function PickActions({
-  canReply,
-  canStar,
-  allStarred,
-  hasText,
-  canForward,
-  onReply,
-  onStar,
-  onCopy,
-  onForward,
-  onDelete,
-  onMore,
-}: {
-  onMore?: () => void;
-  canReply: boolean;
-  canStar: boolean;
-  allStarred: boolean;
-  hasText: boolean;
-  canForward: boolean;
-  onReply: () => void;
-  onStar: () => void;
-  onCopy: () => void;
-  onForward: () => void;
-  onDelete: () => void;
-}) {
-  const { t } = useI18n();
-  const keys = [
-    canReply && { key: "reply", label: t("thread.msg.reply"), icon: Reply, run: onReply },
-    canStar && { key: "star", label: allStarred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: allStarred ? StarOff : Star, run: onStar },
-    hasText && { key: "copy", label: t("common.copy"), icon: Copy, run: onCopy },
-    canForward && { key: "forward", label: t("thread.msg.forward"), icon: Forward, run: onForward },
-    // One message picked (a hold picks it): everything its menu has, as a tap on it would show.
-    onMore && { key: "more", label: t("common.more"), icon: Ellipsis, run: onMore },
-  ].filter(Boolean) as { key: string; label: string; icon: typeof Reply; run: () => void }[];
-  return (
-    <div className="flex shrink-0 items-center gap-2">
-      <div className="crisp-face flex h-11 items-center rounded-full px-0.5">
-        <AnimatePresence initial={false} mode="popLayout">
-          {keys.map((k) => (
-            <motion.button
-              key={k.key}
-              layout="position"
-              type="button"
-              aria-label={k.label}
-              title={k.label}
-              onClick={k.run}
-              initial={{ opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.4 }}
-              transition={spring}
-              className="grid size-10 place-items-center rounded-full text-foreground transition-[background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.88]"
-            >
-              <k.icon size={20} strokeWidth={1.8} aria-hidden />
-            </motion.button>
-          ))}
-        </AnimatePresence>
-      </div>
-      <button
-        type="button"
-        aria-label={t("common.delete")}
-        title={t("common.delete")}
-        onClick={onDelete}
-        className="grid size-10 place-items-center rounded-full text-(--danger) transition-[background-color,transform] duration-150 [background:color-mix(in_oklab,var(--danger)_11%,var(--card))] hover:[background:color-mix(in_oklab,var(--danger)_18%,var(--card))] active:scale-[0.9]"
-      >
-        <Trash2 size={19} strokeWidth={1.9} aria-hidden />
-      </button>
-    </div>
   );
 }
 

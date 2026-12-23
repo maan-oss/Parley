@@ -412,7 +412,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
   const router = useAppRouter();
   const desktop = useIsDesktop();
   const list = state.broadcasts.find((b) => b.id === listId);
-  const messages = useMemo(() => state.messages[listId] ?? [], [state.messages, listId]);
+  const messages = useMemo(() => (state.messages[listId] ?? []).filter((m) => !m.deleted), [state.messages, listId]);
   const [nowAtMount] = useState(() => Date.now());
   const [focus, setFocus] = useState<{ message: Message; x: number; y: number } | null>(null);
   const [infoMsg, setInfoMsg] = useState<Message | null>(null);
@@ -475,8 +475,8 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
       items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: () => uploads.discard(m.id) });
       return items;
     }
-    if (m.kind === "text" && !m.deleted) items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
-    if (!m.deleted) items.push({ key: "info", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
+    if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
+    items.push({ key: "info", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
     items.push({ key: "del", label: t("thread.msg.deleteForMe"), icon: Trash2, danger: true, divider: items.length > 0, onSelect: () => act({ type: "delete", messageId: m.id, forEveryone: false }) });
     return items;
   };

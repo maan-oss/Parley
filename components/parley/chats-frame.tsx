@@ -93,7 +93,7 @@ const CHATS_AREA = /^\/(?:chats|new|starred|imports)(?:\/|$)/;
 // moving to one is a change of address in place (app-nav.ts), so the sheet is up at the tap. Its code is fetched while the
 // phone is idle, so it is there by the time it is asked for.
 const NewChatScreen = dynamic(() => import("./new-chat").then((m) => m.NewChatScreen));
-const NEW_MODE = /^\/new\/(chat|group|broadcast)\/?$/;
+const NEW_MODE = /^\/new\/(chat|group|contact|broadcast)\/?$/;
 
 export function ChatsFrame({ children }: { children: ReactNode }) {
   // Kept as it last was while another tab is open: the frame stays mounted (hidden) under every other tab, and following every
@@ -103,7 +103,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const here = CHATS_AREA.test(address);
   if (here && kept !== address) setKept(address);
   const pathname = here ? address : kept;
-  const newMode = NEW_MODE.exec(pathname)?.[1] as "chat" | "group" | "broadcast" | undefined;
+  const newMode = NEW_MODE.exec(pathname)?.[1] as "chat" | "group" | "contact" | "broadcast" | undefined;
   const page = useMemo(
     () =>
       newMode ? (

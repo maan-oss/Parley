@@ -901,9 +901,9 @@ function ChoiceForm({ title, intro, choices, onClose }: { title: string; intro?:
 // The chat as lines of text, oldest first: "[date, time] Name: words". Photos, files and the rest are named, not
 // included; group events read as the reader sees them.
 export function chatLog(messages: Message[], state: Pick<State, "users">, t: Translate, locale: string, lang: Lang): string[] {
-  return messages.map((m) => {
+  return messages.filter((m) => !m.deleted).map((m) => {
     const who = state.users[m.senderId]?.name ?? t("common.unknown");
-    const body = m.deleted ? t("thread.export.deleted") : m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
+    const body = m.kind === "text" ? m.body : m.kind === "system" ? systemText(m, lang) : `<${m.kind}${m.meta.name ? `: ${m.meta.name}` : ""}>`;
     return `[${new Date(m.createdAt).toLocaleString(locale)}] ${who}: ${body}`;
   });
 }

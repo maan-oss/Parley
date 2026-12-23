@@ -1,6 +1,7 @@
 "use client";
 
 import { viewOnceGone } from "@/lib/view-once";
+import { StreakMark } from "./streak";
 import { noteUnreadAtOpen } from "@/lib/unread-at-open";
 import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
@@ -48,6 +49,7 @@ import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
+import { PickSlot, SelectTop, pickSlide } from "./select-foot";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
 import { useLocalTranscripts } from "./voice-words";
 import { useDirectory } from "./directory";
@@ -98,7 +100,6 @@ const ENGLISH = translator("en");
 // `t` and `lang` are the reader's language; callers not yet converted get English.
 export function previewOf(m: Message | undefined, state: Pick<State, "me" | "users">, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): Preview {
   if (!m) return { text: "" };
-  if (m.deleted) return { text: t("thread.preview.deleted") };
   // Not opened on this device yet (its key is still on its way): said as a message, never an empty "Ada:".
   if (m.meta.undecryptable) return { icon: Clock3, text: t("thread.preview.message") };
   if (m.meta.viewOnce) {
@@ -188,11 +189,12 @@ const FolderSheet = lazyPart(() => loadFolders().then((m) => m.FolderSheet));
 const PlansHomeSheet = lazyPart(() => import("./plans-home").then((m) => m.PlansHomeSheet));
 const AddToFolderSheet = lazyPart(() => loadFolders().then((m) => m.AddToFolderSheet));
 const LabelChatSheet = lazyPart(() => import("./label-sheets").then((m) => m.LabelChatSheet));
-// The selection's header actions load with the first selection (or once idle, below).
+// The selection's bars load with the first selection (or once idle, below).
 const loadSelect = () => import("./chat-select");
 // Broadcast lists for the few who keep any.
 const BroadcastSection = lazyPart(() => import("./broadcast-list").then((m) => m.BroadcastSection));
-const SelectHeaderActions = lazyPart(() => loadSelect().then((m) => m.SelectHeaderActions));
+const ChatSelectMore = lazyPart(() => loadSelect().then((m) => m.ChatSelectMore));
+const ChatSelectFoot = lazyPart(() => loadSelect().then((m) => m.ChatSelectFoot));
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
   return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
 }
@@ -575,15 +577,15 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
   // The list's menu. Which items it holds depends on the screen, and the same breakpoint as the sidebar decides it
   // (useIsDesktop: 768px, where the rail appears). On a computer it holds everything the sidebar doesn't already show.
-  // On a phone, with no sidebar, it holds only what a phone can't reach another way: New group and New broadcast
-  // list are rows on the compose screen, Archived chats is a row in the list, Locked chats is a row unless the
+  // On a phone, with no sidebar, it holds only what a phone can't reach another way: New group is a row on the
+  // compose screen, Archived chats is a row in the list, Locked chats is a row unless the
   // setting that shows it is off, and Keyboard shortcuts is for a computer only.
   // Items in one section sit together; a line goes between two sections that are both shown.
   const unreadChats = state.chats.filter((c) => c.unread > 0 && !c.locked).length;
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const menuEntries: MenuEntry[] = [
     { key: "group", label: t("chats.menu.newGroup"), icon: Users, section: 1, phone: false, onSelect: () => router.push("/new/group") },
-    { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, section: 1, phone: false, onSelect: () => router.push("/new/broadcast") },
+    { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, section: 1, onSelect: () => router.push("/new/broadcast") },
     { key: "newFolder", label: t("chats.folders.new"), icon: FolderPlus, section: 1, onSelect: () => setFolderSheet({ open: true, folder: null }) },
     {
       key: "read",
@@ -778,36 +780,45 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   return (
     <aside className={cn("relative flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
       <FoldTitle fold={fold}>
-      {selecting ? (
-        // As WhatsApp's: back, how many are picked, and their actions across the top (chat-select.tsx).
-        <header className={SUB_HEADER}>
-          <IconButton label={t("chats.select.cancel")} icon={BackChevron} mirror tone="ghost" onClick={exitSelect} />
-          <h1 data-select-count className={cn(SUB_TITLE, "ps-1 tabular-nums")} aria-live="polite">
-            {format.number(pickedChats.length)}
-          </h1>
-          <SelectHeaderActions
-            chats={pickedChats}
-            onExit={exitSelect}
-            onDelete={askDeleteSelected}
-            onPin={(list) => {
-              const unpin = list.every((c) => c.pinned);
-              for (const c of list) if (c.pinned === unpin) pinChat.toggle(c);
-              exitSelect();
-            }}
-            allPicked={chats.length > 0 && chats.every((c) => picked.has(c.id))}
-            onSelectAll={() => setSelection({ key: selectKey, picked: new Set(chats.map((c) => c.id)) })}
-            onFolder={(c) => {
-              setFolderFor(c.id);
-              exitSelect();
-            }}
-            onShortcut={(c) => {
-              toggleShortcut(c.id);
-              exitSelect();
-            }}
-            onConfirm={setConfirm}
+      {/* Choosing, the title gives way where it stands to a close, how many, and the rest behind ⋯ (select-foot.tsx); what can be
+          done to them is at the foot, in the tab bar's place. The title stays laid out under it, so the list never moves. */}
+      <AnimatePresence initial={false}>
+        {selecting && (
+          <SelectTop
+            key="select"
+            count={t("chats.selected", { count: pickedChats.length })}
+            closeLabel={t("chats.select.cancel")}
+            onClose={exitSelect}
+            more={
+              <ChatSelectMore
+                chats={pickedChats}
+                onExit={exitSelect}
+                allPicked={chats.length > 0 && chats.every((c) => picked.has(c.id))}
+                onSelectAll={() => setSelection({ key: selectKey, picked: new Set(chats.map((c) => c.id)) })}
+                onFolder={(c) => {
+                  setFolderFor(c.id);
+                  exitSelect();
+                }}
+                onShortcut={(c) => {
+                  toggleShortcut(c.id);
+                  exitSelect();
+                }}
+                onLabels={
+                  business
+                    ? (c) => {
+                        setLabelFor(c.id);
+                        exitSelect();
+                      }
+                    : undefined
+                }
+                onConfirm={setConfirm}
+              />
+            }
           />
-        </header>
-      ) : view === "chats" ? (
+        )}
+      </AnimatePresence>
+      <div data-under-select={selecting ? "" : undefined} inert={selecting || undefined} className={cn("transition-opacity duration-200", selecting && "opacity-0")}>
+      {view === "chats" ? (
         <PageTitle
           title={t("chats.title")}
           trailing={
@@ -839,7 +850,27 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           {moreButton}
         </header>
       )}
+      </div>
       </FoldTitle>
+      <AnimatePresence initial={false}>
+        {selecting && (
+          <ChatSelectFoot
+            key="select-foot"
+            chats={pickedChats}
+            onExit={exitSelect}
+            onDelete={askDeleteSelected}
+            onPin={(list) => {
+              const unpin = list.every((c) => c.pinned);
+              for (const c of list) if (c.pinned === unpin) pinChat.toggle(c);
+              exitSelect();
+            }}
+            onMute={(c) => {
+              actionsFor(c).mute();
+              exitSelect();
+            }}
+          />
+        )}
+      </AnimatePresence>
 
       {view === "chats" && !selecting && (
         // Floats over the foot of the list. In the flow, the line would push the rows down between a press and its release,
@@ -894,7 +925,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           </div>
         )}
         {view === "chats" ? (
-          <div className="group/chips relative">
+          <div data-search-aside="" data-aside-away={fold.on ? "" : undefined} className="group/chips relative">
           <div
             ref={filterRow}
             data-chat-filters
@@ -986,10 +1017,11 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         )}
 
         {/* Archived, Locked chats and Requests as rows over the chats, as WhatsApp's Archived row is: the icon where a picture
-            would be, the name, and how many on the far side. Only under All, and folded away while a search is on or chats are
-            being chosen (they can't be chosen). */}
-        <Folding show={view === "chats" && !searching && !selecting && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
-          <div data-list-rows className={cn("-mt-1.5 pb-1", headDrop && "list-drop")}>
+            would be, the name, and how many on the far side. Only under All, and folded away while a search is on. While
+            chats are being chosen they stay where they are, faded and out of reach: folded away, they moved the whole list. */}
+        <div data-search-aside="" data-aside-away={fold.on ? "" : undefined}>
+        <Folding show={view === "chats" && !searching && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
+          <div data-list-rows inert={selecting || undefined} className={cn("-mt-1.5 pb-1 transition-opacity duration-[220ms]", selecting && "opacity-35", headDrop && "list-drop")}>
             {shortcuts.map((s) => (
               <button
                 key={s.key}
@@ -1009,8 +1041,10 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             <div aria-hidden className="mx-5 mt-0.5 h-px bg-foreground/[0.07] md:mx-6" />
           </div>
         </Folding>
+        </div>
 
         {/* The pinned people fold away as a search starts and back as it ends, rather than vanishing. */}
+        <div data-search-aside="" data-aside-away={fold.on ? "" : undefined}>
         <Folding show={shortcutChats.length > 0 && view === "chats" && !searching} id="shortcut-people">
           <div ref={shortcutRowRef} className="no-scrollbar edge-fade flex gap-4 overflow-x-auto px-4 pe-8 pt-1 pb-3 md:cursor-grab md:px-6 md:pe-8" aria-label={t("chats.shortcut.list")}>
             {shortcutChats.map((c, i) => (
@@ -1035,6 +1069,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             ))}
           </div>
         </Folding>
+        </div>
 
         <Folding show={searching && chats.length > 0 && view !== "requests"} id="results-chats">
           <ResultsHeading>{t("chats.title")}</ResultsHeading>
@@ -1714,7 +1749,8 @@ function ChatRowView({
   const sentLast = callLast ?? said;
   const pendingLast = outgoing && (!sentLast || outgoing.message.createdAt >= sentLast.createdAt) ? outgoing : undefined;
   const last = pendingLast?.message ?? sentLast;
-  const lastAt = Math.max(chat.lastAt, pendingLast?.message.createdAt ?? 0, callLast?.createdAt ?? 0);
+  // The time of what the row shows: with the newest message deleted, the one before it.
+  const lastAt = Math.max(said?.createdAt ?? chat.lastAt, pendingLast?.message.createdAt ?? 0, callLast?.createdAt ?? 0);
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   // Someone mentioned you in a message you haven't read yet: an "@" sits by the count, as in WhatsApp.
   const unreadMention = chat.kind !== "direct" && chat.unread > 0 && messages.slice(-chat.unread).some((m) => !m.deleted && mentionsUser(m, state.me.id) !== null);
@@ -1893,27 +1929,13 @@ function ChatRowView({
           className={cn(
             // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
             // against it (the name near the picture's top, the last message under it), as a phone's list reads.
-            "relative flex items-center gap-3 px-4 py-[7px] outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-6 md:py-2.5",
+            "relative flex items-center gap-3 ps-[calc(1rem+var(--pick))] pe-4 py-[7px] outline-none select-none [-webkit-touch-callout:none] md:gap-3.5 md:ps-[calc(1.5rem+var(--pick))] md:pe-6 md:py-2.5",
             "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:active:bg-transparent",
           )}
+          style={pickSlide(selecting)}
         >
-          {/* Starting a selection, the circles grow in at the start of each row and the rows' contents make room for them;
-              ending it, they shrink away and the contents slide back. */}
-          <AnimatePresence initial={false}>
-            {select && (
-              <motion.span
-                key="pick"
-                aria-hidden
-                initial={{ width: 0, marginInlineEnd: -12, opacity: 0, transform: "scale(0.4)" }}
-                animate={{ width: 22, marginInlineEnd: 0, opacity: 1, transform: "scale(1)" }}
-                exit={{ width: 0, marginInlineEnd: -12, opacity: 0, transform: "scale(0.4)" }}
-                transition={spring}
-                className="flex shrink-0 justify-center"
-              >
-                <PickMark on={select.picked} />
-              </motion.span>
-            )}
-          </AnimatePresence>
+          {/* Choosing: a circle slides in at the start of the row as the row makes just that much room (select-foot.tsx). */}
+          <PickSlot on={selecting} picked={!!select?.picked} className="start-4 md:start-6" />
           <span data-chat-avatar className="flex shrink-0">
             <StatusHalo ring={selfChat ? null : ring} segments={[...ringPieces].map((c) => c === "1")}>
               <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
@@ -1927,6 +1949,7 @@ function ChatRowView({
                 </span>
                 {selfChat && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-px text-[10.5px] leading-[16px] font-semibold text-muted-foreground">{t("common.you")}</span>}
                 <LabelDots labels={labels} named={desktop} />
+                <StreakMark chat={chat} />
                 {safety ? <ShieldQuestion size={14} strokeWidth={1.9} aria-label={t("chats.requests.reviewGroup")} className="shrink-0 text-muted-foreground" /> : muted && <MuteMark chat={chat} left={muteLeft} />}
               </span>
               {lastAt > 0 && (

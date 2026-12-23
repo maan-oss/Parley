@@ -6,17 +6,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowRight, ArrowUpDown, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpDown, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { PlanGlyph } from "./glyphs";
 import { lazyPart } from "./lazy";
 import { cn } from "@/lib/cn";
-import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/hues";
 import type { Id, State, User } from "@/lib/types";
 import { matchesQuery } from "@/lib/search-fold";
-import { findByNumbers, newGroup, openDirect } from "@/app/actions";
-import { isNativeShell } from "@/lib/native/files";
-import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
+import { newGroup, openDirect } from "@/app/actions";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
 import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, morphTitle, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE, PickMark } from "./ui";
@@ -26,8 +23,7 @@ import { motionReduced } from "./spring-css";
 import { useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
-import { PhoneContactsSheet } from "./phone-contacts";
-import { QrCodeSheet } from "./qr-code";
+import { NewContact } from "./new-contact";
 import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
@@ -47,25 +43,22 @@ function header(title: string, backLabel: string, onBack: () => void, right?: Re
 // New plan's sheet, loaded the first time it opens.
 const PlanSheet = lazyPart(() => import("./plan-sheet").then((m) => m.PlanSheet));
 
-export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }) {
-  return mode === "group" ? <NewGroup /> : mode === "broadcast" ? <NewBroadcast /> : <NewChat />;
+export function NewChatScreen({ mode }: { mode: "chat" | "group" | "contact" | "broadcast" }) {
+  return mode === "group" ? <NewGroup /> : mode === "contact" ? <NewContact /> : mode === "broadcast" ? <NewBroadcast /> : <NewChat />;
 }
 
-// The ways to start something, together in one card at the top, as WhatsApp groups New group, New contact and New community:
-// each icon in a round mark the size of the people's pictures below, so icons, names and words line up down the sheet.
-const CARD = "inset-rows relative mx-4 overflow-hidden rounded-[22px] glass md:mx-6";
-const ROW = "group flex min-h-[58px] w-full items-center gap-3.5 px-4 py-2 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0";
-const HEADING = "search-tight px-8 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-10";
-function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIcon; title: string; subtitle?: string; href?: string; onClick?: () => void }) {
+// Rows edge to edge on Chats' own margins: a picture (or a symbol standing where one would) on the 16 column, the name, a line under
+// it. No cards: the page reads as one list of people with three ways to start something over it.
+const LIST = "inset-rows relative";
+const ROW = "group flex min-h-14 w-full items-center gap-3.5 px-4 py-1.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.05] hover:duration-100 active:bg-foreground/[0.08] active:duration-0 md:px-6";
+const HEADING = "search-tight px-4 pt-6 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-6";
+function Action({ icon: Icon, title, href, onClick }: { icon: LucideIcon; title: string; href?: string; onClick?: () => void }) {
   const body = (
     <>
-      <span aria-hidden data-row-avatar="" className="grid size-[42px] shrink-0 place-items-center rounded-full glass-tile text-foreground">
-        <Icon size={19} strokeWidth={1.9} />
+      <span aria-hidden data-row-avatar="" className="grid w-11 shrink-0 place-items-center text-foreground">
+        <Icon size={23} strokeWidth={1.8} />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15.5px] font-medium">{title}</span>
-        {subtitle && <span className="block truncate text-[13px] text-muted-foreground">{subtitle}</span>}
-      </span>
+      <span className="min-w-0 flex-1 truncate text-[16px] font-semibold tracking-[-0.01em]">{title}</span>
     </>
   );
   return (
@@ -87,7 +80,7 @@ function Person({ u, trailing, onClick, sub }: { u: User; trailing?: ReactNode; 
   const body = (
     <>
       <span data-row-avatar="" className="shrink-0">
-        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} mode={u.mode} />
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} online={u.online} mode={u.mode} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
@@ -109,11 +102,11 @@ function Person({ u, trailing, onClick, sub }: { u: User; trailing?: ReactNode; 
   );
 }
 
-// A card of people whose rows fold in and out, and glide to new places when the order changes.
+// People whose rows fold in and out, and glide to new places when the order changes.
 function PeopleCard({ people, bulk, className, row }: { people: User[]; bulk: boolean; className?: string; row: (u: User) => ReactNode }) {
   const box = useRef<HTMLUListElement>(null);
   return (
-    <ul ref={box} role="list" className={cn(CARD, className)}>
+    <ul ref={box} role="list" className={cn(LIST, className)}>
       <FlipList box={box} order={people.map((u) => u.id).join(",")}>
         <AnimatePresence initial={false} custom={bulk}>
           {people.map(row)}
@@ -310,14 +303,6 @@ function contactIdsOf(state: Pick<State, "chats" | "blocked" | "removedContacts"
   return out;
 }
 
-// The phone's contact list, where the browser offers it (the Contact Picker: Chrome on Android, at present). Nothing is read
-// until the person picks contacts, and only the numbers they pick are sent (findByNumbers).
-type ContactsApi = { select: (properties: string[], options: { multiple: boolean }) => Promise<{ tel?: string[] }[]> };
-function contactsApi(): ContactsApi | null {
-  if (typeof window === "undefined" || !("ContactsManager" in window)) return null;
-  return (navigator as Navigator & { contacts?: ContactsApi }).contacts ?? null;
-}
-
 function NewChat() {
   const { state, sync, toast } = useApp();
   const { t, errorText } = useI18n();
@@ -328,58 +313,9 @@ function NewChat() {
   const [opening, setOpening] = useState<string | null>(null);
   const { results, searching } = useDirectory(q);
   const typing = q.trim().length > 0;
-  // People found among the numbers picked from the phone's contacts. Kept only while this screen is open.
-  const [imported, setImported] = useState<User[] | null>(null);
-  const [importing, setImporting] = useState(false);
-  // In the Capacitor apps the phone's contacts come from the contacts plugin, and the person ticks who to check.
-  const [native, setNative] = useState(false);
-  const [phoneList, setPhoneList] = useState<PhoneContact[] | null>(null);
-  // Scan QR code: the QR code sheet, open on its camera (Settings → QR code).
-  const [scanning, setScanning] = useState(false);
   // New plan: null until it's first asked for, so its code loads only then.
   const [planning, setPlanning] = useState<boolean | null>(null);
   const [inviting, setInviting] = useState(false);
-  useEffect(() => {
-    void isNativeShell().then(setNative);
-  }, []);
-  const canImport = useMounted() && (native || contactsApi() !== null);
-
-  // Checks the numbers once on the server; the people found are listed, and nothing else is kept.
-  const checkNumbers = async (numbers: string[]) => {
-    if (numbers.length === 0 || importing) return;
-    setImporting(true);
-    const res = await answered(() => findByNumbers(numbers, browserRegion() ?? undefined));
-    setImporting(false);
-    if (!res.ok) return toast(errorText(res));
-    setImported(res.people);
-  };
-
-  const importFromContacts = async () => {
-    if (native) {
-      if (importing) return;
-      let access;
-      try {
-        access = await phoneContacts();
-      } catch {
-        return toast(t("chats.new.contactsDenied"));
-      }
-      if (!access) return;
-      if (!access.ok) return toast(t("chats.new.contactsDenied"));
-      if (access.contacts.length === 0) return toast(t("chats.new.noNumbers"));
-      setPhoneList(access.contacts);
-      return;
-    }
-    const api = contactsApi();
-    if (!api || importing) return;
-    let picked: { tel?: string[] }[];
-    try {
-      picked = await api.select(["tel"], { multiple: true });
-    } catch {
-      return; // Cancelled, or the browser refused the picker.
-    }
-    await checkNumbers(picked.flatMap((c) => c.tel ?? []));
-  };
-
   // By name, under their letters, or by who was here last (Telegram's two orders). The choice stays on this device.
   const [bySeen, setBySeen] = useState(() => typeof localStorage !== "undefined" && localStorage.getItem("parley-contacts-order") === "seen");
   const contacts = useMemo(() => {
@@ -425,8 +361,7 @@ function NewChat() {
   // fading, and the contacts come up into their room on the field's own curve and length, so the field, Cancel and the
   // list all arrive together. Put down, the same in reverse: the contacts slide down to make room as the field comes down,
   // and the ways to start something fade back in over it. Each moves on the compositor (the new places are laid out at once
-  // and the list glides from where it was), so nothing is laid out again frame after frame. A list scrolled far down while
-  // searching is put back at its top with a short fade instead of a long slide.
+  // and the list glides from where it was), so nothing is laid out again frame after frame.
   // Scrolled down on a phone, the title tucks away and the field takes its place (above). Lifting the search does that anyway.
   const [scrolledDown, setTucked] = useState(false);
   const tucked = scrolledDown && !looking && !split;
@@ -448,13 +383,8 @@ function NewChat() {
       if (room) glide(room);
       return;
     }
-    const down = box.scrollTop;
-    box.scrollTop = 0;
-    if (down > 160) {
-      moving.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: LIFT_CURVE });
-      return;
-    }
-    if (room + down) glide(-(room + down));
+    // The list is already back where it stood (search-fold.tsx).
+    if (room) glide(-room);
   }, [looking]);
   const [since] = useState(() => Date.now() - 30 * 24 * 3600 * 1000);
 
@@ -565,11 +495,8 @@ function NewChat() {
             const top = e.currentTarget.scrollTop;
             setTucked((was) => (was ? top > 18 : top > 30));
           }}
-          // With the A to Z column at the end (a phone with contacts to file), the cards stop short of it, so its letters sit
-          // in the margin and never on a card's edge. Kept while searching too, so the cards don't widen and narrow as it goes.
           className={cn(
             "edge-top relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto overscroll-contain [overflow-anchor:none] pt-14 pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10",
-            !split && contacts.length >= 2 && "pe-3.5",
           )}
         >
           {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top.
@@ -585,15 +512,12 @@ function NewChat() {
             // Its room above the card is padding, not the card's margin, so the height measured (startRef) is all the room it takes.
             className="relative z-[1] pt-1"
           >
-            <ul role="list" className={CARD}>
+            <ul role="list" className={LIST}>
               <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
-              <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
-              {/* A plan: a link anyone can open and answer, in Parley or not (plan-sheet.tsx). */}
+              <Action icon={UserPlus} title={t("chats.newContact.title")} href="/new/contact" />
+              {/* A plan: a link anyone can open and answer, in Parley or not (plan-sheet.tsx). The rest has a place of its own: a
+                  broadcast list in Chats' ⋯, scanning in Settings' QR code, inviting in Settings and where nobody is found. */}
               <Action icon={PlanGlyph} title={t("chats.menu.newPlan")} onClick={() => setPlanning(true)} />
-              <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
-              {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
-              <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
-              {canImport && <Action icon={ContactRound} title={t("chats.new.fromContacts")} subtitle={importing ? t("chats.new.importing") : undefined} onClick={importFromContacts} />}
             </ul>
             <Folding show={frequent.length > 0} id="frequent" className="pb-1">
               <section aria-labelledby="new-frequent">
@@ -608,17 +532,6 @@ function NewChat() {
           </AnimatePresence>
 
           <div ref={rest}>
-
-          <Folding show={!!imported} id="imported">
-            <section>
-              <h3 className={HEADING}>{t("chats.new.fromContacts")}</h3>
-              {imported?.length === 0 ? (
-                <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
-              ) : (
-                <PeopleCard people={imported ?? []} bulk={false} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
-              )}
-            </section>
-          </Folding>
 
           {/* Your contacts: yourself first (notes to yourself), then everyone under their letters. A search keeps the same
               list and folds away whoever doesn't match, and a letter with nobody left goes with them. */}
@@ -648,8 +561,8 @@ function NewChat() {
                   )}
                 </span>
               </h3>
-              <Folding show={meShown} id="me" bulk={bulk} className="pb-3">
-                <ul role="list" className={CARD}>
+              <Folding show={meShown} id="me" bulk={bulk} className="pb-1">
+                <ul role="list" className={LIST}>
                   <AnimatePresence initial={false}>
                     <Person key="me" u={state.me} sub={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} trailing={opener(state.me)} />
                   </AnimatePresence>
@@ -657,8 +570,8 @@ function NewChat() {
               </Folding>
               <AnimatePresence initial={false} custom={bulk}>
                 {sections.map((sec) => (
-                  <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="fold-clip pb-3">
-                    {sec.letter && <h4 className="px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-10">{sec.letter}</h4>}
+                  <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="fold-clip pb-1">
+                    {sec.letter && <h4 className="px-4 pt-2 pb-1 text-[13px] font-semibold text-muted-foreground md:px-6">{sec.letter}</h4>}
                     <PeopleCard people={sec.people} bulk={bulk} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
                   </motion.div>
                 ))}
@@ -666,20 +579,8 @@ function NewChat() {
             </section>
           </Folding>
 
-          <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
           <InviteSheet open={inviting} onClose={() => setInviting(false)} />
           {planning !== null && <PlanSheet open={planning} onClose={() => setPlanning(false)} />}
-          {phoneList && (
-            <PhoneContactsSheet
-              contacts={phoneList}
-              onClose={() => setPhoneList(null)}
-              onCheck={(numbers) => {
-                setPhoneList(null);
-                void checkNumbers(numbers);
-              }}
-            />
-          )}
-
           {/* Anyone else on Parley who matches, as they are found. */}
           <Folding show={asking && others.length > 0} id="others" className="pb-4">
             <section>
@@ -688,7 +589,12 @@ function NewChat() {
             </section>
           </Folding>
           <Folding show={asking && !searching && others.length === 0 && contacts.length === 0 && !meShown} id="none">
-            <p className="px-8 py-10 text-center text-[14px] text-pretty text-muted-foreground">{t("chats.new.noMatch")}</p>
+            <div className="flex flex-col items-center gap-4 px-8 py-10 text-center">
+              <p className="text-[14px] text-pretty text-muted-foreground">{t("chats.new.noMatch")}</p>
+              <Button variant="glass" size="sm" onClick={() => setInviting(true)}>
+                <UserPlus size={16} aria-hidden /> {t("settings.invite.someone")}
+              </Button>
+            </div>
           </Folding>
           {/* No contacts yet: the picture, which steps aside while a search is on. */}
           <Folding show={!looking && contacts.length === 0} id="empty">
