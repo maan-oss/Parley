@@ -290,7 +290,7 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
         if (bmp == null || digits == null) return
         reading = true
         scope.launch {
-            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { app.parley.android.ui.chats.QrCodeSheet.decodeQr(bmp) }
+            val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { QrCodeSheet.decodeQr(bmp) }
             reading = false
             val theirs = text?.let { Verified.fromQr(it) }
             result = theirs == digits

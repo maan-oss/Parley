@@ -140,7 +140,12 @@ class MainActivity : ComponentActivity() {
                         if (wasUp[0] && !keysUp) focusManager.clearFocus()
                         wasUp[0] = keysUp
                     }
-                    ParleyTheme(dark, black, settings.optBoolean("highContrast"), app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+                    ParleyTheme(dark, black, settings.optBoolean("highContrast"), app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }) {
+                        // Arabic, Hebrew, Persian, Pashto and Urdu read from the right, whatever language the phone itself is in.
+                        val lang by app.parley.android.ParleyApp.instance.repo.language.collectAsStateWithLifecycle()
+                        val way = if (app.parley.android.data.languageInfo(lang).rtl) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr
+                        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides way) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+                    }
                 }
             }
         }

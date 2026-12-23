@@ -217,7 +217,7 @@ class StoreShots {
     private fun app() {
         compose.setContent {
             val settings by ParleyApp.instance.repo.settings.collectAsState()
-            ParleyTheme(dark, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+            ParleyTheme(dark, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
         }
         settle(2500)
     }

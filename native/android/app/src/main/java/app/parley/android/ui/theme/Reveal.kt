@@ -28,44 +28,50 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.hypot
 import kotlin.math.max
 
 /**
- * lib/theme-reveal.ts: a change to the whole app's colours (Appearance's Light, Dark and Automatic, a Plus look, an app colour)
- * shown opening out in a circle from where it was tapped, over a picture of the app as it was, on the keys' curve (560 ms).
- * Taps go through to the app while it runs, so another choice can be made at once: the next change finishes this one where it
- * is and opens from its own point. Straight on, with no motion, under reduced motion or where no picture can be taken.
+ * lib/theme-reveal.ts: the app going from light to dark or back (Appearance) shown opening out in a circle from where it was tapped,
+ * over a picture of the app as it was (560 ms). Taps go through to the app while it runs: the next change opens its own circle inside
+ * the one still opening, each going on to its end, so nothing jumps or freezes however fast the choice is changed. Straight on, with no motion, under reduced motion, where no picture can be taken, and where the colours
+ * stay as they are (Light to Automatic by day).
  */
 object ThemeReveal {
     internal class Ask(val at: Offset?, private val change: () -> Unit) {
         private var applied = false
+        /** One asked for just before this and not yet taken up: its change goes with this one. */
+        internal var before: Ask? = null
         /** Makes the change, once. */
-        fun apply() { if (!applied) { applied = true; change() } }
+        fun apply() { before?.apply(); before = null; if (!applied) { applied = true; change() } }
     }
-    // Asks wait in a queue the host reads one at a time. (It was a state the host's effect was keyed on and cleared itself:
-    // clearing it cancelled the reveal half way, and the picture of the app as it was could stay drawn over the app.)
     internal val asks = kotlinx.coroutines.channels.Channel<Ask>(kotlinx.coroutines.channels.Channel.UNLIMITED)
-    // The one not yet taken up: a newer one makes its change at once, so no change is ever lost.
+    // The one not yet taken up: a newer one carries its change along, so no change is ever lost.
     @Volatile internal var pending: Ask? = null
     internal var hosted = false
     internal var lastPress: Pair<Offset, Long>? = null
 
-    /** Runs `change` (which changes the app's colours) inside the reveal; `at` is where it opens from, else the last tap. */
-    fun run(at: Offset? = null, change: () -> Unit) {
-        if (!hosted) { change(); return }
-        pending?.let { pending = null; it.apply() }
-        val a = Ask(at, change)
+    /**
+     * Runs `change` (which changes the app's colours) inside the reveal; `at` is where it opens from, else the last tap. `turns`:
+     * whether the colours will be others at all; when they won't, there is nothing to show and the change is simply made.
+     */
+    fun run(at: Offset? = null, turns: Boolean = true, change: () -> Unit) {
+        val before = pending
+        if (!hosted || (!turns && before == null)) { change(); return }
+        val a = Ask(at, change).also { it.before = before }
         pending = a
         asks.trySend(a)
     }
 
-    /** Takes `a` up if it is still waiting (it was not overtaken by a newer one, which made its change already). */
     internal fun take(a: Ask): Boolean = if (pending === a) { pending = null; true } else false
 }
 
 private val EASE = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+
+/** One circle opening: the app as it was before it, drawn outside it. */
+private class Opening(val pic: ImageBitmap, val center: Offset) { val radius = Animatable(0f) }
 
 /** Around the whole app, inside its theme: takes the picture, then draws it over the new colours outside the growing circle. */
 @Composable
@@ -74,9 +80,8 @@ fun RevealHost(content: @Composable () -> Unit) {
     val still = LocalReduceMotion.current
     val layer = rememberGraphicsLayer()
     var capturing by remember { mutableStateOf(false) }
-    var old by remember { mutableStateOf<ImageBitmap?>(null) }
-    var center by remember { mutableStateOf(Offset.Zero) }
-    val radius = remember { Animatable(0f) }
+    // The circles opening now, the newest first: each older picture lies over the newer ones.
+    val openings = remember { androidx.compose.runtime.mutableStateListOf<Opening>() }
     // The app's size, as last drawn (read only by the reveal, never while composing).
     val drawn = remember { floatArrayOf(0f, 0f) }
     // Where the app sits in its window, for the copy of the window taken below.
@@ -84,47 +89,45 @@ fun RevealHost(content: @Composable () -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
     LaunchedEffect(Unit) { ThemeReveal.hosted = true }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { ThemeReveal.hosted = false } }
-    suspend fun reveal(a: ThemeReveal.Ask, still: Boolean) {
-        if (still || drawn[0] <= 0f) { a.apply(); return }
-        // The app as it is now: a copy of what is already on the screen, made by the GPU off the main thread (PixelCopy), so
-        // the tap never waits on the whole app being drawn a second time. Where that can't be had, the app drawn once into a
-        // picture, as before.
-        val pic = copyWindow(view, drawn, atInWindow) ?: run {
-            capturing = true
-            androidx.compose.runtime.withFrameNanos { }
-            androidx.compose.runtime.withFrameNanos { }
-            // Never left waiting on the picture: past half a second the change simply happens.
-            val p = try { withTimeoutOrNull(500) { layer.toImageBitmap() } } catch (e: Throwable) { null }
-            capturing = false
-            p
-        }
-        if (pic == null) { a.apply(); return }
-        val press = ThemeReveal.lastPress?.takeIf { System.currentTimeMillis() - it.second < 1200 }?.first
-        center = a.at ?: press ?: Offset(drawn[0] / 2f, drawn[1] / 2f)
-        radius.snapTo(0f)
-        old = pic
-        val before = palette.value
-        a.apply()
-        // The new colours drawn under the picture before the circle opens (or a moment, if nothing changed).
-        withTimeoutOrNull(700) { snapshotFlow { palette.value }.first { it != before } }
+    /** The app drawn once into a picture, without any circle still opening over it. */
+    suspend fun drawOnce(): ImageBitmap? {
+        capturing = true
         androidx.compose.runtime.withFrameNanos { }
-        val end = max(hypot(max(center.x, drawn[0] - center.x), max(center.y, drawn[1] - center.y)), 1f)
-        try { radius.animateTo(end, tween(560, easing = EASE)) } finally { old = null }
+        androidx.compose.runtime.withFrameNanos { }
+        // Never left waiting on the picture: past half a second the change simply happens.
+        val p = try { withTimeoutOrNull(500) { layer.toImageBitmap() } } catch (e: Throwable) { null }
+        capturing = false
+        return p
+    }
+    suspend fun reveal(a: ThemeReveal.Ask, still: Boolean): Opening? {
+        val press = ThemeReveal.lastPress?.takeIf { System.currentTimeMillis() - it.second < 1200 }?.first
+        if (still || drawn[0] <= 0f) { a.apply(); return null }
+        // The app as it is now: a copy of what is already on the screen, made by the GPU off the main thread (PixelCopy), so the tap
+        // never waits on the whole app being drawn a second time. With a circle still opening, the app alone is drawn instead.
+        val pic = (if (openings.isEmpty()) copyWindow(view, drawn, atInWindow) else null) ?: drawOnce()
+        if (pic == null) { a.apply(); return null }
+        val o = Opening(pic, a.at ?: press ?: Offset(drawn[0] / 2f, drawn[1] / 2f))
+        val before = palette.value
+        openings.add(0, o)
+        a.apply()
+        // The new colours drawn under the picture before the circle opens. If they never come, there is nothing to open on.
+        val turned = palette.value != before || withTimeoutOrNull(160) { snapshotFlow { palette.value }.first { it != before } } != null
+        if (!turned) { openings.remove(o); return null }
+        return o
     }
     val stillNow = rememberUpdatedState(still)
     LaunchedEffect(Unit) {
         for (a in ThemeReveal.asks) {
             if (!ThemeReveal.take(a)) continue
-            try { reveal(a, stillNow.value) } finally { old = null; capturing = false; a.apply() }
+            val o = try { reveal(a, stillNow.value) } finally { capturing = false; a.apply() } ?: continue
+            launch {
+                try {
+                    val end = max(hypot(max(o.center.x, drawn[0] - o.center.x), max(o.center.y, drawn[1] - o.center.y)), 1f)
+                    // Never left up: should the frame clock stop, the picture still goes.
+                    withTimeoutOrNull(2400) { o.radius.animateTo(end, tween(560, easing = EASE)) }
+                } finally { openings.remove(o) }
+            }
         }
-    }
-    // The picture of the app as it was never stays over it: should the reveal ever be stopped short (the frame clock paused, a
-    // change cut off), it goes after a moment, and the app is the app again.
-    val stuck = old
-    LaunchedEffect(stuck) {
-        if (stuck == null) return@LaunchedEffect
-        kotlinx.coroutines.delay(2400)
-        if (old === stuck) old = null
     }
     Box(
         Modifier.fillMaxSize()
@@ -138,15 +141,17 @@ fun RevealHost(content: @Composable () -> Unit) {
             }
             .onGloballyPositioned { val p = it.positionInWindow(); atInWindow[0] = p.x; atInWindow[1] = p.y }
             .drawWithContent {
+                // The app as it was, outside each circle.
+                fun androidx.compose.ui.graphics.drawscope.DrawScope.over() {
+                    for (o in openings) clipPath(Path().apply { addOval(androidx.compose.ui.geometry.Rect(o.center, o.radius.value)) }, ClipOp.Difference) { drawImage(o.pic) }
+                }
                 drawn[0] = this.size.width
                 drawn[1] = this.size.height
                 if (capturing) {
                     layer.record { this@drawWithContent.drawContent() }
                     drawLayer(layer)
                 } else drawContent()
-                val o = old ?: return@drawWithContent
-                val path = Path().apply { addOval(androidx.compose.ui.geometry.Rect(center, radius.value)) }
-                clipPath(path, ClipOp.Difference) { drawImage(o) }
+                over()
             },
     ) { content() }
 }

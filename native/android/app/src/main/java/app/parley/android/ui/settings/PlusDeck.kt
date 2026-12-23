@@ -87,7 +87,11 @@ import kotlin.math.sin
 internal fun SiteArt(path: String, modifier: Modifier = Modifier, contentScale: ContentScale = ContentScale.Fit) {
     val repo = ParleyApp.instance.repo
     val kept = remember(path) { repo.cachedPicture(path) }
-    val bmp by produceState(kept, path) { if (value == null) value = repo.picture(path, maxSide = 512) }
+    val bmp by produceState(kept, path) {
+        // Asked for again when a request is dropped, further and further apart, so no picture stays empty.
+        var wait = 400L
+        while (value == null && wait < 14_000) { value = repo.picture(path, maxSide = 512); if (value == null) { kotlinx.coroutines.delay(wait); wait *= 2 } }
+    }
     // One already kept is simply there; one still on its way fades in as it arrives, rather than popping in.
     val fade = remember(path) { androidx.compose.animation.core.Animatable(if (kept != null) 1f else 0f) }
     LaunchedEffect(bmp != null) { if (bmp != null && fade.value < 1f) fade.animateTo(1f, androidx.compose.animation.core.tween(240, easing = app.parley.android.ui.theme.Motion.Ease)) }
@@ -126,7 +130,7 @@ internal fun Ground(id: String, modifier: Modifier = Modifier) {
     img?.let { Image(it, null, modifier.fillMaxSize().graphicsLayer { alpha = fade.value }, contentScale = ContentScale.Crop) }
 }
 
-internal val DECK = listOf("stickers", "looks", "bubbles", "colours", "ringtones", "wallpapers")
+internal val DECK = listOf("stickers", "bubbles", "colours", "ringtones", "wallpapers")
 private val SETS = listOf(
     Triple("ziggy", "Ziggy", "plus-"),
     Triple("bao", "Bao", "plus-bao-"),
@@ -225,7 +229,6 @@ internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
 private fun DeckCard(perk: String, on: Boolean) {
     when (perk) {
         "stickers" -> StickersCard(on)
-        "looks" -> ArtCard("looks")
         "bubbles" -> BubbleCard(on)
         "colours" -> ColoursCard(on)
         "ringtones" -> RingtonesCard(on)
@@ -415,7 +418,6 @@ internal fun perkIcon(perk: String): app.parley.android.ui.icons.LineIcon = when
     "ringtones" -> app.parley.android.ui.icons.Lucide.bellRing
     "lists" -> app.parley.android.ui.icons.Lucide.folders
     "pins" -> app.parley.android.ui.icons.Lucide.pin
-    "looks" -> app.parley.android.ui.icons.Lucide.sparkles
     "wallpapers" -> app.parley.android.ui.icons.Lucide.wallpaper
     "bubbles" -> app.parley.android.ui.icons.Lucide.messageCircle
     "portrait" -> app.parley.android.ui.icons.Lucide.panelTop

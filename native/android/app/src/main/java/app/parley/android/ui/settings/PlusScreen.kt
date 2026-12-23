@@ -55,7 +55,6 @@ private val PERKS: List<Triple<String, LineIcon, Pair<String, String>>> = listOf
     Triple("ringtones", Lucide.bellRing, "settings.plus.row.ringtones" to "settings.plus.perkText.ringtones"),
     Triple("lists", Lucide.folders, "settings.plus.row.lists" to "settings.plus.perkText.lists"),
     Triple("pins", Lucide.pin, "settings.plus.row.pins" to "settings.plus.perkText.pins"),
-    Triple("looks", Lucide.sparkles, "settings.plus.row.looks" to "settings.plus.perkText.looks"),
     Triple("wallpapers", Lucide.wallpaper, "settings.plus.row.wallpapers" to "settings.plus.perkText.wallpapers"),
     Triple("bubbles", Lucide.messageCircle, "settings.plus.row.bubbles" to "thread.wallpaper.bubbleHint"),
     Triple("portrait", Lucide.panelTop, "settings.plus.row.portrait" to "settings.plus.perkText.portrait"),
@@ -105,7 +104,7 @@ fun PlusScreen(nav: Navigator) {
                 Txt(t("settings.plus.offerText"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).widthIn(max = 340.dp))
                 // In the phone app Plus isn't sold: that it is coming, in its place.
                 Row(Modifier.padding(top = 24.dp).widthIn(max = 380.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Box(Modifier.size(40.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.sparkles, c.metalText, size = 18.dp, stroke = 1.9f) }
+                    Icon(Lucide.sparkles, c.foreground, size = 24.dp, stroke = 1.8f)
                     Column {
                         Txt(t("settings.plus.soon"), P.type.bodyMedium.copy(fontSize = 16.sp), weight = FontWeight.SemiBold)
                         Txt(t("settings.plus.soonText"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = c.mutedForeground)
@@ -134,7 +133,7 @@ fun PlusScreen(nav: Navigator) {
         // A member's page ends on their plan: what it is, and for a monthly plan the way out or, once set to end, the way to keep it.
         if (plusNow) Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.metalText, size = 23.dp, stroke = 1.9f) }
+                Icon(Lucide.gem, c.foreground, size = 26.dp, stroke = 1.8f)
                 Column {
                     Txt(t("settings.plus.title"), P.type.bodyMedium.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
                     Txt(if (forever) t("settings.plus.once") else t("settings.plus.monthly"), P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground)

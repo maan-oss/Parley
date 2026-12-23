@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.components.metal
@@ -82,6 +83,7 @@ import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.nav.Route
+import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -104,21 +106,9 @@ fun SettingsPage(nav: Navigator, title: String, content: @Composable () -> Unit)
     }
 }
 
-/** An on/off switch drawn the iOS way: a pill whose knob slides across, filling with the app's ink when on. */
+/** An on/off switch: the app's one (GlassControls.kt). With no [onChange] it only shows `on`, crossing over as that changes. */
 @Composable
-fun Toggle(on: Boolean, modifier: Modifier = Modifier) {
-    val c = P.colors
-    // The website's switch: an ink-tinted track off, metal on; a white knob with a soft shadow that slides across.
-    val track = animateColorAsState(if (on) c.metalMid else c.foreground.copy(alpha = 0.2f), label = "track")
-    val x = animateDpAsState(if (on) 20.dp else 0.dp, spring(dampingRatio = 0.72f, stiffness = 700f), label = "knob")
-    Box(modifier.size(width = 51.dp, height = 31.dp).clip(CircleShape).drawBehind { drawRect(track.value) }.padding(2.dp)) {
-        Box(
-            Modifier.offset { IntOffset(x.value.roundToPx(), 0) }.size(27.dp)
-                .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-                .clip(CircleShape).background(if (c.dark && on) c.metalText else androidx.compose.ui.graphics.Color.White),
-        )
-    }
-}
+fun Toggle(on: Boolean, modifier: Modifier = Modifier, onChange: ((Boolean) -> Unit)? = null) = app.parley.android.ui.components.GlassSwitch(on, onChange, modifier)
 
 /** A setting that is on or off (ui.tsx Row with a Switch at its end): the whole row flips it. */
 @Composable
@@ -142,7 +132,7 @@ fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = f
             Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
             if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
         }
-        Toggle(on)
+        Toggle(on, onChange = if (enabled) onChange else null)
     }
 }
 
@@ -473,7 +463,7 @@ private fun StrictCard(on: Boolean, onChange: (Boolean) -> Unit) {
             Txt(t("settings.strict.title"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
             if (on) Txt(t("settings.strict.onSub"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
         }
-        Toggle(on)
+        Toggle(on, onChange = onChange)
     }
 }
 
@@ -829,6 +819,8 @@ fun AppearanceScreen(nav: Navigator) {
     val s by repo.settings.collectAsStateWithLifecycle()
     val set = { patch: JSONObject -> repo.changeSettings(patch) }
     val theme = s.optString("theme", "light")
+    val system = androidx.compose.foundation.isSystemInDarkTheme()
+    val dark = P.colors.dark
     val hours = s.optJSONObject("darkHours") ?: JSONObject().put("from", 21 * 60).put("to", 7 * 60)
     val clockOf = { m: Int -> app.parley.android.data.Fmt.clock(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, m / 60); set(java.util.Calendar.MINUTE, m % 60) }.timeInMillis) }
     // settings.tsx AppearanceSection: the theme, pure black and a dark schedule, text size, motion and contrast, haptics, language.
@@ -840,24 +832,33 @@ fun AppearanceScreen(nav: Navigator) {
         app.parley.android.ui.components.Segmented(
             listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
             if (theme == "schedule") "auto" else theme, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
-        ) { v -> app.parley.android.ui.theme.ThemeReveal.run { set(JSONObject().put("theme", v)) } }
+        ) { v ->
+            // Only where the colours will truly turn is there anything to open out: Light to Automatic by day is the same page.
+            val next = when (v) { "dark" -> true; "light" -> false; else -> system }
+            app.parley.android.ui.theme.ThemeReveal.run(turns = next != dark) { set(JSONObject().put("theme", v)) }
+        }
         // One card under the choice, always there: the chat theme stays put, pure black joins it for Dark and Automatic, and
         // Automatic's schedule, then its hours, join at the card's foot.
         Group {
             val auto = theme == "auto" || theme == "schedule"
+            val wide: @Composable (Boolean, @Composable () -> Unit) -> Unit = { on, row ->
+                androidx.compose.animation.AnimatedVisibility(on, enter = androidx.compose.animation.expandVertically(Motion.springOf(0.34f)) + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically(Motion.springOf(0.3f)) + androidx.compose.animation.fadeOut()) { row() }
+            }
             SettingRow(Lucide.wallpaper, t("settings.chats.theme"), app.parley.android.ui.thread.Wallpapers.name(s.optString("wallpaperDefault", "default")), last = theme == "light") {
                 app.parley.android.ui.thread.Wallpapers.open()
             }
-            if (theme != "light") ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moonStar, last = !auto) { v -> app.parley.android.ui.theme.ThemeReveal.run { set(JSONObject().put("darkBlack", v)) } }
-            if (auto) ToggleRow(
+            wide(theme != "light") { ToggleRow(t("settings.appearance.black"), on = s.optBoolean("darkBlack"), icon = Lucide.moonStar, last = !auto) { v -> app.parley.android.ui.theme.ThemeReveal.run(turns = dark) { set(JSONObject().put("darkBlack", v)) } } }
+            wide(auto) { ToggleRow(
                 t("settings.appearance.schedule"),
                 if (theme == "schedule") t("settings.appearance.scheduleSub", "from" to clockOf(hours.optInt("from")), "to" to clockOf(hours.optInt("to"))) else t("settings.appearance.scheduleOff"),
                 theme == "schedule", icon = Lucide.clock3, last = theme != "schedule",
-            ) { on -> set(if (on) JSONObject().put("theme", "schedule").put("darkHours", hours) else JSONObject().put("theme", "auto")) }
-            if (theme == "schedule") {
-                for ((k, label) in listOf("from" to t("settings.appearance.darkFrom"), "to" to t("settings.appearance.darkTo"))) {
-                    TimeRow(label, hours.optInt(k), last = k == "to") { v ->
-                        if (v != hours.optInt(if (k == "from") "to" else "from")) set(JSONObject().put("darkHours", JSONObject(hours.toString()).put(k, v)))
+            ) { on -> set(if (on) JSONObject().put("theme", "schedule").put("darkHours", hours) else JSONObject().put("theme", "auto")) } }
+            wide(theme == "schedule") {
+                Column {
+                    for ((k, label) in listOf("from" to t("settings.appearance.darkFrom"), "to" to t("settings.appearance.darkTo"))) {
+                        TimeRow(label, hours.optInt(k), last = k == "to") { v ->
+                            if (v != hours.optInt(if (k == "from") "to" else "from")) set(JSONObject().put("darkHours", JSONObject(hours.toString()).put(k, v)))
+                        }
                     }
                 }
             }
@@ -870,9 +871,8 @@ fun AppearanceScreen(nav: Navigator) {
             SettingRow(Lucide.messageCircle, t("settings.appearance.chatColour"), if (bubble == "auto") t("thread.wallpaper.bubble.auto") else if (colour == null) t("thread.wallpaper.default") else colour.uppercase(), last = !plus) {
                 app.parley.android.ui.thread.Wallpapers.open(startTab = "chat")
             }
-            // Parley Plus's own looks, for an account that has it (the phone app never sells Plus).
+            // Parley Plus's own colour, bubbles and header, for an account that has it (the phone app never sells Plus).
             if (plus) {
-                SettingRow(Lucide.sparkles, t("settings.plus.row.looks")) { PlusDrawers.open("looks") }
                 SettingRow(Lucide.palette, t("settings.section.plusColour")) { PlusDrawers.open("colours") }
                 SettingRow(Lucide.messageSquare, t("settings.plus.row.bubbles")) { PlusDrawers.open("bubbles") }
                 SettingRow(Lucide.panelTop, t("settings.plus.chatStyle"), last = true) { PlusDrawers.open("portrait") }
@@ -958,34 +958,75 @@ private fun TimeRow(label: String, minutes: Int, last: Boolean, onChange: (Int) 
     }
 }
 
-/** language-picker.tsx: every language Parley speaks, by its own name, with a search; the menus change at once. */
 /** The language list (a drawer over the screen); internal so the store pictures can open it. */
-internal fun pickLanguage() {
+internal fun pickLanguage() = app.parley.android.ui.components.Sheets.show(t("common.language")) { close -> LanguageList(close) }
+
+/** Without accents or case, so "francais" finds Français. */
+private fun foldWord(s: String) = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase()
+
+/**
+ * language-picker.tsx: every language Parley speaks, by its own name with its name in yours under it. The ones this phone is set to
+ * come first, then all of them in order. The search stays put over the list, which keeps its height as it narrows.
+ */
+@Composable
+private fun LanguageList(close: () -> Unit) {
+    val c = P.colors
     val repo = ParleyApp.instance.repo
-    app.parley.android.ui.components.Sheets.show(t("common.language")) { close ->
-        var q by remember { mutableStateOf("") }
-        val current = repo.language.value
-        val shown = app.parley.android.data.LANGUAGES.filter { q.isBlank() || it.name.contains(q, true) || it.native.contains(q, true) || app.parley.android.data.languageHere(it.code, it.name).contains(q, true) }
-        app.parley.android.ui.components.SearchField(q, { q = it }, t("common.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
-        androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
-            items(shown.size, key = { shown[it].code }) { i ->
-                val l = shown[i]
-                Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) {
-                    app.parley.android.data.Words.use(l.code)
-                    app.parley.android.data.ParleyAppPrefs.saveLanguage(l.code)
-                    repo.language.value = l.code
-                    repo.changeSettings(JSONObject().put("language", l.code))
-                    close()
-                }.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+    val all = app.parley.android.data.LANGUAGES
+    var q by remember { mutableStateOf("") }
+    var chosen by remember { mutableStateOf(repo.language.value) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val config = androidx.compose.ui.platform.LocalConfiguration.current
+    val phone = remember {
+        (0 until config.locales.size()).mapNotNull { i ->
+            val l = config.locales[i]
+            val tag = l.toLanguageTag().lowercase()
+            all.firstOrNull { tag == it.code.lowercase() || tag == it.locale.lowercase() }
+                ?: (if (l.language == "zh") all.firstOrNull { it.code == if (l.script == "Hant" || l.country in setOf("TW", "HK", "MO")) "zh-TW" else "zh-CN" } else null)
+                ?: all.firstOrNull { it.code.substringBefore('-').lowercase() == when (l.language) { "iw" -> "he"; "in" -> "id"; "tl" -> "fil"; "no" -> "nb"; else -> l.language } }
+        }.plus(all.filter { it.code == repo.language.value }).distinct()
+    }
+    val named = remember { all.sortedBy { it.name }.map { it to app.parley.android.data.languageHere(it.code, it.name) } }
+    val needle = foldWord(q.trim())
+    val shown = if (needle.isEmpty()) named else named.filter { (l, here) -> listOf(l.native, l.name, here, l.code).any { foldWord(it).contains(needle) } }
+    fun pick(code: String) {
+        if (chosen == code) return close()
+        chosen = code
+        scope.launch {
+            // The mark is seen to move before the words under it change.
+            kotlinx.coroutines.delay(180)
+            close()
+            app.parley.android.data.Words.use(code)
+            app.parley.android.data.ParleyAppPrefs.saveLanguage(code)
+            repo.language.value = code
+            repo.changeSettings(JSONObject().put("language", code))
+        }
+    }
+    Column(Modifier.fillMaxWidth().height((config.screenHeightDp * 0.8f).dp)) {
+        app.parley.android.ui.components.SearchField(q, { q = it }, t("common.languageSearch"), Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp))
+        if (shown.isEmpty()) Txt(t("common.languageNone", "query" to q.trim()), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(32.dp))
+        androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 28.dp)) {
+            fun rows(list: List<Pair<app.parley.android.data.Language, String>>, at: String) = items(list.size, key = { at + list[it].first.code }) { i ->
+                val (l, here) = list[i]
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 58.dp).press(scaleTo = 0.99f) { pick(l.code) }.semantics { selected = l.code == chosen }.padding(horizontal = 24.dp, vertical = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(Modifier.weight(1f)) {
-                        Txt(l.native, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
-                        Txt(app.parley.android.data.languageHere(l.code, l.name), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
+                        Txt(l.native, P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 21.5.sp))
+                        if (here != l.native) Txt(here, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
                     }
-                    app.parley.android.ui.components.PickMark(l.code == current)
+                    app.parley.android.ui.components.PickMark(l.code == chosen)
                 }
             }
+            fun title(key: String) = item(key = key) { Txt(t(key), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 14.dp, bottom = 4.dp)) }
+            if (needle.isEmpty()) {
+                title("common.languageSuggested")
+                rows(named.filter { it.first in phone }.sortedBy { phone.indexOf(it.first) }, "s:")
+                title("common.languageAll")
+                rows(named.filter { it.first !in phone }, "a:")
+            } else rows(shown, "q:")
         }
-        Txt(t("settings.appearance.languageHint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(20.dp))
     }
 }
 

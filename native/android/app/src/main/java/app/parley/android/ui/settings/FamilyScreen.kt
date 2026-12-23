@@ -429,7 +429,7 @@ internal fun joinSheet(initial: String?) {
         }
         val decode = { bmp: Bitmap? ->
             if (bmp != null) scope.launch {
-                val text = withContext(Dispatchers.Default) { app.parley.android.ui.chats.QrCodeSheet.decodeQr(bmp) }
+                val text = withContext(Dispatchers.Default) { QrCodeSheet.decodeQr(bmp) }
                 val found = text?.let { readFamilyScan(it) }
                 if (found == null) error = t("errors.family.codeWrong") else { code = found; check(found) }
             }

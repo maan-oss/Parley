@@ -558,7 +558,7 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.size(30.dp).clip(RoundedCornerShape(10.dp)).background(c.foreground), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.background, size = 19.dp, stroke = 1.9f) }
+            Icon(Lucide.gem, c.foreground, size = 21.dp, stroke = 1.9f)
             Txt(t("settings.plus.title"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
         }
         CoverGrid(RING_COVERS.keys.filter { it != "classic" }) { id ->

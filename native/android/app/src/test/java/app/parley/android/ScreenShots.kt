@@ -874,7 +874,7 @@ class ScreenShots {
         runBlocking { app.parley.android.ui.thread.Stickers.packs.first { it.id == "ziggy" }.ids.forEach { repo.picture("/stickers/still/$it.webp?r=17", maxSide = 512) } }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
-        for ((key, name) in listOf("bubbles" to "103-plus-bubbles", "colours" to "104-plus-colours", "looks" to "105-plus-looks", "portrait" to "106-plus-header", "stickers" to "107-plus-stickers", "ringtones" to "109-plus-ringtones")) {
+        for ((key, name) in listOf("bubbles" to "103-plus-bubbles", "colours" to "104-plus-colours", "portrait" to "106-plus-header", "stickers" to "107-plus-stickers", "ringtones" to "109-plus-ringtones")) {
             compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(key) }
             compose.mainClock.advanceTimeBy(1500)
             shot(name)
@@ -948,7 +948,7 @@ class ScreenShots {
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         compose.mainClock.advanceTimeBy(600)
         // The Looks drawer: the looks alone (no way off to the chat themes), each in its own painted wallpaper.
-        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("colours") }
         compose.mainClock.advanceTimeBy(1500)
         shot("112-looks")
         check(compose.onAllNodesWithText("Use premium chat themes").fetchSemanticsNodes().isEmpty()) { "no chat themes button in Looks" }
@@ -974,7 +974,7 @@ class ScreenShots {
         val walls = listOf("plus-lagoon", "plus-ember", "plus-moss", "plus-nocturne")
         compose.setContent {
             val settings by repo.settings.collectAsState()
-            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
         }
         compose.waitForIdle()
         fun rest(n: Int = 50) = repeat(n) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
@@ -1022,12 +1022,12 @@ class ScreenShots {
         val switches = listOf(
             "colour-tide" to org.json.JSONObject().put("plusTheme", "tide"),
             "colour-ember" to org.json.JSONObject().put("plusTheme", "ember"),
-            "look-fern" to org.json.JSONObject().put("plusLook", "fern").put("plusTheme", "fern").put("wallpaperDefault", walls[2]).put("bubbleDefault", "plain"),
-            "look-dusk" to org.json.JSONObject().put("plusLook", "dusk").put("plusTheme", "dusk").put("wallpaperDefault", walls[3]).put("bubbleDefault", "plain"),
+            "look-fern" to org.json.JSONObject().put("plusTheme", "fern").put("wallpaperDefault", walls[2]).put("bubbleDefault", "plain"),
+            "look-dusk" to org.json.JSONObject().put("plusTheme", "dusk").put("wallpaperDefault", walls[3]).put("bubbleDefault", "plain"),
             "bubble-sticker" to org.json.JSONObject().put("bubbleDefault", "sticker"),
             "bubble-pop" to org.json.JSONObject().put("bubbleDefault", "pop"),
             "bubble-glass" to org.json.JSONObject().put("bubbleDefault", "glass"),
-            "classic" to org.json.JSONObject().put("plusLook", "").put("plusTheme", "classic").put("wallpaperDefault", "default").put("bubbleDefault", "plain"),
+            "classic" to org.json.JSONObject().put("plusTheme", "classic").put("wallpaperDefault", "default").put("bubbleDefault", "plain"),
         )
         // Each screen: every switch once to warm what a look needs (its wallpaper), then again for the record.
         val screens = listOf("chats", "thread", "settings")
@@ -1067,47 +1067,6 @@ class ScreenShots {
             if (screen == "thread") away()
         }
         check(failures.isEmpty()) { "switches left something behind: $failures" }
-    }
-
-    /** A Plus account (a grant in the test database) applies whole looks from the Looks drawer, one after another, the real way. */
-    @Test
-    fun lookApplied() {
-        val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
-        val me = repo.engine.me()!!.id
-        val now = System.currentTimeMillis()
-        val sql = "INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at) VALUES ('test:$me', '$me', 'cus_test', 'price_test', 'monthly', 'active', ${now + 30L * 86_400_000}, false, $now, $now, $now)"
-        val p = ProcessBuilder("psql", "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e", "-c", sql).redirectErrorStream(true).start()
-        println("PLUS grant: " + p.inputStream.bufferedReader().readText().trim())
-        runBlocking { repo.refresh() }
-        val ravi = friend("Ravi Kumar")
-        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
-        repo.send(chat, "Are we still on for Saturday?", null)
-        compose.setContent {
-            val settings by repo.settings.collectAsState()
-            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
-        }
-        compose.waitForIdle()
-        println("PLUS active: " + repo.engine.single("plus"))
-        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
-        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        shot("160-looks-plus")
-        for (name in listOf("Tide", "Ember", "Fern", "Dusk", "Rose", "Classic")) {
-            val t0 = System.nanoTime()
-            compose.onAllNodesWithText(name).onFirst().performScrollTo()
-            compose.onAllNodesWithText(name).onFirst().performClick()
-            var worst = 0L
-            repeat(80) { val f = System.nanoTime(); compose.mainClock.advanceTimeByFrame(); worst = maxOf(worst, (System.nanoTime() - f) / 1_000_000); Thread.sleep(15) }
-            // The app answers again: a tap on the drawer's close goes through.
-            val settled = runCatching { compose.waitForIdle(); true }.getOrDefault(false)
-            println("LOOK $name total=${(System.nanoTime() - t0) / 1_000_000} worstFrame=$worst idle=$settled look=${repo.settings.value.optString("plusLook")} theme=${repo.settings.value.optString("plusTheme")}")
-        }
-        shot("161-looks-after")
-        compose.onAllNodesWithContentDescription("Close").onLast().performClick()
-        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        repo.openRequest.value = chat
-        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        shot("162-looks-chat")
     }
 
     @Test
@@ -1206,10 +1165,10 @@ class ScreenShots {
         repo.send(chat, "Are we still on for Saturday?", null)
         compose.setContent {
             val settings by repo.settings.collectAsState()
-            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }, settings.optString("plusLook").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+            ParleyTheme(false, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
         }
         compose.waitForIdle()
-        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("colours") }
         compose.mainClock.advanceTimeBy(1500)
         fun timed(label: String, n: Int, change: (Int) -> Unit) {
             val times = mutableListOf<Long>()
@@ -1245,9 +1204,6 @@ class ScreenShots {
         for (i in listOf(1, 3, 6, 2)) settle("ring-$i") { compose.onAllNodes(covers)[i].performClick() }
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         compose.mainClock.advanceTimeBy(600)
-        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("looks") }
-        compose.mainClock.advanceTimeBy(1500)
-        for (name in listOf("Tide", "Ember")) settle("look-$name") { compose.onAllNodesWithText(name).onFirst().performScrollTo().performClick() }
         // Many switches in a row, for a profile of where a switch spends its time (run with -Pjfr=<file>).
         if (System.getProperty("parley.profileLooks") != null) {
             val t0 = System.nanoTime()
@@ -1528,7 +1484,7 @@ class ScreenShots {
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         repo.openRequest.value = chat
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
         compose.mainClock.advanceTimeBy(900)
         compose.onAllNodesWithText("More").onFirst().performClick()
         compose.mainClock.advanceTimeBy(600)

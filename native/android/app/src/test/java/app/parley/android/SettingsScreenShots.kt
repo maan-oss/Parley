@@ -1,0 +1,286 @@
+package app.parley.android
+
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.parley.android.ui.AppRoot
+import app.parley.android.ui.theme.ParleyTheme
+import app.parley.android.ui.theme.PlusColours
+import app.parley.android.ui.theme.RevealHost
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.util.UUID
+
+/** Settings, watched as it moves: every frame of the photo melting, the theme switches, the status picker, the code, the drawers. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w393dp-h852dp-xxhdpi")
+class SettingsScreenShots {
+    @get:Rule val compose = createComposeRule()
+    private val shots = System.getProperty("parley.shots") ?: "build/shots"
+
+    @org.junit.Before
+    fun onSettings() {
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Settings
+        app.parley.android.ui.Tabs.opened.clear()
+        app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Settings)
+        app.parley.android.ui.components.Sheets.clear()
+        app.parley.android.ui.components.Menus.clear()
+        app.parley.android.ui.components.Toasts.clear()
+        app.parley.android.ui.components.Overlays.close()
+        app.parley.android.ui.settings.Camera.pretend = null
+    }
+
+    @get:Rule val onFail = object : org.junit.rules.TestWatcher() {
+        override fun failed(e: Throwable?, d: org.junit.runner.Description) { runCatching { compose.onRoot().captureRoboImage("$shots/fail-${d.methodName}.png") } }
+    }
+
+    private fun shot(name: String) { compose.onRoot().captureRoboImage("$shots/$name.png") }
+    private fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+
+    /** `n` pictures, `step` ms apart. */
+    private fun film(name: String, n: Int, step: Long = 32) {
+        compose.mainClock.autoAdvance = false
+        repeat(n) { i -> shot("$name-%02d".format(i)); compose.mainClock.advanceTimeBy(step); Thread.sleep(12) }
+        compose.mainClock.autoAdvance = true
+    }
+
+    private fun signUp(photo: Boolean = true, plus: Boolean = false) {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Tyler Brooks", "tyler" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        if (photo) File("/home/claude/work/portrait.jpg").takeIf { it.exists() }?.let { f -> runBlocking { check(repo.setPhoto(f.readBytes())) } }
+        if (plus) {
+            val me = repo.engine.me()!!.id
+            val now = System.currentTimeMillis()
+            val sql = "INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at) VALUES ('test:$me', '$me', 'cus_test', 'price_test', 'monthly', 'active', ${now + 30L * 86_400_000}, false, $now, $now, $now)"
+            ProcessBuilder("psql", "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e", "-c", sql).redirectErrorStream(true).start().waitFor()
+            runBlocking { repo.refresh() }
+        }
+    }
+
+    private fun openRow(what: String) {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(what))
+        settle(300)
+        compose.onAllNodesWithText(what).onFirst().performClick()
+    }
+
+    private fun app() {
+        val repo = ParleyApp.instance.repo
+        compose.setContent {
+            val s by repo.settings.collectAsState()
+            val dark = s.optString("theme", "light") == "dark"
+            ParleyTheme(dark, dark && s.optBoolean("darkBlack"), false, PlusColours.live.value ?: s.optString("plusTheme").ifEmpty { null }) {
+                val lang by repo.language.collectAsState()
+                val way = if (app.parley.android.data.languageInfo(lang).rtl) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides way) { RevealHost { AppRoot() } }
+            }
+        }
+        settle(1500)
+    }
+
+    @Test
+    fun settingsMelt() {
+        val d = 3f
+        app.parley.android.ui.settings.Camera.pretend = app.parley.android.ui.settings.CameraHole(393 * d / 2, 15 * d, 6 * d, 6 * d, true)
+        signUp(); app()
+        shot("s1-rest")
+        // A slow drag up, 9 dp at a time.
+        compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(60 * d, 700 * d)) }
+        for (i in 0 until 24) {
+            compose.onRoot().performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(0f, -9 * d)) }
+            compose.mainClock.advanceTimeByFrame()
+            shot("s1-up-%02d".format(i))
+        }
+        compose.onRoot().performTouchInput { up() }
+        settle()
+        compose.onRoot().performTouchInput { swipeDown(startY = 300 * d, endY = 780 * d) }
+        settle(900)
+        shot("s1-back")
+        compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(200 * d, 420 * d)) }
+        for (i in 0 until 14) {
+            compose.onRoot().performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(0f, 14 * d)) }
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame()
+            shot("s1-down-%02d".format(i))
+        }
+        compose.onRoot().performTouchInput { up() }
+        settle()
+        shot("s1-open")
+        compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(200 * d, 620 * d)); repeat(6) { moveBy(androidx.compose.ui.geometry.Offset(0f, -20 * d)) }; up() }
+        settle()
+        shot("s1-closed")
+    }
+
+    /** The status tray: opening out of the dot, a finger sliding along it, and folding back. */
+    @Test
+    fun settingsStatus() {
+        signUp(); app()
+        val dot = compose.onNodeWithContentDescription("Online").fetchSemanticsNode().boundsInRoot.center
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { down(dot); up() }
+        film("s2-open", 10)
+        settle(400)
+        shot("s2-tray")
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(dot.x, dot.y + 13 * 3)); moveBy(androidx.compose.ui.geometry.Offset(39 * 3f, 0f)) }
+        film("s2-focus", 5, 48)
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(39 * 3f, 0f)) }
+        film("s2-dnd", 6, 64)
+        compose.mainClock.autoAdvance = false
+        compose.onRoot().performTouchInput { up() }
+        film("s2-close", 8)
+        settle(3000)
+        shot("s2-done")
+    }
+
+    /** All six switches between Light, Dark and Automatic, then as fast as a finger goes; a picture every other frame. */
+    @Test
+    fun settingsTheme() {
+        signUp(photo = false); app()
+        openRow("Appearance")
+        settle(1200)
+        fun tap(what: String) = compose.onAllNodesWithText(what).onLast().performClick()
+        for ((from, to) in listOf("Light" to "Dark", "Dark" to "Light", "Light" to "Automatic", "Automatic" to "Dark", "Dark" to "Automatic", "Automatic" to "Light")) {
+            compose.mainClock.autoAdvance = false
+            tap(to)
+            film("s4-$from-$to", 12, 48)
+            settle(900)
+        }
+        compose.mainClock.autoAdvance = false
+        for ((i, w) in listOf("Dark", "Automatic", "Dark", "Light", "Dark").withIndex()) { tap(w); repeat(3) { k -> repeat(4) { compose.mainClock.advanceTimeByFrame(); Thread.sleep(12) }; shot("s4-fast-$i$k-$w") } }
+        film("s4-fast-end", 8, 96)
+    }
+
+    /** The QR screen: growing out of its key, a new code over the old one's dust, the colours, night, the scanner, and back. */
+    @Test
+    fun settingsQr() {
+        signUp(); app()
+        fun hold(run: () -> Unit) { compose.mainClock.autoAdvance = false; run() }
+        fun tap(label: String) = compose.onAllNodesWithContentDescription(label).onLast().performClick()
+        hold { tap("QR code") }
+        film("s3-a-open", 10, 48)
+        settle(1600)
+        shot("s3-b-code")
+        // Opened again with a code about to end: it breaks away into a new one.
+        hold { tap("Close") }
+        film("s3-c-close", 10, 48)
+        settle(400)
+        app.parley.android.ui.settings.ageCodeForTest()
+        hold { tap("QR code") }
+        for (i in 0 until 24) { Thread.sleep(40); compose.mainClock.advanceTimeBy(64); if (i % 2 == 0) shot("s3-d-dust-%02d".format(i / 2)) }
+        settle(1200)
+        hold { tap("Colours") }
+        film("s3-e-colours", 10, 48)
+        settle(500)
+        hold { tap("#c9373f") }
+        film("s3-f-red", 8, 64)
+        hold { tap("#63a45e") }; compose.mainClock.advanceTimeBy(160)
+        hold { tap("#d69a12") }
+        film("s3-g-fast", 6, 96)
+        settle(600)
+        hold { compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(30f, 700f)); up() } }
+        film("s3-h-shut", 8, 48)
+        settle(500)
+        hold { tap("Dark colours") }
+        film("s3-i-night", 8, 64)
+        settle(500)
+        // The scanner, looking at a picture of a code on a table.
+        val bmp = android.graphics.Bitmap.createBitmap(900, 1950, android.graphics.Bitmap.Config.ARGB_8888)
+        val cv = android.graphics.Canvas(bmp)
+        cv.drawColor(0xFF9C8B78.toInt()); cv.rotate(8f, 450f, 975f)
+        val paint = android.graphics.Paint().apply { color = android.graphics.Color.WHITE }
+        cv.drawRect(230f, 1040f, 640f, 1450f, paint); paint.color = android.graphics.Color.BLACK
+        val m = com.google.zxing.qrcode.encoder.Encoder.encode("https://example.com/hello", com.google.zxing.qrcode.decoder.ErrorCorrectionLevel.M).matrix
+        // Drawn straight first and then laid down at an angle, as a printed one lies.
+        val flat = android.graphics.Bitmap.createBitmap(m.width * 14, m.height * 14, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.WHITE) }
+        for (y in 0 until flat.height) for (x in 0 until flat.width) if (m.get(x / 14, y / 14).toInt() == 1) flat.setPixel(x, y, android.graphics.Color.BLACK)
+        cv.drawBitmap(flat, null, android.graphics.RectF(270f, 1080f, 600f, 1410f), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG))
+        app.parley.android.ui.settings.QrCamera.pretend = bmp
+        println("SCAN table=" + app.parley.android.ui.settings.QrCodeSheet.decode(bmp)?.let { it.text + " " + it.resultPoints.joinToString { p -> "${p.x},${p.y}" } })
+        // The picture that Save and Share make reads as a code, in the lightest and darkest colours.
+        for (hex in listOf(0xd69a12, 0x1c1c1e, 0x9aa0aa)) {
+            val png = app.parley.android.ui.settings.drawPicture(app.parley.android.ui.settings.qrShape("https://parleymessenger.com/add/abcdefghijklmnopqrstuvwx")!!, app.parley.android.ui.settings.qrLook(hex, false))
+            if (hex == 0xd69a12) File("$shots/s3-picture.png").writeBytes(png)
+            check(app.parley.android.ui.settings.QrCodeSheet.decodeQr(android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size)) != null) { "the saved picture doesn't read" }
+        }
+        hold { compose.onNodeWithText("Scan QR").performClick() }
+        film("s3-j-scan", 16, 64)
+        for (i in 0 until 14) { Thread.sleep(120); compose.mainClock.advanceTimeBy(80); shot("s3-k-found-%02d".format(i)) }
+        settle(800)
+        shot("s3-l-result")
+        compose.onNodeWithText("Scan again").performClick()
+        settle(500)
+        hold { tap("Back") }
+        film("s3-m-back", 8, 48)
+        app.parley.android.ui.settings.QrCamera.pretend = null
+    }
+
+    /** Chat theme and Chat colour, each its own drawer; the mixer and the drawer growing and shrinking as one. */
+    @Test
+    fun settingsDrawers() {
+        signUp(photo = false, plus = true); app()
+        openRow("Appearance"); settle(1200)
+        shot("s5-appearance")
+        compose.onAllNodesWithText("Chat theme").onFirst().performScrollTo().performClick()
+        settle(2500); shot("s5-themes")
+        compose.onRoot().performTouchInput { swipeUp() }; settle(1200); shot("s5-themes-2")
+        repeat(3) { compose.onRoot().performTouchInput { swipeUp() } }; settle(1200); shot("s5-themes-3")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        compose.onAllNodesWithText("Chat colour").onFirst().performScrollTo().performClick()
+        settle(1200); shot("s6-colour")
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithContentDescription("Custom colour").performClick()
+        film("s7-grow", 12, 40); settle(500); shot("s7-open")
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText("Done").performClick()
+        film("s7-shrink", 12, 40); settle(400)
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        for (k in listOf("bubbles", "colours", "ringtones", "lists", "stickers", "portrait")) {
+            compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; settle(1500); Thread.sleep(3500); settle(1500); shot("s11-$k")
+            if (k == "bubbles") for (b in listOf("Soft", "Glass", "Pill", "Sticker", "Pop")) {
+                compose.mainClock.autoAdvance = false
+                compose.onAllNodesWithText(b).onLast().performClick(); film("s9-$b", 4, 130); settle(700); shot("s9-$b-end")
+            }
+            compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        }
+    }
+
+    @Test
+    fun settingsPlus() {
+        signUp(photo = false, plus = true); app()
+        for (u in listOf("/stickers/still/plus-hi.webp?r=17", "/ringtones/still/marimba.webp", "/stickers/plus-hi.webp?r=17")) println("PIC $u " + runBlocking { val t0 = System.nanoTime(); val r = runCatching { ParleyApp.instance.repo.engine.media(u).size }; val b = ParleyApp.instance.repo.picture(u, 512); "$r bmp=${b?.width} ${(System.nanoTime() - t0) / 1_000_000}ms" })
+        for (k in listOf("ringtones", "stickers")) { compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; repeat(8) { settle(500); Thread.sleep(400) }; shot("s11-$k"); compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600) }
+        openRow("Parley Plus"); settle(1500); Thread.sleep(3000); settle(1500); shot("s11-plus")
+        compose.onRoot().performTouchInput { swipeUp() }; settle(900); shot("s11-plus-2")
+    }
+
+    /** The language page, and the app in one of each kind of script. */
+    @Test
+    fun settingsLanguage() {
+        signUp(photo = false); app()
+        openRow("Appearance"); settle(900)
+        compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }; settle(1500); shot("s10-list")
+        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("franc"); settle(600); shot("s10-search")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(500)
+        for (l in app.parley.android.data.LANGUAGES) {
+            app.parley.android.data.Words.use(l.code)
+            check(app.parley.android.data.Words.language == l.code) { "no words for ${l.code}" }
+        }
+        app.parley.android.data.Words.use("en")
+        for ((name, code) in listOf("Fran\u00e7ais" to "fr", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" to "ar", "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0" to "gu", "English" to "en")) {
+            compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }; settle(1200)
+            compose.onAllNodes(hasSetTextAction()).onLast().performTextInput(name); settle(500)
+            compose.onAllNodesWithText(name).onLast().performClick(); settle(1800)
+            check(ParleyApp.instance.repo.language.value == code) { "$name picked ${ParleyApp.instance.repo.language.value}" }
+            shot("s10-in-$code")
+        }
+    }
+}

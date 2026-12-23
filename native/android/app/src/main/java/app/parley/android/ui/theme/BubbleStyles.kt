@@ -1,0 +1,177 @@
+package app.parley.android.ui.theme
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+// The bubble styles (app/globals.css [data-chat-bubble]), each with a character of its own:
+//   plain    Parley's own: a clean round bubble with one tight corner towards its sender.
+//   soft     a cushion: very round, a pastel of the colour, lit from above and shaded under its foot.
+//   glass    a clear pane: the wallpaper shows through, a bright rim, a streak of light across it.
+//   pill     a balloon: a full capsule with a high gloss, two small bubbles trailing off to its sender.
+//   sticker  cut out of paper: a thick white edge, its corner peeling up.
+//   pop      out of a comic: an ink outline, a pointed tail and a hard shadow.
+// Going from one to another, every part moves at once on one clock, read only as it is drawn.
+
+/** What a bubble is made of in one style. The amounts run from 0 to 1. */
+internal data class Finish(
+    val radius: Dp, val corner: Dp, val fill: Color, val ring: Color = Color.Transparent, val ringW: Dp = 0.dp,
+    val drop: Color = Color.Transparent, val dx: Dp = 0.dp, val dy: Dp = 0.dp,
+    val cushion: Float = 0f, val pane: Float = 0f, val gloss: Float = 0f, val dots: Float = 0f, val peel: Float = 0f, val point: Float = 0f,
+)
+
+private fun mixIn(a: Color, b: Color, amountOfB: Float) = lerp(a, b, amountOfB)
+
+internal fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette): Finish {
+    val dark = c.dark
+    val fill = if (mine) c.bubbleOut else c.bubbleIn
+    val t = if (tail) 1f else 0f
+    fun f(r: Dp, k: Dp) = Finish(r, if (tail) k else r, fill)
+    return when (style) {
+        "soft" -> f(26.dp, 14.dp).copy(cushion = 1f)
+        "glass" -> f(20.dp, 6.dp).copy(ring = if (mine) Color.White.copy(alpha = if (dark) 0.34f else 0.5f) else Color.White.copy(alpha = if (dark) 0.24f else 0.95f), ringW = 1.2.dp, pane = 1f)
+        "pill" -> f(26.dp, 26.dp).copy(gloss = 1f, dots = t, ring = if (mine) Color.Transparent else if (dark) Color(0x0FFFF8EB) else Color(0x0F1F1D1A), ringW = 1.dp)
+        "sticker" -> f(17.dp, 17.dp).copy(ring = if (dark) Color(0xFFF7F2E8) else Color.White, ringW = 3.dp, drop = Color.Black.copy(alpha = if (dark) 0.5f else 0.2f), dy = 1.5.dp, peel = t)
+        "pop" -> {
+            // The line is whatever stands out against the bubble: ink on a colour, paper round a black one.
+            val ink = if (dark) Color(0xFFF2EDE3) else Color(0xFF1F1D1A)
+            val line = if (fill.luminance() < 0.12f) Color(0xFFF7F2E8) else Color(0xFF1F1D1A)
+            f(13.dp, 13.dp).copy(ring = if (mine) line else ink, ringW = 2.dp, drop = ink, dx = if (mine) (-3).dp else 3.dp, dy = 3.5.dp, point = t)
+        }
+        else -> f(22.dp, 6.dp).copy(ring = if (mine) Color.Transparent else if (dark) Color(0x0DFFF8EB) else Color(0x121F1D1A), ringW = 1.dp)
+    }
+}
+
+private fun lerp(a: Finish, b: Finish, k: Float): Finish = if (k >= 1f) b else if (k <= 0f) a else Finish(
+    androidx.compose.ui.unit.lerp(a.radius, b.radius, k), androidx.compose.ui.unit.lerp(a.corner, b.corner, k), lerp(a.fill, b.fill, k), lerp(a.ring, b.ring, k), androidx.compose.ui.unit.lerp(a.ringW, b.ringW, k),
+    lerp(a.drop, b.drop, k), androidx.compose.ui.unit.lerp(a.dx, b.dx, k), androidx.compose.ui.unit.lerp(a.dy, b.dy, k),
+    mix(a.cushion, b.cushion, k), mix(a.pane, b.pane, k), mix(a.gloss, b.gloss, k), mix(a.dots, b.dots, k), mix(a.peel, b.peel, k), mix(a.point, b.point, k),
+)
+
+/** The bubble's outline: its body, and the comic's pointed tail where it has one (outside the body, on its sender's side). */
+private fun DrawScope.outline(f: Finish, mine: Boolean): Path {
+    val r = min(f.radius.toPx()); val k = min(f.corner.toPx())
+    val body = Path().apply {
+        addRoundRect(RoundRect(Rect(Offset.Zero, size), CornerRadius(if (mine) r else k), CornerRadius(if (mine) k else r), CornerRadius(r), CornerRadius(r)))
+    }
+    if (f.point > 0.01f) {
+        val out = 9.dp.toPx() * f.point
+        val x = if (mine) size.width else 0f
+        val s = if (mine) 1f else -1f
+        val y = 9.dp.toPx()
+        body.op(body, Path().apply { moveTo(x - s * 6.dp.toPx(), y); lineTo(x + s * out, y - 3.dp.toPx()); lineTo(x - s * 1.dp.toPx(), y + 12.dp.toPx()); close() }, PathOperation.Union)
+    }
+    if (f.peel > 0.01f) {
+        val q = 13.dp.toPx() * f.peel
+        body.op(body, Path().apply { if (mine) { moveTo(size.width - q, -4f); lineTo(size.width + 4f, q); lineTo(size.width + 4f, -4f) } else { moveTo(q, -4f); lineTo(-4f, q); lineTo(-4f, -4f) }; close() }, PathOperation.Difference)
+    }
+    return body
+}
+
+private fun DrawScope.min(v: Float) = kotlin.math.min(v, size.minDimension / 2f)
+
+private fun DrawScope.face(f: Finish, mine: Boolean, dark: Boolean) {
+    val path = outline(f, mine)
+    if (f.drop.alpha > 0.004f) translate(f.dx.toPx(), f.dy.toPx()) { drawPath(path, f.drop); if (f.ringW > 0.dp) drawPath(path, f.drop, style = Stroke(f.ringW.toPx() * 1f, join = StrokeJoin.Round)) }
+    if (f.dots > 0.01f) {
+        val s = if (mine) 1f else -1f
+        val x = if (mine) size.width else 0f
+        for ((dx, dy, r) in listOf(Triple(1.5f, 5.5f, 4.2f), Triple(7.5f, 0.5f, 2.3f))) {
+            val at = Offset(x + s * dx.dp.toPx(), size.height - dy.dp.toPx())
+            drawCircle(f.fill, r.dp.toPx() * f.dots, at)
+        }
+    }
+    drawPath(path, f.fill)
+    // The edge: inside the shape for a fine ring, astride it for paper and ink.
+    if (f.ring.alpha > 0.004f && f.ringW > 0.05.dp) {
+        val w = f.ringW.toPx()
+        if (f.pane > 0.01f) clipPath(path) { drawPath(path, Brush.linearGradient(listOf(f.ring, f.ring.copy(alpha = f.ring.alpha * mix(1f, 0.22f, f.pane)), f.ring.copy(alpha = f.ring.alpha * mix(1f, 0.6f, f.pane))), Offset.Zero, Offset(size.width, size.height)), style = Stroke(w * 2)) }
+        else if (f.peel > 0.01f || f.point > 0.01f || w > 1.6.dp.toPx()) drawPath(path, f.ring, style = Stroke(w, join = StrokeJoin.Round))
+        else clipPath(path) { drawPath(path, f.ring, style = Stroke(w * 2)) }
+    }
+    if (f.cushion > 0.01f || f.gloss > 0.01f || f.pane > 0.01f) clipPath(path) {
+        val h = size.height
+        if (f.cushion > 0.01f) {
+            drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = (if (dark) 0.10f else 0.55f) * f.cushion), 1f to Color.Transparent, endY = kotlin.math.min(h * 0.6f, 26.dp.toPx())))
+            drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = (if (dark) 0.22f else 0.09f) * f.cushion), startY = h - 12.dp.toPx(), endY = h))
+        }
+        if (f.gloss > 0.01f) {
+            // A balloon's light: a bright band along its top, well inside its edge.
+            val pad = 4.dp.toPx()
+            val band = kotlin.math.min(h * 0.42f, 15.dp.toPx())
+            drawRoundRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = (if (mine) 0.34f else if (dark) 0.12f else 0.9f) * f.gloss), Color.White.copy(alpha = 0.02f)), startY = 2.dp.toPx(), endY = 2.dp.toPx() + band), Offset(pad * 2, 2.dp.toPx()), Size(size.width - pad * 4, band), CornerRadius(band / 2))
+            drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = (if (mine) 0.2f else 0.05f) * f.gloss), startY = h * 0.45f, endY = h))
+        }
+        if (f.pane > 0.01f) {
+            // A streak of light leaning across the pane.
+            val w = size.width
+            drawRect(Brush.linearGradient(0f to Color.Transparent, 0.36f to Color.Transparent, 0.43f to Color.White.copy(alpha = (if (dark) 0.09f else 0.26f) * f.pane), 0.55f to Color.White.copy(alpha = (if (dark) 0.04f else 0.1f) * f.pane), 0.56f to Color.Transparent, 1f to Color.Transparent, start = Offset(0f, h), end = Offset(kotlin.math.min(w, h * 3f), 0f)))
+        }
+    }
+    if (f.peel > 0.01f) {
+        // The corner turned back: the paper's own back, and the shade it throws on the bubble.
+        val q = 13.dp.toPx() * f.peel
+        val x = if (mine) size.width else 0f
+        val s = if (mine) -1f else 1f
+        val fold = Path().apply { moveTo(x + s * q, 0f); lineTo(x, q); quadraticTo(x + s * q * 0.95f, q * 1.02f, x + s * q, 0f); close() }
+        translate(s * 1.5.dp.toPx(), 1.5.dp.toPx()) { drawPath(fold, Color.Black.copy(alpha = 0.2f * f.peel)) }
+        drawPath(fold, Brush.linearGradient(listOf(Color(0xFFFFFFFF), Color(0xFFD9D3C6)), Offset(x + s * q * 0.4f, q * 0.4f), Offset(x + s * q, q)))
+    }
+}
+
+private fun mix(a: Float, b: Float, k: Float) = a + (b - a) * k
+private val TURN = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+
+/** The bubble's face in a style, drawn behind what it holds, and what it holds cut to the body's corners. */
+@Composable
+internal fun Modifier.bubbleFace(style: String, mine: Boolean, tail: Boolean, c: Palette): Modifier {
+    val to = finishOf(style, mine, tail, c)
+    val state = remember { FaceState(to, style) }
+    // The change is noted as the new style is composed, so the first frame already draws the old one going over.
+    if (state.style != style) { state.from = state.now(); state.style = style; state.to = to; state.over = Animatable(0f) } else state.to = to
+    val over = state.over
+    LaunchedEffect(over) { if (over.value < 1f) over.animateTo(1f, tween(520, easing = TURN)) }
+    return this
+        .drawBehind { face(state.now(), mine, c.dark) }
+        .graphicsLayer {
+            val f = state.now()
+            val r = f.radius; val k = f.corner
+            clip = true
+            shape = if (mine) RoundedCornerShape(topStart = r, topEnd = k, bottomEnd = r, bottomStart = r) else RoundedCornerShape(topStart = k, topEnd = r, bottomEnd = r, bottomStart = r)
+        }
+}
+
+private class FaceState(first: Finish, var style: String) {
+    var from = first
+    var to = first
+    var over: Animatable<Float, androidx.compose.animation.core.AnimationVector1D> by mutableStateOf(Animatable(1f))
+    fun now() = lerp(from, to, over.value)
+}

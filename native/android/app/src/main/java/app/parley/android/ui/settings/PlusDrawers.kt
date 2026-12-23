@@ -90,8 +90,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * With Plus, each thing it gives in its own drawer (plus.tsx, plus-pages.tsx, plus-looks.tsx): the sticker sets, the app's
- * colour, the ringtones, the lists, the whole looks, the bubbles and the chat's header. A pick shows at once and is saved to
+ * With Plus, each thing it gives in its own drawer (plus.tsx, plus-pages.tsx): the sticker sets, the app's
+ * colour, the ringtones, the lists, the bubbles and the chat's header. A pick shows at once and is saved to
  * the account, so the website and the account's other devices take it too.
  */
 /** Whether this account has Parley Plus: the account's Plus switched on and its status saying so (usePlusPlace.has). */
@@ -108,7 +108,6 @@ object PlusDrawers {
             "colours" -> { mixerOpen.value = false; Sheets.show(t("settings.section.plusColour")) { _ -> ColoursBody() } }
             "ringtones" -> Sheets.show(t("settings.ringtone.title")) { close -> RingtonesBody(close) }
             "lists" -> Sheets.show(null) { close -> FoldersBody(close) }
-            "looks" -> Sheets.show(t("settings.plus.row.looks")) { _ -> LooksBody() }
             // "Use premium chat themes": the chat themes themselves, for every chat.
             "wallpapers" -> app.parley.android.ui.thread.Wallpapers.open()
             "bubbles" -> Sheets.show(t("settings.plus.row.bubbles")) { _ -> BubblesBody() }
@@ -198,7 +197,7 @@ object PlusDrawers {
                         Box(
                             Modifier.size(68.dp).semantics { contentDescription = label }.press(scaleTo = 0.94f) {
                                 if (id == null) mixing = !mixing
-                                else if (id != chosen) { chosen = id; liveHex = null; app.parley.android.ui.theme.ThemeReveal.run { PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) } }
+                                else if (id != chosen) { chosen = id; liveHex = null; PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) }
                             },
                             contentAlignment = Alignment.Center,
                         ) {
@@ -236,7 +235,7 @@ object PlusDrawers {
                 }
             }
             // The mixer folds open under the colours from the pipette, and folds away with Done or a second tap on it.
-            AnimatedVisibility(mixing, enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 380f)) + fadeIn(tween(220)), exit = shrinkVertically(tween(260)) + fadeOut(tween(160))) {
+            Wallpapers.Folding(mixing) {
                 Box(Modifier.widthIn(max = 420.dp).fillMaxWidth().padding(top = 10.dp, bottom = 6.dp)) {
                     Wallpapers.ColourMixer(
                         start = custom?.let { "#" + it.substring(2) } ?: "#3a7bd5",
@@ -248,7 +247,7 @@ object PlusDrawers {
                             val id = "c-" + hex.removePrefix("#").lowercase()
                             if (id != chosen) {
                                 chosen = id
-                                app.parley.android.ui.theme.ThemeReveal.run { PlusColours.live.value = null; save(JSONObject().put("plusTheme", id)) }
+                                PlusColours.live.value = null; save(JSONObject().put("plusTheme", id))
                             }
                         },
                         onDone = { mixing = false },
@@ -314,105 +313,6 @@ object PlusDrawers {
         }
     }
 
-    // ----- Whole looks (plus-looks.tsx) -----
-
-    private class Look(val id: String, val name: String, val colour: String, val wallpaper: String, val icon: String, val ringtone: String)
-
-    private val LOOKS = listOf(
-        Look("classic", "settings.plus.chatStyle.classic", "ink", "default", "default", "classic"),
-        Look("dawn", "settings.plus.wallpaper.dawn", "coral", "plus-dawn", "sunset", "murmur"),
-        Look("tide", "settings.plus.colour.tide", "tide", "plus-lagoon", "tide", "harbour"),
-        Look("ember", "settings.plus.colour.ember", "ember", "plus-ember", "ember", "lantern"),
-        Look("fern", "settings.plus.colour.fern", "fern", "plus-moss", "fern", "marimba"),
-        Look("dusk", "settings.plus.colour.dusk", "dusk", "plus-nocturne", "dusk", "orbit"),
-        Look("rose", "settings.plus.colour.rose", "rose", "plus-blossom", "rose", "carnival"),
-    )
-
-    @Composable
-    private fun LooksBody() {
-        val c = P.colors
-        val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
-        var current by remember { mutableStateOf(settings.optString("plusLook").ifEmpty { "classic" }) }
-        // Each look as a phone big enough to read (about half the screen wide, the next one peeking in), the drawer no taller
-        // than one row of them: the look is judged by its colours, so they're shown at a size where the colours can be seen.
-        val cardW = (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.5f).coerceIn(150f, 230f).dp
-        Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-            Txt(t("settings.plus.looksNote"), P.type.subhead, color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp))
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                LOOKS.forEach { look ->
-                    val on = look.id == current
-                    // No shrink while it's held: scaling the little phone made its ring and hairlines shimmer and jump.
-                    Column(Modifier.width(cardW).press(scaleTo = 1f) {
-                        if (on) return@press
-                        current = look.id
-                        // A ringtone someone picked themselves stays; Parley's own, or one a look set, goes with the look.
-                        val ring = settings.optString("ringtone", "classic")
-                        val lookRing = ring == "classic" || LOOKS.any { it.ringtone == ring }
-                        app.parley.android.ui.theme.ThemeReveal.run {
-                            save(JSONObject().put("plusLook", if (look.id == "classic") "" else look.id).put("plusTheme", look.colour).put("appIcon", look.icon)
-                                .put("wallpaperDefault", look.wallpaper).put("bubbleDefault", "plain").apply { if (lookRing) put("ringtone", look.ringtone) })
-                        }
-                    }) {
-                        LookScreen(look, on)
-                        Txt(t(look.name), P.type.bodyMedium.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(start = 6.dp, top = 10.dp))
-                        Row(Modifier.padding(start = 6.dp, top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Icon(Lucide.music2, c.mutedForeground, size = 12.dp, stroke = 2f)
-                            Txt(t("settings.ringtone.${look.ringtone}"), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    /** One look on a small phone, drawn in the look itself, whatever the page around it wears. */
-    @Composable
-    private fun LookScreen(look: Look, on: Boolean) {
-        val base = if (P.colors.dark) app.parley.android.ui.theme.Dark else app.parley.android.ui.theme.Light
-        val palette = remember(look.id, base) { PlusColours.apply(base, look.colour, if (look.id == "classic") null else look.id) }
-        val outer = P.colors
-        val ring by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "lookRing")
-        CompositionLocalProvider(LocalPalette provides palette) {
-            val c = P.colors
-            val shape = RoundedCornerShape(28.dp)
-            Column(
-                Modifier.fillMaxWidth().aspectRatio(0.52f)
-                    .softShadow(shape, Shadow(radius = 28.dp, spread = (-20).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 14.dp)))
-                    .choiceRing(ring, 28.dp, outer.foreground, outer.border)
-                    .clip(shape).background(c.background),
-            ) {
-                Row(Modifier.fillMaxWidth().background(c.chrome).padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SiteArt(if (look.icon == "default") "/icon-192.png" else "/plus-icons/${look.icon}-192.png", Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)))
-                    Column {
-                        Txt(PREVIEW_NAME, P.type.caption.copy(fontSize = 11.sp, lineHeight = 13.sp), color = c.foreground, weight = FontWeight.SemiBold, maxLines = 1)
-                        Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 9.sp, lineHeight = 11.sp), color = c.mutedForeground, maxLines = 1)
-                    }
-                }
-                Box(Modifier.weight(1f).fillMaxWidth()) {
-                    Wallpapers.Layer(look.wallpaper, maxSide = 640)
-                    Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PREVIEW_LINES.forEach { (mine, key) ->
-                            Box(Modifier.fillMaxWidth(), contentAlignment = if (mine) Alignment.CenterEnd else Alignment.CenterStart) {
-                                Box(
-                                    Modifier.fillMaxWidth(0.86f).wrapContentWidth(if (mine) Alignment.End else Alignment.Start)
-                                        .clip(if (mine) RoundedCornerShape(10.dp, 3.dp, 10.dp, 10.dp) else RoundedCornerShape(3.dp, 10.dp, 10.dp, 10.dp))
-                                        .then(if (mine) Modifier.background(Brush.linearGradient(listOf(c.metalTop, c.metalMid))) else Modifier.background(c.bubbleIn))
-                                        .padding(horizontal = 8.dp, vertical = 5.dp),
-                                ) { Txt(plainLine(t(key)), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 12.sp), color = if (mine) c.metalText else c.foreground, maxLines = 2) }
-                            }
-                        }
-                    }
-                }
-                Row(Modifier.fillMaxWidth().background(c.chrome).padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.weight(1f).height(28.dp).clip(CircleShape).background(c.field).border(1.dp, c.border, CircleShape).padding(horizontal = 10.dp), contentAlignment = Alignment.CenterStart) {
-                        Txt(t("thread.composer.placeholder"), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 12.sp), color = c.mutedForeground, maxLines = 1)
-                    }
-                    Box(Modifier.size(28.dp).metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) { Icon(Lucide.mic, c.metalText, size = 12.dp, stroke = 2.2f) }
-                }
-            }
-        }
-    }
-
     // ----- Bubbles -----
 
     @Composable
@@ -432,7 +332,7 @@ object PlusDrawers {
                 Wallpapers.Layer(wall, maxSide = 900)
                 StyledChat(shape, colour, big = true, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
             }
-            PLUS_BUBBLES.chunked(3).forEach { row ->
+            PLUS_BUBBLES.chunked(2).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { id ->
                         val on = shape == id
@@ -448,9 +348,9 @@ object PlusDrawers {
                                 }.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            Box(Modifier.fillMaxWidth().height(60.dp).clip(RoundedCornerShape(14.dp))) {
+                            Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(15.dp))) {
                                 Wallpapers.Layer(wall, maxSide = 900)
-                                StyledChat(id, colour, big = false, Modifier.align(Alignment.Center).padding(horizontal = 8.dp))
+                                StyledChat(id, colour, big = false, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
                             }
                             Txt(t("thread.wallpaper.bubble.$id"), P.type.subhead.copy(fontSize = 13.5.sp), color = if (on) c.foreground else c.foreground.copy(alpha = 0.7f), weight = if (on) FontWeight.SemiBold else FontWeight.Medium)
                         }
@@ -472,9 +372,9 @@ object PlusDrawers {
             bubbleStyled(coloured, style)
         }
         // Big ones ease from style to style (the small swatches are each one style and never change).
-        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette, style) else palette, LocalBubbleStyle provides style, app.parley.android.ui.thread.LocalSoftBubbleShadow provides false) {
+        CompositionLocalProvider(LocalPalette provides if (big) easedBubbles(palette, style) else palette, LocalBubbleStyle provides style) {
             val c = P.colors
-            Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (big) 8.dp else 5.dp)) {
+            Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(if (big) 10.dp else 9.dp)) {
                 if (big) {
                     // plus-deck.tsx BubbleChat: the words, and the time at the end of their last line.
                     val words = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
@@ -492,9 +392,9 @@ object PlusDrawers {
                     }
                 } else {
                     // The swatch's own two short lines, so each style is seen with words in it.
-                    val tiny = P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 11.sp)
-                    BubbleFace(false, true, Modifier.align(Alignment.Start)) { Txt(plainLine(t("settings.plus.previewIn")), tiny, color = c.foreground, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)) }
-                    BubbleFace(true, true, Modifier.align(Alignment.End)) { Txt(plainLine(t("settings.plus.previewOut")), tiny, color = c.bubbleOutText, maxLines = 1, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) }
+                    val tiny = P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.5.sp)
+                    BubbleFace(false, true, Modifier.align(Alignment.Start)) { Txt(plainLine(t("settings.plus.previewIn")), tiny, color = c.foreground, maxLines = 1, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
+                    BubbleFace(true, true, Modifier.align(Alignment.End)) { Txt(plainLine(t("settings.plus.previewOut")), tiny, color = c.bubbleOutText, maxLines = 1, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) }
                 }
             }
         }
@@ -550,7 +450,7 @@ object PlusDrawers {
             SiteArt(icon, Modifier.size(26.dp).clip(CircleShape))
             Column(Modifier.weight(1f)) {
                 Txt(t("settings.plus.iconDefault"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), weight = FontWeight.SemiBold, maxLines = 1)
-                Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 11.sp), color = c.liveInk, weight = FontWeight.Medium, maxLines = 1)
+                Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.5.sp), color = c.liveInk, weight = FontWeight.Medium, maxLines = 1)
             }
             Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 14.dp, stroke = 1.8f)
             Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 13.dp, stroke = 1.8f)

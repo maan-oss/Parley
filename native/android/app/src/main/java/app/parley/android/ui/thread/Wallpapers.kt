@@ -65,11 +65,15 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -193,7 +197,7 @@ object Wallpapers {
 
     // ----- Drawing a theme -----
 
-    private val memory = android.util.LruCache<String, Bitmap>(6)
+    private val memory = object : android.util.LruCache<String, Bitmap>(64 * 1024 * 1024) { override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount }
 
     /** The set of pictures in public/wallpapers; raised when they are redrawn (2: December 2026, painted again). */
     private const val PICTURE_SET = 2
@@ -206,10 +210,24 @@ object Wallpapers {
         val disk = File(dir, "$file.$PICTURE_SET.webp")
         if (!disk.exists()) dir.listFiles { f -> f.name.startsWith("$file.") && f.name != disk.name }?.forEach { it.delete() }
         if (!disk.exists()) {
-            val bytes = try { ParleyApp.instance.repo.engine.wallpaperFile(file) } catch (e: Exception) { return@withContext null }
-            disk.writeBytes(bytes)
+            // Tried again a few times: a request dropped once left that theme empty for good.
+            var bytes: ByteArray? = null
+            for (wait in longArrayOf(0, 600, 1800, 4000, 9000)) {
+                kotlinx.coroutines.delay(wait)
+                bytes = try { ParleyApp.instance.repo.engine.wallpaperFile(file) } catch (e: Exception) { null }
+                if (bytes != null) break
+            }
+            if (bytes == null) return@withContext null
+            // Written beside its place and then moved into it: leaving the screen half way through a write kept half a picture,
+            // which never drew again.
+            val part = File.createTempFile("part", null, dir)
+            part.writeBytes(bytes)
+            if (!part.renameTo(disk)) part.delete()
         }
-        decode(disk.readBytes(), maxSide)?.also { memory.put("f:$file@$maxSide", it) }
+        val got = runCatching { decode(disk.readBytes(), maxSide) }.getOrNull()
+        // One kept broken by an earlier version goes, and is fetched whole next time.
+        if (got == null) disk.delete()
+        got?.also { memory.put("f:$file@$maxSide", it) }
     }
 
     private suspend fun assetBitmap(path: String, maxSide: Int): Bitmap? = withContext(Dispatchers.IO) {
@@ -260,7 +278,9 @@ object Wallpapers {
                         else -> WallData.FILES[id]?.let { fileBitmap(if (dark && id in WallData.NIGHT) "$it-night" else it, side) }
                     }
                 }
+                // Its small copy, kept in the app, stands in until the whole picture is here (or where it can't be had).
                 Crossfade(bmp, modifier.fillMaxSize(), animationSpec = tween(360), label = "wall") { b ->
+                    if (b == null && photo == null) Box(Modifier.fillMaxSize()) { TileFill(id) }
                     if (b != null) Box(Modifier.fillMaxSize()) {
                         Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = if (id.startsWith("plus-") || id.startsWith("doodle-") || id in DRAWN) Alignment.TopCenter else Alignment.Center)
                         // A photo of the person's own takes a light veil of the page (24%), and every picture the night's dimming.
@@ -339,28 +359,30 @@ object Wallpapers {
 
     // ----- The sheet -----
 
-    /** Opens the chat theme sheet: for one chat (its id and the chat as the server keeps it), or the default for every chat. */
-    fun open(chatId: String? = null, raw: String? = null, backgroundOnly: Boolean = false, startTab: String = "background") = Sheets.show(t("thread.wallpaper.title")) { _ -> Body(chatId, raw, backgroundOnly, startTab = startTab) }
+    /**
+     * Opens the chat themes, for one chat (its id and the chat as the server keeps it) or the default for every chat; or, with
+     * `startTab` "chat", the chat colours, a drawer of their own.
+     */
+    fun open(chatId: String? = null, raw: String? = null, backgroundOnly: Boolean = false, startTab: String = "background") {
+        val colours = startTab == "chat"
+        Sheets.show(t(if (colours) "settings.appearance.chatColour" else "settings.chats.theme")) { _ -> if (colours) Colours(chatId, raw) else Body(chatId, raw, backgroundOnly) }
+    }
 
     /** A theme picked for something else (a folder's): over the form that asked, saved by it, not here. */
     fun pick(current: String, onPick: (String) -> Unit) = Sheets.push(t("thread.wallpaper.title")) { _ -> Body(null, null, true, current, onPick) }
 
     @Composable
-    private fun Body(chatId: String?, raw: String?, backgroundOnly: Boolean, current: String? = null, onPick: ((String) -> Unit)? = null, startTab: String = "background") {
+    private fun Body(chatId: String?, raw: String?, backgroundOnly: Boolean, current: String? = null, onPick: ((String) -> Unit)? = null) {
         val repo = ParleyApp.instance.repo
         val c = P.colors
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         val settings by repo.settings.collectAsStateWithLifecycle()
-        var tab by remember { mutableStateOf(startTab) }
         // A pick shows at once, before the app has caught up (useQuickPick).
         var wall by remember { mutableStateOf(current ?: raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")) }
-        var bubble by remember { mutableStateOf(raw?.let { runCatching { JSONObject(it).optString("bubble") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("bubbleDefault", DEFAULT_BUBBLE)) }
         var busy by remember { mutableStateOf(false) }
         var selecting by remember { mutableStateOf(false) }
         val picked = remember { mutableStateListOf<String>() }
-        var mixing by remember { mutableStateOf(false) }
-        var mixLive by remember { mutableStateOf<String?>(null) }
         val plus = remember { app.parley.android.ui.settings.hasPlus() }
         val photos = remember(settings) {
             val out = mutableListOf<String>()
@@ -375,11 +397,6 @@ object Wallpapers {
             else
             if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("wallpaper", id)).toString()) } }
             else repo.changeSettings(JSONObject().put("wallpaperDefault", id))
-        }
-        val setBubble = { id: String ->
-            bubble = id
-            if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("bubble", id)).toString()) } }
-            else repo.changeSettings(JSONObject().put("bubbleDefault", id))
         }
         // A photo of the person's own: framed the shape of this screen, sent up as a JPEG, added to the list, and chosen.
         val screen = LocalConfiguration.current
@@ -410,11 +427,12 @@ object Wallpapers {
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
-            if (!backgroundOnly) {
-                Segmented(listOf("background" to t("thread.wallpaper.tabBackground"), "chat" to t("thread.wallpaper.tabChat")), tab, Modifier.padding(bottom = 16.dp)) { tab = it }
+            // One chat's bubble colour is a drawer of its own, over this one.
+            if (chatId != null && !backgroundOnly) app.parley.android.ui.settings.SettingRow(Lucide.palette, t("settings.appearance.chatColour"), last = true) {
+                Sheets.push(t("settings.appearance.chatColour")) { _ -> Colours(chatId, raw) }
             }
-            Crossfade(if (backgroundOnly) "background" else tab, animationSpec = tween(180), label = "tab") { which ->
-                if (which == "background") Column {
+            Column {
+                Column {
                     if (selecting || photos.isNotEmpty()) Row(Modifier.fillMaxWidth().height(32.dp).padding(bottom = 0.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (selecting) {
                             Txt(t("thread.wallpaper.selected", "n" to picked.size), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.weight(1f))
@@ -442,56 +460,113 @@ object Wallpapers {
                             }
                         }
                     }
-                    for (id in WallData.ARTWORK) tiles += { ThemeTile(name(id), wall == id, disabled = selecting, onClick = { setWall(id) }) { TileFill(id) } }
+                    val tile = { id: String -> @Composable { ThemeTile(name(id), wall == id, disabled = selecting, onClick = { setWall(id) }) { TileFill(id) } } }
+                    tiles += tile("default")
                     Grid(tiles)
+                    // In sections, as the website lists them: photographs, glass, doodles, pictures.
+                    val rest = WallData.ARTWORK.filter { it != "default" }
+                    for ((title, ids) in listOf(
+                        "media.attach.photos" to rest.filter { it.startsWith("photo-") }, "thread.wallpaper.bubble.glass" to rest.filter { it.startsWith("glass-") },
+                        "settings.wallpaper.doodles" to rest.filter { it.startsWith("doodle-") }, "settings.wallpaper.pictures" to rest.filter { !it.startsWith("photo-") && !it.startsWith("glass-") && !it.startsWith("doodle-") },
+                    )) {
+                        Txt(t(title), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.padding(top = 24.dp, bottom = 4.dp))
+                        Grid(ids.map(tile))
+                    }
                     if (plus) {
                         Txt(t("settings.plus.wallpapersGroup"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.padding(top = 24.dp, bottom = 4.dp))
                         Grid(WallData.PLUS.map { id -> @Composable { ThemeTile(name(id), wall == id, disabled = selecting, onClick = { setWall(id) }) { TileFill(id) } } })
                     }
-                } else Column {
-                    // The chat as it will look: its background, a bubble from them and one of yours in the colour picked.
-                    val effective = if (bubble == "default") chatBubble(null, settings) else bubble
-                    val bubbleHex = bubbleColour(effective)
-                    val defaultOn = (if (chatId != null) bubble == "default" else bubble == DEFAULT_BUBBLE) || bubbleHex == DEFAULT_BUBBLE_COLOUR
-                    val customOn = bubbleHex != null && bubbleHex != DEFAULT_BUBBLE_COLOUR && bubbleHex !in SET_COLOURS
-                    val preview = bubblePalette(c, "$DEFAULT_BUBBLE@${mixLive ?: bubbleHex ?: DEFAULT_BUBBLE_COLOUR}", wall, null)
-                    Box(Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(22.dp)).background(c.background).border(1.dp, c.glassLine, RoundedCornerShape(22.dp))) {
-                        val shown = if (wall == "default" && chatId != null) settings.optString("wallpaperDefault", "default") else wall
-                        if (PHOTO.matches(shown)) PhotoFill(shown) else TileFill(shown, cover = true)
-                        Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
-                            // Their line and yours, in real words with their times (plus-deck.tsx BubbleChat), yours in the colour picked.
-                            val words = P.type.body.copy(fontSize = 14.sp, lineHeight = 18.sp)
-                            val small = P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 15.sp)
-                            val nine = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 41) }.timeInMillis
-                            Box(Modifier.fillMaxWidth(0.86f).wrapContentWidth(Alignment.Start).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(c.bubbleIn)) {
-                                app.parley.android.ui.settings.PreviewWords(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), app.parley.android.data.Fmt.clock(nine), words, small, c.foreground, c.mutedForeground, Modifier.padding(start = 13.dp, end = 11.dp, top = 8.dp, bottom = 7.dp))
-                            }
-                            Box(Modifier.align(Alignment.End).fillMaxWidth(0.86f).wrapContentWidth(Alignment.End).clip(RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(preview.bubbleOut)) {
-                                app.parley.android.ui.settings.PreviewWords(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), app.parley.android.data.Fmt.clock(nine + 60_000), words, small, preview.bubbleOutText, preview.bubbleOutText.copy(alpha = 0.65f), Modifier.padding(start = 13.dp, end = 11.dp, top = 8.dp, bottom = 7.dp))
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    val dots = mutableListOf<@Composable () -> Unit>()
-                    dots += { ColourDot(DEFAULT_BUBBLE_COLOUR, defaultOn) { setBubble(if (chatId != null) "default" else DEFAULT_BUBBLE) } }
-                    for (h in SET_COLOURS) dots += { ColourDot(h, bubbleHex == h) { setBubble("$DEFAULT_BUBBLE@$h") } }
-                    dots += { RainbowDot(customOn || mixing) { mixing = !mixing } }
-                    Column(Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        dots.chunked(8).forEach { row ->
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                row.forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { it() } }
-                                repeat(8 - row.size) { Spacer(Modifier.weight(1f)) }
-                            }
-                        }
-                    }
-                    AnimatedVisibility(mixing, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                        Box(Modifier.padding(top = 20.dp, bottom = 4.dp)) {
-                            ColourMixer(bubbleHex ?: DEFAULT_BUBBLE_COLOUR, { mixLive = it }, { setBubble("$DEFAULT_BUBBLE@$it"); mixLive = null }) { mixing = false }
-                        }
-                    }
                 }
             }
         }
+    }
+
+    /** The colour of your bubbles, for one chat or every one: the chat as it will look, the colours, and any other mixed by hand. */
+    @Composable
+    private fun Colours(chatId: String?, raw: String?) {
+        val repo = ParleyApp.instance.repo
+        val c = P.colors
+        val scope = rememberCoroutineScope()
+        val settings by repo.settings.collectAsStateWithLifecycle()
+        val wall = raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")
+        var bubble by remember { mutableStateOf(raw?.let { runCatching { JSONObject(it).optString("bubble") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("bubbleDefault", DEFAULT_BUBBLE)) }
+        var mixing by remember { mutableStateOf(false) }
+        var mixLive by remember { mutableStateOf<String?>(null) }
+        val setBubble = { id: String ->
+            bubble = id
+            if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("bubble", id)).toString()) } }
+            else repo.changeSettings(JSONObject().put("bubbleDefault", id))
+        }
+        // The Plus style of the bubbles stays: only their colour is chosen here.
+        val style = bubbleShapeOf(if (bubble == "default") chatBubble(null, settings) else bubble)
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+        // The chat as it will look: its background, a bubble from them and one of yours in the colour picked.
+        val effective = if (bubble == "default") chatBubble(null, settings) else bubble
+        val bubbleHex = bubbleColour(effective)
+        val defaultOn = (if (chatId != null) bubble == "default" else bubble == style) || bubbleHex == DEFAULT_BUBBLE_COLOUR
+        val customOn = bubbleHex != null && bubbleHex != DEFAULT_BUBBLE_COLOUR && bubbleHex !in SET_COLOURS
+        val preview = bubblePalette(c, "$DEFAULT_BUBBLE@${mixLive ?: bubbleHex ?: DEFAULT_BUBBLE_COLOUR}", wall, null)
+        Box(Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(22.dp)).background(c.background).border(1.dp, c.glassLine, RoundedCornerShape(22.dp))) {
+            val shown = if (wall == "default" && chatId != null) settings.optString("wallpaperDefault", "default") else wall
+            if (PHOTO.matches(shown)) PhotoFill(shown) else TileFill(shown, cover = true)
+            Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+                // Their line and yours, in real words with their times (plus-deck.tsx BubbleChat), yours in the colour picked.
+                val words = P.type.body.copy(fontSize = 14.sp, lineHeight = 18.sp)
+                val small = P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 15.sp)
+                val nine = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 41) }.timeInMillis
+                Box(Modifier.fillMaxWidth(0.86f).wrapContentWidth(Alignment.Start).clip(RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(c.bubbleIn)) {
+                    app.parley.android.ui.settings.PreviewWords(t("settings.appearance.previewIn").replace(Regex("\\p{So}"), "").trim(), app.parley.android.data.Fmt.clock(nine), words, small, c.foreground, c.mutedForeground, Modifier.padding(start = 13.dp, end = 11.dp, top = 8.dp, bottom = 7.dp))
+                }
+                Box(Modifier.align(Alignment.End).fillMaxWidth(0.86f).wrapContentWidth(Alignment.End).clip(RoundedCornerShape(topStart = 18.dp, topEnd = 6.dp, bottomEnd = 18.dp, bottomStart = 18.dp)).background(preview.bubbleOut)) {
+                    app.parley.android.ui.settings.PreviewWords(t("settings.appearance.previewOut").replace(Regex("\\p{So}"), "").trim(), app.parley.android.data.Fmt.clock(nine + 60_000), words, small, preview.bubbleOutText, preview.bubbleOutText.copy(alpha = 0.65f), Modifier.padding(start = 13.dp, end = 11.dp, top = 8.dp, bottom = 7.dp))
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        val dots = mutableListOf<@Composable () -> Unit>()
+        dots += { ColourDot(DEFAULT_BUBBLE_COLOUR, defaultOn) { setBubble(if (chatId != null) "default" else style) } }
+        for (h in SET_COLOURS) dots += { ColourDot(h, bubbleHex == h) { setBubble("$style@$h") } }
+        dots += { RainbowDot(customOn) { mixing = !mixing } }
+        Column(Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            dots.chunked(8).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { it() } }
+                    repeat(8 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+            Folding(mixing) {
+                Box(Modifier.padding(top = 20.dp, bottom = 4.dp)) {
+                    ColourMixer(bubbleHex ?: DEFAULT_BUBBLE_COLOUR, { mixLive = it }, { setBubble("$style@$it"); mixLive = null }) { mixing = false }
+                }
+            }
+        }
+    }
+
+    /**
+     * A part of a drawer that opens and folds away, and the drawer with it, as one: a single spring gives the part its height, and the
+     * drawer is exactly as tall as what it holds at every step (its own spring stands aside).
+     */
+    @Composable
+    internal fun Folding(open: Boolean, content: @Composable () -> Unit) {
+        val sheet = app.parley.android.ui.components.LocalSheet.current
+        val still = app.parley.android.ui.theme.LocalReduceMotion.current
+        val k = remember { androidx.compose.animation.core.Animatable(if (open) 1f else 0f) }
+        LaunchedEffect(open) {
+            if (k.value == (if (open) 1f else 0f)) return@LaunchedEffect
+            sheet?.selfSized = true
+            try {
+                if (still) k.snapTo(if (open) 1f else 0f) else k.animateTo(if (open) 1f else 0f, app.parley.android.ui.theme.Motion.springOf(if (open) 0.42f else 0.36f))
+                androidx.compose.runtime.withFrameNanos { }
+            } finally { sheet?.selfSized = false }
+        }
+        val there by remember { androidx.compose.runtime.derivedStateOf { k.value > 0.001f } }
+        if (open || there) Box(
+            Modifier.fillMaxWidth().graphicsLayer { clip = k.value < 0.999f }.layout { m, cons ->
+                val p = m.measure(cons)
+                layout(p.width, (p.height * k.value).toInt().coerceAtLeast(0)) { p.place(0, 0) }
+            },
+        ) { content() }
     }
 
     /** Three across, 12 between them and 16 between rows (grid-cols-3 gap-x-3 gap-y-4). */
@@ -567,10 +642,12 @@ object Wallpapers {
         val c = P.colors
         val rainbow = listOf(0xFFFF5F6D, 0xFFFFB347, 0xFFF7F35B, 0xFF5BE39A, 0xFF4FC3F7, 0xFF8F7CFF, 0xFFF06AC8, 0xFFFF5F6D).map { Color(it) }
         Box(Modifier.widthIn(max = 44.dp).fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
-            Box(Modifier.fillMaxSize().press(scaleTo = 0.9f, onClick = onToggle).clip(CircleShape).drawBehind { drawCircle(Brush.sweepGradient(rainbow)) })
+            Box(Modifier.fillMaxSize().semantics { contentDescription = t("thread.wallpaper.customColour") }.press(scaleTo = 0.9f, onClick = onToggle).clip(CircleShape).drawBehind { drawCircle(Brush.sweepGradient(rainbow)) })
             if (on) Box(Modifier.fillMaxSize().drawBehind { drawCircle(c.foreground, size.minDimension / 2 + 3.5.dp.toPx(), style = Stroke(2.dp.toPx())) })
         }
     }
+
+    private val HUES = listOf(0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000).map { Color(it) }
 
     /** pickers.tsx ColourMixer: a field for how strong and how light, the hue strip, and the colour with its code and Done. */
     @Composable
@@ -580,7 +657,6 @@ object Wallpapers {
         var h by remember { mutableStateOf(hsv[0]) }
         var s by remember { mutableStateOf(hsv[1]) }
         var v by remember { mutableStateOf(hsv[2]) }
-        var held by remember { mutableStateOf(false) }
         val current = String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)
         // Read when called, never as it was when the gestures were first set up: the gestures are made once, and a commit that
         // kept the first colour it saw handed back the starting colour, not the one picked.
@@ -589,40 +665,20 @@ object Wallpapers {
         fun now() = String.format("#%06x", android.graphics.Color.HSVToColor(floatArrayOf(h, s, v)) and 0xFFFFFF)
         val commit = { kept.value(now()) }
         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            // The square: its knob's middle reaches 14 in from every edge, so the whole knob always shows, even in a corner.
-            val knob = 14.dp
-            Box(
-                Modifier.fillMaxWidth().aspectRatio(2f)
-                    .pointerInput(Unit) {
-                        val m = knob.toPx()
-                        fun reach(p: Offset) { s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); live.value(now()) }
-                        detectDragGestures(onDragStart = { held = true; reach(it) }, onDragEnd = { held = false; commit() }, onDragCancel = { held = false; commit() }) { ch, _ -> reach(ch.position) }
-                    }
-                    .pointerInput(Unit) { val m = knob.toPx(); detectTapGestures { p -> s = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f); v = 1f - ((p.y - m) / (size.height - 2 * m)).coerceIn(0f, 1f); commit() } },
+            // The square and the hue strip under it, each with a knob that lifts into glass (GlassPad).
+            val r = 14.dp
+            app.parley.android.ui.components.GlassPad(
+                s, 1f - v, hex(current), { x, y -> s = x; v = 1f - y; live.value(now()) }, Modifier.fillMaxWidth().aspectRatio(2f), onDone = commit,
             ) {
-                Box(
-                    Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)).drawBehind {
-                        drawRect(Brush.horizontalGradient(listOf(Color.White, Color.hsv(h, 1f, 1f)), startX = knob.toPx(), endX = size.width - knob.toPx()))
-                        drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = knob.toPx(), endY = size.height - knob.toPx()))
-                    },
-                )
-                val k by animateFloatAsState(if (held) 1.28f else 1f, label = "knob")
-                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-                    Box(
-                        Modifier.offset((maxWidth - knob * 2) * s, (maxHeight - knob * 2) * (1 - v)).size(knob * 2).androidxScale(k)
-                            .shadow(4.dp, CircleShape).clip(CircleShape).background(hex(current)).border(3.dp, Color.White, CircleShape),
-                    )
-                }
+                val round = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx())
+                drawRoundRect(Brush.horizontalGradient(listOf(Color.White, Color.hsv(h, 1f, 1f)), startX = r.toPx(), endX = size.width - r.toPx()), cornerRadius = round)
+                drawRoundRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black), startY = r.toPx(), endY = size.height - r.toPx()), cornerRadius = round)
             }
-            // The hue strip: a thin rainbow 16 high in a 28 high reach, its knob centred on it and always whole at either end.
-            androidx.compose.foundation.layout.BoxWithConstraints(
-                Modifier.fillMaxWidth().height(28.dp).pointerInput(Unit) {
-                    val m = knob.toPx()
-                    detectDragGestures(onDragEnd = { commit() }, onDragCancel = { commit() }) { ch, _ -> h = ((ch.position.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; live.value(now()) }
-                }.pointerInput(Unit) { val m = knob.toPx(); detectTapGestures { p -> h = ((p.x - m) / (size.width - 2 * m)).coerceIn(0f, 1f) * 360f; commit() } },
+            app.parley.android.ui.components.GlassPad(
+                h / 360f, null, Color.hsv(h, 1f, 1f), { x, _ -> h = x * 360f; live.value(now()) }, Modifier.fillMaxWidth().height(28.dp), onDone = commit,
             ) {
-                Box(Modifier.align(Alignment.Center).fillMaxWidth().height(16.dp).clip(CircleShape).background(Brush.horizontalGradient(listOf(0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000).map { Color(it) })))
-                Box(Modifier.offset((maxWidth - knob * 2) * (h / 360f), 0.dp).size(knob * 2).shadow(4.dp, CircleShape).clip(CircleShape).background(Color.hsv(h, 1f, 1f)).border(3.dp, Color.White, CircleShape))
+                val tall = 16.dp.toPx()
+                drawRoundRect(Brush.horizontalGradient(HUES), Offset(0f, (size.height - tall) / 2f), androidx.compose.ui.geometry.Size(size.width, tall), androidx.compose.ui.geometry.CornerRadius(tall / 2f))
             }
             Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(36.dp).clip(CircleShape).background(hex(current)).border(1.dp, Color.Black.copy(alpha = 0.1f), CircleShape))
@@ -631,8 +687,6 @@ object Wallpapers {
             }
         }
     }
-
-    private fun Modifier.androidxScale(k: Float) = this.then(Modifier.scale(k))
 
     /** A photo framed the shape of this screen from its middle, at most 3840 on its long side, a JPEG under 6 MB. */
     private fun screenPhoto(context: android.content.Context, uri: Uri, aspect: Float): ByteArray? = try {

@@ -1,5 +1,12 @@
 package app.parley.android.ui.components
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.animation.animateContentSize
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.zIndex
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -102,46 +109,65 @@ internal fun BoxScope.PresenceDot(mode: String, of: Dp) {
     ) { if (mode.isNotEmpty() && of >= 36.dp) ModeGlyph(mode, maxOf(9f, (of.value * 0.18f).roundToInt().toFloat()).dp) }
 }
 
+/** Whether the status picker is open, and where its tray is on the screen: a touch anywhere else on the page folds it. */
+internal object ModeTray {
+    var open by mutableStateOf(false)
+    var at = androidx.compose.ui.geometry.Rect.Zero
+}
+
 /**
- * Your status, on your own photo: the dot at its corner opens into the three there are, side by side; picking one, they fold back
- * into it. A finger held on the dot can slide along them and let go on the one it wants.
+ * Your status, on your own photo: the dot at its corner opens into a small tray of the three there are, growing out of the dot;
+ * picking one, the tray folds back into it. A finger held on the dot can slide along them and let go on the one it wants. The name
+ * of the one under the finger stands over the tray, its letters turning into the next one's. `grown` hears how far open it is.
  */
 @Composable
-internal fun BoxScope.ModePicker(size: Dp) {
+internal fun BoxScope.ModePicker(size: Dp, grown: (Float) -> Unit = {}) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val settings by repo.settings.collectAsState()
     val now = settings.optString("mode").takeIf { it in MODES } ?: ""
-    val current by rememberUpdatedState(now)
-    var open by remember { mutableStateOf(false) }
+    // The one just picked, shown at once (what's saved follows a moment later).
+    var picked by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(now) { picked = null }
+    val shown = picked ?: now
+    val current by rememberUpdatedState(shown)
+    val open = ModeTray.open
     var over by remember { mutableIntStateOf(0) }
     val feel = LocalHapticFeedback.current
     val density = LocalDensity.current
+    val still = LocalReduceMotion.current
     val key = 34.dp
-    val step = 40.dp
-    val dot = (size.value * 0.24f).roundToInt().dp
+    val step = 39.dp
+    val pad = 4.dp
+    val dot = (size.value * 0.23f).roundToInt().dp
     val names = listOf(t("settings.mode.online"), t("settings.mode.focus"), t("settings.mode.dnd"))
     fun pick(i: Int) {
-        open = false
+        ModeTray.open = false
+        over = i
         val m = MODES[i]
         if (m == current) return
+        picked = m
         feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         repo.changeSettings(org.json.JSONObject().put("mode", m))
         if (m.isNotEmpty()) Toasts.show(t(if (m == "focus") "settings.mode.focusHint" else "settings.mode.dndHint"))
     }
-    // Left open, it folds by itself.
-    LaunchedEffect(open, over) { if (open) { kotlinx.coroutines.delay(6000); open = false } }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { ModeTray.open = false } }
     val stepPx = with(density) { step.toPx() }
-    // The photo's edge at half past one.
+    val out = remember { Animatable(0f) }
+    LaunchedEffect(open) { if (still) out.snapTo(if (open) 1f else 0f) else out.animateTo(if (open) 1f else 0f, if (open) Motion.springOf(0.36f, 0.18f) else Motion.springOf(0.3f)) }
+    LaunchedEffect(Unit) { androidx.compose.runtime.snapshotFlow { out.value }.collect { grown(it) } }
+    // The photo's edge at half past one; open, the tray hangs a little lower on its shoulder, clear of the page's keys.
     val edge = size * 0.854f
     val top = size * 0.146f
+    fun ink(m: String) = modeColour(m)
     Box(
         Modifier.align(Alignment.TopStart).offset(x = edge - 24.dp, y = top - 24.dp).size(48.dp)
+            .graphicsLayer { translationY = 13.dp.toPx() * out.value }
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     down.consume()
-                    val was = open
+                    val was = ModeTray.open
                     var moved = false
                     fun at(x: Float) = ((x - 24.dp.toPx()) / stepPx).roundToInt().coerceIn(0, 2)
                     while (true) {
@@ -149,39 +175,96 @@ internal fun BoxScope.ModePicker(size: Dp) {
                         val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                         if (!ch.pressed) {
                             ch.consume()
-                            if (moved) pick(over) else if (!was) { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); over = MODES.indexOf(current); open = true } else pick(MODES.indexOf(current))
+                            if (moved) pick(over) else if (!was) { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); over = MODES.indexOf(current); ModeTray.open = true } else pick(0)
                             break
                         }
-                        if (!moved && kotlin.math.abs(ch.position.x - down.position.x) > 8.dp.toPx()) { moved = true; open = true }
+                        if (!moved && kotlin.math.abs(ch.position.x - down.position.x) > 8.dp.toPx()) { moved = true; ModeTray.open = true }
                         if (moved) { ch.consume(); val i = at(ch.position.x); if (i != over) { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); over = i } }
                     }
                 }
             },
     ) {
+        // The tray, grown out of the dot: a white pill the keys sit in. Folded, it is the ring round the dot.
+        val trayFace = if (c.dark) Color(0xFF2B2925) else Color.White
+        Box(
+            Modifier.align(Alignment.Center).wrapContentSize(Alignment.CenterStart, unbounded = true)
+                .layout { m, _ ->
+                    val o = out.value.coerceAtLeast(0f)
+                    val h = androidx.compose.ui.util.lerp(dot.toPx() + 5.dp.toPx(), (key + pad * 2).toPx(), o)
+                    val w = h + stepPx * 2 * o
+                    val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(w.roundToInt(), h.roundToInt()))
+                    // Its left end stays round the dot's middle.
+                    layout(0, 0) { p.place((-h / 2).roundToInt(), (-h / 2).roundToInt()) }
+                }
+                .onGloballyPositioned { ModeTray.at = it.boundsInWindow() }
+                .graphicsLayer { shape = CircleShape; shadowElevation = 7.dp.toPx() * out.value.coerceIn(0f, 1f); ambientShadowColor = Color.Black.copy(alpha = 0.5f); spotShadowColor = Color.Black.copy(alpha = 0.5f) }
+                .drawBehind { drawRoundRect(androidx.compose.ui.graphics.lerp(c.background, trayFace, out.value.coerceIn(0f, 1f)), cornerRadius = androidx.compose.ui.geometry.CornerRadius(this.size.height / 2)) },
+        )
         MODES.forEachIndexed { i, m ->
-            val on = m == now
-            val out by animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.34f + i * 0.03f, 0.2f) else Motion.springOf(0.28f), label = "mode")
+            val on = m == shown
             val lift by animateFloatAsState(if (open && over == i) 1.1f else 1f, Motion.springOf(0.24f, 0.3f), label = "over")
-            if (on || out > 0.01f) Box(
-                Modifier.align(Alignment.Center).offset { androidx.compose.ui.unit.IntOffset((i * stepPx * out).roundToInt(), 0) }
+            Box(
+                Modifier.align(Alignment.Center).zIndex(if (on) 2f else 1f).offset { androidx.compose.ui.unit.IntOffset((i * stepPx * out.value).roundToInt(), 0) }
                     .wrapContentSize(unbounded = true).size(key)
                     .graphicsLayer {
-                        val s = (dot / key) + (1f - dot / key) * out
+                        val o = out.value
+                        val s = (dot / key) + (1f - dot / key) * o
                         scaleX = s * lift; scaleY = s * lift
-                        alpha = if (on) 1f else out.coerceIn(0f, 1f)
+                        alpha = if (on) 1f else ((o - 0.08f) / 0.4f).coerceIn(0f, 1f)
                     }
-                    .then(if (open) Modifier.pointerInput(m) { awaitEachGesture { awaitFirstDown().consume(); while (true) { val e = awaitPointerEvent(); e.changes.forEach { it.consume() }; if (e.changes.none { it.pressed }) break }; pick(i) } } else Modifier)
-                    .semantics { contentDescription = names[i]; role = Role.RadioButton; selected = on; onClick { if (open) pick(i) else { over = i; open = true }; true } }
-                    .background(c.background, CircleShape).padding(3.dp).background(modeColour(m), CircleShape),
+                    .then(if (open) Modifier.pointerInput(m) {
+                        awaitEachGesture {
+                            awaitFirstDown().consume()
+                            over = i
+                            // The finger may slide to another before it lets go.
+                            while (true) {
+                                val e = awaitPointerEvent()
+                                val ch = e.changes.first()
+                                e.changes.forEach { it.consume() }
+                                if (!ch.pressed) break
+                                val j = (i + ((ch.position.x - 17.dp.toPx()) / stepPx).roundToInt()).coerceIn(0, 2)
+                                if (j != over) { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); over = j }
+                            }
+                            pick(over)
+                        }
+                    } else Modifier)
+                    .then(if (open || on) Modifier.semantics { contentDescription = names[i]; role = Role.RadioButton; selected = on; onClick { if (ModeTray.open) pick(i) else { over = i; ModeTray.open = true }; true } } else Modifier)
+                    .background(ink(m), CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Box(Modifier.graphicsLayer { alpha = if (m.isNotEmpty()) 1f else out }) { ModeGlyph(m, 18.dp) } }
+            ) { Box(Modifier.graphicsLayer { alpha = if (m.isNotEmpty()) 1f else ((out.value - 0.3f) / 0.5f).coerceIn(0f, 1f) }) { ModeGlyph(m, 18.dp) } }
         }
-        // The name of the one under the finger, over them.
-        val said by animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.3f, 0.2f) else tween(160), label = "modeName")
+        // The name of the one under the finger, over its own key, in a pill of its own that slides and widens with the words.
+        val said by animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.3f, 0.2f) else tween(120), label = "modeName")
+        val under by animateFloatAsState(over.toFloat(), Motion.springOf(0.3f, 0.12f), label = "modeAt")
         if (said > 0.01f) Box(
-            Modifier.align(Alignment.Center).offset(x = step, y = (-40).dp).wrapContentSize(unbounded = true)
-                .graphicsLayer { alpha = said.coerceIn(0f, 1f); val s = 0.8f + 0.2f * said; scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0.5f, 1f) }
-                .crisp(c, CircleShape).padding(horizontal = 12.dp, vertical = 4.dp),
-        ) { Txt(names[over], P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), weight = FontWeight.SemiBold, maxLines = 1) }
+            Modifier.align(Alignment.Center).zIndex(3f).offset { androidx.compose.ui.unit.IntOffset((stepPx * under).roundToInt(), -((key / 2 + pad + 5.dp + 13.dp).roundToPx())) }.wrapContentSize(unbounded = true)
+                .graphicsLayer { alpha = said.coerceIn(0f, 1f); val s = 0.8f + 0.2f * said; scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0.5f, 1f); shape = CircleShape; shadowElevation = 5.dp.toPx(); ambientShadowColor = Color.Black.copy(alpha = 0.4f); spotShadowColor = Color.Black.copy(alpha = 0.4f) }
+                .background(trayFace, CircleShape).height(26.dp).padding(horizontal = 11.dp),
+            contentAlignment = Alignment.Center,
+        ) { TurningWords(names[over]) }
+    }
+}
+
+/** Words that turn into the next ones letter by letter: each comes out of a blur, a moment after the one before it. */
+@Composable
+private fun TurningWords(words: String) {
+    val style = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp)
+    val ink = P.colors.foreground
+    val still = LocalReduceMotion.current
+    val at = remember(words) { Animatable(if (still) 1f else 0f) }
+    LaunchedEffect(words) { at.animateTo(1f, tween(180 + words.length * 16, easing = androidx.compose.animation.core.LinearEasing)) }
+    val soft = android.os.Build.VERSION.SDK_INT >= 31
+    // Scripts whose letters join (Arabic, Hindi) are turned as whole words.
+    val parts = remember(words) { if (words.all { it.code < 0x500 }) words.map { it.toString() } else listOf(words) }
+    androidx.compose.foundation.layout.Row(Modifier.animateContentSize(Motion.springOf(0.28f, 0f)).semantics(mergeDescendants = true) {}) {
+        parts.forEachIndexed { i, ch ->
+            Txt(ch, style, color = ink, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.graphicsLayer {
+                val span = 0.45f
+                val p = ((at.value - (1f - span) * i / parts.size) / span).coerceIn(0f, 1f)
+                alpha = p
+                translationY = (1f - p) * 3.dp.toPx()
+                renderEffect = if (soft && p < 0.98f) androidx.compose.ui.graphics.BlurEffect((1f - p) * 4.dp.toPx() + 0.1f, (1f - p) * 4.dp.toPx() + 0.1f, androidx.compose.ui.graphics.TileMode.Decal) else null
+            })
+        }
     }
 }

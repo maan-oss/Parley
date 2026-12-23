@@ -48,7 +48,11 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -85,6 +89,7 @@ import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 // The top of Settings (settings-hero.tsx) and its search (settings-search.tsx): you, large and centred, under floating glass keys:
 // your QR code on one side, Search and … joined on the other. Scrolled, the photo draws up and away and your name comes to stand
@@ -110,47 +115,60 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { app.parley.android.ui.TabBarAway.searching = false } }
     // How far the page is scrolled, in px, while the hero is on it.
     fun scrolled() = if (state.firstVisibleItemIndex > 0) 10_000f else state.firstVisibleItemScrollOffset.toFloat()
-    Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            state = state,
-            modifier = Modifier.fillMaxSize().glassSource(behind).edgeTop(top).graphicsLayer { alpha = 1f - open.value.coerceIn(0f, 1f) },
-            contentPadding = PaddingValues(top = top + 58.dp, bottom = TabBarClearance + foot + 16.dp),
-        ) {
-            item(key = "me") {
-                Column(Modifier.fillMaxWidth().padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(
-                        Modifier.padding(top = 4.dp).size(HERO).graphicsLayer {
-                            val p = (scrolled() / 120.dp.toPx()).coerceIn(0f, 1f)
-                            val s = 1f - 0.72f * p
-                            scaleX = s; scaleY = s
-                            alpha = 1f - ((p - 0.45f) / 0.5f).coerceIn(0f, 1f)
-                            transformOrigin = TransformOrigin(0.5f, 0.3f)
-                        },
-                    ) {
-                        Box(Modifier.press(scaleTo = 0.97f) { nav.push(Route.Account) }) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", HERO) }
-                        ModePicker(HERO)
-                    }
-                    Txt(me?.name ?: "", P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center,
-                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 14.dp).graphicsLayer { alpha = 1f - ((scrolled() - 96.dp.toPx()) / 28.dp.toPx()).coerceIn(0f, 1f) })
-                    Txt("@" + (me?.handle ?: ""), P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
-                }
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val pull = remember { HeroPull(scope, { scrolled() <= 0.5f }) { feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove) } }
+    val screenW = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
+    // Where the photo and the name are on a page at rest, and the room an opened photo takes over the name.
+    val photoTop = top + 74.dp
+    val nameTop = photoTop + HERO + 14.dp
+    val room = if (me?.photo.isNullOrEmpty()) 0.dp else (minOf(screenW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
+    // The photo swells a little while the status tray is open; the tray folds when the page moves or is touched elsewhere.
+    val grown = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    LaunchedEffect(Unit) { androidx.compose.runtime.snapshotFlow { scrolled() > 14f }.collect { if (it) app.parley.android.ui.components.ModeTray.open = false } }
+    pull.room = with(density) { room.toPx() }
+    Box(Modifier.fillMaxSize().pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                val e = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                val tray = app.parley.android.ui.components.ModeTray
+                if (tray.open && e.changes.any { it.pressed && !it.previousPressed && !tray.at.inflate(24f).contains(it.position) }) tray.open = false
             }
-            rows()
+        }
+    }) {
+        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = 1f - open.value.coerceIn(0f, 1f) }) {
+            // Placed by hand from the screen's own left edge, in every language.
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                MeltingPhoto(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", HERO, photoTop, ::scrolled, pull, { grown.floatValue }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
+            }
+            LazyColumn(
+                state = state,
+                modifier = Modifier.fillMaxSize().nestedScroll(pull).edgeTop(top),
+                contentPadding = PaddingValues(top = top + 58.dp, bottom = TabBarClearance + foot + 16.dp),
+            ) {
+                item(key = "me") {
+                    Column(Modifier.fillMaxWidth().padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.padding(top = 16.dp).size(HERO)) {
+                            Box(Modifier.size(HERO).semantics { contentDescription = t("settings.section.account"); role = Role.Button }.press(scaleTo = 1f) { nav.push(Route.Account) })
+                            Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) { ModePicker(HERO) { grown.floatValue = it } }
+                        }
+                        // The name's own room; the name itself is drawn once, over the page, and docks between the keys.
+                        Spacer(Modifier.layout { m, c0 -> val h = (46.dp.toPx() + pull.room * pull.open).roundToInt(); val pl = m.measure(c0); layout(pl.width, h) { } })
+                        Txt("@" + (me?.handle ?: ""), P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 4.dp).graphicsLayer {
+                            alpha = 1f - ((scrolled() - 120.dp.toPx()) / 34.dp.toPx()).coerceIn(0f, 1f)
+                        })
+                    }
+                }
+                rows()
+            }
         }
         GlassOver(behind) {
-            // Your name between the keys, once the big one has gone up under them.
-            Box(Modifier.align(Alignment.TopCenter).padding(top = top + 8.dp, start = 112.dp, end = 112.dp).height(44.dp).graphicsLayer {
-                val p = ((scrolled() - 104.dp.toPx()) / 26.dp.toPx()).coerceIn(0f, 1f) * (1f - open.value.coerceIn(0f, 1f))
-                alpha = p
-                translationY = (1f - p) * 7.dp.toPx()
-            }, contentAlignment = Alignment.Center) { Txt(me?.name ?: "", P.type.headline.copy(fontSize = 17.sp, lineHeight = 21.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1) }
-            Box(
-                Modifier.padding(start = 16.dp, top = top + 8.dp).size(44.dp)
-                    .graphicsLayer { val p = open.value.coerceIn(0f, 1f); alpha = 1f - p; val s = 1f - 0.3f * p; scaleX = s; scaleY = s }
-                    .liquidGlass(c, CircleShape).semantics { contentDescription = t("settings.qr.open"); role = Role.Button }
-                    .press(scaleTo = 0.92f) { app.parley.android.ui.chats.QrCodeSheet.open(nav) },
-                contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.qrCode, c.foreground, size = 20.dp, stroke = 1.8f) }
+            HeroName(me?.name ?: "", nameTop, top + 8.dp, screenW, ::scrolled, { pull.room * pull.open }) { 1f - open.value.coerceIn(0f, 1f) }
+            // The QR key, which the whole screen grows out of and goes back into: away while it is up.
+            var qrAt by remember { mutableStateOf(Rect.Zero) }
+            app.parley.android.ui.components.CircleButton(Lucide.qrCode, t("settings.qr.open"), Modifier.padding(start = 16.dp, top = top + 8.dp).onGloballyPositioned { qrAt = it.boundsInWindow() }.graphicsLayer {
+                val p = open.value.coerceIn(0f, 1f); alpha = if (QrCodeSheet.lifted) 0f else 1f - p; val s = 1f - 0.3f * p; scaleX = s; scaleY = s
+            }) { if (!searching) QrCodeSheet.open(nav, from = qrAt) }
             SearchMorph(nav, open, searching, top, onOpen = { searching = true }, onClose = { searching = false }) { at ->
                 val others = Accounts.list(context).any { it.id != me?.id }
                 Menus.show(MenuSpec(listOf(
@@ -163,6 +181,35 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
                 ), anchor = at))
             }
         }
+    }
+}
+
+/**
+ * Your name: large under the photo, it goes up with the page, grows small as it nears the keys and stays between them in a small glass
+ * pill. One piece of text all the way, so nothing fades into anything.
+ */
+@Composable
+internal fun HeroName(name: String, restTop: androidx.compose.ui.unit.Dp, dockTop: androidx.compose.ui.unit.Dp, screenW: androidx.compose.ui.unit.Dp, scrolled: () -> Float, pushed: () -> Float, seen: () -> Float) {
+    val c = P.colors
+    val density = LocalDensity.current
+    var wide by remember { mutableStateOf(0) }
+    val restMid = with(density) { (restTop + 16.dp).toPx() }
+    val dockMid = with(density) { (dockTop + 22.dp).toPx() }
+    val near = with(density) { 64.dp.toPx() }
+    // How small it is between the keys: 17 of 28, less for a long name.
+    fun small(): Float = with(density) { minOf(17f / 28f, (screenW - 216.dp - 32.dp).toPx() / wide.coerceAtLeast(1)) }
+    fun mid() = maxOf(restMid + pushed() - scrolled(), dockMid)
+    fun docked(): Float { val p = (1f - (mid() - dockMid) / near).coerceIn(0f, 1f); return p * p * (3 - 2 * p) }
+    fun pill() = ((scrolled() - (restMid - dockMid) + near * 0.12f) / (near * 0.3f)).coerceIn(0f, 1f)
+    val pillH = 44.dp
+    Box(Modifier.fillMaxWidth().height(pillH).graphicsLayer { translationY = mid() - pillH.toPx() / 2f; alpha = seen() }, contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.graphicsLayer { val p = pill(); alpha = p; val s = 0.86f + 0.14f * p; scaleX = s; scaleY = s }
+                .layout { m, _ -> val w = (wide * small() + 36.dp.toPx()).roundToInt(); val pl = m.measure(androidx.compose.ui.unit.Constraints.fixed(w, pillH.roundToPx())); layout(pl.width, pl.height) { pl.place(0, 0) } }
+                .liquidGlass(c, CircleShape),
+        )
+        Txt(name, P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center,
+            modifier = Modifier.widthIn(max = screenW - 48.dp).onSizeChanged { wide = it.width }.graphicsLayer { val s = 1f + (small() - 1f) * docked(); scaleX = s; scaleY = s })
     }
 }
 
