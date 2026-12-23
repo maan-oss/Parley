@@ -27,10 +27,12 @@ export function within(r: DOMRect, area: HTMLElement | null): DOMRect {
 const GO = springCss(0.42, 0.08);
 const BACK = { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)" } as const;
 
-// From where a thing stands now to where it stood in the header, as one transform about its own top-left corner.
+// From where a thing stands now to where it stood in the header, as one transform about its own top-left corner. Words are matched
+// by how wide they are, their lines not being equally tall, and stand on the same middle.
 function toBox(el: HTMLElement, to: Box): string {
   const r = el.getBoundingClientRect();
-  return `translate(${(to.left - r.left).toFixed(1)}px, ${(to.top - r.top).toFixed(1)}px) scale(${(to.height / r.height).toFixed(4)})`;
+  const s = Math.min(to.width / r.width, to.height / r.height);
+  return `translate(${(to.left - r.left).toFixed(1)}px, ${(to.top + (to.height - r.height * s) / 2 - r.top).toFixed(1)}px) scale(${s.toFixed(4)})`;
 }
 
 // The pieces in the header that travel: there, or away while they are up in the page.
@@ -114,7 +116,7 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
           part.style.transformOrigin = "0 0";
           part.animate([{ transform: "none" }, { transform: toBox(part, box) }], { ...BACK, fill: "forwards" });
         }
-    for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
+    for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: "ease-out", fill: "forwards" });
     el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: "transparent" }], { ...BACK, fill: "forwards" });
     void el.animate([{ opacity: 1 }, { opacity: 1, offset: LANDED }, { opacity: 0 }], { duration: BACK.duration, easing: "linear", fill: "forwards" }).finished.then(removed, removed);
     return () => window.clearTimeout(shown);

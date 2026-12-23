@@ -64,6 +64,8 @@ await step("Ada makes a channel and posts to it", async () => {
   await A.goto(`${BASE}/channels`);
   await A.getByRole("button", { name: "Create channel" }).first().click();
   const sheet = A.getByRole("dialog", { name: "Create channel" });
+  await A.waitForTimeout(700);
+  await A.screenshot({ path: path.join(OUT, "create-dots.png") });
   await sheet.locator("#channel-name").fill(`Harbour swims ${R}`);
   await sheet.locator("#channel-description").fill("Ocean swims every weekend, all levels welcome.");
   await sheet.getByRole("button", { name: "Next", exact: true }).click();
