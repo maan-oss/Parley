@@ -65,7 +65,7 @@ export function useStickerPeek(root: RefObject<HTMLElement | null>, hasMenu: (re
       menuTimer = window.setTimeout(() => {
         const p = now.current;
         if (!p || p.menu || !menuFor(p.ref)) return;
-        haptic("rigid");
+        haptic("light");
         show({ ...p, menu: true });
       }, MENU_MS);
     };
