@@ -365,7 +365,7 @@ private fun RecipientPicker(people: List<uniffi.parley_core.Person>?, picked: Li
                 val off = full && !on
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).press(scaleTo = 0.99f, enabled = !off) { toggle(u.id) }
-                        .then(if (off) Modifier.graphicsAlpha(0.45f) else Modifier).padding(horizontal = 8.dp, vertical = 10.dp),
+                        .then(if (off) Modifier.graphicsAlpha(0.45f) else Modifier).padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Avatar(u.name, u.hue, u.photo, 44.dp)
@@ -398,7 +398,7 @@ fun BroadcastAvatar(size: Dp) {
 internal fun PickFoot(text: String, enabled: Boolean, onNext: () -> Unit) {
     val c = P.colors
     Row(
-        Modifier.fillMaxWidth().background(c.background.copy(alpha = 0.85f)).drawTopRule().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 12.dp),
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Txt(text, P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, modifier = Modifier.weight(1f), maxLines = 1)
@@ -408,16 +408,8 @@ internal fun PickFoot(text: String, enabled: Boolean, onNext: () -> Unit) {
 
 /** A sub-page's header (ui.tsx SUB_HEADER at the top of its list): the back arrow, the name big beside it, a line under it. */
 @Composable
-internal fun PickHeader(title: String, sub: String?, small: Boolean = false, morph: (() -> Float)? = null, onBack: () -> Unit) {
+internal fun PickHeader(title: String, sub: String?, morph: (() -> Float)? = null, onBack: () -> Unit) {
     val c = P.colors
-    // With nothing under it to scroll, the name sits small in the middle (SUB_TITLE as titleMorph leaves it).
-    if (small) {
-        Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 62.dp).padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.CenterStart) {
-            CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
-            Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 48.dp))
-        }
-        return
-    }
     // Scrolled, the big name goes over onto a small pill in the middle of the row (morphTitle), and back at the top.
     val tm = remember { app.parley.android.ui.components.TitleMorph() }
     val k = morph ?: { 0f }
@@ -425,13 +417,13 @@ internal fun PickHeader(title: String, sub: String?, small: Boolean = false, mor
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(12.dp))
             Box(Modifier.weight(1f)) {
                 Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp), weight = FontWeight.Bold, maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, k) else Modifier)
             }
         }
         if (sub != null) AnimatedContent(sub, transitionSpec = { fadeIn(tween(120)) togetherWith fadeOut(tween(90)) }, label = "sub") { s ->
-            Txt(s, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 46.dp))
+            Txt(s, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 56.dp))
         }
     }
     if (morph != null) app.parley.android.ui.components.MorphPill(title, tm, 15.5f / 28f, k, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 12.dp).padding(horizontal = 56.dp))
@@ -516,18 +508,15 @@ fun NewBroadcastScreen(nav: Navigator) {
                         }
                     }
                 } else {
-                    Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.04f)).padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Icon(Lucide.megaphone, c.mutedForeground, size = 14.dp, stroke = 2f, modifier = Modifier.padding(top = 2.dp))
-                            Txt(t("groups.broadcast.intro"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 20.sp), color = c.mutedForeground)
-                        }
+                    Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
+                        Txt(t("groups.broadcast.intro"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 20.sp), color = c.mutedForeground, modifier = Modifier.padding(bottom = 12.dp))
                         RecipientPicker(people, picked) { picked = it }
                     }
                 }
                 PickFoot(if (picked.isNotEmpty()) t("chats.selected", "count" to picked.size) else t("chats.group.choose"), picked.isNotEmpty()) { step = 2 }
             } else {
                 PickHeader(t("chats.menu.newBroadcast"), Broadcasts.recipientsLabel(picked.size)) { step = 1 }
-                Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     NameRow({ BroadcastAvatar(72.dp) }, name, { name = it }, t("groups.broadcast.listName"), Broadcasts.NAME_MAX, ring = true)
                     ChosenPills(t("groups.broadcast.recipientsHeading", "count" to picked.size), picked.mapNotNull { repo.person(it) }.map { Pill(it.name.substringBefore(' '), it.name, it.hue, it.photo) })
                     Button(t("groups.broadcast.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy, busy = busy) {

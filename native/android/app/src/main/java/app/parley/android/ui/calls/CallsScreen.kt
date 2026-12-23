@@ -128,7 +128,7 @@ fun CallsScreen(nav: Navigator) {
         app.parley.android.ui.chats.SearchBar(
             needle, { needle = it }, t("common.search"),
             Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
-            lifted = lifted || looking, onLift = { lifted = true }, onDrop = { lifted = false },
+            lifted = lifted || looking, label = t("common.search"), onLift = { lifted = true }, onDrop = { lifted = false },
         )
     }
     TitledList(

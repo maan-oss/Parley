@@ -284,12 +284,12 @@ fun NewChatScreen(nav: Navigator) {
         }
         Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
             Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) {
-                // The name in the middle of its row, the close at the end (as the drawer's own title sits).
+                // The name large at the start, the close at the end, as every drawer's (Header.kt, BackHeader).
                 Box(Modifier.fillMaxWidth().height(52.dp).padding(start = 12.dp, end = 12.dp)) {
-                    Txt(t("chats.newChat"), P.type.largeTitle.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.align(Alignment.Center).padding(horizontal = 52.dp).morphBig(tm, 15.5f / 24f) { if (lifted) 0f else tucked.value })
+                    Txt(t("chats.newChat"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), maxLines = 1, modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp, end = 52.dp).morphBig(tm, 15.5f / 26f) { if (lifted) 0f else tucked.value })
                     CircleButton(Lucide.x, t("common.close"), Modifier.align(Alignment.CenterEnd)) { nav.pop() }
                 }
-                app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 24f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
+                app.parley.android.ui.components.MorphPill(t("chats.newChat"), tm, 15.5f / 26f, { if (lifted) 0f else tucked.value }, Modifier.align(Alignment.TopCenter).padding(top = 8.dp).padding(horizontal = 64.dp))
             }
             app.parley.android.ui.chats.SearchBar(query, { query = it }, t("chats.new.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp), lifted = lifted || query.isNotEmpty(), onLift = { lifted = true }, onDrop = { lifted = false })
         }

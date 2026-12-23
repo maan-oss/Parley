@@ -631,7 +631,7 @@ fun SubHeader(title: String, lead: LineIcon? = null, leadLabel: String, onLead: 
 
 /** The search field (search-fold.tsx SearchBar): 44 high, round, the same glass as the keys beside it, a search mark at 17 and the words at 15. */
 @Composable
-fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, lifted: Boolean = false, onLift: () -> Unit = {}, onDrop: () -> Unit = {}) {
+fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, lifted: Boolean = false, label: String = t("chats.search.label"), onLift: () -> Unit = {}, onDrop: () -> Unit = {}) {
     val c = P.colors
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     val keys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
@@ -680,7 +680,7 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
                 // The keyboard's own Search key puts the keys away and leaves the results up.
                 keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { keys?.hide() }),
-                modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus).semantics { contentDescription = t("chats.search.label") }.onFocusChanged { f ->
+                modifier = Modifier.fillMaxWidth().focusRequester(fieldFocus).semantics { contentDescription = label }.onFocusChanged { f ->
                     // Focused, the search lifts. Losing the focus or the keys never puts it down: only Cancel or Back does.
                     focused = f.isFocused
                     if (f.isFocused) onLift()

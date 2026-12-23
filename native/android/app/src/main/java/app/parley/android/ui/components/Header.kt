@@ -238,13 +238,15 @@ fun rememberFold(folded: Boolean): androidx.compose.runtime.State<Float> =
  */
 fun Modifier.stepsAside(fold: androidx.compose.runtime.State<Float>): Modifier = stepsAside { fold.value }
 fun Modifier.stepsAside(gone: () -> Float): Modifier = this
-    .graphicsLayer { clip = gone() > 0f }
+    // One layer the whole time, fading what it draws piece by piece: a layer made as the fade began was drawn empty for its first frame.
+    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - gone() * 1.15f).coerceIn(0f, 1f) }
+    // Cut while drawn, for the same reason.
+    .drawWithContent { if (gone() > 0f) clipRect { this@drawWithContent.drawContent() } else drawContent() }
     .layout { m, cons ->
         val p = m.measure(cons)
         val f = gone().coerceIn(0f, 1f)
-        // Never quite nothing: a lazy list lets go of blocks with no height at its very top, and coming back they were drawn some
-        // frames late, the rows leaving an empty stretch above them.
-        layout(p.width, (p.height * (1f - f)).toInt().coerceAtLeast(1)) { if (f < 0.999f) p.placeWithLayer(0, 0) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
+        // Never quite nothing: a lazy list lets go of blocks with no height at its very top.
+        layout(p.width, (p.height * (1f - f)).toInt().coerceAtLeast(1)) { if (f < 0.999f) p.place(0, 0) }
     }
 
 /** What scrolls up under the floating title is gone by the title row's middle (globals.css, data-over-page: 30 to 63). */

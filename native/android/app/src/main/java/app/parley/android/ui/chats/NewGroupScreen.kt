@@ -167,8 +167,8 @@ fun NewGroupScreen(nav: Navigator) {
                 }
                 PickFoot(if (picked.isNotEmpty()) t("chats.selected", "count" to picked.size) else t("chats.group.choose"), picked.isNotEmpty()) { step = 2 }
             } else {
-                PickHeader(t("chats.menu.newGroup"), null, small = true) { step = 1 }
-                Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+                PickHeader(t("chats.menu.newGroup"), null) { step = 1 }
+                Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     NameRow({
                         Box(Modifier.size(72.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.users, c.metalText, size = 28.dp, stroke = 1.8f) }
                     }, name, { name = it }, t("chats.group.name"), 60)

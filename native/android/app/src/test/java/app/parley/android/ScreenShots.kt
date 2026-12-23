@@ -3108,10 +3108,10 @@ class ScreenShots {
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
-        compose.onNodeWithText("Calls").performClick()
+        compose.runOnUiThread { app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Calls); app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Calls }
         compose.mainClock.advanceTimeBy(1500)
         shot("210-calls")
-        compose.onAllNodesWithText("Search").onFirst().performClick()
+        compose.onAllNodesWithContentDescription("Search").onFirst().performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("211-calls-search-lifted")
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextInput("Ra")
@@ -3120,7 +3120,7 @@ class ScreenShots {
         compose.onNodeWithText("Cancel").performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("213-calls-search-down")
-        compose.onAllNodesWithText("Search").onFirst().performClick()
+        compose.onAllNodesWithContentDescription("Search").onFirst().performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("214-calls-search-again")
     }

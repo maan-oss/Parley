@@ -76,7 +76,7 @@ class ChatsScreenShots {
     private val d get() = compose.density.density
 
     private fun walk(n: SemanticsNode, f: (SemanticsNode) -> Unit) { f(n); n.children.forEach { walk(it, f) } }
-    private fun find(ok: (SemanticsNode) -> Boolean): SemanticsNode? { var out: SemanticsNode? = null; walk(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()) { if (ok(it) && it.boundsInRoot.width > 0) out = it }; return out }
+    private fun find(ok: (SemanticsNode) -> Boolean): SemanticsNode? { var out: SemanticsNode? = null; walk(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()) { if (ok(it) && it.boundsInRoot.width > 0 && it.layoutInfo.isPlaced) out = it }; return out }
     private fun text(s: String) = find { n -> n.config.getOrNull(SemanticsProperties.Text)?.any { it.text == s } == true }
     private fun says(s: String) = find { n -> n.config.getOrNull(SemanticsProperties.ContentDescription)?.contains(s) == true }
     private fun x(n: SemanticsNode?) = n?.let { it.positionInRoot.x / d } ?: Float.NaN
@@ -178,7 +178,7 @@ class ChatsScreenShots {
         shot("d1-calls-menu")
         check(text("New call link") != null) { "New call link in the menu" }
         tapAt(40f, 700f); settle(600)
-        val field = "Search chats"
+        val field = "Search"
         val f0 = y(says(field))
         val all0 = y(text("All"))
         tap(says(field)); settle(900)
@@ -420,6 +420,29 @@ class ChatsScreenShots {
         settle(900)
         shot("e2-saved")
         check(text("Sam from climbing") != null) { "kept, and under Your contacts by the name given" }
+    }
+
+    // 201: the search opening, looked at every 8 ms, so a blink of a single drawn frame shows.
+    @Test fun openingFilm() {
+        many(); start()
+        tap(says("Search chats"))
+        for (k in 0 until 60) { compose.mainClock.advanceTimeBy(8, ignoreFrameDuration = true); Thread.sleep(2); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("film-open-%02d".format(k)) }
+    }
+
+    @Test fun groupAndBroadcastPages() {
+        val repo = ParleyApp.instance.repo
+        signUp()
+        for (n in listOf("Ana Silva", "Ben Ortiz", "Chloe Park")) { val f = friend(n); val id = runBlocking { repo.engine.openDirect(f.me()!!.id) }; repo.send(id, "Hi", null) }
+        waitFor("people") { runBlocking { repo.refresh() }; repo.engine.chats().size >= 3 }
+        start()
+        tap(says("New chat")); settle(1300)
+        tap(text("New group")); settle(1200); shot("k9-group")
+        tap(text("Ana Silva")); settle(500); tap(text("Ben Ortiz")); settle(700); shot("k9-group-picked")
+        tap(text("Next") ?: says("Next")); settle(1200); shot("k9-group-2")
+        tap(says("Back")); settle(900); shot("k9-back-1"); tap(says("Back")); settle(1100); shot("k9-back-2"); tap(says("Close")); settle(1200)
+        tap(says("More")); settle(800); tap(text("New broadcast list")); settle(1300); shot("k9-broadcast")
+        tap(text("Ana Silva")); settle(700); shot("k9-broadcast-picked")
+        (text("Next") ?: says("Next"))?.let { tap(it); settle(1200); shot("k9-broadcast-2") }
     }
 
     // ----- K8: the info page's picture melts into the camera -----
