@@ -105,6 +105,8 @@ val LocalChipOpen = androidx.compose.runtime.compositionLocalOf<((MessageRow, Ch
 /** A message's words, as the website sets them (text-[0.9375rem] leading-[1.42]): line boxes of exactly 21.3, as CSS draws them. */
 @Composable
 fun messageText(): androidx.compose.ui.text.TextStyle = P.type.body.copy(
+    // Appearance's Message text size.
+    fontSize = app.parley.android.ui.theme.messageLook().size.sp, lineHeight = (app.parley.android.ui.theme.messageLook().size * 1.42f).sp,
     lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
         androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center,
         androidx.compose.ui.text.style.LineHeightStyle.Trim.None,
@@ -182,7 +184,7 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
     val style = LocalBubbleStyle.current
     val c = P.colors
     val field = LocalFlightField.current
-    val look = app.parley.android.ui.theme.finishOf(style, mine, tail, c)
+    val look = app.parley.android.ui.theme.finishOf(style, mine, tail, c, app.parley.android.ui.theme.messageLook())
     val face = if (field) modifier.clip(RoundedCornerShape(look.radius)).background(look.fill) else modifier.bubbleFace(style, mine, tail, c)
     Column(face) {
         val corners = if (mine) BubbleCorners(look.radius, look.corner, look.radius, look.radius) else BubbleCorners(look.corner, look.radius, look.radius, look.radius)
@@ -195,7 +197,10 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
  * colour, its words and the received bubbles, and they move over in step with the bubbles' shapes.
  */
 @Composable
-fun easedBubbles(p: app.parley.android.ui.theme.Palette, style: String? = null): app.parley.android.ui.theme.Palette {
+fun easedBubbles(base: app.parley.android.ui.theme.Palette, style: String? = null): app.parley.android.ui.theme.Palette {
+    // In the message style picked in Appearance.
+    val way = app.parley.android.ui.theme.messageLook().style
+    val p = remember(base, way) { app.parley.android.ui.theme.inStyleOf(base, way) }
     val spec: androidx.compose.animation.core.AnimationSpec<Color> = androidx.compose.animation.core.tween(520, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))
     val out by androidx.compose.animation.animateColorAsState(p.bubbleOut, spec, label = "out")
     val outText by androidx.compose.animation.animateColorAsState(p.bubbleOutText, spec, label = "outText")

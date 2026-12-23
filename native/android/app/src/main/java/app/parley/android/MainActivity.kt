@@ -113,7 +113,7 @@ class MainActivity : ComponentActivity() {
                 if (secure) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
             }
             val black = dark && settings.optBoolean("darkBlack")
-            val scale = settings.optDouble("textScale", 1.0).toFloat().coerceIn(0.9f, 1.25f)
+            val scale = settings.optDouble("textScale", 1.0).toFloat().coerceIn(0.85f, 1.4f)
             val base = androidx.compose.ui.platform.LocalDensity.current
             LaunchedEffect(dark) {
                 // The bars stay transparent: the app draws behind them, and their icons follow the theme.

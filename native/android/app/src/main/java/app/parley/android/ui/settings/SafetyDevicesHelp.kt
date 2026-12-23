@@ -261,7 +261,7 @@ fun DevicesScreen(nav: Navigator) {
     val others = devices.count { !it.optBoolean("current") }
     SettingsPage(nav, t("settings.section.devices")) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Box(Modifier.size(48.dp).metal(c, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.qrCode, c.metalText, size = 24.dp, stroke = 1.7f) }
+            Icon(Lucide.qrCode, c.foreground, size = 30.dp, stroke = 1.6f)
             Txt(t("settings.devices.title"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold)
             Button(t("calls.device.title"), Modifier.fillMaxWidth()) { LinkDevice.open { scope.launch { reload() } } }
         }

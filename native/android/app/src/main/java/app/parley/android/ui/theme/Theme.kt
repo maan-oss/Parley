@@ -68,6 +68,8 @@ data class Palette(
     val liveInk: Color,
     /** --read-on-out: the read ticks on a sent bubble. */
     val readOnOut: Color,
+    /** The sent colour itself, for a message style that draws it as a line (MessageLook.kt); unset in the others. */
+    val bubbleLine: Color = Color.Unspecified,
 )
 
 val Light = Palette(

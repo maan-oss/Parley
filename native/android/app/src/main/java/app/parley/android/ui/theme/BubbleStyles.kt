@@ -46,11 +46,33 @@ internal data class Finish(
     val radius: Dp, val corner: Dp, val fill: Color, val ring: Color = Color.Transparent, val ringW: Dp = 0.dp,
     val drop: Color = Color.Transparent, val dx: Dp = 0.dp, val dy: Dp = 0.dp,
     val cushion: Float = 0f, val pane: Float = 0f, val gloss: Float = 0f, val dots: Float = 0f, val peel: Float = 0f, val point: Float = 0f,
+    val bar: Float = 0f, val barInk: Color = Color.Transparent,
 )
 
 private fun mixIn(a: Color, b: Color, amountOfB: Float) = lerp(a, b, amountOfB)
 
-internal fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette): Finish {
+internal fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette, look: MessageLook = MessageLook()): Finish {
+    val f = finishOf(style, mine, tail, c)
+    val line = if (mine && c.bubbleLine != Color.Unspecified) c.bubbleLine else c.foreground.copy(alpha = 0.24f)
+    val flat = Finish(f.radius, f.corner, f.fill)
+    return when (look.style) {
+        // Messages in sit on the page with no bubble; your own keep theirs.
+        "plain" -> if (mine) cornered(f, style, look) else flat.copy(fill = Color.Transparent, ring = Color.Transparent)
+        "outline" -> cornered(flat, "plain", look).copy(ring = line, ringW = 1.5.dp)
+        "compact" -> f.copy(radius = 10.dp, corner = if (tail) 3.dp else 10.dp, dots = 0f, point = 0f, peel = 0f)
+        "edge" -> flat.copy(radius = 7.dp, corner = 7.dp, bar = 1f, barInk = if (mine) line else c.foreground.copy(alpha = 0.42f))
+        else -> cornered(f, style, look)
+    }
+}
+
+/** Message corners: Parley's own bubble takes them; the Plus styles keep the shape that makes them what they are. */
+private fun cornered(f: Finish, style: String, look: MessageLook): Finish {
+    if (style != "plain" || look.corners == BUBBLE_CORNERS) return f
+    val r = look.corners.dp
+    return f.copy(radius = r, corner = if (f.corner < f.radius) minOf(6.dp, r) else r)
+}
+
+private fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette): Finish {
     val dark = c.dark
     val fill = if (mine) c.bubbleOut else c.bubbleIn
     val t = if (tail) 1f else 0f
@@ -74,6 +96,7 @@ private fun lerp(a: Finish, b: Finish, k: Float): Finish = if (k >= 1f) b else i
     androidx.compose.ui.unit.lerp(a.radius, b.radius, k), androidx.compose.ui.unit.lerp(a.corner, b.corner, k), lerp(a.fill, b.fill, k), lerp(a.ring, b.ring, k), androidx.compose.ui.unit.lerp(a.ringW, b.ringW, k),
     lerp(a.drop, b.drop, k), androidx.compose.ui.unit.lerp(a.dx, b.dx, k), androidx.compose.ui.unit.lerp(a.dy, b.dy, k),
     mix(a.cushion, b.cushion, k), mix(a.pane, b.pane, k), mix(a.gloss, b.gloss, k), mix(a.dots, b.dots, k), mix(a.peel, b.peel, k), mix(a.point, b.point, k),
+    mix(a.bar, b.bar, k), lerp(a.barInk, b.barInk, k),
 )
 
 /** The bubble's outline: its body, and the comic's pointed tail where it has one (outside the body, on its sender's side). */
@@ -117,6 +140,7 @@ private fun DrawScope.face(f: Finish, mine: Boolean, dark: Boolean) {
         else if (f.peel > 0.01f || f.point > 0.01f || w > 1.6.dp.toPx()) drawPath(path, f.ring, style = Stroke(w, join = StrokeJoin.Round))
         else clipPath(path) { drawPath(path, f.ring, style = Stroke(w * 2)) }
     }
+    if (f.bar > 0.01f) clipPath(path) { val w = 3.dp.toPx() * f.bar; drawRect(f.barInk, Offset(if (mine) size.width - w else 0f, 0f), Size(w, size.height)) }
     if (f.cushion > 0.01f || f.gloss > 0.01f || f.pane > 0.01f) clipPath(path) {
         val h = size.height
         if (f.cushion > 0.01f) {
@@ -153,7 +177,9 @@ private val TURN = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 /** The bubble's face in a style, drawn behind what it holds, and what it holds cut to the body's corners. */
 @Composable
 internal fun Modifier.bubbleFace(style: String, mine: Boolean, tail: Boolean, c: Palette): Modifier {
-    val to = finishOf(style, mine, tail, c)
+    val look = messageLook()
+    val to = finishOf(style, mine, tail, c, look)
+    @Suppress("NAME_SHADOWING") val style = "$style/${look.style}"
     val state = remember { FaceState(to, style) }
     // The change is noted as the new style is composed, so the first frame already draws the old one going over.
     if (state.style != style) { state.from = state.now(); state.style = style; state.to = to; state.over = Animatable(0f) } else state.to = to
