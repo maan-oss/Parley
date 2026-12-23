@@ -3451,6 +3451,10 @@ export function TypingBubble({ id, kind, line, name, hue, photo, isGroup }: { id
     const el = row.current?.closest<HTMLElement>("[data-thread-scroll]") ?? null;
     foot.current = el && el.scrollHeight - el.scrollTop - el.clientHeight < 90 ? el : null;
   }, [present]);
+  // A message that grew out of it hid it (takeTyping): gone straight back to typing, or on to recording, it is there again.
+  useLayoutEffect(() => {
+    if (present && row.current) row.current.style.display = "";
+  }, [present, kind]);
   const keep = () => {
     if (foot.current) foot.current.scrollTop = foot.current.scrollHeight;
   };

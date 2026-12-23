@@ -542,10 +542,11 @@ export function ChannelFeed({ id }: { id: string }) {
             <Empty compact icon={Radio} art="channels" title={t("channels.noPosts")} />
           )}
           {posts === null && channel.description && (
-            <p dir="auto" className="mx-auto mb-auto max-w-[44ch] rounded-[22px] bg-(--bubble-in) px-4 py-3 text-center text-[15px] leading-snug break-words whitespace-pre-wrap [box-shadow:var(--bubble-in-shadow)]">
+            <p dir="auto" className="mx-auto mt-auto max-w-[44ch] rounded-[22px] bg-(--bubble-in) px-4 py-3 text-center text-[15px] leading-snug break-words whitespace-pre-wrap [box-shadow:var(--bubble-in-shadow)]">
               {channel.description}
             </p>
           )}
+          {posts === null && <p className="mx-auto mt-4 mb-auto max-w-[36ch] text-center text-[14.5px] text-muted-foreground">{t("channels.feed.followHint")}</p>}
           {ordered.map((p, i) => {
             const before = ordered[i - 1];
             const after = ordered[i + 1];

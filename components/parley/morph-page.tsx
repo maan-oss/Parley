@@ -84,12 +84,16 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
     if (!el) return void removed();
     el.style.pointerEvents = "none";
     if (motionReduced()) return void el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" }).finished.then(removed, removed);
-    // Scrolled away from its top, there is nothing to fly home: it only fades.
+    // Scrolled away from its top, there is nothing to fly home: it slides away as any page does.
     const page = el.querySelector<HTMLElement>("[data-scroll-page]");
     const home = (page?.scrollTop ?? 0) < 60;
     // The header takes them over as they land, when the two stand on each other; faded, it is simply there.
     const shown = window.setTimeout(() => seen(from.head, true), home ? BACK.duration * LANDED : 0);
-    if (home)
+    if (!home) {
+      const away = getComputedStyle(el).direction === "rtl" ? "-100%" : "100%";
+      void el.animate([{ translate: "0 0" }, { translate: `${away} 0` }], { ...BACK, fill: "forwards" }).finished.then(removed, removed);
+      return () => window.clearTimeout(shown);
+    }
       for (const [part, box] of [[pic, from.pic], [name, from.name], [line, from.line ?? null]] as const)
         if (part && box) {
           part.style.transformOrigin = "0 0";
@@ -97,7 +101,7 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
         }
     for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
     el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: "transparent" }], { ...BACK, fill: "forwards" });
-    void el.animate(home ? [{ opacity: 1 }, { opacity: 1, offset: LANDED }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: BACK.duration, easing: "linear", fill: "forwards" }).finished.then(removed, removed);
+    void el.animate([{ opacity: 1 }, { opacity: 1, offset: LANDED }, { opacity: 0 }], { duration: BACK.duration, easing: "linear", fill: "forwards" }).finished.then(removed, removed);
     return () => window.clearTimeout(shown);
   }, [present, from]);
   return (

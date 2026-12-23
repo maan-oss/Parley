@@ -187,7 +187,7 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
             </button>
           }
         />
-        <div data-hero-rest className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-5">
+        <div data-hero-rest className="mx-auto flex min-h-[calc(100%-64px)] w-full max-w-[640px] flex-col gap-5 px-4 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-5">
           <div className={cn("grid gap-2.5", actions.length === 4 ? "grid-cols-4" : "grid-cols-2")}>
             {actions.map((b) => (
               <button key={b.key} type="button" onClick={b.run} data-channel-act={b.key} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium active:bg-foreground/[0.08]">
@@ -205,7 +205,7 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
             </Group>
           )}
           <Group className="mb-0">
-            <Row icon={Link2} title={<span dir="ltr">{channelUrl(channel).replace(/^https?:\/\//, "")}</span>} chevron={false} onClick={() => void copyToClipboard(channelUrl(channel)).then((ok) => toast(ok ? t("channels.feed.linkCopied") : t("channels.feed.linkFailed")))} />
+            <Row icon={Link2} title={<span dir="ltr" className="block truncate">{channelUrl(channel).replace(/^https?:\/\//, "")}</span>} chevron={false} onClick={() => void copyToClipboard(channelUrl(channel)).then((ok) => toast(ok ? t("channels.feed.linkCopied") : t("channels.feed.linkFailed")))} />
             <Row icon={QrCode} title={t("channels.info.qr")} onClick={() => setSheet("qr")} />
           </Group>
 

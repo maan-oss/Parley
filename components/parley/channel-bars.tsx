@@ -174,7 +174,7 @@ export function ChannelFoot({
             <Search size={21} strokeWidth={2} aria-hidden />
           </button>
         </motion.div>
-        <div className={cn("relative h-12 min-w-0 flex-1 overflow-hidden rounded-full", !on && children?.strong ? "metal-bright" : "crisp-face")}>
+        <div className={cn("relative h-12 min-w-0 flex-1 overflow-hidden rounded-full", !on && children?.strong ? "metal-sheen" : "crisp-face")}>
           <AnimatePresence initial={false}>
             {on ? (
               <motion.div key="found" {...SOFT} transition={QUICK} className="absolute inset-0 flex items-center justify-between gap-3 ps-5 pe-1.5 text-[15px]">

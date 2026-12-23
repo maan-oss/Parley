@@ -30,6 +30,7 @@ const step = async (label, run) => {
     log(true, label, extra ?? "");
   } catch (e) {
     await A.screenshot({ path: path.join(OUT, `fail-${failures}.png`) }).catch(() => {});
+    await B.screenshot({ path: path.join(OUT, `fail-${failures}-b.png`) }).catch(() => {});
     log(false, label, String(e?.message ?? e).split("\n").slice(0, 3).join(" | "));
   }
 };
@@ -201,7 +202,7 @@ await step("a follower's channel: its bars, search, list and steps", async () =>
   const pill1 = await box("[data-channel-pill]");
   if (Math.abs(back0.x - back1.x) > 0.5 || Math.abs(back0.y - back1.y) > 0.5) throw new Error("the back key moved");
   if (Math.abs(pill1.width - pill0.width - 52) > 1.5) throw new Error(`the field is ${pill1.width}, the pill was ${pill0.width}`);
-  await B.getByLabel("Search", { exact: true }).last().fill("kiosk");
+  await B.locator("[data-channel-search] input").fill("kiosk");
   await B.getByText("1 of 2", { exact: true }).waitFor({ timeout: T });
   await B.waitForTimeout(700);
   await B.screenshot({ path: path.join(OUT, "k7-found.png") });
