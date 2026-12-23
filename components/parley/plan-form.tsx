@@ -424,7 +424,7 @@ export function PlanForm({
             </AnimatePresence>
           </div>
           <div className="h-px bg-foreground/[0.09]" />
-          <button ref={whenRow} type="button" onClick={() => { setTiming((v) => !v); setTimeSet(true); }} aria-expanded={timing} className="flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-when>
+          <button ref={whenRow} type="button" onClick={() => { setTiming((v) => !v); setTimeSet(true); }} aria-expanded={timing} className="scroll-mt-20 flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-when>
             <CalendarPlus size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />
             <span className={cn("text-[17px] leading-[22px]", timeSet && "font-medium")} suppressHydrationWarning>
               {!timeSet ? t("chats.plan.dateTime") : times.length > 1 ? t("chats.plan.finding") : whenWords({ start: first }, locale, format)}

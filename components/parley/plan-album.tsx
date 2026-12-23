@@ -52,7 +52,8 @@ function seeded(id: string, n: number): number {
   return ((h >>> 0) % 10000) / 10000;
 }
 
-type Who = { nameOf: (w: string) => string; hueOf: (w: string) => number; photoOf: (w: string) => string | undefined };
+// fullOf: the name a face's letters come from (yours, where the words say "You").
+type Who = { nameOf: (w: string) => string; fullOf: (w: string) => string; hueOf: (w: string) => number; photoOf: (w: string) => string | undefined };
 const UP = { type: "spring", visualDuration: 0.46, bounce: 0.06 } as const;
 
 export function PlanAlbum({
@@ -63,6 +64,7 @@ export function PlanAlbum({
   title,
   photos,
   nameOf,
+  fullOf = nameOf,
   hueOf,
   photoOf = () => undefined,
 }: {
@@ -73,6 +75,7 @@ export function PlanAlbum({
   title: string;
   photos: AlbumPhoto[];
   nameOf: (who: string) => string;
+  fullOf?: (who: string) => string;
   hueOf: (who: string) => number;
   photoOf?: (who: string) => string | undefined;
 }) {
@@ -95,7 +98,7 @@ export function PlanAlbum({
     else onClose();
   };
   useLayer(open, back);
-  const who: Who = { nameOf, hueOf, photoOf };
+  const who: Who = { nameOf, fullOf, hueOf, photoOf };
   if (!mounted) return null;
   const sheet = "absolute inset-0 flex flex-col overflow-hidden rounded-t-[34px] text-[#111114] dark:text-white";
   return createPortal(
@@ -167,7 +170,7 @@ function Faces({ ids, who, size = 20 }: { ids: string[]; who: Who; size?: number
     <span className="flex -space-x-2">
       {ids.slice(0, 4).map((w) => (
         <span key={w} className="rounded-full ring-[1.5px] ring-white dark:ring-[#2a2a2e]">
-          <Avatar name={who.nameOf(w)} hue={who.hueOf(w)} photo={who.photoOf(w)} size={size} />
+          <Avatar name={who.fullOf(w)} hue={who.hueOf(w)} photo={who.photoOf(w)} size={size} />
         </span>
       ))}
     </span>
@@ -501,7 +504,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                       +{format.number(people.length - 7)}
                     </span>
                   ) : (
-                    <Avatar name={who.nameOf(id)} hue={who.hueOf(id)} photo={who.photoOf(id)} size={FACE} />
+                    <Avatar name={who.fullOf(id)} hue={who.hueOf(id)} photo={who.photoOf(id)} size={FACE} />
                   )}
                 </motion.span>
                 {id !== "+" && <span className="mt-1 max-w-full truncate rounded-full bg-white px-2 py-[2px] text-[11.5px] leading-tight font-semibold text-[#111] dark:bg-[#2a2a2e] dark:text-white">{who.nameOf(id)}</span>}
@@ -564,7 +567,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                     parts={{
                       n: (
                         <Chip>
-                          <Avatar name={who.nameOf(counts[0].who)} hue={who.hueOf(counts[0].who)} photo={who.photoOf(counts[0].who)} size={20} /> {who.nameOf(counts[0].who)}
+                          <Avatar name={who.fullOf(counts[0].who)} hue={who.hueOf(counts[0].who)} photo={who.photoOf(counts[0].who)} size={20} /> {who.nameOf(counts[0].who)}
                         </Chip>
                       ),
                       c: <Chip>{format.number(counts[0].n)}</Chip>,
@@ -590,7 +593,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                   }}
                 />
                 {/* Only while they gather: before that, the line above already says how many there are. */}
-                {count > 0 && (
+                {count > start && (
                   <Sentence
                     text={t("chats.plan.albumLine2", { count: `${M}c` })}
                     parts={{

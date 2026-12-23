@@ -386,6 +386,7 @@ export function PlanPhotos({
         title={planTitle || t("chats.plan.album")}
         photos={ordered}
         nameOf={(who) => (who === me ? t("common.you") : (people.find((p) => p.who === who)?.answer.name ?? "?"))}
+        fullOf={(who) => people.find((p) => p.who === who)?.answer.name ?? (who === mineToo?.me.id ? mineToo.me.name : "?")}
         hueOf={(who) => (who === makerId ? makerHue : hueOf(who))}
         photoOf={(who) => (mineToo && who === mineToo.me.id ? mineToo.me.photo : users?.[who]?.photo) || (who === makerId && makerPhoto) || undefined}
       />
