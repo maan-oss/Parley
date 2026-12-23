@@ -76,6 +76,7 @@ import app.parley.android.data.Fmt
 import app.parley.android.data.t
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.Button
+import app.parley.android.ui.components.CircleButton
 import app.parley.android.ui.components.ButtonKind
 import app.parley.android.ui.components.Card
 import app.parley.android.ui.components.Confirm
@@ -411,10 +412,8 @@ internal fun PickHeader(title: String, sub: String?, small: Boolean = false, mor
     val c = P.colors
     // With nothing under it to scroll, the name sits small in the middle (SUB_TITLE as titleMorph leaves it).
     if (small) {
-        Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 62.dp).padding(start = 6.dp, end = 12.dp, top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.CenterStart) {
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("common.back") }.press(onClick = onBack), contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
-            }
+        Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 62.dp).padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp), contentAlignment = Alignment.CenterStart) {
+            CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
             Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 48.dp))
         }
         return
@@ -423,11 +422,9 @@ internal fun PickHeader(title: String, sub: String?, small: Boolean = false, mor
     val tm = remember { app.parley.android.ui.components.TitleMorph() }
     val k = morph ?: { 0f }
     Box(Modifier.fillMaxWidth()) {
-    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 6.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
+    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("common.back") }.press(onClick = onBack), contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
-            }
+            CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
             Spacer(Modifier.width(6.dp))
             Box(Modifier.weight(1f)) {
                 Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp), weight = FontWeight.Bold, maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, k) else Modifier)
@@ -596,12 +593,10 @@ fun BroadcastHeader(nav: Navigator, list: JSONObject?) {
     val c = P.colors
     var anchor by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     Row(
-        Modifier.fillMaxWidth().background(c.surface.copy(alpha = 0.94f)).statusBarsPadding().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(Modifier.size(40.dp).semantics { contentDescription = t("chats.backToChats") }.press { nav.pop() }, contentAlignment = Alignment.Center) {
-            Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
-        }
+        CircleButton(Lucide.chevronLeft, t("chats.backToChats")) { nav.pop() }
         Row(
             Modifier.weight(1f).press(scaleTo = 0.99f) { list?.let { nav.push(Route.BroadcastInfo(it.optString("id"))) } }.padding(horizontal = 6.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -612,11 +607,7 @@ fun BroadcastHeader(nav: Navigator, list: JSONObject?) {
                 Txt(list?.let { Broadcasts.namesOf(it) }.orEmpty(), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
             }
         }
-        Box(
-            Modifier.size(40.dp).onGloballyPositioned { anchor = it.boundsInWindow() }.clip(CircleShape).glass(c, CircleShape)
-                .semantics { contentDescription = t("thread.moreOptions") }.press { list?.let { Broadcasts.menu(nav, it, anchor) } },
-            contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 2f) }
+        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.onGloballyPositioned { anchor = it.boundsInWindow() }) { list?.let { Broadcasts.menu(nav, it, anchor) } }
     }
 }
 
@@ -652,10 +643,8 @@ fun BroadcastInfoScreen(nav: Navigator, listId: String) {
     val list = loaded?.takeIf { !it.has("gone") }
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().background(c.background)) {
-        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 6.dp, end = 12.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("groups.broadcast.backToList") }.press { nav.pop() }, contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
-            }
+        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircleButton(Lucide.chevronLeft, t("groups.broadcast.backToList")) { nav.pop() }
             Spacer(Modifier.width(4.dp))
             Txt(t("groups.broadcast.info"), P.type.headline.copy(fontSize = 17.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1)
         }
