@@ -399,6 +399,18 @@ export function Popover({ open, onClose, anchor, title, width, height, children 
   );
 }
 
+const GAP = 12;
+// A card's outline, 26 round, with a tip 11 high that flows out of its edge at `x` (none: no tip), on its foot when `up`; `y`: how
+// far down the box it is drawn in the card starts.
+function cardOutline(w: number, h: number, x: number | null, up: boolean, y = 0): string {
+  const r = 26;
+  const b = y + h;
+  const at = x === null ? 0 : Math.max(r + 14, Math.min(w - r - 14, x));
+  const head = x !== null && !up ? `H${at - 14}C${at - 7} ${y} ${at - 5} ${y - 11} ${at} ${y - 11}C${at + 5} ${y - 11} ${at + 7} ${y} ${at + 14} ${y}` : "";
+  const foot = x !== null && up ? `H${at + 14}C${at + 7} ${b} ${at + 5} ${b + 11} ${at} ${b + 11}C${at - 5} ${b + 11} ${at - 7} ${b} ${at - 14} ${b}` : "";
+  return `M${r} ${y}${head}H${w - r}A${r} ${r} 0 0 1 ${w} ${y + r}V${b - r}A${r} ${r} 0 0 1 ${w - r} ${b}${foot}H${r}A${r} ${r} 0 0 1 0 ${b - r}V${y + r}A${r} ${r} 0 0 1 ${r} ${y}Z`;
+}
+
 const CARD_W = 340;
 const CARD_H = 392;
 
@@ -463,14 +475,34 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
     const r = anchor.current?.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    if (!r) return { left: Math.max(12, (vw - CARD_W) / 2), top: Math.max(12, (vh - CARD_H) / 2), up: false, ox: CARD_W / 2 };
-    const up = r.bottom + 8 + CARD_H > vh - 12 && r.top - 8 - CARD_H > 12;
+    if (!r) return { left: Math.max(12, (vw - CARD_W) / 2), top: Math.max(12, (vh - CARD_H) / 2), up: false, ox: CARD_W / 2, foot: 0, tip: false };
+    const up = r.bottom + GAP + CARD_H > vh - 12 && r.top - GAP - CARD_H > 12;
     const edge = dir === "rtl" ? r.left : r.right - CARD_W;
     const left = Math.max(12, Math.min(vw - CARD_W - 12, edge));
     // It grows out of its button: from the button's middle, on the side the button is.
     const ox = Math.max(16, Math.min(Math.min(CARD_W, vw - 24) - 16, r.left + r.width / 2 - left));
-    return { left, top: up ? r.top - 8 - CARD_H : Math.min(vh - CARD_H - 12, r.bottom + 8), up, ox };
+    const top = Math.min(vh - CARD_H - 12, r.bottom + GAP);
+    // Over its own button there is nothing for a tip to point at.
+    return { left, top, up, ox, foot: vh - r.top + GAP, tip: up || top >= r.bottom + GAP - 1 };
   });
+  // The card and the tip that points at its button are one piece of glass, cut to one outline (as the Android app's Popover.kt).
+  const pane = useRef<HTMLDivElement>(null);
+  const lines = useRef<SVGSVGElement>(null);
+  useLayoutEffect(() => {
+    const el = card.current;
+    if (!el) return;
+    const cut = () => {
+      const d = cardOutline(el.offsetWidth, el.offsetHeight, at.tip ? at.ox : null, at.up);
+      // The pane reaches past the card at both ends, as a pane paints nothing outside its own box and the tip stands out of it.
+      if (pane.current) pane.current.style.clipPath = `path("${cardOutline(el.offsetWidth, el.offsetHeight, at.tip ? at.ox : null, at.up, GAP)}")`;
+      lines.current?.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
+    };
+    cut();
+    const sizes = new ResizeObserver(cut);
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, [at]);
+  const seen = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } };
   return (
     // On its way out it lets presses through, so the next one lands on what is under it.
     <div className={cn("fixed inset-0 z-[300]", !present && "pointer-events-none")} onPointerDown={outside}>
@@ -481,13 +513,30 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
         aria-label={title}
         tabIndex={-1}
         data-date-picker
-        initial={{ opacity: 0, transform: `translateY(${at.up ? 10 : -10}px) scale(0.9)` }}
-        animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transition: { type: "spring", visualDuration: 0.3, bounce: 0.12, opacity: { duration: 0.16, ease: "easeOut" } } }}
-        exit={{ opacity: 0, transform: `translateY(${at.up ? 6 : -6}px) scale(0.94)`, transition: { duration: 0.16, ease: [0.32, 0.72, 0, 1] } }}
-        style={{ left: at.left, top: at.top, width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${at.ox}px ${at.up ? "bottom" : "top"}` }}
-        className="glass-strong absolute rounded-[26px] p-3 outline-none shadow-[inset_0_1px_0_var(--glass-edge),0_30px_70px_-24px_rgb(0_0_0/0.5)]"
+        // From its button's middle, 0.16 of its size, on a spring of 0.38 s with a little give; what is in it comes in once the
+        // glass is nearly there (react/panel-transition.ts of @moerat/liquid-glass, MIT).
+        initial={{ transform: "scale(0.16)" }}
+        animate={{ transform: "scale(1)", transition: { type: "spring", visualDuration: 0.32, bounce: 0.18 } }}
+        exit={{ transform: "scale(0.16)", transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
+        style={{ left: at.left, ...(at.up ? { bottom: at.foot } : { top: at.top }), width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${at.ox}px ${at.up ? `calc(100% + ${GAP}px)` : `-${GAP}px`}` }}
+        className="absolute p-3 outline-none"
       >
-        {children}
+        <motion.div aria-hidden className="pointer-events-none absolute inset-0" {...seen} transition={{ duration: 0.12 }}>
+          <svg ref={lines} className="absolute inset-0 size-full overflow-visible">
+            <filter id="popover-out" filterUnits="userSpaceOnUse" x="-60" y="-60" width="520" height="620">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="18" />
+              <feOffset dy="10" />
+              <feComposite in2="SourceAlpha" operator="out" />
+              <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0" />
+            </filter>
+            <path fill="#000" filter="url(#popover-out)" />
+            <path className="menu-melt-edge" />
+          </svg>
+        </motion.div>
+        <motion.div ref={pane} aria-hidden className="menu-melt-glass" style={{ inset: `${-GAP}px 0` }} {...seen} transition={{ duration: 0.12 }} />
+        <motion.div className="relative" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.16, delay: 0.1 } }} exit={{ opacity: 0, transition: { duration: 0.08 } }}>
+          {children}
+        </motion.div>
       </motion.div>
     </div>
   );

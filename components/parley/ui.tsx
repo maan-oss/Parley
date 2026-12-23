@@ -4262,9 +4262,10 @@ function MenuLayer({
       className={cn(
         "pointer-events-auto relative shrink-0 overflow-hidden",
         // A phone's card is crisp on the frosted screen; a computer's menu and a sheet keep the menu's own face.
-        mode === "context" ? "crisp-face w-[256px] rounded-[32px] p-1.5" : mode === "pull" ? "menu-glass w-[256px] rounded-[32px] p-1.5" : mode === "desktop" ? "menu-glass" : "menu-surface",
+        mode === "context" ? "crisp-face w-[256px] rounded-[32px] p-1.5" : mode === "pull" ? "menu-glass w-[256px] rounded-[32px] p-1.5" : "menu-glass",
         mode === "desktop" && "absolute w-[264px] rounded-[20px] p-1.5",
-        mode === "sheet" && "w-full rounded-t-[34px] pb-[calc(env(safe-area-inset-bottom)+8px)]",
+        // With no point to open at: iOS's action sheet, a panel of glass clear of the screen's sides and foot.
+        mode === "sheet" && "mx-2 mb-[max(8px,env(safe-area-inset-bottom))] rounded-[34px] pb-2 sm:mx-auto sm:w-full sm:max-w-[380px]",
         mode === "pull" && "absolute",
         mode === "context" && "origin-top-left rtl:origin-top-right",
         className,
