@@ -1237,7 +1237,6 @@ export const uz: Translation<typeof en> = {
   "home.edit": "Tahrirlash",
   "qr.scanShort": "QR skanerlash",
   "qr.shareLink": "Havolani ulashish",
-  "qr.expires": "{time} dan keyin tugaydi",
   "qr.noTorch": "Bu kamerada fonar yo‘q",
   "home.editProfile": "Profilni tahrirlash",
   "home.copyUsername": "Foydalanuvchi nomini nusxalash",

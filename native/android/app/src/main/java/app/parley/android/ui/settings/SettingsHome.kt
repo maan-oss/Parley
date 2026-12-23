@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -127,6 +128,14 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
     val grown = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { androidx.compose.runtime.snapshotFlow { scrolled() > 14f }.collect { if (it) app.parley.android.ui.components.ModeTray.open = false } }
     pull.room = with(density) { room.toPx() }
+    // A QR code no one has seen yet, kept waiting while Settings is the page on screen.
+    val life = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    LaunchedEffect(life, me?.id) {
+        life.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
+            kotlinx.coroutines.delay(900)
+            while (true) { if (app.parley.android.ui.Tabs.current == app.parley.android.ui.Tab.Settings) QrCodeSheet.warm(); kotlinx.coroutines.delay(15_000) }
+        }
+    }
     Box(Modifier.fillMaxSize().pointerInput(Unit) {
         awaitPointerEventScope {
             while (true) {

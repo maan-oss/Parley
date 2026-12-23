@@ -1238,7 +1238,6 @@ export const gu: Translation<typeof en> = {
   "home.edit": "ફેરફાર કરો",
   "qr.scanShort": "QR સ્કૅન કરો",
   "qr.shareLink": "લિંક શેર કરો",
-  "qr.expires": "{time}માં સમાપ્ત",
   "qr.noTorch": "આ કૅમેરામાં ફ્લેશલાઇટ નથી",
   "home.editProfile": "પ્રોફાઇલમાં ફેરફાર કરો",
   "home.copyUsername": "યુઝરનેમ કૉપિ કરો",

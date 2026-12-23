@@ -1237,7 +1237,6 @@ export const el: Translation<typeof en> = {
   "home.edit": "Επεξεργασία",
   "qr.scanShort": "Σάρωση QR",
   "qr.shareLink": "Κοινοποίηση συνδέσμου",
-  "qr.expires": "Λήγει σε {time}",
   "qr.noTorch": "Αυτή η κάμερα δεν έχει φακό",
   "home.editProfile": "Επεξεργασία προφίλ",
   "home.copyUsername": "Αντιγραφή ονόματος χρήστη",

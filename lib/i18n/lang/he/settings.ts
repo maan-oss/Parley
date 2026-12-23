@@ -1254,7 +1254,6 @@ export const he: Translation<typeof en> = {
   "home.edit": "עריכה",
   "qr.scanShort": "סריקת QR",
   "qr.shareLink": "שיתוף הקישור",
-  "qr.expires": "פג תוקף בעוד {time}",
   "qr.noTorch": "למצלמה הזו אין פנס",
   "home.editProfile": "עריכת הפרופיל",
   "home.copyUsername": "העתקת שם המשתמש",

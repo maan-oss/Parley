@@ -1279,7 +1279,6 @@ export const sk: Translation<typeof en> = {
   "home.edit": "Upraviť",
   "qr.scanShort": "Skenovať QR",
   "qr.shareLink": "Zdieľať odkaz",
-  "qr.expires": "Vyprší o {time}",
   "qr.noTorch": "Tento fotoaparát nemá baterku",
   "home.editProfile": "Upraviť profil",
   "home.copyUsername": "Kopírovať používateľské meno",

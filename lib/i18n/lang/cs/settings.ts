@@ -1279,7 +1279,6 @@ export const cs: Translation<typeof en> = {
   "home.edit": "Upravit",
   "qr.scanShort": "Skenovat QR",
   "qr.shareLink": "Sdílet odkaz",
-  "qr.expires": "Vyprší za {time}",
   "qr.noTorch": "Tento fotoaparát nemá svítilnu",
   "home.editProfile": "Upravit profil",
   "home.copyUsername": "Kopírovat uživatelské jméno",

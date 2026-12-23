@@ -1279,7 +1279,6 @@ export const lt: Translation<typeof en> = {
   "home.edit": "Redaguoti",
   "qr.scanShort": "Nuskaityti QR",
   "qr.shareLink": "Bendrinti nuorodą",
-  "qr.expires": "Baigsis po {time}",
   "qr.noTorch": "Ši kamera neturi žibintuvėlio",
   "home.editProfile": "Redaguoti profilį",
   "home.copyUsername": "Kopijuoti naudotojo vardą",

@@ -1237,7 +1237,6 @@ export const ml: Translation<typeof en> = {
   "home.edit": "എഡിറ്റ് ചെയ്യുക",
   "qr.scanShort": "QR സ്കാൻ ചെയ്യുക",
   "qr.shareLink": "ലിങ്ക് പങ്കിടുക",
-  "qr.expires": "{time} കഴിഞ്ഞ് കാലഹരണപ്പെടും",
   "qr.noTorch": "ഈ ക്യാമറയിൽ ഫ്ലാഷ്‌ലൈറ്റ് ഇല്ല",
   "home.editProfile": "പ്രൊഫൈൽ എഡിറ്റ് ചെയ്യുക",
   "home.copyUsername": "ഉപയോക്തൃനാമം പകർത്തുക",

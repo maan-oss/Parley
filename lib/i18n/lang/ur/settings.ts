@@ -1237,7 +1237,6 @@ export const ur: Translation<typeof en> = {
   "home.edit": "ترمیم کریں",
   "qr.scanShort": "QR اسکین کریں",
   "qr.shareLink": "لنک شیئر کریں",
-  "qr.expires": "{time} میں ختم",
   "qr.noTorch": "اس کیمرے میں ٹارچ نہیں ہے",
   "home.editProfile": "پروفائل میں ترمیم کریں",
   "home.copyUsername": "یوزرنیم کاپی کریں",

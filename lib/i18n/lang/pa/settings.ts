@@ -1237,7 +1237,6 @@ export const pa: Translation<typeof en> = {
   "home.edit": "ਸੋਧੋ",
   "qr.scanShort": "QR ਸਕੈਨ ਕਰੋ",
   "qr.shareLink": "ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ",
-  "qr.expires": "{time} ਵਿੱਚ ਖਤਮ",
   "qr.noTorch": "ਇਸ ਕੈਮਰੇ ਵਿੱਚ ਫਲੈਸ਼ਲਾਈਟ ਨਹੀਂ ਹੈ",
   "home.editProfile": "ਪ੍ਰੋਫਾਈਲ ਸੋਧੋ",
   "home.copyUsername": "ਯੂਜ਼ਰਨੇਮ ਕਾਪੀ ਕਰੋ",

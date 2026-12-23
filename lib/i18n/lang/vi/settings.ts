@@ -1237,7 +1237,6 @@ export const vi: Translation<typeof en> = {
   "home.edit": "Sửa",
   "qr.scanShort": "Quét QR",
   "qr.shareLink": "Chia sẻ liên kết",
-  "qr.expires": "Hết hạn sau {time}",
   "qr.noTorch": "Máy ảnh này không có đèn pin",
   "home.editProfile": "Sửa hồ sơ",
   "home.copyUsername": "Sao chép tên người dùng",

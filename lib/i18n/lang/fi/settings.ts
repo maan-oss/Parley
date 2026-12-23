@@ -1237,7 +1237,6 @@ export const fi: Translation<typeof en> = {
   "home.edit": "Muokkaa",
   "qr.scanShort": "Skannaa QR",
   "qr.shareLink": "Jaa linkki",
-  "qr.expires": "Vanhenee {time} kuluttua",
   "qr.noTorch": "Tässä kamerassa ei ole taskulamppua",
   "home.editProfile": "Muokkaa profiilia",
   "home.copyUsername": "Kopioi käyttäjänimi",

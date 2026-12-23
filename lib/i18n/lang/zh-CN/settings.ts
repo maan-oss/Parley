@@ -1237,7 +1237,6 @@ export const zhCN: Translation<typeof en> = {
   "home.edit": "编辑",
   "qr.scanShort": "扫描二维码",
   "qr.shareLink": "分享链接",
-  "qr.expires": "{time} 后过期",
   "qr.noTorch": "此相机没有手电筒",
   "home.editProfile": "编辑资料",
   "home.copyUsername": "复制用户名",

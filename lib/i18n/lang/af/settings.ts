@@ -1237,7 +1237,6 @@ export const af: Translation<typeof en> = {
   "home.edit": "Wysig",
   "qr.scanShort": "Skandeer QR",
   "qr.shareLink": "Deel skakel",
-  "qr.expires": "Verval oor {time}",
   "qr.noTorch": "Hierdie kamera het geen flitslig nie",
   "home.editProfile": "Wysig profiel",
   "home.copyUsername": "Kopieer gebruikersnaam",

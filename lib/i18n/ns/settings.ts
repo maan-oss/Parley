@@ -326,7 +326,6 @@ export const en = {
   "qr.reading": "Reading the photo…",
   "qr.scanShort": "Scan QR",
   "qr.shareLink": "Share link",
-  "qr.expires": "Expires in {time}",
   "qr.noTorch": "This camera has no flashlight",
   "qr.shareImage": "Share QR code",
   "qr.saveImage": "Save as picture",

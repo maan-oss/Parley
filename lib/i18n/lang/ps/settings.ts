@@ -1237,7 +1237,6 @@ export const ps: Translation<typeof en> = {
   "home.edit": "سمول",
   "qr.scanShort": "QR سکین کړئ",
   "qr.shareLink": "لینک شریک کړئ",
-  "qr.expires": "په {time} کې پای ته رسېږي",
   "qr.noTorch": "دا کامره څراغ نه لري",
   "home.editProfile": "پروفایل سم کړئ",
   "home.copyUsername": "د کارن نوم کاپي کړئ",

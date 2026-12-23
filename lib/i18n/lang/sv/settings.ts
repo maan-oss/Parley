@@ -1237,7 +1237,6 @@ export const sv: Translation<typeof en> = {
   "home.edit": "Redigera",
   "qr.scanShort": "Skanna QR",
   "qr.shareLink": "Dela länk",
-  "qr.expires": "Går ut om {time}",
   "qr.noTorch": "Den här kameran har ingen ficklampa",
   "home.editProfile": "Redigera profil",
   "home.copyUsername": "Kopiera användarnamn",

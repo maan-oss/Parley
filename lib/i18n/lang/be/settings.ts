@@ -1287,7 +1287,6 @@ export const be: Translation<typeof en> = {
   "home.edit": "Змяніць",
   "qr.scanShort": "Сканаваць QR",
   "qr.shareLink": "Абагуліць спасылку",
-  "qr.expires": "Сканчаецца праз {time}",
   "qr.noTorch": "У гэтай камеры няма ліхтарыка",
   "home.editProfile": "Рэдагаваць профіль",
   "home.copyUsername": "Скапіраваць імя карыстальніка",

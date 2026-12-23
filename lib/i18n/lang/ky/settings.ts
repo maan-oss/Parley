@@ -1237,7 +1237,6 @@ export const ky: Translation<typeof en> = {
   "home.edit": "Түзөтүү",
   "qr.scanShort": "QR скандоо",
   "qr.shareLink": "Шилтемени бөлүшүү",
-  "qr.expires": "{time} кийин мөөнөтү бүтөт",
   "qr.noTorch": "Бул камерада фонарь жок",
   "home.editProfile": "Профилди түзөтүү",
   "home.copyUsername": "Колдонуучу атын көчүрүү",

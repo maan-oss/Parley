@@ -1237,7 +1237,6 @@ export const kk: Translation<typeof en> = {
   "home.edit": "Өңдеу",
   "qr.scanShort": "QR сканерлеу",
   "qr.shareLink": "Сілтемені бөлісу",
-  "qr.expires": "{time} кейін мерзімі бітеді",
   "qr.noTorch": "Бұл камерада қалта шамы жоқ",
   "home.editProfile": "Профильді өңдеу",
   "home.copyUsername": "Пайдаланушы атын көшіру",

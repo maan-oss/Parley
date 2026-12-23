@@ -1237,7 +1237,6 @@ export const ja: Translation<typeof en> = {
   "home.edit": "編集",
   "qr.scanShort": "QRをスキャン",
   "qr.shareLink": "リンクを共有",
-  "qr.expires": "あと{time}で期限切れ",
   "qr.noTorch": "このカメラにはライトがありません",
   "home.editProfile": "プロフィールを編集",
   "home.copyUsername": "ユーザー名をコピー",

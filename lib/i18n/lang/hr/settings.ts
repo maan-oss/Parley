@@ -1268,7 +1268,6 @@ export const hr: Translation<typeof en> = {
   "home.edit": "Uredi",
   "qr.scanShort": "Skeniraj QR",
   "qr.shareLink": "Podijeli poveznicu",
-  "qr.expires": "Istječe za {time}",
   "qr.noTorch": "Ova kamera nema svjetiljku",
   "home.editProfile": "Uredi profil",
   "home.copyUsername": "Kopiraj korisničko ime",

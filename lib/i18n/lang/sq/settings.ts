@@ -1237,7 +1237,6 @@ export const sq: Translation<typeof en> = {
   "home.edit": "Redakto",
   "qr.scanShort": "Skano QR",
   "qr.shareLink": "Ndaj lidhjen",
-  "qr.expires": "Skadon pas {time}",
   "qr.noTorch": "Kjo kamerë nuk ka elektrik",
   "home.editProfile": "Redakto profilin",
   "home.copyUsername": "Kopjo emrin e përdoruesit",

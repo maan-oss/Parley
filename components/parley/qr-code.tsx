@@ -27,9 +27,8 @@ import { blockedBy, ensureDevice } from "./permission-store";
 // screen fades up with the panel rising from the bottom.
 //
 // My code (laid out as Telegram's Android screen): close and Scan QR at the top; the code alone on a white card, rounder
-// than a printed one, in a deep shade of the screen's colour, and under it how long it has left. The code on screen is a
-// short-lived one (two minutes, lib/server/contact-links.ts) and is replaced as it runs out, the old one breaking up into
-// dust. At the foot: Share (the picture, the lasting link, Copy link, Reset), the colours and day or night in the middle,
+// than a printed one, in a deep shade of the screen's colour. Each opening has a code of its own (two minutes,
+// lib/server/contact-links.ts); left open, it is replaced as it runs out, the old one breaking up into dust. At the foot: Share (the picture, the lasting link, Copy link, Reset), the colours and day or night in the middle,
 // and Save picture. The colours grow out of their button as a panel of plain colours; a colour picked, or day and night,
 // opens across the screen in a circle (from the card, or from the button).
 //
@@ -452,53 +451,62 @@ function ScanLayer({ from, back, onBack, onMine, onClose }: { from: DOMRect | nu
 
 // ----- My code -----
 
-// The last code this tab saw for each account, while it still has time left, so it shows at once when the screen opens
-// again. Settings fetches one while it sits idle (warmMyCode), so the code is there as the screen opens.
+// Every opening shows a new code, there at once: the next one is fetched before it is asked for (while Settings sits idle, and
+// again as the screen closes, which ends the one just shown) and waits here unseen. With none ready the card shimmers until one
+// comes; a code already shown is never shown again.
 type Code = { token: string; deadline: number };
-const known = new Map<string, Code>();
-// One fetch at a time: Settings warming one and the screen asking as it opens share it, so the code on screen is the one kept.
+const ready = new Map<string, Code>();
+// What is left of a waiting code when it is still worth showing, and when Settings swaps it for a newer one.
+const WORTH_MS = 30_000;
+const STALE_MS = 45_000;
+// The last one shown, kept over a reload: the server gives the same code out again while it runs.
+const SEEN_KEY = "parley-qr-seen";
+function markSeen(id: string, token: string): void {
+  if (ready.get(id)?.token === token) ready.delete(id);
+  try {
+    localStorage.setItem(SEEN_KEY, token);
+  } catch {}
+}
+const wasSeen = (token: string) => readStored(SEEN_KEY) === token;
+const askCode = (fresh: boolean) => answered(() => myContactCode(fresh));
+// One fetch at a time: Settings fetching one and the screen asking as it opens share it.
 let inflight: Promise<Result<Code>> | null = null;
 function fetchCode(id: string, fresh = false): Promise<Result<Code>> {
-  inflight ??= answered(() => myContactCode(fresh))
+  inflight ??= askCode(fresh)
+    .then((res) => (res.ok && wasSeen(res.token) ? askCode(true) : res))
     .then((res): Result<Code> => {
       if (!res.ok) return res;
-      const fresh = { token: res.token, deadline: Date.now() + (res.expiresAt - res.now) };
-      known.set(id, fresh);
-      return { ok: true, ...fresh };
+      const code = { token: res.token, deadline: Date.now() + (res.expiresAt - res.now) };
+      ready.set(id, code);
+      return { ok: true, ...code };
     })
     .finally(() => (inflight = null));
   return inflight;
 }
+// Settings, while it is on screen: keeps an unseen code waiting.
 export function warmMyCode(id: string): Promise<unknown> {
-  const have = known.get(id);
-  if (have && have.deadline - Date.now() > 40_000) return Promise.resolve();
-  return fetchCode(id);
+  const have = ready.get(id);
+  if (have && have.deadline - Date.now() > STALE_MS) return Promise.resolve();
+  return fetchCode(id, !!have);
 }
 // The lasting link (for a saved or shared picture, and Copy link): a code that runs out in two minutes is no use in a photo.
 const lasting = new Map<string, string>();
 
-const clockText = (ms: number) => {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-};
-
-// Where things sit: the timer just under the top keys, and the card (square, up to 340 across) centred in the room between
-// it and the foot. With the colours open the timer steps aside and the card rides up and shrinks into the room above the panel.
+// Where things sit: the card (square, up to 340 across) centred in the room between the top keys and the foot. With the colours
+// open it rides up and shrinks into the room above the panel.
 type Lay = { side: number; x: number; y: number; img: number; radius: number; panelTop: number; panelH: number; openY: number; openK: number; pillTop: number };
-// The time left, on a small pill under the card, and the space over it.
-const CHIP = 42;
 function layout(w: number, h: number, top: number, bottom: number): Lay {
   const pill = 46;
   const below = top + pill;
   const room = bottom - 18 - below;
-  const side = Math.floor(Math.max(150, Math.min(340, w - 56, room - 8 - CHIP)));
-  const y = Math.floor(below + Math.max(6, (room - side - CHIP) / 2));
+  const side = Math.floor(Math.max(150, Math.min(340, w - 56, room - 8)));
+  const y = Math.floor(below + Math.max(6, (room - side) / 2));
   const panelH = Math.floor(Math.min(440, Math.max(250, h * 0.48)));
   // The panel takes the foot's place: its bottom on the foot's buttons' bottom line.
   const panelTop = bottom + 48 - panelH;
   const openRoom = panelTop - 12 - top;
-  const openSide = Math.min(side, Math.max(120, openRoom - 8 - CHIP));
-  const openY = Math.floor(top + Math.max(4, (openRoom - openSide - CHIP) / 2));
+  const openSide = Math.min(side, Math.max(120, openRoom - 8));
+  const openY = Math.floor(top + Math.max(4, (openRoom - openSide) / 2));
   return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side, pillTop: top + 4 };
 }
 
@@ -514,12 +522,11 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
   const capsule = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number; top: number; bottom: number } | null>(null);
   const [code, setCode] = useState<Code | null>(() => {
-    const kept = known.get(me.id);
-    return kept && kept.deadline - Date.now() > 8000 ? kept : null;
+    const next = ready.get(me.id);
+    return next && next.deadline - Date.now() > WORTH_MS ? next : null;
   });
   const [gone, setGone] = useState<{ key: string; shape: QrShape } | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
-  const [now, setNow] = useState(() => Date.now());
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -534,7 +541,6 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
   const next = async (renew = false) => {
     if (fetching.current) return;
     fetching.current = true;
-    if (renew) known.delete(me.id);
     const res = await fetchCode(me.id, renew);
     fetching.current = false;
     if (!res.ok) return setProblem(res);
@@ -546,20 +552,30 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
   useEffect(() => {
     shapeRef.current = shape;
   }, [shape]);
+  const showing = useRef(code);
   useEffect(() => {
-    // The code kept from before stays while it has time left; it breaks into dust only as a new one takes its place.
-    if (!code || code.deadline - Date.now() < 30_000) void next();
-    const id = window.setInterval(() => setNow(Date.now()), 250);
-    return () => window.clearInterval(id);
+    showing.current = code;
+    if (code) markSeen(me.id, code.token);
+  }, [code, me.id]);
+  const problemRef = useRef(problem);
+  useEffect(() => {
+    problemRef.current = problem;
+  }, [problem]);
+  useEffect(() => {
+    if (!code) void next(true);
+    // Left open past its two minutes, the screen renews its code by itself, a second before the time runs out.
+    const id = window.setInterval(() => {
+      const c = showing.current;
+      if (c && c.deadline - Date.now() <= 1000 && !problemRef.current) void next();
+    }, 250);
+    return () => {
+      window.clearInterval(id);
+      // Closed: the one just shown ends, and the next opening's is fetched.
+      if (showing.current) void fetchCode(me.id, true);
+    };
     // Once, as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const left = code ? code.deadline - now : 0;
-  // As the time runs out (a second before, as Telegram's does), the next code.
-  useEffect(() => {
-    if (code && left <= 1000 && !problem) void next();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [code?.token, left <= 1000]);
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -609,7 +625,7 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
     if (!res.ok) return toast(errorText(res));
     lasting.set(me.id, res.token);
     // The code on screen ended with the reset: the next one takes its place, the old breaking into dust.
-    known.delete(me.id);
+    ready.delete(me.id);
     void next();
     toast(t("settings.qr.resetDone"));
   };
@@ -732,17 +748,6 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
               {gone && <Dust key={gone.key} shape={gone.shape} ink={look.ink} size={lay.img} onDone={() => setGone(null)} />}
             </div>
           </motion.div>
-          {code && (
-            <motion.span
-              className="absolute left-1/2 rounded-full bg-black/[0.16] px-[13px] py-[6px] text-[13px] leading-[17px] font-medium whitespace-nowrap text-white tabular-nums"
-              style={{ top: lay.y + lay.side + 12, x: "-50%", opacity: "var(--qr-in, 1)" }}
-              initial={false}
-              animate={{ y: open ? lay.openY + lay.side * lay.openK + 10 - (lay.y + lay.side + 12) : 0 }}
-              transition={spring}
-            >
-              {t("settings.qr.expires", { time: clockText(left) })}
-            </motion.span>
-          )}
         </>
       )}
 

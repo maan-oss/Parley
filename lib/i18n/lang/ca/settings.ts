@@ -1254,7 +1254,6 @@ export const ca: Translation<typeof en> = {
   "home.edit": "Edita",
   "qr.scanShort": "Escaneja QR",
   "qr.shareLink": "Comparteix l’enllaç",
-  "qr.expires": "Caduca d’aquí a {time}",
   "qr.noTorch": "Aquesta càmera no té llanterna",
   "home.editProfile": "Edita el perfil",
   "home.copyUsername": "Copia el nom d’usuari",

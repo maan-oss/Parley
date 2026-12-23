@@ -1237,7 +1237,6 @@ export const ta: Translation<typeof en> = {
   "home.edit": "திருத்து",
   "qr.scanShort": "QR ஸ்கேன்",
   "qr.shareLink": "இணைப்பைப் பகிர்",
-  "qr.expires": "{time}-இல் காலாவதி",
   "qr.noTorch": "இந்த கேமராவில் டார்ச் இல்லை",
   "home.editProfile": "சுயவிவரத்தைத் திருத்து",
   "home.copyUsername": "பயனர்பெயரை நகலெடு",

@@ -1237,7 +1237,6 @@ export const mk: Translation<typeof en> = {
   "home.edit": "Уреди",
   "qr.scanShort": "Скенирај QR",
   "qr.shareLink": "Сподели линк",
-  "qr.expires": "Истекува за {time}",
   "qr.noTorch": "Оваа камера нема фенерче",
   "home.editProfile": "Уреди профил",
   "home.copyUsername": "Копирај корисничко име",

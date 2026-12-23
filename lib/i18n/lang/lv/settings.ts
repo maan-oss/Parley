@@ -1258,7 +1258,6 @@ export const lv: Translation<typeof en> = {
   "home.edit": "Rediģēt",
   "qr.scanShort": "Skenēt QR",
   "qr.shareLink": "Kopīgot saiti",
-  "qr.expires": "Beidzas pēc {time}",
   "qr.noTorch": "Šai kamerai nav lukturīša",
   "home.editProfile": "Rediģēt profilu",
   "home.copyUsername": "Kopēt lietotājvārdu",

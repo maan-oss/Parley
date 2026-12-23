@@ -1237,7 +1237,6 @@ export const tr: Translation<typeof en> = {
   "home.edit": "Düzenle",
   "qr.scanShort": "QR tara",
   "qr.shareLink": "Bağlantıyı paylaş",
-  "qr.expires": "{time} içinde sona erer",
   "qr.noTorch": "Bu kamerada el feneri yok",
   "home.editProfile": "Profili düzenle",
   "home.copyUsername": "Kullanıcı adını kopyala",

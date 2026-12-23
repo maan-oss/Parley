@@ -1237,7 +1237,6 @@ export const fa: Translation<typeof en> = {
   "home.edit": "ویرایش",
   "qr.scanShort": "اسکن QR",
   "qr.shareLink": "اشتراک‌گذاری پیوند",
-  "qr.expires": "{time} دیگر منقضی می‌شود",
   "qr.noTorch": "این دوربین چراغ‌قوه ندارد",
   "home.editProfile": "ویرایش نمایه",
   "home.copyUsername": "کپی نام کاربری",

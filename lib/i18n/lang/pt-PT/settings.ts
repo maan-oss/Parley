@@ -1254,7 +1254,6 @@ export const ptPT: Translation<typeof en> = {
   "home.edit": "Editar",
   "qr.scanShort": "Ler QR",
   "qr.shareLink": "Partilhar ligação",
-  "qr.expires": "Expira em {time}",
   "qr.noTorch": "Esta câmara não tem lanterna",
   "home.editProfile": "Editar perfil",
   "home.copyUsername": "Copiar nome de utilizador",

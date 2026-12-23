@@ -1287,7 +1287,6 @@ export const ru: Translation<typeof en> = {
   "home.edit": "Изменить",
   "qr.scanShort": "Сканировать QR",
   "qr.shareLink": "Поделиться ссылкой",
-  "qr.expires": "Истекает через {time}",
   "qr.noTorch": "У этой камеры нет фонарика",
   "home.editProfile": "Изменить профиль",
   "home.copyUsername": "Скопировать имя пользователя",

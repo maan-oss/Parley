@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.animation.core.animateFloat
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
@@ -35,7 +36,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -139,10 +139,29 @@ object QrCodeSheet {
     /** The key the screen grew out of is away while the screen is up. */
     var lifted by mutableStateOf(false); private set
 
+    /** Whether the screen is up. */
+    private var up = false
+    private val background = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate)
+
+    /** Settings, while it is on screen: keeps a code no one has seen waiting, so each opening shows a new one at once. */
+    internal suspend fun warm() {
+        val id = ParleyApp.instance.repo.me.value?.id ?: return
+        val have = ready[id]
+        if (up || have != null && have.ends - System.currentTimeMillis() > 45_000) return
+        fetchCode(id, have != null)
+    }
+
     /** `first`: "mine" or "scan". `from`: the key it grows out of, in the window; none, it fades up. */
     fun open(nav: Navigator, first: String = "mine", from: Rect? = null) {
         lifted = from != null
-        Overlays.show { QrOverlay(nav, first, from) { lifted = false; Overlays.close() } }
+        up = true
+        Overlays.show {
+            // However it goes, the code just shown ends and the next opening's is fetched.
+            androidx.compose.runtime.DisposableEffect(Unit) {
+                onDispose { up = false; lifted = false; ParleyApp.instance.repo.me.value?.id?.let { id -> if (shown) { shown = false; background.launch { fetchCode(id, true) } } } }
+            }
+            QrOverlay(nav, first, from) { lifted = false; Overlays.close() }
+        }
     }
 
     /** zxing: the text of the QR code in a picture, or null. */
@@ -369,11 +388,44 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
 
 /** A code, and when (on this phone's clock) it ends. */
 private class Code(val token: String, val ends: Long)
-/** The last code of each account while it still has time left, so it is there at once when the screen opens again. */
-private val known = HashMap<String, Code>()
+/** A code of each account that no one has seen yet, waiting for the next opening. One already shown is never shown again. */
+private val ready = HashMap<String, Code>()
+/** Whether a code has been on the screen since it opened. */
+private var shown = false
+private val oneAtATime = kotlinx.coroutines.sync.Mutex()
 
-/** The screen tests' way to have a code near its end. */
-internal fun ageCodeForTest() { known.replaceAll { _, _ -> Code("an-older-code-of-this-persons", System.currentTimeMillis() + 12_000) } }
+/** The next code, or why there is none. Asked for while one is on its way, that one is the answer. */
+private suspend fun fetchCode(id: String, fresh: Boolean): Pair<Code?, String?> {
+    val waiting = oneAtATime.isLocked
+    oneAtATime.lock()
+    try {
+        if (waiting) ready[id]?.takeIf { it.ends - System.currentTimeMillis() > 30_000 }?.let { return it to null }
+        val repo = ParleyApp.instance.repo
+        val seen = ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE).getString("qrSeen", "")
+        var res = repo.action("myContactCode", "[$fresh]")
+        // The server gives the same code out again while it runs: one that has been shown is asked for anew.
+        if (!fresh && res?.optString("token").orEmpty().let { it.isNotEmpty() && it == seen }) res = repo.action("myContactCode", "[true]")
+        val token = res?.optString("token").orEmpty()
+        if (token.isEmpty()) return null to failText(res)
+        val got = Code(token, System.currentTimeMillis() + (res!!.optLong("expiresAt") - res.optLong("now")))
+        ready[id] = got
+        return got to null
+    } finally { oneAtATime.unlock() }
+}
+
+/** The screen tests' way to bring the code on the screen to its end. */
+@Volatile internal var ageCodeForTest = false
+
+/** The card while no code is ready: a soft light passing over where it will be. */
+@Composable
+private fun Shimmer(still: Boolean) {
+    val run = androidx.compose.animation.core.rememberInfiniteTransition(label = "qrWait")
+    val t by run.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(tween(1300, easing = androidx.compose.animation.core.LinearEasing)), label = "qrWaitT")
+    Canvas(Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))) {
+        drawRect(Color.Black.copy(alpha = 0.05f))
+        if (!still) { val x = size.width * (2.4f * t - 0.7f); drawRect(Brush.linearGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.75f), Color.Transparent), Offset(x - size.width * 0.35f, 0f), Offset(x + size.width * 0.35f, size.height * 0.3f))) }
+    }
+}
 
 @Composable
 private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, onColour: (Int, Offset) -> Unit, onNight: (Offset) -> Unit, onScan: (Rect) -> Unit, onClose: () -> Unit) {
@@ -384,10 +436,9 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
     val id = me?.id.orEmpty()
     val name = me?.name.orEmpty()
     val scope = rememberCoroutineScope()
-    var code by remember { mutableStateOf(known[id]?.takeIf { it.ends - System.currentTimeMillis() > 8000 }) }
+    var code by remember { mutableStateOf(ready[id]?.takeIf { it.ends - System.currentTimeMillis() > 30_000 }) }
     var gone by remember { mutableStateOf<QrShape?>(null) }
     var problem by remember { mutableStateOf<String?>(null) }
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var fetching by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val shape = remember(code?.token) { code?.let { qrShape("${BuildConfig.SERVER}/add/${it.token}") } }
@@ -395,25 +446,27 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
     suspend fun next(fresh: Boolean) {
         if (fetching) return
         fetching = true
-        val res = repo.action("myContactCode", "[$fresh]")
+        val (got, why) = fetchCode(id, fresh)
         fetching = false
-        val token = res?.optString("token").orEmpty()
-        if (token.isEmpty()) { if (code == null || code!!.ends < System.currentTimeMillis()) { code = null; problem = failText(res) }; return }
+        if (got == null) { if (code == null || code!!.ends < System.currentTimeMillis()) { code = null; problem = why }; return }
         problem = null
-        val ends = System.currentTimeMillis() + (res!!.optLong("expiresAt") - res.optLong("now"))
-        if (token == code?.token) { code = Code(token, ends); known[id] = code!!; return }
         val was = code?.let { qrShape("${BuildConfig.SERVER}/add/${it.token}") }
-        val got = Code(token, ends)
-        known[id] = got
         if (!still) gone = was
         code = got
     }
-    LaunchedEffect(Unit) { if (code == null || code!!.ends - System.currentTimeMillis() < 30_000) next(false) }
+    LaunchedEffect(code?.token) {
+        val c = code ?: return@LaunchedEffect
+        shown = true
+        if (ready[id]?.token == c.token) ready.remove(id)
+        context.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE).edit().putString("qrSeen", c.token).apply()
+    }
     LaunchedEffect(Unit) {
+        if (code == null) next(true)
+        // Left open past its two minutes, the screen renews its code by itself, a second before the time runs out.
         while (true) {
-            now = System.currentTimeMillis()
+            if (ageCodeForTest) { ageCodeForTest = false; code = code?.let { Code(it.token, 0) } }
             val c = code
-            if (c != null && c.ends - now <= 1000) next(false)
+            if (c != null && c.ends - System.currentTimeMillis() <= 1000) next(c.ends == 0L)
             delay(250)
         }
     }
@@ -441,17 +494,16 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
     BoxWithConstraints(Modifier.fillMaxSize().pointerInput(colours) { if (colours) detectTapGestures { colours = false } }) {
         val bar = safeTop + 60.dp
         val footTop = maxHeight - safeFoot - 44.dp
-        val chip = 30.dp
-        // The card, square, in the middle of the room between the keys, with its time under it; with the colours open both ride up
-        // and shrink into the room over the panel.
+        // The card, square, in the middle of the room between the keys, and with the colours open it rides up
+        // and shrinks into the room over the panel.
         val room = footTop - 18.dp - bar
-        val side = minOf(minOf(maxWidth - 56.dp, 340.dp), room - chip - 22.dp).coerceAtLeast(150.dp)
-        val y = bar + ((room - side - chip - 14.dp) / 2).coerceAtLeast(6.dp)
+        val side = minOf(minOf(maxWidth - 56.dp, 340.dp), room - 16.dp).coerceAtLeast(150.dp)
+        val y = bar + ((room - side) / 2).coerceAtLeast(6.dp)
         val panelH = (maxHeight * 0.46f).coerceIn(250.dp, 420.dp)
         val panelTop = maxHeight - safeFoot - panelH
         val openRoom = panelTop - 12.dp - bar
-        val openSide = minOf(side, (openRoom - chip - 18.dp).coerceAtLeast(120.dp))
-        val openY = bar + ((openRoom - openSide - chip - 12.dp) / 2).coerceAtLeast(2.dp)
+        val openSide = minOf(side, (openRoom - 12.dp).coerceAtLeast(120.dp))
+        val openY = bar + ((openRoom - openSide) / 2).coerceAtLeast(2.dp)
         val cardMid = with(density) { Offset(maxWidth.toPx() / 2f, (openY + openSide / 2).toPx()) }
 
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = safeTop + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -484,19 +536,10 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
                     Canvas(Modifier.fillMaxSize().semantics { contentDescription = t("settings.qr.codeLabel", "name" to name) }.graphicsLayer { alpha = seen.value; val k = mix(0.96f, 1f, seen.value); scaleX = k; scaleY = k }) { drawQr(s, ink, size.width) }
                     LogoMark(Color.White, img * ((s.hole - 1.4f) / s.size) * 0.5f, Modifier.graphicsLayer { alpha = mark.value.coerceIn(0f, 1f) * seen.value; val k = mix(0.3f, 1f, mark.value); scaleX = k; scaleY = k; rotationZ = (1f - mark.value) * -35f })
                 } else problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = Color(0xFFC4352B), align = TextAlign.Center, modifier = Modifier.padding(8.dp)) }
-                    ?: Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.05f), RoundedCornerShape(18.dp)))
+                    ?: Shimmer(still)
                 gone?.let { g -> Dust(g, ink) { gone = null } }
             }
         }
-        // How long it has left.
-        val left = code?.let { ((it.ends - now).coerceAtLeast(0) + 999) / 1000 }
-        if (left != null) Box(
-            Modifier.align(Alignment.TopCenter).offset(y = y + side + 14.dp).height(chip).graphicsLayer {
-                translationY = ((openY + openSide + 10.dp) - (y + side + 14.dp)).toPx() * panel.value
-            }.background(Color.Black.copy(alpha = 0.16f), CircleShape).padding(horizontal = 13.dp),
-            contentAlignment = Alignment.Center,
-        ) { Txt(t("settings.qr.expires", "time" to "${left / 60}:${(left % 60).toString().padStart(2, '0')}"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.Medium) }
-
         // The foot: Share, the colours with day and night, and Save picture.
         Row(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = safeFoot).graphicsLayer { alpha = 1f - smooth(ramp(panel.value, 0f, 0.35f)); translationY = panel.value * 8.dp.toPx() },

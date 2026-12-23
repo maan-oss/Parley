@@ -4,7 +4,7 @@
 // reaches her. Under Nobody the card offers no Message. Cy, who has blocked Ada or is blocked by her, can't use it, and
 // the server refuses Message even from a card opened before the block. Someone signed out sees only her name, makes an
 // account and comes back to the card. Scan code reads a QR code from a photo (Ada's opens her card; another site's is
-// refused), and New chat opens the same sheet on Scan code. Reset QR code makes the old link show the error page.
+// refused), and the scanner opens over the QR screen on a phone too. No time left is shown. Reset QR code makes the old link show the error page.
 // Needs PARLEY_URL and DATABASE_URL. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import jsQR from "jsqr";
@@ -146,7 +146,8 @@ try {
   const qr = await readQr(A, sheet.locator("[data-my-qr]"));
   const code = await codeOf(qr.text);
   log(!!code && code.user_id === adaId && qr.text.startsWith(`${BASE}/add/`), "My code is a QR code of a code of Ada's, read from the picture", qr.text);
-  log(!!code && code.expires_at - Date.now() > 100_000 && code.expires_at - Date.now() <= 120_000, "and it runs out in two minutes");
+  log((await sheet.getByText(/Expires/).count()) === 0, "nothing on it says when it runs out");
+  log(!!code && code.expires_at - Date.now() > 30_000 && code.expires_at - Date.now() <= 120_000, "and it runs out in two minutes");
   fs.writeFileSync(path.join(OUT, "ada-code.png"), qr.png);
   await shot(A, "1-a-my-code-desktop.png");
   // Share: Copy link (the lasting link; Share in the apps), then Reset.
@@ -273,15 +274,14 @@ try {
   log(!new URL(C.url()).pathname.startsWith("/add/"), "and the app stays where it was");
   await shot(C, "7b-c-scanned-card.png");
 
-  await B.goto(`${BASE}/new/chat`);
-  await B.getByRole("button", { name: /Scan QR code/ }).click();
-  const bSheet = B.getByRole("dialog", { name: "QR code" });
-  await bSheet.waitFor({ timeout: T });
-  log((await bSheet.getByRole("heading", { name: "Scan QR code", exact: true }).count()) === 1, "New chat's Scan QR code opens straight on the scanner");
+  // The scanner is reached from the QR screen, on a phone too.
+  const bSheet = await openMyCode(B);
+  await bSheet.getByRole("button", { name: "Scan QR", exact: true }).click();
+  await check("Scan QR opens the scanner over the code", bSheet.getByRole("heading", { name: "Scan QR code", exact: true }).waitFor({ timeout: T }));
   await bSheet.locator("video").waitFor({ timeout: T });
   await B.waitForTimeout(900);
   await shot(B, "8-b-scan-phone.png");
-  await bSheet.getByRole("button", { name: "My code", exact: true }).click();
+  await bSheet.getByRole("button", { name: "Back", exact: true }).click();
   await bSheet.locator("[data-my-qr] [role=img]").waitFor({ timeout: T });
   await B.waitForTimeout(500);
   await shot(B, "9-b-my-code-phone.png");

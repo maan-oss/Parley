@@ -1237,7 +1237,6 @@ export const da: Translation<typeof en> = {
   "home.edit": "Rediger",
   "qr.scanShort": "Scan QR",
   "qr.shareLink": "Del link",
-  "qr.expires": "Udløber om {time}",
   "qr.noTorch": "Dette kamera har ingen lommelygte",
   "home.editProfile": "Rediger profil",
   "home.copyUsername": "Kopiér brugernavn",

@@ -1262,7 +1262,6 @@ export const ro: Translation<typeof en> = {
   "home.edit": "Editează",
   "qr.scanShort": "Scanează QR",
   "qr.shareLink": "Distribuie linkul",
-  "qr.expires": "Expiră în {time}",
   "qr.noTorch": "Această cameră nu are lanternă",
   "home.editProfile": "Editează profilul",
   "home.copyUsername": "Copiază numele de utilizator",

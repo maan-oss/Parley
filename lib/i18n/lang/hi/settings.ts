@@ -1237,7 +1237,6 @@ export const hi: Translation<typeof en> = {
   "home.edit": "बदलें",
   "qr.scanShort": "QR स्कैन करें",
   "qr.shareLink": "लिंक शेयर करें",
-  "qr.expires": "{time} में खत्म",
   "qr.noTorch": "इस कैमरे में फ़्लैशलाइट नहीं है",
   "home.editProfile": "प्रोफ़ाइल बदलें",
   "home.copyUsername": "यूज़रनेम कॉपी करें",

@@ -1237,7 +1237,6 @@ export const fil: Translation<typeof en> = {
   "home.edit": "I-edit",
   "qr.scanShort": "I-scan ang QR",
   "qr.shareLink": "Ibahagi ang link",
-  "qr.expires": "Mag-e-expire sa {time}",
   "qr.noTorch": "Walang flashlight ang camera na ito",
   "home.editProfile": "I-edit ang profile",
   "home.copyUsername": "Kopyahin ang username",

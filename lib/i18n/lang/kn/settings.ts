@@ -1237,7 +1237,6 @@ export const kn: Translation<typeof en> = {
   "home.edit": "ಎಡಿಟ್",
   "qr.scanShort": "QR ಸ್ಕ್ಯಾನ್",
   "qr.shareLink": "ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ",
-  "qr.expires": "{time}ನಲ್ಲಿ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ",
   "qr.noTorch": "ಈ ಕ್ಯಾಮೆರಾದಲ್ಲಿ ಫ್ಲ್ಯಾಶ್‌ಲೈಟ್ ಇಲ್ಲ",
   "home.editProfile": "ಪ್ರೊಫೈಲ್ ಎಡಿಟ್ ಮಾಡಿ",
   "home.copyUsername": "ಬಳಕೆದಾರ ಹೆಸರು ನಕಲಿಸಿ",

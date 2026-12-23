@@ -1237,7 +1237,6 @@ export const si: Translation<typeof en> = {
   "home.edit": "සංස්කරණය",
   "qr.scanShort": "QR ස්කෑන් කරන්න",
   "qr.shareLink": "සබැඳිය බෙදාගන්න",
-  "qr.expires": "{time} කින් කල් ඉකුත් වේ",
   "qr.noTorch": "මෙම කැමරාවට විදුලි පන්දමක් නැත",
   "home.editProfile": "පැතිකඩ සංස්කරණය",
   "home.copyUsername": "පරිශීලක නාමය පිටපත් කරන්න",

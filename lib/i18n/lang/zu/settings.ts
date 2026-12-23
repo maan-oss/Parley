@@ -1237,7 +1237,6 @@ export const zu: Translation<typeof en> = {
   "home.edit": "Hlela",
   "qr.scanShort": "Skena i-QR",
   "qr.shareLink": "Yabelana ngelinki",
-  "qr.expires": "Iphelelwa yisikhathi ku-{time}",
   "qr.noTorch": "Le khamera ayinayo ithoshi",
   "home.editProfile": "Hlela iphrofayela",
   "home.copyUsername": "Kopisha igama lomsebenzisi",

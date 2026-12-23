@@ -1237,7 +1237,6 @@ export const sw: Translation<typeof en> = {
   "home.edit": "Hariri",
   "qr.scanShort": "Changanua QR",
   "qr.shareLink": "Shiriki kiungo",
-  "qr.expires": "Inaisha baada ya {time}",
   "qr.noTorch": "Kamera hii haina tochi",
   "home.editProfile": "Hariri wasifu",
   "home.copyUsername": "Nakili jina la mtumiaji",

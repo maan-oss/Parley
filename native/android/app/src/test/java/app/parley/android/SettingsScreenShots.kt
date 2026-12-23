@@ -170,12 +170,15 @@ class SettingsScreenShots {
         film("s3-a-open", 10, 48)
         settle(1600)
         shot("s3-b-code")
-        // Opened again with a code about to end: it breaks away into a new one.
+        // Opened again, a new code is there at once; at its end it breaks away into the next.
         hold { tap("Close") }
         film("s3-c-close", 10, 48)
-        settle(400)
-        app.parley.android.ui.settings.ageCodeForTest()
+        settle(1500)
         hold { tap("QR code") }
+        film("s3-n-again", 10, 48)
+        settle(600)
+        compose.mainClock.autoAdvance = false
+        app.parley.android.ui.settings.ageCodeForTest = true
         for (i in 0 until 24) { Thread.sleep(40); compose.mainClock.advanceTimeBy(64); if (i % 2 == 0) shot("s3-d-dust-%02d".format(i / 2)) }
         settle(1200)
         hold { tap("Colours") }

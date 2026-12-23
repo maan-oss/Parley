@@ -1237,7 +1237,6 @@ export const az: Translation<typeof en> = {
   "home.edit": "Redaktə et",
   "qr.scanShort": "QR skan et",
   "qr.shareLink": "Linki paylaş",
-  "qr.expires": "{time} sonra bitir",
   "qr.noTorch": "Bu kamerada fənər yoxdur",
   "home.editProfile": "Profili redaktə et",
   "home.copyUsername": "İstifadəçi adını kopyala",

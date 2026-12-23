@@ -1249,7 +1249,6 @@ export const pt: Translation<typeof en> = {
   "home.edit": "Editar",
   "qr.scanShort": "Escanear QR",
   "qr.shareLink": "Compartilhar link",
-  "qr.expires": "Expira em {time}",
   "qr.noTorch": "Esta câmera não tem lanterna",
   "home.editProfile": "Editar perfil",
   "home.copyUsername": "Copiar nome de usuário",

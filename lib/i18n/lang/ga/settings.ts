@@ -1300,7 +1300,6 @@ export const ga: Translation<typeof en> = {
   "home.edit": "Cuir in eagar",
   "qr.scanShort": "Scan QR",
   "qr.shareLink": "Comhroinn an nasc",
-  "qr.expires": "Rachaidh in éag i gceann {time}",
   "qr.noTorch": "Níl tóirse ar an gceamara seo",
   "home.editProfile": "Cuir an phróifíl in eagar",
   "home.copyUsername": "Cóipeáil an t-ainm úsáideora",

@@ -1237,7 +1237,6 @@ export const hu: Translation<typeof en> = {
   "home.edit": "Szerkesztés",
   "qr.scanShort": "QR beolvasása",
   "qr.shareLink": "Link megosztása",
-  "qr.expires": "Lejár: {time}",
   "qr.noTorch": "Ennek a kamerának nincs zseblámpája",
   "home.editProfile": "Profil szerkesztése",
   "home.copyUsername": "Felhasználónév másolása",

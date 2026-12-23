@@ -1237,7 +1237,6 @@ export const bg: Translation<typeof en> = {
   "home.edit": "Редактиране",
   "qr.scanShort": "Сканиране на QR",
   "qr.shareLink": "Споделяне на линка",
-  "qr.expires": "Изтича след {time}",
   "qr.noTorch": "Тази камера няма фенерче",
   "home.editProfile": "Редактиране на профила",
   "home.copyUsername": "Копиране на потребителското име",

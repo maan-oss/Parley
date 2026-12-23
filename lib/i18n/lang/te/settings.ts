@@ -1237,7 +1237,6 @@ export const te: Translation<typeof en> = {
   "home.edit": "సవరించండి",
   "qr.scanShort": "QR స్కాన్",
   "qr.shareLink": "లింక్ షేర్ చేయండి",
-  "qr.expires": "{time}లో గడువు ముగుస్తుంది",
   "qr.noTorch": "ఈ కెమెరాకు ఫ్లాష్‌లైట్ లేదు",
   "home.editProfile": "ప్రొఫైల్ సవరించండి",
   "home.copyUsername": "యూజర్‌నేమ్ కాపీ చేయండి",

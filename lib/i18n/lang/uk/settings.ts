@@ -1287,7 +1287,6 @@ export const uk: Translation<typeof en> = {
   "home.edit": "Змінити",
   "qr.scanShort": "Сканувати QR",
   "qr.shareLink": "Поділитися посиланням",
-  "qr.expires": "Спливає через {time}",
   "qr.noTorch": "У цієї камери немає ліхтарика",
   "home.editProfile": "Редагувати профіль",
   "home.copyUsername": "Копіювати ім’я користувача",

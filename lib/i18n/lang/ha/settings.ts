@@ -1237,7 +1237,6 @@ export const ha: Translation<typeof en> = {
   "home.edit": "Gyara",
   "qr.scanShort": "Duba QR",
   "qr.shareLink": "Raba hanyar haɗi",
-  "qr.expires": "Zai ƙare cikin {time}",
   "qr.noTorch": "Wannan kyamarar ba ta da fitila",
   "home.editProfile": "Gyara bayanin martaba",
   "home.copyUsername": "Kwafi sunan mai amfani",

@@ -211,11 +211,17 @@ function SettingsHome({ selected }: { selected?: string }) {
   const inviteSeen = useLatch(inviting);
   // How many accounts are signed in on this device: signing out then moves to the next one.
   const accountCount = useOtherAccounts(state.me.id).count;
-  // Your QR code's link, fetched while Settings sits idle, so the code is on the card as its screen opens.
+  // A QR code no one has seen yet, kept waiting while Settings is on screen, so each opening shows a new one at once.
   useEffect(() => {
-    if (state.me.guest) return;
-    return whenIdle(() => loadQr().then((m) => m.warmMyCode(state.me.id)), 900);
-  }, [state.me.id, state.me.guest]);
+    if (state.me.guest || qr) return;
+    const warm = () => loadQr().then((m) => m.warmMyCode(state.me.id));
+    const stop = whenIdle(warm, 900);
+    const id = window.setInterval(() => document.visibilityState === "visible" && void warm(), 15_000);
+    return () => {
+      stop();
+      window.clearInterval(id);
+    };
+  }, [state.me.id, state.me.guest, qr]);
   // Plus's pictures, fetched while Settings sits idle, so its page opens with them all there.
   useEffect(() => {
     if (!plus.shown) return;

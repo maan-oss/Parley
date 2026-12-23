@@ -1237,7 +1237,6 @@ export const zhTW: Translation<typeof en> = {
   "home.edit": "編輯",
   "qr.scanShort": "掃描 QR",
   "qr.shareLink": "分享連結",
-  "qr.expires": "{time} 後過期",
   "qr.noTorch": "這部相機沒有手電筒",
   "home.editProfile": "編輯個人資料",
   "home.copyUsername": "複製使用者名稱",

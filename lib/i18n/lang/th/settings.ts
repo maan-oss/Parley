@@ -1237,7 +1237,6 @@ export const th: Translation<typeof en> = {
   "home.edit": "แก้ไข",
   "qr.scanShort": "สแกน QR",
   "qr.shareLink": "แชร์ลิงก์",
-  "qr.expires": "หมดอายุใน {time}",
   "qr.noTorch": "กล้องนี้ไม่มีไฟฉาย",
   "home.editProfile": "แก้ไขโปรไฟล์",
   "home.copyUsername": "คัดลอกชื่อผู้ใช้",

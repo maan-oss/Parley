@@ -1262,7 +1262,6 @@ export const sr: Translation<typeof en> = {
   "home.edit": "Измени",
   "qr.scanShort": "Скенирај QR",
   "qr.shareLink": "Подели линк",
-  "qr.expires": "Истиче за {time}",
   "qr.noTorch": "Ова камера нема батеријску лампу",
   "home.editProfile": "Измени профил",
   "home.copyUsername": "Копирај корисничко име",

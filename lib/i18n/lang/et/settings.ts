@@ -1237,7 +1237,6 @@ export const et: Translation<typeof en> = {
   "home.edit": "Muuda",
   "qr.scanShort": "Skanni QR",
   "qr.shareLink": "Jaga linki",
-  "qr.expires": "Aegub {time} pärast",
   "qr.noTorch": "Sellel kaameral pole taskulampi",
   "home.editProfile": "Muuda profiili",
   "home.copyUsername": "Kopeeri kasutajanimi",

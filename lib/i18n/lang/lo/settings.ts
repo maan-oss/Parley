@@ -1237,7 +1237,6 @@ export const lo: Translation<typeof en> = {
   "home.edit": "ແກ້ໄຂ",
   "qr.scanShort": "ສະແກນ QR",
   "qr.shareLink": "ແບ່ງປັນລິ້ງ",
-  "qr.expires": "ໝົດອາຍຸໃນ {time}",
   "qr.noTorch": "ກ້ອງນີ້ບໍ່ມີໄຟສາຍ",
   "home.editProfile": "ແກ້ໄຂໂປຣໄຟລ໌",
   "home.copyUsername": "ສຳເນົາຊື່ຜູ້ໃຊ້",

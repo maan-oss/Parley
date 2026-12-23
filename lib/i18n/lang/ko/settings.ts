@@ -1237,7 +1237,6 @@ export const ko: Translation<typeof en> = {
   "home.edit": "편집",
   "qr.scanShort": "QR 스캔",
   "qr.shareLink": "링크 공유",
-  "qr.expires": "{time} 후 만료",
   "qr.noTorch": "이 카메라에는 손전등이 없습니다",
   "home.editProfile": "프로필 편집",
   "home.copyUsername": "사용자 이름 복사",

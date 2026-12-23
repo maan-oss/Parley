@@ -1294,7 +1294,6 @@ export const sl: Translation<typeof en> = {
   "home.edit": "Uredi",
   "qr.scanShort": "Skeniraj QR",
   "qr.shareLink": "Deli povezavo",
-  "qr.expires": "Poteče čez {time}",
   "qr.noTorch": "Ta kamera nima svetilke",
   "home.editProfile": "Uredi profil",
   "home.copyUsername": "Kopiraj uporabniško ime",

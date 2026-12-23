@@ -1307,7 +1307,6 @@ export const ar: Translation<typeof en> = {
   "home.edit": "تعديل",
   "qr.scanShort": "مسح QR",
   "qr.shareLink": "مشاركة الرابط",
-  "qr.expires": "تنتهي خلال {time}",
   "qr.noTorch": "لا يوجد كشاف في هذه الكاميرا",
   "home.editProfile": "تعديل الملف الشخصي",
   "home.copyUsername": "نسخ اسم المستخدم",

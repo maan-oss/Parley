@@ -1244,7 +1244,6 @@ export const ka: Translation<typeof en> = {
   "home.edit": "რედაქტირება",
   "qr.scanShort": "QR-ის სკანირება",
   "qr.shareLink": "ბმულის გაზიარება",
-  "qr.expires": "იწურება {time}-ში",
   "qr.noTorch": "ამ კამერას ფანარი არ აქვს",
   "home.editProfile": "პროფილის რედაქტირება",
   "home.copyUsername": "მომხმარებლის სახელის კოპირება",

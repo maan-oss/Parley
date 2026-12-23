@@ -1237,7 +1237,6 @@ export const bn: Translation<typeof en> = {
   "home.edit": "সম্পাদনা",
   "qr.scanShort": "QR স্ক্যান",
   "qr.shareLink": "লিংক শেয়ার করুন",
-  "qr.expires": "{time} পরে মেয়াদ শেষ",
   "qr.noTorch": "এই ক্যামেরায় ফ্ল্যাশলাইট নেই",
   "home.editProfile": "প্রোফাইল সম্পাদনা",
   "home.copyUsername": "ইউজারনেম কপি করুন",

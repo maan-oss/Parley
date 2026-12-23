@@ -1237,7 +1237,6 @@ export const id: Translation<typeof en> = {
   "home.edit": "Edit",
   "qr.scanShort": "Pindai QR",
   "qr.shareLink": "Bagikan tautan",
-  "qr.expires": "Kedaluwarsa dalam {time}",
   "qr.noTorch": "Kamera ini tidak punya senter",
   "home.editProfile": "Edit profil",
   "home.copyUsername": "Salin nama pengguna",

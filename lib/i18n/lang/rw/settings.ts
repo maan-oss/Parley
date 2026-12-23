@@ -1237,7 +1237,6 @@ export const rw: Translation<typeof en> = {
   "home.edit": "Hindura",
   "qr.scanShort": "Sikana QR",
   "qr.shareLink": "Sangiza ihuza",
-  "qr.expires": "Irarangira mu {time}",
   "qr.noTorch": "Iyi kamera nta tara ifite",
   "home.editProfile": "Hindura umwirondoro",
   "home.copyUsername": "Koporora izina ukoresha",
