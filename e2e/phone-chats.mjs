@@ -126,8 +126,8 @@ try {
     const boxEl = page.locator("[data-composer] textarea, [data-composer] [contenteditable=true], textarea").first();
     await boxEl.click();
     await boxEl.fill(words);
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(500);
+    await page.getByRole("button", { name: "Send", exact: true }).first().click();
+    await page.waitForTimeout(400);
   };
   await say(A, "First words");
   // Enough chats to scroll.
@@ -142,7 +142,11 @@ try {
   }
   await A.goto(`${BASE}/chats`);
   await A.locator("a[data-row]").first().waitFor({ timeout: T });
-  await wait(1800);
+  await wait(2200);
+  // The line about alerts lies over the rows these touches need.
+  const hide = A.locator("[data-rides-tab-bar] button").last();
+  if (await hide.count()) await tap(hide);
+  await wait(500);
   await shot("0-chats");
 
   await part("search", async () => {
@@ -152,9 +156,13 @@ try {
     const r0 = await top(row("Group B"));
     const field = A.getByLabel("Search chats", { exact: true });
     const cancel = A.getByRole("button", { name: "Cancel", exact: true });
+    let up = watch(row("Group F"), 900, "top");
     await tap(field);
-    await wait(900);
+    oneMove("the list rises with the field in one move", await up);
+    await wait(200);
     await shot("b1-open");
+    const gap = await A.evaluate(`(() => { const f = (${FIELD}).getBoundingClientRect(); const r = [...document.querySelectorAll('a[data-row]')].map((e) => e.getBoundingClientRect().top).filter((y) => y > 0); return Math.min(...r) - f.bottom; })()`);
+    log(gap < 40, "no gap left under the field", String(gap));
     log(await cancel.isVisible(), "the search lifts");
     let seen = watch(FIELD, 900, "top");
     await tap(cancel);
@@ -197,10 +205,10 @@ try {
   });
 
   await part("choose", async () => {
-    const x0 = (await box(A.locator("a[data-row]:has-text('Group C') [data-chat-avatar]"))).x;
-    const y0 = await top(row("Group C"));
-    const [x, y] = await mid(A.locator("a[data-row]:has-text('Group C')"));
-    let seen = watch(row("Group C"), 1300, "left");
+    const x0 = (await box(A.locator("a[data-row]:has-text('Group F') [data-chat-avatar]"))).x;
+    const y0 = await top(row("Group F"));
+    const [x, y] = await mid(A.locator("a[data-row]:has-text('Group F')"));
+    let seen = watch(row("Group F"), 1300, "left");
     await touch("touchStart", x, y);
     await wait(700);
     await touch("touchEnd");
@@ -209,17 +217,17 @@ try {
     await shot("c1-held");
     log((await A.locator("[role=menu], [data-menu-preview]").count()) === 0, "no preview and no menu");
     log((await A.locator("a[data-row][aria-checked=true]").count()) === 1, "the chat held is ticked");
-    log(Math.abs((await top(row("Group C"))) - y0) < 1, "the list stays where it is", `${y0}/${await top(row("Group C"))}`);
-    await tap(A.locator("a[data-row]:has-text('Group B')"));
+    log(Math.abs((await top(row("Group F"))) - y0) < 1, "the list stays where it is", `${y0}/${await top(row("Group F"))}`);
+    await tap(A.locator("a[data-row]:has-text('Group E')"));
     await wait(400);
     await shot("c1-two");
     log((await A.locator("a[data-row][aria-checked=true]").count()) === 2, "a tap ticks another");
-    seen = watch(row("Group C"), 900, "left");
+    seen = watch(row("Group F"), 900, "left");
     await tap(A.getByRole("button", { name: "Cancel selection" }));
     oneMove("closing: the rows go back in one move", await seen);
     await wait(200);
     await shot("c2-closed");
-    log(Math.abs((await box(A.locator("a[data-row]:has-text('Group C') [data-chat-avatar]"))).x - x0) < 0.6, "and land where they were");
+    log(Math.abs((await box(A.locator("a[data-row]:has-text('Group F') [data-chat-avatar]"))).x - x0) < 0.6, "and land where they were");
   });
 
   await part("messages", async () => {
@@ -308,10 +316,16 @@ try {
     await wait(1400);
     await shot("e1-new-chat");
     for (const w of ["Scan QR code", "Invite someone"]) log((await A.getByText(w, { exact: true }).count()) === 0, `${w} is off New chat`);
+    let gone = watch(`[...document.querySelectorAll('h1')].find((h) => h.textContent === 'New contact')`, 800, "left");
     await tap(A.getByText("New contact", { exact: true }));
+    oneMove("New contact comes in in one move", (await gone).map((v) => (v === 0 ? null : v)));
     await wait(1200);
     await shot("e2-new-contact");
+    gone = watch(`[...document.querySelectorAll('span,a')].find((h) => h.childElementCount === 0 && h.textContent === 'New group')`, 700, "left");
     await tap(A.getByRole("button", { name: "Back", exact: true }).last());
+    const behind = await gone;
+    log(!behind.includes(null), "New chat is behind it on every frame as it leaves");
+    oneMove("and comes back in one move", behind);
     for (const ms of [80, 100, 120]) {
       await wait(ms);
       await shot(`e2-leaving-${ms}`);

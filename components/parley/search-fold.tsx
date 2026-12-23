@@ -181,6 +181,9 @@ export function useSearchFold(): SearchFold {
     snap.current = null;
     const row = bar.current;
     if (start === null || !row) return;
+    // The room the title keeps over the list follows the title and the field at once (PageTitle), so what is read below is where
+    // things will really stand.
+    row.parentElement?.dispatchEvent(new Event("parley-room"));
     // Before anything is measured, so what glides back lands where it was. (The browser's own scroll anchoring kept the first
     // chat in place instead as the filters came back over it, and left the list scrolled down.)
     if (!on && list && list.list.scrollTop !== stood.current) list.list.scrollTop = stood.current;
@@ -264,6 +267,8 @@ function useScrollsAway(row: RefObject<HTMLDivElement | null>, live: boolean) {
     const measure = () => {
       if (!el.offsetHeight) return;
       height = el.offsetHeight;
+      // Under a tab's own title, the title keeps the room for both (ui.tsx, PageTitle); two of them at it gave the list a jump.
+      if (list.hasAttribute("data-over-page")) return place();
       under.style.marginTop = `${-height}px`;
       list.style.paddingTop = `${height}px`;
       list.style.scrollPaddingTop = `${height}px`;
@@ -301,9 +306,11 @@ function useScrollsAway(row: RefObject<HTMLDivElement | null>, live: boolean) {
       list.removeEventListener("touchstart", down);
       list.removeEventListener("touchend", up);
       list.removeEventListener("touchcancel", up);
-      under.style.marginTop = "";
-      list.style.paddingTop = "";
-      list.style.scrollPaddingTop = "";
+      if (!list.hasAttribute("data-over-page")) {
+        under.style.marginTop = "";
+        list.style.paddingTop = "";
+        list.style.scrollPaddingTop = "";
+      }
       el.style.transform = el.style.clipPath = el.style.opacity = el.style.pointerEvents = "";
       el.inert = false;
     };
