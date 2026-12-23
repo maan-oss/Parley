@@ -202,13 +202,16 @@ fun easedBubbles(base: app.parley.android.ui.theme.Palette, style: String? = nul
     // In the message style picked in Appearance.
     val way = app.parley.android.ui.theme.messageLook().style
     val p = remember(base, way) { app.parley.android.ui.theme.inStyleOf(base, way) }
-    val spec: androidx.compose.animation.core.AnimationSpec<Color> = androidx.compose.animation.core.tween(520, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))
-    val out by androidx.compose.animation.animateColorAsState(p.bubbleOut, spec, label = "out")
-    val outText by androidx.compose.animation.animateColorAsState(p.bubbleOutText, spec, label = "outText")
-    val inn by androidx.compose.animation.animateColorAsState(p.bubbleIn, spec, label = "in")
-    val read by androidx.compose.animation.animateColorAsState(p.readOnOut, spec, label = "read")
-    return if (out == p.bubbleOut && outText == p.bubbleOutText && inn == p.bubbleIn && read == p.readOnOut) p
-    else p.copy(bubbleOut = out, bubbleOutText = outText, bubbleIn = inn, readOnOut = read)
+    // From light to dark they turn with the page, under its circle: only a colour or a style picked is eased.
+    return androidx.compose.runtime.key(base.dark) {
+        val spec: androidx.compose.animation.core.AnimationSpec<Color> = androidx.compose.animation.core.tween(520, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))
+        val out by androidx.compose.animation.animateColorAsState(p.bubbleOut, spec, label = "out")
+        val outText by androidx.compose.animation.animateColorAsState(p.bubbleOutText, spec, label = "outText")
+        val inn by androidx.compose.animation.animateColorAsState(p.bubbleIn, spec, label = "in")
+        val read by androidx.compose.animation.animateColorAsState(p.readOnOut, spec, label = "read")
+        if (out == p.bubbleOut && outText == p.bubbleOutText && inn == p.bubbleIn && read == p.readOnOut) p
+        else p.copy(bubbleOut = out, bubbleOutText = outText, bubbleIn = inn, readOnOut = read)
+    }
 }
 
 @Composable

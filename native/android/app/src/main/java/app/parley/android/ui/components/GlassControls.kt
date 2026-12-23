@@ -542,6 +542,7 @@ internal fun LensBar(
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     fun x(p: Offset) = (if (rtl) size.width - p.x else p.x) / density
+                    m.layout(size.width / density, size.height / density, pad.value, count)
                     m.press(x(down.position), down.position.y / density); clock.wake()
                     var ok = false
                     var mine = false

@@ -153,6 +153,7 @@ class SettingsScreenShots {
             tap(to)
             film("s4-$from-$to", 12, 48)
             settle(900)
+            println("THEME $from to $to: " + ParleyApp.instance.repo.settings.value.optString("theme") + " " + compose.onAllNodesWithText(to).fetchSemanticsNodes().map { it.boundsInRoot })
         }
         compose.mainClock.autoAdvance = false
         for ((i, w) in listOf("Dark", "Automatic", "Dark", "Light", "Dark").withIndex()) { tap(w); repeat(3) { k -> repeat(4) { compose.mainClock.advanceTimeByFrame(); Thread.sleep(12) }; shot("s4-fast-$i$k-$w") } }
