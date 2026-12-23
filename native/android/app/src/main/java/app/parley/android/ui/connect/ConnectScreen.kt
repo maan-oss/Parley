@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -334,7 +335,7 @@ private fun MeetChip(text: String, selected: Boolean, enabled: Boolean = true, l
 private fun InterestRows(picked: String?, onPick: (String) -> Unit) {
     var theme by remember { mutableIntStateOf(INTEREST_THEMES.indexOfFirst { th -> picked in th.second }.coerceAtLeast(0)) }
     Column(Modifier.padding(top = 10.dp)) {
-        ThemeRow(theme, picked = { i -> picked != null && picked in INTEREST_THEMES[i].second }, count = null) { theme = it }
+        ThemeRow(theme, picked = { i -> picked != null && picked in INTEREST_THEMES[i].second }, count = null, edge = 16.dp) { theme = it }
         app.parley.android.ui.components.SlidingChips(
             INTEREST_THEMES[theme].second.map { k -> app.parley.android.ui.components.ChipChoice(k, interestLabel(k), icon = interestIcon(k)) },
             picked, height = 36.dp,
@@ -344,11 +345,11 @@ private fun InterestRows(picked: String?, onPick: (String) -> Unit) {
 
 /** The themes, a quiet glass light under the one shown. */
 @Composable
-private fun ThemeRow(theme: Int, picked: (Int) -> Boolean, count: ((Int) -> Int)?, onTheme: (Int) -> Unit) {
+private fun ThemeRow(theme: Int, picked: (Int) -> Boolean, count: ((Int) -> Int)?, edge: Dp = 0.dp, onTheme: (Int) -> Unit) {
     // The quiet glass light slides from theme to theme on the chats' folders' spring.
     app.parley.android.ui.components.SlidingChips(
         INTEREST_THEMES.mapIndexed { i, th -> app.parley.android.ui.components.ChipChoice(i.toString(), t(th.first), badge = count?.invoke(i)?.takeIf { it > 0 }?.let { Fmt.number(it) }, dot = picked(i)) },
-        theme.toString(), height = 32.dp, padding = PaddingValues(horizontal = 12.dp), quiet = true,
+        theme.toString(), height = 32.dp, padding = PaddingValues(horizontal = edge), quiet = true,
     ) { onTheme(it.toInt()) }
 }
 

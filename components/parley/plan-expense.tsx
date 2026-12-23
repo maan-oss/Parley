@@ -1,7 +1,7 @@
 "use client";
 
-// A plan's costs, the hands-on parts: adding an expense on a keypad of its own (the amount rolls in digit by digit, a sort
-// picked from a row of pictures, a few words for what it was), and splitting one cost with chosen people by dragging them
+// A plan's costs, the hands-on parts: adding an expense on a keypad of its own (the amount rolls in digit by digit, then what
+// it was and any notes), and splitting one cost with chosen people by dragging them
 // into it, the cost dividing like thick jelly into a drop each (an SVG "goo" filter: blurred, then the alpha pulled back hard,
 // so shapes near each other melt together).
 
@@ -9,21 +9,14 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Reac
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Check, Delete, NotebookPen, X } from "lucide-react";
+import { Check, Delete, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatPrice, minorDigits } from "@/lib/money";
-import { COST_KINDS, type CostKind } from "@/lib/plans";
+import { PLAN_COST_CHARS, PLAN_COST_NOTE_CHARS } from "@/lib/plans";
 import { haptic } from "@/lib/haptics";
 import { useI18n } from "./i18n";
-import { ObjectIcon } from "./object-icons";
 import { Avatar, useLayer, useMounted, useReduceMotion } from "./ui";
 import { IrisSweep } from "./iris";
-
-// A cost's sort, as a line drawing in a quiet round (object-icons.tsx), the way every row's icon is drawn. `bare`: without its round.
-export function CostIcon({ kind, size = 40, bare = false }: { kind?: CostKind; size?: number; bare?: boolean }) {
-  const icon = <ObjectIcon id={`cost-${kind ?? "other"}`} size={bare ? size : Math.round(size * 0.5)} />;
-  return bare ? icon : <span aria-hidden className="grid shrink-0 place-items-center rounded-full bg-foreground/[0.09]" style={{ width: size, height: size }}>{icon}</span>;
-}
 
 // ---------- A number that rolls ----------
 
@@ -108,7 +101,7 @@ function Reel({ d, spin }: { d: number; spin: number }) {
 export interface NewExpense {
   what: string;
   cents: number;
-  kind: CostKind;
+  note?: string;
 }
 
 const MAX_DIGITS = 8;
@@ -120,16 +113,16 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
   useLayer(open, onClose);
   const digits = minorDigits(currency);
   const [typed, setTyped] = useState("");
-  const [kind, setKind] = useState<CostKind>("food");
   const [what, setWhat] = useState("");
+  const [note, setNote] = useState("");
   const [saved, setSaved] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
       setTyped("");
-      setKind("food");
       setWhat("");
+      setNote("");
       setSaved(0);
     }
   }
@@ -160,13 +153,14 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
       return v + key;
     });
   };
-  const label = (k: CostKind) => t(`chats.plan.kind.${k}` as never);
-  const canSave = cents > 0 && !saved;
+  const named = what.trim().replace(/\s+/g, " ");
+  const said = note.trim().replace(/\s+/g, " ");
+  const canSave = cents > 0 && !!named && !saved;
   const save = () => {
     if (!canSave) return;
     haptic("success");
     setSaved(Date.now());
-    const cost = { what: what.trim().replace(/\s+/g, " ") || label(kind), cents, kind };
+    const cost = { what: named, cents, ...(said ? { note: said } : {}) };
     window.setTimeout(() => {
       onSave(cost);
       onClose();
@@ -217,53 +211,34 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
                 <motion.span aria-hidden className="ms-0.5 inline-block h-[0.9em] w-[3px] rounded-full bg-(--accent,currentColor)" animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }} />
               </p>
             </div>
-            <p className="mt-2 text-[15px] font-semibold">{t("chats.plan.category")}</p>
-            {/* The sorts, swiped sideways, the one picked coming to the middle; the row fades out at both edges. */}
-            <div role="radiogroup" aria-label={t("chats.plan.category")} className="no-scrollbar -mx-5 mt-1.5 flex snap-x scroll-px-5 gap-2 overflow-x-auto overscroll-x-contain px-5 py-1.5 [mask-image:linear-gradient(to_right,transparent,#000_20px,#000_calc(100%-20px),transparent)]">
-              {COST_KINDS.map((k) => {
-                const on = k === kind;
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    role="radio"
-                    aria-checked={on}
-                    data-cost-kind={k}
-                    onClick={(e) => {
-                      haptic("selection");
-                      setKind(k);
-                      e.currentTarget.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
-                    }}
-                    className="relative flex h-[86px] w-[78px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[20px] bg-white/[0.08] transition-transform active:scale-[0.94]"
-                  >
-                    {on && <motion.span layoutId="cost-kind-ring" aria-hidden className="absolute inset-0 rounded-[20px] border-2 border-foreground bg-foreground/[0.05]" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.2 }} />}
-                    <motion.span className="relative" animate={{ scale: on ? 1.12 : 1, rotate: on ? [0, -7, 5, 0] : 0 }} transition={{ type: "spring", visualDuration: 0.35, bounce: 0.4, rotate: { duration: 0.45 } }}>
-                      <CostIcon kind={k} size={30} bare />
-                    </motion.span>
-                    <span className={cn("relative max-w-full truncate px-1 text-[12.5px]", on ? "font-semibold" : "font-medium text-foreground/70")}>{label(k)}</span>
-                  </button>
-                );
-              })}
+            {/* What it was, and anything to say about it: one group, a fine line between. */}
+            <div className="mt-4 flex flex-col rounded-[20px] bg-white/[0.08]">
+              {(
+                [
+                  ["what", what, setWhat, t("settings.account.name"), PLAN_COST_CHARS],
+                  ["note", note, setNote, t("groups.board.notes"), PLAN_COST_NOTE_CHARS],
+                ] as const
+              ).map(([id, value, set, label, max], i) => (
+                <div key={id} className={cn("flex h-[52px] items-center ps-4 pe-2", i > 0 && "shadow-[inset_0_0.5px_0_rgb(255_255_255/0.16)]")}>
+                  <input
+                    value={value}
+                    onChange={(e) => set(e.target.value.slice(0, max))}
+                    placeholder={label}
+                    aria-label={label}
+                    dir="auto"
+                    enterKeyHint={i ? "done" : "next"}
+                    onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+                    className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/50"
+                    data-expense={id}
+                  />
+                  {value && (
+                    <button type="button" aria-label={t("chats.search.clear")} onClick={() => set("")} className="grid size-9 shrink-0 place-items-center text-foreground/45 active:scale-90">
+                      <X size={17} strokeWidth={2} aria-hidden />
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
-            <label className="mt-2 flex h-[50px] items-center gap-2.5 rounded-[18px] bg-white/[0.08] px-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--foreground)]">
-              <NotebookPen size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-foreground/50" />
-              <input
-                value={what}
-                onChange={(e) => setWhat(e.target.value.slice(0, 60))}
-                placeholder={t("calls.schedule.note")}
-                aria-label={t("calls.schedule.note")}
-                dir="auto"
-                enterKeyHint="done"
-                onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-                className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-foreground/40"
-                data-expense-what
-              />
-              {what && (
-                <button type="button" aria-label={t("chats.search.clear")} onClick={() => setWhat("")} className="-me-2 grid size-8 shrink-0 place-items-center text-foreground/45 active:scale-90">
-                  <X size={18} strokeWidth={2} aria-hidden />
-                </button>
-              )}
-            </label>
             <div className="mt-2.5 grid grid-cols-3 gap-1.5">
               {keys.map((k, i) =>
                 k ? (
@@ -284,7 +259,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
             </div>
             <button
               type="button"
-              disabled={!cents}
+              disabled={!cents || !named}
               onClick={save}
               data-expense-save
               className={cn("relative mt-3 flex h-14 items-center justify-center gap-2 overflow-hidden rounded-full text-[16px] font-semibold transition-[opacity,scale,background-color] active:scale-[0.98] disabled:opacity-40", saved ? "bg-[#2fb457] text-white" : "metal")}
@@ -796,7 +771,7 @@ function SentPill({ people, text, amount }: { people: SplitPerson[]; text: strin
   const away = reduce ? { opacity: 0 } : { y: -130, opacity: 0, scale: 0.92 };
   return (
     <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+68px)] z-[90] flex justify-center px-4">
-      <motion.div role="status" data-split-sent initial={away} animate={{ y: 0, opacity: 1, scale: 1 }} exit={away} transition={{ type: "spring", visualDuration: 0.42, bounce: 0.18 }} className="glass-clear flex h-[52px] items-center gap-2.5 rounded-full ps-2.5 pe-5 whitespace-nowrap">
+      <motion.div role="status" data-split-sent initial={away} animate={{ y: 0, opacity: 1, scale: 1 }} exit={away} transition={{ type: "spring", visualDuration: 0.42, bounce: 0.18 }} className="plan-glass text-white flex h-[52px] items-center gap-2.5 rounded-full ps-2.5 pe-5 whitespace-nowrap">
         <span className="flex -space-x-2">
           {people.slice(0, 3).map((p) => (
             <Avatar key={p.who} name={p.name} hue={p.hue} photo={p.photo} size={32} />

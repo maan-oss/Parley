@@ -45,6 +45,7 @@ import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
 import { useLayer, Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
+import { StillMap } from "./map-still-lazy";
 import { Tail } from "./bubble-tail";
 import { mapsEnabled } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
@@ -4302,6 +4303,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
               <GoogleMap center={point} who={who} className="h-[132px] w-full rounded-none" />
             ) : (
               <MapArt id={m.id} seed={point ? mapSeed(point.lat, point.lng) : undefined} className="rounded-none">
+                {point && <StillMap look={{ lat: point.lat, lng: point.lng, zoom: 15.2 }} />}
                 <PinMark who={who} size={36} />
               </MapArt>
             );
@@ -4378,6 +4380,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
             <DrawnTrail id={m.id} from={point} to={dest} user={sender} running={running} className="rounded-none" />
           ) : (
             <MapArt id={m.id} dim={!running} className="rounded-none">
+              {point && <StillMap look={{ lat: point.lat, lng: point.lng, zoom: 15.2 }} dim={!running} />}
               <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                 <AvatarPin user={sender} running={running} size={38} />
               </span>

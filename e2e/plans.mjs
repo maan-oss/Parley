@@ -62,7 +62,7 @@ async function addExpense(page, what, amount) {
   const sheet = page.locator("[data-add-expense]");
   await sheet.waitFor({ timeout: 15000 });
   for (const k of amount) await sheet.locator(`[data-key="${k}"]`).click();
-  await sheet.locator("[data-expense-what]").fill(what);
+  await sheet.locator("[data-expense=what]").fill(what);
   await page.waitForTimeout(400);
   await shot(page, `2b-expense-${what}.png`);
   await sheet.locator("[data-expense-save]").click();

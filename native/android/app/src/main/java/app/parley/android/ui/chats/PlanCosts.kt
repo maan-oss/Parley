@@ -87,7 +87,6 @@ import app.parley.android.ui.components.clearGlass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
-import app.parley.android.ui.icons.ObjectIcons
 import app.parley.android.ui.settings.formatPrice
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
@@ -112,7 +111,7 @@ import kotlin.math.sin
 
 private const val COSTS_MAX = 20
 private const val COST_CHARS = 60
-private val COST_KINDS = listOf("food", "drinks", "transport", "stay", "activities", "shopping", "other")
+private const val COST_NOTE_CHARS = 160
 
 internal class Transfer(val from: String, val to: String, val cents: Long)
 internal class Split(val total: Long, val heads: Int, val each: Long, val transfers: List<Transfer>)
@@ -173,12 +172,6 @@ internal fun splitCosts(people: List<Person>): Split {
 
 private fun minor(currency: String): Int = runCatching { java.util.Currency.getInstance(currency).defaultFractionDigits.coerceAtLeast(0) }.getOrDefault(2)
 
-/** A cost's sort, as a line drawing in a quiet round, the way every row's icon is drawn. */
-@Composable
-private fun CostIcon(kind: String, size: Dp) = Box(Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
-    Icon(ObjectIcons.of("cost-$kind"), Color.White, size = size * 0.5f, stroke = 1.9f)
-}
-
 /**
  * A number that turns over to its new figures (RollingText): each figure that changed rolls up, or down when it falls, the rest
  * stay where they are. Counted from the right, so the ones keep their place as it grows; from the left for one being typed.
@@ -238,12 +231,10 @@ internal fun PlanCosts(
         costs.forEach { (p, i, x) ->
             val with = strs(x.optJSONArray("with"))
             Row(Modifier.fillMaxWidth().padding(top = 6.dp).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(40.dp)) {
-                    CostIcon(x.optString("kind"), 40.dp)
-                    Avatar(p.name, hue(p.who), photoOf(p.who), 18.dp, Modifier.align(Alignment.BottomEnd).offset(4.dp, 4.dp))
-                }
+                Avatar(p.name, hue(p.who), photoOf(p.who), 40.dp)
                 Column(Modifier.weight(1f)) {
                     Txt(x.optString("what"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1)
+                    x.optString("note").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.85f), maxLines = 2) }
                     Txt(
                         if (with.isEmpty()) nameOf(p.who) else nameOf(p.who) + " · " + t("chats.plan.splitN", "count" to with.size + 1),
                         P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1,
@@ -334,8 +325,8 @@ private val CURRENCIES = listOf(
 
 private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?, onSave: (JSONObject) -> Unit) {
     var typed by mutableStateOf("")
-    var kind by mutableStateOf("food")
     var what by mutableStateOf("")
+    var note by mutableStateOf("")
     var saved by mutableStateOf(false)
     var currency by mutableStateOf(startCurrency)
     InviteSheets.show(t("chats.plan.addExpense")) { close ->
@@ -361,7 +352,6 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                 else -> typed + k
             }
         }
-        val names = COST_KINDS.associateWith { t("chats.plan.kind.$it") }
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.padding(top = 10.dp, bottom = 12.dp)) {
                 RollingText(shown, P.type.title.copy(fontSize = 52.sp, lineHeight = 60.sp, letterSpacing = (-1.5).sp), if (typed.isEmpty()) Color.White.copy(alpha = 0.3f) else Color.White, fromLeft = true)
@@ -383,22 +373,13 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                     }
                 }
             } else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
-            Row(Modifier.padding(top = 14.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                COST_KINDS.forEach { k ->
-                    val on = k == kind
-                    val grow by animateFloatAsState(if (on) 1.12f else 1f, spring(0.55f, 420f), label = "kind")
-                    Column(
-                        Modifier.size(78.dp, 86.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = if (on) 0.16f else 0.08f)).border(2.dp, if (on) Color.White else Color.Transparent, RoundedCornerShape(20.dp))
-                            .semantics { selected = on; role = Role.RadioButton }.press(scaleTo = 0.94f, haptic = true) { kind = k },
-                        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(Modifier.graphicsLayer { scaleX = grow; scaleY = grow }) { Icon(ObjectIcons.of("cost-$k"), Color.White, size = 28.dp, stroke = 1.7f) }
-                        Txt(names[k].orEmpty(), P.type.caption.copy(fontSize = 12.5.sp), color = Color.White.copy(alpha = if (on) 1f else 0.7f), weight = if (on) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
-                    }
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // What it was, and anything to say about it: one group, a fine line between.
+                Column(Modifier.fillMaxWidth().inviteGroup()) {
+                    InviteField(what, { what = it }, t("settings.account.name"), max = COST_CHARS, bare = true)
+                    Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
+                    InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS, bare = true)
                 }
-            }
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                InviteField(what, { what = it }, t("calls.schedule.note"), max = COST_CHARS)
                 Box(Modifier.height(4.dp))
                 listOf("123", "456", "789", (if (digits > 0) "." else " ") + "0<").forEach { line ->
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -416,11 +397,11 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                     }
                 }
                 Box(Modifier.height(4.dp))
-                InviteButton(if (saved) t("chats.plan.saved") else t("chats.plan.saveExpense"), enabled = cents > 0) {
+                InviteButton(if (saved) t("chats.plan.saved") else t("chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank()) {
                     if (saved) return@InviteButton
                     saved = true
                     feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                    val cost = JSONObject().put("what", what.trim().replace(Regex("\\s+"), " ").ifEmpty { names[kind].orEmpty() }.take(COST_CHARS)).put("cents", cents).put("kind", kind)
+                    val cost = JSONObject().put("what", what.trim().replace(Regex("\\s+"), " ").take(COST_CHARS)).put("cents", cents).apply { note.trim().replace(Regex("\\s+"), " ").takeIf { it.isNotEmpty() }?.let { put("note", it) } }
                     if (currency != startCurrency) onCurrency?.invoke(currency)
                     onSave(cost)
                     scope.launch { delay(420); close() }

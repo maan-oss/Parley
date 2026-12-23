@@ -1,16 +1,17 @@
 // The live map's pieces (components/parley/people-map.tsx), fetched by Parley's own server from OpenFreeMap and kept: the
-// style (light or dark), the vector tiles, the fonts its labels are drawn in, and its icons. A phone or browser only ever asks
+// style (light or dark, Parley's own: map-style.ts), the vector tiles, and the fonts its labels are drawn in. A phone or browser only ever asks
 // Parley, so no map company learns who is looking at which street, and OpenFreeMap is asked once for each piece however many
 // people look at it. OpenFreeMap is free, needs no key and allows commercial use (https://openfreemap.org); its data is
 // OpenStreetMap's. PARLEY_MAP_URL points at another OpenFreeMap-compatible server (a self-hosted one, or a test stand-in).
+
+import { parleyMap } from "./map-style";
 
 const UPSTREAM = (process.env.PARLEY_MAP_URL || "https://tiles.openfreemap.org").replace(/\/+$/, "");
 const TIMEOUT_MS = 8_000;
 // Up to this many pieces kept in memory, the oldest let go first: a vector tile is tens of kilobytes.
 const MAX_KEPT = 2_500;
 const MAX_BYTES = 160 * 1024 * 1024;
-const STYLE_FOR = { light: "positron", dark: "dark" } as const;
-export type MapTheme = keyof typeof STYLE_FOR;
+export type MapTheme = "light" | "dark";
 export const MAP_ATTRIBUTION = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
 
 interface Piece {
@@ -19,8 +20,6 @@ interface Piece {
   at: number;
 }
 const kept = new Map<string, Piece>();
-// The folder the style's icons are in upstream (it moves when OpenFreeMap changes its icons), read from the style.
-let spriteDir = "ofm_f384";
 let keptBytes = 0;
 const going = new Map<string, Promise<Piece | null>>();
 
@@ -84,30 +83,9 @@ async function tileTemplate(): Promise<string | null> {
   }
 }
 
-// The style for a theme, with every address in it turned to Parley's own (`{origin}` is put in by the page), the shaded
-// relief it doesn't draw left out, and the credit the data asks for.
-export async function mapStyle(theme: MapTheme): Promise<string | null> {
-  const got = await piece(`style:${theme}`, `${UPSTREAM}/styles/${STYLE_FOR[theme]}`, 86_400_000);
-  if (!got) return null;
-  try {
-    const style = JSON.parse(new TextDecoder().decode(got.body)) as {
-      sources: Record<string, Record<string, unknown>>;
-      layers: { source?: string }[];
-      glyphs?: string;
-      sprite?: string;
-    };
-    style.sources = {
-      openmaptiles: { type: "vector", tiles: ["{origin}/api/map/t/{z}/{x}/{y}"], minzoom: 0, maxzoom: 14, attribution: MAP_ATTRIBUTION },
-    };
-    style.layers = style.layers.filter((l) => !l.source || l.source === "openmaptiles");
-    const dir = /\/sprites\/([A-Za-z0-9_-]+)\/ofm$/.exec(style.sprite ?? "")?.[1];
-    if (dir) spriteDir = dir;
-    style.glyphs = "{origin}/api/map/fonts/{fontstack}/{range}";
-    style.sprite = "{origin}/api/map/sprites/ofm";
-    return JSON.stringify(style);
-  } catch {
-    return null;
-  }
+// The style for a theme: Parley's own (map-style.ts).
+export function mapStyle(theme: MapTheme): string {
+  return JSON.stringify(parleyMap(theme, MAP_ATTRIBUTION));
 }
 
 const WEEK = 7 * 86_400_000;
@@ -126,10 +104,4 @@ export async function mapTile(z: number, x: number, y: number): Promise<Piece | 
 export async function mapFont(stack: string, range: string): Promise<Piece | null> {
   if (!/^[A-Za-z0-9 ,]{1,80}$/.test(stack) || !/^\d{1,5}-\d{1,5}$/.test(range)) return null;
   return piece(`f:${stack}/${range}`, `${UPSTREAM}/fonts/${encodeURIComponent(stack)}/${range}.pbf`, 30 * 86_400_000);
-}
-
-// The style's icons: ofm.json and ofm.png, and their @2x versions.
-export async function mapSprite(file: string): Promise<Piece | null> {
-  if (!/^ofm(@2x)?\.(json|png)$/.test(file)) return null;
-  return piece(`s:${spriteDir}/${file}`, `${UPSTREAM}/sprites/${spriteDir}/${file}`, 30 * 86_400_000);
 }

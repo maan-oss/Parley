@@ -1910,10 +1910,13 @@ class ScreenShots {
         shot("330-costs")
         compose.onNodeWithText("Add expense").performClick(); go()
         for (k in listOf("8", "4", ".", "5")) { compose.onNodeWithContentDescription(k).performClick(); go(4) }
+        compose.onNodeWithContentDescription("Name").performTextInput("Pizza"); go(4)
+        compose.onNodeWithContentDescription("Notes").performTextInput("Two large, one veggie"); go(6)
         shot("331-expense")
         compose.onNodeWithText("Save expense").performClick(); go(30)
         waitFor("the expense kept") { mine().optJSONArray("paid")?.optJSONObject(0)?.optInt("cents") == 8450 }
-        org.junit.Assert.assertEquals("Food", mine().getJSONArray("paid").getJSONObject(0).getString("what"))
+        org.junit.Assert.assertEquals("Two large, one veggie", mine().getJSONArray("paid").getJSONObject(0).getString("note"))
+        org.junit.Assert.assertEquals("Pizza", mine().getJSONArray("paid").getJSONObject(0).getString("what"))
         shot("332-costs-added")
         compose.onNodeWithText("Split").performScrollTo().performClick(); go(30)
         shot("333-split-one")
@@ -1935,7 +1938,7 @@ class ScreenShots {
         compose.mainClock.autoAdvance = true
         go(20); shot("339-split-sent")
         waitFor("the split kept") { mine().getJSONArray("paid").getJSONObject(0).optJSONArray("with")?.length() == 2 }
-        waitFor("Ravi asked for his share") { runBlocking { ravi.refresh() }; ravi.messages(raviChat, null, 20L).any { "Your share of Food is $28.17" in it.body } }
+        waitFor("Ravi asked for his share") { runBlocking { ravi.refresh() }; ravi.messages(raviChat, null, 20L).any { "Your share of Pizza is $28.17" in it.body } }
     }
 
     /** Get updates on a plan, the location sheet on a real map, Until I arrive with a check in, and arriving. */
@@ -2009,7 +2012,7 @@ class ScreenShots {
         go(6)
         lm.simulateLocation(fix(12.9716, 77.5946))
         compose.waitUntil(30_000) { go(2); compose.onAllNodesWithText("© OpenStreetMap").fetchSemanticsNodes().isNotEmpty() }
-        go(); shot("351-location-now")
+        go(120); shot("351-location-now")
         compose.onNodeWithText("Live").performClick(); go()
         compose.onNodeWithText("Until I arrive").performClick(); go()
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Indiranagar")

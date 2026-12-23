@@ -260,7 +260,7 @@ export function PlanPhotos({
   if (ordered.length === 0 && waiting.length === 0 && !adding) return null;
   const tile = { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.92 }, transition: { type: "spring" as const, stiffness: 520, damping: 40 } };
   return (
-    <section className="glass flex flex-col gap-3.5 rounded-[28px] px-4 py-[18px]" aria-labelledby="plan-photos" data-plan-photos>
+    <section className="plan-glass flex flex-col gap-3.5 rounded-[28px] px-4 py-[18px]" aria-labelledby="plan-photos" data-plan-photos>
       <TileHead
         id="plan-photos"
         icon={Images}

@@ -6,7 +6,7 @@ import { Plus, Receipt, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { CURRENCIES, formatPrice } from "@/lib/money";
 import { useAppMaybe } from "./provider";
-import { AddExpenseSheet, CostIcon, RollingText, SplitSheet, type NewExpense } from "./plan-expense";
+import { AddExpenseSheet, RollingText, SplitSheet, type NewExpense } from "./plan-expense";
 import { splitCosts } from "@/lib/plan-costs";
 import { PLAN_COSTS_MAX, PLAN_COST_CHARS, type PlanAnswer, type PlanBody } from "@/lib/plans";
 import { useI18n } from "./i18n";
@@ -83,7 +83,7 @@ export function PlanCosts({
   // Added, the line comes into the list as the sheet goes down: one movement.
   const add = (cost: NewExpense) => {
     if (mineCount >= PLAN_COSTS_MAX) return;
-    onAnswer({ paid: [...(mine?.paid ?? []), { what: cost.what.slice(0, PLAN_COST_CHARS), cents: cost.cents, kind: cost.kind }] });
+    onAnswer({ paid: [...(mine?.paid ?? []), { what: cost.what.slice(0, PLAN_COST_CHARS), cents: cost.cents, ...(cost.note ? { note: cost.note } : {}) }] });
   };
   const others = people.filter((p) => p.who !== me).map((p) => ({ who: p.who, name: p.answer.name, hue: hue(p.who), photo: users?.[p.who]?.photo }));
   const splitCost = splitting !== null ? (mine?.paid ?? [])[splitting] : undefined;
@@ -96,7 +96,7 @@ export function PlanCosts({
   // No gaps between the card's parts: each brings its own room above it, inside what folds, so a part coming or going takes
   // its room with it and nothing jumps by a gap.
   return (
-    <section className="glass flex flex-col rounded-[28px] px-5 pt-[18px] pb-3" aria-labelledby="plan-costs" data-plan-costs>
+    <section className="plan-glass flex flex-col rounded-[28px] px-5 pt-[18px] pb-3" aria-labelledby="plan-costs" data-plan-costs>
       <TileHead
         id="plan-costs"
         icon={Receipt}
@@ -116,16 +116,16 @@ export function PlanCosts({
           {costs.map((c) => (
             <Unfold key={c.key} as="li" className="pt-1.5">
               <div className="flex items-center gap-3 py-1" data-plan-cost={c.who === me ? "mine" : ""}>
-                <span className="relative shrink-0">
-                  <CostIcon kind={c.kind} size={40} />
-                  <span className="absolute -end-1 -bottom-1 rounded-full ring-2 ring-(--glass-face,var(--background))">
-                    <Avatar name={c.name} hue={hue(c.who)} size={18} />
-                  </span>
-                </span>
+                <Avatar name={c.name} hue={hue(c.who)} photo={users?.[c.who]?.photo} size={40} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-medium" dir="auto">
                     {c.what}
                   </span>
+                  {c.note && (
+                    <span className="line-clamp-2 text-[13px] leading-snug text-foreground/85 [overflow-wrap:anywhere]" dir="auto" data-plan-cost-note>
+                      {c.note}
+                    </span>
+                  )}
                   <span className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-muted-foreground" dir="auto">
                     <span className="truncate">{nameOf(c.who)}</span>
                     {c.with?.length ? (
@@ -263,7 +263,7 @@ export function PlanCosts({
           people={others}
           value={splitCost.with ?? []}
           onSave={(withIds, shares) => {
-            onAnswer({ paid: (mine?.paid ?? []).map((c, j) => (j === splitting ? (withIds.length ? { ...c, with: withIds } : { what: c.what, cents: c.cents, ...(c.kind ? { kind: c.kind } : {}) }) : c)) });
+            onAnswer({ paid: (mine?.paid ?? []).map((c, j) => (j === splitting ? (withIds.length ? { ...c, with: withIds } : { what: c.what, cents: c.cents, ...(c.note ? { note: c.note } : {}) }) : c)) });
             // Each of them who is on Parley and wasn't in it before is asked for their share in their own chat; someone who
             // answered from the link sees it here on the plan.
             if (!app) return;

@@ -1,6 +1,6 @@
 package app.parley.android.ui.icons
 
-/** One line drawing for each interest and each sort of cost, the website's own (components/parley/object-icons.tsx). */
+/** One line drawing for each interest, the website's own (components/parley/object-icons.tsx). */
 object ObjectIcons {
     private val drawn: Map<String, LineIcon> by lazy {
         listOf(
@@ -18,13 +18,6 @@ object ObjectIcons {
             LineIcon("coffee", "M10 2v2", "M14 2v2", "M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1", "M6 2v2"),
             LineIcon("comedy", "m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12", "M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5", "M11 7a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"),
             LineIcon("cooking", "M2 12h20", "M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8", "m4 8 16-4", "m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"),
-            LineIcon("cost-activities", "M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z", "M13 5v2", "M13 17v2", "M13 11v2"),
-            LineIcon("cost-drinks", "M12 12 4.207 4.207A.707.707 0 0 1 4.707 3h14.586a.707.707 0 0 1 .5 1.207z", "M12 12v10", "M7 22h10"),
-            LineIcon("cost-food", "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"),
-            LineIcon("cost-other", "M12 17V7", "M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8", "M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"),
-            LineIcon("cost-shopping", "M16 10a4 4 0 0 1-8 0", "M3.103 6.034h17.794", "M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"),
-            LineIcon("cost-stay", "M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8", "M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4", "M12 4v6", "M2 18h20"),
-            LineIcon("cost-transport", "M8 6v6", "M15 6v6", "M2 12h19.6", "M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3", "M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M9 18h5", "M14 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"),
             LineIcon("crafts", "M3 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", "M8.12 8.12 12 12", "M20 4 8.12 15.88", "M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", "M14.8 14.8 20 20"),
             LineIcon("cricket", "M12.9 5.9 18.1 11.1 9 20.2a2 2 0 0 1-2.8 0l-2.4-2.4a2 2 0 0 1 0-2.8Z", "M15.5 8.5 21 3", "M16 18.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"),
             LineIcon("cycling", "M15 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0", "M2 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0", "M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0", "M12 17.5V14l-3-3 4-3 2 3h2"),
@@ -72,5 +65,5 @@ object ObjectIcons {
             LineIcon("yoga", "M10 4.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0", "M12 9.5v4.5", "M12 9.5c-2.5 0-4.2 2.5-6 6", "M12 9.5c2.5 0 4.2 2.5 6 6", "M12 14c-2 3-5 4.6-8 5h16c-3-.4-6-2-8-5"),
         ).associateBy { it.name }
     }
-    fun of(id: String): LineIcon = drawn[id] ?: drawn.getValue("cost-other")
+    fun of(id: String): LineIcon = drawn[id] ?: drawn.getValue("music")
 }

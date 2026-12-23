@@ -122,6 +122,8 @@ const MODE_LABEL = {
   pin: "thread.location.mode.pin",
 } as const satisfies Record<LocationMode, Key>;
 const SAME_SPOT = 1e-7;
+// The room kept round everyone on the sheet's small map: its keys above, its words below.
+const SHEET_ROOM = { top: 40, bottom: 58, left: 40, right: 56 };
 
 // Check in's first time: long enough to get there at a walk's pace or better (12 minutes a kilometre), plus a quarter of an
 // hour, never under half an hour, on the next five minutes.
@@ -490,7 +492,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative h-[176px]">
+      <div className="relative h-[216px]">
         {/* The drawn map is underneath: while the spot is found, without a Maps key, and while Google's map fades in over it. */}
         {!mapsEnabled && showDest && dest ? (
           <DrawnTrail id="share-dest" from={pos} to={dest} user={me} className="h-full" />
@@ -515,6 +517,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
             dest={showDest ? dest : null}
             focus={null}
             quiet
+            padding={SHEET_ROOM}
             className="absolute inset-0 h-full w-full rounded-[22px]"
           />
         )}

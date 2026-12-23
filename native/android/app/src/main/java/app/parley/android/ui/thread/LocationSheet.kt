@@ -6,7 +6,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -35,21 +33,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
@@ -71,23 +61,21 @@ import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.settings.Toggle
+import app.parley.android.ui.components.softShadow
+import app.parley.android.ui.map.MapCamera
+import app.parley.android.ui.map.MapPin
+import app.parley.android.ui.map.MapView
 import app.parley.android.ui.theme.P
+import androidx.compose.ui.graphics.toArgb
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.ceil
-import kotlin.math.cos
-import kotlin.math.floor
-import kotlin.math.ln
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.math.tan
 
 // Sharing a place from the message box (location-sheet.tsx): where you are now, or live for a while or until you arrive
 // somewhere, on a real map. With somewhere to get to, a check in tells them if you haven't arrived by a time you pick: its
@@ -147,10 +135,10 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
         val small = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp)
 
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(24.dp))) {
+            Box(Modifier.fillMaxWidth().height(230.dp).clip(RoundedCornerShape(24.dp))) {
                 val going = dest.takeIf { live && arrive }
                 if (here == null) MapArt("share-location", true, Modifier.fillMaxSize())
-                else RealMap(here.latitude, here.longitude, going, Modifier.fillMaxSize())
+                else RealMap(here.latitude, here.longitude, going, ask, Modifier.fillMaxSize())
                 val words = when {
                     lost -> t("thread.location.unavailableTitle")
                     here == null -> t("thread.location.finding")
@@ -288,85 +276,43 @@ private fun PlaceRow(name: String, detail: String, modifier: Modifier, end: @Com
 
 // ----- The map -----
 
-/** A place on the world's map at a zoom, in map pixels (256 to a tile). */
-private fun world(lat: Double, lng: Double, zoom: Int): Pair<Double, Double> {
-    val n = 256.0 * (1 shl zoom)
-    val rad = Math.toRadians(lat.coerceIn(-85.0, 85.0))
-    return (lng + 180) / 360 * n to (1 - ln(tan(rad) + 1 / cos(rad)) / PI) / 2 * n
-}
-
-/** The tiles round a point, laid together: the picture, its zoom, and where its corner is on the world's map. */
-private class Tiles(val zoom: Int, val x: Double, val y: Double, val picture: androidx.compose.ui.graphics.ImageBitmap)
-
-private object MapTiles {
-    private val kept = object : LinkedHashMap<String, Tiles>(8, 0.75f, true) { override fun removeEldestEntry(e: Map.Entry<String, Tiles>) = size > 6 }
-
-    /** Through Parley's own server, asked for the middle of the tile the point is on: it learns the area, never the point. */
-    suspend fun round(x: Double, y: Double, zoom: Int): Tiles? {
-        val tx = floor(x / 256); val ty = floor(y / 256)
-        val name = "$zoom/${tx.toLong()}/${ty.toLong()}"
-        synchronized(kept) { kept[name] }?.let { return it }
-        val n = (1 shl zoom).toDouble()
-        val lng = (tx + 0.5) / n * 360 - 180
-        val lat = Math.toDegrees(kotlin.math.atan(kotlin.math.sinh(PI * (1 - 2 * (ty + 0.5) / n))))
-        val map = ParleyApp.instance.repo.action("placeMap", JSONArray().put(lat).put(lng).put(zoom).toString())?.optJSONObject("map") ?: return null
-        if (map.optInt("zoom") != zoom) return null
-        return withContext(Dispatchers.Default) {
-            val cols = map.optInt("cols", 1); val rows = map.optInt("rows", 1); val tiles = map.optJSONArray("tiles") ?: return@withContext null
-            runCatching {
-                val out = android.graphics.Bitmap.createBitmap(cols * 256, rows * 256, android.graphics.Bitmap.Config.ARGB_8888)
-                val canvas = android.graphics.Canvas(out)
-                canvas.drawColor(0xFFF2EFE9.toInt())
-                for (i in 0 until tiles.length()) {
-                    val png = tiles.optString(i).ifEmpty { null } ?: continue
-                    val bytes = android.util.Base64.decode(png, android.util.Base64.DEFAULT)
-                    val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: continue
-                    canvas.drawBitmap(bmp, ((i % cols) * 256).toFloat(), ((i / cols) * 256).toFloat(), null)
-                }
-                Tiles(zoom, map.optInt("x") * 256.0, map.optInt("y") * 256.0, out.asImageBitmap())
-            }.getOrNull()
-        }?.also { synchronized(kept) { kept[name] = it } }
-    }
-}
-
-/** Light tiles turned for the dark: inverted, then their colours turned back round (so water stays blue). */
-private val NIGHT = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(
-    0.574f, -1.43f, -0.144f, 0f, 255f, -0.426f, -0.43f, -0.144f, 0f, 255f, -0.426f, -1.43f, 0.856f, 0f, 255f, 0f, 0f, 0f, 1f, 0f,
-)))
-
-/** You on a real map, and where you're going: both in sight, a dashed line between. The drawn map stands in until it's here. */
+/** You on the map, and where you're going: both in sight, a dotted line between. It can be moved and pinched. */
 @Composable
-internal fun RealMap(lat: Double, lng: Double, dest: Spot?, modifier: Modifier) {
+internal fun RealMap(lat: Double, lng: Double, dest: Spot?, again: Int, modifier: Modifier) {
     val c = P.colors
     val me = ParleyApp.instance.repo.me.value
     BoxWithConstraints(modifier) {
-        // A map pixel is half a dp, so names read sharply.
-        val w = maxWidth.value * 2; val h = maxHeight.value * 2
-        val zoom = remember(lat, lng, dest, w) {
-            if (dest == null) 17 else (17 downTo 3).firstOrNull { z ->
-                val a = world(lat, lng, z); val b = world(dest.lat, dest.lng, z)
-                abs(a.first - b.first) < w * 0.62 && abs(a.second - b.second) < h * 0.42
-            } ?: 3
+        val w = maxWidth.value.toDouble(); val h = maxHeight.value.toDouble()
+        fun look() = if (dest == null) Triple(MapCamera.xOf(lng), MapCamera.yOf(lat), 15.6) else MapCamera.around(listOf(lat to lng, dest.lat to dest.lng), w - 110, h - 90, 16.0)
+        val camera = remember { val (x, y, z) = look(); MapCamera(lat, lng, z).also { it.x = x; it.y = y } }
+        // Somewhere to go picked or let go, or "find me again": back to everyone in sight. Moved by hand, it stays put as you do.
+        var framed by remember { mutableStateOf(dest to again) }
+        LaunchedEffect(lat, lng, dest, again) {
+            val fresh = framed != (dest to again)
+            if (fresh) { framed = dest to again; camera.moved = false }
+            if (!camera.moved) { val (x, y, z) = look(); if (fresh) camera.glide(x, y, z) else { camera.x = x; camera.y = y; camera.zoom = z } }
         }
-        val a = world(lat, lng, zoom)
-        val b = dest?.let { world(it.lat, it.lng, zoom) }
-        val mid = if (b == null) a else (a.first + b.first) / 2 to (a.second + b.second) / 2
-        var tiles by remember { mutableStateOf<Tiles?>(null) }
-        LaunchedEffect(zoom, floor(mid.first / 256), floor(mid.second / 256)) { MapTiles.round(mid.first, mid.second, zoom)?.let { tiles = it } }
-        val map = tiles?.takeIf { it.zoom == zoom }
-        if (map == null) MapArt(mapSeed(lat, lng), false, Modifier.fillMaxSize())
-        Canvas(Modifier.fillMaxSize()) {
-            val k = size.width / w
-            fun at(p: Pair<Double, Double>) = Offset(((p.first - mid.first) * k + size.width / 2).toFloat(), ((p.second - mid.second) * k + size.height / 2).toFloat())
-            if (map != null) {
-                val corner = at(map.x to map.y)
-                scale(k, k, corner) { drawImage(map.picture, corner, colorFilter = if (c.dark) NIGHT else null) }
-            }
-            if (b != null) drawLine(c.foreground.copy(alpha = 0.7f), at(a), at(b), 2.5.dp.toPx(), StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(1f, 7.dp.toPx())))
-        }
-        fun place(p: Pair<Double, Double>, half: Float) = Modifier.offset { IntOffset(((maxWidth.value / 2 + (p.first - mid.first) / 2 - half) * density).roundToInt(), ((maxHeight.value / 2 + (p.second - mid.second) / 2 - half) * density).roundToInt()) }
-        if (b != null) Box(place(b, 17f).size(34.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.flag, c.metalText, size = 16.dp, stroke = 2f) }
-        Avatar(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty(), 38.dp, place(a, 19f).border(3.dp, Color.White, CircleShape))
-        if (map != null) Txt("© OpenStreetMap", P.type.caption.copy(fontSize = 9.5.sp, lineHeight = 12.sp), color = Color.Black.copy(alpha = 0.7f), modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp).clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = 0.75f)).padding(horizontal = 4.dp, vertical = 1.dp))
+        val ink = c.foreground.copy(alpha = 0.75f).toArgb()
+        MapView(
+            camera, Modifier.fillMaxSize(),
+            pins = listOfNotNull(
+                dest?.let { d -> MapPin(d.lat, d.lng, 20f) { Box(Modifier.size(34.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.flag, c.metalText, size = 16.dp, stroke = 2f) } } },
+                MapPin(lat, lng, 26f) { Avatar(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty(), 38.dp, Modifier.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 10.dp, color = Color.Black.copy(alpha = 0.3f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 3.dp))).border(3.dp, Color.White, CircleShape)) },
+            ),
+            under = if (dest == null) null else { at -> val a = at(lat, lng); val b = at(dest.lat, dest.lng); drawLine(a.first, a.second, b.first, b.second, dotted(ink, density())) },
+        )
+        MapCredit(Modifier.align(Alignment.BottomEnd))
     }
+}
+
+internal fun density() = android.content.res.Resources.getSystem().displayMetrics.density
+internal fun dotted(ink: Int, density: Float) = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+    style = android.graphics.Paint.Style.STROKE; color = ink; strokeWidth = 3f * density; strokeCap = android.graphics.Paint.Cap.ROUND
+    pathEffect = android.graphics.DashPathEffect(floatArrayOf(0.1f, 7f * density), 0f)
+}
+
+/** Whose map it is, as its licence asks. */
+@Composable
+internal fun MapCredit(modifier: Modifier) {
+    Txt("© OpenStreetMap", P.type.caption.copy(fontSize = 9.sp, lineHeight = 11.sp), color = P.colors.foreground.copy(alpha = 0.55f), modifier = modifier.padding(horizontal = 7.dp, vertical = 5.dp))
 }

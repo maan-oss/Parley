@@ -5,7 +5,7 @@
 // The bend is an SVG displacement over the softened backdrop, one filter for each size of glass there is, its map drawn once on a
 // small canvas. Only Chromium runs an SVG filter over a backdrop; elsewhere, on a phone (whose app bends it natively), with
 // power saving on or motion reduced, glass keeps its frost and its rim and nothing here runs.
-const PIECES = ".crisp-face, .menu-glass, .glass-clear, [data-tab-bar] > div";
+const PIECES = ".crisp-face, .menu-glass, .glass-clear, .plan-glass, [data-tab-bar] > div";
 const RIM = 15;
 const NS = "http://www.w3.org/2000/svg";
 const MOST = 60; // filters kept

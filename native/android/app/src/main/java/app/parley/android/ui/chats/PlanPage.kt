@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
@@ -397,7 +398,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
-                Row(Modifier.height(40.dp).clearGlass(CircleShape), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.height(40.dp).tile(CircleShape), verticalAlignment = Alignment.CenterVertically) {
                     if (at != null && !off) Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
                             val start = at.optLong("start")
@@ -504,15 +505,14 @@ internal fun PlanContent(
         if (act != null && !off) replySheet(start, plan.optBoolean("party"), headsMax, mine, full && !imGoing, choices) { act.answer(it) }
     }
 
-    Box(Modifier.fillMaxSize().planBackdrop(cover, photo)) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
-            // The picture, its foot melting into the page; on it the name, when and where.
+    PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }) { Box(Modifier.fillMaxSize()) {
+        // It fades as it goes up under the keys.
+        Column(Modifier.fillMaxSize().edgeTop(top).verticalScroll(scroll)) {
+            // On the picture: the name, when and where.
             Box {
-                Box(Modifier.matchParentSize().fadeFoot().planCover(cover, photo).graphicsLayer { if (off) alpha = 0.85f })
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
-                        // Gone before it would pass under the keys, rather than showing dimly through their shade.
-                        .graphicsLayer { alpha = ((size.height - (top + 150.dp).toPx() - scroll.value) / 40.dp.toPx()).coerceIn(0f, 1f) },
+                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0),
+
                     verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.Bottom), horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
@@ -762,12 +762,10 @@ internal fun PlanContent(
                 if (ref != null && act != null && mine != null && !mine.waiting && !isMaker && !off) PlanWatch(ref.first, ref.second, Modifier.fillMaxWidth().tile().enter(7))
             }
         }
-        // Scrolled, the top darkens under the buttons so they stay clear of what passes beneath.
-        Box(Modifier.fillMaxWidth().height(top + 92.dp).graphicsLayer { alpha = (scroll.value / 200f).coerceIn(0f, 1f) }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to PlanTint.deep(tint), 0.66f to PlanTint.deep(tint).copy(alpha = 0.97f), 1f to Color.Transparent)))
         bar()
         InviteSheets.Host(tint)
         SplitSentPill(top, tint)
-    }
+    } }
 }
 
 /**
@@ -1096,19 +1094,11 @@ private object PlanBlur {
     }
 }
 
-/** The cover fading out at its foot into the page behind it. */
-internal fun Modifier.fadeFoot(): Modifier = this
-    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-    .drawWithContent {
-        drawContent()
-        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0.55f to Color.Black, 1f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
-    }
-
 @Composable
 private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.94f, onClick = onBack),
+            Modifier.size(40.dp).tile(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.94f, onClick = onBack),
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.x, Color.White, size = 19.dp, stroke = 2.2f) }
         Spacer(Modifier.weight(1f))

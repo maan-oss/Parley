@@ -1,7 +1,7 @@
 "use client";
 
-// A plan's small map: where it is, drawn once by its maker's app from six map tiles Parley's server hands over
-// (app/actions.ts placeMap), then sealed with the plan like its other photos (plan-api.ts placeShots). A guest's phone
+// A plan's small map: where it is, drawn once by its maker's app (map-still.tsx, or, where that can't be, from picture
+// tiles Parley's server hands over: app/actions.ts placeMap), then sealed with the plan like its other photos (plan-api.ts placeShots). A guest's phone
 // opens that picture with the plan's key and asks no map service anything; the server keeps a picture it can't see.
 import { placeMap } from "@/app/actions";
 
@@ -20,6 +20,9 @@ const tileImage = (png: string): Promise<HTMLImageElement | null> =>
 
 // The map around a point (`wide` for a town or a city, where streets would say nothing), as a JPEG; null when it couldn't be had.
 export async function drawPlaceMap(lat: number, lon: number, wide: boolean): Promise<Uint8Array<ArrayBuffer> | null> {
+  const { mapPicture } = await import("./map-still");
+  const own = await mapPicture({ lat, lng: lon, zoom: wide ? 10.5 : 15.2, w: MAP_W / 2, h: MAP_H / 2, scale: 2, theme: "light" });
+  if (own) return new Uint8Array(await own.arrayBuffer());
   const res = await placeMap(lat, lon, wide).catch(() => null);
   if (!res || !res.ok) return null;
   const { px, py, tiles, cols } = res.map;

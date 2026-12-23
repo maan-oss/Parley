@@ -1,5 +1,11 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glassSource
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.colorControls
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.drawBackdrop
+import androidx.compose.ui.composed
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -217,9 +223,39 @@ internal object PlanTint {
     }
 }
 
-/** A tile on a plan's page, as Apple Invites draws them: a shade darker than the page, a fine pale line round it. */
-internal fun Modifier.tile(shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp)): Modifier =
-    this.clip(shape).background(Color.Black.copy(alpha = 0.2f)).border(1.dp, Color.White.copy(alpha = 0.11f), shape)
+/**
+ * A tile on a plan: clear glass over its picture (PlanStage). What is behind is softened and richer, bent in along the edge, under a
+ * light that catches the top left and, less, the bottom right. Off a picture, or on a phone that can't, a quiet shade of the page.
+ */
+internal fun Modifier.tile(shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp)): Modifier = composed {
+    val source = app.parley.android.ui.components.LocalGlassSource.current
+    val edge = remember { Brush.linearGradient(0f to Color.White.copy(alpha = 0.6f), 0.3f to Color.White.copy(alpha = 0.16f), 0.62f to Color.White.copy(alpha = 0.07f), 1f to Color.White.copy(alpha = 0.34f)) }
+    val glass = if (source == null) Modifier.clip(shape).background(Color.Black.copy(alpha = 0.26f)) else Modifier.drawBackdrop(
+        backdrop = source, shape = { shape },
+        effects = { colorControls(brightness = -0.04f, saturation = 1.5f); blur(14.dp.toPx()); lens(20.dp.toPx(), 34.dp.toPx()) },
+        highlight = null, shadow = null,
+        onDrawSurface = { drawRect(Color(0xFF101014).copy(alpha = 0.3f)); drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.09f), 0.5f to Color.Transparent)) },
+    ).clip(shape)
+    glass.border(1.dp, edge, shape)
+}
+
+/**
+ * What a plan's glass floats over: its picture, sharp and filling the page, staying where it is as the page goes up over it. The
+ * further up the page goes (`away`, 0 to 1), the softer and deeper the picture, so the words on the glass stay the thing to read.
+ */
+@Composable
+internal fun PlanStage(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap?, away: () -> Float, content: @Composable () -> Unit) {
+    val tint = PlanTint.of(cover, photo)
+    val source = app.parley.android.ui.components.rememberGlassSource(PlanTint.deep(tint))
+    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().glassSource(source)) {
+            Box(Modifier.fillMaxSize().planCover(cover, photo, small = false))
+            Box(Modifier.fillMaxSize().graphicsLayer { alpha = away() }.planBackdrop(cover, photo))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.16f), 0.16f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.1f), 1f to PlanTint.deep(tint).copy(alpha = 0.55f))))
+        }
+        app.parley.android.ui.components.GlassOver(source, content)
+    }
+}
 
 internal fun Modifier.planCover(cover: Int, photo: androidx.compose.ui.graphics.ImageBitmap? = null, small: Boolean = false): Modifier = this.drawBehind {
     val colours = if (photo == null) coverColours(cover) else null
@@ -519,6 +555,7 @@ internal object PlaceMaps {
     private val scope = kotlinx.coroutines.MainScope()
 
     suspend fun draw(lat: Double, lon: Double, wide: Boolean): android.graphics.Bitmap? {
+        app.parley.android.ui.map.mapPicture(lat, lon, if (wide) 10.5 else 15.2, W, H, 2f, false)?.let { return it }
         val res = ParleyApp.instance.repo.action("placeMap", JSONArray().put(lat).put(lon).put(wide).toString()) ?: return null
         val map = res.optJSONObject("map") ?: return null
         val tiles = map.optJSONArray("tiles") ?: return null
@@ -1270,11 +1307,11 @@ object PlanComposer {
         val choose = { photos.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         var naming by remember { mutableStateOf(false) }
         val center = androidx.compose.ui.text.style.TextAlign.Center
-        Box(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding()) {
-                // The background, and the button that adds or changes it.
+        val pageScroll = rememberScrollState()
+        PlanStage(d.cover, d.photo, { (pageScroll.value / 700f).coerceIn(0f, 0.7f) }) { Box(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().verticalScroll(pageScroll).imePadding()) {
+                // The background is the page's own; on it, the button that adds or changes it.
                 Box {
-                    Box(Modifier.matchParentSize().fadeFoot().planCover(d.cover, d.photo))
                     Column(
                         Modifier.fillMaxWidth().height(if (d.chosen) 330.dp + top else 250.dp + top).padding(top = top + 56.dp, bottom = 26.dp),
                         verticalArrangement = if (d.chosen) Arrangement.Bottom else Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
@@ -1376,7 +1413,7 @@ object PlanComposer {
             if (d.failed) Box(Modifier.align(Alignment.TopCenter).padding(top = top + 60.dp).clip(CircleShape).background(c.danger).padding(horizontal = 14.dp, vertical = 7.dp)) {
                 Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 12.sp), color = Color.White, weight = FontWeight.SemiBold)
             }
-        }
+        } }
     }
 
     /** Preview: the plan as its guests will open it, nothing on it live; Back to change it, Next to make it. */

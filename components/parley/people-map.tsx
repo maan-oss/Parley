@@ -14,6 +14,7 @@ import type { LatLng } from "@/lib/google-maps";
 import { cn } from "@/lib/cn";
 import type { User } from "@/lib/types";
 import { AvatarPin, DestFlag } from "./live-map";
+import { hasWebGl, maplibre, styleFor, type Ml } from "./map-lib";
 
 export interface MapPerson {
   key: string;
@@ -22,38 +23,6 @@ export interface MapPerson {
   label?: ReactNode;
   running?: boolean;
 }
-
-type Ml = typeof import("maplibre-gl");
-let lib: Promise<Ml> | null = null;
-function maplibre(): Promise<Ml> {
-  return (lib ??= import("maplibre-gl").then((ml) => {
-    // The worker is the copy kept beside the site (public/maplibre), from this same origin, as the page's rules allow.
-    ml.setWorkerUrl(`/maplibre/maplibre-gl-worker-${ml.getVersion()}.js`);
-    return ml;
-  }));
-}
-
-const styles = new Map<string, Promise<unknown>>();
-function styleFor(theme: "light" | "dark"): Promise<unknown> {
-  let got = styles.get(theme);
-  if (!got) {
-    got = fetch(`/api/map/style/${theme}`)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error("style"))))
-      .then((text) => JSON.parse(text.replaceAll("{origin}", window.location.origin)));
-    got.catch(() => styles.delete(theme));
-    styles.set(theme, got);
-  }
-  return got;
-}
-
-const hasWebGl = () => {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-};
 
 // A face moves to its new place over this long, on an ease-out, rather than jumping.
 const SLIDE_MS = 900;
@@ -261,7 +230,7 @@ export function PeopleMap({
     }
     if (!pts.length) return;
     if (pts.length === 1) {
-      m.jumpTo({ center: [pts[0].lng, pts[0].lat], zoom: 14.5 });
+      m.jumpTo({ center: [pts[0].lng, pts[0].lat], zoom: 15.6 });
       return;
     }
     const bounds = new lib.LngLatBounds([pts[0].lng, pts[0].lat], [pts[0].lng, pts[0].lat]);

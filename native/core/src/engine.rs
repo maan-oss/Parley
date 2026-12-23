@@ -2543,6 +2543,13 @@ impl Engine {
         Ok(id)
     }
 
+    /// One tile of the map (lib/server/map-tiles.ts): streets as shapes, which the app draws itself. Through Parley's own server, so
+    /// no map company learns who is looking where. Empty when it couldn't be had.
+    pub async fn map_tile(&self, z: u32, x: u32, y: u32) -> Vec<u8> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.get_bytes(&format!("/api/map/t/{z}/{x}/{y}")).await.unwrap_or_default() }).await.unwrap_or_default()
+    }
+
     /// Starts sharing this phone's live location in a chat for 15, 60 or 480 minutes (lib/message-meta.ts LIVE_DURATIONS): a
     /// location message whose later positions are sealed with a key of its own that the message carries. Returns its id.
     pub fn share_live_location(&self, chat_id: String, lat: f64, lng: f64, minutes: u32, reply_to: Option<String>, dest_json: Option<String>) -> Result<String, EngineError> {

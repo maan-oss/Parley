@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.runtime.mutableStateOf
+import app.parley.android.ui.map.at
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -261,6 +263,38 @@ private fun DrawScope.drawPlan(plan: MapPlan, k: Float, dark: Boolean, dim: Bool
     drawPath(road, col(0xFFFFFFFF, 0xFF45403A), style = Stroke(8 * k, cap = StrokeCap.Round))
 }
 
+/**
+ * The streets round a place, small and still, in a chat. The drawn map stands in until they've come (or where they can't, or the share
+ * has no place). With somewhere to get to, it looks from the person towards it, the way there dotted.
+ */
+@Composable
+private fun CardMap(lat: Double, lng: Double, dest: Pair<Double, Double>?, seed: String, dim: Boolean, modifier: Modifier, pin: @Composable BoxScope.() -> Unit) {
+    if (lat.isNaN() || lng.isNaN()) return MapArt(seed, dim, modifier, pin)
+    val c = P.colors
+    var ready by remember { mutableStateOf(false) }
+    val look = remember(lat, lng, dest) { if (dest == null) null else app.parley.android.ui.map.MapCamera.around(listOf(lat to lng, dest), 150.0, 62.0, 15.6) }
+    val camera = remember { app.parley.android.ui.map.MapCamera(lat, lng, 15.2) }
+    androidx.compose.runtime.SideEffect { camera.x = look?.first ?: app.parley.android.ui.map.MapCamera.xOf(lng); camera.y = look?.second ?: app.parley.android.ui.map.MapCamera.yOf(lat); camera.zoom = look?.third ?: 15.2 }
+    Box(modifier) {
+        app.parley.android.ui.map.MapView(
+            camera, Modifier.fillMaxSize(), still = true, onReady = { ready = true },
+            pins = listOfNotNull(
+                dest?.let { d -> app.parley.android.ui.map.MapPin(d.first, d.second, 14f) { Box(Modifier.size(24.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.flag, c.metalText, size = 12.dp, stroke = 2.2f) } } },
+            ),
+            under = if (dest == null) null else { at -> val a = at(lat, lng); val b = at(dest.first, dest.second); drawLine(a.first, a.second, b.first, b.second, dotted(if (c.dark) 0xCCF2EEE5.toInt() else 0xBF2A2723.toInt(), density())) },
+        )
+        if (!ready) MapArt(seed, dim, Modifier.fillMaxSize())
+        // Over, it is greyed back under a wash of the page.
+        if (dim && ready) Box(Modifier.fillMaxSize().background(c.background.copy(alpha = 0.5f)))
+        // The person, where they are on it (the middle, when there is nowhere they are going).
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            val d = androidx.compose.ui.platform.LocalDensity.current.density
+            Box(Modifier.fillMaxSize().graphicsLayer { if (look != null) { val (x, y) = camera.at(lat, lng, constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat(), d); translationX = x - constraints.maxWidth / 2f; translationY = y - constraints.maxHeight / 2f } }) { pin() }
+        }
+        if (ready) MapCredit(Modifier.align(Alignment.BottomEnd))
+    }
+}
+
 /** map-art.tsx PinMark with a person: a white disc with their photo in it and a point at its foot, the point on the middle. */
 @Composable
 private fun BoxScope.PhotoPin(name: String, hue: Int, photo: String, size: Dp) {
@@ -402,7 +436,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
     val live = info.optJSONObject("live")
     if (live == null) {
         Column(Modifier.width(240.dp)) {
-            MapArt(if (point) mapSeed(lat, lng) else m.id, false, Modifier.padding(3.dp).fillMaxWidth().height(100.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
+            CardMap(lat, lng, null, if (point) mapSeed(lat, lng) else m.id, false, Modifier.padding(3.dp).fillMaxWidth().height(132.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
                 PhotoPin(who.first, who.second, who.third, 28.dp)
             }
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.Bottom) {
@@ -438,7 +472,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
     }
     val subline = if (running) t("thread.location.updated", "time" to Fmt.clock(updated)) else t("thread.location.lastUpdated", "time" to Fmt.clock(updated))
     Column(Modifier.width(240.dp)) {
-        MapArt(m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(100.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
+        CardMap(lat, lng, dest?.let { it.optDouble("lat") to it.optDouble("lng") }?.takeIf { running }, m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(132.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
             AvatarPin(who.first, who.second, who.third, running, 30.dp)
         }
         // Two lines and no more: where it stands (live until, or how far to go) with its live dot, then when it last moved beside

@@ -142,9 +142,9 @@ internal fun Modifier.inviteGroup(): Modifier = this.clip(RoundedCornerShape(18.
 
 /** A text field on a sheet: its hint where the words will go, body size (17), in a group of its own. */
 @Composable
-internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String, lines: Int = 1, max: Int = 200, capitalize: Boolean = true, onDone: (() -> Unit)? = null) {
+internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String, lines: Int = 1, max: Int = 200, capitalize: Boolean = true, onDone: (() -> Unit)? = null, bare: Boolean = false) {
     val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, color = Color.White)
-    Box(Modifier.fillMaxWidth().heightIn(min = if (lines > 1) (22 * lines + 28).dp else 52.dp).inviteGroup().padding(horizontal = 16.dp, vertical = 14.dp), contentAlignment = if (lines > 1) Alignment.TopStart else Alignment.CenterStart) {
+    Box(Modifier.fillMaxWidth().heightIn(min = if (lines > 1) (22 * lines + 28).dp else 52.dp).then(if (bare) Modifier else Modifier.inviteGroup()).padding(horizontal = 16.dp, vertical = 14.dp), contentAlignment = if (lines > 1) Alignment.TopStart else Alignment.CenterStart) {
         if (value.isEmpty()) Txt(hint, style.copy(color = Color.White.copy(alpha = 0.5f)), maxLines = lines)
         BasicTextField(
             value, { if (it.length <= max) onChange(if (lines > 1) it else it.replace('\n', ' ')) }, textStyle = style, cursorBrush = SolidColor(Color.White), singleLine = lines == 1,

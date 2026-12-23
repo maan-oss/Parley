@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
@@ -102,6 +102,23 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     const id = window.setTimeout(() => setEntering(false), 900);
     return () => window.clearTimeout(id);
   }, [ready]);
+
+  // The picture behind the page grows softer as the page goes up over it.
+  const page = useRef<HTMLDivElement>(null);
+  const soft = useRef<HTMLDivElement>(null);
+  const open = live.status === "ready";
+  useEffect(() => {
+    if (!open) return;
+    let el: HTMLElement | null = page.current;
+    while (el && !/auto|scroll/.test(getComputedStyle(el).overflowY)) el = el.parentElement;
+    const on: HTMLElement | Window = el && el !== document.documentElement && el !== document.body ? el : window;
+    const read = () => {
+      if (soft.current) soft.current.style.opacity = String(Math.min(0.8, (on instanceof Window ? window.scrollY : on.scrollTop) / 460));
+    };
+    read();
+    on.addEventListener("scroll", read, { passive: true });
+    return () => on.removeEventListener("scroll", read);
+  }, [open]);
 
   if (live.status === "gone" || live.status === "badKey") {
     return (
@@ -251,7 +268,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   // The colour the page takes from its background (a cover's own, or its maker's photo's), and that colour's pale and deep sides.
   const tint = (plan.photo && own.tint) || coverTint(plan.cover);
   const look = { ...INVITE_LOOK, "--plan-tint": tint, "--plan-accent": `color-mix(in oklab, ${tint} 32%, white)`, "--plan-deep": `color-mix(in oklab, ${tint} 52%, black)` } as CSSProperties;
-  const tile = "glass flex flex-col rounded-[28px]";
+  const tile = "plan-glass flex flex-col rounded-[28px]";
   const label = "text-center text-[15px] font-semibold text-(--plan-accent)";
   const hueFor = (p: PlanPerson) => (p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who));
   // Who's coming, the host first: the faces gathered in the guests tile, and the latest thing one of them said.
@@ -314,14 +331,21 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     // As Apple Invites lays an invitation out, whatever the app's theme: the picture full and tall at the top, melting into
     // the colour the page takes from it; the name large in the middle, when and where under it; the reply as one capsule of
     // three (for its maker: Send a note and Invite guests); then tiles, each with its words in the middle.
-    <div className="relative isolate flex min-h-dvh flex-col text-foreground" style={look} data-plan-view={id}>
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-(--plan-tint)">
-        <div className="absolute inset-[-12%] scale-110 opacity-55 blur-[60px] saturate-150" style={coverStyle(plan.cover, own.url)} />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-tint)_45%,transparent)_40%,color-mix(in_oklab,var(--plan-deep)_90%,transparent))]" />
+    <div ref={page} className="invite-page relative isolate flex min-h-dvh flex-col text-foreground" style={look} data-plan-view={id}>
+      {/* What the page's glass is over: on a phone the picture itself, sharp and filling the screen, staying where it is as the page
+          goes up over it and growing softer and deeper as it does; on a computer, that softer picture round the page's own. */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-(--plan-tint)">
+        <div className="absolute inset-0 md:hidden" style={coverStyle(plan.cover, own.url)} />
+        <div ref={soft} className="absolute inset-0 opacity-0 md:opacity-100!">
+          <div className="absolute inset-0 bg-(--plan-tint)" />
+          <div className="absolute inset-[-12%] scale-110 opacity-60 blur-[48px] saturate-150" style={coverStyle(plan.cover, own.url)} />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-tint)_40%,transparent)_40%,color-mix(in_oklab,var(--plan-deep)_88%,transparent))]" />
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.16),transparent_16%,rgb(0_0_0/0.1)_40%,color-mix(in_oklab,var(--plan-deep)_55%,transparent))]" />
       </div>
       {burst > 0 && <Confetti key={burst} />}
       <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
-        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] [mask-image:linear-gradient(180deg,black_55%,transparent)] md:min-h-[400px] md:rounded-[28px]", off && "opacity-85")}>
+        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] max-md:opacity-0 md:min-h-[400px] md:rounded-[28px]", off && "md:opacity-85")}>
           <span />
         </PlanCover>
         <motion.div {...enter(0)} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
@@ -335,7 +359,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         </motion.div>
         <TopBar onBack={onBack}>
           {/* Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off). */}
-          <div className="flex h-10 items-center overflow-hidden rounded-full glass-clear">
+          <div className="flex h-10 items-center overflow-hidden rounded-full plan-glass">
             {event && !off && (
               <button type="button" onClick={openMenu("calendar")} aria-label={t("thread.event.calendar.action")} aria-haspopup="menu" className={onTop} data-plan-calendar>
                 <CalendarPlus size={19} strokeWidth={1.9} aria-hidden />
@@ -366,11 +390,11 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         {/* The reply: one capsule of three. Its maker has Send a note and Invite guests in its place. */}
         {!off && isMaker && (
           <motion.div {...enter(1)} className="grid grid-cols-2 gap-2.5">
-            <button type="button" onClick={() => setNoting(true)} className="glass flex h-[68px] flex-col items-center justify-center gap-[3px] rounded-full transition-[scale] active:scale-[0.97]" data-plan-news-open>
+            <button type="button" onClick={() => setNoting(true)} className="plan-glass flex h-[68px] flex-col items-center justify-center gap-[3px] rounded-full transition-[scale] active:scale-[0.97]" data-plan-news-open>
               <Megaphone size={19} strokeWidth={1.9} aria-hidden className="text-(--plan-accent)" />
               <span className="truncate text-[15px] font-semibold">{t("chats.plan.sendNote")}</span>
             </button>
-            <button type="button" onClick={() => setInviting(true)} className="glass flex h-[68px] flex-col items-center justify-center gap-[3px] rounded-full transition-[scale] active:scale-[0.97]" data-plan-invite>
+            <button type="button" onClick={() => setInviting(true)} className="plan-glass flex h-[68px] flex-col items-center justify-center gap-[3px] rounded-full transition-[scale] active:scale-[0.97]" data-plan-invite>
               <Share size={19} strokeWidth={1.9} aria-hidden className="text-(--plan-accent)" />
               <span className="truncate text-[15px] font-semibold">{t("chats.plan.inviteGuests")}</span>
             </button>
@@ -378,7 +402,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         )}
         {/* People waiting to be let in: said here, where its maker looks first, and opened as the guest list. */}
         {!off && isMaker && waiting.length > 0 && (
-          <button type="button" onClick={() => setListing(true)} className="glass flex min-h-[60px] items-center gap-3 rounded-full py-2 ps-3 pe-5 text-start transition-[scale] active:scale-[0.98]" data-plan-waiting-open>
+          <button type="button" onClick={() => setListing(true)} className="plan-glass flex min-h-[60px] items-center gap-3 rounded-full py-2 ps-3 pe-5 text-start transition-[scale] active:scale-[0.98]" data-plan-waiting-open>
             <span className="flex shrink-0 -space-x-2.5 rtl:space-x-reverse" aria-hidden>
               {waiting.slice(0, 3).map((p) => (
                 <PlanFace key={p.who} name={p.answer.name} hue={hueFor(p)} photo={null} size={36} />
@@ -390,7 +414,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         )}
         {!off && !isMaker && (
           <motion.div {...enter(1)} className="flex flex-col items-center gap-2">
-            <div role="radiogroup" aria-label={t("chats.plan.question")} className="glass flex h-[68px] w-full items-center rounded-full p-[5px]">
+            <div role="radiogroup" aria-label={t("chats.plan.question")} className="plan-glass flex h-[68px] w-full items-center rounded-full p-[5px]">
               {choices.map((c, i) => {
                 const on = mine?.choice === c.value;
                 const shut = c.value === "yes" && full && !imGoing;
@@ -1022,7 +1046,7 @@ function LinkTile({ id, planKey, link, index }: { id: string; planKey: string; l
   // As a link reads in Messages: its page's picture across the top when it has one, then what it is and where it goes, with
   // the way out at the end. Without a picture, the link's mark in its own tile at the start.
   return (
-    <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="glass flex flex-col overflow-hidden rounded-[28px] transition-[scale] active:scale-[0.985]" data-plan-url={index}>
+    <a href={link.url} target="_blank" rel="noopener noreferrer nofollow" className="plan-glass flex flex-col overflow-hidden rounded-[28px] transition-[scale] active:scale-[0.985]" data-plan-url={index}>
       {link.preview?.photo && (
         // The picture keeps the tile's shape while it is opened with the key, so nothing jumps when it arrives.
         <span className="block aspect-[1.91/1] w-full bg-white/8" data-plan-url-shot>
@@ -1114,7 +1138,7 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
   return (
     <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
       {onBack ? (
-        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-10 place-items-center rounded-full glass-clear text-white transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
+        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-10 place-items-center rounded-full plan-glass text-white transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
           <X size={19} strokeWidth={2.2} aria-hidden />
         </button>
       ) : (

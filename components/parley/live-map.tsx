@@ -12,7 +12,9 @@ import { cn } from "@/lib/cn";
 import { MAP_ID, boundsOf, mapsApi, mapsEnabled, type GMap, type GMarker, type LatLng, type MapsApi } from "@/lib/google-maps";
 import type { User } from "@/lib/types";
 import { MapArt } from "./map-art";
+import { lookAround, offsetOn } from "@/lib/map-look";
 import { layOut } from "./live-points";
+import { StillMap } from "./map-still-lazy";
 import { lazyPart } from "./lazy";
 
 // The real map, loaded only when one is opened.
@@ -93,15 +95,17 @@ function HereDot() {
 // destination, and a dashed line between them. Both stay in view, and the map closes in as they get nearer.
 export function DrawnTrail({ id, from, to, user, running = true, className }: { id: string; from: LatLng | null; to: LatLng; user?: User | undefined | null; running?: boolean; className?: string }) {
   const [ref, box] = useBox<HTMLDivElement>();
-  const points: Record<string, LatLng> = from ? { from, to } : { to };
-  const { at } = layOut(points, box.w || 262, box.h || 132, 30, 400);
-  const a = at.from;
-  const b = at.to ?? { x: 0, y: 0 };
-  const cx = (box.w || 262) / 2;
-  const cy = (box.h || 132) / 2;
+  const w = box.w || 262;
+  const h = box.h || 132;
+  const look = lookAround(from ? [from, to] : [to], w - 96, h - 72, 15.6);
+  const a = from ? offsetOn(look, from) : undefined;
+  const b = offsetOn(look, to);
+  const cx = w / 2;
+  const cy = h / 2;
   return (
     <MapArt id={id} dim={!running} className={className}>
       <div ref={ref} className="absolute inset-0">
+        {box.w > 0 && <StillMap look={look} dim={!running} />}
         {a && (
           <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
             <motion.line

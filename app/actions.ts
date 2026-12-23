@@ -1834,14 +1834,12 @@ export async function lookUpPlace(name: string, near: { lat: number; lng: number
 
 // The map tiles around a place picked for a plan, for its maker's app to draw the plan's small map from (plan-map.ts).
 // The point is the one the search above handed out; it is used for this and dropped.
-// `wide`: a city's zoom rather than a street's, or a zoom of its own (the Android app's location sheet, which gives the middle of
-// a map tile, never the person's own point).
-export async function placeMap(lat: number, lng: number, wide?: boolean | number): Promise<Result<{ map: MapTiles }>> {
+export async function placeMap(lat: number, lng: number, wide?: boolean): Promise<Result<{ map: MapTiles }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 85 || Math.abs(lng) > 180) return failure("meet.placeFailed");
   if (!lookupAllowed(userId)) return failure("meet.lookupLimit");
-  const map = await mapTiles(lat, lng, typeof wide === "number" && Number.isFinite(wide) ? wide : wide ? 12 : 17);
+  const map = await mapTiles(lat, lng, wide ? 12 : 17);
   return map ? { ok: true, map } : failure("meet.placeFailed");
 }
 

@@ -115,14 +115,13 @@ export interface PlanNews {
 export interface PlanCost {
   what: string;
   cents: number;
-  // What sort of cost it is, for its picture and the plan's breakdown.
-  kind?: CostKind;
+  // Anything to say about it.
+  note?: string;
   // Who it is split with, besides whoever paid it (as the answers name them). Left out, it is split between everyone going.
   with?: string[];
 }
 
-export const COST_KINDS = ["food", "drinks", "transport", "stay", "activities", "shopping", "other"] as const;
-export type CostKind = (typeof COST_KINDS)[number];
+export const PLAN_COST_NOTE_CHARS = 160;
 export const PLAN_COST_WITH_MAX = 40;
 
 // A payment someone made to settle up: to whom (as the answers name them), and how much.
@@ -343,9 +342,9 @@ export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
     ? v.paid
         .map((c) => (c && typeof c === "object" ? (c as Record<string, unknown>) : {}))
         .map((c) => {
-          const kind = (COST_KINDS as readonly string[]).includes(c.kind as string) ? (c.kind as CostKind) : undefined;
+          const note = text(c.note, PLAN_COST_NOTE_CHARS)?.replace(/\s+/g, " ");
           const withIds = Array.isArray(c.with) ? [...new Set((c.with as unknown[]).filter((w): w is string => typeof w === "string" && RESPONDER.test(w)))].slice(0, PLAN_COST_WITH_MAX) : undefined;
-          return { what: text(c.what, PLAN_COST_CHARS)?.replace(/\s+/g, " "), cents: cents(c.cents), ...(kind ? { kind } : {}), ...(withIds ? { with: withIds } : {}) };
+          return { what: text(c.what, PLAN_COST_CHARS)?.replace(/\s+/g, " "), cents: cents(c.cents), ...(note ? { note } : {}), ...(withIds ? { with: withIds } : {}) };
         })
         .filter((c): c is PlanCost => !!c.what && c.cents !== null)
         .slice(0, PLAN_COSTS_MAX)
