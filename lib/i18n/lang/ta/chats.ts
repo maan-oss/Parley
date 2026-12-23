@@ -579,4 +579,5 @@ export const ta: Translation<typeof en> = {
   "front.plansAllEmpty": "உங்கள் அரட்டைகளின் திட்டங்களும் நிகழ்வுகளும் இங்கே தோன்றும்.",
   "front.past": "முடிந்தவை",
   "group.same": "இவர்களுடன் புதிய குழு",
+  "plan.approve": "முதலில் விருந்தினர்களை அங்கீகரி",
 };

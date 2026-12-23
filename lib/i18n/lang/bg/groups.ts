@@ -269,4 +269,6 @@ export const bg: Translation<typeof en> = {
   "board.links": "Връзки",
   "board.earlier": "Минали дати ({count})",
   "board.addTitle": "Какво да добавите",
+  "board.startHere": "Започнете оттук",
+  "board.startOff": "Премахване от „Започнете оттук“",
 };

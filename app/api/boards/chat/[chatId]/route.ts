@@ -1,6 +1,6 @@
 import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
-import { boardVersion, makeBoard, readBoard, setBoard } from "@/lib/server/boards";
+import { boardVersion, makeBoard, readBoard, seeBoard, setBoard } from "@/lib/server/boards";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
 
 async function viewer(): Promise<string | null> {
@@ -44,9 +44,21 @@ export async function PUT(req: Request, { params }: { params: Promise<{ chatId: 
   const me = await viewer();
   if (!me) return answer({ error: "session.signInAgain" }, 401);
   const { chatId } = await params;
-  const body = (await jsonBody(req, 4096)) as { meta?: unknown; open?: unknown; reset?: unknown } | null;
+  const body = (await jsonBody(req, 4096)) as { meta?: unknown; open?: unknown; reset?: unknown; start?: unknown } | null;
   if (!body) return answer({ error: "network" }, 400);
   const out = await setBoard(chatId, me, body);
+  if (!out.ok) return answer({ error: out.code }, out.status);
+  return answer(out.value);
+}
+
+// What this member has just seen of it (its notices, its Start here).
+export async function PATCH(req: Request, { params }: { params: Promise<{ chatId: string }> }) {
+  if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
+  const me = await viewer();
+  if (!me) return answer({ error: "session.signInAgain" }, 401);
+  const { chatId } = await params;
+  const body = (await jsonBody(req, 1024)) as { seen?: unknown } | null;
+  const out = await seeBoard(chatId, me, body?.seen);
   if (!out.ok) return answer({ error: out.code }, out.status);
   return answer(out.value);
 }

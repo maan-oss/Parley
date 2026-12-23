@@ -269,4 +269,6 @@ export const ka: Translation<typeof en> = {
   "board.links": "ბმულები",
   "board.earlier": "წარსული თარიღები ({count})",
   "board.addTitle": "რა დაემატოს",
+  "board.startHere": "დაიწყეთ აქ",
+  "board.startOff": "„დაიწყეთ აქ“-დან ამოღება",
 };

@@ -579,4 +579,5 @@ export const lo: Translation<typeof en> = {
   "front.plansAllEmpty": "ແຜນ ແລະ ກິດຈະກຳຈາກແຊັດຂອງທ່ານຈະສະແດງຢູ່ນີ້.",
   "front.past": "ຜ່ານມາແລ້ວ",
   "group.same": "ກຸ່ມໃໝ່ກັບຄົນເຫຼົ່ານີ້",
+  "plan.approve": "ອະນຸມັດແຂກກ່ອນ",
 };

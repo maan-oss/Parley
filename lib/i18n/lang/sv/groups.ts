@@ -269,4 +269,6 @@ export const sv: Translation<typeof en> = {
   "board.links": "Länkar",
   "board.earlier": "Tidigare datum ({count})",
   "board.addTitle": "Vad vill du lägga till",
+  "board.startHere": "Börja här",
+  "board.startOff": "Ta bort från ”Börja här”",
 };

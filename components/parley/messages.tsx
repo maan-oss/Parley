@@ -818,14 +818,14 @@ function UploadVeil({ label: given }: { label?: string }) {
           <span className={cn("grid", waiting && "pointer-events-auto")}>
             <OutgoingControl />
           </span>
-          <span className="max-w-[calc(100%-16px)] rounded-full bg-black/45 px-2.5 py-1 text-[11.5px] font-medium text-white backdrop-blur-sm" aria-hidden={!label && !sizes}>
+          <span className="max-w-[calc(100%-16px)] rounded-full glass-clear px-2.5 py-1 text-[11.5px] font-medium text-white" aria-hidden={!label && !sizes}>
             <TransferLine text={text} kind={out.phase === "preparing" ? "preparing" : state} />
           </span>
         </>
       ) : retryable(out.error) ? (
         <RetryDisc onRetry={out.onRetry} label />
       ) : (
-        <span className="grid size-12 place-items-center rounded-full bg-black/50 text-white ring-1 ring-white/25 backdrop-blur-md">
+        <span className="grid size-12 place-items-center rounded-full glass-clear text-white ring-1 ring-white/25">
           <AlertCircle size={22} />
         </span>
       )}
@@ -1042,7 +1042,7 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
         "leading-none whitespace-nowrap not-italic select-none text-[11px]",
         inline ? "stamp-inline relative float-end ms-2 -me-0.5 flex h-[14px] items-center" : "flex h-[14px] items-center",
         !inline && !dark && "justify-end",
-        dark && "pointer-events-none h-6 rounded-full bg-black/45 px-2 text-white backdrop-blur-sm",
+        dark && "pointer-events-none h-6 rounded-full glass-clear px-2 text-white",
         // Over the picture (which sits a layer up in its frame), so it shows once the photo has come in.
         onMedia && "absolute end-1.5 bottom-1.5 z-[3]",
         soft &&
@@ -1808,7 +1808,7 @@ function MediaPlaceholder({
             <span className="relative flex max-w-full flex-col items-center gap-1.5 px-3">
               <DownloadPill text={pill ?? label} className="relative" />
               {note && (
-                <span data-media-why className="max-w-full truncate rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+                <span data-media-why className="max-w-full truncate rounded-full glass-clear px-2.5 py-0.5 text-[11px] font-medium text-white">
                   {note}
                 </span>
               )}
@@ -1898,7 +1898,7 @@ function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: Album
       {thumb && !upLoaded && <BlurThumb src={thumb} />}
       {/* A motion photo carries its mark in the corner, as the Photos app does; the viewer plays its clip. */}
       {motion && (
-        <span data-motion-mark className="absolute start-2 top-2 z-[2] grid size-6 place-items-center rounded-full bg-black/35 text-white backdrop-blur-md">
+        <span data-motion-mark className="absolute start-2 top-2 z-[2] grid size-6 place-items-center rounded-full glass-clear text-white">
           <MotionGlyph size={15} />
         </span>
       )}
@@ -1922,7 +1922,7 @@ function FromChat({ compact = false }: { compact?: boolean }) {
       role="status"
       data-from-chat
       className={cn(
-        "absolute z-[3] flex items-center justify-center gap-1.5 rounded-full bg-black/50 text-white backdrop-blur-md",
+        "absolute z-[3] flex items-center justify-center gap-1.5 rounded-full glass-clear text-white",
         // In the middle of the picture, where a download's ring would be, clear of the time in its corner.
         compact ? "end-1.5 bottom-1.5 size-6" : "inset-0 m-auto h-fit w-fit max-w-[calc(100%-1.5rem)] px-3 py-1.5 text-[12px] leading-tight",
       )}
@@ -2012,7 +2012,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
   const h = m.meta.h ?? 9;
   const size = fitPhoto(w, h);
   const duration = m.meta.duration ? (
-    <span dir="ltr" className="absolute start-1.5 bottom-1.5 flex h-6 items-center gap-1 rounded-full bg-black/45 px-2 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm">
+    <span dir="ltr" className="absolute start-1.5 bottom-1.5 flex h-6 items-center gap-1 rounded-full glass-clear px-2 text-[11px] font-medium text-white tabular-nums">
       <Video size={12} strokeWidth={2} />
       {format.callDuration(Math.round(m.meta.duration))}
     </span>
@@ -2076,7 +2076,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
       {/* While it is being sent, the upload's ring takes the play button's place. */}
       {!out && (
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid size-[52px] place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform duration-200 group-hover/video:scale-105 group-active/video:scale-95">
+          <span className="grid size-[52px] place-items-center rounded-full glass-clear text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 transition-transform duration-200 group-hover/video:scale-105 group-active/video:scale-95">
             <Play size={22} fill="currentColor" className="ml-0.5" />
           </span>
         </span>
@@ -2086,7 +2086,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
       {(supply.waiting || posterSupply.waiting) && <FromChat />}
     </button>
       {progress && progress.total > 0 && !out && (
-        <span className="absolute end-1.5 top-1.5 flex h-7 items-center gap-1.5 rounded-full bg-black/45 ps-0.5 pe-2.5 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm" data-video-download>
+        <span className="absolute end-1.5 top-1.5 flex h-7 items-center gap-1.5 rounded-full glass-clear ps-0.5 pe-2.5 text-[11px] font-medium text-white tabular-nums" data-video-download>
           <DownloadRing value={progress.loaded / progress.total} size={24} className="bg-transparent ring-0 backdrop-blur-none" onCancel={m.meta.src ? () => cancelPrefetch(m.meta.src!) : undefined} />
           <span dir="ltr">{format.bytes(progress.loaded)} / {format.bytes(progress.total)}</span>
         </span>

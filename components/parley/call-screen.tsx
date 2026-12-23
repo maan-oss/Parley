@@ -1249,7 +1249,7 @@ function RaisedHand({ label, className }: { label: string; className?: string })
 export function PoorConnection({ className }: { className?: string }) {
   const { t } = useI18n();
   return (
-    <p role="status" className={cn("pointer-events-none mx-auto flex w-fit items-center gap-2 rounded-full bg-black/55 px-3 py-1 text-[13px] font-medium text-white backdrop-blur-md", className)}>
+    <p role="status" className={cn("pointer-events-none mx-auto flex w-fit items-center gap-2 rounded-full glass-clear px-3 py-1 text-[13px] font-medium text-white", className)}>
       <SignalBars quality="poor" />
       {t("calls.quality.poor")}
     </p>

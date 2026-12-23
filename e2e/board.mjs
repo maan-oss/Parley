@@ -113,7 +113,7 @@ try {
   await sheet.getByLabel("Note", { exact: true }).fill(NOTE);
   await shot(A, "03-compose-note.png");
   await sheet.locator("[data-board-save]").click();
-  await check("the note is on the board", A.locator('[data-board-card="note"]').waitFor({ timeout: T }));
+  await check("the note is on the board", A.locator('[data-board-card="note"]').first().waitFor({ timeout: T }));
 
   // Add opens a drawer of the four kinds as tiles; a tile opens Add to board on that kind.
   await A.locator("[data-board-add]").click();
@@ -160,12 +160,17 @@ try {
   await shot(A, "06-board-phone.png");
   await A.locator('[data-board-page]').evaluate((el) => el.parentElement?.scrollTo(0, 0));
 
+  await A.locator('[data-board-card="date"] [data-board-more]').click();
+  await A.getByRole("menuitem", { name: "Start here" }).click();
+  await check("the date is what a new member starts with", A.locator('[data-board-shelf="start"] [data-board-card="date"]').waitFor({ timeout: T }));
+
   // ----- 4. Ben sees it -----
   await B.goto(`${BASE}/chats/${chatId}`);
   // Added by someone outside his contacts, Ben says he'll stay first.
   const stay = B.getByRole("button", { name: "Stay", exact: true });
   if (await stay.waitFor({ timeout: 10_000 }).then(() => true, () => false)) await stay.click();
   await check("Ben's chat says Ann added to the board, and the line opens it", B.locator("[data-board-line]").filter({ hasText: "Ann added to the board" }).waitFor({ timeout: T }));
+  await check("new to the group, Ben is pointed to Start here", B.locator("[data-start-here]", { hasText: "Start here" }).waitFor({ timeout: T }));
   await shot(B, "06b-ben-chat.png");
   await B.goto(`${BASE}/chats/${chatId}/info`);
   await check("Ben's board card counts four things", B.locator("[data-board-tile]").filter({ hasText: "4 things on it" }).waitFor({ timeout: T }));
@@ -174,6 +179,13 @@ try {
   await check("and the tick Ann made", B.locator('[data-board-card="list"] [data-board-done]').filter({ hasText: "1 of 4" }).waitFor({ timeout: T }));
   await B.waitForTimeout(900);
   await shot(B, "07-board-desktop.png");
+  await check("Ann sees that Ben has seen the notice", A.locator('[data-board-pinned] [data-board-seen="1"]').waitFor({ timeout: T }));
+  await A.locator('[data-board-pinned] [data-board-seen="1"]').click();
+  await check("and who it was", A.locator("[data-board-seen-list]", { hasText: BEN.name }).waitFor({ timeout: T }));
+  await A.waitForTimeout(500);
+  await shot(A, "07b-seen.png");
+  await A.keyboard.press("Escape");
+  await A.waitForTimeout(500);
 
   // ----- 5. Only sealed text on the server -----
   const rows = await withDb((db) => db.all("SELECT body, state FROM board_items WHERE chat_id = ?", chatId));

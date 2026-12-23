@@ -13,6 +13,8 @@ pub struct Person {
     pub banner: String,
     pub about: String,
     pub online: bool,
+    /// The status they have on, "focus" or "dnd", or "" (lib/presence.ts).
+    pub mode: String,
     pub last_seen: Option<i64>,
     pub is_me: bool,
 }
@@ -29,6 +31,8 @@ pub struct ChatRow {
     /// The other person in a one-to-one chat.
     pub other_id: Option<String>,
     pub online: bool,
+    /// The status the other person has on in a one-to-one chat, "focus" or "dnd", or "".
+    pub mode: String,
     pub unread: i32,
     pub pinned: bool,
     pub archived: bool,

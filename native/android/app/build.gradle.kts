@@ -109,6 +109,8 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.animation:animation")
     implementation("androidx.compose.material3:material3")
+    // Liquid glass: what is behind a floating key or bar, softened and bent at its rim (Apache 2.0).
+    implementation("io.github.kyant0:backdrop:2.0.1")
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.activity:activity-compose:1.13.0")

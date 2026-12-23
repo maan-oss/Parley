@@ -579,4 +579,5 @@ export const zhCN: Translation<typeof en> = {
   "front.plansAllEmpty": "聊天中的计划和活动会显示在这里。",
   "front.past": "已结束",
   "group.same": "与这些人新建群组",
+  "plan.approve": "先批准宾客",
 };

@@ -72,6 +72,9 @@ export interface PlanBody {
   // The colour taken from its own photo (for the link's card, PlanLook), and whether its name and time show in link previews.
   tint?: string;
   preview?: boolean;
+  // Its maker lets each guest in before they show and can add photos. The server holds to it (lib/server/plans.ts), so what a page
+  // goes by is what the server says (plan-live.ts), not this copy.
+  approve?: boolean;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
@@ -248,6 +251,7 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(hostPhoto ? { hostPhoto } : {}),
     ...(tint ? { tint } : {}),
     ...(v.preview === true ? { preview: true } : {}),
+    ...(v.approve === true ? { approve: true } : {}),
   };
 }
 

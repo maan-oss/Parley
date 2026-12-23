@@ -579,4 +579,5 @@ export const mr: Translation<typeof en> = {
   "front.plansAllEmpty": "तुमच्या चॅटमधील प्लॅन आणि इव्हेंट येथे दिसतात.",
   "front.past": "झालेले",
   "group.same": "या लोकांसह नवीन ग्रुप",
+  "plan.approve": "आधी पाहुण्यांना मंजूर करा",
 };

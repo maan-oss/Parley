@@ -282,4 +282,6 @@ export const sr: Translation<typeof en> = {
   "board.links": "Везе",
   "board.earlier": "Прошли датуми ({count})",
   "board.addTitle": "Шта додати",
+  "board.startHere": "Почните овде",
+  "board.startOff": "Уклони из „Почните овде“",
 };

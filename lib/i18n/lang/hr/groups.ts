@@ -282,4 +282,6 @@ export const hr: Translation<typeof en> = {
   "board.links": "Poveznice",
   "board.earlier": "Prošli datumi ({count})",
   "board.addTitle": "Što dodati",
+  "board.startHere": "Počnite ovdje",
+  "board.startOff": "Ukloni iz „Počnite ovdje”",
 };

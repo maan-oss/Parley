@@ -579,4 +579,5 @@ export const el: Translation<typeof en> = {
   "front.plansAllEmpty": "Εδώ εμφανίζονται σχέδια και εκδηλώσεις από τις συνομιλίες σας.",
   "front.past": "Παλαιότερα",
   "group.same": "Νέα ομάδα με αυτά τα άτομα",
+  "plan.approve": "Πρώτα έγκριση καλεσμένων",
 };

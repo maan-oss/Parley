@@ -269,4 +269,6 @@ export const fil: Translation<typeof en> = {
   "board.links": "Mga link",
   "board.earlier": "Mga nakaraang petsa ({count})",
   "board.addTitle": "Ano ang idadagdag",
+  "board.startHere": "Magsimula rito",
+  "board.startOff": "Alisin sa “Magsimula rito”",
 };

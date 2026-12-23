@@ -609,4 +609,5 @@ export const lt: Translation<typeof en> = {
   "front.plansAllEmpty": "Čia rodomi jūsų pokalbių planai ir renginiai.",
   "front.past": "Praėję",
   "group.same": "Nauja grupė su šiais žmonėmis",
+  "plan.approve": "Pirma patvirtinti svečius",
 };

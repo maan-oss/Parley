@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.layout.boundsInWindow
 import app.parley.android.ui.components.drawSoftShadow
 import androidx.compose.ui.graphics.drawOutline
@@ -475,7 +476,7 @@ internal fun Modifier.tuckUp(by: Dp): Modifier = this.layout { measurable, const
 @Composable
 private fun MediaStamp(time: String, ticks: String?, edited: Boolean, modifier: Modifier = Modifier) {
     Box(
-        modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).height(24.dp).padding(horizontal = 8.dp),
+        modifier.clearGlass(CircleShape).height(24.dp).padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
         androidx.compose.runtime.CompositionLocalProvider(LocalReadTone provides Color(0xFF7AB2FF)) { MetaRow(time, Color.White, ticks, edited) }
@@ -527,8 +528,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
 
 /**
  * The words with the stamp floated at the end of the last line, as CSS floats it (float-end, ms 10, mt 6, h 14, nudged 3
- * down): on the last line when it fits there, otherwise on a line of its own under the words, and then the bubble takes its
- * full width, as a block with a float that doesn't fit does.
+ * down): on the last line when it fits there, otherwise on a line of its own drawn close under the words.
  */
 @Composable
 internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null, chips: List<Chip> = emptyList(), onChip: (Chip) -> Unit = {}) {
@@ -598,9 +598,11 @@ internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String
             height = text.height
             metaY = text.height - line + drop
         } else {
-            width = if (constraints.hasBoundedWidth) constraints.maxWidth else max(text.width, meta.width)
-            height = text.height + 20.dp.roundToPx()
-            metaY = text.height + drop
+            // No room beside them: on a line of its own drawn close under the words (stamp-place.ts, data-own-line), the bubble no
+            // wider than its words.
+            width = max(text.width, meta.width)
+            height = text.height + meta.height + 1.dp.roundToPx()
+            metaY = text.height + 1.dp.roundToPx()
         }
         layout(width, height) {
             text.place(0, 0)
@@ -786,7 +788,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
         val sending = m.mine && m.ticks == "sending"
         if (sending) UploadRing(m.id)
         if (m.kind == "video") {
-            if (!sending) Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+            if (!sending) Box(Modifier.size(52.dp).clearGlass(CircleShape), contentAlignment = Alignment.Center) {
                 Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 24.dp, filled = true)
             }
             if (media.durationMs > 0) {
@@ -864,7 +866,7 @@ internal fun UploadRing(messageId: String) {
     val ups by app.parley.android.ParleyApp.instance.repo.uploads.collectAsStateWithLifecycle()
     val f = ups[messageId]
     val shown by androidx.compose.animation.core.animateFloatAsState(f ?: 0f, label = "upload")
-    Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(52.dp).clearGlass(CircleShape), contentAlignment = Alignment.Center) {
         if (f == null || f <= 0f) app.parley.android.ui.components.Spinner(Color.White, 26.dp)
         else androidx.compose.foundation.Canvas(Modifier.size(30.dp)) {
             val w = 3.dp.toPx()

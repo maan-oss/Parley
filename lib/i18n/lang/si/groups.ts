@@ -269,4 +269,6 @@ export const si: Translation<typeof en> = {
   "board.links": "සබැඳි",
   "board.earlier": "පසුගිය දින ({count})",
   "board.addTitle": "එක් කළ යුත්තේ කුමක්ද",
+  "board.startHere": "මෙතැනින් පටන් ගන්න",
+  "board.startOff": "“මෙතැනින් පටන් ගන්න” වෙතින් ඉවත් කරන්න",
 };

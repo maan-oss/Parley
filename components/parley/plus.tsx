@@ -740,7 +740,7 @@ function MiniClassic({ icon, online }: { icon: string; online: string }) {
 // The portrait: a round back key, the picture large with the name tile under it, and the call key and … at the other side;
 // the call key opens into its two calls and folds back, again and again, while the drawer shows it.
 function MiniPortrait({ icon, online, play }: { icon: string; online: string; play: boolean }) {
-  const key = "glass solid-face grid size-6 shrink-0 place-items-center rounded-full text-foreground shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]";
+  const key = "crisp-face grid size-6 shrink-0 place-items-center rounded-full text-foreground shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]";
   return (
     <span className="absolute inset-x-0 top-0 grid grid-cols-[1fr_auto_1fr] items-start gap-1 px-2 pt-2" data-mini-portrait={play ? "on" : undefined}>
       <span className="flex justify-start">
@@ -751,7 +751,7 @@ function MiniPortrait({ icon, online, play }: { icon: string; online: string; pl
       <span className="flex flex-col items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={icon} alt="" width={44} height={44} draggable={false} className="size-11 rounded-full shadow-[0_8px_18px_-10px_rgb(0_0_0/0.6)] ring-2 ring-[color-mix(in_oklab,var(--background)_78%,transparent)]" />
-        <span className="glass solid-face mt-1.5 flex flex-col items-center rounded-[10px] px-2 pt-[3px] pb-1 leading-none shadow-[0_6px_14px_-10px_rgb(0_0_0/0.55)]">
+        <span className="crisp-face mt-1.5 flex flex-col items-center rounded-[10px] px-2 pt-[3px] pb-1 leading-none shadow-[0_6px_14px_-10px_rgb(0_0_0/0.55)]">
           <span className="text-[11px] font-semibold text-foreground">Parley</span>
           <span className="mt-[2px] flex items-center gap-[3px] text-[8.5px] font-medium text-(--live-ink)">
             <span className="size-[4px] rounded-full bg-(--live)" />
@@ -761,7 +761,7 @@ function MiniPortrait({ icon, online, play }: { icon: string; online: string; pl
       </span>
       <span className="flex items-start justify-end gap-1">
         <span className="relative block size-6 shrink-0">
-          <span className="mini-call-pill glass solid-face absolute start-0 top-0 block h-6 w-6 rounded-full shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]" />
+          <span className="mini-call-pill crisp-face absolute start-0 top-0 block h-6 w-6 rounded-full shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]" />
           <span className="relative z-[1] grid size-6 place-items-center text-foreground">
             <PhoneGlyph size={11} />
           </span>

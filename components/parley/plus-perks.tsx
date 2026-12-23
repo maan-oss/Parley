@@ -234,7 +234,7 @@ function RingtonesArt() {
             className={cn("relative overflow-hidden rounded-[24px] shadow-[0_14px_30px_-16px_rgb(0_0_0/0.5)] transition-transform duration-200 active:scale-[0.95]", big ? "z-[1] size-[150px]" : "mt-8 size-[112px]", on && "shadow-[0_0_0_2.5px_var(--metal-mid),0_14px_30px_-16px_rgb(0_0_0/0.5)]")}
           >
             <CoverTile id={id} playing={seen && !reduce} />
-            <span className={cn("absolute start-2 bottom-2 grid size-8 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-transform", on && "scale-110")}>
+            <span className={cn("absolute start-2 bottom-2 grid size-8 place-items-center rounded-full glass-clear text-white transition-transform", on && "scale-110")}>
               {on ? <Square size={10} fill="currentColor" strokeWidth={0} /> : <Play size={12} fill="currentColor" strokeWidth={0} className="ms-0.5" />}
             </span>
           </button>

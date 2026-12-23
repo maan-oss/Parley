@@ -269,4 +269,6 @@ export const gu: Translation<typeof en> = {
   "board.links": "લિંક",
   "board.earlier": "ગયેલી તારીખો ({count})",
   "board.addTitle": "શું ઉમેરવું",
+  "board.startHere": "અહીંથી શરૂ કરો",
+  "board.startOff": "“અહીંથી શરૂ કરો”માંથી દૂર કરો",
 };

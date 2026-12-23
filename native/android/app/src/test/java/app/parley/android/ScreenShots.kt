@@ -1860,6 +1860,45 @@ class ScreenShots {
         compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).onLast().performTouchInput { swipeUp() }
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("133-board-foot")
+        // Someone new: what the board says to start with, and who has seen a notice.
+        runBlocking { org.junit.Assert.assertTrue(org.json.JSONObject(repo.engine.boardStart(g, list)).optBoolean("ok")); org.junit.Assert.assertTrue(org.json.JSONObject(ravi.boardSeen(g, listOf(note))).optBoolean("ok")) }
+        app.parley.android.ui.chats.BoardOverlay.close()
+        compose.mainClock.advanceTimeBy(600)
+        app.parley.android.ui.chats.BoardOverlay.show(g)
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Start here").fetchSemanticsNodes().isNotEmpty() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        org.junit.Assert.assertTrue("the notice says who has seen it", compose.onAllNodesWithText("Seen by 1").fetchSemanticsNodes().isNotEmpty())
+        shot("135-board-start")
+    }
+
+    /** A plan whose maker lets each guest in: someone waiting counts nowhere until then, and can be turned away. */
+    @Test
+    fun planApprove() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val start = System.currentTimeMillis() + 9 * 86_400_000L
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Mia’s 30th").put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0)
+            .put("bring", org.json.JSONArray()).put("cover", 19).put("party", true).put("approve", true)
+        val made = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan.toString(), "Lena Brooks") })
+        val id = made.optString("id"); val key = made.optString("key")
+        for (n in listOf("Ravi Kumar", "Noor Haddad")) { val e = friend(n); runBlocking { e.planAnswer(id, key, org.json.JSONObject().put("name", n).put("choice", "yes").put("can", org.json.JSONArray()).put("bring", org.json.JSONArray()).put("plus", 0).toString()) } }
+        fun people() = org.json.JSONObject(runBlocking { repo.engine.planPage(id, key) }).getJSONArray("people").let { a -> (0 until a.length()).map { a.getJSONObject(it) } }
+        org.junit.Assert.assertEquals("both wait", 2, people().count { it.optBoolean("waiting") })
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText(app.parley.android.data.t("chats.requests.reviewGroup")).fetchSemanticsNodes().isNotEmpty() }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("320-plan-queue")
+        compose.onNodeWithText(app.parley.android.data.t("chats.requests.reviewGroup")).performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("321-plan-review")
+        compose.onAllNodesWithText("Approve").onFirst().performClick()
+        waitFor("one let in") { compose.mainClock.advanceTimeBy(100); people().count { it.optBoolean("waiting") } == 1 }
+        compose.onAllNodesWithText("Remove").onFirst().performClick()
+        waitFor("the other turned away") { compose.mainClock.advanceTimeBy(100); people().let { p -> p.size == 2 && p.none { it.optBoolean("waiting") } } }
+        shot("322-plan-approved")
     }
 
     @Test
@@ -2456,7 +2495,7 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(600)
         compose.onNodeWithText(name).performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Saturday swim", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("👍").performClick()
+        compose.onNodeWithContentDescription("👍").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("1").fetchSemanticsNodes().isNotEmpty() }
         shot("45-channel")
     }
@@ -3465,6 +3504,73 @@ class ScreenShots {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Earlier messages from WhatsApp").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(800)
         shot("76-thread-imported")
+    }
+
+    /** The glass, the bubble someone types in and what it becomes, a status on a picture, and Settings' top and search. */
+    @Test
+    fun glass() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Hi Ravi", null)
+        waitFor("Ravi reads Maya") { ravi.messages(chat, null, 20).any { it.body == "Hi Ravi" } }
+        val lines = listOf("Hey Maya! Are we still on for Saturday?", "I booked the table at Harbour Kitchen for 7.", "Bring Leo if he's free", "They do the pasta you like, and there's a table outside if the rain holds off until nine", "Parking's round the back")
+        for (k in 0 until 3) for (l in lines) { ravi.sendText(chat, l, null); if (l.startsWith("Bring")) repo.send(chat, "Yes! Can't wait, I'll ask him tonight", null) }
+        waitFor("Ravi's messages") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 80).count { !it.waiting && !it.mine } >= 15 }
+        repo.read(chat)
+        runBlocking { ravi.setSettings("{\"mode\":\"focus\"}") }
+        waitFor("Ravi's status") { runBlocking { repo.refresh() }; repo.engine.chats().first { it.id == chat }.mode == "focus" }
+        repo.changeSettings(org.json.JSONObject().put("wallpaperDefault", "photo-iris").put("bubbleDefault", "plain@#5856d6"))
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        fun live(ms: Int) = repeat(ms / 50) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        compose.mainClock.autoAdvance = false
+        live(1500)
+        fun snap(n: String) = compose.onRoot().captureRoboImage("$shots/$n.png")
+        snap("300-glass-chats")
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        live(5000)
+        snap("301-glass-thread")
+        ravi.typing(chat, "typing")
+        live(900)
+        snap("302-typing")
+        ravi.typing(chat, "recording")
+        live(1500)
+        snap("303-recording")
+        ravi.typing(chat, "typing")
+        live(600)
+        ravi.sendText(chat, "Table's confirmed for four, see you there", null)
+        val until = System.currentTimeMillis() + 15_000
+        while (System.currentTimeMillis() < until && repo.engine.messages(chat, null, 80).none { it.body.startsWith("Table's") && !it.waiting }) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeByFrame(); Thread.sleep(20) }
+        for (k in 0 until 14) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeBy(32); Thread.sleep(12); snap("304-grow-${k.toString().padStart(2, '0')}") }
+        live(800)
+        compose.onNodeWithContentDescription("Message").performTextInput("Perfect, see you at seven")
+        live(400)
+        compose.onNodeWithContentDescription("Send").performClick()
+        for (k in 0 until 40) { if (app.parley.android.ui.thread.SendFlight.flying.isNotEmpty()) break; org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeByFrame(); Thread.sleep(15) }
+        for (k in 0 until 12) { snap("308-send-${k.toString().padStart(2, '0')}"); compose.mainClock.advanceTimeBy(48) }
+        live(500)
+        compose.onNodeWithContentDescription("More options").performClick()
+        live(700)
+        snap("309-menu")
+        app.parley.android.ui.components.Menus.close()
+        live(500)
+        androidx.test.espresso.Espresso.pressBack()
+        live(900)
+        compose.onNodeWithText("Settings").performClick()
+        live(1200)
+        snap("305-settings")
+        compose.onNodeWithContentDescription("Search").performClick()
+        live(120)
+        snap("306-search-a")
+        live(150)
+        snap("306-search-b")
+        live(900)
+        compose.onNodeWithContentDescription("Search").performTextInput("not")
+        live(500)
+        snap("307-search")
+        compose.mainClock.autoAdvance = true
     }
 
     @Test

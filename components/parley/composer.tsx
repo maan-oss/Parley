@@ -2806,7 +2806,7 @@ function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove
                   style={one ? undefined : { aspectRatio: `${p.w} / ${p.h}` }}
                 />
               </button>
-              <button type="button" onClick={() => onRemove(p.id)} aria-label={t("thread.tray.remove")} className="hit-area absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm active:scale-90">
+              <button type="button" onClick={() => onRemove(p.id)} aria-label={t("thread.tray.remove")} className="hit-area absolute end-2 top-2 grid size-7 place-items-center rounded-full glass-clear text-white active:scale-90">
                 <X size={16} strokeWidth={2.2} />
               </button>
             </motion.div>
@@ -2823,7 +2823,7 @@ function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove
           HD
         </button>
         {one && (
-          <button type="button" data-tray-add onClick={onAdd} aria-label={t("thread.tray.add")} className="grid size-7 place-items-center rounded-full bg-black/50 text-white backdrop-blur-sm active:scale-90">
+          <button type="button" data-tray-add onClick={onAdd} aria-label={t("thread.tray.add")} className="grid size-7 place-items-center rounded-full glass-clear text-white active:scale-90">
             <Plus size={17} strokeWidth={2.2} />
           </button>
         )}

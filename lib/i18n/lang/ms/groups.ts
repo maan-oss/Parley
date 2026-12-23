@@ -269,4 +269,6 @@ export const ms: Translation<typeof en> = {
   "board.links": "Pautan",
   "board.earlier": "Tarikh lalu ({count})",
   "board.addTitle": "Apa yang hendak ditambah",
+  "board.startHere": "Mula di sini",
+  "board.startOff": "Alih keluar daripada “Mula di sini”",
 };

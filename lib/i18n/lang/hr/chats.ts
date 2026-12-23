@@ -600,4 +600,5 @@ export const hr: Translation<typeof en> = {
   "front.plansAllEmpty": "Ovdje se prikazuju planovi i događaji iz vaših razgovora.",
   "front.past": "Prošli",
   "group.same": "Nova grupa s ovim ljudima",
+  "plan.approve": "Najprije odobri goste",
 };

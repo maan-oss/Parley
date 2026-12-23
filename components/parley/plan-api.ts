@@ -10,7 +10,8 @@ export interface PlanWire {
   body: string;
   cancelled: boolean;
   creator: { id: string; name: string; hue: number };
-  answers: { who: string; sealed: string; at: number }[];
+  answers: { who: string; sealed: string; at: number; waiting?: true }[];
+  approve?: true;
   photos: { id: string; who: string; at: number }[];
   me: { id: string; name: string } | null;
 }
@@ -32,11 +33,11 @@ async function call<T>(url: string, init: RequestInit): Promise<Out<T>> {
 }
 
 export async function makePlan(key: string, plan: PlanBody): Promise<Out<{ id: string }>> {
-  return call("/api/plans", { method: "POST", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), look: planLookOf(plan) }) });
+  return call("/api/plans", { method: "POST", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), look: planLookOf(plan), approve: !!plan.approve }) });
 }
 
 export async function changePlan(id: string, key: string, plan: PlanBody, note?: PlanNote): Promise<Out<{ version: number }>> {
-  return call(`/api/plans/${id}`, { method: "PUT", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), look: planLookOf(plan), ...(note ? { note: await sealNote(key, note) } : {}) }) });
+  return call(`/api/plans/${id}`, { method: "PUT", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), look: planLookOf(plan), approve: !!plan.approve, ...(note ? { note: await sealNote(key, note) } : {}) }) });
 }
 
 export async function callOffPlan(id: string, key?: string, note?: PlanNote): Promise<Out<{ version: number }>> {
@@ -142,7 +143,8 @@ export function keptPhotoUrl(photoId: string, small: boolean): string | null {
 // The plan as it is now, or "same" when it hasn't changed since `tag`. "gone" when there is no such plan (or no longer).
 export async function readPlanWire(id: string, tag: string | null): Promise<{ wire: PlanWire; tag: string | null } | "same" | "gone" | "error"> {
   try {
-    const res = await fetch(`/api/plans/${id}`, { headers: tag ? { "If-None-Match": tag } : {}, credentials: "same-origin", cache: "no-cache" });
+    // Who this browser answers as without an account: its own answer comes back while it waits to be let in.
+    const res = await fetch(`/api/plans/${id}?as=${await guestResponderOf(guestToken())}`, { headers: tag ? { "If-None-Match": tag } : {}, credentials: "same-origin", cache: "no-cache" });
     if (res.status === 304) return "same";
     if (res.status === 404) return "gone";
     if (!res.ok) return "error";
@@ -152,6 +154,11 @@ export async function readPlanWire(id: string, tag: string | null): Promise<{ wi
   } catch {
     return "error";
   }
+}
+
+// Its maker lets in someone who was waiting.
+export function letIn(id: string, who: string): Promise<Out<{ version: number }>> {
+  return call(`/api/plans/${id}/answer`, { method: "PATCH", body: JSON.stringify({ who }) });
 }
 
 // Its maker takes someone's answer off the plan.

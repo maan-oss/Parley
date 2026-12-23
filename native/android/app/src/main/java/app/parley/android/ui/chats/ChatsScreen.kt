@@ -446,7 +446,7 @@ fun ChatsScreen(nav: Navigator) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            Avatar(chat.name, chat.hue, chat.photo, 54.dp)
+                            Avatar(chat.name, chat.hue, chat.photo, 54.dp, online = chat.online && !chat.blocked, mode = if (chat.blocked) "" else chat.mode)
                             Txt(chat.name.substringBefore(' '), P.type.caption.copy(fontSize = 12.sp), maxLines = 1, align = TextAlign.Center)
                         }
                     }
@@ -955,7 +955,7 @@ private fun ChatRowView(
             AnimatedVisibility(select != null, enter = androidx.compose.animation.expandHorizontally(Motion.springOf(0.28f)) + fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.4f), exit = androidx.compose.animation.shrinkHorizontally(Motion.springOf(0.28f)) + fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.4f)) {
                 app.parley.android.ui.components.PickMark(select == true)
             }
-            StatusHalo(if (selfChat) null else ring, pieces) { Avatar(if (selfChat) meName else chat.name, chat.hue, chat.photo, 52.dp) }
+            StatusHalo(if (selfChat) null else ring, pieces) { Avatar(if (selfChat) meName else chat.name, chat.hue, chat.photo, 52.dp, online = chat.online && !selfChat && !chat.blocked, mode = if (selfChat || chat.blocked) "" else chat.mode) }
             Column(Modifier.weight(1f).offset(y = (-4).dp)) {
                 // chat-list.tsx: the name and the time share a baseline (items-baseline).
                 Row {
@@ -1659,7 +1659,7 @@ private fun ChatFacesRow(row: List<ChatRow>, meId: String, meName: String, onOpe
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Box {
-                    Avatar(if (self) meName else chat.name, chat.hue, chat.photo, 92.dp)
+                    Avatar(if (self) meName else chat.name, chat.hue, chat.photo, 92.dp, online = chat.online && !self && !chat.blocked, mode = if (self || chat.blocked) "" else chat.mode)
                     if (chat.unread > 0) Box(
                         Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = (-4).dp)
                             .border(3.dp, c.background, CircleShape).padding(3.dp)

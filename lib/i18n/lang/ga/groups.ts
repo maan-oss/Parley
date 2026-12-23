@@ -305,4 +305,6 @@ export const ga: Translation<typeof en> = {
   "board.links": "Naisc",
   "board.earlier": "Dátaí a chuaigh thart ({count})",
   "board.addTitle": "Cad ba mhaith leat a chur leis",
+  "board.startHere": "Tosaigh anseo",
+  "board.startOff": "Bain ó “Tosaigh anseo”",
 };

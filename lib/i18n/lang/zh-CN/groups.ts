@@ -269,4 +269,6 @@ export const zhCN: Translation<typeof en> = {
   "board.links": "链接",
   "board.earlier": "过去的日期（{count}）",
   "board.addTitle": "添加什么",
+  "board.startHere": "从这里开始",
+  "board.startOff": "从“从这里开始”移除",
 };

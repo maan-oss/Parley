@@ -269,4 +269,6 @@ export const et: Translation<typeof en> = {
   "board.links": "Lingid",
   "board.earlier": "Möödunud kuupäevad ({count})",
   "board.addTitle": "Mida lisada",
+  "board.startHere": "Alusta siit",
+  "board.startOff": "Eemalda jaotisest „Alusta siit“",
 };

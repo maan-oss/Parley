@@ -72,7 +72,7 @@ export function OpenBoardPage({ id, signedIn }: { id: string; signedIn: boolean 
         face={{ name: name || " ", about: meta?.about, hue: meta?.hue ?? hueOfName(name), cover: meta?.cover ?? defaultCover(id), members: board?.members ?? 0 }}
         top={
           board && (
-            <button type="button" onClick={() => void share()} aria-label={t("common.share")} className="flex h-10 items-center gap-1.5 rounded-full bg-white/18 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]">
+            <button type="button" onClick={() => void share()} aria-label={t("common.share")} className="flex h-10 items-center gap-1.5 rounded-full glass-clear px-3.5 text-[14px] font-semibold text-white transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]">
               {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Share2 size={16} strokeWidth={2} aria-hidden />}
               <span aria-live="polite">{copied ? t("common.copied") : t("common.share")}</span>
             </button>

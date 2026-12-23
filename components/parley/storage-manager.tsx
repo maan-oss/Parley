@@ -702,7 +702,7 @@ function Tile({ item, on, onToggle, choice = "checkbox", label }: { item: Item; 
     >
       <Face item={item} />
       {item.kind === "video" && (
-        <span aria-hidden className="absolute start-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+        <span aria-hidden className="absolute start-1.5 top-1.5 grid size-6 place-items-center rounded-full glass-clear text-white">
           <Video size={13} strokeWidth={2} />
         </span>
       )}

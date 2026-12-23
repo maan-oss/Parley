@@ -309,7 +309,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 // ring-[5px] ring-background: the ring is drawn outside the photo and takes no room.
                 Box(Modifier.size(104.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
                     Box(Modifier.size(104.dp).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 0.96f) { pictureMenu("photo") } else Modifier)) {
-                        Avatar(if (selfChat) meP?.name ?: chat.name else chat.name, chat.hue, if (selfChat) meP?.photo?.ifEmpty { null } ?: chat.photo else chat.photo, 104.dp)
+                        Avatar(if (selfChat) meP?.name ?: chat.name else chat.name, chat.hue, if (selfChat) meP?.photo?.ifEmpty { null } ?: chat.photo else chat.photo, 104.dp, online = partner?.online == true && !chat.blocked && !selfChat, mode = if (chat.blocked || selfChat) "" else partner?.mode.orEmpty())
                     }
                     if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("photo") }, contentAlignment = Alignment.Center) {
                         Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
@@ -332,7 +332,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 val cards by app.parley.android.data.ContactCards.cards.collectAsStateWithLifecycle()
                 val ownName = remember(cards, partner?.id) { partner?.let { repo.profileName(it.id) } }
                 if (ownName != null) Txt("~ $ownName", P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
-                if (partner != null) Txt(app.parley.android.data.Fmt.lastSeenText(partner.online, partner.lastSeen), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.25.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 1.dp))
+                if (partner != null && !partner.online) Txt(app.parley.android.data.Fmt.lastSeenText(partner.online, partner.lastSeen), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.25.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 1.dp))
                 if (business != null) Box(Modifier.padding(top = 2.dp)) { app.parley.android.ui.settings.BusinessPill(business) }
             }
             // The keys under the name: calls, schedule, add, search, as many across as there are.

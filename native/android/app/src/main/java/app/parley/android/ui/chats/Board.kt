@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -94,6 +95,7 @@ import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -186,7 +188,7 @@ private fun WallLabel(icon: app.parley.android.ui.icons.LineIcon, text: String, 
 }
 
 /** One thing on the board, as opened. */
-internal class BoardEntry(val id: String, val by: String, val at: Long, val pinned: Long?, val item: JSONObject, val done: List<Int>) {
+internal class BoardEntry(val id: String, val by: String, val at: Long, val pinned: Long?, val item: JSONObject, val done: List<Int>, val seen: List<String> = emptyList()) {
     val kind: String get() = item.optString("kind")
     val tone: Int get() = item.optInt("tone", 0).coerceIn(0, 5)
     val title: String? get() = item.optString("title").ifEmpty { null }
@@ -201,6 +203,8 @@ internal class BoardOpen(val json: JSONObject) {
     val open: Boolean get() = json.optBoolean("open")
     val link: String get() = json.optString("link")
     val meta: JSONObject? get() = json.optJSONObject("meta")
+    /** The thing a new member is pointed to first, or "". */
+    val start: String get() = json.optString("start")
     val cover: Int? get() = meta?.takeIf { it.has("cover") }?.optInt("cover")
     val entries: List<BoardEntry> by lazy {
         val a = json.optJSONArray("items") ?: JSONArray()
@@ -208,7 +212,7 @@ internal class BoardOpen(val json: JSONObject) {
             val item = o.optJSONObject("item") ?: return@mapNotNull null
             if (item.optString("kind") !in KINDS) return@mapNotNull null
             val done = o.optJSONObject("state")?.optJSONArray("done")?.let { d -> (0 until d.length()).map { d.optInt(it) } } ?: emptyList()
-            BoardEntry(o.optString("id"), o.optString("by"), o.optLong("at"), if (o.isNull("pinned") || !o.has("pinned")) null else o.optLong("pinned"), item, done)
+            BoardEntry(o.optString("id"), o.optString("by"), o.optLong("at"), if (o.isNull("pinned") || !o.has("pinned")) null else o.optLong("pinned"), item, done, o.optJSONArray("seen")?.let { d -> (0 until d.length()).map { d.optString(it) } }.orEmpty())
         }
     }
 }
@@ -267,7 +271,19 @@ internal object BoardStore {
         return res
     }
 
+    // What this person has seen of a board, said once each.
+    private val told = mutableSetOf<String>()
+
+    suspend fun seen(chatId: String, ids: List<String>) {
+        val fresh = ids.filter { it !in told }
+        if (fresh.isEmpty()) return
+        told.addAll(fresh)
+        val res = withContext(Dispatchers.IO) { runCatching { JSONObject(ParleyApp.instance.repo.engine.boardSeen(chatId, fresh)) }.getOrNull() }
+        if (res?.optBoolean("ok") == true) refresh(chatId) else told.removeAll(fresh.toSet())
+    }
+
     fun clear() {
+        told.clear()
         live.clear()
         pending.clear()
     }
@@ -505,6 +521,10 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
         BoardStore.change(chatId, null) { bb -> repo.engine.boardFace(chatId, bb.key, metaOf(name, about, m?.optInt("cover", cover) ?: cover, m?.optString("join").orEmpty(), hue).toString(), -1, false) }
     }
 
+    // What is pinned and its Start here are seen once the board has been up a moment.
+    val unseen = board?.entries?.filter { (it.pinned != null || it.id == board.start) && it.by != me && me !in it.seen }?.map { it.id }.orEmpty()
+    LaunchedEffect(unseen) { if (unseen.isNotEmpty()) { delay(900); BoardStore.seen(chatId, unseen) } }
+
     fun failed(code: String) = Toasts.show(if (code == "full") t("groups.board.full") else t("groups.board.failed"))
 
     fun share() {
@@ -539,6 +559,15 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
             scope.launch {
                 val res = BoardStore.change(chatId, { j -> mapItem(j, e.id) { it.put("pinned", if (e.pinned != null) JSONObject.NULL else System.currentTimeMillis()) } }) { repo.engine.boardChange(chatId, "", e.id, "", "", if (e.pinned != null) 0 else 1) }
                 if (!res.optBoolean("ok")) Toasts.show(if (res.optString("code") == "full") t("groups.board.pinFull") else t("groups.board.failed"))
+            }
+        }
+        // The one a new member starts with.
+        val isStart = BoardStore.live[chatId].let { (it as? BoardLive.Ready)?.board?.start } == e.id
+        if (rights.dress) items += MenuItem("start", t(if (isStart) "groups.board.startOff" else "groups.board.startHere"), Lucide.compass) {
+            scope.launch {
+                val to = if (isStart) "" else e.id
+                val res = BoardStore.change(chatId, { j -> j.put("start", to) }) { repo.engine.boardStart(chatId, to) }
+                if (!res.optBoolean("ok")) failed(res.optString("code"))
             }
         }
         items += MenuItem("copy", t("common.copy"), Lucide.copy) {
@@ -587,19 +616,19 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                     }
                 }
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.94f, onClick = onBack), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.94f, onClick = onBack), contentAlignment = Alignment.Center) {
                         Icon(Lucide.arrowLeft, Color.White, size = 20.dp, stroke = 2f)
                     }
                     Spacer(Modifier.weight(1f))
                     if (board != null && (board.open || rights.admin)) Row(
-                        Modifier.height(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)).press(scaleTo = 0.95f) { share() }.padding(horizontal = 14.dp),
+                        Modifier.height(40.dp).clearGlass(CircleShape).press(scaleTo = 0.95f) { share() }.padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Icon(if (copied) Lucide.check else Lucide.share2, Color.White, size = 16.dp, stroke = 2f)
                         Txt(t("common.share"), P.type.subhead.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.SemiBold)
                     }
                     if (rights.admin || rights.dress) Box(
-                        Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)).semantics { contentDescription = t("groups.board.settings") }.press(scaleTo = 0.94f) { settingsSheet(chatId, name, about) },
+                        Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = t("groups.board.settings") }.press(scaleTo = 0.94f) { settingsSheet(chatId, name, about) },
                         contentAlignment = Alignment.Center,
                     ) { Icon(Lucide.slidersHorizontal, Color.White, size = 18.dp, stroke = 2f) }
                 }
@@ -650,7 +679,8 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                         val entries = board?.entries ?: emptyList()
                         if (entries.isEmpty()) BoardEmpty { kind -> if (!rights.exited) composeSheet(chatId, kind, null) }
                         else {
-                            val (pinned, rest) = order(entries)
+                            val first = entries.firstOrNull { it.id == board?.start }
+                            val (pinned, rest) = order(if (first == null) entries else entries.filter { it.id != first.id })
                             val cols = remember(rest) {
                                 val out = listOf(mutableListOf<BoardEntry>(), mutableListOf<BoardEntry>())
                                 val h = intArrayOf(0, 0)
@@ -658,10 +688,15 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                                 out
                             }
                             val author = { e: BoardEntry -> if (e.by.isEmpty()) null else repo.person(e.by) }
+                            val seenBy = { e: BoardEntry -> e.seen.mapNotNull { id -> if (id == me) repo.me.value else repo.person(id) } }
+                            if (first != null) {
+                                WallLabel(Lucide.compass, t("groups.board.startHere"), Modifier.padding(bottom = 14.dp))
+                                Box(Modifier.fillMaxWidth().padding(bottom = 22.dp)) { androidx.compose.runtime.key(first.id) { BoardCard(first, true, 0, author(first), now, !rights.exited, ::menu, ::tick, seenBy(first)) } }
+                            }
                             if (pinned.isNotEmpty()) {
                                 WallLabel(Lucide.pin, t("groups.board.pinned"), Modifier.padding(bottom = 14.dp))
                                 Column(Modifier.fillMaxWidth().padding(bottom = 18.dp).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                                    pinned.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, true, i, author(e), now, !rights.exited, ::menu, ::tick) } }
+                                    pinned.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, true, i, author(e), now, !rights.exited, ::menu, ::tick, seenBy(e)) } }
                                 }
                             }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
@@ -737,7 +772,7 @@ private fun BoardEmpty(onAdd: (String) -> Unit) {
 
 /** One thing on the board, drawn for what it is (board-view.tsx BoardCard). */
 @Composable
-private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.parley_core.Person?, now: Long, canTick: Boolean, onMenu: (BoardEntry, Rect?) -> Unit, onTick: (BoardEntry, Int) -> Unit) {
+private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.parley_core.Person?, now: Long, canTick: Boolean, onMenu: (BoardEntry, Rect?) -> Unit, onTick: (BoardEntry, Int) -> Unit, seenBy: List<uniffi.parley_core.Person> = emptyList()) {
     val c = P.colors
     val context = LocalContext.current
     var at by remember { mutableStateOf<Rect?>(null) }
@@ -852,6 +887,14 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
                     e.text?.let { Txt(it, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 18.5.sp), modifier = Modifier.padding(top = 6.dp)) }
                 }
             }
+            // Who has seen a notice: a few faces and how many, opening the list of them.
+            if (seenBy.isNotEmpty()) Row(
+                Modifier.padding(top = 10.dp).height(32.dp).semantics { role = Role.Button }.press(scaleTo = 0.98f) { seenSheet(seenBy) },
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy((-6).dp)) { seenBy.take(4).forEach { Avatar(it.name, it.hue, it.photo, 20.dp) } }
+                Txt(t("status.story.seenBy") + " " + Fmt.number(seenBy.size), P.type.footnote.copy(fontSize = 12.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
+            }
             // Who added it and when, and what can be done with it.
             Row(Modifier.padding(top = 12.dp).heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (author != null) Avatar(author.name, author.hue, author.photo, 18.dp)
@@ -864,6 +907,58 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
         }
     }
         if (e.pinned != null) Tape(Modifier.align(Alignment.TopCenter).offset(y = (-9).dp).semantics { contentDescription = t("groups.board.pinned") })
+    }
+}
+
+/** Everyone who has seen a notice. */
+private fun seenSheet(people: List<uniffi.parley_core.Person>) = app.parley.android.ui.components.Sheets.show(t("status.story.seenBy")) { _ ->
+    Column(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 20.dp)) {
+        people.forEach { p ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Avatar(p.name, p.hue, p.photo, 40.dp)
+                Txt(if (p.isMe) t("common.you") else p.name, P.type.body.copy(fontSize = 16.sp), weight = FontWeight.Medium, maxLines = 1)
+            }
+        }
+    }
+}
+
+private const val NEW_FOR = 14 * 86_400_000L
+private val NEW_LINES = setOf("notices.addedYouTo", "notices.joinedByLinkYou", "notices.created", "notices.createdSecret")
+
+/** lib/new-here.ts: whether this person came into the group in the last two weeks, by the line that says so in the chat. */
+internal fun newHere(messages: List<uniffi.parley_core.MessageRow>): Boolean {
+    val since = System.currentTimeMillis() - NEW_FOR
+    return messages.asReversed().asSequence().takeWhile { it.createdAt > since }.any { it.kind == "system" && metaOf(it.metaJson).optJSONObject("notice")?.optString("key") in NEW_LINES }
+}
+
+/**
+ * For someone new to a group (start-here.tsx): the one thing on its board its admins say to start with, over the chat until they
+ * open it or put it away.
+ */
+@Composable
+internal fun StartHere(chatId: String, modifier: Modifier = Modifier) {
+    val c = P.colors
+    val prefs = remember { ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE) }
+    var gone by remember(chatId) { mutableStateOf(prefs.getString("start-here:$chatId", null)) }
+    LaunchedEffect(chatId) { while (true) { BoardStore.refresh(chatId); delay(20_000) } }
+    val board = (BoardStore.live[chatId] as? BoardLive.Ready)?.board
+    val me = ParleyApp.instance.repo.me.value?.id.orEmpty()
+    val first = board?.entries?.firstOrNull { it.id == board.start }?.takeIf { it.by != me && it.id != gone && me !in it.seen }
+    val kept = remember { arrayOf<BoardEntry?>(null) }
+    if (first != null) kept[0] = first
+    fun done(e: BoardEntry) { gone = e.id; prefs.edit().putString("start-here:$chatId", e.id).apply() }
+    androidx.compose.animation.AnimatedVisibility(first != null, modifier, enter = fadeIn() + androidx.compose.animation.slideInVertically { -it / 3 }, exit = fadeOut() + androidx.compose.animation.slideOutVertically { -it / 3 }) {
+        val e = kept[0] ?: return@AnimatedVisibility
+        Row(Modifier.padding(horizontal = 12.dp).fillMaxWidth().heightIn(min = 54.dp).liquidGlass(c, RoundedCornerShape(20.dp), face = if (c.dark) 0.6f else 0.7f), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).press(scaleTo = 0.985f) { done(e); BoardOverlay.show(chatId) }.padding(start = 14.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(Lucide.compass, c.foreground, size = 21.dp, stroke = 1.8f)
+                Column(Modifier.weight(1f)) {
+                    Txt(t("groups.board.startHere"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 18.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                    Txt(e.title ?: e.text ?: e.lines.firstOrNull() ?: e.item.optString("url"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
+                }
+            }
+            Box(Modifier.size(44.dp).semantics { contentDescription = t("common.close"); role = Role.Button }.press(scaleTo = 0.88f) { done(e) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp, stroke = 2f) }
+        }
     }
 }
 

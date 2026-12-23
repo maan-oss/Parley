@@ -269,4 +269,6 @@ export const te: Translation<typeof en> = {
   "board.links": "లింక్‌లు",
   "board.earlier": "గడిచిన తేదీలు ({count})",
   "board.addTitle": "ఏమి జోడించాలి",
+  "board.startHere": "ఇక్కడ ప్రారంభించండి",
+  "board.startOff": "“ఇక్కడ ప్రారంభించండి” నుండి తీసివేయండి",
 };

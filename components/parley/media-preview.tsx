@@ -85,7 +85,7 @@ export function DownloadRing({ value, size = 44, onCancel, className, leaving = 
       />
     </svg>
   );
-  const base = cn("relative grid shrink-0 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/20 backdrop-blur-md transition-[opacity,scale] duration-200 ease-out", leaving && "scale-90 opacity-0 delay-[380ms]", className);
+  const base = cn("relative grid shrink-0 place-items-center rounded-full glass-clear text-white transition-[opacity,scale] duration-200 ease-out", leaving && "scale-90 opacity-0 delay-[380ms]", className);
   if (!onCancel) {
     return (
       <span role="progressbar" aria-label={t("media.downloading", { percent })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} data-download-ring className={base} style={{ width: size, height: size }}>

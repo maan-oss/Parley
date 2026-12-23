@@ -579,4 +579,5 @@ export const th: Translation<typeof en> = {
   "front.plansAllEmpty": "แผนและกิจกรรมจากแชทของคุณจะแสดงที่นี่",
   "front.past": "ที่ผ่านมา",
   "group.same": "กลุ่มใหม่กับคนเหล่านี้",
+  "plan.approve": "อนุมัติแขกก่อน",
 };

@@ -204,6 +204,9 @@ object Menus {
         }
     }
 
+    /** One is up: the app behind it is what its glass looks through to (AppRoot). */
+    val up: Boolean get() = spec != null
+
     /** The screen under a held thing's card is frosted (held-veil): the root blurs while this is true. */
     val frosted: Boolean get() = (spec?.preview != null || spec?.lift != null) && !leaving
 
@@ -285,7 +288,7 @@ object Menus {
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             transformOrigin = TransformOrigin(originX, if (up) 1f else 0f)
                         }
-                        .crisp(P.colors, RoundedCornerShape(20.dp))
+                        .menuGlass(P.colors, RoundedCornerShape(20.dp))
                         .heightIn(max = with(density) { (floor - y).coerceAtLeast(120f).toDp() }),
                 ) { CardBody(spec) }
             }
@@ -355,7 +358,7 @@ object Menus {
                                 spec.onPreview?.invoke()
                             },
                     ) { spec.preview!!.invoke() }
-                    Column(Modifier.width(CARD_W.dp).crisp(c, RoundedCornerShape(20.dp))) { CardBody(spec) }
+                    Column(Modifier.width(CARD_W.dp).menuGlass(c, RoundedCornerShape(20.dp))) { CardBody(spec) }
                 }
             }
         }
@@ -511,7 +514,7 @@ object Menus {
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0f)
                         }
-                        .crisp(c, RoundedCornerShape(20.dp))
+                        .menuGlass(c, RoundedCornerShape(20.dp))
                         .heightIn(max = (vh - cardY - 12.dp.toPx()).coerceAtLeast(120f).toDp()),
                 ) { CardBody(spec) }
             }

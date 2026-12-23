@@ -12,6 +12,8 @@ export interface PlanPerson {
   who: string;
   answer: PlanAnswer;
   at: number;
+  // Waiting for the plan's maker to let them in.
+  waiting?: true;
 }
 
 export type PlanLive =
@@ -50,6 +52,9 @@ function remember(at: string, k: Known) {
   known.set(at, k);
   if (known.size > KNOWN_MAX) known.delete(known.keys().next().value!);
 }
+
+// Whether a first answer from this person will wait to be let in.
+const waits = (wire: PlanWire, who: string) => (wire.approve && who !== wire.creator.id ? { waiting: true as const } : {});
 
 export function usePlan(
   id: string,
@@ -97,7 +102,7 @@ export function usePlan(
           answer = await openAnswer(key, a.sealed, plan);
           opened.current.set(a.sealed, answer);
         }
-        if (answer) people.push({ who: a.who, answer, at: a.at });
+        if (answer) people.push({ who: a.who, answer, at: a.at, ...(a.waiting ? { waiting: true } : {}) });
       }
       tag.current = got.tag;
       const ahead = pending.current;
@@ -107,11 +112,12 @@ export function usePlan(
         if (!sending.current && (sameAnswer(theirs?.answer, ahead.answer) || (ahead.done !== undefined && Date.now() - ahead.done > 6000))) pending.current = null;
         else {
           const at = theirs?.at ?? Date.now();
-          people.splice(0, people.length, ...[...people.filter((p) => p.who !== ahead.who), { who: ahead.who, answer: ahead.answer, at }].sort((a, b) => a.at - b.at));
+          people.splice(0, people.length, ...[...people.filter((p) => p.who !== ahead.who), { who: ahead.who, answer: ahead.answer, at, ...(theirs ? (theirs.waiting ? { waiting: true as const } : {}) : waits(wire, ahead.who)) }].sort((a, b) => a.at - b.at));
           // Read again once it has landed: this reading can't say so.
           if (!sending.current) tag.current = null;
         }
       }
+      if (!!plan.approve !== !!wire.approve) plan = { ...plan, approve: wire.approve };
       const ready = { status: "ready" as const, wire, plan, people, me: await myResponder(wire) };
       // Remembered as the server has it (not with an answer still on its way shown ahead of it).
       if (!ahead || !pending.current) remember(`${id}#${key}`, { live: ready, tag: tag.current, sealed: wire.body, opened: opened.current });
@@ -160,7 +166,7 @@ export function usePlan(
         if (l.status !== "ready") return l;
         const others = l.people.filter((p) => p.who !== who);
         const mine = l.people.find((p) => p.who === who);
-        return { ...l, people: [...others, { who, answer, at: mine?.at ?? Date.now() }].sort((a, b) => a.at - b.at) };
+        return { ...l, people: [...others, { who, answer, at: mine?.at ?? Date.now(), ...(mine ? (mine.waiting ? { waiting: true as const } : {}) : waits(l.wire, who)) }].sort((a, b) => a.at - b.at) };
       });
       if (sending.current) {
         queued.current = answer;

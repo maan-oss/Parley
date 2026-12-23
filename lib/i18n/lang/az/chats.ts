@@ -579,4 +579,5 @@ export const az: Translation<typeof en> = {
   "front.plansAllEmpty": "Söhbətlərinizdəki planlar və tədbirlər burada görünür.",
   "front.past": "Keçmiş",
   "group.same": "Bu insanlarla yeni qrup",
+  "plan.approve": "Əvvəlcə qonaqları təsdiqlə",
 };

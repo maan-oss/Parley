@@ -46,7 +46,7 @@ function Cover({ hue, name, count, photo }: { hue: number; name: string; count?:
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
         <p data-cover-name className={cn("origin-bottom-left text-[19px] font-bold tracking-[-0.01em] drop-shadow-sm rtl:origin-bottom-right", photo && "[text-shadow:0_1px_2px_rgb(0_0_0/0.4),0_2px_14px_rgb(0_0_0/0.5)]")}>{name}</p>
         {/* A plain dark chip on the picture: no glass layer of its own, which drew a second edge and a pale line on it. */}
-        {count !== undefined && <span data-cover-chip className="rounded-full bg-black/35 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-md">{t("groups.community.members", { count })}</span>}
+        {count !== undefined && <span data-cover-chip className="rounded-full glass-clear px-2.5 py-1 text-[12px] font-medium text-white">{t("groups.community.members", { count })}</span>}
       </div>
     </div>
   );

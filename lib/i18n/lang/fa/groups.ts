@@ -269,4 +269,6 @@ export const fa: Translation<typeof en> = {
   "board.links": "پیوندها",
   "board.earlier": "تاریخ‌های گذشته ({count})",
   "board.addTitle": "چه چیزی اضافه شود",
+  "board.startHere": "از اینجا شروع کنید",
+  "board.startOff": "حذف از «از اینجا شروع کنید»",
 };

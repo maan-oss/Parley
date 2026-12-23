@@ -286,4 +286,6 @@ export const lt: Translation<typeof en> = {
   "board.links": "Nuorodos",
   "board.earlier": "Praėjusios datos ({count})",
   "board.addTitle": "Ką pridėti",
+  "board.startHere": "Pradėkite čia",
+  "board.startOff": "Pašalinti iš „Pradėkite čia“",
 };

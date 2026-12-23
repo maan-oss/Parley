@@ -269,4 +269,6 @@ export const rw: Translation<typeof en> = {
   "board.links": "Imiyoboro",
   "board.earlier": "Amatariki yashize ({count})",
   "board.addTitle": "Icyo kongeramo",
+  "board.startHere": "Tangirira hano",
+  "board.startOff": "Kura muri “Tangirira hano”",
 };

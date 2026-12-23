@@ -21,7 +21,7 @@ for (const dark of [false, true]) {
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(60);
     await page.locator("#t").screenshot({ path: `${out}/tiles/${w.id}-${k}.png` });
-    if (w.id.startsWith("plus-") || drawn.has(w.id)) {
+    if (w.id.startsWith("plus-") || w.id.startsWith("doodle-") || drawn.has(w.id)) {
       await page.evaluate((bg) => { document.getElementById("t").style.display = "none"; const f = document.getElementById("f"); f.style.display = "block"; f.style.background = bg; }, `${w.css}, transparent`);
       await page.waitForTimeout(120);
       await page.locator("#f").screenshot({ path: `${out}/full/${w.id}-${k}.png`, omitBackground: true });

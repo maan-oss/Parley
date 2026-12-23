@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { all, one, run, tx } from "./pg";
 import { takeAttempt, takeTurn } from "./security";
-import { chatRow, isSealedGroup, mayDoInGroup, memberRole, nameOfUser, postGroupLine } from "./engine";
+import { chatRow, isSealedGroup, mayDoInGroup, memberRole, nameOfUser, postGroupLine, settingsOf } from "./engine";
 import { BOARD_ADDS_PER_DAY, BOARD_BODY_MAX, BOARD_ID_RE, BOARD_ITEMS_MAX, BOARD_ITEM_ID_RE, BOARD_META_MAX, BOARD_PINNED_MAX, BOARD_STATE_MAX } from "../board-rules";
 
 // Group boards: the notes, lists, links and dates an encrypted group keeps at its top (components/parley/board-view.tsx). Each
@@ -24,6 +24,8 @@ export interface BoardItemWire {
   pinned: number | null;
   at: number;
   edited: number;
+  // Who has seen it, for what is pinned or is the board's Start here (members only; whoever added it isn't counted).
+  seen?: string[];
 }
 
 export interface BoardWire {
@@ -34,6 +36,8 @@ export interface BoardWire {
   version: number;
   members: number;
   items: BoardItemWire[];
+  // The thing a new member is pointed to first.
+  start?: string;
 }
 
 // An open board as someone outside the group reads it: no key cipher, no names.
@@ -43,6 +47,7 @@ export interface OpenBoardWire {
   version: number;
   members: number;
   items: BoardItemWire[];
+  start?: string;
 }
 
 type Code = "gone" | "forbidden" | "badRequest" | "full" | "notMember" | "groupsOnly";
@@ -62,6 +67,7 @@ interface BoardRow {
   meta: string | null;
   open: boolean;
   version: number;
+  start_item: string | null;
 }
 
 interface ItemRow {
@@ -86,7 +92,7 @@ async function inGroup(chatId: string, userId: string): Promise<BoardResult<{ ad
   return { ok: true, value: { admin: role === "admin" } };
 }
 
-const boardOf = (chatId: string) => one<BoardRow>("SELECT chat_id, id, key_cipher, meta, open, version FROM boards WHERE chat_id = ?", [chatId]);
+const boardOf = (chatId: string) => one<BoardRow>("SELECT chat_id, id, key_cipher, meta, open, version, start_item FROM boards WHERE chat_id = ?", [chatId]);
 
 async function membersIn(chatId: string): Promise<number> {
   const n = await one<{ n: number }>("SELECT COUNT(*) AS n FROM chat_members WHERE chat_id = ?", [chatId]);
@@ -95,6 +101,11 @@ async function membersIn(chatId: string): Promise<number> {
 
 async function itemsOf(chatId: string, withAuthors: boolean): Promise<BoardItemWire[]> {
   const rows = await all<ItemRow>("SELECT id, author_id, body, state, pinned_at, created_at, updated_at FROM board_items WHERE chat_id = ? ORDER BY created_at, id", [chatId]);
+  const seen = new Map<string, string[]>();
+  if (withAuthors) {
+    const rows = await all<{ item_id: string; user_id: string }>("SELECT s.item_id, s.user_id FROM board_seen s JOIN chat_members m ON m.chat_id = s.chat_id AND m.user_id = s.user_id WHERE s.chat_id = ? ORDER BY s.at", [chatId]);
+    for (const r of rows) seen.set(r.item_id, [...(seen.get(r.item_id) ?? []), r.user_id]);
+  }
   return rows.map((r) => ({
     id: r.id,
     ...(withAuthors ? { by: r.author_id } : {}),
@@ -103,6 +114,7 @@ async function itemsOf(chatId: string, withAuthors: boolean): Promise<BoardItemW
     pinned: r.pinned_at === null ? null : Number(r.pinned_at),
     at: Number(r.created_at),
     edited: Number(r.updated_at),
+    ...(seen.has(r.id) ? { seen: seen.get(r.id)!.filter((u) => u !== r.author_id) } : {}),
   }));
 }
 
@@ -136,6 +148,7 @@ export async function readBoard(chatId: string, viewer: string): Promise<BoardRe
       version: Number(row.version),
       members: await membersIn(chatId),
       items: await itemsOf(chatId, true),
+      ...(row.start_item ? { start: row.start_item } : {}),
     },
   };
 }
@@ -218,6 +231,28 @@ export async function changeBoardItem(chatId: string, itemId: string, viewer: st
   return { ok: true, value: { version: await bump(chatId) } };
 }
 
+// What someone has seen of a board: the things pinned to it, and its Start here. Only someone who sends read receipts is written
+// down, as with messages.
+export async function seeBoard(chatId: string, viewer: string, ids: unknown): Promise<BoardResult<{ version: number }>> {
+  const member = await inGroup(chatId, viewer);
+  if (!member.ok) return member;
+  const row = await boardOf(chatId);
+  if (!row) return fail(404, "gone");
+  if (!Array.isArray(ids) || !ids.length || ids.length > BOARD_PINNED_MAX + 1 || !ids.every((i) => typeof i === "string" && BOARD_ITEM_ID_RE.test(i))) return fail(400, "badRequest");
+  if ((await settingsOf(viewer))?.readReceipts === false) return { ok: true, value: { version: Number(row.version) } };
+  let fresh = false;
+  for (const id of ids as string[]) {
+    const put = await one(
+      `INSERT INTO board_seen (chat_id, item_id, user_id, at)
+         SELECT chat_id, id, ?, ? FROM board_items WHERE chat_id = ? AND id = ? AND author_id <> ? AND (pinned_at IS NOT NULL OR id = ?)
+         ON CONFLICT DO NOTHING RETURNING item_id`,
+      [viewer, Date.now(), chatId, id, viewer, row.start_item ?? ""],
+    );
+    fresh ||= !!put;
+  }
+  return { ok: true, value: { version: fresh ? await bump(chatId) : Number(row.version) } };
+}
+
 export async function removeBoardItem(chatId: string, itemId: string, viewer: string): Promise<BoardResult<{ version: number }>> {
   const member = await inGroup(chatId, viewer);
   if (!member.ok) return member;
@@ -226,6 +261,7 @@ export async function removeBoardItem(chatId: string, itemId: string, viewer: st
   if (!item) return fail(404, "gone");
   if (item.author_id !== viewer && !member.value.admin) return fail(403, "forbidden");
   await run("DELETE FROM board_items WHERE chat_id = ? AND id = ?", [chatId, itemId]);
+  await run("UPDATE boards SET start_item = NULL WHERE chat_id = ? AND start_item = ?", [chatId, itemId]);
   return { ok: true, value: { version: await bump(chatId) } };
 }
 
@@ -233,6 +269,8 @@ export interface BoardChange {
   meta?: unknown;
   open?: unknown;
   reset?: unknown;
+  // The thing on it a new member is pointed to first, or null for none.
+  start?: unknown;
 }
 
 // The board itself: its face (the group's name and line as the link shows them, its cover, the way in), whether anyone with
@@ -248,6 +286,14 @@ export async function setBoard(chatId: string, viewer: string, change: BoardChan
   }
   if ((change.open !== undefined || change.reset !== undefined) && !member.value.admin) return fail(403, "forbidden");
   if (change.open !== undefined && typeof change.open !== "boolean") return fail(400, "badRequest");
+  if (change.start !== undefined) {
+    if (!(await mayDoInGroup(chatId, viewer, "editInfo"))) return fail(403, "forbidden");
+    if (change.start !== null) {
+      if (typeof change.start !== "string" || !BOARD_ITEM_ID_RE.test(change.start)) return fail(400, "badRequest");
+      if (!(await one("SELECT 1 FROM board_items WHERE chat_id = ? AND id = ?", [chatId, change.start]))) return fail(404, "gone");
+    }
+    await run("UPDATE boards SET start_item = ? WHERE chat_id = ?", [change.start, chatId]);
+  }
   const now = Date.now();
   if (change.meta !== undefined) await run("UPDATE boards SET meta = ? WHERE chat_id = ?", [change.meta, chatId]);
   if (change.open !== undefined) await run("UPDATE boards SET open = ? WHERE chat_id = ?", [change.open, chatId]);
@@ -264,9 +310,9 @@ export async function setBoard(chatId: string, viewer: string, change: BoardChan
 // An open board, as anyone with its link reads it (app/board/[id]). Null when there's no such board or it isn't open.
 export async function readOpenBoard(id: string): Promise<OpenBoardWire | null> {
   if (!BOARD_ID_RE.test(id)) return null;
-  const row = await one<BoardRow>("SELECT chat_id, id, key_cipher, meta, open, version FROM boards WHERE id = ?", [id]);
+  const row = await one<BoardRow>("SELECT chat_id, id, key_cipher, meta, open, version, start_item FROM boards WHERE id = ?", [id]);
   if (!row || !row.open) return null;
-  return { id: row.id, meta: row.meta, version: Number(row.version), members: await membersIn(row.chat_id), items: await itemsOf(row.chat_id, false) };
+  return { id: row.id, meta: row.meta, version: Number(row.version), members: await membersIn(row.chat_id), items: await itemsOf(row.chat_id, false), ...(row.start_item ? { start: row.start_item } : {}) };
 }
 
 export async function openBoardVersion(id: string): Promise<number | null> {

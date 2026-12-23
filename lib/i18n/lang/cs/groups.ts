@@ -287,4 +287,6 @@ export const cs: Translation<typeof en> = {
   "board.links": "Odkazy",
   "board.earlier": "Minulá data ({count})",
   "board.addTitle": "Co přidat",
+  "board.startHere": "Začněte tady",
+  "board.startOff": "Odebrat ze „Začněte tady“",
 };

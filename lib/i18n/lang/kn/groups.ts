@@ -269,4 +269,6 @@ export const kn: Translation<typeof en> = {
   "board.links": "ಲಿಂಕ್‌ಗಳು",
   "board.earlier": "ಕಳೆದ ದಿನಾಂಕಗಳು ({count})",
   "board.addTitle": "ಏನು ಸೇರಿಸಬೇಕು",
+  "board.startHere": "ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಿ",
+  "board.startOff": "“ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಿ” ಇಂದ ತೆಗೆದುಹಾಕಿ",
 };

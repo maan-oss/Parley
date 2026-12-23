@@ -269,4 +269,6 @@ export const ha: Translation<typeof en> = {
   "board.links": "Hanyoyin haɗi",
   "board.earlier": "Kwanakin da suka wuce ({count})",
   "board.addTitle": "Me za a ƙara",
+  "board.startHere": "Fara a nan",
+  "board.startOff": "Cire daga “Fara a nan”",
 };

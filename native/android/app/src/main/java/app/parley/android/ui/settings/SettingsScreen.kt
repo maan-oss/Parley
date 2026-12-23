@@ -73,35 +73,9 @@ fun SettingsScreen(nav: Navigator) {
     val me by repo.me.collectAsStateWithLifecycle()
     val online by repo.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    TitledList(t("settings.title"), bottom = TabBarClearance) {
-        // Who is signed in, at a glance (settings.tsx): p 20, the picture at 76, the name 18, the about line 14, the handle 13.
-        item(key = "me") {
-            Card(Modifier.padding(horizontal = 16.dp)) { Column {
-                Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Account) }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 76.dp)
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f)) {
-                        Txt(me?.name ?: "", P.type.headline.copy(fontSize = 18.sp, lineHeight = 22.5.sp, letterSpacing = 0.sp), weight = FontWeight.SemiBold, maxLines = 1)
-                        Spacer(Modifier.height(4.dp))
-                        Txt(me?.about?.ifEmpty { null } ?: t("settings.home.aboutEmpty"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, maxLines = 1)
-                        Spacer(Modifier.height(2.dp))
-                        Txt("@" + (me?.handle ?: ""), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
-                    }
-                    // The QR code beside the name: your own code to share, and the camera to scan someone else's (qr-code.tsx).
-                    Box(
-                        Modifier.size(40.dp).offset(x = 4.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                            .semantics { contentDescription = t("settings.qr.open"); role = androidx.compose.ui.semantics.Role.Button }
-                            .press(scaleTo = 0.92f) { app.parley.android.ui.chats.QrCodeSheet.open(nav) },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.qrCode, P.colors.foreground, size = 24.dp, stroke = 1.7f) }
-                }
-                // Your other accounts on this phone, or adding one, without signing out of this one (accounts.tsx).
-                AccountsCardRow()
-            } }
-        }
+    SettingsHome(nav, me, signOut = { askSignOut(scope) }) {
         // The website's Settings, in its order and words (components/parley/settings.tsx, SettingsHome).
         item(key = "main") {
-            Spacer(Modifier.height(24.dp))
             // What sync keeps of the account: Plus (shown only to an account that has it: the phone apps never sell it), the
             // family link and the shop's profile. Read again whenever sync says the account changed.
             val singles = remember(me, app.parley.android.ui.settings.FamilyState.tick) {
@@ -143,15 +117,7 @@ fun SettingsScreen(nav: Navigator) {
         }
         item(key = "out") {
             Group {
-                SettingRow(Lucide.logOut, t("settings.home.signOut"), danger = true) {
-                    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) {
-                        scope.launch {
-                            repo.signOut()
-                            // With other accounts on this phone, the app goes on in the next one (accounts.tsx signOutHere).
-                            app.parley.android.MainActivity.current?.let { app.parley.android.data.Accounts.afterSignOut(it) }
-                        }
-                    }
-                }
+                SettingRow(Lucide.logOut, t("settings.home.signOut"), danger = true) { askSignOut(scope) }
                 // Where people look for it (WhatsApp keeps it in Account; Settings' foot is where it's found first): the same sheet as
                 // Account's own row, which asks for the password and says what goes.
                 SettingRow(Lucide.trash, t("settings.deleteAccount.row"), danger = true, chevron = false, last = true) { askDeleteAccount() }
@@ -161,6 +127,16 @@ fun SettingsScreen(nav: Navigator) {
 }
 
 
+private fun askSignOut(scope: kotlinx.coroutines.CoroutineScope) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) {
+        scope.launch {
+            repo.signOut()
+            // With other accounts on this phone, the app goes on in the next one (accounts.tsx signOutHere).
+            app.parley.android.MainActivity.current?.let { app.parley.android.data.Accounts.afterSignOut(it) }
+        }
+    }
+}
 
 @Composable
 fun Group(content: @Composable () -> Unit) {
@@ -218,13 +194,13 @@ fun PersonScreen(nav: Navigator, userId: String) {
                         .background(androidx.compose.ui.graphics.Brush.verticalGradient(0.5f to androidx.compose.ui.graphics.Color.Transparent, 1f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.12f))),
                 )
                 Box(Modifier.align(Alignment.BottomCenter).size(116.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.background), contentAlignment = Alignment.Center) {
-                    Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 104.dp)
+                    Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 104.dp, online = person?.online == true && !blocked, mode = if (blocked) "" else person?.mode.orEmpty())
                 }
             }
             Spacer(Modifier.height(10.dp))
             Txt(person?.name ?: "", P.type.title, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 24.dp))
             Txt("@" + (person?.handle ?: ""), P.type.callout, color = c.mutedForeground)
-            Txt(if (person?.online == true) "online" else When.lastSeen(person?.lastSeen), P.type.caption.copy(fontSize = 12.5.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = c.mutedForeground)
+            if (person?.online != true) Txt(When.lastSeen(person?.lastSeen), P.type.caption.copy(fontSize = 12.5.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = c.mutedForeground)
             Spacer(Modifier.height(26.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Action(Lucide.phone, t("settings.autoDownload.audio")) { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }

@@ -109,7 +109,7 @@ function Listening({ on }: { on: boolean }) {
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-x-0 bottom-2 mx-auto flex h-7 w-fit items-center gap-2 rounded-full bg-black/45 ps-2.5 pe-3 text-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.45)] backdrop-blur-md transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]",
+        "pointer-events-none absolute inset-x-0 bottom-2 mx-auto flex h-7 w-fit items-center gap-2 rounded-full glass-clear ps-2.5 pe-3 text-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.45)] transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]",
         on ? "scale-100 opacity-100" : "scale-75 opacity-0",
       )}
     >

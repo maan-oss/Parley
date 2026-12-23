@@ -589,4 +589,5 @@ export const ca: Translation<typeof en> = {
   "front.plansAllEmpty": "Aquí es mostren els plans i esdeveniments dels teus xats.",
   "front.past": "Passats",
   "group.same": "Grup nou amb aquestes persones",
+  "plan.approve": "Aprova abans els convidats",
 };

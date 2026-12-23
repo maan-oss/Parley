@@ -579,4 +579,5 @@ export const da: Translation<typeof en> = {
   "front.plansAllEmpty": "Planer og begivenheder fra dine chats vises her.",
   "front.past": "Tidligere",
   "group.same": "Ny gruppe med disse personer",
+  "plan.approve": "Godkend gæster først",
 };

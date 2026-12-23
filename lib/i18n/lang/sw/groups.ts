@@ -269,4 +269,6 @@ export const sw: Translation<typeof en> = {
   "board.links": "Viungo",
   "board.earlier": "Tarehe zilizopita ({count})",
   "board.addTitle": "Nini cha kuongeza",
+  "board.startHere": "Anza hapa",
+  "board.startOff": "Ondoa kwenye “Anza hapa”",
 };

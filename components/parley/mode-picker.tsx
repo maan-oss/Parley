@@ -98,7 +98,7 @@ export function ModePicker({ size }: { size: number }) {
       }}
       onPointerCancel={() => (slid.current = null)}
     >
-      <span aria-hidden className={cn("mode-name glass solid-face pointer-events-none absolute bottom-[26px] rounded-full px-3 py-1 text-[13px] leading-[18px] font-semibold whitespace-nowrap", open && "mode-name-on")} style={{ insetInlineStart: 0, translate: `calc(${side * STEP * MODES.indexOf(over)}px - ${side * 50}%) 0` }}>
+      <span aria-hidden className={cn("mode-name crisp-face pointer-events-none absolute bottom-[26px] rounded-full px-3 py-1 text-[13px] leading-[18px] font-semibold whitespace-nowrap", open && "mode-name-on")} style={{ insetInlineStart: 0, translate: `calc(${side * STEP * MODES.indexOf(over)}px - ${side * 50}%) 0` }}>
         <MorphText text={names[over]} />
       </span>
       {MODES.map((m, i) => {

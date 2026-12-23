@@ -171,6 +171,7 @@ export const en = {
   "plan.going_one": "{count} going",
   "plan.going_other": "{count} going",
   "plan.party": "People can bring others",
+  "plan.approve": "Approve guests first",
   "plan.spots": "Limit spots",
   "plan.fewer": "Fewer",
   "plan.more": "More",

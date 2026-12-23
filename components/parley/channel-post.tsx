@@ -192,7 +192,7 @@ export function PostCard({
               ))}
             </div>
           )}
-          <span className={cn("pointer-events-none absolute end-3 inline-flex", bare ? "bottom-2.5 rounded-full bg-black/45 px-2 py-1 text-white backdrop-blur-sm" : "text-muted-foreground", !bare && (commentsOn && onComments ? "bottom-[49px]" : "bottom-2"), bare && commentsOn && onComments && "bottom-[51px]")}>{stamp}</span>
+          <span className={cn("pointer-events-none absolute end-3 inline-flex", bare ? "bottom-2.5 rounded-full glass-clear px-2 py-1 text-white" : "text-muted-foreground", !bare && (commentsOn && onComments ? "bottom-[49px]" : "bottom-2"), bare && commentsOn && onComments && "bottom-[51px]")}>{stamp}</span>
         </div>
         {commentsOn && onComments && (
           // The foot of the bubble: how many comments, and the way into them.
@@ -258,7 +258,7 @@ function ChannelVideo({ src, label }: { src: string; label: string }) {
           if (bar.current && Number.isFinite(v.duration)) bar.current.style.width = `${(v.currentTime / v.duration) * 100}%`;
         }}
       />
-      <span className="absolute end-3 bottom-3 grid size-9 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md" title={t(muted ? "calls.control.unmute" : "calls.control.mute")}>
+      <span className="absolute end-3 bottom-3 grid size-9 place-items-center rounded-full glass-clear text-white" title={t(muted ? "calls.control.unmute" : "calls.control.mute")}>
         {muted ? <VolumeX size={18} strokeWidth={2} aria-hidden /> : <Volume2 size={18} strokeWidth={2} aria-hidden />}
       </span>
       <span ref={bar} aria-hidden className="absolute bottom-0 left-0 h-[3px] bg-white/85 transition-[width] duration-200 ease-linear" style={{ width: 0 }} />

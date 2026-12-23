@@ -1047,7 +1047,7 @@ impl Engine {
                     return Err(fail("failed"));
                 }
                 let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
-                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan) })).await.map_err(api_err)?;
+                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan), "approve": b(&plan, "approve") })).await.map_err(api_err)?;
                 let id = s(&res, "id").to_string();
                 if id.is_empty() {
                     return Err(fail(res.get("error").and_then(|e| e.as_str()).unwrap_or("failed")));
@@ -1113,12 +1113,14 @@ impl Engine {
                 let mut people = Vec::new();
                 for a in wire.get("answers").and_then(|x| x.as_array()).cloned().unwrap_or_default() {
                     if let Some(answer) = secret::open_with(&key, s(&a, "sealed")) {
-                        people.push(json!({ "who": s(&a, "who"), "at": a.get("at").cloned().unwrap_or(json!(0)), "answer": answer }));
+                        people.push(json!({ "who": s(&a, "who"), "at": a.get("at").cloned().unwrap_or(json!(0)), "answer": answer, "waiting": b(&a, "waiting") }));
                     }
                 }
                 json!({
                     "plan": plan,
                     "people": people,
+                    // Its maker lets each guest in (someone's answer is "waiting" until then).
+                    "approve": b(&wire, "approve"),
                     "creator": wire.get("creator").cloned().unwrap_or(json!({})),
                     // Its photos (each {id, who, at}): the album, and the plan's own pictures among them.
                     "photos": wire.get("photos").cloned().unwrap_or(json!([])),
@@ -1152,6 +1154,19 @@ impl Engine {
             .unwrap_or_default()
     }
 
+    /// What a plan's maker says to someone's answer (plan-api.ts letIn, dropAnswer): lets them in, or takes the answer out. JSON
+    /// {ok:true} or {code}.
+    pub async fn plan_guest(&self, id: String, who: String, let_in: bool) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let how = if let_in { reqwest::Method::PATCH } else { reqwest::Method::DELETE };
+                plan_out(inner.api.send_json(how, &format!("/api/plans/{id}/answer"), &json!({ "who": who })).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
     /// Its maker's change to a plan (plan-api.ts changePlan): the plan (lib/plans.ts PlanBody) sealed again, kept a month past
     /// its last time, and, with `note_title`, a line told to everyone who asked to hear. JSON {ok:true} or {code}.
     pub async fn plan_change(&self, id: String, key: String, plan_json: String, note_title: String, note_body: String) -> String {
@@ -1162,7 +1177,7 @@ impl Engine {
                 let Some(body) = secret::seal_with(&key, &plan) else { return json!({ "code": "failed" }).to_string() };
                 let times = plan.get("times").and_then(|t| t.as_array()).cloned().unwrap_or_default();
                 let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
-                let mut req = json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan) });
+                let mut req = json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan), "approve": b(&plan, "approve") });
                 if !note_title.is_empty() {
                     let note = json!({ "title": note_title.chars().take(120).collect::<String>(), "body": note_body.chars().take(400).collect::<String>() });
                     if let Some(sealed) = secret::seal_with(&key, &note) {
@@ -1329,6 +1344,27 @@ impl Engine {
                     req["pinned"] = json!(pinned == 1);
                 }
                 plan_out(inner.api.send_json(reqwest::Method::PUT, &format!("/api/boards/chat/{chat_id}/items/{item_id}"), &req).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// What this person has now seen of a board (board-live.ts seenOnBoard): the things pinned to it and its Start here.
+    pub async fn board_seen(&self, chat_id: String, ids: Vec<String>) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { plan_out(inner.api.send_json(reqwest::Method::PATCH, &format!("/api/boards/chat/{chat_id}"), &json!({ "seen": ids })).await) })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// The thing on a board a new member is pointed to first (board-live.ts startBoardAt), or none (""). JSON {ok:true} or {code}.
+    pub async fn board_start(&self, chat_id: String, item_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let start = if item_id.is_empty() { Value::Null } else { json!(item_id) };
+                plan_out(inner.api.send_json(reqwest::Method::PUT, &format!("/api/boards/chat/{chat_id}"), &json!({ "start": start })).await)
             })
             .await
             .unwrap_or_default()
@@ -2573,7 +2609,7 @@ impl Engine {
             .map(|id| {
                 let person = if *id == me { copy.me.as_ref().map(|u| self.inner.person_of(u, &copy)) } else { copy.user(id).map(|u| self.inner.person_of(u, &copy)) };
                 Member {
-                    person: person.unwrap_or(Person { id: id.clone(), name: "Someone".into(), handle: String::new(), hue: 0, photo: String::new(), banner: String::new(), about: String::new(), online: false, last_seen: None, is_me: *id == me }),
+                    person: person.unwrap_or(Person { id: id.clone(), name: "Someone".into(), handle: String::new(), hue: 0, photo: String::new(), banner: String::new(), about: String::new(), online: false, mode: String::new(), last_seen: None, is_me: *id == me }),
                     admin: admins.contains(id),
                     maker: *id == maker,
                 }
@@ -4817,6 +4853,8 @@ impl Inner {
                 "pinned": w.get("pinned").cloned().unwrap_or(Value::Null),
                 "item": item,
                 "state": state,
+                // Who has seen it, for a notice or the board's Start here.
+                "seen": w.get("seen").cloned().unwrap_or(json!([])),
             }));
         }
         let meta = board.get("meta").and_then(|x| x.as_str()).and_then(|c| secret::open_with(key, c)).unwrap_or(Value::Null);
@@ -4828,6 +4866,7 @@ impl Inner {
             "meta": meta,
             "version": board.get("version").cloned().unwrap_or(json!(0)),
             "members": board.get("members").cloned().unwrap_or(json!(0)),
+            "start": s(board, "start"),
             "items": items,
         })
     }
@@ -5282,6 +5321,7 @@ impl Inner {
             photo,
             about,
             online,
+            mode: s(u, "mode").to_string(),
             last_seen: last.as_i64(),
             is_me: id == copy.me_id(),
             id,
@@ -5325,6 +5365,7 @@ impl Inner {
                 } else {
                     s(c, "photo").to_string()
                 };
+                let mode = other.as_ref().and_then(|o| copy.user(o)).map(|u| s(u, "mode").to_string()).unwrap_or_default();
                 let online = other.as_ref().map(|o| copy.presence.get(o).map(|p| p.0).unwrap_or(false)).unwrap_or(false);
                 let preview = last.get(&id).map(|(raw, opened)| {
                     let m = opened.as_ref().unwrap_or(raw);
@@ -5395,6 +5436,7 @@ impl Inner {
                     member_ids: members,
                     other_id: other,
                     online,
+                    mode,
                     unread: i(c, "unread") as i32,
                     pinned: b(c, "pinned"),
                     archived: b(c, "archived"),

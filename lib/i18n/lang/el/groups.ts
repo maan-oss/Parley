@@ -269,4 +269,6 @@ export const el: Translation<typeof en> = {
   "board.links": "Σύνδεσμοι",
   "board.earlier": "Παλαιότερες ημερομηνίες ({count})",
   "board.addTitle": "Τι να προσθέσετε",
+  "board.startHere": "Ξεκινήστε εδώ",
+  "board.startOff": "Αφαίρεση από το «Ξεκινήστε εδώ»",
 };

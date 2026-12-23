@@ -269,4 +269,6 @@ export const ps: Translation<typeof en> = {
   "board.links": "لینکونه",
   "board.earlier": "تېرې نېټې ({count})",
   "board.addTitle": "څه اضافه کړئ",
+  "board.startHere": "له دې ځایه پیل کړئ",
+  "board.startOff": "له “له دې ځایه پیل کړئ” څخه لرې کړئ",
 };

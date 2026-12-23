@@ -281,4 +281,6 @@ export const ro: Translation<typeof en> = {
   "board.links": "Linkuri",
   "board.earlier": "Date trecute ({count})",
   "board.addTitle": "Ce adaugi",
+  "board.startHere": "Începeți aici",
+  "board.startOff": "Eliminați din „Începeți aici”",
 };

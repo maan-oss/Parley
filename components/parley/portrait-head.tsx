@@ -31,7 +31,7 @@ const KEY = 44;
 // `relative`: the 44 px touch area (hit-area) is sized to the key itself; unpositioned, it took the whole header, so a tap meant
 // for the picture or the name (or between them) could land on the last key.
 const GLASS_KEY =
-  "glass solid-face press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-[transform,box-shadow] duration-base active:scale-[0.92]";
+  "crisp-face press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-[transform,box-shadow] duration-base active:scale-[0.92]";
 
 // `lead`: what goes before it, quieter (a business's category, before its online).
 export type PortraitPresence = { kind: "online" | "seen" | "info"; text: string; lead?: string };
@@ -127,7 +127,7 @@ export function PortraitHead({
             layout={!still}
             transition={spring}
             style={{ borderRadius: 18 }}
-            className="glass solid-face relative mt-2 flex max-w-full min-w-0 flex-col items-center px-3.5 pt-[6px] pb-[7px] shadow-[0_10px_24px_-16px_rgb(0_0_0/0.55)]"
+            className="crisp-face relative mt-2 flex max-w-full min-w-0 flex-col items-center px-3.5 pt-[6px] pb-[7px] shadow-[0_10px_24px_-16px_rgb(0_0_0/0.55)]"
           >
             <motion.span layout={still ? false : "position"} transition={spring} className="flex max-w-full min-w-0 items-center gap-1.5">
               <span data-portrait-title className="min-w-0 truncate text-[15px] leading-[19px] font-semibold tracking-[-0.01em]" dir="auto">{title}</span>
@@ -259,7 +259,7 @@ export function CallUnfold({ voice, video }: { voice: () => void; video: () => v
         initial={false}
         animate={{ height: open ? KEY * 2 + 4 : KEY }}
         transition={reduce ? { duration: 0 } : open ? UNFOLD : FOLD}
-        className="glass solid-face pointer-events-none absolute start-0 top-0 z-20 w-11 rounded-[22px]"
+        className="crisp-face pointer-events-none absolute start-0 top-0 z-20 w-11 rounded-[22px]"
       />
       <button
         ref={keyRef}

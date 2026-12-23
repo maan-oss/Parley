@@ -612,4 +612,5 @@ export const sk: Translation<typeof en> = {
   "front.plansAllEmpty": "Tu sa zobrazujú plány a udalosti z vašich četov.",
   "front.past": "Minulé",
   "group.same": "Nová skupina s týmito ľuďmi",
+  "plan.approve": "Hostí najprv schvaľovať",
 };

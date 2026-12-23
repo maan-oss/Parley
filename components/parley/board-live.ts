@@ -29,6 +29,8 @@ export interface BoardEntry {
   pinned: number | null;
   item: BoardItem;
   state: BoardState;
+  // Who has seen it, for a notice or the board's Start here.
+  seen?: string[];
 }
 
 export interface BoardOpen {
@@ -39,6 +41,8 @@ export interface BoardOpen {
   version: number;
   members: number;
   items: BoardEntry[];
+  // The thing a new member is pointed to first.
+  start: string | null;
 }
 
 export type BoardLive =
@@ -55,7 +59,8 @@ interface Wire {
   open?: boolean;
   version: number;
   members: number;
-  items: { id: string; by?: string; body: string; state: string | null; pinned: number | null; at: number; edited: number }[];
+  start?: string;
+  items: { id: string; by?: string; body: string; state: string | null; pinned: number | null; at: number; edited: number; seen?: string[] }[];
 }
 
 type Out<T> = { ok: true; value: T } | { ok: false; code: string };
@@ -78,9 +83,9 @@ export async function openWire(wire: Wire, key: string): Promise<BoardOpen> {
     const item = await openBoardItem(key, w.body);
     if (!item) continue;
     const state = item.kind === "list" ? await openBoardState(key, w.state, item.lines?.length ?? 0) : { done: [] };
-    items.push({ id: w.id, ...(w.by ? { by: w.by } : {}), at: w.at, edited: w.edited, pinned: w.pinned, item, state });
+    items.push({ id: w.id, ...(w.by ? { by: w.by } : {}), at: w.at, edited: w.edited, pinned: w.pinned, item, state, ...(w.seen ? { seen: w.seen } : {}) });
   }
-  return { id: wire.id, key, open: !!wire.open, meta: await openBoardMeta(key, wire.meta), version: wire.version, members: wire.members, items };
+  return { id: wire.id, key, open: !!wire.open, meta: await openBoardMeta(key, wire.meta), version: wire.version, members: wire.members, items, start: wire.start && items.some((e) => e.id === wire.start) ? wire.start : null };
 }
 
 // The order a board shows its things in: pinned first (the latest pin at the top), then the newest.
@@ -258,6 +263,22 @@ export function tickOnBoard(chat: Chat, id: string, state: BoardState) {
 
 export function pinOnBoard(chat: Chat, id: string, pinned: boolean) {
   return change(chat, mapItem(id, (e) => ({ ...e, pinned: pinned ? Date.now() : null })), async () => call(`${base(chat.id)}/items/${id}`, { method: "PUT", body: JSON.stringify({ pinned }) }));
+}
+
+// The thing a new member is pointed to first, or none.
+export function startBoardAt(chat: Chat, id: string | null) {
+  return change(chat, (b) => ({ ...b, start: id }), async () => call(base(chat.id), { method: "PUT", body: JSON.stringify({ start: id }) }));
+}
+
+// What this person has now seen of the board, said once each.
+const told = new Set<string>();
+export async function seenOnBoard(chat: Chat, ids: string[]) {
+  const fresh = ids.filter((id) => !told.has(id));
+  if (!fresh.length) return;
+  fresh.forEach((id) => told.add(id));
+  const out = await call(base(chat.id), { method: "PATCH", body: JSON.stringify({ seen: fresh }) });
+  if (out.ok) refreshBoard(chat.id);
+  else fresh.forEach((id) => told.delete(id));
 }
 
 export function removeFromBoard(chat: Chat, id: string) {

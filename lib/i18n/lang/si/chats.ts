@@ -579,4 +579,5 @@ export const si: Translation<typeof en> = {
   "front.plansAllEmpty": "ඔබේ කතාබස්වල සැලසුම් සහ සිදුවීම් මෙහි පෙන්වයි.",
   "front.past": "පසුගිය",
   "group.same": "මේ අය සමඟ නව සමූහයක්",
+  "plan.approve": "පළමුව අමුත්තන් අනුමත කරන්න",
 };

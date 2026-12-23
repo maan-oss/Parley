@@ -269,4 +269,6 @@ export const ky: Translation<typeof en> = {
   "board.links": "Шилтемелер",
   "board.earlier": "Өткөн күндөр ({count})",
   "board.addTitle": "Эмне кошуу керек",
+  "board.startHere": "Ушул жерден баштаңыз",
+  "board.startOff": "«Ушул жерден баштаңыз» бөлүмүнөн алып салуу",
 };

@@ -269,4 +269,6 @@ export const kk: Translation<typeof en> = {
   "board.links": "Сілтемелер",
   "board.earlier": "Өткен күндер ({count})",
   "board.addTitle": "Не қосу керек",
+  "board.startHere": "Осыдан бастаңыз",
+  "board.startOff": "«Осыдан бастаңыз» бөлімінен алып тастау",
 };

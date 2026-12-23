@@ -579,4 +579,5 @@ export const ky: Translation<typeof en> = {
   "front.plansAllEmpty": "Чаттарыңыздагы пландар жана иш-чаралар ушул жерде көрүнөт.",
   "front.past": "Өткөн",
   "group.same": "Бул адамдар менен жаңы топ",
+  "plan.approve": "Адегенде конокторду бекитүү",
 };

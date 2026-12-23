@@ -579,4 +579,5 @@ export const hu: Translation<typeof en> = {
   "front.plansAllEmpty": "Itt jelennek meg a csevegéseid tervei és eseményei.",
   "front.past": "Korábbi",
   "group.same": "Új csoport ezekkel az emberekkel",
+  "plan.approve": "Vendégek előzetes jóváhagyása",
 };

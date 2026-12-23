@@ -579,4 +579,5 @@ export const vi: Translation<typeof en> = {
   "front.plansAllEmpty": "Kế hoạch và sự kiện từ các cuộc trò chuyện hiện ở đây.",
   "front.past": "Đã qua",
   "group.same": "Nhóm mới với những người này",
+  "plan.approve": "Duyệt khách trước",
 };

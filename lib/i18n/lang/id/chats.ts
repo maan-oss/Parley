@@ -579,4 +579,5 @@ export const id: Translation<typeof en> = {
   "front.plansAllEmpty": "Rencana dan acara dari chat Anda muncul di sini.",
   "front.past": "Sudah lewat",
   "group.same": "Grup baru dengan orang-orang ini",
+  "plan.approve": "Setujui tamu dulu",
 };

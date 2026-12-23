@@ -579,4 +579,5 @@ export const ms: Translation<typeof en> = {
   "front.plansAllEmpty": "Rancangan dan acara daripada sembang anda dipaparkan di sini.",
   "front.past": "Lepas",
   "group.same": "Kumpulan baharu dengan orang ini",
+  "plan.approve": "Luluskan tetamu dahulu",
 };

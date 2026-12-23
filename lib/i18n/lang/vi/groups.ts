@@ -269,4 +269,6 @@ export const vi: Translation<typeof en> = {
   "board.links": "Liên kết",
   "board.earlier": "Ngày đã qua ({count})",
   "board.addTitle": "Thêm gì",
+  "board.startHere": "Bắt đầu tại đây",
+  "board.startOff": "Gỡ khỏi “Bắt đầu tại đây”",
 };

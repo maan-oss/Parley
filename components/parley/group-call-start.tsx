@@ -32,7 +32,7 @@ export function GroupCallMenu({ chat, portrait = false }: { chat: Chat; portrait
   const here = group.chatId === chat.id && group.phase === "live";
   const elsewhere = !!live?.members?.includes(state.me.id) && !here;
   const onGlass = (key: ReactNode) =>
-    portrait ? <div className="glass solid-face pointer-events-auto flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-0.5 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)]">{key}</div> : key;
+    portrait ? <div className="crisp-face pointer-events-auto flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-0.5 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)]">{key}</div> : key;
   if (elsewhere && live) {
     return onGlass(
       <button

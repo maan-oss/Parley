@@ -269,4 +269,6 @@ export const mk: Translation<typeof en> = {
   "board.links": "Врски",
   "board.earlier": "Минати датуми ({count})",
   "board.addTitle": "Што да додадете",
+  "board.startHere": "Почнете тука",
+  "board.startOff": "Отстрани од „Почнете тука“",
 };

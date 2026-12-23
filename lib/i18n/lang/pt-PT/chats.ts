@@ -589,4 +589,5 @@ export const ptPT: Translation<typeof en> = {
   "front.plansAllEmpty": "Os planos e eventos das suas conversas aparecem aqui.",
   "front.past": "Passados",
   "group.same": "Novo grupo com estas pessoas",
+  "plan.approve": "Aprovar primeiro os convidados",
 };

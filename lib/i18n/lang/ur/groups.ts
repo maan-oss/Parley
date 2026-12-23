@@ -269,4 +269,6 @@ export const ur: Translation<typeof en> = {
   "board.links": "لنکس",
   "board.earlier": "گزری تاریخیں ({count})",
   "board.addTitle": "کیا شامل کریں",
+  "board.startHere": "یہاں سے شروع کریں",
+  "board.startOff": "“یہاں سے شروع کریں” سے ہٹائیں",
 };

@@ -320,7 +320,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
                     transition={spring}
                     className="absolute inset-0 grid place-items-center"
                   >
-                    <span className="grid size-[52px] place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md">
+                    <span className="grid size-[52px] place-items-center rounded-full glass-clear text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25">
                       <Play size={22} fill="currentColor" className="ms-0.5" />
                     </span>
                   </motion.span>
@@ -329,7 +329,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
               {/* Along the bottom, inside the circle: its length (or how far in it is while it plays, with a crossed speaker
                   while it loops without sound) at the start, the time and ticks at the end. */}
               <span className="pointer-events-none absolute inset-x-[17%] bottom-[12%] flex items-center justify-between gap-1.5">
-                <span aria-hidden dir="ltr" data-note-length className="flex h-6 items-center gap-1 rounded-full bg-black/45 px-2 text-[11px] font-medium text-white tabular-nums backdrop-blur-sm">
+                <span aria-hidden dir="ltr" data-note-length className="flex h-6 items-center gap-1 rounded-full glass-clear px-2 text-[11px] font-medium text-white tabular-nums">
                   {mode === "loop" ? <VolumeX size={12} strokeWidth={2.2} /> : mode === "paused" ? <Pause size={11} fill="currentColor" strokeWidth={0} /> : null}
                   {mode === "loop" ? lengthText : clock(at, format.number)}
                 </span>
@@ -374,7 +374,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
                 onClick={cycleRate}
                 aria-label={t("thread.voice.speed", { speed: `${format.number(rate)}×` })}
                 data-note-speed
-                className="pointer-events-auto grid h-6 min-w-[42px] place-items-center rounded-full bg-black/45 px-2 text-[12px] leading-none font-semibold text-white tabular-nums shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/20 backdrop-blur-md transition-colors duration-150 hover:bg-black/60 active:scale-[0.96]"
+                className="pointer-events-auto grid h-6 min-w-[42px] place-items-center rounded-full glass-clear px-2 text-[12px] leading-none font-semibold text-white tabular-nums shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)] transition-colors duration-150 hover:bg-black/60 active:scale-[0.96]"
               >
                 <bdi dir="ltr">{format.number(rate)}×</bdi>
               </button>

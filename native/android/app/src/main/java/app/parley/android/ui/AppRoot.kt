@@ -1,5 +1,6 @@
 package app.parley.android.ui
 
+import app.parley.android.ui.components.glassSource
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -43,11 +44,14 @@ fun AppRoot() {
     // Under a held thing's card the screen is frosted (held-veil: blur(24px)), as an iPhone's is.
     // Read as each frame draws, so the app under the card isn't composed again for every step of the blur.
     val frost = androidx.compose.animation.core.animateFloatAsState(if (app.parley.android.ui.components.Menus.frosted) 24f else 0f, androidx.compose.animation.core.tween(200), label = "frost")
+    // A menu's glass looks through to the whole app; kept only while one is up, so nothing is drawn twice otherwise.
+    val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
+    val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up
     Box(Modifier.fillMaxSize().background(P.colors.background).then(app.parley.android.ui.components.Popovers.guard)) {
         // While a call is folded into its bar, the app moves down under it to make room (call-mini.tsx).
         val barShown = signedIn && app.parley.android.calls.callBarShown()
         val barRoom by androidx.compose.animation.core.animateDpAsState(if (barShown) app.parley.android.calls.CallBarRoom else 0.dp, androidx.compose.animation.core.tween(260), label = "callBar")
-        AnimatedContent(signedIn, modifier = Modifier.padding(top = barRoom).graphicsLayer {
+        AnimatedContent(signedIn, modifier = Modifier.then(if (menu) Modifier.glassSource(behind) else Modifier).padding(top = barRoom).graphicsLayer {
             val r = frost.value.dp.toPx()
             if (r > 0.5f) {
                 renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
@@ -63,8 +67,10 @@ fun AppRoot() {
         if (signedIn) app.parley.android.ui.chats.BoardOverlay.Host()
         if (signedIn) app.parley.android.ui.chats.Earlier.Host()
         app.parley.android.ui.components.Sheets.Host()
-        app.parley.android.ui.components.Menus.Host()
-        app.parley.android.ui.components.Popovers.Host()
+        app.parley.android.ui.components.GlassOver(behind) {
+            app.parley.android.ui.components.Menus.Host()
+            app.parley.android.ui.components.Popovers.Host()
+        }
         if (signedIn) app.parley.android.ui.thread.StickerMaker.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()
         if (signedIn) app.parley.android.calls.CallOverlay()

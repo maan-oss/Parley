@@ -269,4 +269,6 @@ export const uz: Translation<typeof en> = {
   "board.links": "Havolalar",
   "board.earlier": "O‘tgan sanalar ({count})",
   "board.addTitle": "Nima qo‘shiladi",
+  "board.startHere": "Shu yerdan boshlang",
+  "board.startOff": "“Shu yerdan boshlang”dan olib tashlash",
 };

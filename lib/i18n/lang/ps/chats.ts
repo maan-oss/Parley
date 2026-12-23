@@ -579,4 +579,5 @@ export const ps: Translation<typeof en> = {
   "front.plansAllEmpty": "ستاسو د چټونو پلانونه او پېښې دلته ښکاري.",
   "front.past": "تېر",
   "group.same": "له دې خلکو سره نوې ډله",
+  "plan.approve": "لومړی مېلمانه منظور کړئ",
 };

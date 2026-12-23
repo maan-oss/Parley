@@ -269,4 +269,6 @@ export const lo: Translation<typeof en> = {
   "board.links": "ລິ້ງ",
   "board.earlier": "ວັນທີທີ່ຜ່ານມາ ({count})",
   "board.addTitle": "ເພີ່ມຫຍັງ",
+  "board.startHere": "ເລີ່ມທີ່ນີ້",
+  "board.startOff": "ເອົາອອກຈາກ “ເລີ່ມທີ່ນີ້”",
 };

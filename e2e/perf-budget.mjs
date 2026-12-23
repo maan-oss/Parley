@@ -109,7 +109,7 @@ const powerSaveIs = (page, want) => page.waitForFunction((w) => document.documen
 // the pills a title sits on are drawn solid on purpose (app/globals.css), so the bars (the tab bar) are what is looked at.
 const glassBlur = (page) =>
   page.evaluate(() => {
-    const all = [...document.querySelectorAll(".glass, .glass-strong")].filter((el) => el.getClientRects().length > 0);
+    const all = [...document.querySelectorAll(".glass, .glass-strong, .crisp-face")].filter((el) => el.getClientRects().length > 0);
     if (!all.length) return null;
     const blurs = all.map((el) => {
       const s = getComputedStyle(el);

@@ -274,4 +274,6 @@ export const ca: Translation<typeof en> = {
   "board.links": "Enllaços",
   "board.earlier": "Dates passades ({count})",
   "board.addTitle": "Què vols afegir",
+  "board.startHere": "Comença aquí",
+  "board.startOff": "Treu de «Comença aquí»",
 };

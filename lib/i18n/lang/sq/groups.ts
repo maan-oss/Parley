@@ -269,4 +269,6 @@ export const sq: Translation<typeof en> = {
   "board.links": "Lidhje",
   "board.earlier": "Data të kaluara ({count})",
   "board.addTitle": "Çfarë të shtosh",
+  "board.startHere": "Fillo këtu",
+  "board.startOff": "Hiq nga “Fillo këtu”",
 };

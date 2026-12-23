@@ -1155,7 +1155,7 @@ const StoryCard = memo(
             const r = e.currentTarget.getBoundingClientRect();
             onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
           }}
-          className="hit-area absolute end-3 top-[27px] z-10 grid size-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md transition-[background-color] duration-150 hover:bg-black/50 active:scale-[0.92] focus-light"
+          className="hit-area absolute end-3 top-[27px] z-10 grid size-9 place-items-center rounded-full glass-clear text-white transition-[background-color] duration-150 hover:bg-black/50 active:scale-[0.92] focus-light"
         >
           <MoreHorizontal size={19} />
         </button>

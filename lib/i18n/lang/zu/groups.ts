@@ -269,4 +269,6 @@ export const zu: Translation<typeof en> = {
   "board.links": "Izixhumanisi",
   "board.earlier": "Izinsuku ezedlule ({count})",
   "board.addTitle": "Yini ozoyengeza",
+  "board.startHere": "Qala lapha",
+  "board.startOff": "Susa ku-“Qala lapha”",
 };

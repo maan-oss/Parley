@@ -256,7 +256,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
               // Waiting with the camera on: their own picture, as it will go into the call, with whose call it is on it.
               <div className="relative aspect-[3/4] h-full max-h-[min(52dvh,440px)] min-h-[200px] overflow-hidden rounded-[28px] bg-(--call-card) shadow-[0_24px_60px_-28px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.08]">
                 <StreamView stream={group.localStream} muted mirror fit="cover" className="absolute inset-0 size-full" />
-                <span className="absolute start-3 bottom-3 flex max-w-[calc(100%-24px)] items-center gap-2 rounded-full bg-black/45 py-1 ps-1 pe-3 backdrop-blur-md">
+                <span className="absolute start-3 bottom-3 flex max-w-[calc(100%-24px)] items-center gap-2 rounded-full glass-clear py-1 ps-1 pe-3">
                   <Avatar name={info.creator.name} hue={hue} photo={info.creator.photo} size={26} />
                   <span className="truncate text-[13px] font-medium">{title}</span>
                 </span>

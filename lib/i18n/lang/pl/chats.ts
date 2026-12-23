@@ -621,4 +621,5 @@ export const pl: Translation<typeof en> = {
   "front.plansAllEmpty": "Tutaj pojawiają się plany i wydarzenia z Twoich czatów.",
   "front.past": "Minione",
   "group.same": "Nowa grupa z tymi osobami",
+  "plan.approve": "Najpierw zatwierdzaj gości",
 };

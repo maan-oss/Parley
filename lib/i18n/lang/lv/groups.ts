@@ -281,4 +281,6 @@ export const lv: Translation<typeof en> = {
   "board.links": "Saites",
   "board.earlier": "Pagājušie datumi ({count})",
   "board.addTitle": "Ko pievienot",
+  "board.startHere": "Sāciet šeit",
+  "board.startOff": "Noņemt no “Sāciet šeit”",
 };

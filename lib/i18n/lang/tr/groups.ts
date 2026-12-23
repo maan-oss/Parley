@@ -269,4 +269,6 @@ export const tr: Translation<typeof en> = {
   "board.links": "Bağlantılar",
   "board.earlier": "Geçmiş tarihler ({count})",
   "board.addTitle": "Ne eklensin",
+  "board.startHere": "Buradan başlayın",
+  "board.startOff": "“Buradan başlayın”dan kaldır",
 };

@@ -89,7 +89,7 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
           </button>
         }
         end={
-          <div data-morph-key className="glass pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
+          <div data-morph-key className="crisp-face pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
             <button
               type="button"
               aria-label={t("common.search")}
@@ -120,7 +120,7 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
 }
 
 // A profile's floating key, and how what is behind the top fades into the page.
-export const HERO_KEY = "glass pointer-events-auto relative grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base hover:bg-foreground/[0.06] active:scale-[0.92]";
+export const HERO_KEY = "crisp-face pointer-events-auto relative grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.92]";
 export const HERO_FADE = "[mask-image:linear-gradient(to_bottom,#000_40%,transparent)]";
 
 // A banner as a profile's backdrop.

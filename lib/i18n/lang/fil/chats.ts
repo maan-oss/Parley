@@ -579,4 +579,5 @@ export const fil: Translation<typeof en> = {
   "front.plansAllEmpty": "Dito makikita ang mga plano at event mula sa mga chat mo.",
   "front.past": "Nakaraan",
   "group.same": "Bagong grupo kasama ang mga taong ito",
+  "plan.approve": "Aprubahan muna ang mga bisita",
 };

@@ -579,4 +579,5 @@ export const nb: Translation<typeof en> = {
   "front.plansAllEmpty": "Planer og arrangementer fra chattene dine vises her.",
   "front.past": "Tidligere",
   "group.same": "Ny gruppe med disse personene",
+  "plan.approve": "Godkjenn gjester først",
 };

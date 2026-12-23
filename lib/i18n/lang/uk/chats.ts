@@ -621,4 +621,5 @@ export const uk: Translation<typeof en> = {
   "front.plansAllEmpty": "Тут з'являються плани й події з ваших чатів.",
   "front.past": "Минулі",
   "group.same": "Нова група з цими людьми",
+  "plan.approve": "Спершу схвалювати гостей",
 };

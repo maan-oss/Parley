@@ -26,6 +26,10 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -59,7 +63,7 @@ object SendFlight {
     sealed interface Origin
 
     /** The words in the box: where their first line starts (x) and its middle (y), in window px, and the box's text size. */
-    data class Words(val x: Float, val y: Float, val fontPx: Float, val text: String) : Origin
+    data class Words(val x: Float, val y: Float, val fontPx: Float, val text: String, val box: Rect? = null) : Origin
 
     /** Anything else: the rectangle it leaves from (window px), and whether it already looks like what lands (a photo does). */
     data class Place(val rect: Rect, val solid: Boolean) : Origin
@@ -186,8 +190,6 @@ class Flight(
     val origin: SendFlight.Origin,
     /** The real bubble, wherever it is now. */
     val target: Array<LayoutCoordinates?>,
-    /** How strong the bubble itself is (a little faded while it's still going), which the copy lands at. */
-    val opacity: () -> Float,
 ) {
     /** The copy: the bubble as the chat draws it. */
     var look: @Composable () -> Unit by mutableStateOf({})
@@ -196,7 +198,8 @@ class Flight(
     internal val py = mutableFloatStateOf(0f)
     internal val px = mutableFloatStateOf(0f)
     internal val ps = mutableFloatStateOf(0f)
-    internal val fade = mutableFloatStateOf(0f)
+    /** The bubble's foot, which lets go of the box after its top has. */
+    internal val pf = mutableFloatStateOf(0f)
 }
 
 /** The flights over one chat, drawn by [FlightLayer] above everything else in it. */
@@ -271,6 +274,7 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
         val sy = Sp(224f, 24.5f)
         val sx = Sp(158f, 22.6f)
         val ss = Sp(247f, 31.4f)
+        val sf = Sp(150f, 21.5f)
         var fromFoot = -1f
         val t0 = withFrameNanos { it }
         var last = t0
@@ -283,7 +287,7 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
             f.px.floatValue = sx.step(dt)
             f.ps.floatValue = ss.step(dt)
             f.py.floatValue = py
-            f.fade.floatValue = easeOut(clamp01((now - t0) / 1e6f / 170f))
+            f.pf.floatValue = sf.step(dt)
             // The box's placeholder comes back once the words are clear of it.
             if (words != null && py > 0.5f) SendFlight.quiet.remove(f.chatId)
             val viewport = list.layoutInfo.viewportSize.height.toFloat()
@@ -308,12 +312,38 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
             }
             val target = f.target[0]
             if (target == null || !target.isAttached) break
-            if ((sy.done && sx.done && ss.done) || (now - t0) / 1e6f > 1400f) break
+            if ((sy.done && sx.done && ss.done && sf.done) || (now - t0) / 1e6f > 1400f) break
         }
         SendFlight.quiet.remove(f.chatId)
         flights.finish(f)
     }
     val field = words != null
+    // The message box itself lets go as the bubble: its shape, in the bubble's colour, draws in from the box to where the message
+    // stands, the top first and the foot after it, so for a moment it is stretched between the two like something poured.
+    val box = words?.box
+    val plain = LocalBubbleStyle.current == "plain"
+    val face = P.colors.bubbleOut
+    if (box != null && plain) Canvas(Modifier.fillMaxSize()) {
+        val h = host[0]
+        val t = f.target[0]
+        val px = f.px.floatValue
+        val py = f.py.floatValue
+        val pf = f.pf.floatValue
+        val gap = gapOf(list) ?: 0f
+        if (h == null || t == null || !t.isAttached || !h.isAttached) return@Canvas
+        val d = h.localBoundingBoxOf(t, clipBounds = false)
+        val o = Rect(h.windowToLocal(box.topLeft), box.size)
+        val left = o.left + (d.left - o.left) * px
+        val right = o.right + (d.right - o.right) * px
+        val top = o.top + (d.top - gap - o.top) * py
+        val foot = max(top + 24.dp.toPx(), o.bottom + (d.bottom - gap - o.bottom) * pf)
+        val r = min(24.dp.toPx(), (foot - top) / 2f) + (18.dp.toPx() - 24.dp.toPx()) * clamp01(px)
+        val round = CornerRadius(max(0f, r))
+        val tail = CornerRadius(max(0f, r) * (1f - clamp01((px - 0.7f) / 0.3f)))
+        val path = Path()
+        path.addRoundRect(RoundRect(left, top, max(left + 1f, right), foot, topLeftCornerRadius = round, topRightCornerRadius = tail, bottomRightCornerRadius = round, bottomLeftCornerRadius = round))
+        drawPath(path, face)
+    }
     Box(
         Modifier
             .wrapContentSize(Alignment.TopStart, unbounded = true)
@@ -361,7 +391,7 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
                 val s = scale0 + (1f - scale0) * ps
                 scaleX = s
                 scaleY = s
-                alpha = f.opacity()
+                alpha = 1f
             }
             .drawWithContent {
                 // The bubble's time sits past the words; while the words are still in the box, the copy is cut off before it,
@@ -374,18 +404,7 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
             // Inside the copy's own layer, so where its words sit is read without the move it is making.
             .onPlaced { me[0] = it },
     ) {
-        CompositionLocalProvider(LocalFlightProbe provides probe) {
-            // The bubble's colour comes in quickly, so the bubble is itself almost as soon as it leaves.
-            Box(Modifier.graphicsLayer { alpha = if (solid) 1f else f.fade.floatValue }) { f.look() }
-        }
-        if (field) {
-            // The same words in the box's colours over it, fading as the bubble's colour comes in: the words seem to turn
-            // into the bubble as they lift.
-            val base = P.colors
-            val bare = remember(base) { base.copy(bubbleOut = Color.Transparent, bubbleIn = Color.Transparent, bubbleOutText = base.foreground) }
-            CompositionLocalProvider(LocalPalette provides bare, LocalFlightField provides true) {
-                Box(Modifier.graphicsLayer { alpha = 1f - f.fade.floatValue }) { f.look() }
-            }
-        }
+        // The bubble in its own one colour from the first frame, the words in it (send-flight.ts pour).
+        CompositionLocalProvider(LocalFlightProbe provides probe) { f.look() }
     }
 }

@@ -1,5 +1,13 @@
 package app.parley.android.ui.updates
 
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import app.parley.android.ui.components.glassRim
 import app.parley.android.data.t
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -358,24 +366,31 @@ private fun PostCard(p: JSONObject, nav: Navigator) {
                 if (p.has("views")) Txt("${p.optInt("views")} views", P.type.caption, color = c.mutedForeground)
             }
         }
-        // Reactions: the quick five, counted; tap to react or take it back.
+        // Thumbs up and down in one pill (post-thumbs.tsx), any other reaction a chip beside it, and the comments.
         Row(Modifier.padding(top = 6.dp, start = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            QUICK.forEach { e ->
-                val r = reactions.firstOrNull { it.optString("emoji") == e }
-                val count = r?.optInt("count") ?: 0
-                val mine = r?.optBoolean("mine") == true
+            suspend fun react(e: String, on: Boolean) {
+                val res = repo.action("reactToPost", JSONArray().put(id).put(e).put(on).toString())
+                if (res?.optBoolean("ok") == true) reactions = res.list("reactions")
+            }
+            PostThumbs(reactions) { e, on ->
+                val before = reactions
+                reactions = pressed(reactions, e, on)
+                scope.launch {
+                    // Only one of the two can be on.
+                    val other = if (e == UP) DOWN else UP
+                    if (on && before.any { it.optString("emoji") == other && it.optBoolean("mine") }) react(other, false)
+                    react(e, on)
+                }
+            }
+            reactions.filter { it.optString("emoji") != UP && it.optString("emoji") != DOWN && it.optInt("count") > 0 }.take(3).forEach { r ->
+                val mine = r.optBoolean("mine")
                 Row(
-                    Modifier.clip(CircleShape).background(if (mine) c.foreground.copy(alpha = 0.12f) else c.card).border(1.dp, if (mine) c.foreground.copy(alpha = 0.35f) else c.border, CircleShape)
-                        .press(scaleTo = 0.9f) {
-                            scope.launch {
-                                val res = repo.action("reactToPost", JSONArray().put(id).put(e).put(!mine).toString())
-                                if (res?.optBoolean("ok") == true) reactions = res.list("reactions")
-                            }
-                        }.padding(horizontal = 9.dp, vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    Modifier.height(40.dp).clip(CircleShape).background(if (mine) c.foreground.copy(alpha = 0.12f) else c.card).glassRim(c, CircleShape)
+                        .press(scaleTo = 0.9f) { scope.launch { react(r.optString("emoji"), !mine) } }.padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    Txt(e, P.type.subhead)
-                    if (count > 0) { Spacer(Modifier.width(4.dp)); Txt("$count", P.type.caption, color = c.foreground, weight = FontWeight.SemiBold) }
+                    Txt(r.optString("emoji"), P.type.subhead)
+                    Txt(app.parley.android.data.Fmt.number(r.optInt("count")), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.foreground, weight = FontWeight.SemiBold)
                 }
             }
             Spacer(Modifier.weight(1f))
@@ -387,6 +402,104 @@ private fun PostCard(p: JSONObject, nav: Navigator) {
         }
     }
 }
+
+private const val UP = "\uD83D\uDC4D"
+private const val DOWN = "\uD83D\uDC4E"
+
+/** The reactions as they will be once this one is in, shown at once. */
+private fun pressed(list: List<JSONObject>, emoji: String, on: Boolean): List<JSONObject> {
+    val other = if (emoji == UP) DOWN else UP
+    val out = list.map { JSONObject(it.toString()) }.toMutableList()
+    if (on) out.firstOrNull { it.optString("emoji") == other && it.optBoolean("mine") }?.let { it.put("mine", false).put("count", it.optInt("count") - 1) }
+    val mine = out.firstOrNull { it.optString("emoji") == emoji } ?: JSONObject().put("emoji", emoji).put("count", 0).also { out += it }
+    mine.put("mine", on).put("count", (mine.optInt("count") + if (on) 1 else -1).coerceAtLeast(0))
+    return out
+}
+
+private val CUFF by lazy { androidx.compose.ui.graphics.vector.PathParser().parsePathString("M7.2 10.9C5.9 12.7 5.3 14.6 5.3 16.9c0 2.3.8 4.2 2.2 5.7C4 22.9 1.2 20.5 1.2 16.7 1.2 13 3.6 10.7 7.2 10.9Z").toPath() }
+private val HAND by lazy { androidx.compose.ui.graphics.vector.PathParser().parsePathString("M9.3 11.2C10.9 9.4 13 5.9 14.7 2.4 15.6.6 18.4 1.2 18 3.6 17.7 5.4 17 7 16.5 8.6 16.2 9.5 16.7 10 17.5 10H21.3C23.6 10 24 13 22.5 13.9 23.9 14.7 23.7 16.9 22.3 17.5 23.4 18.4 23 20.3 21.7 20.7 22.2 22.2 21.3 23.4 19.4 23.4H14C9.9 23.4 7 20.6 7 16.8 7 14.5 7.9 12.7 9.3 11.2Z").toPath() }
+
+/**
+ * Thumbs up and thumbs down under a post (post-thumbs.tsx): two halves of one pill. Pressed, the thumb up leaps right out of its
+ * half, big, and drops back into it; the thumb down shakes its head. Each half is lit from inside in its colour while it is on.
+ * Nothing cuts the leap off: the halves clip their own glow, never the hand.
+ */
+@Composable
+private fun PostThumbs(reactions: List<JSONObject>, onPress: (String, Boolean) -> Unit) {
+    val c = P.colors
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    Row(Modifier.zIndex(1f), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        for (emoji in listOf(UP, DOWN)) {
+            val up = emoji == UP
+            val r = reactions.firstOrNull { it.optString("emoji") == emoji }
+            val on = r?.optBoolean("mine") == true
+            val count = r?.optInt("count") ?: 0
+            var jump by remember { mutableIntStateOf(0) }
+            val run = remember { androidx.compose.animation.core.Animatable(1f) }
+            LaunchedEffect(jump) { if (jump > 0 && !still) { run.snapTo(0f); run.animateTo(1f, androidx.compose.animation.core.tween(if (up) 860 else 760, easing = androidx.compose.animation.core.LinearEasing)) } }
+            val lit by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(if (on) 160 else 420), label = "lit")
+            val hue = if (up) c.live else c.destructive
+            val ink by androidx.compose.animation.animateColorAsState(if (on) (if (up) c.liveInk else c.destructive) else c.foreground, label = "ink")
+            val shape = if (up) RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp, topEnd = 5.dp, bottomEnd = 5.dp) else RoundedCornerShape(topStart = 5.dp, bottomStart = 5.dp, topEnd = 20.dp, bottomEnd = 20.dp)
+            Box(
+                Modifier.height(40.dp).widthIn(min = 56.dp).zIndex(if (run.isRunning) 2f else 0f)
+                    .semantics { contentDescription = if (count > 0) "$emoji $count" else emoji; role = androidx.compose.ui.semantics.Role.Button; selected = on }
+                    .press(scaleTo = 0.9f) {
+                        feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                        if (!on) jump++
+                        onPress(emoji, !on)
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(Modifier.matchParentSize().clip(shape).background(c.card).glassRim(c, shape).drawBehind {
+                    drawRect(androidx.compose.ui.graphics.Brush.radialGradient(listOf(hue.copy(alpha = 0.42f * lit), hue.copy(alpha = 0.16f * lit), androidx.compose.ui.graphics.Color.Transparent), center, size.width * 0.62f))
+                })
+                Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    androidx.compose.foundation.Canvas(Modifier.size(23.dp).graphicsLayer {
+                        val f = if (run.value < 1f) (if (up) LEAP else SHAKE).at(run.value) else REST
+                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, if (up) 0.8f else 0.5f)
+                        translationX = f[0].dp.toPx(); translationY = f[1].dp.toPx(); rotationZ = f[2]; scaleX = f[3]; scaleY = f[3]
+                    }) {
+                        val k = size.width / 25f
+                        val draw = { drawPath(CUFF, ink); drawPath(HAND, ink) }
+                        drawContext.canvas.save()
+                        drawContext.transform.scale(k, k, androidx.compose.ui.geometry.Offset.Zero)
+                        if (!up) drawContext.transform.rotate(180f, androidx.compose.ui.geometry.Offset(12.5f, 12.5f))
+                        draw()
+                        drawContext.canvas.restore()
+                    }
+                    if (count > 0) Txt(app.parley.android.data.Fmt.number(count), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = ink, weight = FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+private val REST = floatArrayOf(0f, 0f, 0f, 1f)
+
+/** globals.css thumb-up and thumb-down: where the hand is at each moment (x, y, turn, size), and the curve to the next. */
+private class Moves(vararg val at: Pair<Float, FloatArray>, val curves: List<androidx.compose.animation.core.Easing>) {
+    fun at(p: Float): FloatArray {
+        var i = at.indexOfLast { it.first <= p }.coerceAtLeast(0)
+        if (i >= at.size - 1) i = at.size - 2
+        val (a, from) = at[i]
+        val (b, to) = at[i + 1]
+        val k = curves[i].transform(((p - a) / (b - a)).coerceIn(0f, 1f))
+        return FloatArray(4) { from[it] + (to[it] - from[it]) * k }
+    }
+}
+
+private fun curve(a: Float, b: Float, c: Float, d: Float) = androidx.compose.animation.core.CubicBezierEasing(a, b, c, d)
+private val LEAP = Moves(
+    0f to floatArrayOf(0f, 0f, 0f, 0.82f), 0.27f to floatArrayOf(-5f, -34f, -7f, 2.5f), 0.41f to floatArrayOf(-6f, -35f, -9f, 2.55f), 0.61f to floatArrayOf(0f, 0f, 5f, 0.92f),
+    0.71f to floatArrayOf(0f, 2f, 2f, 0.8f), 0.88f to floatArrayOf(0f, 0f, -1f, 1.04f), 1f to REST,
+    curves = listOf(curve(0.16f, 0.9f, 0.3f, 1f), androidx.compose.animation.core.LinearEasing, curve(0.55f, 0f, 0.85f, 0.6f), curve(0f, 0f, 0.58f, 1f), curve(0.3f, 0.6f, 0.4f, 1f), curve(0.42f, 0f, 0.58f, 1f)),
+)
+private val SHAKE = Moves(
+    0f to floatArrayOf(0f, 0f, 0f, 0.84f), 0.2f to floatArrayOf(-9f, 0f, -9f, 1f), 0.45f to floatArrayOf(8f, 0f, 13f, 1f), 0.66f to floatArrayOf(-4f, 0f, -5f, 1f), 0.84f to floatArrayOf(1.5f, 0f, 2f, 1f), 1f to REST,
+    curves = listOf(curve(0.3f, 0.6f, 0.4f, 1f), curve(0.45f, 0f, 0.45f, 1f), curve(0.45f, 0f, 0.45f, 1f), curve(0.42f, 0f, 0.58f, 1f), curve(0.42f, 0f, 0.58f, 1f)),
+)
 
 @Composable
 private fun ChannelPoll(poll: JSONObject, onVote: (List<Int>) -> Unit) {

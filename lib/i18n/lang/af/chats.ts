@@ -579,4 +579,5 @@ export const af: Translation<typeof en> = {
   "front.plansAllEmpty": "Planne en geleenthede uit jou kletse wys hier.",
   "front.past": "Verby",
   "group.same": "Nuwe groep met hierdie mense",
+  "plan.approve": "Keur gaste eers goed",
 };

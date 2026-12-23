@@ -579,4 +579,5 @@ export const bn: Translation<typeof en> = {
   "front.plansAllEmpty": "আপনার চ্যাটের পরিকল্পনা ও ইভেন্ট এখানে দেখা যায়।",
   "front.past": "আগের",
   "group.same": "এই মানুষদের নিয়ে নতুন গ্রুপ",
+  "plan.approve": "আগে অতিথিদের অনুমোদন করুন",
 };

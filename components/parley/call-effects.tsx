@@ -231,7 +231,7 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
           {stream && (
             <StreamView stream={stream} muted mirror={mirror} fit="cover" elementRef={(el) => (preview.current = el)} className={cn("absolute inset-0 size-full", poster && !drawn && "opacity-0")} />
           )}
-          <span className="absolute start-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[12.5px] font-medium backdrop-blur-md">{t("calls.control.yourVideo")}</span>
+          <span className="absolute start-3 top-3 rounded-full glass-clear px-2.5 py-1 text-[12.5px] font-medium">{t("calls.control.yourVideo")}</span>
         </div>
       </div>
       <div role="dialog" aria-label={t("calls.effects.title")} className="relative mx-auto mb-[max(12px,env(safe-area-inset-bottom))] w-[calc(100%-16px)] max-w-[560px] rounded-[26px] bg-(--call-island) pt-3 pb-3 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06] backdrop-blur-xl">

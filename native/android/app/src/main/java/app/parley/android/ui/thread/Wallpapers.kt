@@ -256,21 +256,50 @@ object Wallpapers {
                 val bmp by produceState<Bitmap?>(null, id, dark) {
                     value = when {
                         photo != null -> ParleyApp.instance.repo.picture("/media/$photo", maxSide = side)
-                        id.startsWith("plus-") || id in DRAWN -> assetBitmap("wallpapers/full/$id-${if (dark) "d" else "l"}.webp", side)
-                        else -> WallData.FILES[id]?.let { fileBitmap(it, side) }
+                        id.startsWith("plus-") || id.startsWith("doodle-") || id in DRAWN -> assetBitmap("wallpapers/full/$id-${if (dark) "d" else "l"}.webp", side)
+                        else -> WallData.FILES[id]?.let { fileBitmap(if (dark && id in WallData.NIGHT) "$it-night" else it, side) }
                     }
                 }
                 Crossfade(bmp, modifier.fillMaxSize(), animationSpec = tween(360), label = "wall") { b ->
                     if (b != null) Box(Modifier.fillMaxSize()) {
-                        Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = if (id.startsWith("plus-") || id in DRAWN) Alignment.TopCenter else Alignment.Center)
+                        Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = if (id.startsWith("plus-") || id.startsWith("doodle-") || id in DRAWN) Alignment.TopCenter else Alignment.Center)
                         // A photo of the person's own takes a light veil of the page (24%), and every picture the night's dimming.
                         if (photo != null) Box(Modifier.fillMaxSize().background(c.background.copy(alpha = 0.24f)))
-                        if (dark && !(id.startsWith("plus-") || id in DRAWN)) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)))
+                        if (dark && !(id.startsWith("plus-") || id.startsWith("doodle-") || id in DRAWN)) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.38f)))
                     }
                 }
             }
         }
     }
+
+    /** glass-tone.ts: whether the top of a picture, where the name stands, is dark (true) or light (false); null without a picture. */
+    @Composable
+    fun topTone(id: String): Boolean? {
+        val dark = P.colors.dark
+        val photo = PHOTO.matchEntire(id)?.groupValues?.get(1)
+        val tone by produceState<Boolean?>(tones["$id$dark"], id, dark) {
+            tones["$id$dark"]?.let { value = it; return@produceState }
+            value = null
+            if (WallData.COLOURS[id] != null || CUSTOM.matches(id) || id == "default" || id.isEmpty() || (dark && !id.startsWith("photo-") && photo == null)) return@produceState
+            val b = when {
+                photo != null -> ParleyApp.instance.repo.picture("/media/$photo", maxSide = 128)
+                WallData.FILES[id] != null -> tileBitmap(id, dark)
+                else -> null
+            } ?: return@produceState
+            value = withContext(Dispatchers.Default) {
+                val small = Bitmap.createScaledBitmap(b, 20, 40, true)
+                var sum = 0.0
+                for (y in 0 until 3) for (x in 5 until 13) { val p = small.getPixel(x, y); sum += (0.2126 * ((p shr 16) and 255) + 0.7152 * ((p shr 8) and 255) + 0.0722 * (p and 255)) / 255.0 }
+                var l = sum / 24
+                if (photo != null) l = l * 0.76 + (if (dark) 0.08 else 0.95) * 0.24
+                // At night a picture is dimmed (the tile already is, a photo of one's own isn't).
+                if (dark && photo != null) l *= 0.62
+                l < 0.5
+            }.also { tones["$id$dark"] = it }
+        }
+        return tone
+    }
+    private val tones = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
 
     /** photo-accent.ts dominantHue: the photo's own colour, for "Match theme" bubbles on it. */
     suspend fun photoHue(id: String): Int? {

@@ -37,6 +37,7 @@ export interface PlanRow {
   updated_at: number;
   expires_at: number;
   cancelled_at: number | null;
+  approve: boolean;
 }
 
 export interface PlanView {
@@ -45,7 +46,9 @@ export interface PlanView {
   body: string;
   cancelled: boolean;
   creator: { id: string; name: string; hue: number };
-  answers: { who: string; sealed: string; at: number }[];
+  // `waiting`: not let in yet by its maker, on a plan that approves its guests. Only the maker and that person are sent it.
+  answers: { who: string; sealed: string; at: number; waiting?: true }[];
+  approve?: true;
   // Its photos, oldest first: who added each, and when.
   photos: { id: string; who: string; at: number }[];
   // The one asking, as the answers name them: their account, when they are signed in.
@@ -76,7 +79,7 @@ function keepUntil(expiresAt: unknown, now: number): number | null {
 
 async function live(id: string): Promise<PlanRow | undefined> {
   if (!PLAN_ID_RE.test(id)) return undefined;
-  const row = await one<PlanRow>("SELECT id, creator_id, body, version, updated_at, expires_at, cancelled_at FROM plans WHERE id = ?", [id]);
+  const row = await one<PlanRow>("SELECT id, creator_id, body, version, updated_at, expires_at, cancelled_at, approve FROM plans WHERE id = ?", [id]);
   if (!row || Number(row.expires_at) < Date.now()) return undefined;
   return row;
 }
@@ -97,12 +100,12 @@ function lookText(look: unknown): string | null {
   return l && Object.keys(l).length ? JSON.stringify(l) : null;
 }
 
-export async function createPlan(userId: string, body: unknown, expiresAt: unknown, look?: unknown): Promise<PlanResult<{ id: string }>> {
+export async function createPlan(userId: string, body: unknown, expiresAt: unknown, look?: unknown, approve?: unknown): Promise<PlanResult<{ id: string }>> {
   const now = Date.now();
   const until = keepUntil(expiresAt, now);
   if (!sealedOk(body, PLAN_BODY_MAX) || until === null) return fail(400, "badRequest");
   const id = randomBytes(16).toString("base64url");
-  await run("INSERT INTO plans (id, creator_id, body, version, created_at, updated_at, expires_at, look) VALUES (?, ?, ?, 1, ?, ?, ?, ?)", [id, userId, body, now, now, until, lookText(look)]);
+  await run("INSERT INTO plans (id, creator_id, body, version, created_at, updated_at, expires_at, look, approve) VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?)", [id, userId, body, now, now, until, lookText(look), approve === true]);
   warmCard(id);
   return { ok: true, value: { id } };
 }
@@ -126,7 +129,7 @@ export async function planCardOf(id: string): Promise<{ look: PlanLook; host: st
   return { look, host: row.name, hue: Number(row.hue) };
 }
 
-export async function updatePlan(userId: string, id: string, body: unknown, expiresAt: unknown, look?: unknown): Promise<PlanResult<{ version: number }>> {
+export async function updatePlan(userId: string, id: string, body: unknown, expiresAt: unknown, look?: unknown, approve?: unknown): Promise<PlanResult<{ version: number }>> {
   const row = await live(id);
   if (!row) return fail(404, "gone");
   if (row.creator_id !== userId) return fail(403, "forbidden");
@@ -140,6 +143,11 @@ export async function updatePlan(userId: string, id: string, body: unknown, expi
       ? await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, id])
       : await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, look = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, lookText(look), id]);
   if (look !== undefined) warmCard(id);
+  // (An app from before approving leaves it as it was.) Turned off, everyone waiting is let in.
+  if (typeof approve === "boolean" && approve !== row.approve) {
+    await run("UPDATE plans SET approve = ? WHERE id = ?", [approve, id]);
+    if (!approve) await run("UPDATE plan_answers SET waiting = false WHERE plan_id = ?", [id]);
+  }
   return { ok: true, value: { version: Number(out?.version ?? row.version) } };
 }
 
@@ -173,14 +181,25 @@ export async function answerPlan(id: string, responder: string, userId: string |
         if (Number(count?.n ?? 0) >= PLAN_PEOPLE_MAX) return fail<{ version: number }>(409, "full");
       }
       await run(
-        `INSERT INTO plan_answers (plan_id, responder, user_id, sealed, at) VALUES (?, ?, ?, ?, ?)
+        `INSERT INTO plan_answers (plan_id, responder, user_id, sealed, at, waiting) VALUES (?, ?, ?, ?, ?, ?)
            ON CONFLICT (plan_id, responder) DO UPDATE SET sealed = EXCLUDED.sealed, at = EXCLUDED.at`,
-        [id, responder, userId, sealed, now],
+        [id, responder, userId, sealed, now, row.approve && responder !== row.creator_id],
       );
     }
     const out = await one<{ version: number }>("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ? RETURNING version", [now, id]);
     return { ok: true as const, value: { version: Number(out?.version ?? 0) } };
   });
+}
+
+// Its maker lets someone in who was waiting.
+export async function letIn(userId: string, id: string, who: unknown): Promise<PlanResult<{ version: number }>> {
+  if (typeof who !== "string" || !who || who.length > 80) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  if (row.creator_id !== userId) return fail(403, "forbidden");
+  await run("UPDATE plan_answers SET waiting = false WHERE plan_id = ? AND responder = ?", [id, who]);
+  const out = await one<{ version: number }>("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ? RETURNING version", [Date.now(), id]);
+  return { ok: true, value: { version: Number(out?.version ?? row.version) } };
 }
 
 // Its maker takes someone's answer off the plan: a name nobody knows, or someone who isn't coming after all. Never their own.
@@ -201,12 +220,13 @@ export async function planVersion(id: string): Promise<number | null> {
   return row ? Number(row.version) : null;
 }
 
-export async function readPlan(id: string, viewerId: string | null): Promise<PlanView | null> {
+// `guest`: who a page with no account answers as, so it is sent its own answer while that waits.
+export async function readPlan(id: string, viewerId: string | null, guest: string | null = null): Promise<PlanView | null> {
   const row = await live(id);
   if (!row) return null;
   const creator = await one<{ id: string; name: string; hue: number }>("SELECT id, name, hue FROM users WHERE id = ?", [row.creator_id]);
   if (!creator) return null;
-  const answers = await all<{ responder: string; sealed: string; at: number }>("SELECT responder, sealed, at FROM plan_answers WHERE plan_id = ? ORDER BY at", [id]);
+  const answers = await all<{ responder: string; sealed: string; at: number; waiting: boolean }>("SELECT responder, sealed, at, waiting FROM plan_answers WHERE plan_id = ? ORDER BY at", [id]);
   const photos = await all<{ id: string; responder: string; at: number }>("SELECT id, responder, at FROM plan_photos WHERE plan_id = ? ORDER BY at, id", [id]);
   const me = viewerId ? await one<{ id: string; name: string }>("SELECT id, name FROM users WHERE id = ?", [viewerId]) : undefined;
   return {
@@ -215,7 +235,10 @@ export async function readPlan(id: string, viewerId: string | null): Promise<Pla
     body: row.body,
     cancelled: row.cancelled_at !== null,
     creator: { id: creator.id, name: creator.name, hue: Number(creator.hue) },
-    answers: answers.map((a) => ({ who: a.responder, sealed: a.sealed, at: Number(a.at) })),
+    answers: answers
+      .filter((a) => !a.waiting || viewerId === row.creator_id || a.responder === (viewerId ?? guest))
+      .map((a) => ({ who: a.responder, sealed: a.sealed, at: Number(a.at), ...(a.waiting ? { waiting: true as const } : {}) })),
+    ...(row.approve ? { approve: true as const } : {}),
     photos: photos.map((p) => ({ id: p.id, who: p.responder, at: Number(p.at) })),
     me: me ? { id: me.id, name: me.name } : null,
   };
@@ -249,7 +272,7 @@ export async function watchPlan(id: string, responder: string, sub: PushSubscrip
   if (!subscriptionOk(sub)) return fail(400, "badRequest");
   const row = await live(id);
   if (!row) return fail(404, "gone");
-  const answered = responder === row.creator_id || !!(await one("SELECT 1 FROM plan_answers WHERE plan_id = ? AND responder = ?", [id, responder]));
+  const answered = responder === row.creator_id || !!(await one("SELECT 1 FROM plan_answers WHERE plan_id = ? AND responder = ? AND NOT waiting", [id, responder]));
   if (!answered) return fail(403, "forbidden");
   const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_watchers WHERE plan_id = ?", [id]);
   const there = await one("SELECT 1 FROM plan_watchers WHERE plan_id = ? AND endpoint = ?", [id, sub.endpoint]);

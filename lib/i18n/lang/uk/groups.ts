@@ -295,4 +295,6 @@ export const uk: Translation<typeof en> = {
   "board.links": "Посилання",
   "board.earlier": "Минулі дати ({count})",
   "board.addTitle": "Що додати",
+  "board.startHere": "Почніть тут",
+  "board.startOff": "Прибрати з «Почніть тут»",
 };

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, Share2, ShoppingBasket, Ticket, UsersRound, X } from "lucide-react";
+import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, Share2, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
@@ -218,6 +218,7 @@ export function PlanForm({
   const [item, setItem] = useState("");
   // Who's coming: others brought along (on for a new plan), a limit on spots, and questions for everyone.
   const [party, setParty] = useState(from ? !!from.party : true);
+  const [approve, setApprove] = useState(!!from?.approve);
   // Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook): off unless its maker says so.
   const [preview, setPreview] = useState(!!from?.preview);
   const [spots, setSpots] = useState<number | null>(from?.spots ?? null);
@@ -276,6 +277,7 @@ export function PlanForm({
       ...(font ? { font } : {}),
       ...(links.length ? { links } : {}),
       ...(party ? { party: true } : {}),
+      ...(approve ? { approve: true } : {}),
       ...(spots ? { spots } : {}),
       ...(asks.length ? { asks } : {}),
       // Its costs' currency (the device's, for a new plan), and what its maker has told everyone, as they were.
@@ -607,6 +609,12 @@ export function PlanForm({
             <UsersRound size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.party")}</span>
             <Switch checked={party} onChange={setParty} label={t("chats.plan.party")} />
+          </div>
+          <div className="h-px bg-foreground/[0.07]" />
+          <div className="flex min-h-[52px] items-center gap-3" data-plan-approve>
+            <UserCheck size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.approve")}</span>
+            <Switch checked={approve} onChange={setApprove} label={t("chats.plan.approve")} />
           </div>
           <div className="h-px bg-foreground/[0.07]" />
           <div className="flex min-h-[52px] items-center gap-3">

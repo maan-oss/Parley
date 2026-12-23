@@ -1,0 +1,288 @@
+package app.parley.android.ui.settings
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.unit.sp
+import app.parley.android.data.Accounts
+import app.parley.android.data.t
+import app.parley.android.ui.TabBarClearance
+import app.parley.android.ui.components.Avatar
+import app.parley.android.ui.components.GlassOver
+import app.parley.android.ui.components.MenuItem
+import app.parley.android.ui.components.MenuSpec
+import app.parley.android.ui.components.Menus
+import app.parley.android.ui.components.ModePicker
+import app.parley.android.ui.components.Toasts
+import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.components.press
+import app.parley.android.ui.components.rememberGlassSource
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.nav.Navigator
+import app.parley.android.ui.nav.Route
+import app.parley.android.ui.theme.Motion
+import app.parley.android.ui.theme.P
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+// The top of Settings (settings-hero.tsx) and its search (settings-search.tsx): you, large and centred, under floating glass keys:
+// your QR code on one side, Search and … joined on the other. Scrolled, the photo draws up and away and your name comes to stand
+// between the keys. Search swells out of its key into a field across the top.
+
+private val HERO = 104.dp
+
+@Composable
+internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOut: () -> Unit, rows: LazyListScope.() -> Unit) {
+    val c = P.colors
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val state = rememberLazyListState()
+    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val behind = rememberGlassSource(c.background)
+    var searching by rememberSaveable { mutableStateOf(false) }
+    val open = remember { Animatable(if (searching) 1f else 0f) }
+    LaunchedEffect(searching) {
+        app.parley.android.ui.TabBarAway.searching = searching
+        open.animateTo(if (searching) 1f else 0f, Motion.springOf(if (searching) 0.42f else 0.34f, if (searching) 0.1f else 0f))
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { app.parley.android.ui.TabBarAway.searching = false } }
+    // How far the page is scrolled, in px, while the hero is on it.
+    fun scrolled() = if (state.firstVisibleItemIndex > 0) 10_000f else state.firstVisibleItemScrollOffset.toFloat()
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(
+            state = state,
+            modifier = Modifier.fillMaxSize().glassSource(behind).edgeTop(top).graphicsLayer { alpha = 1f - open.value.coerceIn(0f, 1f) },
+            contentPadding = PaddingValues(top = top + 58.dp, bottom = TabBarClearance + foot + 16.dp),
+        ) {
+            item(key = "me") {
+                Column(Modifier.fillMaxWidth().padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        Modifier.padding(top = 4.dp).size(HERO).graphicsLayer {
+                            val p = (scrolled() / 120.dp.toPx()).coerceIn(0f, 1f)
+                            val s = 1f - 0.72f * p
+                            scaleX = s; scaleY = s
+                            alpha = 1f - ((p - 0.45f) / 0.5f).coerceIn(0f, 1f)
+                            transformOrigin = TransformOrigin(0.5f, 0.3f)
+                        },
+                    ) {
+                        Box(Modifier.press(scaleTo = 0.97f) { nav.push(Route.Account) }) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", HERO) }
+                        ModePicker(HERO)
+                    }
+                    Txt(me?.name ?: "", P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center,
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 14.dp).graphicsLayer { alpha = 1f - ((scrolled() - 96.dp.toPx()) / 28.dp.toPx()).coerceIn(0f, 1f) })
+                    Txt("@" + (me?.handle ?: ""), P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+            rows()
+        }
+        GlassOver(behind) {
+            // Your name between the keys, once the big one has gone up under them.
+            Box(Modifier.align(Alignment.TopCenter).padding(top = top + 8.dp, start = 112.dp, end = 112.dp).height(44.dp).graphicsLayer {
+                val p = ((scrolled() - 104.dp.toPx()) / 26.dp.toPx()).coerceIn(0f, 1f) * (1f - open.value.coerceIn(0f, 1f))
+                alpha = p
+                translationY = (1f - p) * 7.dp.toPx()
+            }, contentAlignment = Alignment.Center) { Txt(me?.name ?: "", P.type.headline.copy(fontSize = 17.sp, lineHeight = 21.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1) }
+            Box(
+                Modifier.padding(start = 16.dp, top = top + 8.dp).size(44.dp)
+                    .graphicsLayer { val p = open.value.coerceIn(0f, 1f); alpha = 1f - p; val s = 1f - 0.3f * p; scaleX = s; scaleY = s }
+                    .liquidGlass(c, CircleShape).semantics { contentDescription = t("settings.qr.open"); role = Role.Button }
+                    .press(scaleTo = 0.92f) { app.parley.android.ui.chats.QrCodeSheet.open(nav) },
+                contentAlignment = Alignment.Center,
+            ) { Icon(Lucide.qrCode, c.foreground, size = 20.dp, stroke = 1.8f) }
+            SearchMorph(nav, open, searching, top, onOpen = { searching = true }, onClose = { searching = false }) { at ->
+                val others = Accounts.list(context).any { it.id != me?.id }
+                Menus.show(MenuSpec(listOf(
+                    MenuItem("copy", t("settings.home.copyUsername"), Lucide.copy) {
+                        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("username", "@" + (me?.handle ?: "")))
+                        Toasts.show(t("settings.home.usernameCopied"))
+                    },
+                    MenuItem("add", t(if (others) "settings.accounts.switch" else "settings.accounts.add"), if (others) Lucide.usersRound else Lucide.userPlus) { AccountsSheet.open() },
+                    MenuItem("out", t("settings.home.signOut"), Lucide.logOut, danger = true, divider = true) { signOut() },
+                ), anchor = at))
+            }
+        }
+    }
+}
+
+private class Found(val section: String, val key: String, val crumb: String?) { val id get() = if (crumb == null) section else "$section:$key" }
+
+private val SECTIONS = listOf(
+    "account" to "settings.section.account", "plus" to "settings.section.plus", "privacy" to "settings.section.privacy", "safety" to "settings.section.safety", "meet" to "meet.section.title",
+    "family" to "settings.section.family", "business" to "settings.section.business", "chats" to "settings.section.chats", "notifications" to "settings.section.notifications",
+    "storage" to "settings.section.storage", "appearance" to "settings.section.appearance", "help" to "settings.section.help", "devices" to "settings.section.devices",
+)
+
+private fun iconOf(section: String) = when (section) {
+    "account" -> Lucide.user; "plus" -> Lucide.gem; "privacy" -> Lucide.lock; "safety" -> Lucide.shieldCheck; "meet" -> Lucide.compass; "family" -> Lucide.shieldHouse
+    "business" -> Lucide.store; "chats" -> Lucide.messageCircle; "notifications" -> Lucide.bell; "storage" -> Lucide.database; "appearance" -> Lucide.palette; "help" -> Lucide.circleHelp; else -> Lucide.smartphone
+}
+
+private val ALL by lazy { SECTIONS.map { Found(it.first, it.second, null) } + SETTINGS_ROWS.map { (s, k) -> Found(s, k, SECTIONS.firstOrNull { it.first == s }?.second) } }
+private val SUGGESTED = listOf("privacy:settings.privacy.lastSeen", "notifications", "appearance:settings.appearance.theme", "storage", "safety:settings.twoStep.title", "devices")
+
+/** Words, lower-cased and without accents, for matching the start of words. */
+private fun words(s: String): List<String> = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFKD).replace(Regex("\\p{M}"), "").lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+
+private fun openSection(nav: Navigator, section: String) {
+    when (section) {
+        "account" -> nav.push(Route.Account)
+        "plus" -> nav.push(Route.Plus)
+        "privacy" -> nav.push(Route.Privacy)
+        "safety" -> nav.push(Route.Safety)
+        "meet" -> app.parley.android.ui.connect.meetSettingsSheet()
+        "family" -> nav.push(Route.Family)
+        "business" -> nav.push(Route.Business)
+        "chats" -> nav.push(Route.ChatSettings)
+        "notifications" -> nav.push(Route.Notifications)
+        "storage" -> nav.push(Route.YourData)
+        "appearance" -> nav.push(Route.Appearance)
+        "help" -> nav.push(Route.Help)
+        else -> nav.push(Route.Devices)
+    }
+}
+
+/**
+ * The joined pill (Search and …) and what it becomes: its left edge runs out to the page's as the … draws off it into a round key of
+ * its own that closes the search.
+ */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.SearchMorph(nav: Navigator, open: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>, searching: Boolean, top: androidx.compose.ui.unit.Dp, onOpen: () -> Unit, onClose: () -> Unit, onMore: (Rect) -> Unit) {
+    val c = P.colors
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var recent by remember { mutableStateOf(prefs.getString("settings-recent", "").orEmpty().split("\n").filter { it.isNotEmpty() }) }
+    fun keep(ids: List<String>) { recent = ids.take(30); prefs.edit().putString("settings-recent", recent.joinToString("\n")).apply() }
+    val focus = remember { FocusRequester() }
+    val keys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    BackHandler(enabled = searching) { onClose() }
+    LaunchedEffect(searching) { if (searching) { delay(120); runCatching { focus.requestFocus() } } else { keys?.hide(); delay(300); query = "" } }
+    val plus = remember { runCatching { app.parley.android.ParleyApp.instance.repo.engine.single("plusOn") == "true" }.getOrDefault(false) }
+    AnimatedVisibility(searching, Modifier.fillMaxSize(), enter = fadeIn(androidx.compose.animation.core.tween(220, 90)), exit = fadeOut(androidx.compose.animation.core.tween(140))) {
+        val q = words(query)
+        val all = remember(plus) { ALL.filter { plus || it.section != "plus" } }
+        val hits = remember(query) { if (q.isEmpty()) emptyList() else all.filter { f -> val hay = words(t(f.key) + " " + (f.crumb?.let { t(it) } ?: "")); q.all { w -> hay.any { it.startsWith(w) } } }.take(60) }
+        fun pick(f: Found) { keep(listOf(f.id) + recent.filter { it != f.id }); keys?.hide(); openSection(nav, f.section) }
+        LazyColumn(Modifier.fillMaxSize().background(c.background).imePadding(), contentPadding = PaddingValues(top = top + 66.dp, bottom = 32.dp)) {
+            @Composable
+            fun Hit(f: Found, forget: Boolean) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).press(scaleTo = 0.985f) { pick(f) }.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Icon(iconOf(f.section), c.foreground, size = 21.dp, stroke = 1.8f)
+                    Column(Modifier.weight(1f)) {
+                        Txt(t(f.key), P.type.body.copy(fontSize = 16.sp, lineHeight = 20.sp), maxLines = 1)
+                        f.crumb?.let { Txt(t(it), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 2.dp)) }
+                    }
+                    if (forget) Box(Modifier.size(36.dp).semantics { contentDescription = t("settings.search.forget", "name" to t(f.key)); role = Role.Button }.press { keep(recent.filter { it != f.id }) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 16.dp, stroke = 2f) }
+                }
+            }
+            if (q.isNotEmpty()) {
+                if (hits.isEmpty()) item(key = "none") { Txt(t("settings.search.none", "query" to query.trim()), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp)) }
+                items(hits, key = { it.id }) { Hit(it, false) }
+            } else {
+                val kept = recent.mapNotNull { id -> all.firstOrNull { it.id == id } }
+                item(key = "label") {
+                    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Txt(t(if (kept.isEmpty()) "settings.search.suggested" else "settings.search.recent"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        if (kept.isNotEmpty()) Box(Modifier.press { keep(emptyList()) }.padding(8.dp)) { Txt(t("settings.search.clearRecent"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold) }
+                    }
+                }
+                if (kept.isEmpty()) items(SUGGESTED.mapNotNull { id -> all.firstOrNull { it.id == id } }, key = { "s:" + it.id }) { Hit(it, false) }
+                else items(kept, key = { "r:" + it.id }) { Hit(it, true) }
+            }
+        }
+    }
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(top = top + 8.dp).height(44.dp)) {
+        val m = open.value
+        val k = m.coerceIn(0f, 1f)
+        val right = lerp(16.dp, 16.dp + 52.dp, m)
+        val left = lerp(maxWidth - 16.dp - 88.dp, 16.dp, m).coerceAtLeast(8.dp)
+        var moreAt by remember { mutableStateOf(Rect.Zero) }
+        // The round key the … turns into, drawn off the pill's end.
+        Box(
+            Modifier.align(Alignment.TopEnd).padding(end = 16.dp).size(44.dp)
+                .graphicsLayer { alpha = (k * 1.6f).coerceIn(0f, 1f); val s = 0.7f + 0.3f * k; scaleX = s; scaleY = s }
+                .then(if (k > 0.02f) Modifier.liquidGlass(c, CircleShape) else Modifier)
+                .then(if (searching) Modifier.semantics { contentDescription = t("common.close"); role = Role.Button }.press(scaleTo = 0.92f) { onClose() } else Modifier),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.x, c.foreground, Modifier.graphicsLayer { alpha = (k * 1.7f - 0.7f).coerceIn(0f, 1f); rotationZ = (1f - k) * -45f }, size = 19.dp, stroke = 2.1f) }
+        Box(Modifier.offset(x = left).width((maxWidth - right - left).coerceAtLeast(44.dp)).height(44.dp).liquidGlass(c, CircleShape)) {
+            Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(44.dp).then(if (!searching) Modifier.semantics { contentDescription = t("common.search"); role = Role.Button }.press(scaleTo = 0.9f) { onOpen() } else Modifier),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Lucide.search, if (searching) c.mutedForeground else c.foreground, size = 19.dp, stroke = 1.9f) }
+                if (k > 0.05f) Box(Modifier.weight(1f).graphicsLayer { alpha = ((k - 0.35f) / 0.5f).coerceIn(0f, 1f) }, contentAlignment = Alignment.CenterStart) {
+                    if (query.isEmpty()) Txt(t("settings.search.placeholder"), P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground, maxLines = 1)
+                    BasicTextField(query, { query = it }, singleLine = true, enabled = searching, textStyle = P.type.body.copy(fontSize = 16.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.fillMaxWidth().padding(end = 14.dp).focusRequester(focus).semantics { contentDescription = t("settings.search.placeholder") })
+                }
+            }
+            if (k < 0.6f) Box(
+                Modifier.align(Alignment.CenterEnd).size(44.dp).onGloballyPositioned { moreAt = it.boundsInWindow() }.graphicsLayer { alpha = 1f - (k * 1.8f).coerceIn(0f, 1f); val s = 1f - 0.35f * k; scaleX = s; scaleY = s }
+                    .semantics { contentDescription = t("common.more"); role = Role.Button }.press(scaleTo = 0.9f) { onMore(moreAt) },
+                contentAlignment = Alignment.Center,
+            ) { Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f) }
+        }
+    }
+}

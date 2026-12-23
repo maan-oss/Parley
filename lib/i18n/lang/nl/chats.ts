@@ -579,4 +579,5 @@ export const nl: Translation<typeof en> = {
   "front.plansAllEmpty": "Plannen en evenementen uit je chats verschijnen hier.",
   "front.past": "Voorbij",
   "group.same": "Nieuwe groep met deze mensen",
+  "plan.approve": "Gasten eerst goedkeuren",
 };

@@ -621,4 +621,5 @@ export const ga: Translation<typeof en> = {
   "front.plansAllEmpty": "Taispeántar pleananna agus imeachtaí ó do chomhráite anseo.",
   "front.past": "Thart",
   "group.same": "Grúpa nua leis na daoine seo",
+  "plan.approve": "Ceadaigh aíonna ar dtús",
 };

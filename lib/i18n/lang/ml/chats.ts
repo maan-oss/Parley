@@ -579,4 +579,5 @@ export const ml: Translation<typeof en> = {
   "front.plansAllEmpty": "നിങ്ങളുടെ ചാറ്റുകളിലെ പ്ലാനുകളും ഇവന്റുകളും ഇവിടെ കാണാം.",
   "front.past": "കഴിഞ്ഞവ",
   "group.same": "ഈ ആളുകളുമായി പുതിയ ഗ്രൂപ്പ്",
+  "plan.approve": "ആദ്യം അതിഥികളെ അംഗീകരിക്കുക",
 };

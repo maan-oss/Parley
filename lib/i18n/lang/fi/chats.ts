@@ -579,4 +579,5 @@ export const fi: Translation<typeof en> = {
   "front.plansAllEmpty": "Keskustelujesi suunnitelmat ja tapahtumat näkyvät täällä.",
   "front.past": "Menneet",
   "group.same": "Uusi ryhmä näiden ihmisten kanssa",
+  "plan.approve": "Hyväksy vieraat ensin",
 };

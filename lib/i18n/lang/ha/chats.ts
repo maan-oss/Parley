@@ -579,4 +579,5 @@ export const ha: Translation<typeof en> = {
   "front.plansAllEmpty": "Tsare-tsare da taruka daga hirarrakinku suna bayyana a nan.",
   "front.past": "Na baya",
   "group.same": "Sabuwar ƙungiya da waɗannan mutane",
+  "plan.approve": "Fara amincewa da baƙi",
 };

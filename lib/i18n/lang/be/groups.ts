@@ -294,4 +294,6 @@ export const be: Translation<typeof en> = {
   "board.links": "Спасылкі",
   "board.earlier": "Мінулыя даты ({count})",
   "board.addTitle": "Што дадаць",
+  "board.startHere": "Пачніце тут",
+  "board.startOff": "Прыбраць з «Пачніце тут»",
 };

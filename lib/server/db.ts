@@ -545,6 +545,10 @@ export const SCHEMA = `
     at BIGINT NOT NULL,
     PRIMARY KEY (plan_id, responder)
   );
+  -- A plan whose maker approves its guests (approve): an answer from anyone else waits (waiting) until the maker lets it in, and
+  -- is shown to nobody but the two of them.
+  ALTER TABLE plans ADD COLUMN IF NOT EXISTS approve BOOLEAN NOT NULL DEFAULT false;
+  ALTER TABLE plan_answers ADD COLUMN IF NOT EXISTS waiting BOOLEAN NOT NULL DEFAULT false;
   -- Browsers that asked to hear about a plan (an update, a new time, calling it off): their push subscription, and who they
   -- answered as. What they are told is sealed with the plan's key by its maker's browser; this server only passes it on.
   CREATE TABLE IF NOT EXISTS plan_watchers (
@@ -593,6 +597,18 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL,
     updated_at BIGINT NOT NULL,
     PRIMARY KEY (chat_id, id)
+  );
+
+  -- The one thing on a board a new member is pointed to first, and who has seen what is pinned to a board's top (only people who
+  -- send read receipts are counted).
+  ALTER TABLE boards ADD COLUMN IF NOT EXISTS start_item TEXT;
+  CREATE TABLE IF NOT EXISTS board_seen (
+    chat_id TEXT NOT NULL,
+    item_id TEXT NOT NULL,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (chat_id, item_id, user_id),
+    FOREIGN KEY (chat_id, item_id) REFERENCES board_items(chat_id, id) ON DELETE CASCADE
   );
 
   -- Contact links (lib/server/contact-links.ts): each account's own link, /add/<token>, which its QR code holds. The token

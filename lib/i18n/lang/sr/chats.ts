@@ -595,4 +595,5 @@ export const sr: Translation<typeof en> = {
   "front.plansAllEmpty": "Овде се приказују планови и догађаји из ваших ћаскања.",
   "front.past": "Прошли",
   "group.same": "Нова група са овим људима",
+  "plan.approve": "Прво одобри госте",
 };

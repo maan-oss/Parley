@@ -269,4 +269,6 @@ export const bn: Translation<typeof en> = {
   "board.links": "লিঙ্ক",
   "board.earlier": "আগের তারিখ ({count})",
   "board.addTitle": "কী যোগ করবেন",
+  "board.startHere": "এখান থেকে শুরু করুন",
+  "board.startOff": "“এখান থেকে শুরু করুন” থেকে সরান",
 };

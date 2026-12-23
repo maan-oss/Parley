@@ -579,4 +579,5 @@ export const zhTW: Translation<typeof en> = {
   "front.plansAllEmpty": "聊天中的計畫和活動會顯示在這裡。",
   "front.past": "已結束",
   "group.same": "與這些人建立新群組",
+  "plan.approve": "先核准賓客",
 };

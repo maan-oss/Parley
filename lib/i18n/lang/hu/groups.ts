@@ -269,4 +269,6 @@ export const hu: Translation<typeof en> = {
   "board.links": "Linkek",
   "board.earlier": "Elmúlt dátumok ({count})",
   "board.addTitle": "Mit adsz hozzá",
+  "board.startHere": "Kezdje itt",
+  "board.startOff": "Eltávolítás a „Kezdje itt” részből",
 };

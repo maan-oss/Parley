@@ -579,4 +579,5 @@ export const sq: Translation<typeof en> = {
   "front.plansAllEmpty": "Planet dhe ngjarjet nga bisedat e tua shfaqen këtu.",
   "front.past": "Të kaluara",
   "group.same": "Grup i ri me këta persona",
+  "plan.approve": "Mirato të ftuarit më parë",
 };

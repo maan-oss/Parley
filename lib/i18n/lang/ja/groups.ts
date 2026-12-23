@@ -269,4 +269,6 @@ export const ja: Translation<typeof en> = {
   "board.links": "リンク",
   "board.earlier": "過ぎた日付（{count}）",
   "board.addTitle": "追加するもの",
+  "board.startHere": "はじめにこちら",
+  "board.startOff": "「はじめにこちら」から外す",
 };

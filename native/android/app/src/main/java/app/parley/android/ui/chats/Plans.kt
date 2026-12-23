@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.clearGlass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -706,6 +707,7 @@ internal class PlanDraft {
     val bring = mutableStateListOf<String>()
     val asks = mutableStateListOf<String>()
     var party by mutableStateOf(true)
+    var approve by mutableStateOf(false)
     /** Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook). */
     var preview by mutableStateOf(false)
     var spots by mutableStateOf<Int?>(null)
@@ -781,6 +783,7 @@ object PlanComposer {
         d.chosen = true
         d.timeSet = true
         d.party = plan.optBoolean("party")
+        d.approve = plan.optBoolean("approve")
         d.preview = plan.optBoolean("preview")
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         val times = plan.optJSONArray("times")
@@ -815,6 +818,7 @@ object PlanComposer {
         d.cover = plan.optInt("cover").takeIf { it in 0 until PLAN_COVERS_ALL } ?: PLAN_ART
         d.chosen = true
         d.party = plan.optBoolean("party")
+        d.approve = plan.optBoolean("approve")
         d.preview = plan.optBoolean("preview")
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
@@ -842,6 +846,7 @@ object PlanComposer {
         plan.put("bring", JSONArray(d.bring.toList()))
         plan.put("cover", d.cover)
         if (d.party) plan.put("party", true)
+        if (d.approve) plan.put("approve", true)
         if (d.preview) plan.put("preview", true)
         d.spots?.let { plan.put("spots", it) }
         if (d.asks.isNotEmpty()) plan.put("asks", JSONArray(d.asks.toList()))
@@ -974,6 +979,7 @@ object PlanComposer {
         d.busy = true; d.failed = false
         val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("details", d.details.trim())
             .put("bring", JSONArray(d.bring.toList())).put("asks", JSONArray(d.asks.toList())).put("party", d.party)
+            .apply { if (d.approve) put("approve", true) else remove("approve") }
             .apply { if (d.preview) put("preview", true) else remove("preview") }
         putWhere(next, d)
         if (d.details.isBlank()) next.remove("details")
@@ -1147,6 +1153,8 @@ object PlanComposer {
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
                     SwitchLine(Lucide.usersRound, t("chats.plan.party"), d.party) { d.party = it }
+                    Box(Modifier.fillMaxWidth().padding(start = 34.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
+                    SwitchLine(Lucide.userCheck, t("chats.plan.approve"), d.approve) { d.approve = it }
                 }
                 Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
                     SwitchLine(Lucide.ticket, t("chats.plan.spots"), d.spots != null) { d.spots = if (it) 10 else null }
@@ -1194,7 +1202,7 @@ object PlanComposer {
     /** A round glass button on the picture (close, back). */
     @Composable
     private fun RoundOnCover(icon: LineIcon, label: String, onClick: () -> Unit) {
-        Box(Modifier.size(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.28f)).semantics { contentDescription = label }.press(scaleTo = 0.94f, onClick = onClick), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = label }.press(scaleTo = 0.94f, onClick = onClick), contentAlignment = Alignment.Center) {
             Icon(icon, Color.White, size = 19.dp, stroke = 2.2f)
         }
     }

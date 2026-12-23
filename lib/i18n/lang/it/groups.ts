@@ -275,4 +275,6 @@ export const it: Translation<typeof en> = {
   "board.links": "Link",
   "board.earlier": "Date passate ({count})",
   "board.addTitle": "Cosa aggiungere",
+  "board.startHere": "Inizia da qui",
+  "board.startOff": "Rimuovi da “Inizia da qui”",
 };

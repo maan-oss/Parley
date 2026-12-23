@@ -106,6 +106,8 @@ import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.CircleButton
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.When
+import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -122,6 +124,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.togetherWith
@@ -397,6 +400,20 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         if (list.firstVisibleItemIndex <= 1 && !flights.any) settleToFoot(list)
     }
 
+    // Who is typing, kept while their bubble draws back in after they stop.
+    var typer by remember(chatId) { mutableStateOf<Typer?>(null) }
+    LaunchedEffect(typing) {
+        val (id, kind) = typing.entries.firstOrNull()?.toPair() ?: return@LaunchedEffect
+        val p = repo.person(id)
+        typer = Typer(id, kind, p?.name, p?.hue ?: 0, p?.photo ?: "")
+    }
+    val typingLine = app.parley.android.ui.chats.activityLine(typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }, !group, list = false)?.second.orEmpty()
+    // A photo on its way up is told to the other side as it goes (protocol.ts "sendingPhoto").
+    LaunchedEffect(preparingHere > 0) {
+        if (preparingHere <= 0) return@LaunchedEffect
+        try { while (true) { repo.engine.typing(chatId, "sendingPhoto"); delay(2500) } } finally { repo.typing(chatId, false) }
+    }
+
     // The quoted messages' colour and picture, from the messages here (a reply carries only the name and words).
     val byId = remember(messages) { messages.associateBy { it.id } }
     // Days, from the newest item to the oldest: which day each row of the list belongs to (for the label that floats at the top).
@@ -430,10 +447,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val selfThread = chat?.kind == "direct" && chat.memberIds.all { it == repo.me.value?.id }
     androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle, LocalNoTicks provides selfThread) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
-        Wallpapers.Layer(wallId)
-        // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
+        val wallBehind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
+        val listBehind = app.parley.android.ui.components.rememberGlassSource()
+        val behind = app.parley.android.ui.components.rememberGlassSources(wallBehind, listBehind)
+        val wallTone = Wallpapers.topTone(wallId)
+        Box(Modifier.fillMaxSize().glassSource(wallBehind)) { Wallpapers.Layer(wallId) }
+        app.parley.android.ui.components.GlassOver(behind) {
+        // thread.tsx: a bubble is at most 86% of the chat's width inside its 12 a side.
         // On a tablet a bubble keeps to a comfortable reading width (as WhatsApp's do) rather than 84% of a wide pane.
-        val bubbleMax = minOf((maxWidth - 24.dp) * 0.84f, 460.dp)
+        val bubbleMax = minOf((maxWidth - 24.dp) * 0.86f, 460.dp)
         val density = androidx.compose.ui.platform.LocalDensity.current
         // Held on a message (thread.tsx FocusLayer and messageItems): it lifts where it is over the frosted chat, the quick
         // reactions over it and its card under it.
@@ -511,18 +533,17 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }
             }
             androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
+                // What the glass looks through to is never drawn as that glass.
+                app.parley.android.ui.components.GlassOver(null) { Box(Modifier.fillMaxSize().glassSource(listBehind)) {
                 LazyColumn(
                     state = list,
                     reverseLayout = true,
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
-                    modifier = Modifier.fillMaxSize().underKeys(keysPx).dockFade(dockH, keysPx).then(if (portrait) Modifier.portraitFade(headH) else Modifier),
+                    modifier = Modifier.fillMaxSize().underKeys(keysPx).dockFade(dockH, keysPx).then(if (portrait) Modifier.portraitFade(headH) else if (searching) Modifier.headFade(headH - 80.dp) else Modifier.headFade(status)),
                     contentPadding = remember(headH, bands, density) { FootPadding(headH + bands, dockH, density, 12.dp, keysPx) },
                 ) {
-                    if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") {
-                        val who = typing.keys.firstOrNull()?.let { repo.person(it) }
-                        TypingBubble(group, who?.name, who?.hue ?: 0, who?.photo ?: "")
-                    }
+                    typer?.let { ty -> item(key = "typing", contentType = "typing") { TypingBubble(chatId, typing.isNotEmpty(), ty, typingLine, group) { if (typing.isEmpty()) typer = null } } }
                     if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                     items(items, key = { it.key }, contentType = { it::class }) { item ->
                         // A message going (deleted for me) fades as the ones round it close the gap, rather than the chat
@@ -574,7 +595,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         }
                         }
                     }
-                }
+                } } }
             }
             // The day's label floats at the top while the chat is scrolled, then fades once it stops (thread.tsx settleDays).
             val stuckAt = headH + bands + 8.dp
@@ -613,8 +634,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     val shape = CircleShape
                     Box(
                         Modifier.size(44.dp)
-                            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 28.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.4f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 12.dp)))
-                            .clip(shape).background(P.colors.surface)
+                            .liquidGlass(P.colors, shape)
                             .semantics { contentDescription = t("thread.scrollDown"); role = androidx.compose.ui.semantics.Role.Button }
                             .press(scaleTo = 0.96f) { scope.launch { list.animateScrollToItem(0) } },
                         contentAlignment = Alignment.Center,
@@ -735,15 +755,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
         }
         Box(Modifier.fillMaxWidth()) {
-            // Searching: frosted glass behind the search and its filters, so the messages scrolling under stay seen but soft.
-            if (searching) {
-                val headPx = with(density) { headH.roundToPx() }
-                app.parley.android.ui.components.GlassBehind(headPx, { 1f })
-            }
             if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onClose = { searching = false; query = ""; searchKind = "all" })
             else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
             else if (portrait) PortraitHeader(nav, chat, typing, group)
-            else ThreadHeader(nav, chat, typing, group)
+            else ThreadHeader(nav, chat, typing, group, wallTone)
             // Choosing: the header turns into what can be done to the messages picked (WhatsApp's way). It comes over the
             // chat's own on the spring, and the picks it acts on stay drawn while it goes.
             val pickedNow = choosing
@@ -791,6 +806,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 })
             }
         }
+        // Someone new to a group is pointed to where its board says to start.
+        val isNew = remember(messages, chat?.kind) { chat?.kind == "group" && hasBoard(chat) && app.parley.android.ui.chats.newHere(messages) }
+        if (isNew && !searching && !chat!!.exited && chat.screen.isEmpty()) app.parley.android.ui.chats.StartHere(chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp))
         AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             val l = liveHere ?: return@AnimatedVisibility
             Row(
@@ -846,6 +864,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 PhotoViewer(src, who) { viewing = null }
             }
         }
+        }
     }
     }
 }
@@ -889,7 +908,7 @@ private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = empt
     return out
 }
 
-/** The website's DOCK_FADE: the messages fade out as they reach the floating composer (opaque to 2 above it, gone 35% into it). */
+/** The website's DOCK_FADE: the messages fade out as they reach the floating composer (whole to a quarter into it, gone by its foot). */
 private fun Modifier.dockFade(dock: androidx.compose.runtime.IntState, keys: () -> Int = { 0 }): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithContent {
@@ -897,8 +916,9 @@ private fun Modifier.dockFade(dock: androidx.compose.runtime.IntState, keys: () 
         val dockPx = dock.intValue
         if (dockPx <= 0) return@drawWithContent
         val foot = size.height - keys()
-        val a = foot - dockPx - 2.dp.toPx()
-        val b = foot - dockPx * 0.35f
+        // On past the top of the box, so its glass has something to bend, and gone before the foot of it.
+        val a = foot - dockPx * 0.86f
+        val b = foot - dockPx * 0.34f
         drawRect(
             androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.Black, Color.Transparent), startY = a, endY = b),
             blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
@@ -982,27 +1002,26 @@ private fun MessageLine(
         wash.animateTo(0f, androidx.compose.animation.core.tween(570))
     }
     // messages.tsx: a message you've just sent flies in from where you sent it (SendFlight); one still going out that has no
-    // flight rises and fades in briefly ({opacity 0, y 12, scale 0.96} over 0.22 s), sits a little faded while it goes, and
-    // settles to full strength once it has gone. One that arrives while the chat is open rises in from its tail's corner
+    // flight rises and fades in briefly ({opacity 0, y 12, scale 0.96} over 0.22 s), in its one colour from the start. One that arrives while the chat is open rises in from its tail's corner
     // ({opacity 0, y 10, scale 0.86} on the spring), where the typing bubble sat. A row the chat has drawn before never
     // enters again (scrolled back into view).
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
-    val sending = mine && m.ticks == "sending"
     val entrance = remember(m.id) { arrivals?.entranceOf(m) ?: Entrance.None }
-    // The flight's copy lands at the bubble's own strength, read on each of its frames.
-    val fadedLater = remember { arrayOf<() -> Float>({ 1f }) }
     val flight = remember(m.id) {
         if (entrance == Entrance.Out && arrivals != null && !still) SendFlight.take(m.chatId)?.let { o ->
-            Flight(m.id, m.chatId, o, at) { fadedLater[0]() }
+            Flight(m.id, m.chatId, o, at)
         } else null
     }
-    val rise = remember(m.id) { Animatable(if (entrance == Entrance.None || flight != null || still) 1f else 0f) }
+    // It grows out of the bubble its sender was typing in, unless it has no plain bubble of its own to grow into.
+    val grow = remember(m.id) {
+        if (entrance == Entrance.In && !still && m.reply == null && m.kind in setOf("text", "voice", "image", "video", "album", "document") && jumboCount(m) == 0) TypingSpot.take(m.chatId, m.senderId)?.let { Grow(it) } else null
+    }
+    LaunchedEffect(grow) { grow?.p?.animateTo(1f, Motion.springOf(0.34f, 0.12f)) }
+    val growing by remember(grow) { derivedStateOf { grow != null && grow.p.value < 0.9995f && (grow.p.isRunning || grow.p.value == 0f) } }
+    val rise = remember(m.id) { Animatable(if (entrance == Entrance.None || flight != null || grow != null || still) 1f else 0f) }
     LaunchedEffect(m.id) {
         if (rise.value < 1f) rise.animateTo(1f, if (entrance == Entrance.Out) androidx.compose.animation.core.tween(220, easing = Motion.Ease) else Motion.webSpring)
     }
-    val fadedState = animateFloatAsState(if (sending) 0.72f else 1f, if (sending) androidx.compose.animation.core.tween(220, easing = Motion.Ease) else Motion.webSpring, label = "sending")
-    val faded by fadedState
-    fadedLater[0] = { fadedState.value }
     if (flight != null && arrivals != null) {
         // The copy is this message as the chat draws it, kept current (its ticks move on while it flies).
         val pinnedNow = pinned
@@ -1046,12 +1065,24 @@ private fun MessageLine(
                 Modifier
                     .widthIn(max = bubbleMax)
                     .onGloballyPositioned { at[0] = it; if (lifted && it.isAttached) HeldAt.rect = it.boundsInWindow() }
+                    // Growing, it goes from where the typing bubble's top was to its own place, wherever the chat has that by now.
+                    .then(if (growing && grow != null) Modifier.layout { m, cc ->
+                        val p = m.measure(cc)
+                        layout(p.width, p.height) {
+                            val from = coordinates?.takeIf { it.isAttached }?.positionInWindow()?.y
+                            p.place(0, if (from == null) 0 else ((grow.spot.rect.top - from) * (1f - grow.p.value)).toInt())
+                        }
+                    } else Modifier)
                     .graphicsLayer {
                         translationX = -drag.value
                         val r = rise.value
-                        alpha = if (lifted || (flight != null && !flight.done)) 0f else r.coerceIn(0f, 1f) * faded
+                        alpha = if (lifted || (flight != null && !flight.done)) 0f else r.coerceIn(0f, 1f)
                         val out = entrance == Entrance.Out
                         translationY = (1f - r) * (if (out) 12f else 10f) * density.density
+                        if (growing && grow != null) {
+                            shape = grow.shape(if (group) 36.dp else 0.dp)
+                            clip = true
+                        }
                         val sc = if (out) 0.96f + 0.04f * r else 0.86f + 0.14f * r
                         scaleX = sc
                         scaleY = sc
@@ -1090,6 +1121,7 @@ private fun MessageLine(
                     }),
             ) {
                 MessageColumn(m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, onOpenMedia, onJump, onPerson, onRetry, Modifier, item.time)
+                if (growing && grow != null) GrowVeil(grow, Modifier.matchParentSize())
                 // The reply arrow: 36 out from the bubble's side, filling and popping once letting go would reply.
                 val pulled = (drag.value / line).coerceIn(0f, 1f)
                 if (pulled > 0.01f) Box(
@@ -1314,30 +1346,6 @@ private fun PreparingRow(count: Int) {
                 Txt(t("thread.native.preparingVideos", "count" to count), P.type.subhead, color = c.bubbleOutText)
             }
         }
-    }
-}
-
-/** messages.tsx TypingBubble: the dots in a received bubble, 18 round with its first corner square; a group shows who. */
-@Composable
-private fun TypingBubble(group: Boolean, name: String?, hue: Int, photo: String) {
-    val c = P.colors
-    val appear = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { appear.animateTo(1f, Motion.webSpring) }
-    Row(
-        Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp)
-            .graphicsLayer { alpha = appear.value; translationY = (1f - appear.value) * 8f * density; val sc = 0.96f + 0.04f * appear.value; scaleX = sc; scaleY = sc },
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        if (group) {
-            Box(Modifier.width(28.dp)) { if (name != null) Avatar(name, hue, photo, 28.dp) }
-            Spacer(Modifier.width(8.dp))
-        }
-        val shape = RoundedCornerShape(topStart = 0.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 18.dp)
-        Box(
-            Modifier
-                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-                .clip(shape).background(c.bubbleIn).padding(horizontal = 14.dp, vertical = 12.dp),
-        ) { app.parley.android.ui.chats.TypingDots(c.foreground.copy(alpha = 0.55f)) }
     }
 }
 
@@ -1588,6 +1596,17 @@ private fun headerCall(chat: uniffi.parley_core.ChatRow?): (Boolean) -> Unit = {
     }
 }
 
+/** thread.tsx HEAD_FADE: no bar behind the header; the messages are gone by the time they reach the name, which stands on the wallpaper. */
+private fun Modifier.headFade(status: androidx.compose.ui.unit.Dp): Modifier = this.drawWithContent {
+    drawContent()
+    val a = (status + 44.dp).toPx()
+    val b = (status + 72.dp).toPx()
+    drawRect(
+        androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, (a / size.height) to Color.Transparent, (b / size.height) to Color.Black, 1f to Color.Black),
+        blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+    )
+}
+
 /** thread.tsx PORTRAIT_FADE: under the portrait header the messages fade out as they go up, so it stands on the wallpaper alone. */
 private fun Modifier.portraitFade(head: androidx.compose.ui.unit.Dp): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
@@ -1632,9 +1651,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     }
     val openInfo = { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } ?: Unit }
     val call = headerCall(chat)
-    val glassKey = Modifier.size(44.dp)
-        .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
-        .clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
+    val glassKey = Modifier.size(44.dp).liquidGlass(c, CircleShape)
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
         Box(glassKey.align(Alignment.TopStart).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
             Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f)
@@ -1688,7 +1705,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
         }
         Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
             if (chat != null && !selfChat && !chat.blocked && chat.kind != "announcement") CallUnfold(onVoice = { call(false) }, onVideo = { call(true) })
-            if (chat != null && selfChat) Box(Modifier.size(44.dp).clip(CircleShape).background(c.field).semantics { contentDescription = t("info.media.title") }.press(scaleTo = 0.92f) { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
+            if (chat != null && selfChat) Box(glassKey.semantics { contentDescription = t("info.media.title") }.press(scaleTo = 0.92f) { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.folder, c.foreground, size = 19.dp, stroke = 1.8f)
             }
             var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
@@ -1712,8 +1729,7 @@ private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
     Box(Modifier.width(44.dp).height(44.dp + 46.dp * k)) {
         Box(
             Modifier.fillMaxSize()
-                .softShadow(RoundedCornerShape(22.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 22.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
-                .clip(RoundedCornerShape(22.dp)).background(c.field).border(1.dp, c.glassLine, RoundedCornerShape(22.dp)),
+                .liquidGlass(c, RoundedCornerShape(22.dp)),
         )
         Box(Modifier.size(44.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { if (open) { open = false; onVoice() } else open = true }, contentAlignment = Alignment.Center) {
             Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 19.dp, stroke = 1.8f)
@@ -1726,8 +1742,14 @@ private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
 }
 
 @Composable
-private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean) {
+private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean, tone: Boolean?) {
     val c = P.colors
+    // The name stands on the wallpaper itself (globals.css [data-on-wall]): white over a dark picture, ink over a light one.
+    val ink = when (tone) { true -> Color.White; false -> Color(0xFF1F1D1A); null -> c.foreground }
+    val soft = when (tone) { true -> Color.White.copy(alpha = 0.84f); false -> Color(0xFF46423B); null -> c.mutedForeground }
+    val liveInk = when (tone) { true -> Color(0xFFB4F7D0); false -> Color(0xFF0C5A30); null -> c.liveInk }
+    val live0 = if (tone == true) Color(0xFF5FE29B) else c.live
+    val halo = when (tone) { true -> androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.38f), androidx.compose.ui.geometry.Offset(0f, 2f), 14f); false -> androidx.compose.ui.graphics.Shadow(Color.White.copy(alpha = 0.55f), androidx.compose.ui.geometry.Offset.Zero, 18f); null -> null }
     val repo = ParleyApp.instance.repo
     val other = chat?.otherId?.let { repo.person(it) }
     val call = headerCall(chat)
@@ -1739,6 +1761,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
     val selfChat = chat?.kind == "direct" && (chat.otherId == null || chat.otherId == repo.me.value?.id) && chat.memberIds.all { it == repo.me.value?.id }
     // A business's category leads its line, with its online or last seen after it.
     val partnerBusiness = remember(other?.id) { other?.id?.takeIf { it != repo.me.value?.id }?.let { businessOf(it) } }
+    val here = chat?.kind == "direct" && chat.online && !chat.blocked && chat.otherId != repo.me.value?.id
     val status = when {
         activity != null -> activity.second
         chat == null -> ""
@@ -1757,41 +1780,36 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             else app.parley.android.ui.chats.nameList(if (chat.exited) others else others + t("common.you"))
         }
     }
-    // The website's chat header: a bar of the card colour with a soft shadow under it; back, the chat's picture and name, the
-    // two call keys together on one round face, and more.
-    Box(
-        Modifier.fillMaxWidth()
-            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
-            .background(c.card)
-            .statusBarsPadding(),
-    ) {
-    Row(Modifier.fillMaxWidth().height(62.dp).padding(start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    // No bar: glass keys and the picture and name standing over the chat, the messages fading out as they go up behind them.
+    Box(Modifier.fillMaxWidth().statusBarsPadding()) {
+    Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // ui.tsx BackChevron: a chevron a size up from the icons beside it (29) and a little heavier (2.1).
-        Box(Modifier.size(40.dp).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
-            Icon(Lucide.chevronLeft, c.foreground, size = 29.dp, stroke = 2.1f)
+        Box(Modifier.size(44.dp).liquidGlass(c, CircleShape).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
+            Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f)
         }
         Row(
             Modifier
                 .weight(1f)
-                .height(52.dp)
+                .height(44.dp)
                 .press(scaleTo = 0.98f) { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 38.dp)
+            Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 40.dp, online = here, mode = if (chat?.blocked == true || selfChat) "" else chat?.mode.orEmpty())
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                    if (chat?.kind == "announcement") Icon(Lucide.megaphone, c.mutedForeground, size = 14.dp, stroke = 1.8f)
+                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp, shadow = halo), color = ink, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    if (chat?.kind == "announcement") Icon(Lucide.megaphone, soft, size = 14.dp, stroke = 1.8f)
                     else if (partnerBusiness != null) BusinessMark()
                 }
                 // "online" with its dot in the colour of someone being there; "typing…" the same colour; otherwise muted.
                 // thread.tsx: "typing…" (a recording's mark before it) with the rising dots after; online in the colour of
                 // someone being there, a business's category quiet before it; else the line in grey. Each slides in over the last.
-                val online = !live && chat?.kind == "direct" && chat.online && !chat.blocked && chat.otherId != repo.me.value?.id
+                // Someone online with nothing else to say is just their name: the dot on their picture says it.
+                val online = !live && here
+                val dotOnly = online && partnerBusiness == null
                 val key = when { live -> "a:" + activity!!.first; online -> "online"; else -> "status" }
-                if (status.isNotEmpty()) androidx.compose.animation.AnimatedContent(
+                AnimatedVisibility(status.isNotEmpty() && !dotOnly, enter = fadeIn() + expandVertically(Motion.springOf(0.3f)), exit = fadeOut() + shrinkVertically(Motion.springOf(0.3f))) { androidx.compose.animation.AnimatedContent(
                     key to status, Modifier.padding(top = 1.dp).height(17.dp),
                     transitionSpec = {
                         if (initialState.first == targetState.first) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
@@ -1800,44 +1818,41 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                     label = "headLine",
                 ) { (k, words) ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        val quiet = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp)
+                        val quiet = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, shadow = halo)
                         val strong = quiet.copy(fontWeight = FontWeight.Medium)
                         when {
                             k.startsWith("a:") -> {
                                 val kind = k.removePrefix("a:")
                                 if (kind != "typing") app.parley.android.ui.chats.ActivityMark(kind)
-                                Txt(words, strong, color = c.liveInk, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                                app.parley.android.ui.chats.TypingDots(c.live)
+                                Txt(words, strong, color = liveInk, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                                if (kind == "typing") app.parley.android.ui.chats.TypingDots(live0)
                             }
                             k == "online" -> {
                                 val seen = app.parley.android.data.Fmt.lastSeenText(true, other?.lastSeen)
-                                if (partnerBusiness != null) Txt(app.parley.android.ui.settings.categoryName(partnerBusiness.optString("category")) + " ·", quiet, color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                                Box(Modifier.size(6.dp).clip(CircleShape).background(c.live))
-                                Txt(seen, strong, color = c.liveInk, maxLines = 1)
+                                if (partnerBusiness != null) Txt(app.parley.android.ui.settings.categoryName(partnerBusiness.optString("category")) + " ·", quiet, color = soft, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                                Box(Modifier.size(6.dp).clip(CircleShape).background(live0))
+                                Txt(seen, strong, color = liveInk, maxLines = 1)
                             }
-                            else -> Txt(words, quiet, color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                            else -> Txt(words, quiet, color = soft, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                         }
                     }
-                }
+                } }
             }
         }
-        Spacer(Modifier.width(8.dp))
         if (selfChat && chat != null) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(c.chrome).semantics { contentDescription = t("info.media.title"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(44.dp).liquidGlass(c, CircleShape).semantics { contentDescription = t("info.media.title"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.folder, c.foreground, size = 20.dp, stroke = 1.8f)
             }
         } else Row(
-            Modifier.height(40.dp).clip(CircleShape).background(c.chrome),
+            Modifier.height(44.dp).liquidGlass(c, CircleShape).padding(horizontal = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // call-glyphs.tsx: the camera at 24 and the handset a little smaller (21), so the two weigh the same.
             Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.video"); role = androidx.compose.ui.semantics.Role.Button }.press { call(true) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 24.dp, stroke = 1.8f) }
             Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 21.dp, stroke = 1.8f) }
         }
-        Spacer(Modifier.width(8.dp))
         var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.onGloballyPositioned { moreAt = it.boundsInWindow() }) { chat?.let { threadMore(nav, it, moreAt) } }
-        Spacer(Modifier.width(2.dp))
+        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) { chat?.let { threadMore(nav, it, moreAt) } }
     }
     }
 }
@@ -2010,14 +2025,14 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             // The + turns into a × as its menu opens, on a spring with a little life (composer.tsx TURN).
             val turn by animateFloatAsState(if (attachOpen) 45f else 0f, Motion.springOf(0.3f, 0.32f), label = "plusTurn")
             Box(
-                Modifier.size(48.dp).onGloballyPositioned { plusAt[0] = it }.dockLift(CircleShape).clip(CircleShape).background(c.surface)
+                Modifier.size(48.dp).onGloballyPositioned { plusAt[0] = it }.liquidGlass(c, CircleShape)
                     .semantics { contentDescription = if (attachOpen) t("thread.composer.closeAttach") else t("thread.composer.attach"); role = androidx.compose.ui.semantics.Role.Button }
                     .press(scaleTo = 0.92f) { if (!attachOpen) { focus.clearFocus(); keyboard?.hide(); panel = false }; onAttach() },
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.plus, c.foreground, Modifier.graphicsLayer { rotationZ = turn }, size = 24.dp, stroke = 1.9f) }
             Spacer(Modifier.width(8.dp))
             val pill = RoundedCornerShape(24.dp)
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.dockLift(pill).clip(pill).background(c.surface).padding(4.dp)) {
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.liquidGlass(c, pill, face = if (c.dark) 0.6f else 0.7f).padding(4.dp)) {
                 // Replying or editing: a slim quote inside the box, over the words.
                 val quoted = editing ?: replyTo
                 AnimatedVisibility(quoted != null, enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(Motion.webSpring), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut(Motion.webSpring)) {
@@ -2074,7 +2089,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                             val f = fieldAt[0]?.takeIf { it.isAttached }
                             if (f != null) {
                                 val p = f.localToWindow(androidx.compose.ui.geometry.Offset.Zero)
-                                SendFlight.armNext(chatId, SendFlight.Words(p.x, p.y + with(density) { words.lineHeight.toPx() } / 2f, with(density) { words.fontSize.toPx() }, text.trim()))
+                                SendFlight.armNext(chatId, SendFlight.Words(p.x, p.y + with(density) { words.lineHeight.toPx() } / 2f, with(density) { words.fontSize.toPx() }, text.trim(), pillAt[0]?.takeIf { it.isAttached }?.boundsInWindow()))
                             }
                             onSend(text.trim())
                         }

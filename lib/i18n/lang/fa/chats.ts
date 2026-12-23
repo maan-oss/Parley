@@ -579,4 +579,5 @@ export const fa: Translation<typeof en> = {
   "front.plansAllEmpty": "برنامه‌ها و رویدادهای گفتگوهایتان اینجا نشان داده می‌شوند.",
   "front.past": "گذشته",
   "group.same": "گروه جدید با همین افراد",
+  "plan.approve": "ابتدا تأیید مهمانان",
 };

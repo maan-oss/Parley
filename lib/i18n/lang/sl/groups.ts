@@ -295,4 +295,6 @@ export const sl: Translation<typeof en> = {
   "board.links": "Povezave",
   "board.earlier": "Pretekli datumi ({count})",
   "board.addTitle": "Kaj dodati",
+  "board.startHere": "Začnite tukaj",
+  "board.startOff": "Odstrani iz »Začnite tukaj«",
 };

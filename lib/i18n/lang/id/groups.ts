@@ -269,4 +269,6 @@ export const id: Translation<typeof en> = {
   "board.links": "Tautan",
   "board.earlier": "Tanggal yang lewat ({count})",
   "board.addTitle": "Apa yang ditambahkan",
+  "board.startHere": "Mulai di sini",
+  "board.startOff": "Hapus dari “Mulai di sini”",
 };

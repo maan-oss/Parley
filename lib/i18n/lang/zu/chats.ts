@@ -579,4 +579,5 @@ export const zu: Translation<typeof en> = {
   "front.plansAllEmpty": "Izinhlelo nemicimbi evela ezingxoxweni zakho ivela lapha.",
   "front.past": "Okudlule",
   "group.same": "Iqembu elisha nalaba bantu",
+  "plan.approve": "Vuma izivakashi kuqala",
 };

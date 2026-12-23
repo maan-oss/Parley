@@ -579,4 +579,5 @@ export const et: Translation<typeof en> = {
   "front.plansAllEmpty": "Siin kuvatakse sinu vestluste plaanid ja sündmused.",
   "front.past": "Möödunud",
   "group.same": "Uus grupp nende inimestega",
+  "plan.approve": "Kinnita külalised enne",
 };

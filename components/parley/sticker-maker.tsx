@@ -733,7 +733,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
         <canvas ref={out} data-flight-source="" width={STICKER_SIDE} height={STICKER_SIDE} className={cn("absolute inset-0 size-full transition-opacity duration-200", (!source || cutting) && "opacity-40")} />
         <canvas ref={ghost} aria-hidden width={STICKER_SIDE} height={STICKER_SIDE} className="pointer-events-none absolute inset-0 size-full opacity-0" />
         {moving && (
-          <span aria-hidden className="absolute start-2.5 top-2.5 rounded-full bg-black/50 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+          <span aria-hidden className="absolute start-2.5 top-2.5 rounded-full glass-clear px-2 py-0.5 text-[11px] font-semibold text-white">
             {t("thread.stickerMaker.moving")}
           </span>
         )}

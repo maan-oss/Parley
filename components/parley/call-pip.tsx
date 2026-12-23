@@ -350,7 +350,7 @@ export function PipStage({ call, keys }: { call: PipCall; keys: boolean }) {
         </div>
       )}
       {call.muted && (
-        <span role="img" aria-label={t("calls.tile.muted")} className="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-black/55 backdrop-blur-md">
+        <span role="img" aria-label={t("calls.tile.muted")} className="absolute end-2 top-2 grid size-7 place-items-center rounded-full glass-clear">
           <MicOff size={14} strokeWidth={2.4} aria-hidden />
         </span>
       )}

@@ -39,7 +39,7 @@ export function SlideBubble({ on, at, dark, children }: { on: boolean; at: numbe
       <span ref={spot} aria-hidden className="pointer-events-none absolute top-0 size-0" style={{ insetInlineStart: `${at * 100}%` }} />
       {up &&
         createPortal(
-          <span ref={bubble} aria-hidden data-slide-bubble={shown ? "on" : ""} className={cn("slide-bubble pointer-events-none fixed z-[200] grid min-h-[36px] min-w-[36px] place-items-center rounded-full px-2.5 py-1 text-[14px] leading-none font-semibold whitespace-nowrap tabular-nums", dark ? "bg-neutral-800/90 text-white" : "glass solid-face text-foreground", shown && "slide-bubble-on")}>
+          <span ref={bubble} aria-hidden data-slide-bubble={shown ? "on" : ""} className={cn("slide-bubble pointer-events-none fixed z-[200] grid min-h-[36px] min-w-[36px] place-items-center rounded-full px-2.5 py-1 text-[14px] leading-none font-semibold whitespace-nowrap tabular-nums", dark ? "bg-neutral-800/90 text-white" : "crisp-face text-foreground", shown && "slide-bubble-on")}>
             {children}
           </span>,
           document.body,

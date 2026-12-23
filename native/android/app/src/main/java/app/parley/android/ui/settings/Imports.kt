@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.zIndex
 import app.parley.android.ui.remembered
 import android.content.Context
@@ -883,7 +884,7 @@ private fun ImportedMedia(m: JSONObject) {
                     val ratio = bmp?.let { (it.width.toFloat() / it.height).coerceIn(0.6f, 1.8f) } ?: 1.4f
                     Box(Modifier.width(260.dp).aspectRatio(ratio).clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.06f)).press(scaleTo = 0.98f, onClick = openIt).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
                         bmp?.let { Image(it.remembered(), name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-                        if (video) Box(Modifier.size(48.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) { Icon(Lucide.play, Color.White, Modifier.offset(x = 1.dp), size = 22.dp, filled = true) }
+                        if (video) Box(Modifier.size(48.dp).clearGlass(CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.play, Color.White, Modifier.offset(x = 1.dp), size = 22.dp, filled = true) }
                     }
                 }
                 mime.startsWith("audio/") -> AudioRow(file, name)

@@ -72,6 +72,7 @@ import { EmojiPanel } from "./emoji-panel";
 import { ImportedEarlier } from "./imported-earlier";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { forwardedManyTimes, nextForwards, searchableText, webSearchUrl } from "@/lib/forwarding";
+import { newHere } from "@/lib/new-here";
 import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
 import { useRequestActions } from "./requests";
 import { GroupSafetyCard, RequestPanel } from "./request-cards";
@@ -835,6 +836,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     [chat, typing, state.users],
   );
   // The bubble under the messages: who is doing what, the rarest first, in words under it (activity.tsx).
+  const isNewHere = useMemo(() => !!chat && chat.kind === "group" && hasBoard(chat) && newHere(messages), [chat, messages]);
   const typers = useMemo(() => {
     const line = activityLine(active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })), false, "header", t, locale);
     return line ? active.filter((x) => x.kind === line.kind).map((x) => ({ ...x.user, kind: line.kind, line: line.text })) : [];
@@ -1862,6 +1864,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           {/* Banners stick under the header. The messages scroll under them and fade out. */}
           <div className="sticky top-[calc(var(--head-h,64px)+var(--search-h,0px))] z-10 -mx-3 -mt-4 flex flex-col transition-[top] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [--head-h:inherit] [--search-h:inherit] md:-mx-[calc(6%/0.88)]">
             <GroupCallBanner chatId={chat.id} />
+            {isNewHere && search === null && !listing && <StartHere chat={chat} onOpen={() => setBoardOpen(true)} />}
             {risk && state.users[risk.from] && (
               <ScamWarning key={`scam-${chat.id}-${risk.kind}`} chat={chat} risk={risk} name={state.users[risk.from].name} onCheckNumber={() => setCryptoOpen(true)} />
             )}
@@ -2360,6 +2363,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // Someone's profile, from their picture beside their messages in a group.
 const SearchFoot = lazyPart(() => import("./search-foot").then((m) => m.SearchFoot));
 const PersonSheet = lazyPart(() => import("./person-sheet").then((m) => m.PersonSheet));
+const StartHere = lazyPart(() => import("./start-here").then((m) => m.StartHere));
 const BoardOverlay = lazyPart(() => import("./board-view").then((m) => m.BoardOverlay));
 // A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in.
 const hasBoard = (chat: Chat) => chat.kind === "group" && chat.nameCipher !== undefined && !chat.exited;

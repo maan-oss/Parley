@@ -295,4 +295,6 @@ export const pl: Translation<typeof en> = {
   "board.links": "Linki",
   "board.earlier": "Minione daty ({count})",
   "board.addTitle": "Co dodać",
+  "board.startHere": "Zacznij tutaj",
+  "board.startOff": "Usuń z „Zacznij tutaj”",
 };

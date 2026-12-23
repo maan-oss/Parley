@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.clearGlass
 import android.net.Uri
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -107,7 +108,7 @@ fun VideoViewer(id: String, src: String, onClose: () -> Unit) {
         if (file != null) PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
         else if (!failed) Spinner(Color.White)
         if (file != null && !playing) {
-            Box(Modifier.size(64.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(64.dp).clearGlass(CircleShape), contentAlignment = Alignment.Center) {
                 Icon(LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 30.dp, filled = true)
             }
         }

@@ -579,4 +579,5 @@ export const sw: Translation<typeof en> = {
   "front.plansAllEmpty": "Mipango na matukio kutoka kwenye gumzo zako huonekana hapa.",
   "front.past": "Yaliyopita",
   "group.same": "Kikundi kipya na watu hawa",
+  "plan.approve": "Idhinisha wageni kwanza",
 };

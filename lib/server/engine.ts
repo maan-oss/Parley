@@ -519,7 +519,7 @@ async function setTicks(owner: string, messageIds: string[], ticks: Ticks) {
   if (messageIds.length) await send(owner, [{ type: "ticks", messageIds, ticks, at: Date.now() }]);
 }
 
-async function settingsOf(userId: string): Promise<Settings | null> {
+export async function settingsOf(userId: string): Promise<Settings | null> {
   return (await readDoc(userId))?.settings ?? null;
 }
 

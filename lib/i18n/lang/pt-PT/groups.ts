@@ -274,4 +274,6 @@ export const ptPT: Translation<typeof en> = {
   "board.links": "Ligações",
   "board.earlier": "Datas passadas ({count})",
   "board.addTitle": "O que adicionar",
+  "board.startHere": "Comece aqui",
+  "board.startOff": "Remover de “Comece aqui”",
 };

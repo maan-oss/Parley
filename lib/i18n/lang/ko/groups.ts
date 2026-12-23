@@ -269,4 +269,6 @@ export const ko: Translation<typeof en> = {
   "board.links": "링크",
   "board.earlier": "지난 날짜 ({count})",
   "board.addTitle": "무엇을 추가할까요",
+  "board.startHere": "여기서 시작하세요",
+  "board.startOff": "‘여기서 시작하세요’에서 제거",
 };

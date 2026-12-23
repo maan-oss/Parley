@@ -269,4 +269,6 @@ export const ta: Translation<typeof en> = {
   "board.links": "இணைப்புகள்",
   "board.earlier": "கடந்த தேதிகள் ({count})",
   "board.addTitle": "எதைச் சேர்க்க வேண்டும்",
+  "board.startHere": "இங்கே தொடங்குங்கள்",
+  "board.startOff": "“இங்கே தொடங்குங்கள்” என்பதிலிருந்து அகற்று",
 };

@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -65,6 +66,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.zIndex
 import app.parley.android.ui.components.Sheets
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -138,7 +140,7 @@ private fun planTime(plan: JSONObject): JSONObject? {
 private fun ints(a: JSONArray?): List<Int> = (0 until (a?.length() ?: 0)).map { a!!.optInt(it) }
 
 /** One person's answer, and who they are among the answers. */
-internal class Person(val who: String, val answer: JSONObject) {
+internal class Person(val who: String, val answer: JSONObject, val waiting: Boolean = false) {
     val note: String get() = answer.optString("note").trim()
     val choice: String get() = if (answer.isNull("choice")) "" else answer.optString("choice")
     val name: String get() = answer.optString("name")
@@ -249,6 +251,9 @@ internal class PlanActs(
     val again: () -> Unit = {},
     /** The plan was read again after a photo was added or taken out. */
     val refresh: () -> Unit = {},
+    /** People waiting to be let in, for its maker; and letting one in, or taking an answer out. */
+    val queue: List<Person> = emptyList(),
+    val guest: (String, Boolean) -> Unit = { _, _ -> },
 )
 
 @Composable
@@ -305,8 +310,13 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     val isMaker = me.isNotEmpty() && me == makerId
     val off = ready.optBoolean("cancelled")
     val peopleRaw = ready.optJSONArray("people")
-    var people = (0 until (peopleRaw?.length() ?: 0)).map { peopleRaw!!.getJSONObject(it) }.map { Person(it.optString("who"), it.optJSONObject("answer") ?: JSONObject()) }
-    mineNow?.let { m -> people = people.filter { it.who != me } + Person(me, m) }
+    var people = (0 until (peopleRaw?.length() ?: 0)).map { peopleRaw!!.getJSONObject(it) }.map { Person(it.optString("who"), it.optJSONObject("answer") ?: JSONObject(), it.optBoolean("waiting")) }
+    // Its maker lets each guest in: someone waiting counts nowhere yet, and only the maker and they themselves see it.
+    val approve = ready.optBoolean("approve")
+    val queue = people.filter { it.waiting && it.choice.isNotEmpty() && it.choice != "no" && it.who != me }
+    val meWaiting = people.any { it.who == me && it.waiting }
+    people = people.filter { !it.waiting || it.who == me }
+    mineNow?.let { m -> people = people.filter { it.who != me } + Person(me, m, meWaiting || (approve && !isMaker && people.none { it.who == me })) }
     val mine = people.firstOrNull { it.who == me }
     val at = planTime(plan)
     val link = "${(System.getProperty("parley.server") ?: app.parley.android.BuildConfig.SERVER).trimEnd('/')}/plan/$id#k=$key"
@@ -321,7 +331,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         next.put("name", myName)
         change.keys().forEach { k -> next.put(k, change.get(k)) }
         if (next.optString("note").isBlank()) next.remove("note")
-        if (!wasGoing && next.optString("choice") == "yes" && android.animation.ValueAnimator.areAnimatorsEnabled()) burst++
+        if (!wasGoing && next.optString("choice") == "yes" && (isMaker || !approve) && android.animation.ValueAnimator.areAnimatorsEnabled()) burst++
         mineNow = next
         scope.launch {
             val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(repo.engine.planAnswer(id, key, next.toString())) }.getOrNull() }
@@ -369,13 +379,21 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         failed = failed,
         again = { PlanSheet.duplicate(plan, shownPhoto) },
         refresh = { tick++ },
+        queue = if (isMaker) queue else emptyList(),
+        guest = { who, letIn ->
+            scope.launch {
+                val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(repo.engine.planGuest(id, who, letIn)) }.getOrNull() }
+                if (res?.optBoolean("ok") != true) failed = true
+                tick++
+            }
+        },
     )
     Box(Modifier.fillMaxSize()) {
         val album = ready.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty()
         PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
-                Row(Modifier.height(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.28f)), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.height(40.dp).clearGlass(CircleShape), verticalAlignment = Alignment.CenterVertically) {
                     if (at != null && !off) Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
                             val start = at.optLong("start")
@@ -458,7 +476,7 @@ internal fun PlanContent(
 
     // Going, Not going, Maybe: the order Apple Invites asks in.
     val choices = listOf("yes" to t("thread.event.going"), "no" to t("thread.event.cantGo"), "maybe" to t("thread.event.maybe"))
-    val groups = choices.map { (value, label) -> Triple(value, label, people.filter { it.choice == value }.sortedByDescending { it.who == makerId }) }
+    val groups = choices.map { (value, label) -> Triple(value, label, people.filter { it.choice == value && !it.waiting }.sortedByDescending { it.who == makerId }) }
     val goingHeads = groups[0].third.sumOf { it.heads }
     val spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
     // A plan whose maker set no limit still holds PLAN_GOING_MAX; the spots left are said once its maker set one, or few are.
@@ -547,8 +565,22 @@ internal fun PlanContent(
                             }
                         }
                     }
-                    if (saysLeft) Txt(if (full) t("chats.plan.full") else t("chats.plan.spotsLeft", "count" to left), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.8f))
+                    val imWaiting = mine?.waiting == true && mine.choice.isNotEmpty() && mine.choice != "no"
+                    if (imWaiting) Txt(t("errors.calls.waitApproval"), P.type.footnote.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.Medium, align = TextAlign.Center)
+                    if (saysLeft && !imWaiting) Txt(if (full) t("chats.plan.full") else t("chats.plan.spotsLeft", "count" to left), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.8f))
                     if (act?.failed == true) Txt(t("chats.plan.failed"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, align = TextAlign.Center)
+                }
+
+                // People waiting to be let in: said here, where its maker looks first, and opened as the guest list.
+                val queue = act?.queue.orEmpty()
+                val showGuests = { guestList(groups, makerId, makerName, makerHue, me, hostFace, hostSrc, if (isMaker && !off) act else null) }
+                if (!off && queue.isNotEmpty()) Row(
+                    Modifier.fillMaxWidth().heightIn(min = 60.dp).tile().enter(2).press(scaleTo = 0.98f) { showGuests() }.padding(start = 12.dp, end = 20.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) { queue.take(3).forEach { PlanFace(it.name, hueFor(it), null, 36.dp) } }
+                    Txt(t("chats.requests.reviewGroup"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+                    Txt(Fmt.number(queue.size), P.type.body.copy(fontSize = 15.sp, fontFeatureSettings = "tnum"), color = accent, weight = FontWeight.SemiBold)
                 }
 
                 // Finding a time: which work for each person, how many can make each, and (for its maker) picking one.
@@ -598,7 +630,7 @@ internal fun PlanContent(
                 val answered = groups[0].third + groups[2].third
                 val said = people.filter { it.note.isNotEmpty() && it.choice.isNotEmpty() }.lastOrNull()
                 Column(
-                    Modifier.fillMaxWidth().tile().enter(3).press(enabled = people.any { it.choice.isNotEmpty() }, scaleTo = 0.99f) { guestList(groups, makerId, makerName, makerHue, me, hostFace, hostSrc) }.padding(horizontal = 20.dp, vertical = 18.dp),
+                    Modifier.fillMaxWidth().tile().enter(3).press(enabled = people.any { it.choice.isNotEmpty() }, scaleTo = 0.99f) { showGuests() }.padding(horizontal = 20.dp, vertical = 18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     val counts = groups.filter { it.third.isNotEmpty() }.joinToString("  •  ") { (_, words, them) -> Fmt.number(them.sumOf { it.heads }) + " " + words }
@@ -774,10 +806,10 @@ private fun replySheet(start: String, party: Boolean, headsMax: Int, mine: Perso
 }
 
 /** Guest List: the host, then everyone by their answer, each with how many they bring and what they said. */
-private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerId: String, makerName: String, makerHue: Int, me: String, hostFace: androidx.compose.ui.graphics.ImageBitmap? = null, hostSrc: String = "") {
+private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerId: String, makerName: String, makerHue: Int, me: String, hostFace: androidx.compose.ui.graphics.ImageBitmap? = null, hostSrc: String = "", host: PlanActs? = null) {
     InviteSheets.show(t("chats.plan.guestList")) { _ ->
         @Composable
-        fun Line(name: String, shown: String, hue: Int, plus: Int, note: String, host: Boolean) {
+        fun Line(name: String, shown: String, hue: Int, plus: Int, note: String, host: Boolean, end: (@Composable () -> Unit)? = null) {
             Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).inviteGroup().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 PlanFace(name, hue, if (host) hostFace else null, 40.dp, src = if (host) hostSrc else "")
                 Column(Modifier.weight(1f)) {
@@ -787,9 +819,33 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
                     }
                     if (note.isNotEmpty()) Txt(note, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = Color.White.copy(alpha = 0.62f), maxLines = 2)
                 }
+                end?.invoke()
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Waiting to be let in, each to approve or turn away; one answered is gone from here at once.
+            val done = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+            val waiting = host?.queue.orEmpty().filter { it.who !in done }
+            if (host != null && waiting.isNotEmpty()) {
+                Txt(t("chats.requests.reviewGroup") + " (" + Fmt.number(waiting.size) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
+                waiting.forEach { p ->
+                    androidx.compose.runtime.key(p.who) {
+                        Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                PlanFace(p.name, hueOf(p.who), null, 40.dp)
+                                Column(Modifier.weight(1f)) {
+                                    Txt(p.name + if (p.plus > 0) "  +" + Fmt.number(p.plus) else "", P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White, maxLines = 1)
+                                    Txt(p.note.ifEmpty { t(if (p.choice == "yes") "thread.event.going" else "thread.event.maybe") }, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.62f), maxLines = 1)
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(Modifier.weight(1f).height(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f) { done.add(p.who); host.guest(p.who, false) }, contentAlignment = Alignment.Center) { Txt(t("calls.remove.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold) }
+                                Box(Modifier.weight(1f).height(42.dp).clip(CircleShape).background(Color.White).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f, haptic = true) { done.add(p.who); host.guest(p.who, true) }, contentAlignment = Alignment.Center) { Txt(t("calls.request.approve"), P.type.subhead.copy(fontSize = 15.sp), color = Color(0xFF111111), weight = FontWeight.SemiBold) }
+                            }
+                        }
+                    }
+                }
+            }
             // Everyone coming gathered at the top, as the tile on the page has them.
             val coming = (groups[0].third + groups[2].third)
             if (coming.size > 1) Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
@@ -797,7 +853,14 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
             }
             groups.filter { it.third.isNotEmpty() }.forEach { (_, words, them) ->
                 Txt(words + " (" + Fmt.number(them.sumOf { it.heads }) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
-                them.sortedByDescending { it.who == makerId }.forEach { p -> Line(p.name, if (p.who == me) t("common.you") else p.name, if (p.who == makerId) makerHue else hueOf(p.who), p.plus, p.note, p.who == makerId) }
+                them.filter { it.who !in done }.sortedByDescending { it.who == makerId }.forEach { p ->
+                    Line(p.name, if (p.who == me) t("common.you") else p.name, if (p.who == makerId) makerHue else hueOf(p.who), p.plus, p.note, p.who == makerId, end = if (host == null || p.who == makerId) null else ({
+                        // Its maker can take someone's answer out.
+                        Box(Modifier.size(40.dp).semantics { contentDescription = t("calls.remove.remove"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.9f) {
+                            planConfirm(p.name, t("chats.plan.guestList"), t("calls.remove.remove")) { done.add(p.who); host.guest(p.who, false) }
+                        }, contentAlignment = Alignment.Center) { Icon(Lucide.x, Color.White.copy(alpha = 0.6f), size = 18.dp, stroke = 2f) }
+                    }))
+                }
             }
         }
     }
@@ -1032,7 +1095,7 @@ internal fun Modifier.fadeFoot(): Modifier = this
 private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.28f)).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.94f, onClick = onBack),
+            Modifier.size(40.dp).clearGlass(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.94f, onClick = onBack),
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.x, Color.White, size = 19.dp, stroke = 2.2f) }
         Spacer(Modifier.weight(1f))

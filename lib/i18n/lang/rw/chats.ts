@@ -579,4 +579,5 @@ export const rw: Translation<typeof en> = {
   "front.plansAllEmpty": "Gahunda n'ibirori byo mu biganiro byawe bigaragara hano.",
   "front.past": "Byarangiye",
   "group.same": "Itsinda rishya n'aba bantu",
+  "plan.approve": "Banza wemeze abashyitsi",
 };

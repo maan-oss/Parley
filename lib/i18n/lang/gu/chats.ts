@@ -579,4 +579,5 @@ export const gu: Translation<typeof en> = {
   "front.plansAllEmpty": "તમારી ચેટના પ્લાન અને ઇવેન્ટ અહીં દેખાય છે.",
   "front.past": "વીતેલા",
   "group.same": "આ લોકો સાથે નવું ગ્રુપ",
+  "plan.approve": "પહેલાં મહેમાનોને મંજૂર કરો",
 };

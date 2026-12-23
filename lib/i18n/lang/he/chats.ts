@@ -591,4 +591,5 @@ export const he: Translation<typeof en> = {
   "front.plansAllEmpty": "תוכניות ואירועים מהצ'אטים שלך מופיעים כאן.",
   "front.past": "קודמים",
   "group.same": "קבוצה חדשה עם האנשים האלה",
+  "plan.approve": "אישור אורחים תחילה",
 };

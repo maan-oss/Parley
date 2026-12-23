@@ -146,6 +146,7 @@ fun TitledList(
             }
         }
     }
+    val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().nestedScroll(connection)) {
         val padTop = with(density) {
             val open = if (under != null && underFull > 0) maxOf(titleFull, titleH) + underFull else headH
@@ -156,7 +157,7 @@ fun TitledList(
             state = state,
             // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
             // screen, under the title, before its padding was known, and showed as a flash of something else.
-            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
+            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
             // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
             // one), with room to spare, so the last row (Sign out) scrolls fully into view.
             contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp else bottom),
@@ -167,7 +168,7 @@ fun TitledList(
         val scrolled by androidx.compose.runtime.remember(state) { androidx.compose.runtime.derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 2 } }
         val glass by animateFloatAsState(if (scrolled) 1f else 0f, androidx.compose.animation.core.tween(260, easing = Motion.Ease), label = "glass")
         GlassBehind(headH, { glass })
-        androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
+        GlassOver(behind) { androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
             Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp).onSizeChanged { titleH = it.height; if (!folded && fold.value == 0f) titleFull = it.height }) { PageTitleRow(title, { morph }, actions) }
             // The search goes away as the list is scrolled (the rows pass over it and it folds up under the title). Read while laid
             // out, so scrolling never composes the header again; the list keeps the room for it, so nothing jumps. A lifted
@@ -180,7 +181,7 @@ fun TitledList(
                     layout(pl.width, h) { pl.placeWithLayer(0, h - pl.height) { alpha = (1f - p * 1.4f).coerceIn(0f, 1f) } }
                 },
             ) { Box(Modifier.onSizeChanged { underFull = it.height }) { under() } }
-        }
+        } }
     }
     // A tab opened afresh starts with its search showing; coming back to it scrolled keeps it as it was.
     @Suppress("UNUSED_VARIABLE") val keep = scope

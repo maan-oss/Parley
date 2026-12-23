@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, ArrowUpRight, CalendarDays, ChevronDown, Megaphone, type LucideIcon, CalendarPlus, Check, Download, Ellipsis, Globe, MapPin, Pencil, Pin, PinOff, Plus, Share2, SlidersHorizontal, StickyNote, Trash2, Copy } from "lucide-react";
+import { Compass, ArrowLeft, ArrowUpRight, CalendarDays, ChevronDown, Megaphone, type LucideIcon, CalendarPlus, Check, Download, Ellipsis, Globe, MapPin, Pencil, Pin, PinOff, Plus, Share2, SlidersHorizontal, StickyNote, Trash2, Copy } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { mayInGroup } from "@/lib/groups";
 import type { Chat, User } from "@/lib/types";
@@ -18,7 +18,7 @@ import { lazyPart } from "./lazy";
 import { GrowOverlay } from "./grow-overlay";
 import { PlansStrip, useChatPlans } from "./chat-front";
 import { BOARD_ICONS } from "./board-icons";
-import { boardOrder, pinOnBoard, removeFromBoard, setBoardFace, tickOnBoard, useGroupBoard, type BoardEntry, type BoardOpen } from "./board-live";
+import { boardOrder, pinOnBoard, removeFromBoard, setBoardFace, tickOnBoard, useGroupBoard, type BoardEntry, type BoardOpen, seenOnBoard, startBoardAt } from "./board-live";
 
 // A group's board: the notes, lists, links and dates the group keeps at its top, where they don't scroll away with the chat.
 // Its cover carries the group's name and line; under it, what's pinned, then everything else as a wall of cards in two
@@ -107,14 +107,17 @@ export interface BoardFace {
   faces?: User[];
 }
 
-// The board's things by section (BoardPage): pinned notices newest pin first; dates still to come soonest first; lists, notes and
+// The board's things by section (BoardPage): the one a new member starts with; pinned notices newest pin first; dates still to come soonest first; lists, notes and
 // links newest first; dates gone, most recent first.
-function shelvesOf(items: BoardEntry[], now: number) {
+function shelvesOf(all: BoardEntry[], now: number, start: string | null) {
+  const first = all.find((e) => e.id === start) ?? null;
+  const items = first ? all.filter((e) => e !== first) : all;
   const { pinned, rest } = boardOrder(items);
   const whenOf = (e: BoardEntry) => e.item.when ?? 0;
   const over = (e: BoardEntry) => (e.item.end ?? whenOf(e) + EVENT_LENGTH_MS) < now;
   const dates = rest.filter((e) => e.item.kind === "date");
   return {
+    first,
     notices: pinned,
     coming: dates.filter((e) => !over(e)).sort((a, b) => whenOf(a) - whenOf(b)),
     gone: dates.filter(over).sort((a, b) => whenOf(b) - whenOf(a)),
@@ -153,9 +156,11 @@ export function BoardPage({
   foot,
   footer,
   onBack,
+  start = null,
   comingUp,
   hideMembers = false,
 }: {
+  start?: string | null;
   // The group's plans (chat-front.tsx PlansStrip), at the head of Coming up.
   comingUp?: ReactNode;
   hideMembers?: boolean;
@@ -172,7 +177,7 @@ export function BoardPage({
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [now] = useState(() => Date.now());
-  const shelves = useMemo(() => shelvesOf(entries ?? [], now), [entries, now]);
+  const shelves = useMemo(() => shelvesOf(entries ?? [], now, start), [entries, now, start]);
   const noteCols = useMemo(() => columns(shelves.notes), [shelves.notes]);
   return (
     <div className="flex min-h-dvh flex-col" data-board-page>
@@ -199,7 +204,7 @@ export function BoardPage({
         </PlanCover>
         <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
           {onBack ? (
-            <button type="button" onClick={onBack} aria-label={t("common.back")} className="grid size-10 place-items-center rounded-full bg-white/18 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.94] rtl:-scale-x-100" data-board-back>
+            <button type="button" onClick={onBack} aria-label={t("common.back")} className="grid size-10 place-items-center rounded-full glass-clear text-white transition-[background-color,scale] hover:bg-white/25 active:scale-[0.94] rtl:-scale-x-100" data-board-back>
               <ArrowLeft size={20} strokeWidth={2} aria-hidden />
             </button>
           ) : (
@@ -247,6 +252,11 @@ export function BoardPage({
             {/* The board in sections, always in this order, so the eye learns where things are: what the admins pinned as
                 notices (swiped sideways, as KakaoTalk's notices are), what's coming up (the group's plans and dates, soonest
                 first), the lists, the notes, the links, and dates already gone, folded away at the foot. */}
+            {shelves.first && (
+              <Shelf icon={Compass} title={t("groups.board.startHere")} id="start">
+                {card(shelves.first, true, 0)}
+              </Shelf>
+            )}
             {shelves.notices.length > 0 && (
               <Shelf icon={Megaphone} title={t("groups.board.notices")} count={shelves.notices.length} id="notices">
                 <div className={cn(shelves.notices.length > 1 && "-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-2.5 pb-1 [scrollbar-width:none]")} data-board-pinned>
@@ -331,6 +341,8 @@ export function BoardCard({
   onTick,
   canTick,
   now,
+  seenBy,
+  onSeen,
 }: {
   entry: BoardEntry;
   wide: boolean;
@@ -340,6 +352,9 @@ export function BoardCard({
   onTick?: (e: BoardEntry, line: number) => void;
   canTick: boolean;
   now: number;
+  // The members who have seen it, on a notice or the board's Start here.
+  seenBy?: User[];
+  onSeen?: (e: BoardEntry) => void;
 }) {
   const { t, locale, format } = useI18n();
   const reduce = useReduceMotion();
@@ -382,6 +397,27 @@ export function BoardCard({
       )}
     </div>
   );
+  // Who has seen it: their faces and how many, opening the list of them.
+  const seen = !!seenBy?.length && (
+    <button
+      type="button"
+      onClick={(ev) => {
+        ev.stopPropagation();
+        onSeen?.(entry);
+      }}
+      className="mt-2.5 -mx-1 flex h-9 items-center gap-2 rounded-full border-0 px-1 text-start text-[12.5px] font-medium text-muted-foreground transition-[scale] active:scale-[0.98]"
+      data-board-seen={seenBy.length}
+    >
+      <span className="flex -space-x-1.5 rtl:space-x-reverse" aria-hidden>
+        {seenBy.slice(0, 4).map((u) => (
+          <Avatar key={u.id} name={u.name} hue={u.hue} photo={u.photo || undefined} size={20} />
+        ))}
+      </span>
+      <span className="min-w-0 flex-1 truncate">
+        {t("status.story.seenBy")} <span className="tabular-nums">{format.number(seenBy.length)}</span>
+      </span>
+    </button>
+  );
   const pin = entry.pinned !== null && (
     // A strip of tape holding it up, a little askew, half over its top edge.
     <span role="img" aria-label={t("groups.board.pinned")} className="board-tape pointer-events-none absolute -top-[9px] left-1/2 h-[18px] w-[52px] -translate-x-1/2 -rotate-[3.5deg] rounded-[3px]" />
@@ -403,6 +439,7 @@ export function BoardCard({
     >
       {pin}
       {inner}
+      {seen}
     </motion.article>
   );
 
@@ -605,9 +642,21 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [copied, setCopied] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [seenOpen, setSeenOpen] = useState<string | null>(null);
   const [now] = useState(() => Date.now());
   const board: BoardOpen | null = live.status === "ready" ? live.board : null;
   const entries = live.status === "ready" ? live.board.items : live.status === "none" ? [] : live.status === "loading" ? null : [];
+  const people = (ids: string[] | undefined) => (ids ?? []).map((id) => (id === me ? state.me : state.users[id])).filter((u): u is User => !!u);
+  // What is pinned to it and its Start here are seen once the board is up.
+  const watched = board ? board.items.filter((e) => (e.pinned !== null || e.id === board.start) && e.by !== me && !e.seen?.includes(me) && !e.id.startsWith("new-")).map((e) => e.id) : [];
+  const watchedKey = watched.join();
+  useEffect(() => {
+    if (!watchedKey) return;
+    const at = window.setTimeout(() => void seenOnBoard(chat, watchedKey.split(",")), 900);
+    return () => window.clearTimeout(at);
+    // When there is something new to have seen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watchedKey]);
   const link = board && typeof window !== "undefined" ? boardLink(window.location.origin, board.id, board.key) : "";
   const faces = chat.memberIds.map((id) => (id === me ? state.me : state.users[id])).filter((u): u is User => !!u);
 
@@ -657,6 +706,16 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
           if (!res.ok) toast(res.code === "full" ? t("groups.board.pinFull") : t("groups.board.failed"));
         },
       });
+    if (mayDress)
+      out.push({
+        key: "start",
+        label: board?.start === e.id ? t("groups.board.startOff") : t("groups.board.startHere"),
+        icon: Compass,
+        onSelect: async () => {
+          const res = await startBoardAt(chat, board?.start === e.id ? null : e.id);
+          if (!res.ok) failed(res.code);
+        },
+      });
     out.push({
       key: "copy",
       label: t("common.copy"),
@@ -694,13 +753,13 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
   const top = (
     <>
       {(board?.open || admin) && (
-        <button type="button" onClick={() => void share()} aria-label={t("common.share")} className="flex h-10 items-center gap-1.5 rounded-full bg-white/18 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]" data-board-share>
+        <button type="button" onClick={() => void share()} aria-label={t("common.share")} className="flex h-10 items-center gap-1.5 rounded-full glass-clear px-3.5 text-[14px] font-semibold text-white transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]" data-board-share>
           {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Share2 size={16} strokeWidth={2} aria-hidden />}
           <span aria-live="polite">{copied ? t("common.copied") : t("common.share")}</span>
         </button>
       )}
       {(admin || mayDress) && (
-        <button type="button" onClick={() => setSettings(true)} aria-label={t("groups.board.settings")} className="grid size-10 place-items-center rounded-full bg-white/18 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.94]" data-board-settings>
+        <button type="button" onClick={() => setSettings(true)} aria-label={t("groups.board.settings")} className="grid size-10 place-items-center rounded-full glass-clear text-white transition-[background-color,scale] hover:bg-white/25 active:scale-[0.94]" data-board-settings>
           <SlidersHorizontal size={18} strokeWidth={2} aria-hidden />
         </button>
       )}
@@ -737,6 +796,7 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
         top={top}
         under={under}
         comingUp={comingUp}
+        start={board?.start ?? null}
         entries={entries}
         onBack={onBack}
         empty={empty}
@@ -751,6 +811,8 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
             onTick={(entry, line) => void tick(entry, line)}
             canTick={!chat.exited}
             now={now}
+            seenBy={e.pinned !== null || e.id === board?.start ? people(e.seen) : undefined}
+            onSeen={(entry) => setSeenOpen(entry.id)}
           />
         )}
         foot={
@@ -764,6 +826,16 @@ export function GroupBoard({ chat, onBack }: { chat: Chat; onBack: () => void })
           ) : null
         }
       />
+      <Sheet open={!!seenOpen} onClose={() => setSeenOpen(null)} title={t("status.story.seenBy")} className="md:max-w-[420px]">
+        <ul className="flex flex-col px-3 pb-5" data-board-seen-list>
+          {people(board?.items.find((e) => e.id === seenOpen)?.seen).map((u) => (
+            <li key={u.id} className="flex min-h-[56px] items-center gap-3 px-2">
+              <Avatar name={u.name} hue={u.hue} photo={u.photo || undefined} size={40} />
+              <span className="min-w-0 flex-1 truncate text-[16px] font-medium" dir="auto">{u.id === me ? t("common.you") : u.name}</span>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
       {/* Add: the four kinds laid out as tiles, the drawer a plan's backgrounds come in. */}
       <Sheet open={adding} onClose={() => setAdding(false)} title={t("groups.board.addTitle")} className="md:max-w-[460px]">
         <KindTiles

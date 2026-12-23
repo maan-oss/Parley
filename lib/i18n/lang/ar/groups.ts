@@ -294,4 +294,6 @@ export const ar: Translation<typeof en> = {
   "board.links": "الروابط",
   "board.earlier": "تواريخ سابقة ({count})",
   "board.addTitle": "ما الذي تريد إضافته",
+  "board.startHere": "ابدأ من هنا",
+  "board.startOff": "إزالة من “ابدأ من هنا”",
 };

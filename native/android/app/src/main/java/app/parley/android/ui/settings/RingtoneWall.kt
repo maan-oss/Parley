@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.clearGlass
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
@@ -330,7 +331,7 @@ private fun Listening(on: Boolean, modifier: Modifier = Modifier) {
     }
     Row(
         modifier.graphicsLayer { scaleX = 0.75f + 0.25f * k; scaleY = 0.75f + 0.25f * k; alpha = k.coerceIn(0f, 1f) }
-            .height(28.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)).padding(start = 10.dp, end = 12.dp),
+            .height(28.dp).clearGlass(CircleShape).padding(start = 10.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

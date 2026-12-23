@@ -579,4 +579,5 @@ export const ur: Translation<typeof en> = {
   "front.plansAllEmpty": "آپ کی چیٹس کے منصوبے اور تقریبات یہاں نظر آتے ہیں۔",
   "front.past": "گزشتہ",
   "group.same": "ان لوگوں کے ساتھ نیا گروپ",
+  "plan.approve": "پہلے مہمانوں کو منظور کریں",
 };

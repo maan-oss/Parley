@@ -107,6 +107,8 @@ object Popovers {
             }
         }
 
+    val up: Boolean get() = shown.isNotEmpty()
+
     @Composable
     fun Host() {
         if (shown.isEmpty()) return
@@ -169,7 +171,7 @@ object Popovers {
                         transformOrigin = TransformOrigin(ox, if (up) 1f else 0f)
                     }
                     .softShadow(shape, Shadow(radius = 70.dp, spread = (-24).dp, color = Color.Black.copy(alpha = 0.5f), offset = DpOffset(0.dp, 30.dp)))
-                    .background(c.card, shape)
+                    .menuGlass(c, shape, solid = c.card)
                     .border(1.dp, c.glassLine, shape)
                     .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }
                     .padding(12.dp),

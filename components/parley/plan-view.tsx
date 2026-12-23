@@ -14,7 +14,7 @@ import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
 import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
-import { callOffPlan, changePlan, dropAnswer, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
+import { callOffPlan, changePlan, dropAnswer, letIn, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
 import { PlaceGlyph, PlaceMap } from "./plan-place";
 import type { PlanShots } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
@@ -134,7 +134,9 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     );
   }
 
-  const { wire, plan, people, me } = live;
+  const { wire, plan, me } = live;
+  // Someone waiting to be let in counts nowhere yet.
+  const people = live.people.filter((p) => !p.waiting || p.who === me);
   const key = planKey!;
   const signedIn = !!wire.me;
   const isMaker = signedIn && wire.me!.id === wire.creator.id;
@@ -163,7 +165,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     if (next.payTo === undefined) delete next.payTo;
     if (!next.note) delete next.note;
     // Going, as Apple Invites cheers a yes: a moment of confetti (none with reduced motion).
-    if (next.choice === "yes" && mine?.choice !== "yes" && !reduce) setBurst((n) => n + 1);
+    if (next.choice === "yes" && mine?.choice !== "yes" && !reduce && (isMaker || !wire.approve)) setBurst((n) => n + 1);
     const ok = await live.submit(me, next, async (a) => (await sendAnswer(id, key, a, signedIn)).ok);
     if (!ok) setSendFailed(true);
   };
@@ -224,9 +226,12 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     { value: "maybe", label: t("thread.event.maybe") },
   ];
   const groups = choices.map((c) => {
-    const them = people.filter((p) => p.answer.choice === c.value);
+    const them = people.filter((p) => p.answer.choice === c.value && !p.waiting);
     return { ...c, people: them, heads: them.reduce((n, p) => n + headsOf(p.answer), 0) };
   });
+  // On a plan that approves its guests: who is waiting for its maker, and whether that is this person.
+  const waiting = live.people.filter((p) => p.waiting && p.answer.choice && p.answer.choice !== "no" && p.who !== me);
+  const imWaiting = people.some((p) => p.who === me && p.waiting && p.answer.choice !== null && p.answer.choice !== "no");
   const answeredCount = groups.reduce((n, g) => n + g.people.length, 0);
   // Spots: everyone going counts, with whoever they bring. Full, Going is closed to anyone not going already.
   const goingHeads = groups[0].heads;
@@ -330,7 +335,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         </motion.div>
         <TopBar onBack={onBack}>
           {/* Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off). */}
-          <div className="flex h-10 items-center overflow-hidden rounded-full bg-black/28 backdrop-blur-md">
+          <div className="flex h-10 items-center overflow-hidden rounded-full glass-clear">
             {event && !off && (
               <button type="button" onClick={openMenu("calendar")} aria-label={t("thread.event.calendar.action")} aria-haspopup="menu" className={onTop} data-plan-calendar>
                 <CalendarPlus size={19} strokeWidth={1.9} aria-hidden />
@@ -371,6 +376,18 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
             </button>
           </motion.div>
         )}
+        {/* People waiting to be let in: said here, where its maker looks first, and opened as the guest list. */}
+        {!off && isMaker && waiting.length > 0 && (
+          <button type="button" onClick={() => setListing(true)} className="glass flex min-h-[60px] items-center gap-3 rounded-full py-2 ps-3 pe-5 text-start transition-[scale] active:scale-[0.98]" data-plan-waiting-open>
+            <span className="flex shrink-0 -space-x-2.5 rtl:space-x-reverse" aria-hidden>
+              {waiting.slice(0, 3).map((p) => (
+                <PlanFace key={p.who} name={p.answer.name} hue={hueFor(p)} photo={null} size={36} />
+              ))}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{t("chats.requests.reviewGroup")}</span>
+            <span className="shrink-0 text-[15px] font-semibold tabular-nums text-(--plan-accent)">{format.number(waiting.length)}</span>
+          </button>
+        )}
         {!off && !isMaker && (
           <motion.div {...enter(1)} className="flex flex-col items-center gap-2">
             <div role="radiogroup" aria-label={t("chats.plan.question")} className="glass flex h-[68px] w-full items-center rounded-full p-[5px]">
@@ -402,7 +419,12 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
                 );
               })}
             </div>
-            {saysLeft && (
+            {imWaiting && (
+              <p role="status" className="text-center text-[13.5px] font-medium" data-plan-waiting>
+                {t("errors.calls.waitApproval")}
+              </p>
+            )}
+            {saysLeft && !imWaiting && (
               <span className="text-[13px] tabular-nums opacity-80" data-plan-spots>
                 {full ? t("chats.plan.full") : t("chats.plan.spotsLeft", { count: left })}
               </span>
@@ -614,7 +636,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
               makerHue={wire.creator.hue}
               planTitle={plan.title}
               isMaker={isMaker}
-              canAdd={(!!mine || isMaker) && !off}
+              canAdd={((!!mine && !people.some((p) => p.who === me && p.waiting)) || isMaker) && !off}
               signedIn={signedIn}
               onChanged={live.refresh}
             />
@@ -674,6 +696,35 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
       </Sheet>
       <Sheet open={listing} onClose={() => setListing(false)} title={t("chats.plan.guestList")} className="invite-sheet">
         <div className="flex flex-col gap-2 px-4 pb-6 md:px-5">
+          {isMaker && waiting.length > 0 && (
+            <div className="flex flex-col gap-2" data-plan-group="waiting">
+              <h3 className="px-1.5 pt-2 text-[13px] font-semibold text-muted-foreground">
+                {t("chats.requests.reviewGroup")} · {format.number(waiting.length)}
+              </h3>
+              {waiting.map((p) => (
+                <div key={p.who} className="flex flex-col gap-2.5 rounded-2xl glass-tile px-3 py-2.5">
+                  <div className="flex items-center gap-3">
+                    <PlanFace name={p.answer.name} hue={hueFor(p)} photo={null} size={38} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="truncate text-[16px] font-medium" dir="auto">{p.answer.name}</span>
+                        {!!p.answer.plus && <span className="shrink-0 rounded-full bg-foreground/[0.08] px-2 py-0.5 text-[12px] font-semibold tabular-nums">+{format.number(p.answer.plus)}</span>}
+                      </span>
+                      <span className="block truncate text-[13px] text-muted-foreground" dir="auto">{p.answer.note ?? choices.find((c) => c.value === p.answer.choice)?.label}</span>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button variant="glass" size="sm" onClick={() => void dropAnswer(id, p.who).then(() => live.refresh())} data-plan-turn-away>
+                      {t("calls.remove.remove")}
+                    </Button>
+                    <Button size="sm" onClick={() => void letIn(id, p.who).then(() => live.refresh())} data-plan-let-in>
+                      {t("calls.request.approve")}
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
           {groups
             .filter((g) => g.people.length > 0)
             .map((g) => (
@@ -1063,7 +1114,7 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
   return (
     <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
       {onBack ? (
-        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-10 place-items-center rounded-full bg-black/28 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
+        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-10 place-items-center rounded-full glass-clear text-white transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
           <X size={19} strokeWidth={2.2} aria-hidden />
         </button>
       ) : (

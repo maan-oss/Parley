@@ -403,7 +403,7 @@ function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "e
       onClick={onClick}
       className={cn(
         // A soft frosted circle that only brightens a little under the pointer: the same colour at rest and on hover.
-        "pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/[0.13] text-white backdrop-blur-xl transition-[opacity,transform,background-color] duration-200 ease-out hover:bg-white/[0.22] active:scale-[0.94] focus-light disabled:pointer-events-none disabled:opacity-0",
+        "pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full glass-clear text-white transition-[opacity,transform,background-color] duration-200 ease-out hover:bg-white/[0.22] active:scale-[0.94] focus-light disabled:pointer-events-none disabled:opacity-0",
         side === "start" ? "start-[max(24px,calc(50%-330px))]" : "end-[max(24px,calc(50%-330px))]",
       )}
     >

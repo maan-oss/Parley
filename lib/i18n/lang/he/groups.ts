@@ -274,4 +274,6 @@ export const he: Translation<typeof en> = {
   "board.links": "קישורים",
   "board.earlier": "תאריכים שעברו ({count})",
   "board.addTitle": "מה להוסיף",
+  "board.startHere": "להתחיל כאן",
+  "board.startOff": "הסרה מ״להתחיל כאן״",
 };

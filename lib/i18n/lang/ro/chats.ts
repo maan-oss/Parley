@@ -596,4 +596,5 @@ export const ro: Translation<typeof en> = {
   "front.plansAllEmpty": "Planurile și evenimentele din chaturile tale apar aici.",
   "front.past": "Trecute",
   "group.same": "Grup nou cu aceste persoane",
+  "plan.approve": "Aprobați mai întâi oaspeții",
 };

@@ -190,7 +190,7 @@ fun searchMarked(text: String, query: String, mark: Color): androidx.compose.ui.
 
 /** A person's or a group's picture: their photo, or their initials on their hue's gradient. */
 @Composable
-fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier = Modifier, online: Boolean = false, shape: androidx.compose.ui.graphics.Shape = CircleShape) {
+fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier = Modifier, online: Boolean = false, shape: androidx.compose.ui.graphics.Shape = CircleShape, mode: String = "") {
     val repo = ParleyApp.instance.repo
     var bmp by remember(photo) { mutableStateOf<Bitmap?>(if (photo.isNotEmpty()) repo.cachedPicture(photo) else null) }
     var failed by remember(photo) { mutableStateOf(false) }
@@ -209,9 +209,10 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
     // As the website's Avatar (ui.tsx): the photo, or the initials on the hue's two colours at 135°, with a soft white sheen
     // over the top half (stronger on the colour than on a photo) and a hairline ring round a photo. With a photo, a quiet circle
     // holds its place until it arrives, not the initials on a colour that the photo would then replace; only a photo that
-    // can't be shown falls back to them. Whether someone is online is said in words under their name, never as a dot.
+    // can't be shown falls back to them. Whether someone is there is a dot at its corner (Presence.kt).
     val waiting = photo.isNotEmpty() && !failed
-    Box(modifier.size(size).clip(shape)) {
+    Box(modifier.size(size)) {
+    Box(Modifier.size(size).clip(shape)) {
         if (waiting) {
             Box(Modifier.size(size).background(if (P.colors.dark) Color(0x1AF3EFE6) else Color(0x171F1D1A)))
             bmp?.let { b -> Image(b.remembered(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { alpha = reveal.value }) }
@@ -234,6 +235,8 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
         Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (waiting) 0.12f else 0.35f), Color.Transparent))))
         if (waiting) Box(Modifier.matchParentSize().border(1.dp, Color.Black.copy(alpha = 0.08f), shape))
     }
+    if (online || mode.isNotEmpty()) PresenceDot(mode, size)
+    }
 }
 
 /** lib/format.ts initials: the first letter of each of the first two words. */
@@ -251,7 +254,7 @@ fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, s
                 role = Role.Button
             }
             .press(onClick = onClick)
-            .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.chrome)),
+            .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape, solid = c.chrome, lifted = LocalGlassSource.current != null)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, if (dark) c.metalText else c.foreground, size = iconSize, stroke = 1.8f)

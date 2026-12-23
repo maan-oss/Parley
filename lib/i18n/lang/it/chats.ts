@@ -586,4 +586,5 @@ export const it: Translation<typeof en> = {
   "front.plansAllEmpty": "Qui trovi i piani e gli eventi delle tue chat.",
   "front.past": "Passati",
   "group.same": "Nuovo gruppo con queste persone",
+  "plan.approve": "Approva prima gli ospiti",
 };

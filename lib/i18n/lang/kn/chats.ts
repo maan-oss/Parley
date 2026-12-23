@@ -579,4 +579,5 @@ export const kn: Translation<typeof en> = {
   "front.plansAllEmpty": "ನಿಮ್ಮ ಚಾಟ್‌ಗಳ ಯೋಜನೆಗಳು ಮತ್ತು ಈವೆಂಟ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
   "front.past": "ಹಿಂದಿನವು",
   "group.same": "ಈ ಜನರೊಂದಿಗೆ ಹೊಸ ಗುಂಪು",
+  "plan.approve": "ಮೊದಲು ಅತಿಥಿಗಳನ್ನು ಅನುಮೋದಿಸಿ",
 };

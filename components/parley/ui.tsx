@@ -944,7 +944,7 @@ export function CloseX({ label, onClick, className, icon: Icon = X, round = fals
 // The room a titled sheet's floating title and close take at its top: 12 above, 36 for the pill, 10 under it. Content that
 // stays put as the sheet scrolls (a search field) sits below it: top-[var(--sheet-head)].
 export const SHEET_HEAD = 58;
-export const SHEET_TITLE_PILL = "glass solid-face max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
+export const SHEET_TITLE_PILL = "crisp-face max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
 
 // A title that turns from big into small and back (a tab's name, a step-in page's, a sheet's), as one piece of type: the big
 // name glides and shrinks onto where the small one sits while the small one grows out of where the big one was, the two

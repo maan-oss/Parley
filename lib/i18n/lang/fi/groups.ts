@@ -269,4 +269,6 @@ export const fi: Translation<typeof en> = {
   "board.links": "Linkit",
   "board.earlier": "Menneet päivät ({count})",
   "board.addTitle": "Mitä lisätään",
+  "board.startHere": "Aloita tästä",
+  "board.startOff": "Poista kohdasta ”Aloita tästä”",
 };

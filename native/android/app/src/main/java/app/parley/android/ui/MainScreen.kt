@@ -65,6 +65,8 @@ import app.parley.android.ui.chats.ChatsScreen
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
 import app.parley.android.ui.components.liftsToasts
+import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.connect.ConnectScreen
 import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
@@ -115,11 +117,12 @@ fun MainScreen(nav: Navigator) {
         app.parley.android.ui.settings.Backup.boot(bootContext)
     }
     val holder = rememberSaveableStateHolder()
+    val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
     Box(Modifier.fillMaxSize()) {
         // The tab showing is always among those drawn, even one never opened in this run (a tab restored, or set before
         // the screen came up): it was left out, and the page was blank under its tab bar.
         androidx.compose.runtime.LaunchedEffect(tab) { if (tab !in opened) opened.add(tab) }
-        for (t in if (tab in opened) opened.toList() else opened.toList() + tab) {
+        Box(Modifier.fillMaxSize().glassSource(behind)) { for (t in if (tab in opened) opened.toList() else opened.toList() + tab) {
             key(t) {
                 val on = t == tab
                 Box(
@@ -142,17 +145,18 @@ fun MainScreen(nav: Navigator) {
                 }
             }
         }
+        }
         // globals.css html[data-typing]: while the keyboard is up, the tab bar steps down out of the way rather than riding on it.
         val d = androidx.compose.ui.platform.LocalDensity.current
         val ime = androidx.compose.foundation.layout.WindowInsets.ime
         // Read as a yes or no, so the keyboard sliding up doesn't compose the tabs again on each of its frames.
         val typing by remember(d) { androidx.compose.runtime.derivedStateOf { ime.getBottom(d) > 0 } }
         // Choosing chats, it steps down too: the choosing bar comes up in its place.
-        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || (TabBarAway.choosing && tab == Tab.Chats)) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
-        TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }) {
+        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || (TabBarAway.choosing && tab == Tab.Chats) || (TabBarAway.searching && tab == Tab.Settings)) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
+        app.parley.android.ui.components.GlassOver(behind) { TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }) {
             if (it !in opened) opened.add(it)
             tab = it
-        }
+        } }
     }
 }
 
@@ -220,6 +224,8 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
         }
     }
     Box(modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 10.dp), contentAlignment = Alignment.BottomCenter) {
+        // The bar's glass, on its own under the tabs: the lens lifted out of it reaches past its edges.
+        Box(Modifier.widthIn(max = 400.dp).fillMaxWidth().height(66.dp).liquidGlass(c, CircleShape, lifted = false))
         Box(
             Modifier
                 .liftsToasts()
@@ -230,9 +236,6 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
                 // so the two curves run side by side. No dark glow under it: it fell over the phone's own gesture bar.
                 .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 18.dp, spread = (-10).dp, color = Color.Black.copy(alpha = if (c.dark) 0.22f else 0.08f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp)))
                 // Not clipped: the lens lifted into glass reaches out past the bar's edges.
-                // Solid: what scrolls under it doesn't show through.
-                .background(if (c.dark) Color(0xFF24221E) else Color(0xFFFBF8F2), CircleShape)
-                .border(1.dp, c.glassLine, CircleShape)
                 .onSizeChanged { width = it.width }
                 .pointerInput(cellPx) {
                     if (cellPx <= 0f) return@pointerInput
@@ -404,4 +407,5 @@ private fun TabIcon(t: Tab, on: Boolean, tint: Color) {
 /** Asks the tab bar to step down out of the way (choosing chats, whose bar takes its place). */
 object TabBarAway {
     var choosing by androidx.compose.runtime.mutableStateOf(false)
+    var searching by androidx.compose.runtime.mutableStateOf(false)
 }

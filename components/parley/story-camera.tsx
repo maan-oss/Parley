@@ -439,7 +439,7 @@ function Camera({ onClose, onPhoto, onVideo, onGallery, onText }: { onClose: () 
       void turn();
     } else tapped.current = e.timeStamp;
   };
-  const round = "grid size-12 place-items-center rounded-full bg-black/35 backdrop-blur-xl transition-[scale,background-color] active:scale-90";
+  const round = "grid size-12 place-items-center rounded-full glass-clear transition-[scale,background-color] active:scale-90";
   const GridIcon = grid === "rows" ? Rows2 : grid === "columns" ? Columns2 : grid === "three" ? LayoutGrid : Grid2x2;
   const progress = Math.min(1, secs / LONGEST);
   return (
@@ -488,12 +488,12 @@ function Camera({ onClose, onPhoto, onVideo, onGallery, onText }: { onClose: () 
             </div>
           </div>
           {(second || (grid && filled > 0)) && (
-            <p role="status" className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-black/45 px-4 py-2 text-[14.5px] font-medium whitespace-nowrap backdrop-blur-xl">
+            <p role="status" className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full glass-clear px-4 py-2 text-[14.5px] font-medium whitespace-nowrap">
               {second ? t("status.camera.partOf", { n: format.number(2), total: format.number(2) }) : t("status.camera.partOf", { n: format.number(filled + 1), total: format.number(GRIDS[grid!].length) })}
             </p>
           )}
           {filming && (
-            <p className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/45 px-3.5 py-1.5 text-[15px] font-semibold tabular-nums backdrop-blur-xl" data-story-filming>
+            <p className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full glass-clear px-3.5 py-1.5 text-[15px] font-semibold tabular-nums" data-story-filming>
               <span className="size-2.5 animate-pulse rounded-full bg-[#ff3b30]" />
               {`${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`}
             </p>

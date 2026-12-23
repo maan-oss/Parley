@@ -269,4 +269,6 @@ export const th: Translation<typeof en> = {
   "board.links": "ลิงก์",
   "board.earlier": "วันที่ผ่านมา ({count})",
   "board.addTitle": "จะเพิ่มอะไร",
+  "board.startHere": "เริ่มที่นี่",
+  "board.startOff": "นำออกจาก “เริ่มที่นี่”",
 };

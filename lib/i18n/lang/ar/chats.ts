@@ -615,4 +615,5 @@ export const ar: Translation<typeof en> = {
   "front.plansAllEmpty": "تظهر هنا الخطط والفعاليات من دردشاتك.",
   "front.past": "سابقة",
   "group.same": "مجموعة جديدة بهؤلاء الأشخاص",
+  "plan.approve": "الموافقة على الضيوف أولاً",
 };

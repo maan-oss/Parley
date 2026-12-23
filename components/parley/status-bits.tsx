@@ -129,7 +129,7 @@ export function UpdateThumb({ status, size, image, play = false }: { status: Pic
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {src && <img ref={revealWhenLoaded} src={src} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
       {play && status.kind === "video" && (
-        <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-6 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+        <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-6 place-items-center rounded-full glass-clear text-white">
           <Play size={11} fill="currentColor" className="ms-px rtl:-scale-x-100" />
         </span>
       )}

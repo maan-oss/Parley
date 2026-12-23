@@ -1442,7 +1442,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
     >
       <div
         ref={bar}
-        className="glass-strong relative grid w-full max-w-[400px] touch-none select-none rounded-full p-1.5 shadow-[0_2px_18px_-10px_rgb(0_0_0/0.12)]"
+        className="crisp-face relative grid w-full max-w-[400px] touch-none select-none rounded-full p-1.5 shadow-[0_2px_18px_-10px_rgb(0_0_0/0.12)]"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

@@ -634,6 +634,21 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => catchMediaDownloads(), []);
   // Which input the person last used, so a focus ring shows only for the keyboard (lib/input-mode.ts).
   useEffect(() => trackInputMode(), []);
+  // Glass that bends what is behind it at its rim, where the browser can (lib/liquid-glass.ts).
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let gone = false;
+    const id = window.setTimeout(() => {
+      void import("@/lib/liquid-glass").then((m) => {
+        if (!gone) stop = m.startLiquidGlass();
+      }).catch(() => undefined);
+    }, 800);
+    return () => {
+      gone = true;
+      window.clearTimeout(id);
+      stop?.();
+    };
+  }, []);
   // How glass answers a finger, everywhere (lib/press-glass.ts), fetched once the first screen is up.
   useEffect(() => {
     let stop: (() => void) | undefined;

@@ -269,4 +269,6 @@ export const pa: Translation<typeof en> = {
   "board.links": "ਲਿੰਕ",
   "board.earlier": "ਬੀਤੀਆਂ ਤਾਰੀਖਾਂ ({count})",
   "board.addTitle": "ਕੀ ਜੋੜਨਾ ਹੈ",
+  "board.startHere": "ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+  "board.startOff": "“ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ” ਤੋਂ ਹਟਾਓ",
 };

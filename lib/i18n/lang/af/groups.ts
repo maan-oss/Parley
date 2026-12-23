@@ -269,4 +269,6 @@ export const af: Translation<typeof en> = {
   "board.links": "Skakels",
   "board.earlier": "Vorige datums ({count})",
   "board.addTitle": "Wat om by te voeg",
+  "board.startHere": "Begin hier",
+  "board.startOff": "Verwyder uit “Begin hier”",
 };

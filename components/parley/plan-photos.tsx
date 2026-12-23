@@ -123,7 +123,7 @@ function Thumb({ id, planKey, photo, preview, onOpen, onDelete }: { id: string; 
           type="button"
           aria-label={t("common.delete")}
           onClick={onDelete}
-          className="absolute end-1 top-1 grid size-[22px] place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-[scale,background-color] after:absolute after:-inset-2 hover:bg-black/70 active:scale-90"
+          className="absolute end-1 top-1 grid size-[22px] place-items-center rounded-full glass-clear text-white transition-[scale,background-color] after:absolute after:-inset-2 hover:bg-black/70 active:scale-90"
           data-plan-photo-x
         >
           <X size={12} strokeWidth={2.8} aria-hidden />
@@ -349,7 +349,7 @@ export function PlanPhotos({
                       URL.revokeObjectURL(p.url);
                       setPicks((now) => (now ?? []).filter((x) => x.key !== p.key));
                     }}
-                    className="absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-[scale,background-color] after:absolute after:-inset-2 hover:bg-black/70 active:scale-90"
+                    className="absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-full glass-clear text-white transition-[scale,background-color] after:absolute after:-inset-2 hover:bg-black/70 active:scale-90"
                     data-plan-pick-x
                   >
                     <X size={13} strokeWidth={2.8} aria-hidden />
@@ -478,7 +478,7 @@ function Viewer({
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
     else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) onClose();
   };
-  const round = "grid size-10 place-items-center rounded-full bg-white/12 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/20 active:scale-[0.92] disabled:opacity-30";
+  const round = "grid size-10 place-items-center rounded-full glass-clear text-white transition-[background-color,scale] hover:bg-white/20 active:scale-[0.92] disabled:opacity-30";
   return createPortal(
     <motion.div
       ref={ref}

@@ -269,4 +269,6 @@ export const ml: Translation<typeof en> = {
   "board.links": "ലിങ്കുകൾ",
   "board.earlier": "കഴിഞ്ഞ തീയതികൾ ({count})",
   "board.addTitle": "എന്ത് ചേർക്കണം",
+  "board.startHere": "ഇവിടെ തുടങ്ങുക",
+  "board.startOff": "“ഇവിടെ തുടങ്ങുക” എന്നതിൽ നിന്ന് നീക്കുക",
 };

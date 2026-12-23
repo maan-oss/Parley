@@ -269,4 +269,6 @@ export const zhTW: Translation<typeof en> = {
   "board.links": "連結",
   "board.earlier": "過去的日期（{count}）",
   "board.addTitle": "新增什麼",
+  "board.startHere": "從這裡開始",
+  "board.startOff": "從「從這裡開始」移除",
 };

@@ -579,4 +579,5 @@ export const hi: Translation<typeof en> = {
   "front.plansAllEmpty": "आपकी चैट के प्लान और इवेंट यहाँ दिखते हैं।",
   "front.past": "बीते हुए",
   "group.same": "इन लोगों के साथ नया ग्रुप",
+  "plan.approve": "पहले मेहमानों को मंज़ूर करें",
 };

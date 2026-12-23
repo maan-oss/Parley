@@ -579,4 +579,5 @@ export const ja: Translation<typeof en> = {
   "front.plansAllEmpty": "チャットのプランとイベントがここに表示されます。",
   "front.past": "過去",
   "group.same": "このメンバーで新しいグループ",
+  "plan.approve": "先にゲストを承認する",
 };

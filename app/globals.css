@@ -1119,6 +1119,15 @@ html[data-contrast="high"] {
 }
 /* A smaller piece of glass on a card or a page (a tile, a round key, a pill to press): a breath of the ink under a light from
    above, with the rim. It never blurs: it lies on a flat ground, where a blur costs a layer and shows nothing. */
+/* One glass for the whole app: what is behind a floating piece is softened, a little richer and brighter, and (on a computer,
+   lib/liquid-glass.ts; natively in the Android app) bent at the rim. --lg-soft is for keys, pills and bars; --lg-deep for what
+   carries words of its own over a busy page (menus, a computer's dialogs), which wants it quieter behind them. Every piece of
+   glass takes one of these two, so none is frosted more or less than the next. */
+:root {
+  --lg-soft: blur(10px) saturate(1.6) brightness(1.03);
+  --lg-deep: blur(20px) saturate(1.7);
+}
+:root.dark { --lg-soft: blur(10px) saturate(1.6); }
 @utility glass-tile {
   background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
   background-image: var(--tile-glass);
@@ -1127,8 +1136,8 @@ html[data-contrast="high"] {
 @utility glass {
   background-color: var(--glass);
   background-image: var(--sheen-glass);
-  -webkit-backdrop-filter: blur(24px) saturate(1.5);
-  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: var(--lg-soft) var(--lg-lens,);
+  backdrop-filter: var(--lg-soft) var(--lg-lens,);
   border: 1px solid transparent;
   background-clip: border-box;
   background-origin: border-box;
@@ -1594,8 +1603,8 @@ html[data-contrast="high"].dark {
 /* Stronger surface for sheets, toasts, and the composer. Blur is the same on every platform. */
 @utility glass-strong {
   background-color: var(--glass-strong);
-  -webkit-backdrop-filter: blur(28px) saturate(1.8);
-  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: var(--lg-deep) var(--lg-lens,);
+  backdrop-filter: var(--lg-deep) var(--lg-lens,);
   border: 1px solid transparent;
   background-origin: border-box;
   box-shadow:
@@ -1618,8 +1627,8 @@ html[data-contrast="high"].dark {
    on its frost. */
 @utility menu-glass {
   background-color: color-mix(in oklab, var(--surface) 72%, transparent);
-  -webkit-backdrop-filter: blur(30px) saturate(1.8);
-  backdrop-filter: blur(30px) saturate(1.8);
+  -webkit-backdrop-filter: var(--lg-deep) var(--lg-lens,);
+  backdrop-filter: var(--lg-deep) var(--lg-lens,);
   box-shadow:
     inset 0 0.5px 0 rgb(255 255 255 / 0.75),
     inset 0 0 0 0.5px rgb(255 255 255 / 0.3),
@@ -1642,8 +1651,8 @@ html[data-contrast="high"].dark {
   background-image: var(--sheen-glass);
   /* Glass, as iOS draws it: what is behind shows through softened and a little brighter, with a light rim along the top edge. */
   background-color: color-mix(in srgb, var(--surface) 68%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.9) brightness(1.04);
-  backdrop-filter: blur(16px) saturate(1.9) brightness(1.04);
+  -webkit-backdrop-filter: var(--lg-soft) var(--lg-lens,);
+  backdrop-filter: var(--lg-soft) var(--lg-lens,);
   border-color: transparent;
   box-shadow: var(--lens), 0 0 0 0.5px rgb(0 0 0 / 0.07), 0 1px 3px rgb(0 0 0 / 0.05), 0 8px 22px -8px rgb(0 0 0 / 0.2);
   &:is(.dark *, [data-glass-dark], [data-glass-dark] *) {
@@ -1912,13 +1921,25 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
   }
 }
 
+/* Clear glass over a picture or a camera (a viewer's keys, a photo's marks): a breath of shade so white marks read, the same
+   frost and rim as the rest. */
+@utility glass-clear {
+  background-color: rgb(20 20 20 / 0.3);
+  -webkit-backdrop-filter: var(--lg-soft) var(--lg-lens,);
+  backdrop-filter: var(--lg-soft) var(--lg-lens,);
+  color: #fff;
+  box-shadow: inset 1px 1px 0.5px -0.5px rgb(255 255 255 / 0.55), inset -1px -1px 0.5px -0.5px rgb(255 255 255 / 0.32), inset 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 6px 16px -8px rgb(0 0 0 / 0.45);
+}
+
 @utility glass-dark {
   background-color: rgb(18 18 17 / 0.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
-  border: 1px solid rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: var(--lg-soft);
+  backdrop-filter: var(--lg-soft);
+  border: 1px solid transparent;
+  background-origin: border-box;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 1px 1px 0.5px -0.5px rgb(255 255 255 / 0.42),
+    inset -1px -1px 0.5px -0.5px rgb(255 255 255 / 0.24),
     0 14px 34px -18px rgb(0 0 0 / 0.7);
   color: #fff;
 }
@@ -5098,8 +5119,8 @@ html[data-reduce-motion="true"] :is(.list-drop, .rows-drop > *) { animation: non
   padding: 3px 12px;
   border-radius: 999px;
   background-color: var(--glass-strong);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: var(--lg-deep);
+  backdrop-filter: var(--lg-deep);
 }
 
 /* Fields drawn in glass (a name, a description) have the same solid face as every other field, in every state: nothing shows
@@ -6504,8 +6525,8 @@ html[data-power-save="true"] .act-line { animation: none; }
 .service-pill {
   color: color-mix(in oklab, var(--foreground) 82%, transparent);
   background: color-mix(in oklab, var(--foreground) 9%, color-mix(in oklab, var(--background) 72%, transparent));
-  -webkit-backdrop-filter: blur(10px) saturate(1.3);
-  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: var(--lg-soft);
+  backdrop-filter: var(--lg-soft);
 }
 
 /* Sent bubbles share one light: each is a shade lighter the higher it stands on the screen, so a run of them reads as one

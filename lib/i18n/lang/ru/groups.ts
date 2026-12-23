@@ -291,4 +291,6 @@ export const ru: Translation<typeof en> = {
   "board.links": "Ссылки",
   "board.earlier": "Прошедшие даты ({count})",
   "board.addTitle": "Что добавить",
+  "board.startHere": "Начните здесь",
+  "board.startOff": "Убрать из «Начните здесь»",
 };

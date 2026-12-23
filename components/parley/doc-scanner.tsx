@@ -254,7 +254,7 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
               <>
                 <video ref={video} playsInline muted aria-label={t("calls.device.cameraView")} className="absolute inset-0 size-full object-cover" data-scan-video />
                 {outline && <Outline {...outline} />}
-                <p role="status" className="pointer-events-none absolute inset-x-0 top-3 mx-auto w-max max-w-[86%] rounded-full bg-black/45 px-3.5 py-1.5 text-center text-[13px] text-white/90 backdrop-blur-md">
+                <p role="status" className="pointer-events-none absolute inset-x-0 top-3 mx-auto w-max max-w-[86%] rounded-full glass-clear px-3.5 py-1.5 text-center text-[13px] text-white/90">
                   {outline?.quad ? t("media.scan.found") : t("media.scan.looking")}
                 </p>
                 <AnimatePresence>

@@ -579,4 +579,5 @@ export const ko: Translation<typeof en> = {
   "front.plansAllEmpty": "채팅의 약속과 이벤트가 여기에 표시됩니다.",
   "front.past": "지난 일정",
   "group.same": "이 사람들과 새 그룹",
+  "plan.approve": "손님을 먼저 승인",
 };
