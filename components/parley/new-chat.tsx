@@ -751,7 +751,7 @@ function NewGroup() {
           <li><Empty compact icon={Users} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} /></li>
         )}
       </ul>
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
+      <div className="flex shrink-0 items-center justify-between gap-3 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+12px)] md:px-6 md:pb-4">
         <span className="text-[14px] text-muted-foreground">{pickedList.length ? t("chats.selected", { count: pickedList.length }) : t("chats.group.choose")}</span>
         <Button disabled={pickedList.length === 0} onClick={() => goStep(2)}>
           {t("common.next")} <ArrowRight size={16} className="rtl:-scale-x-100" />
@@ -769,7 +769,7 @@ function NewGroup() {
           <span className="metal grid size-[72px] shrink-0 place-items-center rounded-full">
             <Users size={28} />
           </span>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("chats.group.name")} aria-label={t("chats.group.name")} maxLength={60} autoFocus className="glass h-14 min-w-0 flex-1 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("chats.group.name")} aria-label={t("chats.group.name")} maxLength={60} className="glass h-14 min-w-0 flex-1 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
         </div>
         <textarea value={about} onChange={(e) => setAbout(e.target.value)} placeholder={t("chats.group.description")} aria-label={t("chats.group.description")} rows={3} maxLength={300} className="glass resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
         {community && <p className="px-1 text-[13px] text-muted-foreground">{t("chats.group.inCommunity", { name: community.name })}</p>}

@@ -79,7 +79,7 @@ function PersonPick({ u, on, disabled, onToggle }: { u: User; on: boolean; disab
         aria-checked={on}
         aria-disabled={disabled || undefined}
         onClick={() => !disabled && onToggle()}
-        className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05]", disabled && "opacity-45")}
+        className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05]", disabled && "opacity-45")}
       >
         <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} />
         <span className="min-w-0 flex-1">
@@ -202,15 +202,14 @@ export function NewBroadcast() {
             />
           </div>
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col px-3 md:px-5">
-            <p className="mb-3 flex items-start gap-2.5 rounded-2xl glass-tile px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
-              <Megaphone size={14} className="mt-0.5 shrink-0" />
+          <div className="flex min-h-0 flex-1 flex-col px-4 md:px-6">
+            <p className="mb-3 text-[13px] leading-relaxed text-muted-foreground">
               {t("groups.broadcast.intro")}
             </p>
             <RecipientPicker people={people} picked={picked} onChange={setPicked} />
           </div>
         )}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+12px)] md:px-6 md:pb-4">
           <span className="text-[14px] text-muted-foreground">{picked.length ? t("chats.selected", { count: picked.length }) : t("chats.group.choose")}</span>
           <Button disabled={picked.length === 0} onClick={() => setStep(2)}>
             {t("common.next")} <ArrowRight size={16} className="rtl:-scale-x-100" />
@@ -234,7 +233,7 @@ export function NewBroadcast() {
         <div className="flex items-center gap-4">
           <BroadcastAvatar size={72} />
           <label className="glass flex h-14 min-w-0 flex-1 items-center rounded-2xl px-4 focus-within:shadow-[0_0_0_2px_var(--ring)]">
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("groups.broadcast.listName")} aria-label={t("groups.broadcast.listName")} maxLength={BROADCAST_NAME_MAX} autoFocus dir="auto" className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground" />
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("groups.broadcast.listName")} aria-label={t("groups.broadcast.listName")} maxLength={BROADCAST_NAME_MAX} dir="auto" className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground" />
           </label>
         </div>
         <div>
