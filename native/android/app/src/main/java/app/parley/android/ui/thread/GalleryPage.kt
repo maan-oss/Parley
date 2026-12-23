@@ -40,6 +40,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.getValue
@@ -98,6 +100,21 @@ object StagedMedia {
     fun remove(chatId: String, uri: Uri) { val left = of(chatId) - uri; if (left.isEmpty()) byChat.remove(chatId) else byChat[chatId] = left }
 }
 
+/**
+ * Whether the picker's grid can be scrolled while it is collapsed. Android added it (setCollapsedModeScrollingEnabled) in a late
+ * update of the picker, and off unless asked for; it is looked for by name, as the app is also built for phones without it.
+ */
+@RequiresApi(34)
+private object GalleryScroll {
+    private val setter = runCatching { android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder::class.java.getMethod("setCollapsedModeScrollingEnabled", Boolean::class.javaPrimitiveType) }.getOrNull()
+        ?.takeIf { runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 23 }.getOrDefault(false) }
+    val whileCollapsed: Boolean get() = setter != null
+    fun allow(b: android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder): android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder {
+        setter?.let { m -> runCatching { m.invoke(b, true) } }
+        return b
+    }
+}
+
 object EmbeddedGallery {
     val available: Boolean by lazy {
         Build.VERSION.SDK_INT >= 34 && runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 15 }.getOrDefault(false)
@@ -115,7 +132,7 @@ object EmbeddedGallery {
 @OptIn(ExperimentalPhotoPickerComposeApi::class)
 @RequiresApi(34)
 @Composable
-internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, onBack: () -> Unit, onSend: (List<Uri>) -> Unit, onFail: () -> Unit, onAll: () -> Unit = {}, onCount: (Int) -> Unit = {}) {
+internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, onBack: () -> Unit, onSend: (List<Uri>) -> Unit, onFail: () -> Unit, onAll: () -> Unit = {}, onCount: (Int) -> Unit = {}, tall: Boolean = false, onTall: (Boolean) -> Unit = {}) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     var picked by remember { mutableStateOf<List<Uri>>(emptyList()) }
@@ -130,9 +147,10 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
         onSelectionComplete = { if (picked.isNotEmpty()) onSend(picked) },
     )
     LaunchedEffect(Unit) {
-        // Collapsed, the phone's picker is a plain grid of recent photos and videos: no Photos and Collections tabs, no search
-        // (as Google Messages shows it). Picking is all the drawer is for.
-        state.isExpanded = false
+        // Collapsed, the phone's picker is a plain grid with no tabs over it, but on most phones it then doesn't scroll at all:
+        // only newer ones can be told to let it (GalleryScroll). Everywhere else it is opened whole, tabs and search with it,
+        // so all the photos can always be reached.
+        state.isExpanded = !GalleryScroll.whileCollapsed
         grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 340f)) { progress.floatValue = value.coerceIn(0f, 1f) }
     }
     // Shown once it has grown into place, and kept until it leaves: the picker is drawn by the phone over the app, so it can't
@@ -172,7 +190,14 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
             // Back at the start (its arrow alone, no ground of its own), the gallery's name in the middle, and at the end All
             // photos, which opens the phone's own full picker; once a photo is picked it morphs into Send with the count, and
             // back to All photos when none are left. Send puts them in the chat's box, for words to go with them.
-            Box(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp)) {
+            // The bar is also what the drawer is pulled by: up to the whole screen, down to its first height, and down again away.
+            Box(Modifier.fillMaxWidth().height(60.dp).pointerInput(tall) {
+                var gone = 0f
+                detectVerticalDragGestures(onDragStart = { gone = 0f }, onDragEnd = {
+                    if (gone < -20.dp.toPx()) onTall(true) else if (gone > 20.dp.toPx()) { if (tall) onTall(false) else back() }
+                }) { ch, d -> gone += d; ch.consume() }
+            }.padding(start = 6.dp, end = 6.dp, top = 8.dp)) {
+                Box(Modifier.align(Alignment.TopCenter).size(36.dp, 5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.18f)))
                 Box(
                     Modifier.align(Alignment.CenterStart).size(40.dp).clip(CircleShape).semantics { contentDescription = t("common.back") }.press(scaleTo = 0.88f) { back() },
                     contentAlignment = Alignment.Center,
@@ -229,6 +254,8 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                 }
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
+                // While the phone gets its picker ready there is something to see, never a bare drawer.
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(c.mutedForeground, 22.dp) }
                 if (ready) {
                     val accent = c.primary.toArgb()
                     EmbeddedPhotoPicker(
@@ -239,11 +266,11 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                             // The app's colour on the picker's ticks; a colour it won't take (too light or too dark) leaves its own.
                             runCatching {
                                 android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night)
+                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).let(GalleryScroll::allow)
                                     .setAccentColor(android.graphics.Color.pack(accent)).build()
                             }.getOrElse {
                                 android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).build()
+                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).let(GalleryScroll::allow).build()
                             }
                         },
                     )

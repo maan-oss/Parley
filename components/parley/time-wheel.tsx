@@ -292,7 +292,7 @@ export function TimeWheels({ value, onChange }: { value: number; onChange: (at: 
       ) : (
         <Wheel loop label={t("thread.schedule.hour")} width={84} values={H24} value={hours} show={(h) => digits.format(h)} onChange={(h) => set(h, minutes)} />
       )}
-      <span aria-hidden className={cn(figures.className, "-mt-[0.1em] w-4 text-center text-[56px] leading-none")} style={{ WebkitTextStroke: INK }}>
+      <span aria-hidden className={cn(figures.className, "-mt-[0.1em] text-center text-[56px] leading-none")} style={{ WebkitTextStroke: INK, width: 22 }}>
         :
       </span>
       <Wheel loop label={t("thread.schedule.minute")} width={84} values={M60} value={minutes} show={(m) => digits.format(m)} onChange={(m) => set(hours, m)} />

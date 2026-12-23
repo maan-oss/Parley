@@ -8,6 +8,7 @@ import { CalendarClock, ChevronDown, Link2, Lock, Music, Repeat2, Sticker, X } f
 import { Send } from "./glyphs";
 import { allowTyping } from "@/lib/focus-gate";
 import { cn } from "@/lib/cn";
+import { StoryBar, StoryTool, useStoryOpen } from "./story-frame";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusEdges, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure } from "@/lib/i18n/errors";
@@ -188,7 +189,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
   const scoped = (choice.circle === "group" || choice.circle === "channel") && choice.scope !== null;
   const who = close ? t("status.close.title") : scoped && choice.label ? choice.label : audienceText(state.settings, t);
   const chip = cn(
-    "inline-flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.96] hit-area relative",
+    "inline-flex h-11 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.96] hit-area relative",
     light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
   );
   return (
@@ -215,20 +216,20 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             animate={{ opacity: 1, transform: "scale(1)" }}
             exit={{ opacity: 0, transform: "scale(0.9)" }}
             transition={spring}
-            className={cn(chip, "w-10 shrink-0 justify-center")}
+            className={cn(chip, "w-11 shrink-0 justify-center")}
             data-schedule-button
           >
             <CalendarClock size={16} strokeWidth={1.9} />
           </motion.button>
         ) : (
           <motion.span key="later" initial={{ opacity: 0, transform: "scale(0.9)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.9)" }} transition={spring} className={cn(chip, "gap-0 p-0")} data-scheduled-at={choice.at}>
-            <button type="button" onClick={() => setOpen("when")} aria-label={t("status.schedule.set", { when: when(choice.at) })} className="hit-area relative inline-flex h-10 min-w-0 items-center gap-1.5 rounded-full ps-2.5 pe-1">
+            <button type="button" onClick={() => setOpen("when")} aria-label={t("status.schedule.set", { when: when(choice.at) })} className="hit-area relative inline-flex h-11 min-w-0 items-center gap-1.5 rounded-full ps-2.5 pe-1">
               <CalendarClock size={14} strokeWidth={2} className="shrink-0" />
               <span suppressHydrationWarning className="truncate tabular-nums">
                 {when(choice.at, undefined, true)}
               </span>
             </button>
-            <button type="button" onClick={() => setChoice({ at: null })} aria-label={t("status.schedule.clear")} title={t("status.schedule.clear")} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
+            <button type="button" onClick={() => setChoice({ at: null })} aria-label={t("status.schedule.clear")} title={t("status.schedule.clear")} className="hit-area relative grid size-11 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
               <X size={14} strokeWidth={2.2} />
             </button>
           </motion.span>
@@ -473,7 +474,9 @@ function useLeaving(ref: React.RefObject<HTMLElement | null>) {
 const stageOut = (swap?: boolean) => (swap ? SWAP_OUT : { opacity: 0, transition: { ...fade, delay: 0.04 } });
 const cardOut = (swap?: boolean) => (swap ? SWAP_OUT : { opacity: 0, y: 34, scale: 0.97, transition: { duration: DUR.slow, ease: EASE } });
 
-export function Stage({ label, background, onClose, children, stageRef }: { label: string; background: string; onClose: () => void; children: ReactNode; stageRef?: React.Ref<HTMLDivElement> }) {
+// `children` are what is on the card; `bar` is the row under it, and `over` what comes up over all of it (a panel of colours).
+export function Stage({ label, background, onClose, children, stageRef, bar, over }: { label: string; background: string; onClose: () => void; children: ReactNode; stageRef?: React.Ref<HTMLDivElement>; bar?: ReactNode; over?: ReactNode }) {
+  useStoryOpen();
   const ref = useRef<HTMLDivElement>(null);
   useLayer(true, onClose, ref);
   const [handover] = useState(() => stagesShown > 0);
@@ -505,17 +508,18 @@ export function Stage({ label, background, onClose, children, stageRef }: { labe
     >
       <div aria-hidden className="absolute inset-0 bg-[#0b0b0a]/90" onClick={onClose} />
       <motion.div
-        ref={stageRef}
-        data-status-stage
-        className="relative flex h-full w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
-        style={{ background }}
+        className="story relative h-full w-full overflow-hidden md:h-[min(92vh,900px)] md:w-[calc((min(92vh,900px)-60px)*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         initial={handover ? false : { opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         variants={{ out: cardOut }}
         exit="out"
         transition={spring}
       >
-        {children}
+        <div ref={stageRef} data-status-stage className="story-card flex flex-col" style={{ background }}>
+          {children}
+        </div>
+        {bar}
+        {over}
       </motion.div>
     </motion.div>
   );
@@ -536,7 +540,7 @@ export function StageButton({ label, onClick, pressed, light = false, children, 
         onClick();
       }}
       className={cn(
-        "grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40",
+        "grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40",
         light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.14] [--ring:rgb(29_27_24/0.6)]" : "glass-dark hover:bg-black/55 focus-light",
         // Pressed (its panel open) it stays lit under the pointer too: the plain hover was the unpressed look, so pointing at the
         // open colour button made it seem to close.
@@ -568,7 +572,7 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
       whileTap={{ scale: 0.92 }}
       animate={{ scale: disabled ? 0.92 : 1, opacity: disabled ? 0.45 : 1 }}
       transition={spring}
-      className={cn("grid size-13 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
+      className={cn("grid size-12 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.6)" }} transition={spring} className="grid place-items-center">
@@ -697,8 +701,6 @@ export function StatusLinkCard({ preview, light = false, onRemove, href = false 
 // foot slides down off it, whole, on one smooth curve, and back the same way. Nothing fades, shrinks or changes colour on the
 // way (a fade would change how their glass looks part way through).
 const SLIDE = { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const };
-// Far enough for a bar and the soft edge it carries to be wholly off the card, whatever the safe areas.
-const BAR_AWAY = 260;
 
 // ----- Text -----
 
@@ -765,7 +767,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   // (status-place.tsx). They start in the middle, and can be moved, made bigger or smaller and turned like a sticker; while
   // they are being typed they come back to the middle, upright, at their own size.
   const grow = width ? width / 360 : 1;
-  const box = textBox(360, (stage.h - 224) / grow);
+  const box = textBox(360, (stage.h - 152) / grow);
   // Measured against the fonts as they are now (useFontsTick runs this again once a face has loaded).
   void fontsTick;
   // Nothing typed yet: the hint on one line, as big as one line allows.
@@ -797,14 +799,15 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       return;
     }
     let frame = 0;
+    const host = stageEl.parentElement ?? stageEl;
     const measure = () => {
-      const panel = stageEl.querySelector<HTMLElement>("[data-colour-panel]");
+      const panel = host.querySelector<HTMLElement>("[data-colour-panel]");
       const words = stageEl.querySelector<HTMLElement>('[data-placed="words"] > div');
       if (!panel || !words) return;
       const st = stageEl.getBoundingClientRect();
       const w = words.getBoundingClientRect();
       const shown = new DOMMatrixReadOnly(getComputedStyle(words.parentElement?.parentElement?.parentElement ?? words).transform).m42 || 0;
-      const top = st.bottom - 8 - panel.offsetHeight;
+      const top = host.getBoundingClientRect().bottom - 8 - panel.offsetHeight;
       const need = w.bottom - shown + 20 - top;
       const room = w.top - shown - st.top - 76;
       setLift(Math.max(0, Math.min(need, room)));
@@ -814,10 +817,10 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(measure);
     });
-    const panel = stageEl.querySelector<HTMLElement>("[data-colour-panel]");
+    const panel = host.querySelector<HTMLElement>("[data-colour-panel]");
     if (panel) ro.observe(panel);
     const id = window.setTimeout(() => {
-      const p = stageEl.querySelector<HTMLElement>("[data-colour-panel]");
+      const p = host.querySelector<HTMLElement>("[data-colour-panel]");
       if (p) ro.observe(p);
       measure();
     }, 60);
@@ -936,7 +939,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     const top = words.top - st.top;
     const bottom = words.bottom - st.top;
     // Under the viewer's name row at the top (taller than the composer's bar), and over the composer's foot.
-    const [ceil, floor] = [88, st.height - 132];
+    const [ceil, floor] = [64, st.height - 56];
     const boxes = sizes(skip).map((q) => {
       const p = cleanPlace(q.place);
       return { x: p.x * W, y: mid + p.dy * W, w: q.w * p.s * k, h: q.h * p.s * k };
@@ -1200,58 +1203,57 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const arranging = picked !== null || moving;
   // The colour panel rises over the foot, which steps aside for it the same way.
   const footGone = arranging || colourOpen;
-  const edges = statusEdges(bg);
   return (
-    <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
-      {/* The bar: close at the start; at the end the three things that change how the update looks — the face, the colour,
-          and stickers — side by side, as an iPhone keeps them. */}
-      {/* Each bar carries its own soft edge, sliding with it: where something put on the card goes under a bar, the card's
-          own colour deepens softly behind the bar so it reads clearly without hiding what's there; only the last strip at the
-          foot, where the kinds of update are written with nothing behind them, is frosted too. On the bare card it shows
-          nothing. */}
-      <motion.div
-        initial={false}
-        animate={{ y: arranging ? -BAR_AWAY : 0 }}
-        transition={SLIDE}
-        inert={arranging || undefined}
-        className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, arranging && "pointer-events-none")}
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(max(12px,env(safe-area-inset-top))+80px)]"
-          style={{ background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 50%, transparent), transparent)` }}
-          data-edge="top"
-        />
-        <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
-          <X size={20} />
-        </StageButton>
-        <span className="min-w-0 flex-1" />
-        <div role="toolbar" aria-label={t("status.compose.tools")} className="flex items-center gap-2">
-          <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
-            <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
+    <Stage
+      label={t("status.newUpdate")}
+      background={statusBackground(bg)}
+      onClose={onClose}
+      stageRef={stageRef}
+      over={<StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={light} />}
+      bar={
+        <StoryBar
+          label={t("status.compose.tools")}
+          typing
+          away={arranging || colourOpen}
+          send={<ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} />}
+        >
+          <StoryTool label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont}>
+            <span aria-hidden className="text-[19px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
               Aa
             </span>
-          </StageButton>
+          </StoryTool>
           <span className="contents" data-colour-toggle>
-            <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
-              <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
-            </StageButton>
+            <StoryTool label={t("status.compose.backgrounds")} on={colourOpen} onClick={() => setColourOpen((v) => !v)}>
+              <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={false} />
+            </StoryTool>
           </span>
-          <StageButton
+          <StoryTool
             label={t("thread.emoji.stickers")}
-            pressed={trayOpen}
+            on={trayOpen}
             onClick={() => {
               setPicked(null);
               setColourOpen(false);
               setTrayOpen(true);
             }}
-            light={light}
           >
-            <Sticker size={20} strokeWidth={1.8} />
-          </StageButton>
-        </div>
+            <Sticker size={22} strokeWidth={2} />
+          </StoryTool>
+        </StoryBar>
+      }
+    >
+      {/* On the card, along its top: close, who sees it and when. It steps off while something on the card is being moved. */}
+      <motion.div
+        initial={false}
+        animate={{ y: arranging ? -90 : 0 }}
+        transition={SLIDE}
+        inert={arranging || undefined}
+        className={cn("relative z-20 flex items-center gap-2 p-2", ink, arranging && "pointer-events-none")}
+      >
+        <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
+          <X size={20} />
+        </StageButton>
+        <AudienceChip light={light} />
       </motion.div>
-      <StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={light} />
       {start?.reshare && (
         <div className="relative z-10 flex justify-center px-3">
           <ReshareLine name={start.reshare.name} light={light} />
@@ -1286,7 +1288,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
             exit={{ opacity: 0, transform: "translateY(-4px) scale(0.98)" }}
             transition={spring}
             style={{ borderRadius: 999 }}
-            className={cn("pointer-events-none absolute top-[calc(max(12px,env(safe-area-inset-top))+60px)] left-1/2 z-20 -translate-x-1/2 overflow-hidden px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
+            className={cn("pointer-events-none absolute top-[62px] left-1/2 z-20 -translate-x-1/2 overflow-hidden px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
           >
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span key={face} layout="position" className="block" initial={{ opacity: 0, transform: "translateY(7px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} exit={{ opacity: 0, transform: "translateY(-7px)" }} transition={spring}>
@@ -1302,40 +1304,20 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
 
       {/* With the colour panel up, what is on the card rises just enough to be seen above it. */}
       <motion.div className="pointer-events-none absolute inset-0 z-[9] [&>*]:pointer-events-none" initial={false} animate={{ y: -lift }} transition={spring}>
-        <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
+        <div data-page-vars className={cn("absolute inset-0 [&>*]:pointer-events-none", editing && "story-typed")}>
+          <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
+        </div>
       </motion.div>
 
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
-      {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
+      {picker.open && <div className="absolute inset-x-2 top-[60px] z-20">{picker.list}</div>}
 
-      <motion.div
-        initial={false}
-        animate={{ y: footGone ? BAR_AWAY : 0 }}
-        transition={SLIDE}
-        inert={footGone || undefined}
-        data-status-foot
-        className={cn("relative z-[11] flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, footGone && "pointer-events-none")}
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[calc(100%+48px)]"
-          style={{ background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 62%, transparent) 0%, color-mix(in oklab, ${edges.bottom} 45%, transparent) 38%, transparent 100%)` }}
-          data-edge="bottom"
-        >
-          <span
-            className="absolute inset-x-0 bottom-0 h-[78px] backdrop-blur-[6px]"
-            style={{ maskImage: "linear-gradient(to top, #000 40%, transparent)", WebkitMaskImage: "linear-gradient(to top, #000 40%, transparent)" }}
-          />
-        </span>
+      <motion.div initial={false} animate={{ y: footGone ? 120 : 0 }} transition={SLIDE} inert={footGone || undefined} data-status-foot className={cn("story-modes relative z-[11] flex flex-col gap-2.5 px-2 pb-2.5", ink, footGone && "pointer-events-none")}>
         {music && music.shown === false && (
           <div className="flex">
             <MusicChip pick={music} light={light} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
           </div>
         )}
-        <div className="flex items-center gap-2">
-          <AudienceChip light={light} />
-          <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
-        </div>
         <ModeBar light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "photo")} onVideo={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "video")} />
       </motion.div>
 
@@ -1460,29 +1442,24 @@ export function PhotoComposer({ file, onClose, reshare, caption: startCaption = 
         sendLabel={t("status.compose.sharePhoto")}
         maxCaption={CAPTION_MAX}
         mentionPeople={people}
-        footer={
-          <div className="flex flex-wrap items-center gap-2">
+        story
+        head={
+          <>
             <AudienceChip />
-            <AnimatePresence initial={false} mode="popLayout">
-              {music ? (
-                <MusicChip key="music" pick={music} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
-              ) : (
-                <motion.button
-                  key="add"
-                  type="button"
-                  onClick={() => setMusicOpen(true)}
-                  initial={{ opacity: 0, transform: "scale(0.9)" }}
-                  animate={{ opacity: 1, transform: "scale(1)" }}
-                  exit={{ opacity: 0, transform: "scale(0.9)" }}
-                  transition={spring}
-                  className="glass-dark inline-flex h-9 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-black/50 active:scale-[0.96]"
-                >
-                  <Music size={14} strokeWidth={2} /> {t("status.music.add")}
-                </motion.button>
-              )}
-            </AnimatePresence>
-            {reshare && <ReshareLine name={reshare.name} />}
-          </div>
+            {!music && (
+              <StageButton label={t("status.music.add")} onClick={() => setMusicOpen(true)}>
+                <Music size={19} strokeWidth={2} />
+              </StageButton>
+            )}
+          </>
+        }
+        over={
+          music || reshare ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {music && <MusicChip pick={music} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />}
+              {reshare && <ReshareLine name={reshare.name} />}
+            </div>
+          ) : null
         }
         onCancel={() => onClose()}
         onSend={onSend}
@@ -1629,12 +1606,8 @@ export function VideoComposer({ video, onClose, reshare, caption: startCaption =
       maxBytes={STATUS_VIDEO_MAX_BYTES}
       people={people}
       shareLabel={t("status.compose.shareVideo")}
-      footer={
-        <>
-          <AudienceChip />
-          {reshare && <ReshareLine name={reshare.name} />}
-        </>
-      }
+      head={<AudienceChip />}
+      over={reshare ? <ReshareLine name={reshare.name} /> : null}
       onClose={() => onClose()}
       onPrepare={prepare}
       onShare={send}

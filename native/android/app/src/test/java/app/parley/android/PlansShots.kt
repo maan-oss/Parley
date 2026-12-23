@@ -1,0 +1,139 @@
+package app.parley.android
+
+import androidx.compose.foundation.background
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.parley.android.ui.AppRoot
+import app.parley.android.ui.theme.ParleyTheme
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.util.UUID
+
+/** Plans, the time wheel and the story screens, on the sizes of phone people have (PLANS agent's shots: pl-*.png). */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi")
+class PlansShots {
+    @get:Rule val compose = createComposeRule()
+    private val shots = System.getProperty("parley.shots") ?: "build/shots"
+    private fun shot(n: String) { compose.waitForIdle(); compose.onRoot().captureRoboImage("$shots/pl-$n.png") }
+    private fun me() = runBlocking { ParleyApp.instance.repo.signUp("Mia Chen", "mia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+    private fun show(content: @Composable (app.parley.android.ui.nav.Navigator) -> Unit) = compose.setContent {
+        ParleyTheme(false) {
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            content(androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) })
+        }
+    }
+    private fun file(name: String): android.net.Uri {
+        val f = java.io.File(ParleyApp.instance.cacheDir, name)
+        javaClass.getResourceAsStream("/$name")!!.use { i -> f.outputStream().use { i.copyTo(it) } }
+        return android.net.Uri.fromFile(f)
+    }
+
+    private fun text(tag: String) {
+        me()
+        show { app.parley.android.ui.updates.TextStatusComposer(it) }
+        shot("$tag-text")
+        compose.onNodeWithContentDescription("Update text").performTextInput("Sunrise swim done. The water was perfect")
+        compose.onNodeWithContentDescription("Backgrounds").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("$tag-text-colour")
+    }
+    @Test fun text360() = text("360")
+    @Test @Config(qualifiers = "w412dp-h915dp-xxhdpi") fun text412() = text("412")
+    @Test @Config(qualifiers = "w360dp-h640dp-xhdpi") fun textSmall() = text("640")
+
+    private fun photo(tag: String) {
+        me()
+        show { app.parley.android.ui.updates.PhotoStatusComposer(it, file("editor-photo.jpg")) }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Draw").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900)
+        shot("$tag-photo")
+    }
+    @Test fun photo360() = photo("360")
+    @Test @Config(qualifiers = "w412dp-h915dp-xxhdpi") fun photo412() = photo("412")
+    @Test @Config(qualifiers = "w360dp-h640dp-xhdpi") fun photoSmall() = photo("640")
+
+    /** The photo moved and sized on its card with two fingers, then written on, then cropped; then the drawing tools. */
+    @Test fun photoWork() {
+        me()
+        show { app.parley.android.ui.updates.PhotoStatusComposer(it, file("editor-photo.jpg")) }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Draw").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900)
+        compose.onRoot().performTouchInput { pinch(Offset(width * .45f, height * .4f), Offset(width * .2f, height * .3f), Offset(width * .55f, height * .4f), Offset(width * .8f, height * .5f)) }
+        compose.mainClock.advanceTimeBy(500); shot("work-1-pinched")
+        compose.onNodeWithContentDescription("Undo").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithContentDescription("Add text").performClick(); compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithContentDescription("Text").performTextInput("Bondi at dusk"); compose.mainClock.advanceTimeBy(600); shot("work-2-writing")
+        compose.onNodeWithText("Done").performClick(); compose.mainClock.advanceTimeBy(600); shot("work-3-written")
+        compose.onNodeWithContentDescription("Draw").performClick(); compose.mainClock.advanceTimeBy(800); shot("work-4-draw")
+        compose.onNodeWithText("Done").performClick(); compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithContentDescription("Crop and zoom").performClick(); compose.mainClock.advanceTimeBy(900); shot("work-5-crop")
+    }
+
+    @Test fun chatPhoto() {
+        show { app.parley.android.ui.thread.PhotoEditor(file("editor-photo.jpg"), allowViewOnce = true, sendLabel = "Send photo", maxCaption = 1000, allowOriginal = true, onCancel = {}) { } }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Draw").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900); shot("chat-photo")
+    }
+
+    @Test fun collage() {
+        me()
+        show { app.parley.android.ui.updates.CollageComposer(it, listOf("col1.jpg", "col2.jpg", "col3.jpg").map(::file)) }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Photo 3 of 3").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900); shot("collage")
+        compose.onNodeWithContentDescription("Photo 1 of 3").performClick(); compose.mainClock.advanceTimeBy(700); shot("collage-picked")
+    }
+
+    @Test fun video() {
+        me()
+        val ctx = ParleyApp.instance
+        val uri = android.net.Uri.fromFile(java.io.File(ctx.cacheDir, "clip.mp4").apply { writeBytes(ByteArray(4096)) })
+        val ds = org.robolectric.shadows.util.DataSource.toDataSource(ctx, uri)
+        for ((k, v) in listOf(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH to "1280", android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT to "720", android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION to "0", android.media.MediaMetadataRetriever.METADATA_KEY_DURATION to "12000", android.media.MediaMetadataRetriever.METADATA_KEY_BITRATE to "2900000"))
+            org.robolectric.shadows.ShadowMediaMetadataRetriever.addMetadata(ds, k, v)
+        for (k in 0 until 10) org.robolectric.shadows.ShadowMediaMetadataRetriever.addScaledFrame(ds, ((k + 0.5) / 10 * 12.0 * 1_000_000).toLong(), 160, 160, javaClass.getResourceAsStream("/vframe$k.png")!!.use { android.graphics.BitmapFactory.decodeStream(it) })
+        show { app.parley.android.ui.updates.VideoStatusEditor(it, uri) }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Crop and zoom").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1200); shot("video")
+        compose.onNodeWithContentDescription("Crop and zoom").performClick(); compose.mainClock.advanceTimeBy(1200); shot("video-crop")
+    }
+
+    private fun panels(tag: String, dark: Boolean) {
+        me()
+        compose.setContent { ParleyTheme(dark) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.background(app.parley.android.ui.theme.P.colors.surface)) { app.parley.android.ui.thread.EmojiPanel(onPick = {}, onSticker = {}, onCreateSticker = {}, onGif = {}, onMakeGif = {}, height = androidx.compose.ui.unit.Dp(330f)) } } }
+        compose.mainClock.advanceTimeBy(1500); shot("$tag-emoji")
+        compose.onNodeWithContentDescription("Insert 😀", substring = true).performTouchInput { swipeUp(startY = 700f, endY = 0f) }
+        compose.mainClock.advanceTimeBy(900); shot("$tag-emoji-scrolled")
+        compose.onNodeWithText("Stickers").performClick(); repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }; shot("$tag-stickers")
+    }
+    @Test fun panelsLight() = panels("light", false)
+    @Test fun panelsDark() = panels("dark", true)
+
+    /** The wheel, dragged and thrown, its steps told once each and its end exactly on a row. */
+    @Test fun wheel() {
+        var at = java.util.Calendar.getInstance().apply { set(2026, 11, 24, 13, 27, 0) }.timeInMillis
+        val state = androidx.compose.runtime.mutableStateOf(at)
+        compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.then(androidx.compose.ui.Modifier)) { app.parley.android.ui.calls.TimeWheels(state.value) { state.value = it } } } }
+        shot("wheel-0")
+        compose.mainClock.autoAdvance = false
+        val w = compose.onNodeWithContentDescription("Minute")
+        w.performTouchInput { down(center); repeat(5) { moveBy(Offset(0f, -40f)); advanceEventTime(16) } }
+        compose.mainClock.advanceTimeByFrame(); shot("wheel-1-dragging")
+        w.performTouchInput { repeat(4) { moveBy(Offset(0f, -50f), 12) }; up() }
+        repeat(8) { compose.mainClock.advanceTimeByFrame() }
+        shot("wheel-2-running")
+        repeat(150) { compose.mainClock.advanceTimeByFrame() }
+        shot("wheel-3-settled")
+        println("wheel minute " + java.util.Calendar.getInstance().apply { timeInMillis = state.value }.get(java.util.Calendar.MINUTE))
+    }
+}

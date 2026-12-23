@@ -39,6 +39,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.imeAnimationTarget
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.focus.onFocusChanged
@@ -122,78 +123,6 @@ object DockSearch {
     val watch: Modifier = Modifier.composed {
         val me = remember { Any() }
         onFocusChanged { if (it.isFocused) owner = me else if (owner === me) owner = null }
-    }
-}
-
-/**
- * panel-tuck.ts useTuck: the search at the top of the emoji and sticker panels tucks away as the list is scrolled down by hand,
- * and comes back as it is scrolled up (or pulled at its top). The first tuck tells the panel's holder (`onBrowse`, the dock
- * grows then). Not while the search is in use (`busy`).
- */
-@Stable
-class Tuck internal constructor(private val onBrowse: () -> (() -> Unit)?, private val busy: () -> Boolean, private val density: Float, private val scope: kotlinx.coroutines.CoroutineScope) {
-    var tucked by mutableStateOf(false)
-        private set
-    val k = Animatable(0f)
-    private var travel = 0f
-    private var calm = 0L
-
-    private fun set(on: Boolean) {
-        travel = 0f
-        calm = System.currentTimeMillis() + 360
-        tucked = on
-        scope.launch { k.animateTo(if (on) 1f else 0f, tween(380, easing = KEYS_EASE)) }
-        if (on) onBrowse()?.invoke()
-    }
-
-    val connection = object : NestedScrollConnection {
-        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-            val d = -consumed.y
-            // Pulled down at the top of the list: the search comes back.
-            if (available.y > 0.5f && d == 0f) {
-                if (tucked) set(false)
-                return Offset.Zero
-            }
-            if (busy() || System.currentTimeMillis() < calm || d == 0f) return Offset.Zero
-            travel = if (sign(d) == sign(travel)) travel + d else d
-            if (!tucked && travel > 28 * density) set(true) else if (tucked && travel < -40 * density) set(false)
-            return Offset.Zero
-        }
-    }
-}
-
-@Composable
-fun rememberTuck(onBrowse: (() -> Unit)?, busy: () -> Boolean): Tuck {
-    val density = androidx.compose.ui.platform.LocalDensity.current.density
-    val browse = rememberUpdatedState(onBrowse)
-    val isBusy = rememberUpdatedState(busy)
-    val scope = rememberCoroutineScope()
-    return remember { Tuck({ browse.value }, { isBusy.value() }, density, scope) }
-}
-
-/**
- * globals.css tuck-col: the column is as tall as the panel and the search row together and slides up by the row's height as
- * it tucks, the row fading and shrinking a little under the panel's top: one move of what is already drawn, never a change of
- * layout under a scrolling finger. `rest` gets the row's height to pad its list's foot by, so its end stays in reach.
- */
-@Composable
-fun TuckColumn(tuck: Tuck, row: @Composable () -> Unit, rowH: Dp = 44.dp, rest: @Composable ColumnScope.(foot: Dp) -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds()) {
-        Column(
-            Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true).height(maxHeight + rowH)
-                .graphicsLayer { translationY = -rowH.toPx() * tuck.k.value }
-                .nestedScroll(tuck.connection),
-        ) {
-            Box(
-                // One piece going up as it fades: no shrink (a field shrinking as it is cut by the panel's top read as coming
-                // apart), its fade led by how far it has gone, all of it on the same curve as the slide.
-                Modifier.fillMaxWidth().height(rowH).graphicsLayer {
-                    val v = tuck.k.value
-                    alpha = (1f - v * 1.25f).coerceIn(0f, 1f)
-                },
-            ) { row() }
-            rest(rowH + 8.dp)
-        }
     }
 }
 
@@ -290,10 +219,11 @@ internal fun ComposerDock(
     // shrinkDock), and the gallery grows it.
     if (kind == "attach" && tall && !gallery) tall = false
     val tallH = maxOf(base, (win.height * 0.55f).toInt())
-    // The gallery's own height: its bar, the row of picked photos once there are any, and one and a half rows of the phone's
-    // picker (three across): the first row whole and the next cut through the middle, so it reads as more to scroll to.
-    var galleryCount by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    val galleryH = with(density) { (52.dp + (if (galleryCount > 0) 50.dp else 0.dp)).roundToPx() } + (win.width / 3f * 1.5f).toInt() + navBars.getBottom(density)
+    // The gallery's own height: a little over half the screen, as a drawer of photos opens, and pulled up by its bar, the whole of
+    // it under the status bar. Its photos scroll at either.
+    var galleryTall by remember { mutableStateOf(false) }
+    if (!gallery && galleryTall) galleryTall = false
+    val galleryH = if (galleryTall) win.height - WindowInsets.statusBars.getTop(density) - with(density) { 72.dp.roundToPx() } else maxOf(base, (win.height * 0.58f).toInt())
     // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
     // sits on it, or on the keys when they are higher.
     val hold = remember { Animatable(0f) }
@@ -437,7 +367,7 @@ internal fun ComposerDock(
                         Modifier.fillMaxSize().graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
                     ) {
                         AttachGrid(attachItems) { item ->
-                            if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; galleryCount = 0; gallery = true }
+                            if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; gallery = true }
                             else onRunAttach(item)
                         }
                     }
@@ -450,7 +380,8 @@ internal fun ComposerDock(
                             onSend = { uris -> onClose(); galleryItem.onPicked?.invoke(uris) },
                             onFail = { gallery = false; tall = false; galleryK.floatValue = 0f; onRunAttach(galleryItem) },
                             onAll = { onClose(); onRunAttach(galleryItem) },
-                            onCount = { galleryCount = it },
+                            tall = galleryTall,
+                            onTall = { galleryTall = it },
                         )
                     }
                 }

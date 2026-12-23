@@ -141,6 +141,14 @@ import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
+import app.parley.android.ui.components.glassSource
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.foundation.layout.RowScope
+import app.parley.android.ui.updates.StageButton
+import app.parley.android.ui.updates.StoryBar
+import app.parley.android.ui.updates.StoryTool
+import app.parley.android.ui.updates.glassDark
+import app.parley.android.ui.updates.ridesOnKeys
 import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -201,7 +209,12 @@ private data class Mark(
 private data class Marks(val strokes: List<InkStroke>, val texts: List<Mark>)
 
 // The editor as it was before one edit, for Undo. `kind` says what the edit was, so Undo while drawing takes back strokes only.
-private class Snap(val rotation: Int, val frame: Frame, val marks: Marks, val kind: String)
+private class Snap(val rotation: Int, val frame: Frame, val marks: Marks, val kind: String, val place: Place)
+
+// Where the photo sits on a story's card: how much larger than it first fits, and how far its middle is off the card's, in card widths.
+private data class Place(val zoom: Float = 1f, val dx: Float = 0f, val dy: Float = 0f)
+private val MIDDLE = Place()
+private const val CARD_SHAPE = 9f / 16f
 
 private val FULL = Rc(0f, 0f, 1f, 1f)
 private val START = Frame(FULL, FULL)
@@ -301,6 +314,45 @@ private fun panBy(f: Frame, dx: Float, dy: Float): Frame {
 private fun fit(w: Float, h: Float, maxW: Float, maxH: Float): Pair<Float, Float> {
     val s = min(maxW / w, maxH / h)
     return max(1f, w * s) to max(1f, h * s)
+}
+
+// The part of the (turned) picture's own plane a story's card shows, in shares of the picture: past its edges too, where the card
+// shows its ground. A photo near the card's shape fills it; any other is seen whole, as wide or as tall as the card.
+private fun cardRegion(crop: Rc, rw: Float, rh: Float, p: Place): Rc {
+    val cw = crop.w * rw; val ch = crop.h * rh
+    val fills = cw / ch in 0.5f..0.68f
+    val w = (if (fills) min(cw, ch * CARD_SHAPE) else max(cw, ch * CARD_SHAPE)) / p.zoom
+    val h = w / CARD_SHAPE
+    val cx = (crop.x + crop.w / 2) * rw - p.dx * w
+    val cy = (crop.y + crop.h / 2) * rh - p.dy * w
+    return Rc((cx - w / 2) / rw, (cy - h / 2) / rh, w / rw, h / rh)
+}
+
+// The photo moved on the card with what is drawn and written left where it is: each mark is put where it was seen.
+private fun stay(marks: Marks, W: Float, H: Float, rotation: Int, from: Rc, to: Rc): Marks {
+    val k = to.w / from.w
+    fun at(p: Pt): Pt {
+        val u = turned(W, H, rotation, p)
+        return unturned(W, H, rotation, Pt(to.x + (u.x - from.x) / from.w * to.w, to.y + (u.y - from.y) / from.h * to.h))
+    }
+    return Marks(
+        marks.strokes.map { s -> InkStroke(s.id, s.color, s.width * k, s.points.mapTo(ArrayList(s.points.size)) { at(it) }, s.tool) },
+        marks.texts.map { m -> val c = at(Pt(m.x, m.y)); m.copy(x = c.x, y = c.y, size = m.size * k) },
+    )
+}
+
+// The card's ground, taken from the photo: the colour along its top and along its foot, a little deeper.
+private fun groundOf(bmp: Bitmap, rotation: Int): Pair<Int, Int> {
+    val row = Bitmap.createScaledBitmap(bmp, 9, 9, true)
+    fun mean(along: Int): Int {
+        var r = 0; var g = 0; var b = 0
+        for (i in 0 until 9) {
+            val p = when (rotation) { 90 -> row.getPixel(along, i); 180 -> row.getPixel(i, 8 - along); 270 -> row.getPixel(8 - along, i); else -> row.getPixel(i, along) }
+            r += android.graphics.Color.red(p); g += android.graphics.Color.green(p); b += android.graphics.Color.blue(p)
+        }
+        return android.graphics.Color.rgb((r / 9 * 0.72f).toInt(), (g / 9 * 0.72f).toInt(), (b / 9 * 0.72f).toInt())
+    }
+    return mean(0) to mean(8)
 }
 
 // ----- Painting, in the photo's own pixels -----
@@ -490,10 +542,18 @@ private fun place(c: ACanvas, w: Float, h: Float, bmp: Bitmap, rotation: Int, re
 }
 
 // Draws one region of the turned picture at w by h, with the drawings and text on it, in the order they were made.
-private fun paintPicture(c: ACanvas, context: Context, bmp: Bitmap, rotation: Int, region: Rc, w: Float, h: Float, marks: Marks, live: InkStroke?, hide: Int?) {
+private fun paintPicture(c: ACanvas, context: Context, bmp: Bitmap, rotation: Int, region: Rc, w: Float, h: Float, marks: Marks, live: InkStroke?, hide: Int?, crop: Rc? = null, ground: Pair<Int, Int>? = null) {
+    if (ground != null) c.drawRect(0f, 0f, w, h, Paint().apply { isDither = true; shader = android.graphics.LinearGradient(0f, 0f, 0f, h, ground.first, ground.second, android.graphics.Shader.TileMode.CLAMP) })
     c.save()
+    // On a card, only the part kept shows, however much of the card is past it.
+    if (crop != null) {
+        c.save()
+        c.clipRect((crop.x - region.x) / region.w * w, (crop.y - region.y) / region.h * h, (crop.x + crop.w - region.x) / region.w * w, (crop.y + crop.h - region.y) / region.h * h)
+    }
+    if (crop != null) c.save()
     place(c, w, h, bmp, rotation, region)
     c.drawBitmap(bmp, 0f, 0f, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+    if (crop != null) { c.restore(); c.restore(); place(c, w, h, bmp, rotation, region) }
     val layers = (marks.strokes.map { it.id to (it as Any) } + marks.texts.map { it.id to (it as Any) }).sortedBy { it.first }
     for ((_, x) in layers) {
         if (x is InkStroke) paintStroke(c, x)
@@ -533,6 +593,7 @@ private class Editor {
     var rotation by mutableIntStateOf(0)
     var frame by mutableStateOf(START)
     var marks by mutableStateOf(NO_MARKS)
+    var spot by mutableStateOf(MIDDLE)
     val past = mutableStateListOf<Snap>()
     var cropping by mutableStateOf(false)
     var drawing by mutableStateOf(false)
@@ -575,18 +636,18 @@ private class Editor {
         rotation = to
     }
 
-    fun snapshot(kind: String) = Snap(rotation, frame, marks, kind)
+    fun snapshot(kind: String) = Snap(rotation, frame, marks, kind, spot)
     fun keep(s: Snap) {
         past.add(s)
         while (past.size > MAX_HISTORY) past.removeAt(0)
     }
     fun undo() {
         val last = past.removeLastOrNull() ?: return
-        turnTo(last.rotation); frame = last.frame; marks = last.marks
+        turnTo(last.rotation); frame = last.frame; marks = last.marks; spot = last.place
         morph++
     }
     val lastKind get() = past.lastOrNull()?.kind
-    val edited get() = rotation != 0 || frame.crop != FULL || marks.strokes.isNotEmpty() || marks.texts.isNotEmpty()
+    val edited get() = rotation != 0 || spot != MIDDLE || frame.crop != FULL || marks.strokes.isNotEmpty() || marks.texts.isNotEmpty()
     fun setText(m: Mark) { marks = marks.copy(texts = marks.texts.map { if (it.id == m.id) m else it }) }
     fun removeText(id: Int) { marks = marks.copy(texts = marks.texts.filter { it.id != id }) }
 }
@@ -615,7 +676,10 @@ fun PhotoEditor(
     allowOriginal: Boolean = false,
     keepOriginal: Boolean = false,
     initialHd: Boolean = false,
-    footer: (@Composable () -> Unit)? = null,
+    /** A story's: its card, 9 by 16, what stands along the card's top after close, and what stands over its caption. */
+    story: Boolean = false,
+    head: (@Composable RowScope.() -> Unit)? = null,
+    over: (@Composable () -> Unit)? = null,
     mentionPeople: List<uniffi.parley_core.Person> = emptyList(),
     onCancel: () -> Unit,
     onSend: suspend (EditedPhoto) -> Unit,
@@ -638,7 +702,7 @@ fun PhotoEditor(
 
     fun startCrop() { st.chosen = null; st.before = st.rotation to st.frame; st.cropping = true; st.morph++ }
     fun finishCrop() {
-        st.before?.let { (r, f) -> if (r != st.rotation || f != st.frame) st.keep(Snap(r, f, st.marks, "transform")) }
+        st.before?.let { (r, f) -> if (r != st.rotation || f != st.frame) { st.keep(Snap(r, f, st.marks, "transform", st.spot)); st.spot = MIDDLE } }
         st.before = null; st.cropping = false; st.morph++
     }
     fun cancelCrop() { st.before?.let { (r, f) -> st.turnTo(r); st.frame = f }; st.before = null; st.cropping = false; st.morph++ }
@@ -700,7 +764,7 @@ fun PhotoEditor(
         val bmp = st.bmp ?: return
         if (st.sending) return
         st.sending = true
-        val rotation = st.rotation; val crop = st.frame.crop; val marks = st.marks; val hd = st.hd
+        val spot = st.spot; val rotation = st.rotation; val crop = st.frame.crop; val marks = st.marks; val hd = st.hd
         val caption = if (st.viewOnce) "" else st.caption.trim()
         val once = st.viewOnce
         // The people the caption names with an @ (status-mentions.tsx): they are told, and see a mark on the update.
@@ -730,16 +794,18 @@ fun PhotoEditor(
             val photo = withContext(Dispatchers.Default) {
                 runCatching {
                     val (rw, rh) = rotatedSize(bmp.width, bmp.height, rotation)
+                    if (story) {
+                        val w = if (hd) 1440 else 1080; val h = w * 16 / 9
+                        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                        paintPicture(ACanvas(out), context, bmp, rotation, cardRegion(crop, rw, rh, spot), w.toFloat(), h.toFloat(), marks, null, null, crop, groundOf(bmp, rotation))
+                        return@runCatching packed(out, once)
+                    }
                     val cw = crop.w * rw; val ch = crop.h * rh
                     val k = min(1f, (if (hd) Photos.HD else Photos.STANDARD) / max(cw, ch))
                     val outW = max(1, (cw * k).roundToInt()); val outH = max(1, (ch * k).roundToInt())
                     val out = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
                     paintPicture(ACanvas(out), context, bmp, rotation, crop, outW.toFloat(), outH.toFloat(), marks, null, null)
-                    val bytes = ByteArrayOutputStream()
-                    val webp = Build.VERSION.SDK_INT >= 30
-                    @Suppress("DEPRECATION")
-                    out.compress(if (webp) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.JPEG, 86, bytes)
-                    Photos.Prepared(bytes.toByteArray(), if (webp) "image/webp" else "image/jpeg", outW, outH, if (once) "" else Photos.thumbOf(out), out)
+                    packed(out, once)
                 }.getOrNull()
             }
             if (photo == null) {
@@ -774,73 +840,23 @@ fun PhotoEditor(
     val imeNow = WindowInsets.ime
     val navNow = WindowInsets.navigationBars
 
-    Box(Modifier.fillMaxSize().background(STAGE).onGloballyPositioned { rootH = it.size.height.toFloat() }.semantics { contentDescription = t("media.editor.label") }) {
-        // The picture never shrinks for the keys or for a tray opening under it (WhatsApp's way): the stage keeps the size
-        // it has over the plain foot, and the foot (caption, the drawing tools with their colours) rides up over the picture's
-        // lower edge instead, on the keys when they are up.
-        val keysOpen by remember(density) { derivedStateOf { imeNow.getBottom(Density(density)) > 0 } }
-        Column(Modifier.fillMaxSize()) {
-            // ----- The top bar: what each mode offers -----
-            Box(Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 60.dp).padding(start = 8.dp, end = 8.dp, top = 10.dp, bottom = 8.dp).graphicsLayer { alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
-                val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
-                AnimatedContent(
-                    mode,
-                    transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 500f)) { -it / 6 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 8 }) },
-                    label = "top",
-                ) { m ->
-                    when (m) {
-                        "crop" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { TextKey(t("common.cancel")) { cancelCrop() } }
-                            Txt(t("media.editor.cropZoom"), P.type.headline.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-                            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                                val f = st.frame
-                                val changed = st.rotation != 0 || f.crop != FULL || f.view.w != 1f
-                                val shown by animateFloatAsState(if (changed) 1f else 0f, tween(150), label = "reset")
-                                if (shown > 0f) Box(Modifier.graphicsLayer { alpha = shown }) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
-                            }
-                        }
-                        "draw" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            ToolKey(Lucide.undo2, t("media.editor.undoStep"), enabled = st.lastKind == "draw") { if (st.lastKind == "draw") st.undo() }
-                            Spacer(Modifier.weight(1f))
-                            DoneKey { st.drawing = false; st.colourOpen = false }
-                        }
-                        else -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            ToolKey(Lucide.x, t("media.editor.close")) { onCancel() }
-                            Spacer(Modifier.weight(1f))
-                            AnimatedVisibility(st.past.isNotEmpty(), enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
-                                ToolKey(Lucide.undo2, t("media.editor.undoStep")) { st.undo() }
-                            }
-                            // HD: the photo goes at up to 2560 pixels instead of 1280.
-                            ToolKey(Glyphs.hd, t("media.hd.label"), enabled = settled, on = st.hd && !st.original, iconSize = 22.dp, stroke = 1.7f) {
-                                val next = !(st.hd && !st.original)
-                                st.hd = next
-                                st.original = false
-                                st.hint = next to System.currentTimeMillis()
-                            }
-                            ToolKey(Lucide.rotateCw, t("media.editor.rotate"), enabled = settled) { rotate() }
-                            ToolKey(Lucide.crop, t("media.editor.cropZoom"), enabled = settled) { startCrop() }
-                            ToolKey(Lucide.type, t("media.editor.addText"), enabled = settled) { openText(null, geoRef.value?.scale ?: 1f) }
-                            ToolKey(Lucide.smile, t("thread.emoji.stickers"), enabled = settled) {
-                                st.chosen = null
-                                // Emoji and the sticker packs (with Plus's sets and one's own), each put on the photo to move,
-                                // size and turn like a text.
-                                Sheets.show(t("thread.emoji.stickers")) { close ->
-                                    val scope = rememberCoroutineScope()
-                                    EmojiPanel(onPick = { e -> close(); addSticker(e) }, onSticker = { pick ->
-                                        close()
-                                        scope.launch { EditorArt.load(pick)?.let { key -> addSticker("art:$key", big = true) } }
-                                    }, onCreateSticker = { close(); makeOwn.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }, height = 380.dp)
-                                }
-                            }
-                            ToolKey(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
-                        }
-                    }
-                }
-            }
-
+    val (above, below) = app.parley.android.ui.updates.storyInsets()
+    BoxWithConstraints(Modifier.fillMaxSize().background(STAGE).onGloballyPositioned { rootH = it.size.height.toFloat() }.semantics { contentDescription = t("media.editor.label") }) {
+        // Laid out as every story is (updates/StoryFrame.kt): the card, or for a photo to a chat the whole room between the bars,
+        // the tools in one row under it. Neither the keyboard nor a drawer ever changes the picture's size: they come up over it.
+        val card = app.parley.android.ui.updates.StoryMeasure.card(maxWidth.value, maxHeight.value, above, below)
+        val screenH = maxHeight.value
+        val barRest = if (story) card.rest else below + 8f
+        val stageBox = if (story) Rc(card.left, card.top, card.width, card.height) else Rc(0f, above + 60f, maxWidth.value, (screenH - above - 60f - below - 8f - 48f - 60f).coerceAtLeast(80f))
+        val glass = app.parley.android.ui.components.rememberGlassSource(STAGE)
+        val focusHolder = androidx.compose.ui.platform.LocalFocusManager.current
             // ----- The stage -----
             var stageInRoot by remember { mutableStateOf(Offset.Zero) }
-            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { stageInRoot = it.positionInRoot() }) {
+            BoxWithConstraints(
+                Modifier.offset(stageBox.x.dp, stageBox.y.dp).size(stageBox.w.dp, stageBox.h.dp).glassSource(glass)
+                    .then(if (story) Modifier.clip(RoundedCornerShape(app.parley.android.ui.updates.StoryMeasure.RADIUS)) else Modifier)
+                    .onGloballyPositioned { stageInRoot = it.positionInRoot() },
+            ) {
                 val stageW = constraints.maxWidth.toFloat()
                 val stageH = constraints.maxHeight.toFloat()
                 stageWdp = stageW / density
@@ -851,7 +867,8 @@ fun PhotoEditor(
                     return@BoxWithConstraints
                 }
                 val (rw, rh) = rotatedSize(bmp.width, bmp.height, st.rotation)
-                val region = if (st.cropping) st.frame.view else st.frame.crop
+                val region = if (st.cropping) st.frame.view else if (story) cardRegion(st.frame.crop, rw, rh, st.spot) else st.frame.crop
+                val ground = remember(bmp, st.rotation, story) { if (story) groundOf(bmp, st.rotation) else null }
                 // The picture takes the whole width, edge to edge; while cropping it sits in a little, so the handles can be reached.
                 val pad = if (st.cropping) 28f * density else 0f
                 val (bw, bh) = fit(region.w * rw, region.h * rh, stageW - pad * 2, stageH - pad * 2)
@@ -913,7 +930,7 @@ fun PhotoEditor(
                                 st.typing != null -> {}
                                 st.drawing -> drawGesture(st, down, { g }, density)
                                 st.cropping -> cropGesture(st, down, { g }, minW, minH, density)
-                                else -> textGesture(st, down, { g }, density, viewConfiguration.touchSlop, context) { id -> openText(id, g.scale) }
+                                else -> textGesture(st, down, { g }, density, viewConfiguration.touchSlop, context, story, { focusHolder.clearFocus() }) { id -> openText(id, g.scale) }
                             }
                         }
                     },
@@ -929,11 +946,11 @@ fun PhotoEditor(
                                 val k = if (waiting) startK else turnScale.value
                                 scaleX = k; scaleY = k
                             }
-                            .then(if (st.cropping) Modifier else Modifier.clip(RoundedCornerShape(4.dp))),
+                            .then(if (st.cropping || story) Modifier else Modifier.clip(RoundedCornerShape(4.dp))),
                     ) {
                         Canvas(Modifier.fillMaxSize()) {
                             st.liveTick
-                            drawIntoCanvas { c -> paintPicture(c.nativeCanvas, context, bmp, st.rotation, shownRegion, size.width, size.height, st.marks, st.live, st.typing?.id ?: st.dragging) }
+                            drawIntoCanvas { c -> paintPicture(c.nativeCanvas, context, bmp, st.rotation, shownRegion, size.width, size.height, st.marks, st.live, st.typing?.id ?: st.dragging, if (story && !st.cropping) st.frame.crop else null, if (st.cropping) null else ground) }
                         }
                     }
                     // The crop's frame comes in once the picture has nearly settled into its place for cropping.
@@ -966,99 +983,148 @@ fun PhotoEditor(
                 }
             }
 
-            // ----- The foot: what each mode offers -----
-            val navDp = with(LocalDensity.current) { navBottom.toDp() }
-            Box(
-                Modifier.fillMaxWidth().height(8.dp + 48.dp + 14.dp + navDp + (if (footer != null) 58.dp else 0.dp))
-                    .graphicsLayer { translationY = -(imeNow.getBottom(this) - navNow.getBottom(this)).coerceAtLeast(0).toFloat() }
-                    .padding(top = 8.dp).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
-                contentAlignment = Alignment.BottomCenter,
-            ) {
-                val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
-                AnimatedContent(
-                    // The fade rides on the dock's own full height: on the short foot it would fade in only its lower half,
-                    // the rest (the tools' tops, the colours) popping in after.
-                    modifier = Modifier.wrapContentHeight(Alignment.Bottom, unbounded = true).graphicsLayer { alpha = footAlpha }
-                        // Stepped aside for the bin, a press on it only puts the picked one down.
-                        .then(if (picked) Modifier.pointerInput(Unit) {
-                            awaitEachGesture {
-                                val d = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
-                                d.changes.forEach { it.consume() }
-                                st.chosen = null
-                            }
-                        } else Modifier),
-                    targetState = mode,
-                    transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 420f)) { it / 4 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 6 }) },
-                    contentAlignment = Alignment.BottomCenter,
-                    label = "foot",
-                ) { m ->
-                    when (m) {
-                        "crop" -> {
-                            val zoom = 1 / st.frame.view.w
-                            fun zoomTo(z: Float) {
-                                val g = geoRef.value ?: return
-                                val f = st.frame
-                                st.frame = zoomAbout(f, z, f.crop.x + f.crop.w / 2, f.crop.y + f.crop.h / 2, MIN_CROP_DP * density / max(1f, g.w), MIN_CROP_DP * density / max(1f, g.h))
-                            }
-                            Row(Modifier.fillMaxWidth().widthIn(max = 640.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ToolKey(Lucide.zoomOut, t("media.photo.zoomOut"), enabled = zoom > 1.001f) { zoomTo(zoom - ZOOM_STEP) }
-                                RangeSlider(t("media.photo.zoom"), (zoom - 1) / (MAX_ZOOM - 1), Modifier.weight(1f), preview = { Txt("%.1f×".format(zoom), P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold) }) { zoomTo(1 + it * (MAX_ZOOM - 1)) }
-                                ToolKey(Lucide.zoomIn, t("media.photo.zoomIn"), enabled = zoom < MAX_ZOOM - 0.001f) { zoomTo(zoom + ZOOM_STEP) }
-                                Spacer(Modifier.width(8.dp))
-                                DoneKey { finishCrop() }
-                            }
+        // ----- Along the top: what each mode offers -----
+        app.parley.android.ui.components.GlassOver(glass) {
+        val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
+        Box(Modifier.fillMaxWidth().padding(start = stageBox.x.dp, end = stageBox.x.dp, top = (if (story) card.top else above).dp).padding(8.dp).heightIn(min = 44.dp).graphicsLayer { alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
+            AnimatedContent(
+                mode,
+                transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 500f)) { -it / 6 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 8 }) },
+                label = "top",
+            ) { m ->
+                when (m) {
+                    "crop" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { TextKey(t("common.cancel")) { cancelCrop() } }
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                            val f = st.frame
+                            val changed = st.rotation != 0 || f.crop != FULL || f.view.w != 1f
+                            val shown by animateFloatAsState(if (changed) 1f else 0f, tween(150), label = "reset")
+                            if (shown > 0f) Box(Modifier.graphicsLayer { alpha = shown }) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
                         }
-                        "draw" -> DrawDock(st)
-                        else -> Column(Modifier.fillMaxWidth().widthIn(max = 600.dp)) {
-                            // An @ being typed in the caption: the people it can name, to pick one (status-mentions.tsx useMentionPicker).
-                            val asking = if (mentionPeople.isNotEmpty() && !st.viewOnce) mentionQuery(st.caption) else null
-                            if (asking != null) MentionList(asking, mentionPeople, false) { name -> st.caption = st.caption.dropLast(asking.length + 1) + "@" + name + " " }
-                            if (st.original && st.edited) Txt(t("media.editor.originalNoEdits"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.65f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(
-                                    Modifier.weight(1f).height(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).padding(start = 16.dp, end = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Box(Modifier.weight(1f)) {
-                                        val once = st.viewOnce
-                                        if (once || st.caption.isEmpty()) Txt(if (once) t("media.editor.noCaption") else t("media.editor.caption"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1)
-                                        if (!once) BasicTextField(
-                                            st.caption,
-                                            { if (it.length <= maxCaption) st.caption = it },
-                                            textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White),
-                                            cursorBrush = SolidColor(Color.White),
-                                            singleLine = true,
-                                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
-                                            keyboardActions = KeyboardActions(onSend = { send() }),
-                                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("media.editor.captionLabel") },
-                                        )
-                                    }
-                                    if (allowOriginal) Box(
-                                        Modifier.size(36.dp).clip(CircleShape).then(if (st.original) Modifier.brightMetal(CircleShape) else Modifier)
-                                            .semantics { contentDescription = t("media.sendOriginal"); role = Role.Switch }
-                                            .press(scaleTo = 0.92f, haptic = true) { st.original = !st.original },
-                                        contentAlignment = Alignment.Center,
-                                    ) { Icon(Lucide.fileImage, if (st.original) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.75f), size = 20.dp, stroke = if (st.original) 2.1f else 1.8f) }
-                                    if (allowViewOnce) ViewOnceKey(st.viewOnce) { st.viewOnce = !st.viewOnce }
-                                }
-                                Box(
-                                    Modifier.size(48.dp).brightMetal(CircleShape).semantics { contentDescription = sendLabel; role = Role.Button }
-                                        .press(enabled = settled && !st.sending, scaleTo = 0.92f, haptic = true) { send() },
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    if (st.sending) Spinner(Color(0xFF1F1D1A), 20.dp) else Icon(Glyphs.send, Color(0xFF1F1D1A), size = 20.dp, stroke = 2f)
-                                }
-                            }
-                            // Who it goes to and the like stay below, under the keys, while the caption is being written.
-                            footer?.let { f -> AnimatedVisibility(!keysOpen, enter = fadeIn(tween(160)) + expandVertically(), exit = fadeOut(tween(100)) + shrinkVertically()) { Column { Spacer(Modifier.height(10.dp)); f() } } }
+                    }
+                    "draw" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        StageButton(t("media.editor.undoStep"), false, enabled = st.lastKind == "draw", onClick = { if (st.lastKind == "draw") st.undo() }) { Icon(Lucide.undo2, it, size = 20.dp, stroke = 2f) }
+                        Spacer(Modifier.weight(1f))
+                        DoneKey { st.drawing = false; st.colourOpen = false }
+                    }
+                    else -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StageButton(t("media.editor.close"), false, onClick = { onCancel() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
+                        if (head == null) Spacer(Modifier.weight(1f))
+                        // HD: the photo goes at up to 2560 pixels instead of 1280.
+                        head?.invoke(this)
+                        AnimatedVisibility(st.past.isNotEmpty(), enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
+                            StageButton(t("media.editor.undoStep"), false, onClick = { st.undo() }) { Icon(Lucide.undo2, it, size = 20.dp, stroke = 2f) }
                         }
+                        StageButton(t("media.hd.label"), false, pressed = st.hd && !st.original, enabled = settled, onClick = {
+                            val next = !(st.hd && !st.original)
+                            st.hd = next
+                            st.original = false
+                            st.hint = next to System.currentTimeMillis()
+                        }) { Icon(Glyphs.hd, it, size = 22.dp, stroke = 1.8f) }
                     }
                 }
             }
         }
 
+        // ----- The caption, along the card's foot; it rides up on the keys alone, over the tools -----
+        val capRest = if (story) screenH - card.bottom + 8f else barRest + 48f + 8f
+        val capAlpha by animateFloatAsState(if (mode == "main") 1f else 0f, tween(180), label = "caption")
+        if (capAlpha > 0f) Column(
+            Modifier.align(Alignment.BottomCenter).padding(start = (stageBox.x + 8f).dp, end = (stageBox.x + 8f).dp, bottom = capRest.dp).widthIn(max = 600.dp).fillMaxWidth()
+                .ridesOnKeys(capRest - 8f).graphicsLayer { alpha = footAlpha * capAlpha },
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+                // An @ being typed in the caption: the people it can name, to pick one (status-mentions.tsx useMentionPicker).
+                val asking = if (mentionPeople.isNotEmpty() && !st.viewOnce) mentionQuery(st.caption) else null
+                if (asking != null) MentionList(asking, mentionPeople, false) { name -> st.caption = st.caption.dropLast(asking.length + 1) + "@" + name + " " }
+                if (st.original && st.edited) Txt(t("media.editor.originalNoEdits"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.65f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                over?.invoke()
+                Row(
+                    Modifier.fillMaxWidth().height(44.dp).glassDark(CircleShape).padding(start = 16.dp, end = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.weight(1f)) {
+                        val once = st.viewOnce
+                        if (once || st.caption.isEmpty()) Txt(if (once) t("media.editor.noCaption") else t("media.editor.caption"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1)
+                        if (!once) BasicTextField(
+                            st.caption,
+                            { if (it.length <= maxCaption) st.caption = it },
+                            textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White),
+                            cursorBrush = SolidColor(Color.White),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(onDone = { focusHolder.clearFocus() }),
+                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("media.editor.captionLabel") },
+                        )
+                    }
+                    if (allowOriginal) Box(
+                        Modifier.size(36.dp).clip(CircleShape).then(if (st.original) Modifier.brightMetal(CircleShape) else Modifier)
+                            .semantics { contentDescription = t("media.sendOriginal"); role = Role.Switch }
+                            .press(scaleTo = 0.92f, haptic = true) { st.original = !st.original },
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(Lucide.fileImage, if (st.original) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.75f), size = 20.dp, stroke = if (st.original) 2.1f else 1.8f) }
+                    if (allowViewOnce) ViewOnceKey(st.viewOnce) { st.viewOnce = !st.viewOnce }
+                }
+        }
+
+        // ----- Under the card: the tools in one row, and Send -----
+        AnimatedContent(
+            modifier = Modifier.align(Alignment.BottomCenter).wrapContentHeight(Alignment.Bottom, unbounded = true).graphicsLayer { alpha = footAlpha }
+                // Stepped aside for the bin, a press on it only puts the picked one down.
+                .then(if (picked) Modifier.pointerInput(Unit) {
+                    awaitEachGesture {
+                        val d = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                        d.changes.forEach { it.consume() }
+                        st.chosen = null
+                    }
+                } else Modifier),
+            targetState = mode,
+            transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 420f)) { it / 4 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 6 }) },
+            contentAlignment = Alignment.BottomCenter,
+            label = "foot",
+        ) { m ->
+            when (m) {
+                "crop" -> {
+                    val zoom = 1 / st.frame.view.w
+                    fun zoomTo(z: Float) {
+                        val g = geoRef.value ?: return
+                        val f = st.frame
+                        st.frame = zoomAbout(f, z, f.crop.x + f.crop.w / 2, f.crop.y + f.crop.h / 2, MIN_CROP_DP * density / max(1f, g.w), MIN_CROP_DP * density / max(1f, g.h))
+                    }
+                    Row(Modifier.padding(start = 16.dp, end = 16.dp, bottom = barRest.dp).fillMaxWidth().widthIn(max = 640.dp).height(48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        StageButton(t("media.editor.rotate"), false, enabled = settled, onClick = { rotate() }) { Icon(Lucide.rotateCw, it, size = 20.dp, stroke = 2f) }
+                        RangeSlider(t("media.photo.zoom"), (zoom - 1) / (MAX_ZOOM - 1), Modifier.weight(1f)) { zoomTo(1 + it * (MAX_ZOOM - 1)) }
+                        DoneKey { finishCrop() }
+                    }
+                }
+                "draw" -> Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = (below + 8f).dp)) { DrawDock(st) }
+                else -> StoryBar(
+                    Modifier.padding(bottom = barRest.dp).widthIn(max = 640.dp),
+                    tools = {
+                        StoryTool(Lucide.crop, t("media.editor.cropZoom"), enabled = settled) { startCrop() }
+                        StoryTool(Lucide.type, t("media.editor.addText"), enabled = settled) { openText(null, geoRef.value?.scale ?: 1f) }
+                        StoryTool(Lucide.sticker, t("thread.emoji.stickers"), enabled = settled) {
+                            st.chosen = null
+                            // Emoji and the sticker packs (with Plus's sets and one's own), each put on the photo to move,
+                            // size and turn like a text.
+                            Sheets.show(t("thread.emoji.stickers")) { close ->
+                                val scope = rememberCoroutineScope()
+                                EmojiPanel(onPick = { e -> close(); addSticker(e) }, onSticker = { pick ->
+                                    close()
+                                    scope.launch { EditorArt.load(pick)?.let { key -> addSticker("art:$key", big = true) } }
+                                }, onCreateSticker = { close(); makeOwn.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }, height = 380.dp)
+                            }
+                        }
+                        StoryTool(Lucide.pencil, t("media.editor.draw"), enabled = settled) { st.chosen = null; st.colourOpen = false; st.drawing = true }
+                    },
+                    send = { SendKey(sendLabel, settled && !st.sending, st.sending) { send() } },
+                )
+            }
+        }
+        }
+
         // HD on or off, said for a moment under the bar.
-        AnimatedVisibility(st.hint != null, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 66.dp), enter = fadeIn(tween(150)), exit = fadeOut(tween(150))) {
+        AnimatedVisibility(st.hint != null, Modifier.align(Alignment.TopCenter).padding(top = ((if (story) card.top else above) + 62f).dp), enter = fadeIn(tween(150)), exit = fadeOut(tween(150))) {
             val on = st.hint?.first == true
             Row(Modifier.glassDarkPill().padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Glyphs.hd, if (on) Color.White else Color.White.copy(alpha = 0.55f), size = 18.dp, stroke = 1.8f)
@@ -1089,6 +1155,15 @@ fun PhotoEditor(
         // Writing: the photo dims, the words are written large in the middle, and their looks sit above the keyboard.
         st.typing?.let { ty -> TextWriter(ty, stageWdp) { finishText(stageWdp) } }
     }
+}
+
+// The finished picture, as a file to send.
+private fun packed(out: Bitmap, once: Boolean): Photos.Prepared {
+    val bytes = ByteArrayOutputStream()
+    val webp = Build.VERSION.SDK_INT >= 30
+    @Suppress("DEPRECATION")
+    out.compress(if (webp) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.JPEG, 88, bytes)
+    return Photos.Prepared(bytes.toByteArray(), if (webp) "image/webp" else "image/jpeg", out.width, out.height, if (once) "" else Photos.thumbOf(out), out)
 }
 
 // ----- Gestures on the stage -----
@@ -1216,18 +1291,40 @@ private suspend fun AwaitPointerEventScope.cropGesture(st: Editor, down: Pointer
 }
 
 // A finger on a text: drag it, pinch to size and turn it, tap to write in it again (a sticker is picked instead).
-private suspend fun AwaitPointerEventScope.textGesture(st: Editor, down: PointerInputChange, geo: () -> Geo, density: Float, slop: Float, context: Context, onEdit: (Int) -> Unit) {
+private suspend fun AwaitPointerEventScope.textGesture(st: Editor, down: PointerInputChange, geo: () -> Geo, density: Float, slop: Float, context: Context, story: Boolean, onBare: () -> Unit, onEdit: (Int) -> Unit) {
     val g = geo()
     val hit = st.marks.texts.sortedByDescending { it.id }.firstOrNull { m -> hits(g, m, down.position, density, context) }
     if (hit == null) {
-        // A tap on the picture puts the picked one down.
+        // A tap on the picture puts the picked one down, and the keys away. On a story's card one finger moves the photo and
+        // two size it, what is drawn and written on the card staying where it is.
         var moved = false
+        val before = st.snapshot("transform")
         while (true) {
             val ev = awaitPointerEvent()
-            val c = ev.changes.firstOrNull { it.id == down.id } ?: break
-            if ((c.position - down.position).getDistance() > slop) moved = true
-            if (!c.pressed) break
+            val on = ev.changes.filter { it.pressed }
+            if (on.isEmpty()) break
+            if (!moved && on.size < 2 && (on[0].position - down.position).getDistance() <= slop) continue
+            val first = !moved
+            moved = true
+            if (!story) continue
+            val now = geo()
+            val pan = if (first && on.size < 2) Offset.Zero else ev.calculatePan()
+            val p = st.spot
+            val zoom = clampF(p.zoom * (if (on.size >= 2) ev.calculateZoom() else 1f), 0.4f, 5f)
+            val z = zoom / p.zoom
+            val c = ev.calculateCentroid(useCurrent = false).takeIf { it.isSpecified } ?: Offset(now.w / 2, now.h / 2)
+            val ox = (c.x - now.w / 2) / now.w; val oy = (c.y - now.h / 2) / now.w
+            // Its middle never leaves the card, so it can always be found again.
+            val next = Place(zoom, clampF(ox + (p.dx - ox) * z + pan.x / now.w, -0.5f, 0.5f), clampF(oy + (p.dy - oy) * z + pan.y / now.w, -0.85f, 0.85f))
+            if (next != p) {
+                val (rw, rh) = if (now.rotation % 180 != 0) now.ph to now.pw else now.pw to now.ph
+                st.marks = stay(st.marks, now.pw, now.ph, now.rotation, cardRegion(st.frame.crop, rw, rh, p), cardRegion(st.frame.crop, rw, rh, next))
+                st.spot = next
+            }
+            on.forEach { it.consume() }
         }
+        if (moved && story) st.keep(before)
+        if (!moved) onBare()
         if (!moved) st.chosen = null
         return
     }
@@ -1453,8 +1550,7 @@ private fun ViewOnceKey(on: Boolean, onClick: () -> Unit) {
 
 /** The range the website draws: a 6-high track filled white up to the value, and a metal thumb 22 across. */
 @Composable
-private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, preview: (@Composable () -> Unit)? = null, onChange: (Float) -> Unit) {
-    var held by remember { mutableStateOf(false) }
+private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, onChange: (Float) -> Unit) {
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val changeNow by rememberUpdatedState(onChange)
     BoxWithConstraints(
@@ -1463,14 +1559,12 @@ private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifi
                 val down = awaitFirstDown()
                 fun at(x: Float) { val f = ((x - 11.dp.toPx()) / (size.width - 22.dp.toPx())).coerceIn(0f, 1f); changeNow(if (rtl) 1 - f else f) }
                 at(down.position.x); down.consume()
-                held = true
                 while (true) {
                     val ev = awaitPointerEvent()
                     val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                     if (!ch.pressed) break
                     at(ch.position.x); ch.consume()
                 }
-                held = false
             }
         },
         contentAlignment = Alignment.CenterStart,
@@ -1480,16 +1574,15 @@ private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifi
         Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)))
         Box(Modifier.align(if (rtl) Alignment.CenterEnd else Alignment.CenterStart).fillMaxWidth(f).height(6.dp).clip(CircleShape).background(Color.White))
         Box(Modifier.offset(x = (maxWidth - 22.dp) * shown).size(22.dp).brightMetal(CircleShape))
-        if (preview != null) SlideBubble(held, Modifier.offset(x = (maxWidth - 22.dp) * shown), 22.dp) { Box(Modifier.padding(horizontal = 6.dp)) { preview() } }
     }
 }
 
 /** SizeSlider: the slider between a small mark and a large one. */
 @Composable
-private fun SizeSlider(label: String, value: Float, lo: Float, hi: Float, start: @Composable () -> Unit, end: @Composable () -> Unit, preview: (@Composable () -> Unit)? = null, onChange: (Float) -> Unit) {
+private fun SizeSlider(label: String, value: Float, lo: Float, hi: Float, start: @Composable () -> Unit, end: @Composable () -> Unit, onChange: (Float) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) { start() }
-        RangeSlider(label, (value - lo) / (hi - lo), Modifier.weight(1f), preview = preview ?: { Txt(app.parley.android.data.Fmt.number(value.roundToInt()), P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold) }) { onChange((lo + it * (hi - lo)).roundToInt().toFloat()) }
+        RangeSlider(label, (value - lo) / (hi - lo), Modifier.weight(1f)) { onChange((lo + it * (hi - lo)).roundToInt().toFloat()) }
         Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) { end() }
     }
 }
@@ -1502,6 +1595,15 @@ private fun Squiggle(thick: Boolean, color: Color) {
         path.transform(androidx.compose.ui.graphics.Matrix().apply { scale(s, s) })
         drawPath(path, color, style = Stroke((if (thick) 4.2f else 1.5f) * s, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
     }
+}
+
+/** Send, at the end of the row of tools: 48 across, bright metal, a spinner while it goes. */
+@Composable
+private fun SendKey(label: String, enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.size(48.dp).brightMetal(CircleShape).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { if (busy) Spinner(Color(0xFF1F1D1A), 20.dp) else Icon(Glyphs.send, Color(0xFF1F1D1A), size = 20.dp, stroke = 2f) }
 }
 
 /** The dark dock the drawing tools come in: the tools and the colour wheel in a light capsule, the stroke size under it. */
@@ -1646,7 +1748,6 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
                             SizeSlider(t("media.editor.textSize"), ty.px, TEXT_MIN, TEXT_MAX,
                                 { Txt("A", P.type.footnote.copy(fontSize = 12.sp, lineHeight = 12.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.Bold) },
                                 { Txt("A", P.type.title.copy(fontSize = 21.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.Bold) },
-                                preview = { Txt("Aa", P.type.headline.copy(fontSize = (ty.px * 0.62f).coerceIn(12f, 40f).sp, lineHeight = (ty.px * 0.76f).coerceIn(16f, 48f).sp), color = Color.White) },
                             ) { ty.px = it }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 TEXT_STYLES.forEach { s ->

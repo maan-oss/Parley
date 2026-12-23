@@ -275,7 +275,8 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         writing = Typing(null, d?.text ?: "", d?.color ?: look.first, d?.look ?: look.second, d?.font ?: look.third, px, px)
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFF0B0B0A)).semantics { contentDescription = t("status.newUpdate") }) {
+    val focusHolder = androidx.compose.ui.platform.LocalFocusManager.current
+    BoxWithConstraints(Modifier.fillMaxSize().background(StoryMeasure.GROUND).semantics { contentDescription = t("status.newUpdate") }) {
         val stageW = constraints.maxWidth / density
         val stageH = constraints.maxHeight / density
         val view = if (cropping != null) full else kept
@@ -284,9 +285,10 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         val dens = LocalDensity.current
         val barTop = WindowInsets.statusBars.getTop(dens) / density
         val barFoot = WindowInsets.navigationBars.getBottom(dens) / density
+        val card = StoryMeasure.card(stageW, stageH, barTop, barFoot)
         val cropTop = barTop + CROP_TOP
         val cropFoot = barFoot + CROP_FOOT
-        val area = if (cropping != null) VRect(16f, cropTop, max(40f, stageW - 32), max(40f, stageH - cropTop - cropFoot)) else VRect(0f, 0f, stageW, stageH)
+        val area = if (cropping != null) VRect(16f, cropTop, max(40f, stageW - 32), max(40f, stageH - cropTop - cropFoot)) else VRect(card.left, card.top, card.width, card.height)
         // Writing on it: everything round the picture steps away, the words have it to themselves.
         val chrome by animateFloatAsState(if (writing != null) 0f else 1f, tween(200), label = "chrome")
         val k = min(area.width / view.width, area.height / view.height)
@@ -298,10 +300,13 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         val vl by animateFloatAsState(view.left, glide, label = "vl"); val vt by animateFloatAsState(view.top, glide, label = "vt")
         val spin by animateFloatAsState(if (flip) -turns * 90f else turns * 90f, glide, label = "turn")
 
+        // The card the clip is seen on (StoryFrame.kt), its corners rounded; with the crop tool open, only the ground.
+        val onCard by animateFloatAsState(if (cropping != null) 0f else 1f, tween(200), label = "card")
+        Box(Modifier.offset(card.left.dp, card.top.dp).size(card.width.dp, card.height.dp).graphicsLayer { alpha = onCard }.clip(RoundedCornerShape(StoryMeasure.RADIUS)).background(Color(0xFF161614)))
         // The clip: all of the turned picture with the crop tool open, the part kept otherwise.
         Box(
-            Modifier.offset(bl.dp, bt.dp).size(bw.dp, bh.dp).then(if (cropping == null) Modifier.clip(RoundedCornerShape(0.dp)) else Modifier)
-                .pointerInput(cropping != null) { detectTapGestures { if (cropping == null) { if (picked != null) picked = null else paused = !paused } } },
+            Modifier.offset(bl.dp, bt.dp).size(bw.dp, bh.dp).then(if (cropping == null) Modifier.clip(RoundedCornerShape(if (box.height > card.height - 24f) StoryMeasure.RADIUS else 0.dp)) else Modifier)
+                .pointerInput(cropping != null) { detectTapGestures { focusHolder.clearFocus(); if (cropping == null) { if (picked != null) picked = null else paused = !paused } } },
         ) {
             Box(Modifier.offset((-vl * kk).dp, (-vt * kk).dp).size((RW * kk).dp, (RH * kk).dp)) {
                 androidx.media3.ui.compose.PlayerSurface(
@@ -330,27 +335,64 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
             }
         }
 
-        // The top: close and the tools, the filmstrip under them; the crop tool's own bar while it is open.
-        Column(Modifier.fillMaxWidth().graphicsLayer { alpha = chrome }.background(Brush.verticalGradient(if (cropping != null) listOf(Color.Transparent, Color.Transparent) else listOf(Color.Black.copy(alpha = 0.6f), Color.Black.copy(alpha = 0.25f), Color.Transparent)))) {
+        // On the card, along its top: close, who sees it and when, HD and the sound; the crop tool's own bar while it is open.
+        Box(Modifier.fillMaxWidth().padding(start = (if (cropping != null) 0f else card.left).dp, end = (if (cropping != null) 0f else card.left).dp, top = (if (cropping != null) barTop else card.top).dp).padding(StoryMeasure.EDGE.dp).graphicsLayer { alpha = chrome }) {
             AnimatedContent(cropping != null, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { -it / 8 }) togetherWith fadeOut(tween(120)) }, label = "top") { inCrop ->
-                if (inCrop) Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        Box(Modifier.height(40.dp).glassDark(CircleShape).press(scaleTo = 0.96f) { cancelCrop() }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-                            Txt(t("common.cancel"), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color.White, weight = FontWeight.SemiBold)
-                        }
+                if (inCrop) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.height(44.dp).glassDark(CircleShape).press { cancelCrop() }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+                        Txt(t("common.cancel"), P.type.body.copy(fontSize = 15.sp, lineHeight = 19.sp), color = Color.White, weight = FontWeight.SemiBold)
                     }
-                    Txt(t("media.editor.crop"), P.type.headline.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White, weight = FontWeight.SemiBold)
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { MetalKey(t("common.done")) { doneCrop() } }
-                } else Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
-                        Spacer(Modifier.weight(1f))
-                        Box(Modifier.size(40.dp).then(if (hdOn) Modifier.clip(CircleShape).background(Color.White) else Modifier.glassDark(CircleShape)).semantics { contentDescription = t("media.hd.label"); role = Role.Switch }.press(scaleTo = 0.92f) { toggleHd() }, contentAlignment = Alignment.Center) {
-                            Icon(Glyphs.hd, if (hdOn) Color(0xFF0D0D0C) else Color.White, size = 22.dp, stroke = 1.7f)
-                        }
-                        StageButton(if (mute) t("status.story.unmute") else t("status.story.mute"), false, pressed = mute, onClick = { mute = !mute }) { Icon(if (mute) Lucide.volumeX else Lucide.volume2, it, size = 19.dp, stroke = 2f) }
-                        StageButton(t("media.editor.cropZoom"), false, onClick = { openCrop() }) { Icon(Lucide.crop, it, size = 19.dp, stroke = 2f) }
-                        StageButton(t("thread.emoji.stickers"), false, enabled = decor.size < DECOR_MAX, onClick = {
+                    Spacer(Modifier.weight(1f))
+                    MetalKey(t("common.done")) { doneCrop() }
+                } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
+                    AudienceChips(choice, false, Modifier.weight(1f))
+                    StageButton(t("media.hd.label"), false, pressed = hdOn, onClick = { toggleHd() }) { Icon(Glyphs.hd, it, size = 22.dp, stroke = 1.8f) }
+                    StageButton(if (mute) t("status.story.unmute") else t("status.story.mute"), false, pressed = mute, onClick = { mute = !mute }) { Icon(if (mute) Lucide.volumeX else Lucide.volume2, it, size = 20.dp, stroke = 2f) }
+                }
+            }
+        }
+        // A note for a moment under the bar: HD on or off, or how long a clip HD fits.
+        Box(Modifier.fillMaxWidth().padding(top = (card.top + 62f).dp), contentAlignment = Alignment.Center) { HdNote(note?.first) }
+
+        // The card's foot: the filmstrip, then the caption, which rides up on the keys alone.
+        val capRest = stageH - card.bottom + StoryMeasure.EDGE
+        val main = cropping == null
+        val mainA by animateFloatAsState(if (main) 1f else 0f, tween(200), label = "foot")
+        if (mainA > 0f) Column(
+            Modifier.align(Alignment.BottomCenter).padding(start = (card.left + StoryMeasure.EDGE).dp, end = (card.left + StoryMeasure.EDGE).dp, bottom = (capRest + 52f).dp).fillMaxWidth().graphicsLayer { alpha = chrome * mainA },
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (v.durationS > MAX_SECONDS + 0.5) Txt(t("media.editor.trimLong", "max" to MAX_SECONDS.toInt()), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.8f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            ClipTrimmer(v.durationS, MAX_SECONDS, start, end, frames, rotate, flip, { player.currentPosition / 1000.0 }, onHold = { held ->
+                // While an end is pulled the picture jumps to the nearest key frame, quick enough to keep up with the
+                // finger; let go, it lands on the exact moment.
+                trimming = held
+                player.setSeekParameters(if (held) androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC else androidx.media3.exoplayer.SeekParameters.EXACT)
+                if (!held) player.seekTo((start * 1000).toLong())
+            }) { s, e, moved -> changeStretch(s, e, moved) }
+        }
+        if (mainA > 0f) Box(Modifier.align(Alignment.BottomCenter).padding(start = (card.left + StoryMeasure.EDGE).dp, end = (card.left + StoryMeasure.EDGE).dp, bottom = capRest.dp).ridesOnKeys(capRest - 8f).graphicsLayer { alpha = chrome * mainA }) {
+            Box(Modifier.fillMaxWidth().captionField(), contentAlignment = Alignment.CenterStart) {
+                if (caption.isEmpty()) Txt(t("status.compose.captionPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.55f), maxLines = 1)
+                BasicTextField(
+                    caption, { if (it.length <= 700) caption = it },
+                    textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White), cursorBrush = SolidColor(Color.White), singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { focusHolder.clearFocus() }),
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("status.compose.caption") },
+                )
+            }
+        }
+
+        // Under the card: the tools and Send; the crop tool's shapes and turns while it is open.
+        AnimatedContent(main, Modifier.align(Alignment.BottomCenter).graphicsLayer { alpha = chrome }, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 6 }) togetherWith fadeOut(tween(120)) }, contentAlignment = Alignment.BottomCenter, label = "bar") { on ->
+            if (on) StoryBar(
+                Modifier.padding(bottom = card.rest.dp),
+                tools = {
+                    StoryTool(Lucide.crop, t("media.editor.cropZoom")) { openCrop() }
+                    StoryTool(Lucide.type, t("media.editor.addText"), enabled = decor.size < DECOR_MAX) { openText(null) }
+                    StoryTool(Lucide.sticker, t("thread.emoji.stickers"), enabled = decor.size < DECOR_MAX) {
                             picked = null
                             stickerTray("dusk", mentionOff = decor.count { it.kind == "mention" } >= 10, stickers = false) { pick ->
                                 decorKey++
@@ -360,27 +402,34 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
                                     addDecor(Decor("d$decorKey", "mention", id = p.id, name = p.name).also { it.x = x; it.dy = dy })
                                 } else addDecor(Decor("d$decorKey", "emoji", e = pick).also { it.x = x; it.dy = dy })
                             }
-                        }) { Icon(Lucide.sticker, it, size = 19.dp, stroke = 1.8f) }
-                        StageButton(t("media.editor.addText"), false, enabled = decor.size < DECOR_MAX, onClick = { openText(null) }) { Icon(Lucide.type, it, size = 19.dp, stroke = 2f) }
+                        }
+                },
+                send = {
+                    if (sending) Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { Spinner(Color.White, 22.dp) }
+                    else ShareButton(t("status.compose.shareVideo"), true, false, later = choice.at != null) {
+                        sending = true
+                        player.playWhenReady = false
+                        val edit = Videos.Edit(start, end, rotate, flip, crop?.let { android.graphics.RectF(it.left, it.top, it.left + it.width, it.top + it.height) }, mute)
+                        val words = caption.trim()
+                        val placed = decor.toList()
+                        val later = choice.at
+                        scope.launch {
+                            val made = Videos.prepareEdited(context, uri, edit, hdOn)
+                            if (made == null) { sending = false; Toasts.show(t("errors.status.videoEditFailed")); return@launch }
+                            val extra = JSONObject()
+                            if (placed.isNotEmpty()) extra.put("decor", JSONArray(placed.map { it.json() }))
+                            val tags = placed.filter { it.kind == "mention" }
+                            if (tags.isNotEmpty()) extra.put("mentions", JSONArray(tags.take(10).map { JSONObject().put("id", it.id).put("name", it.name) }))
+                            val problem = repo.postEditedVideoStatus(made, words, choice.into(extra))
+                            if (problem == null) {
+                                nav.pop()
+                                if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
+                            } else { sending = false; Toasts.show(problem) }
+                        }
                     }
-                    ClipTrimmer(v.durationS, MAX_SECONDS, start, end, frames, rotate, flip, { player.currentPosition / 1000.0 }, onHold = { held ->
-                        // While an end is pulled the picture jumps to the nearest key frame, quick enough to keep up with the
-                        // finger; let go, it lands on the exact moment.
-                        trimming = held
-                        player.setSeekParameters(if (held) androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC else androidx.media3.exoplayer.SeekParameters.EXACT)
-                        if (!held) player.seekTo((start * 1000).toLong())
-                    }) { s, e, moved -> changeStretch(s, e, moved) }
-                    if (v.durationS > MAX_SECONDS + 0.5) Txt(t("media.editor.trimLong", "max" to MAX_SECONDS.toInt()), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.7f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp))
-                }
-            }
-            // A note for a moment under the bar: HD on or off, or how long a clip HD fits.
-            Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) { HdNote(note?.first) }
-        }
-
-        // The foot: the caption, Share and who sees it; the crop tool's shapes and turns while it is open.
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = chrome }.background(Brush.verticalGradient(if (cropping != null) listOf(Color.Transparent, Color.Transparent) else listOf(Color.Transparent, Color.Black.copy(alpha = 0.4f), Color.Black.copy(alpha = 0.75f)))).imePadding().navigationBarsPadding()) {
-            AnimatedContent(cropping != null, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 6 }) togetherWith fadeOut(tween(120)) }, label = "foot") { inCrop ->
-                if (inCrop) Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 6.dp, top = 14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                },
+            )
+            else Column(Modifier.fillMaxWidth().padding(bottom = barFoot.dp).padding(start = 12.dp, end = 12.dp, bottom = 6.dp, top = 14.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Shapes(aspect, RW, RH) { a ->
                         aspect = a
                         ratioOf(a, RW, RH)?.let { r -> draft = largest(r, RW, RH, frame) }
@@ -402,42 +451,6 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
                             Txt(t("media.editor.reset"), P.type.body.copy(fontSize = 14.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.SemiBold)
                         }
                     }
-                } else Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 14.dp, top = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(Modifier.weight(1f).height(48.dp).glassDark(CircleShape).padding(horizontal = 20.dp), contentAlignment = Alignment.CenterStart) {
-                            if (caption.isEmpty()) Txt(t("status.compose.captionPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.55f), maxLines = 1)
-                            BasicTextField(
-                                caption, { if (it.length <= 700) caption = it },
-                                textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White), cursorBrush = SolidColor(Color.White), singleLine = true,
-                                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("status.compose.caption") },
-                            )
-                        }
-                        if (sending) Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { Spinner(Color.White, 22.dp) }
-                        else ShareButton(t("status.compose.shareVideo"), true, false, later = choice.at != null) {
-                            sending = true
-                            player.playWhenReady = false
-                            val edit = Videos.Edit(start, end, rotate, flip, crop?.let { android.graphics.RectF(it.left, it.top, it.left + it.width, it.top + it.height) }, mute)
-                            val words = caption.trim()
-                            val placed = decor.toList()
-                            val later = choice.at
-                            scope.launch {
-                                val made = Videos.prepareEdited(context, uri, edit, hdOn)
-                                if (made == null) { sending = false; Toasts.show(t("errors.status.videoEditFailed")); return@launch }
-                                val extra = JSONObject()
-                                if (placed.isNotEmpty()) extra.put("decor", JSONArray(placed.map { it.json() }))
-                                val tags = placed.filter { it.kind == "mention" }
-                                if (tags.isNotEmpty()) extra.put("mentions", JSONArray(tags.take(10).map { JSONObject().put("id", it.id).put("name", it.name) }))
-                                val problem = repo.postEditedVideoStatus(made, words, choice.into(extra))
-                                if (problem == null) {
-                                    nav.pop()
-                                    if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
-                                } else { sending = false; Toasts.show(problem) }
-                            }
-                        }
-                    }
-                    AudienceChips(choice, false)
-                }
             }
         }
 

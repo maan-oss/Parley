@@ -248,7 +248,7 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                 }
                 // While the results come, the area is simply empty: nothing pulses on open.
                 current == null -> Box(Modifier.fillMaxSize())
-                current is GifAnswer.Categories -> LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(6.dp)) {
+                current is GifAnswer.Categories -> LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 64.dp)) {
                     current.list.chunked(2).forEachIndexed { r, row ->
                         item(key = "c$r") {
                             Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -268,7 +268,7 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                         columns = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells.Fixed(2),
                         state = grid,
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(6.dp),
+                        contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 64.dp),
                         verticalItemSpacing = 6.dp,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {

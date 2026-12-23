@@ -311,9 +311,13 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
     }
     BackHandler { if (selected != null) selected = null else nav.pop() }
 
-    Box(Modifier.fillMaxSize().background(COLLAGE_BACKGROUND).semantics { contentDescription = t("status.collage.title") }) {
+    val focusHolder = androidx.compose.ui.platform.LocalFocusManager.current
+    BoxWithConstraints(Modifier.fillMaxSize().background(StoryMeasure.GROUND).semantics { contentDescription = t("status.collage.title") }) {
+        val (above, below) = storyInsets()
+        val card = StoryMeasure.card(maxWidth.value, maxHeight.value, above, below)
+        val screenH = maxHeight.value
         // The card, the shape the collage is made at, as large as the screen allows.
-        BoxWithConstraints(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { selected = null; stickerPicked = false } }, contentAlignment = Alignment.Center) {
+        BoxWithConstraints(Modifier.offset(card.left.dp, card.top.dp).size(card.width.dp, card.height.dp).clip(RoundedCornerShape(StoryMeasure.RADIUS)).background(COLLAGE_BACKGROUND).pointerInput(Unit) { detectTapGestures { selected = null; stickerPicked = false; focusHolder.clearFocus() } }, contentAlignment = Alignment.Center) {
             val areaW = constraints.maxWidth.toFloat()
             val areaH = constraints.maxHeight.toFloat()
             val cardW = min(areaW, areaH * COLLAGE_W / COLLAGE_H)
@@ -439,22 +443,18 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                 }
             }
         }
-        // The shades the controls sit on.
-        Box(Modifier.fillMaxWidth().height(112.dp).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent))))
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(256.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f)))))
-
         // The layout's name, for a moment, when another is picked.
-        AnimatedVisibility(named != null, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 72.dp), enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.94f), exit = fadeOut(tween(150))) {
+        AnimatedVisibility(named != null, Modifier.align(Alignment.TopCenter).padding(top = (card.top + 62f).dp), enter = fadeIn(tween(150)) + scaleIn(initialScale = 0.94f), exit = fadeOut(tween(150))) {
             Box(Modifier.glassDark(CircleShape).padding(horizontal = 12.dp, vertical = 4.dp)) {
                 Txt(named?.let { t("status.collage.layout.${it.first}") } ?: "", P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
             }
         }
 
-        Column(Modifier.fillMaxSize().imePadding()) {
-            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        run {
+            Row(Modifier.fillMaxWidth().padding(start = card.left.dp, end = card.left.dp, top = card.top.dp).padding(StoryMeasure.EDGE.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
-                Spacer(Modifier.weight(1f))
                 val sel = selected?.takeIf { it < n }
+                if (sel == null) AudienceChips(choice, false, Modifier.weight(1f)) else Spacer(Modifier.weight(1f))
                 AnimatedVisibility(sel != null, enter = fadeIn() + slideInVertically { -it / 6 }, exit = fadeOut() + slideOutVertically { -it / 6 }) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         val s = sel ?: 0
@@ -465,67 +465,64 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                         StageButton(t("status.collage.remove"), false, enabled = n > COLLAGE_MIN, onClick = { remove(s) }) { Icon(Lucide.trash2, it, size = 18.dp, stroke = 2f) }
                     }
                 }
-                StageButton(if (stuck != null) t("status.sticker.editTitle") else t("status.sticker.add"), false, pressed = stuck != null, onClick = { openSticker() }) { Icon(Lucide.sticker, it, size = 19.dp, stroke = 1.8f) }
             }
-            Spacer(Modifier.weight(1f))
-            Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // The layouts for this many photos, each drawn small in one dark capsule; the one in use on a white tile.
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Row(
-                        Modifier.clip(RoundedCornerShape(22.dp)).background(Color.Black.copy(alpha = 0.45f)).padding(6.dp).semantics { contentDescription = t("status.collage.layouts") },
-                        horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        val at = layouts.indexOfFirst { it.id == layout?.id }.coerceAtLeast(0)
-                        val slide = animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "tile")
-                        Box {
-                            if (layouts.isNotEmpty()) Box(
-                                Modifier.offset { IntOffset((46 * slide.value).dp.roundToPx(), 0) }.size(42.dp, 58.dp)
-                                    .softShadow(RoundedCornerShape(15.dp), DropShadow(radius = 14.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 6.dp)))
-                                    .clip(RoundedCornerShape(15.dp)).background(Color.White),
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                layouts.forEach { l ->
-                                    val on = layout?.id == l.id
-                                    Box(
-                                        Modifier.size(42.dp, 58.dp).clip(RoundedCornerShape(15.dp))
-                                            .semantics { contentDescription = t("status.collage.layout.${l.id}"); role = Role.RadioButton }
-                                            .press(scaleTo = 0.94f) { if (!on) { layoutId = l.id; named = l.id to System.currentTimeMillis() } },
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        val ink = if (on) Color(0xFF1D1B18) else Color.White.copy(alpha = 0.55f)
-                                        Canvas(Modifier.size(24.dp, 40.dp)) {
-                                            l.cells.forEach { c ->
-                                                val r = cellRect(c, size.width, size.height, 2 * density)
-                                                drawRoundRect(ink, Offset(r.x, r.y), Size(r.w, r.h), androidx.compose.ui.geometry.CornerRadius(2.5f * density))
-                                            }
+            val capRest = screenH - card.bottom + StoryMeasure.EDGE
+            Box(Modifier.align(Alignment.BottomCenter).padding(start = (card.left + StoryMeasure.EDGE).dp, end = (card.left + StoryMeasure.EDGE).dp, bottom = capRest.dp).ridesOnKeys(capRest - 8f)) {
+                Box(Modifier.fillMaxWidth().captionField(), contentAlignment = Alignment.CenterStart) {
+                    if (caption.isEmpty()) Txt(t("status.compose.captionPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.55f), maxLines = 1)
+                    BasicTextField(
+                        caption, { if (it.length <= CAPTION_MAX) caption = it },
+                        textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White),
+                        cursorBrush = SolidColor(Color.White), singleLine = true,
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { focusHolder.clearFocus() }),
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("status.compose.caption") },
+                    )
+                }
+            }
+            // Under the card: the layouts for this many photos, each drawn small, the one in use on a white tile; then a sticker.
+            StoryBar(
+                Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp),
+                tools = {
+                    val at = layouts.indexOfFirst { it.id == layout?.id }.coerceAtLeast(0)
+                    val slide = animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "tile")
+                    Box {
+                        if (layouts.isNotEmpty()) Box(
+                            Modifier.offset { IntOffset((42 * slide.value).dp.roundToPx(), 0) }.size(38.dp, 40.dp)
+                                .softShadow(RoundedCornerShape(13.dp), DropShadow(radius = 14.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 6.dp)))
+                                .clip(RoundedCornerShape(13.dp)).background(Color.White),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            layouts.forEach { l ->
+                                val on = layout?.id == l.id
+                                Box(
+                                    Modifier.size(38.dp, 40.dp).clip(RoundedCornerShape(13.dp))
+                                        .semantics { contentDescription = t("status.collage.layout.${l.id}"); role = Role.RadioButton }
+                                        .press(scaleTo = 0.94f) { if (!on) { layoutId = l.id; named = l.id to System.currentTimeMillis() } },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    val ink = if (on) Color(0xFF1D1B18) else Color.White.copy(alpha = 0.55f)
+                                    Canvas(Modifier.size(17.dp, 28.dp)) {
+                                        l.cells.forEach { c ->
+                                            val r = cellRect(c, size.width, size.height, 1.5f * density)
+                                            drawRoundRect(ink, Offset(r.x, r.y), Size(r.w, r.h), androidx.compose.ui.geometry.CornerRadius(2f * density))
                                         }
                                     }
                                 }
                             }
                         }
-                        if (n < COLLAGE_MAX) Box(
-                            Modifier.padding(start = 2.dp).size(42.dp, 58.dp).clip(RoundedCornerShape(15.dp)).semantics { contentDescription = t("status.collage.add"); role = Role.Button }.press(scaleTo = 0.94f) { addMore() },
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(Lucide.imagePlus, Color.White.copy(alpha = 0.85f), size = 19.dp, stroke = 1.8f) }
                     }
-                }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.weight(1f).height(48.dp).glassDark(CircleShape).padding(horizontal = 20.dp), contentAlignment = Alignment.CenterStart) {
-                        if (caption.isEmpty()) Txt(t("status.compose.captionPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.55f), maxLines = 1)
-                        BasicTextField(
-                            caption, { if (it.length <= CAPTION_MAX) caption = it },
-                            textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White),
-                            cursorBrush = SolidColor(Color.White), singleLine = true,
-                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
-                            keyboardActions = KeyboardActions(onSend = { send() }),
-                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("status.compose.caption") },
-                        )
-                    }
-                    if (sending) Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(Color.White, 22.dp) }
+                    if (n < COLLAGE_MAX) Box(
+                        Modifier.padding(start = 2.dp).size(38.dp, 40.dp).clip(RoundedCornerShape(13.dp)).semantics { contentDescription = t("status.collage.add"); role = Role.Button }.press(scaleTo = 0.94f) { addMore() },
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(Lucide.imagePlus, Color.White.copy(alpha = 0.85f), size = 19.dp, stroke = 1.8f) }
+                    StoryTool(Lucide.sticker, if (stuck != null) t("status.sticker.editTitle") else t("status.sticker.add"), on = stuck != null) { openSticker() }
+                },
+                send = {
+                    if (sending) Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(Color.White, 22.dp) }
                     else ShareButton(t("status.collage.share"), layout != null, false, later = choice.at != null) { send() }
-                }
-                AudienceChips(choice, false)
-            }
+                },
+            )
         }
     }
 }

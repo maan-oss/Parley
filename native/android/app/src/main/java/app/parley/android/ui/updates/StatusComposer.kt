@@ -85,21 +85,12 @@ fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
         allowViewOnce = false,
         sendLabel = t("status.compose.sharePhoto"),
         maxCaption = 700,
-        footer = {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AudienceChips(choice, false)
-                androidx.compose.animation.AnimatedContent(music, transitionSpec = { (androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.9f)) togetherWith (androidx.compose.animation.fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.9f)) }, label = "musicChip") { song ->
-                    if (song != null) MusicChip(song, false, onEdit = { musicSheet(song, false) { music = it } }, onRemove = { music = null })
-                    else Row(
-                        Modifier.height(36.dp).glassDark(CircleShape).press(scaleTo = 0.96f) { musicSheet(null, false) { music = it } }.padding(start = 12.dp, end = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Icon(Lucide.music, Color.White, size = 14.dp, stroke = 2f)
-                        Txt(t("status.music.add"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, weight = androidx.compose.ui.text.font.FontWeight.Medium)
-                    }
-                }
-            }
+        story = true,
+        head = {
+            AudienceChips(choice, false, Modifier.weight(1f))
+            if (music == null) StageButton(t("status.music.add"), false, onClick = { musicSheet(null, false) { music = it } }) { Icon(Lucide.music, it, size = 19.dp, stroke = 2f) }
         },
+        over = { music?.let { song -> MusicChip(song, false, onEdit = { musicSheet(song, false) { music = it } }, onRemove = { music = null }) } },
         mentionPeople = mentionable,
         onCancel = { nav.pop() },
     ) { e ->
@@ -114,74 +105,5 @@ fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
             nav.pop()
             if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
         } else Toasts.show(t("errors.status.cantShare"))
-    }
-}
-
-/** A video update: its still frame and length, a caption, and Share. Made smaller to fit (a minute, 16 MB) before it goes. */
-@Composable
-fun VideoStatusComposer(nav: Navigator, uri: Uri) {
-    val context = LocalContext.current
-    val repo = ParleyApp.instance.repo
-    val scope = rememberCoroutineScope()
-    var info by remember(uri) { mutableStateOf<app.parley.android.data.Videos.Info?>(null) }
-    var failed by remember { mutableStateOf<String?>(null) }
-    var caption by remember { mutableStateOf("") }
-    var sending by remember { mutableStateOf(false) }
-    val choice = remember { ShareChoice() }
-    LaunchedEffect(uri) {
-        val i = withContext(Dispatchers.IO) { app.parley.android.data.Videos.info(context, uri) }
-        info = i
-        failed = when {
-            i == null -> t("errors.media.videoNotLoaded")
-            i.durationS > 60.5 -> t("status.native.tooLong")
-            else -> null
-        }
-    }
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        val still = info?.poster
-        if (still != null) Image(still.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-        else if (failed == null) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
-        failed?.let { Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) { Txt(it, P.type.callout, color = Color.White, align = androidx.compose.ui.text.style.TextAlign.Center) } }
-        info?.let { v ->
-            val s = v.durationS.toInt()
-            Txt("%d:%02d".format(s / 60, s % 60), P.type.footnote, color = Color.White, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 22.dp, end = 18.dp))
-        }
-        Box(Modifier.statusBarsPadding().padding(12.dp)) { StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } }
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        AudienceChips(choice, false)
-        Row(verticalAlignment = Alignment.Bottom) {
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp)) {
-                if (sending) Txt(t("status.mine.sending", "percent" to ""), P.type.body, color = Color.White.copy(alpha = 0.7f))
-                else {
-                    if (caption.isEmpty()) Txt(t("media.editor.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f))
-                    BasicTextField(
-                        caption,
-                        { if (it.length <= 700) caption = it },
-                        textStyle = P.type.body.copy(color = Color.White),
-                        cursorBrush = SolidColor(Color.White),
-                        maxLines = 4,
-                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-            Spacer(Modifier.width(10.dp))
-            if (sending) Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { Spinner(Color.White, 22.dp) }
-            else ShareButton(t("status.compose.shareVideo"), info != null && failed == null, false, later = choice.at != null) {
-                sending = true
-                val later = choice.at
-                scope.launch {
-                    val problem = repo.postVideoStatus(context, uri, caption.trim(), choice.into(org.json.JSONObject()))
-                    if (problem == null) {
-                        nav.pop()
-                        if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
-                    } else {
-                        sending = false
-                        Toasts.show(problem)
-                    }
-                }
-            }
-        }
-        }
     }
 }

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ArrowLeftRight, ImagePlus, LayoutGrid, Sticker, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { StoryBar, StoryTool } from "./story-frame";
 import { haptic } from "@/lib/haptics";
 import {
   COLLAGE_BACKGROUND,
@@ -299,7 +300,89 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
 
   const sel = selected !== null && selected < n ? selected : null;
   return (
-    <Stage label={t("status.collage.title")} background={COLLAGE_BACKGROUND} onClose={onClose}>
+    <Stage
+      label={t("status.collage.title")}
+      background={COLLAGE_BACKGROUND}
+      onClose={onClose}
+      over={
+        <div data-page-vars className="story-foot z-10 text-white">
+          {picker.open && <div className="absolute inset-x-0 bottom-full mb-2">{picker.list}</div>}
+          <input
+            ref={captionRef}
+            value={caption}
+            onChange={(e) => {
+              setCaption(e.target.value);
+              picker.detect(e.target.value, e.target.selectionStart);
+            }}
+            maxLength={CAPTION_MAX}
+            placeholder={t("status.compose.captionPlaceholder")}
+            aria-label={t("status.compose.caption")}
+            dir="auto"
+            enterKeyHint="done"
+            {...picker.aria}
+            className="glass-dark block h-11 w-full min-w-0 rounded-full px-4 text-[15px] text-white outline-none placeholder:text-white/55"
+            onKeyDown={(e) => {
+              if (picker.onKeyDown(e)) return;
+              if (e.key === "Enter") {
+                e.preventDefault();
+                if (matchMedia("(pointer: coarse)").matches) e.currentTarget.blur();
+                else void send();
+              }
+            }}
+          />
+        </div>
+      }
+      bar={
+        <StoryBar label={t("status.compose.tools")} send={<ShareButton label={t("status.collage.share")} disabled={!layout} onClick={() => void send()} />}>
+          {/* The layouts for this many photos, each drawn small. The one in use sits on a white tile that slides from layout to
+              layout, its cells drawn in ink; the cells of the card above move to the new layout with it. */}
+          <div role="radiogroup" aria-label={t("status.collage.layouts")} className="flex items-center gap-1" data-collage-layouts>
+            {layouts.map((l) => {
+              const on = layout?.id === l.id;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={t(`status.collage.layout.${l.id}`)}
+                  title={t(`status.collage.layout.${l.id}`)}
+                  data-layout={l.id}
+                  onClick={() => {
+                    if (on) return;
+                    setLayoutId(l.id);
+                    setNamed({ id: l.id, at: Date.now() });
+                  }}
+                  className={cn("group relative grid h-10 w-[38px] shrink-0 place-items-center rounded-[13px] transition-[transform,background-color] duration-150 active:scale-[0.94]", !on && "hover:bg-white/10")}
+                >
+                  {on && <motion.span layoutId="collage-layout-tile" aria-hidden transition={spring} className="absolute inset-0 rounded-[13px] bg-white shadow-[0_6px_14px_-6px_rgb(0_0_0/0.6)]" />}
+                  <span aria-hidden className="relative block h-[28px] w-[17px]">
+                    {l.cells.map((c, i) => {
+                      const b = cellRect(c, 17, 28, 1.5);
+                      return <span key={i} className={cn("absolute rounded-[2.5px] transition-colors duration-200", on ? "bg-[#1d1b18]" : "bg-white/55 group-hover:bg-white/80")} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />;
+                    })}
+                  </span>
+                </button>
+              );
+            })}
+            {n < COLLAGE_MAX && (
+              <button
+                type="button"
+                onClick={() => onAddMore((more) => void add(more))}
+                aria-label={t("status.collage.add")}
+                title={t("status.collage.add")}
+                className="ms-0.5 grid h-10 w-[38px] shrink-0 place-items-center rounded-[13px] text-white/85 transition-[transform,background-color,color] duration-150 hover:bg-white/10 hover:text-white active:scale-[0.94]"
+              >
+                <ImagePlus size={19} strokeWidth={1.8} />
+              </button>
+            )}
+          </div>
+          <StoryTool label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} on={!!sticker} onClick={() => setStickerOpen(true)}>
+            <Sticker size={22} strokeWidth={2} />
+          </StoryTool>
+        </StoryBar>
+      }
+    >
       {/* The card, the shape the collage is made at. */}
       <div ref={areaRef} className="absolute inset-0 flex items-center justify-center" onPointerDown={(e) => {
           if (e.target !== e.currentTarget) return;
@@ -376,7 +459,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
               light={false}
               // The top bar and the layouts, caption and audience float over the collage where it reaches them: what is put
               // on it stays clear of them.
-              safe={{ top: Math.max(8, 64 - Math.max(0, (area.h - cardH) / 2)), bottom: Math.max(8, 178 - Math.max(0, (area.h - cardH) / 2)) }}
+              safe={{ top: 64, bottom: 60 }}
             />
           )}
           {/* Fewer than two photos: what a collage needs, and the way to add them. */}
@@ -420,20 +503,17 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
             animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
             exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
             transition={spring}
-            className="pointer-events-none absolute inset-x-0 top-[calc(max(12px,env(safe-area-inset-top))+60px)] z-20 flex justify-center"
+            className="pointer-events-none absolute inset-x-0 top-[62px] z-20 flex justify-center"
           >
             <span className="glass-dark rounded-full px-3 py-1 text-[12.5px] font-semibold text-white">{t(`status.collage.layout.${named.id}`)}</span>
           </motion.span>
         )}
       </AnimatePresence>
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/80 to-transparent" />
-
-      <div className="pointer-events-none relative z-10 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2 text-white [&_button]:pointer-events-auto">
+      <div className="pointer-events-none relative z-10 flex items-center gap-2 p-2 text-white [&_button]:pointer-events-auto">
         <StageButton label={t("status.compose.close")} onClick={onClose}>
           <X size={20} />
         </StageButton>
-        <span className="flex-1" />
+        {sel === null ? <AudienceChip /> : <span className="flex-1" />}
         <AnimatePresence initial={false}>
           {sel !== null && (
             <motion.div key="tools" className="flex items-center gap-2" initial={{ opacity: 0, transform: "translateY(-6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-6px)" }} transition={spring}>
@@ -452,87 +532,6 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
             </motion.div>
           )}
         </AnimatePresence>
-        <StageButton label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} pressed={!!sticker} onClick={() => setStickerOpen(true)}>
-          <Sticker size={19} strokeWidth={1.8} />
-        </StageButton>
-      </div>
-
-      <div className="pointer-events-none relative flex-1" />
-
-      <div className="pointer-events-none relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))] text-white [&_button]:pointer-events-auto [&_input]:pointer-events-auto [&_ul]:pointer-events-auto">
-        {picker.open && <div className="absolute inset-x-3 bottom-full mb-2">{picker.list}</div>}
-        {/* The layouts for this many photos, each drawn small in one dark capsule. The one in use sits on a white tile that
-            slides from layout to layout, its cells drawn in ink; the cells of the card above move to the new layout with it. */}
-        <div className="flex justify-center">
-          <div role="radiogroup" aria-label={t("status.collage.layouts")} className="flex items-center gap-1 rounded-[22px] bg-black/45 p-1.5 backdrop-blur-xl" data-collage-layouts>
-            {layouts.map((l) => {
-              const on = layout?.id === l.id;
-              return (
-                <button
-                  key={l.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  aria-label={t(`status.collage.layout.${l.id}`)}
-                  title={t(`status.collage.layout.${l.id}`)}
-                  data-layout={l.id}
-                  onClick={() => {
-                    if (on) return;
-                    setLayoutId(l.id);
-                    setNamed({ id: l.id, at: Date.now() });
-                  }}
-                  className={cn("group relative grid h-[58px] w-[42px] shrink-0 place-items-center rounded-[15px] transition-[transform,background-color] duration-150 active:scale-[0.94]", !on && "hover:bg-white/10")}
-                >
-                  {on && <motion.span layoutId="collage-layout-tile" aria-hidden transition={spring} className="absolute inset-0 rounded-[15px] bg-white shadow-[0_6px_14px_-6px_rgb(0_0_0/0.6)]" />}
-                  <span aria-hidden className="relative block h-[40px] w-[24px]">
-                    {l.cells.map((c, i) => {
-                      const b = cellRect(c, 24, 40, 2);
-                      return <span key={i} className={cn("absolute rounded-[2.5px] transition-colors duration-200", on ? "bg-[#1d1b18]" : "bg-white/55 group-hover:bg-white/80")} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />;
-                    })}
-                  </span>
-                </button>
-              );
-            })}
-            {n < COLLAGE_MAX && (
-              <button
-                type="button"
-                onClick={() => onAddMore((more) => void add(more))}
-                aria-label={t("status.collage.add")}
-                title={t("status.collage.add")}
-                className="ms-0.5 grid h-[58px] w-[42px] shrink-0 place-items-center rounded-[15px] text-white/85 transition-[transform,background-color,color] duration-150 hover:bg-white/10 hover:text-white active:scale-[0.94]"
-              >
-                <ImagePlus size={19} strokeWidth={1.8} />
-              </button>
-            )}
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <input
-            ref={captionRef}
-            value={caption}
-            onChange={(e) => {
-              setCaption(e.target.value);
-              picker.detect(e.target.value, e.target.selectionStart);
-            }}
-            maxLength={CAPTION_MAX}
-            placeholder={t("status.compose.captionPlaceholder")}
-            aria-label={t("status.compose.caption")}
-            dir="auto"
-            {...picker.aria}
-            className="glass-dark h-12 min-w-0 flex-1 rounded-full px-5 text-[15px] text-white outline-none placeholder:text-white/55 focus:bg-black/50"
-            onKeyDown={(e) => {
-              if (picker.onKeyDown(e)) return;
-              if (e.key === "Enter") {
-                e.preventDefault();
-                void send();
-              }
-            }}
-          />
-          <ShareButton label={t("status.collage.share")} disabled={!layout} onClick={() => void send()} />
-        </div>
-        <div className="flex items-center gap-2">
-          <AudienceChip />
-        </div>
       </div>
 
       <StickerSheet

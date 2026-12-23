@@ -278,37 +278,42 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     val tick = stickerClock(playing)
     // The section the list is on, unless a tap on the bar is still taking it to the one picked.
     var jumping by remember { mutableStateOf<String?>(null) }
-    val scrolled by remember(sections) { derivedStateOf { sections.getOrElse(list.firstVisibleItemIndex) { sections.last() } } }
+    val scrolled by remember(sections) { derivedStateOf { sections.getOrElse((list.firstVisibleItemIndex - 1).coerceAtLeast(0)) { sections.last() } } }
     val active = jumping ?: scrolled
     val imeUp = androidx.compose.foundation.layout.WindowInsets.Companion.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
-    val typing = androidx.compose.runtime.rememberUpdatedState(imeUp)
     val panelFocus = androidx.compose.ui.platform.LocalFocusManager.current
     androidx.compose.runtime.LaunchedEffect(imeUp) { if (!imeUp && DockSearch.focused) { kotlinx.coroutines.delay(120); panelFocus.clearFocus() } }
-    val tuck = rememberTuck(onBrowse) { (q.isNotEmpty() || DockSearch.focused) && typing.value }
-    TuckColumn(tuck, row = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) }) { foot ->
+    val foot = 64.dp
+    val searchRow: @Composable () -> Unit = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 2.dp, end = 2.dp, top = 8.dp, bottom = 2.dp)) }
+    Column(Modifier.fillMaxSize()) {
         if (results == null) {
-            SectionBar(sections, active, Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 4.dp)) { s ->
+            SectionBar(sections, active, Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)) { s ->
                 val at = sections.indexOf(s)
                 if (at < 0) return@SectionBar
                 jumping = s
                 scope.launch {
-                    try { list.animateScrollToItem(at) } finally { delay(60); jumping = null }
+                    try { list.scrollToItem(at + 1) } finally { delay(60); jumping = null }
                 }
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
         }
         val heading = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp)
         if (results != null) {
-            if (results.isEmpty()) {
-                Box(Modifier.fillMaxWidth().weight(1f).padding(start = 24.dp, end = 24.dp, bottom = foot), contentAlignment = Alignment.Center) {
-                    Txt(t("thread.sticker.noResults", "query" to q.trim()), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium)
+            LazyColumn(Modifier.fillMaxWidth().weight(1f).browses(onBrowse), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
+                item(key = "search") { searchRow() }
+                item {
+                    if (results.isEmpty()) Box(Modifier.fillMaxWidth().height(120.dp).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+                        Txt(t("thread.sticker.noResults", "query" to q.trim()), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium)
+                    } else Box(Modifier.padding(top = 6.dp)) { Grid(results.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, onPick) } }
                 }
-            } else LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 8.dp, bottom = foot)) {
-                item { Grid(results.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, onPick) } }
             }
-            return@TuckColumn
+            return@Column
         }
-        LazyColumn(Modifier.fillMaxWidth().weight(1f), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
+        val stuck by remember(sections) { derivedStateOf { if (list.firstVisibleItemIndex < 1 || list.firstVisibleItemScrollOffset < 4) null else sections.getOrNull(list.firstVisibleItemIndex - 1) } }
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+        LazyColumn(Modifier.fillMaxSize().browses(onBrowse), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
+            // The search is the first thing in the list, and goes up with it.
+            item(key = "search") { searchRow() }
             for (s in sections) item(key = s) {
                 Column {
                     val plusSet = Stickers.plusSets.firstOrNull { it.id == s }
@@ -329,6 +334,8 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     }
                 }
             }
+        }
+        SectionHeading(stuck?.let { sectionName(it) })
         }
     }
 }

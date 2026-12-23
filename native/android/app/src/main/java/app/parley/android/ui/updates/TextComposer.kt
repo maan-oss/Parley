@@ -106,6 +106,8 @@ import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
 import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -265,23 +267,31 @@ fun TextStatusComposer(nav: Navigator) {
     }
 
     // The words: fitted on a card 360 wide and drawn grown to this one. Nothing typed: the hint on one line, as big as it goes.
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFF0B0B0A)).background(wash(bg))) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(StoryMeasure.GROUND)) {
+    val (above, below) = storyInsets()
+    val card = StoryMeasure.card(maxWidth.value, maxHeight.value, above, below)
+    val screenH = maxHeight.value
+    val source = app.parley.android.ui.components.rememberGlassSource()
+    val d = LocalDensity.current
+    // While the keys are up the kinds of update step down: nothing rides on the keyboard but the tools and Share.
+    val imeNow = androidx.compose.foundation.layout.WindowInsets.Companion.ime
+    val keysUp by remember(d) { androidx.compose.runtime.derivedStateOf { imeNow.getBottom(d) > 0 } }
+    var panelTop by remember { mutableFloatStateOf(Float.MAX_VALUE) }
+    // Where something new goes on the card, worked out from where the words are (spotFor).
+    val spot = remember { arrayOf<(String) -> Pair<Float, Float>>({ 0.5f to 0.3f }) }
+    app.parley.android.ui.components.GlassOver(source) {
+    BoxWithConstraints(Modifier.offset(card.left.dp, card.top.dp).size(card.width.dp, card.height.dp).clip(RoundedCornerShape(StoryMeasure.RADIUS))) {
+        Box(Modifier.fillMaxSize().glassSource(source).background(wash(bg)))
         val stageW = maxWidth.value
         val stageH = maxHeight.value
         val grow = stageW / 360f
-        val (bw, bh) = textBox(360f, (stageH - 224f) / grow)
+        val (bw, bh) = textBox(360f, (stageH - 152f) / grow)
         val shown = body.ifEmpty { t("status.compose.placeholder") }
         val fitted = rememberFit(shown, face.id, bw, bh, oneLine = body.isEmpty())
         val look = statusLook(shown, face.id)
         val size = fitted * grow
         val (edgeTop, edgeFoot) = statusEdges(bg)
         val arranging = picked != null
-        val d = LocalDensity.current
-        // While the keys are up the foot (who it goes to, Share, the kinds of update) steps down under them: nothing rides
-        // on the keyboard but what is being written.
-        val imeNow = androidx.compose.foundation.layout.WindowInsets.Companion.ime
-        val keysUp by remember(d) { androidx.compose.runtime.derivedStateOf { imeNow.getBottom(d) > 0 } }
-        val footGone = arranging || colourOpen || keysUp
 
         // The card itself: a tap ends the typing, lets go of what is picked out, or starts the words while there are none.
         Box(Modifier.fillMaxSize().pointerInput(body.isEmpty(), editing, picked) {
@@ -298,13 +308,17 @@ fun TextStatusComposer(nav: Navigator) {
         // With the colour panel up, what is on the card rises just enough to be seen above it.
         var wordsBottom by remember { mutableFloatStateOf(0f) }
         var wordsTop by remember { mutableFloatStateOf(0f) }
-        var panelTop by remember { mutableFloatStateOf(Float.MAX_VALUE) }
         val need = if (colourOpen) maxOf(0f, minOf(wordsBottom + with(d) { 20.dp.toPx() } - panelTop, wordsTop - with(d) { 76.dp.toPx() })) else 0f
         val lift by animateFloatAsState(need, spring(stiffness = 380f), label = "lift")
 
+        val cardTop = with(d) { card.top.dp.toPx() }
+        spot[0] = { kind -> spotFor(kind, decor, wordsTop + lift - cardTop, wordsBottom + lift - cardTop, stageW, stageH, d.density) }
         Box(Modifier.fillMaxSize().graphicsLayer { translationY = -lift }) {
-            // The words, in the middle of the card.
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            // The words, in the middle of the card; while they are typed, in the middle of what the keys leave of it.
+            Box(Modifier.fillMaxSize().graphicsLayer {
+                val keys = imeNow.getBottom(this) / density
+                if (keys > 0f && editing) translationY = (((56f + (screenH - keys - StoryMeasure.BAR - card.top)) / 2 - stageH / 2) * density).coerceAtMost(0f)
+            }, contentAlignment = Alignment.Center) {
                 Box(
                     Modifier.width((bw * grow).dp).onGloballyPositioned { val b = it.boundsInRoot(); wordsTop = b.top; wordsBottom = b.bottom }
                         .pointerInput(body.isEmpty()) { detectTapGestures { focus.requestFocus(); keyboard?.show() } },
@@ -350,7 +364,7 @@ fun TextStatusComposer(nav: Navigator) {
 
         // The face's name, for a moment, under the bar while the faces are gone through.
         AnimatedVisibility(
-            flash > 0, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 72.dp),
+            flash > 0, Modifier.align(Alignment.TopCenter).padding(top = 62.dp),
             enter = fadeIn(tween(200)) + slideInVertically(tween(260)) { it / 3 }, exit = fadeOut(tween(160)),
         ) {
             Box(Modifier.clip(CircleShape).then(if (light) Modifier.background(INK_DARK.copy(alpha = 0.1f)) else Modifier.glassDark(CircleShape)).padding(horizontal = 12.dp, vertical = 4.dp)) {
@@ -358,28 +372,42 @@ fun TextStatusComposer(nav: Navigator) {
             }
         }
 
-        // The bar: close at the start; at the end the face, the colour, and stickers, as an iPhone keeps them.
-        val barY = animateDpAsState(if (arranging) (-260).dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar")
-        val topInset = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        Box(Modifier.fillMaxWidth().offset { IntOffset(0, barY.value.roundToPx()) }.drawBehind {
-            // The bar's soft edge: the card's own top colour deepening softly behind it, sliding with it.
-            val h = (maxOf(12.dp, topInset) + 80.dp).toPx()
-            drawRect(Brush.verticalGradient(listOf(oklabMix(edgeTop, Color.Transparent, 0.5f), Color.Transparent), startY = 0f, endY = h), size = androidx.compose.ui.geometry.Size(this.size.width, h))
-        }) {
-            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                StageButton(t("status.compose.close"), light, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
-                Spacer(Modifier.weight(1f))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    StageButton(t("status.compose.font", "name" to t("status.font.${face.id}")), light, onClick = {
-                        font = faces[(faces.indexOf(face) + 1) % faces.size].id
-                        flash++
-                    }) { tint -> Txt("Aa", wordsStyle(statusLook("Aa", face.id), 17f, tint, false).copy(lineHeight = 17.sp), color = tint) }
-                    StageButton(t("status.compose.backgrounds"), light, pressed = colourOpen, onClick = {
-                        // The keys go down as the colours come up, the two on the same move, so the panel is never under them.
-                        if (!colourOpen && keysUp) { focusManager.clearFocus(); keyboard?.hide() }
-                        colourOpen = !colourOpen
-                    }) { ColourButtonFace(statusColour(bg), light) }
-                    StageButton(t("thread.emoji.stickers"), light, onClick = {
+        // On the card: along its top close, who sees it and when; along its foot the kinds of story. Both step off it while
+        // something on it is being moved.
+        val slide = tween<Dp>(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f))
+        val barY = animateDpAsState(if (arranging) (-90).dp else 0.dp, slide, label = "bar")
+        Row(
+            Modifier.fillMaxWidth().offset { IntOffset(0, barY.value.roundToPx()) }.padding(StoryMeasure.EDGE.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            StageButton(t("status.compose.close"), light, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) }
+            AudienceChips(choice, light, Modifier.weight(1f))
+        }
+        val footY = animateDpAsState(if (arranging || colourOpen) 120.dp else 0.dp, slide, label = "foot")
+        val modes by animateFloatAsState(if (keysUp) 0f else 1f, tween(160), label = "modes")
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset { IntOffset(0, footY.value.roundToPx()) }.padding(start = 8.dp, end = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Music that only plays (its record turned off) shows as a chip to change or take off.
+            music?.takeIf { !it.shown }?.let { song -> MusicChip(song, light, onEdit = { musicSheet(song, true) { music = it } }, onRemove = { music = null }) }
+            if (modes > 0.01f) Box(Modifier.alpha(modes)) { ModeBar(light, onPhoto = { nav.pop(); UpdatesPick.photo() }, onVideo = { nav.pop(); UpdatesPick.video() }) }
+        }
+    }
+    }
+
+        // Under the card: the face, the colour and stickers, and Share. They ride up on the keys, so the look can be changed
+        // while the words are written.
+        StoryBar(
+            Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).ridesOnKeys(card.rest - 6f),
+            tools = {
+                StoryTool(t("status.compose.font", "name" to t("status.font.${face.id}")), onClick = {
+                    font = faces[(faces.indexOf(face) + 1) % faces.size].id
+                    flash++
+                }) { tint -> Txt("Aa", wordsStyle(statusLook("Aa", face.id), 19f, tint, false).copy(lineHeight = 20.sp), color = tint) }
+                StoryTool(t("status.compose.backgrounds"), on = colourOpen, onClick = {
+                    // The keys go down as the colours come up, the two on the same move, so the panel is never under them.
+                    if (!colourOpen && keysUp) { focusManager.clearFocus(); keyboard?.hide() }
+                    colourOpen = !colourOpen
+                }) { ColourButtonFace(statusColour(bg), colourOpen) }
+                StoryTool(Lucide.sticker, t("thread.emoji.stickers")) {
                         picked = null
                         colourOpen = false
                         stickerTray(bg, mentionOff = decor.count { it.kind == "mention" } >= 10) { pick ->
@@ -404,35 +432,14 @@ fun TextStatusComposer(nav: Navigator) {
                                 Decor("d$decorKey", "mention", id = pick.substring(1), name = p?.name ?: "")
                             } else Decor("d$decorKey", "emoji", e = pick)
                             // Beside the words, above them or below, at the nearest spot clear of what is there already.
-                            val spot = spotFor(item.kind, decor.toList(), wordsTop - lift, wordsBottom - lift, stageW, stageH, d.density)
+                            val spot = spot[0](item.kind)
                             item.x = spot.first; item.dy = spot.second
                             decor.add(item)
                         }
-                    }) { Icon(Lucide.sticker, it, size = 20.dp, stroke = 1.8f) }
-                }
-            }
-        }
-
-        // The foot: who it goes to and when, Share; the kinds of update under it.
-        val footY = animateDpAsState(if (footGone) 260.dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "foot")
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().offset { IntOffset(0, footY.value.roundToPx()) }) {
-            Column(Modifier.fillMaxWidth().drawBehind {
-                // The foot's soft edge, from 48 above it to the very foot: the card's foot colour, deepest at the bottom.
-                val top = -48.dp.toPx()
-                drawRect(
-                    Brush.verticalGradient(0f to Color.Transparent, 0.62f to oklabMix(edgeFoot, Color.Transparent, 0.55f), 1f to oklabMix(edgeFoot, Color.Transparent, 0.38f), startY = top, endY = this.size.height),
-                    topLeft = Offset(0f, top), size = androidx.compose.ui.geometry.Size(this.size.width, this.size.height - top),
-                )
-            }.navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Music that only plays (its record turned off) shows as a chip to change or take off.
-                music?.takeIf { !it.shown }?.let { song -> MusicChip(song, light, onEdit = { musicSheet(song, true) { music = it } }, onRemove = { music = null }) }
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AudienceChips(choice, light, Modifier.weight(1f))
-                    ShareButton(t("status.compose.share"), ready, light, later = choice.at != null, onClick = send)
-                }
-                ModeBar(light, onPhoto = { nav.pop(); UpdatesPick.photo() }, onVideo = { nav.pop(); UpdatesPick.video() })
-            }
-        }
+                    }
+            },
+            send = { ShareButton(t("status.compose.share"), ready, false, later = choice.at != null, onClick = send) },
+        )
 
         // The colour panel over the card's foot: the background or the words, the card changing behind it.
         ColourPanel(colourOpen, light, onClose = { colourOpen = false }, onTop = { panelTop = it }, bg = bg, onBg = { bg = it }, ink = wordsInk, onInk = { wordsInk = it })
@@ -448,7 +455,7 @@ private fun spotFor(kind: String, list: List<Decor>, top: Float, bottom: Float, 
     val wide = w * k; val tall = h * k
     val gap = 22 * k
     val mid = H / 2
-    val ceil = 88 * density; val floor = H - 132 * density
+    val ceil = 64 * density; val floor = H - 56 * density
     val boxes = list.map { o -> val (ow, oh) = if (o.kind == "emoji") 84f to 84f else if (o.kind == "sticker") 112f to 112f else 130f to 42f; floatArrayOf(o.x * W, mid + o.dy * W, ow * o.s * k, oh * o.s * k) }
     fun clear(x: Float, y: Float) = boxes.all { b -> Math.abs(x - b[0]) * 2 >= wide + b[2] + 6 * k || Math.abs(y - b[1]) * 2 >= tall + b[3] + 6 * k }
     val xs = if (wide > 0.5f * W) listOf(0.5f) else listOf(0.5f, 0.25f, 0.75f, 0.16f, 0.84f)
@@ -527,28 +534,18 @@ internal fun NameTag(name: String, hue: Int, photo: String) {
     }
 }
 
-/** glass-dark: a dark see-through glass with a light edge, over pictures and dark colours. */
-internal fun Modifier.glassDark(shape: androidx.compose.ui.graphics.Shape): Modifier =
-    this.softShadow(shape, Shadow(radius = 34.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.7f), offset = DpOffset(0.dp, 14.dp)))
-        .clip(shape).background(Color(0x66121211))
-        .innerShadow(shape, Shadow(radius = 0.dp, color = Color.White.copy(alpha = 0.1f), offset = DpOffset(0.dp, 1.dp)))
-        .border(1.dp, Color.White.copy(alpha = 0.14f), shape)
+/** The app's glass (components/LiquidGlass.kt) in its dark face, for what floats over pictures and dark colours. */
+internal fun Modifier.glassDark(shape: androidx.compose.ui.graphics.Shape): Modifier = this.liquidGlass(app.parley.android.ui.theme.Dark, shape)
 
-/** StageButton: a round control on the stage, a dark glass on dark colours, a soft ink on light ones. */
+/** A round key on a story: the app's one round key (CircleButton), in the glass that reads on what is behind it. Pressed, it is lit. */
 @Composable
 internal fun StageButton(label: String, light: Boolean, pressed: Boolean = false, enabled: Boolean = true, onClick: () -> Unit, content: @Composable (Color) -> Unit) {
-    val tint = if (light) INK_DARK else Color.White
+    val face = if (light) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark
     Box(
-        Modifier.size(40.dp).semantics { contentDescription = label; role = Role.Button }
-            .alpha(if (enabled) 1f else 0.4f)
-            .then(
-                if (light) Modifier.clip(CircleShape).background(INK_DARK.copy(alpha = if (pressed) 0.18f else 0.08f))
-                else if (pressed) Modifier.glassDark(CircleShape).background(Color.White.copy(alpha = 0.25f), CircleShape)
-                else Modifier.glassDark(CircleShape),
-            )
-            .press(enabled = enabled, scaleTo = 0.92f, onClick = onClick),
+        Modifier.size(44.dp).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, onClick = onClick)
+            .then(if (pressed) Modifier.clip(CircleShape).background(if (light) INK_DARK else Color.White) else Modifier.liquidGlass(face, CircleShape)),
         contentAlignment = Alignment.Center,
-    ) { content(tint) }
+    ) { Box(Modifier.alpha(if (enabled) 1f else 0.4f)) { content(if (light != pressed) INK_DARK else Color.White) } }
 }
 
 /** ColourButtonFace: a ring in every colour, the colour in hand in its middle. */
@@ -569,7 +566,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
     val shape = CircleShape
     val ink = if (light) Color(0xFFF5F1E8) else Color(0xFF1F1D1A)
     Box(
-        Modifier.size(52.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
+        Modifier.size(48.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
             .softShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (light) 0.6f else 0.8f), offset = DpOffset(0.dp, 10.dp)))
             .clip(shape)
             .background(if (light) Brush.verticalGradient(0f to Color(0xFF4A4742), 0.55f to Color(0xFF1F1D1A), 1f to Color(0xFF12110F)) else Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
@@ -616,7 +613,7 @@ internal fun AudienceChips(choice: ShareChoice, light: Boolean, modifier: Modifi
     val scoped = (choice.circle == "group" || choice.circle == "channel") && choice.scope != null
     val who = if (close) t("status.close.title") else if (scoped && choice.label != null) choice.label!! else audienceText()
     val ink = if (light) INK_DARK else Color.White
-    val chip = Modifier.height(40.dp).then(if (light) Modifier.clip(CircleShape).background(INK_DARK.copy(alpha = 0.08f)) else Modifier.glassDark(CircleShape))
+    val chip = Modifier.height(44.dp).liquidGlass(if (light) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark, CircleShape)
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
             chip.semantics { contentDescription = t("status.compose.audience", "audience" to who); role = Role.Button }.press(scaleTo = 0.96f) { audienceSheet(choice) }
@@ -630,7 +627,7 @@ internal fun AudienceChips(choice: ShareChoice, light: Boolean, modifier: Modifi
         if (!scoped) {
             val at = choice.at
             if (at == null) Box(
-                chip.size(40.dp).semantics { contentDescription = t("status.schedule.button"); role = Role.Button }.press(scaleTo = 0.96f) { scheduleSheetFor(choice) },
+                chip.width(44.dp).semantics { contentDescription = t("status.schedule.button"); role = Role.Button }.press(scaleTo = 0.96f) { scheduleSheetFor(choice) },
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.calendarClock, ink, size = 16.dp, stroke = 1.9f) }
             else Row(chip, verticalAlignment = Alignment.CenterVertically) {

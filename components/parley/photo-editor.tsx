@@ -16,11 +16,12 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Crop, FileImage, Pencil, RotateCw, Smile, Trash2, Type, Undo2, WandSparkles, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Crop, FileImage, Pencil, RotateCw, Sticker, Trash2, Type, Undo2, WandSparkles, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
 import { ColourPopover, StrokeIcon } from "./colour-popover";
 import { cn } from "@/lib/cn";
+import { StoryBar, StoryTool, useStoryOpen } from "./story-frame";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
@@ -143,7 +144,18 @@ interface Snapshot {
   frame: Frame;
   marks: Marks;
   kind: "transform" | "draw" | "text";
+  spot: Spot;
 }
+
+// Where the photo sits on a story's card: how much larger than it first fits, and how far its middle is off the card's, in
+// card widths.
+interface Spot {
+  zoom: number;
+  dx: number;
+  dy: number;
+}
+const MIDDLE: Spot = { zoom: 1, dx: 0, dy: 0 };
+const CARD_SHAPE = 9 / 16;
 
 
 const FULL: Rect = { x: 0, y: 0, w: 1, h: 1 };
@@ -507,6 +519,50 @@ function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, f
   ctx.restore();
 }
 
+// The part of the (turned) picture's own plane a story's card shows, in shares of the picture: past its edges too, where the card
+// shows its ground. A photo near the card's shape fills it; any other is seen whole, as wide or as tall as the card.
+function cardRegion(crop: Rect, rw: number, rh: number, p: Spot): Rect {
+  const cw = crop.w * rw;
+  const ch = crop.h * rh;
+  const shape = cw / ch;
+  const w = (shape >= 0.5 && shape <= 0.68 ? Math.min(cw, ch * CARD_SHAPE) : Math.max(cw, ch * CARD_SHAPE)) / p.zoom;
+  const h = w / CARD_SHAPE;
+  const cx = (crop.x + crop.w / 2) * rw - p.dx * w;
+  const cy = (crop.y + crop.h / 2) * rh - p.dy * w;
+  return { x: (cx - w / 2) / rw, y: (cy - h / 2) / rh, w: w / rw, h: h / rh };
+}
+
+// The photo moved on the card with what is drawn and written left where it is: each mark is put where it was seen.
+function stay(marks: Marks, bmp: ImageBitmap, rotation: Rotation, from: Rect, to: Rect): Marks {
+  const k = to.w / from.w;
+  const at = (p: Point): Point => {
+    const u = turned(bmp, rotation, p);
+    return unturned(bmp, rotation, { x: to.x + ((u.x - from.x) / from.w) * to.w, y: to.y + ((u.y - from.y) / from.h) * to.h });
+  };
+  return { strokes: marks.strokes.map((s) => ({ ...s, width: s.width * k, points: s.points.map(at) })), texts: marks.texts.map((m) => ({ ...m, ...at(m), size: m.size * k })) };
+}
+
+// The card's ground, taken from the photo: the colour along its top and along its foot, a little deeper.
+function groundOf(bmp: ImageBitmap, rotation: Rotation): [string, string] {
+  const c = document.createElement("canvas");
+  c.width = c.height = 9;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  if (!g) return ["#161614", "#161614"];
+  place(g, 9, 9, bmp, rotation, FULL);
+  g.drawImage(bmp, 0, 0);
+  const row = (y: number) => {
+    const d = g.getImageData(0, y, 9, 1).data;
+    const sum = [0, 0, 0];
+    for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) sum[k] += d[i + k];
+    return `rgb(${sum.map((v) => Math.round((v / 9) * 0.72)).join(" ")})`;
+  };
+  return [row(0), row(8)];
+}
+interface Card {
+  crop: Rect;
+  ground: [string, string];
+}
+
 // Draws one region of the turned picture (in 0–1 units of the turned picture) at outW × outH, with the drawings and
 // text on it. `hide` leaves out a text being written, and `faded` dims one about to be thrown away.
 function draw(
@@ -520,14 +576,30 @@ function draw(
   family = "",
   hide: string | null = null,
   faded: string | null = null,
+  card: Card | null = null,
 ) {
   canvas.width = Math.max(1, Math.round(outW));
   canvas.height = Math.max(1, Math.round(outH));
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   smoothCanvas(ctx);
+  if (card) {
+    const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    sky.addColorStop(0, card.ground[0]);
+    sky.addColorStop(1, card.ground[1]);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Only the part kept shows, however much of the card is past it.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(((card.crop.x - region.x) / region.w) * canvas.width, ((card.crop.y - region.y) / region.h) * canvas.height, (card.crop.w / region.w) * canvas.width, (card.crop.h / region.h) * canvas.height);
+    ctx.clip();
+    place(ctx, canvas.width, canvas.height, bmp, rotation, region);
+    ctx.drawImage(bmp, 0, 0);
+    ctx.restore();
+  }
   place(ctx, canvas.width, canvas.height, bmp, rotation, region);
-  ctx.drawImage(bmp, 0, 0);
+  if (!card) ctx.drawImage(bmp, 0, 0);
   // In the order they were made, so a line drawn over a text stays over it.
   const layers = [...marks.strokes.map((s) => ({ n: layerOf(s.id), s, m: null })), ...marks.texts.map((m) => ({ n: layerOf(m.id), s: null, m }))].sort((a, b) => a.n - b.n);
   for (const { s, m } of layers) {
@@ -563,7 +635,9 @@ export function PhotoEditor({
   allowOriginal = true,
   sendLabel,
   maxCaption = 1000,
-  footer,
+  story = false,
+  head,
+  over,
   mentionPeople,
   motion: withMotion = false,
   ahead,
@@ -587,8 +661,11 @@ export function PhotoEditor({
   // The send button's name, where it does something other than send a message ("Share photo").
   sendLabel?: string;
   maxCaption?: number;
-  // A line under the caption (a status update's audience).
-  footer?: ReactNode;
+  // A story's: laid out on its card, 9 by 16 (story-frame.tsx), with what stands along the card's top after close, and what
+  // stands over its caption.
+  story?: boolean;
+  head?: ReactNode;
+  over?: ReactNode;
   // The people "@" in the caption offers (a status update's audience, status-mentions.tsx). None: no list.
   mentionPeople?: User[];
   // A motion photo's clip can go with it (a message, not a status update): the strip to pick its photo from shows.
@@ -601,6 +678,8 @@ export function PhotoEditor({
   onError: (problem: PhotoEditorError) => void;
 }) {
   const mounted = useMounted();
+  useStoryOpen();
+  const [spot, setSpot] = useState<Spot>(MIDDLE);
   const { t, dir, locale } = useI18n();
   const reduce = useReduceMotion();
   const [bmp, setBmp] = useState<ImageBitmap | null>(null);
@@ -872,7 +951,9 @@ export function PhotoEditor({
   const { rw, rh } = bmp ? rotatedSize(bmp, rotation) : { rw: 4, rh: 3 };
   // While cropping, the view is on screen (it has the picture's shape, so the box doesn't change as it zooms);
   // otherwise the cropped picture.
-  const region = cropping ? view : crop;
+  const region = useMemo(() => (cropping ? view : story ? cardRegion(crop, rw, rh, spot) : crop), [cropping, view, story, crop, rw, rh, spot]);
+  const ground = useMemo(() => (story && bmp ? groundOf(bmp, rotation) : null), [story, bmp, rotation]);
+  const card = useMemo(() => (story && ground && !cropping ? { crop, ground } : null), [story, ground, cropping, crop]);
   // The picture takes the whole width of a phone's screen, edge to edge, as WhatsApp's editor shows it; while cropping it
   // sits in a little, so the frame's handles can be reached.
   const pad = cropping ? 28 : 0;
@@ -896,8 +977,8 @@ export function PhotoEditor({
     // The device's own pixels, and at least twice that many, so text is drawn finer than the screen and smooths out on
     // a one-to-one screen (PC), at most three times on a phone.
     const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
-    draw(canvas, shown ?? bmp, rotation, region, box.width * dpr, box.height * dpr, marks, family, hidden, faded);
-  }, [bmp, shown, rotation, region, box.width, box.height, marks, family, hidden, faded, fontTick]);
+    draw(canvas, shown ?? bmp, rotation, region, box.width * dpr, box.height * dpr, marks, family, hidden, faded, card);
+  }, [card, bmp, shown, rotation, region, box.width, box.height, marks, family, hidden, faded, fontTick]);
 
   // A text just written or moved by keyboard keeps the focus, on its own handle.
   useEffect(() => {
@@ -909,7 +990,7 @@ export function PhotoEditor({
 
   // ----- Undo -----
 
-  const snapshot = (kind: Snapshot["kind"]): Snapshot => ({ rotation, frame, marks, kind });
+  const snapshot = (kind: Snapshot["kind"]): Snapshot => ({ rotation, frame, marks, kind, spot });
   // Puts the editor as it was before an edit on the Undo list. With `key`, edits with the same key close together (a
   // run of arrow keys on one text) are one step.
   const remember = (s: Snapshot, key?: string) => {
@@ -927,6 +1008,7 @@ export function PhotoEditor({
     setRotation(last.rotation);
     setFrame(last.frame);
     setMarks(last.marks);
+    setSpot(last.spot);
   };
   const lastKind = past[past.length - 1]?.kind;
 
@@ -1043,10 +1125,12 @@ export function PhotoEditor({
     const r = cropBoxRef.current?.getBoundingClientRect();
     if (r) flip.current = { kind: "out", from: r };
     const was = before.current;
-    if (was && (was.rotation !== rotation || was.frame !== frame)) remember({ ...was, marks, kind: "transform" });
+    if (was && (was.rotation !== rotation || was.frame !== frame)) {
+      remember({ ...was, marks, kind: "transform", spot });
+      setSpot(MIDDLE);
+    }
     before.current = null;
     setCropping(false);
-    requestAnimationFrame(() => captionRef.current?.focus());
   };
   const cancelCrop = () => {
     const r = boxRef.current?.getBoundingClientRect();
@@ -1141,7 +1225,7 @@ export function PhotoEditor({
       const key = `wheel:${m.id}`;
       burst.current = { key, at: now };
       if (!last || last.key !== key || now - last.at >= 1200) {
-        const s: Snapshot = { rotation, frame: frameRef.current, marks: marksRef.current, kind: "text" };
+        const s: Snapshot = { rotation, frame: frameRef.current, marks: marksRef.current, kind: "text", spot };
         setPast((p) => [...p.slice(-(MAX_HISTORY - 1)), s]);
       }
       setMarks((cur) => ({ ...cur, texts: cur.texts.map((x) => (x.id === m.id ? { ...x, size } : x)) }));
@@ -1149,7 +1233,7 @@ export function PhotoEditor({
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sizeLimits only reads box's size, listed here
-  }, [textWheelOn, rotation, box.width, box.height]);
+  }, [textWheelOn, rotation, box.width, box.height, spot]);
 
   // ----- Draw -----
 
@@ -1235,7 +1319,7 @@ export function PhotoEditor({
   const paintLive = (s: Stroke) => {
     const c = canvasRef.current;
     if (!c || !bmp) return;
-    draw(c, shown ?? bmp, rotation, region, c.width, c.height, { strokes: [...marks.strokes, s], texts: marks.texts }, family, hidden, faded);
+    draw(c, shown ?? bmp, rotation, region, c.width, c.height, { strokes: [...marks.strokes, s], texts: marks.texts }, family, hidden, faded, card);
   };
 
   // Ink: a pen, marker, highlighter or ruler starts a stroke where the finger lands.
@@ -1646,8 +1730,60 @@ export function PhotoEditor({
 
   // ----- The stage: cropping, drawing, or moving text -----
 
+  // On a story's card one finger moves the photo and two size it (a mouse drags it, its wheel sizes it); what is drawn and
+  // written on the card stays where it is. A finger on a text or a sticker is that one's.
+  const moving = useRef<{ from: Spot; marks: Marks; start: Map<number, Point>; now: Map<number, Point>; moved: boolean; before: Snapshot } | null>(null);
+  const moveTo = (from: Spot, was: Marks, next: Spot) => {
+    if (!bmp) return;
+    setSpot(next);
+    setMarks(stay(was, bmp, rotation, cardRegion(crop, rw, rh, from), cardRegion(crop, rw, rh, next)));
+  };
+  const spotAbout = (from: Spot, zoom: number, ox: number, oy: number, px: number, py: number): Spot => {
+    const z = clamp(from.zoom * zoom, 0.4, 5) / from.zoom;
+    // Its middle never leaves the card, so it can always be found again.
+    return { zoom: from.zoom * z, dx: clamp(ox + (from.dx - ox) * z + px, -0.5, 0.5), dy: clamp(oy + (from.dy - oy) * z + py, -0.85, 0.85) };
+  };
+  const moveDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("[data-text-mark], button")) return;
+    const m = moving.current ?? { from: spot, marks, start: new Map(), now: new Map(), moved: false, before: snapshot("transform") };
+    m.now.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // A finger more: carried on from where the photo is now.
+    Object.assign(m, { from: spot, marks, start: new Map(m.now) });
+    moving.current = m;
+    stageRef.current?.setPointerCapture(e.pointerId);
+  };
+  const moveMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const m = moving.current;
+    const r = boxRef.current?.getBoundingClientRect();
+    if (!m?.now.has(e.pointerId) || !r?.width) return;
+    m.now.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const ids = [...m.now.keys()].slice(0, 2);
+    const at = (of: Map<number, Point>) => {
+      const p = ids.map((id) => of.get(id) ?? { x: 0, y: 0 });
+      const c = p.length > 1 ? mid(p[0], p[1]) : p[0];
+      return { x: (c.x - r.left - r.width / 2) / r.width, y: (c.y - r.top - r.height / 2) / r.width, d: p.length > 1 ? Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)) : 1 };
+    };
+    const a = at(m.start);
+    const b = at(m.now);
+    if (!m.moved && ids.length < 2 && Math.hypot(b.x - a.x, b.y - a.y) * r.width < 6) return;
+    m.moved = true;
+    moveTo(m.from, m.marks, spotAbout(m.from, b.d / a.d, a.x, a.y, b.x - a.x, b.y - a.y));
+  };
+  const moveUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const m = moving.current;
+    if (!m?.now.delete(e.pointerId)) return;
+    if (m.now.size) {
+      Object.assign(m, { from: spot, marks, start: new Map(m.now) });
+      return;
+    }
+    moving.current = null;
+    if (m.moved) remember(m.before);
+    else captionRef.current?.blur();
+  };
+
   // Every finger on the stage is counted first, so a second one turns any drag into a pinch.
   const onStagePointerDownCapture = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (story && !cropping && !drawing && !typing) return moveDown(e);
     if (!cropping) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.current.size === 2) {
@@ -1683,6 +1819,7 @@ export function PhotoEditor({
 
   const onStagePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (drawing) return drawMove(e);
+    if (moving.current) return moveMove(e);
     if (!cropping) return textPointerMove(e);
     if (!box.width) return;
     if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1735,6 +1872,7 @@ export function PhotoEditor({
       endStroke(e);
       return;
     }
+    if (moving.current) moveUp(e);
     if (!cropping) return textPointerUp(e);
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
@@ -1786,7 +1924,7 @@ export function PhotoEditor({
     });
   };
 
-  const edited = marks.strokes.length > 0 || marks.texts.length > 0 || cropChanged || !!tone;
+  const edited = marks.strokes.length > 0 || marks.texts.length > 0 || cropChanged || !!tone || story;
 
   // The photo as it goes when nothing is done to it, made a moment after it opens (the picture made smaller and encoded
   // takes a few hundred milliseconds on a phone) and sent on its way ahead (`ahead`), so Send finds it made and mostly up:
@@ -1848,14 +1986,15 @@ export function PhotoEditor({
     const cw = crop.w * w;
     const ch = crop.h * h;
     const k = Math.min(1, PHOTO_SIDE[quality] / Math.max(cw, ch));
-    const outW = Math.max(1, Math.round(cw * k));
-    const outH = Math.max(1, Math.round(ch * k));
+    // A story goes as its whole card.
+    const outW = story ? (quality === "hd" ? 1440 : 1080) : Math.max(1, Math.round(cw * k));
+    const outH = story ? (outW * 16) / 9 : Math.max(1, Math.round(ch * k));
     // The letters of every text are loaded before they are drawn in, at the photo's full size.
     if (marks.texts.length) await document.fonts.load(fontOf(40, family), marks.texts.map((m) => m.text).join(" ")).catch(() => []);
     const canvas = document.createElement("canvas");
     // Through the filter as it is set now, even if Send came before the picture on screen had caught up.
     const through = tone ? ((await tonedPhoto(bmp, tone.key, tone.amount)) ?? bmp) : bmp;
-    draw(canvas, through, rotation, crop, outW, outH, marks, family);
+    draw(canvas, through, rotation, story ? cardRegion(crop, w, h, spot) : crop, outW, outH, marks, family, null, null, story ? { crop, ground: groundOf(through, rotation) } : null);
     const blob = await encodePhoto(canvas, quality).catch(() => null);
     if (!blob) return onError(failure("media.photoUnreadable"));
     onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0, ...goesWith });
@@ -1914,14 +2053,16 @@ export function PhotoEditor({
       aria-label={t("media.editor.label")}
       tabIndex={-1}
       data-no-scroll-into
-      className="focus-light fixed inset-0 z-[70] flex flex-col bg-[#0d0d0c] text-white outline-none"
+      className="focus-light fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0b0a] text-white outline-none"
       initial={instant ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      {/* The bars take the picture's width exactly, so the buttons on their edges line up with the picture's edges. */}
-      <div style={barWidth} className={cn("relative mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 pt-[max(10px,env(safe-area-inset-top))] pb-2", !barWidth && "px-2", bars, !settled && !instant && "-translate-y-1.5")}>
+      {/* Laid out as every story is (story-frame.tsx): the card, or for a photo to a chat the whole room between the bars, with
+          the tools in one row under it. Neither the keyboard nor a drawer ever changes the picture's size. */}
+      <div className={cn("story relative h-full w-full overflow-hidden", story ? "md:h-[min(92vh,900px)] md:w-[calc((min(92vh,900px)-60px)*9/16)] md:rounded-[28px]" : "story-room")}>
+      <div className={cn("story-top z-[5] flex items-center", bars)}>
         {/* Each mode's buttons come in as the last mode's go: a short drop and a fade, so the bar is seen to change. */}
         <AnimatePresence mode="popLayout" initial={false}>
         {cropping ? (
@@ -1966,9 +2107,9 @@ export function PhotoEditor({
         ) : (
           <motion.div key="main" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
             <button type="button" data-editor-tool="close" aria-label={t("media.editor.close")} title={t("media.editor.close")} onClick={onCancel} className={tool}>
-              <X size={20} strokeWidth={1.8} />
+              <X size={20} strokeWidth={2} />
             </button>
-            <span className="min-w-0 flex-1" />
+            {head ?? <span className="min-w-0 flex-1" />}
             <AnimatePresence initial={false}>
               {past.length > 0 && (
                 <motion.button
@@ -1989,58 +2130,15 @@ export function PhotoEditor({
             </AnimatePresence>
             {/* HD: the photo goes at up to 2560 pixels instead of 1280. Send original sends the file itself, so HD rests then. */}
             <HdButton hd={hdOn} disabled={!bmp} onToggle={toggleHd} />
-            <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
-              <RotateCw size={20} strokeWidth={1.8} />
-            </button>
-            <button type="button" aria-label={t("media.editor.crop")} title={t("media.editor.cropZoom")} onClick={startCrop} disabled={!bmp} className={tool}>
-              <Crop size={20} strokeWidth={1.8} />
-            </button>
-            <button ref={textButtonRef} type="button" data-editor-tool="text" aria-label={t("media.editor.addText")} title={t("media.editor.addText")} onClick={() => openText(null)} disabled={!bmp} className={tool}>
-              <Type size={20} strokeWidth={1.8} />
-            </button>
-            <button
-              type="button"
-              data-editor-tool="sticker"
-              aria-label={t("thread.emoji.stickers")}
-              title={t("thread.emoji.stickers")}
-              onClick={() => {
-                setChosen(null);
-                setStickersAsked(true);
-                setStickersOpen(true);
-              }}
-              disabled={!bmp}
-              className={tool}
-            >
-              <Smile size={20} strokeWidth={1.8} />
-            </button>
-            <button
-              type="button"
-              data-editor-tool="filters"
-              aria-label={t("calls.effects.filters")}
-              title={t("calls.effects.filters")}
-              aria-pressed={!!tones}
-              onClick={() => {
-                if (!bmp) return;
-                haptic("light");
-                setTones((now) => (now ? null : toneSwatches(bmp, 132)));
-              }}
-              disabled={!bmp}
-              className={cn(tool, (tones || tone) && "bg-white/16")}
-            >
-              <WandSparkles size={20} strokeWidth={1.8} />
-            </button>
-            <button ref={drawButtonRef} type="button" data-editor-tool="draw" aria-label={t("media.editor.draw")} title={t("media.editor.draw")} onClick={startDraw} disabled={!bmp} className={tool}>
-              <Pencil size={20} strokeWidth={1.8} />
-            </button>
           </motion.div>
         )}
         </AnimatePresence>
       </div>
-      <QualityHint quality={hint} className="absolute inset-x-0 top-[calc(max(10px,env(safe-area-inset-top))+56px)] z-[3]" />
+      <QualityHint quality={hint} className="absolute inset-x-0 top-[calc(var(--st)+var(--over)+62px)] z-[3]" />
 
       <div
         ref={stageRef}
-        className={cn("relative min-h-0 flex-1 select-none", cropping && "cursor-grab active:cursor-grabbing", drawing && "cursor-crosshair")}
+        className={cn("story-card select-none", cropping && "cursor-grab active:cursor-grabbing", drawing && "cursor-crosshair")}
         style={{ touchAction: "none" }}
         data-editor-stage
         onPointerDownCapture={onStagePointerDownCapture}
@@ -2052,7 +2150,7 @@ export function PhotoEditor({
         <canvas ref={turnGhost} aria-hidden className="pointer-events-none absolute z-[2] hidden rounded-[4px]" />
         {bmp && box.width > 0 && (
           <div ref={boxRef} data-editor-box className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: box.width, height: box.height }}>
-            <canvas ref={canvasRef} aria-hidden data-editor-canvas data-flight-source="solid" className={cn("block size-full", !cropping && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
+            <canvas ref={canvasRef} aria-hidden data-editor-canvas data-flight-source="solid" className={cn("block size-full", !cropping && !story && "rounded-[4px]")} style={{ width: box.width, height: box.height }} />
             {/* A motion photo's clip over the picture: at the moment a finger is on in the strip, or playing once as Motion
                 is turned on. It covers the picture exactly, so the picture and the clip read as one. */}
             {shot && !cropping && !drawing && (scrubAt !== null || preview) && (
@@ -2295,13 +2393,153 @@ export function PhotoEditor({
         )}
       </div>
 
-      <div className={cn("pt-2 pb-[max(14px,env(safe-area-inset-bottom))]", !barWidth && "px-4 md:px-6", bars, !settled && !instant && "translate-y-1.5")}>
-        <div style={barWidth} className="relative mx-auto w-full max-w-[640px]">
+      {/* The caption, along the card's foot; it rides up on the keys, over the tools. */}
+      <div data-page-vars inert={cropping || drawing || undefined} className={cn("story-foot z-[4] flex flex-col gap-2", bars, (cropping || drawing) && "pointer-events-none opacity-0")}>
+              <AnimatePresence initial={false}>
+                {tones && (
+                  <motion.div key="tones" initial={{ opacity: 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 14 }} transition={spring} className="mb-3" data-editor-filters>
+                    {tone && (
+                      <RangeWithPreview
+                        dark
+                        wrap="mx-auto mb-3.5 w-full max-w-[300px]"
+                        preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(tone.amount)}
+                        min={0.1}
+                        max={1}
+                        step={0.01}
+                        value={tone.amount}
+                        aria-label={t(`calls.effects.filter.${tone.key}`)}
+                        onChange={(e) => setTone({ key: tone.key, amount: Number(e.target.value) })}
+                        className={cn(RANGE, "block w-full")}
+                        style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${((tone.amount - 0.1) / 0.9) * 100}%, rgb(255 255 255 / 0.2) ${((tone.amount - 0.1) / 0.9) * 100}%)` }}
+                      />
+                    )}
+                    <div role="radiogroup" aria-label={t("calls.effects.filters")} className="no-scrollbar -mx-3 flex gap-2.5 overflow-x-auto px-3 pt-1">
+                      {tones.map((x) => {
+                        const on = (tone?.key ?? null) === x.tone;
+                        return (
+                          <button
+                            key={x.tone ?? "none"}
+                            type="button"
+                            role="radio"
+                            aria-checked={on}
+                            data-filter={x.tone ?? "none"}
+                            onClick={() => {
+                              haptic("selection");
+                              setTone(x.tone ? { key: x.tone, amount: tone?.key === x.tone ? tone.amount : 1 } : null);
+                            }}
+                            className="flex w-[62px] shrink-0 flex-col items-center gap-1.5 text-[12px] font-medium text-white/80 transition-transform active:scale-95 aria-checked:text-white"
+                          >
+                            <span className={cn("block size-[62px] rounded-[16px] bg-cover bg-center transition-shadow", on && "ring-2 ring-white ring-offset-2 ring-offset-black")} style={{ backgroundImage: `url(${x.url})` }} />
+                            <span className="max-w-full truncate">{x.tone ? t(`calls.effects.filter.${x.tone}`) : t("calls.effects.off")}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              {over}
+              {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
+              {/* A motion photo, as the camera made it: whether its clip goes, and which moment of it is the photo. Once it
+                  is cropped, turned or drawn on, or made view once, it goes as a still. */}
+              {shot && !edited && rotation % 360 === 0 && !viewOnce && (
+                <MotionStrip
+                  frames={shot.frames}
+                  duration={shot.reader.duration}
+                  stillAt={shot.stillAt}
+                  photo={photoThumb}
+                  at={cover}
+                  on={motionOn}
+                  onToggle={toggleMotion}
+                  onScrub={(at) => {
+                    setPreview(false);
+                    setScrubAt(at);
+                  }}
+                  onPick={(at) => void pickCover(at)}
+                />
+              )}
+              <div className="relative">
+                {mentions.open && <div className="absolute inset-x-0 bottom-full z-10 mb-2">{mentions.list}</div>}
+                <label className="glass-dark flex h-11 min-w-0 items-center gap-1 rounded-full ps-4 pe-1.5">
+                  <input
+                    ref={captionRef}
+                    value={viewOnce ? "" : caption}
+                    onChange={(e) => {
+                      setCaption(e.target.value);
+                      if (mentionPeople?.length) mentions.detect(e.target.value, e.target.selectionStart);
+                    }}
+                    {...(mentionPeople?.length ? mentions.aria : {})}
+                    onKeyDown={(e) => {
+                      if (mentions.onKeyDown(e)) return;
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        // On a phone the keys' own key puts them away; the caption is read over before it goes.
+                        if (matchMedia("(pointer: coarse)").matches) e.currentTarget.blur();
+                        else void send();
+                      }
+                    }}
+                    disabled={viewOnce}
+                    maxLength={maxCaption}
+                    placeholder={viewOnce ? t("media.editor.noCaption") : t("media.editor.caption")}
+                    aria-label={t("media.editor.captionLabel")}
+                    dir="auto"
+                    enterKeyHint="done"
+                    className="min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/50 disabled:cursor-not-allowed"
+                  />
+                  {allowOriginal && (
+                  <button
+                    type="button"
+                    aria-label={t("media.sendOriginal")}
+                    aria-pressed={original}
+                    title={original ? t("media.sendOriginalOn") : t("media.sendOriginal")}
+                    onClick={() => setOriginal((v) => !v)}
+                    className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-[background-color]", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
+                  >
+                    {/* The file itself, as it is: a picture with a folded corner, not a "full screen" mark. */}
+                    <FileImage size={20} strokeWidth={original ? 2.1 : 1.8} />
+                  </button>
+                  )}
+                  {allowViewOnce && (
+                    <button
+                      type="button"
+                      aria-label={t("media.viewOnce.title")}
+                      aria-pressed={viewOnce}
+                      title={viewOnce ? t("media.editor.viewOnceOn") : t("media.viewOnce.title")}
+                      onClick={() => setViewOnce((v) => !v)}
+                      className={cn(
+                        "hit-area relative flex h-9 shrink-0 items-center justify-center rounded-full px-2 transition-[background-color,color] duration-200 focus-light",
+                        viewOnce ? "metal-bright text-[13px] font-semibold" : "text-white/75 hover:bg-white/10 hover:text-white",
+                      )}
+                    >
+                      <ViewOnceIcon size={20} strokeWidth={viewOnce ? 2.1 : 1.8} />
+                      {/* Its name opens out beside the mark when it's on, and folds back when it's off. */}
+                      <AnimatePresence initial={false}>
+                        {viewOnce && (
+                          <motion.span
+                            key="once"
+                            className="overflow-hidden leading-none whitespace-nowrap"
+                            initial={{ width: 0, opacity: 0 }}
+                            animate={{ width: "auto", opacity: 1 }}
+                            exit={{ width: 0, opacity: 0 }}
+                            transition={spring}
+                          >
+                            <span className="inline-block ps-1.5 pe-1">{t("media.viewOnce.title")}</span>
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </button>
+                  )}
+                </label>
+              </div>
+      </div>
+
+      <div className={cn("transition-opacity duration-300", (quiet || !settled) && "pointer-events-none opacity-0")}>
+        <div className={cropping || drawing ? "absolute inset-x-3 bottom-[calc(var(--sb)+8px)] z-20 mx-auto max-w-[560px]" : undefined}>
           <AnimatePresence mode="popLayout" initial={false}>
           {cropping ? (
             <motion.div key="crop" className="flex items-center gap-2" initial={dockIn} animate={barRest} exit={dockOut} transition={spring}>
-              <button type="button" aria-label={t("media.photo.zoomOut")} title={t("media.photo.zoomOut")} onClick={() => zoomStep(zoom - ZOOM_STEP)} disabled={zoom <= 1.001} className={tool}>
-                <ZoomOut size={20} strokeWidth={1.8} />
+              <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
+                <RotateCw size={20} strokeWidth={2} />
               </button>
               <RangeWithPreview
                 dark
@@ -2317,9 +2555,6 @@ export function PhotoEditor({
                 className={cn(RANGE, "w-full")}
                 style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${fill}%, rgb(255 255 255 / 0.2) ${fill}%)` }}
               />
-              <button type="button" aria-label={t("media.photo.zoomIn")} title={t("media.photo.zoomIn")} onClick={() => zoomStep(zoom + ZOOM_STEP)} disabled={zoom >= MAX_ZOOM - 0.001} className={tool}>
-                <ZoomIn size={20} strokeWidth={1.8} />
-              </button>
               <button type="button" onClick={finishCrop} className={cn(doneButton, "ms-2")}>
                 {t("common.done")}
               </button>
@@ -2393,140 +2628,10 @@ export function PhotoEditor({
             </Dock>
             </motion.div>
           ) : (
-            // The caption and what goes with it keep to a phone's width under the picture on a computer, as the tool docks do,
-            // rather than running the width of the window.
-            <motion.div key="main" initial={dockIn} animate={barRest} exit={dockOut} transition={spring} className="mx-auto w-full max-w-[600px]">
-              <AnimatePresence initial={false}>
-                {tones && (
-                  <motion.div key="tones" initial={{ opacity: 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 14 }} transition={spring} className="mb-3" data-editor-filters>
-                    {tone && (
-                      <RangeWithPreview
-                        dark
-                        wrap="mx-auto mb-3.5 w-full max-w-[300px]"
-                        preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(tone.amount)}
-                        min={0.1}
-                        max={1}
-                        step={0.01}
-                        value={tone.amount}
-                        aria-label={t(`calls.effects.filter.${tone.key}`)}
-                        onChange={(e) => setTone({ key: tone.key, amount: Number(e.target.value) })}
-                        className={cn(RANGE, "block w-full")}
-                        style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${((tone.amount - 0.1) / 0.9) * 100}%, rgb(255 255 255 / 0.2) ${((tone.amount - 0.1) / 0.9) * 100}%)` }}
-                      />
-                    )}
-                    <div role="radiogroup" aria-label={t("calls.effects.filters")} className="no-scrollbar -mx-3 flex gap-2.5 overflow-x-auto px-3 pt-1">
-                      {tones.map((x) => {
-                        const on = (tone?.key ?? null) === x.tone;
-                        return (
-                          <button
-                            key={x.tone ?? "none"}
-                            type="button"
-                            role="radio"
-                            aria-checked={on}
-                            data-filter={x.tone ?? "none"}
-                            onClick={() => {
-                              haptic("selection");
-                              setTone(x.tone ? { key: x.tone, amount: tone?.key === x.tone ? tone.amount : 1 } : null);
-                            }}
-                            className="flex w-[62px] shrink-0 flex-col items-center gap-1.5 text-[12px] font-medium text-white/80 transition-transform active:scale-95 aria-checked:text-white"
-                          >
-                            <span className={cn("block size-[62px] rounded-[16px] bg-cover bg-center transition-shadow", on && "ring-2 ring-white ring-offset-2 ring-offset-black")} style={{ backgroundImage: `url(${x.url})` }} />
-                            <span className="max-w-full truncate">{x.tone ? t(`calls.effects.filter.${x.tone}`) : t("calls.effects.off")}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-              {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
-              {/* A motion photo, as the camera made it: whether its clip goes, and which moment of it is the photo. Once it
-                  is cropped, turned or drawn on, or made view once, it goes as a still. */}
-              {shot && !edited && rotation % 360 === 0 && !viewOnce && (
-                <MotionStrip
-                  frames={shot.frames}
-                  duration={shot.reader.duration}
-                  stillAt={shot.stillAt}
-                  photo={photoThumb}
-                  at={cover}
-                  on={motionOn}
-                  onToggle={toggleMotion}
-                  onScrub={(at) => {
-                    setPreview(false);
-                    setScrubAt(at);
-                  }}
-                  onPick={(at) => void pickCover(at)}
-                />
-              )}
-              <div className="relative flex items-center gap-2">
-                {mentions.open && <div className="absolute inset-x-0 bottom-full z-10 mb-2">{mentions.list}</div>}
-                <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-white/10 ps-4 pe-1.5 transition-colors focus-within:bg-white/[0.14]">
-                  <input
-                    ref={captionRef}
-                    value={viewOnce ? "" : caption}
-                    onChange={(e) => {
-                      setCaption(e.target.value);
-                      if (mentionPeople?.length) mentions.detect(e.target.value, e.target.selectionStart);
-                    }}
-                    {...(mentionPeople?.length ? mentions.aria : {})}
-                    onKeyDown={(e) => {
-                      if (mentions.onKeyDown(e)) return;
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        void send();
-                      }
-                    }}
-                    disabled={viewOnce}
-                    maxLength={maxCaption}
-                    placeholder={viewOnce ? t("media.editor.noCaption") : t("media.editor.caption")}
-                    aria-label={t("media.editor.captionLabel")}
-                    dir="auto"
-                    className="min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/50 disabled:cursor-not-allowed"
-                  />
-                  {allowOriginal && (
-                  <button
-                    type="button"
-                    aria-label={t("media.sendOriginal")}
-                    aria-pressed={original}
-                    title={original ? t("media.sendOriginalOn") : t("media.sendOriginal")}
-                    onClick={() => setOriginal((v) => !v)}
-                    className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-[background-color]", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
-                  >
-                    {/* The file itself, as it is: a picture with a folded corner, not a "full screen" mark. */}
-                    <FileImage size={20} strokeWidth={original ? 2.1 : 1.8} />
-                  </button>
-                  )}
-                  {allowViewOnce && (
-                    <button
-                      type="button"
-                      aria-label={t("media.viewOnce.title")}
-                      aria-pressed={viewOnce}
-                      title={viewOnce ? t("media.editor.viewOnceOn") : t("media.viewOnce.title")}
-                      onClick={() => setViewOnce((v) => !v)}
-                      className={cn(
-                        "hit-area relative flex h-9 shrink-0 items-center justify-center rounded-full px-2 transition-[background-color,color] duration-200 focus-light",
-                        viewOnce ? "metal-bright text-[13px] font-semibold" : "text-white/75 hover:bg-white/10 hover:text-white",
-                      )}
-                    >
-                      <ViewOnceIcon size={20} strokeWidth={viewOnce ? 2.1 : 1.8} />
-                      {/* Its name opens out beside the mark when it's on, and folds back when it's off. */}
-                      <AnimatePresence initial={false}>
-                        {viewOnce && (
-                          <motion.span
-                            key="once"
-                            className="overflow-hidden leading-none whitespace-nowrap"
-                            initial={{ width: 0, opacity: 0 }}
-                            animate={{ width: "auto", opacity: 1 }}
-                            exit={{ width: 0, opacity: 0 }}
-                            transition={spring}
-                          >
-                            <span className="inline-block ps-1.5 pe-1">{t("media.viewOnce.title")}</span>
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </button>
-                  )}
-                </label>
+            <motion.div key="main" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
+              <StoryBar
+                label={t("media.editor.tools")}
+                send={
                 <button
                   type="button"
                   aria-label={sendLabel ?? t("media.editor.send")}
@@ -2537,12 +2642,49 @@ export function PhotoEditor({
                 >
                   <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" />
                 </button>
-              </div>
-              {footer && <div className="mt-2.5">{footer}</div>}
+                }
+              >
+                <StoryTool label={t("media.editor.crop")} onClick={startCrop} disabled={!bmp}>
+                  <Crop size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool ref={textButtonRef} tool="text" label={t("media.editor.addText")} onClick={() => openText(null)} disabled={!bmp}>
+                  <Type size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool
+                  tool="sticker"
+                  label={t("thread.emoji.stickers")}
+                  disabled={!bmp}
+                  onClick={() => {
+                    setChosen(null);
+                    setStickersAsked(true);
+                    setStickersOpen(true);
+                  }}
+                >
+                  <Sticker size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool
+                  tool="filters"
+                  label={t("calls.effects.filters")}
+                  on={!!tones}
+                  disabled={!bmp}
+                  onClick={() => {
+                    if (!bmp) return;
+                    haptic("light");
+                    setTones((now) => (now ? null : toneSwatches(bmp, 132)));
+                  }}
+                >
+                  <WandSparkles size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool ref={drawButtonRef} tool="draw" label={t("media.editor.draw")} onClick={startDraw} disabled={!bmp}>
+                  <Pencil size={22} strokeWidth={2} />
+                </StoryTool>
+              </StoryBar>
             </motion.div>
           )}
           </AnimatePresence>
         </div>
+      </div>
+
       </div>
 
       {/* The bin a text is dragged onto to throw it away. */}

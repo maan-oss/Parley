@@ -319,8 +319,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
       ref={rootRef}
       // While a sticker's menu is open, Escape is the menu's (composer.tsx leaves it alone).
       data-sticker-menu-open={menu ? "" : undefined}
-      className="tuck-col relative flex flex-col"
-      data-tucked={tuckShelf.tucked || undefined}
+      className="relative flex h-full flex-col"
       onPointerDown={(e) => {
         dismissing.current = false;
         if (menu && !(e.target as HTMLElement).closest("[data-sticker-menu]")) {
@@ -329,38 +328,12 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
         }
       }}
     >
-      <div inert={tuckShelf.tucked || undefined} className="tuck-row px-2 pt-2">
-        <label data-search-field className="search-field flex h-9 items-center gap-2 rounded-full px-3">
-          <Search size={15} className="shrink-0 text-muted-foreground" />
-          <input
-            ref={searchRef}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && q) {
-                e.stopPropagation();
-                e.nativeEvent.stopImmediatePropagation();
-                setQ("");
-              }
-            }}
-            placeholder={t("thread.sticker.search")}
-            aria-label={t("thread.sticker.search")}
-            className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
-          />
-          {q && (
-            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setQ("")} className="hit-area relative -me-1.5 grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
-              <X size={19} strokeWidth={2} />
-            </button>
-          )}
-        </label>
-      </div>
-
       {!results && (
         <div
           role="toolbar"
           aria-label={t("thread.sticker.sections")}
           // With added packs the bar can hold more than fits: it then scrolls sideways, each button keeping its size.
-          className="flex items-center justify-between gap-0.5 overflow-x-auto overscroll-x-contain border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1 [scrollbar-width:none]"
+          className="flex items-center justify-between gap-0.5 overflow-x-auto overscroll-x-contain border-b border-foreground/[0.07] px-1.5 py-1.5 [scrollbar-width:none]"
         >
           {sections.map((s) => {
             const on = shownActive === s;
@@ -404,7 +377,33 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
 
       <div className="relative flex min-h-0 flex-1 flex-col">
       <SectionHeading state={floating} className="px-3 pt-2.5 pb-1.5" />
-      <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="tuck-list relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5" dir={dir} style={floating.on ? FADE_TOP : undefined}>
+      <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5" dir={dir} style={floating.on ? FADE_TOP : undefined}>
+        {/* The search is the first thing in the list, and goes up with it, as in the emoji. */}
+      <div className="px-0.5 pt-2 pb-1">
+        <label data-search-field className="search-field flex h-9 items-center gap-2 rounded-full px-3">
+          <Search size={15} className="shrink-0 text-muted-foreground" />
+          <input
+            ref={searchRef}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && q) {
+                e.stopPropagation();
+                e.nativeEvent.stopImmediatePropagation();
+                setQ("");
+              }
+            }}
+            placeholder={t("thread.sticker.search")}
+            aria-label={t("thread.sticker.search")}
+            className="min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
+          />
+          {q && (
+            <button type="button" aria-label={t("chats.search.clear")} onClick={() => setQ("")} className="hit-area relative -me-1.5 grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:text-foreground active:scale-90">
+              <X size={19} strokeWidth={2} />
+            </button>
+          )}
+        </label>
+      </div>
         {results ? (
           results.length ? (
             <div className={cn(grid, "pt-2")}>{results.map((s) => cellButton({ ref: s.id, pack: s, own: false }, `q-${s.id}`))}</div>
