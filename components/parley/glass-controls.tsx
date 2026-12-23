@@ -201,7 +201,7 @@ export function GlassSwitch({ checked, onChange, label, disabled = false, rtl = 
     >
       <span aria-hidden className="absolute inset-0 rounded-full bg-(--glass-track)" />
       <span ref={fill} aria-hidden className="absolute inset-0 rounded-full bg-(--metal-mid)" style={{ opacity: checked ? 1 : 0 }} />
-      <span ref={knob} aria-hidden data-keep-motion className="glass-lens pointer-events-none absolute top-0 left-0 overflow-hidden rounded-full" style={{ width: KNOB.w, height: KNOB.h, transform: `translate(${checked !== rtl ? SW.pad + SW.travel : SW.pad}px, ${SW.pad}px)` }}>
+      <span ref={knob} aria-hidden data-keep-motion className="glass-lens pointer-events-none absolute top-0 left-0 overflow-hidden rounded-full [--lens-ground:var(--field)]" style={{ width: KNOB.w, height: KNOB.h, transform: `translate(${checked !== rtl ? SW.pad + SW.travel : SW.pad}px, ${SW.pad}px)` }}>
         <span ref={seen} className="absolute top-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-(--glass-track)" style={{ display: "none" }}>
           <span ref={seenFill} className="absolute inset-0 bg-(--metal-mid)" />
         </span>
