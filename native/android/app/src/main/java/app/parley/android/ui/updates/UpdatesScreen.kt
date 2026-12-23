@@ -258,7 +258,8 @@ private fun PersonRow(p: StatusPerson, section: String, isMuted: Boolean, nav: N
             .padding(start = 14.dp, end = 18.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.graphicsLayer { alpha = if (quiet) 0.6f else 1f }) {
+        // Its fade set on what is drawn, not on a layer of its own: that layer came out empty as the fold opened.
+        Box(Modifier.graphicsLayer { alpha = if (quiet) 0.6f else 1f; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }) {
             StoryRing(if (section == "recent") "live" else if (section == "seen") "seen" else "none", p.close, if (quiet) emptyList() else p.pieces.map { it == '1' }) { Avatar(p.name, p.hue, p.photo, 44.dp) }
         }
         Column(Modifier.weight(1f).graphicsLayer { alpha = if (quiet) 0.7f else 1f; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }) {

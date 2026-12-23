@@ -219,7 +219,9 @@ object Menus {
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Transparent) { 1f }
                 if (tall > 0) Box(
-                    Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }.size(room.width.toDp(), room.height.toDp())
+                    Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }
+                        // Wider than the screen beside a wide row: kept whole, or the glass stopped short of the card's far edge.
+                        .wrapContentSize(androidx.compose.ui.Alignment.TopStart, unbounded = true).size(room.width.toDp(), room.height.toDp())
                         .meltingGlass(c, source, now) { androidx.compose.ui.geometry.Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
                 )
                 val path = remember { androidx.compose.ui.graphics.Path() }

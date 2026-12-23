@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -165,7 +166,7 @@ object Popovers {
             }
             val melts = lensAble && source != null
             if (melts && measured > 0) androidx.compose.foundation.layout.Box(
-                Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }.size(with(density) { room.width.toDp() }, with(density) { room.height.toDp() })
+                Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }.wrapContentSize(androidx.compose.ui.Alignment.TopStart, unbounded = true).size(with(density) { room.width.toDp() }, with(density) { room.height.toDp() })
                     .meltingGlass(c, source!!, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
             )
             val path = remember { androidx.compose.ui.graphics.Path() }
