@@ -325,7 +325,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     const r = e.currentTarget.getBoundingClientRect();
     setMenu({ kind, x: r.right, y: r.bottom + 6 });
   };
-  const onTop = "grid h-10 w-[46px] place-items-center text-white transition-[background-color,scale] hover:bg-white/10 active:scale-[0.92]";
+  const onTop = "grid h-11 w-[46px] place-items-center text-white transition-[background-color,scale] hover:bg-white/10 active:scale-[0.92]";
 
   return (
     // As Apple Invites lays an invitation out, whatever the app's theme: the picture full and tall at the top, melting into
@@ -361,14 +361,14 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         </motion.div>
         <TopBar onBack={onBack}>
           {/* Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off). */}
-          <div className="flex h-10 items-center overflow-hidden rounded-full plan-glass">
+          <div className="flex h-11 items-center overflow-hidden rounded-full plan-glass">
             {event && !off && (
               <button type="button" onClick={openMenu("calendar")} aria-label={t("thread.event.calendar.action")} aria-haspopup="menu" className={onTop} data-plan-calendar>
                 <CalendarPlus size={19} strokeWidth={1.9} aria-hidden />
               </button>
             )}
             <button type="button" onClick={openMenu("more")} aria-label={t("common.more")} aria-haspopup="menu" className={onTop} data-plan-more>
-              <Ellipsis size={20} strokeWidth={2.2} aria-hidden />
+              <Ellipsis size={23} strokeWidth={2} aria-hidden />
             </button>
           </div>
         </TopBar>
@@ -1140,7 +1140,7 @@ function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNod
   return (
     <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
       {onBack ? (
-        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-10 place-items-center rounded-full plan-glass text-white transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
+        <button type="button" onClick={onBack} aria-label={t("common.close")} className="grid size-11 place-items-center rounded-full plan-glass text-white transition-[background-color,scale] hover:bg-black/38 active:scale-[0.94]">
           <X size={19} strokeWidth={2.2} aria-hidden />
         </button>
       ) : (

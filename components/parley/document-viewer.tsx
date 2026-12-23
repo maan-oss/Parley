@@ -315,7 +315,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
             </motion.div>
           ) : (
             <motion.div key="view" {...headerSwap} className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-              <button type="button" onClick={onClose} aria-label={t("common.close")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]">
+              <button type="button" onClick={onClose} aria-label={t("common.close")} className="bar-button hit-area relative grid size-11 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 active:scale-[0.92]">
                 <X size={21} strokeWidth={1.8} />
               </button>
               <div className="flex min-w-0 justify-center">
@@ -364,11 +364,11 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
                 )}
                 {searchable && desktop && <IconButton label={t("thread.pdf.pages.show")} icon={LayoutGrid} tone="ghost" iconSize={19} disabled={!pdfReady} aria-haspopup="dialog" onClick={openPages} />}
                 {canShare && show !== "card" && (
-                  <button type="button" onClick={() => void share()} disabled={!file} aria-label={t("thread.pdf.share")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform,opacity] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92] disabled:opacity-40">
+                  <button type="button" onClick={() => void share()} disabled={!file} aria-label={t("thread.pdf.share")} className="bar-button hit-area relative grid size-11 place-items-center rounded-full text-foreground transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40">
                     <Share size={19} strokeWidth={1.8} />
                   </button>
                 )}
-                <a href={src} download={name} aria-label={t("thread.doc.download")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]">
+                <a href={src} download={name} aria-label={t("thread.doc.download")} className="bar-button hit-area relative grid size-11 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 active:scale-[0.92]">
                   <Download size={19} strokeWidth={1.8} />
                 </a>
               </div>
@@ -1380,10 +1380,10 @@ function PdfBody({
 
       {/* Zoom on a computer, where there are no fingers to pinch with. */}
       <div className="pointer-events-none absolute end-4 bottom-[calc(env(safe-area-inset-bottom)+16px)] hidden flex-col gap-2 md:flex">
-        <button type="button" onClick={() => zoomTo(zoom * 1.25)} aria-label={t("thread.pdf.zoomIn")} disabled={zoom >= MAX_ZOOM} className="glass-strong pointer-events-auto grid size-10 place-items-center rounded-full transition-[transform,opacity] active:scale-[0.92] disabled:opacity-40">
+        <button type="button" onClick={() => zoomTo(zoom * 1.25)} aria-label={t("thread.pdf.zoomIn")} disabled={zoom >= MAX_ZOOM} className="bar-button pointer-events-auto grid size-11 place-items-center rounded-full transition-[transform,opacity] active:scale-[0.92] disabled:opacity-40">
           <Plus size={18} />
         </button>
-        <button type="button" onClick={() => zoomTo(zoom / 1.25)} aria-label={t("thread.pdf.zoomOut")} disabled={zoom <= MIN_ZOOM} className="glass-strong pointer-events-auto grid size-10 place-items-center rounded-full transition-[transform,opacity] active:scale-[0.92] disabled:opacity-40">
+        <button type="button" onClick={() => zoomTo(zoom / 1.25)} aria-label={t("thread.pdf.zoomOut")} disabled={zoom <= MIN_ZOOM} className="bar-button pointer-events-auto grid size-11 place-items-center rounded-full transition-[transform,opacity] active:scale-[0.92] disabled:opacity-40">
           <Minus size={18} />
         </button>
       </div>

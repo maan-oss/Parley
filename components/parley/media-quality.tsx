@@ -23,8 +23,8 @@ export function HdButton({ hd, disabled, onToggle, className }: { hd: boolean; d
       disabled={disabled}
       data-hd-toggle
       className={cn(
-        "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:opacity-35",
-        hd ? "bg-white text-[#0d0d0c]" : "text-white hover:bg-white/12",
+        "hit-area press-quiet relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:opacity-35",
+        hd ? "bg-white text-[#0d0d0c]" : "glass-clear",
         className,
       )}
     >

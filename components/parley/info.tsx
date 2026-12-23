@@ -501,7 +501,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
             }}
           >
-            <Ellipsis size={20} strokeWidth={1.9} />
+            <Ellipsis size={23} strokeWidth={2} />
           </button>
         }
         backdrop={

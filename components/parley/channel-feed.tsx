@@ -515,7 +515,7 @@ export function ChannelFeed({ id }: { id: string }) {
               }}
               className={cn(CHANNEL_KEY, "size-11")}
             >
-              <Ellipsis size={20} strokeWidth={1.9} aria-hidden />
+              <Ellipsis size={23} strokeWidth={2} aria-hidden />
             </button>
           }
         />

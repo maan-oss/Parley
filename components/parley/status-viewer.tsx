@@ -1133,7 +1133,7 @@ function Story({
                   setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
                 }}
               >
-                <Ellipsis size={20} />
+                <Ellipsis size={23} strokeWidth={2} />
               </ViewerButton>
               <ViewerButton label={t("status.story.close")} onClick={requestClose}>
                 <X size={22} />
@@ -1467,7 +1467,7 @@ function ViewerButton({ label, pressed, haspopup, onClick, children }: { label: 
         e.stopPropagation();
         onClick(e);
       }}
-      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)] transition-[background-color,transform] duration-150 hover:bg-current/10 active:scale-[0.92] focus-light"
+      className="glass-clear press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92] focus-light"
     >
       {children}
     </button>

@@ -24,7 +24,7 @@ const UNDER = 24;
 export function SearchMorph({
   onClose,
   closeLabel,
-  was = <Ellipsis size={20} strokeWidth={1.9} />,
+  was = <Ellipsis size={23} strokeWidth={2} />,
   solo = false,
   joined = false,
   still = false,

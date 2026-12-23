@@ -189,7 +189,7 @@ function CallMorph({ onVoice, onVideo }: { onVoice: () => void; onVideo: () => v
   const ref = useRef<HTMLDivElement>(null);
   useLayer(open, () => setOpen(false), ref);
   // The same keys as a one-to-one chat's pill: a press fills the key's own circle, at the pill's ends exactly.
-  const key = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
+  const key = "hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
   const pop = (i: number) =>
     reduce
       ? {}

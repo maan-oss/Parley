@@ -183,7 +183,7 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
               }}
               className={HERO_KEY}
             >
-              <Ellipsis size={20} strokeWidth={1.9} />
+              <Ellipsis size={23} strokeWidth={2} />
             </button>
           }
         />

@@ -541,9 +541,9 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
           disabled={!pos}
           aria-label={t("media.location.relocate")}
           title={t("media.location.relocate")}
-          className="glass-strong hit-area absolute end-2 top-2 grid size-9 place-items-center rounded-full text-foreground transition-[transform,opacity] active:scale-[0.92] disabled:opacity-0"
+          className="bar-button hit-area absolute end-2 top-2 grid size-11 place-items-center rounded-full text-foreground transition-[transform,opacity] active:scale-[0.92] disabled:opacity-0"
         >
-          <LocateFixed size={18} strokeWidth={1.8} />
+          <LocateFixed size={21} strokeWidth={2} />
         </button>
         {mapsEnabled && shown && (
           <MapsAnchor
@@ -588,7 +588,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
             // Why Parley asks for location all the time, before Android's own prompt or settings page. Either answer shares.
             <section className="glass rounded-[20px] p-4" aria-labelledby="live-background-heading" data-live-background>
               <div className="flex items-start gap-3.5">
-                <span className="metal grid size-10 shrink-0 place-items-center rounded-full"><LocateFixed size={18} strokeWidth={1.8} /></span>
+                <span className="metal grid size-10 shrink-0 place-items-center rounded-full"><LocateFixed size={21} strokeWidth={2} /></span>
                 <span className="min-w-0">
                   <span id="live-background-heading" className="block text-[15px] font-medium">{t("thread.location.background.title")}</span>
                   <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{t("thread.location.background.body")}</span>

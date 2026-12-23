@@ -191,7 +191,7 @@ export function PortraitHead({
             onClick={(e) => onMore(e.currentTarget.getBoundingClientRect())}
             className={GLASS_KEY}
           >
-            <Ellipsis size={20} strokeWidth={1.9} aria-hidden />
+            <Ellipsis size={23} strokeWidth={2} aria-hidden />
           </button>
         )}
       </div>

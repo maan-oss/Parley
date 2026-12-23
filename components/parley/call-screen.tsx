@@ -623,7 +623,7 @@ export function TopButton({ label, onClick, on = false, children }: { label: str
       onClick={onClick}
       className={cn(
         "grid size-11 shrink-0 place-items-center rounded-full backdrop-blur-md transition-[transform,background-color,color,box-shadow] duration-300 ease-out active:scale-[0.96] focus-light",
-        on ? "bg-white text-(--call-stage)" : light ? "bg-white/[0.78] text-neutral-900 shadow-[0_1px_6px_rgb(0_0_0/0.14)] hover:bg-white/90" : "bg-white/[0.12] text-white hover:bg-white/[0.2]",
+        on ? "bg-white text-(--call-stage)" : light ? "bg-white/[0.78] text-neutral-900 shadow-[0_1px_6px_rgb(0_0_0/0.14)] hover:bg-white/90" : "glass-clear",
       )}
     >
       {children}

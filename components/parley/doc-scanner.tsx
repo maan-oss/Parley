@@ -210,7 +210,7 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
     }
   };
 
-  const tool = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:opacity-35";
+  const tool = "glass-clear press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:opacity-35";
   const done = "metal-bright inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96] focus-light disabled:opacity-40";
 
   return createPortal(
@@ -570,7 +570,7 @@ function Review({
       window.clearTimeout(id);
     };
   }, [page, filter, key, looks]);
-  const tool = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:opacity-35";
+  const tool = "glass-clear press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:opacity-35";
   if (!page) return null;
   return (
     <>

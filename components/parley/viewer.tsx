@@ -627,7 +627,7 @@ const ViewerButton = forwardRef<HTMLButtonElement, { label: string; onClick: () 
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light disabled:pointer-events-none disabled:opacity-0",
+        "glass-clear press-quiet hit-area pointer-events-auto relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:pointer-events-none disabled:opacity-0",
         className,
       )}
     >
@@ -636,7 +636,7 @@ const ViewerButton = forwardRef<HTMLButtonElement, { label: string; onClick: () 
   );
 });
 
-const ICON = { size: 20, strokeWidth: 1.8 } as const;
+const ICON = { size: 21, strokeWidth: 2 } as const;
 
 // Who sent it and when, found from the message the item's key names when the item doesn't say.
 function useSentBy(item: { key: string; senderId?: Id; at?: number } | null) {
@@ -1374,7 +1374,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                 aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
                 aria-busy={saved.phase === "saving"}
                 title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
-                className="hit-area pointer-events-auto relative grid size-10 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform] duration-150 hover:bg-white/12 active:scale-[0.92] focus-light"
+                className="glass-clear press-quiet hit-area pointer-events-auto relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92] focus-light"
               >
                 <SaveGlyph state={saved} icon={<Download {...ICON} />} />
               </button>
@@ -1391,7 +1391,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
             title={t("media.viewer.previous")}
             onClick={() => go(-1)}
             disabled={index === 0}
-            className="absolute start-4 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition-[background-color,opacity] hover:bg-white/20 focus-light disabled:pointer-events-none disabled:opacity-0 md:grid"
+            className="absolute start-4 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full glass-clear transition-[background-color,opacity] focus-light disabled:pointer-events-none disabled:opacity-0 md:grid"
           >
             <ChevronLeft size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
           </button>
@@ -1401,7 +1401,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
             title={t("media.viewer.next")}
             onClick={() => go(1)}
             disabled={index === count - 1}
-            className="absolute end-4 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition-[background-color,opacity] hover:bg-white/20 focus-light disabled:pointer-events-none disabled:opacity-0 md:grid"
+            className="absolute end-4 top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full glass-clear transition-[background-color,opacity] focus-light disabled:pointer-events-none disabled:opacity-0 md:grid"
           >
             <ChevronRight size={22} strokeWidth={1.8} className="rtl:-scale-x-100" />
           </button>
