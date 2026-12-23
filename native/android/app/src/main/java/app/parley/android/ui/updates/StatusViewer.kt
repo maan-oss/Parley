@@ -45,6 +45,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
+import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Txt
@@ -205,12 +207,14 @@ fun StatusViewer(nav: Navigator, userId: String) {
     val coloured = current?.kind == "text" || current?.kind == "voice"
     val light = coloured && isLightStatus(current?.bg)
     val ink = if (light) INK_DARK else Color.White
-    val myReaction = meta.optString("_myReaction").takeIf { it.isNotEmpty() }
+    // Yours shows as it is pressed: the chats don't change with it, so nothing would read the updates again to say so.
+    val pressed = remember { androidx.compose.runtime.mutableStateMapOf<String, String>() }
+    val myReaction = (current?.id?.let { pressed[it] } ?: meta.optString("_myReaction")).takeIf { it.isNotEmpty() }
     val hearted = myReaction == "❤️"
     val mutedPerson = remember(chats, userId) { runCatching { JSONArray(repo.engine.single("mutedUpdates")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == userId } } == true }
 
     val react = { emoji: String ->
-        current?.let { c -> scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "statusReact").put("statusId", c.id).put("userId", repo.me.value?.id ?: "").put("emoji", emoji).put("at", System.currentTimeMillis()).toString()) } } }
+        current?.let { c -> val was = myReaction.orEmpty(); pressed[c.id] = emoji; scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "statusReact").put("statusId", c.id).put("userId", repo.me.value?.id ?: "").put("emoji", emoji).put("at", System.currentTimeMillis()).toString()) }.onFailure { if (pressed[c.id] == emoji) pressed[c.id] = was; Toasts.show(t("errors.network")) } } }
         reactOpen = false; moreOpen = false
         if (emoji.isNotEmpty()) burst = emoji to System.currentTimeMillis()
     }
@@ -283,7 +287,10 @@ fun StatusViewer(nav: Navigator, userId: String) {
             }.clip(RoundedCornerShape((pullY.value.coerceAtLeast(0f) * 0.25f).coerceAtMost(26f).dp))
                 .then(if (coloured) Modifier.background(wash(current?.bg)) else Modifier.background(Color.Black)),
         ) {
-            // The update itself.
+            // The update itself, seen through the keys' glass (a video plays in a window of its own, which glass can't see into).
+            val behind = app.parley.android.ui.components.rememberGlassSource(Color.Black)
+            Box(Modifier.fillMaxSize().then(if (isVideo) Modifier else Modifier.glassSource(behind))) {
+            if (coloured) Box(Modifier.fillMaxSize().background(wash(current?.bg)))
             when {
                 list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
                 current == null -> LaunchedEffect(Unit) { nav.pop() }
@@ -299,6 +306,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
             }
             val dim by animateFloatAsState(if (replying || typing || answering) 0.45f else 0f, tween(200), label = "dim")
             if (dim > 0f) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = dim)))
+            }
 
             // Taps: the outer quarters step back and on, the middle shows or hides the controls. Held, the update waits.
             Box(
@@ -482,7 +490,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                     val seenBy = viewers.sortedByDescending { it.optLong("at") }.take(3).mapNotNull { repo.person(it.optString("id")) }
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Row(
-                            Modifier.height(48.dp).glassDark(CircleShape).press(scaleTo = 0.96f) { openViewers() }.padding(start = if (seenBy.isEmpty()) 16.dp else 8.dp, end = 16.dp),
+                            Modifier.height(44.dp).glassDark(CircleShape).press(scaleTo = 0.96f) { openViewers() }.padding(start = if (seenBy.isEmpty()) 16.dp else 8.dp, end = 16.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             if (seenBy.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
@@ -513,13 +521,15 @@ fun StatusViewer(nav: Navigator, userId: String) {
                             }
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(
-                            Modifier.size(48.dp).glassDark(CircleShape).semantics { contentDescription = myReaction?.let { t("status.story.reactToMine", "emoji" to it) } ?: t("status.story.reactTo") }
-                                .press(scaleTo = 0.94f) { moreOpen = false; reactOpen = !reactOpen },
-                            contentAlignment = Alignment.Center,
-                        ) { if (myReaction != null) Txt(myReaction, P.type.title.copy(fontSize = 20.sp, lineHeight = 22.sp)) else Icon(Lucide.smile, Color.White.copy(alpha = 0.9f), size = 21.dp, stroke = 1.8f) }
+                    // The story screens' own round key (StageButton), 44 as every key, light over a light card and dark over the rest.
+                    val pale = light && !replying && !typing && !answering
+                    val face = if (pale) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark
+                    app.parley.android.ui.components.GlassOver(if (isVideo) null else behind) { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StageButton(myReaction?.let { t("status.story.reactToMine", "emoji" to it) } ?: t("status.story.reactTo"), pale, onClick = { moreOpen = false; reactOpen = !reactOpen }) { k ->
+                            if (myReaction != null) Txt(myReaction, P.type.title.copy(fontSize = 20.sp, lineHeight = 22.sp)) else Icon(Lucide.smile, k, size = 20.dp, stroke = 2f)
+                        }
                         if (replying) {
+                            // It closes when it loses the keyboard, not before it has had it: a field is told it has no focus as it first appears.
                             val focus = remember { androidx.compose.ui.focus.FocusRequester() }
                             LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
                             val send = {
@@ -529,7 +539,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                     scope.launch { sendReply(text, null) }
                                 }
                             }
-                            Row(Modifier.weight(1f).height(48.dp).glassDark(CircleShape).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.weight(1f).height(44.dp).liquidGlass(face, CircleShape).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                                     if (reply.isEmpty()) Txt(t("status.story.replyTo", "name" to first), P.type.body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 1)
                                     androidx.compose.foundation.text.BasicTextField(
@@ -537,28 +547,28 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                         textStyle = P.type.body.copy(fontSize = 15.sp, color = Color.White), cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
                                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Send),
                                         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSend = { send() }),
-                                        modifier = Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { typing = it.isFocused; if (!it.isFocused && reply.isBlank()) replying = false },
+                                        modifier = Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { if (typing && !it.isFocused && reply.isBlank()) replying = false; typing = it.isFocused },
                                     )
                                 }
                                 val ready = reply.isNotBlank()
                                 val k by animateFloatAsState(if (ready) 1f else 0.92f, spring(stiffness = 500f), label = "send")
-                                Box(Modifier.size(40.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = if (ready) 1f else 0.55f }.metal(P.colors, CircleShape).press(enabled = ready, scaleTo = 0.92f) { send() }, contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(36.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = if (ready) 1f else 0.55f }.metal(P.colors, CircleShape).press(enabled = ready, scaleTo = 0.92f) { send() }, contentAlignment = Alignment.Center) {
                                     Icon(app.parley.android.ui.icons.Glyphs.send, P.colors.metalText, size = 18.dp, stroke = 2f)
                                 }
                             }
                         } else Row(
-                            Modifier.weight(1f).height(48.dp).glassDark(CircleShape).semantics { contentDescription = t("status.story.replyTo", "name" to first) }.press(scaleTo = 0.98f) { replying = true }.padding(horizontal = 20.dp),
+                            Modifier.weight(1f).height(44.dp).semantics { contentDescription = t("status.story.replyTo", "name" to first) }.press(scaleTo = 0.98f) { replying = true }.liquidGlass(face, CircleShape).padding(horizontal = 18.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Icon(Lucide.messageCircle, Color.White.copy(alpha = 0.8f), size = 17.dp, stroke = 1.9f)
-                            Txt(t("status.story.replyPill"), P.type.body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.85f), maxLines = 1)
+                            val words = if (pale) INK_DARK else Color.White
+                            Icon(Lucide.messageCircle, words, size = 17.dp, stroke = 2f)
+                            Txt(t("status.story.replyPill"), P.type.body.copy(fontSize = 15.sp), color = words, maxLines = 1)
                         }
                         val heart by animateFloatAsState(if (hearted) 1f else 0f, tween(200), label = "heart")
-                        Box(
-                            Modifier.size(48.dp).glassDark(CircleShape).semantics { contentDescription = t("status.story.reactWith", "emoji" to "❤️") }.press(scaleTo = 0.82f) { if (hearted) react("") else react("❤️") },
-                            contentAlignment = Alignment.Center,
-                        ) { Icon(Lucide.heart, androidx.compose.ui.graphics.lerp(Color.White, Color(0xFFFF4D6D), heart), size = 22.dp, stroke = 2f, filled = hearted) }
-                    }
+                        StageButton(t("status.story.reactWith", "emoji" to "❤️"), pale, onClick = { if (hearted) react("") else react("❤️") }) { k ->
+                            Icon(Lucide.heart, androidx.compose.ui.graphics.lerp(k, Color(0xFFFF4D6D), heart), size = 20.dp, stroke = 2f, filled = hearted)
+                        }
+                    } }
                 }
             }
         }

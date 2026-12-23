@@ -290,7 +290,13 @@ class XScreenShots {
         compose.setContent { ParleyTheme(false) { Box(Modifier.fillMaxSize().background(P.colors.background)) { app.parley.android.ui.AppUpdateNotice() } } }
         val steps = listOf(app.parley.android.ui.AppUpdate.Step.Offered) + (0..10).map { app.parley.android.ui.AppUpdate.Step.Coming(it / 10f) } + listOf(app.parley.android.ui.AppUpdate.Step.Here, app.parley.android.ui.AppUpdate.Step.Here, app.parley.android.ui.AppUpdate.Step.Going, app.parley.android.ui.AppUpdate.Step.Going)
         var n = 0
-        for (st in steps) { app.parley.android.ui.AppUpdate.step = st; repeat(3) { compose.mainClock.advanceTimeBy(90); Thread.sleep(6); shot("x-update-%02d".format(n++)) } }
+        for (st in steps) {
+            app.parley.android.ui.AppUpdate.step = st
+            repeat(3) { compose.mainClock.advanceTimeBy(90); Thread.sleep(6); shot("x-update-%02d".format(n++)) }
+            val coming = st is app.parley.android.ui.AppUpdate.Step.Coming || st == app.parley.android.ui.AppUpdate.Step.Going
+            assertEquals("ready at $st", !coming, has("Update ready"))
+            if (coming) assertTrue(!compose.onAllNodes(hasText("Restart") or hasContentDescription("Restart")).fetchSemanticsNodes().isNotEmpty())
+        }
         app.parley.android.ui.AppUpdate.step = app.parley.android.ui.AppUpdate.Step.None
     }
 
@@ -368,5 +374,106 @@ class XScreenShots {
             compose.mainClock.advanceTimeBy(if (i in 6..14) 48 else 120); Thread.sleep(6); shot("x-words-%02d".format(i))
         }
         T.open.clear()
+    }
+
+    /** In a real chat, sent by a real friend: a song that plays, a poll voted in by touch, and a plan as a ticket with its bill settling. */
+    @Test
+    fun xChatCards() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Dinner on Friday?", null)
+        waitFor("the chat") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        repo.send(chat, "Yes please", null)
+        val art = "data:image/jpeg;base64," + android.util.Base64.encodeToString(File("/tmp/x/song/c.jpg").readBytes(), android.util.Base64.NO_WRAP)
+        val meta = JSONObject().put("duration", 14).put("wave", JSONArray(List(28) { 0.3 + (it % 5) * 0.14 })).put("song", JSONObject().put("title", "Golden Hour Drive").put("artist", "Marlow Avenue").put("art", art))
+        // The test runner has no sound of its own: its player is told how long the file is, and keeps the time.
+        org.robolectric.shadows.ShadowMediaPlayer.setMediaInfoProvider { org.robolectric.shadows.ShadowMediaPlayer.MediaInfo(14_000, 0) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        waitFor("the list") { has("Ravi Kumar") }; settle(900)
+        tap(compose.onAllNodesWithText("Ravi Kumar").onFirst()); waitFor("open") { has("Yes please") }; settle(900)
+
+        ravi.sendFile(chat, "voice", File("/tmp/x/song/song.mp3").absolutePath, "audio/mpeg", meta.toString(), "", null, null, "")
+        waitFor("the song") { has("Golden Hour Drive") }; settle(900); shot("x-real-song")
+        compose.mainClock.autoAdvance = false
+        tap(compose.onAllNodes(hasContentDescription("Play", substring = true) and hasClickAction()).onLast())
+        for (i in 0 until 12) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("x-real-song-%02d".format(i)) }
+        compose.mainClock.autoAdvance = true
+
+        ravi.sendPoll(chat, "Which place?", listOf("The wharf", "The terrace", "Home"), false)
+        waitFor("the poll") { has("Which place?") }; settle(1200); shot("x-real-poll")
+        compose.mainClock.autoAdvance = false
+        tap(compose.onNodeWithText("The terrace"))
+        for (i in 0 until 14) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("x-real-poll-%02d".format(i)) }
+        compose.mainClock.autoAdvance = true
+        waitFor("the vote kept") { repo.engine.messages(chat, null, 20).any { m -> m.kind == "poll" && repo.engine.poll(m.id)?.toString().orEmpty().contains("mine=true") } || runCatching { compose.onNodeWithText("1 vote", substring = true).assertExists(); true }.getOrDefault(false) }
+
+        val start = System.currentTimeMillis() + 3 * 86_400_000L
+        val made = JSONObject(runBlocking { ravi.makePlan(JSONObject().put("v", 1).put("title", "Dinner at the wharf").put("tz", "Australia/Brisbane").put("currency", "AUD").put("times", JSONArray().put(JSONObject().put("start", start))).put("fixed", 0).put("cover", 19).toString(), "Ravi Kumar") })
+        val id = made.getString("id"); val key = made.getString("key")
+        val raviId = ravi.me()!!.id
+        runBlocking {
+            assertTrue(JSONObject(ravi.planAnswer(id, key, JSONObject().put("name", "Ravi Kumar").put("choice", "yes").put("can", JSONArray().put(0)).put("bring", JSONArray()).put("paid", JSONArray().put(JSONObject().put("what", "Dinner").put("cents", 9000))).toString())).optBoolean("ok"))
+            assertTrue(JSONObject(repo.engine.planAnswer(id, key, JSONObject().put("name", "Maya Fernandes").put("choice", "yes").put("can", JSONArray().put(0)).put("bring", JSONArray()).put("settled", JSONArray().put(JSONObject().put("to", raviId).put("cents", 4500))).toString())).optBoolean("ok"))
+        }
+        ravi.sendText(chat, made.getString("link"), null)
+        waitFor("the ticket") { has("Dinner at the wharf") }
+        compose.mainClock.autoAdvance = false
+        waitFor("the bill") { has("Maya Fernandes") || compose.onAllNodes(hasContentDescription("90", substring = true) or hasText("90", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        for (i in 0 until 24) { settle(150); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("x-real-plan-%02d".format(i)) }
+        compose.mainClock.autoAdvance = true
+        settle(1500); shot("x-real-plan")
+    }
+
+    /** A friend's story: its keys over a photo, a dark card and a light one; the reaction, the heart and the reply used. */
+    @Test
+    fun xStoryKeys() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Look at my story", null)
+        waitFor("the chat") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        repo.send(chat, "Looking", null)
+        waitFor("answered") { ravi.messages(chat, null, 20).any { it.body == "Looking" } }
+        val pic = ParleyApp.instance.assets.open("plan-covers/19.webp").use { android.graphics.BitmapFactory.decodeStream(it) }
+        val jpg = java.io.ByteArrayOutputStream().also { pic.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
+        runBlocking {
+            ravi.postStatus("photo", "", "", jpg, "image/jpeg", "{\"w\":${pic.width},\"h\":${pic.height}}")
+            ravi.postStatus("text", "Sunrise swim done", "teal", ByteArray(0), "", "{}")
+            ravi.postStatus("text", "Coffee first", "cream", ByteArray(0), "", "{}")
+        }
+        waitFor("his story") { runBlocking { repo.refresh() }; repo.engine.statusPeople().any { !it.mine && it.count >= 2 } }
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ParleyTheme(false) { P.colors; app.parley.android.ui.updates.StatusViewer(remember { app.parley.android.ui.nav.Navigator(kotlinx.coroutines.MainScope()) }, ravi.me()!!.id) } }
+        fun key(d: String) = compose.onNode(hasContentDescription(d, substring = true) and hasClickAction())
+        waitFor("the story") { has("Coffee first") || has("Sunrise") || compose.onAllNodes(hasContentDescription("React to", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        settle(700)
+        // Held still, or it goes on to the next by itself.
+        if (compose.onAllNodesWithContentDescription("Pause").fetchSemanticsNodes().isNotEmpty()) tap(key("Pause"))
+        val end = compose.onRoot().fetchSemanticsNode().boundsInRoot
+        val w = compose.density.run { 44.dp.toPx() }
+        fun step(x: Float) { compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(end.width * x, end.height * 0.5f)) }; compose.mainClock.advanceTimeBy(48); compose.onRoot().performTouchInput { up() }; settle(900) }
+        repeat(3) { step(0.08f) }
+        for (i in 1..3) {
+            for (d in listOf("React to", "React with")) key(d).fetchSemanticsNode().boundsInRoot.let { assertEquals("$d wide", w, it.width, 1.5f); assertEquals("$d tall", w, it.height, 1.5f) }
+            key("Reply to").fetchSemanticsNode().boundsInRoot.let { assertEquals("reply tall", w, it.height, 1.5f) }
+            shot("x-story-$i"); if (i < 3) step(0.92f)
+        }
+        tap(key("React with")); settle(250); shot("x-story-heart")
+        settle(1200); shot("x-story-heart-on")
+        assertTrue("the heart lights", compose.onAllNodes(hasContentDescription("you reacted", substring = true)).fetchSemanticsNodes().isNotEmpty())
+        waitFor("the server has it") { runBlocking { repo.refresh(); repo.engine.statusesOf(ravi.me()!!.id) }.any { JSONObject(it.meta).optString("_myReaction").isNotEmpty() } }
+        tap(compose.onAllNodes(hasContentDescription("eact", substring = true) and hasClickAction()).onFirst()); settle(700); shot("x-story-react")
+        compose.onAllNodes(hasContentDescription("React", substring = true) and hasClickAction()).fetchSemanticsNodes().forEach { println("KEY " + it.config.getOrNull(SemanticsProperties.ContentDescription)) }
+        step(0.5f)
+        tap(key("Reply to")); for (i in 0 until 8) { settle(100); shot("x-story-reply-$i") }
+        assertTrue("the reply field stays open", compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty())
+        compose.onNode(hasSetTextAction()).performTextInput("Same here"); settle(500); shot("x-story-reply-words")
+        compose.onNode(hasSetTextAction()).performImeAction(); settle(600); shot("x-story-replied")
+        waitFor("Ravi has the reply") { ravi.messages(chat, null, 20).any { it.body == "Same here" } }
     }
 }

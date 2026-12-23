@@ -108,7 +108,8 @@ fun AppUpdateNotice(modifier: Modifier = Modifier) {
             Modifier.padding(horizontal = 14.dp, vertical = 8.dp).widthIn(max = 420.dp).fillMaxWidth().height(56.dp).liquidGlass(c, CircleShape).padding(start = 20.dp, end = 10.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Txt(t("chats.update.ready"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+            // It is only called ready when it is: while it comes down and goes in, Parley is being updated.
+            Txt(t(if (step is AppUpdate.Step.Coming || step == AppUpdate.Step.Going) "chats.update.updating" else "chats.update.ready"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
             StateButton(
                 when (step) {
                     is AppUpdate.Step.Coming -> Say.Percent(step.f)
