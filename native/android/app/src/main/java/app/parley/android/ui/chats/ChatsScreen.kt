@@ -622,7 +622,7 @@ fun SubHeader(title: String, lead: LineIcon? = null, leadLabel: String, onLead: 
     }
 }
 
-/** The search field (search-fold.tsx SearchBar): 44 high, round, the field's face, a search mark at 17 and the words at 15. */
+/** The search field (search-fold.tsx SearchBar): 44 high, round, the same glass as the keys beside it, a search mark at 17 and the words at 15. */
 @Composable
 fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, lifted: Boolean = false, onLift: () -> Unit = {}, onDrop: () -> Unit = {}) {
     val c = P.colors
@@ -649,7 +649,7 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
         }
     }
     Row(
-        Modifier.padding(end = room).fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape)
+        Modifier.padding(end = room).fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).glass(c, CircleShape).clip(CircleShape)
             // Any press on the field lifts the search, focused or not.
             .pointerInput(Unit) {
                 awaitEachGesture {

@@ -1,6 +1,6 @@
 package app.parley.android.ui.components
 
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 
@@ -154,7 +154,7 @@ fun TitledList(
             // out, so scrolling never composes the header again; the list keeps the room for it, so nothing jumps. A lifted
             // search stays put.
             if (under != null) Box(
-                Modifier.fillMaxWidth().clipToBounds().layout { m, cons ->
+                Modifier.fillMaxWidth().clipTop().layout { m, cons ->
                     val pl = m.measure(cons)
                     val p = if (folded) 0f else if (state.firstVisibleItemIndex > 0) 1f else (state.firstVisibleItemScrollOffset / pl.height.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                     val h = (pl.height * (1f - p)).toInt()
@@ -517,4 +517,10 @@ fun Modifier.reachUnder(headPx: () -> Int): Modifier = this.layout { m, c ->
     val h = headPx()
     val p = m.measure(if (c.hasBoundedHeight) c.copy(minHeight = c.minHeight + h, maxHeight = c.maxHeight + h) else c)
     layout(p.width, (p.height - h).coerceAtLeast(0)) { p.place(0, -h) }
+}
+
+/** Cut just over the top only, where a search goes up under the title: its shadow falls whole on the list below and past the sides. */
+private fun Modifier.clipTop(): Modifier = this.drawWithContent {
+    val room = 60.dp.toPx()
+    clipRect(left = -room, top = -8.dp.toPx(), right = size.width + room, bottom = size.height + room) { this@drawWithContent.drawContent() }
 }
