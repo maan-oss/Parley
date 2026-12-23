@@ -429,10 +429,12 @@ object Sheets {
                             Txt(
                                 name,
                                 P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
-                                modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 14.dp, bottom = 12.dp).morphBig(tm, 15.5f / 26f) { pillOn },
+                                // Its line in the middle of the close beside it, and 10 clear under that close: 66 in all, so nothing
+                                // that comes first in a drawer (a search, a card) stands against the X.
+                                modifier = Modifier.padding(start = 20.dp, end = 72.dp, top = 18.dp, bottom = if (entry.spec.description == null) 16.dp else 8.dp).morphBig(tm, 15.5f / 26f) { pillOn },
                             )
                         }
-                        entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 12.dp)) }
+                        entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 16.dp)) }
                     } else Spacer(Modifier.height(16.dp))
                     androidx.compose.runtime.CompositionLocalProvider(LocalSheet provides entry.spec) {
                         entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }

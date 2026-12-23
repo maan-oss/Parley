@@ -203,7 +203,7 @@ class GlassScreenShots {
         repeat(24) { compose.mainClock.advanceTimeBy(100); root.captureToImage(); Thread.sleep(15); org.robolectric.shadows.ShadowLooper.idleMainLooper() }
         shot("keys")
         val sheets = app.parley.android.ui.components.Sheets
-        sheets.show("Mute") { Column(Modifier.fillMaxWidth().height(230.dp).padding(horizontal = 20.dp)) { Txt("8 hours", P.type.body); Txt("Always", P.type.body) } }
+        sheets.show("Mute") { Column(Modifier.fillMaxWidth().height(230.dp).padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { app.parley.android.ui.components.SearchField("", {}, "Search"); Txt("8 hours", P.type.body); Txt("Always", P.type.body) } }
         for (f in 0 until 4) { compose.mainClock.advanceTimeBy(64); shot("rise") }
         compose.mainClock.advanceTimeBy(900); shot("drawer"); compose.runOnIdle { sheets.close() }; for (f in 0 until 4) { compose.mainClock.advanceTimeBy(80); shot("shut") }; compose.mainClock.advanceTimeBy(700)
         sheets.show("Everything") { Column(Modifier.fillMaxWidth().height(1200.dp).padding(horizontal = 20.dp)) { repeat(30) { Txt("Row $it", P.type.body) } } }
@@ -217,6 +217,8 @@ class GlassScreenShots {
         app.parley.android.ui.components.actionDrawer("Your photo", listOf(app.parley.android.ui.components.SheetAction("Choose photo", Lucide.camera) {}, app.parley.android.ui.components.SheetAction("Remove photo", Lucide.x, true) {}))
         for (f in 0 until 5) { compose.mainClock.advanceTimeBy(48); shot("act") }
         compose.mainClock.advanceTimeBy(700); shot("acted")
+        // Leave nothing up for the test after this one.
+        app.parley.android.ui.components.Dialogs.clear(); app.parley.android.ui.components.Sheets.clear()
         compose.mainClock.autoAdvance = true
     }
     @Test fun panelsLight() = panels(false, "g4-light")

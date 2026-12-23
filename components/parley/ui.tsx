@@ -3389,13 +3389,13 @@ function SheetPanel({
   // Words under the title scroll with the content: over it, with nothing behind them, they couldn't be read.
   const lede = over ? (
     <>
-      <h2 id={titleId} data-sheet-lede className="ps-5 pe-16 pt-3.5 pb-3 text-[26px] leading-8 font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">
+      <h2 id={titleId} data-sheet-lede className={cn("ps-5 pe-18 pt-4.5 text-[26px] leading-8 font-bold tracking-[-0.02em] [overflow-wrap:anywhere]", description ? "pb-2" : "pb-4")}>
         <span ref={bigName} data-morph="big" className="inline-block max-w-full">
           {title}
         </span>
       </h2>
       {description && (
-        <p id={`${titleId}-d`} data-sheet-lede className="max-w-[40ch] ps-5 pe-8 pb-3 text-[14px] leading-snug text-muted-foreground">
+        <p id={`${titleId}-d`} data-sheet-lede className="max-w-[40ch] ps-5 pe-8 pb-4 text-[14px] leading-snug text-muted-foreground">
           {description}
         </p>
       )}

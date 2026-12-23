@@ -1532,6 +1532,8 @@ html[data-reduce-motion="true"] *::after {
     pointer-events: none;
     -webkit-backdrop-filter: blur(24px) saturate(1.8);
     backdrop-filter: blur(24px) saturate(1.8);
+    /* Over a strong picture the strip's foot was a line across the sheet: it goes out as the sheet's own colour comes in. */
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
   }
   html[data-power-save="true"] [role="dialog"].glass-strong[data-sheet-panel] {
     background-color: var(--sheet-solid);
