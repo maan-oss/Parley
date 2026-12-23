@@ -102,7 +102,7 @@ export function CreateChannel({ open, onClose }: { open: boolean; onClose: () =>
           else void submit();
         }}
       >
-        <div data-meet-page className="flex shrink-0 items-start gap-3 ps-5 pe-[60px] pt-4 pb-3 md:px-6 md:pe-[64px]">
+        <div data-meet-page className="flex shrink-0 items-start gap-3 ps-5 pe-[76px] pt-4 pb-3 md:px-6 md:pe-[80px]">
           <h3 className="min-w-0 flex-1 text-[26px] leading-[1.15] font-bold tracking-[-0.02em]">{titles[step]}</h3>
           <StepDots count={3} at={step} label={t("setup.progress", { step: step + 1, total: 3 })} name={t("channels.create.title")} className="mt-[13px] shrink-0" />
         </div>

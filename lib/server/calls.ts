@@ -158,6 +158,9 @@ async function finishSilenced(call: SilencedCall) {
 }
 
 // Writes a call log entry for each side, through the same path as every other change.
+// A call's length as the clock on its screen has it: whole seconds gone by, never one that hadn't passed.
+const wholeSeconds = (from: number | null) => (from ? Math.floor((Date.now() - from) / 1000) : 0);
+
 async function logCall(call: Pick<LiveCall, "callerId" | "calleeId" | "media" | "ringingAt">, result: CallResult, duration: number) {
   const at = call.ringingAt;
   const entry = (userId: string, other: string, direction: "in" | "out"): CallLog => ({
@@ -180,7 +183,7 @@ async function finish(call: LiveCall, reason: "hangup" | "missed" | "timeout" | 
   if (call.timer) clearTimeout(call.timer);
   if (call.graceTimer) clearTimeout(call.graceTimer);
   live.delete(call.id);
-  const duration = call.answeredAt ? Math.round((Date.now() - call.answeredAt) / 1000) : 0;
+  const duration = wholeSeconds(call.answeredAt);
   const result: CallResult = call.answeredAt ? "answered" : reason === "declined" ? "declined" : "missed";
   // Never answered: a phone of the callee's that is ringing for it stops now (lib/server/native-push.ts).
   if (!call.answeredAt) void stopRing(call.calleeId, call.id);
@@ -1158,7 +1161,7 @@ async function screenShareRisk$impl(actor: string, callId: string): Promise<{ ok
 
 // One entry for each person in the group, through the same path as every other change.
 async function logGroupCall(grp: LiveGroup) {
-  const duration = grp.answeredAt ? Math.round((Date.now() - grp.answeredAt) / 1000) : 0;
+  const duration = wholeSeconds(grp.answeredAt);
   // A voice chat is logged for everyone in the group, as a line in the chat with how long it went on (from its start) and
   // how many joined. It never rang, so it's no one's missed call.
   if (grp.voiceChat) {
@@ -1426,7 +1429,7 @@ async function upsertLinkLog(row: CallLinkRow, userId: string, patch?: { at?: nu
 async function logLinkCall(grp: LiveGroup) {
   const row = grp.link;
   if (!row) return;
-  const duration = grp.answeredAt ? Math.round((Date.now() - grp.answeredAt) / 1000) : 0;
+  const duration = wholeSeconds(grp.answeredAt);
   for (const id of grp.attended) await upsertLinkLog(row, id, { at: grp.startedAt, duration });
 }
 

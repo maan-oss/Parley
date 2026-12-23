@@ -38,6 +38,15 @@ function seen(head: HTMLElement | undefined, on: boolean) {
   for (const x of head?.querySelectorAll<HTMLElement>("[data-avatar], [data-head-name], [data-head-line]") ?? []) x.style.visibility = on ? "" : "hidden";
 }
 
+const fading = new WeakMap<Element, Animation>();
+function glass(head: HTMLElement | undefined, on: boolean) {
+  const pill = head?.closest("[data-channel-pill]");
+  if (!pill) return;
+  const was = getComputedStyle(pill).opacity;
+  fading.get(pill)?.cancel();
+  fading.set(pill, pill.animate([{ opacity: was }, { opacity: on ? 1 : 0 }], { duration: on ? 160 : 90, easing: "ease-out", fill: on ? "none" : "forwards" }));
+}
+
 // How far through going back the picture and the name are as good as in place.
 const LANDED = 0.8;
 
@@ -57,13 +66,18 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
     const { el, pic, name, line } = parts();
     if (!el) return;
     // One picture and one name: while they are up here, the header they left has none.
-    const back = () => seen(from.head, true);
+    const back = () => {
+      seen(from.head, true);
+      glass(from.head, true);
+    };
     seen(from.head, false);
     if (motionReduced()) {
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
       return back;
     }
-    el.animate([{ backgroundColor: "transparent" }, { backgroundColor: getComputedStyle(el).backgroundColor }], { duration: 200, easing: "ease-out" });
+    el.animate([{ backgroundColor: "transparent" }, { backgroundColor: getComputedStyle(el).backgroundColor }], { duration: 110, easing: "ease-out" });
+    // The glass they stood on goes as the page comes, and what is under it is gone before the page's own rows come up.
+    glass(from.head, false);
     // The name goes ahead of the picture, so the two never cross.
     for (const [part, box] of [[pic, from.pic], [name, from.name], [line, from.line ?? null]] as const)
       if (part && box) {
@@ -72,7 +86,7 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
         run.onfinish = run.oncancel = () => (part.style.transformOrigin = "");
       }
     // Everything else comes up into place just behind them.
-    for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+    for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 110, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
     return back;
     // Once, as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,6 +103,7 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
     const home = (page?.scrollTop ?? 0) < 60;
     // The header takes them over as they land, when the two stand on each other; faded, it is simply there.
     const shown = window.setTimeout(() => seen(from.head, true), home ? BACK.duration * LANDED : 0);
+    glass(from.head, true);
     if (!home) {
       const away = getComputedStyle(el).direction === "rtl" ? "-100%" : "100%";
       void el.animate([{ translate: "0 0" }, { translate: `${away} 0` }], { ...BACK, fill: "forwards" }).finished.then(removed, removed);

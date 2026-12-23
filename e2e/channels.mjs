@@ -106,7 +106,7 @@ try {
   await check("Ben follows it and reads the post; Ada's post says one follower saw it", (async () => {
     await B.goto(channelUrl);
     // The open channel's own Follow (the list beside it offers other channels to follow too).
-    await B.locator("[data-channel-follow]").click();
+    await B.locator("[data-channel-main=follow]").click();
     await post(B, TEXT).waitFor({ timeout: T });
     // The count is read when Ada's feed loads; it is loaded again until Ben's visit has been counted.
     const end = Date.now() + T;
@@ -143,7 +143,7 @@ try {
   await check("Ada deletes the post, and it is gone for Ben", (async () => {
     await postMenu(A, EDITED);
     await A.getByRole("menuitem", { name: "Delete", exact: true }).click();
-    await A.getByRole("dialog", { name: "Delete this post?" }).getByRole("button", { name: "Delete", exact: true }).click();
+    await A.getByRole("alertdialog", { name: "Delete this post?" }).getByRole("button", { name: "Delete", exact: true }).click();
     await post(A, EDITED).waitFor({ state: "detached", timeout: T });
     await B.reload();
     await B.getByRole("paragraph").filter({ hasText: /^No posts yet$/ }).waitFor({ timeout: T });
@@ -200,7 +200,7 @@ try {
   await check("Ada deletes Ben's first comment, and it goes from Ben's open thread too", (async () => {
     await comment(adaThread, FIRST_COMMENT).getByRole("button", { name: "Comment options" }).click();
     await A.getByRole("menuitem", { name: "Delete", exact: true }).click();
-    await A.getByRole("dialog", { name: "Delete this comment?" }).getByRole("button", { name: "Delete", exact: true }).click();
+    await A.getByRole("alertdialog", { name: "Delete this comment?" }).getByRole("button", { name: "Delete", exact: true }).click();
     await comment(adaThread, FIRST_COMMENT).waitFor({ state: "detached", timeout: T });
     await comment(benThread, FIRST_COMMENT).waitFor({ state: "detached", timeout: LIVE });
   })());
@@ -212,7 +212,7 @@ try {
     await B.getByRole("menuitem", { name: "Report comment", exact: true }).waitFor({ timeout: T });
     if (await B.getByRole("menuitem", { name: "Delete", exact: true }).count()) throw new Error("a follower can delete the owner's comment");
     await B.getByRole("menuitem", { name: "Report comment", exact: true }).click();
-    await B.getByRole("dialog", { name: "Report this comment?" }).getByRole("button", { name: "Report", exact: true }).click();
+    await B.getByRole("alertdialog", { name: "Report this comment?" }).getByRole("button", { name: "Report", exact: true }).click();
     await B.getByText("Thanks. Your report has been sent.", { exact: true }).waitFor({ timeout: T });
     const kept = await withDb((db) => db.one("SELECT body FROM channel_comment_reports WHERE body = ?", OWNER_COMMENT));
     if (!kept) throw new Error("no report stored");
@@ -220,7 +220,7 @@ try {
   await check("Ben deletes his own comment", (async () => {
     await comment(benThread, LIVE_COMMENT).getByRole("button", { name: "Comment options" }).click();
     await B.getByRole("menuitem", { name: "Delete", exact: true }).click();
-    await B.getByRole("dialog", { name: "Delete this comment?" }).getByRole("button", { name: "Delete", exact: true }).click();
+    await B.getByRole("alertdialog", { name: "Delete this comment?" }).getByRole("button", { name: "Delete", exact: true }).click();
     await comment(benThread, LIVE_COMMENT).waitFor({ state: "detached", timeout: T });
     await B.keyboard.press("Escape");
     await A.keyboard.press("Escape");
@@ -263,10 +263,10 @@ try {
     await info.getByText("Admins", { exact: true }).click();
     const admins = A.getByRole("dialog", { name: "Admins" });
     await admins.getByRole("button", { name: `Remove ${BEN.name} as admin`, exact: true }).click();
-    await A.getByRole("dialog", { name: `Remove ${BEN.name} as admin?` }).getByRole("button", { name: "Remove", exact: true }).click();
+    await A.getByRole("alertdialog", { name: `Remove ${BEN.name} as admin?` }).getByRole("button", { name: "Remove", exact: true }).click();
     await A.getByText(`${BEN.name} is no longer an admin`, { exact: true }).waitFor({ timeout: T });
     // The confirmation goes first; Escape then closes the admins sheet, then the channel's page.
-    await A.getByRole("dialog", { name: `Remove ${BEN.name} as admin?` }).waitFor({ state: "detached", timeout: T });
+    await A.getByRole("alertdialog", { name: `Remove ${BEN.name} as admin?` }).waitFor({ state: "detached", timeout: T });
     await A.keyboard.press("Escape");
     await admins.waitFor({ state: "detached", timeout: T });
     await A.keyboard.press("Escape");
@@ -319,7 +319,7 @@ try {
     await schedule(CANCELLED);
     await booked(CANCELLED).getByRole("button", { name: "Scheduled post options" }).click();
     await A.getByRole("menuitem", { name: "Cancel post", exact: true }).click();
-    await A.getByRole("dialog", { name: "Cancel this scheduled post?" }).getByRole("button", { name: "Cancel post", exact: true }).click();
+    await A.getByRole("alertdialog", { name: "Cancel this scheduled post?" }).getByRole("button", { name: "Cancel post", exact: true }).click();
     await booked(CANCELLED).waitFor({ state: "detached", timeout: T });
     // The strip drops the post at once; the server deletes its row when the request lands, so the row is read until it is gone.
     const end = Date.now() + T;

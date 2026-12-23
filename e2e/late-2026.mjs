@@ -158,7 +158,7 @@ await check("Two channels' posts come together under All posts, with marks, reac
   const two = await make(`Bread ${R}`, ["Sourdough is out of the oven", "_Rye_ comes at noon"]);
   for (const u of [one, two]) {
     await B.goto(u);
-    await B.locator("[data-channel-follow]").tap();
+    await B.locator("[data-channel-main=follow]").tap();
     await B.locator("[data-channel-post]").first().waitFor({ timeout: T });
   }
   await B.goto(`${BASE}/channels`);
