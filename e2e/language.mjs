@@ -207,9 +207,9 @@ try {
   await openLanguages(B, "اللغة");
   const arRow = B.getByRole("radiogroup", { name: "اللغة" }).getByRole("radio", { name: /العربية/ });
   log((await arRow.getAttribute("aria-checked")) === "true", "Arabic is the checked language");
-  const tick = await box(arRow.locator("span").first());
+  const tick = await box(arRow.locator("> :last-child"));
   const label = await box(arRow.getByText("العربية", { exact: true }));
-  log(tick.x > label.x, "the check sits at the start (right) of each row");
+  log(tick.x < label.x, "the check sits at the end (left) of each row, as every picker's does");
   const arabicFont = await B.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].some((f) => f.family.includes("Noto Sans Arabic") && f.status === "loaded");

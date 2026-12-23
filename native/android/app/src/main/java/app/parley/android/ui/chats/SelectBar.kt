@@ -86,7 +86,9 @@ internal fun SelectFoot(keys: List<SelectKey>, k: () -> Float, modifier: Modifie
             keys.forEach { key ->
                 val ink = if (key.danger) c.danger else c.foreground
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().graphicsLayer { alpha = if (key.on) 1f else 0.38f }
+                    Modifier.weight(1f).fillMaxHeight()
+                        // Greyed piece by piece on one layer, or the key was drawn empty as it first went grey (see stepsAside).
+                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (key.on) 1f else 0.38f }
                         .semantics(mergeDescendants = true) { contentDescription = key.label; role = Role.Button }.press(enabled = key.on, onClick = key.run),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
                 ) {
