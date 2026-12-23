@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -61,6 +62,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onPlaced
+import app.parley.android.ui.components.glassSource
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -152,7 +156,7 @@ internal class ChannelDoes(
 )
 
 /** Where the header's picture and name stand, in the window. */
-internal class HeadSpots { var face by mutableStateOf(Rect.Zero); var name by mutableStateOf(Rect.Zero); /** The type size (sp) of the name there. */ var nameSp by mutableStateOf(16f) }
+internal class HeadSpots { var face by mutableStateOf(Rect.Zero); var name by mutableStateOf(Rect.Zero); var line by mutableStateOf(Rect.Zero) }
 
 /**
  * The page over the channel. `open` false sends the picture and the name back to the header, and `onGone` follows. `share` is
@@ -177,14 +181,26 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
     val density = androidx.compose.ui.platform.LocalDensity.current
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     // Scrolled away from its top there is nothing to send home: the page only fades.
-    val flies by remember { derivedStateOf { scroll.value < with(density) { 60.dp.toPx() } } }
-    val smallName by remember { derivedStateOf { scroll.value > with(density) { 168.dp.toPx() } } }
+    val flies by remember { derivedStateOf { scroll.value < with(density) { 24.dp.toPx() } } }
     val rest = Modifier.graphicsLayer {
         val k = ((p.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
         alpha = k
         translationY = if (open) 18.dp.toPx() * (1f - k) else 0f
     }
-    Box(
+    // The top is Settings' own (settings/MeltingPhoto.kt): the picture is drawn into the camera as the page goes up, the name comes to
+    // stand between the keys, and a real picture opens when it is pulled down.
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    fun scrolled() = scroll.value.toFloat()
+    val pull = remember { app.parley.android.ui.settings.HeroPull(scope, { scrolled() <= 0.5f }) { feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove) } }
+    val hero = 104.dp
+    val photoTop = top + 74.dp
+    val nameTop = photoTop + hero + 14.dp
+    val photo = ch.text("photo").takeIf { !ch.optBoolean("official") }.orEmpty()
+    val nameStyle = P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp, fontWeight = FontWeight.SemiBold)
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
+    androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxSize()
             .graphicsLayer { if (!flies && !open) alpha = p.value.coerceIn(0f, 1f) }
             .drawBehind { drawRect(c.background, alpha = (p.value * 1.7f).coerceIn(0f, 1f)) }
@@ -193,36 +209,66 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
             .semantics { contentDescription = t("channels.info.title") },
     ) {
-        Column(Modifier.fillMaxSize().fadesUnder(top) { (scroll.value / with(density) { 40.dp.toPx() }).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }.verticalScroll(scroll).navigationBarsPadding().padding(top = top + 52.dp, bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // The picture and the name, each drawn at the size it has here and brought down to where it stood in the header.
-            Box(Modifier.size(104.dp).flies({ spots.face }, { p.value }, { flies })) { ChannelFace(ch, 104.dp) }
-            Box(Modifier.padding(top = 14.dp).padding(horizontal = 28.dp).flies({ spots.name }, { p.value }, { flies }, words = { spots.nameSp })) {
-                Txt(ch.optString("name"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.4).sp), maxLines = 1)
+        val pageW = maxWidth
+        // However little there is on the page, it goes up far enough for the picture to be drawn in whole.
+        val pageH = maxHeight
+        val wide = with(density) { pageW.toPx() }
+        pull.room = if (photo.isEmpty()) 0f else with(density) { (minOf(pageW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp).toPx() }
+        val nameWide = remember(ch.optString("name"), wide) { measurer.measure(ch.optString("name"), nameStyle, maxLines = 1).size.width.toFloat().coerceAtMost(wide - with(density) { 48.dp.toPx() }) }
+        Box(Modifier.fillMaxSize().glassSource(behind)) {
+            // The whole layer it is drawn on is brought to where the picture stood in the bar, and grows from there.
+            Box(Modifier.fillMaxWidth().travels({ spots.face }, { p.value }, { flies }) { Rect(Offset((wide - hero.toPx()) / 2f, photoTop.toPx()), Size(hero.toPx(), hero.toPx())) }) {
+                app.parley.android.ui.settings.MeltingPhoto(ch.optString("name"), ch.optInt("hue"), photo, hero, photoTop, ::scrolled, pull, corner = 0.41f, face = { ChannelFace(ch, hero) }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             }
-            Column(Modifier.fillMaxWidth().then(rest), horizontalAlignment = Alignment.CenterHorizontally) {
-                Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(t("channels.followers", "count" to ch.optInt("followers")), P.type.subhead, color = c.mutedForeground)
+            Column(Modifier.fillMaxSize().nestedScroll(pull).fadesUnder(top) { (scroll.value / 40.dp.toPx()).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }.verticalScroll(scroll).navigationBarsPadding().padding(bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.padding(top = photoTop).size(hero).then(if (photo.isNotEmpty()) Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) } else Modifier))
+                // The name's room; it is drawn once, over the page.
+                androidx.compose.foundation.layout.Spacer(Modifier.layout { m, k -> val h = (46.dp.toPx() + pull.room * pull.open).toInt(); val b = m.measure(k.copy(minHeight = h, maxHeight = h)); layout(b.width, h) { b.place(0, 0) } })
+                Row(Modifier.padding(top = 2.dp).flies({ spots.line }, { p.value }, { flies }, words = 12.5f / 14.5f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Txt(t("channels.followers", "count" to ch.optInt("followers")), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 18.85.sp), color = c.mutedForeground)
                     if (ch.optBoolean("official")) app.parley.android.ai.AiBadge()
                 }
-                Keys(ch, following, staff, does, onClose)
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) { Body(ch, posts, owner, runs, does, onClose) }
+                Column(Modifier.fillMaxWidth().heightIn(min = pageH - 60.dp).then(rest), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Keys(ch, following, staff, does, onClose)
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) { Body(ch, posts, owner, runs, does, onClose) }
+                }
             }
         }
-        // The keys, and the name small between them once the big one has gone up under them.
-        Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = top + 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { onClose() }
-            val shown by animateFloatAsState(if (smallName) 1f else 0f, tween(200), label = "smallName")
-            Txt(ch.optString("name"), P.type.headline, align = TextAlign.Center, maxLines = 1, modifier = Modifier.weight(1f).padding(horizontal = 12.dp).graphicsLayer { alpha = shown * p.value.coerceIn(0f, 1f); translationY = 8.dp.toPx() * (1f - shown) })
-            Box(rest) { MoreKey(ch, owner, staff, following, does) }
+        app.parley.android.ui.components.GlassOver(behind) {
+            Box(Modifier.fillMaxWidth().travels({ spots.name }, { p.value }, { flies }, words = 15.5f / 28f) { Rect(Offset((wide - nameWide) / 2f, nameTop.toPx()), Size(nameWide, 32.dp.toPx())) }) {
+                app.parley.android.ui.settings.HeroName(ch.optString("name"), nameTop, top + 8.dp, pageW, ::scrolled, { pull.room * pull.open }) { 1f }
+            }
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = top + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { onClose() }
+                MoreKey(ch, owner, staff, following, does)
+            }
         }
     }
 }
 
-/** The page fades as it scrolls up under its keys (edgeTop), by `much`: not at all at its top, where the picture and name fly through. */
-private fun Modifier.fadesUnder(top: Dp, much: () -> Float): Modifier = graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent {
+/** The page fades as it scrolls up under its keys (edgeTop), by `much`: not at all at its top, where the name and the followers fly through. */
+private fun Modifier.fadesUnder(top: Dp, much: androidx.compose.ui.unit.Density.() -> Float): Modifier = graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent {
     drawContent()
     val clear = Color.Black.copy(alpha = 1f - much())
     if (clear.alpha < 1f) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to clear, ((top + 30.dp).toPx() / size.height) to clear, ((top + 63.dp).toPx() / size.height) to Color.Black, 1f to Color.Black), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+}
+
+/**
+ * A whole layer in which one thing stands at `home`, brought to where that thing stood in the bar (`from`) and back as `p` runs 0 to
+ * 1. `words`: a line of words, matched by its type sizes, which goes ahead of the picture so the two never cross.
+ */
+private fun Modifier.travels(from: () -> Rect, p: () -> Float, on: () -> Boolean, words: Float? = null, home: androidx.compose.ui.unit.Density.() -> Rect): Modifier = graphicsLayer {
+    val a = from()
+    val to = home()
+    if (a == Rect.Zero || !on()) return@graphicsLayer
+    val k = p().let { if (words != null && it in 0f..1f) 1f - Math.pow(1.0 - it, 1.9).toFloat() else it }
+    val s0 = words ?: (a.height / to.height)
+    val s = s0 + (1f - s0) * k
+    transformOrigin = TransformOrigin(0f, 0f)
+    scaleX = s; scaleY = s
+    translationX = a.left + (to.left - a.left) * k - s * to.left
+    translationY = a.center.y + (to.center.y - a.center.y) * k - s * to.center.y
+    clip = false
 }
 
 /**
@@ -230,7 +276,7 @@ private fun Modifier.fadesUnder(top: Dp, much: () -> Float): Modifier = graphics
  * middle, so words and picture grow as one thing rather than fading over each other.
  */
 @Composable
-private fun Modifier.flies(from: () -> Rect, p: () -> Float, on: () -> Boolean, words: (() -> Float)? = null): Modifier {
+private fun Modifier.flies(from: () -> Rect, p: () -> Float, on: () -> Boolean, words: Float? = null): Modifier {
     val home = remember { mutableStateOf(Rect.Zero) }
     return this.then(HomeElement(home)).graphicsLayer {
         val to = home.value
@@ -239,7 +285,7 @@ private fun Modifier.flies(from: () -> Rect, p: () -> Float, on: () -> Boolean, 
         // The name goes ahead of the picture, down past where it is growing, so they never cross.
         val k = p().let { if (words != null && it in 0f..1f) 1f - Math.pow(1.0 - it, 1.9).toFloat() else it }
         // A line of words is taller than its letters: those are matched by their type sizes.
-        val s0 = if (words != null) words() / 26f else a.height / to.height
+        val s0 = if (words != null) words else a.height / to.height
         val s = s0 + (1f - s0) * k
         scaleX = s
         scaleY = s
@@ -331,7 +377,7 @@ private fun MoreKey(ch: JSONObject, owner: Boolean, staff: Boolean, following: B
 private fun leave(ch: JSONObject, does: ChannelDoes) =
     Confirm.show(t("channels.leaveTitle", "name" to ch.optString("name")), t("channels.leaveText"), t("channels.leave"), danger = true) { does.follow(false) }
 
-private fun shareLink(context: android.content.Context, ch: JSONObject) {
+internal fun shareLink(context: android.content.Context, ch: JSONObject) {
     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, channelUrl(ch))
     runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
@@ -352,9 +398,17 @@ private fun Body(ch: JSONObject, posts: List<JSONObject>, owner: Boolean, runs: 
         }
     }
     val off = t("channels.info.slowOff")
+    if (about.isNotBlank()) Card { androidx.compose.foundation.text.BasicText(remember(about, c.dark) { app.parley.android.ui.thread.linked(about, "") }, style = P.type.body.copy(fontSize = 15.5.sp, lineHeight = 24.sp, color = c.foreground), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) }
+    val context = LocalContext.current
     Card { Column {
-        if (about.isNotBlank()) Txt(about, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 24.sp), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp))
-        SettingRow(Lucide.qrCode, if (ch.text("link").isEmpty()) t("channels.info.qr") else channelUrl(ch).substringAfter("//"), last = true) { channelQr(ch) }
+        Row(Modifier.fillMaxWidth().height(60.dp).drawBehind { drawLine(c.foreground.copy(alpha = 0.08f), Offset(54.dp.toPx(), size.height), Offset(size.width, size.height), 1.dp.toPx()) }.press(scaleTo = 0.99f) {
+            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("", channelUrl(ch)))
+            Toasts.show(t("channels.feed.linkCopied"))
+        }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) { Icon(Lucide.link2, c.foreground, size = 22.dp, stroke = 1.8f) }
+            Txt(channelUrl(ch).substringAfter("//"), P.type.body.copy(fontSize = 16.sp), maxLines = 1, modifier = Modifier.weight(1f))
+        }
+        SettingRow(Lucide.qrCode, t("channels.info.qr"), last = true) { channelQr(ch) }
     } }
     if (runs) {
         var staffCount by remember { mutableIntStateOf(0) }
@@ -671,7 +725,7 @@ internal fun insights(channelId: String) = Sheets.show(t("channels.insights.titl
 }
 
 /** Each month a grid of days, newest first; a day that had posts is marked, and one picked goes to that day's first post. */
-private fun calendar(posts: List<JSONObject>, onPick: (String) -> Unit) = Sheets.show(t("channels.info.calendar")) { close ->
+internal fun calendar(posts: List<JSONObject>, onPick: (String) -> Unit) = Sheets.show(t("channels.info.calendar")) { close ->
     val c = P.colors
     val zone = java.time.ZoneId.systemDefault()
     val days = remember(posts) { posts.sortedBy { it.optLong("at") }.groupBy { java.time.Instant.ofEpochMilli(it.optLong("at")).atZone(zone).toLocalDate() } }

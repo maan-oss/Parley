@@ -120,7 +120,8 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
     val room = remember { Animatable(if (still) 1f else 0f) }
     val swell = remember { Animatable(0f) }
     val seen = remember { Animatable(0f) }
-    LaunchedEffect(on) {
+    // Again for each thing they turn to: a message that grew out of it took its place, and they may go straight on to recording.
+    LaunchedEffect(on, typer.kind) {
         if (on) {
             TypingSpot.taken = null
             launch { room.animateTo(1f, Motion.springOf(0.3f)) }

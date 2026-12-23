@@ -795,7 +795,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 Box(Modifier.graphicsLayer { alpha = (1f - seek * 2.4f).coerceIn(0f, 1f) }) {
                     if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
                     else if (portrait) PortraitHeader(nav, chat, typing, group)
-                    else ThreadHeader(nav, chat, typing, group, wallTone)
+                    else app.parley.android.ui.components.AdaptiveGlass { here -> Box(here) { ThreadHeader(nav, chat, typing, group, wallTone) } }
                 }
                 if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onStep = { seek = it }, onClose = { searching = false; query = ""; searchKind = "all" })
             }
@@ -1976,6 +1976,12 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         val words = field.text.replaceRange(sel.min, sel.max, e)
         field = androidx.compose.ui.text.input.TextFieldValue(words, androidx.compose.ui.text.TextRange(sel.min + e.length))
     }
+    // The emoji panel's delete key: what is selected, or the one character (a whole emoji, however it is made up) before the caret.
+    val erase = {
+        val sel = field.selection
+        val from = if (!sel.collapsed) sel.min else android.icu.text.BreakIterator.getCharacterInstance().run { setText(field.text); if (sel.min > 0) preceding(sel.min) else 0 }
+        if (from != sel.max) field = androidx.compose.ui.text.input.TextFieldValue(field.text.removeRange(from, sel.max), androidx.compose.ui.text.TextRange(from))
+    }
     Column(Modifier.fillMaxWidth()) {
     Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp)) {
         // A business's away note, and the item a customer is asking about, over the box (business-view.tsx).
@@ -2156,6 +2162,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             onRunAttach = { item -> onCloseAttach(); item.run() },
             onClose = { panel = false; if (attachOpen) onCloseAttach() },
             onEmoji = insert,
+            onDelete = erase,
             pillAt = pillAt,
             replyTo = replyTo?.id,
             onSent = { panel = false; onCancelReply() },
@@ -2517,7 +2524,7 @@ private fun reactSheet(messageId: String) {
  * over it (fractal noise at 0.8, in ink at 5.5%; in the dark, in ivory at 3.5%), tiled every 200.
  */
 @Composable
-private fun Modifier.chatPaper(): Modifier {
+internal fun Modifier.chatPaper(): Modifier {
     val dark = P.colors.dark
     val density = androidx.compose.ui.platform.LocalDensity.current.density
     val brush = remember(dark, density) {

@@ -13,6 +13,13 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.statusBars
+import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.PresenceDot
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -199,7 +206,6 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         info?.members?.sortedWith(compareBy<uniffi.parley_core.Member>({ rank(it) }, { it.person.name.lowercase() })) ?: emptyList()
     }
     val many = members.size > MEMBERS_SHOWN + 2
-    val title = if (isGroup) (if (chat.kind == "announcement") t("info.channelInfo") else t("info.groupInfo")) else t("info.contactInfo")
     val toggleShortcut = {
         if (!isShortcut && shortcuts.size >= SHORTCUT_LIMIT) Toasts.show(t("errors.chats.shortcutsFull", "max" to SHORTCUT_LIMIT))
         else {
@@ -284,40 +290,75 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         add(Triple(Lucide.search, t("common.search")) { nav.toThread(chat.id, find = true) })
     }
 
-    // The header as every step-in page's on a phone: back, the name big beside it, and More on its own face. Scrolled, the
-    // big name goes over onto a small pill in the middle of the bar, and the page goes up under them with nothing behind.
+    // As Settings' own top (settings/SettingsHome.kt): the photo large in the middle, the name under it, floating keys at the two
+    // ends. Scrolled, the photo is drawn into the camera and the name comes to stand between the keys; pulled down, a real photo
+    // opens as wide as the screen. The banner (or the chat's own colour) lies behind the top and fades into the page.
     val pageScroll = rememberScrollState()
-    val tucked = app.parley.android.ui.components.rememberTitleMorph(pageScroll)
-    app.parley.android.ui.components.PillPage(header = {
-        app.parley.android.ui.components.BackHeader(title, onBack = { nav.pop() }, morph = { tucked.value }) {
-            CircleButton(Lucide.ellipsis, t("common.more")) { menu() }
-        }
-    }) { top, fade ->
-        Column(Modifier.fillMaxSize().then(fade).verticalScroll(pageScroll).navigationBarsPadding().padding(top = top, bottom = 40.dp)) {
-            // The banner band across the top: the person's or the group's banner, or its colour.
-            Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(24.dp)).bannerTone(bandHue, c.dark).border(1.dp, c.glassLine, RoundedCornerShape(24.dp))
-                .then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 0.99f) { pictureMenu("banner") } else Modifier)) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    fun scrolled() = pageScroll.value.toFloat()
+    val pull = remember { app.parley.android.ui.settings.HeroPull(scope, { scrolled() <= 0.5f }) { feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove) } }
+    val faceName = if (selfChat) meP?.name ?: chat.name else chat.name
+    val facePhoto = if (selfChat) meP?.photo?.ifEmpty { null } ?: chat.photo else chat.photo
+    val presence = if (chat.blocked || selfChat) "" else partner?.mode.orEmpty()
+    val here = partner?.online == true && !chat.blocked && !selfChat
+    val hero = 104.dp
+    val photoTop = top + 74.dp
+    val nameTop = photoTop + hero + 14.dp
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
+        // As wide as this page, which on a tablet is less than the screen.
+        val pageW = maxWidth
+        val alone = !app.parley.android.ui.nav.LocalWide.current
+        val room = if (facePhoto.isEmpty() || !alone) 0.dp else (minOf(pageW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
+        pull.room = with(density) { room.toPx() }
+        Box(Modifier.fillMaxSize().glassSource(behind)) {
+            Box(Modifier.fillMaxWidth().height(top + 172.dp).graphicsLayer {
+                val s = scrolled()
+                translationY = -s * 0.5f
+                alpha = (1f - (s - 40.dp.toPx()) / 130.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open).coerceIn(0f, 1f)
+                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen
+            }.drawWithContent {
+                drawContent()
+                drawRect(Brush.verticalGradient(0.4f to Color.Black, 1f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+            }.bannerTone(bandHue, c.dark)) {
                 if (banner.isNotEmpty()) {
                     val bmp by produceState<Bitmap?>(repo.cachedPicture(banner), banner) { if (value == null) value = repo.picture(banner, maxSide = 1500) }
                     bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
                 }
-                Box(Modifier.matchParentSize().background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.12f))))
-                if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).padding(12.dp).size(36.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f) }
             }
-            // The photo over the band's lower edge by 52, then the name and what goes with it, close under one another.
-            Column(Modifier.fillMaxWidth().layout { m, k -> val p = m.measure(k); val up = 52.dp.roundToPx(); layout(p.width, p.height - up) { p.place(0, -up) } }.padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                // ring-[5px] ring-background: the ring is drawn outside the photo and takes no room.
-                Box(Modifier.size(104.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
-                    Box(Modifier.size(104.dp).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 0.96f) { pictureMenu("photo") } else Modifier)) {
-                        Avatar(if (selfChat) meP?.name ?: chat.name else chat.name, chat.hue, if (selfChat) meP?.photo?.ifEmpty { null } ?: chat.photo else chat.photo, 104.dp, online = partner?.online == true && !chat.blocked && !selfChat, mode = if (chat.blocked || selfChat) "" else partner?.mode.orEmpty())
-                    }
-                    if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("photo") }, contentAlignment = Alignment.Center) {
-                        Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
+            if (alone) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                app.parley.android.ui.settings.MeltingPhoto(faceName, chat.hue, facePhoto, hero, photoTop, ::scrolled, pull) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
+            }
+            Column(Modifier.fillMaxSize().nestedScroll(pull).edgeTop(top).verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
+            Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else Modifier)) {
+                // Whoever may change the banner has its key on it.
+                if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).padding(end = 16.dp).size(44.dp).glass(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("banner") }, contentAlignment = Alignment.Center) { Icon(Lucide.imagePlus, c.foreground, size = 18.dp, stroke = 1.9f) }
+            }
+            Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.size(hero).then(
+                    when {
+                        isGroup && canEditInfo -> Modifier.press(scaleTo = 1f) { pictureMenu("photo") }
+                        facePhoto.isNotEmpty() && alone -> Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) }
+                        else -> Modifier
+                    },
+                )) {
+                    if (!alone) Avatar(faceName, chat.hue, facePhoto, hero, online = here, mode = presence)
+                    // What sits on the photo's edge isn't part of the picture: gone as it starts to melt or open.
+                    Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) {
+                        if (alone && (here || presence.isNotEmpty())) PresenceDot(presence, hero)
+                        if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("photo") }, contentAlignment = Alignment.Center) {
+                            Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
+                        }
                     }
                 }
-                Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (canEditText) Spacer(Modifier.size(32.dp))
-                    Txt(chat.name, P.type.title.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                // The name's own room; the name itself is drawn once, over the page, and docks between the keys.
+                Box(Modifier.fillMaxWidth().layout { m, k ->
+                    val h = (46.dp.toPx() + pull.room * pull.open).toInt()
+                    val p = m.measure(k.copy(minHeight = 0))
+                    layout(p.width, h) { p.place(0, h - p.height) }
+                }, contentAlignment = Alignment.CenterEnd) {
                     if (canEditText) Box(Modifier.size(32.dp).clip(CircleShape).glass(c, CircleShape).press(scaleTo = 0.92f) {
                         TextEdit.open(t("info.editName"), t("info.editName"), info?.name ?: chat.name, 60, required = true, preview = Triple(chat.name, chat.hue, chat.photo)) { name ->
                             scope.launch { runCatching { repo.engine.editGroup(chat.id, name, info?.description ?: "") }.onFailure { Toasts.show(t("errors.network")) } }
@@ -384,7 +425,6 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                             }
                         }
                         Box(Modifier.fillMaxWidth().padding(start = 54.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                        if (partner != null && !selfChat) StreakRow(chat.id, chat.lastAt)
                         SettingRow(Lucide.star, t("chats.starred"), value = if (starred > 0) app.parley.android.data.Fmt.number(starred) else null, last = true) { nav.push(Route.Starred(chat.id)) }
                     }
                 }
@@ -475,6 +515,12 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     SettingRow(Lucide.trash, if (isGroup && !chat.exited) t("info.delete.groupAction") else t("chats.row.delete"), danger = true, chevron = false, last = true) { Decisions.remove(chat, nav) }
                 }
             }
+            }
+        }
+        app.parley.android.ui.components.GlassOver(behind) {
+            app.parley.android.ui.settings.HeroName(chat.name, nameTop, top + 8.dp, pageW, ::scrolled, { pull.room * pull.open }) { 1f }
+            CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.padding(start = 16.dp, top = top + 8.dp)) { nav.pop() }
+            CircleButton(Lucide.ellipsis, t("common.more"), Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = top + 8.dp)) { menu() }
         }
     }
 }
