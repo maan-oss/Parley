@@ -3287,7 +3287,7 @@ function SheetPanel({
       bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
       if (!gone || pulled) {
         const rise = springCss(0.36, 0);
-        el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+        el.animate([{ transform: "translateY(calc(100% + 8px))" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
         return;
       }
       if (gone && !sameGround(gone, el)) return;
@@ -3324,7 +3324,7 @@ function SheetPanel({
         return;
       }
       const rise = springCss(0.36, 0);
-      el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+      el.animate([{ transform: "translateY(calc(100% + 8px))" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
     }
     // Only as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -3362,7 +3362,7 @@ function SheetPanel({
         ? el.animate([{ opacity: now.opacity }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
         : desktop
           ? el.animate([{ transform: now.transform, opacity: now.opacity }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
-          : el.animate([{ transform: `translateY(${atY}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
+          : el.animate([{ transform: `translateY(${atY}px)` }, { transform: "translateY(calc(100% + 8px))" }], { duration: 280, easing: iosOut, fill: "forwards" });
     void run.finished.catch(() => {}).then(() => removed());
   }, [present, desktop, y]);
 
@@ -3470,6 +3470,25 @@ function SheetPanel({
       el.removeEventListener("focusout", onOut);
     };
   }, [desktop, over]);
+
+  // iOS 26's drawer: a card clear of the screen's sides and foot, that meets them once it is as tall as it can be (globals.css,
+  // [data-sheet-whole]). It lets go of them only once it is a good deal shorter, so a line wrapping differently at the other
+  // width can't send it back and forth.
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!el || desktop) return;
+    const fit = () => {
+      const most = parseFloat(getComputedStyle(el).maxHeight);
+      if (!most) return;
+      const tall = el.offsetHeight;
+      if (tall >= most - 1) el.setAttribute("data-sheet-whole", "");
+      else if (tall < most * 0.94) el.removeAttribute("data-sheet-whole");
+    };
+    fit();
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, [desktop]);
 
   const live = useIsPresent();
   return (
@@ -4117,7 +4136,7 @@ function MenuLayer({
       ride.current = rideFrom(el, travel);
     } else {
       const rise = springCss(0.34, 0);
-      el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+      el.animate([{ transform: "translateY(calc(100% + 8px))" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
     }
     if (lifted.current) {
       const lift = springCss(0.34, 0.18);
@@ -4182,7 +4201,7 @@ function MenuLayer({
     const run = quiet || mode === "desktop"
       ? el.animate([was, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
       : mode === "sheet"
-        ? el.animate([{ transform: was.transform }, { transform: "translateY(100%)" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
+        ? el.animate([{ transform: was.transform }, { transform: "translateY(calc(100% + 8px))" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
         : // A card folds back into the corner it hangs from, gone before the screen behind it has cleared, so it never lingers
           // as a ghost over the messages coming back into view. Hung under something going back to its place (a held message
           // settling), it rides down with that thing as it folds, rather than shrinking where the thing was.

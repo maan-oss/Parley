@@ -181,7 +181,8 @@ export function meltMenu(menu: HTMLElement, opener: HTMLElement, from: DOMRect):
   const H = Math.max(box.y + box.h, from.bottom) + ROOM - oy;
   const panel: Box = { ...box, x: box.x - ox, y: box.y - oy };
   const key: Box = { x: from.left - ox, y: from.top - oy, w: from.width, h: from.height };
-  const radius = parseFloat(getComputedStyle(menu).borderTopLeftRadius) || 32;
+  // (A continuous corner is given as a larger radius, globals.css: the round one of the same fullness is what melts.)
+  const radius = Math.min(32, parseFloat(getComputedStyle(menu).borderTopLeftRadius) || 32);
   const edge: 0 | 1 = Math.abs(box.y + box.h - from.bottom) < Math.abs(box.y - from.top) ? 1 : 0;
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");

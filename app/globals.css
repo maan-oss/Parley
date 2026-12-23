@@ -1622,6 +1622,56 @@ html:not([data-power-save="true"]) [role="dialog"].glass-strong > * {
 @media (width < 48rem) {
   [data-sheet-panel] {
     will-change: transform;
+    margin: 0 8px 8px;
+    border-radius: 34px;
+    transition: margin 340ms cubic-bezier(0.32, 0.72, 0, 1), border-radius 340ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  /* As tall as it can be, or standing on the keys: it meets the screen's sides and foot. */
+  [data-sheet-panel][data-sheet-whole],
+  html[data-kb-overlay][data-keyboard] [data-sheet-panel] {
+    margin: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+/* Apple's continuous corners, where the browser can draw them: a curve that starts sooner along each edge and is fuller at its
+   middle, on what floats (drawers, menus, questions) and on the cards of a page. As a radius of 1.55 times the round one, the
+   corner's middle stays where it was. */
+@supports (corner-shape: superellipse(1.73)) {
+  @media (width < 48rem) {
+    [data-sheet-panel] {
+      border-radius: 52px;
+      corner-shape: superellipse(1.73);
+    }
+    [data-sheet-panel][data-sheet-whole],
+    html[data-kb-overlay][data-keyboard] [data-sheet-panel] {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+  }
+  .menu-glass.rounded-\[32px\] {
+    border-radius: 49.6px;
+    corner-shape: superellipse(1.73);
+  }
+  .menu-glass.rounded-\[34px\] {
+    border-radius: 52.7px;
+    corner-shape: superellipse(1.73);
+  }
+  :is(.glass-tile, .glass).rounded-\[18px\] {
+    border-radius: 28px;
+    corner-shape: superellipse(1.73);
+  }
+  :is(.glass-tile, .glass).rounded-\[20px\] {
+    border-radius: 31px;
+    corner-shape: superellipse(1.73);
+  }
+  :is(.glass-tile, .glass).rounded-\[22px\] {
+    border-radius: 34px;
+    corner-shape: superellipse(1.73);
+  }
+  :is(.glass-tile, .glass).rounded-\[24px\] {
+    border-radius: 37px;
+    corner-shape: superellipse(1.73);
   }
 }
 /* What scrolls under a phone sheet's pinned buttons fades into the sheet as it reaches them and is gone behind them: a row
