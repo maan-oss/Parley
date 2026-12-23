@@ -981,7 +981,7 @@ const RailView = memo(function RailView({
 // The phone bar's lens: the pill behind the open tab. It slides to a tab when you tap it, and you can drag it along the
 // bar. It follows your finger (stretching a little past either end), lifts while held, then settles on the nearest tab and
 // that tab opens. A press that does not move sideways is a plain tap.
-const BAR_PAD = 6; // the glass bar's own padding (p-1.5)
+const BAR_PAD = 4; // the glass bar's own padding (p-1)
 // The bar's last measured cell and direction, so a bar coming back (from a chat, on a phone) is drawn right at once.
 let lastCell = 0;
 let lastSign = 1;
@@ -1442,7 +1442,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
     >
       <div
         ref={bar}
-        className="crisp-face relative grid w-full max-w-[400px] touch-none select-none rounded-full p-1.5 shadow-[0_2px_18px_-10px_rgb(0_0_0/0.12)]"
+        className="crisp-face relative grid w-full max-w-[420px] touch-none select-none rounded-full p-1"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -1454,7 +1454,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
           ref={lensEl}
           aria-hidden
           data-tab-lens
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5"
+          className="pointer-events-none absolute start-1 top-1 bottom-1"
           style={{
             transform: `translateX(${lens.get()}px)`,
             width: cell,
@@ -1462,7 +1462,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
           }}
         >
           <span ref={lensSwell} className="absolute inset-0">
-            <span ref={lensJelly} className="absolute inset-0 rounded-full bg-foreground/[0.09] shadow-[inset_0_1px_0_var(--lens-pill-rim)]" />
+            <span ref={lensJelly} className="absolute inset-0 rounded-full bg-(--glass-pill)" />
           </span>
         </span>
         {tabs.map((tab) => {
@@ -1509,7 +1509,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
           ref={inkEl}
           aria-hidden
           data-tab-ink
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 z-[1]"
+          className="pointer-events-none absolute start-1 top-1 bottom-1 z-[1]"
           style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0 }}
         >
           {/* The glass, seen only while the lens is held: it swells and stretches with the lens and covers the bar's own tabs

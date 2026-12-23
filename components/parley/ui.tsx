@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Ellipsis, Lock, MoreHorizontal, Plus, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { GlassSwitch } from "./glass-controls";
 import { pageVar, setPageVar } from "@/lib/page-vars";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
@@ -1105,111 +1106,20 @@ export function CopyButton({ text, label, doneLabel, onCopied, ...rest }: Omit<C
   );
 }
 
-// The track is 50 wide with the knob 3 in from either end. Held down, the knob stretches from 24 to 28 toward the
-// middle of the track, as on iOS: it grows from the end it rests at, so it never leaves the track's shape.
-const SWITCH = { track: 50, inset: 3, knob: 24, held: 28 } as const;
-const KNOB = springCss(0.3, 0);
 const THUMB = springCss(0.32, 0);
 // A held thumb's swell: no bounce, so it never overshoots past the track's edge.
 const SWELL = springCss(0.26, 0);
 // Let go, everything lands together on one spring, as an iPhone settles what a finger lets go: the slide to the choice, the
 // shrink back to the thumb and the glass clearing to black, from the same moment, with no overshoot past the end of the track.
 const SETTLE = springCss(0.4, 0);
-// Parley's lens: what a finger holds (a thumb, a switch's knob, the tab bar's lens) lifts a little and casts a deeper
-// shadow, on a spring with some give, and settles back as it is let go.
-const LIFT = springCss(0.26, 0.32);
-const LIFT_SCALE = 1.05;
-const LIFT_SHADOW = "0 8px 18px -6px rgb(0 0 0 / 0.38), 0 0 0 0.5px rgb(255 255 255 / 0.12) inset";
 
+// The app's one switch (glass-controls.tsx).
 export function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   const { dir } = useI18n();
-  const settled = useSettledMotion();
-  const reduce = useReduceMotion() || !settled;
-  // Held, the knob stretches and lifts (Parley's lens: a touch bigger, a deeper shadow). It can be slid across: it follows
-  // the finger, the track takes the colour of the side it is over, and letting go there sets it. A tap flips it.
-  const [held, setHeld] = useState(false);
-  const [drag, setDrag] = useState<{ x: number; dx: number; moved: boolean } | null>(null);
-  const skipClick = useRef(false);
-  const width = held && !disabled ? SWITCH.held : SWITCH.knob;
-  const max = SWITCH.track - SWITCH.inset * 2 - width;
-  const sign = dir === "rtl" ? -1 : 1;
-  const pos = drag?.moved ? Math.max(0, Math.min(max, (checked ? max : 0) + drag.dx * sign)) : checked ? max : 0;
-  const shownOn = drag?.moved ? pos > max / 2 : checked;
-  const release = () => {
-    setHeld(false);
-    setDrag(null);
-  };
-  const lifted = held && !disabled && !reduce;
   // Kept live through a change of theme (Pure black, light and dark): the page's crossfade leaves the switch out of its
   // pictures and the one-frame hold on transitions passes it by, so its knob slides every time, whichever way the page goes.
   const vt = `switch-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  return (
-    <button
-      type="button"
-      data-keep-motion
-      style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties}
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      aria-disabled={disabled || undefined}
-      // It ticks as it flips, as every switch does (lib/haptics.ts gives role="switch" its tick).
-      onClick={() => {
-        if (skipClick.current) {
-          skipClick.current = false;
-          return;
-        }
-        if (disabled) return;
-        onChange(!checked);
-      }}
-      onPointerDown={(e) => {
-        if (e.button !== 0 || disabled) return;
-        e.currentTarget.setPointerCapture(e.pointerId);
-        setHeld(true);
-        setDrag({ x: e.clientX, dx: 0, moved: false });
-      }}
-      onPointerMove={(e) => {
-        if (!drag) return;
-        const dx = e.clientX - drag.x;
-        setDrag({ x: drag.x, dx, moved: drag.moved || Math.abs(dx) > 3 });
-      }}
-      onPointerUp={() => {
-        if (drag?.moved) {
-          skipClick.current = true;
-          if (shownOn !== checked) onChange(shownOn);
-        }
-        release();
-      }}
-      onPointerCancel={release}
-      onKeyDown={(e) => { if (e.key === " ") setHeld(true); }}
-      onKeyUp={() => setHeld(false)}
-      onBlur={release}
-      className={cn(
-        "hit-area relative isolate h-[30px] w-[50px] shrink-0 touch-pan-y rounded-full transition-colors duration-slow select-none",
-        shownOn ? "metal" : "bg-foreground/[0.2] shadow-[inset_0_1px_2px_rgb(0_0_0/0.1)] dark:bg-foreground/20",
-        disabled && "opacity-50",
-      )}
-    >
-      <span
-        aria-hidden
-        data-keep-motion
-        // At night the switch turns over as the accent does: on, an ivory track with an ink knob. The knob runs on the
-        // compositor with a CSS transition on a spring that lands without overshooting the track; under a finger it follows
-        // the finger with no transition at all.
-        className={cn("absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]", shownOn && "dark:bg-(--metal-text)")}
-        style={{
-          width,
-          transform: `translateX(${sign * pos}px)`,
-          scale: lifted ? LIFT_SCALE : 1,
-          boxShadow: lifted ? LIFT_SHADOW : undefined,
-          transition: reduce
-            ? "none"
-            : drag?.moved
-              ? `width 140ms cubic-bezier(0.22, 1, 0.36, 1), scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 200ms ease-out, background-color 200ms ease`
-              : `transform ${KNOB.duration}ms ${KNOB.easing}, width 140ms cubic-bezier(0.22, 1, 0.36, 1), scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 200ms ease-out, background-color 200ms ease`,
-        }}
-      />
-    </button>
-  );
+  return <GlassSwitch checked={checked} onChange={onChange} label={label} disabled={disabled} rtl={dir === "rtl"} style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} />;
 }
 
 // The check on a picked choice. It pops in as the choice is picked and shrinks away when it is dropped, so the
@@ -1377,10 +1287,9 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     },
     onPointerCancel: () => setGrab(null),
   };
-  // Held, the thumb swells evenly from its middle, every way at once, by the track's own padding, so it fills its place to the
-  // track's edge (at either end too) and no further, the same few pixels whatever its width, so a wide thumb doesn't balloon,
-  // and lifts (SlideThumb). Let go, it shrinks back to the thumb's size as it lands, on a spring with no bounce.
-  const grow = grab && lifted ? { x: (grab.seg + inset * 2) / Math.max(1, grab.seg), y: (grab.h + inset * 2) / Math.max(1, grab.h) } : null;
+  // Held, the pill lifts into a lens 24 wider and 16 taller, so it reaches past the bar (motion/lens.ts of @moerat/liquid-glass,
+  // MIT). Let go, it shrinks back to the pill's size as it lands, on a spring with no bounce.
+  const grow = grab && lifted ? { x: (grab.seg + 24) / Math.max(1, grab.seg), y: (grab.h + 16) / Math.max(1, grab.h) } : null;
   const originX = "50%";
   const thumbStyle: CSSProperties = {
     width: `calc((100% - ${inset * 2}px) / ${count})`,
@@ -1401,18 +1310,13 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
   return { ref, handlers, thumbStyle, held: lifted, lit: (i: number) => (grab?.moved ? i === over : i === at) };
 }
 
-// The thumb of a row of choices (useThumbSlide), its own thing rather than the tab bar's lens: held, the black thumb stays
-// black, swells by the track's padding to fill its place and lifts off the track on a softer, deeper shadow, its words still
-// light on it, so the choice under the finger is always the one shown on black. Let go, it sinks back as it shrinks. The
-// shadow is its own layer that fades, so nothing is repainted as it lifts.
+// The chosen one's pill in a row of choices (useThumbSlide): a soft breath of ink in the bar's glass, its words dark on it. Held,
+// it lifts into a lens a little past the bar's edges, clear over what it passes; let go, it sinks back into the pill.
 export function SlideThumb({ style, held, className }: { style: CSSProperties; held: boolean; className?: string }) {
   return (
-    <span aria-hidden data-keep-motion className={cn("absolute top-1 bottom-1 -z-10 rounded-full", className)} style={style}>
-      <span
-        className="absolute inset-0 rounded-full shadow-[0_10px_22px_-8px_rgb(0_0_0/0.5),0_2px_6px_-2px_rgb(0_0_0/0.25)] transition-opacity dark:shadow-[0_10px_24px_-8px_rgb(0_0_0/0.8),0_2px_6px_-2px_rgb(0_0_0/0.5)]"
-        style={{ opacity: held ? 1 : 0, transitionDuration: held ? "180ms" : `${Math.round(SETTLE.duration * 0.6)}ms`, transitionTimingFunction: "cubic-bezier(0.3, 0, 0.2, 1)" }}
-      />
-      <span className="metal absolute inset-0 rounded-full" />
+    <span aria-hidden data-keep-motion className={cn("absolute top-[3px] bottom-[3px] -z-10 rounded-full", className)} style={style}>
+      <span className="absolute inset-0 rounded-full bg-(--glass-pill) transition-opacity" style={{ opacity: held ? 0 : 1, transitionDuration: held ? "120ms" : "300ms" }} />
+      <span className="glass-lens absolute inset-0 rounded-full transition-opacity" style={{ opacity: held ? 1 : 0, transitionDuration: held ? "120ms" : "300ms", "--lift": 1 } as CSSProperties} />
     </span>
   );
 }
@@ -1432,7 +1336,7 @@ export function Segmented<T extends string>({
 }) {
   const { dir } = useI18n();
   const at = Math.max(0, options.findIndex((o) => o.value === value));
-  const { ref: slideRef, handlers: slideHandlers, thumbStyle, held, lit } = useThumbSlide({ count: options.length, at, onPick: (i) => onChange(options[i].value) });
+  const { ref: slideRef, handlers: slideHandlers, thumbStyle, held, lit } = useThumbSlide({ count: options.length, at, inset: 3, onPick: (i) => onChange(options[i].value) });
   // A pick that changes the theme (Light, Dark, Automatic) crossfades the page as a whole (lib/theme.ts). The control is
   // lifted out of that crossfade, so its thumb is seen gliding to the new option as it does for every other choice, rather
   // than the old and new pictures of it fading over each other.
@@ -1447,7 +1351,7 @@ export function Segmented<T extends string>({
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex w-full touch-pan-y rounded-full p-1 select-none" style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} onKeyDown={onKeyDown} {...slideHandlers}>
+    <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex h-10 w-full touch-pan-y rounded-full p-[3px] select-none" style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} onKeyDown={onKeyDown} {...slideHandlers}>
       {/* One thumb that slides between the options (useThumbSlide): held, it lifts and follows the finger. */}
       <SlideThumb style={thumbStyle} held={held} />
       {options.map((o, i) => {
@@ -1463,9 +1367,9 @@ export function Segmented<T extends string>({
             className={cn(
               // Every option is the same width (the thumb is a share of the track), however long its words: with four or more
               // their sides are narrower, and a word still too long is set a little smaller (FitText) before it is ever cut.
-              "hit-area relative min-w-0 flex-1 basis-0 rounded-full py-1.5 text-[13px] font-medium transition-[color,opacity] duration-base",
+              "hit-area relative min-w-0 flex-1 basis-0 rounded-full text-[14px] font-semibold transition-[color] duration-base",
               options.length >= 4 ? "px-1.5" : "px-3",
-              lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground active:opacity-55",
+              lit(i) ? "text-foreground" : "text-foreground/60 hover:text-foreground",
               // The picked one is where the thumb is grabbed: the browser leaves touches on it alone, so a slide that wobbles up
               // or down a little isn't taken as a scroll and dropped half way.
               active && "touch-none",
@@ -5090,31 +4994,30 @@ function ToastPill({ id, text, ms, done, saved, closeLabel, onDismiss }: { id: s
       left.current = Math.max(800, left.current - (Date.now() - started));
     };
   }, [paused, id, onDismiss]);
-  const swell = { type: "spring", visualDuration: 0.5, bounce: 0.3 } as const;
+  // A pill of glass that comes up whole, from a little lower and a little smaller, and settles; it goes as it came. Tapped, or
+  // pushed down, it goes at once: it needs no cross of its own.
   return (
     <motion.div
       layout="position"
-      initial={reduce ? { opacity: 0 } : { width: 12, height: 12, opacity: 0, y: 8 }}
-      animate={reduce ? { opacity: 1 } : { width: "auto", height: "auto", opacity: 1, y: 0 }}
-      exit={reduce ? { opacity: 0, transition: fadeFast } : { width: 12, height: 12, opacity: 0, y: 6, transition: { type: "spring", visualDuration: 0.32, bounce: 0, opacity: { duration: 0.18, delay: 0.12 } } }}
-      transition={{ ...swell, opacity: { duration: 0.12 } }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.93 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={reduce ? { opacity: 0, transition: fadeFast } : { opacity: 0, y: 8, scale: 0.95, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
+      transition={{ type: "spring", visualDuration: 0.36, bounce: 0.18, opacity: { duration: 0.14 } }}
+      drag={reduce ? false : "y"}
+      dragConstraints={{ top: 0, bottom: 0 }}
+      dragElastic={{ top: 0.05, bottom: 0.7 }}
+      onDragEnd={(_, i) => {
+        if (i.offset.y > 18 || i.velocity.y > 300) onDismiss(id);
+      }}
+      onTap={() => onDismiss(id)}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       data-page-vars
       data-toast
-      // Solid white, like the menus: it reads the same over any chat or page. One line when it fits, two or more when
-      // it doesn't, never cut off.
-      className="menu-surface pointer-events-auto overflow-hidden rounded-[22px]"
+      title={closeLabel}
+      className="menu-glass pointer-events-auto cursor-default touch-none rounded-[24px]"
     >
-      <motion.div
-        className={cn("flex w-max max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 py-1.5 pe-1.5 text-[14px] font-medium", done || saved ? "ps-2" : "ps-4")}
-        initial={reduce ? false : { opacity: 0, filter: "blur(8px)", scale: 0.9 }}
-        animate={{ opacity: 1, filter: "blur(0px)", scale: 1, transitionEnd: { filter: "none" } }}
-        exit={reduce ? undefined : { opacity: 0, filter: "blur(6px)", transition: { duration: 0.14 } }}
-        transition={{ duration: 0.34, delay: 0.08, ease: [0.32, 0.72, 0, 1] }}
-      >
+      <div className={cn("flex min-h-11 w-max max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 py-1.5 text-[15px] font-medium", done || saved ? "ps-3 pe-5" : "px-5")}>
         {done && (
           // A small ink disc whose tick is drawn in, stroke by stroke, a beat after the pill lands.
           <span aria-hidden className="toast-done me-1.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground text-background">
@@ -5136,16 +5039,7 @@ function ToastPill({ id, text, ms, done, saved, closeLabel, onDismiss }: { id: s
           </span>
         )}
         <span className="min-w-0 flex-1 py-1 leading-snug [overflow-wrap:anywhere]">{text}</span>
-        <button
-          type="button"
-          aria-label={closeLabel}
-          title={closeLabel}
-          onClick={() => onDismiss(id)}
-          className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors duration-fast hover:bg-foreground/[0.07] hover:text-foreground"
-        >
-          <X size={15} strokeWidth={2} />
-        </button>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -5318,6 +5212,62 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
 
 // A question before something that can't be undone: what it does, Cancel, and the button that does it.
 // Nothing to ask: not drawn again while it stays so.
+// A question over the page: a panel of glass in the middle, 300 wide, that comes down onto it from a little larger, over a light
+// shade, its answers side by side on capsules (two), or one under another. react/dialog.tsx of @moerat/liquid-glass (MIT).
+export function GlassDialog({ open, onClose, title, body, children, className, stacked = false }: { open: boolean; onClose: () => void; title: string; body?: ReactNode; children: ReactNode; className?: string; stacked?: boolean }) {
+  const mounted = useMounted();
+  const reduce = useReduceMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const name = useId();
+  // What it said stays on it as it goes, when its owner has already cleared it.
+  const [kept, setKept] = useState({ title, body, children });
+  if (open && (kept.title !== title || kept.body !== body || kept.children !== children)) setKept({ title, body, children });
+  useLayer(open, onClose, ref);
+  if (!mounted) return null;
+  const shown = open ? { title, body, children } : kept;
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <div key="dialog" className="fixed inset-0 z-[90] grid place-items-center p-6">
+          <motion.div aria-hidden className="absolute inset-0 bg-black/20 dark:bg-black/48" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.22 } }} exit={{ opacity: 0, transition: { duration: 0.16 } }} onClick={onClose} />
+          <motion.div
+            ref={ref}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby={name}
+            tabIndex={-1}
+            className={cn("menu-glass relative w-[300px] max-w-full rounded-[34px] px-3.5 pt-5 pb-3.5 outline-none", className)}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.2 }}
+            animate={{ opacity: 1, scale: 1, transition: { scale: { type: "spring", duration: 0.404, bounce: 0 }, opacity: { duration: 0.16 } } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <h2 id={name} className="px-2 text-[17px] leading-[22px] font-semibold tracking-[-0.022em] text-balance">{shown.title}</h2>
+            {shown.body && <div className="mt-2 px-2 text-[14.5px] leading-5 text-pretty opacity-85">{shown.body}</div>}
+            <div className={cn("mt-5 flex", stacked ? "flex-col gap-2" : "gap-2.5")}>{shown.children}</div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+export function GlassDialogAction({ kind = "secondary", className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: "secondary" | "primary" | "destructive" }) {
+  return (
+    <button
+      type="button"
+      data-haptic={kind === "destructive" ? "warning" : undefined}
+      className={cn(
+        "press-quiet min-h-[42px] min-w-0 flex-1 rounded-full px-4 text-[16px] leading-5 font-medium tracking-[-0.018em] transition-[background-color,filter] duration-[140ms] disabled:opacity-45",
+        kind === "secondary" && "bg-(--glass-pill) hover:bg-foreground/[0.135] active:bg-foreground/[0.17]",
+        kind === "primary" && "bg-(--metal-mid) text-(--metal-text) hover:brightness-110 active:brightness-125",
+        kind === "destructive" && "bg-(--danger-fill) text-(--danger-text) hover:brightness-105 active:brightness-95",
+        className,
+      )}
+      {...rest}
+    />
+  );
+}
+
 export const ConfirmSheet = memo(ConfirmSheetView, (a, b) => !a.state && !b.state);
 
 function ConfirmSheetView({
@@ -5331,22 +5281,17 @@ function ConfirmSheetView({
 }) {
   const { t } = useI18n();
   return (
-    <Sheet open={!!state} onClose={onClose} title={state?.title} className={className}>
-      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        {state?.body && <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state.body}</p>}
-        <div className="grid grid-cols-2 gap-2.5">
-          <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
-          <Button
-            variant={state?.danger ? "destructive" : "metal"}
-            onClick={() => {
-              state?.run();
-              onClose();
-            }}
-          >
-            {state?.label}
-          </Button>
-        </div>
-      </div>
-    </Sheet>
+    <GlassDialog open={!!state} onClose={onClose} title={state?.title ?? ""} body={state?.body} className={className}>
+      <GlassDialogAction onClick={onClose}>{t("common.cancel")}</GlassDialogAction>
+      <GlassDialogAction
+        kind={state?.danger ? "destructive" : "primary"}
+        onClick={() => {
+          state?.run();
+          onClose();
+        }}
+      >
+        {state?.label}
+      </GlassDialogAction>
+    </GlassDialog>
   );
 }

@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
@@ -153,7 +154,8 @@ half4 main(float2 coord) {
   float flank = 1.0 - along;
   float bump = within < 7.0 ? smoothstep(0.0, 7.0, within) : 1.0 - smoothstep(7.0, 18.0, within);
   float side = within < 5.0 ? 1.0 : 1.0 - smoothstep(5.0, 17.0, within);
-  seen *= 1.0 - (0.019 * max(facing, 0.0) * bump + 0.019 * flank * side);
+  float deep = 0.019 + 0.014 * paper * smoothstep(0.85, 0.96, dot(seen, LUMA));
+  seen *= 1.0 - (deep * max(facing, 0.0) * bump + deep * flank * side);
   float shine = along * along * along;
   if (within < 6.0) seen += (1.0 - seen) * lights.y * shine * (1.0 - within / 6.0);
   seen = min(seen + lights.x * shine * rim(within, 1.02), float3(1.0));
@@ -196,6 +198,8 @@ internal class GlassEdge {
     private var inBrush: Brush? = null
     private var sheenBrush: Brush? = null
     private var bare: Path? = null
+    private var shadeV: Brush? = null
+    private var shadeH: Brush? = null
     var radii = floatArrayOf(0f, 0f, 0f, 0f)
         private set
 
@@ -205,7 +209,7 @@ internal class GlassEdge {
         if (this.shape == shape && this.size == size && rtl == r && this.dark == dark && density == d.density) return
         this.shape = shape; this.size = size; rtl = r; this.dark = dark; density = d.density
         val o = shape.createOutline(size, dir, d)
-        out.reset(); inn.reset(); bare = null
+        out.reset(); inn.reset(); bare = null; shadeV = null; shadeH = null
         val by = 0.42f * d.density
         when (o) {
             is Outline.Rounded -> {
@@ -220,9 +224,10 @@ internal class GlassEdge {
         val rad = max(1f, radii.max())
         val f = (rad / max(1f, size.height)).coerceIn(0.001f, 0.5f)
         // The hairline: 0.34 to 0.46 down the sides, 0.3 of that along the top and foot (none there on dark glass).
-        // (Its width is averaged over the pixels it crosses, which leaves about two thirds of it.)
-        val side = if (dark) 0.46f else 0.27f
-        val cap = if (dark) 0.1f else side * 0.34f
+        // (Its width is averaged over the pixels it crosses, which leaves about two thirds of it.) On the light page it is kept
+        // to a breath: any more there and it reads as a drawn border, where the shape should come from the light and the shadow.
+        val side = if (dark) 0.42f else 0.13f
+        val cap = if (dark) 0.1f else 0.035f
         val ink = Color.Black
         outBrush = Brush.verticalGradient(0f to ink.copy(alpha = cap), f to ink.copy(alpha = side), 1f - f to ink.copy(alpha = side), 1f to ink.copy(alpha = cap * 1.25f), startY = 0f, endY = size.height)
         // The bevel: the cube of how far the edge faces up or down.
@@ -234,6 +239,17 @@ internal class GlassEdge {
             *bevel(shine * 0.8f).reversed().map { (1f - it.first) to w.copy(alpha = it.second) }.toTypedArray(),
             startY = 0f, endY = size.height,
         )
+    }
+
+    /** The breath of shade just inside the edge, deepest 7 in under the lit top and along the sides (for a face drawn flat). */
+    fun DrawScope.shade(o: androidx.compose.ui.graphics.Outline, face: Color) {
+        if (size.minDimension < 24f * density) return
+        val k = if (dark) 0.03f else 0.026f
+        val v = shadeV ?: Brush.verticalGradient(0f to Color.Transparent, 7f * density / size.height.coerceAtLeast(20f * density) to Color.Black.copy(alpha = k), 18f * density / size.height.coerceAtLeast(20f * density) to Color.Transparent, startY = 0f, endY = size.height).also { shadeV = it }
+        val e = 14f * density / size.width.coerceAtLeast(30f * density)
+        val h = shadeH ?: Brush.horizontalGradient(0f to Color.Black.copy(alpha = k * 0.9f), e to Color.Transparent, 1f - e to Color.Transparent, 1f to Color.Black.copy(alpha = k * 0.9f), startX = 0f, endX = size.width).also { shadeH = it }
+        drawOutline(o, v)
+        drawOutline(o, h)
     }
 
     private fun grown(q: RoundRect, by: Float): RoundRect {
@@ -253,8 +269,9 @@ internal class GlassEdge {
 }
 
 /** What a piece of glass casts. Small pieces cast a close one, what floats over the page (a menu, a dialog) a wide one. */
-internal fun glassShadows(c: Palette, floating: Boolean): Array<androidx.compose.ui.graphics.shadow.Shadow> {
+internal fun glassShadows(c: Palette, floating: Boolean, card: Boolean = false): Array<androidx.compose.ui.graphics.shadow.Shadow> {
     fun s(r: Float, y: Float, a: Float, spread: Float = 0f) = androidx.compose.ui.graphics.shadow.Shadow(radius = r.dp, spread = spread.dp, color = Color.Black.copy(alpha = a), offset = androidx.compose.ui.unit.DpOffset(0.dp, y.dp))
+    if (card) return arrayOf(s(12f, 4f, if (c.dark) 0.2f else 0.05f), s(2f, 1f, if (c.dark) 0.14f else 0.035f))
     return if (floating) arrayOf(s(40f, 8f, if (c.dark) 0.42f else 0.15f)) else arrayOf(s(18f, 6f, if (c.dark) 0.34f else 0.09f), s(3f, 1f, if (c.dark) 0.2f else 0.05f))
 }
 

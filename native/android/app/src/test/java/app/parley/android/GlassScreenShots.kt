@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -111,4 +113,65 @@ class GlassScreenShots {
 
     @Test fun glassLight() = board(false, "g0-light")
     @Test fun glassDark() = board(true, "g0-dark")
+
+    @Composable
+    private fun Controls(k: Int) {
+        val c = P.colors
+        var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(true) }
+        var v by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0.6f) }
+        var seg by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("all") }
+        var tab by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+        var page by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(1) }
+        val g = if (k == 0) androidx.compose.ui.graphics.Color(0xFF0B5E7C) else c.background
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            app.parley.android.ui.components.GlassSwitch(on, { on = it }, label = "sw$k", ground = g)
+            app.parley.android.ui.components.GlassSwitch(false, {}, ground = g)
+            app.parley.android.ui.components.PageDots(5, page) { page = it }
+        }
+        app.parley.android.ui.components.GlassSlider(v, { v = it }, label = "sl$k", ground = g)
+        Box(Modifier.fillMaxWidth()) { app.parley.android.ui.components.Segmented(listOf("all" to "All", "missed" to "Missed", "saved" to "Saved"), seg) { seg = it } }
+        val icons = listOf(Lucide.messageCircle, Lucide.camera, Lucide.search, Lucide.plus, Lucide.settings)
+        app.parley.android.ui.components.LensBar(5, tab, false, Modifier.fillMaxWidth().height(62.dp), 4.dp, Modifier.liquidGlass(c, CircleShape), { tab = it }) { open ->
+            Row(Modifier.fillMaxSize().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                for ((i, ic) in icons.withIndex()) Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    val t = if (open) c.foreground else c.foreground.copy(alpha = 0.66f)
+                    app.parley.android.ui.icons.Icon(ic, t, size = 23.dp, stroke = if (open) 2.2f else 1.8f)
+                    Txt(listOf("Chats", "Updates", "Connect", "Calls", "Settings")[i], P.type.tab, color = t)
+                }
+            }
+        }
+        CircleButton(Lucide.ellipsis, "key$k") {}
+    }
+
+    private fun controls(dark: Boolean, name: String) {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ParleyTheme(dark) { Column(Modifier.fillMaxSize().background(P.colors.background)) { for (k in listOf(0, 1)) Pane(if (k == 0) 0 else 2, 420) { Controls(k) } } } }
+        compose.mainClock.advanceTimeBy(600)
+        val root = compose.onRoot()
+        root.captureRoboImage("$shots/$name-rest.png")
+        val w = 393f
+        File(shots).listFiles()?.filter { it.name.startsWith("$name-") && !it.name.endsWith("rest.png") }?.forEach { it.delete() }
+        // Pressed, held, slid and let go, frame by frame, with real touches, the photo's pane first.
+        fun hold(n: String, x: Float, y: Float, slide: Float) {
+            val d = compose.density.density
+            root.performTouchInput { down(androidx.compose.ui.geometry.Offset(x * d, y * d)) }
+            for (f in 0 until 5) { compose.mainClock.advanceTimeBy(32); root.captureRoboImage("$shots/$name-$n-a$f.png") }
+            root.performTouchInput { repeat(8) { moveBy(androidx.compose.ui.geometry.Offset(slide * d / 8f, 0f), 16) } }
+            for (f in 0 until 4) { compose.mainClock.advanceTimeBy(32); root.captureRoboImage("$shots/$name-$n-b$f.png") }
+            root.performTouchInput { up() }
+            for (f in 0 until 8) { compose.mainClock.advanceTimeBy(48); root.captureRoboImage("$shots/$name-$n-c$f.png") }
+            compose.mainClock.advanceTimeBy(1200)
+        }
+        for ((k, top) in listOf(0 to 0f, 1 to 420f)) {
+            hold("sw$k", 16f + 44f, top + 34f, -16f)
+            hold("sl$k", 16f + 0.6f * (w - 32f - 37f) + 18.5f, top + 16f + 36f + 14f + 22f, 60f)
+            hold("sg$k", 70f, top + 16f + 36f + 14f + 44f + 14f + 20f, 110f)
+            hold("tb$k", 50f, top + 16f + 36f + 14f + 44f + 14f + 40f + 14f + 31f, 100f)
+            hold("key$k", 38f, top + 16f + 36f + 14f + 44f + 14f + 40f + 14f + 62f + 14f + 22f, 60f)
+        }
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun controlsLight() = controls(false, "g1-light")
+    @Test fun controlsDark() = controls(true, "g1-dark")
 }

@@ -572,7 +572,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
                 role="radio"
                 aria-checked={on}
                 onClick={() => switchTo(m)}
-                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", modeLit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground", on && "touch-none")}
+                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", modeLit(i) ? "text-foreground" : "text-foreground/60 hover:text-foreground", on && "touch-none")}
               >
                 {t(MODE_LABEL[m])}
               </button>

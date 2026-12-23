@@ -161,15 +161,9 @@ fun MainScreen(nav: Navigator) {
 }
 
 /**
- * The phone's tab bar (shell.tsx TabBarView): strong glass, 28 round, 6 inside it and 12 from the sides and 10 above the
- * phone's own bar; each tab 54 high, its icon (22, at 1.7) over its name (11, at 500) 2 apart. Chats carries the unread count.
- *
- * The open tab is the lens's, as iOS 26's bar is: a soft ink pill behind it. Under a finger the lens lifts into a drop of
- * clear glass (wider, taller than the bar) and slides to the tab pressed; it can be pulled along the bar, stretching the way
- * it goes, and let go it settles on the nearest tab (flicked, the next one along), which opens. A tap opens its tab on the
- * lift, the lens lifted a moment at least and sinking back as it lands. Wherever the lens covers a tab's icon or name, even an
- * edge of it, that part reads dark and solid, as through glass: the tabs are drawn plain, and again in their open look seen
- * only through the lens.
+ * The phone's tab bar: one capsule of glass, 62 high, 21 in from the sides and off the foot, each tab its symbol over its name.
+ * The open tab stands on a soft pill. Under a finger the pill lifts into a lens that reaches past the bar, bends and magnifies
+ * what it passes, and is slid along; let go, it settles on the nearest tab, which opens (LensBar).
  */
 @Composable
 private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
@@ -177,185 +171,13 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
     val repo = app.parley.android.ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
     val unread = chats.count { it.unread > 0 && !it.locked && it.screen.isEmpty() && !(it.mutedUntil == -1L || it.mutedUntil > System.currentTimeMillis()) }
-    var width by remember { mutableStateOf(0) }
-    val density = LocalDensity.current
-    val still = app.parley.android.ui.theme.LocalReduceMotion.current
-    val pad = with(density) { 6.dp.toPx() }
-    val cellPx = ((width - 2 * pad).coerceAtLeast(0f) / Tab.entries.size)
-    val cell = with(density) { cellPx.toDp() }
-    val scope = rememberCoroutineScope()
-    // The lens, in px from the first tab; its lift into glass (0 to 1); the glass itself showing; its stretch.
-    val lens = remember { Animatable(0f, 0.5f) }
-    val swell = remember { Animatable(0f, 0.0005f) }
-    val glass = remember { Animatable(0f, 0.002f) }
-    val jelly = remember { Animatable(1f, 0.0005f) }
-    var placed by remember { mutableStateOf(false) }
-    var held by remember { mutableStateOf(false) }
-    // When the last glide set off, so a tapped lens sinks back as it arrives.
-    val glideAt = remember { longArrayOf(0L) }
-    val lensSpring = Motion.springOf<Float>(0.32f, 0f)
-    val settle = Motion.springOf<Float>(0.42f, 0f)
-    fun glide(to: Float, spec: androidx.compose.animation.core.AnimationSpec<Float> = lensSpring, v: Float = 0f) {
-        if (still) { scope.launch { lens.snapTo(to) }; return }
-        // Already on its way there: it carries on as it is.
-        if (lens.targetValue == to && lens.isRunning) return
-        glideAt[0] = System.nanoTime()
-        scope.launch { lens.animateTo(to, spec, initialVelocity = v) }
-    }
-    // The lens goes to the open tab; its first placement is a jump, so nothing slides in as the app opens.
-    androidx.compose.runtime.LaunchedEffect(current, cellPx) {
-        if (cellPx <= 0f || held) return@LaunchedEffect
-        val to = current.ordinal * cellPx
-        if (!placed) { placed = true; lens.snapTo(to) } else if (lens.targetValue != to || !lens.isRunning) glide(to)
-    }
-    fun lift(on: Boolean, after: Long = 0L) {
-        if (still) return
-        scope.launch {
-            if (on) {
-                launch { glass.animateTo(1f, androidx.compose.animation.core.tween(140, easing = androidx.compose.animation.core.LinearOutSlowInEasing)) }
-                swell.animateTo(1f, Motion.springOf(0.3f, 0f))
-            } else {
-                if (after > 0) kotlinx.coroutines.delay(after)
-                // Going, the glass clears as the drop shrinks, from the same moment, gone by the time it's the pill's size.
-                launch { glass.animateTo(0f, androidx.compose.animation.core.tween(380, easing = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0f, 0.2f, 1f))) }
-                launch { jelly.animateTo(1f, settle) }
-                swell.animateTo(0f, settle)
-            }
-        }
-    }
-    Box(modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 10.dp), contentAlignment = Alignment.BottomCenter) {
-        // The bar's glass, on its own under the tabs: the lens lifted out of it reaches past its edges.
-        Box(Modifier.widthIn(max = 400.dp).fillMaxWidth().height(66.dp).liquidGlass(c, CircleShape, lifted = false))
-        Box(
-            Modifier
-                .liftsToasts()
-                .widthIn(max = 400.dp)
-                .fillMaxWidth()
-                .height(66.dp)
-                // WhatsApp's on the iPhone: one whole capsule, the open tab's pill inside it the same shape 6 in from its edge,
-                // so the two curves run side by side. No dark glow under it: it fell over the phone's own gesture bar.
-                .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 18.dp, spread = (-10).dp, color = Color.Black.copy(alpha = if (c.dark) 0.22f else 0.08f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp)))
-                // Not clipped: the lens lifted into glass reaches out past the bar's edges.
-                .onSizeChanged { width = it.width }
-                .pointerInput(cellPx) {
-                    if (cellPx <= 0f) return@pointerInput
-                    val last = (Tab.entries.size - 1) * cellPx
-                    fun tabAt(x: Float) = ((x - pad) / cellPx).toInt().coerceIn(0, Tab.entries.size - 1)
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        val t0 = System.nanoTime()
-                        held = true
-                        lift(true)
-                        // The lens goes to the tab under the finger, carrying on from where it is.
-                        val tab = tabAt(down.position.x)
-                        val at = tab * cellPx
-                        glide(at)
-                        var dragging = false
-                        var cancelled = false
-                        val tracker = androidx.compose.ui.input.pointer.util.VelocityTracker()
-                        tracker.addPosition(down.uptimeMillis, down.position)
-                        var speed = 0f
-                        var lastX = down.position.x
-                        var lastT = down.uptimeMillis
-                        while (true) {
-                            val e = awaitPointerEvent()
-                            val ch = e.changes.firstOrNull { it.id == down.id } ?: run { cancelled = true; null } ?: break
-                            if (!ch.pressed) { cancelled = ch.isConsumed && !dragging; break }
-                            val dx = ch.position.x - down.position.x
-                            if (!dragging) {
-                                // Only a sideways move takes the lens; a tap is a tap.
-                                if (kotlin.math.abs(dx) < 8.dp.toPx() || kotlin.math.abs(dx) < kotlin.math.abs(ch.position.y - down.position.y)) continue
-                                dragging = true
-                            }
-                            ch.consume()
-                            tracker.addPosition(ch.uptimeMillis, ch.position)
-                            // Pulled along, it stretches the way it goes, more the faster it goes, and eases back as it slows.
-                            val inst = (ch.position.x - lastX) / kotlin.math.max(1L, ch.uptimeMillis - lastT) / density.density
-                            speed = speed * 0.55f + inst * 0.45f
-                            lastX = ch.position.x
-                            lastT = ch.uptimeMillis
-                            val to = (at + dx).coerceIn(0f, last)
-                            scope.launch {
-                                lens.snapTo(to)
-                                jelly.snapTo(1f + kotlin.math.min(0.14f, kotlin.math.abs(speed) * 0.04f))
-                            }
-                        }
-                        held = false
-                        if (!dragging) {
-                            // A tap: the lens stays lifted while it travels and sinks back into the pill as it arrives, lifted
-                            // a moment at least.
-                            val lifted = (System.nanoTime() - t0) / 1_000_000L
-                            val arriving = if (lens.isRunning) (glideAt[0] / 1_000_000L + 190L) - System.nanoTime() / 1_000_000L else 0L
-                            lift(false, maxOf(150L - lifted, arriving, 0L))
-                            if (!cancelled) onPick(Tab.entries[tab]) else glide(Tabs.current.ordinal * cellPx)
-                            return@awaitEachGesture
-                        }
-                        lift(false)
-                        // Where it lands: the tab it is over, or, flicked, the next one the way it was going, carrying the
-                        // finger's speed into the landing.
-                        val v = tracker.calculateVelocity().x
-                        val cssV = v / density.density
-                        val projected = lens.value + if (kotlin.math.abs(cssV) > 450f) v * 0.12f else 0f
-                        val land = kotlin.math.round(projected / cellPx).toInt().coerceIn(0, Tab.entries.size - 1)
-                        glide(land * cellPx, settle, v)
-                        onPick(Tab.entries[land])
-                    }
-                }
-                .padding(6.dp),
-        ) {
-            if (width > 0) {
-                // The pill behind the open tab, lifting and stretching with the lens.
-                Box(
-                    Modifier.width(cell).fillMaxHeight()
-                        .graphicsLayer {
-                            translationX = lens.value
-                            val k = swell.value
-                            scaleX = (1f + 0.2f * k) * jelly.value
-                            scaleY = (1f + 0.36f * k) * (1f - (jelly.value - 1f) * 0.42f)
-                        }
-                        .clip(CircleShape).background(c.foreground.copy(alpha = 0.09f)),
-                )
-            }
-            TabRow(unread, c.mutedForeground, open = false, onPick = onPick)
-            if (width > 0) {
-                // The glass, seen only while the lens is held: it covers the bar's own tabs under it, so what shows through
-                // it is the open look below.
-                val glassTop = if (c.dark) Color(0xFC68645E) else Color(0xFCFFFFFF)
-                val glassFoot = if (c.dark) Color(0xFC4C4944) else Color(0xF7FDFCF9)
-                Box(
-                    Modifier.width(cell).fillMaxHeight()
-                        .graphicsLayer {
-                            translationX = lens.value
-                            val k = swell.value
-                            scaleX = (1f + 0.2f * k) * jelly.value
-                            scaleY = (1f + 0.36f * k) * (1f - (jelly.value - 1f) * 0.42f)
-                            alpha = glass.value
-                            // Faded as it is drawn, not through a layer of its own, which would cut its shadow off square.
-                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                        }
-                        .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 30.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (c.dark) 0.6f else 0.38f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
-                        .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 6.dp, spread = (-2).dp, color = Color.Black.copy(alpha = if (c.dark) 0.3f else 0.16f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 2.dp)))
-                        .clip(CircleShape)
-                        .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(glassTop, glassFoot))),
-                )
-                // The open look, seen only through the lens: whatever of a tab it covers reads dark and solid.
-                val path = remember { androidx.compose.ui.graphics.Path() }
-                Box(
-                    Modifier.matchParentSize().drawWithContent {
-                        val k = swell.value
-                        val sx = (1f + 0.2f * k) * jelly.value
-                        val sy = (1f + 0.36f * k) * (1f - (jelly.value - 1f) * 0.42f)
-                        val w = cellPx * sx
-                        val h = size.height * sy
-                        val cx = lens.value + cellPx / 2f
-                        val cy = size.height / 2f
-                        path.reset()
-                        path.addRoundRect(androidx.compose.ui.geometry.RoundRect(cx - w / 2f, cy - h / 2f, cx + w / 2f, cy + h / 2f, androidx.compose.ui.geometry.CornerRadius(h / 2f)))
-                        clipPath(path) { this@drawWithContent.drawContent() }
-                    },
-                ) { TabRow(unread, c.foreground, open = true) }
-            }
-        }
+    Box(modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 10.dp), contentAlignment = Alignment.BottomCenter) {
+        app.parley.android.ui.components.LensBar(
+            Tab.entries.size, current.ordinal, false,
+            Modifier.liftsToasts().widthIn(max = 420.dp).fillMaxWidth().height(62.dp), 4.dp,
+            Modifier.liquidGlass(c, CircleShape),
+            { onPick(Tab.entries[it]) },
+        ) { open -> Box(Modifier.fillMaxSize().padding(horizontal = 4.dp)) { TabRow(unread, if (open) c.foreground else c.foreground.copy(alpha = 0.66f), open, onPick) } }
     }
 }
 

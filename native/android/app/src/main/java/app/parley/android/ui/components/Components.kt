@@ -32,6 +32,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -52,6 +55,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.composed
+import androidx.compose.ui.node.requireLayoutCoordinates
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -90,8 +94,8 @@ import androidx.compose.foundation.text.BasicText
  * a node of its own (PressLook) that follows the tap's presses, so a list of hundreds of these keeps no state per row and a
  * press redraws the one row and nothing else. With `haptic`, the tap is felt too.
  */
-fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Boolean = false, role: Role = Role.Button, onClick: () -> Unit): Modifier =
-    if (!haptic) this.clickable(interactionSource = null, indication = PressLook.of(scaleTo), enabled = enabled, role = role, onClick = onClick)
+fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Boolean = false, role: Role = Role.Button, part: Boolean = false, onClick: () -> Unit): Modifier =
+    if (!haptic) this.clickable(interactionSource = null, indication = PressLook.of(scaleTo, part), enabled = enabled, role = role, onClick = onClick)
     else composed {
         val feel = LocalHapticFeedback.current
         this.clickable(interactionSource = null, indication = PressLook.of(scaleTo), enabled = enabled, role = role) {
@@ -101,17 +105,18 @@ fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Bool
     }
 
 /** The give itself: scaled towards `scaleTo` and dimmed to 72% while pressed, on the press spring, back as it lets go. */
-internal class PressLook private constructor(private val scaleTo: Float) : androidx.compose.foundation.IndicationNodeFactory {
-    override fun create(interactionSource: androidx.compose.foundation.interaction.InteractionSource): androidx.compose.ui.node.DelegatableNode = Node(interactionSource, scaleTo)
-    override fun equals(other: Any?) = other is PressLook && other.scaleTo == scaleTo
-    override fun hashCode() = scaleTo.hashCode()
+internal class PressLook private constructor(private val scaleTo: Float, private val part: Boolean) : androidx.compose.foundation.IndicationNodeFactory {
+    override fun create(interactionSource: androidx.compose.foundation.interaction.InteractionSource): androidx.compose.ui.node.DelegatableNode = Node(interactionSource, scaleTo, part)
+    override fun equals(other: Any?) = other is PressLook && other.scaleTo == scaleTo && other.part == part
+    override fun hashCode() = scaleTo.hashCode() * 2 + (if (part) 1 else 0)
 
     companion object {
         private val made = HashMap<Float, PressLook>()
-        fun of(scaleTo: Float): PressLook = made.getOrPut(scaleTo) { PressLook(scaleTo) }
+        private val parts = PressLook(0.96f, true)
+        fun of(scaleTo: Float, part: Boolean = false): PressLook = if (part) parts else made.getOrPut(scaleTo) { PressLook(scaleTo, false) }
     }
 
-    private class Node(private val source: androidx.compose.foundation.interaction.InteractionSource, private val scaleTo: Float) : Modifier.Node(), androidx.compose.ui.node.DrawModifierNode {
+    private class Node(private val source: androidx.compose.foundation.interaction.InteractionSource, private val scaleTo: Float, private val part: Boolean) : Modifier.Node(), androidx.compose.ui.node.DrawModifierNode {
         private val k = androidx.compose.animation.core.Animatable(0f)
         private val paint = androidx.compose.ui.graphics.Paint()
 
@@ -124,7 +129,10 @@ internal class PressLook private constructor(private val scaleTo: Float) : andro
                         is androidx.compose.foundation.interaction.PressInteraction.Press -> {
                             down++
                             // A piece of glass answers as glass does; a row or plain words keep the give below.
-                            if (down == 1 && scaleTo < 0.995f) piece = pieceUnder()?.also { it.press(i.pressPosition) }
+                            if (down == 1 && scaleTo < 0.995f) piece = pieceUnder(part)?.also { p ->
+                                // Within a pill, the touch is where it is in the pill.
+                                p.press(if (part) p.requireLayoutCoordinates().localPositionOf(requireLayoutCoordinates(), i.pressPosition) else i.pressPosition)
+                            }
                         }
                         is androidx.compose.foundation.interaction.PressInteraction.Release, is androidx.compose.foundation.interaction.PressInteraction.Cancel -> {
                             down = (down - 1).coerceAtLeast(0)
@@ -302,7 +310,7 @@ fun PillKey(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, dark: 
 fun KeyPart(icon: LineIcon, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val c = P.colors
     Box(
-        modifier.size(KEY).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.9f, onClick = onClick),
+        modifier.size(KEY).semantics { contentDescription = label; role = Role.Button }.press(part = true, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, c.foreground, size = keySymbol(icon), stroke = 2f) }
 }
@@ -375,10 +383,10 @@ fun Field(
 fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
     val c = P.colors
     Row(
-        modifier.fillMaxWidth().height(SEARCH_H).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(start = 14.dp, end = 8.dp),
+        modifier.fillMaxWidth().height(SEARCH_H).liquidGlass(c, CircleShape).padding(start = 15.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Lucide.search, c.mutedForeground, size = 16.dp, stroke = 2f)
+        Icon(Lucide.search, c.mutedForeground, size = 18.dp, stroke = 2f)
         Spacer(Modifier.width(9.dp))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (value.isEmpty()) Txt(placeholder, SEARCH_TYPE, color = c.mutedForeground, maxLines = 1)
@@ -398,10 +406,10 @@ fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, 
     }
 }
 
-/** Every search field in the app is one size and one look (chats, sheets, panels): 40 high, the words at 15. */
-val SEARCH_H = 40.dp
+/** Every search field in the app is one size and one look (chats, sheets, panels): as high as the keys beside it, the words at 16. */
+val SEARCH_H = 44.dp
 val SEARCH_TYPE: androidx.compose.ui.text.TextStyle
-    @Composable get() = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
+    @Composable get() = P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp)
 
 /** A filter chip: dark when chosen, card otherwise. */
 @Composable
@@ -577,37 +585,39 @@ object Toasts {
             }
         }
         val done = item.text == app.parley.android.data.t("common.copied")
-        val shape = RoundedCornerShape(20.dp)
+        val shape = RoundedCornerShape(24.dp)
+        val pull = remember { Animatable(0f) }
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        // A pill of glass: tapped, or pushed down, it goes at once, so it needs no cross of its own.
         Row(
             Modifier
                 .graphicsLayer {
                     val v = k.value
-                    alpha = v.coerceIn(0f, 1f)
-                    translationY = (1f - v) * 14.dp.toPx()
-                    val s = 0.96f + 0.04f * v
+                    alpha = (v * 1.6f).coerceIn(0f, 1f)
+                    translationY = (1f - v) * 12.dp.toPx() + pull.value
+                    val s = 0.93f + 0.07f * v
                     scaleX = s
                     scaleY = s
+                    clip = false
                 }
                 .widthIn(max = 420.dp)
-                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 48.dp, spread = (-22).dp, color = Color.Black.copy(alpha = 0.45f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 22.dp)))
-                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-                .clip(shape)
-                .background(c.surface)
-                .border(1.dp, c.glassLine, shape)
+                .pointerInput(item) {
+                    detectVerticalDragGestures(
+                        onDragEnd = { if (pull.value > 18.dp.toPx()) item.leaving = true else scope.launch { pull.animateTo(0f, Motion.webSpring) } },
+                    ) { ch, dy -> ch.consume(); scope.launch { pull.snapTo((pull.value + dy * (if (pull.value + dy < 0f) 0.1f else 0.8f))) } }
+                }
+                .press(scaleTo = 0.99f) { dismiss(item.id) }
+                .liquidGlass(c, shape, deep = true)
+                .heightIn(min = 44.dp)
                 .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
-                .padding(start = if (done) 8.dp else 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                .padding(start = if (done) 12.dp else 20.dp, end = 20.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (done) {
                 DoneTick()
                 Spacer(Modifier.width(6.dp))
             }
-            Txt(item.text, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.25.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f, fill = false).padding(vertical = 4.dp))
-            Box(
-                Modifier.size(28.dp).clip(CircleShape).press(scaleTo = 0.92f) { dismiss(item.id) }
-                    .semantics { contentDescription = app.parley.android.data.t("common.close"); role = androidx.compose.ui.semantics.Role.Button },
-                contentAlignment = Alignment.Center,
-            ) { app.parley.android.ui.icons.Icon(app.parley.android.ui.icons.Lucide.x, c.mutedForeground, size = 15.dp, stroke = 2f) }
+            Txt(item.text, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f, fill = false).padding(vertical = 4.dp))
         }
     }
 
@@ -680,8 +690,7 @@ fun Button(
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed && enabled) 0.96f else 1f, androidx.compose.animation.core.tween(Motion.Base, easing = Motion.Ease), label = "btn")
-    val danger = c.danger
+        val danger = c.danger
     val ink = when {
         !enabled && (kind == ButtonKind.Metal || kind == ButtonKind.Destructive) -> c.foreground.copy(alpha = 0.4f)
         kind == ButtonKind.Metal -> c.metalText
@@ -699,9 +708,9 @@ fun Button(
     Row(
         modifier
             .height(if (small) 36.dp else 44.dp)
-            .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (!enabled && kind != ButtonKind.Metal && kind != ButtonKind.Destructive) 0.4f else 1f }
+            .graphicsLayer { clip = false; alpha = if (!enabled && kind != ButtonKind.Metal && kind != ButtonKind.Destructive) 0.4f else 1f }
+            .clickable(enabled = enabled && !busy, interactionSource = source, indication = PressLook.of(0.96f), onClick = onClick)
             .then(face)
-            .clickable(enabled = enabled && !busy, interactionSource = source, indication = null, onClick = onClick)
             .semantics { role = Role.Button }
             .padding(horizontal = if (small) 16.dp else 20.dp),
         verticalAlignment = Alignment.CenterVertically,

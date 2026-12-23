@@ -41,23 +41,16 @@ fun AppRoot() {
     // Each account starts on Chats: the tab kept across pages is let go when the account is.
     androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)); app.parley.android.ui.chats.PlanOverlay.close()
             app.parley.android.ui.chats.BoardOverlay.close() } }
-    // Under a held thing's card the screen is frosted (held-veil: blur(24px)), as an iPhone's is.
-    // Read as each frame draws, so the app under the card isn't composed again for every step of the blur.
-    val frost = androidx.compose.animation.core.animateFloatAsState(if (app.parley.android.ui.components.Menus.frosted) 24f else 0f, androidx.compose.animation.core.tween(200), label = "frost")
     // A menu's glass looks through to the whole app; kept only while one is up, so nothing is drawn twice otherwise.
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
-    val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up
+    val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up || app.parley.android.ui.components.Dialogs.open || app.parley.android.ui.components.Toasts.list.isNotEmpty()
     Box(Modifier.fillMaxSize().background(P.colors.background).then(app.parley.android.ui.components.Popovers.guard)) {
         // While a call is folded into its bar, the app moves down under it to make room (call-mini.tsx).
         val barShown = signedIn && app.parley.android.calls.callBarShown()
         val barRoom by androidx.compose.animation.core.animateDpAsState(if (barShown) app.parley.android.calls.CallBarRoom else 0.dp, androidx.compose.animation.core.tween(260), label = "callBar")
-        AnimatedContent(signedIn, modifier = Modifier.then(if (menu) Modifier.glassSource(behind) else Modifier).padding(top = barRoom).graphicsLayer {
-            val r = frost.value.dp.toPx()
-            if (r > 0.5f) {
-                renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
-                clip = true
-            } else renderEffect = null
-        }, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
+        // Everything a menu, a question or a notice can lie over, drawers included.
+        Box(Modifier.fillMaxSize().then(if (menu) Modifier.glassSource(behind) else Modifier)) {
+        AnimatedContent(signedIn, modifier = Modifier.padding(top = barRoom), transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
         }
         if (signedIn) app.parley.android.calls.CallBarHost()
@@ -67,15 +60,18 @@ fun AppRoot() {
         if (signedIn) app.parley.android.ui.chats.BoardOverlay.Host()
         if (signedIn) app.parley.android.ui.chats.Earlier.Host()
         app.parley.android.ui.components.Sheets.Host()
+        }
         app.parley.android.ui.components.GlassOver(behind) {
             app.parley.android.ui.components.Menus.Host()
             app.parley.android.ui.components.Popovers.Host()
+            app.parley.android.ui.components.Dialogs.Host()
         }
         if (signedIn) app.parley.android.ui.thread.StickerMaker.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()
         if (signedIn) app.parley.android.calls.CallOverlay()
         app.parley.android.calls.CallPermissions.Host()
-        app.parley.android.ui.components.Toasts.Host()
+        if (signedIn && !app.parley.android.data.AppLock.locked) AppUpdateNotice(Modifier.align(androidx.compose.ui.Alignment.TopCenter))
+        app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.components.Toasts.Host() }
     }
 }
 
@@ -186,6 +182,7 @@ private fun SignedIn() {
             is Route.Info -> InfoScreen(nav, route.title, route.body)
             is Route.Status -> app.parley.android.ui.updates.StatusViewer(nav, route.userId)
             Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)
+            Route.NewContact -> app.parley.android.ui.chats.NewContactScreen(nav)
             Route.NewGroup -> app.parley.android.ui.chats.NewGroupScreen(nav)
             Route.NewBroadcast -> app.parley.android.ui.chats.NewBroadcastScreen(nav)
             is Route.BroadcastInfo -> app.parley.android.ui.chats.BroadcastInfoScreen(nav, route.listId)

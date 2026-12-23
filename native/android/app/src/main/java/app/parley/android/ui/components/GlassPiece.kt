@@ -125,7 +125,7 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     private fun ContentDrawScope.piece() {
         val o = of
         edge.fit(o.shape, size, layoutDirection, this, o.c.dark || o.face == Face.Ink)
-        if (o.shadow) for (s in glassShadows(o.c, o.floating)) drawSoftShadow(o.shape, s)
+        if (o.shadow) for (s in glassShadows(o.c, o.floating, o.face == Face.Flat && size.minDimension > 64f * density)) drawSoftShadow(o.shape, s)
         if (o.hairline) with(edge) { hairline(if (o.face == Face.Ink) 0.6f else 1f) }
         if (o.face != Face.None) face()
         drawContent()
@@ -138,6 +138,7 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
         val outline = o.shape.createOutline(size, layoutDirection, this)
         if (o.face == Face.Flat) {
             drawOutline(outline, o.ground)
+            with(edge) { shade(outline, o.ground) }
             if (lit > 0.002f) drawOutline(outline, Color.White, alpha = lit * if (o.c.dark) 0.18f else 0.3f)
         } else {
             // Ink glass: the app's own colour as a strong tint, a little lighter where the light falls on it.
@@ -148,7 +149,7 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
 }
 
 /** The piece of glass a press on this node is a press on: itself, or one that fills most of it; null for a row or plain words. */
-internal fun DelegatableNode.pieceUnder(): GlassPieceNode? {
+internal fun DelegatableNode.pieceUnder(part: Boolean = false): GlassPieceNode? {
     if (!node.isAttached) return null
     val own = requireLayoutCoordinates().size
     val area = own.width.toFloat() * own.height
@@ -161,6 +162,7 @@ internal fun DelegatableNode.pieceUnder(): GlassPieceNode? {
     }
     if (found != null) return found
     val up = findNearestAncestor(GlassTag) as? GlassPieceNode ?: return null
+    if (part) return up
     val s = up.requireLayoutCoordinates().size
     return up.takeIf { abs(s.width - own.width) <= 2 && abs(s.height - own.height) <= 2 }
 }

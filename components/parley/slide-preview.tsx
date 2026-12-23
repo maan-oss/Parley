@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
+import { GlassRange } from "./glass-controls";
 
 // What a slider is set to, shown in a small glass bubble over its knob while a finger is on it: the thing itself where it can be
 // (letters at their size, a corner, a brush), so it grows and shrinks under the finger. Let go, it blurs away.
@@ -49,7 +50,7 @@ export function SlideBubble({ on, at, dark, children }: { on: boolean; at: numbe
 }
 
 // A browser's own slider with that bubble over it.
-export function RangeWithPreview({ preview, dark, wrap, knob = 22, ...rest }: InputHTMLAttributes<HTMLInputElement> & { preview: ReactNode; dark?: boolean; wrap?: string; knob?: number }) {
+export function RangeWithPreview({ preview, dark, wrap, knob = 37, ...rest }: InputHTMLAttributes<HTMLInputElement> & { preview: ReactNode; dark?: boolean; wrap?: string; knob?: number }) {
   const [on, setOn] = useState(false);
   const off = useRef(0);
   useEffect(() => () => window.clearTimeout(off.current), []);
@@ -71,9 +72,10 @@ export function RangeWithPreview({ preview, dark, wrap, knob = 22, ...rest }: In
           {preview}
         </SlideBubble>
       </span>
-      <input
+      <GlassRange
         {...rest}
-        type="range"
+        className={undefined}
+        dark={dark}
         onPointerDown={show}
         onPointerUp={() => hide(320)}
         onPointerCancel={() => hide(0)}

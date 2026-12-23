@@ -91,6 +91,8 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
      * curve, and come back when it is put down.
      */
     var folded by mutableStateOf(false)
+    /** What's in it is changing size on a spring of its own: the drawer goes exactly with it, with none on top. */
+    var selfSized by mutableStateOf(false)
     /** How much height folding the name away gives back (px), so a drawer of a set height can take it and keep its top still. */
     var foldGives by mutableStateOf(0)
 }
@@ -306,11 +308,6 @@ object Sheets {
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .heightIn(max = maxH)
-                    // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring
-                    // rather than jumping to its new height; while the keys move it follows them instead.
-                    // Folding for a lifted search, it follows the fold itself (already eased): a spring on top of it overshot,
-                    // and the drawer's top went up and came back.
-                    .then(if (keysMoving || keysUp || entry.spec.folded || sheetFold.value > 0f || grow.value < 1f || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     .onSizeChanged { tall = it.height; entry.tall = it.height; if (stack.lastOrNull() === entry) restTop = window.height - it.height.toFloat() }
                     // Where its top rests, read from where it is laid out (before it is slid by the layer below), so a message held
                     // over it sits right on it whatever the window or the keys are doing.
@@ -319,6 +316,13 @@ object Sheets {
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     // Being reshaped into another drawer, it has no ground of its own: only its content, fading over that one.
                     .background(if (entry.morphOut) Color.Transparent else sheetGround(c))
+                    // Inside its ground, so the ground is always as tall as the drawer is at that moment: outside it, a drawer
+                    // growing smaller stood taller than its own ground and the page showed at its foot.
+                    // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring
+                    // rather than jumping to its new height; while the keys move it follows them instead.
+                    // Folding for a lifted search, it follows the fold itself (already eased): a spring on top of it overshot,
+                    // and the drawer's top went up and came back.
+                    .then(if (keysMoving || keysUp || entry.spec.folded || entry.spec.selfSized || sheetFold.value > 0f || grow.value < 1f || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     // Reshaping: as tall as the drawer it came from at first, then its own height, on the spring.
                     .layout { m, cons ->
                         val p = m.measure(cons)
@@ -501,24 +505,3 @@ fun PickMark(on: Boolean, size: androidx.compose.ui.unit.Dp = 22.dp) {
 
 @Composable
 fun RadioMark(on: Boolean) = PickMark(on)
-
-/**
- * ui.tsx ConfirmSheet: a question before something that can't be undone: what it does, then Cancel and the button that does
- * it (a red one for what deletes).
- */
-object Confirm {
-    fun show(title: String, body: String, label: String, danger: Boolean = false, run: () -> Unit) {
-        Sheets.show(title) { close ->
-            val c = P.colors
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp)) {
-                Txt(body, P.type.callout.copy(lineHeight = 23.5.sp), color = c.mutedForeground)
-                Spacer(Modifier.height(16.dp))
-                androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
-                    SecondaryButton(t("common.cancel"), Modifier.weight(1f)) { close() }
-                    if (danger) DestructiveButton(label, Modifier.weight(1f)) { run(); close() }
-                    else PrimaryButton(label, Modifier.weight(1f)) { run(); close() }
-                }
-            }
-        }
-    }
-}

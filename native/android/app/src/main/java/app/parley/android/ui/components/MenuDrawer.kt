@@ -59,22 +59,8 @@ fun menuDrawer(title: String?, items: List<MenuItem>, note: String? = null) {
 fun actionDrawer(title: String?, actions: List<SheetAction>, message: String? = null) {
     if (actions.isEmpty()) return
     if (message != null) {
-        Sheets.show(title, message) { close ->
-            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (actions.size == 1) {
-                    val a = actions[0]
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        SecondaryButton(t("common.cancel"), Modifier.weight(1f)) { close() }
-                        if (a.danger) DestructiveButton(a.label, Modifier.weight(1f)) { close(); a.onClick() } else PrimaryButton(a.label, Modifier.weight(1f)) { close(); a.onClick() }
-                    }
-                } else {
-                    actions.forEach { a ->
-                        Button(a.label, Modifier.fillMaxWidth().height(48.dp), if (a.danger) ButtonKind.Destructive else ButtonKind.Metal) { close(); a.onClick() }
-                    }
-                    Button(t("common.cancel"), Modifier.fillMaxWidth().height(48.dp), ButtonKind.Glass) { close() }
-                }
-            }
-        }
+        Dialogs.show(title.orEmpty(), message, if (actions.size == 1) listOf(Dialogs.Action(t("common.cancel")), actions[0].let { Dialogs.Action(it.label, if (it.danger) Dialogs.Kind.Danger else Dialogs.Kind.Main, it.onClick) })
+        else actions.map { Dialogs.Action(it.label, if (it.danger) Dialogs.Kind.Danger else Dialogs.Kind.Main, it.onClick) } + Dialogs.Action(t("common.cancel")))
         return
     }
     menuDrawer(title, actions.mapIndexed { i, a -> MenuItem("a$i", a.label, a.icon, a.danger, divider = a.danger && i > 0) { a.onClick() } })
