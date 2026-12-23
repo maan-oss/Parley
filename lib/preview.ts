@@ -24,7 +24,7 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
       if (m.meta.viewOnce) return t(lang, "media.viewOnce.videoTitle");
       return isVideoNote(m) ? t(lang, "thread.preview.videoNote") : isGif(m) ? t(lang, "thread.preview.gif") : t(lang, "thread.preview.video");
     case "voice":
-      return t(lang, "thread.preview.voice");
+      return m.meta.song?.title || t(lang, "thread.preview.voice");
     case "sticker":
       return isStickerPack(m) ? t(lang, "thread.preview.stickerPack") : t(lang, "thread.preview.sticker");
     case "document":

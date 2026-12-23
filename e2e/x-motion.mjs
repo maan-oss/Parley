@@ -18,7 +18,7 @@ const log = (ok, label, extra = "") => {
   if (!ok) failures += 1;
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
 };
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
 const phone = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
 const A = await (await browser.newContext(phone)).newPage();
 const B = await (await browser.newContext(phone)).newPage();
@@ -186,7 +186,26 @@ await step("they open a chat", async () => {
     await p.getByLabel("Message", { exact: true }).fill(words);
     await p.getByRole("button", { name: "Send", exact: true }).click();
   }
-  await A.getByText("Always", { exact: true }).first().waitFor({ timeout: T });
+  await A.locator('[data-bubble-face]:has-text("Always")').first().waitFor({ timeout: T });
+});
+
+await step("a friend's recording: its mark, its bars and the words under it with a light passing along", async () => {
+  await B.context().grantPermissions(["microphone"], { origin: BASE });
+  const key = B.getByRole("button", { name: "Record a voice message" }).first();
+  const at = await key.boundingBox();
+  await B.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+  await B.mouse.down();
+  const line = A.locator("[data-typing-row=recording] .act-line");
+  await line.waitFor({ timeout: T });
+  await A.waitForTimeout(500);
+  const pass = () => line.evaluate((el) => getComputedStyle(el).backgroundPositionX);
+  const a = await pass();
+  await film(A, "recording", 8, { x: 0, y: 560, width: 393, height: 292 });
+  if (a === (await pass())) throw new Error("the light stands still");
+  const f = film(A, "grow", 10);
+  await B.mouse.up();
+  await f;
+  return await line.innerText().catch(() => "sent");
 });
 
 const song = process.env.SONG ?? "/tmp/x/song/song.mp3";

@@ -8,7 +8,7 @@ import { motionReduced, springCss } from "./spring-css";
 // Pages that open out of what was pressed, inside the pane they belong to: a channel's page out of its header (its picture and
 // name travel to the middle of the page as they grow), and a post's comments out of the post. Both go back the way they came.
 type Box = { left: number; top: number; width: number; height: number };
-export type HeroFrom = { pic: Box | null; name: Box | null };
+export type HeroFrom = { pic: Box | null; name: Box | null; head?: HTMLElement };
 const boxOf = (el: Element | null | undefined): Box | null => {
   const r = el?.getBoundingClientRect();
   return r && r.width ? { left: r.left, top: r.top, width: r.width, height: r.height } : null;
@@ -16,7 +16,7 @@ const boxOf = (el: Element | null | undefined): Box | null => {
 
 export function heroFrom(head: HTMLElement, area: HTMLElement | null): HeroFrom {
   void area;
-  return { pic: boxOf(head.querySelector("[data-avatar]")), name: boxOf(head.querySelector("[data-head-name]")) };
+  return { pic: boxOf(head.querySelector("[data-avatar]")), name: boxOf(head.querySelector("[data-head-name]")), head };
 }
 // A box on the screen as one inside `area`, for a page laid over it.
 export function within(r: DOMRect, area: HTMLElement | null): DOMRect {
@@ -33,6 +33,9 @@ function toBox(el: HTMLElement, to: Box): string {
   return `translate(${(to.left - r.left).toFixed(1)}px, ${(to.top - r.top).toFixed(1)}px) scale(${(to.height / r.height).toFixed(4)})`;
 }
 
+// How far through going back the picture and the name are as good as in place.
+const LANDED = 0.8;
+
 const PANEL = "absolute inset-0 z-[45] flex flex-col overflow-hidden bg-background";
 
 export function HeroMorphPage({ from, label, className, children }: { from: HeroFrom; label: string; className?: string; children: ReactNode }) {
@@ -45,9 +48,15 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
   useLayoutEffect(() => {
     const { el, pic, name } = parts();
     if (!el) return;
+    // One picture and one name: while they are up here, the header they left has none.
+    const head = from.head;
+    if (head) head.style.visibility = "hidden";
+    const back = () => {
+      if (head) head.style.visibility = "";
+    };
     if (motionReduced()) {
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
-      return;
+      return back;
     }
     el.animate([{ backgroundColor: "transparent" }, { backgroundColor: getComputedStyle(el).backgroundColor }], { duration: 200, easing: "ease-out" });
     for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
@@ -58,6 +67,7 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
       }
     // Everything else comes up into place just behind them.
     for (const x of el.querySelectorAll<HTMLElement>("[data-hero-rest]")) x.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+    return back;
     // Once, as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -70,14 +80,21 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
     if (motionReduced()) return void el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" }).finished.then(removed, removed);
     // Scrolled away from its top, there is nothing to fly home: it only fades.
     const page = el.querySelector<HTMLElement>("[data-scroll-page]");
-    if ((page?.scrollTop ?? 0) < 60)
+    const home = (page?.scrollTop ?? 0) < 60;
+    // The header takes them over as they land, when the two stand on each other; faded, it is simply there.
+    const shown = window.setTimeout(() => {
+      if (from.head) from.head.style.visibility = "";
+    }, home ? BACK.duration * LANDED : 0);
+    if (home)
       for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
         if (part && box) {
           part.style.transformOrigin = "0 0";
           part.animate([{ transform: "none" }, { transform: toBox(part, box) }], { ...BACK, fill: "forwards" });
         }
     for (const x of el.querySelectorAll<HTMLElement>("[data-hero-rest]")) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
-    void el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor, opacity: 1 }, { opacity: 1, offset: 0.7 }, { backgroundColor: "transparent", opacity: 0 }], { ...BACK, fill: "forwards" }).finished.then(removed, removed);
+    el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: "transparent" }], { ...BACK, fill: "forwards" });
+    void el.animate(home ? [{ opacity: 1 }, { opacity: 1, offset: LANDED }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: BACK.duration, easing: "linear", fill: "forwards" }).finished.then(removed, removed);
+    return () => window.clearTimeout(shown);
   }, [present, from]);
   return (
     <div ref={root} role="dialog" aria-label={label} className={cn(PANEL, className)}>
