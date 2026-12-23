@@ -442,6 +442,7 @@ function NewChat() {
     for (const child of Array.from(box.children)) ro.observe(child);
     return () => ro.disconnect();
   }, [contacts.length]);
+  const lettered = !split && !looking && scrolls && !bySeen && contacts.length >= 12;
   const jump = (letter: string) => {
     const box = list.current;
     if (!box) return;
@@ -539,7 +540,8 @@ function NewChat() {
           <Folding show={meShown || contacts.length > 0} id="contacts" className="pb-4">
             <section aria-labelledby="new-contacts">
               <h3 id="new-contacts" className={HEADING}>
-                <span className="flex items-center justify-between gap-3">
+                {/* Clear of the letters down the edge, when they are there. */}
+                <span className={cn("flex items-center justify-between gap-3", lettered && "pe-5")}>
                   {t("chats.new.contacts")}
                   {contacts.length > 1 && (
                     <button
@@ -606,7 +608,7 @@ function NewChat() {
           </div>
         </div>
         <AnimatePresence initial={false}>
-          {!split && !looking && scrolls && !bySeen && contacts.length >= 12 && (
+          {lettered && (
             <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }} className="pointer-events-none absolute inset-x-0 top-14 bottom-0 z-[2]">
               <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>

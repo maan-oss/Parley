@@ -223,7 +223,9 @@ try {
     await shot("c1-held");
     log((await A.locator("[role=menu], [data-menu-preview]").count()) === 0, "no preview and no menu");
     log((await A.locator("a[data-row][aria-checked=true]").count()) === 1, "the chat held is ticked");
-    log(Math.abs((await top(row("Group F"))) - y0) < 1, "the list stays where it is", `${y0}/${await top(row("Group F"))}`);
+    // K1: Communities, Archived, requests go as the choosing starts, the rows rising with them, and come back as it ends.
+    const shelf = `document.querySelector('[data-list-rows]')`;
+    log((await top(shelf)) === null && (await top(row("Group F"))) < y0 - 30, "Communities and the like are gone, the rows risen", `${y0} to ${await top(row("Group F"))}`);
     await tap(A.locator("a[data-row]:has-text('Group E')"));
     await wait(400);
     await shot("c1-two");
@@ -233,7 +235,17 @@ try {
     oneMove("closing: the rows go back in one move", await seen);
     await wait(200);
     await shot("c2-closed");
-    log(Math.abs((await box(A.locator("a[data-row]:has-text('Group F') [data-chat-avatar]"))).x - x0) < 0.6, "and land where they were");
+    log(Math.abs((await box(A.locator("a[data-row]:has-text('Group F') [data-chat-avatar]"))).x - x0) < 0.6 && Math.abs((await top(row("Group F"))) - y0) < 1 && (await top(shelf)) !== null, "and land where they were, Communities back");
+    // Both ways once more, up and down on every frame.
+    const [hx, hy] = await mid(A.locator("a[data-row]:has-text('Group F')"));
+    let rise = watch(row("Group F"), 1300, "top");
+    await touch("touchStart", hx, hy);
+    await wait(700);
+    await touch("touchEnd");
+    oneMove("the rows rise in one move", await rise);
+    rise = watch(row("Group F"), 900, "top");
+    await tap(A.getByRole("button", { name: "Cancel selection" }));
+    oneMove("and come down in one", await rise);
   });
 
   await part("messages", async () => {
@@ -266,6 +278,9 @@ try {
     await wait(800);
     await shot("c4-tapped");
     log((await A.getByRole("menuitem", { name: "Reply", exact: true }).count()) > 0, "a tap opens its menu");
+    const menuAt = await box(A.locator("[role=menu]").first());
+    const saidAt = await box(A.locator("[data-bubble-face]:has-text('Yes, see you there')").last());
+    log(Math.abs(menuAt.x - saidAt.x) < 14 && menuAt.y > saidAt.y + saidAt.height, "hanging from the message, at its own side", `menu ${menuAt.x},${menuAt.y} message ${saidAt.x},${saidAt.y + saidAt.height}`);
     await A.keyboard.press("Escape");
     await wait(500);
   });
@@ -342,6 +357,12 @@ try {
     await wait(700);
     await shot("e2-back");
     log(await A.getByText("New group", { exact: true }).isVisible(), "New chat is there after New contact");
+    // The browser's own back (a phone's back button) goes there too, not out to the chats.
+    await tap(A.getByText("New contact", { exact: true }));
+    await wait(1200);
+    await A.goBack();
+    await wait(1300);
+    log(new URL(A.url()).pathname === "/new/chat" && (await A.getByText("New group", { exact: true }).isVisible()), "the phone's back from New contact goes to New chat", A.url());
   });
 
   await part("calls", async () => {
@@ -356,8 +377,11 @@ try {
     await A.evaluate(() => document.activeElement?.blur());
     await wait(700);
     await shot("b2-calls");
+    const words = `[...document.querySelectorAll('h1,h2,h3,p')].find((e) => e.textContent === 'No calls yet' && e.getClientRects().length)`;
+    const down = watch(words, 900, "top");
     await tap(A.getByRole("button", { name: "Cancel", exact: true }));
     await wait(900);
+    oneMove("Calls: what is under the field comes down in one move", await down);
     log(Math.abs((await top(FIELD)) - f0) < 1, "Calls: Cancel lands where it started", `${f0}/${await top(FIELD)}`);
     await tap(A.getByRole("button", { name: "Call log options" }));
     await wait(700);

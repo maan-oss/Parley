@@ -187,7 +187,7 @@ export function leaveArea(inside: RegExp, router: { replace: (href: string) => v
 
 // A chat started from the sheet (a person picked, a group or a list made) opens in the sheet's place (leaveArea, above).
 export function startedChat(router: { push: (href: string) => void; replace: (href: string) => void }, href: string) {
-  leaveArea(/^\/new\/(?:chat|group|broadcast)\/?$/, router, href, (to) => router.push(to));
+  leaveArea(/^\/new\/(?:chat|group|contact|broadcast)\/?$/, router, href, (to) => router.push(to));
 }
 
 // The same, as a hook with Next's own router.

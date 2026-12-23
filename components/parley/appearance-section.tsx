@@ -286,7 +286,7 @@ function AppearancePreview({ words }: { words: ReturnType<typeof usePreviewWords
   const theirs = (text: string, at: number) => (
     <p data-bubble-face className={cn(face, "self-start bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]")}>
       {text}
-      <span suppressHydrationWarning className="ms-2 inline-block translate-y-[3px] text-[0.6875rem] text-muted-foreground tabular-nums">
+      <span suppressHydrationWarning className="relative top-1 float-end ms-2 mt-1.5 -me-0.5 flex h-[14px] items-center text-[0.6875rem] leading-none text-muted-foreground tabular-nums">
         {words.time(at)}
       </span>
     </p>
@@ -299,7 +299,7 @@ function AppearancePreview({ words }: { words: ReturnType<typeof usePreviewWords
         <div data-bubble-face data-mine="" className={cn(face, "self-end bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]")}>
           <QuoteFace name={words.who} text={words.a} />
           {words.b}
-          <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[0.6875rem] tabular-nums opacity-80">
+          <span suppressHydrationWarning className="relative top-1 float-end ms-2 mt-1.5 -me-0.5 flex h-[14px] items-center gap-0.5 text-[0.6875rem] leading-none tabular-nums opacity-80">
             {words.time(60_000)}
             <CheckCheck size={14} strokeWidth={2.2} className="text-(--read-on-out)" />
           </span>

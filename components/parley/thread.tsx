@@ -2465,8 +2465,8 @@ const BAR_H = 52;
 // The menu card on a phone (ui.tsx, the "pull" card).
 const CARD_W = 254;
 
-// Where the reactions and the menu go for a message. On a phone a tap opens both at the finger: the reactions, and the card
-// hanging under them (over the finger when there is no room below it). Nothing is lifted and nothing is blurred. On a computer
+// Where the reactions and the menu go for a message. On a phone a tap opens both at the message: the reactions, and the card
+// hanging under them (over it when there is no room below). Nothing is lifted and nothing is blurred. On a computer
 // the row sits above the bubble (below it when there's no room) and the menu opens where you clicked.
 function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number, bar: boolean) {
   const vw = window.innerWidth;
@@ -2481,10 +2481,13 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
     const barH = bar ? BAR_H + 8 : 0;
     const all = barH + menuH;
     const top = 56;
-    let y = focus.y + 10;
-    if (y + all > vh - 12) y = focus.y - 10 - all;
-    if (y < top) y = Math.max(top, vh - 12 - all);
-    const from = atRight ? focus.x + 24 : focus.x - 24;
+    // Hanging from the message itself, at its own side: under it, over it when there is no room below, and where the finger is on
+    // one too tall for either.
+    const r = focus.rect ?? new DOMRect(focus.x - 24, focus.y, 48, 0);
+    let y = r.bottom + 6;
+    if (y + all > vh - 12) y = r.top - 6 - all;
+    if (y < top) y = Math.max(top, Math.min(focus.y + 10, vh - 12 - all));
+    const from = atRight ? r.right : r.left;
     const cardLeft = Math.max(12, Math.min(atRight ? from - CARD_W : from, vw - CARD_W - 12));
     const left = Math.max(12, Math.min(atRight ? cardLeft + CARD_W - BAR_W : cardLeft, vw - BAR_W - 12));
     return { left, barTop: y, card: { x: cardLeft + CARD_W - 264, y: y + barH } };

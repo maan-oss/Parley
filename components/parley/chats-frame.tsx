@@ -14,7 +14,7 @@ import { isAssistantId } from "@/lib/assistant/ask";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
-import { Sheet, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { Sheet, useIsSplit, useLayer, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
 import { Column, PanelIn, paneEnter, useWide } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
@@ -173,6 +173,9 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
       newSheetCloser.current = null;
     };
   }, [onNew, closeNew]);
+  // The phone's back on a page opened inside the sheet (New contact over New chat) goes to the page before it, as the page's own
+  // arrow does. The sheet took it as its own and closed whole, back to the chats.
+  useLayer(newSheet && SHEET_DEPTH(pathname) > 0, () => goBack(chatsRouter, "/chats"));
   const [sheetPage, setSheetPage] = useState<{ path: string; page: ReactNode } | null>(null);
   if (onNew && !leavingNew && (sheetPage?.path !== pathname || sheetPage.page !== page)) setSheetPage({ path: pathname, page });
   // Beside a side panel the chat that was open stays open, while it is still there.
