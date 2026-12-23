@@ -1178,6 +1178,19 @@ html[data-contrast="high"] {
     0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
   background-color: color-mix(in srgb, var(--lens-ground, transparent) calc(var(--lift, 0) * 100%), transparent);
 }
+/* Over a field of colour a lens has nothing to bend that shows: its edge carries it, brighter. */
+.lens-bright::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--lift, 0);
+  box-shadow: inset 0 0 0 1.25px rgb(255 255 255 / 0.62), inset 0 3px 5px -2px rgb(255 255 255 / 0.55), inset 0 -3px 5px -2px rgb(255 255 255 / 0.4), 0 6px 14px -5px rgb(0 0 0 / 0.35);
+}
+/* The rim of a held lens (glass-knob.tsx): only the outer band, where what is under it is drawn in. */
+.lens-rim {
+  mask-image: radial-gradient(closest-side, transparent 62%, #000 94%);
+}
 /* Glass on a plan (plan-view.tsx), over its picture: clear enough to see it, dark enough for white words, the light catching its
    top left and, less, its bottom right. The Android app's Modifier.tile. */
 @utility plan-glass {

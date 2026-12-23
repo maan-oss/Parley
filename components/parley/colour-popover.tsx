@@ -3,6 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { GlassKnob, type KnobHandle } from "./glass-knob";
 import { cn } from "@/lib/cn";
 import { Unfold, spring, useLayer, useThumbSlide } from "./ui";
 import { useI18n } from "./i18n";
@@ -229,7 +230,24 @@ const CHECKS = "repeating-conic-gradient(rgb(0 0 0 / 0.16) 0 25%, rgb(255 255 25
 // being made, which grows a little while it's held. A tap anywhere on the track jumps there; arrows step 1%, Shift 10%.
 function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, light }: { label: string; value: number; onChange: (v: number) => void; track: string; thumb: string; valueText: string; rtl: boolean; light: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [held, setHeld] = useState(false);
+  const knob = useRef<KnobHandle>(null);
+  const f = rtl ? 1 - value : value;
+  const now = useRef(f);
+  const place = (v: number, glide: boolean) => {
+    const el = ref.current;
+    if (el) knob.current?.place(16 + (el.clientWidth - 32) * v, el.clientHeight / 2, glide);
+  };
+  useEffect(() => {
+    now.current = f;
+    place(f, true);
+  }, [f]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const sizes = new ResizeObserver(() => place(now.current, false));
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, []);
   // A drag is passed on once a frame, with the last place the finger reached: however fast it moves, what takes the colour is
   // drawn at the screen's pace rather than once per move, and never falls behind.
   const pending = useRef<{ v: number; frame: number }>({ v: 0, frame: 0 });
@@ -248,8 +266,8 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
   const down = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    e.currentTarget.focus({ preventScroll: true });
-    setHeld(true);
+    e.currentTarget.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+    knob.current?.press();
     at(e.clientX);
   };
   const key = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -263,7 +281,7 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
     e.preventDefault();
     onChange(clamp01(value + (rtl && (e.key === "ArrowRight" || e.key === "ArrowLeft") ? -across : across) * step));
   };
-  const f = rtl ? 1 - value : value;
+  const bar = <span className={cn("block size-full rounded-full", light ? "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1),inset_0_1px_3px_rgb(0_0_0/0.18)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),inset_0_1px_3px_rgb(0_0_0/0.35)]")} style={{ background: track }} />;
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between px-1 text-[12.5px] font-semibold">
@@ -280,23 +298,18 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
         aria-valuetext={valueText || undefined}
         onPointerDown={down}
         onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && at(e.clientX)}
-        onPointerUp={() => setHeld(false)}
-        onPointerCancel={() => setHeld(false)}
+        onPointerUp={() => knob.current?.release()}
+        onPointerCancel={() => knob.current?.release()}
         onKeyDown={key}
         className={cn("relative h-8 cursor-pointer touch-none rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2", light ? "focus-visible:ring-[#1d1b18] focus-visible:ring-offset-white/0" : "focus-visible:ring-white focus-visible:ring-offset-transparent")}
-        style={{ background: track }}
         data-colour-slider
       >
-        <span aria-hidden className={cn("pointer-events-none absolute inset-0 rounded-full", light ? "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1),inset_0_1px_3px_rgb(0_0_0/0.18)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),inset_0_1px_3px_rgb(0_0_0/0.35)]")} />
-        {/* Under the finger it follows at once; moved from outside (the colour of something else picked, the words after the
-            background), it glides to its place rather than jumping there. */}
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute top-[1px] grid size-[30px] place-items-center overflow-hidden rounded-full border-[3px] border-white shadow-[0_4px_14px_-3px_rgb(0_0_0/0.55),0_0_0_0.5px_rgb(0_0_0/0.25)]"
-          style={{ left: `calc(1px + (100% - 32px) * ${f})`, background: thumb, transition: held ? "none" : "left 320ms cubic-bezier(0.32, 0.72, 0, 1), background 200ms ease-out" }}
-          animate={{ scale: held ? 1.16 : 1 }}
-          transition={spring}
-        />
+        <span data-under-lens aria-hidden className="pointer-events-none absolute inset-0">
+          {bar}
+        </span>
+        {/* Under the finger it follows at once and is clear glass; moved from outside (the colour of something else picked), it
+            glides to its place rather than jumping there. */}
+        <GlassKnob ref={knob} size={30} copy={bar} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_4px_14px_-3px_rgb(0_0_0/0.55),0_0_0_0.5px_rgb(0_0_0/0.25)]" style={{ background: thumb }} />} />
       </div>
     </div>
   );

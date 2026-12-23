@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { recordCanvas } from "@/lib/record-loop";
+import { GlassRange } from "./glass-controls";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { Button, Sheet } from "./ui";
@@ -14,7 +15,7 @@ const FRAME = 720;
 // colour, the shadows lifted a shade. Subtle on purpose: a face must still look like itself.
 const ENHANCE = "contrast(1.06) saturate(1.12) brightness(1.03)";
 // The knob's width. The native range input uses a thumb of the same width, so the two line up exactly.
-const KNOB = 24;
+const KNOB = 37;
 
 // m:ss, for the place a clip starts.
 function clock(seconds: number): string {
@@ -52,33 +53,12 @@ function StartSlider({ value, max, label, shown, disabled, onChange }: { value: 
   const at = along(x);
   return (
     <div className="relative h-14 w-full touch-none select-none">
-      <div aria-hidden className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full bg-foreground/12">
-        <div className="absolute inset-y-0 bg-foreground" style={rtl ? { right: 0, width: along(share) } : { left: 0, width: along(share) }} />
+      <div className="absolute inset-0 flex items-center">
+        <GlassRange min={0} max={max} step={0.1} value={value} disabled={disabled} dir={dir} onChange={(e) => onChange(Number(e.target.value))} aria-label={label} aria-valuetext={shown} />
       </div>
-      <input
-        type="range"
-        min={0}
-        max={max}
-        step={0.1}
-        value={value}
-        disabled={disabled}
-        dir={dir}
-        onChange={(e) => onChange(Number(e.target.value))}
-        aria-label={label}
-        aria-valuetext={shown}
-        className={cn(
-          "absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent opacity-0 disabled:cursor-default",
-          "[&::-webkit-slider-thumb]:size-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-transparent",
-          "[&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent",
-        )}
-      />
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <span
-          className="absolute top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_2px_10px_rgb(0_0_0/0.22)] ring-1 ring-black/10 transition-shadow"
-          style={{ left: at, width: KNOB, height: KNOB }}
-        />
-        <span
-          className="absolute bottom-[calc(50%+17px)] -translate-x-1/2 rounded-full bg-foreground px-2.5 py-[3px] text-[12px] leading-none font-semibold tabular-nums whitespace-nowrap text-background shadow-[0_6px_14px_-6px_rgb(0_0_0/0.4)]"
+          className="absolute bottom-[calc(50%+24px)] -translate-x-1/2 rounded-full bg-foreground px-2.5 py-[3px] text-[12px] leading-none font-semibold tabular-nums whitespace-nowrap text-background shadow-[0_6px_14px_-6px_rgb(0_0_0/0.4)]"
           style={{ left: at }}
         >
           {shown}

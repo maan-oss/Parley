@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { CheckCheck } from "lucide-react";
 import { MESSAGE_STYLES, messageFace, type MessageStyle } from "@/lib/message-style";
+import { GlassKnob, type KnobHandle } from "./glass-knob";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { DEFAULT_BUBBLE_COLOUR, textOn } from "@/lib/bubbles";
@@ -97,11 +98,29 @@ export function StopSlider({
 }) {
   const { dir } = useI18n();
   const track = useRef<HTMLDivElement>(null);
+  const knob = useRef<KnobHandle>(null);
   const dragging = useRef(false);
   const [live, setLive] = useState<number | null>(null);
   const shown = live ?? value;
   const at = Math.max(0, values.indexOf(nearest(values, shown)));
   const frac = values.length > 1 ? at / (values.length - 1) : 0;
+  const f = dir === "rtl" ? 1 - frac : frac;
+  const now = useRef(f);
+  const place = (v: number, glide: boolean) => {
+    const el = track.current;
+    if (el) knob.current?.place(el.clientWidth * v, el.clientHeight / 2, glide);
+  };
+  useEffect(() => {
+    now.current = f;
+    place(f, true);
+  }, [f]);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const sizes = new ResizeObserver(() => place(now.current, false));
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, []);
   const fromX = (x: number) => {
     const r = track.current?.getBoundingClientRect();
     if (!r) return value;
@@ -123,6 +142,21 @@ export function StopSlider({
       onChange(v);
     }
   };
+  const bar = (
+    <>
+        <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/[0.14]" />
+        <span className="absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground transition-[width] duration-150 ease-out" style={{ width: `${frac * 100}%` }} />
+        {dots &&
+          values.map((v, i) => (
+            <span
+              key={v}
+              aria-hidden
+              className={cn("absolute top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-150 rtl:translate-x-1/2", i <= at ? "bg-foreground" : "bg-foreground/25")}
+              style={{ insetInlineStart: `${(i / (values.length - 1)) * 100}%` }}
+            />
+          ))}
+    </>
+  );
   return (
     <div className="flex items-center gap-3 py-1">
       <span aria-hidden className="shrink-0 text-muted-foreground">
@@ -140,6 +174,7 @@ export function StopSlider({
         className="relative h-11 flex-1 cursor-pointer touch-none select-none focus-visible:outline-none"
         onPointerDown={(e) => {
           dragging.current = true;
+          knob.current?.press();
           try {
             e.currentTarget.setPointerCapture(e.pointerId);
           } catch {}
@@ -151,12 +186,14 @@ export function StopSlider({
         onPointerUp={() => {
           if (!dragging.current) return;
           dragging.current = false;
+          knob.current?.release();
           const v = live ?? value;
           setLive(null);
           if (v !== value) onChange(v);
         }}
         onPointerCancel={() => {
           dragging.current = false;
+          knob.current?.release();
           setLive(null);
           onSlide?.(value);
         }}
@@ -171,22 +208,10 @@ export function StopSlider({
           e.preventDefault();
         }}
       >
-        <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/[0.14]" />
-        <span className="absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground transition-[width] duration-150 ease-out" style={{ width: `${frac * 100}%` }} />
-        {dots &&
-          values.map((v, i) => (
-            <span
-              key={v}
-              aria-hidden
-              className={cn("absolute top-1/2 size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-150 rtl:translate-x-1/2", i <= at ? "bg-foreground" : "bg-foreground/25")}
-              style={{ insetInlineStart: `${(i / (values.length - 1)) * 100}%` }}
-            />
-          ))}
-        <span
-          aria-hidden
-          className="absolute top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.08),0_3px_8px_rgb(0_0_0/0.22)] transition-[inset-inline-start] duration-150 ease-out rtl:translate-x-1/2"
-          style={{ insetInlineStart: `${frac * 100}%` }}
-        />
+        <span data-under-lens aria-hidden className="absolute inset-0">
+          {bar}
+        </span>
+        <GlassKnob ref={knob} copy={bar} face={<span className="block size-full rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.08),0_3px_8px_rgb(0_0_0/0.22)]" />} />
       </div>
       <span aria-hidden className="shrink-0 text-muted-foreground">
         {end}

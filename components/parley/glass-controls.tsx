@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type InputHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
+import { LensCopies, bendCopies } from "./glass-knob";
 import { LensFlex, LensLift, Spring, rubberBand, runner } from "@/lib/glass-motion";
 
 // The switch and the slider, whose knob lifts into a drop of clear glass under a finger, as the Android app draws them
@@ -216,7 +217,9 @@ export function GlassSwitch({ checked, onChange, label, disabled = false, rtl = 
 // (a run of colours); without it the filled part is the ink.
 export function GlassRange({ className, wrap, track, dark, onPointerDown, onPointerUp, onPointerCancel, ...rest }: InputHTMLAttributes<HTMLInputElement> & { wrap?: string; track?: string; dark?: boolean }) {
   const box = useRef<HTMLSpanElement>(null);
-  const filled = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const big = useRef<HTMLSpanElement>(null);
+  const rim = useRef<HTMLSpanElement>(null);
   const knob = useRef<HTMLSpanElement>(null);
   const face = useRef<HTMLSpanElement>(null);
   const seen = useRef<HTMLSpanElement>(null);
@@ -248,8 +251,16 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
     const rail = Math.max(1, W - KNOB.w);
     const p = Math.min(1, Math.max(0, s.x.value / rail));
     const end = (KNOB.w / 2) * Math.min(1, p * 50, (1 - p) * 50);
-    if (filled.current) filled.current.style.width = `${(end + (W - 2 * end) * p).toFixed(2)}px`;
-    seen.current.style.opacity = String(lift);
+    el.style.setProperty("--filled", `${(end + (W - 2 * end) * p).toFixed(2)}px`);
+    // Held, the track is seen through the lens: larger in its middle, drawn in at its rim, and cut away under it.
+    const clear = lift > 0.01;
+    seen.current.style.display = clear ? "" : "none";
+    if (clear) bendCopies(big.current, rim.current, { x: cx, y: el.offsetHeight / 2, w, h, W, H: el.offsetHeight });
+    if (bar.current) {
+      const l = (cx - w / 2 + 0.5).toFixed(1);
+      const r = (cx + w / 2 - 0.5).toFixed(1);
+      bar.current.style.maskImage = clear ? `linear-gradient(to right, #000 ${l}px, transparent ${l}px, transparent ${r}px, #000 ${r}px)` : "";
+    }
   };
   const aim = () => {
     const el = box.current;
@@ -293,10 +304,15 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
     get().lift.release();
     run.current?.wake();
   };
+  const line = (
+    <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-(--glass-track)" style={track ? { background: track } : undefined}>
+      {!track && <span className="absolute inset-y-0 start-0 rounded-full bg-(--metal-mid)" style={{ width: "var(--filled)" }} />}
+    </span>
+  );
   return (
     <span ref={box} data-glass-dark={dark || undefined} className={cn("relative flex h-11 min-w-[80px] flex-1 items-center", wrap)}>
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-(--glass-track)" style={track ? { background: track } : undefined}>
-        {!track && <span ref={filled} className="absolute inset-y-0 start-0 rounded-full bg-(--metal-mid)" />}
+      <span ref={bar} aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-11 -translate-y-1/2">
+        {line}
       </span>
       <input
         {...rest}
@@ -317,7 +333,7 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
         className={cn("glass-range peer absolute inset-0 m-0 size-full cursor-pointer appearance-none bg-transparent opacity-0", className)}
       />
       <span ref={knob} aria-hidden className="glass-lens pointer-events-none absolute top-1/2 left-0 rounded-full" style={{ width: KNOB.w, height: KNOB.h }}>
-        <span ref={seen} className="absolute inset-0 rounded-full" style={{ opacity: 0 }} />
+        <LensCopies copy={line} big={big} rim={track ? rim : null} holder={seen} />
         <span ref={face} className="absolute inset-0 rounded-full bg-white shadow-[0_1px_10px_rgb(0_0_0/0.15)]" />
       </span>
     </span>

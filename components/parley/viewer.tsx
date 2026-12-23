@@ -7,6 +7,7 @@ import { isMotionPath } from "@/lib/photo-path";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Volume2, VolumeX, X } from "lucide-react";
+import { GlassRange } from "./glass-controls";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { Id } from "@/lib/types";
@@ -705,15 +706,14 @@ const STOPPED: Playback = { playing: false, at: 0, length: 0, muted: false };
 // A video's own controls, under it: play or pause, where it is, the bar to move through it, and the sound.
 function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle: () => void; onSeek: (to: number) => void; onMute: () => void }) {
   const { t, locale, dir } = useI18n();
-  const fill = play.length ? (play.at / play.length) * 100 : 0;
   return (
     <div dir="ltr" className="pointer-events-auto flex items-center gap-1.5">
       <ViewerButton label={play.playing ? t("media.viewer.pause") : t("media.viewer.play")} onClick={onToggle}>
         {play.playing ? <Pause {...ICON} fill="currentColor" /> : <Play {...ICON} fill="currentColor" className="translate-x-px" />}
       </ViewerButton>
       <span className="w-[3.25rem] shrink-0 text-end text-[12px] font-medium text-white/85 tabular-nums">{videoTime(play.at, locale)}</span>
-      <input
-        type="range"
+      <GlassRange
+        dark
         min={0}
         max={play.length || 1}
         step={0.01}
@@ -722,12 +722,6 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
         aria-valuetext={`${videoTime(play.at, locale)} / ${videoTime(play.length, locale)}`}
         dir={dir}
         onChange={(e) => onSeek(Number(e.target.value))}
-        className={cn(
-          "h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full [--focus-offset:4px] focus-light",
-          "[&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.45)]",
-          "[&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white",
-        )}
-        style={{ background: `linear-gradient(${dir === "rtl" ? "270deg" : "90deg"}, #ffffff ${fill}%, rgb(255 255 255 / 0.28) ${fill}%)` }}
       />
       <span className="w-[3.25rem] shrink-0 text-[12px] font-medium text-white/60 tabular-nums">{videoTime(play.length, locale)}</span>
       <ViewerButton

@@ -760,8 +760,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
         <button type="button" aria-label={t("thread.stickerMaker.zoomOut")} disabled={!source || view.zoom <= minZoom + 0.001} onClick={() => update({ ...view, zoom: view.zoom / 1.2 })} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-35">
           <ZoomOut size={18} strokeWidth={1.8} />
         </button>
-        <input
-          type="range"
+        <GlassRange
           min={Math.log(minZoom)}
           max={Math.log(MAX_ZOOM)}
           step={0.01}
@@ -769,7 +768,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
           disabled={!source || cutting}
           onChange={(e) => update({ ...view, zoom: Math.exp(Number(e.target.value)) })}
           aria-label={t("thread.stickerMaker.zoom")}
-          className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-foreground/[0.12] accent-(--foreground) disabled:opacity-40 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-(--foreground) [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-(--foreground) [&::-webkit-slider-thumb]:shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
+          wrap={!source || cutting ? "opacity-40" : undefined}
         />
         <button type="button" aria-label={t("thread.stickerMaker.zoomIn")} disabled={!source || view.zoom >= MAX_ZOOM - 0.001} onClick={() => update({ ...view, zoom: view.zoom * 1.2 })} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-35">
           <ZoomIn size={18} strokeWidth={1.8} />

@@ -5,7 +5,7 @@ export { useDirectory };
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { startTransition, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { startTransition, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
@@ -18,6 +18,7 @@ import { useApp } from "./provider";
 import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
 
 import { nameList } from "./activity";
+import { GlassKnob, type KnobHandle } from "./glass-knob";
 import { lazyPart } from "./lazy";
 import { warmWallpaper } from "./wallpaper-ready";
 import { useFileInput } from "./file-input";
@@ -748,6 +749,10 @@ function CustomColourTile({ on, open, name, onToggle }: { on: boolean; open: boo
 // The colour mixer, opened under the colours: a wide field for how strong and how light the colour is, the hue strip under it,
 // and the colour itself with its code. While a finger moves, the chat's preview above follows it (onLive); the colour is
 // saved when the press ends (onCommit), not on every move.
+// The square's own face, on the page and again in the lens over it: its hue is a variable, so both follow a drag at once.
+const SQUARE = <span className="block size-full rounded-[18px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" style={{ background: "linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--pad-hue) 100% 50%))" }} />;
+const HUE_BAR = <span className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" />;
+
 export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; onLive: (hex: string | null) => void; onCommit: (hex: string) => void; onDone: () => void }) {
   const { t } = useI18n();
   const pad = useRef<HTMLDivElement>(null);
@@ -768,13 +773,26 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
   // colour of one's own) a little less often than that, always ending on the last colour reached. Each move went through
   // both before, and a fast drag fell behind the finger and juddered.
   const latest = useRef(hsv);
-  const knob = useRef<HTMLSpanElement>(null);
+  const knob = useRef<KnobHandle>(null);
+  // Its middle in the square's own px: where the colour is.
+  const place = (at: { s: number; v: number }, glide: boolean) => {
+    const el = pad.current;
+    if (el) knob.current?.place(at.s * el.clientWidth, (1 - at.v) * el.clientHeight, glide);
+  };
   const pace = useRef({ frame: 0, told: 0, owed: false });
   useEffect(() => () => cancelAnimationFrame(pace.current.frame), []);
   // (What a pick from the row above set, once drawn, is where the next move starts from.)
   useEffect(() => {
     if (!pace.current.frame) latest.current = hsv;
+    place(latest.current, true);
   }, [hsv]);
+  useEffect(() => {
+    const el = pad.current;
+    if (!el) return;
+    const sizes = new ResizeObserver(() => place(latest.current, false));
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, []);
 
   const flush = (now: number) => {
     const p = pace.current;
@@ -792,13 +810,9 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
   };
   const move = (next: { h: number; s: number; v: number }) => {
     latest.current = next;
-    const k = knob.current;
-    if (k) {
-      k.style.left = `${next.s * 100}%`;
-      k.style.top = `${(1 - next.v) * 100}%`;
-      k.style.background = hsvToHex(next.h, next.s, next.v);
-    }
-    if (pad.current) pad.current.style.background = `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${next.h} 100% 50%))`;
+    place(next, true);
+    pad.current?.style.setProperty("--pad-hue", String(next.h));
+    pad.current?.style.setProperty("--pad-colour", hsvToHex(next.h, next.s, next.v));
     if (!pace.current.frame) pace.current.frame = requestAnimationFrame(flush);
   };
   const commit = () => {
@@ -823,12 +837,12 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         role="application"
         aria-label={t("thread.wallpaper.shade")}
         tabIndex={0}
-        className="relative aspect-[2/1] w-full cursor-crosshair touch-none rounded-[18px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))` }}
+        className="relative aspect-[2/1] w-full cursor-crosshair touch-none rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        style={{ "--pad-hue": hsv.h, "--pad-colour": current } as CSSProperties}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
-          // Held, the knob lifts a little bigger under the finger, as iOS's does, and settles back when let go.
-          knob.current?.setAttribute("data-held", "");
+          // Held, the knob lifts into clear glass under the finger, and settles back when let go.
+          knob.current?.press();
           reach(e);
         }}
         onPointerMove={(e) => {
@@ -836,12 +850,12 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         }}
         onPointerUp={(e) => {
           e.currentTarget.releasePointerCapture(e.pointerId);
-          knob.current?.removeAttribute("data-held");
+          knob.current?.release();
           commit();
         }}
         // A cancelled press (the system took the pointer) still keeps the colour it reached.
         onPointerCancel={() => {
-          knob.current?.removeAttribute("data-held");
+          knob.current?.release();
           commit();
         }}
         // The arrow keys move through the field from the keyboard, a step at a time (a larger one with Shift).
@@ -858,13 +872,10 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
           if (e.key.startsWith("Arrow")) commit();
         }}
       >
-        <span
-          ref={knob}
-          aria-hidden
-          data-keep-motion
-          className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)] transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] data-held:scale-[1.28] data-held:shadow-[0_0_0_1px_rgb(0_0_0/0.18),0_8px_18px_rgb(0_0_0/0.32)]"
-          style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
-        />
+        <span data-under-lens className="absolute inset-0">
+          {SQUARE}
+        </span>
+        <GlassKnob ref={knob} copy={SQUARE} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]" style={{ background: "var(--pad-colour)" }} />} />
       </div>
       <HueStrip hue={hsv.h} label={t("thread.wallpaper.hue")} onChange={(h) => move({ ...latest.current, h })} onDone={commit} />
       <div className="flex items-center gap-3 pt-0.5">
@@ -883,7 +894,23 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
 // press or the key ends.
 function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string; onChange: (h: number) => void; onDone: () => void }) {
   const strip = useRef<HTMLDivElement>(null);
-  const [held, setHeld] = useState(false);
+  const knob = useRef<KnobHandle>(null);
+  const place = (h: number, glide: boolean) => {
+    const el = strip.current;
+    if (el) knob.current?.place(14 + (el.clientWidth - 28) * (h / 359), 14, glide);
+  };
+  const now = useRef(hue);
+  useEffect(() => {
+    now.current = hue;
+    place(hue, true);
+  }, [hue]);
+  useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    const sizes = new ResizeObserver(() => place(now.current, false));
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, []);
   const at = (x: number) => {
     const r = strip.current?.getBoundingClientRect();
     if (!r) return;
@@ -901,16 +928,16 @@ function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        setHeld(true);
+        knob.current?.press();
         at(e.clientX);
       }}
       onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && at(e.clientX)}
       onPointerUp={() => {
-        setHeld(false);
+        knob.current?.release();
         onDone();
       }}
       onPointerCancel={() => {
-        setHeld(false);
+        knob.current?.release();
         onDone();
       }}
       onKeyDown={(e) => {
@@ -925,13 +952,10 @@ function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string
       }}
       className="relative h-7 w-full cursor-pointer touch-none outline-none select-none focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <span aria-hidden className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" />
-      <span
-        aria-hidden
-        data-held={held || undefined}
-        className="pointer-events-none absolute top-0 size-7 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)] transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] data-held:scale-[1.28] data-held:shadow-[0_0_0_1px_rgb(0_0_0/0.18),0_8px_18px_rgb(0_0_0/0.32)]"
-        style={{ left: `calc((100% - 28px) * ${hue / 359})`, background: `hsl(${hue} 100% 50%)` }}
-      />
+      <span data-under-lens aria-hidden className="absolute inset-0">
+        {HUE_BAR}
+      </span>
+      <GlassKnob ref={knob} copy={HUE_BAR} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]" style={{ background: `hsl(${hue} 100% 50%)` }} />} />
     </div>
   );
 }
