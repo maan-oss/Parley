@@ -254,7 +254,7 @@ class ScreenShots {
         settle(1200)
         shot("243-new-contact")
         val fields = compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())
-        val n0 = fields.fetchSemanticsNodes().size - 5
+        val n0 = fields.fetchSemanticsNodes().size - 2
         fields[n0].performTextInput("Sam from climbing")
         fields[n0 + 1].performTextInput(samHandle)
         run { var n = 0; while (compose.onAllNodesWithText("@$samHandle").fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
@@ -440,11 +440,11 @@ class ScreenShots {
         Thread.sleep(600)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         shot("03-chats")
-        // Held, the chat lifts with its last messages over the frosted list, its menu under it.
+        // Held, the chat is chosen, and the list goes into choosing; the phone's back ends it.
         compose.onNodeWithText("Ravi Kumar").performTouchInput { longClick() }
         compose.mainClock.advanceTimeBy(800)
         shot("03b-chat-held")
-        app.parley.android.ui.components.Menus.close()
+        androidx.test.espresso.Espresso.pressBack()
         compose.mainClock.advanceTimeBy(600)
         // The More menu, a card hung under its button.
         compose.onNodeWithContentDescription("More").performClick()
@@ -454,7 +454,7 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(600)
         compose.onNodeWithText("Ravi Kumar").performClick()
         shot("04-thread")
-        compose.onNodeWithText("Bring Leo if he's free", substring = true).performTouchInput { longClick() }
+        compose.onNodeWithText("Bring Leo if he's free", substring = true).performTouchInput { click() }
         compose.mainClock.advanceTimeBy(900)
         shot("04b-menu")
         app.parley.android.ui.components.Menus.close()
@@ -468,7 +468,7 @@ class ScreenShots {
         waitFor("the theme saved") { repo.settings.value.optString("wallpaperDefault") == "misty-pines" }
         compose.mainClock.advanceTimeBy(2500)
         pumpUntil("the picture") { java.io.File(ParleyApp.instance.filesDir, "wallpapers/misty-pines.2.webp").exists() }
-        if (compose.onAllNodesWithText("Perfect. See you there").fetchSemanticsNodes().size < 2) compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
+        if (compose.onAllNodesWithText("Perfect. See you there").fetchSemanticsNodes().isEmpty()) compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
         // Read and drawn off the main thread, in real time.
         Thread.sleep(2500)
         compose.mainClock.advanceTimeBy(1500)
@@ -509,6 +509,50 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
         shot("13-photo")
+    }
+
+    @Test
+    fun probeRunning() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "Morning!", null)
+        waitFor("Ana's message") {
+            runBlocking { repo.refresh() }
+            repo.engine.chats().any { it.preview?.waiting == false }
+        }
+        repo.send(chat, "Morning Ana", null)
+        waitFor("Ana reads Sam") { ana.messages(chat, null, 20).any { it.body == "Morning Ana" } }
+        val bmp = android.graphics.Bitmap.createBitmap(720, 1280, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(28, 92, 150))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(250, 196, 70) }
+            drawCircle(360f, 520f, 150f, p)
+            p.color = android.graphics.Color.rgb(16, 60, 104)
+            drawRect(0f, 760f, 720f, 1280f, p)
+        }
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        runBlocking {
+            ana.postStatus("text", "Sunrise swim done. The water was perfect", "teal", ByteArray(0), "", "{}")
+            ana.postStatus("photo", "", "", out.toByteArray(), "image/jpeg", "{\"w\":720,\"h\":1280,\"caption\":\"Bondi this morning\"}")
+        }
+        runBlocking { check(repo.postStatus("text", "Back from Melbourne tonight", "indigo")) }
+        waitFor("the updates") {
+            runBlocking { repo.refresh() }
+            repo.engine.statusPeople().let { ps -> ps.any { !it.mine && it.count >= 2 } && ps.any { it.mine } }
+        }
+        val photo = runBlocking { repo.engine.statusesOf(ana.me()!!.id) }.first { it.kind == "photo" }
+        check(!photo.waiting) { "Ana's photo update didn't open" }
+        runBlocking { repo.picture(photo.src, maxSide = 2560) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Updates").performClick()
+        shot("14-updates")
+        compose.waitForIdle(); println("wheel running")
+        compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Morning", substring = true)).performClick()
+        Thread.sleep(1500); compose.waitForIdle(); println("wheel seen ${compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().size}"); shot("zz-run")
     }
 
     @Test
@@ -554,9 +598,11 @@ class ScreenShots {
         compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Morning", substring = true)).performClick()
         val until = System.currentTimeMillis() + 10_000
         while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().isEmpty()) {
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
             compose.mainClock.advanceTimeBy(50)
             Thread.sleep(30)
         }
+        println("wheel list ${runBlocking { repo.engine.statusesOf(ana.me()!!.id) }.size} found ${compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().size}")
         compose.mainClock.advanceTimeBy(1200)
         compose.onRoot().captureRoboImage("$shots/15-status-text.png")
         compose.mainClock.advanceTimeBy(4000)
@@ -631,7 +677,8 @@ class ScreenShots {
             repo.engine.chats().count { it.kind == "direct" } >= 3
         }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
-        compose.onNodeWithContentDescription("New chat").performClick()
+        // It starts in Chats' own ⋯.
+        compose.onAllNodesWithContentDescription("More").onFirst().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("New broadcast list").performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Ana Silva").fetchSemanticsNodes().isNotEmpty() }
@@ -752,15 +799,14 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Text").performTextInput("Bondi at dusk")
         compose.mainClock.advanceTimeBy(800)
         shot("94-editor-text")
-        // Held: what the slider is set to stands over the knob, and goes when the finger does.
+        // Held: the words themselves show the size; no sample stands over the slider.
         val samples = compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size
         compose.onNodeWithContentDescription("Text size").performTouchInput { down(center); moveTo(center + androidx.compose.ui.geometry.Offset(width * 0.2f, 0f)) }
         compose.mainClock.advanceTimeBy(500)
-        check(compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size == samples + 1) { "no bubble over the held slider" }
+        check(compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size == samples) { "a sample stands over the held slider" }
         shot("94b-editor-size")
         compose.onNodeWithContentDescription("Text size").performTouchInput { up() }
         compose.mainClock.advanceTimeBy(600)
-        check(compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size == samples) { "the slider's bubble stayed" }
         compose.onNodeWithText("Done").performClick()
         compose.mainClock.advanceTimeBy(800)
         shot("95-editor-texted")
@@ -792,9 +838,10 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Photo 1 of 3").performClick()
         compose.mainClock.advanceTimeBy(800)
         shot("98-collage-picked")
-        compose.onNodeWithContentDescription("Three rows").performClick()
+        // The first picked changes places with the next, across the top.
+        compose.onNodeWithContentDescription("Swap with the next photo").performClick()
         compose.mainClock.advanceTimeBy(1000)
-        shot("99-collage-rows")
+        shot("99-collage-swapped")
     }
 
     @Test
@@ -1116,13 +1163,13 @@ class ScreenShots {
         runCatching { compose.onAllNodesWithText("Dawn", substring = true).onFirst().performScrollTo() }
         settle(600)
         shot("175-themes-plus")
-        runCatching { compose.onNodeWithText("Background").performScrollTo() }
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         settle(400)
-        compose.onNodeWithText("Chat").performClick()
-        settle(300)
-        shot("175b-themes-growing")
-        settle(900)
-        shot("175c-themes-chat")
+        // The chat's colours have a drawer of their own.
+        compose.runOnUiThread { app.parley.android.ui.thread.Wallpapers.open(startTab = "chat") }
+        settle(1500)
+        check(compose.onAllNodesWithText("Chat colour").fetchSemanticsNodes().isNotEmpty()) { "the chat colours opened" }
+        shot("175c-chat-colours")
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         settle(400)
         // Upgrade your folders: New folder over it, with the folder's own theme, tone and ringtone.
@@ -1223,7 +1270,7 @@ class ScreenShots {
         repo.send(chat, "Are we still on for Saturday?", null)
         waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
         runBlocking { app.parley.android.ui.settings.RING_COVERS.keys.forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
-        // The chat in a colour of its own and the soft bubbles: the held copy must wear both.
+        // The chat in a colour of its own and the soft bubbles: the copy held up must wear both.
         repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("bubbleDefault", "soft@#f28c28")
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
@@ -1243,11 +1290,11 @@ class ScreenShots {
         run { val until = System.currentTimeMillis() + 5_000; while (System.currentTimeMillis() < until && app.parley.android.ui.components.Toasts.list.isEmpty()) Thread.sleep(50) }
         compose.runOnUiThread { app.parley.android.ui.components.Toasts.list.clear() }
         compose.mainClock.advanceTimeBy(400)
-        // Held, then More reactions: the message stays up, just above the emoji sheet.
+        // Tapped, then More reactions: the message stays up, just above the emoji sheet.
         repo.openRequest.value = chat
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1200)
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
         compose.mainClock.autoAdvance = false
         repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("151-held")
@@ -1258,9 +1305,9 @@ class ScreenShots {
         compose.onAllNodesWithContentDescription("Close").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("153-held-settled")
-        // Held, then Delete: the message stays up over the delete drawer too, never sinking over it.
+        // Tapped, then Delete: the message stays up over the delete drawer too, never sinking over it.
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("Delete").onLast().performClick()
         repeat(6) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -1270,8 +1317,10 @@ class ScreenShots {
         compose.onAllNodesWithText("Cancel").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("155-held-delete-settled")
-        // Deleted for me from the held message: the copy goes where it stands (no ghost flying back), the row folds away.
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        // Deleted for me from the message's menu: the copy goes where it stands (no ghost flying back), the row folds away.
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
+        for (z in 0..7) { println("DBG t$z " + (app.parley.android.ui.components.Menus.spec != null) + " leaving=" + app.parley.android.ui.components.Menus.leaving + " sheets=" + app.parley.android.ui.components.Sheets.open); compose.mainClock.advanceTimeBy(150); Thread.sleep(20) }
+        if (app.parley.android.ui.components.Menus.spec == null) { compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }; compose.mainClock.advanceTimeBy(600); println("DBG second try " + (app.parley.android.ui.components.Menus.spec != null)) }
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("Delete").onLast().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -1385,9 +1434,10 @@ class ScreenShots {
         shot("164a-dock-falling")
         frames(20)
         shot("164-dock-closed")
-        // Held, then More reactions: the message right on the sheet's top.
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { longClick() }
+        // Tapped, then More reactions: the message right on the sheet's top.
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click(androidx.compose.ui.geometry.Offset(width * 0.3f, height * 0.85f)) }
         frames(20)
+        shot("zz-dock-tap")
         compose.onAllNodesWithContentDescription("More reactions").onFirst().performClick()
         frames(30)
         shot("165-held-on-sheet")
@@ -1428,8 +1478,8 @@ class ScreenShots {
         compose.mainClock.autoAdvance = false
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         shot("170-stamps")
-        // Held, then React in its card: the message stays lifted, now just above the emoji drawer.
-        compose.onAllNodesWithText("weekend", substring = true).onFirst().performTouchInput { longClick() }
+        // Tapped, then React in its menu: the emoji drawer.
+        compose.onAllNodesWithText("weekend", substring = true).onFirst().performTouchInput { click() }
         repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("React").onFirst().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(20) }
@@ -2066,15 +2116,6 @@ class ScreenShots {
         compose.onNodeWithContentDescription("New chat").performClick()
         compose.waitForIdle()
         shot("20a-new-chat")
-        compose.onNodeWithText("Scan QR code").performClick()
-        compose.waitForIdle()
-        shot("20b-qr-scan")
-        compose.onNodeWithText("My code").performClick()
-        waitFor("the code") { compose.onAllNodesWithContentDescription("Lena Brooks", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.waitForIdle()
-        shot("20c-qr-mine")
-        androidx.test.espresso.Espresso.pressBack()
-        compose.waitForIdle()
         compose.onNodeWithText("New group").performClick()
         compose.mainClock.advanceTimeBy(800)
         compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Hi Lena", substring = true)).performClick()
@@ -2449,16 +2490,16 @@ class ScreenShots {
         }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
-        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { longClick() }
+        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { click() }
         compose.waitForIdle()
         if (compose.onAllNodesWithText("Message info").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
         compose.onNodeWithText("Message info").performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Read", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("38-message-info")
-        // Select: straight from a message's menu, then a tap on another; the header turns into what can be done to both.
+        // Select: from a tapped message's menu, then a tap on another; the header turns into what can be done to both.
         androidx.test.espresso.Espresso.pressBack()
         compose.waitForIdle()
-        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { longClick() }
+        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { click() }
         compose.mainClock.advanceTimeBy(900)
         shot("38a-menu-select")
         compose.onNodeWithText("Select").performClick()
@@ -2592,7 +2633,8 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onNodeWithText("Iris Lane").performTouchInput { longClick() }
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        compose.onAllNodesWithText("Pin chat").onLast().performClick()
+        // Held, the chat is chosen; Pin is on the bar at the foot.
+        compose.onAllNodesWithText("Pin").onLast().performClick()
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("122-pin-limit")
     }
@@ -2746,7 +2788,7 @@ class ScreenShots {
         compose.onNodeWithContentDescription("New chat").performClick()
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
-        compose.onNodeWithText("Scan QR code").performClick()
+        compose.onNodeWithText("New contact").performClick()
         for (i in 0..9) { shot("sm-%02d".format(i)); compose.mainClock.advanceTimeBy(48) }
         compose.mainClock.advanceTimeBy(600)
         shot("sm-end")
@@ -3094,7 +3136,7 @@ class ScreenShots {
         // With the calendar open, the time's pill: the calendar goes and the time opens.
         time.performClick()
         settle(700); shot("224-time-after-cal")
-        check(compose.onAllNodesWithText("am").fetchSemanticsNodes().isNotEmpty() || compose.onAllNodesWithText("pm").fetchSemanticsNodes().isNotEmpty()) { "the time wheels opened" }
+        check(compose.onAllNodesWithContentDescription("Hour").fetchSemanticsNodes().isNotEmpty()) { "the time wheels opened" }
         // The card is the app's, not this screen's: closed here so it isn't left over the next test's screens.
         compose.runOnUiThread { app.parley.android.ui.components.Popovers.close() }
     }
@@ -3412,7 +3454,7 @@ class ScreenShots {
         compose.onNodeWithText("Ravi Kumar").performClick()
         pumpUntil("bar") { compose.onAllNodesWithContentDescription("Pinned message").fetchSemanticsNodes().isNotEmpty() }
         shot("65-pinned")
-        compose.onAllNodesWithText("Bring the tickets", substring = true).onLast().performTouchInput { longClick() }
+        compose.onAllNodesWithText("Bring the tickets", substring = true).onLast().performTouchInput { click() }
         compose.waitForIdle()
         // Pin is folded under More on a phone, with the other choices used less often.
         if (compose.onAllNodesWithText("Pin").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
