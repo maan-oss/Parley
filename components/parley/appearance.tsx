@@ -44,7 +44,7 @@ export function NightKey({ dark, onToggle, label }: { dark: boolean; onToggle: (
         const r = e.currentTarget.getBoundingClientRect();
         onToggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
-      className="glass relative ms-auto grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.9]"
+      className="glass relative ms-auto grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.9]"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden>
         {/* The moon is the sun's disc with a bite taken out by a second circle sliding over it; the rays draw in for the sun. */}

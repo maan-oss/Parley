@@ -120,11 +120,11 @@ function usePercent() {
   return useMemo(() => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }), [locale]);
 }
 
-// A tile with the backup's icon, as the screens of Settings draw one.
+// The backup's icon, plain on its card and in line with the words under it.
 function Tile({ icon: Icon, size = "md" }: { icon: LucideIcon; size?: "md" | "lg" }) {
   return (
-    <span aria-hidden className={cn("metal grid shrink-0 place-items-center", size === "lg" ? "size-14 rounded-[18px]" : "size-12 rounded-[16px]")}>
-      <Icon size={size === "lg" ? 26 : 22} strokeWidth={1.7} />
+    <span aria-hidden className={"grid shrink-0 place-items-center text-foreground"}>
+      <Icon size={size === "lg" ? 34 : 28} strokeWidth={1.6} />
     </span>
   );
 }

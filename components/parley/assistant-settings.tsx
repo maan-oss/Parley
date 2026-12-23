@@ -123,7 +123,7 @@ export function AssistantSettings() {
           ) : null}
         </div>
       </div>
-      <Group>
+      <Group className="mx-4 md:mx-5">
         <Row icon={MessageCircle} title={t("assistant.inListRow")} chevron={false} trailing={<Switch checked={shownInList} onChange={(v) => inList.set(v)} label={t("assistant.inListRow")} />} />
       </Group>
       {(said || kept) && (

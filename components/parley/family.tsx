@@ -133,7 +133,7 @@ function StartingRules() {
   );
 }
 
-// The card at the top of the page: a metal tile with the section's mark, a title and a line under it. The encryption note
+// The card at the top of the page: the section's mark, a title and a line under it. The encryption note
 // is not on the card: it is the lock in the page's title row (settings.tsx, SettingsSection).
 function Hero({ icon: Icon, title, text, person }: { icon?: LucideIcon; title: ReactNode; text?: ReactNode; person?: FamilyPerson }) {
   return (
@@ -141,8 +141,8 @@ function Hero({ icon: Icon, title, text, person }: { icon?: LucideIcon; title: R
       {person ? (
         <Avatar name={person.name} hue={person.hue} photo={person.photo} size={56} />
       ) : Icon ? (
-        <span aria-hidden className="grid size-12 shrink-0 place-items-center text-foreground">
-          <Icon size={24} strokeWidth={1.7} />
+        <span aria-hidden className="mt-0.5 grid shrink-0 place-items-center text-foreground">
+          <Icon size={28} strokeWidth={1.6} />
         </span>
       ) : null}
       <div className="min-w-0 flex-1">

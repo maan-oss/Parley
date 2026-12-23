@@ -155,9 +155,7 @@ fun ChatBackupRow(nav: Navigator, last: Boolean = true) {
 @Composable
 private fun Tile(icon: LineIcon, large: Boolean = false) {
     val c = P.colors
-    Box(Modifier.size(if (large) 52.dp else 44.dp).metal(c, RoundedCornerShape(if (large) 16.dp else 14.dp)), contentAlignment = Alignment.Center) {
-        Icon(icon, c.metalText, size = if (large) 24.dp else 21.dp, stroke = 1.8f)
-    }
+    Icon(icon, c.foreground, size = if (large) 34.dp else 28.dp, stroke = 1.6f)
 }
 
 /** How far a backup or a restore has got, as the website's ProgressBlock: a bar and what it is doing. */

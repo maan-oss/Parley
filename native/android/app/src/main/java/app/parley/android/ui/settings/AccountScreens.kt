@@ -447,18 +447,16 @@ private fun strictOff(s: JSONObject): JSONObject {
     return back.put("strictMode", false).put("strictBefore", JSONObject())
 }
 
-/** settings.tsx StrictCard: the shield in a tile (metal while on), "Strict mode", what it does while on, and its switch. */
+/** settings.tsx StrictCard: the shield, "Strict mode", what it does while on, and its switch. */
 @Composable
 private fun StrictCard(on: Boolean, onChange: (Boolean) -> Unit) {
     val c = P.colors
     Row(
-        Modifier.padding(bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).heightIn(min = 64.dp).press(scaleTo = 0.99f) { onChange(!on) }.padding(start = 10.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+        Modifier.padding(bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).heightIn(min = 64.dp).press(scaleTo = 0.99f) { onChange(!on) }.padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).then(if (on) Modifier.metal(c, RoundedCornerShape(12.dp)) else Modifier.background(c.foreground.copy(alpha = 0.06f))), contentAlignment = Alignment.Center) {
-            Icon(app.parley.android.ui.icons.Glyphs.strict, if (on) c.metalText else c.foreground, size = 20.dp, stroke = 1.9f)
-        }
+        Icon(app.parley.android.ui.icons.Glyphs.strict, c.foreground, size = 21.dp, stroke = 1.9f)
         Column(Modifier.weight(1f)) {
             Txt(t("settings.strict.title"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
             if (on) Txt(t("settings.strict.onSub"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))

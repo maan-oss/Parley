@@ -419,9 +419,7 @@ object LinkDevice {
                 }
                 phase == "asked" || phase == "allowing" -> Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Box(Modifier.size(64.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) {
-                            Icon(if (Regex("iPhone|Android").containsMatchIn(device)) Lucide.smartphone else Lucide.laptop, c.metalText, size = 30.dp, stroke = 1.6f)
-                        }
+                        Icon(if (Regex("iPhone|Android").containsMatchIn(device)) Lucide.smartphone else Lucide.laptop, c.foreground, size = 40.dp, stroke = 1.5f)
                         Txt(t("calls.device.ask", "name" to (me?.name ?: "")), P.type.title.copy(fontSize = 19.sp, lineHeight = 26.sp, letterSpacing = (-0.19).sp), weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.widthIn(max = 300.dp))
                     }
                     Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -450,7 +448,7 @@ object LinkDevice {
     private fun Outcome(icon: LineIcon, title: String, text: String?, action: @Composable () -> Unit) {
         val c = P.colors
         Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Box(Modifier.size(64.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 28.dp, stroke = 1.7f) }
+            Icon(icon, c.foreground, size = 36.dp, stroke = 1.6f)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
                 if (!text.isNullOrEmpty()) Txt(text, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.75.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp).widthIn(max = 300.dp))

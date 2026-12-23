@@ -676,18 +676,15 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
                 .background(c.card)
                 .statusBarsPadding(),
         ) {
-        Row(Modifier.fillMaxWidth().height(62.dp).padding(start = 2.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("common.back") }.press { nav.pop() }, contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronLeft, c.foreground, size = 29.dp, stroke = 2.1f)
-            }
+        Row(Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back")) { nav.pop() }
+            Spacer(Modifier.width(10.dp))
             if (chat != null) { Avatar(chat.optString("title"), hueForName(chat.optString("title")), "", 38.dp); Spacer(Modifier.width(10.dp)) }
             Column(Modifier.weight(1f)) {
                 Txt(chat?.optString("title") ?: t("settings.import.title"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1)
                 if (chat != null) Txt(listOf(Imported.SOURCE[chat.optString("source")].orEmpty(), t("settings.import.count", "count" to chat.optInt("messageCount"))).joinToString(" · "), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
             }
-            if (chat != null) Box(
-                Modifier.size(40.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("common.more") }
-                    .press(scaleTo = 0.9f) {
+            if (chat != null) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more")) {
                         val hasMedia = messages.any { it.has("mediaKey") || it.has("vault") }
                         menuDrawer(
                             chat.optString("title"),
@@ -708,9 +705,7 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
                                 },
                             ),
                         )
-                    },
-                contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 2f) }
+                    }
         }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {

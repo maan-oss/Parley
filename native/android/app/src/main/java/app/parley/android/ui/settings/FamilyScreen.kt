@@ -187,7 +187,7 @@ private fun Hero(icon: LineIcon?, person: JSONObject?, title: String, text: Stri
         verticalAlignment = if (text != null) Alignment.Top else Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         if (person != null) Avatar(person.optString("name"), person.optInt("hue"), person.optString("photo"), 56.dp)
-        else if (icon != null) Box(Modifier.size(48.dp).metal(c, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 24.dp, stroke = 1.7f) }
+        else if (icon != null) Icon(icon, c.foreground, size = 28.dp, stroke = 1.6f)
         Column(Modifier.weight(1f)) {
             Txt(title, P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold)
             if (text != null) Txt(text, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
@@ -306,7 +306,7 @@ private fun codeSheet() {
 private fun Outcome(icon: LineIcon, title: String, text: String?, action: @Composable () -> Unit) {
     val c = P.colors
     Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Box(Modifier.size(64.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 28.dp, stroke = 1.7f) }
+        Icon(icon, c.foreground, size = 36.dp, stroke = 1.6f)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Txt(title, P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
             if (text != null) Txt(text, P.type.body.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp).widthIn(max = 300.dp))

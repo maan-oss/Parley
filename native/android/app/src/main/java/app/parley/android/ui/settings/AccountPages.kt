@@ -148,7 +148,7 @@ fun RowPill(text: String, onClick: () -> Unit) {
 fun SheetIntro(icon: LineIcon, text: String) {
     val c = P.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.size(56.dp).metal(c, RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 26.dp, stroke = 1.7f) }
+        Icon(icon, c.foreground, size = 32.dp, stroke = 1.6f)
         Txt(text, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 23.5.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 340.dp))
     }
 }
@@ -341,8 +341,9 @@ fun ProfileCard() {
             var bmp by remember(banner) { mutableStateOf<Bitmap?>(if (banner.isNotEmpty()) repo.cachedPicture(banner) else null) }
             LaunchedEffect(banner) { if (banner.isNotEmpty() && bmp == null) bmp = repo.picture(banner, maxSide = 1500) }
             bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
-            Box(Modifier.align(Alignment.BottomEnd).padding(12.dp).size(36.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { menu("banner") }, contentAlignment = Alignment.Center) {
-                if (busy == "banner") Spinner(c.metalText, 15.dp) else Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
+            Box(Modifier.align(Alignment.BottomEnd).padding(10.dp), contentAlignment = Alignment.Center) {
+                if (busy == "banner") Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) }
+                else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("banner") }
             }
         }
         // The photo comes up over the banner's foot by 42, in a ring of the page's colour.
@@ -355,8 +356,9 @@ fun ProfileCard() {
                 Box(Modifier.size(100.dp).press(scaleTo = 0.96f) { menu("photo") }) {
                     app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
                 }
-                Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { menu("photo") }, contentAlignment = Alignment.Center) {
-                    if (busy == "photo") Spinner(c.metalText, 15.dp) else Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
+                Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) {
+                    if (busy == "photo") Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) }
+                    else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("photo") }
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -757,7 +759,7 @@ object TwoStep {
                 Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
                     when (at) {
                         0 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Box(Modifier.size(72.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.lockKeyhole, c.metalText, size = 32.dp, stroke = 1.6f) }
+                            Icon(Lucide.lockKeyhole, c.foreground, size = 40.dp, stroke = 1.6f)
                             Txt(t("settings.twoStep.about"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp))
                         }
                         1 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {

@@ -107,4 +107,17 @@ await step("drawers", async () => {
   await page.getByText("Chat colour", { exact: true }).first().click(); await w(1500); await shot("w6-colour");
 });
 await step("language", async () => { await page.goto(`${BASE}/settings/appearance`); await w(1500); const l = page.getByText("Language", { exact: true }).last(); await l.scrollIntoViewIfNeeded(); await l.click(); await w(1200); await shot("w10-language"); });
+await step("dock", async () => {
+  await page.goto(`${BASE}/settings`); await w(2500);
+  await page.evaluate(() => { document.querySelector("[data-settings-hero]").closest("[data-scroll-page]").scrollTop = 400; }); await w(500);
+  console.log(await page.evaluate(() => { const p = document.querySelector("[data-hero-pill]"); const n = p.nextElementSibling; const r = (e) => { const b = e.getBoundingClientRect(); return [b.top, b.height, b.top + b.height / 2].join(" "); }; return `bar ${r(p.parentElement)} | pill ${r(p)} | name ${r(n)} | ${n.style.transform} | words ${r(n.firstElementChild)}`; }));
+  await page.goto(`${BASE}/settings/parley-ai`); await w(2000); await shot("k9-ai");
+});
+// Every page of Settings, whole, for judging margins and spacing.
+await step("pages", async () => {
+  for (const n of ["", "account", "privacy", "safety", "family", "devices", "chats", "notifications", "storage", "appearance", "plus", "help", "business", "chat-backup", "ai"]) {
+    await page.goto(`${BASE}/settings${n ? `/${n}` : ""}`); await w(1900); await shot(`k9-${n || "home"}`);
+    if (await page.evaluate(() => { const p = [...document.querySelectorAll("[data-scroll-page]")].pop(); if (!p || p.scrollHeight < p.clientHeight + 40) return false; p.scrollTop = p.clientHeight - 120; return true; })) { await w(600); await shot(`k9-${n || "home"}-2`); }
+  }
+});
 await browser.close();

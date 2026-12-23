@@ -145,8 +145,9 @@ const CARD_FIELD = "block h-[54px] bg-transparent px-4 text-[16px] outline-none 
 export function Pad({ children }: { children: ReactNode }) {
   // The room at the foot is the page's own (ScrollPage). On a computer a section is one
   // calm column in the middle of the pane, as a desktop's own settings are: groups read top to bottom, never side by side.
+  // A page that starts with a label rather than a card gives it a little room under the page's name.
   return (
-    <div className="px-4 md:px-6">
+    <div className="px-4 md:px-6 [&>section:first-child>h3:first-child]:pt-2.5">
       {children}
     </div>
   );
@@ -1174,10 +1175,8 @@ function StrictCard({ on, onChange, twoStep }: { on: boolean; onChange: (v: bool
   return (
     <section className="mb-6">
       <div className="glass overflow-hidden rounded-[22px]">
-        <div className="flex min-h-[64px] items-center gap-2.5 ps-2.5 pe-3.5 py-3">
-          <span aria-hidden className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px] transition-[background-color] duration-200", on ? "metal" : "bg-foreground/[0.06] text-foreground")}>
-            <StrictShield size={20} strokeWidth={1.9} />
-          </span>
+        <div className="flex min-h-[60px] items-center gap-3.5 px-4 py-3">
+          <StrictShield aria-hidden size={21} strokeWidth={1.9} className="shrink-0 text-foreground" />
           <span className="min-w-0 flex-1">
             <span className="block text-[15.5px] leading-snug font-medium">{t("settings.strict.title")}</span>
             {on && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t("settings.strict.onSub")}</span>}
@@ -1473,8 +1472,8 @@ function DevicesSection() {
   return (
     <Pad>
       <section className="glass mb-6 flex flex-col items-start gap-4 rounded-[24px] p-5 md:flex-row md:items-center">
-        <span className="grid size-12 shrink-0 place-items-center text-foreground">
-          <QrCode size={24} strokeWidth={1.7} />
+        <span className="grid shrink-0 place-items-center text-foreground">
+          <QrCode size={30} strokeWidth={1.6} />
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-[16px] font-semibold">{t("settings.devices.title")}</p>
@@ -1645,7 +1644,7 @@ function ChatsSection() {
             );
           })}
         </div>
-        <p className="px-1 pt-2 text-[13px] leading-snug text-muted-foreground">{t("settings.chats.quickSwipeNote")}</p>
+        <p className="px-4 pt-2.5 text-[13px] leading-snug text-muted-foreground">{t("settings.chats.quickSwipeNote")}</p>
       </Group>
       {/* Chat backup has a page of its own (components/parley/chat-backup.tsx), near the top, where it is found. A group of
           one row whose title says it all has no label over it: the label would only say the row's title again. */}
@@ -2175,7 +2174,7 @@ function StorageSection() {
         {usageRows.map((r) => (
           <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
             <span className="text-[15px] font-medium">{r.label}</span>
-            <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
+            <span className="shrink-0 text-end text-[14px] whitespace-nowrap tabular-nums text-muted-foreground">{r.value}</span>
           </div>
         ))}
         <Row icon={RotateCcw} title={t("settings.storage.resetUsage")} chevron={false} onClick={resetUsage} />
@@ -2184,7 +2183,7 @@ function StorageSection() {
         {rows.map((r) => (
           <div key={r.key} className="flex min-h-[52px] items-center justify-between gap-4 px-4 py-3">
             <span className="text-[15px] font-medium">{r.label}</span>
-            <span className="text-end text-[14px] tabular-nums text-muted-foreground">{r.value}</span>
+            <span className="shrink-0 text-end text-[14px] whitespace-nowrap tabular-nums text-muted-foreground">{r.value}</span>
           </div>
         ))}
       </Group>

@@ -106,19 +106,19 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
         badge={(size, swell) => (me.guest ? null : <ModePicker size={size} onOpen={swell} />)}
         start={
           <button ref={qrRef} data-morph-key type="button" aria-label={t("settings.qr.open")} onClick={onQr} className={HERO_KEY}>
-            <QrCode size={20} strokeWidth={1.8} />
+            <QrCode size={21} strokeWidth={2} />
           </button>
         }
         end={
-          <div data-morph-key className="crisp-face pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
+          <div data-morph-key className="crisp-face pointer-events-auto relative flex h-11 items-center rounded-full">
             <button
               type="button"
               aria-label={t("common.search")}
               data-settings-search-open
               onClick={(e) => onSearch(e.currentTarget.parentElement!.getBoundingClientRect())}
-              className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
+              className="grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
             >
-              <Search size={19} strokeWidth={1.9} />
+              <Search size={21} strokeWidth={2} />
             </button>
             <button
               type="button"
@@ -128,9 +128,9 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
                 const r = e.currentTarget.getBoundingClientRect();
                 setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 8 });
               }}
-              className="grid size-10 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
+              className="grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.9]"
             >
-              <Ellipsis size={20} strokeWidth={1.9} />
+              <Ellipsis size={23} strokeWidth={2} />
             </button>
           </div>
         }
@@ -180,6 +180,8 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
   const drop = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
+  const rim = useRef<HTMLSpanElement>(null);
+  const soft = useRef<HTMLSpanElement>(null);
   const [swollen, setSwollen] = useState(false);
   const shade = useRef<HTMLDivElement>(null);
   const picture = useRef<HTMLDivElement>(null);
@@ -252,8 +254,10 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
           shade.current.style.background = p > 0 ? `radial-gradient(ellipse ${hole.w + 74}px 62px at ${(cx + restR * 3).toFixed(1)}px ${top.toFixed(1)}px, rgb(0 0 0 / ${near.toFixed(3)}) 25%, rgb(0 0 0 / ${all.toFixed(3)}) 100%)` : "none";
         }
       }
+      const on = open > 0.004 ? 0 : 1 - ramp(s, 0, 24);
+      // The ring round it over a banner is the resting photo's, never the drop's.
+      if (rim.current) rim.current.style.opacity = on.toFixed(3);
       if (mark.current) {
-        const on = open > 0.004 ? 0 : 1 - ramp(s, 0, 24);
         mark.current.style.opacity = on.toFixed(3);
         mark.current.style.visibility = on < 0.05 ? "hidden" : "";
       }
@@ -277,6 +281,7 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
         pill.current.style.opacity = docked.toFixed(3);
         pill.current.style.transform = `translate3d(-50%, 0, 0) scale(${mix(0.86, 1, docked).toFixed(3)})`;
       }
+      if (soft.current) soft.current.style.opacity = docked.toFixed(3);
       if (under.current) under.current.style.opacity = (1 - ramp(dock + 34 - mid, 0, 34)).toFixed(3);
       if (banner.current) {
         banner.current.style.opacity = (1 - ramp(s, 40, 170)).toFixed(3);
@@ -403,9 +408,11 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
       {/* The keys: floating glass, sticky at the top of the page (a sibling of the rest, so they stay for the whole list). The
           page softens under them once the name has gone up, and the small name stands between them. */}
       <div ref={bar} className="pointer-events-none sticky top-0 z-40 -mb-px flex h-[calc(env(safe-area-inset-top)+58px)] w-full shrink-0 items-end justify-between px-4 pb-1.5 md:px-4">
+        {/* What passes under the keys goes soft, thinning out to nothing below them: no colour of its own, so no band. */}
+        <span ref={soft} aria-hidden className="absolute inset-x-0 top-0 -bottom-4 -z-10 opacity-0 [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)] [-webkit-mask-image:linear-gradient(to_bottom,#000_55%,transparent)] [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
         {start}
         <span ref={pill} aria-hidden data-hero-pill className="crisp-face absolute bottom-1.5 left-1/2 h-11 rounded-full opacity-0" />
-        <span ref={small} aria-hidden dir="auto" className="absolute top-1/2 left-1/2 max-w-[88%] truncate px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] whitespace-nowrap opacity-0 will-change-transform">
+        <span ref={small} aria-hidden dir="auto" className="absolute top-1/2 left-1/2 !my-0 max-w-[88%] truncate px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] whitespace-nowrap opacity-0 will-change-transform">
           <bdi>{who}</bdi>
         </span>
         {end}
@@ -417,7 +424,8 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
           </div>
         )}
         {cover && <div ref={picture} aria-hidden data-hero-picture className="pointer-events-none invisible absolute z-10 bg-cover bg-center" style={{ backgroundImage: `url("${cover}")` }} />}
-        <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-[18px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]", banded && "ring-4 ring-background")} style={{ width: size, height: size, borderRadius: size * corner, scale: swollen ? "1.07" : undefined }}>
+        <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-[18px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]")} style={{ width: size, height: size, borderRadius: size * corner, scale: swollen ? "1.07" : undefined }}>
+          {banded && <span ref={rim} aria-hidden className="absolute inset-0 ring-4 ring-background" style={{ borderRadius: size * corner }} />}
           {/* The drop: the photo over ink, cut to the liquid's outline; the shade falls from the camera's side. */}
           <div ref={drop} className="absolute inset-0 will-change-[clip-path]">
             <div aria-hidden className="absolute inset-[-150%] bg-black" style={{ opacity: "var(--ink, 0)" }} />

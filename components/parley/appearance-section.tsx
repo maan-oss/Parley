@@ -67,9 +67,9 @@ export function AppearanceNightKey() {
           const r = e.currentTarget.getBoundingClientRect();
           setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 8 });
         }}
-        className="glass relative ms-auto grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.9]"
+        className="glass relative ms-auto grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.9]"
       >
-        <Ellipsis size={20} strokeWidth={1.9} />
+        <Ellipsis size={23} strokeWidth={2} />
       </button>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
     </>
@@ -401,7 +401,7 @@ function ThemePage({ open, onClose, current, words, style }: { open: boolean; on
           transition={{ type: "spring", visualDuration: 0.42, bounce: 0.04 }}
         >
           <div className="mx-auto flex w-full max-w-[520px] shrink-0 items-center gap-2 px-4 pt-[calc(env(safe-area-inset-top)+8px)] pb-2.5">
-            <button type="button" aria-label={t("common.back")} onClick={onClose} className="glass grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-transform active:scale-[0.92]">
+            <button type="button" aria-label={t("common.back")} onClick={onClose} className="glass grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform active:scale-[0.92]">
               <ChevronLeft size={22} strokeWidth={2} className="rtl:-scale-x-100" />
             </button>
             <h1 className="min-w-0 flex-1 truncate text-center text-[17px] font-semibold">{t("settings.appearance.colourTheme")}</h1>
