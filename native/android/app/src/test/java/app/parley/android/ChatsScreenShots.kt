@@ -420,5 +420,50 @@ class ChatsScreenShots {
         shot("e2-saved")
         check(text("Sam from climbing") != null) { "kept, and under Your contacts by the name given" }
     }
-}
 
+    // ----- K8: the info page's picture melts into the camera -----
+    private fun hero(what: String, open: () -> Unit) {
+        app.parley.android.ui.settings.Camera.pretend = app.parley.android.ui.settings.CameraHole(393 * d / 2, 15 * d, 6 * d, 6 * d, true)
+        try {
+            open(); settle(1600); repeat(20) { Thread.sleep(50); frame(2) }
+            shot("k8-$what-rest")
+            // Scrolled a little at a time, looked at each time.
+            compose.onRoot().performTouchInput { down(Offset(200 * d, 700 * d)) }
+            for (k in 1..12) {
+                compose.onRoot().performTouchInput { moveTo(Offset(200 * d, (700 - k * 22) * d)) }; frame(2)
+                if (k % 2 == 0) shot("k8-$what-up-%02d".format(k))
+            }
+            frame(8); compose.onRoot().performTouchInput { up() }; settle(500)
+            shot("k8-$what-docked")
+            drag(200f, 300f, 800f); settle(200); drag(200f, 300f, 800f); settle(900)
+            shot("k8-$what-back")
+            // Pulled down from the top: the picture opens.
+            compose.onRoot().performTouchInput { down(Offset(200 * d, 400 * d)) }
+            for (k in 1..12) { compose.onRoot().performTouchInput { moveTo(Offset(200 * d, (400 + k * 18) * d)) }; frame(2) }
+            compose.onRoot().performTouchInput { up() }; settle(900)
+            shot("k8-$what-open")
+        } finally { app.parley.android.ui.settings.Camera.pretend = null }
+    }
+
+    @Test fun infoMelts() {
+        val repo = ParleyApp.instance.repo
+        signUp()
+        val ravi = friend("Ravi Kumar")
+        runBlocking { ravi.setPhoto(File("/home/claude/work/portrait.jpg").readBytes(), "image/jpeg"); ravi.setSettings(org.json.JSONObject().put("photoVisibility", "everyone").toString()) }
+        println("TRACE ravi photo '${ravi.me()!!.photo}'")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Hello", null)
+        waitFor("theirs") { runBlocking { ravi.refresh() }; ravi.chats().any { it.id == chat } }
+        Thread.sleep(500); ravi.sendText(chat, "Hi Maya", null)
+        val group = runBlocking { repo.engine.newGroup("Ferry crew", "Who's on which boat, and when.", listOf(ravi.me()!!.id)) }
+        runBlocking { repo.engine.setChatPicture(group, "photo", File("/home/claude/work/portrait.jpg").readBytes(), "image/jpeg") }
+        waitFor("chat") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.id == chat } && repo.engine.chats().any { it.id == group && it.photo.isNotEmpty() } }
+        run { val end = System.currentTimeMillis() + 8000; while (System.currentTimeMillis() < end && repo.engine.chats().none { it.id == chat && it.photo.isNotEmpty() }) { runBlocking { repo.refresh() }; Thread.sleep(200) } }
+        println("TRACE photos " + repo.engine.chats().map { it.name + "=" + it.photo.take(30) })
+        start()
+        tap(text("Ravi Kumar")); settle(1400)
+        hero("contact") { tap(text("Ravi Kumar")) }
+        compose.runOnUiThread { repo.openRequest.value = group }; settle(2000)
+        hero("group") { tap(text("Ferry crew")) }
+    }
+}

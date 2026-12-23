@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.statusBars
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.PresenceDot
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -221,23 +222,6 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         }
         Unit
     }
-    val menu = {
-        val items = mutableListOf(
-            MenuItem("pin", if (chat.pinned) t("chats.row.unpin") else t("chats.row.pin"), if (chat.pinned) Lucide.pinOff else Lucide.pin, strip = true) { act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("pinned", !chat.pinned))) },
-            MenuItem("read", if (chat.unread > 0) t("chats.swipe.read") else t("chats.swipe.unread"), if (chat.unread > 0) Lucide.eye else Lucide.eyeOff, strip = true) {
-                if (chat.unread > 0) act(JSONObject().put("type", "read").put("chatId", chat.id)) else act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("unread", 1)))
-            },
-            MenuItem("shortcut", if (isShortcut) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut() },
-        )
-        // A person's own details for someone they know (ContactEdit): their name for them, a number, an email, an address.
-        if (partner != null && !selfChat) items += MenuItem("edit", t("info.contact.edit"), Lucide.pencil) { ContactEdit.open(partner.id) }
-        if (shareUser != null) items += MenuItem("share", t("info.share.contact"), Lucide.qrCode) { ShareContact.open(shareUser) }
-        if (canInvite) items += MenuItem("invite", t("groups.invite.title"), Lucide.link2) { openInvite() }
-        if (canExport) items += MenuItem("export", t("info.export"), Lucide.share) { ExportChat.open(chat) }
-        if (!chat.locked && !chat.exited) items += MenuItem("folder", t("chats.folders.addTo"), Lucide.folderInput) { FolderEditor.addTo(chat.id) }
-        items += MenuItem("clear", t("info.clear.action"), Lucide.eraser, danger = true, divider = true) { Decisions.clear(chat, nav, hasMessages, privacy) }
-        Menus.show(MenuSpec(items))
-    }
     // The pictures a group's editors change from here: the photo, and the banner over it.
     var pictureFor by remember { mutableStateOf("photo") }
     val putPicture = { field: String, bytes: ByteArray ->
@@ -275,6 +259,24 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 title = t(if (field == "banner") "media.banner.title" else "media.photo.group"),
             ),
         )
+    }
+    val menu = {
+        val items = mutableListOf(
+            MenuItem("pin", if (chat.pinned) t("chats.row.unpin") else t("chats.row.pin"), if (chat.pinned) Lucide.pinOff else Lucide.pin, strip = true) { act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("pinned", !chat.pinned))) },
+            MenuItem("read", if (chat.unread > 0) t("chats.swipe.read") else t("chats.swipe.unread"), if (chat.unread > 0) Lucide.eye else Lucide.eyeOff, strip = true) {
+                if (chat.unread > 0) act(JSONObject().put("type", "read").put("chatId", chat.id)) else act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("unread", 1)))
+            },
+            MenuItem("shortcut", if (isShortcut) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut() },
+        )
+        // A person's own details for someone they know (ContactEdit): their name for them, a number, an email, an address.
+        if (partner != null && !selfChat) items += MenuItem("edit", t("info.contact.edit"), Lucide.pencil) { ContactEdit.open(partner.id) }
+        if (shareUser != null) items += MenuItem("share", t("info.share.contact"), Lucide.qrCode) { ShareContact.open(shareUser) }
+        if (canInvite) items += MenuItem("invite", t("groups.invite.title"), Lucide.link2) { openInvite() }
+        if (canExport) items += MenuItem("export", t("info.export"), Lucide.share) { ExportChat.open(chat) }
+        if (isGroup && canEditInfo) items += MenuItem("banner", t("media.banner.title"), Lucide.imagePlus) { scope.launch { kotlinx.coroutines.delay(280); pictureMenu("banner") } }
+        if (!chat.locked && !chat.exited) items += MenuItem("folder", t("chats.folders.addTo"), Lucide.folderInput) { FolderEditor.addTo(chat.id) }
+        items += MenuItem("clear", t("info.clear.action"), Lucide.eraser, danger = true, divider = true) { Decisions.clear(chat, nav, hasMessages, privacy) }
+        Menus.show(MenuSpec(items))
     }
     val actions = buildList {
         if (chat.kind == "group" && !chat.exited) {
@@ -332,10 +334,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 app.parley.android.ui.settings.MeltingPhoto(faceName, chat.hue, facePhoto, hero, photoTop, ::scrolled, pull) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             }
             Column(Modifier.fillMaxSize().nestedScroll(pull).edgeTop(top).verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
-            Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else Modifier)) {
-                // Whoever may change the banner has its key on it.
-                if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).padding(end = 16.dp).size(44.dp).glass(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("banner") }, contentAlignment = Alignment.Center) { Icon(Lucide.imagePlus, c.foreground, size = 18.dp, stroke = 1.9f) }
-            }
+            // Whoever may change the banner taps it, or picks it in ⋯.
+            Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else Modifier))
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.size(hero).then(
                     when {
@@ -358,12 +358,17 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     val h = (46.dp.toPx() + pull.room * pull.open).toInt()
                     val p = m.measure(k.copy(minHeight = 0))
                     layout(p.width, h) { p.place(0, h - p.height) }
-                }, contentAlignment = Alignment.CenterEnd) {
-                    if (canEditText) Box(Modifier.size(32.dp).clip(CircleShape).glass(c, CircleShape).press(scaleTo = 0.92f) {
+                }, contentAlignment = Alignment.Center) {
+                    // The pencil right after the name: the same words, unseen, keep its place for it.
+                    if (canEditText) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Spacer(Modifier.size(32.dp))
+                    Txt(chat.name, P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false).graphicsLayer { alpha = 0f }.clearAndSetSemantics { })
+                    Box(Modifier.size(32.dp).clip(CircleShape).glass(c, CircleShape).press(scaleTo = 0.92f) {
                         TextEdit.open(t("info.editName"), t("info.editName"), info?.name ?: chat.name, 60, required = true, preview = Triple(chat.name, chat.hue, chat.photo)) { name ->
                             scope.launch { runCatching { repo.engine.editGroup(chat.id, name, info?.description ?: "") }.onFailure { Toasts.show(t("errors.network")) } }
                         }
                     }, contentAlignment = Alignment.Center) { Icon(Lucide.pencil, c.mutedForeground, size = 14.dp, stroke = 1.9f) }
+                    }
                 }
                 Txt(
                     if (isGroup) (if (chat.kind == "announcement") t("info.subtitle.channel", "count" to (raw.optInt("memberCount", members.size))) else t("info.subtitle.group", "count" to members.size)) else shareUser?.let { "@" + it.handle } ?: "",
